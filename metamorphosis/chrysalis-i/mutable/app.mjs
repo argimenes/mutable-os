@@ -12,10 +12,11 @@ import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
 import { connectDesktop } from './transport.mjs';
-import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite } from './graph-gateway.mjs';
+import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite, graphClaimWrite } from './graph-gateway.mjs';
+import { relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createDocumentGateway, requireDocumentGateway } from './document-gateway.mts';
 import { createIdentificationGateway, localIdentification, writeParticipation } from './identification-gateway.mjs';
-import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition } from './providers/instruments.mts';
+import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition, createRelationshipCitationDefinition } from './providers/instruments.mts';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
@@ -72,7 +73,8 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           return token();
         }, (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
-          return consumer === (role === 'writer' ? 'mutable/cardex@1' : 'mutable/ler@1');
+          if (role === 'reconciler') return consumer === 'mutable/ler@1';
+          return ['writer', 'claim-writer'].includes(role) && consumer === 'mutable/cardex@1';
         }),
         flintDefinition(requireDocumentGateway, environment, {
           saveLayout: shell.saveLayout,
@@ -81,19 +83,29 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           // One dialog lifetime can cover several overlapping annotations.
           // Its borrows share one ticket and keep no record data.
           const readers = new WeakMap();
+          function borrowInspectionReader(inspection) {
+            if (context.signal.aborted || inspection.aborted) return;
+            let reader = readers.get(inspection);
+            if (!reader) {
+              reader = context.service(graphRead, inspection);
+              if (reader) readers.set(inspection, reader);
+            }
+            return reader;
+          }
           return {
             themes,
             approvedCaptureEffects,
             typography: context.service(localIdentification)?.typography,
             readKnowledge(source, target, inspection) {
-              if (context.signal.aborted || inspection.aborted) return { status: 'unavailable' };
-              let reader = readers.get(inspection);
-              if (!reader) {
-                reader = context.service(graphRead, inspection);
-                if (!reader) return { status: 'unavailable' };
-                readers.set(inspection, reader);
-              }
-              return reader.inspect('claims', target, inspection, source);
+              const reader = borrowInspectionReader(inspection);
+              return reader ? reader.inspect('claims', target, inspection, source) : { status: 'unavailable' };
+            },
+            readRelationship(value, inspection) {
+              const reader = borrowInspectionReader(inspection);
+              const request = relationshipInspection(value);
+              return reader && request
+                ? reader.inspect('relationships', request.target, inspection, request.source)
+                : { status: 'unavailable' };
             },
           };
         }),
@@ -104,6 +116,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           authoringLifetime: context => context.service(localIdentification)?.participationSignal() ?? AbortSignal.abort(),
         }),
         createScryDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
+        createRelationshipCitationDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
         createMinimapDefinition(),
         researchAgentDefinition(
           requireAgentExecution,
@@ -115,7 +128,9 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           },
           researchPresenter,
         ),
-        createCardexDefinition(context => requireKnowledge(context, graphWrite)),
+        createCardexDefinition(context => ({
+          ...requireKnowledge(context, graphWrite), claimWriter: context.service(graphClaimWrite),
+        })),
       ];
     },
   });

@@ -62,6 +62,13 @@ interface ResidentSlot {
   pins: number;
   /** Count live leases only, excluding acquisitions and saves. */
   clients: number;
+  /** Live readers of this resident. A final writer's confirmed discard also
+   * retires these reads so unsaved content cannot outlive its writer. */
+  readers: Set<() => void>;
+  /** Acquisitions awaiting admission as read-only leases. Excludes writer and Save pins. */
+  pendingReaders: number;
+  /** A final writer explicitly discarded this resident, including pending reads. */
+  discarded?: boolean;
   /** Bind resident and lifecycle together after successful admission. */
   ready?: Promise<{
     /** Admitted Document and wire state shared by waiters on this filename. */
@@ -101,6 +108,10 @@ export function createResolver({
   /** Capture a live slot at an explicit host Adoption boundary. Includes current edits;
    * grants neither write authority nor a save acknowledgement to the old binding. */
   captureForAdoption(key: string): string;
+  /** Verified storage key of an already resident semantic owner. This is a hint for an exact acquisition. */
+  currentResidentLocation(owner: string): string | undefined;
+  /** Join the same resident by exact reference without granting any mutation or Save. */
+  openReadOnlyResource(key: string, ref: Ref, signal?: AbortSignal): Promise<import('./resource-contracts.mts').Resource>;
   /** Read the last acknowledged file token for the given live resident epoch.
    * Absence signals an unacknowledged image or a different/retired resident. */
   readAcknowledgedGeneration(key: string, epoch: string): string | undefined;
@@ -182,7 +193,24 @@ export function createResolver({
         try {
           cleanup();
         } finally {
-          releaseResidentPin(slot);
+          try {
+            if (!slot.clients && (slot.readers.size || slot.pendingReaders)) {
+              let discard = true;
+              try { discard = resident.authority.dirty; } catch { /* Sealed content is not readable. */ }
+              if (discard) {
+                slot.discarded = true;
+                if (slotsByFile.get(slot.key) === slot) slotsByFile.delete(slot.key);
+                if (slotByOwner.get(resident.owner) === slot) slotByOwner.delete(resident.owner);
+                const failures = [];
+                for (const retire of [...slot.readers]) {
+                  try { retire(); } catch (error) { failures.push(error); }
+                }
+                if (failures.length) throw new AggregateError(failures, 'Discarded source reader cleanup failed');
+              }
+            }
+          } finally {
+            releaseResidentPin(slot);
+          }
         }
       },
     };
@@ -191,7 +219,7 @@ export function createResolver({
   }
   /** Join an existing load or reserve the filename before starting I/O. Aborting one waiter
    * releases only its pin. On success the new lease inherits that pin. */
-  async function acquireLease(key: string, { seed, ref, signal, actor }: OpenOptions = {}) {
+  async function acquireLease(key: string, { seed, ref, signal, actor }: OpenOptions = {}, readOnly = false) {
     validateStorageKey(key);
     signal?.throwIfAborted();
     let slot = slotsByFile.get(key);
@@ -206,6 +234,8 @@ export function createResolver({
         pins: 1,
         /** Number of live caller leases, excluding loads and save pins. */
         clients: 0,
+        readers: new Set(),
+        pendingReaders: 0,
       };
       slotsByFile.set(key, slot);
       /** Shared load promise joined by concurrent opens of this filename. */
@@ -213,6 +243,7 @@ export function createResolver({
     } else {
       slot.pins++;
     }
+    if (readOnly) slot.pendingReaders++;
     let abort: (() => void) | undefined;
     try {
       const { resident, residency } = await (signal
@@ -225,9 +256,24 @@ export function createResolver({
           ])
         : slot.ready!);
       signal?.throwIfAborted();
+      if (slot.discarded) throw refusal('disposed', 'The source writer discarded this generation; open it again');
       const target = Object.freeze(ref ? { ...ref } : { owner: resident.owner, id: resident.root });
       requireValue(target.owner === resident.owner, 'Stored Document identity mismatch');
       resident.runtime.type(target);
+      if (readOnly) {
+        const capturedSlot = slot;
+        const reader = createResidentLease(resident, target, actor, {
+          ...residency,
+          isFinalClient: () => false,
+          releaseClient(cleanup) {
+            capturedSlot.readers.delete(retire);
+            try { cleanup(); } finally { releaseResidentPin(capturedSlot); }
+          },
+        }, { ...commandServices, authorize: () => false });
+        const retire = () => reader.close();
+        capturedSlot.readers.add(retire);
+        return reader;
+      }
       const lease = createResidentLease(resident, target, actor, residency, commandServices);
       // Only a successfully constructed lease inherits this pending acquisition's pin.
       slot.clients++;
@@ -236,12 +282,16 @@ export function createResolver({
       releaseResidentPin(slot);
       throw e;
     } finally {
+      if (readOnly) slot.pendingReaders--;
       if (abort) {
         signal?.removeEventListener('abort', abort);
       }
     }
   }
   return Object.freeze({
+    currentResidentLocation: (owner: string) => slotByOwner.get(owner)?.key,
+    openReadOnlyResource: (key: string, ref: Ref, signal?: AbortSignal) =>
+      acquireLease(key, { ref, signal }, true),
     readAcknowledgedGeneration(key: string, epoch: string) {
       const slot = slotsByFile.get(key);
       if (!slot || slot.resident?.epoch !== epoch) return;
@@ -252,7 +302,7 @@ export function createResolver({
       requireValue(wire, 'Adoption requires a resident source');
       return wire.capture().bytes;
     },
-    open: acquireLease,
+    open: (key: string, options?: OpenOptions) => acquireLease(key, options),
     create: (key: string, options: NonNullable<Parameters<Resolver['create']>[1]> = {}) =>
       acquireLease(key, { ...options, seed: options.seed ?? newDocument(undefined, options.text) }),
   });

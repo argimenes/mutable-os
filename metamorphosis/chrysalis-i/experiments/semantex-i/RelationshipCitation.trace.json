@@ -1,0 +1,133 @@
+{
+  "instrument": "RelationshipCitation",
+  "source": "RelationshipCitation.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:RealignmentAssociationCitationIdentity",
+      "line": 4,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentRelationshipMarkAdmission",
+      "line": 5,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentRelationshipMarkAuthorship",
+      "line": 6,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentIndependentDomainExistence",
+      "line": 7,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentInstrumentScopedDelivery",
+      "line": 8,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentSemantexAuthorityFidelity",
+      "line": 9,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "Realignment.AnnotationOriginNotOwnership",
+    "Realignment.AssociationWitnessNavigation",
+    "Realignment.DistinctAssociationSameEndpoints",
+    "Realignment.GraphFirstLastWitness",
+    "Realignment.GraphTargetRetirement",
+    "Realignment.LatestQueryAndCitation",
+    "Realignment.ReadOnlyBinding",
+    "Realignment.RelationshipExplicitCapture",
+    "Realignment.RelationshipUnknownVersusMissing",
+    "Realignment.SameGuidDifferentCabinet",
+    "Realignment.SemantexStockIsolation",
+    "Realignment.SemantexTypedComposition",
+    "Realignment.ViewRetirementIsNotUnlink",
+    "Realignment.W09NativeAdoption",
+    "RealignmentCompletion.AtomicAnnotatedCopy",
+    "RealignmentCompletion.BindingPopulationEconomy",
+    "RealignmentCompletion.ClosePaneAcknowledgement",
+    "RealignmentCompletion.NonPresentedSource",
+    "RealignmentCompletion.OptionalEvidenceEdit"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 16,
+      "column": 5,
+      "generatedLine": 24
+    },
+    {
+      "element": "AssociationSearch",
+      "line": 17,
+      "column": 7,
+      "generatedLine": 25
+    },
+    {
+      "element": "AssociationResults",
+      "line": 18,
+      "column": 7,
+      "generatedLine": 26
+    },
+    {
+      "element": "AssociationInspection",
+      "line": 19,
+      "column": 7,
+      "generatedLine": 27
+    },
+    {
+      "element": "CaptureStatus",
+      "line": 20,
+      "column": 7,
+      "generatedLine": 28
+    },
+    {
+      "element": "CitationControls",
+      "line": 21,
+      "column": 7,
+      "generatedLine": 29
+    }
+  ],
+  "declarations": [
+    {
+      "id": "knowledgeChanges",
+      "kind": "observe",
+      "line": 11,
+      "column": 5,
+      "adapter": "KnowledgeCommitObservation",
+      "anchor": "anchor:knowledge.reader-observe",
+      "scope": "InstrumentInstance",
+      "policy": "IndependentConsumerLifetime",
+      "generatedLine": 14
+    },
+    {
+      "id": "page",
+      "kind": "resource",
+      "line": 12,
+      "column": 5,
+      "adapter": "AssociationDiscoveryRead",
+      "anchor": "anchor:realignment.association-discovery-read",
+      "scope": "InstrumentInstance",
+      "policy": "LatestEligibleIntent",
+      "generatedLine": 15
+    },
+    {
+      "id": "inspection",
+      "kind": "resource",
+      "line": 13,
+      "column": 5,
+      "adapter": "ExactAssociationRead",
+      "anchor": "anchor:realignment.association-inspection-read",
+      "scope": "InstrumentInstance",
+      "policy": "LatestEligibleIntent",
+      "generatedLine": 16
+    }
+  ]
+}

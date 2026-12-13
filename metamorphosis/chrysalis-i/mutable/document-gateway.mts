@@ -47,6 +47,13 @@ export function createDocumentGateway(resources: ParticipantResources):
         return resources.media;
       },
       acquire: acquireForBorrower,
+      async borrowBlockSource(receiver, source, lifetime) {
+        requireDeliveredClient(receiver);
+        const scope = AbortSignal.any([signal, lifetime]);
+        scope.throwIfAborted();
+        if (!resources.borrowBlockSource) throw Error('Document source reading unavailable');
+        return resources.borrowBlockSource(receiver, source, scope);
+      },
       abandonRoute(owner, route) {
         signal.throwIfAborted();
         if (owner !== grant) throw Error('Document route belongs to a different Application');

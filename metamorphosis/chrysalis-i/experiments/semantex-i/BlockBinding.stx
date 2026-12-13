@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="BlockBinding" controller="BlockBindingController" lifetime="InstrumentInstance">
+  <!-- Architect-supplied static source. Catalogue and ordinary components/controllers/ports are explicit companion contracts; no authority is granted by markup. -->
+  <stx:realises assertion="assertion:RealignmentIntentionalBlockBinding" />
+  <stx:realises assertion="assertion:RealignmentSharedBlockEditAuthority" />
+  <stx:realises assertion="assertion:RealignmentBindingPersistenceContinuity" />
+  <stx:realises assertion="assertion:RealignmentUnlinkDetachDistinct" />
+  <stx:realises assertion="assertion:RealignmentInstrumentScopedDelivery" />
+  <stx:realises assertion="assertion:RealignmentSemantexAuthorityFidelity" />
+  <stx:realises assertion="assertion:RealignmentBoundedWorkPreservation" />
+  <stx:declarations>
+    <stx:resource name="inspection" reader="ports.bindingReader" adapter="ExactBindingRead" intent="controller.inspectionIntent" scope="InstrumentInstance" policy="LatestEligibleIntent" />
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Block binding" stx:bind-status="controller.panelStatus">
+      <BindingSource stx:bind-state="controller.sourceState" stx:bind-onSelectSource="controller.selectSource" stx:bind-onClear="controller.clearSource" stx:bind-canSelectSource="controller.canSelectSource" />
+      <BindingContext stx:bind-state="controller.destination" stx:bind-onSelectDestination="controller.selectDestination" stx:bind-canSelectDestination="controller.canSelectDestination" />
+      <BindingInspection stx:bind-state="local.inspection" stx:bind-onNavigateSource="controller.navigateSource" stx:bind-onRefresh="controller.refreshInspection" />
+      <BindingCommands stx:bind-state="controller.commandState" stx:bind-canBind="controller.canBind" stx:bind-canUnlink="controller.canUnlink" stx:bind-canDetach="controller.canDetach" stx:bind-canDuplicate="controller.canDuplicate" stx:bind-onBind="controller.bind" stx:bind-onUnlink="controller.unlink" stx:bind-onDetach="controller.detach" stx:bind-onDuplicate="controller.duplicate" stx:bind-onCancel="controller.cancel" />
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

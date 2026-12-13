@@ -1,0 +1,29 @@
+TAP version 13
+# (node:54853) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+not ok 1 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 346.453958
+  location: '<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:80:1'
+  failureType: 'testCodeFailure'
+  error: 'Unknown command: mutable/insert-block-binding@1'
+  code: 'unsupported'
+  stack: |-
+    refusal (file://<workspace>/metamorphosis/chrysalis-i/application/commands.mts:182:24)
+    Object.dispatch (file://<workspace>/metamorphosis/chrysalis-i/application/commands.mts:345:15)
+    Object.dispatchLeaseCommand [as dispatch] (file://<workspace>/metamorphosis/chrysalis-i/application/lease.mts:330:14)
+    dispatch (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:90:11)
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:91:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 535.982875

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Architectural mandate: ../../../ontology/glossary.md#principle-architectural-mandate.
+     Qualification: ../../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SRIF-Review" protocol="Semanticate-II-draft" from="CodexAgent"
+    to="Architect" inResponseTo="SR-I-Final-001" phase="review">
+  <semanticate:baseline role="final-executable" revision="67bbd0488392fa6abcf7b0918a4a88b04228d896"/>
+  <semanticate:environment id="SRIF-Environment">macOS 27.2.1 arm64; Node 22.12.0; Chrome 158.0.8127.108 where applicable. Disposable file and Cabinet fixtures and scoped test storage.</semanticate:environment>
+  <semanticate:fulfilment id="SRIF-Delivered-A" actor="CodexAgent" state="delivered-with-scope-gap" inResponseTo="SRIF-A">
+    <semanticate:outcome>The existing domain foundation, assertion and scenario encode Independent Semantic Survival. Native Graph and Document authority preserve independent records and historical evidence across authored withdrawal and loss of the saved source.</semanticate:outcome>
+    <semanticate:qualification>Partial scenario coverage. A Chrysalis writer for independently enriched derived mark objects and its coordinated maintenance path are absent. Pure derived maintenance and Graph-owned historical records are independently exercised.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIF-Delivered-B" actor="CodexAgent" state="delivered-in-admitted-profile" inResponseTo="SRIF-B">
+    <semanticate:outcome>Stock detach and duplicate preserve a real qualified Graph referent; native copy and history retain exact receiving images. Final admission matches the captured source with the authored binding and refuses stale or wrong captures.</semanticate:outcome>
+    <semanticate:qualification>Representative refusal and persisted replay observed. Arbitrary metadata and transform policies remain deferred under the adopted mandate.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIF-Delivered-C" actor="CodexAgent" state="delivered-in-admitted-profile" inResponseTo="SRIF-C">
+    <semanticate:outcome>Receiving-client retirement bounds each non-presented read. Existing exact admission, writer continuity, dirty discard and explicit cold recovery remain available. A fresh ticket can acknowledge the established Graph receipt after an earlier ticket retires.</semanticate:outcome>
+    <semanticate:qualification>Representative provider and controller lifetimes observed. Full pending mounted Cabinet-switch permutation remains untested.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIF-Delivered-D" actor="CodexAgent" state="delivered-in-admitted-profile" inResponseTo="SRIF-D">
+    <semanticate:outcome>Stock Trait and optional ClaimEvidence workflows and exact current-Edition relationship operations pass. CARDex retains Claim inspection after a late Claim notice. The existing four isolated generated instruments retain their real authority paths.</semanticate:outcome>
+    <semanticate:qualification>Stock persisted readback, representative compiler refusals and an actual delayed Graph reply across cancellation pass. Cabinet-wide reverse discovery is deferred.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIF-Delivered-E" actor="CodexAgent" state="delivered-with-measurement-limits" inResponseTo="SRIF-E">
+    <semanticate:outcome>All 40 scenario records retain their identities and clause observations. Both complete native suites, isolated and stock journeys, exact historical read, matched work counts and final native close are recorded.</semanticate:outcome>
+    <semanticate:qualification>Stock internal invalidation and subscription cardinalities remain unmeasured across the entire population workload. The original close timeout remains unexplained.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SRIF-Witness-Survival" actor="CodexAgent" state="observed" inResponseTo="SRIF-Delivered-A" revision="67bbd0488392fa6abcf7b0918a4a88b04228d896" environment="SRIF-Environment" locator="focused.tap">
+    <semanticate:procedure>Verify the acknowledged native quotation, commit its attributed Graph child, edit the exact extent, remove the last mark, retire an Entity separately, Save/reopen and remove the disposable source.</semanticate:procedure>
+    <semanticate:expected>Native operations do not modify the independently authored Claim or its historical quotation. Entity retirement leaves the authored Document valid.</semanticate:expected>
+    <semanticate:observed>The Claim readback is identical, the retired target differs from missing and the saved exact reference remains editable. The old generation cannot supply a new current quotation.</semanticate:observed>
+    <semanticate:limitation>This witness does not execute enriched projected-mark rebuild.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIF-Witness-Copy" actor="CodexAgent" state="observed" inResponseTo="SRIF-Delivered-B" revision="67bbd0488392fa6abcf7b0918a4a88b04228d896" environment="SRIF-Environment" locator="focused.tap; stock.json">
+    <semanticate:procedure>Invoke actual native detach with wrong, stale and exact captures; inspect authored and dirty state. Replay and reopen the exact native copy. Read the stock external Graph Entity independently.</semanticate:procedure>
+    <semanticate:expected>Refusals publish no partial assembly. Valid copy retains exact values and target while each authority remains independent.</semanticate:expected>
+    <semanticate:observed>Receiver history and publication stay untouched after refusal. Offline Undo and Redo preserve the receiving images. The two stock copies retain the same intended external Entity and its row stays unchanged.</semanticate:observed>
+    <semanticate:limitation>Native copy has a bounded authored profile. The original test-only baseline is in copy-before.tap.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIF-Witness-Lifetime" actor="CodexAgent" state="observed" inResponseTo="SRIF-Delivered-C" revision="67bbd0488392fa6abcf7b0918a4a88b04228d896" environment="SRIF-Environment" locator="focused.tap; stock.json">
+    <semanticate:procedure>Close a receiving resource while its caller signal remains live. Separately hold source read delivery across cancellation and close the incidental native source tab after Save acknowledgement.</semanticate:procedure>
+    <semanticate:expected>The receiver's read expires. The independently admitted source writer and peer reader remain eligible.</semanticate:expected>
+    <semanticate:observed>The selected lease closes, a sibling sees the writer edit, and held canceled acquisition cannot deliver. Closing source presentation keeps independently eligible reads. Explicit cold reopening is exact.</semanticate:observed>
+    <semanticate:limitation>Native and browser fixtures independently exercise their named retirement events.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIF-Witness-Scholarship" actor="CodexAgent" state="observed" inResponseTo="SRIF-Delivered-D" revision="67bbd0488392fa6abcf7b0918a4a88b04228d896" environment="SRIF-Environment" locator="stock.json; lab.json; historical.json">
+    <semanticate:procedure>Exercise stock Trait and optional evidence operations and inspect SQLite. Reassign and withdraw an exact authored citation; requery in Edition. Cancel an isolated capture before a deliberately held valid Graph reply arrives.</semanticate:procedure>
+    <semanticate:expected>One explicit attributed writer changes only the selected record or mark. Stale capture has no Document write authority.</semanticate:expected>
+    <semanticate:observed>Stock preserves Claim identity, independently authored contexts and evidence identity. Withdrawn current witness no longer navigates. The generated command with canceled capture refuses.</semanticate:observed>
+    <semanticate:limitation>The verified W09 directional mapping uses a copied Cabinet. Wider discovery and deeper optional UI parity remain outside the witnessed scope.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIF-Witness-Consolidation" actor="CodexAgent" state="observed" inResponseTo="SRIF-Delivered-E" revision="67bbd0488392fa6abcf7b0918a4a88b04228d896" environment="SRIF-Environment" locator="suites.txt; growth-64-8.json; flint.json; close.json">
+    <semanticate:procedure>Run native suites serially, build and exercise stock and laboratory separately, compare fixed and growing source workloads, and observe close after native acknowledgement.</semanticate:procedure>
+    <semanticate:expected>Correct native outcomes, bounded unrelated observable work, no experimental stock dependency and real close and persisted readback.</semanticate:expected>
+    <semanticate:observed>421 Chrysalis and 147 SQLite tests passed without skips. Unrelated population growth preserved 18 Range reads at two affected bindings; eight affected resulted in 66. All had one source revision and zero unrelated measured DOM writes, native Range reads and typing requests. Both close operations disposed after acknowledgement.</semanticate:observed>
+    <semanticate:limitation>Internal stock counter coverage is partial. The historical timeout cause remains unresolved.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:discovery id="SRIF-WrongSource" actor="CodexAgent" state="reproduced-and-corrected" inResponseTo="SRIF-B3" locator="copy-before.tap">The receiving binding formerly accepted a different captured source through the Edition path. Admission now checks the binding root.</semanticate:discovery>
+  <semanticate:discovery id="SRIF-ReceiverLifetime" actor="CodexAgent" state="reproduced-and-corrected" inResponseTo="SRIF-C2" locator="retirement-before.tap">A caller's still-live signal formerly kept a borrow past its receiving client. Gateway admission now makes client retirement terminal for that borrow.</semanticate:discovery>
+  <semanticate:discovery id="SRIF-NoticeFamily" actor="CodexAgent" state="reproduced-and-corrected" inResponseTo="SRIF-D1" locator="cardex-before.tap">A late Claim commit notice formerly entered the Entity form refresh. The existing observer now confines that refresh to the selected Entity family.</semanticate:discovery>
+  <semanticate:proposal id="SRIF-EnrichmentScope" actor="CodexAgent" state="architect-disposition-pending" inResponseTo="SRIF-A3">
+    <semanticate:question>Accept the absence of an independently enriched projected-mark writer as a disclosed capability limit for this bounded release?</semanticate:question>
+    <semanticate:scope>The missing integrated rebuild remains an uncovered part of EnrichmentRebuild. Independent ClaimEvidence, attributed Reference Reconciliation, native Document Save and pure derived maintenance are already available.</semanticate:scope>
+    <semanticate:recommendation>Accept the bounded scope. A future writer and its coordinated maintenance need a genuine use case and distinct mandate.</semanticate:recommendation>
+  </semanticate:proposal>
+  <semanticate:review-request id="SRIF-FinalRequest" actor="CodexAgent" state="independent-acceptance-pending" inResponseTo="SRIF-Acceptance">
+    <semanticate:recommendation>merge-ready-with-disclosed-limits</semanticate:recommendation>
+    <semanticate:owner>Architect</semanticate:owner>
+    <semanticate:decision>Review draft PR 16 at its published evidence head and explicitly dispose of the residual scope. Final qualification executed at the separately pinned executable.</semanticate:decision>
+  </semanticate:review-request>
+</semanticate:response>

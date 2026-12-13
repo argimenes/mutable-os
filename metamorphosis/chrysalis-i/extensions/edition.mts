@@ -14,6 +14,7 @@ import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { Resource } from '../application/public.mts';
 import { editionCapabilities, type EditionSource } from './edition-context.mts';
 export * from './edition-ports.mts';
+export { commitCapturedRelationship } from './edition-relationship-authoring.mts';
 export { approveCapturedProperty } from './edition-proposal-authoring.mts';
 import {
   createTypographyThemes,
@@ -44,6 +45,11 @@ import {
 import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
+import { installContainerView } from './container-html.ts';
+import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
+export { insertBlockBinding, unlinkBlockBinding, blockBindingType, isBlockBindingAddress,
+  type BlockBindingAddress, type BlockBindingPanelPort } from './block-binding.mts';
+export { blockCopyReaderForLease, captureBlockCopy, commitBlockCopy, readCopySourceBlocks } from './block-copy.mts';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
  * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
 export interface ScholarlyReaders {
@@ -51,8 +57,12 @@ export interface ScholarlyReaders {
   readDate?: typeof import('../media/tei-date.mjs').readTeiDate;
   /** Canonical reader for one explicit historical inspection. The dialog owns
    * the result lifetime and stops delivery when it closes. */
-  readKnowledge?: (source: 'codex/claim-reference' | 'codex/trait-reference', target: string,
+  readKnowledge?: (source: 'codex/claim-reference' | 'codex/trait-reference' | undefined,
+    target: string | import('../mutable/knowledge-contracts.mts').KnowledgeTarget,
     lifetime: AbortSignal) => Promise<import('../mutable/knowledge-contracts.mts').KnowledgeInspection>;
+  /** Resolve one explicit directional citation within the borrowed Cabinet lifetime. */
+  readRelationship?: (target: unknown, lifetime: AbortSignal) =>
+    Promise<import('../mutable/knowledge-contracts.mts').KnowledgeInspection>;
   /** Independent historical label catalogue for publishers without a canonical
    * reader. A catalogue label supplies no joined record or attribution. */
   readTrait?: (id: string) => Promise<
@@ -77,12 +87,24 @@ export interface EditionPresentationServices extends ScholarlyReaders {
   environment: ReturnType<typeof createRenderingEnvironments>;
 }
 export interface EditionOptions extends EditionPresentationServices {
+  /** Optional subtree root for a separately mounted source occurrence. */
+  root?: Ref;
+  /** Borrow one live source presentation under the publisher life and Cabinet scope. */
+  blockBinding?: {
+    observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref, readOnly: boolean) => () => void,
+      unavailable: (diagnostic?: string) => void): () => void;
+    unlink(binding: Ref): unknown;
+    /** Copy the selected live source into this receiving placement. */
+    detach(binding: Ref, source: Resource, root: Ref): unknown;
+  };
   /** Installed Document vocabulary. */
   registry: InstalledVocabulary;
   /** Permit session-local entity targets in this unsavable demonstration. */
   demo?: boolean;
   /** Withhold the passage annotation capability from instrument borrowers. */
   readOnly?: boolean;
+  /** Read live native text through a scoped lease without activating the editing gateway. */
+  nativeReadOnly?: boolean;
   /** Name presented by the optional document-summary capability. */
   title?: string;
   /** Saved Cabinet binding supplied by the publishing Application. */
@@ -103,6 +125,8 @@ export interface MountedEdition {
   inspectSelection(): boolean;
   /** Last focused text Block for owner-authorised commands. */
   activeTarget(): Ref | undefined;
+  /** Focus one exact mounted source Block at its first scalar gap. */
+  focusBlock(target: Ref): boolean;
 }
 /** Mount the edition into an application's own scrolling surface and issue its
  * public cooperation contracts. Failed mount and close retire owned scopes. */
@@ -212,6 +236,7 @@ export function mountEditionOccurrence(
       context.readTrait,
       context.readDate,
       context.readKnowledge,
+      context.readRelationship,
     );
   }
   function canInspect(fromInspectionControl = false) {
@@ -237,6 +262,7 @@ export function mountEditionOccurrence(
   );
   installFoundationViews(views, context.registry, {
     showOwnerStatus: false,
+    readOnly: context.nativeReadOnly,
     rememberSelectionOnBlur: !context.readOnly,
     navigationScrollport: scroll,
     clipboard: navigator.clipboard,
@@ -306,6 +332,54 @@ export function mountEditionOccurrence(
       );
     },
   });
+  installContainerView(views);
+  views.register(blockBindingType, port => {
+    const address = port.settings();
+    const status = port.host.ownerDocument.createElement('p');
+    status.setAttribute('role', 'status');
+    status.textContent = 'Bound Block';
+    const body = port.host.ownerDocument.createElement('div');
+    body.className = 'block-binding-body';
+    port.host.append(status, body);
+    function unavailable(diagnostic?: string) {
+      body.replaceChildren();
+      status.textContent = 'Bound Block unavailable. ' +
+        (diagnostic ?? 'Open its source Document in this Window.');
+    }
+    if (!context.blockBinding || !isBlockBindingAddress(address)) {
+      unavailable();
+      return;
+    }
+    const unlink = port.host.ownerDocument.createElement('button');
+    unlink.type = 'button';
+    unlink.textContent = 'Unlink Block';
+    unlink.onclick = () => {
+      try { context.blockBinding?.unlink(port.ref); }
+      catch (error) { status.textContent = error instanceof Error ? error.message : String(error); }
+    };
+    const detach = port.host.ownerDocument.createElement('button');
+    detach.type = 'button';
+    detach.textContent = 'Detach Block';
+    detach.disabled = true;
+    port.host.append(unlink, detach);
+    port.onClose(context.blockBinding.observe(address, (source, root, readOnly) => {
+      const borrowing = mountEditionOccurrence(source, body, {
+        ...context, root, blockBinding: undefined, savedReferenceSource: undefined,
+        readOnly, nativeReadOnly: readOnly,
+      });
+      detach.disabled = false;
+      detach.onclick = () => {
+        try { context.blockBinding?.detach(port.ref, source, root); }
+        catch (error) { status.textContent = error instanceof Error ? error.message : String(error); }
+      };
+      status.textContent = readOnly ? 'Bound Block · read only' : 'Bound Block';
+      return () => {
+        detach.disabled = true;
+        detach.onclick = null;
+        borrowing.close();
+      };
+    }, unavailable));
+  });
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
   installEditionInk(views, ink);
@@ -320,7 +394,7 @@ export function mountEditionOccurrence(
   );
   let release: () => void;
   try {
-    release = views.mount(lease, lease.root, scroll);
+    release = views.mount(lease, context.root ?? lease.root, scroll);
   } catch (error) {
     lifetime.abort();
     typography.close();
@@ -356,6 +430,13 @@ export function mountEditionOccurrence(
     canInspect,
     inspectSelection: () => !!selected && inspectAt(selected, selected.selection()?.head),
     activeTarget: () => selected?.editor.target,
+    focusBlock(target) {
+      if (target.owner !== lease.owner) return false;
+      const surface = surfaces.get(target.id);
+      if (!surface) return false;
+      surface.restore(0, 0);
+      return true;
+    },
     close: closeOccurrence,
   };
 }

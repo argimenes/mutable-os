@@ -8,6 +8,8 @@
  * [Segment](../../ontology/glossary.md#term-segment) — the native half-open range or point produced here.
  */
 import { createRegistry } from '../index.ts';
+import { installBlockBinding } from '../extensions/block-binding.mts';
+import { installTopology } from '../extensions/topology.ts';
 import { installFoundation, types } from '../extensions/foundation.ts';
 import {
   commandRegistry,
@@ -288,6 +290,8 @@ export function mediaServices() {
   installFoundation(registry);
   installLegacyMediaProviders(registry);
   installCommands(commands);
+  installTopology(registry, ['container']);
+  installBlockBinding(registry, commands);
   return { registry, commands };
 }
 /** Unknown whole-Block properties may embed ranges or resource dependencies.

@@ -26,6 +26,9 @@ const id = randomUUID();
 const originalText = 'An authored passage with local references.';
 const expectedText = originalText + ' New edit.';
 let browser, server;
+const diagnoseClose = process.env.REALIGNMENT_CLOSE_DIAGNOSTIC === '1';
+const closeTrace = [];
+let diagnosticPage;
 
 /** Seed valid native authored references and a separate deliberately
  * unavailable Knowledge store. No product or research files are modified. */
@@ -67,6 +70,15 @@ try {
   browser = await chromium.launch({ channel: 'chrome' });
   const page = await browser.newPage({ viewport: { width: 1560, height: 960 } });
   page.setDefaultTimeout(12000);
+  diagnosticPage = page;
+  if (diagnoseClose) page.on('response', response => {
+    const request = response.request();
+    if (new URL(request.url()).pathname === '/file') {
+      const op = request.postDataJSON()?.op;
+      if (['write', 'replace', 'release', 'release-root'].includes(op))
+        closeTrace.push({ event: 'file response', op, status: response.status() });
+    }
+  });
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => {
     if (new URL(request.url()).pathname === '/file') requests.push(request.postDataJSON()?.op);
@@ -108,15 +120,27 @@ try {
   assert.deepEqual(requests.slice(before).filter(op => op.startsWith('knowledge-')), []);
   await page.keyboard.press('Control+s');
   await peer.locator('.tabbar .current').filter({ hasText: '•' }).waitFor({ state: 'hidden' });
+  if (diagnoseClose) {
+    await page.getByText('Saved ' + filename, { exact: true }).waitFor();
+    closeTrace.push({ event: 'Save acknowledgement', visible: 'Saved ' + filename,
+      dirtyTabs: await peer.locator('.tabbar .current').filter({ hasText: '•' }).count() });
+  }
   const saved = JSON.parse(await fs.readFile(path.join(root, filename), 'utf8'));
   assert.deepEqual(saved.standoff.map(row => row.value), original.standoff.map(row => row.value));
   assert.equal(saved.blocks[1].data.text, expectedText);
+  if (diagnoseClose) closeTrace.push({ event: 'Request to close peer Window', visiblePanes: await readers.count() });
   await peer.getByRole('button', { name: 'Close Flint', exact: true }).click();
   // The Close action awaits host disposition. The surviving pane can already
   // be rendered under its peer while that disposition is still pending.
   await peer.waitFor({ state: 'detached' });
+  if (diagnoseClose) closeTrace.push({ event: 'Peer Window disposed', remainingPanes: await readers.count() });
   await edition(first).waitFor();
+  if (diagnoseClose) closeTrace.push({ event: 'Request to close surviving tab' });
   await first.getByRole('button', { name: 'Close tab', exact: true }).click();
+  if (diagnoseClose) {
+    await first.locator('.tabbar button').filter({ hasText: filename }).waitFor({ state: 'detached' });
+    closeTrace.push({ event: 'Surviving tab disposed' });
+  }
   await selectFile();
   assert.equal(await edition(first).textContent(), expectedText);
   assert.deepEqual(errors, []);
@@ -124,7 +148,18 @@ try {
   console.log(JSON.stringify({ chrome: browser.version(), unavailableKnowledge: true,
     authoredValuesPreserved: true, independentlyStyledSharedOccurrences: true,
     independentBrowserFocus: true, sharedEditUndoRedo: true, knowledgeCallsWhileEditing: 0,
-    savedAndReopened: true, diagnosticsDidNotDirtyOrPersist: true }, null, 2));
+    savedAndReopened: true, diagnosticsDidNotDirtyOrPersist: true,
+    ...(diagnoseClose && { closeTrace }) }, null, 2));
+} catch (error) {
+  if (diagnoseClose) {
+    const state = await diagnosticPage?.evaluate(() => ({
+      notice: document.querySelector('#notice')?.textContent,
+      dialogs: [...document.querySelectorAll('dialog[open]')].map(dialog => dialog.textContent),
+      tabs: [...document.querySelectorAll('.tabbar .current')].map(tab => tab.textContent),
+    })).catch(() => undefined);
+    console.log(JSON.stringify({ outcome: 'failed', closeTrace, state, error: String(error).split('\n')[0] }, null, 2));
+  }
+  throw error;
 } finally {
   if (server?.exitCode === null && server.signalCode === null) {
     const exited = once(server, 'exit');

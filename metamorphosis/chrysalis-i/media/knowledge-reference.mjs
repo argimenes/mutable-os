@@ -1,5 +1,6 @@
 /** Durable Cabinet Knowledge target values shared by edition authoring and readers.
  * Glossary
+ * [Relationship](../../ontology/glossary.md#concept-relationship) — an identified directional association.
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — durable authority named by a UUID independently of its current route.
  */
 export const cabinetKnowledgeNamespace = 'mutable/cabinet-knowledge@1';
@@ -48,4 +49,42 @@ export function entityReferenceKey(value, cabinet) {
 export function entityReferenceFromKey(key) {
   if (key.startsWith('\0\0')) return key.slice(1);
   return key.startsWith('\0') ? JSON.parse(key.slice(1)) : key;
+}
+
+// Imported assertions and canonical relationships have distinct qualified identities.
+export const historicalRelationshipSource = 'codex/meta-relation-reference';
+export const importedRelationshipNamespace = 'mutable/imported-meta-relation@1';
+
+/** Return whether a target names the narrow imported assertion family. */
+export function isImportedRelationshipTarget(value) {
+  return value?.namespace === importedRelationshipNamespace &&
+    isCabinetKnowledgeTarget({ ...value, namespace: cabinetKnowledgeNamespace }, 'relationships');
+}
+
+/** Return whether a Standoff writer can persist this value independently of access. */
+export function isRelationshipReference(value) {
+  return isLocalEntityGuid(value) || isCabinetKnowledgeTarget(value, 'relationships') ||
+    isImportedRelationshipTarget(value);
+}
+
+/** Translate a mark into an exact scoped lookup. Preserve the imported namespace
+ * in the returned record. Only the request to the Cabinet uses its transport shape. */
+export function relationshipInspection(value) {
+  if (isLocalEntityGuid(value)) return { target: value, source: historicalRelationshipSource };
+  if (isImportedRelationshipTarget(value))
+    return { target: { ...value, namespace: cabinetKnowledgeNamespace }, source: historicalRelationshipSource };
+  if (isCabinetKnowledgeTarget(value, 'relationships')) return { target: value };
+}
+
+/** Test an exact relationship response against the request's namespace and
+ * authority. An unqualified historical UUID uses the current borrowed Cabinet. */
+export function matchesRelationshipInspection(request, target) {
+  if (!request || target?.family !== 'relationships') return false;
+  if (request.source === historicalRelationshipSource) {
+    if (!isImportedRelationshipTarget(target)) return false;
+    if (typeof request.target === 'string') return target.id === request.target;
+    return target.id === request.target.id && target.cabinet === request.target.cabinet;
+  }
+  return isCabinetKnowledgeTarget(target, 'relationships') && target.id === request.target.id &&
+    target.cabinet === request.target.cabinet;
 }

@@ -279,6 +279,8 @@ export function createResidentLease(
           ) {
             throw refusal('forbidden', 'Text editing authority required');
           }
+          if (plan.standoff && !authorize({ actor, action: 'edit', target: root }))
+            throw refusal('forbidden', 'Authored seed requires receiving Document edit authority');
           revalidate();
         }
         const focus = plan.focus

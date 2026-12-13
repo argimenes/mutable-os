@@ -3,16 +3,17 @@
  * [Provider](../../ontology/glossary.md#term-provider) — source of the current Knowledge records.
  * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — a submitted operation whose outcome is unconfirmed.
  */
-import { entityReferenceKey, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { action, el, input, latestQuery, mountKnowledgeAvailability, observeKnowledgeCommits } from './ui.mjs';
+import { mountClaimDraft, mountClaimInquiry } from './claim-instrument.mjs';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
 
 /** Mount one catalogue with an optional Document summary. The definition owns
  * unresolved operations by durable Cabinet so forced retirement in this Desktop
  * can reopen the exact request. The returned review methods govern normal close. */
-export function mountCardex(panel, service, signal, inspectDocument, recovery = new Map()) {
-  const { reader, entityWriter } = service;
+export function mountCardex(panel, service, signal, inspectDocument, recovery = new Map(), claimRecovery = new Map()) {
+  const { reader, entityWriter, claimWriter } = service;
   // The revision-checked writer and the session editor expose different operations.
   const sessionWrite = !entityWriter && service.write?.bind(service);
   const families = reader.families ?? legacyFamilies;
@@ -45,9 +46,13 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   // Monotonic close revision. An outstanding attempt changing during a host guard
   // invalidates the old decision, even if the panel returns to an idle state.
   let closeRevision = 0;
+  const claimInquiry = el('section');
+  claimInquiry.setAttribute('aria-label', 'Qualified Claim inquiry');
+  let inquiry;
+  let claimDraft;
 
   function mayNavigate() {
-    if (!busy && !attempt) return true;
+    if (!busy && !attempt && (!claimDraft || claimDraft.canLeave())) return true;
     notice.textContent = busy ? 'Wait for the submitted operation' : 'Retry or abandon the unconfirmed operation first';
     return false;
   }
@@ -121,6 +126,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   /* <site id="cardex.inspect-current-record" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:VerticalAttributedCommitmentContinuity"/> */
   function inspectRecord(family, target, acknowledgement = '') {
     if (!mayNavigate()) return;
+    claimDraft?.close();
+    claimDraft = undefined;
     const key = target?.target ?? (target?.namespace ? target : target?.id ?? target);
     const pending = { id: key?.id ?? key, target: key?.namespace ? key : undefined };
     form = pending;
@@ -139,9 +146,10 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       const diagnostic = message ?? (status && status !== 'resolved' ? 'Record ' + status : '');
       notice.textContent = [acknowledgement, diagnostic].filter(Boolean).join(' · ');
       if (!record) return;
-      if (typeof key === 'object' && key?.family === 'entities' &&
-          entityReferenceKey(record.target) !== entityReferenceKey(key)) {
-        notice.textContent = 'Qualified Entity unavailable';
+      if (typeof key === 'object' && key?.family &&
+          (!record.target || record.target.family !== key.family || record.target.namespace !== key.namespace ||
+            record.target.cabinet !== key.cabinet || record.target.id !== key.id)) {
+        notice.textContent = 'The selected record is unavailable in this Cabinet.';
         return;
       }
       const editable = family === 'entities' && status !== 'retired' && entityWriter &&
@@ -150,6 +158,18 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.id);
       if (editable) renderForm(record);
       else renderInspection(family, result);
+      if (claimWriter && family === 'claims' && status === 'resolved' && result.complete !== false)
+        detail.append(action('Edit Claim', () => beginClaimDraft(result)));
+      if (inquiry && family === 'entities' && record.target) {
+        detail.append(action('Use as Claim participant', () => {
+          selectFamily('claims');
+          inquiry.selectMember(record, 'participant');
+        }));
+        if (record.type === 'Concept') detail.append(action('Use as Claim qualifier', () => {
+          selectFamily('claims');
+          inquiry.selectMember(record, 'qualifier');
+        }));
+      }
     });
   }
 
@@ -244,6 +264,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
 
   function refresh() {
     const family = kind;
+    claimInquiry.hidden = family !== 'claims' || !reader.inquireClaims;
     const inspecting = family === 'document';
     tools.hidden = inspecting;
     pager.hidden = inspecting;
@@ -293,6 +314,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
 
   function selectFamily(family) {
     if (!mayNavigate()) return;
+    claimDraft?.close();
+    claimDraft = undefined;
     kind = family;
     offset = 0;
     term.value = '';
@@ -305,8 +328,47 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   for (const family of [...families, 'document'])
     tabs.append(action(family[0].toUpperCase() + family.slice(1), () => selectFamily(family)));
   const create = action('New record', () => { if (mayNavigate()) renderForm(); });
+  function beginClaimDraft(inspection, fromPassage = false) {
+    if (kind !== 'claims' || !claimWriter || !mayNavigate()) return;
+    let passage;
+    try { if (fromPassage) passage = service.captureClaimPassage(signal); }
+    catch (error) { notice.textContent = error.message; return; }
+    form = undefined;
+    claimDraft?.close();
+    claimDraft = mountClaimDraft(detail, {
+      reader, writer: claimWriter, inspection, recovery: claimRecovery, lifetime: signal, passage,
+      captureEvidence: service.captureClaimPassage ? () => {
+        const selected = service.captureClaimPassage(signal);
+        if (!selected.savedClaimEvidence) throw Error('Select an exact saved passage.');
+        return selected.savedClaimEvidence();
+      } : undefined,
+      changed() { closeRevision++; },
+      async finished(record, belongsToDraft) {
+        claimDraft = undefined;
+        detail.replaceChildren();
+        if (record) {
+          refresh();
+          if (passage && belongsToDraft) {
+            const cite = action('Cite committed Claim in captured passage', () => {
+              try {
+                passage.citeClaim(record.target, signal);
+                cite.remove();
+                notice.textContent = 'Claim cited in the Document. Save to persist the citation.';
+              } catch (error) { notice.textContent = error.message; }
+            });
+            detail.append(el('p', '', 'Claim committed in the Graph.'), cite);
+            return;
+          }
+          return inspectRecord('claims', record.target, 'Claim committed');
+        }
+      },
+    });
+  }
+  if (reader.inquireClaims) inquiry = mountClaimInquiry(claimInquiry, reader, signal, target => inspectRecord('claims', target));
+  if (claimWriter) claimInquiry.prepend(action('New Claim', () => beginClaimDraft()));
+  if (service.captureClaimPassage) claimInquiry.prepend(action('Draft Claim from passage', () => beginClaimDraft(undefined, true)));
   tools.append(term, filter, sort, create);
-  panel.append(tabs, tools, rows, pager, detail, recover, notice);
+  panel.append(tabs, tools, claimInquiry, rows, pager, detail, recover, notice);
   mountKnowledgeAvailability(panel, reader, signal);
   filter.onchange = sort.onchange = term.oninput = () => { offset = 0; refresh(); };
   /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility assertion:QualifiedKnowledgeObservation"/> */
@@ -321,7 +383,9 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
           inspected.id !== incoming.id) return;
     }
     refresh();
-    if (entityWriter && sameId && !busy && !attempt) {
+    // Entity notices can invalidate an editable Entity form. A Claim notice
+    // refreshes discovery and leaves the Claim inspection and draft in their family.
+    if (kind === 'entities' && entityWriter && sameId && !busy && !attempt) {
       if (form.dirty) notice.textContent = 'Entity changed. Reopen it before applying edits.';
       else return inspectRecord('entities', event.target ?? event.id);
     }

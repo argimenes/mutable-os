@@ -3,7 +3,7 @@
  * [Claim](../../ontology/glossary.md#concept-claim) — authored statement with separately identified incidences.
  * [Trait](../../ontology/glossary.md#concept-trait) — a Claim whose characteristic is recorded by the type-of qualifier.
  */
-import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource, importedRelationshipNamespace } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 
 function attribution(row) {
   return {
@@ -41,11 +41,91 @@ const discoveryFamilies = Object.freeze({
   relationships: { table: 'Relationship', label: 'typename' },
 });
 
+/** Translate qualified predicates into the existing canonical Claim query.
+ * The cursor and revision describe the same Cabinet page sequence. */
+/* <site id="realignment.inquire-cabinet-claims" contributes="assertion:RealignmentRoleAwareInquiry"/> */
+export function inquireCabinetClaims(foundation, query) {
+  const cabinet = foundation.vaultGuid;
+  if (query?.cabinet !== cabinet) throw Error('Choose the active Cabinet');
+  function predicates(entries = []) {
+    if (!Array.isArray(entries) || entries.length > 32) throw Error('Too many Claim predicates');
+    return entries.map(({ role, entity }) => {
+      if (!isCabinetKnowledgeTarget(entity, 'entities') || entity.cabinet !== cabinet)
+        throw Error('Choose an Entity in this Cabinet');
+      if (typeof role !== 'string' || !role.trim() || role.length > 256) throw Error('Specify an exact role');
+      return { role, entityGuid: entity.id };
+    });
+  }
+  const { typename, limit = 30, after, revision } = query;
+  const result = foundation.semantics({
+    op: 'query', recordType: 'Claim', limit, after, revision,
+    filters: typename ? { typename } : {},
+    participants: predicates(query.participants), qualifiers: predicates(query.qualifiers),
+  });
+  return {
+    cabinet, complete: result.complete, hasMore: !result.complete,
+    nextAfter: result.nextAfter, revision: result.revision,
+    rows: result.items.map(row => ({
+      id: row.guid, target: cabinetKnowledgeTarget(cabinet, 'claims', row.guid),
+      name: row.expression || row.typename || row.guid, type: row.typename, revision: row.revision,
+    })),
+  };
+}
+
 /** Enforce a common byte limit after joining a detached exact-read result. */
 function limitInspectionResponse(result) {
   if (Buffer.byteLength(JSON.stringify(result)) > 2 * 1024 * 1024)
     throw Error('Joined Knowledge response exceeds the inspection budget');
   return result;
+}
+
+/** Prove the historical assertion and its direction using the retained source
+ * records. The Cabinet calls this under its exact inspection transaction.
+ * A same-ID Entity, an incomplete incidence set or an unknown import convention
+ * supplies no fallback identity. */
+/* <site id="realignment.resolve-imported-association" contributes="assertion:RealignmentAssociationCitationIdentity"/> */
+function inspectImportedAssociation(db, cabinet, id, describeEndpoint) {
+  const row = db.prepare('SELECT * FROM Entity WHERE guid=?').get(id);
+  if (!row) return { status: 'missing' };
+  if (row.typename !== 'RelationAssertion') return { status: 'unqualified' };
+  if (row.deletedUtc) return { status: 'retired' };
+  const evidence = JSON.parse(row.attributes)?.legacyImport;
+  if (evidence?.rule !== 'RelationAssertion-preservation-v1' || !Array.isArray(evidence.sourceRecords))
+    return { status: 'unqualified' };
+  const originals = evidence.sourceRecords.filter(source => source?.file === 'graph/nodes/meta-relations.json' &&
+    source.legacyGuid === id && source.record?.Guid === id);
+  if (originals.length !== 1) return { status: originals.length ? 'ambiguous' : 'unqualified' };
+  if (originals[0].record.IsDeleted) return { status: 'retired' };
+
+  const incidences = db.prepare(`
+    SELECT * FROM Relationship WHERE targetEntityGuid=? AND typename IN ('dominant-in', 'subordinate-in')
+    ORDER BY typename, guid LIMIT 101
+  `).all(id);
+  const connections = evidence.sourceConnections;
+  if (!Array.isArray(connections) || !incidences.length || incidences.length > 100 ||
+      incidences.length !== connections.length) return { status: 'unqualified' };
+  const endpointRoles = new Set();
+  for (const incidence of incidences) {
+    const imported = JSON.parse(incidence.attributes)?.legacyImport;
+    const dominant = incidence.typename === 'dominant-in';
+    if (imported?.rule !== 'RelationAssertion-incidence-preservation-v1' ||
+        imported.snapshot !== evidence.snapshot || !imported.sourceRecords?.some(source =>
+          source.file === 'graph/edges/agent_is_related_metarelation.json' &&
+          source.record?.MetaRelation?.Guid === id && source.record.Agent?.Guid === incidence.sourceEntityGuid &&
+          source.record.Relation?.IsDominant === dominant)) return { status: 'unqualified' };
+    endpointRoles.add(JSON.stringify([incidence.sourceEntityGuid, dominant]));
+  }
+  for (const source of connections)
+    if (source.MetaRelation?.Guid !== id ||
+        !endpointRoles.delete(JSON.stringify([source.Agent?.Guid, source.Relation?.IsDominant])))
+      return { status: 'unqualified' };
+  if (endpointRoles.size) return { status: 'unqualified' };
+  return { status: 'resolved', complete: true, record: {
+    id, cabinet, target: { cabinet, namespace: importedRelationshipNamespace, family: 'relationships', id },
+    name: evidence.definition?.Name ?? row.name, type: 'RelationAssertion', revision: row.revision,
+    endpoints: incidences.map(incidence => describeEndpoint(incidence.sourceEntityGuid,
+      incidence.typename === 'dominant-in' ? 'dominant' : 'subordinate')),
+  } };
 }
 
 /** Inspect one canonical record and its joined dependencies in a single read
@@ -81,6 +161,8 @@ export function inspectSemanticRecord(foundation, db, kind, id, source) {
       return { ...entities.get(entityGuid), role, incidence };
     }
     const common = { id, cabinet, target: cabinetKnowledgeTarget(cabinet, kind, id) };
+    if (kind === 'relationships' && source === historicalRelationshipSource)
+      return limitInspectionResponse({ ...inspectImportedAssociation(db, cabinet, id, describeEndpoint), consistency });
     if (kind === 'claims') {
       const { record, complete } = foundation.semantics({ op: 'get', recordType: 'Claim', guid: id });
       if (!record) return { status: 'missing', consistency };

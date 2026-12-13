@@ -120,8 +120,12 @@ export interface Assembly {
   /** New Block records staged in this owner before resolving placements. */
   create?: readonly Omit<
     BlockAdmissionRecord,
-    'owner' | 'marks' | 'properties' | 'contentRevision' | 'relationshipRevision'
+    'owner' | 'marks' | 'contentRevision' | 'relationshipRevision'
   >[];
+  /** Optional authored seed for this assembly's new Text Blocks. Presence also
+   * permits direct Block descriptors on new members. The receiving writer
+   * allocates fresh Standoff identities and installs the seed with the topology. */
+  standoff?: readonly AssemblyPropertySeed[];
   /** Ordered ownership changes to apply as one reversible structural operation. */
   place: readonly Move[];
   /** IDs of Blocks to deactivate as part of this assembly. */
@@ -137,6 +141,15 @@ export interface Assembly {
     toNewBlock?: string;
   };
 }
+
+/** New authored Standoff, with placements in the copied Blocks' scalar gaps.
+ * Identity and Document ownership are assigned by the receiving writer. The
+ * seed list supplies header order, and each segment carries its local rank. */
+export type AssemblyPropertySeed = Pick<import('./standoff.ts').StandoffHeader,
+  'owner' | 'type' | 'value' | 'meta'> & {
+  /** Complete nonempty set of extents, each targeting a newly allocated Text Block. */
+  readonly segments: readonly Omit<import('./standoff.ts').StandoffSegment, 'id'>[];
+};
 
 /** Compatibility spelling for BlockReference. */
 export type Ref = BlockReference;

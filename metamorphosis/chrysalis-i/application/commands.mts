@@ -405,10 +405,12 @@ function createCommandCatalogue() {
       // authority and version again at the writer boundary.
       /** Revalidate authority, target version, registration and optional source lifetime immediately before installing a candidate. */
       function requireCurrentCommandAdmission() {
-        if (typeof current === 'function') current();
         if (!context.permits(action)) {
           throw refusal('forbidden', 'Primitive action unavailable');
         }
+        // The external authorizer can advance an independently owned source.
+        // Revalidate the source after that callback and before installation.
+        if (typeof current === 'function') current();
         if (lifetime?.aborted) {
           throw refusal('stale', 'Invoking occurrence closed or preparation expired');
         }

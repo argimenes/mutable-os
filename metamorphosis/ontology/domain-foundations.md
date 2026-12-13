@@ -36,6 +36,12 @@ The two domains have their own sovereignty. A user operating in the Graph Domain
 
 Entity references are analogous to hyperlinks, not database foreign keys imposed upon authored Documents. At creation or explicit reassignment, store the chosen Entity identity faithfully. The referenced Entity is in the applicable workspace/Knowledge context; its datastore may be relational or graph-based. A missing or retired target does not invalidate the Document, block Save, or author a change. An available diagnostic can report the absence or unavailability without rewriting authored information. Valid canonical database constraints within a single persistence authority are not prohibited. Graph-side mutation does not grant Document authoring authority.
 
+### Principle of Independent Semantic Survival
+
+On 13 December 2026 the architect confirmed that a Claim, Trait, Relationship, explicit ClaimEvidence or independently authored Graph association keeps its Graph identity and lifecycle even when it originates from a selection. Withdrawal of the last mark, removal of a Document and projection rebuild may withdraw reconstructable occurrence data. These operations preserve independent Graph Knowledge, including the identity and independently owned associations of an enriched graph-side representation of the mark.
+
+The Document governs whether an authored occurrence is current. A Graph-owned historical quotation or enriched representation can survive a withdrawn or unresolved association. Current occurrence navigation requires an admitted exact authored mark. Unavailable or uninspected sources leave current location uncertain. Only a separate authorised Graph operation may withdraw Graph-owned information. If the available projection maintenance cannot preserve independent enrichment, the destructive cleanup is refused at its own boundary and ordinary Document mutation and Save continue. [Semantic Realignment I](../semantica/revisions/semantic-realignment-i.xml)
+
 ## 4. Facta, Claims, Traits and the nature of knowledge
 
 The original Codex began with n-ary facta, not with a text editor. A Claim is fundamentally a **statement** (factum), whether true, mistaken, disputed, believed, deliberately false, fictional or otherwise. It is not a proposition admitted only after objective verification. Once created in the Knowledge Graph it is graph knowledge in its own right, whether it originated in a passage or was authored directly in the graph interface. Documentary witnesses may be linked through Standoff Properties for transparency, navigation and discovery; they are not a general precondition of a Claim's existence. Neither a Claim's existence nor its association with a witness establishes its truth.
@@ -76,7 +82,6 @@ These are a small set of discriminating questions to revisit when relevant. They
 
 ### Unresolved questions; do not silently decide
 
-- If an authored mark is deleted from the Document after its graph-side edge-node acquired graph-only knowledge, what is the intended disposition of the enriched graph-side object and its connections? This was explicitly asked but not answered. Do not silently cascade, force synchronisation, or choose indefinite retention as a universal policy. Existing accepted operations retain their actual scope pending clarification.
 - If two historical witnesses express equivalent propositional content, does the researcher intend one Claim with two witnesses, two distinct Claim statements, or either? No automatic equivalence-based deduplication or forced duplication is authorised by this discussion.
 - How should intrinsic Entity typenames (e.g. Person) relate to role-based or Trait characterisation? The question remains open. Existing typenames need not be abolished or made universally mandatory because of the anti-taxonomic philosophy.
 - Exact identifier continuity, merge, conversion and binding semantics across all Block transformations are not yet specified by this conceptual discussion.

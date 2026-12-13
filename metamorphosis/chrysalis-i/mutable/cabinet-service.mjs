@@ -112,7 +112,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       } catch (error) { return { status: 'unavailable', message: error.message }; }
     }
     if (op === 'knowledge-acquire') {
-      if (!['writer', 'reader', 'reconciler'].includes(role)) throw Error('Choose a Knowledge capability role');
+      if (!['writer', 'reader', 'reconciler', 'claim-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
       const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
       eligible();
       if (!root.knowledge) {
@@ -129,6 +129,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     eligible();
     if (op === 'knowledge-resolve') return root.knowledge.resolve(ids);
     if (op === 'knowledge-search') return root.knowledge.search(query, kind);
+    if (op === 'knowledge-inquire-claims') return root.knowledge.inquireClaims(query);
     if (op === 'knowledge-inspect') {
       if (cabinet !== undefined && cabinet !== root.knowledge.cabinet) return { status: 'unavailable' };
       return root.knowledge.inspect(kind, recordId, source);
@@ -175,17 +176,34 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       if (result.committed) recoverKnowledgeAudit(root.knowledge);
       return result.association;
     }
-    if (op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
+    const claim = op === 'knowledge-commit-claim';
+    if (!claim && op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
 
     /* <site id="service.authorize-knowledge-write" contributes="assertion:GatewayParticipationAuthority assertion:VerticalArchitecturalRealisationTrace"/> */
-    if (root.knowledgeTickets.get(ticket) !== 'writer') throw Error('Knowledge writer capability required');
+    if (root.knowledgeTickets.get(ticket) !== (claim ? 'claim-writer' : 'writer'))
+      throw Error('Knowledge writer capability required');
     let result;
     try {
       // The host resolves an opaque participation interval after checking the
       // independent writer ticket. The submitted patch carries no Actor identity.
       if (Object.hasOwn(change ?? {}, 'actorGuid')) throw Error('Actor attribution belongs to the local identity authority');
       const participation = identity?.captureWrite(request.participation, request.origin);
-      result = root.knowledge.write(change, eligible, participation);
+      let verifyEvidence;
+      if (claim && Array.isArray(change?.evidenceEdits) && change.evidenceEdits.length <= 12 &&
+          change.evidenceEdits.some(edit => edit?.op === 'add' || edit?.op === 'update')) {
+        let checks, sourceFailure;
+        try {
+          const { stageClaimEvidenceSources } = await import('../host/claim-evidence-source.mjs');
+          checks = await stageClaimEvidenceSources(root.folder, id, change.evidenceEdits);
+        } catch (error) { sourceFailure = error; }
+        verifyEvidence = () => {
+          if (sourceFailure) throw sourceFailure;
+          for (const check of checks) check();
+        };
+      }
+      result = claim
+        ? root.knowledge.commitClaim(change, eligible, participation, verifyEvidence)
+        : root.knowledge.write(change, eligible, participation);
     } catch (error) {
       if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))
         throw Object.assign(Error('Knowledge commitment could not be confirmed', { cause: error }), { code: 'uncertain' });
@@ -196,7 +214,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       // Failure to deliver a notice cannot change the durable receipt.
       try {
         publishKnowledge({
-          root: id, kind: 'entities', id: result.record.id, target: result.record.target,
+          root: id, kind: claim ? 'claims' : 'entities', id: result.record.id, target: result.record.target,
           sequence: ++root.knowledgeNoticeSequence,
         });
       }
@@ -247,7 +265,8 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       });
       let restoreChoice = choice;
       if (g.kind !== 'cabinet' || dir !== g.location) restoreChoice = addChoice('cabinet', dir);
-      return { id, name: path.basename(dir), choice: restoreChoice };
+      const blockBindingScope = createHash('sha256').update('mutable/block-binding@1:' + folder.bindingIdentity).digest('hex');
+      return { id, name: path.basename(dir), choice: restoreChoice, blockBindingScope };
     }
     if (op === 'external') {
       if (g?.kind !== 'external') throw Error('Choose an external file');

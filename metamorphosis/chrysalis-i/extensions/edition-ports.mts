@@ -133,6 +133,8 @@ export interface PassageCapture {
   sourceEvidence?: CapturedPassageEvidence;
   /** Install only an approved Property under a contract admitted by the publisher. */
   installApprovedProperty?(approval: CapturedPropertyApproval): void;
+  /** Capture the exact acknowledged passage for a separate optional Graph action. */
+  savedClaimEvidence?(): import('../mutable/knowledge-contracts.mts').ClaimEvidencePassage;
   /** Text of the source selection at invocation. */
   initial: string;
   /** Count distinct authored Entity-reference Properties intersecting the captured selection. */
@@ -147,6 +149,15 @@ export interface PassageCapture {
   preview(hits: readonly Passage[]): () => void;
   /** Restore focus and directed selection if the original occurrence and revision survive. */
   restore(): void;
+  /** Existing relationship marks intersecting this captured passage. */
+  relationshipMarks?: readonly { id: number; value: unknown }[];
+  /** Cite a previously committed Claim without modifying Graph Knowledge. */
+  citeClaim?(target: import('../mutable/knowledge-contracts.mts').KnowledgeTarget,
+    lifetime: AbortSignal): void;
+  /** Create a citation, or update only the specified captured mark. The
+   * caller supplies a selected association and a live exact-read lifetime. */
+  citeRelationship?(target: import('../mutable/knowledge-contracts.mts').KnowledgeTarget,
+    lifetime: AbortSignal, property?: number): void;
   /** Optional authoring grant creates one collective reference after checking captured revision and target lifetime. */
   link?(
     target: {
@@ -164,7 +175,23 @@ export interface PassageCapture {
     approval?: AbortSignal,
   ): void;
 }
+/** A current relationship citation resolved inside a single Edition. Native
+ * handles are meaningful within the named Document and its live lease. */
+export interface RelationshipWitness extends Passage {
+  /** Canonical Document identity. */ readonly document: string;
+  /** Current native mark and segment handles. */ readonly property: number;
+  readonly segment: number;
+  /** Selected association the mark must still cite at navigation. */
+  readonly association: import('../mutable/knowledge-contracts.mts').KnowledgeTarget;
+}
+
 export interface PassageSource {
+  /** Find exact authored occurrences in this Edition on explicit demand. */
+  relationshipWitnesses?(target: import('../mutable/knowledge-contracts.mts').KnowledgeTarget): {
+    readonly rows: readonly RelationshipWitness[]; readonly more: boolean;
+  };
+  /** Recheck the semantic target and resolve the current extent before moving focus. */
+  navigateRelationshipWitness?(witness: RelationshipWitness): void;
   /** Pin the current selection, lease epoch and Document revision for this borrower's interaction. */
   capture(signal: AbortSignal): PassageCapture;
   /** Subscribe to selection availability for this source only. No text or DOM handles escape. */

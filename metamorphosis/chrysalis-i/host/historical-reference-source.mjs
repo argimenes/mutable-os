@@ -13,7 +13,7 @@ const sameVersion = (left, right) => left.dev === right.dev && left.ino === righ
 
 /** Observe an exact saved generation and normalise its reference selectors
  * through the same media interpreter as Flint. Read this Document only. */
-export async function captureSavedReferenceSource(folder, binding, interpretReferenceDocument) {
+export async function captureSavedDocumentImage(folder, binding, interpret) {
   const { key, document, token } = binding ?? {};
   if (typeof document !== 'string' || typeof key !== 'string' ||
       typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token))
@@ -30,11 +30,18 @@ export async function captureSavedReferenceSource(folder, binding, interpretRefe
   }
   verifyCurrentSource();
   if (token !== image.token) throw Error('The opened Document differs from the saved source. Reopen it.');
-  const decoded = await interpretReferenceDocument(image.bytes);
+  const decoded = await interpret(image.bytes);
   verifyCurrentSource();
   if (decoded?.owner !== document) throw Error('Saved Document identity or format changed');
+  return { key, document, token: image.token, decoded, verifyCurrentSource };
+}
+
+/** Qualify the original Entity-reference selectors from an exact saved image. */
+export async function captureSavedReferenceSource(folder, binding, interpretReferenceDocument) {
+  const { key, document, token, decoded, verifyCurrentSource } =
+    await captureSavedDocumentImage(folder, binding, interpretReferenceDocument);
   const properties = decoded.references.map(({ selector, property, lexical }) => ({
-    selector, source: { document, property, lexical, fingerprint: image.token },
+    selector, source: { document, property, lexical, fingerprint: token },
   }));
-  return { key, document, token: image.token, properties, verifyCurrentSource };
+  return { key, document, token, properties, verifyCurrentSource };
 }

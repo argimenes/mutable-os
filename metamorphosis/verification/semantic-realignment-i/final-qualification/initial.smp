@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Architectural mandate: ../../../ontology/glossary.md#principle-architectural-mandate.
+     Qualification: ../../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SRIF-Initial" protocol="Semanticate-II-draft" from="CodexAgent"
+    to="Architect" inResponseTo="SR-I-Final-001" phase="initial">
+  <semanticate:acknowledgement id="SRIF-Receipt" actor="CodexAgent" state="acknowledged" inResponseTo="SRIF-Mandate">
+    <semanticate:authority>The architect adopted the commission by submitting it in this conversation on 13 December 2026. The response records its interpretation and commitments.</semanticate:authority>
+    <semanticate:baseline role="review-base" revision="8f8a37bb56a5cc6ce5ef0c1eabdb95bfdd831d08"/>
+    <semanticate:baseline role="reviewed-head" revision="c7c8167c5ddf2a9845cc5606d8641efa25035978"/>
+    <semanticate:baseline role="reviewed-executable" revision="905e659f2d777c0384ed76846fcef4c5c1245e86"/>
+    <semanticate:baseline role="comparison-executable" revision="5613cff91a39534545c60eeeef02db4536e1fe2a"/>
+    <semanticate:observation>The clean local head, remote main, remote work branch, annotated comparison tag and draft PR matched the commission. All thirteen imports are pinned by SR-I-Final-001 to the reviewed head. The new architectural dispositions govern the narrow amendment of the prior reservation. Each new discriminator will record its own before revision and any test-only overlay.</semanticate:observation>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SRIF-Reading" actor="CodexAgent" state="interpreted" inResponseTo="SRIF-Interpretation">
+    <semanticate:meaning>Document authority governs the current mark. Derived membership may be rebuilt or removed. Independent Graph knowledge, enrichment and historical quotation retain their Graph authority and identity. An unavailable source supplies no proof of withdrawal and no current witness.</semanticate:meaning>
+    <semanticate:meaning>Binding retains a source address; detach and duplicate commit an independent copy through the receiving writer. The Document Gateway verifies reader admission and residency. The resident owns writer, Save and read lifetimes separately from presentation. Cold recovery uses an explicit eligible source opening.</semanticate:meaning>
+    <semanticate:meaning>Data loss, partial copy publication, wrong or stale authority, independent peer loss and material work growth block readiness. Independent existing witnesses may cover independent clauses; an ordering claim requires an ordering witness. Deferred discovery and absent enrichment workflow are declared scope dispositions. Architectural acceptance belongs to the architect after submission.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:commitment id="SRIF-Commit-A" actor="CodexAgent" state="committed" inResponseTo="SRIF-A">Amend the existing assertion and scenario, then trace and exercise the Cabinet Graph and projection owners against independently persisted knowledge and Document operations.</semanticate:commitment>
+  <semanticate:commitment id="SRIF-Commit-B" actor="CodexAgent" state="committed" inResponseTo="SRIF-B">Use the existing extension and receiving assembly decision to prove exact copied data and identity, authoritative refusal and native replay.</semanticate:commitment>
+  <semanticate:commitment id="SRIF-Commit-C" actor="CodexAgent" state="committed" inResponseTo="SRIF-C">Trace and exercise actual Gateway, resident and instrument scopes, including delayed delivery and surviving independently eligible work.</semanticate:commitment>
+  <semanticate:commitment id="SRIF-Commit-D" actor="CodexAgent" state="committed" inResponseTo="SRIF-D">Exercise admitted stock Graph and current-Edition workflows, persisted readback and representative adverse cases in the isolated Semantex composition.</semanticate:commitment>
+  <semanticate:commitment id="SRIF-Commit-E" actor="CodexAgent" state="committed" inResponseTo="SRIF-E">Measure scoped work, preserve adverse and historical records, run final qualification at one executable, and submit clause evidence and a separate protocol evaluation in draft PR 16.</semanticate:commitment>
+</semanticate:response>

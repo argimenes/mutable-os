@@ -1,0 +1,285 @@
+# Semantica change review
+
+Baseline `c7c8167c5ddf2a9845cc5606d8641efa25035978`
+
+Candidate `67bbd0488392fa6abcf7b0918a4a88b04228d896`
+
+## Changed implementation sites
+
+- `anchor:cardex.inspect-current-record` · `metamorphosis/chrysalis-i/mutable/cardex.mjs:126` `460bbb4ecc1c` → `metamorphosis/chrysalis-i/mutable/cardex.mjs:126` `78d698411289`
+- `anchor:cardex.observe-record` · `metamorphosis/chrysalis-i/mutable/cardex.mjs:374` `460bbb4ecc1c` → `metamorphosis/chrysalis-i/mutable/cardex.mjs:374` `78d698411289`
+- `anchor:cardex.retain-uncertain-operation` · `metamorphosis/chrysalis-i/mutable/cardex.mjs:81` `460bbb4ecc1c` → `metamorphosis/chrysalis-i/mutable/cardex.mjs:81` `78d698411289`
+- `anchor:realignment.admit-exact-detach-source` · absent → `metamorphosis/chrysalis-i/extensions/block-copy.mts:155` `237fcb081c51`
+- `anchor:realignment.borrow-qualified-document-source` · `metamorphosis/chrysalis-i/mutable/resources.mts:58` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:59` `ec6bd6c5fd07`
+- `anchor:resources.abandon-host` · `metamorphosis/chrysalis-i/mutable/resources.mts:358` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:371` `ec6bd6c5fd07`
+- `anchor:resources.abandon-one` · `metamorphosis/chrysalis-i/mutable/resources.mts:327` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:340` `ec6bd6c5fd07`
+- `anchor:resources.acquire` · `metamorphosis/chrysalis-i/mutable/resources.mts:112` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:125` `ec6bd6c5fd07`
+- `anchor:resources.admit-pending` · `metamorphosis/chrysalis-i/mutable/resources.mts:48` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:48` `ec6bd6c5fd07`
+- `anchor:resources.admit-stored` · `metamorphosis/chrysalis-i/mutable/resources.mts:155` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:168` `ec6bd6c5fd07`
+- `anchor:resources.after-model-io` · `metamorphosis/chrysalis-i/mutable/resources.mts:132` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:145` `ec6bd6c5fd07`
+- `anchor:resources.after-session-io` · `metamorphosis/chrysalis-i/mutable/resources.mts:152` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:165` `ec6bd6c5fd07`
+- `anchor:resources.close-session` · `metamorphosis/chrysalis-i/mutable/resources.mts:217` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:230` `ec6bd6c5fd07`
+- `anchor:resources.deliver-client` · `metamorphosis/chrysalis-i/mutable/resources.mts:236` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:249` `ec6bd6c5fd07`
+- `anchor:resources.failed-acquire` · `metamorphosis/chrysalis-i/mutable/resources.mts:239` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:252` `ec6bd6c5fd07`
+- `anchor:resources.install-lease-close` · `metamorphosis/chrysalis-i/mutable/resources.mts:233` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:246` `ec6bd6c5fd07`
+- `anchor:resources.install-live-abort` · `metamorphosis/chrysalis-i/mutable/resources.mts:231` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:244` `ec6bd6c5fd07`
+- `anchor:resources.open-session` · `metamorphosis/chrysalis-i/mutable/resources.mts:146` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:159` `ec6bd6c5fd07`
+- `anchor:resources.pending-first-save` · `metamorphosis/chrysalis-i/mutable/resources.mts:173` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:186` `ec6bd6c5fd07`
+- `anchor:resources.register-client` · `metamorphosis/chrysalis-i/mutable/resources.mts:229` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:242` `ec6bd6c5fd07`
+- `anchor:resources.relay-adoption-negotiation` · `metamorphosis/chrysalis-i/mutable/resources.mts:308` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:321` `ec6bd6c5fd07`
+- `anchor:resources.release-client` · `metamorphosis/chrysalis-i/mutable/resources.mts:206` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:219` `ec6bd6c5fd07`
+- `anchor:resources.release-polarity` · `metamorphosis/chrysalis-i/mutable/resources.mts:214` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:227` `ec6bd6c5fd07`
+- `anchor:resources.reserve-before-open` · `metamorphosis/chrysalis-i/mutable/resources.mts:119` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:132` `ec6bd6c5fd07`
+- `anchor:resources.resolve-model` · `metamorphosis/chrysalis-i/mutable/resources.mts:125` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:138` `ec6bd6c5fd07`
+- `anchor:resources.retire-live` · `metamorphosis/chrysalis-i/mutable/resources.mts:157` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:170` `ec6bd6c5fd07`
+- `anchor:resources.save-admit` · `metamorphosis/chrysalis-i/mutable/resources.mts:270` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:283` `ec6bd6c5fd07`
+- `anchor:resources.save-lease` · `metamorphosis/chrysalis-i/mutable/resources.mts:268` `939c0cb7918a` → `metamorphosis/chrysalis-i/mutable/resources.mts:281` `ec6bd6c5fd07`
+- `anchor:sdk.abandon-host` · `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:198` `8f6ecc0359c0` → `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:199` `a6d0c78be13a`
+- `anchor:sdk.abandon-one` · `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:182` `8f6ecc0359c0` → `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:183` `a6d0c78be13a`
+- `anchor:sdk.acquire` · `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:216` `8f6ecc0359c0` → `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:217` `a6d0c78be13a`
+- `anchor:sdk.client` · `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:112` `8f6ecc0359c0` → `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:112` `a6d0c78be13a`
+- `anchor:sdk.observe-admission` · `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:120` `8f6ecc0359c0` → `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:120` `a6d0c78be13a`
+- `anchor:sdk.optional-route` · `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:128` `8f6ecc0359c0` → `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:128` `a6d0c78be13a`
+- `anchor:sdk.release` · `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:141` `8f6ecc0359c0` → `metamorphosis/chrysalis-i/mutable/resource-contracts.mts:141` `a6d0c78be13a`
+
+## Affected assertions and declared relationships
+
+- `AdmissionEventBoundary`
+- `DocumentNegotiationAndLeaseIndependence`
+- `FirstSaveAdmission`
+- `HeadlessNoManufacturedWindow`
+- `InstallLiveCleanup`
+- `KnowledgeObserverEligibility`
+- `PendingAbortRetention`
+- `QualifiedKnowledgeObservation`
+- `RealignmentBindingPersistenceContinuity`
+- `RealignmentInstrumentScopedDelivery`
+- `RealignmentProjectionEnrichmentConservation`
+- `RealignmentSharedBlockEditAuthority`
+- `RealignmentUnlinkDetachDistinct`
+- `ReleasePolarity`
+- `ReserveBeforeIO`
+- `RestoreRevalidation`
+- `UncertainMutationContinuity`
+- `VerticalArchitecturalRealisationTrace`
+- `VerticalAttributedCommitmentContinuity`
+- `anchor:flint.acquire-tab` calls `anchor:resources.acquire`
+- `anchor:persistence.admit-stored` calls `anchor:resources.admit-pending`
+- `anchor:resources.abandon-host` calls `anchor:route.abandon-host`
+- `anchor:resources.abandon-one` calls `anchor:route.abandon-one`
+- `anchor:resources.admit-pending` calls `anchor:resources.pending-first-save`
+- `anchor:resources.admit-stored` calls `anchor:route.commit`
+- `anchor:resources.failed-acquire` calls `anchor:route.release`
+- `anchor:resources.failed-acquire` uses `concept:RetirementDisposition`
+- `anchor:resources.install-lease-close` uses `anchor:resources.release-client`
+- `anchor:resources.install-live-abort` uses `anchor:resources.retire-live`
+- `anchor:resources.pending-first-save` calls `anchor:resources.admission-delivery`
+- `anchor:resources.pending-first-save` calls `anchor:route.commit`
+- `anchor:resources.release-polarity` calls `anchor:route.release`
+- `anchor:resources.release-polarity` uses `concept:RetirementDisposition`
+- `anchor:resources.reserve-before-open` calls `anchor:route.reserve`
+- `anchor:resources.retire-live` calls `anchor:resources.release-client`
+- `anchor:resources.save-admit` calls `anchor:resources.pending-first-save`
+- `anchor:route.commit-new` calls `anchor:workspace.add-route`
+- `anchor:route.commit-new` uses `anchor:route.token`
+- `anchor:route.commit-new` writes `anchor:route.occupied`
+- `anchor:route.commit-restored` reads `anchor:route.occupied`
+- `anchor:route.commit-restored` uses `anchor:route.token`
+- `anchor:route.commit-restored` uses `concept:DocumentIdentity`
+- `anchor:route.document-identity` uses `concept:DocumentIdentity`
+- `anchor:route.mark-live` retires `anchor:route.pending-abort`
+- `anchor:route.pending-abort` calls `anchor:route.release`
+- `anchor:route.pending-abort` observes `concept:ApplicationGrantAbort`
+- `anchor:route.pending-abort` uses `concept:RetirementDisposition`
+- `anchor:route.remove-membership` calls `anchor:workspace.remove-route`
+- `anchor:route.remove-membership` writes `anchor:route.admitted`
+- `anchor:route.reserve` calls `anchor:route.authenticate`
+- `anchor:route.reserve` creates `anchor:route.token`
+- `anchor:route.reserve-existing` reads `anchor:route.occupied`
+- `anchor:route.reserve-existing` uses `anchor:route.token`
+- `anchor:route.reserve-existing` writes `anchor:route.occupied`
+- `concept:AcquisitionRetirement` accepts `concept:RetirementDisposition`
+- `concept:AgentAnnotationProposal` uses `concept:DocumentIdentity`
+- `concept:AgentCapabilityAdmission` uses `concept:DocumentSemanticAuthoring`
+- `concept:AgentCapabilityAdmission` uses `concept:PostIORevalidation`
+- `concept:AgentProposalAdmission` uses `concept:DocumentSemanticAuthoring`
+- `concept:AgentProposalAdmission` uses `concept:PostIORevalidation`
+- `concept:AgentsGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:ApplicationHost` owns `concept:ApplicationGrant`
+- `concept:ApplicationHost` owns `concept:ServiceResidency`
+- `concept:ApplicationHost` provides `concept:GrantVerifier`
+- `concept:ApplicationSovereignty` governs `concept:AcquireClient`
+- `concept:ApplicationSovereignty` governs `concept:PresentationIndependentAcquisition`
+- `concept:ApplicationSovereignty` governs `concept:RouteOwnership`
+- `concept:ApplicationSovereignty` governs `concept:ServiceCapabilityAcquisition`
+- `concept:CabinetKnowledgeAuthority` uses `concept:CabinetActivation`
+- `concept:CabinetKnowledgeAuthority` uses `concept:ContinuousCabinetActivation`
+- `concept:CabinetKnowledgeAuthority` uses `concept:KnowledgeRecordWrite`
+- `concept:CabinetKnowledgeAuthority` uses `concept:ObserveKnowledgeCommit`
+- `concept:CabinetKnowledgeAuthority` uses `concept:ParticipationSession`
+- `concept:CabinetPersistence` owns `concept:ContinuousCabinetActivation`
+- `concept:CabinetPersistence` uses `concept:ConditionalFileBinding`
+- `concept:Cardex` consumes `concept:DocumentMentionProjection`
+- `concept:Cardex` consumes `concept:KnowledgeRecordWrite`
+- `concept:Cardex` consumes `concept:ObserveKnowledgeCommit`
+- `concept:Cardex` consumes `concept:ReadKnowledgeRecords`
+- `concept:CoalescedKnowledgeRead` uses `concept:KnowledgeReaderLifetime`
+- `concept:CommittedOutcomeIntegrity` governs `concept:ConditionalFileBinding`
+- `concept:CommittedOutcomeIntegrity` governs `concept:GraphGateway`
+- `concept:CommittedOutcomeIntegrity` governs `concept:KnowledgeRecordWrite`
+- `concept:CommittedOutcomeIntegrity` governs `concept:SemanticEventExchange`
+- `concept:ComputationalCoherence` governs `concept:DocumentMentionProjection`
+- `concept:ComputationalCoherence` governs `concept:OccurrencePresentation`
+- `concept:ContributionProvenance` uses `concept:ActorIdentity`
+- `concept:DocumentGateway` consumes `concept:SemanticEventExchange`
+- `concept:DocumentGateway` provides `concept:AcquireClient`
+- `concept:DocumentGateway` provides `concept:ClientRelease`
+- `concept:DocumentGateway` provides `concept:DocumentPersistenceAccess`
+- `concept:DocumentGateway` uses `concept:ConditionalFileBinding`
+- `concept:DocumentGateway` uses `concept:ResourceService`
+- `concept:DocumentGateway` uses `concept:RouteOwnership`
+- `concept:DocumentGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:DocumentGateway` uses `concept:ServiceResidency`
+- `concept:DocumentGateway` uses `concept:SharedDocumentSession`
+- `concept:DocumentMentionProjection` distinctFrom `concept:KnowledgeReadCache`
+- `concept:DocumentMentionProjection` uses `concept:DocumentIdentity`
+- `concept:DocumentMentionProjection` uses `concept:DocumentSessionAuthority`
+- `concept:DocumentSessionAuthority` provides `concept:DocumentSemanticAuthoring`
+- `concept:EarnedGenerality` governs `concept:FoundationalCapabilityAdmission`
+- `concept:EarnedGenerality` governs `concept:ServiceCapabilityAcquisition`
+- `concept:EarnedGenerality` partOf `concept:ExtensionFirstConstruction`
+- `concept:EditionInkEmphasis` consumes `concept:DocumentMentionProjection`
+- `concept:Flint` consumes `concept:DocumentPersistenceAccess`
+- `concept:GraphGateway` consumes `concept:ParticipationAccess`
+- `concept:GraphGateway` consumes `concept:SemanticEventExchange`
+- `concept:GraphGateway` observes `concept:KnowledgeRecordCommitted`
+- `concept:GraphGateway` owns `concept:KnowledgeReadCache`
+- `concept:GraphGateway` provides `concept:KnowledgeRecordWrite`
+- `concept:GraphGateway` provides `concept:ObserveKnowledgeCommit`
+- `concept:GraphGateway` provides `concept:ReadKnowledgeRecords`
+- `concept:GraphGateway` uses `concept:CabinetKnowledgeAuthority`
+- `concept:GraphGateway` uses `concept:CoalescedKnowledgeRead`
+- `concept:GraphGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:GraphGateway` uses `concept:ServiceResidency`
+- `concept:IdentificationGateway` consumes `concept:SemanticEventExchange`
+- `concept:IdentificationGateway` provides `concept:ParticipationAccess`
+- `concept:IdentificationGateway` uses `concept:LocalIdentityAuthority`
+- `concept:IdentificationGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:IdentificationGateway` uses `concept:ServiceResidency`
+- `concept:LocalEntityReferences` consumes `concept:DocumentMentionProjection`
+- `concept:LocalEntityReferences` consumes `concept:ObserveKnowledgeCommit`
+- `concept:LocalIdentityAuthority` owns `concept:ActorIdentity`
+- `concept:LocalIdentityAuthority` owns `concept:ParticipationSession`
+- `concept:LocalIdentityAuthority` owns `concept:UserProfile`
+- `concept:NexusOrientedEngineering` governs `concept:RouteOwnership`
+- `concept:ObserveEditionInkEmphasis` conforms `concept:LifetimeScopedObservation`
+- `concept:ObserveKnowledgeCommit` boundedBy `concept:KnowledgeReaderLifetime`
+- `concept:ObserveKnowledgeCommit` conforms `concept:LifetimeScopedObservation`
+- `concept:ObserveKnowledgeCommit` observes `concept:KnowledgeRecordCommitted`
+- `concept:ObserveRouteAdmission` conforms `concept:LifetimeScopedObservation`
+- `concept:ObserveRouteAdmission` observes `concept:RouteAdmitted`
+- `concept:OccurrencePresentation` observes `concept:AgentProposalAvailable`
+- `concept:OccurrencePresentation` provides `concept:DocumentMentionProjection`
+- `concept:OccurrencePresentation` uses `concept:FrameScopeContract`
+- `concept:OccurrencePresentation` uses `concept:GeometryDependency`
+- `concept:OccurrencePresentation` uses `concept:InteractionModeAuthority`
+- `concept:OccurrencePresentation` uses `concept:PresentationEffect`
+- `concept:OccurrencePresentation` uses `concept:StylesheetEnvironment`
+- `concept:ParticipationAccess` uses `concept:ActorIdentity`
+- `concept:ParticipationAccess` uses `concept:ParticipationSession`
+- `concept:ResourceAcquisitionOrchestration` realises `concept:ResourceAcquisition`
+- `concept:ResourceAcquisitionOrchestration` uses `concept:AcquisitionLifecycleHandoff`
+- `concept:ResourceAcquisitionOrchestration` uses `concept:ResourceAdmission`
+- `concept:ResourceClientLifecycle` partOf `concept:AcquisitionLifecycle`
+- `concept:ResourceService` bears `concept:AdmissionObservationMechanics`
+- `concept:ResourceService` bears `concept:ResourceAcquisitionOrchestration`
+- `concept:ResourceService` consumes `concept:GrantVerifier`
+- `concept:ResourceService` owns `concept:ResourceClientLifecycle`
+- `concept:ResourceService` owns `concept:RouteAdmissionDelivery`
+- `concept:ResourceService` provides `concept:AcquireClient`
+- `concept:ResourceService` provides `concept:ClientRelease`
+- `concept:ResourceService` provides `concept:ObserveRouteAdmission`
+- `concept:RouteAdmissionDelivery` uses `concept:ResourceAdmission`
+- `concept:RouteAdmitted` uses `concept:CanonicalRoute`
+- `concept:RouteOwnership` owns `concept:CurrentReservationAssignment`
+- `concept:RouteOwnership` owns `concept:GrantScopedMembership`
+- `concept:Scry` consumes `concept:ObserveKnowledgeCommit`
+- `concept:SemanticCohesion` governs `concept:AdmissionObservationMechanics`
+- `concept:SemanticCohesion` governs `concept:FoundationalCapabilityAdmission`
+- `concept:SemanticCohesion` governs `concept:ResourceAcquisitionOrchestration`
+- `concept:SemanticEventExchange` distinctFrom `concept:ServiceCapabilityAcquisition`
+- `concept:SemanticEventExchange` uses `concept:LifetimeScopedObservation`
+- `concept:ServiceCapabilityAcquisition` uses `concept:ApplicationGrant`
+- `concept:ServiceCapabilityAcquisition` uses `concept:ServiceResidency`
+- `concept:SessionKnowledgeService` provides `concept:KnowledgeRecordWrite`
+- `concept:SessionKnowledgeService` provides `concept:ObserveKnowledgeCommit`
+- `concept:SharedDocumentSession` distinctFrom `concept:CanonicalRoute`
+- `concept:SharedDocumentSession` distinctFrom `concept:OccurrencePresentation`
+- `concept:SharedDocumentSession` uses `concept:DocumentIdentity`
+- `concept:SharedDocumentSession` uses `concept:DocumentSessionAuthority`
+- `concept:Workspace` owns `concept:CanonicalRoute`
+- `concept:Workspace` owns `concept:WorkspaceMembershipLifecycle`
+- `concept:WorkspaceMembershipLifecycle` partOf `concept:AcquisitionLifecycle`
+
+## Scenario witnesses
+
+- `DocumentGateway.AdoptionRetirementAcrossCommit` (persistence) · missing currently applicable passing evidence
+  - `EmergenceIIIBNativeAndDemandBaseline` at `c00e2bfd9a7f` · contradictory evidence from a different or unbound revision
+  - `EmergenceIIIBNativeDocument` at `fabc7af6fdac` · potentially stale or inconclusive support
+- `DocumentGateway.NarrowNegotiationRetirement` (authority) · missing currently applicable passing evidence
+  - `EmergenceIIIBNativeAndDemandBaseline` at `c00e2bfd9a7f` · contradictory evidence from a different or unbound revision
+  - `EmergenceIIIBNativeDocument` at `fabc7af6fdac` · potentially stale or inconclusive support
+- `KnowledgeMutation.RemountRetry` (persistence) · missing currently applicable passing evidence
+  - `PersistenceIIAIndependentApplications` at `ecbf3d966838` · potentially stale or inconclusive support
+  - `IdentificationIndependentApplications` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedApplications` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedIndependentApps` at `51516de3cae2` · potentially stale or inconclusive support
+- `KnowledgeObservation.ForeignIdentity` (identity) · missing currently applicable passing evidence
+  - `IdentificationBaseline` at `0af60b7c009e` · contradictory evidence from a different or unbound revision
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+- `Realignment.AssociationWitnessNavigation` (coherence) · missing currently applicable passing evidence
+- `Realignment.BindingSaveRenameReopen` (persistence) · missing currently applicable passing evidence
+- `Realignment.DetachIndependence` (identity) · missing currently applicable passing evidence
+- `Realignment.DetachStaleOrUnavailable` (authority) · missing currently applicable passing evidence
+- `Realignment.EnrichmentRebuild` (persistence) · missing currently applicable passing evidence
+- `Realignment.LatestQueryAndCitation` (lifetime) · missing currently applicable passing evidence
+- `Realignment.LocalSourcePropagationWork` (coherence) · missing currently applicable passing evidence
+- `Realignment.ReadOnlyBinding` (authority) · missing currently applicable passing evidence
+- `Realignment.SameGuidDifferentCabinet` (identity) · missing currently applicable passing evidence
+- `Realignment.SourceAndBoundEditing` (coherence) · missing currently applicable passing evidence
+- `Realignment.UnavailableSourceSave` (lifetime) · missing currently applicable passing evidence
+- `Realignment.UnlinkUndoRedo` (persistence) · missing currently applicable passing evidence
+- `Realignment.ViewRetirementIsNotUnlink` (lifetime) · missing currently applicable passing evidence
+- `RealignmentCompletion.AtomicAnnotatedCopy` (persistence) · missing currently applicable passing evidence
+- `RealignmentCompletion.BindingPopulationEconomy` (coherence) · missing currently applicable passing evidence
+- `RealignmentCompletion.ClosePaneAcknowledgement` (lifetime) · missing currently applicable passing evidence
+- `RealignmentCompletion.CopyBoundaryRefusal` (authority) · missing currently applicable passing evidence
+- `RealignmentCompletion.NonPresentedSource` (lifetime) · missing currently applicable passing evidence
+- `RealignmentCompletion.OptionalEvidenceEdit` (authority) · missing currently applicable passing evidence
+- `Service.BootHeadless` (lifetime) · missing currently applicable passing evidence
+  - `ResidentBootBaseline` at `c7dad5a17228` · contradictory evidence from a different or unbound revision
+  - `ResidentFocusedContracts` at `fd0b36d40a50` · potentially stale or inconclusive support
+  - `ResidentFoundationIIIAQualified` at `d0518eea6d37` · potentially stale or inconclusive support
+  - `ResidentFoundationIIIA1LifecycleRegression` at `c00e2bfd9a7f` · potentially stale or inconclusive support
+  - `EmergenceIIIBFoundationRegression` at `fabc7af6fdac` · potentially stale or inconclusive support
+- `Service.IndependentLifecycleAxes` (lifetime) · missing currently applicable passing evidence
+  - `ResidentFoundationIIIAControl` at `a9180a02e02b` · contradictory evidence from a different or unbound revision
+  - `ResidentFoundationIIIAQualified` at `d0518eea6d37` · potentially stale or inconclusive support
+  - `ResidentFoundationIIIA1LifecycleRegression` at `c00e2bfd9a7f` · potentially stale or inconclusive support
+  - `EmergenceIIIBFoundationRegression` at `fabc7af6fdac` · potentially stale or inconclusive support
+- `VerticalAttribution.RecoverAcrossParticipation` (persistence) · missing currently applicable passing evidence
+  - `EmergenceIIICStaleRetryPresentation` at `14526f662619` · contradictory evidence from a different or unbound revision
+  - `EmergenceIIICCardexChrome` at `29b1f66f8be0` · potentially stale or inconclusive support
+  - `EmergenceIIICReferenceChrome` at `29b1f66f8be0` · potentially stale or inconclusive support
+- `VerticalAttribution.RelationalRealisation` (persistence) · missing currently applicable passing evidence
+  - `EmergenceIIICRelationalControls` at `29b1f66f8be0` · potentially stale or inconclusive support
+- `VerticalAttribution.RetireBeforeCommit` (authority) · missing currently applicable passing evidence
+  - `EmergenceIIICReferenceChrome` at `29b1f66f8be0` · potentially stale or inconclusive support
+- `VerticalAttribution.SubstitutedIntent` (identity) · missing currently applicable passing evidence
+  - `EmergenceIIICReferenceChrome` at `29b1f66f8be0` · potentially stale or inconclusive support
+
+## Discovery and verification limits
+
+The report uses declared sites, SQL statement or host file fingerprints and adjacent registered relationships. Review indirect dependencies, unannotated code and environmental changes separately. Structural comparison cannot establish behaviour. Assertion-level evidence is excluded from scenario coverage.

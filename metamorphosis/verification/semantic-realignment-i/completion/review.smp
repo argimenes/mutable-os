@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Architectural mandate, ../../../ontology/glossary.md#principle-architectural-mandate.
+     Qualification, ../../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    protocol="Semanticate-I-draft" id="SRIC-Review" from="CodexAgent" to="Architect"
+    inResponseTo="SR-I-Completion-001" phase="review">
+  <semanticate:fulfilment id="SRIC-Fulfil-A" inResponseTo="SRIC-A" status="partial">
+    <semanticate:outcome>Native annotated detach and independent duplication share one atomic receiving command. Native multi-Block range and point, revision refusal and restoration were observed. The full external-Graph and unavailable-source history sequence remains open.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/extensions/block-copy.mts" revision="905e659f2d777c0384ed76846fcef4c5c1245e86"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIC-Fulfil-B" inResponseTo="SRIC-B" status="partial">
+    <semanticate:outcome>Stock reads from a verified native residency without an open source tab and has no writer authority through the read-only occurrence. Fresh acquisition is required after dirty discard or loss of the verified source. Full delayed reader retirement across multiple held deliveries remains open.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/resources.mts" revision="905e659f2d777c0384ed76846fcef4c5c1245e86"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIC-Fulfil-C" inResponseTo="SRIC-C" status="partial">
+    <semanticate:outcome>Trait create/edit, verified optional evidence attachment and exact current-Edition association navigation ran through native owners. The full stock evidence edit/withdraw and relationship withdrawal/requery sequences remain open.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs" revision="905e659f2d777c0384ed76846fcef4c5c1245e86"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIC-Fulfil-D" inResponseTo="SRIC-D" status="partial">
+    <semanticate:outcome>All four generated instruments ran in the isolated composition using native authority. Full fallback, cancellation, stale and receipt branch equivalence remains unqualified.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/experiments/semantex-i/lab-app.mjs" revision="905e659f2d777c0384ed76846fcef4c5c1245e86"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SRIC-Fulfil-E" inResponseTo="SRIC-E" status="partial">
+    <semanticate:outcome>The scenario supplement, exact 40 dispositions, browser and native observations, counters, baseline failures and current code inspection are submitted. Close replays succeeded after acknowledgement on both revisions. Cause of the original timeout and several required work counters remain open.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/qualification/semantic-realignment-i/stock-browser.mjs" revision="905e659f2d777c0384ed76846fcef4c5c1245e86"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SRIC-Evidence-A" inResponseTo="SRIC-Fulfil-A" scenario="scenario:RealignmentCompletion.AtomicAnnotatedCopy" disposition="partial">
+    <semanticate:witness ref="evidence:RealignmentCompletionNativeControls" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" locator="native.tap"/>
+    <semanticate:observed>Contained authored seeds install atomically and Redo reinstalls exact native handles. Browser detach and independent duplicate complement the native control.</semanticate:observed>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIC-Evidence-B" inResponseTo="SRIC-Fulfil-B" scenario="scenario:RealignmentCompletion.NonPresentedSource" disposition="partial">
+    <semanticate:witness ref="evidence:RealignmentCompletionStock" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" locator="stock.json"/>
+    <semanticate:observed>The source tab closed and its read-only bound occurrence retained exact content and denied input.</semanticate:observed>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIC-Evidence-C" inResponseTo="SRIC-Fulfil-C" scenario="scenario:RealignmentCompletion.OptionalEvidenceEdit" disposition="partial">
+    <semanticate:witness ref="evidence:RealignmentCompletionStock" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" locator="stock.json"/>
+    <semanticate:observed>Real stock capture attached a saved quotation under Graph authority. Native tests separately observed stale-child refusal and withdrawal preserving the Claim.</semanticate:observed>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIC-Evidence-D" inResponseTo="SRIC-Fulfil-D" scenario="scenario:Realignment.SemantexStockIsolation" disposition="partial">
+    <semanticate:witness ref="evidence:RealignmentCompletionLaboratory" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" locator="lab.json"/>
+    <semanticate:observed>Four generated workflows reached actual owner operations. The separately rebuilt stock dependency list contains no isolated inputs.</semanticate:observed>
+  </semanticate:evidence>
+  <semanticate:evidence id="SRIC-Evidence-E" inResponseTo="SRIC-Fulfil-E" scenario="scenario:RealignmentCompletion.ClosePaneAcknowledgement" disposition="partial">
+    <semanticate:witness ref="evidence:RealignmentCompletionCloseCandidate" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" locator="close-candidate.json"/>
+    <semanticate:observed>After visible Save acknowledgement, actual Window and tab disposal were observed. An original comparison run timed out and the matched acknowledgement replay passed. The original cause remains unresolved.</semanticate:observed>
+  </semanticate:evidence>
+  <semanticate:discovery id="SRIC-Discovery-Residency" inResponseTo="SRIC-B3" classification="misalignment">
+    <semanticate:observation>The first discard implementation counted pending Save and writer activity as reader presence. The existing native test rejected the resulting premature eviction. Reader-specific tracking restored the independent writer and Save contract.</semanticate:observation>
+  </semanticate:discovery>
+  <semanticate:discovery id="SRIC-Discovery-Authority" inResponseTo="SRIC-Preservation" classification="green-flag">
+    <semanticate:observation>Generated and native citation controllers can share exact association verification and the same captured Edition writer. Neither controller grant alters the Graph.</semanticate:observation>
+  </semanticate:discovery>
+  <semanticate:proposal id="SRIC-Proposal-ColdLocation" inResponseTo="SRIC-Reserved" requiresAuthorisation="Architect">
+    <semanticate:objective>Disposition for SRIC-B2 when a legacy address or cold rename has no admitted resident, Workspace route or valid stored hint.</semanticate:objective>
+    <semanticate:alternatives>Keep exact unavailable diagnostics and let an explicit eligible source opening recover access, or commission a separate design for verified local re-location. A durable background identity index would need its own consistency and privacy policy. The current recommendation is the explicit bounded recovery path.</semanticate:alternatives>
+    <semanticate:status>Architectural disposition pending only if transparent cold recovery is required. Existing exact reads, edit, copy and independent Save continue within the admitted profile.</semanticate:status>
+  </semanticate:proposal>
+  <semanticate:review-request id="SRIC-ReviewRequest" inResponseTo="SRIC-Acceptance" authority="Architect">
+    <semanticate:status>Pending independent architectural review. PR #16 remains draft. Workstream evidence and open P0/P1 cases are listed in scenarios.md and qualification.md.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

@@ -9,6 +9,7 @@
  */
 import { captureSemanticValue, equalSemanticValues } from './semantic-json.ts';
 import type {
+  AssemblyPropertySeed,
   Diagnostics,
   AnnotationType,
   Mark,
@@ -166,7 +167,7 @@ class SemanticPlan {
     return edit;
   }
   /** Share the single-Block path with lexical edits. Additional participants carry only semantics. */
-  prepareOwnerEdit(): Edit {
+  prepareOwnerEdit(): Extract<Edit, { text: BlockEdit }> {
     const [text, ...participants] = this.blocks.values();
     if (!text) throw Error('Missing semantic participant');
     return { text, participants, semantics: this.patch };
@@ -472,6 +473,37 @@ export class StandoffCatalogue {
     record: StandoffProperty,
     source: 'authoring' | 'restoration' = 'authoring',
   ): Edit {
+    const plan = new SemanticPlan();
+    this.#stagePropertyCreation(plan, record, source, this.#host.requireActiveTextBlock);
+    return plan.prepareOwnerEdit();
+  }
+  /** Prepare one patch for an authored structural assembly. Only the provided
+   * staged Block resolver may supply text. Header identities and ranks advance
+   * in the receiving owner and segment ranks stay relative to their header. */
+  prepareAssemblyStandoff(
+    drafts: readonly AssemblyPropertySeed[],
+    requireNewTextBlock: CatalogueHost['requireActiveTextBlock'],
+  ): ReturnType<SemanticPlan['prepareOwnerEdit']> | undefined {
+    if (!drafts.length) return;
+    const plan = new SemanticPlan();
+    for (const draft of drafts) {
+      const id = this.#host.allocateSemanticId();
+      this.#stagePropertyCreation(plan, {
+        ...draft, id, document: this.document, order: id,
+        segments: draft.segments.map((segment, index) => ({
+          ...segment, id: index ? this.#host.allocateSemanticId() : id,
+        })),
+      }, 'authoring', requireNewTextBlock);
+    }
+    return plan.prepareOwnerEdit();
+  }
+  /** Validate a header and all its extents into the supplied detached patch. */
+  #stagePropertyCreation(
+    plan: SemanticPlan,
+    record: StandoffProperty,
+    source: 'authoring' | 'restoration',
+    requireTextBlock: CatalogueHost['requireActiveTextBlock'],
+  ) {
     const { id, type, order, document } = record;
     if (document !== this.document || !Number.isSafeInteger(id) || id < 1 || this.#headers.has(id))
       throw Error('Invalid Property identity');
@@ -484,7 +516,7 @@ export class StandoffCatalogue {
         : { kind: supplied.kind };
     if (Object.keys(supplied).some((key) => !Object.hasOwn(owner, key)))
       throw Error('Invalid Property owner fields');
-    if (owner.kind === 'block') this.#host.requireActiveTextBlock(owner.block);
+    if (owner.kind === 'block') requireTextBlock(owner.block);
     else if (owner.kind !== 'document') throw Error('Invalid Property owner');
     const header: StandoffHeader = captureHeaderForHistory({
       id,
@@ -497,7 +529,7 @@ export class StandoffCatalogue {
     });
     if (source === 'restoration') this.#headerSourceIndexes.set(header, this.#headers.size);
     requireAdmittedPropertyValue(policy, header.value);
-    const plan = new SemanticPlan();
+    if (!record.segments.length) throw Error('Missing semantic participant');
     plan.patch.headers.push({ after: header });
     const seen = new Set<number>();
     for (const segment of record.segments) {
@@ -510,10 +542,9 @@ export class StandoffCatalogue {
       // Property and Segment IDs stay positive, including at the maximum safe wire handle.
       const key = localMarkKey(id, seen.size ? undefined : header.id);
       const binding = { id, property: header.id, key, order, block, sourceIndex: seen.size };
-      this.#prepareSegmentCreation(plan, header, binding, anchor, policy);
+      this.#prepareSegmentCreation(plan, header, binding, anchor, policy, requireTextBlock);
       seen.add(id);
     }
-    return plan.prepareOwnerEdit();
   }
   /** Stage the new local extent and its header membership for simultaneous installation. */
   #prepareSegmentCreation(
@@ -522,8 +553,9 @@ export class StandoffCatalogue {
     binding: SegmentBinding,
     anchor: StandoffAnchor,
     policy = this.#host.resolveAnnotationPolicy(header.type),
+    requireTextBlock = this.#host.requireActiveTextBlock,
   ) {
-    const state = this.#host.requireActiveTextBlock(binding.block);
+    const state = requireTextBlock(binding.block);
     const after = prepareLocalMark(header, binding, anchor, state, policy);
     plan.patch.bindings.push({ after: binding });
     plan.getOrAddBlockParticipant(state).properties.push({ kind: 'created', after });

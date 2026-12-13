@@ -26,6 +26,7 @@ import type {
 import { createRouteOwnership } from './route-ownership.mts';
 import { createWorkingImages } from './working-images.mts';
 import { createCabinetPersistence } from './cabinet-persistence.mts';
+import type { BlockBindingAddress } from '@metamorphosis/chrysalis-i1/edition';
 import { createAdmissionObservations } from './admission-observation.mts';
 export type * from './resource-contracts.mts';
 /** Return Cabinet, publication and resource-session capabilities for any registered participant. */
@@ -51,6 +52,55 @@ export function createResourceService(
   );
   // Current accepted Save and Adoption operations. Reads, mounts and background queries do not change this count.
   let operations = 0;
+  /** Borrow an exact source from the existing resolver on explicit demand.
+   * Native acquisition verifies its owner and Block at the resident or a known
+   * location. The receiving client, Cabinet activation and caller each bound
+   * the borrow. Retiring any one releases only this read lease and its callbacks. */
+  /* <site id="realignment.borrow-qualified-document-source" contributes="assertion:RealignmentBindingPersistenceContinuity assertion:RealignmentInstrumentScopedDelivery"/> */
+  async function borrowBlockSource(receiver: ResourceClient, source: BlockBindingAddress, lifetime: AbortSignal) {
+    const cabinet = cabinets.current;
+    const activation = cabinets.knowledgeActivation;
+    if (!cabinet || !activation || !clients.has(receiver) || receiver.blockBindingScope !== source.scope ||
+      receiver.lease.owner === source.owner) throw Error('Source belongs to a different Cabinet or Document scope');
+    lifetime.throwIfAborted();
+    activation.signal.throwIfAborted();
+    const ref = { owner: source.owner, id: source.block };
+    const resident = cabinet.resolver.currentResidentLocation(source.owner);
+    const hints = resident ? [resident] : [...new Set([
+      ...cabinet.workspace.routes.filter(route => route.document.owner === source.owner).map(route => route.key),
+      source.hint,
+    ].filter((key): key is string => typeof key === 'string'))];
+    if (!hints.length) throw Error('Source location unavailable');
+    const receivingLifetime = new AbortController();
+    const stopReceiver = receiver.lease.onClose(() => receivingLifetime.abort());
+    const signal = AbortSignal.any([lifetime, activation.signal, receivingLifetime.signal]);
+    let delivered = false;
+    try {
+      for (const key of hints) {
+        try {
+          const lease = await cabinet.resolver.openReadOnlyResource(key, ref, signal);
+          if (signal.aborted || !clients.has(receiver)) {
+            lease.close();
+            throw Error('Source request retired');
+          }
+          const retire = () => lease.close();
+          signal.addEventListener('abort', retire, { once: true });
+          lease.onClose(() => {
+            signal.removeEventListener('abort', retire);
+            stopReceiver();
+          });
+          delivered = true;
+          return lease;
+        } catch (error) {
+          signal.throwIfAborted();
+          if (resident || hints.length === 1) throw error;
+        }
+      }
+      throw Error('Exact source unavailable at the admitted locations');
+    } finally {
+      if (!delivered) stopReceiver();
+    }
+  }
   async function resolveModel(
     request: ResourceRequest,
     cabinet?: PreparedCabinet,
@@ -153,6 +203,10 @@ export function createResourceService(
           return claim.id;
         },
         key: model.key,
+        get blockBindingScope() {
+          if (!draft && cabinet && cabinets.current === cabinet && clients.has(client) && !lease.closed)
+            return cabinet.blockBindingScope;
+        },
         get savedSource() {
           if (!cabinet || !clients.has(client)) return;
           if (draft?.savedSource) return { ...draft.savedSource, activation: cabinet.id };
@@ -288,6 +342,7 @@ export function createResourceService(
       ownership.abandonRoute(grant, cabinets.root(), routeId);
     },
     acquire,
+    borrowBlockSource,
     isClient,
     wouldDiscard,
     save,

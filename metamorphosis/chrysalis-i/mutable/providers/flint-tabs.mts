@@ -18,13 +18,16 @@ import type {
   ApplicationInstance,
 } from '@metamorphosis/chrysalis-i1/desktop';
 import {
-  mountEditionOccurrence,
+  mountEditionOccurrence, blockCopyReaderForLease, captureBlockCopy, commitBlockCopy,
+  blockBindingType, isBlockBindingAddress, readCopySourceBlocks,
+  type BlockBindingPanelPort,
   type MountedEdition,
   type EditionPresentationServices,
 } from '@metamorphosis/chrysalis-i1/edition';
 import { dialog } from '../../host/window-controls.mjs';
 import { action, el, report } from '../ui.mjs';
 import type { FlintWindow } from './flint-window.mts';
+import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block-bindings.mts';
 import { readFlintState, readResourceOffer } from './flint-state.mts';
 /** One bound file operation. Save/Adoption can borrow this handle without access to
  * the tab collection, DOM projection or public context publication. */
@@ -41,6 +44,8 @@ interface FlintTab {
   /** Per-occurrence scrolling container. */ pane: HTMLElement;
   /** The public presentation and its current logical caret. */ view: MountedEdition;
   /** Revokes this tab's admission callback before its client retires. */ cancelAdmission?: () => void;
+  /** Releases this source's availability to borrowers before the tab lease closes. */
+  withdrawBindingSource?: () => void;
   /** This tab's selectable title. */ button: HTMLButtonElement;
 }
 /** Build an empty tab owner. Subsequent restore or open attempts enrol cleanup before
@@ -55,6 +60,7 @@ export function createFlintTabs(
   const { tabbar, reading, title, fidelity } = window;
   const tabs = new Set<FlintTab>(),
     unresolved = new Set(initialRoutes ?? []);
+  const bindings = createFlintBlockBindings();
   let active: FlintTab | undefined;
   // Only explicit tab choices and open requests advance this sequence. A late
   // acquisition can supply a background tab without reversing a newer user choice.
@@ -140,6 +146,18 @@ export function createFlintTabs(
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
             savedReferenceSource: () => client?.savedSource,
+            blockBinding: client.blockBindingScope ? {
+              observe: (address, mount, unavailable) => bindings.observe(address, {
+                receivingScope: client?.blockBindingScope,
+                borrow: client && resources.borrowBlockSource
+                  ? lifetime => resources.borrowBlockSource!(client!, address, lifetime) : undefined,
+                mount, unavailable,
+              }),
+              unlink: binding => unlinkFlintBlockBinding(lease, binding),
+              detach(binding, source, root) {
+                return commitBlockCopy(lease, captureBlockCopy(blockCopyReaderForLease(source), root), binding);
+              },
+            } : undefined,
           });
           view = mounted;
           return mounted.close;
@@ -179,6 +197,7 @@ export function createFlintTabs(
       }
       tabbar.append(tab.button);
       tabs.add(tab);
+      tab.withdrawBindingSource = bindings.register(client);
       const showDirty = () => {
         label.textContent = tab.file.client.name + (tab.file.client.lease.dirty ? ' •' : '');
       };
@@ -191,6 +210,7 @@ export function createFlintTabs(
       return tab;
     } catch (error) {
       constructing?.cancelAdmission?.();
+      constructing?.withdrawBindingSource?.();
       if (constructing) {
         if (active === constructing) {
           active = priorSelection;
@@ -219,6 +239,7 @@ export function createFlintTabs(
       active = undefined;
     }
     t.cancelAdmission?.();
+    t.withdrawBindingSource?.();
     tabs.delete(t);
     t.file.client.release(keep);
     t.button.remove();
@@ -330,13 +351,86 @@ export function createFlintTabs(
     const tab = [...tabs].find((t) => t.file === file);
     if (tab) await closeTab(tab, true);
   }
+  /** Resolve a local ID against the active receiving composition before
+   * lending any command to its alternate presenter. */
+  function selectedPlacement(placement: string) {
+    const client = current().file.client;
+    const lease = client.lease, ref = { owner: lease.owner, id: placement };
+    if (lease.type(ref) !== blockBindingType) throw Error('Choose an active receiving binding');
+    const address = lease.settings(ref);
+    if (!isBlockBindingAddress(address)) throw Error('Invalid source address');
+    return { client, lease, ref, address };
+  }
+  const bindingControls: BlockBindingPanelPort = {
+    selectSource() {
+      const { file, view } = current();
+      return bindings.select(file.client, view.activeTarget(), false);
+    },
+    receiving() {
+      const { client } = current().file;
+      const { lease } = client;
+      const placements = lease.targets(lease.root, 'content')
+        .filter(ref => lease.type(ref) === blockBindingType).map(ref => ref.id);
+      return { owner: lease.owner, label: client.name, placements };
+    },
+    placementSource(placement) { return selectedPlacement(placement).address; },
+    async inspectSource(source, lifetime) {
+      const ref = { owner: source.owner, id: source.block };
+      const opened = [...tabs].find(tab =>
+        tab.file.client.blockBindingScope === source.scope && tab.file.client.lease.owner === source.owner);
+      if (opened) {
+        readCopySourceBlocks(opened.file.client.lease, ref);
+        return { readOnly: false };
+      }
+      if (!resources.borrowBlockSource) throw Error('Source reader unavailable');
+      const reader = await resources.borrowBlockSource(current().file.client, source, lifetime);
+      try { readCopySourceBlocks(reader, ref); return { readOnly: true }; }
+      finally { reader.close(); }
+    },
+    navigateSource(source) {
+      const tab = [...tabs].find(tab =>
+        tab.file.client.blockBindingScope === source.scope && tab.file.client.lease.owner === source.owner);
+      if (!tab) throw Error('Open the source Document to navigate to its authoring surface');
+      const sourceRef = { owner: source.owner, id: source.block };
+      const [root, leaf] = readCopySourceBlocks(tab.file.client.lease, sourceRef);
+      select(tab);
+      if (!tab.view.focusBlock(leaf ?? root)) throw Error('Source Block has no current surface');
+    },
+    bind() { return bindings.insert(current().file.client); },
+    duplicate() { return bindings.duplicate(current().file.client); },
+    unlink(placement) {
+      const { lease, ref } = selectedPlacement(placement);
+      return unlinkFlintBlockBinding(lease, ref);
+    },
+    async detach(placement, lifetime) {
+      const { client, lease, ref, address } = selectedPlacement(placement);
+      if (!resources.borrowBlockSource) throw Error('Source reader unavailable');
+      const revision = lease.revision, epoch = lease.epoch;
+      const reader = await resources.borrowBlockSource(client, address, lifetime);
+      try {
+        lifetime.throwIfAborted();
+        if (current().file.client !== client || lease.epoch !== epoch || lease.revision !== revision)
+          throw Error('Receiving placement changed before copying');
+        return commitBlockCopy(lease, captureBlockCopy(blockCopyReaderForLease(reader),
+          { owner: address.owner, id: address.block }), ref);
+      } finally { reader.close(); }
+    },
+  };
+
   return {
     instance,
+    bindingControls,
     restoreTabs,
     openTab,
     performFileWork,
     selectStoredBinding,
     finishAdoption,
+    selectBindingSource(composed: boolean) {
+      const { file, view } = current();
+      bindings.select(file.client, view.activeTarget(), composed);
+    },
+    insertBinding: () => bindings.insert(current().file.client),
+    duplicateBlock: () => bindings.duplicate(current().file.client),
     currentFile: () => current().file,
     currentEdition: () => active?.view,
     currentTarget: () => current().view.activeTarget(),

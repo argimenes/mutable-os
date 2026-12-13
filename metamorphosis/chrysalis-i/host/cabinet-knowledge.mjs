@@ -13,8 +13,8 @@ import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
 import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
-import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { discoverSemanticRecords, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
+import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
 function authorityError(code, message, cause) {
@@ -110,7 +110,9 @@ export function openCabinetKnowledge(root) {
       inspect(kind, id, source) {
         verifyCurrentStore();
         historicalGuid(id);
-        if (source && (kind !== 'claims' || !['codex/claim-reference', 'codex/trait-reference'].includes(source)))
+        const historicalClaim = kind === 'claims' && ['codex/claim-reference', 'codex/trait-reference'].includes(source);
+        const historicalAssociation = kind === 'relationships' && source === historicalRelationshipSource;
+        if (source && !historicalClaim && !historicalAssociation)
           throw Error('Unsupported historical Knowledge namespace');
         if (kind === 'entities') {
           const { entity, revision: consistency } = foundation.entities({ op: 'get', id });
@@ -139,6 +141,83 @@ export function openCabinetKnowledge(root) {
           rows: db.prepare('SELECT guid AS id,name,typename,revision,deletedUtc FROM Entity e WHERE ' +
             filter + ' ORDER BY ' + order[sort] + ',e.guid LIMIT ? OFFSET ?').all(...args, limit, offset).map(asRecord),
         }))());
+      },
+      /** Read a bounded semantic page in this Cabinet. The lexical reader stays independent. */
+      inquireClaims(query) {
+        verifyCurrentStore();
+        return inquireCabinetClaims(foundation, query);
+      },
+      /** Commit one explicit draft through the existing canonical ledger.
+       * The captured participation supplies attribution, distinct from Subject or AccordingTo. */
+      /* <site id="realignment.cabinet-claim-commit" contributes="assertion:RealignmentClaimTraitAuthorship assertion:RealignmentIndependentDomainExistence"/> */
+      commitClaim(change, eligible, participation, verifyEvidence) {
+        verifyCurrentStore();
+        if (change?.cabinet !== cabinet) throw Error('Choose the active Cabinet');
+        const { id, operationId, expected, kind, expression } = change;
+        guid(id);
+        guid(operationId);
+        if (kind !== null && typeof kind !== 'string' || expression !== null && typeof expression !== 'string')
+          throw Error('Supply a Claim kind and expression, or null');
+        if (expected !== null && (!Number.isSafeInteger(expected) || expected < 0))
+          throw Error('Expected Claim revision required');
+        const incidences = rows => {
+          if (!Array.isArray(rows) || rows.length > 100) throw Error('Claim incidence budget exceeded');
+          return rows.map(row => {
+            if (!isCabinetKnowledgeTarget(row.target, 'entities') || row.target.cabinet !== cabinet)
+              throw Error('Choose an Entity in this Cabinet');
+            return { guid: guid(row.id), role: row.role, entityGuid: row.target.id };
+          });
+        };
+        const evidence = change.evidenceEdits;
+        if (evidence !== undefined && (!Array.isArray(evidence) || evidence.length > 12))
+          throw Error('Claim evidence amendment limit exceeded');
+        const evidenceEdits = evidence?.map(entry => {
+          const { id, op, expected, passage } = entry;
+          guid(id);
+          if (!['add', 'update', 'remove'].includes(op) ||
+              (op === 'add' ? expected !== null : !Number.isSafeInteger(expected) || expected < 0))
+            throw Error('Invalid Claim evidence amendment or revision');
+          if (op === 'remove') return { guid: id, op, expectedRevision: expected };
+          if (!passage?.binding || !/^[a-f0-9]{64}$/.test(passage.binding.token) ||
+              typeof passage.quote !== 'string' || passage.quote.length > 16384 ||
+              !Number.isSafeInteger(passage.startIndex) || !Number.isSafeInteger(passage.endIndex) ||
+              passage.startIndex < 0 || passage.endIndex <= passage.startIndex ||
+              passage.quote.length !== passage.endIndex - passage.startIndex)
+            throw Error('Choose an exact nonempty saved passage');
+          return { guid: id, op, expectedRevision: expected, resourceGuid: passage.binding.document,
+            blockGuid: passage.block, sourceContentHash: passage.binding.token,
+            startIndex: passage.startIndex, endIndex: passage.endIndex, coordinate: 'utf16',
+            authoredPropertyId: null, excerpt: passage.quote, ...(op === 'add' ? { evidenceKind: 'quotation' } : {}) };
+        });
+        const prior = foundation.operationOutcome(operationId);
+        if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
+        const retry = prior.status === 'committed';
+        const actor = retry ? undefined : participation?.actor;
+        if (!retry && !actor) throw Error('Select a Profile with a declared Actor before committing.');
+        const check = () => {
+          eligible();
+          verifyCurrentStore();
+          participation?.check();
+          if (!retry) {
+            participation.checkOrigin();
+            if (evidenceEdits?.some(edit => edit.op !== 'remove')) {
+              if (!verifyEvidence) throw Error('A verified saved passage is required');
+              verifyEvidence();
+            }
+          }
+        };
+        const result = foundation.semantics({
+          op: 'commit-claim', recordType: 'Claim', guid: id, operationId,
+          actorGuid: retry ? prior.actorGuid : actor.id,
+          expectedRevision: expected, kind, expression,
+          participants: incidences(change.participants), qualifiers: incidences(change.qualifiers),
+          ...(evidenceEdits?.length ? { evidenceEdits } : {}),
+        }, check, actor);
+        const record = result.record;
+        return { committed: !retry, record: {
+          id: record.guid, target: cabinetKnowledgeTarget(cabinet, 'claims', record.guid),
+          expression: record.expression, revision: record.revision,
+        } };
       },
       /** Admit the opted-in plain fields through canonicalEntities. The ledger
        * checks activation in the transaction and commits the receipt with the

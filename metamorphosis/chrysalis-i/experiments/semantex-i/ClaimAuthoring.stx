@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="ClaimAuthoring" controller="ClaimAuthoringController" lifetime="InstrumentInstance">
+  <!-- Architect-supplied static source. Catalogue and ordinary components/controllers/ports are explicit companion contracts; no authority is granted by markup. -->
+  <stx:realises assertion="assertion:RealignmentClaimTraitAuthorship" />
+  <stx:realises assertion="assertion:RealignmentDraftCommandBoundary" />
+  <stx:realises assertion="assertion:RealignmentIndependentDomainExistence" />
+  <stx:realises assertion="assertion:RealignmentSemantexAuthorityFidelity" />
+  <stx:presentation>
+    <InstrumentPanel title="Author a Claim or Trait" stx:bind-status="controller.panelStatus">
+      <ClaimDraftFields stx:bind-draft="controller.draft" stx:bind-onChange="controller.changeHeader" stx:bind-enabled="controller.canEditDraft" />
+      <IncidenceEditor title="Participants — roles in the statement" stx:bind-rows="controller.participants" stx:bind-onChange="controller.editParticipant" stx:bind-onAdd="controller.addParticipant" stx:bind-enabled="controller.canEditDraft" />
+      <IncidenceEditor title="Qualifiers — type, characteristic and context" stx:bind-rows="controller.qualifiers" stx:bind-onChange="controller.editQualifier" stx:bind-onAdd="controller.addQualifier" stx:bind-enabled="controller.canEditDraft" />
+      <EvidenceFields stx:bind-state="controller.evidence" stx:bind-onChange="controller.changeEvidence" stx:bind-enabled="controller.canEditEvidence" />
+      <CommitControls stx:bind-state="controller.commitState" stx:bind-canCommit="controller.canCommit" stx:bind-canRecover="controller.canRecover" stx:bind-onCommit="controller.commit" stx:bind-onCancel="controller.cancel" stx:bind-onRecover="controller.recover" />
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

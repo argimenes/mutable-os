@@ -1,0 +1,119 @@
+{
+  "instrument": "ClaimInquiry",
+  "source": "ClaimInquiry.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:RealignmentRoleAwareInquiry",
+      "line": 4,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentInquiryInstrumentAccess",
+      "line": 5,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentInstrumentScopedDelivery",
+      "line": 6,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentSemantexAuthorityFidelity",
+      "line": 7,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentBoundedWorkPreservation",
+      "line": 8,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "Realignment.BoundedQueryPage",
+    "Realignment.CardinalFiveRoles",
+    "Realignment.FlintOrdinaryWork",
+    "Realignment.LatestQueryAndCitation",
+    "Realignment.LexicalVersusSemantic",
+    "Realignment.LocalSourcePropagationWork",
+    "Realignment.OptionalEvidenceInquiry",
+    "Realignment.ReadOnlyBinding",
+    "Realignment.RoleQualifierIndependence",
+    "Realignment.SameGuidDifferentCabinet",
+    "Realignment.SemantexStockIsolation",
+    "Realignment.SemantexTypedComposition",
+    "Realignment.ViewRetirementIsNotUnlink",
+    "RealignmentCompletion.BindingPopulationEconomy",
+    "RealignmentCompletion.ClosePaneAcknowledgement",
+    "RealignmentCompletion.NonPresentedSource"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 15,
+      "column": 5,
+      "generatedLine": 24
+    },
+    {
+      "element": "QueryCriteria",
+      "line": 16,
+      "column": 7,
+      "generatedLine": 25
+    },
+    {
+      "element": "ClaimQueryResults",
+      "line": 17,
+      "column": 7,
+      "generatedLine": 26
+    },
+    {
+      "element": "ClaimInspection",
+      "line": 18,
+      "column": 7,
+      "generatedLine": 27
+    },
+    {
+      "element": "CommandButton",
+      "line": 19,
+      "column": 7,
+      "generatedLine": 28
+    }
+  ],
+  "declarations": [
+    {
+      "id": "knowledgeChanges",
+      "kind": "observe",
+      "line": 10,
+      "column": 5,
+      "adapter": "KnowledgeCommitObservation",
+      "anchor": "anchor:knowledge.reader-observe",
+      "scope": "InstrumentInstance",
+      "policy": "IndependentConsumerLifetime",
+      "generatedLine": 14
+    },
+    {
+      "id": "page",
+      "kind": "resource",
+      "line": 11,
+      "column": 5,
+      "adapter": "RoleAwareClaimRead",
+      "anchor": "anchor:realignment.claim-inquiry-read",
+      "scope": "InstrumentInstance",
+      "policy": "LatestEligibleIntent",
+      "generatedLine": 15
+    },
+    {
+      "id": "inspection",
+      "kind": "resource",
+      "line": 12,
+      "column": 5,
+      "adapter": "ExactClaimRead",
+      "anchor": "anchor:realignment.claim-inspection-read",
+      "scope": "InstrumentInstance",
+      "policy": "LatestEligibleIntent",
+      "generatedLine": 16
+    }
+  ]
+}

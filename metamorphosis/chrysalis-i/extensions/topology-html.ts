@@ -9,58 +9,15 @@
  * [Reactive root](../../ontology/glossary.md#term-reactive-root) — Solid owner collecting effects and child cleanup.
  * [Active tab](../../ontology/glossary.md#term-active-tab) — occurrence-local choice of which child to mount.
  */
-import type { createViews, ViewPort } from '../html.ts';
+import type { createViews } from '../html.ts';
 import { createRoot, createRenderEffect, createSignal, onCleanup } from 'solid-js';
 import { composite } from './topology.ts';
 
-function appendElement<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  parent: HTMLElement,
-  text?: string,
-) {
-  const elementNode = parent.ownerDocument.createElement(tag);
-  if (text) {
-    elementNode.textContent = text;
-  }
-  parent.append(elementNode);
-  return elementNode;
-}
-function appendCompositeFrame(port: ViewPort, fallback: string) {
-  const section = appendElement('section', port.host);
-  section.className = 'composite';
-  appendElement('h3', section, String(port.settings().label ?? fallback));
-  return section;
-}
-function appendActionButton(parent: HTMLElement, label: string, run: () => void) {
-  const control = appendElement('button', parent, label);
-  control.onclick = run;
-  return control;
-}
-/** Install container, margin, grid and tab-row views; each reads only its declared roles
- * and routes editing or entry requests back through its port. */
+import { appendElement, appendCompositeFrame, appendActionButton, installContainerView } from './container-html.ts';
+
+/** Install the remaining laboratory compositions and the shared container presenter. */
 export function installTopologyViews(views: ReturnType<typeof createViews>) {
-  /** A container presents its current content role. Only a structural notification can change
-   * whether there are enough children to offer a reorder. */
-  views.register(composite.container, (port) => {
-    const section = appendCompositeFrame(port, 'Container');
-    const list = appendElement('div', section);
-    port.children('content', list);
-    const move = appendActionButton(section, 'Move first Block to end', () => {
-      const children = port.targets('content');
-      try {
-        port.moveChild('content', children[0], children.length - 1);
-        status.textContent = '';
-      } catch (error) {
-        status.textContent = String(error);
-      }
-    });
-    const status = appendElement('output', section);
-    function refreshMoveButton() {
-      move.hidden = port.targets('content').length < 2;
-    }
-    refreshMoveButton();
-    port.onStructure(refreshMoveButton);
-  });
+  installContainerView(views);
   /** Each lane exposes its own children and an explicit entry control. Labels select the lane’s
    * first child without altering its membership. */
   views.register(composite.margin, (port) => {

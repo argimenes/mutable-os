@@ -34,6 +34,8 @@ interface RootGrant {
   /** Revocable authority for this activation only. */ id: string;
   /** Repeatable selection used on a later launch. */ choice: string;
   /** Directory label. */ name: string;
+  /** Opaque identity of the verified local Cabinet and marker, stable across pathname changes. */
+  blockBindingScope?: string;
 }
 export interface SelectedFile {
   /** Original user-authorised selection, when obtained externally. */ choice?: string;
@@ -125,6 +127,8 @@ export interface ResourceClient {
   };
   /* <site id="sdk.optional-route" declares="assertion:FirstSaveAdmission"/> */
   /** Optional canonical Workspace route ID. */ route?: string;
+  /** Local scope for this live native Cabinet client. External copies receive no scope. */
+  readonly blockBindingScope?: string;
   /** Relative key of the Cabinet file, absent for external resources. */ key?: string;
   /** Acknowledged Cabinet file binding for historical inspection, when available. */
   readonly savedSource?: {
@@ -167,6 +171,10 @@ export interface ParticipantResources
     ResourceService,
     'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'adopt' | 'list'
   > {
+  /** Borrow a qualified non-presented reader while the receiving client,
+   * Cabinet activation and caller lifetime all remain eligible. */
+  borrowBlockSource?(receiver: ResourceClient, source: import('../extensions/block-binding.mts').BlockBindingAddress,
+    lifetime: AbortSignal): Promise<Resource>;
   /** Resolve installed types for rendering and navigation. Installers keep their own registry. */
   readonly media: {
     /** Live resolution of installed Block, property and annotation types for a participant. */

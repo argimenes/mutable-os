@@ -409,3 +409,42 @@ test('throwing and rejecting route diagnostics preserve subsequent callbacks and
   assert.equal(delivered.length, 1);
   await fixture.host.shutdown();
 });
+
+/** A receiving client is the upper bound of its borrow, even when its caller's
+ * signal remains live. Releasing that client must leave the independent peer
+ * reader and source writer in the same resident. */
+test('a binding reader retires with its receiving client while the source peers stay eligible', async () => {
+  const f = await openFixture();
+  const source = await f.open({ key: 'source.ink', create: true });
+  const receiver = await f.open({ key: 'receiver.ink', create: true });
+  const peer = await f.open({ key: 'peer.ink', create: true });
+  const caller = new AbortController();
+  const target = source.lease.first;
+  source.lease.editor(target).dispatch({ kind: 'replace', start: 0, end: 0, text: 'Live source.' }, source.lease.revision);
+  await f.services.save(source);
+  const address = { scope: source.blockBindingScope, owner: source.lease.owner,
+    block: source.lease.first.id, hint: source.key };
+  const borrow = client => f.services.participants.borrowBlockSource(client, address, caller.signal);
+  const reader = await borrow(receiver);
+  const independent = await borrow(peer);
+  try {
+    receiver.release(true);
+    assert.equal(caller.signal.aborted, false);
+    assert.equal(reader.closed, true);
+    assert.equal(independent.closed, false);
+    assert.equal(independent.epoch, source.lease.epoch);
+    source.lease.editor(target).dispatch({ kind: 'replace', start: 0, end: 0, text: 'Still ' }, source.lease.revision);
+    assert.equal(independent.editor(target).read(), 'Still Live source.');
+    caller.abort();
+    assert.equal(independent.closed, true);
+    assert.equal(source.lease.closed, false);
+  } finally {
+    caller.abort();
+    reader.close();
+    independent.close();
+    receiver.release(true);
+    peer.release(true);
+    source.release(true);
+    await f.host.shutdown();
+  }
+});

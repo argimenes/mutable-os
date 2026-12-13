@@ -11,6 +11,7 @@ import { installScholarlyBlocks, relativeSizeScale } from './scholarly.mjs';
 import { editionProperties, readableTypes } from './vocabulary.mjs';
 import { registerScholarlyUnderline } from './ink-strokes.mjs';
 export { registerScholarlyUnderline } from './ink-strokes.mjs';
+import { isRelationshipReference } from './knowledge-reference.mjs';
 import { isHistoricalTraitId } from './trait-reference.mjs';
 export { createArchiveTraitReader } from './archive-traits.mjs';
 export { editionProperties } from './vocabulary.mjs';
@@ -22,6 +23,7 @@ export const scholarlyTypes = Object.freeze({
   'codex/document-reference': editionProperties.documentReference,
   'codex/claim-reference': editionProperties.claimReference,
   'codex/trait-reference': editionProperties.traitReference,
+  'codex/meta-relation-reference': editionProperties.relationshipReference,
   'block/font/size': editionProperties.relativeSize,
   'tei/core/date': editionProperties.teiDate,
   'codex/time-reference': editionProperties.timeReference,
@@ -69,7 +71,9 @@ export function installLegacyMediaProviders(registry) {
         validateValue:
           key === editionProperties.traitReference
             ? isHistoricalTraitId
-            : key === editionProperties.relativeSize
+            : key === editionProperties.relationshipReference
+              ? isRelationshipReference
+              : key === editionProperties.relativeSize
               ? (value) => value === null || relativeSizeScale(value) !== undefined
               : undefined,
       }),
@@ -103,6 +107,7 @@ export function installLegacyMediaViews(views, emphasis) {
     'var(--ink-trait, blue)',
     emphasis,
   );
+  registerScholarlyUnderline(views, editionProperties.relationshipReference, 'var(--ink-relationship, #94632b)', emphasis);
   views.register('legacy/image@1', (port) => {
     const { alt, title, url } = port.settings();
     const caption = port.host.ownerDocument.createElement('figcaption');

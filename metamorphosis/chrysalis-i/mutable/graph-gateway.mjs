@@ -14,12 +14,14 @@ export const graphGatewayKey = 'mutable/graph-gateway@1';
 export const graphRead = 'mutable/knowledge-reader@1';
 export const graphReconcile = 'mutable/reference-reconciler@1';
 export const graphWrite = 'mutable/entity-writer@1';
+export const graphClaimWrite = 'mutable/claim-writer@1';
 const acceptsReader = value => typeof value?.resolve === 'function' && typeof value?.observe === 'function';
 const graphReader = defineServiceCapability(graphRead, acceptsReader);
 const graphReconciler = defineServiceCapability(graphReconcile, value =>
   acceptsReader(value) && typeof value?.confirmReference === 'function');
 const graphWriter = defineServiceCapability(graphWrite, value =>
   acceptsReader(value?.reader) && typeof value.entityWriter?.write === 'function');
+const claimWriter = defineServiceCapability(graphClaimWrite, value => typeof value?.commitClaim === 'function');
 
 /** Register independently callable roles around the existing Cabinet bridge.
  * Participation is optional for reads and consulted synchronously for writes. */
@@ -27,7 +29,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
   return {
     key: graphGatewayKey,
     title: 'Graph Gateway',
-    resident: { provides: [graphRead, graphReconcile, graphWrite] },
+    resident: { provides: [graphRead, graphReconcile, graphWrite, graphClaimWrite] },
     start(context) {
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
       const shared = createSharedKnowledgeReads(lifetime);
@@ -84,6 +86,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         const activation = current();
         const scope = activation ? AbortSignal.any([signal, activation.signal]) : signal;
         const direct = acquire(scope, role);
+        if (role === 'claim-writer') return Object.freeze(direct);
         if (!activation) return direct.reader
           ? Object.freeze({ ...direct, reader: Object.freeze({ ...direct.reader, lifetime: scope }) })
           : Object.freeze({ ...direct, lifetime: scope });
@@ -141,6 +144,12 @@ export function createGraphGateway(transport, current, participationFrom, allowM
               method: 'search', family, args: worker => [family, page, worker], keyArgs: page,
             }, request);
           },
+          inquireClaims(query, request) {
+            const page = structuredClone(query);
+            return readShared({
+              method: 'inquireClaims', family: 'claims', args: worker => [page, worker], keyArgs: page,
+            }, request);
+          },
           async inspect(family, target, request, source) {
             const key = typeof target === 'string' ? target : structuredClone(target);
             return readShared({
@@ -171,6 +180,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         graphReader.provide(borrow => borrowGraph(borrow, 'reader'), scope),
         graphReconciler.provide(borrow => borrowGraph(borrow, 'reconciler'), scope),
         graphWriter.provide(borrow => borrowGraph(borrow, 'writer'), scope),
+        claimWriter.provide(borrow => borrowGraph(borrow, 'claim-writer'), scope),
       ]) };
     },
   };

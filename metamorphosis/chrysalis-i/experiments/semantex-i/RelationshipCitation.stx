@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="RelationshipCitation" controller="RelationshipCitationController" lifetime="InstrumentInstance">
+  <!-- Architect-supplied static source. Catalogue and ordinary components/controllers/ports are explicit companion contracts; no authority is granted by markup. -->
+  <stx:realises assertion="assertion:RealignmentAssociationCitationIdentity" />
+  <stx:realises assertion="assertion:RealignmentRelationshipMarkAdmission" />
+  <stx:realises assertion="assertion:RealignmentRelationshipMarkAuthorship" />
+  <stx:realises assertion="assertion:RealignmentIndependentDomainExistence" />
+  <stx:realises assertion="assertion:RealignmentInstrumentScopedDelivery" />
+  <stx:realises assertion="assertion:RealignmentSemantexAuthorityFidelity" />
+  <stx:declarations>
+    <stx:observe name="knowledgeChanges" source="ports.knowledgeReader" adapter="KnowledgeCommitObservation" onDelta="controller.knowledgeChanged" scope="InstrumentInstance" policy="IndependentConsumerLifetime" />
+    <stx:resource name="page" reader="ports.associationReader" adapter="AssociationDiscoveryRead" intent="controller.queryIntent" scope="InstrumentInstance" policy="LatestEligibleIntent" />
+    <stx:resource name="inspection" reader="ports.associationReader" adapter="ExactAssociationRead" intent="controller.inspectionIntent" scope="InstrumentInstance" policy="LatestEligibleIntent" />
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Relationship citation" stx:bind-status="controller.panelStatus">
+      <AssociationSearch stx:bind-draft="controller.queryDraft" stx:bind-onChange="controller.changeQuery" stx:bind-onRun="controller.runQuery" stx:bind-canRun="controller.canRun" />
+      <AssociationResults stx:bind-state="local.page" stx:bind-onSelect="controller.selectAssociation" stx:bind-onNext="controller.nextPage" stx:bind-onPrevious="controller.previousPage" />
+      <AssociationInspection stx:bind-state="local.inspection" stx:bind-onNavigate="controller.navigateEntity" stx:bind-onWitness="controller.navigateWitness" />
+      <CaptureStatus stx:bind-capture="controller.capture" stx:bind-onCapture="controller.captureSelection" stx:bind-onClear="controller.clearCapture" stx:bind-canCapture="controller.canCapture" />
+      <CitationControls stx:bind-state="controller.commandState" stx:bind-canLink="controller.canLink" stx:bind-canReassign="controller.canReassign" stx:bind-onLink="controller.link" stx:bind-onReassign="controller.reassign" stx:bind-onCancel="controller.cancel" />
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

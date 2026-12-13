@@ -192,7 +192,7 @@ export function createRuntime(
   /** Validate identity, text capability and settings into an unlinked node. Registration and editor binding belong to later admission stages. */
   function buildDetachedNode(
     block: BlockAdmissionRecord,
-    admission: 'restore' | 'create',
+    admission: 'restore' | 'create' | 'seed-authored',
   ): GraphNode {
     const { owner, id, type, text, marks, contentRevision, relationshipRevision } = block;
     const definition = registry.block(type);
@@ -301,6 +301,7 @@ export function createRuntime(
         content.revision,
       );
       node.content = { kind: 'editor', editor };
+      return editor;
     }
   }
   /** Installation toggles live lookup and the writer's matching text capability together.
@@ -430,6 +431,8 @@ export function createRuntime(
       let truncatedBlock: GraphNode | undefined;
       let destinationId: string | undefined;
       let destination: GraphNode | undefined;
+      // Detached text editors participate only after the complete assembly is admitted.
+      const authoredEditors = new Map<string, import('../sdk.ts').Editor>();
       function prepareTruncation() {
         const truncate = plan.truncate;
         if (!truncate) return;
@@ -464,8 +467,14 @@ export function createRuntime(
           {
             getLiveBlock: (id) => requireActiveNode({ owner, id }),
             createDetachedBlock(block) {
-              const node = buildDetachedNode({ ...block, owner }, 'create');
+              const node = buildDetachedNode({ ...block, owner }, plan.standoff ? 'seed-authored' : 'create');
               if (node.ref.id === destinationId) destination = node;
+              if (plan.standoff?.length && node.content.kind === 'seed') {
+                if (authoredEditors.has(node.ref.id)) throw Error('Duplicate new Text Block');
+                const editor = bindNodeContent(node, writer)!;
+                writer.setEditorActive(editor, false);
+                authoredEditors.set(node.ref.id, editor);
+              }
               return node;
             },
             requireRetirableBlock(node) {
@@ -490,8 +499,10 @@ export function createRuntime(
           prepareTruncation,
           origin,
           admit,
+          plan.standoff ? () => writer.prepareAssemblyStandoff(plan.standoff!, id => authoredEditors.get(id)) : undefined,
         );
       } finally {
+        for (const editor of authoredEditors.values()) writer.closeInactiveEditor(editor);
         // A rejected split has no history hold. Successful installation made
         // the new editor active and this release is then a no-op.
         if (destination?.content.kind === 'editor')

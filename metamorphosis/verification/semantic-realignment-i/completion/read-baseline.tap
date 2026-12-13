@@ -1,0 +1,28 @@
+(node:62326) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:62327) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: non-presented read lease shares current source revisions while refusing all native writes
+not ok 1 - non-presented read lease shares current source revisions while refusing all native writes
+  ---
+  duration_ms: 19.528958
+  location: '<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: 'resolver.openReadOnlyResource is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:80:33)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 351.902417

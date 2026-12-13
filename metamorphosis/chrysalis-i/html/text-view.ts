@@ -130,6 +130,8 @@ export interface TextSurface {
   keydown(event: KeyboardEvent): void;
 }
 export interface TextViewOptions {
+  /** Present live source deltas without an input gateway, authoring tools or native editable surface. */
+  readOnly?: boolean;
   /** Use a shaped horizontal CSS-pixel column for vertical entry into another Text Block.
    * Older consumers can continue requesting their scalar-gap transfer policy. */
   navigationScrollport?:HTMLElement;
@@ -237,6 +239,11 @@ export function mountText(
   port.host.append(article);
   // The semantic wrapper contains only the passage. Toolbar/inspector text stays outside its accessible heading.
   const editableSurface = article.querySelector<HTMLElement>('.flow')!;
+  if (options.readOnly) {
+    editableSurface.contentEditable = 'false';
+    editableSurface.setAttribute('aria-readonly', 'true');
+    editableSurface.tabIndex = 0;
+  }
   const projection = createTextProjection(editableSurface, initialText);
   port.onClose(() => projection.dispose());
   const toolbar = article.querySelector('.tools')!;
@@ -313,7 +320,7 @@ export function mountText(
   // One frame repairs live DOM range endpoints and inspector membership.
   // The accepted text patch itself happens synchronously in input.apply.
   function flushPendingMarkProjections() {
-    if (input.composing) {
+    if (input?.composing) {
       return;
     }
     for (const segment of retiredSegments) bridge?.retireSourceSegment(segment);
@@ -366,7 +373,7 @@ export function mountText(
     invalidateLayout: bridge?.geometry.invalidateLayout,
     deferLateLayout: bridge?.deferLateLayout,
   });
-  const input = bindNativeEditingGateway(
+  const input = options.readOnly ? undefined : bindNativeEditingGateway(
     editableSurface,
     projection,
     editor,
@@ -418,8 +425,8 @@ export function mountText(
     return newline < 0 ? 0 : start + newline + 1;
   }
   if (bridge) options.presentation?.(bridge.inspection, port.ref.id);
-  port.navigation?.target(input);
-  options.surface?.({
+  if (input) port.navigation?.target(input);
+  if (input) options.surface?.({
     keydown: input.keydown,
     element: editableSurface,
     occurrence: port.occurrence,
@@ -490,7 +497,7 @@ export function mountText(
     );
     toolbar.append(el);
   }
-  list.addEventListener(
+  if (input) list.addEventListener(
     'click',
     (event) => {
       const target = event.target;
@@ -506,7 +513,7 @@ export function mountText(
     },
     { signal: events.signal },
   );
-  for (const style of styles) {
+  if (input) for (const style of styles) {
     appendToolbarButton('Mark ' + style.type.label, () => {
       const selectionUtf16Range = input.selected();
       if (!selectionUtf16Range || selectionUtf16Range[0] === selectionUtf16Range[1]) {
@@ -523,7 +530,7 @@ export function mountText(
       );
     });
   }
-  for (const kind of ['undo', 'redo'] as const) {
+  if (input) for (const kind of ['undo', 'redo'] as const) {
     appendToolbarButton(kind === 'undo' ? 'Undo' : 'Redo', () => input.history(kind));
   }
   function refreshHistoryAndDirtyIndicators() {
@@ -552,7 +559,9 @@ export function mountText(
         preview.end = rebase(preview.end);
       }
     }
-    input.apply(delta);
+    if (input) input.apply(delta);
+    else if (delta.splice) projection.replaceData(delta.splice.unit,
+      delta.splice.removed.length, delta.splice.inserted);
     for (const header of delta.headers ?? []) {
       changedHeaders.add(header);
       bridge?.prepareHeaderStyle(header);
@@ -602,7 +611,7 @@ export function mountText(
     stopRepartition();
     events.abort();
     release();
-    input.dispose();
+    input?.dispose();
     for (const id of highlightsByMark.keys()) {
       removeHighlight(id);
     }

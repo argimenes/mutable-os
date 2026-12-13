@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="ClaimInquiry" controller="ClaimInquiryController" lifetime="InstrumentInstance">
+  <!-- Architect-supplied static source. Catalogue and ordinary components/controllers/ports are explicit companion contracts; no authority is granted by markup. -->
+  <stx:realises assertion="assertion:RealignmentRoleAwareInquiry" />
+  <stx:realises assertion="assertion:RealignmentInquiryInstrumentAccess" />
+  <stx:realises assertion="assertion:RealignmentInstrumentScopedDelivery" />
+  <stx:realises assertion="assertion:RealignmentSemantexAuthorityFidelity" />
+  <stx:realises assertion="assertion:RealignmentBoundedWorkPreservation" />
+  <stx:declarations>
+    <stx:observe name="knowledgeChanges" source="ports.knowledgeReader" adapter="KnowledgeCommitObservation" onDelta="controller.knowledgeChanged" scope="InstrumentInstance" policy="IndependentConsumerLifetime" />
+    <stx:resource name="page" reader="ports.claimReader" adapter="RoleAwareClaimRead" intent="controller.queryIntent" scope="InstrumentInstance" policy="LatestEligibleIntent" />
+    <stx:resource name="inspection" reader="ports.claimReader" adapter="ExactClaimRead" intent="controller.inspectionIntent" scope="InstrumentInstance" policy="LatestEligibleIntent" />
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Claim inquiry" stx:bind-status="controller.panelStatus">
+      <QueryCriteria stx:bind-draft="controller.queryDraft" stx:bind-onChange="controller.changeQuery" stx:bind-onRun="controller.runQuery" stx:bind-onClear="controller.clearQuery" stx:bind-canRun="controller.canRun" />
+      <ClaimQueryResults stx:bind-state="local.page" stx:bind-onSelect="controller.selectClaim" stx:bind-onNext="controller.nextPage" stx:bind-onPrevious="controller.previousPage" stx:bind-onRefresh="controller.refreshQuery" />
+      <ClaimInspection stx:bind-state="local.inspection" stx:bind-onNavigate="controller.navigateEntity" stx:bind-onEdit="controller.editClaim" stx:bind-canEdit="controller.canEdit" />
+      <CommandButton label="New Claim or Trait" stx:bind-enabled="controller.canCreate" stx:bind-onRun="controller.newClaim" />
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

@@ -1,0 +1,51 @@
+{
+  "sourceDatabaseSha256": "70f301d32ecf09a808f18dd4208e05235e96d864d72bad00cc371b5136188737",
+  "unchanged": true,
+  "claims": [
+    {
+      "id": "52b3f0ab-f516-4fa3-bc62-6673565236ed",
+      "participantRoles": [
+        "AccordingTo",
+        "From",
+        "Object",
+        "Subject",
+        "To"
+      ],
+      "matchesConjunction": true
+    },
+    {
+      "id": "8b9429e0-639a-44af-8ea5-80ac47058529",
+      "participantRoles": [
+        "AccordingTo",
+        "Subject"
+      ],
+      "matchesConjunction": true
+    },
+    {
+      "id": "c7153db2-a3fc-4596-866d-7dee2f9c090a",
+      "participantRoles": [
+        "AccordingTo",
+        "Subject"
+      ],
+      "matchesConjunction": true
+    },
+    {
+      "id": "c35bd8ce-c5dd-4fc0-8024-2884818101b7",
+      "participantRoles": [
+        "AccordingTo",
+        "Subject"
+      ],
+      "matchesConjunction": true
+    }
+  ],
+  "separateSavonarolaSpeakers": true,
+  "association": {
+    "id": "5f38040c-5607-447b-af2b-ef62db6cc9bc",
+    "roles": [
+      "dominant",
+      "subordinate"
+    ],
+    "doesNotResolveAsCanonicalRelationship": true,
+    "ordinaryEntityRejected": true
+  }
+}
