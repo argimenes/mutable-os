@@ -57,6 +57,12 @@ The second Window in W06, `2158cec1-67d6-4107-9c51-e132db32c588`, contains a Doc
 
 Observation `5a0b0323-87a5-41ff-abf9-790b566284b7` (`data-points.json[0]`) names an execution and records value string `1`. It belongs to DataSet `18051e50-0131-40a1-b107-490712ddb544` (`part_of_dataset.json[0]`) and uses the Person Concept `312adf1e-37dd-4778-bf0c-71a63cee3d14` as its measurement unit (`datapoint_measured_in.json[0]`). This verifies independent observation, set and unit identities. [Observation export](https://github.com/argimenes/codex-data/blob/6d111994dfd87a8a21b91d2451b486bf90e0232d/graph/nodes/data-points.json#L1)
 
+<a id="w09-a-cited-fatherson-association"></a>
+
+## W09 · A cited father/son association
+
+The 4 September 1462 root `a9d8331f-4b4f-4c57-8a33-e57b6302c890` and Block `a6959c63-c33a-45ee-9265-30aa3b25b925` carry property `7da03c91-4acf-4a47-b93d-012abff2247e` at [33, 48] over “son of Francesco”. Its target is MetaRelation `5f38040c-5607-447b-af2b-ef62db6cc9bc` (`meta-relations.json[7]`). The endpoint roles are preserved as `IsDominant: false` for Francesco and `IsDominant: true` for Francesco's father in `agent_is_related_metarelation.json[14..15]`. The type is “parent / child” at `type_of_metarelation.json[72]`. The same assertion GUID survives in the sampled SQLite Cabinet as a RelationAssertion with both role incidences. This is evidence for a mark citing a relationship as an independently inspectable object. [Original Text](https://github.com/argimenes/codex-data/blob/39760b838db528a57a3744392e0348e7b00af9f4/data/luca-landucci_diary/1462-09-04-%5Ba9d8331f%5D.json#L1) · [S36](specimens.md) · [Comparative finding](realignment-rerun.md#3-use-a-mark-as-a-citation-to-a-relationship)
+
 ## Glossary
 
 - [Witness](../../ontology/glossary.md#term-witness) — An identified historic record selected for comparison.

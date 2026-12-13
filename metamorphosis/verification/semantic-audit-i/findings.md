@@ -1,29 +1,14 @@
 # Preliminary Findings and Architectural Questions
 
-**I-A · 13 December 2026.** Historical observations are scoped to the pinned sources. Current dispositions below cite earlier qualification and apply only to the observed slice. Phase I-A establishes no fundamental constitutional violation in current Mutable. The historical export defects are proven at their own boundary and warrant explicit adverse controls in a later concordance.
+**I-A · 13 December 2026.** Historical observations are scoped to the pinned sources. Current dispositions below cite earlier qualification and apply only to the observed slice. Phase I-A establishes no fundamental constitutional violation in current Mutable. The comparative rerun records the material scope of this observation.
 
 ## Triangulating meaning across generations
 
 Compare a concrete research or composition activity through the generations in which it appears. Follow the model, actual writer and reader, and the experience available to a person. Compare what each manifestation expresses with the architect's testimony and with Mutable's current realised behaviour. A Semantica assertion records the accepted interpretation within its scope. Compare its premise with the witnesses and its outcome with the implementation. [Domain foundations](../../ontology/domain-foundations.md) · [Semantic Foundations revision](../../semantica/revisions/semantic-foundations.xml) · [Historical Authority Register](authority-register.md)
 
-| Distinction | Historical manifestations and testimony | Contemporary evidence and a later discriminator |
-| --- | --- | --- |
-| Statement, source and characterisation | The architect recalls facta preceding text. The academic graph supports standalone Claims. The original Trait picker and Landucci exports connect an independently identified attribution to a passage and a characteristic Concept. | The earlier qualified import retains those distinctions for goldsmith, and I-C1 resolves a Trait mark to the attribution. In I-B and I-D, test whether a direct Claim can remain queryable without evidence and whether two same-label Traits with different attributions can coexist and be found by the intended roles. |
-| Authored mark and graph-side knowledge | The Knockout intertext handler and typed Standoff paths expose mark-related graph links. The portable exporter filters some layers. The architect confirms Document authority over the authored mark and graph authority over independent enrichments. | Current Semantica expresses both authorities. I-D should compare what a rebuild reconstructs and what separately authored graph information remains. Withdrawal of an enriched mark remains an architectural question. |
-| Identity, binding and presentation | The hand-authored Block-tree supplies a saved external Workspace reference and an experimental Embed builder. The successor's initial Solid milestone describes reconstructing the historical workspace. The architect identifies transclusion by its intentional source binding and allows contextual differences in the bound occurrence. | Compare the qualified native and external opening paths and their actual update and retirement behaviour in I-C. A reloadable file reference, a second mounted reading and a transclusion may each support a different activity. Ask which has continuity through source editing and renaming. |
+The [comparative rerun](realignment-rerun.md) follows live Block binding, Claim discovery and authoring, relationship citation, and the independence of authored references. It establishes which distinctions survive and which activities are dormant at particular boundaries. Those are the starting points for Semantica realignment. The archival transfer observations below remain source limitations.
 
 These comparisons yield candidate diagnoses. **Deliberate evolution** follows a recorded choice to change meaning. **Enrichment** preserves the relevant distinctions while extending what the researcher can express or do. **Drift** is an unintentional change in meaning. It may show up as **impoverishment** of expression, **conflation** of distinct concepts, **inversion** of responsibility or **accretion** of an obligation the activity never required. Identify the first evidenced change and the consequence for a person or participating authority. Where intention or consequence is unsettled, retain the competing readings and seek an architectural disposition using a discriminating case. [Semantic Triangulation](../../constitution/semantic-triangulation.md#1-principle-of-semantic-triangulation)
-
-## Export defects
-
-| Historical export | Direct comparison | Writer evidence and consequence |
-| --- | --- | --- |
-| `agent_has_property.json` | All 910 ordered endpoint pairs exactly match `subset_of_concept.json`. The claimed Agent/Property pairs include Premises/Place, which occur in the Concept export. | `AgentService.AllAgentHasPropertyAsync` matches `subset_of_concept` and projects the results into an Agent/Property DTO. This export cannot establish ownership of historical values. Recover actual graph edges before making an ownership claim. [S26](specimens.md) |
-| `property_at_time.json` | All 1,955 ordered endpoint pairs exactly match `type_of_property.json`. The nominal Time GUID in the first row is the PropertyType for Height (cms). | `PropertyService.AllPropertyAtTimeAsync` matches `type_of_property` and projects its target as Time. This export cannot establish dates of historical values. Keep the raw rows and obtain a corrected or original export before making those joins. [S27](specimens.md) |
-
-The earlier SQLite qualification records quarantine of all 2,865 rows. That evidence supports preservation of the rejected payloads undertaken in that import. I-A independently verified the original endpoint-sequence comparison and named the two historical query sites. The audit did not rerun the import. [Qualification report](../../../docs/development/MUTABLE_LEGACY_IMPORT_PHASE_2_QUALIFICATION_REPORT.md)
-
-The independent Savonarola observations show different dates in graph Time joins and portable witness entries. Those could express the event, an attribution or a bad historical association. The divergence is observable. Its explanation is currently **Unverified**. [W03](witnesses.md#w03-landucci-traits)
 
 ## Scoped dispositions
 
@@ -80,6 +65,17 @@ No RED finding is assigned to current Mutable in I-A. The proven historical expo
 - **Evidence.** Savonarola's subject is the same in both Traits, while speakers, graph Times and portable dates differ. W04 shows that a historical Time carries partial components and can be shared by multiple Claims and a text mark. [W03–W04](witnesses.md)
 - **Readings and consequences.** A graph Time could date the event, the expressed opinion, or a researcher's contextual qualification. Treating all three as the diary entry date would erase uncertainty. Keeping each source independently visible may suffice where the relation between them is not known.
 - **Discriminating case.** Present the 1471 Time join next to the 1497 witness. Can a researcher select “witness dates” versus “qualified event dates” and inspect the disagreement without changing either record? Ask which distinction is intentional and which source the architect can identify as erroneous.
+
+## Export defects
+
+| Historical export | Direct comparison | Writer evidence and consequence |
+| --- | --- | --- |
+| `agent_has_property.json` | All 910 ordered endpoint pairs exactly match `subset_of_concept.json`. The claimed Agent/Property pairs include Premises/Place, which occur in the Concept export. | `AgentService.AllAgentHasPropertyAsync` matches `subset_of_concept` and projects the results into an Agent/Property DTO. This export cannot establish ownership of historical values. Recover actual graph edges before making an ownership claim. [S26](specimens.md) |
+| `property_at_time.json` | All 1,955 ordered endpoint pairs exactly match `type_of_property.json`. The nominal Time GUID in the first row is the PropertyType for Height (cms). | `PropertyService.AllPropertyAtTimeAsync` matches `type_of_property` and projects its target as Time. This export cannot establish dates of historical values. Keep the raw rows and obtain a corrected or original export before making those joins. [S27](specimens.md) |
+
+The earlier SQLite qualification records quarantine of all 2,865 rows. That evidence supports preservation of the rejected payloads undertaken in that import. I-A independently verified the original endpoint-sequence comparison and named the two historical query sites. The audit did not rerun the import. [Qualification report](../../../docs/development/MUTABLE_LEGACY_IMPORT_PHASE_2_QUALIFICATION_REPORT.md)
+
+The independent Savonarola observations show different dates in graph Time joins and portable witness entries. Those could express the event, an attribution or a bad historical association. The divergence is observable. Its explanation is currently **Unverified**. [W03](witnesses.md#w03-landucci-traits)
 
 ## Glossary
 

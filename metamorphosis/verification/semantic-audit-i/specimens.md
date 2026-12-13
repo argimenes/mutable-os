@@ -896,6 +896,215 @@ The portable Claim-reference property has an identity of its own. Its value reta
 {"id":"151c1f0b-aabc-4881-b3a6-bb6e8fc22afe","type":"codex/claim-reference","start":4,"end":78,"value":"52b3f0ab-f516-4fa3-bc62-6673565236ed","zeroPoint":false,"metadata":[]}
 ```
 
+## S31 · External composition in the last human-code candidate
+
+The external filename reloads a DTO before construction. This specimen comes from the checkpoint preceding the explicitly AI-assisted experiment. The inspected loader has identical bytes at the final legacy mainline tip.
+
+`src/blocks/document-block.ts` · lines 109–126 · SHA-256 `ac88226ad9ac036d463bf040210914feedae25897ad21bb08a1d8874d34bdca9`. [Pinned source](https://github.com/argimenes/speedy-ts/blob/27dbf3825ee8226e8927342a038feeaef8e55208/src/blocks/document-block.ts#L109-L126)
+
+```typescript
+    static getBlockBuilder() {
+        return {
+            type: BlockType.DocumentBlock,
+            builder: async (container: HTMLElement, dto: IBlockDto, manager: UniverseBlock) => {
+                if (dto.metadata?.loadFromExternal) {
+                    const res = await fetchGet("/api/loadDocumentJson", { folder: dto.metadata.folder, filename: dto.metadata.filename });
+                    const json = await res.json();
+                    if (!json.Success) {
+                        console.log("DocumentBlock.getBlockBuilder", { container, dto });
+                    } else {
+                        dto = json.Data.document;
+                    }
+                }
+                const document = new DocumentBlock({ ...dto, manager });
+                document.applyBlockPropertyStyling();
+                document.generateIndex();
+                await manager.buildChildren(document, dto);
+                container.appendChild(document.container);
+```
+
+## S32 · The first Solid reconstruction adds a live reference placement
+
+The command installs a different placement under the receiving composition using the source content key. Unlink addresses the reference placement.
+
+`src/block-tree/commands.ts` · lines 596–623 · SHA-256 `59226e252626b5da0467cec3d01a86dd14eba86b6ac8908398b1ce529cbe8f01`. [Pinned source](https://github.com/argimenes/mutable-os/blob/d7f3c3a45b45ef4ef6bfb496c997f26044ec1941/src/block-tree/commands.ts#L596-L623)
+
+```typescript
+  transclude(
+    sourceKey: NodeKey | PlacementKey,
+    destination: Destination,
+  ): PlacementKey {
+    const state = this.state();
+    const source = state.placements[this.placementKey(sourceKey, state)];
+    const target = this.resolveInsertion(destination, undefined, state);
+    const placementKey = createPlacementKey();
+    const children = [...target.children];
+    children.splice(target.index, 0, placementKey);
+    this.publish("Transclude Block", [
+      {
+        kind: "put-placement",
+        record: { key: placementKey, contentKey: source.contentKey, kind: "reference" },
+      },
+      { kind: "put-content", record: this.updatedChildren(target.owner, children) },
+    ]);
+    return placementKey;
+  }
+
+  unlink(key: NodeKey | PlacementKey): void {
+    const state = this.state();
+    const placement = state.placements[this.placementKey(key, state)];
+    if (placement.kind !== "reference") {
+      throw new TreeCommandError("Only a reference placement can be unlinked");
+    }
+    this.remove(placement.key);
+  }
+```
+
+## S33 · Contemporary Workspace membership and resident sharing
+
+The route carries a Document reference, provider and identity independent of a storage hint. The resolver reuses the acquisition by file and validates the requested semantic owner before constructing a new lease.
+
+`metamorphosis/chrysalis-i/application/resource-contracts.mts` · lines 251–260 · SHA-256 `41995bccc6556f5c1c5bac46c577517a628d41cf1d96ca48e982ace0ccdf32d2`. [Pinned source](https://github.com/argimenes/mutable-os/blob/5613cff91a39534545c60eeeef02db4536e1fe2a/metamorphosis/chrysalis-i/application/resource-contracts.mts#L251-L260)
+
+```typescript
+/** Detached canonical resource reference. Legacy Window routes retain their historical appearance for recovery only. */
+export interface WorkspaceRoute {
+  /** Enduring reference identity. */ id: string;
+  /** Application provider entitled to interpret the reference. */ definition: string;
+  /** Owning running/restorable instance. Absent on unadopted historical Window records. */ instanceId?: string;
+  /** External authored Document identity and target. */ document: Ref;
+  /** Cabinet-relative verified binding hint. */ key?: string;
+  /** Optional legacy Window geometry in Desktop CSS pixels. */ bounds?: Bounds;
+  /** True only for an existing I2 Window chain. */ legacy?: boolean;
+}
+```
+
+`metamorphosis/chrysalis-i/application/resolver.mts` · lines 228–234 · SHA-256 `7ebb82c7e005c17269e92ffed0359d69010d778dfdd2c2f555d99e2b5dd1e789`. [Pinned source](https://github.com/argimenes/mutable-os/blob/5613cff91a39534545c60eeeef02db4536e1fe2a/metamorphosis/chrysalis-i/application/resolver.mts#L228-L234)
+
+```typescript
+      const target = Object.freeze(ref ? { ...ref } : { owner: resident.owner, id: resident.root });
+      requireValue(target.owner === resident.owner, 'Stored Document identity mismatch');
+      resident.runtime.type(target);
+      const lease = createResidentLease(resident, target, actor, residency, commandServices);
+      // Only a successfully constructed lease inherits this pending acquisition's pin.
+      slot.clients++;
+      return lease;
+```
+
+## S34 · Claim discovery and the persistent authoring boundary
+
+Discovery selects the Claim by literal label and metadata. The frontend admits form editing only on the Entity path, with revision-checked capability supplied separately.
+
+`metamorphosis/chrysalis-i/host/cabinet-semantic-read.mjs` · lines 24–42 · SHA-256 `75388c23763d3422192f03330053e9af8a1ea9d7d8fda3111ec8182b7f27a241`. [Pinned source](https://github.com/argimenes/mutable-os/blob/5613cff91a39534545c60eeeef02db4536e1fe2a/metamorphosis/chrysalis-i/host/cabinet-semantic-read.mjs#L24-L42)
+
+```javascript
+  const { table, label } = family;
+  const filter = term ? `WHERE instr(lower(guid || ' ' || coalesce(typename,'') || ' ' || ${label}), ?) > 0` : '';
+  const args = term ? [term.toLowerCase()] : [];
+  const rows = db.prepare(`SELECT guid AS id, typename AS type, revision, substr(${label}, 1, 512) AS name
+    FROM ${table} ${filter} ORDER BY guid LIMIT ? OFFSET ?`).all(...args, limit + 1, offset);
+  return {
+    rows: rows.slice(0, limit).map(row => ({
+      ...row, name: row.name || row.type || row.id, cabinet,
+      target: cabinetKnowledgeTarget(cabinet, kind, row.id),
+    })),
+    hasMore: rows.length > limit,
+  };
+}
+
+// SQL identifiers are internal and constant. Only the page values are bound.
+const discoveryFamilies = Object.freeze({
+  claims: { table: 'Claim', label: "coalesce(expression, '')" },
+  relationships: { table: 'Relationship', label: 'typename' },
+});
+```
+
+`metamorphosis/chrysalis-i/mutable/cardex.mjs` · lines 147–152 · SHA-256 `4a7c3588a4008fa4cb9b3838f3cc67d7b7dfecfff4d4ff626db067ce22868dd1`. [Pinned source](https://github.com/argimenes/mutable-os/blob/5613cff91a39534545c60eeeef02db4536e1fe2a/metamorphosis/chrysalis-i/mutable/cardex.mjs#L147-L152)
+
+```javascript
+      const editable = family === 'entities' && status !== 'retired' && entityWriter &&
+        isCabinetKnowledgeTarget(record.target, 'entities') &&
+        record.target.cabinet === cabinet && record.target.id === record.id &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.id);
+      if (editable) renderForm(record);
+      else renderInspection(family, result);
+```
+
+## S35 · Historical Trait resolution retains the target family
+
+Exact historical interpretation requires import evidence. A matching Claim GUID with the wrong original or current kind fails Trait admission.
+
+`metamorphosis/chrysalis-i/host/cabinet-semantic-read.mjs` · lines 84–99 · SHA-256 `a9e4899421db6b258d9d865b7bbed1e1dd35856b074ada68dfd5d2957ae0012f`. [Pinned source](https://github.com/argimenes/mutable-os/blob/5613cff91a39534545c60eeeef02db4536e1fe2a/metamorphosis/chrysalis-i/host/cabinet-semantic-read.mjs#L84-L99)
+
+```javascript
+    if (kind === 'claims') {
+      const { record, complete } = foundation.semantics({ op: 'get', recordType: 'Claim', guid: id });
+      if (!record) return { status: 'missing', consistency };
+      if (source) {
+        // A lexical ID under an archive convention needs actual import evidence.
+        // A Cabinet-local Claim with the same GUID is insufficient.
+        const sources = record.attributes?.legacyImport?.sourceRecords;
+        const bindings = Array.isArray(sources) ? sources.filter(entry =>
+          entry?.file === 'graph/nodes/claims.json' && entry.legacyGuid === id) : [];
+        if (bindings.length !== 1)
+          return { status: bindings.length ? 'ambiguous' : 'unqualified', consistency };
+        if (source === 'codex/trait-reference' &&
+            (record.typename !== 'Trait' || bindings[0].record?.Role !== 'Trait'))
+          return { status: 'unqualified', consistency };
+        if (bindings[0].record?.IsDeleted) return { status: 'retired', consistency };
+      }
+```
+
+## S36 · A historical citation of a relationship and its modern input gate
+
+The original mark names the identified parent/child assertion. Contemporary media admission checks the property family before constructing an editable native mark.
+
+`data/luca-landucci_diary/1462-09-04-[a9d8331f].json` · /children/0/standoffProperties/6, line 1, bytes [2085, 2268) · SHA-256 `a2639f902518fbbbd24c524cf5ccc3c31399a4b7467091479eccd74dc5cd5518`. [Pinned source](https://github.com/argimenes/codex-data/blob/39760b838db528a57a3744392e0348e7b00af9f4/data/luca-landucci_diary/1462-09-04-%5Ba9d8331f%5D.json#L1)
+
+```json
+{"id":"7da03c91-4acf-4a47-b93d-012abff2247e","type":"codex/meta-relation-reference","start":33,"end":48,"value":"5f38040c-5607-447b-af2b-ef62db6cc9bc","zeroPoint":false,"metadata":[]}
+```
+
+`metamorphosis/chrysalis-i/media/convert.mjs` · lines 119–127 · SHA-256 `207919347a09405ddc0e5b24fe96861d44564b24e064badcbb3effcc7a8f6947`. [Pinned source](https://github.com/argimenes/mutable-os/blob/5613cff91a39534545c60eeeef02db4536e1fe2a/metamorphosis/chrysalis-i/media/convert.mjs#L119-L127)
+
+```javascript
+    requireMedia(
+      !mark.isDeleted && Object.hasOwn(scholarlyTypes, mark.type),
+      'Unqualified or retired Property ' + mark.type,
+    );
+    for (const name of ['zeroPoint', 'isZeroWidth', 'isDeleted'])
+      requireMedia(mark[name] === undefined || typeof mark[name] === 'boolean', 'Invalid ' + name);
+    const { id, type, start, end, value, ...authored } = mark;
+    identifier(id, 'Property');
+    const anchor = convertLegacyAnchor(mark, length);
+```
+
+## S37 · Ordinary Entity reference reading after the architectural correction
+
+The same scope qualifies local UUIDs without making retrieval or availability the Document writer. The resolved value records separate diagnostic outcomes.
+
+`metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs` · lines 125–141 · SHA-256 `e711e95463841288acfe6cdee9e7f42bcc3ee97980078043f41e92b2ef7a2638`. [Pinned source](https://github.com/argimenes/mutable-os/blob/5613cff91a39534545c60eeeef02db4536e1fe2a/metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs#L125-L141)
+
+```javascript
+        const requested = Array.from(targets, target =>
+          isCabinetKnowledgeTarget(target, 'entities') ? { ...target } :
+            typeof target === 'string' ? target : undefined);
+        const needsCabinet = requested.some(target => isLocalEntityGuid(target) || isCabinetKnowledgeTarget(target, 'entities'));
+        const { cabinet } = needsCabinet ? await acquireTicket(signal) : {};
+        const qualified = requested.map(target => qualifyEntityReference(target, cabinet));
+        const ids = [...new Set(qualified.filter(target => target && target.cabinet === cabinet).map(target => target.id))];
+        const retrieve = (keys, scope) => retrieveEntityReferences(cabinet, keys, scope);
+        const records = ids.length && shareEntityReferences
+          ? await shareEntityReferences(ids, signal ?? owner, retrieve)
+          : await retrieve(ids, signal);
+        return qualified.map(target => {
+          if (!target) return { status: 'unqualified' };
+          if (target.cabinet !== cabinet) return { status: 'unavailable' };
+          const record = records.get(target.id);
+          return record ? { status: record.deleted ? 'retired' : 'resolved', record } : { status: 'missing' };
+        });
+```
+
 ## Glossary
 
 - [Source anchor](../../ontology/glossary.md#term-source-anchor) — A location at a specific revision.
