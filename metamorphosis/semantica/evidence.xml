@@ -1820,4 +1820,53 @@
     <observed>Zero scoped transport and DOM counts for typing and scrolling. Both full native suites passed with zero skips. Restored stock has zero experiment inputs and migration bytes agree.</observed>
     <limitations>Stock growth is the primary locator. Companion generated growth, full TAP, stock isolation and benchmark logs provide distinct observations. Headless timing is diagnostic.</limitations>
   </record>
+
+  <record id="PersistentInquiryBeforeAdmission" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" kind="reported-execution" producer="Persistent Inquiry I" locator="../verification/persistent-inquiry-i/baseline.tap" result="fail">
+    <contradicts ref="assertion:IndependentInquirySurvival" />
+    <contradicts ref="assertion:InquirySovereignCapability" />
+    <contradicts ref="scenario:PersistentInquiry.IdentityAndHistory" />
+    <procedure>Run the initial Inquiry tests as a test-only overlay and request the proposed native role.</procedure>
+    <expected>A supported Query reader and writer exist under the native Cabinet.</expected>
+    <observed>Existing role acquisition refused the new role.</observed>
+    <limitations>This is a missing feature discriminator at the accepted base. Existing ordinary Search was already available.</limitations>
+  </record>
+
+  <record id="PersistentInquiryBoundaryAdverse" revision="fc0f0d3b3b25a404e54acdff8dc19de14d385b89" kind="reported-execution" producer="Persistent Inquiry I" locator="../verification/persistent-inquiry-i/suites.txt" result="fail">
+    <contradicts ref="assertion:InquirySovereignCapability" />
+    <contradicts ref="scenario:PersistentInquiry.StalePresentationAndReceipt" />
+    <procedure>Run the existing static SDK boundary check in the serial Chrysalis suite.</procedure>
+    <expected>The host adapter reaches Inquiry storage through the existing foundation entry.</expected>
+    <observed>The boundary test refused the direct internal Inquiry storage import.</observed>
+    <limitations>The succeeding executable routes command qualification within the foundation port.</limitations>
+  </record>
+
+  <record id="PersistentInquiryNative" revision="33a5787d2e6b763dce278e23044530dc9602a31f" kind="reported-execution" producer="Persistent Inquiry I" locator="../verification/persistent-inquiry-i/native.txt" result="pass">
+    <addresses ref="assertion:IndependentInquirySurvival" />
+    <addresses ref="assertion:InquiryExecutionCoherence" />
+    <addresses ref="assertion:InquiryDurableFreshness" />
+    <addresses ref="assertion:InquiryReciprocalMembership" />
+    <addresses ref="assertion:InquirySovereignCapability" />
+    <supports ref="scenario:PersistentInquiry.IdentityAndHistory" />
+    <supports ref="scenario:PersistentInquiry.CompleteAtomicExecution" />
+    <supports ref="scenario:PersistentInquiry.RevisionAcrossRestart" />
+    <supports ref="scenario:PersistentInquiry.ReciprocalExactMembership" />
+    <supports ref="scenario:PersistentInquiry.StalePresentationAndReceipt" />
+    <supports ref="scenario:PersistentInquiry.AdditiveMigrationAndReopen" />
+    <procedure>Exercise native Cabinet activation and scoped ports with real attributed and anonymous commands, exact membership, receipt retry, a recording refusal and durable reopen.</procedure>
+    <expected>Detect a partial materialisation or duplicate effect and preserve canonical authority, scope and history.</expected>
+    <observed>Twenty-seven distinct exact members survive paging, replay and reopen. The 1,001-match refusal preserves the previous success. Released checksums, read-only refusal and durable revision checks pass.</observed>
+    <limitations>Native fixtures are synthetic. Existing retirement tests supply separate scoped delivery evidence, with no mounted multi-Cabinet Inquiry claim.</limitations>
+  </record>
+
+  <record id="PersistentInquiryStock" revision="33a5787d2e6b763dce278e23044530dc9602a31f" kind="reported-execution" producer="Persistent Inquiry I" locator="../verification/persistent-inquiry-i/browser.json" result="pass">
+    <addresses ref="assertion:InquirySovereignCapability" />
+    <addresses ref="assertion:InquiryReciprocalMembership" />
+    <addresses ref="assertion:InquiryBoundedWork" />
+    <supports ref="scenario:PersistentInquiry.NativeReuseAndPeeking" />
+    <supports ref="scenario:PersistentInquiry.DemandEconomy" />
+    <procedure>Drive one actual stock browser journey through explicit Search, rename, repeat, exact inverse round trip, historical reading and refresh. Observe ordinary unrelated Ink edits independently.</procedure>
+    <expected>Record complete answers through admitted authority. Stored reads perform no evaluation and ordinary typing adds no Inquiry work.</expected>
+    <observed>Seventeen members and three explicit executions were observed. Peeking had zero writes. Typing produced zero Knowledge requests, Query I/O and recorded detail mutations.</observed>
+    <limitations>The DOM measurement covers the CARDex detail subtree over the observed frames. Query plans have distinct native evidence.</limitations>
+  </record>
 </evidence>
