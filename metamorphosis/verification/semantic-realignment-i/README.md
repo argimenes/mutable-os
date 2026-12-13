@@ -12,7 +12,7 @@ The last human-code SPEEdy checkpoint is an architectural witness for authored c
 - **Bounded profile.** Flint resolves a saved Text Block or a container of up to eight direct Text Blocks from a currently admitted tab in the same Flint Window and local Cabinet. The local Cabinet scope derives from its verified directory and system marker identities, independent of the filename, Graph activation, or whether the Workspace was saved. A missing source remains a diagnostic. Automatic source discovery, read-only materialisation without an eligible source lease, cross-device identity transfer, and wider subtree and external-media cases remain open.
 - **Experimental translation.** The four supplied instructions compile and type-check in the isolated Semantex catalogue. The generated Claim Inquiry runs against the real Graph Gateway in the opt-in laboratory. The remaining generated panels have typed views and adapters, with native workflow controllers and parity qualification still open. The stock build uses native registrations.
 
-The implementation is for independent review. The annotated `consolidation-i` tag, the audited sources, and both successful and adverse historical evidence remain available. [Semantic Realignment Register](register.md) · [Executable specimens](specimens.md) · [Qualification and performance](qualification.md)
+The implementation is open for independent review in [draft PR #16](https://github.com/argimenes/mutable-os/pull/16). The annotated `consolidation-i` tag, the audited sources, and both successful and adverse historical evidence remain available. [Semantic Realignment Register](register.md) · [Executable specimens](specimens.md) · [Qualification and performance](qualification.md)
 
 ## Glossary
 
