@@ -1,0 +1,189 @@
+(node:12182) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12183) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12183) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 abort listeners added to [AbortSignal]. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+# Subtest: service Save finalises once for independent registrations and never replays a snapshot
+ok 1 - service Save finalises once for independent registrations and never replays a snapshot
+  ---
+  duration_ms: 47.354583
+  ...
+# Subtest: publication retries refused admission and delivers canonical membership despite Workspace save failure
+ok 2 - publication retries refused admission and delivers canonical membership despite Workspace save failure
+  ---
+  duration_ms: 9.7005
+  ...
+# Subtest: queued delivery respects cancel
+ok 3 - queued delivery respects cancel
+  ---
+  duration_ms: 12.192583
+  ...
+# Subtest: queued delivery respects release
+ok 4 - queued delivery respects release
+  ---
+  duration_ms: 10.12025
+  ...
+# Subtest: queued delivery respects owner
+ok 5 - queued delivery respects owner
+  ---
+  duration_ms: 9.147292
+  ...
+# Subtest: queued delivery respects lease
+ok 6 - queued delivery respects lease
+  ---
+  duration_ms: 8.642542
+  ...
+# Subtest: queued delivery respects withdraw-reactivate
+ok 7 - queued delivery respects withdraw-reactivate
+  ---
+  duration_ms: 7.3835
+  ...
+# Subtest: queued delivery respects release-reactivate
+ok 8 - queued delivery respects release-reactivate
+  ---
+  duration_ms: 8.765042
+  ...
+# Subtest: throws, rejection and callback reentry isolate siblings and preserve Save
+ok 9 - throws, rejection and callback reentry isolate siblings and preserve Save
+  ---
+  duration_ms: 8.855959
+  ...
+# Subtest: ordinary typing beside 1 subscribed clients has zero admission work
+ok 10 - ordinary typing beside 1 subscribed clients has zero admission work
+  ---
+  duration_ms: 9.92075
+  ...
+# Subtest: ordinary typing beside 32 subscribed clients has zero admission work
+ok 11 - ordinary typing beside 32 subscribed clients has zero admission work
+  ---
+  duration_ms: 14.854041
+  ...
+# Subtest: native clients always expose observation alongside ordinary admission
+ok 12 - native clients always expose observation alongside ordinary admission
+  ---
+  duration_ms: 7.810084
+  ...
+# Subtest: observation starts at live delivery when the same Cabinet was reactivated during acquisition
+ok 13 - observation starts at live delivery when the same Cabinet was reactivated during acquisition
+  ---
+  duration_ms: 6.972125
+  ...
+# Subtest: an entered asynchronous observer can outlive Save and retirement
+ok 14 - an entered asynchronous observer can outlive Save and retirement
+  ---
+  duration_ms: 6.365916
+  ...
+# Subtest: the real Workspace writer refuses its own filename without admitting or notifying
+ok 15 - the real Workspace writer refuses its own filename without admitting or notifying
+  ---
+  duration_ms: 7.878541
+  ...
+# Subtest: reselecting the current Cabinet or releasing a provisional Cabinet preserves the interval
+ok 16 - reselecting the current Cabinet or releasing a provisional Cabinet preserves the interval
+  ---
+  duration_ms: 6.725084
+  ...
+# Subtest: a still-live old client cannot enrol after same-object reactivation
+ok 17 - a still-live old client cannot enrol after same-object reactivation
+  ---
+  duration_ms: 8.480333
+  ...
+# Subtest: initial stored admission can withdraw its Cabinet before observation captures the delivery interval
+ok 18 - initial stored admission can withdraw its Cabinet before observation captures the delivery interval
+  ---
+  duration_ms: 7.881917
+  ...
+# Subtest: throwing and rejecting route diagnostics preserve subsequent callbacks and service Save
+ok 19 - throwing and rejecting route diagnostics preserve subsequent callbacks and service Save
+  ---
+  duration_ms: 13.316
+  ...
+# Subtest: a binding reader retires with its receiving client while the source peers stay eligible
+ok 20 - a binding reader retires with its receiving client while the source peers stay eligible
+  ---
+  duration_ms: 8.650958
+  ...
+# (node:12184) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one native assembly copies contained multi-Block Standoff and replays the same identities
+ok 21 - one native assembly copies contained multi-Block Standoff and replays the same identities
+  ---
+  duration_ms: 62.696541
+  ...
+# Subtest: non-presented read lease shares current source revisions while refusing all native writes
+ok 22 - non-presented read lease shares current source revisions while refusing all native writes
+  ---
+  duration_ms: 14.649666
+  ...
+# Subtest: a separate evidence amendment is attributable, revision checked and optional
+ok 23 - a separate evidence amendment is attributable, revision checked and optional
+  ---
+  duration_ms: 146.32675
+  ...
+# Subtest: a final writer discard retires live and pending readers without preserving unsaved text
+ok 24 - a final writer discard retires live and pending readers without preserving unsaved text
+  ---
+  duration_ms: 11.54225
+  ...
+# Subtest: detach preserves qualified reference identity and never substitutes a different source capture
+ok 25 - detach preserves qualified reference identity and never substitutes a different source capture
+  ---
+  duration_ms: 109.583875
+  ...
+# Subtest: retired delayed source read cannot publish or retire an eligible peer
+ok 26 - retired delayed source read cannot publish or retire an eligible peer
+  ---
+  duration_ms: 9.519375
+  ...
+# (node:12185) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: qualified Claim inquiry matches independent roles and qualifiers, without lexical or textual evidence requirements
+ok 27 - qualified Claim inquiry matches independent roles and qualifiers, without lexical or textual evidence requirements
+  ---
+  duration_ms: 87.355375
+  ...
+# Subtest: attributed graph-first Claim edits retain identity, reject stale drafts and recover only equivalent receipts
+ok 28 - attributed graph-first Claim edits retain identity, reject stale drafts and recover only equivalent receipts
+  ---
+  duration_ms: 58.600042
+  ...
+# Subtest: W09 keeps the exact historical association mark and neighbouring authored extents
+ok 29 - W09 keeps the exact historical association mark and neighbouring authored extents
+  ---
+  duration_ms: 290.83475
+  ...
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+ok 30 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 12.597833
+  ...
+# Subtest: a native last-witness removal and an explicit derived clear conserve graph and Document ownership
+ok 31 - a native last-witness removal and an explicit derived clear conserve graph and Document ownership
+  ---
+  duration_ms: 73.271375
+  ...
+# Subtest: a Claim ticket admits one Cabinet and retires without leaking its authority
+ok 32 - a Claim ticket admits one Cabinet and retires without leaking its authority
+  ---
+  duration_ms: 152.224459
+  ...
+# Subtest: historical ClaimEvidence survives saved mark withdrawal and source removal without authoring the Document
+ok 33 - historical ClaimEvidence survives saved mark withdrawal and source removal without authoring the Document
+  ---
+  duration_ms: 137.230584
+  ...
+# Subtest: a late Claim commit notice leaves the exact CARDex Claim detail eligible
+ok 34 - a late Claim commit notice leaves the exact CARDex Claim detail eligible
+  ---
+  duration_ms: 622.369
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2970.533375
