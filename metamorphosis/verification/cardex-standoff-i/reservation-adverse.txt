@@ -1,0 +1,19 @@
+Concurrent browser and native qualification attempt at a357c23159adfea00a0e1219d3c993b84d3da0a6
+
+not ok 359 - historical ClaimEvidence survives saved mark withdrawal and source removal without authoring the Document
+  ---
+  duration_ms: 106.011041
+  location: 'metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:238:1'
+  failureType: 'testCodeFailure'
+  error: 'The destination directory is reserved. Retry Save.'
+  code: 'conflict'
+  stack: |-
+    Server.<anonymous> (file://metamorphosis/chrysalis-i/host/write-reservation.mjs:26:27)
+    Object.onceWrapper (node:events:639:26)
+    Server.emit (node:events:524:28)
+    emitErrorNT (node:net:1948:8)
+    process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+  ...
+
+Glossary
+Qualification (../../ontology/glossary.md#term-qualification) is evidence tied to the named run.

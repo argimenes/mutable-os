@@ -1,0 +1,61 @@
+# Feature executable qualification
+
+a357c23159adfea00a0e1219d3c993b84d3da0a6
+
+Node 22.12.0; macOS arm64; Chrome 158.0.8127.108 for browser runs.
+
+Chrysalis
+
+1..425
+# tests 425
+# suites 0
+# pass 425
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34451.083334
+
+SQLite
+
+1..148
+# tests 148
+# suites 0
+# pass 148
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24913.610125
+
+Focused authority, migration and dependent SDK tests
+
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4460.944875
+
+Stock type and build, stock and growth Standoff browser, stock realignment preservation, independent SDK browser and lab all exited zero.
+Stock esbuild reproduction matched the restored asset with zero experiment inputs.
+
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+OK
+{"bundleBytes":1373363,"gzipBytes":305744,"solidRuntimeBytes":35453,"experimentImplementationBytes":183099}
+
+Semantica
+
+Generated registers agree with their sources
+141 concepts, 144 assertions, 219 anchors, 166 scenarios, 244 canonical edges, 180 evidence records; 2367 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
+
+Glossary
+Qualification (../../ontology/glossary.md#term-qualification) — observed scope at the stated executable.

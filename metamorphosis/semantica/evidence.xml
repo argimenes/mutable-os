@@ -1656,4 +1656,56 @@
     <observed>The candidate disposes both presentations following the acknowledged Save and successfully reopens.</observed>
     <limitations>Original comparison timeout remains unexplained. Prior matched comparison and adverse run stay registered.</limitations>
   </record>
+  <record id="CardexStandoffAdmissionBaseline" revision="48e19840de43982fbd3f3491e6271afdd5c553b2" kind="reported-execution" producer="CARDex Standoff I" locator="../verification/cardex-standoff-i/baseline.tap" result="fail">
+    <addresses ref="assertion:CardexStandoffDualIdentity" />
+    <addresses ref="assertion:CardexStandoffEnrichmentAuthority" />
+    <procedure>Request the real dedicated Standoff writer through the Cabinet bridge in the focused test.</procedure>
+    <expected>The scoped writer should admit explicit enrolment in the active Cabinet.</expected>
+    <observed>The integrated Realignment bridge refused the unavailable role.</observed>
+    <limitations>Test-only overlay. This records an absent capability, not a defect in the accepted Realignment milestone.</limitations>
+  </record>
+
+  <record id="CardexStandoffCanonical" revision="a357c23159adfea00a0e1219d3c993b84d3da0a6" kind="reported-execution" producer="CARDex Standoff I" locator="../verification/cardex-standoff-i/focused.tap" result="pass">
+    <addresses ref="assertion:CardexStandoffDualIdentity" />
+    <addresses ref="assertion:CardexStandoffEnrichmentAuthority" />
+    <addresses ref="assertion:CardexStandoffWitnessMaintenance" />
+    <addresses ref="assertion:RealignmentProjectionEnrichmentConservation" />
+    <addresses ref="assertion:CardexStandoffInverseInquiry" />
+    <addresses ref="assertion:CardexStandoffInstrumentBoundary" />
+    <procedure>Use real Cabinet tickets and saved native files to exercise exact enrolment, independent enrichments, copy, rebase, reassignment, rename and known withdrawal; delay one actual read and replay a receipt.</procedure>
+    <expected>Canonical Graph identity and attribution survive explicit verified source maintenance. Exact inverse membership, stale refusal, scoped delivery and migration continuity hold.</expected>
+    <observed>The focused tests preserve both Graph interpretations after verified withdrawal, exclude same-name peers, retain the original source mapping and show indexed fixed-size pages under unrelated growth.</observed>
+    <limitations>A combined mounted Cabinet switch during an uncertain write is not exercised. Projection is the explicitly enrolled native profile.</limitations>
+  </record>
+
+  <record id="CardexStandoffStock" revision="a357c23159adfea00a0e1219d3c993b84d3da0a6" kind="reported-execution" producer="CARDex Standoff I" locator="../verification/cardex-standoff-i/stock.json" result="pass">
+    <addresses ref="assertion:CardexStandoffDualIdentity" />
+    <addresses ref="assertion:CardexStandoffEnrichmentAuthority" />
+    <addresses ref="assertion:CardexStandoffWitnessMaintenance" />
+    <addresses ref="assertion:CardexStandoffInverseInquiry" />
+    <addresses ref="assertion:CardexStandoffInstrumentBoundary" />
+    <procedure>Drive stock Chrome with real Ink and canonical Graph ports, open an exact selected annotation, attach and edit two existing Claims, cancel a draft, withdraw one relation, and navigate from inverse discovery.</procedure>
+    <expected>One exact native mark enrols. Claims and authored Ink bytes remain independent. Transclusion retains identity.</expected>
+    <observed>Stock shows the enrolled object, its exact navigable mark, distinct relations, honest refresh and unchanged original bytes after Graph work.</observed>
+    <limitations>The inverse scope is enrolled-only and navigation requires the lending Edition.</limitations>
+  </record>
+
+  <record id="CardexStandoffIsolated" revision="a357c23159adfea00a0e1219d3c993b84d3da0a6" kind="reported-execution" producer="CARDex Standoff I" locator="../verification/cardex-standoff-i/lab.json" result="pass">
+    <addresses ref="assertion:CardexStandoffInstrumentBoundary" />
+    <addresses ref="assertion:RealignmentSemantexAuthorityFidelity" />
+    <procedure>Compile and typecheck the supplied Standoff view, run native work through the shared controller in the isolated browser, and rebuild stock separately.</procedure>
+    <expected>The isolated presentation uses the same admitted authority and no experimental dependency enters stock.</expected>
+    <observed>The generated view enrols the selected mark, commits the existing Claim enrichment and navigates the live mark. Stock output reproduces byte-for-byte.</observed>
+    <limitations>The selected generated workflow and stock/isolated boundaries are observed independently; optional flow permutations are not promoted to parity claims.</limitations>
+  </record>
+
+  <record id="CardexStandoffWork" revision="a357c23159adfea00a0e1219d3c993b84d3da0a6" kind="reported-execution" producer="CARDex Standoff I" locator="../verification/cardex-standoff-i/growth.json" result="pass">
+    <addresses ref="assertion:CardexStandoffInstrumentBoundary" />
+    <addresses ref="assertion:CardexStandoffInverseInquiry" />
+    <addresses ref="assertion:RealignmentBoundedWorkPreservation" />
+    <procedure>Type ordinary text with the instrument open at zero and four unrelated native Documents. Independently exercise fixed inverse pages with forty unrelated enrolled records.</procedure>
+    <expected>Unrelated typing triggers no Standoff Graph requests or CARDex detail DOM mutations. Indexed canonical page work follows the matching set.</expected>
+    <observed>Both browser populations record zero Knowledge requests and zero observed CARDex detail mutations. Native covering-index plans select the correct authored and enrichment partitions.</observed>
+    <limitations>The two workloads observe distinct boundaries. No user-visible latency or complete corpus coverage is inferred.</limitations>
+  </record>
 </evidence>

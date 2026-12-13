@@ -1,0 +1,226 @@
+(node:17861) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:17862) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resolved module edges respect the SDK, including re-exports and dynamic imports
+ok 1 - resolved module edges respect the SDK, including re-exports and dynamic imports
+  ---
+  duration_ms: 195.61625
+  ...
+# Subtest: Semantex composition and consumers use explicit isolated experiment dependencies
+ok 2 - Semantex composition and consumers use explicit isolated experiment dependencies
+  ---
+  duration_ms: 56.82525
+  ...
+# Subtest: semantic SDK and all registered foundation types compile without DOM or Node globals
+ok 3 - semantic SDK and all registered foundation types compile without DOM or Node globals
+  ---
+  duration_ms: 802.948458
+  ...
+# Subtest: Solid fixture and independent browser workload import only public host and semantic entries
+ok 4 - Solid fixture and independent browser workload import only public host and semantic entries
+  ---
+  duration_ms: 17.658083
+  ...
+# Subtest: I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+ok 5 - I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+  ---
+  duration_ms: 130.673334
+  ...
+# Subtest: physical input and semantic authority have no concrete composite dispatch
+ok 6 - physical input and semantic authority have no concrete composite dispatch
+  ---
+  duration_ms: 3.19
+  ...
+# Subtest: the headless arbiter is independent of gesture vocabulary, native events and providers
+ok 7 - the headless arbiter is independent of gesture vocabulary, native events and providers
+  ---
+  duration_ms: 0.605041
+  ...
+# (node:17863) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: stock authorities conserve the enrolled mark and its distinct interpretations when the occurrence is withdrawn
+ok 8 - stock authorities conserve the enrolled mark and its distinct interpretations when the occurrence is withdrawn
+  ---
+  duration_ms: 350.981042
+  ...
+# Subtest: native source peers share authored identity while an independent copy enrols separately
+ok 9 - native source peers share authored identity while an independent copy enrols separately
+  ---
+  duration_ms: 221.915708
+  ...
+# Subtest: inverse pages hold the exact matching set while unrelated enrolled work grows
+ok 10 - inverse pages hold the exact matching set while unrelated enrolled work grows
+  ---
+  duration_ms: 695.83325
+  ...
+# {"matching":3,"unrelated":[0,40],"requestedPage":2,"plans":["SEARCH CardexStandoffWitness USING COVERING INDEX IX_CardexStandoffWitness_Target (authoredEntityGuid=? AND markGuid>?)","SEARCH CardexStandoffRelation USING COVERING INDEX IX_CardexStandoffRelation_Entity (targetEntityGuid=? AND markGuid>?)"]}
+# Subtest: retired Standoff detail delivery cannot supersede an independent reader
+ok 11 - retired Standoff detail delivery cannot supersede an independent reader
+  ---
+  duration_ms: 114.053833
+  ...
+# (node:17865) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 12 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 19.111625
+  ...
+# Subtest: legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+ok 13 - legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+  ---
+  duration_ms: 3.529375
+  ...
+# Subtest: unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+ok 14 - unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+  ---
+  duration_ms: 4.431041
+  ...
+# Subtest: lease grants cover every header target and both sides of reassignment before mutation
+ok 15 - lease grants cover every header target and both sides of reassignment before mutation
+  ---
+  duration_ms: 33.948625
+  ...
+# Subtest: a header update checks and publishes to the same two participants as unrelated saved content grows
+ok 16 - a header update checks and publishes to the same two participants as unrelated saved content grows
+  ---
+  duration_ms: 21.877
+  ...
+# Subtest: writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+ok 17 - writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+  ---
+  duration_ms: 2.266958
+  ...
+# Subtest: an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+ok 18 - an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+  ---
+  duration_ms: 1.444958
+  ...
+# Subtest: a discontinuous saved header at the numeric limit recovers all admitted segments
+ok 19 - a discontinuous saved header at the numeric limit recovers all admitted segments
+  ---
+  duration_ms: 0.784291
+  ...
+# Subtest: a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+ok 20 - a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+  ---
+  duration_ms: 1.548
+  ...
+# Subtest: authored Property and Segment ties survive changing runtime handles and repeated captures
+ok 21 - authored Property and Segment ties survive changing runtime handles and repeated captures
+  ---
+  duration_ms: 5.367959
+  ...
+# Subtest: retiring and replaying tied Properties and Segments preserves authored precedence
+ok 22 - retiring and replaying tied Properties and Segments preserves authored precedence
+  ---
+  duration_ms: 1.183667
+  ...
+# (node:17866) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh/repeated migration preserves identities, checksums and independent databases
+ok 23 - fresh/repeated migration preserves identities, checksums and independent databases
+  ---
+  duration_ms: 40.669667
+  ...
+# Subtest: version 10 upgrades to the current schema and reopens without changing authored associations
+ok 24 - version 10 upgrades to the current schema and reopens without changing authored associations
+  ---
+  duration_ms: 30.86625
+  ...
+# Subtest: rejects future version without mutating database
+ok 25 - rejects future version without mutating database
+  ---
+  duration_ms: 15.5885
+  ...
+# Subtest: rejects version disagreement without mutating database
+ok 26 - rejects version disagreement without mutating database
+  ---
+  duration_ms: 16.198833
+  ...
+# Subtest: rejects checksum without mutating database
+ok 27 - rejects checksum without mutating database
+  ---
+  duration_ms: 15.456041
+  ...
+# Subtest: rejects kind without mutating database
+ok 28 - rejects kind without mutating database
+  ---
+  duration_ms: 15.287875
+  ...
+# Subtest: rejects value grammar without mutating database
+ok 29 - rejects value grammar without mutating database
+  ---
+  duration_ms: 15.655542
+  ...
+# Subtest: rejects application id without mutating database
+ok 30 - rejects application id without mutating database
+  ---
+  duration_ms: 15.518
+  ...
+# Subtest: rejects missing index without mutating database
+ok 31 - rejects missing index without mutating database
+  ---
+  duration_ms: 16.223125
+  ...
+# Subtest: rejects extra schema without mutating database
+ok 32 - rejects extra schema without mutating database
+  ---
+  duration_ms: 15.646292
+  ...
+# Subtest: failed future migration rolls back DDL, data and migration metadata together
+ok 33 - failed future migration rolls back DDL, data and migration metadata together
+  ---
+  duration_ms: 17.009541
+  ...
+# Subtest: successful future migration is transactional and repeatable; old runner rejects it
+ok 34 - successful future migration is transactional and repeatable; old runner rejects it
+  ---
+  duration_ms: 30.896667
+  ...
+# Subtest: Entity identity, alias origins, relationship endpoints and strict authored-value storage
+ok 35 - Entity identity, alias origins, relationship endpoints and strict authored-value storage
+  ---
+  duration_ms: 15.797125
+  ...
+# Subtest: source consistency, unresolved targets, linked segments and half-open ranges
+ok 36 - source consistency, unresolved targets, linked segments and half-open ranges
+  ---
+  duration_ms: 17.522833
+  ...
+# Subtest: FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+ok 37 - FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+  ---
+  duration_ms: 16.935666
+  ...
+# Subtest: derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+ok 38 - derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+  ---
+  duration_ms: 17.252209
+  ...
+# Subtest: representative query plans have indexed access in both directions and for ranges
+ok 39 - representative query plans have indexed access in both directions and for ranges
+  ---
+  duration_ms: 14.870125
+  ...
+# Subtest: audit constraints and rollback are isolated from current state
+ok 40 - audit constraints and rollback are isolated from current state
+  ---
+  duration_ms: 17.229041
+  ...
+# Subtest: Standoff migration preserves every released checksum and independent Graph rows after derived clear
+ok 41 - Standoff migration preserves every released checksum and independent Graph rows after derived clear
+  ---
+  duration_ms: 30.933583
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4460.944875
