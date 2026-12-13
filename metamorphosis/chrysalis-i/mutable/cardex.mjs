@@ -3,7 +3,7 @@
  * [Provider](../../ontology/glossary.md#term-provider) — source of the current Knowledge records.
  * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — a submitted operation whose outcome is unconfirmed.
  */
-import { entityReferenceKey, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { action, el, input, latestQuery, mountKnowledgeAvailability, observeKnowledgeCommits } from './ui.mjs';
 import { mountClaimDraft, mountClaimInquiry } from './claim-instrument.mjs';
 
