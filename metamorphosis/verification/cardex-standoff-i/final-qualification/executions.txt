@@ -1,0 +1,122 @@
+CARDex-Standoff-I-FQ-001
+Candidate 3b39867ee791b0d1dacb40e958a088c0563c4a3a
+Reviewed baseline adc16ff0d5c9d094b83c6d88ca799e06cf716c48
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Darwin arm64
+v22.12.0
+Google Chrome 158.0.8127.108
+Glossary. Qualification: ../../../ontology/glossary.md#term-qualification.
+adc16ff0d5c9d094b83c6d88ca799e06cf716c48
+4ca056b575e0153b6ddfbba345568a34ee4cbb8c
+091c8ad173eef7795ffb883e58ccc5f91b66cfa5
+9f16ffd7760488f39b0e87e7887aa53fbc937b9a
+449448ba8f5071706e2a25be639f9da1547c88fc
+13fcf0d53bf1336b3bbaf05b6c551b9d187c273c
+
+/tmp/cardex-fq-evidence.ZIPtNP/baseline $ npm --prefix metamorphosis/chrysalis-i run build:mutable
+baseline-stock-build.txt exit 0
+
+/tmp/cardex-fq-evidence.ZIPtNP/baseline $ bash -o pipefail -c node\ --experimental-strip-types\ --test\ --test-concurrency=1\ --test-name-pattern=\"Standoff\ refresh\ qualifies\|Standoff\ controller\ keeps\"\ metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs\ 2\>\&1\ \|\ sed\ -E\ \"s/\[\[:blank:\]\]+\$//\"
+coherence-pinned.adverse.tap exit 1
+
+/tmp/cardex-fq-evidence.ZIPtNP/baseline $ bash -o pipefail -c CARDEX_RECEIPT_PHASE=\"\$1\"\ node\ --experimental-strip-types\ metamorphosis/chrysalis-i/qualification/cardex-standoff-i/cabinet-receipt-browser.mjs\ 2\>\&1\ \|\ sed\ -E\ \"s/\[\[:blank:\]\]+\$//\" browser before
+activation-before-pinned.adverse.log exit 1
+
+/tmp/cardex-fq-evidence.ZIPtNP/baseline $ bash -o pipefail -c CARDEX_RECEIPT_PHASE=\"\$1\"\ node\ --experimental-strip-types\ metamorphosis/chrysalis-i/qualification/cardex-standoff-i/cabinet-receipt-browser.mjs\ 2\>\&1\ \|\ sed\ -E\ \"s/\[\[:blank:\]\]+\$//\" browser after
+activation-after-pinned.adverse.log exit 1
+
+/tmp/cardex-fq-evidence.ZIPtNP/baseline/metamorphosis/chrysalis-i/experiments/semantex-i $ bash -c python3\ compiler.test.py\ SemantexStaticBindings.test_standoff_compiles_exact_capture_choices_and_referent_navigation\ 2\>\&1
+constructive-pinned.adverse.log exit 1
+
+/tmp/cardex-fq-evidence.ZIPtNP/baseline $ env BENCHMARK_SKIP_CPU_PROFILE=1 BENCHMARK_SKIP_SCREENSHOT=1 BENCHMARK_TYPING_SAMPLES=40 BENCHMARK_VAULT_SIZE=1000 BENCHMARK_DOCUMENT_PATH=metamorphosis/verification/application-sovereignty/evidence/media-regression/michelangelo/source.ink BENCHMARK_OUTPUT=/tmp/cardex-fq-evidence.ZIPtNP/flint-before node scripts/benchmark-flint-typing-browser.mjs
+flint-before.log exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ npm --prefix metamorphosis/chrysalis-i run check
+typescript.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ npm --prefix metamorphosis/chrysalis-i run build:mutable
+stock-build.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env CARDEX_STANDOFF_FIDELITY=1 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs
+stock.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env CARDEX_STANDOFF_FIDELITY=1 CARDEX_STANDOFF_GROWTH=1 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs
+growth.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env CARDEX_STANDOFF_PAGING=1 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs
+inverse-browser.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/cabinet-receipt-browser.mjs
+cabinet-receipt.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ node --experimental-strip-types metamorphosis/chrysalis-i/qualification/semantic-realignment-i/stock-browser.mjs
+realignment-stock.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ node --experimental-strip-types metamorphosis/chrysalis-i/qualification/sovereignty/independent-browser.mjs
+independent-sovereignty.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env REALIGNMENT_BINDING_WORK=1 REALIGNMENT_UNRELATED_BLOCKS=0 REALIGNMENT_UNRELATED_DOCUMENTS=0 REALIGNMENT_AFFECTED_BINDINGS=2 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/semantic-realignment-i/stock-browser.mjs
+realignment-growth-0-0-2.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env REALIGNMENT_BINDING_WORK=1 REALIGNMENT_UNRELATED_BLOCKS=64 REALIGNMENT_UNRELATED_DOCUMENTS=4 REALIGNMENT_AFFECTED_BINDINGS=2 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/semantic-realignment-i/stock-browser.mjs
+realignment-growth-64-4-2.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env REALIGNMENT_BINDING_WORK=1 REALIGNMENT_UNRELATED_BLOCKS=64 REALIGNMENT_UNRELATED_DOCUMENTS=4 REALIGNMENT_AFFECTED_BINDINGS=8 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/semantic-realignment-i/stock-browser.mjs
+realignment-growth-64-4-8.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/experiments/semantex-i $ python3 compiler.py --check
+compiler-check.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/experiments/semantex-i $ bash -c python3\ compiler.test.py\ 2\>\&1
+compiler-test.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/experiments/semantex-i $ ../../node_modules/.bin/tsc -p tsconfig.json
+isolated-typescript.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/experiments/semantex-i $ node build.mjs
+isolated-build.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env CARDEX_STANDOFF_LAB=1 CARDEX_STANDOFF_FIDELITY=1 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs
+generated-browser.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env CARDEX_STANDOFF_LAB=1 CARDEX_STANDOFF_FIDELITY=1 CARDEX_STANDOFF_GROWTH=1 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs
+generated-growth.json exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ npm --prefix metamorphosis/chrysalis-i run build:mutable
+stock-restore.txt exit 0
+stock before and after hashes comparison exit 0
+stock isolation esbuild reproduction exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ env BENCHMARK_SKIP_CPU_PROFILE=1 BENCHMARK_SKIP_SCREENSHOT=1 BENCHMARK_TYPING_SAMPLES=40 BENCHMARK_VAULT_SIZE=1000 BENCHMARK_DOCUMENT_PATH=metamorphosis/verification/application-sovereignty/evidence/media-regression/michelangelo/source.ink BENCHMARK_OUTPUT=/tmp/cardex-fq-evidence.ZIPtNP/flint-after node scripts/benchmark-flint-typing-browser.mjs
+flint-after.log exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/application-authority.test.mjs metamorphosis/chrysalis-i/test/authority-completion-focus.test.mjs metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs metamorphosis/chrysalis-i/test/authority-host-review.test.mjs metamorphosis/chrysalis-i/test/authority-resource-review.test.mjs metamorphosis/chrysalis-i/test/block-property-authority.test.mjs metamorphosis/chrysalis-i/test/block-property-persistence.test.mjs metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs metamorphosis/chrysalis-i/test/block-property-resolution.test.mjs metamorphosis/chrysalis-i/test/boundaries.test.mjs metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs metamorphosis/chrysalis-i/test/cascade-editions.test.mjs metamorphosis/chrysalis-i/test/consolidation.test.mjs metamorphosis/chrysalis-i/test/core.test.mjs metamorphosis/chrysalis-i/test/delta.test.mjs metamorphosis/chrysalis-i/test/directory-splice.test.mjs metamorphosis/chrysalis-i/test/document-graph.test.mjs metamorphosis/chrysalis-i/test/document-journal-oracle.test.mjs metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs metamorphosis/chrysalis-i/test/emergence-ib.test.mjs metamorphosis/chrysalis-i/test/emergence-media.test.mjs metamorphosis/chrysalis-i/test/emergence-trait.test.mjs metamorphosis/chrysalis-i/test/external.test.mjs metamorphosis/chrysalis-i/test/final-coherence.test.mjs metamorphosis/chrysalis-i/test/flint-navigation-work.test.mjs metamorphosis/chrysalis-i/test/folder-transport.test.mjs metamorphosis/chrysalis-i/test/frame-coordinator.test.mjs metamorphosis/chrysalis-i/test/i2-launch.test.mjs metamorphosis/chrysalis-i/test/i2.test.mjs metamorphosis/chrysalis-i/test/i3.test.mjs metamorphosis/chrysalis-i/test/i4.test.mjs metamorphosis/chrysalis-i/test/independent-block-retrieval.test.mjs metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs metamorphosis/chrysalis-i/test/lookup-result-menu.test.mjs metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs metamorphosis/chrysalis-i/test/native-selection-contract.test.mjs metamorphosis/chrysalis-i/test/occurrence-geometry.test.mjs metamorphosis/chrysalis-i/test/owner-transaction.test.mjs metamorphosis/chrysalis-i/test/proof-bracket.test.mjs metamorphosis/chrysalis-i/test/relative-typography.test.mjs metamorphosis/chrysalis-i/test/resource-route-authority.test.mjs metamorphosis/chrysalis-i/test/route-admission-observation.test.mjs metamorphosis/chrysalis-i/test/scholarly-inspection-lifetime.test.mjs metamorphosis/chrysalis-i/test/segment-anchorage.test.mjs metamorphosis/chrysalis-i/test/semantic-authority.test.mjs metamorphosis/chrysalis-i/test/semantic-lifetime.test.mjs metamorphosis/chrysalis-i/test/semantic-policy.test.mjs metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs metamorphosis/chrysalis-i/test/semantic-split.test.mjs metamorphosis/chrysalis-i/test/sovereignty-arrangement.test.mjs metamorphosis/chrysalis-i/test/sovereignty-boundaries.test.mjs metamorphosis/chrysalis-i/test/sovereignty-edition.test.mjs metamorphosis/chrysalis-i/test/sovereignty-host.test.mjs metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs metamorphosis/chrysalis-i/test/tei-date-fidelity.test.mjs metamorphosis/chrysalis-i/test/text-run-projection.test.mjs
+chrysalis.tap exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ npm run pretest:sqlite
+sqlite-build.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ node --experimental-strip-types --test --test-concurrency=1 src/knowledge-sqlite/authority-identities.test.mjs src/knowledge-sqlite/cache.test.mjs src/knowledge-sqlite/cardex-regex.test.mjs src/knowledge-sqlite/cardex.test.mjs src/knowledge-sqlite/entities.test.mjs src/knowledge-sqlite/entity-resolution.test.mjs src/knowledge-sqlite/foreground.test.mjs src/knowledge-sqlite/foundation.test.mjs src/knowledge-sqlite/host.test.mjs src/knowledge-sqlite/indexer.test.mjs src/knowledge-sqlite/package-data.test.mjs src/knowledge-sqlite/propositions.test.mjs src/knowledge-sqlite/schema.test.mjs src/knowledge-sqlite/semantics.test.mjs src/knowledge-sqlite/vault-scope.test.mjs
+sqlite.tap exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs metamorphosis/chrysalis-i/test/boundaries.test.mjs metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs src/knowledge-sqlite/schema.test.mjs
+focused.tap exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ python3 metamorphosis/semantica/generate_pilot.py --check
+registers.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ python3 metamorphosis/semantica/validate_pilot.py
+structural.txt exit 0
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive $ python3 metamorphosis/semantica/review_pilot.py adc16ff0d5c9d094b83c6d88ca799e06cf716c48 3b39867ee791b0d1dacb40e958a088c0563c4a3a
+candidate-change-review.txt exit 0
+
+Candidate execution worktree 3b39867ee791b0d1dacb40e958a088c0563c4a3a
+
+Focused baseline adc16ff0d5c9d094b83c6d88ca799e06cf716c48 with 3b39867ee791b0d1dacb40e958a088c0563c4a3a test overlay.
+Relaxed the expected unavailable prefix to /capability retired/i for this observation.
+Test overlay blob 356e525d15bf4b9d68c014e43add42723af48e91
+node --experimental-strip-types --test --test-concurrency=1 --test-name-pattern="Standoff controller keeps" metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs
+inverse-tokenless-pinned.adverse.tap exit 1

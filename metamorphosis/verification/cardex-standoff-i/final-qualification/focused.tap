@@ -1,0 +1,252 @@
+TAP version 13
+# (node:23896) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resolved module edges respect the SDK, including re-exports and dynamic imports
+ok 1 - resolved module edges respect the SDK, including re-exports and dynamic imports
+  ---
+  duration_ms: 214.936333
+  ...
+# Subtest: Semantex composition and consumers use explicit isolated experiment dependencies
+ok 2 - Semantex composition and consumers use explicit isolated experiment dependencies
+  ---
+  duration_ms: 60.910292
+  ...
+# Subtest: semantic SDK and all registered foundation types compile without DOM or Node globals
+ok 3 - semantic SDK and all registered foundation types compile without DOM or Node globals
+  ---
+  duration_ms: 792.467834
+  ...
+# Subtest: Solid fixture and independent browser workload import only public host and semantic entries
+ok 4 - Solid fixture and independent browser workload import only public host and semantic entries
+  ---
+  duration_ms: 15.399083
+  ...
+# Subtest: I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+ok 5 - I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+  ---
+  duration_ms: 98.904625
+  ...
+# Subtest: physical input and semantic authority have no concrete composite dispatch
+ok 6 - physical input and semantic authority have no concrete composite dispatch
+  ---
+  duration_ms: 1.322667
+  ...
+# Subtest: the headless arbiter is independent of gesture vocabulary, native events and providers
+ok 7 - the headless arbiter is independent of gesture vocabulary, native events and providers
+  ---
+  duration_ms: 0.454208
+  ...
+# (node:23902) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: stock authorities conserve the enrolled mark and its distinct interpretations when the occurrence is withdrawn
+ok 8 - stock authorities conserve the enrolled mark and its distinct interpretations when the occurrence is withdrawn
+  ---
+  duration_ms: 383.633583
+  ...
+# Subtest: native source peers share authored identity while an independent copy enrols separately
+ok 9 - native source peers share authored identity while an independent copy enrols separately
+  ---
+  duration_ms: 218.301334
+  ...
+# Subtest: inverse pages hold the exact matching set while unrelated enrolled work grows
+ok 10 - inverse pages hold the exact matching set while unrelated enrolled work grows
+  ---
+  duration_ms: 649.3315
+  ...
+# {"matching":3,"unrelated":[0,40],"requestedPage":2,"plans":["SEARCH CardexStandoffWitness USING COVERING INDEX IX_CardexStandoffWitness_Target (authoredEntityGuid=? AND markGuid>?)","SEARCH CardexStandoffRelation USING COVERING INDEX IX_CardexStandoffRelation_Entity (targetEntityGuid=? AND markGuid>?)"]}
+# Subtest: retired Standoff detail delivery cannot supersede an independent reader
+ok 11 - retired Standoff detail delivery cannot supersede an independent reader
+  ---
+  duration_ms: 113.733417
+  ...
+# Subtest: Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+ok 12 - Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+  ---
+  duration_ms: 200.976791
+  ...
+# {"nativeRefreshes":11,"exactEditionNavigations":1}
+# Subtest: Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+ok 13 - Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+  ---
+  duration_ms: 381.643917
+  ...
+# {"firstPageReturnRevision":"2:129","revision":"2:129","staleControls":{"previous":false,"next":false},"requestsAfterStale":[]}
+# {"nativePages":15,"authoredMatches":25,"enrichmentMatches":4}
+# Subtest: retiring one Standoff writer leaves an independently acquired peer eligible
+ok 14 - retiring one Standoff writer leaves an independently acquired peer eligible
+  ---
+  duration_ms: 100.124417
+  ...
+# Subtest: Standoff verification at canonical installation rejects a saved generation held across Save
+ok 15 - Standoff verification at canonical installation rejects a saved generation held across Save
+  ---
+  duration_ms: 99.599292
+  ...
+# Subtest: Standoff capture keeps exact choice handles when overlapping identities survive recapture
+ok 16 - Standoff capture keeps exact choice handles when overlapping identities survive recapture
+  ---
+  duration_ms: 0.483416
+  ...
+# (node:23908) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 17 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 21.966833
+  ...
+# Subtest: legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+ok 18 - legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+  ---
+  duration_ms: 4.049792
+  ...
+# Subtest: unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+ok 19 - unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+  ---
+  duration_ms: 5.073583
+  ...
+# Subtest: lease grants cover every header target and both sides of reassignment before mutation
+ok 20 - lease grants cover every header target and both sides of reassignment before mutation
+  ---
+  duration_ms: 39.636
+  ...
+# Subtest: a header update checks and publishes to the same two participants as unrelated saved content grows
+ok 21 - a header update checks and publishes to the same two participants as unrelated saved content grows
+  ---
+  duration_ms: 26.594333
+  ...
+# Subtest: writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+ok 22 - writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+  ---
+  duration_ms: 3.952042
+  ...
+# Subtest: an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+ok 23 - an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+  ---
+  duration_ms: 3.158875
+  ...
+# Subtest: a discontinuous saved header at the numeric limit recovers all admitted segments
+ok 24 - a discontinuous saved header at the numeric limit recovers all admitted segments
+  ---
+  duration_ms: 1.044167
+  ...
+# Subtest: a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+ok 25 - a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+  ---
+  duration_ms: 2.440083
+  ...
+# Subtest: authored Property and Segment ties survive changing runtime handles and repeated captures
+ok 26 - authored Property and Segment ties survive changing runtime handles and repeated captures
+  ---
+  duration_ms: 5.971542
+  ...
+# Subtest: retiring and replaying tied Properties and Segments preserves authored precedence
+ok 27 - retiring and replaying tied Properties and Segments preserves authored precedence
+  ---
+  duration_ms: 1.207083
+  ...
+# (node:23909) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh/repeated migration preserves identities, checksums and independent databases
+ok 28 - fresh/repeated migration preserves identities, checksums and independent databases
+  ---
+  duration_ms: 40.284875
+  ...
+# Subtest: version 10 upgrades to the current schema and reopens without changing authored associations
+ok 29 - version 10 upgrades to the current schema and reopens without changing authored associations
+  ---
+  duration_ms: 30.31
+  ...
+# Subtest: rejects future version without mutating database
+ok 30 - rejects future version without mutating database
+  ---
+  duration_ms: 15.704625
+  ...
+# Subtest: rejects version disagreement without mutating database
+ok 31 - rejects version disagreement without mutating database
+  ---
+  duration_ms: 16.128333
+  ...
+# Subtest: rejects checksum without mutating database
+ok 32 - rejects checksum without mutating database
+  ---
+  duration_ms: 15.499958
+  ...
+# Subtest: rejects kind without mutating database
+ok 33 - rejects kind without mutating database
+  ---
+  duration_ms: 14.8775
+  ...
+# Subtest: rejects value grammar without mutating database
+ok 34 - rejects value grammar without mutating database
+  ---
+  duration_ms: 15.110917
+  ...
+# Subtest: rejects application id without mutating database
+ok 35 - rejects application id without mutating database
+  ---
+  duration_ms: 15.347208
+  ...
+# Subtest: rejects missing index without mutating database
+ok 36 - rejects missing index without mutating database
+  ---
+  duration_ms: 16.017542
+  ...
+# Subtest: rejects extra schema without mutating database
+ok 37 - rejects extra schema without mutating database
+  ---
+  duration_ms: 15.761166
+  ...
+# Subtest: failed future migration rolls back DDL, data and migration metadata together
+ok 38 - failed future migration rolls back DDL, data and migration metadata together
+  ---
+  duration_ms: 17.263542
+  ...
+# Subtest: successful future migration is transactional and repeatable; old runner rejects it
+ok 39 - successful future migration is transactional and repeatable; old runner rejects it
+  ---
+  duration_ms: 30.814708
+  ...
+# Subtest: Entity identity, alias origins, relationship endpoints and strict authored-value storage
+ok 40 - Entity identity, alias origins, relationship endpoints and strict authored-value storage
+  ---
+  duration_ms: 15.825125
+  ...
+# Subtest: source consistency, unresolved targets, linked segments and half-open ranges
+ok 41 - source consistency, unresolved targets, linked segments and half-open ranges
+  ---
+  duration_ms: 17.062458
+  ...
+# Subtest: FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+ok 42 - FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+  ---
+  duration_ms: 17.752667
+  ...
+# Subtest: derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+ok 43 - derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+  ---
+  duration_ms: 17.368333
+  ...
+# Subtest: representative query plans have indexed access in both directions and for ranges
+ok 44 - representative query plans have indexed access in both directions and for ranges
+  ---
+  duration_ms: 14.982125
+  ...
+# Subtest: audit constraints and rollback are isolated from current state
+ok 45 - audit constraints and rollback are isolated from current state
+  ---
+  duration_ms: 17.041625
+  ...
+# Subtest: Standoff migration preserves every released checksum and independent Graph rows after derived clear
+ok 46 - Standoff migration preserves every released checksum and independent Graph rows after derived clear
+  ---
+  duration_ms: 30.802208
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5202.326125

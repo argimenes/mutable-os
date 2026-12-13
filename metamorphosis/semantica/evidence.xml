@@ -1708,4 +1708,116 @@
     <observed>Both browser populations record zero Knowledge requests and zero observed CARDex detail mutations. Native covering-index plans select the correct authored and enrichment partitions.</observed>
     <limitations>The two workloads observe distinct boundaries. No user-visible latency or complete corpus coverage is inferred.</limitations>
   </record>
+
+  <record id="CardexFQBeforeAdmissionAdverse" revision="adc16ff0d5c9d094b83c6d88ca799e06cf716c48" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/activation-before-pinned.adverse.log" result="fail">
+    <contradicts ref="assertion:CardexStandoffActivationAndReceiptContinuity" />
+    <contradicts ref="scenario:CardexStandoffFinal.SwitchBeforeAdmission" />
+    <procedure>Mount native Ink and CARDex in A, hold its actual outgoing Standoff writer request at HTTP ingress and switch to B from the Cabinet menu.</procedure>
+    <expected>Workspace retirement can occur before the dispatched operation reaches native admission.</expected>
+    <observed>The active Cabinet stayed A. CARDex vetoed the switch while the operation was held.</observed>
+    <limitations>Test-only overlay. The refusal is the close guard and does not establish a canonical result.</limitations>
+  </record>
+
+  <record id="CardexFQAfterCommitAdverse" revision="adc16ff0d5c9d094b83c6d88ca799e06cf716c48" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/activation-after-pinned.adverse.log" result="fail">
+    <contradicts ref="assertion:CardexStandoffActivationAndReceiptContinuity" />
+    <contradicts ref="scenario:CardexStandoffFinal.SwitchAfterCommitBeforeAcknowledgement" />
+    <procedure>Hold acknowledgement of a canonically committed mounted A operation, inspect its real audit receipt and switch through the Cabinet menu.</procedure>
+    <expected>Workspace retirement can occur while a real acknowledgement is held.</expected>
+    <observed>The active Cabinet stayed A. The receiver vetoed the switch after commitment.</observed>
+    <limitations>Test-only overlay. The baseline did not reach B or a fresh A acquisition.</limitations>
+  </record>
+
+  <record id="CardexFQRefreshAdverse" revision="adc16ff0d5c9d094b83c6d88ca799e06cf716c48" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/coherence-pinned.adverse.tap" result="fail">
+    <contradicts ref="assertion:CardexStandoffObservationIntentCoherence" />
+    <contradicts ref="scenario:CardexStandoffFinal.OverlappingObservationDelivery" />
+    <procedure>Overlay the controller witness, hold the real earlier successful response and settle a newer native unavailable response.</procedure>
+    <expected>After obsolete delivery the newer unavailable status remains current.</expected>
+    <observed>The earlier successful response republished verified-saved.</observed>
+    <limitations>Actual native observations and the shared controller. Mounted retirement and other orderings are separate candidate observations.</limitations>
+  </record>
+
+  <record id="CardexFQInverseAdverse" revision="adc16ff0d5c9d094b83c6d88ca799e06cf716c48" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/inverse-tokenless-pinned.adverse.tap" result="fail">
+    <contradicts ref="assertion:CardexStandoffInverseSessionCoherence" />
+    <contradicts ref="scenario:CardexStandoffFinal.StalePaginationRetirement" />
+    <procedure>Exercise the real native paging controller at the reviewed head. Accept the prior unavailable diagnostic wording for this discriminator.</procedure>
+    <expected>Returning to page one retains the session revision. A stale continuation leaves no cursor action.</expected>
+    <observed>A backward request dropped the revision. After stale, Previous remained actionable and sent an old cursor without a revision.</observed>
+    <limitations>Test-only overlay. The unadjusted candidate diagnostic check has its own earlier baseline failure in coherence-pinned.adverse.tap.</limitations>
+  </record>
+
+  <record id="CardexFQConstructiveAdverse" revision="adc16ff0d5c9d094b83c6d88ca799e06cf716c48" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/constructive-pinned.adverse.log" result="fail">
+    <contradicts ref="assertion:CardexStandoffConstructivePresentationFidelity" />
+    <contradicts ref="scenario:CardexStandoffFinal.GeneratedOverlapAndReferentParity" />
+    <procedure>Compile the reviewed Standoff Explorer with the candidate constructive presentation discriminator.</procedure>
+    <expected>The generated output contains the condition, repeated chooser and bound authored navigation.</expected>
+    <observed>The generated document had no repeated chooser. The original mounted presentation also omitted the referent control.</observed>
+    <limitations>The pinned run is a compiler witness. The separate initial mounted browser adverse log observes missing referent navigation.</limitations>
+  </record>
+
+  <record id="CardexFQCabinetReceipts" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/cabinet-receipt.json" result="pass">
+    <addresses ref="assertion:CardexStandoffActivationAndReceiptContinuity" />
+    <addresses ref="assertion:CardexStandoffEnrichmentAuthority" />
+    <addresses ref="assertion:CardexStandoffInstrumentBoundary" />
+    <supports ref="scenario:CardexStandoffFinal.SwitchBeforeAdmission" />
+    <supports ref="scenario:CardexStandoffFinal.SwitchAfterCommitBeforeAcknowledgement" />
+    <supports ref="scenario:CardexStandoff.StaleIntentAndWriter" />
+    <supports ref="scenario:CardexStandoff.ExactEnrolment" />
+    <procedure>Operate actual mounted A and B with equal local Property IDs. Hold native ingress or established acknowledgement and re-enter A under fresh acquisition through tab or inverse inquiry.</procedure>
+    <expected>Retired ingress cannot commit. An established canonical result recovers once with exact original attribution.</expected>
+    <observed>A and B canonical outcomes, attribution and native bytes were inspected. Fresh A refused new effect or returned the exact established receipt, as appropriate. B performed independent work.</observed>
+    <limitations>Mounted browser. Missing-file enrolment receipt and peer-only retirement are separate native controls.</limitations>
+  </record>
+
+  <record id="CardexFQNativeCoherence" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/focused.tap" result="pass">
+    <addresses ref="assertion:CardexStandoffObservationIntentCoherence" />
+    <addresses ref="assertion:CardexStandoffWitnessMaintenance" />
+    <addresses ref="assertion:CardexStandoffInverseSessionCoherence" />
+    <addresses ref="assertion:CardexStandoffActivationAndReceiptContinuity" />
+    <supports ref="scenario:CardexStandoffFinal.OverlappingObservationDelivery" />
+    <supports ref="scenario:CardexStandoff.UnknownIsNotWithdrawn" />
+    <supports ref="scenario:CardexStandoff.CopyAndTransclusion" />
+    <supports ref="scenario:CardexStandoffFinal.StalePaginationRetirement" />
+    <procedure>Use native source files, admitted tickets and exact canonical records. Hold observation responses and dependent reads and revalidate saved generations. Check distinct scopes, cursor revision and peers.</procedure>
+    <expected>Eligible publication preserves historical information, independent knowledge and authorized peer survival.</expected>
+    <observed>The obsolete generation was refused at installation. Older saved, unavailable, failed and dependent reads did not supersede eligible presentation. Native peers and independent relations survive.</observed>
+    <limitations>Native suite includes shared-controller runs. Mounted withdrawal-reopen with both original enrichments is uncovered.</limitations>
+  </record>
+
+  <record id="CardexFQMountedInverse" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/inverse-browser.json" result="pass">
+    <addresses ref="assertion:CardexStandoffInverseSessionCoherence" />
+    <addresses ref="assertion:CardexStandoffInverseInquiry" />
+    <supports ref="scenario:CardexStandoffFinal.StalePaginationRetirement" />
+    <supports ref="scenario:CardexStandoff.InverseMeaning" />
+    <procedure>Drive stock previous and next controls across three actual SQLite pages. Change membership, force a denied read, hold prior-mode delivery, and compare exact UUIDs and wire requests.</procedure>
+    <expected>One revision governs every continuation. Stale retires every cursor, while unavailable preserves the last admitted page.</expected>
+    <observed>Both stale directions refused and explicit restart produced the correct complete ID sets by mode. An old page could not replace the new mode.</observed>
+    <limitations>Stock mounted paging. Independent query-plan and empty-result controls are in focused TAP.</limitations>
+  </record>
+
+  <record id="CardexFQGeneratedParity" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/generated-browser.json" result="pass">
+    <addresses ref="assertion:CardexStandoffConstructivePresentationFidelity" />
+    <addresses ref="assertion:CardexStandoffDualIdentity" />
+    <addresses ref="assertion:CardexStandoffInstrumentBoundary" />
+    <supports ref="scenario:CardexStandoffFinal.GeneratedOverlapAndReferentParity" />
+    <supports ref="scenario:CardexStandoff.RealisedInstrumentEconomy" />
+    <procedure>Mount the actual isolated generated composition, choose overlapping exact marks, open the authored referent, return, edit and withdraw a Claim relation, and retire during a held dependent read.</procedure>
+    <expected>Generated controls use the same native authority and exact qualified IDs as stock.</expected>
+    <observed>The correct same-label referent opened and source bytes stayed independent. Exact source navigation, unavailable and restored statuses, and scoped retirement were observed.</observed>
+    <limitations>Stock and isolated views differ in layout and labels. Generated mounted Cabinet switching and long paging were not rerun.</limitations>
+  </record>
+
+  <record id="CardexFQIntegratedWork" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a" kind="reported-execution" producer="CARDex Standoff I Final Qualification" locator="../verification/cardex-standoff-i/final-qualification/growth.json" result="pass">
+    <addresses ref="assertion:CardexStandoffConstructivePresentationFidelity" />
+    <addresses ref="assertion:CardexStandoffObservationIntentCoherence" />
+    <addresses ref="assertion:CardexStandoffInverseSessionCoherence" />
+    <addresses ref="assertion:CardexStandoffInstrumentBoundary" />
+    <addresses ref="assertion:RealignmentBoundedWorkPreservation" />
+    <addresses ref="assertion:RealignmentSemantexAuthorityFidelity" />
+    <supports ref="scenario:CardexStandoffFinal.PreserveIntegratedEconomy" />
+    <supports ref="scenario:CardexStandoff.RealisedInstrumentEconomy" />
+    <procedure>Observe actual stock and isolated browser inputs at zero and four unrelated Documents, run both full native suites serially, and compare typing, scrolling, explicit work and stock isolation controls.</procedure>
+    <expected>No new unrelated Knowledge or file reads or CARDex detail DOM mutations; qualified behaviour and isolation are preserved.</expected>
+    <observed>Zero scoped transport and DOM counts for typing and scrolling. Both full native suites passed with zero skips. Restored stock has zero experiment inputs and migration bytes agree.</observed>
+    <limitations>Stock growth is the primary locator. Companion generated growth, full TAP, stock isolation and benchmark logs provide distinct observations. Headless timing is diagnostic.</limitations>
+  </record>
 </evidence>

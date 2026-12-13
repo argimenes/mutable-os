@@ -1,0 +1,136 @@
+{
+  "candidate": "3b39867ee791b0d1dacb40e958a088c0563c4a3a",
+  "sourceSha256": "b91ab87eb04350c3564f839dc5aa9d82265489971429a2a2d2b60165edfe39ac",
+  "generatedSha256": "378726b8fe2ebf9b60aaa580e5e501b290a689c611da46f74d951d1c95456fd6",
+  "traceSha256": "c73513f0083b9dc1912c0c1b32fa13d2e6106fa4b500f3f74872f73a8b8dd02e",
+  "locators": [
+    {
+      "element": "InstrumentPanel",
+      "line": 11,
+      "column": 5,
+      "generatedLine": 11,
+      "sourceElement": "<InstrumentPanel title=\"Standoff exploration\" stx:bind-status=\"controller.panelStatus\">",
+      "generatedElement": "<InstrumentPanel title={\"Standoff exploration\"} status={controller.panelStatus}>"
+    },
+    {
+      "element": "CommandButton",
+      "line": 12,
+      "column": 7,
+      "generatedLine": 12,
+      "sourceElement": "<CommandButton label=\"Inspect selected Ink annotation\" stx:bind-enabled=\"controller.canCapture\" stx:bind-onRun=\"controller.capture\"/>",
+      "generatedElement": "<CommandButton label={\"Inspect selected Ink annotation\"} enabled={controller.canCapture} onRun={controller.capture} />"
+    },
+    {
+      "element": "when",
+      "line": 13,
+      "column": 7,
+      "generatedLine": 13,
+      "sourceElement": "<stx:when test=\"controller.hasMultipleCaptureChoices\">",
+      "generatedElement": "<Show when={controller.hasMultipleCaptureChoices()}>"
+    },
+    {
+      "element": "StandoffCaptureChoiceList",
+      "line": 14,
+      "column": 9,
+      "generatedLine": 14,
+      "sourceElement": "<StandoffCaptureChoiceList>",
+      "generatedElement": "<StandoffCaptureChoiceList>"
+    },
+    {
+      "element": "each",
+      "line": 15,
+      "column": 11,
+      "generatedLine": 15,
+      "sourceElement": "<stx:each source=\"controller.captureChoiceRows\" as=\"choice\" key=\"identity\">",
+      "generatedElement": "<For each={controller.captureChoiceRows()}>"
+    },
+    {
+      "element": "StandoffCaptureChoiceButton",
+      "line": 16,
+      "column": 13,
+      "generatedLine": 17,
+      "sourceElement": "<StandoffCaptureChoiceButton stx:bind-label=\"choice.label\" stx:bind-enabled=\"choice.enabled\" stx:bind-onRun=\"choice.select\"/>",
+      "generatedElement": "<StandoffCaptureChoiceButton label={scopeRow0.label} enabled={scopeRow0.enabled} onRun={scopeRow0.select} />"
+    },
+    {
+      "element": "StandoffSourceCard",
+      "line": 20,
+      "column": 7,
+      "generatedLine": 22,
+      "sourceElement": "<StandoffSourceCard stx:bind-source=\"controller.source\" stx:bind-onTarget=\"controller.openKnowledge\"/>",
+      "generatedElement": "<StandoffSourceCard source={controller.source} onTarget={controller.openKnowledge} />"
+    },
+    {
+      "element": "CommandButton",
+      "line": 21,
+      "column": 7,
+      "generatedLine": 23,
+      "sourceElement": "<CommandButton label=\"Make available in Graph\" stx:bind-enabled=\"controller.canEnrol\" stx:bind-onRun=\"controller.enrol\"/>",
+      "generatedElement": "<CommandButton label={\"Make available in Graph\"} enabled={controller.canEnrol} onRun={controller.enrol} />"
+    },
+    {
+      "element": "StandoffInverseQuery",
+      "line": 22,
+      "column": 7,
+      "generatedLine": 24,
+      "sourceElement": "<StandoffInverseQuery stx:bind-query=\"controller.inverseQuery\" stx:bind-onMode=\"controller.setInverseMode\" stx:bind-onRun=\"controller.runInverse\" stx:bind-canRun=\"controller.canRunInverse\"/>",
+      "generatedElement": "<StandoffInverseQuery query={controller.inverseQuery} onMode={controller.setInverseMode} onRun={controller.runInverse} canRun={controller.canRunInverse} />"
+    },
+    {
+      "element": "StandoffResultList",
+      "line": 23,
+      "column": 7,
+      "generatedLine": 25,
+      "sourceElement": "<StandoffResultList stx:bind-page=\"controller.page\" stx:bind-onSelect=\"controller.inspectMark\" stx:bind-onNext=\"controller.nextPage\" stx:bind-onPrevious=\"controller.previousPage\"/>",
+      "generatedElement": "<StandoffResultList page={controller.page} onSelect={controller.inspectMark} onNext={controller.nextPage} onPrevious={controller.previousPage} />"
+    },
+    {
+      "element": "StandoffRecordCard",
+      "line": 24,
+      "column": 7,
+      "generatedLine": 26,
+      "sourceElement": "<StandoffRecordCard stx:bind-record=\"controller.record\" stx:bind-onTarget=\"controller.openKnowledge\" stx:bind-onEdit=\"controller.editAssociation\"/>",
+      "generatedElement": "<StandoffRecordCard record={controller.record} onTarget={controller.openKnowledge} onEdit={controller.editAssociation} />"
+    },
+    {
+      "element": "CommandButton",
+      "line": 25,
+      "column": 7,
+      "generatedLine": 27,
+      "sourceElement": "<CommandButton label=\"Refresh source observation\" stx:bind-enabled=\"controller.canRefresh\" stx:bind-onRun=\"controller.refreshSource\"/>",
+      "generatedElement": "<CommandButton label={\"Refresh source observation\"} enabled={controller.canRefresh} onRun={controller.refreshSource} />"
+    },
+    {
+      "element": "CommandButton",
+      "line": 26,
+      "column": 7,
+      "generatedLine": 28,
+      "sourceElement": "<CommandButton label=\"Navigate to exact current mark\" stx:bind-enabled=\"controller.canNavigate\" stx:bind-onRun=\"controller.navigateSource\"/>",
+      "generatedElement": "<CommandButton label={\"Navigate to exact current mark\"} enabled={controller.canNavigate} onRun={controller.navigateSource} />"
+    },
+    {
+      "element": "CommandButton",
+      "line": 27,
+      "column": 7,
+      "generatedLine": 29,
+      "sourceElement": "<CommandButton label=\"Add enrichment\" stx:bind-enabled=\"controller.canAdd\" stx:bind-onRun=\"controller.newAssociation\"/>",
+      "generatedElement": "<CommandButton label={\"Add enrichment\"} enabled={controller.canAdd} onRun={controller.newAssociation} />"
+    },
+    {
+      "element": "when",
+      "line": 28,
+      "column": 7,
+      "generatedLine": 30,
+      "sourceElement": "<stx:when test=\"controller.hasDraft\">",
+      "generatedElement": "<Show when={controller.hasDraft()}>"
+    },
+    {
+      "element": "StandoffEnrichmentEditor",
+      "line": 29,
+      "column": 9,
+      "generatedLine": 31,
+      "sourceElement": "<StandoffEnrichmentEditor stx:bind-draft=\"controller.draft\" stx:bind-onRole=\"controller.setRole\" stx:bind-onTerm=\"controller.setTargetTerm\" stx:bind-onSearch=\"controller.searchTargets\" stx:bind-onTarget=\"controller.selectTarget\" stx:bind-canCommit=\"controller.canCommit\" stx:bind-canWithdraw=\"controller.canWithdraw\" stx:bind-canRecover=\"controller.canRecover\" stx:bind-onCommit=\"controller.commit\" stx:bind-onWithdraw=\"controller.withdraw\" stx:bind-onCancel=\"controller.cancel\" stx:bind-onRecover=\"controller.recover\"/>",
+      "generatedElement": "<StandoffEnrichmentEditor draft={controller.draft} onRole={controller.setRole} onTerm={controller.setTargetTerm} onSearch={controller.searchTargets} onTarget={controller.selectTarget} canCommit={controller.canCommit} canWithdraw={controller.canWithdraw} canRecover={controller.canRecover} onCommit={controller.commit} onWithdraw={controller.withdraw} onCancel={controller.cancel} onRecover={controller.recover} />"
+    }
+  ]
+}
