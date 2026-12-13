@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Qualification: ../../ontology/glossary.md#term-qualification.
+     Architectural mandate: ../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SIV-Response" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="HumanArchitect" inResponseTo="SEMANTICATE-IV-001" phase="review">
+  <semanticate:baseline role="inspection-base" revision="48e19840de43982fbd3f3491e6271afdd5c553b2"/>
+  <semanticate:acknowledgement id="SIV-Receipt" inResponseTo="SEMANTICATE-IV-001">
+    <semanticate:authority>The commission as submitted states “Requirements approval: Granted by Human Architect” and “Qualification scope approval: Granted by Human Architect.”</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SIV-Reading" inResponseTo="SEMANTICATE-IV-001">
+    <semanticate:meaning>Future commissions require human confirmation of the assistant's understanding before design and approval of the qualification plan before commissioning that work. This commission approves a documentation-only revision and a three-example demonstration.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:qualification-authorisation id="SIV-Scope" inResponseTo="SEMANTICATE-IV-001" approvedBy="HumanArchitect">
+    <semanticate:authority>SEMANTICATE-IV-001, “Qualification scope approval” and sections 6–7 of the submitted commission.</semanticate:authority>
+    <semanticate:methods>Inspect existing source and relevant evidence for the examples. Use existing XML and Semantica validation tooling.</semanticate:methods>
+    <semanticate:scope>Exactly three small examples covering an already satisfied requirement, a justified new feature and an unresolved concern.</semanticate:scope>
+    <semanticate:deliverables>Small separately reviewable protocol revision, three examples, a qualification report of at most one page and a reciprocal response.</semanticate:deliverables>
+    <semanticate:exclusions>Mutable runtime changes, Semantica grammar changes, ontology or Constitution expansion, historical register migration, new test infrastructure, automated enforcement, additional qualification scenarios and further CARDex Standoff I work. Any further qualification cycle requires human approval.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:assessment id="SIV-KeepClaim" inResponseTo="SEMANTICATE-IV-001" disposition="already-satisfied">
+    <semanticate:obligation>Deleting the last Ink citation must preserve its independently authored Graph Claim.</semanticate:obligation>
+    <semanticate:basis>The existing removeProperty path removes the Document's Property and segments. A prior stock witness verified that the same Claim survived citation removal and Save. Preserve this implementation and reuse the evidence.</semanticate:basis>
+    <semanticate:bind ref="assertion:RealignmentIndependentDomainExistence"/>
+    <semanticate:witness ref="evidence:RealignmentIndependentPassageOrigin" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" locator="../semantic-realignment-i/stock-browser.json"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SIV-RecordScope" inResponseTo="SEMANTICATE-IV-001" disposition="change-needed">
+    <semanticate:obligation>Record the approved qualification plan explicitly in the Semanticate exchange.</semanticate:obligation>
+    <semanticate:basis>Section 4 explicitly requests the protocol feature. The qualification-authorisation record carries the human decision and the approved methods, scope, deliverables and exclusions.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="SIV-CloseConcern" inResponseTo="SEMANTICATE-IV-001" disposition="investigate">
+    <semanticate:obligation>Determine whether the earlier close-after-Save timeout identifies a product defect.</semanticate:obligation>
+    <semanticate:basis>The original run timed out while waiting for the peer Window to detach. The later witnessed journey disposed both presentations after acknowledgement and reopened the saved text. The original cause remains unresolved. Establish whether the timeout recurs and where it occurs before proposing a correction. Investigating that concern requires a separate approved scope.</semanticate:basis>
+    <semanticate:bind ref="scenario:RealignmentCompletion.ClosePaneAcknowledgement"/>
+    <semanticate:witness ref="evidence:RealignmentFinalClose" revision="67bbd0488392fa6abcf7b0918a4a88b04228d896" locator="../semantic-realignment-i/final-qualification/close.json"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="SIV-Delivery" inResponseTo="SEMANTICATE-IV-001" state="delivered">
+    <semanticate:outcome>The two documented records preserve the existing exchange vocabulary. The three assessments show why implementation is justified, unnecessary or premature in their respective cases.</semanticate:outcome>
+    <semanticate:artifact path="AGENTS.md"/>
+    <semanticate:artifact path="metamorphosis/semanticate/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/semanticate-iv/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/semanticate-iv/review.smp"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SIV-Validation" inResponseTo="SIV-Delivery" state="observed" locator="README.md#validation">
+    <semanticate:record>XML parsing, the three assessment and four scope field checks, and the existing Semantica generation and structural checks passed. The review cites prior behaviour and records no fresh runtime qualification.</semanticate:record>
+    <semanticate:limitation>Structural checks establish representation and register integrity. The historical timeout remains open.</semanticate:limitation>
+  </semanticate:evidence>
+</semanticate:response>
