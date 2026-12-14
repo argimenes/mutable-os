@@ -17,6 +17,8 @@
     // The source and exported entry points use explicit .ts import specifiers.
     "allowImportingTsExtensions": true,
     "strict": true,
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
     "allowJs": true,
     "resolveJsonModule": true,
     // Type checking produces no runtime artefacts. The desktop bundle is built separately.

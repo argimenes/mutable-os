@@ -544,6 +544,12 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         return pendingSnapshot('pending');
       return demand.snapshot;
     },
+    /** Project measured local boxes using the current occurrence transform.
+     * Use the returned mapper only within this measure reaction. */
+    projectViewportBoxes() {
+      const browser = closed ? undefined : openRead();
+      return browser && ((box: LocalRangeBox) => browser.viewportRect(box));
+    },
     /** Resolve an immediate shaped caret for native navigation. Reuse cached local caret
      * rectangles, converting through the current viewport transform even after translation.
      * This exception reads at most the requested gap; it does not sweep annotation demands. */

@@ -1,0 +1,267 @@
+{
+  "instrument": "AnnotationDrawer",
+  "source": "AnnotationDrawer.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:AnnotationDrawerOccurrence",
+      "line": 7,
+      "column": 3
+    },
+    {
+      "id": "assertion:AnnotationDrawerLabelPresentation",
+      "line": 8,
+      "column": 3
+    },
+    {
+      "id": "assertion:AnnotationDrawerExactEdit",
+      "line": 9,
+      "column": 3
+    },
+    {
+      "id": "assertion:AnnotationDrawerScopedInput",
+      "line": 10,
+      "column": 3
+    },
+    {
+      "id": "assertion:AnnotationDrawerTypedFields",
+      "line": 11,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "AnnotationDrawer.Demand",
+    "AnnotationDrawer.FieldsAndExit",
+    "AnnotationDrawer.InvocationRegion",
+    "AnnotationDrawer.LabelOverride",
+    "AnnotationDrawer.Overlap",
+    "AnnotationDrawer.Point",
+    "AnnotationDrawer.SpecialisedAction"
+  ],
+  "sites": [
+    {
+      "element": "AnnotationDrawerSurface",
+      "line": 13,
+      "column": 5,
+      "generatedLine": 9
+    },
+    {
+      "element": "when",
+      "line": 14,
+      "column": 7,
+      "generatedLine": 10
+    },
+    {
+      "element": "AnnotationLabelStrip",
+      "line": 15,
+      "column": 9,
+      "generatedLine": 11
+    },
+    {
+      "element": "each",
+      "line": 16,
+      "column": 11,
+      "generatedLine": 12
+    },
+    {
+      "element": "AnnotationMarkLabel",
+      "line": 17,
+      "column": 13,
+      "generatedLine": 14
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 19,
+      "column": 11,
+      "generatedLine": 17
+    },
+    {
+      "element": "AnnotationActionRow",
+      "line": 21,
+      "column": 9,
+      "generatedLine": 19
+    },
+    {
+      "element": "each",
+      "line": 22,
+      "column": 11,
+      "generatedLine": 20
+    },
+    {
+      "element": "AnnotationProviderGlyph",
+      "line": 23,
+      "column": 13,
+      "generatedLine": 22
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 25,
+      "column": 11,
+      "generatedLine": 25
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 26,
+      "column": 11,
+      "generatedLine": 26
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 27,
+      "column": 11,
+      "generatedLine": 27
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 28,
+      "column": 11,
+      "generatedLine": 28
+    },
+    {
+      "element": "when",
+      "line": 29,
+      "column": 11,
+      "generatedLine": 29
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 30,
+      "column": 13,
+      "generatedLine": 30
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 31,
+      "column": 13,
+      "generatedLine": 31
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 33,
+      "column": 11,
+      "generatedLine": 33
+    },
+    {
+      "element": "when",
+      "line": 36,
+      "column": 7,
+      "generatedLine": 36
+    },
+    {
+      "element": "AnnotationActionRow",
+      "line": 37,
+      "column": 9,
+      "generatedLine": 37
+    },
+    {
+      "element": "when",
+      "line": 38,
+      "column": 11,
+      "generatedLine": 38
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 39,
+      "column": 13,
+      "generatedLine": 39
+    },
+    {
+      "element": "AnnotationGlyph",
+      "line": 41,
+      "column": 11,
+      "generatedLine": 41
+    },
+    {
+      "element": "when",
+      "line": 44,
+      "column": 7,
+      "generatedLine": 44
+    },
+    {
+      "element": "AnnotationSecondaryPanel",
+      "line": 45,
+      "column": 9,
+      "generatedLine": 45
+    },
+    {
+      "element": "when",
+      "line": 46,
+      "column": 11,
+      "generatedLine": 46
+    },
+    {
+      "element": "AnnotationCommandButton",
+      "line": 47,
+      "column": 13,
+      "generatedLine": 47
+    },
+    {
+      "element": "AnnotationCommandButton",
+      "line": 48,
+      "column": 13,
+      "generatedLine": 48
+    },
+    {
+      "element": "AnnotationCommandButton",
+      "line": 50,
+      "column": 11,
+      "generatedLine": 50
+    },
+    {
+      "element": "AnnotationTypedFields",
+      "line": 51,
+      "column": 11,
+      "generatedLine": 51
+    },
+    {
+      "element": "when",
+      "line": 52,
+      "column": 11,
+      "generatedLine": 52
+    },
+    {
+      "element": "AnnotationSegmentChoices",
+      "line": 53,
+      "column": 13,
+      "generatedLine": 53
+    },
+    {
+      "element": "AnnotationCommandButton",
+      "line": 54,
+      "column": 13,
+      "generatedLine": 54
+    },
+    {
+      "element": "AnnotationCommandButton",
+      "line": 55,
+      "column": 13,
+      "generatedLine": 55
+    },
+    {
+      "element": "when",
+      "line": 57,
+      "column": 11,
+      "generatedLine": 57
+    },
+    {
+      "element": "AnnotationCommandButton",
+      "line": 58,
+      "column": 13,
+      "generatedLine": 58
+    },
+    {
+      "element": "AnnotationCommandButton",
+      "line": 60,
+      "column": 11,
+      "generatedLine": 60
+    },
+    {
+      "element": "AnnotationStatusRegion",
+      "line": 63,
+      "column": 7,
+      "generatedLine": 63
+    }
+  ]
+}

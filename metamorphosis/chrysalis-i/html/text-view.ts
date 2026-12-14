@@ -58,6 +58,9 @@ export interface PresentationInspection {
     /** Passive latest measurement, absent after expiry or source revision change. */
     read(): import('./occurrence-geometry.ts').GeometrySnapshot | undefined;
   };
+  /** Map already measured occurrence-local CSS boxes to viewport coordinates
+   * using the installed presentation transform within one measure reaction. */
+  projectViewportBoxes(): ((box: { x: number; y: number; width: number; height: number }) => DOMRect) | undefined;
   /** A scheduling lifetime for host consumers, independent of the geometry writer. */
   frame: FrameScope;
   /** Observe changed or removed Segment identities. Subscribe before initial

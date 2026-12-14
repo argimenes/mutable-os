@@ -469,3 +469,140 @@ footer {
 #local-profile summary { cursor: pointer; }
 #local-profile label { display: grid; gap: 0.2rem; }
 #local-profile small { overflow-wrap: anywhere; }
+
+/* Caret-local Annotation Drawer. See Occurrence in ../ontology/glossary.md#term-occurrence. */
+.annotation-drawer-position {
+  position: fixed;
+  z-index: 9;
+}
+.annotation-drawer-position[data-docked="false"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -4px;
+  left: calc(var(--drawer-seam) - 3px);
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid #aebdaf;
+  border-left: 1px solid #aebdaf;
+  background: #f3f6ed;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.annotation-drawer {
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #26342a;
+  background: #fffdf7;
+  border: 1px solid #aebdaf;
+  border-radius: 11px;
+  box-shadow: 0 8px 22px #1d302326, 0 2px 4px #1d302310;
+  font: 13px/1.35 system-ui, sans-serif;
+  animation: annotation-drawer-reveal 135ms ease-out;
+}
+.annotation-drawer[data-docked="true"] { animation: none; }
+@keyframes annotation-drawer-reveal {
+  from { clip-path: inset(0 0 100% 0 round 11px); opacity: .7; }
+  to { clip-path: inset(0 0 0 0 round 11px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .annotation-drawer { animation: none; }
+}
+.annotation-label-strip {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 36px;
+  padding: 3px 6px;
+  overflow: auto;
+  background: #f3f6ed;
+  border-bottom: 1px solid #dde4d6;
+}
+.annotation-drawer button {
+  margin: 0;
+  min-height: 31px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: inherit;
+}
+.annotation-drawer button:hover:not(:disabled) { background: #e7efe5; }
+.annotation-drawer button:focus-visible,
+.annotation-drawer input:focus-visible, .annotation-drawer select:focus-visible {
+  outline: 2px solid #477c66;
+  outline-offset: -2px;
+}
+.annotation-label-strip .annotation-glyph[data-group="close"] { margin-inline-start: auto; }
+.annotation-mark-label {
+  flex: none;
+  position: relative;
+  padding: 2px 9px;
+  white-space: nowrap;
+  font-family: var(--ink-font, Georgia, serif);
+  font-size: 15px;
+}
+.annotation-mark-label[aria-pressed="true"] {
+  background: #e7efe5;
+  border-color: #b3c5b6;
+  padding-inline-start: 15px;
+}
+.annotation-mark-label[aria-pressed="true"]::before {
+  position: absolute;
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  inset-inline-start: 6px;
+  top: calc(50% - 2px);
+  background: #527354;
+}
+.annotation-label-icon { margin-inline-end: .35em; }
+.annotation-label-sample { position: relative; }
+.annotation-label-underline { position: absolute; width: 100%; height: 4px; inset: auto 0 -4px; overflow: visible; }
+.annotation-action-row { display: flex; min-height: 40px; gap: 6px; align-items: center; padding: 4px 7px 4px 10px; }
+.annotation-active { display: flex; min-width: 0; gap: 6px; align-items: baseline; flex: 1; }
+.annotation-active strong, .annotation-active small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.annotation-active strong { font: 15px Georgia, serif; }
+.annotation-active small { font-size: 11px; color: #536358; }
+.annotation-actions { display: flex; align-items: center; gap: 1px; flex: none; }
+.annotation-glyph {
+  display: inline-grid;
+  place-items: center;
+  padding: 4px;
+  min-width: 30px;
+  flex: none;
+}
+.annotation-glyph svg { width: 15px; height: 15px; }
+.annotation-glyph:disabled { opacity: .32; }
+.annotation-glyph[data-group="move"]:not([data-group="move"] + [data-group="move"]),
+.annotation-glyph[data-group="extent"]:not([data-group="extent"] + [data-group="extent"]),
+.annotation-glyph[data-group="more"] {
+  margin-inline-start: 3px;
+  border-inline-start-color: #dde4d6;
+  border-radius: 0 5px 5px 0;
+}
+.annotation-secondary-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 6px 9px;
+  border-top: 1px solid #dde4d6;
+}
+.annotation-secondary-panel > button { text-align: start; }
+.annotation-fields { display: grid; gap: 6px; padding: 6px 0; }
+.annotation-fields label { display: grid; grid-template-columns: minmax(9em, 1fr) minmax(5em, 1fr); align-items: center; gap: 8px; }
+.annotation-fields input, .annotation-fields select, .annotation-secondary-panel select {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid #b9c8bb;
+  border-radius: 5px;
+  background: #fffefa;
+  color: inherit;
+}
+.annotation-field-actions { display: flex; justify-content: flex-end; gap: 4px; }
+.annotation-field-actions button[type="submit"] { background: #e4eee3; }
+.annotation-status:not([hidden]) { padding: 4px 10px 7px; color: #674834; font-size: 12px; }
+.annotation-drawer[data-docked="true"] .annotation-action-row { flex-wrap: wrap; }
+.annotation-drawer[data-docked="true"] .annotation-actions { flex-wrap: wrap; }

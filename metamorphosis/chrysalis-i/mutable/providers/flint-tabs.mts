@@ -56,6 +56,7 @@ export function createFlintTabs(
   presentation: EditionPresentationServices,
   window: FlintWindow,
   initialRoutes: readonly string[] = [],
+  annotationDrawer?: import('@metamorphosis/chrysalis-i1/edition').EditionOptions['annotationDrawer'],
 ) {
   const { tabbar, reading, title, fidelity } = window;
   const tabs = new Set<FlintTab>(),
@@ -107,7 +108,10 @@ export function createFlintTabs(
   }
   /** Move selection within this instance and revoke the old occurrence generation. */
   function select(tab: FlintTab) {
-    if (active && active !== tab) active.pane.hidden = true;
+    if (active && active !== tab) {
+      active.view.annotationDrawer?.close();
+      active.pane.hidden = true;
+    }
     active = tab;
     tab.pane.hidden = false;
 
@@ -142,6 +146,7 @@ export function createFlintTabs(
           if (!client) throw Error('Resource client unavailable for mounting');
           const mounted = mountEditionOccurrence(lease, element, {
             ...presentation,
+            annotationDrawer,
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,

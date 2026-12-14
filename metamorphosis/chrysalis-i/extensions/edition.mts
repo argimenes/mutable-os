@@ -93,6 +93,8 @@ export interface EditionPresentationServices extends ScholarlyReaders {
   environment: ReturnType<typeof createRenderingEnvironments>;
 }
 export interface EditionOptions extends EditionPresentationServices {
+  /** Optional publisher-supplied Drawer. Registration adds no closed-drawer observations. */
+  annotationDrawer?: (source: DrawerEditionSource) => { toggle(): boolean; close(): void };
   /** Optional subtree root for a separately mounted source occurrence. */
   root?: Ref;
   /** Borrow one live source presentation under the publisher life and Cabinet scope. */
@@ -118,6 +120,8 @@ export interface EditionOptions extends EditionPresentationServices {
   savedReferenceSource?: () => { key: string; activation: string; token: string } | undefined;
 }
 export interface MountedEdition {
+  /** Switch or retire the optional Drawer owned by this mount. */
+  annotationDrawer?: ReturnType<NonNullable<EditionOptions['annotationDrawer']>>;
   /** Contracts offered by this source to independent applications. */
   capabilities: ReadonlyMap<string, unknown>;
   /** Direct Standoff reader for this mounted source, lent only by an owning Edition. */
@@ -139,6 +143,27 @@ export interface MountedEdition {
   /** Focus one exact mounted source Block at its first scalar gap. */
   focusBlock(target: Ref): boolean;
 }
+/** Exact owner and presentation capabilities that a publisher lends to its Drawer. */
+export interface DrawerEditionSource {
+  /** Last focused editable surface in this Edition. */
+  selected(): TextSurface | undefined;
+  /** Resolve another exact live Text target for an explicit Show in text action. */
+  surfaceFor(block: string): TextSurface | undefined;
+  /** Geometry belonging to the supplied exact mounted surface. */
+  inspection(surface: TextSurface): PresentationInspection | undefined;
+  /** Native writer and reader of the active Document. */
+  lease: Resource;
+  /** Edition retirement revokes the captured occurrence. */
+  signal: AbortSignal;
+  /** Reading viewport for placement and input scope. */
+  scroll: HTMLElement;
+  /** Registered human-readable annotation type. */
+  annotationLabel(type: string): string;
+  /** Passive rendering declaration. A detached label can use only declared visual inputs. */
+  visual: ReturnType<typeof createViews>['standoffVisual'];
+  /** Existing narrow input borrower for eligible Text focus. */
+  borrowInput: EditionSource['borrowInput'];
+}
 /** Mount the edition into an application's own scrolling surface and issue its
  * public cooperation contracts. Failed mount and close retire owned scopes. */
 export function mountEditionOccurrence(
@@ -156,6 +181,7 @@ export function mountEditionOccurrence(
   // A Block can be placed more than once. Instrument lookup by Block ID cannot
   // enumerate every mounted geometry owner when this edition changes typography.
   const typographicOccurrences = new Set<PresentationInspection>();
+  const geometryBySurface = new WeakMap<HTMLElement, PresentationInspection>();
   // The navigation map chooses one surface per Block. Membership demand must
   // see each mounted peer so one occurrence's retirement cannot remove the
   // last observation while a different occurrence of the Block still edits.
@@ -285,6 +311,7 @@ export function mountEditionOccurrence(
     clipboard: navigator.clipboard,
     presentation(inspection, id) {
       presentations.set(id, inspection);
+      geometryBySurface.set(inspection.surface, inspection);
       typographicOccurrences.add(inspection);
       inspection.frame.own(() => {
         typographicOccurrences.delete(inspection);
@@ -455,6 +482,17 @@ export function mountEditionOccurrence(
   }
   return {
     capabilities: editionCapabilities(view),
+    annotationDrawer: !context.readOnly && !context.nativeReadOnly ? context.annotationDrawer?.({
+      selected: () => selected,
+      surfaceFor: block => surfaces.get(block),
+      inspection: surface => geometryBySurface.get(surface.element),
+      lease,
+      signal: lifetime.signal,
+      scroll,
+      borrowInput: view.borrowInput,
+      annotationLabel: type => context.registry.annotation(type).label,
+      visual: views.standoffVisual,
+    }) : undefined,
     standoff: createEditionStandoffSource(view),
     setTypography: typography.select,
     setReadingScale: typography.setScale,
