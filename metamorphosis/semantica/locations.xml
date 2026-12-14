@@ -107,6 +107,10 @@
     <locator ref="anchor:themes.discover-packages" annotationLine="57" followingLine="58" />
     <locator ref="anchor:themes.select-interface" annotationLine="90" followingLine="91" />
   </file>
+  <file path="chrysalis-i/extensions/typography/classic.mts" realisationBlob="590d6184be912460a15c8bda82904e2f90d43754" executableSourceSha256="bbc1f8d827a4fb9902b20272f250782d92a119cf2df19fa47ae80510e2ea8375">
+    <locator ref="anchor:classic.register-interface" annotationLine="8" followingLine="9" />
+    <locator ref="anchor:classic.register-reading" annotationLine="20" followingLine="21" />
+  </file>
   <file path="chrysalis-i/host/cabinet-knowledge.mjs" realisationBlob="16489b8708b280c4178dda7d88bfda305a7fe31b" executableSourceSha256="316037c777f0c0f4ebfcd057d2fa7b781b100e2e71078d101b5bd07170470322">
     <locator ref="anchor:persistence.open-cabinet-knowledge" annotationLine="44" followingLine="45" />
     <locator ref="anchor:realignment.cabinet-claim-commit" annotationLine="148" followingLine="149" />
@@ -187,6 +191,10 @@
     <locator ref="anchor:drawer.refresh-original-region" annotationLine="235" followingLine="236" />
     <locator ref="anchor:drawer.capture-targeted-action" annotationLine="443" followingLine="444" />
   </file>
+  <file path="chrysalis-i/mutable/app.mjs" baselineBlob="a3756431e2c321307cc1c9e270d0fe6e06be5db2" realisationBlob="3ebb3f76170a8ccd8bdecacafaa350e671b18aed" executableSourceSha256="99d7edeffae4f1a6b0fa1b39a6cc4d750021002a2cd05352a72d9b24052b71f6">
+    <locator ref="anchor:classic.resolve-stock-appearance" annotationLine="53" followingLine="54" />
+    <locator ref="anchor:classic.resolve-stock-reading" annotationLine="119" followingLine="120" />
+  </file>
   <file path="chrysalis-i/mutable/cabinet-persistence.mts" baselineBlob="a81f30e0f28cab61ecc006ddd26c655dbb971608" realisationBlob="9d1df471724d5ec130278ea1cd388ecbb215acba" executableSourceSha256="7f1c68430e7914a7f171642166704d5b1586fdbe447faf3d8db5bf214fbf2d3f">
     <locator ref="anchor:persistence.select-cabinet" annotationLine="30" followingLine="31" />
     <locator ref="anchor:persistence.publish" annotationLine="90" followingLine="91" />
@@ -201,11 +209,11 @@
     <locator ref="anchor:service.publish-established-knowledge-commit" annotationLine="275" followingLine="276" />
     <locator ref="anchor:service.admit-adoption-installation" annotationLine="423" followingLine="424" />
   </file>
-  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="a0dbc2b405f580af90128ffc3d9fb62b1f4a485a" executableSourceSha256="d4abe30245900781e51317083dedc401bf059bbef1a087ee171cd05642ac94f7">
-    <locator ref="anchor:inquiry.submit-explicit-entity-search" annotationLine="95" followingLine="96" />
-    <locator ref="anchor:cardex.retain-uncertain-operation" annotationLine="182" followingLine="183" />
-    <locator ref="anchor:cardex.inspect-current-record" annotationLine="227" followingLine="228" />
-    <locator ref="anchor:cardex.observe-record" annotationLine="505" followingLine="506" />
+  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="e6ef981e835f9cdc4f2b392b08d0f2ae8ef55fb5" executableSourceSha256="154603030c0d65c33bf7b0893fb86715d1112f30c8e1f0509761f1785af8fd2b">
+    <locator ref="anchor:inquiry.submit-explicit-entity-search" annotationLine="101" followingLine="102" />
+    <locator ref="anchor:cardex.retain-uncertain-operation" annotationLine="188" followingLine="189" />
+    <locator ref="anchor:cardex.inspect-current-record" annotationLine="233" followingLine="234" />
+    <locator ref="anchor:cardex.observe-record" annotationLine="526" followingLine="527" />
   </file>
   <file path="chrysalis-i/mutable/document-gateway.mts" realisationBlob="68bed05bf834e449a8cbfd170501930f3580c2af" executableSourceSha256="21e96dea02e33c150640b8358f9d6be73aaab0df98ed261a5cc2321e407c9e1a">
     <locator ref="anchor:service.negotiate-document-lease" annotationLine="16" followingLine="17" />
@@ -214,6 +222,9 @@
     <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="77" followingLine="78" />
     <locator ref="anchor:graph.admit-mutation-role" annotationLine="90" followingLine="91" />
     <locator ref="anchor:service.share-eligible-knowledge-read" annotationLine="112" followingLine="113" />
+  </file>
+  <file path="chrysalis-i/mutable/icons.mjs" realisationBlob="10f5f98a2e81a168d96227635581fc40c4714a57" executableSourceSha256="fce1277cc82c1f4cdb121eff5fba4a116a7545a90e09c12182c16790058c85bf">
+    <locator ref="anchor:classic.decorate-control" annotationLine="40" followingLine="41" />
   </file>
   <file path="chrysalis-i/mutable/identification-gateway.mjs" realisationBlob="2d063c52e8b308ce603702f8f67b5625bcf23da8" executableSourceSha256="38a1fa023a78bf7ffca8906a9f5a61b8de7685a2b95cdecc55eaa11ecbc84ff1">
     <locator ref="anchor:service.borrow-local-participation" annotationLine="25" followingLine="26" />

@@ -1965,4 +1965,33 @@
     <observed>In 10,560 scalars with 12 labels, sixteen caret stops on each path, closed typing and a relevant splice all charged zero. Two explicit moves charged two reader calls, one cached string return, one assembly and one segmentation. The splice dismissed the Drawer.</observed>
     <limitations>One same-build ASCII fixture. Counts cover the reported probe sites. Elapsed observations include frame pacing and automation. No latency or broader workload guarantee.</limitations>
   </record>
+  <record id="ClassicDefaultBaseline" kind="reported-execution" revision="c783945ce630c2f31b6ebafc1d2d18eb48fd1ebc" producer="CodexAgent" locator="verification/mutable-classic-i/baseline.md" result="fail">
+    <contradicts ref="scenario:MutableClassic.DefaultsAndOverrides" />
+    <procedure>Run the Classic extended stock journey against the accepted trunk build.</procedure>
+    <expected>The unoverridden stock paper is #f8f6f5.</expected>
+    <observed>The first guest appearance assertion observed #fffdf7.</observed>
+    <limitations>The first assertion stopped the candidate-specific journey. The accepted Drawer journey passed independently on the baseline.</limitations>
+  </record>
+  <record id="ClassicStockJourney" kind="reported-execution" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de" producer="CodexAgent" locator="verification/mutable-classic-i/review.md#stock-visual-witness" result="pass">
+    <supports ref="scenario:MutableClassic.StockVisualWitness" />
+    <procedure>Mount Flint, CARDex and the Drawer in the existing stock journey. Capture desktop and constrained states and test visibility and hit admission of the narrow dock.</procedure>
+    <expected>The real instruments render and retain the exercised commands, including a visible viewport-constrained dock with stable scrollport height.</expected>
+    <observed>Actual Chrome captures and CARDex Entity inspection were recorded. The narrowed dock passed the close actionability witness and preserved scrollport height. The Semantex specimen compiled at 17 sites.</observed>
+    <limitations>The fixture and one Chrome engine bound the execution. Independent human comparison with the reference is pending.</limitations>
+  </record>
+  <record id="ClassicThemeCadence" kind="reported-execution" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de" producer="CodexAgent" locator="verification/mutable-classic-i/review.md#defaults-and-theme-cadence" result="pass">
+    <supports ref="scenario:MutableClassic.DefaultsAndOverrides" />
+    <supports ref="scenario:MutableClassic.ThemeCadence" />
+    <procedure>Open two stock readers of one authored file. Exercise Slate paint, a Profile reading policy, an independent reading override, magnification, defaults and one root release.</procedure>
+    <expected>Only eligible roots change their reading metrics. Paint requires no text-range geometry read. Explicit choices, saved content and peer resources survive.</expected>
+    <observed>Slate charged zero range reads. The default reader took Venetian while the peer held Contemporary. Zoom changed the peer independently. One shared asset survived peer close. The original file bytes and clean tab persisted.</observed>
+    <limitations>Range counting covers four frames during one paint switch. The zoom observation is a browser geometry comparison for the fixture.</limitations>
+  </record>
+  <record id="ClassicNativeInput" kind="reported-execution" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de" producer="CodexAgent" locator="verification/mutable-classic-i/review.md#native-input-and-bounded-work" result="pass">
+    <supports ref="scenario:MutableClassic.NativeCaretAndFocus" />
+    <procedure>Read native caret and selection paint, select with a native gesture, insert with the Drawer closed, exercise native history and repeat exact Drawer edits while its control is focused.</procedure>
+    <expected>Selection, composition, focus, exact targeting and manual persistence retain their accepted paths. Typing adds no theme lease churn or Document-file request.</expected>
+    <observed>Native selection, occurrence history, repeated exact-target commands, native field IME and manual Save and reopen passed. One closed-Drawer insertion charged zero stylesheet-head mutations and zero Document-file requests.</observed>
+    <limitations>Work counts apply to the tested insertion interval. No timing or cross-browser result follows.</limitations>
+  </record>
 </evidence>

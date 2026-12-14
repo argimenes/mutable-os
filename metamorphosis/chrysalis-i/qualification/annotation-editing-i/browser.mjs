@@ -20,6 +20,8 @@ const root = await mkdtemp(path.join(tmpdir(), 'mutable-drawer-'));
 const cabinet = path.join(root, 'cabinet');
 const artifacts = process.env.AEI_ARTIFACTS;
 const measureWork = process.env.AEI_MEASURE === '1';
+// Optional Classic checks run inside the stock journey and share its fixture.
+const classic = process.env.MUTABLE_CLASSIC === '1';
 const file = path.join(cabinet, 'drawer.ink');
 const report = {};
 const errors = [];
@@ -97,6 +99,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1500, height: 960 }, reducedMotion: 'reduce' });
   page.setDefaultTimeout(6000);
   page.on('pageerror', error => errors.push(error.message));
+  let fileRequests = 0;
+  if (classic) page.on('request', request => { if (new URL(request.url()).pathname === '/file') fileRequests++; });
   await page.goto(url);
   const flint = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Flint$/ }) }).first();
   const drawer = page.getByRole('region', { name: 'Annotations', exact: true });
@@ -152,6 +156,105 @@ try {
     await fileButton.waitFor();
     await fileButton.click();
     await text().waitFor();
+  }
+
+  if (classic) {
+    const first = await text().evaluate(node => ({
+      family: getComputedStyle(node).fontFamily,
+      size: getComputedStyle(node).fontSize,
+      line: getComputedStyle(node).lineHeight,
+      paper: getComputedStyle(node).getPropertyValue('--paper').trim(),
+      caret: getComputedStyle(node).caretColor,
+      selection: getComputedStyle(node, '::selection').backgroundColor,
+    }));
+    assert.equal(first.paper, '#f8f6f5');
+    assert.match(first.family, /Georgia/);
+    assert.equal(first.size, '19px');
+    assert.equal(first.line, '32.3px');
+    assert.equal(first.caret, 'rgb(82, 116, 105)');
+    assert.match(first.selection, /^color\(srgb 0\.852/);
+    const peers = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Flint$/ }) });
+    await button('New Window', flint).click();
+    const peer = peers.nth(1);
+    const peerText = peer.locator(`.folio:visible [data-block="${blockId}"] .flow[contenteditable]`).first();
+    await peerText.waitFor();
+    await button('Contemporary', peer).click();
+    assert.match(await peerText.evaluate(node => getComputedStyle(node).fontFamily), /system-ui/);
+    const paint = await page.locator('#interface-theme').evaluate(async selector => {
+      const settle = async () => { for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame); };
+      await settle();
+      const original = Range.prototype.getClientRects;
+      let reads = 0;
+      Range.prototype.getClientRects = function () { reads++; return original.call(this); };
+      try {
+        selector.value = 'studio/slate@1';
+        selector.dispatchEvent(new Event('change'));
+        await settle();
+        return { reads, paper: getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() };
+      } finally { Range.prototype.getClientRects = original; }
+    });
+    assert.deepEqual(paint, { reads: 0, paper: '#f3f7fa' });
+    assert.match(await text().evaluate(node => getComputedStyle(node).fontFamily), /Georgia/);
+    assert.match(await peerText.evaluate(node => getComputedStyle(node).fontFamily), /system-ui/);
+    const profile = page.locator('#local-profile');
+    await profile.locator('summary').click();
+    await profile.getByLabel('New Profile name', { exact: true }).fill('Classic Reader');
+    await profile.getByLabel('Declared Actor name', { exact: true }).fill('Reader');
+    await button('Create Profile', profile).click();
+    const activeProfile = profile.getByLabel('Active Profile');
+    await activeProfile.locator('option').filter({ hasText: 'Classic Reader · Reader' }).waitFor({ state: 'attached' });
+    await activeProfile.selectOption({ label: 'Classic Reader · Reader' });
+    await profile.getByLabel('Profile typography').selectOption('edition/venetian@1');
+    await page.waitForFunction(() => [...document.querySelectorAll('.folio .flow')].some(node => getComputedStyle(node).fontFamily.includes('Palatino')));
+    assert.match(await text().evaluate(node => getComputedStyle(node).fontFamily), /Palatino/);
+    assert.match(await peerText.evaluate(node => getComputedStyle(node).fontFamily), /system-ui/);
+    await activeProfile.selectOption('');
+    await page.waitForFunction(() => [...document.querySelectorAll('.folio .flow')].some(node => getComputedStyle(node).fontFamily.includes('Georgia')));
+    await profile.locator('summary').click();
+    const beforeZoom = await peerText.evaluate(node => node.getBoundingClientRect().height);
+    await button('125% text', peer).click();
+    assert.ok(await peerText.evaluate(node => node.getBoundingClientRect().height) > beforeZoom);
+    assert.equal(await text().evaluate(node => getComputedStyle(node).fontSize), '19px');
+    await button('Reading defaults', peer).click();
+    assert.match(await peerText.evaluate(node => getComputedStyle(node).fontFamily), /Georgia/);
+    await peer.locator('.titlebar .close').click();
+    await peer.waitFor({ state: 'detached' });
+    assert.equal(await page.locator('style[data-mutable-asset="mutable/classic-reading@1"]').count(), 1);
+    await page.locator('#interface-theme').selectOption('');
+    assert.equal(await text().evaluate(node => getComputedStyle(node).getPropertyValue('--paper').trim()), first.paper);
+    assert.equal(await readFile(file, 'utf8'), JSON.stringify(fixture));
+    assert.doesNotMatch(await flint.locator('.tabbar .current').textContent(), /•/);
+
+    await caret(start);
+    await page.keyboard.press('Shift+ArrowRight');
+    assert.equal(await page.evaluate(() => getSelection().toString()), 'R');
+    await screenshot('classic-native-selection.png');
+    await caret(start);
+    const requestsBeforeTyping = fileRequests;
+    await page.evaluate(() => {
+      let delivered = 0;
+      const observer = new MutationObserver(records => { delivered += records.length; });
+      observer.count = () => delivered + observer.takeRecords().length;
+      observer.observe(document.head, { childList: true, subtree: true });
+      globalThis.__classicTypingObserver = observer;
+    });
+    await page.keyboard.insertText('x');
+    assert.match(await text().textContent(), /xRiver/);
+    assert.equal(await page.evaluate(() => {
+      const observer = globalThis.__classicTypingObserver;
+      const records = observer.count();
+      observer.disconnect();
+      delete globalThis.__classicTypingObserver;
+      return records;
+    }), 0);
+    assert.equal(await drawer.count(), 0);
+    assert.equal(fileRequests, requestsBeforeTyping);
+    await button('Undo', flint).click();
+    assert.equal(await text().textContent(), sentence);
+    await button('Redo', flint).click();
+    assert.match(await text().textContent(), /xRiver/);
+    await button('Undo', flint).click();
+    report.classic = { first, paint, afterMetricChange: 'Peer zoom changed its Text height', profile: 'Venetian applied to default reader; explicit Contemporary retained', typing: 'Native selection, insertion and history. Closed Drawer, zero head asset mutations, zero file requests.' };
   }
 
   if (measureWork) {
@@ -276,7 +379,12 @@ try {
   await open(start + 1);
   await button('Entity reference').click();
   await button('Inspect Entity in CARDex').click();
-  await page.locator('.pane').filter({ has: page.locator('.titlebar img[src="/cardex.png"]') }).getByText(/River Eden/).first().waitFor();
+  const cardex = page.locator('.pane').filter({ has: page.locator('.titlebar img[src="/cardex.png"]') });
+  await cardex.getByText(/River Eden/).first().waitFor();
+  if (classic) {
+    await screenshot('classic-cardex.png');
+    await cardex.locator('.titlebar .close').click();
+  }
   report.entities = 'Scry wrote the original header after the caret moved, refused after an originating revision change, and CARDex opened independently.';
 
   await open(start + 1);
@@ -361,6 +469,20 @@ try {
   });
   await open(start + 1);
   await page.waitForFunction(() => document.querySelector('.annotation-drawer')?.dataset.docked === 'true');
+  if (classic) {
+    // The original desktop-height window now extends below the browser. Wait
+    // for the live dock to be inside the viewport and prove a control is hittable.
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.annotation-drawer[data-docked="true"]');
+      const close = panel?.querySelector('[aria-label="Close annotations"]');
+      if (!close) return false;
+      const bounds = panel.getBoundingClientRect();
+      const button = close.getBoundingClientRect();
+      return bounds.top > 60 && bounds.bottom <= innerHeight - 8 &&
+        close.contains(document.elementFromPoint(button.x + button.width / 2, button.y + button.height / 2));
+    });
+    await button('Close annotations').click({ trial: true });
+  }
   const scrollHeight = await flint.locator('.folio:visible').evaluate(node => node.clientHeight);
   await screenshot('annotation-drawer-docked.png');
   await page.keyboard.press('Escape');
@@ -376,7 +498,7 @@ try {
     console.error('Drawer failure state:', JSON.stringify(await page.evaluate(() => ({
       drawer: document.querySelector('.annotation-drawer')?.textContent,
       docked: document.querySelector('.annotation-drawer')?.dataset.docked,
-      notice: document.querySelector('[role="status"].notice')?.textContent,
+      notice: document.querySelector('#notice')?.textContent,
       flint: document.querySelector('.flint-body .reader')?.textContent?.slice(0, 240),
       active: document.activeElement?.outerHTML.slice(0, 180),
       focusOffset: document.getSelection()?.focusOffset,

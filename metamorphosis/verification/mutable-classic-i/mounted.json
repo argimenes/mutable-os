@@ -1,0 +1,26 @@
+{
+  "browser": "158.0.8127.108",
+  "classic": {
+    "first": {
+      "family": "Georgia, Cambria, \"Times New Roman\", serif",
+      "size": "19px",
+      "line": "32.3px",
+      "paper": "#f8f6f5",
+      "caret": "rgb(82, 116, 105)",
+      "selection": "color(srgb 0.852078 0.874353 0.86102)"
+    },
+    "paint": {
+      "reads": 0,
+      "paper": "#f3f7fa"
+    },
+    "afterMetricChange": "Peer zoom changed its Text height",
+    "profile": "Venetian applied to default reader; explicit Contemporary retained",
+    "typing": "Native selection, insertion and history. Closed Drawer, zero head asset mutations, zero file requests."
+  },
+  "region": "Original outer gap allowed. Same-Block departure, Block crossing, gap departure and Escape closed.",
+  "entities": "Scry wrote the original header after the caret moved, refused after an originating revision change, and CARDex opened independently.",
+  "ranges": "Continuous logical movement, Shift-click, labelled boundary action, whole word, history and interior retarget.",
+  "fields": "Native IME and typed colour Apply. A shared annotation moved only its named second segment.",
+  "points": "Created and moved actual zero-width points. Native Save and reopen preserved identity, exact gaps and affinity.",
+  "dock": "Narrow stock view docked without changing the Text scrollport height."
+}

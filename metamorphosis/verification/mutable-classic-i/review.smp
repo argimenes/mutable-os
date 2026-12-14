@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ClassicI-ConstructionReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant" phase="review"
+    inResponseTo="MUTABLE-CLASSIC-I-CONSTRUCTION-001">
+  <semanticate:baseline role="accepted-aei-main" repository="argimenes/mutable-os" revision="c783945ce630c2f31b6ebafc1d2d18eb48fd1ebc" tag="annotation-editing-i"/>
+  <semanticate:baseline role="accepted-aei-executable" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae"/>
+  <semanticate:baseline role="accepted-aei-review" revision="56fefa6a309cc80875471501307e3bb058f6d149"/>
+  <semanticate:baseline role="candidate-executable" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de"/>
+  <semanticate:qualification-authorisation id="ClassicI-BoundedQualification" inResponseTo="QualifyAndReportClassic" approvedBy="HumanArchitect">
+    <semanticate:authority>The submitted commission records the Human Architect’s “Everything approved. Let's start.” The Human Architect submitted it for execution. See commission.smp, ClassicApproval and QualifyAndReportClassic.</semanticate:authority>
+    <semanticate:methods>Existing types, affected Node checks, Semantica and Semantex. Reuse the stock mounted Drawer journey for visuals, theme cadence and native input.</semanticate:methods>
+    <semanticate:scope>Classic I and the accepted Annotation Editing I preservation path, including a constrained mounted view.</semanticate:scope>
+    <semanticate:deliverables>Semantic Delta Review, specimen, actual screenshots, observed results and candidate executable.</semanticate:deliverables>
+    <semanticate:exclusions>Broader qualification and construction of Context Menu I, Ovid I and the Pivot I require separate authority. Human visual review remains mandatory.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:fulfilment id="ClassicI-BaselineAndMeaning" inResponseTo="EstablishBaselineAndRoadmap" state="delivered">
+    <semanticate:outcome>The accepted AEI checkpoint and tag are on origin. DW-011 is closed and DW-012 and DW-013 retain their dispositions. The Shape of Meaning is reachable on its original branch. The approved four-waypoint roadmap and source assets are preserved and linked. The adopted revision uses the canonical authority boundary for the visual scenario and keeps all supplied assertion and scenario identities.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/specifications/metamorphic-interface/roadmap.md"/>
+    <semanticate:artifact path="metamorphosis/specifications/metamorphic-interface/reference/mutable-classic-approved.webp"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/mutable-classic-i.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/reconciliation.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ClassicI-Policy" inResponseTo="RegisterClassicPolicies" state="delivered">
+    <semanticate:outcome>Stock guests use Classic paint and Georgia-based reading. The stock composition retains explicit registered choices and leaves the stored ambiguous Slate asset ID to the existing unknown-package fallback. Among two production Flint readers, Venetian from a Profile and explicit Contemporary persisted independently. Slate switched paint with zero range reads. Zoom changed the selected peer’s Text height. Retiring the peer preserved the remaining reading lease.</semanticate:outcome>
+    <semanticate:bind ref="assertion:ClassicIndependentDefaults"/>
+    <semanticate:bind ref="assertion:ClassicPresentationCoherence"/>
+    <semanticate:witness ref="evidence:ClassicThemeCadence" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de" locator="metamorphosis/semantica/evidence.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ClassicI-Visual" inResponseTo="RealiseClassicVisualLanguage" state="delivered">
+    <semanticate:outcome>The specimen and stock Flint, CARDex and Drawer share paper, sage, restrained surfaces and Lucide glyphs. Native caret and selection use Classic colours. The existing dock was clipped to the browser viewport after an offscreen position reproduced. DW-014 carries the contextual Mustering Point to Ovid I.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/ClassicSpecimen.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/specimen.png"/>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/annotation-drawer.png"/>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/annotation-drawer-docked.png"/>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/classic-cardex.png"/>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/classic-native-selection.png"/>
+    <semanticate:witness ref="evidence:ClassicStockJourney" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de" locator="metamorphosis/semantica/evidence.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="ClassicI-QualificationResults" inResponseTo="QualifyAndReportClassic" state="observed"
+      revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de" locator="metamorphosis/verification/mutable-classic-i/review.md">
+    <semanticate:record>TypeScript, 15 focused checks, the independent theme package check and Semantica and Semantex validation passed. Chrome 158.0.8127.108 on macOS passed the bounded stock journey. Native insertion charged zero stylesheet-head mutations and zero Document-file requests. Repeated Drawer commands retained their exact target and the fixture passed Save and reopen. The record is bounded to this browser, fixture and observed work.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/mounted.json"/>
+    <semanticate:witness ref="evidence:ClassicNativeInput" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de" locator="metamorphosis/semantica/evidence.xml"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="ClassicI-IndependentAcceptance" inResponseTo="MUTABLE-CLASSIC-I-CONSTRUCTION-001" state="independent-acceptance-pending">
+    <semanticate:scope>Review the qualified executable and evidence at the local feature/mutable-classic-i review head. Compare the actual stock captures with the approved reference. Integration and the Classic milestone await independent acceptance. Context Menu I follows its separate requirements and design gate.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

@@ -4,24 +4,13 @@
  */
 import { For, Index, Show, type JSX } from 'solid-js';
 import { scholarlyStrokePath } from '../../media/ink-strokes.mjs';
+import { createControlIcon } from '../icons.mjs';
 import type { DrawerField, DrawerGesture, DrawerPlacement, StyledLabel } from './annotation-drawer-contracts.mts';
 
 type Content = { children?: JSX.Element };
-const paths: Record<string, string> = {
-  'chevron-left': 'M14 6l-6 6 6 6', 'chevron-right': 'M10 6l6 6-6 6',
-  'chevrons-left': 'M12 6l-6 6 6 6m6-12-6 6 6 6', 'chevrons-right': 'M6 6l6 6-6 6m6-12 6 6-6 6',
-  plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
-  search: 'M21 21l-5-5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z',
-  inspect: 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',
-  ellipsis: 'M4 12h1m6 0h1m6 0h1', close: 'M6 6l12 12M18 6 6 18',
-  colour: 'M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12Z',
-};
-
-/** Render one glyph. The button owning it supplies the accessible name. */
+/** Render one decorative Lucide glyph. Its owning control supplies the name. */
 function Glyph(props: { name: string }) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d={paths[props.name] ?? paths.inspect}/>
-  </svg>;
+  return <Show when={props.name} keyed>{name => createControlIcon(name)}</Show>;
 }
 
 export function AnnotationDrawerSurface(props: Content & { name: string; placement: () => DrawerPlacement }) {

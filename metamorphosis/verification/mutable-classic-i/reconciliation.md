@@ -1,0 +1,19 @@
+# Mutable Classic I · Semantic Delta Review
+
+The submitted commission records the Human Architect’s confirmation of the plain-English requirements, approval of the plan and authorisation to start. The bounded qualification covers TypeScript and affected tests with Semantica and Semantex checks, one mounted stock journey with constrained and desktop screenshots, theme independence and metric versus paint, and a native input witness through the accepted Drawer journey. The preceding integration is `c783945ce630c2f31b6ebafc1d2d18eb48fd1ebc`. [Commission](commission.smp) · [Accepted baseline](../annotation-editing-i/acceptance.md) · [Adopted requirements](../../semantica/revisions/mutable-classic-i.xml)
+
+| Delta | Independent premises and discriminating scenario |
+| --- | --- |
+| Refined · defaults | `IndependentThematicPolicies` preserves the existing paint and typography separation. The approved roadmap makes Classic the stock fallback. A participant’s explicit Slate or Venetian must still work when a neighbouring Flint reading restores defaults. The stock composition supplies Classic below the registered stored choice. The catalogue and saved Document retain their existing contracts. |
+| Preserved · metric authority | `ExtensionOwnedPresentationAssets` and the edition’s existing invalidation method already assign styling and geometry to mounted owners. A paint change may affect a native selection or underline colour while leaving caret coordinates stable. Actual typography or magnification may invalidate a participating occurrence. Adding a glyph conveys no command authority. |
+| Introduced · visual language | The approved reference establishes typographic character, paper, contrast and compact control forms. `ApplicationSovereignty` gives each existing application control of its commands. The criterion is recognisable material and typographic correspondence in stock views. The floating arrangement in the reference remains with the later roadmap waypoints. |
+| Preserved · exact input | Accepted Drawer focus retains the invoked source range. A mounted source losing DOM focus to the Drawer still permits a repeated edit on the original target. A change to native caret paint gives no basis for a new anchor. `DW-014` records the Mustering Point for Ovid I. |
+| Refined · candidate metadata | The supplied visual scenario used `presentation`, which the existing Semantica vocabulary does not admit as a boundary token. The adopted scenario uses `authority` because its discriminating action verifies that the visible commands and independently owned Instruments retain their authority. All four assertion and scenario identities remain stable. |
+
+The appearance picker writes theme package IDs. One historical identity test instead stores a Slate stylesheet ID as opaque settings data. The production resolver treats such IDs as unknown. Classic keeps that existing fallback and preserves the stored value until an explicit selection. No inferred alias, migration or broader package withdrawal contract was adopted. The roadmap’s Contextual Proximity, Presentation Independence of Instruments, Metamorphic Continuity, Mustering Point, Visual Semantic Vocabulary and Conservation of Identity remain proposed terminology for later reconciliation. [Theme catalogue](../../chrysalis-i/extensions/themes.mts) · [Opaque preference fixture](../../chrysalis-i/qualification/identification-i/identity.test.mjs)
+
+## Glossary
+
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — A mounted presentation that owns its own layout and CSS lease.
+- [Lifetime-scoped observation](../../ontology/glossary.md#concept-lifetime-scoped-observation) — A checked subscription ends with its owner.
+- [Semantic Non-Entailment](../../ontology/glossary.md#principle-semantic-non-entailment) — Shared visual presentation conveys no authority to execute an operation.

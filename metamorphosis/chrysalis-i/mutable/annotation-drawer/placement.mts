@@ -10,13 +10,26 @@ import type { DrawerPlacement } from './annotation-drawer-contracts.mts';
 type FragmentReader = ReturnType<PresentationInspection['requestFragments']>;
 
 /** Clamp to the reading viewport and dock when source paint or room is uncertain.
- * Only the known underline paints participate. Unknown authored renderers may
- * exceed the fragment lane, so their presence never certifies below-caret space. */
+ * Return a rectangle in browser viewport CSS pixels for this open session
+ * and frame. Only the known underline paints participate. Unknown authored
+ * renderers may exceed the fragment lane, so they never certify clearance. */
 export function measureDrawerPlacement(
   source: DrawerEditionSource, inspection: PresentationInspection,
   demand: FragmentReader, hits: readonly SegmentHit[], height: number,
 ): DrawerPlacement {
-  const viewport = source.scroll.getBoundingClientRect();
+  // The scrollport can extend beyond the browser after a window resize. Its
+  // offscreen portion cannot accommodate a usable fixed Drawer. Reuse the
+  // open session's existing measurement frame to clip the available space.
+  const bounds = source.scroll.getBoundingClientRect();
+  const browser = source.scroll.ownerDocument.documentElement;
+  const leftEdge = Math.max(0, bounds.left);
+  const topEdge = Math.max(0, bounds.top);
+  const rightEdge = Math.min(browser.clientWidth, bounds.right);
+  const bottomEdge = Math.min(browser.clientHeight, bounds.bottom);
+  const viewport = {
+    left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge,
+    width: rightEdge - leftEdge, height: bottomEdge - topEdge,
+  };
   const width = Math.max(0, Math.min(hits.length ? 480 : 240, viewport.width - 16));
   const maxHeight = Math.max(0, viewport.height - 16);
   const dock = { docked: true, left: viewport.left + 8,

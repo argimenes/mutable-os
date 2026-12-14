@@ -1,10 +1,15 @@
-/* Desktop chrome and the scholarly reading theme; authored styles override these
+/* Stock Desktop, Flint, CARDex and Drawer component styles. Authored styles override these
    inherited defaults. Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted presentation. */
 :root {
   --paper: #fffdf7;
   --surface: #f7f4eb;
-  --line: #d6d3c4;
-  --pine: #233f37;
+  --line: #c5c2bb;
+  --rule: #dedbd5;
+  --annotation: #78968b;
+  --focus: #527469;
+  --control-hover: color-mix(in srgb, var(--annotation) 18%, var(--surface));
+  --text-selection: color-mix(in srgb, var(--annotation) 24%, var(--paper));
+  --instrument-shadow: 0 5px 18px #383a3618, 0 1px 3px #383a360e;
   --ink: #262d29;
   --ink-entity: #277e71;
   --ink-trait: blue;
@@ -27,8 +32,11 @@
   box-sizing: border-box;
 }
 body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
   margin: 0;
-  background: #deded1;
+  background: var(--surface);
 }
 button,
 input,
@@ -47,11 +55,11 @@ button {
 button:hover,
 button:focus-visible,
 .current {
-  background: #dbe5dd;
+  background: var(--control-hover);
 }
 input,
 select {
-  background: #fffdf8;
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 5px 7px;
@@ -61,10 +69,10 @@ select {
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 44px;
+  min-height: 44px;
   padding: 0 18px;
-  background: #f6f3e9;
-  border-bottom: 1px solid #bcbfb1;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
 }
 .menubar strong {
   font: 600 23px Georgia;
@@ -81,11 +89,8 @@ select {
 }
 #desk {
   position: relative;
-  height: calc(100dvh - 70px);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 19% 72%, #e3dfcc 0, transparent 66%),
-    radial-gradient(ellipse at 92% 23%, #d9e4d6 0, transparent 65%), #cbd2c4;
+  background: color-mix(in srgb, var(--surface) 95%, var(--ink));
 }
 #launcher {
   position: absolute;
@@ -112,20 +117,21 @@ select {
   position: absolute;
   display: flex;
   flex-direction: column;
-  border: 1px solid #9ba99c;
+  border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 10px;
-  box-shadow: 0 8px 32px #31433724;
+  border-radius: 12px;
+  box-shadow: var(--instrument-shadow);
   overflow: hidden;
 }
 .pane[data-active='true'] {
-  box-shadow: 0 12px 40px #27392c38;
-  border-color: #718d7c;
+  box-shadow: 0 7px 24px #383a3620, 0 1px 3px #383a3612;
+  border-color: var(--annotation);
 }
 .titlebar {
   min-height: 37px;
-  background: var(--pine);
-  color: #faf8ed;
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -151,7 +157,7 @@ select {
   line-height: 1;
 }
 .titlebar button:hover {
-  background: #ffffff25;
+  background: var(--control-hover);
 }
 .resize {
   position: absolute;
@@ -216,7 +222,7 @@ select {
   border-bottom: 1px solid var(--line);
 }
 .tabbar {
-  background: #ebece2;
+  background: var(--surface);
   min-height: 33px;
 }
 .tabbar button {
@@ -224,10 +230,16 @@ select {
 }
 .tabbar .current {
   background: var(--paper);
-  box-shadow: inset 0 -2px #3c7967;
+  box-shadow: inset 0 -2px var(--focus);
 }
 .toolbar {
   font-size: 12px;
+}
+.classic-control { display: inline-flex; gap: .42em; align-items: center; }
+.control-icon { width: 1em; height: 1em; flex: none; }
+:where(button, input, select, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 .reader {
   display: flex;
@@ -267,10 +279,14 @@ select {
     18px/1.5 Georgia,
     'Times New Roman',
     serif;
-  color: #182621;
+  color: var(--ink);
   margin: 0.45em 0;
   outline: none;
 }
+/* Browser-owned selection and caret. Only colour changes on an interface switch. */
+/* <site id="classic.colour-native-selection" contributes="assertion:ClassicCaretNonEntailment"/> */
+.flint-body .flow[contenteditable]:not([contenteditable="false"]) { caret-color: var(--focus); }
+.flint-body .flow::selection, .flint-body .flow ::selection { background-color: var(--text-selection); }
 .folio .tools,
 .folio aside,
 .folio output {
@@ -315,6 +331,27 @@ select {
 .instrument {
   padding: 12px;
 }
+.cardex {
+  background: var(--paper);
+  min-height: 100%;
+  padding: 14px;
+}
+.cardex :is(.card-tabs, .card-tools, .pager) {
+  width: fit-content;
+  max-width: 100%;
+  margin-block-end: 9px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.cardex :is(.card-tabs, .card-tools, .pager) button { min-height: 30px; }
+.cardex .card-tabs [aria-current="true"] {
+  background: var(--control-hover);
+  box-shadow: inset 0 -2px var(--focus);
+}
+.cardex .record-row { padding: 9px 8px; }
+.cardex .record-form { overflow-wrap: anywhere; }
 .instrument > input {
   width: 100%;
   margin-bottom: 6px;
@@ -411,7 +448,7 @@ dialog label {
 }
 footer {
   height: 26px;
-  background: #f3f2e7;
+  background: var(--surface);
   border-top: 1px solid var(--line);
   padding: 3px 12px;
   font-size: 12px;
@@ -431,8 +468,14 @@ footer {
     height: 34px;
   }
   .menubar {
-    gap: 3px;
+    gap: 6px;
+    padding-inline: 8px;
+    flex-wrap: wrap;
+    padding-block: 4px;
+    white-space: nowrap;
   }
+  .flint-body .toolbar { gap: 1px; }
+  .flint-body .toolbar > button, .flint-body .toolbar summary { padding-inline: 5px; }
   .folio {
     padding: 12px;
   }
@@ -458,7 +501,7 @@ footer {
   position: absolute;
   z-index: 10;
   top: 0.4rem;
-  right: 9rem;
+  right: clamp(8px, 25vw - 155px, 9rem);
   width: min(21rem, 88vw);
   gap: 0.45rem;
   padding: 0.6rem;
@@ -483,9 +526,9 @@ footer {
   left: calc(var(--drawer-seam) - 3px);
   width: 6px;
   height: 6px;
-  border-top: 1px solid #aebdaf;
-  border-left: 1px solid #aebdaf;
-  background: #f3f6ed;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--surface);
   transform: rotate(45deg);
   pointer-events: none;
 }
@@ -493,11 +536,11 @@ footer {
   box-sizing: border-box;
   overflow: auto;
   overscroll-behavior: contain;
-  color: #26342a;
-  background: #fffdf7;
-  border: 1px solid #aebdaf;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 11px;
-  box-shadow: 0 8px 22px #1d302326, 0 2px 4px #1d302310;
+  box-shadow: var(--instrument-shadow);
   font: 13px/1.35 system-ui, sans-serif;
   animation: annotation-drawer-reveal 135ms ease-out;
 }
@@ -516,8 +559,8 @@ footer {
   min-height: 36px;
   padding: 3px 6px;
   overflow: auto;
-  background: #f3f6ed;
-  border-bottom: 1px solid #dde4d6;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
 }
 .annotation-drawer button {
   margin: 0;
@@ -527,10 +570,10 @@ footer {
   border-radius: 5px;
   color: inherit;
 }
-.annotation-drawer button:hover:not(:disabled) { background: #e7efe5; }
+.annotation-drawer button:hover:not(:disabled) { background: var(--control-hover); }
 .annotation-drawer button:focus-visible,
 .annotation-drawer input:focus-visible, .annotation-drawer select:focus-visible {
-  outline: 2px solid #477c66;
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 .annotation-label-strip .annotation-glyph[data-group="close"] { margin-inline-start: auto; }
@@ -543,8 +586,8 @@ footer {
   font-size: 15px;
 }
 .annotation-mark-label[aria-pressed="true"] {
-  background: #e7efe5;
-  border-color: #b3c5b6;
+  background: var(--control-hover);
+  border-color: var(--annotation);
   padding-inline-start: 15px;
 }
 .annotation-mark-label[aria-pressed="true"]::before {
@@ -555,7 +598,7 @@ footer {
   border-radius: 50%;
   inset-inline-start: 6px;
   top: calc(50% - 2px);
-  background: #527354;
+  background: var(--focus);
 }
 .annotation-label-icon { margin-inline-end: .35em; }
 .annotation-label-sample { position: relative; }
@@ -579,7 +622,7 @@ footer {
 .annotation-glyph[data-group="extent"]:not([data-group="extent"] + [data-group="extent"]),
 .annotation-glyph[data-group="more"] {
   margin-inline-start: 3px;
-  border-inline-start-color: #dde4d6;
+  border-inline-start-color: var(--rule);
   border-radius: 0 5px 5px 0;
 }
 .annotation-secondary-panel {
@@ -587,7 +630,7 @@ footer {
   flex-direction: column;
   align-items: stretch;
   padding: 6px 9px;
-  border-top: 1px solid #dde4d6;
+  border-top: 1px solid var(--rule);
 }
 .annotation-secondary-panel > button { text-align: start; }
 .annotation-fields { display: grid; gap: 6px; padding: 6px 0; }
@@ -596,13 +639,13 @@ footer {
   box-sizing: border-box;
   min-width: 0;
   padding: 4px 6px;
-  border: 1px solid #b9c8bb;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #fffefa;
+  background: var(--paper);
   color: inherit;
 }
 .annotation-field-actions { display: flex; justify-content: flex-end; gap: 4px; }
-.annotation-field-actions button[type="submit"] { background: #e4eee3; }
+.annotation-field-actions button[type="submit"] { background: var(--control-hover); }
 .annotation-status:not([hidden]) { padding: 4px 10px 7px; color: #674834; font-size: 12px; }
 .annotation-drawer[data-docked="true"] .annotation-action-row { flex-wrap: wrap; }
 .annotation-drawer[data-docked="true"] .annotation-actions { flex-wrap: wrap; }

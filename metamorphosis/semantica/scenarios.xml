@@ -1348,4 +1348,24 @@
     <when>The author types with the Drawer closed, traverses the original region with unchanged text, makes a relevant text change, and closes the Drawer.</when>
     <ensures>No unconditional Drawer discovery, rendering, geometry or character-view demand occurs on closed-drawer typing. Open demand uses the existing indexed reads, cached geometry and revision-bound character view; unchanged labels are reused. Record the DW-012 acquisition, editor read, actual buffer assembly, segmentation and elapsed-time observations separately. Measurements establish any need for further optimisation; no speculative subsystem is implied. Dismissal releases Drawer-only demand.</ensures>
   </scenario>
+  <scenario id="MutableClassic.DefaultsAndOverrides" exercises="assertion:ClassicIndependentDefaults assertion:ClassicPresentationCoherence" boundary="identity" origin="revisions/mutable-classic-i.xml#MutableClassic.DefaultsAndOverrides">
+    <given>Stock guests and a participant with explicit registered non-Classic preferences, and two independently presented roots.</given>
+    <when>Open the stock application, select another reading theme or paint policy, restore contextual defaults and retire one root.</when>
+    <ensures>Unselected contexts use Classic, explicit eligible choices survive, interface and reading policy can vary independently, peers retain assets, and authored bytes and revisions remain unchanged by preference selection.</ensures>
+  </scenario>
+  <scenario id="MutableClassic.StockVisualWitness" exercises="assertion:ClassicVisualVocabulary assertion:ClassicIndependentDefaults" boundary="authority" origin="revisions/mutable-classic-i.xml#MutableClassic.StockVisualWitness">
+    <given>The approved mockup, a real stock Flint Document, CARDex and an open Annotation Drawer.</given>
+    <when>Inspect actual mounted desktop and constrained-width views; invoke representative existing actions.</when>
+    <ensures>The design recognisably matches the approved aesthetic; common glyphs retain meaning, labels and focus remain accessible, no action silently disappears, and palette style is shared without making controls or Applications dependent on another Application.</ensures>
+  </scenario>
+  <scenario id="MutableClassic.ThemeCadence" exercises="assertion:ClassicPresentationCoherence assertion:ClassicIndependentDefaults" boundary="lifetime" origin="revisions/mutable-classic-i.xml#MutableClassic.ThemeCadence">
+    <given>Two mounted Text occurrences with native selection and established geometry.</given>
+    <when>Change only paint policy, then typography or magnification; use ordinary typing and Undo/Redo and close a root.</when>
+    <ensures>Paint does not request text reflow merely because its theme changed; metric changes invalidate only relevant geometry and preserve eligible input and history; ordinary typing has no new theme/ornament work path, and retiring one root does not retire peers.</ensures>
+  </scenario>
+  <scenario id="MutableClassic.NativeCaretAndFocus" exercises="assertion:ClassicCaretNonEntailment assertion:ClassicPresentationCoherence" boundary="identity" origin="revisions/mutable-classic-i.xml#MutableClassic.NativeCaretAndFocus">
+    <given>A Text occurrence and overlapping marks in the accepted Annotation Drawer journey.</given>
+    <when>Navigate natively, operate an annotation control repeatedly with Drawer focus, then dismiss or change focus.</when>
+    <ensures>Native caret and selection are legible, focus ownership and exact target survive, the decoration (if present) neither intercepts input nor introduces authored content, and no late presentation work revives a retired surface.</ensures>
+  </scenario>
 </scenarios>

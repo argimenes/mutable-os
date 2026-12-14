@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Architect-supplied candidate meaning, based on the approved requirements reading.
+     Reconcile against the accepted AEI integration baseline before adoption; preserve
+     existing identities and meanings. No new runtime primitives follow from these IDs. -->
+<revision id="MutableClassicI" language="Semantica" version="0.3.1-experimental">
+  <assertion id="ClassicIndependentDefaults" concerns="concept:ApplicationSovereignty concept:OccurrencePresentation concept:ExtensionFirstConstruction" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Registered Classic interface and typography defaults, and independently mounted participating stock or independent Applications.</scope>
+    <when>No explicit applicable presentation choice exists, or a participant selects or withdraws a registered theme.</when>
+    <ensures>Use Classic as the stock fallback for unoverridden interface and reading presentation. Keep interface paint and typography policies independently selectable; preserve explicit supported preferences, authored Block and Standoff styling, existing theme identities and legitimate Application-specific choices. Resolve and lease the assets through the existing catalogue and scoped presentation environment, not a core special case. A default change does not rewrite authored Documents or persisted explicit preferences. Unknown or withdrawn themes follow the existing safe fallback policy without affecting eligible peers.</ensures>
+  </assertion>
+  <assertion id="ClassicPresentationCoherence" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Theme and component asset changes within mounted presentation roots.</scope>
+    <when>The participant selects an interface paint policy, reading typography, personal magnification or a relevant component asset.</when>
+    <ensures>Keep paint-only interface selection independent of authored layout and native text geometry. Typography and any actual metric-changing presentation change participate in the existing invalidation and coherence path, for affected occurrences only. No obsolete geometry is presented as exact. Preserve native typing, selection, composition, history, manual Save and the accepted focus-ownership correction. Retire scoped assets and observers with their owning root. No new per-keystroke global theme discovery or decorative scheduling.</ensures>
+  </assertion>
+  <assertion id="ClassicVisualVocabulary" concerns="concept:OccurrencePresentation concept:ExtensionFirstConstruction concept:ApplicationSovereignty" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Stock Flint, CARDex and the accepted Annotation Drawer, including shared icon and component contributions.</scope>
+    <when>A stock control or instrument presents an admitted command or contextual meaning.</when>
+    <ensures>Follow the approved Classic visual specimen: generous Georgia-based serif reading, warm neutral paper, charcoal ink, sage accents, restrained chrome, light borders and compact rounded instruments. Use a consistent Lucide-based semantic vocabulary for common operations, with accessible names, useful hit targets, focus indication and non-colour-only state. Reuse a small shared library and provider-owned scoped component styles. Icons and reusable controls do not own command authority or imply mandatory shared application composition. No domain-specific icon registry in the core. Preserve current working commands and distinguish aesthetic targets from measured evidence.</ensures>
+  </assertion>
+  <assertion id="ClassicCaretNonEntailment" concerns="concept:SemanticNonEntailment concept:OccurrencePresentation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Native selection/caret and contextual anchor decoration.</scope>
+    <when>An eligible Text occurrence has native focus or a contextual instrument is invoked.</when>
+    <ensures>Apply Classic native caret and selection colour without replacing the browser's selection, movement or IME. A contextual Mustering Point ornament, if demonstrated with existing occurrence-local geometry, is non-interactive presentation and implies neither an authored anchor nor target, focus or mutation authority. No always-on measurement for decorative ornamentation. Preserve the complete ornament and palette mustering obligation for Ovid I if the existing boundary is insufficient. Preserve the distinction between the invoking source and the focused instrument.</ensures>
+  </assertion>
+  <scenario id="MutableClassic.DefaultsAndOverrides" exercises="assertion:ClassicIndependentDefaults assertion:ClassicPresentationCoherence" boundary="identity">
+    <given>Stock guests and a participant with explicit registered non-Classic preferences, and two independently presented roots.</given>
+    <when>Open the stock application, select another reading theme or paint policy, restore contextual defaults and retire one root.</when>
+    <ensures>Unselected contexts use Classic, explicit eligible choices survive, interface and reading policy can vary independently, peers retain assets, and authored bytes and revisions remain unchanged by preference selection.</ensures>
+  </scenario>
+  <scenario id="MutableClassic.StockVisualWitness" exercises="assertion:ClassicVisualVocabulary assertion:ClassicIndependentDefaults" boundary="presentation">
+    <given>The approved mockup, a real stock Flint Document, CARDex and an open Annotation Drawer.</given>
+    <when>Inspect actual mounted desktop and constrained-width views; invoke representative existing actions.</when>
+    <ensures>The design recognisably matches the approved aesthetic; common glyphs retain meaning, labels and focus remain accessible, no action silently disappears, and palette style is shared without making controls or Applications dependent on another Application.</ensures>
+  </scenario>
+  <scenario id="MutableClassic.ThemeCadence" exercises="assertion:ClassicPresentationCoherence assertion:ClassicIndependentDefaults" boundary="lifetime">
+    <given>Two mounted Text occurrences with native selection and established geometry.</given>
+    <when>Change only paint policy, then typography or magnification; use ordinary typing and Undo/Redo and close a root.</when>
+    <ensures>Paint does not request text reflow merely because its theme changed; metric changes invalidate only relevant geometry and preserve eligible input and history; ordinary typing has no new theme/ornament work path, and retiring one root does not retire peers.</ensures>
+  </scenario>
+  <scenario id="MutableClassic.NativeCaretAndFocus" exercises="assertion:ClassicCaretNonEntailment assertion:ClassicPresentationCoherence" boundary="identity">
+    <given>A Text occurrence and overlapping marks in the accepted Annotation Drawer journey.</given>
+    <when>Navigate natively, operate an annotation control repeatedly with Drawer focus, then dismiss or change focus.</when>
+    <ensures>Native caret and selection are legible, focus ownership and exact target survive, the decoration (if present) neither intercepts input nor introduces authored content, and no late presentation work revives a retired surface.</ensures>
+  </scenario>
+</revision>
