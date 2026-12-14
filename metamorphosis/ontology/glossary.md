@@ -68,6 +68,23 @@ A **Block entity** is an authoritative owned Block, distinct from the scholarly 
 
 **Managed Text Range / Text Layer.** A managed Text Range is an identified textual contribution with mutable placement, presentation and canonical participation. A Text Layer groups such ranges for bulk operations. Ranges may interleave in a common materialised sequence. A Standoff segment annotates an extent or gap; an independently managed marker may contribute text at that gap. [Contracts](../specifications/chrysalis-i/text-layers.md)
 
+### Ontogenesis I terminology
+
+The [Ontogenesis I commission](../verification/ontogenesis-i/commission.md#2-semantic-vocabulary) supplies these meanings for discovery. Implementation guarantees and the disposition of any proposed Gateway are recorded in the [discovery review](../verification/ontogenesis-i/README.md).
+
+| Term | Meaning |
+|---|---|
+| <a id="concept-ontogenesis"></a>Ontogenesis | Bringing a runtime individual into existence. An individual can re-enter runtime with its existing identity. |
+| <a id="term-typology"></a>Typology | Classification determining structural and behavioural capabilities. In Chrysalis a versioned Block registry key resolves its declared capabilities and relationship roles. |
+| <a id="term-identification"></a>Identification | Establishing an individual’s identity. Retaining an established identifier and allocating a fresh identifier serve different intents. |
+| <a id="term-identity-qualification"></a>Identity qualification | Giving a local identity its logical ownership context. See [owner](#term-owner) and [Block](#concept-block). Semantica [qualification](#term-qualification) gathers evidence about an obligation. |
+| <a id="term-composition"></a>Composition | Assembling constituents into a coherent structure under the applicable [relationship roles](#term-ownership-membership). |
+| <a id="term-reconstitution"></a>Reconstitution | Bringing a previously serialised individual into runtime existence with its established identity. |
+| <a id="term-derivation"></a>Derivation | Creating a new individual from an existing individual. The applicable policy governs identity, references and provenance. |
+| <a id="term-hoisting"></a>Hoisting | An appropriate host admitting an existing individual. Logical ownership, residency, activation and [presentation](#rendering-and-presentation) have their own conditions. |
+
+**Loom** is the proposed Gateway coordinating BlockGraph ontogenesis. **Weaving** is the proposed name for one invocation. Both names belong to the proposal under review.
+
 ## Semantica glossary
 
 <a id="concept-semantic-triangulation"></a>

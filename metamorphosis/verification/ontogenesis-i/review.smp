@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Ontogenesis: ../../ontology/glossary.md#concept-ontogenesis.
+     Source revision: ../../ontology/glossary.md#term-source-revision.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="OI-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="ONTOGENESIS-I-001" phase="review">
+  <semanticate:baseline role="accepted-trunk" repository="argimenes/mutable-os" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960"/>
+  <semanticate:baseline role="separate-context-menu-identity-authority" repository="argimenes/mutable-os" revision="c5b19e27bdba9b1154ce67c879d12f87a0ac6505"/>
+  <semanticate:baseline role="netcore-archive" repository="argimenes/codex.netcore" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539"/>
+  <semanticate:baseline role="hand-coded-comparison" repository="argimenes/speedy-ts" revision="5cb144cb2052cfde64ead65eff5f20b974906168"/>
+  <semanticate:baseline role="saved-block-tree-witness" repository="argimenes/codex-data" revision="39760b838db528a57a3744392e0348e7b00af9f4"/>
+
+  <semanticate:acknowledgement id="OI-Authority" inResponseTo="ONTOGENESIS-I-001">
+    <semanticate:authority>The Human Architect supplied the attached commission and asked “Read and execute.” The commission authorises discovery, historical inspection, register maintenance and documentation. Design and qualification authorisations for implementation remain separate human gates.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="OI-Reading" inResponseTo="ONTOGENESIS-I-001">
+    <semanticate:meaning>Find how Mutable actually creates, restores, identifies, assembles and hosts Blocks. Compare the live paths and their predecessors. Establish whether there is a shared responsibility left for the proposed Loom, and submit the evidence and outstanding decisions for review.</semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:observation id="OI-FindPathways" inResponseTo="OI-DISC-01">
+    <semanticate:record>The pathway register maps fourteen families, including cold admission, live provider assembly, clipboard, duplication, derivation, templates, import, replay, transclusion and the boundaries of headless, AI and presentation work.</semanticate:record>
+    <semanticate:witness ref="evidence:OI.Kernel" locator="pathways.md"/>
+  </semanticate:observation>
+  <semanticate:observation id="OI-FindIdentity" inResponseTo="OI-DISC-02">
+    <semanticate:record>Accepted runtime identity uses the supplied owner and local ID. The native outer owner, root-local ID, resolver epoch and occurrence identify distinct units. The separate approved canonical root and derivedFrom policy exposes unresolved native and projection compatibility. Context Menu I already records that earlier misunderstanding and deferred work.</semanticate:record>
+    <semanticate:witness ref="evidence:OI.IdentityRuntime" locator="identity-and-residue.md#identity-and-semantic-delta"/>
+    <semanticate:witness ref="evidence:OI.IdentityAuthority" locator="evidence.xml"/>
+  </semanticate:observation>
+  <semanticate:observation id="OI-FindTypology" inResponseTo="OI-DISC-03">
+    <semanticate:record>Registered Blocks contribute capabilities, compatible endpoint roles and settings validation. Core allocates typed nodes. Provider recipes choose specific compounds and presenters mount their own occurrences. Missing Block typologies are refused under current core admission.</semanticate:record>
+    <semanticate:witness ref="evidence:OI.Kernel" locator="README.md#as-is-map"/>
+  </semanticate:observation>
+  <semanticate:observation id="OI-FindComposition" inResponseTo="OI-DISC-04">
+    <semanticate:record>The cold runtime checks endpoint roles and validates the ownership forest before returning. Live assembly stages an owner-relative edit through the writer. Native wire restricts relationships to participants of that Document. Separately typed Workspace routes and source bindings admit external addresses with their own eligibility.</semanticate:record>
+    <semanticate:witness ref="evidence:OI.HostSeparation" locator="README.md#composition-and-unhoisted-existence"/>
+  </semanticate:observation>
+  <semanticate:observation id="OI-FindUnhoisted" inResponseTo="OI-DISC-05">
+    <semanticate:record>A Document with Text existed headlessly, as did a custom owner-root singleton without a DocumentBlock, under registered roles and runtime writer authority. Bare foundation Text and an empty foundation Document were refused. Runtime and test evidence establish this boundary without equating it with host admission or Cell projection.</semanticate:record>
+    <semanticate:witness ref="evidence:OI.Headless" locator="evidence.xml"/>
+  </semanticate:observation>
+  <semanticate:observation id="OI-FindRecurrence" inResponseTo="OI-DISC-06">
+    <semanticate:record>Cold and live graph admission already share typed node construction. Provider recipes, conversion, identity and copy policy, leasing and host lifecycle remain distinct. Application startup is an independent analogue of ontogenesis across kinds and carries its own readiness and grants.</semanticate:record>
+    <semanticate:witness ref="evidence:OI.Kernel" locator="pathways.md#recurrence-and-sequence"/>
+    <semanticate:witness ref="evidence:OI.HostSeparation" locator="README.md#questions-for-the-human-architect"/>
+  </semanticate:observation>
+  <semanticate:observation id="OI-FindResidue" inResponseTo="OI-DISC-07">
+    <semanticate:record>Academic export separated research Text, exported Blocks and marks. Hand-coded builders extended type dispatch and recursive composition while carrying DOM and manager dependencies. Retained v1 separates repository content and placement. Chrysalis has headless qualified admission and separate presenters.</semanticate:record>
+    <semanticate:witness ref="evidence:OI.PortableExport" locator="identity-and-residue.md#historical-residue"/>
+    <semanticate:witness ref="evidence:OI.HandBuilder" locator="evidence.xml"/>
+    <semanticate:witness ref="evidence:OI.SavedShell" locator="evidence.xml"/>
+  </semanticate:observation>
+
+  <semanticate:fulfilment id="OI-Delivery" inResponseTo="ONTOGENESIS-I-001" state="delivered">
+    <semanticate:outcome>The accepted and historical pathways, identity differences, migration assessment, constitutional findings, possible generic and seven reserved questions are recorded. The corresponding evidence is pinned to its source. Runtime and schemas remain unchanged.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/ontogenesis-i/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/ontogenesis-i/pathways.md"/>
+    <semanticate:artifact path="metamorphosis/verification/ontogenesis-i/identity-and-residue.md"/>
+    <semanticate:artifact path="metamorphosis/verification/ontogenesis-i/evidence.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="OI-IndependentReview" inResponseTo="ONTOGENESIS-I-001" authority="Architect">
+    <semanticate:status>Submitted for independent review of the seven reserved decisions and the recommendation to retain the current admission kernel. Evolution is a candidate when independent callers establish a remaining common contract and an extension would remove duplication or materially clarify a boundary.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>
