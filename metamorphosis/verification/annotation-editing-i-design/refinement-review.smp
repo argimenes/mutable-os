@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#principle-explicit-instrument-awareness;
+     ../../ontology/glossary.md#term-occurrence; ../../ontology/glossary.md#term-source-anchor. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="AnnotationEditingIRefinementReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant"
+    inResponseTo="ANNOTATION-EDITING-I-DESIGN-002" phase="design-review">
+  <semanticate:baseline role="prior-design" repository="argimenes/mutable-os" revision="785119dd92f4c1d22e7f0008a31515ff53c5c2c2"/>
+  <semanticate:baseline role="accepted-reference" repository="argimenes/mutable-os" revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416" tag="repertoire-recovery-ii"/>
+  <semanticate:baseline role="refined-design" repository="argimenes/mutable-os" revision="78ccaebf1cd88fe2e8d84e757526964bea1c7d37"/>
+  <semanticate:acknowledgement id="AnnotationRefinementInterpretationApproval" inResponseTo="RequirementsReading">
+    <semanticate:authority>The Human Architect explicitly approved the requirements interpretation, design direction and Explicit Instrument Awareness in the direct submission of ANNOTATION-EDITING-I-DESIGN-002 and its companion Semantica in this thread. The authorisation covers documentation and candidate design.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="AnnotationRefinementPrinciple" inResponseTo="ExplicitInstrumentAwareness" state="delivered">
+    <semanticate:outcome>The Constitution and shared ontology record the approved principle. An extension can contribute to a fundamental Instrument via its explicit stable contract. Implementations and Core retain their independent responsibilities.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/constitution/principles.md"/>
+    <semanticate:artifact path="metamorphosis/ontology/glossary.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/entities.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:observation id="AnnotationRefinementLabelResidue" inResponseTo="RecoverLabelResidue">
+    <semanticate:record>The pinned .NET MonitorBar calls registered labelRenderer hooks. Bold and Italics return styled markup, while Agent supplies a styled Entity label. The class has different borders in the two checked admin stylesheets. Plain Underline has no label override at this pin. Later V1 shows a plain list label and a separate type-owned detail area. The source establishes the practice without fixing a deployed palette. No new historical screenshot was recovered.</semanticate:record>
+    <semanticate:witness ref="evidence:SEI.DotNetStyledAnnotationLabels" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" locator="../semantic-excavation-i/evidence.xml#SEI.DotNetStyledAnnotationLabels"/>
+    <semanticate:witness ref="evidence:SEI.V1AnnotationLabelBoundary" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="../semantic-excavation-i/evidence.xml#SEI.V1AnnotationLabelBoundary"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/history.md"/>
+  </semanticate:observation>
+  <semanticate:proposal id="AnnotationRefinementCandidate" inResponseTo="RefineDrawerDesign">
+    <semanticate:meaning>Use a modeless caret-following overlay with a compact docked fallback inside the same view. Preserve the original target of drafts and specialised actions. Use a keyed label strip and one active row with the media-style glyph sequence. Offer point creation at an eligible bare gap, point movement and affinity without range extent controls. Preserve the distinction between one segment and its shared header.</semanticate:meaning>
+    <semanticate:meaning>AnnotationDrawerOccurrence now supersedes the fixed-anchor design. AnnotationDrawerExactEdit, AnnotationDrawerScopedInput and AnnotationDrawerTypedFields retain their authority and interaction identities with the approved refinements. AnnotationDrawerLabelPresentation and the point, label override and specialised-action scenarios record the new design. A type's Drawer label overrides the shared Text presentation. The Entity Search proposal uses Scry's candidate request and the original type owner's native mutation authority. CARDex inspection keeps its own authority.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/AnnotationDrawer.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/catalogue.fragment.json"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/candidate.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/preview.html"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/preview.png"/>
+  </semanticate:proposal>
+  <semanticate:assessment id="AnnotationRefinementCapabilityBoundary" inResponseTo="ScopeAndCoreProtection" disposition="investigate">
+    <semanticate:obligation>Confirm the smallest safe presentation and exact source adapters in a separately authorised construction phase.</semanticate:obligation>
+    <semanticate:basis>The retrieved Text mount provides a chromeless read-only presentation and existing styles and strokes. Its records represent saved content, and arbitrary renderer callbacks can have subscriptions. The proposed detached exemplar must preserve visual reuse without inventing saved provenance or lending semantic effects. Prefer a plain label for an unsuitable renderer. Confirm bounded painted clearance and an exact caret notification from Edition. Resolve the available character and word boundaries before promising movement through multi-scalar characters. The proposed design identifies no required Core capability.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:observation id="AnnotationRefinementDesignChecks" inResponseTo="RefineDrawerDesign">
+    <semanticate:record>The unchanged Semantex compiler accepted the proposed catalogue shapes and bindings in memory at 36 source sites, with five candidate assertions and five scenarios. The adopted ontology change passed the existing structural register checks. The static HTML was inspected as desktop and narrow browser renders. The image shows presentation and intended controls only. No generated component implementation or runtime qualification accompanies it.</semanticate:record>
+  </semanticate:observation>
+  <semanticate:review-request id="AnnotationRefinementHumanReview" inResponseTo="ANNOTATION-EDITING-I-DESIGN-002" state="design-review-pending">
+    <semanticate:scope>Review the refined design at docs-only commit 78ccaebf1cd88fe2e8d84e757526964bea1c7d37 on docs/annotation-editing-i-design. The remaining implementation decisions are the detached visual input contract, reliable clearance and scoped native boundaries. Runtime construction and its qualification need separate authorisation.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
