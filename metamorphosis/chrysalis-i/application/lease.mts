@@ -270,6 +270,7 @@ export function createResidentLease(
           textEditor().intersect(startScalarGap, endScalarGap),
         blockProperties: () => runtime.blockProperties(captureLiveReference(resolvedRef)),
         queryStandoff: (query) => semantics.query(textEditor().target.id, query),
+        standoffHeaders: semantics.headers,
         canUndo: resident.authority.history.canUndo,
         canRedo: resident.authority.history.canRedo,
       }),

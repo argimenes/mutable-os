@@ -12,6 +12,7 @@ import type {
 } from '@metamorphosis/chrysalis-i1/desktop';
 import type { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
 import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
+import { contextMenu, type ContextMenuRequest } from '@metamorphosis/chrysalis-i1/instruments/context-menu';
 import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
 import { lerStylesheet } from '../ler.mjs';
 import { mountCardex } from '../cardex.mjs';
@@ -181,6 +182,8 @@ export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabil
       const port = acquireInstrumentRole(knowledge, context);
       const catalogue = mountCardex(instrumentPanel(context), {
         ...port, presentStandoff, standoffRecovery,
+        showContextMenu: (request: ContextMenuRequest, lifetime: AbortSignal) =>
+          contextMenu.read(context, lifetime)?.show(request) ?? false,
         editionStandoff: () => editionPorts.standoff.read(context),
         captureClaimPassage: port.claimWriter ? (lifetime: AbortSignal) => {
           const source = editionPorts.passages.read(context);

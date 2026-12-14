@@ -20,6 +20,7 @@
     "./edition": "./extensions/edition.mts",
     "./knowledge/identity": "./media/knowledge-reference.mjs",
     "./instruments": "./mutable/providers/instruments.mts",
+    "./instruments/context-menu": "./mutable/providers/context-menu.mts",
     "./desktop/resources": "./mutable/resources.mjs",
     "./desktop/document-access": "./mutable/document-gateway.mts",
     "./desktop/graph-access": "./mutable/graph-gateway.mjs",

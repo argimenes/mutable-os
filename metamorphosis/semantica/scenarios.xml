@@ -1278,4 +1278,19 @@
     <when>Use the stock basic Table and List authoring controls, toggle a task, edit admitted Properties, create and inspect a ghost, restore a retained fragment, delete created content, manually save and cold-reopen.</when>
     <ensures>Native editable structure, task and Property values, and ghost lifecycle preserve their meaning and relationships. No unintentional loss, alternate persistence authority or new unrelated typing work. Reuse focused native evidence where the single stock journey cannot discriminate a guarantee.</ensures>
   </scenario>
+  <scenario id="ContextMenuI.StockFlint" exercises="assertion:ContextMenuInstrumentSovereignty assertion:ContextMenuComposition assertion:ContextMenuScopedInteraction" boundary="authority" origin="revisions/context-menu-i.xml#ContextMenuI.StockFlint">
+    <given>Stock Flint with an actual editable Ink Document, a relevant Block or selection, and existing contextual commands.</given>
+    <when>Invoke the reusable Instrument for this context, exercise a capability-derived menu and a hybrid menu, choose a meaningful existing native action and dismiss or return to the invoking presentation.</when>
+    <ensures>The menu is target-sensitive, applicable contributions and caller-defined items compose predictably, and the actual action uses existing native ownership, admission and history. The Instrument does not acquire Flint-specific mutation logic. Preserve ordinary editing; reuse applicable historical invocation evidence and existing regression checks.</ensures>
+  </scenario>
+  <scenario id="ContextMenuI.StockCardex" exercises="assertion:ContextMenuInstrumentSovereignty assertion:ContextMenuComposition assertion:ContextMenuScopedInteraction" boundary="identity" origin="revisions/context-menu-i.xml#ContextMenuI.StockCardex">
+    <given>Stock CARDex with a real Knowledge target and an existing admitted inspect, navigation or other meaningful action.</given>
+    <when>Invoke the same Instrument with an exact caller-specified menu, exercise a contextual action and normal keyboard or pointer dismissal, and compare with the Flint context.</when>
+    <ensures>The explicit menu contains the intended items without unwanted discovery, its action reaches the exact Knowledge target through the existing owner, and the menu does not require or depend on Flint. The two stock consumers demonstrate reusable admission and contextual variation, with no new Graph authoring requirement.</ensures>
+  </scenario>
+  <scenario id="ContextMenuI.UnlinkedNote" exercises="assertion:ContextMenuIUnlinkedNoteRetirement" boundary="persistence" origin="revisions/context-menu-i.xml#ContextMenuI.UnlinkedNote">
+    <given>An Ink note with a live point, a peer note and separate source text.</given>
+    <when>Attempt ordinary deletion, unlink in stock Ink, delete the same note, replay Undo and Redo, then save and reopen.</when>
+    <ensures>The linked attempt leaves the note and point eligible for unlink, Undo restores the note, and the saved retirement preserves the peer and source content.</ensures>
+  </scenario>
 </scenarios>

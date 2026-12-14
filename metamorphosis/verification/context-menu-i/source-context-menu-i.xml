@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantica candidate requirements authorised by the cited commission decisions.
+     The baseline locates the reviewed Vincent Price candidate; adopt on the actual integrated trunk.
+     Historical observations inform recovery but are not normative imports.
+     Glossary: metamorphosis/ontology/glossary.md (Application, Occurrence, Architectural Mandate, Witness). -->
+<revision id="ContextMenuI" language="Semantica" version="0.3.1-experimental"
+          baseline="80a125b5318b63bb79508fe2ca72ec2287765125">
+  <assertion id="ContextMenuInstrumentSovereignty"
+             concerns="concept:ApplicationSovereignty concept:ExtensionFirstConstruction concept:ServiceCapabilityAcquisition"
+             bearer="concept:ApplicationHost concept:InteractionModeAuthority" modality="requirement">
+    <scope>A reusable Context Menu Instrument and independently eligible Application callers, including stock Flint and CARDex.</scope>
+    <when>An eligible caller invokes the menu over an actual context, contributes an action, or closes its presentation.</when>
+    <ensures>The Context Menu is an independent Instrument, not a Flint feature, CARDex feature, or Core subsystem. Use the existing public SDK command, invocation, registration and presentation facilities where sufficient. Keep menu composition and interaction in the Instrument and specialised actions with their actual owners. A new eligible Application may invoke the same Instrument without requiring a new dependency on Flint or CARDex, or a new menu implementation. No application-specific knowledge is added to the Core.</ensures>
+    <ensures>Contextual commands and authored changes remain owned and admitted by their existing authorities. Opening, browsing or dismissing the menu does not itself write authored data. Invoking an item performs its actual admitted action via its owner rather than reproducing the action inside the menu. Reuse current context, capability, lifetime and history semantics where relevant; no duplicate command registry, writer or authority.</ensures>
+  </assertion>
+  <assertion id="ContextMenuComposition"
+             concerns="concept:ApplicationSovereignty concept:InteractionModeAuthority"
+             bearer="concept:InteractionModeAuthority" modality="requirement">
+    <scope>One invocation's contextual action composition, including caller-defined, capability-derived and hybrid menus.</scope>
+    <when>Prepare a menu for a particular target or selection with explicitly supplied items, discovered applicable contributions, or both.</when>
+    <ensures>The caller can supply the exact menu without unsolicited contributions; request a menu derived from applicable registered contextual capabilities; or request a hybrid using both. Preserve intentional caller ordering and explicit composition; give hybrid composition a clear predictable rule for duplicate or conflicting contributions. Use the smallest suitable representation, naturally accepting a collection of items where useful. Do not create a general workflow or form engine. A command requiring existing arguments may use its established argument mechanism.</ensures>
+    <ensures>Applicability reflects the actual captured invocation target, selection and available capabilities, not a presumed active Flint context. Menus for different objects may differ materially. Represent unavailable actions honestly and prefer useful admitted actions over broad refusals. Stock Flint and stock CARDex each supply a meaningful actual contextual action through the same Instrument; neither consumer's domain vocabulary is a prerequisite for the other.</ensures>
+  </assertion>
+  <assertion id="ContextMenuScopedInteraction"
+             concerns="concept:InteractionModeAuthority concept:LifetimeScopedObservation concept:ConservationOfIdentity"
+             bearer="concept:InteractionModeAuthority concept:OccurrencePresentation" modality="requirement">
+    <scope>Pointer and keyboard invocation, selection, action dispatch and retirement of a transient menu occurrence.</scope>
+    <when>Invoke a menu from a real target, navigate or select an item, dismiss it, supersede or retire its captured context, or execute an action that changes focus.</when>
+    <ensures>Provide usable pointer and keyboard interaction, menu-local selection and dismissal, including Escape and outside interaction where appropriate. Preserve the invoking target independently of focus temporarily entering the menu. On dismissal restore appropriate focus when the invoking context is still eligible; do not override an action's intentional focus transfer. Menu state and transient presentation are not authored Document state. Use existing invocation, overlay, command capture and lifetime contracts rather than a parallel interaction system.</ensures>
+    <ensures>Dispatch against the intended captured target under the existing applicable command admission semantics. A stale target must not redirect an action to a different object or author a newly unintended change. Keep relevant current refusal behaviour without inventing heavyweight constraints for harmless read or presentation actions. Retiring the menu releases its own presentation and bindings; unrelated occurrences remain independent. Ordinary typing and unrelated edits do not require menu discovery or reconstruction.</ensures>
+  </assertion>
+  <scenario id="ContextMenuI.StockFlint" exercises="assertion:ContextMenuInstrumentSovereignty assertion:ContextMenuComposition assertion:ContextMenuScopedInteraction" boundary="authority">
+    <given>Stock Flint with an actual editable Ink Document, a relevant Block or selection, and existing contextual commands.</given>
+    <when>Invoke the reusable Instrument for this context, exercise a capability-derived menu and a hybrid menu, choose a meaningful existing native action and dismiss or return to the invoking presentation.</when>
+    <ensures>The menu is target-sensitive, applicable contributions and caller-defined items compose predictably, and the actual action uses existing native ownership, admission and history. The Instrument does not acquire Flint-specific mutation logic. Preserve ordinary editing; reuse applicable historical invocation evidence and existing regression checks.</ensures>
+  </scenario>
+  <scenario id="ContextMenuI.StockCardex" exercises="assertion:ContextMenuInstrumentSovereignty assertion:ContextMenuComposition assertion:ContextMenuScopedInteraction" boundary="identity">
+    <given>Stock CARDex with a real Knowledge target and an existing admitted inspect, navigation or other meaningful action.</given>
+    <when>Invoke the same Instrument with an exact caller-specified menu, exercise a contextual action and normal keyboard or pointer dismissal, and compare with the Flint context.</when>
+    <ensures>The explicit menu contains the intended items without unwanted discovery, its action reaches the exact Knowledge target through the existing owner, and the menu does not require or depend on Flint. The two stock consumers demonstrate reusable admission and contextual variation, with no new Graph authoring requirement.</ensures>
+  </scenario>
+</revision>

@@ -29,6 +29,7 @@ import { action, el, report } from '../ui.mjs';
 import type { FlintWindow } from './flint-window.mts';
 import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block-bindings.mts';
 import { readFlintState, readResourceOffer } from './flint-state.mts';
+import { bindFlintContextMenu } from './flint-context-menu.mts';
 /** One bound file operation. Save/Adoption can borrow this handle without access to
  * the tab collection, DOM projection or public context publication. */
 interface FlintFile {
@@ -145,6 +146,7 @@ export function createFlintTabs(
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
+            bindTextSurface: surface => bindFlintContextMenu(ctx, lease, surface, pane),
             savedReferenceSource: () => client?.savedSource,
             blockBinding: client.blockBindingScope ? {
               observe: (address, mount, unavailable) => bindings.observe(address, {

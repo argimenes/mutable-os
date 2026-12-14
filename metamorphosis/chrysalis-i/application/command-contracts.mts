@@ -80,6 +80,9 @@ export interface CommandState extends Pick<Topology, 'parent' | 'targets' | 'typ
 
   /** Query identified segments and their shared headers in this target’s scalar coordinates. */
   queryStandoff(query: SegmentQuery): readonly SegmentHit[];
+  /** Read the active headers for one registered type in this lease's Document.
+   * This is the Resource's existing type-indexed read, without loading extents or other types. */
+  standoffHeaders: import('./resource-contracts.mts').LeasedStandoff['headers'];
 
   /** Reference against which the command’s applicability and preparation are evaluated. */
   readonly target: Ref;

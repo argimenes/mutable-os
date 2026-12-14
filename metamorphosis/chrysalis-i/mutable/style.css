@@ -469,3 +469,30 @@ footer {
 #local-profile summary { cursor: pointer; }
 #local-profile label { display: grid; gap: 0.2rem; }
 #local-profile small { overflow-wrap: anywhere; }
+
+/* The Context Menu's top-layer origin is the viewport in CSS pixels. */
+.context-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  display: none;
+  min-width: 10rem;
+  max-width: min(24rem, 100vw);
+  max-height: 100vh;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 24px #0004;
+}
+.context-menu:popover-open {
+  display: grid;
+}
+.context-menu > button {
+  text-align: left;
+}
+.context-menu > button[aria-disabled='true'] {
+  opacity: .55;
+}

@@ -12,6 +12,7 @@
 - Preserve semantic residue from substantive historical investigations as discoverable, source-grounded observations or revision-pinned evidence overlays. Keep the source archives intact and adopt requirements only through the authorised Semantica process. [Semantic Excavation I](metamorphosis/verification/semantic-excavation-i/README.md)
 - Introduce a feature flag when a product or architectural requirement calls for switchable behaviour. Name who needs each mode and give a temporary flag a retirement condition. A justified new flag defaults to enabled unless the specification says otherwise. Changes to existing defaults require a request. [Justified Variability](metamorphosis/constitution/principles.md#cohesion-and-variability)
 - Document saving is manual. Edits mark the Document tab dirty; Command-S/Control-S saves the active Document to its opened filename in Mutable JSON. Do not add background document saves or automatic Markdown sidecars. Dirty indicators must use cheap per-document state, not serialization or document scans during typing.
+- Choose the nearest sensible abstraction and accept collections in new or already-touched interfaces where that use is natural. Batch at the appropriate cadence and keep a single authored action within its existing history boundary. Enable straightforward admissible cases and justify any material restriction against the actual product semantics or authority boundary. [Proportionate engineering](metamorphosis/constitution/principles.md#proportionate-engineering)
 
 # Editor performance conventions
 

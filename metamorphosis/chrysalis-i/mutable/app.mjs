@@ -17,6 +17,7 @@ import { relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/id
 import { createDocumentGateway, requireDocumentGateway } from './document-gateway.mts';
 import { createIdentificationGateway, localIdentification, writeParticipation } from './identification-gateway.mjs';
 import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition, createRelationshipCitationDefinition } from './providers/instruments.mts';
+import { createContextMenuDefinition } from '@metamorphosis/chrysalis-i1/instruments/context-menu';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
@@ -61,6 +62,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
       const approvedCaptureEffects = Object.freeze(agentExtensions.flatMap(entry => entry.effect ? [entry.effect] : []));
       return [
         documents,
+        createContextMenuDefinition(document),
         createAgentsGateway(
           agentExtensions.map(extension => extension.provider),
           grant => shell.host.authenticate(grant)?.definition === 'mutable/research-agent@1',

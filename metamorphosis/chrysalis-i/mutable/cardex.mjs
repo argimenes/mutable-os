@@ -4,6 +4,7 @@
  * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — a submitted operation whose outcome is unconfirmed.
  */
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { contextMenuPoint, isContextMenuKey } from '@metamorphosis/chrysalis-i1/instruments/context-menu';
 import { action, el, input, latestQuery, mountKnowledgeAvailability, observeKnowledgeCommits } from './ui.mjs';
 import { mountClaimDraft, mountClaimInquiry } from './claim-instrument.mjs';
 import { createStandoffExplorer } from './standoff-explorer.mjs';
@@ -59,6 +60,9 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   let standoffScope;
   // The visible Inquiry screen and Entity membership each own detached reads.
   let savedQueryScope, membershipScope;
+  // A search result generation owns its row gestures and their menu borrows.
+  // Replacing the rows or leaving their family expires any captured row.
+  let recordRows;
   let searchTurn = 0;
   function retireInquiryViews() {
     savedQueryScope?.abort();
@@ -72,6 +76,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   }
   function openSavedQueries(start) {
     if (!inquiryReader || !mayNavigate()) return;
+    recordRows?.abort();
     closeStandoff();
     retireInquiryViews();
     claimDraft?.close();
@@ -122,6 +127,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   /** Open the scoped consumer and check recovery for its pinned Cabinet. */
   function exploreStandoff(start) {
     if (!service.editionStandoff || !reader.standoff || !mayNavigate()) return;
+    recordRows?.abort();
     closeStandoff();
     retireInquiryViews();
     claimDraft?.close();
@@ -383,6 +389,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     tools.hidden = inspecting;
     pager.hidden = inspecting;
     if (inspecting) {
+      recordRows?.abort();
       void lookup(scope => inspectDocument?.(scope), data => {
         rows.replaceChildren(el('h3', '', data?.title ?? 'No open Document'));
         for (const reference of data?.rows ?? [])
@@ -404,13 +411,22 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       }
     }, result => {
       if (!result) return;
+      recordRows?.abort();
+      recordRows = service.showContextMenu ? new AbortController() : undefined;
+      const lifetime = recordRows
+        ? AbortSignal.any([signal, recordRows.signal, ...(reader.lifetime ? [reader.lifetime] : [])])
+        : undefined;
       rows.replaceChildren();
       for (const record of result.rows) {
-        const row = action(record.name, () => {
+        /** Reuse the ordinary row action for the exact family and record that
+         * this result represented. The reader owns identity and admission. */
+        function openRecord() {
           if (!mayNavigate()) return;
           if (sessionWrite) renderForm(record);
           else return inspectRecord(family, record);
-        }, 'record-row');
+        }
+        const row = action(record.name, openRecord, 'record-row');
+        if (lifetime) bindRecordContextMenu(row, lifetime, openRecord);
         row.append(el('small', '', record.type ?? (record.temporary ? 'Session record' : '')));
         rows.append(row);
       }
@@ -426,8 +442,36 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     });
   }
 
+  /** Offer the caller's exact row action through the independent Instrument.
+   * A retired row cannot transfer focus or enter the reader. */
+  /* <site id="cardex.open-exact-record-menu" contributes="assertion:ContextMenuComposition assertion:ContextMenuScopedInteraction"/> */
+  function bindRecordContextMenu(row, lifetime, openRecord) {
+    function showRecordMenu(event) {
+      if (event.defaultPrevented || lifetime.aborted || !row.isConnected) return;
+      try {
+        if (!service.showContextMenu({
+          point: contextMenuPoint(event, row),
+          items: [{ id: 'cardex/inspect-record', label: 'Inspect record',
+            async run() { if (row.isConnected) await openRecord(); } }],
+          restoreFocus() { if (row.isConnected) row.focus({ preventScroll: true }); },
+          reportFailure(message) { notice.textContent = message; },
+        }, lifetime)) return;
+        event.preventDefault();
+        event.stopPropagation();
+      } catch (error) {
+        notice.textContent = error.message;
+      }
+    }
+    row.addEventListener('contextmenu', showRecordMenu, { signal: lifetime });
+    row.addEventListener('keydown', event => {
+      if (isContextMenuKey(event)) showRecordMenu(event);
+    }, { signal: lifetime });
+    row.setAttribute('aria-keyshortcuts', 'Shift+F10 ContextMenu');
+  }
+
   function selectFamily(family) {
     if (!mayNavigate()) return;
+    recordRows?.abort();
     closeStandoff();
     retireInquiryViews();
     queryNotice.replaceChildren();

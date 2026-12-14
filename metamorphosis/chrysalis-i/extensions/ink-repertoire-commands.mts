@@ -10,7 +10,7 @@ import type { CommandRegistry, CommandState } from '../application/command-contr
 import type { Assembly, Ref } from '../sdk.ts';
 import { types } from './foundation.ts';
 import { composite } from './topology.ts';
-import { inkBlocks, inkNoteEdges, inkOwnedRoles, inkProperties, inkVideoId, isInkImageLocator } from './ink-repertoire.mts';
+import { inkBlocks, inkMarks, inkNoteEdges, inkOwnedRoles, inkProperties, inkVideoId, isInkImageLocator } from './ink-repertoire.mts';
 
 export const inkInsert = 'ink/insert-block@1';
 export const inkDelete = 'ink/retire-subtree@1';
@@ -93,6 +93,22 @@ function collectRetirements(context: CommandState, root: Ref): string[] {
   return retired;
 }
 
+/** Refuse retirement within a linked note before proposing any structural change.
+ * Source points store the top-level note's ID as their value. Only a retirement
+ * request inside a note edge reads the live note-anchor headers for this Document.
+ * Removing an edge or a containing Page still takes the separate subtree guard. */
+function requireUnlinkedNote(context: CommandState) {
+  let child = context.target;
+  for (let position = context.parent(child); position; position = context.parent(child)) {
+    if (context.type(position.parent) === inkBlocks.notes) {
+      if (context.standoffHeaders(inkMarks.note).some(header => header.value === child.id))
+        throw Error('Linked note retirement is held for architectural review. Unlink its source points first.');
+      return;
+    }
+    child = position.parent;
+  }
+}
+
 /* <site id="ink.author-owned-composition" contributes="assertion:MasqueStockLifecycle"/> */
 export function installInkRepertoireCommands(commands: CommandRegistry) {
   commands.register<{ type: string; url?: string; player?: string }>({
@@ -145,15 +161,10 @@ export function installInkRepertoireCommands(commands: CommandRegistry) {
       return (position && context.movable(position.parent, position.role)) || 'irrelevant';
     },
     prepare(_, context) {
-      // The current Assembly cannot unlink a surviving source point and retire its
-      // target together. Do not expose retirement of note content through this command.
-      let parent = context.parent(context.target);
-      while (parent) {
-        if (context.type(parent.parent) === inkBlocks.notes)
-          throw Error('Retirement of note content is held for architectural review');
-        parent = context.parent(parent.parent);
-      }
+      /* <site id="ink.retire-unlinked-note" contributes="assertion:ContextMenuIUnlinkedNoteRetirement"/> */
+      requireUnlinkedNote(context);
       return { kind: 'assemble', place: [], retire: collectRetirements(context, context.target) };
     },
   });
+  commands.contribute('ink/repertoire', inkDelete, { modalities: ['context-menu'] });
 }

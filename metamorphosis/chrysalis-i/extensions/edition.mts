@@ -112,6 +112,9 @@ export interface EditionOptions extends EditionPresentationServices {
   readOnly?: boolean;
   /** Read live native text through a scoped lease without activating the editing gateway. */
   nativeReadOnly?: boolean;
+  /** Let the mounting Application bind its own gestures to each native Text
+   * occurrence. The supplied surface signal retires those bindings on unmount. */
+  bindTextSurface?(surface: TextSurface): void;
   /** Name presented by the optional document-summary capability. */
   title?: string;
   /** Saved Cabinet binding supplied by the publishing Application. */
@@ -309,6 +312,7 @@ export function mountEditionOccurrence(
         focusedBoundStandoff = undefined;
       });
       s.element.setAttribute('aria-keyshortcuts', 'Alt+Enter');
+      if (!context.readOnly && !context.nativeReadOnly) context.bindTextSurface?.(s);
       on('click', (e) => {
         if (e.altKey && !e.defaultPrevented && !s.composing())
           inspectAt(s, s.hit(e.clientX, e.clientY));

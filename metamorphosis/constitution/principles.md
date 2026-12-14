@@ -144,6 +144,12 @@ An authoritative entity exists independently of its runtime and visual represent
 
 The architect adopted the conservation and independence corollaries, Temporal Opportunity, Contingent Debt and the restriction on Provisional Realisation on 12 December 2026. They clarify the existing principles and cadence doctrine. [Adopted supplement](conservation-and-temporal-opportunity.md)
 
+### Proportionate engineering
+
+- **Nearest Sensible Abstraction.** Choose the closest abstraction that accommodates the natural range of the capability at proportionate cost. Earned Generality governs when generalisation is warranted. This principle governs how far it should reach.
+- **Operational Plurality and Temporal Cadence.** Where useful and economical, let a new or already-touched interface accept a collection of related items. Batch at the boundary where inputs are coherent and the work can be shared. Related mutations that constitute one authored action belong to the same existing authority and history entry. A collection can also carry independent operations. Document the actual failure and history semantics.
+- **Presumption of Enablement and Proportionate Rigour.** Admit the straightforward meaningful case under its existing authority. Explain material restrictions through the product semantics, an observed constraint or an approved mandate. Identify the simplest supported alternative. Match guarantees and qualification to the obligation.
+
 ## Glossary
 
 - [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.

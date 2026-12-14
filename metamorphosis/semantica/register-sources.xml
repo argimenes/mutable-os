@@ -24,6 +24,7 @@
   <adopt path="revisions/persistent-inquiry-i.xml" />
   <adopt path="revisions/repertoire-recovery-i.xml" />
   <adopt path="revisions/repertoire-recovery-ii-vincent-price.xml" />
+  <adopt path="revisions/context-menu-i.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>
