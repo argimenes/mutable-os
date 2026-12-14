@@ -10,7 +10,7 @@
 export interface RunStyle {
   /** Unitless multiplier of the inherited native size, before superscript adjustment. */
   readonly fontScale?: number;
-  /** Authored Property rank, used only to resolve competing size declarations. */
+  /** Authored Property rank, used to resolve competing size and colour declarations. */
   readonly order?: number;
   /** Add bold weight to the covered run. */
   readonly fontWeight?: 'bold';
@@ -18,6 +18,8 @@ export interface RunStyle {
   readonly fontStyle?: 'italic';
   /** Semantic superscript shaping on this native run. */
   readonly verticalAlign?: 'super';
+  /** Paint-only CSS foreground, admitted by the renderer registry. */
+  readonly color?: string;
 }
 
 /** One contiguous sequence with the same active contributions, independent of its current offset. */

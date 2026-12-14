@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="internet-content-policy"></a>
+**14 December 2026 · Internet content is accessible by default.** The Human Architect established this standing product policy in `Mutable-InternetAccessPolicy-001`. Mutable presumes access to internet content across supported content types and Applications, without product-imposed prompts or domain allowlists. Local-first governs ownership, persistence and computational locality. Apply the default when recovering media, embedded content and internet-facing Instruments. Ordinary execution isolation and the grants protecting privileged local capabilities still govern their respective operations. Future user-directed restrictions require a separate commission. [Standing working convention](../../AGENTS.md) · [Current Masque application of the policy](../verification/repertoire-recovery-i/review.smp)
+
 **13 December 2026 · Audit I-A accepted and Semantic Realignment I commissioned.** PR #15 was reviewed at `51b0eeb5e6311eaacb3777bddc387c4fbfb66d39` and integrated in `8f8a37bb56a5cc6ce5ef0c1eabdb95bfdd831d08` without changing the Consolidation I executable tree. The architect authorised domain sovereignty, qualified Claim inquiry and authoring, exact relationship citation and a bounded live Block binding. Semantex remains experimental. [Commissioned requirements](../semantica/revisions/semantic-realignment-i.xml) · [Audit rerun](../verification/semantic-audit-i/realignment-rerun.md)
 
 **13 December 2026 · Consolidation I accepted with qualifications.** The human architect authorised Convergence I experimental integration at evidence head `f698da86d981ab13443b1f9669a622ade1ce7504` and executable `2649237aef99c6d04e86cc08971c0f39af4c5c59`. Its two-parent integration is `6c5d96296fe780f214b72488167f664691ca685a`. Gate A and Gate B qualifications and historical adverse evidence are permanent. The annotated `consolidation-i` tag identifies the qualified trunk. Retirement Cleanup Ownership is an experimental candidate with no runtime change. [Acceptance record](../verification/consolidation-i/acceptance.md) · [Semantic Inspection](../verification/consolidation-i/semantic-inspection.md)
@@ -183,6 +186,7 @@ The human architect adopted the supplement and the scoped Semantica revision on 
 
 ## Glossary
 
+- [Application](../ontology/glossary.md#concept-application) — A registered participant whose running instance owns its lifetime, operations and private state.
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
 - [Text coordinates](../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
 - [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.

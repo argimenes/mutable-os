@@ -1,0 +1,58 @@
+TAP version 13
+# (node:38843) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Masque tabbed preserves its independent owned Block and annotation identities
+not ok 1 - Masque tabbed preserves its independent owned Block and annotation identities
+  ---
+  duration_ms: 38.062541
+  location: 'metamorphosis/chrysalis-i/test/repertoire-recovery.test.mjs:21:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unsupported Text Block field children
+    + actual - expected
+
+    + 'protected'
+    - 'editable'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'editable'
+  actual: 'protected'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://metamorphosis/chrysalis-i/test/repertoire-recovery.test.mjs:29:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Masque linear preserves its independent owned Block and annotation identities
+not ok 2 - Masque linear preserves its independent owned Block and annotation identities
+  ---
+  duration_ms: 14.067333
+  location: 'metamorphosis/chrysalis-i/test/repertoire-recovery.test.mjs:21:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unsupported Text Block field children
+    + actual - expected
+
+    + 'protected'
+    - 'editable'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'editable'
+  actual: 'protected'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://metamorphosis/chrysalis-i/test/repertoire-recovery.test.mjs:29:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 304.247792

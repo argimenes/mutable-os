@@ -1248,4 +1248,14 @@
     <when>Read stored pages and inverse membership, inspect duplicate lookup and revision update plans, explicitly refresh and run the existing unrelated-edit preservation check.</when>
     <ensures>Indexed, demand-scoped reads and duplicate lookup; no automatic re-execution or per-Query invalidation, no additional Query-related ordinary typing work. Report plans, counts and limits concisely.</ensures>
   </scenario>
+  <scenario id="MasqueRecovery.Linear" exercises="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence" origin="revisions/repertoire-recovery-i.xml#MasqueRecovery.Linear">
+    <given>The fingerprinted linear source in a disposable Cabinet.</given>
+    <when>Open, adopt, edit text and basic Properties, create and remove a Text Block, manually save, close and reload.</when>
+    <ensures>Observe independent identity and exact preserved source values, the intentional changes, and unchanged original bytes.</ensures>
+  </scenario>
+  <scenario id="MasqueRecovery.Tabbed" exercises="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence" origin="revisions/repertoire-recovery-i.xml#MasqueRecovery.Tabbed">
+    <given>The fingerprinted tabbed source with a remote image locator and an Initialis preservation-only profile.</given>
+    <when>Open, switch into editable sections, adopt, exercise the recovered structural and Property controls, save and cold-reload.</when>
+    <ensures>Observe ordered authored ownership, tab defaults, retained annotations, disclosed unavailable media, intentional changes and unchanged source bytes.</ensures>
+  </scenario>
 </scenarios>

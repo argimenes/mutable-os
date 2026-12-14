@@ -20,6 +20,7 @@ import { action } from '../ui.mjs';
 import { mountFlintWindow } from './flint-window.mts';
 import { createFlintTabs } from './flint-tabs.mts';
 import { createFlintFileCommands } from './flint-files.mts';
+import { mountFlintInkAuthoring } from './flint-ink-authoring.mts';
 const definition = 'mutable/flint@1';
 /** Compose independently owned tab state, file operations and Window controls. The
  * provider defines its own commands; the host owns instance activation and input routing. */
@@ -135,6 +136,7 @@ export function flintDefinition(
         action('Duplicate source Block', () => announceBinding(tabs.duplicateBlock, 'Independent copy inserted.')),
         bindingStatus);
       toolbar.append(bindingControls);
+      mountFlintInkAuthoring(toolbar, tabs, ctx.signal);
       if (presentBindingPanel) {
         const panel = toolbar.ownerDocument.createElement('details');
         const label = toolbar.ownerDocument.createElement('summary');

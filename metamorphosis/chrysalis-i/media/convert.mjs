@@ -9,7 +9,9 @@
  */
 import { createRegistry } from '../index.ts';
 import { installBlockBinding } from '../extensions/block-binding.mts';
-import { installTopology } from '../extensions/topology.ts';
+import { composite, installTopology } from '../extensions/topology.ts';
+import { inkBlocks, inkMarks, inkProperties, installInkRepertoire, isInkImageLocator } from '../extensions/ink-repertoire.mts';
+import { installInkRepertoireCommands } from '../extensions/ink-repertoire-commands.mts';
 import { installFoundation, types } from '../extensions/foundation.ts';
 import {
   commandRegistry,
@@ -80,8 +82,11 @@ export function convertLegacyAnchor(mark, length) {
 /** Convert one owned legacy Text Block. Retain source header fields separately from
  * the live native anchor so unrelated future saves cannot resurrect stale coordinates. */
 function convertTextBlock(block, native, report) {
-  permitFields(block, ['id', 'type', 'properties', 'inline'], 'Text Block');
-  permitFields(block.properties, ['standoffProperties', 'blockProperties'], 'Text properties');
+  permitFields(block, ['id', 'type', 'properties', 'inline', 'children', 'relations'], 'Text Block');
+  requireMedia((block.children ?? []).length === 0, 'Text Block has owned children');
+  requireEmptyLegacyRelations(block);
+  permitFields(block.properties, ['standoffProperties', 'blockProperties', 'metadata'], 'Text properties');
+  if (block.properties.metadata !== undefined) permitFields(block.properties.metadata, [], 'Text metadata');
   requireMedia(Array.isArray(block.inline), 'Missing inline sequence');
   const text = block.inline
     .map((atom) => {
@@ -115,7 +120,7 @@ function convertTextBlock(block, native, report) {
         'affinity',
         'text',
         'isDeleted',
-        ...(mark.type === 'block/font/size' && mark.plugin === null ? ['plugin'] : []),
+        ...(mark.plugin === null ? ['plugin'] : []),
       ],
       'Standoff Property',
     );
@@ -153,7 +158,9 @@ function convertTextBlock(block, native, report) {
       report.unresolvedReferences.push({ property: id, type, target: value });
     // These four source types have a default media renderer. Other edition providers
     // can supply more presentations when installed by a particular Application.
-    if (!['block/font/size','style/italics', 'style/bold', 'tei/core/date', 'codex/trait-reference'].includes(type))
+    if (header.type === inkMarks.initialis) report.interpretationNotes.push('Initialis settings preserved. Ordinary glyph displayed.');
+    if (!['block/font/size','style/italics', 'style/bold', 'tei/core/date', 'codex/trait-reference',
+      'text/colour', 'autocomplete/highlight'].includes(type))
       report.unrenderedTypes.add(type);
     report.anchors[anchor.kind]++;
   }
@@ -163,6 +170,7 @@ function convertTextBlock(block, native, report) {
 /** Produce ordinary native wire records, preserving definition order separately from
  * ordered child placements. Flat scholarly Documents qualify first. Other structures
  * retain their complete bytes on the protected inspection path. */
+/* <site id="media.map-masque-ownership" contributes="assertion:MasqueNativeAdoption"/> */
 function mapPortableDocument(source, report) {
   permitFields(
     source,
@@ -217,56 +225,122 @@ function mapPortableDocument(source, report) {
     standoff: [],
   };
   const placements = new Set([gate.root.placementId]);
+  const sources = new Map(gate.blocks.map(block => [block.id, block]));
+  const composite = gate.blocks.some(block => inkCompositeTypes.has(block.type));
   for (const block of gate.blocks) {
     identifier(block.id, 'Block');
-    if (block.id !== root) {
-      if (block.type === 'image-block') {
-        permitFields(block, ['id', 'type', 'properties'], 'Image Block');
-        permitFields(block.properties, ['metadata'], 'image properties');
-        const metadata = block.properties.metadata;
-        permitFields(metadata, ['url', 'alt', 'title'], 'image metadata');
-        requireMedia(
-          typeof metadata.url === 'string' &&
-            metadata.url &&
-            Object.values(metadata).every((v) => typeof v === 'string'),
-          'Invalid image locator or caption',
-        );
-        native.blocks.push(makeBlock(block.id, 'legacy/image@1', { ...metadata }));
-        continue;
-      }
-      requireMedia(block.type === 'standoff-editor-block', 'Unsupported Block ' + block.type);
-      convertTextBlock(block, native, report);
-      continue;
-    }
-    requireMedia(
-      block.type === 'main-list-block' || block.type === 'document-block',
-      'Unsupported root ' + block.type,
-    );
-    permitFields(block, ['id', 'type', 'properties', 'children'], 'root');
-    permitFields(block.properties, ['title'], 'root properties');
-    requireMedia(
-      block.properties.title === undefined || typeof block.properties.title === 'string',
-      'Non-text title',
-    );
-    requireMedia(Array.isArray(block.children), 'Missing root child order');
-    native.blocks.push(
-      makeBlock(root, types.document, {
-        ...block.properties,
+    if (block.id === root) {
+      requireMedia(block.type === 'main-list-block' || block.type === 'document-block',
+        'Unsupported root ' + block.type);
+      permitFields(block, ['id', 'type', 'properties', 'children', 'relations'], 'root');
+      requireEmptyLegacyRelations(block);
+      permitFields(block.properties, ['title', 'metadata', 'blockProperties'], 'root properties');
+      requireMedia(block.properties.title === undefined || typeof block.properties.title === 'string', 'Non-text title');
+      requireMedia((block.properties.blockProperties ?? []).length === 0, 'Unqualified root Block Properties');
+      requireMedia(Array.isArray(block.children), 'Missing root child order');
+      const metadata = readLegacyLocationMetadata(block.properties.metadata, true);
+      native.blocks.push(makeBlock(root, types.document, {
+        ...(block.properties.title === undefined ? {} : { title: block.properties.title }),
         legacyRootType: block.type,
         legacyRootPlacement: gate.root.placementId,
-      }),
-    );
-    block.children.forEach((edge, order) => {
+        ...(metadata ? { legacyLocation: metadata } : {}),
+      }));
+    } else if (block.type === 'standoff-editor-block') {
+      convertTextBlock(block, native, report);
+    } else {
+      native.blocks.push(mapInkCompositionBlock(block, sources, composite));
+    }
+    requireMedia(block.children === undefined || Array.isArray(block.children), 'Invalid owned child list');
+    (block.children ?? []).forEach((edge, order) => {
       const target = requireOwnedLocalTargetId(edge);
       requireMedia(!placements.has(edge.placementId), 'Duplicate placement identity');
       placements.add(edge.placementId);
-      native.relations.push(
-        relation(edge.placementId, 'owned', 'content', root, owner, target, order),
-      );
+      native.relations.push(relation(edge.placementId, 'owned', 'content', block.id, owner, target, order));
     });
   }
   return native;
 }
+const inkCompositeTypes = new Map([
+  ['container-block', composite.container], ['page-block', inkBlocks.page],
+  ['document-tab-row-block', inkBlocks.tabRow], ['document-tab-block', inkBlocks.tab],
+  ['tab-row-block', inkBlocks.tabRow], ['tab-block', inkBlocks.tab],
+  ['grid-block', inkBlocks.grid], ['grid-row-block', inkBlocks.row], ['grid-cell-block', inkBlocks.cell],
+]);
+
+/** Allow the v1 encoder's explicit empty relation bags. Any additional owned or
+ * opaque relation needs a provider so its authored identity is never discarded. */
+function requireEmptyLegacyRelations(block) {
+  if (block.relations === undefined) return;
+  permitFields(block.relations, ['owned', 'opaque'], 'legacy relation bag');
+  for (const bag of Object.values(block.relations)) permitFields(bag, [], 'legacy relation entries');
+}
+
+/** Keep old filename and caret provenance as historical metadata. The destination's
+ * actual file authority and occurrence selection have independent lifetimes. */
+function readLegacyLocationMetadata(metadata, root = false) {
+  if (metadata === undefined) return;
+  permitFields(metadata, root ? ['filename', 'folder', 'focus'] : ['filename', 'folder'], 'legacy location');
+  for (const key of ['filename', 'folder'])
+    requireMedia(metadata[key] === undefined || typeof metadata[key] === 'string', 'Invalid legacy location text');
+  if (metadata.focus !== undefined) {
+    permitFields(metadata.focus, ['blockId', 'caret'], 'legacy focus');
+    requireMedia(typeof metadata.focus.blockId === 'string' &&
+      Number.isSafeInteger(metadata.focus.caret), 'Invalid legacy focus bookmark');
+  }
+  return metadata;
+}
+
+/** Translate one supported compound Block. Wire identities and ordered relations
+ * come from the original. New descriptors attach editable values to their native
+ * owner without conflating old metadata with mounted tab selection. */
+function mapInkCompositionBlock(block, sources, compound) {
+  const type = block.type === 'image-block'
+    ? (compound ? inkBlocks.image : 'legacy/image@1')
+    : inkCompositeTypes.get(block.type);
+  requireMedia(type, 'Unsupported Block ' + block.type);
+  permitFields(block, ['id', 'type', 'properties', 'children', 'relations'], 'compound Block');
+  requireEmptyLegacyRelations(block);
+  permitFields(block.properties, ['metadata', 'blockProperties'], 'compound properties');
+  requireMedia((block.properties.blockProperties ?? []).length === 0, 'Unqualified compound Block Properties');
+  const metadata = block.properties.metadata ?? {};
+  const make = (settings = {}) => makeBlock(block.id, type, settings);
+  const descriptor = (key, value) => ({ id: block.id + '/' + key, type: key, value, meta: {} });
+  if (block.type === 'image-block') {
+    requireMedia((block.children ?? []).length === 0, 'Unsupported image children');
+    permitFields(metadata, ['url', 'alt', 'title'], 'image metadata');
+    requireMedia(isInkImageLocator(metadata.url) && Object.values(metadata).every(value => typeof value === 'string'),
+      'Invalid image locator or caption');
+    if (!compound) return make({ ...metadata });
+    const { url, ...caption } = metadata;
+    const image = make(caption);
+    image.properties.push(descriptor(inkProperties.image, url));
+    return image;
+  }
+  if (type === inkBlocks.page) return make({ legacyLocation: readLegacyLocationMetadata(metadata) });
+  if (type === inkBlocks.tab) {
+    permitFields(metadata, ['name', 'active'], 'tab metadata');
+    requireMedia(typeof metadata.name === 'string' && typeof metadata.active === 'boolean',
+      'Invalid legacy tab label or default');
+  } else {
+    permitFields(metadata, type === inkBlocks.cell ? ['width'] : [], 'compound metadata');
+  }
+  const result = make({ legacyBlockType: block.type });
+  if (type === inkBlocks.tabRow) {
+    const children = (block.children ?? []).map(edge => {
+      const target = sources.get(requireOwnedLocalTargetId(edge));
+      requireMedia(target && inkCompositeTypes.get(target.type) === inkBlocks.tab, 'Expected an owned tab');
+      return target;
+    });
+    const defaults = children.filter(child => child.properties.metadata?.active === true);
+    requireMedia(defaults.length <= 1, 'Multiple authored tab defaults');
+    const names = Object.fromEntries(children.map(child => [child.id, child.properties.metadata?.name]));
+    result.properties.push(descriptor(inkProperties.tabRow, { names, initial: defaults[0]?.id ?? null }));
+  }
+  if (type === inkBlocks.cell && metadata.width !== undefined)
+    result.properties.push(descriptor(inkProperties.cellWidth, metadata.width));
+  return result;
+}
+
 /** Append a Property-specific advisory on cold conversion or native file inspection.
  * Keep the first admission refusal independent of notes about other headers. */
 function recordSizeDisposition(header, report) {
@@ -289,8 +363,10 @@ export function mediaServices() {
   const registry = createRegistry(),
     commands = commandRegistry();
   installFoundation(registry);
+  installInkRepertoire(registry);
   installLegacyMediaProviders(registry);
   installCommands(commands);
+  installInkRepertoireCommands(commands);
   installTopology(registry, ['container']);
   installBlockBinding(registry, commands);
   return { registry, commands };

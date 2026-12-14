@@ -329,6 +329,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       old?.fontStyle === next?.fontStyle &&
       old?.verticalAlign === next?.verticalAlign &&
       old?.fontScale === next?.fontScale &&
+      old?.color === next?.color &&
       old?.order === next?.order
     )
       return;

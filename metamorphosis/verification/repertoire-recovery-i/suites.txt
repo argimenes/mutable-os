@@ -1,0 +1,27 @@
+Repertoire Recovery I · executable qualification
+
+Tested executable 72fded1b6378e0ab266c55941be0038344398910
+Environment Node 22.12.0, Chrome 158.0.8127.108, macOS 27.2.1 arm64.
+Commands run from the repository root, with the native tests run serially.
+
+npm --prefix metamorphosis/chrysalis-i run check
+  Passed TypeScript check.
+npm --prefix metamorphosis/chrysalis-i run build:mutable
+  Built stock Desktop.
+node --experimental-strip-types metamorphosis/chrysalis-i/qualification/repertoire-recovery-i/browser.mjs
+  Passed one journey per exact legacy specimen. See browser.json.
+node --experimental-strip-types metamorphosis/chrysalis-i/qualification/emergence-ic2a/flint-typography.mjs OUTPUT_JSON
+  Passed the existing typography control. See flint-typography.json.
+MUTABLE_MASQUE_SPECIMENS=1 node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/*.test.mjs
+  433 passed, 0 failed, 0 skipped, 0 cancelled, 0 todo.
+NODE_OPTIONS=--experimental-strip-types npm run test:sqlite
+  148 passed, 0 failed, 0 skipped, 0 cancelled, 0 todo.
+
+The browser tests used disposable Cabinets. The remote media responses were
+controlled by the browser witness. The source publisher was outside the test.
+
+Glossary
+Qualification — Evidence scoped to the named executable and workload.
+  ../../ontology/glossary.md#term-qualification
+Cabinet — The local workspace against which the stock Desktop ran.
+  ../../ontology/glossary.md#concept-cabinet
