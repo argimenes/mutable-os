@@ -1889,4 +1889,30 @@
     <observed>Both journeys passed. HTTPS fixture media appeared on mount. The replacement HTTP URL was requested and its failure shown while the authored locator survived.</observed>
     <limitations>Controlled browser responses exercise request and presentation. Publisher availability, Initialis rendering and editing, Cabinet-relative images and advanced multi-Block annotation editing are outside the qualified result.</limitations>
   </record>
+  <record id="VincentSourceRefusal" revision="299f33ce04c1464de829b4ccbbec977affafb77f" kind="reported-execution"
+      producer="Repertoire Recovery II" locator="../verification/repertoire-recovery-ii-vincent-price/baseline.md" result="fail">
+    <addresses ref="assertion:VincentNativeAdoption" />
+    <supports ref="scenario:VincentRecovery.NativeAdoption" />
+    <procedure>Use the exact Vincent Price source in the native interpretation witness applied to the integrated base.</procedure>
+    <expected>The known source enters the editable native path.</expected>
+    <observed>The source remained protected. The first refusal was Unsupported Block side-block.</observed>
+    <limitations>Cold converter admission witness. The separate public writer discriminator records the architectural reason for the Ghost Text authoring hold.</limitations>
+  </record>
+
+  <record id="VincentStockJourney" revision="5fc60ed56288e02c6ceb1d3e9a8bd7704878f9e7" kind="reported-execution"
+      producer="Repertoire Recovery II" locator="../verification/repertoire-recovery-ii-vincent-price/vincent.json" result="pass">
+    <addresses ref="assertion:VincentNativeAdoption" />
+    <addresses ref="assertion:VincentLiminalOwnership" />
+    <addresses ref="assertion:VincentSurfaceAndMedia" />
+    <addresses ref="assertion:VincentTablesTasksAndStyles" />
+    <addresses ref="assertion:VincentGhostRetention" />
+    <supports ref="scenario:VincentRecovery.NativeAdoption" />
+    <supports ref="scenario:VincentRecovery.FourNoteEdges" />
+    <supports ref="scenario:VincentRecovery.ReversibleMedia" />
+    <supports ref="scenario:VincentRecovery.TableTaskAndGhost" />
+    <procedure>Use one stock Desktop journey through the fingerprinted file and its verified native adoption. Compare source preservation, edits, exact writer identities, the retained fragment, controlled media states and restarted state.</procedure>
+    <expected>Authored values and relationships persist through the approved lifecycle, and limited fidelity is visible.</expected>
+    <observed>The exact source reopened after native save. Independent note operations, point rebasing, both Surface faces, Table, List and task editing, supported formatting, missing-media disclosure and Ghost preservation were observed.</observed>
+    <limitations>Pass is within the human-approved profile. Coupled note retirement and Ghost Text authoring, restoration and retirement are held. Publisher playback and managed image access were outside the observed result.</limitations>
+  </record>
 </evidence>

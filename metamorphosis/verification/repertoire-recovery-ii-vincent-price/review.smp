@@ -5,6 +5,7 @@
     inResponseTo="CONSOLIDATION-REPERTOIRE-RECOVERY-II-001" phase="review">
   <semanticate:baseline role="integrated-translation-base" repository="argimenes/mutable-os" revision="299f33ce04c1464de829b4ccbbec977affafb77f"/>
   <semanticate:baseline role="historical-evidence" repository="argimenes/mutable-os" revision="141dc9386a9117e2b9c838a7f24236807cebad4d"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="5fc60ed56288e02c6ceb1d3e9a8bd7704878f9e7"/>
   <semanticate:acknowledgement id="Vincent-RequirementsApproval" inResponseTo="RequirementsReading">
     <semanticate:authority>In the commissioning conversation on 14 December 2026 the Human Architect wrote “I approve the requirements interpretation and bounded qualification plan. Read and execute.”</semanticate:authority>
   </semanticate:acknowledgement>
@@ -45,6 +46,17 @@
     <semanticate:basis>The source supplies an asset digest, original Cabinet ID, alt and dimensions. The current tranche preserves them and explicitly marks the missing presentation. The separate Fandom locator remains a supported remote image.</semanticate:basis>
     <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
   </semanticate:assessment>
+  <semanticate:fulfilment id="Vincent-StockDelivery" inResponseTo="RecoverVincent" state="delivered">
+    <semanticate:outcome>Stock Ink adopts the exact Vincent Price source into an independent editable native file. The tested profile includes the recovered Surface, video and reference, Table, List, task, formatting, and independent note and point authoring. Vincent-WriterHold records the partial architectural obligations.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/repertoire-recovery-ii-vincent-price.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/repertoire-recovery-ii-vincent-price/report.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="Vincent-ExecutedScope" inResponseTo="Vincent-StockDelivery" state="observed"
+      revision="5fc60ed56288e02c6ceb1d3e9a8bd7704878f9e7" locator="report.md">
+    <semanticate:record>The stock Vincent Price journey, both Masque preservation journeys and the typography control passed. The native suites passed 436 Chrysalis and 148 SQLite tests with zero failures and skips.</semanticate:record>
+    <semanticate:bind ref="evidence:VincentSourceRefusal"/>
+    <semanticate:bind ref="evidence:VincentStockJourney"/>
+  </semanticate:evidence>
   <semanticate:review-request id="Vincent-IndependentReview" inResponseTo="CONSOLIDATION-REPERTOIRE-RECOVERY-II-001" state="independent-acceptance-pending">
     <semanticate:scope>Review the supported stock lifecycle, recorded preservation-only limits and the already accepted contribution ancestry. Ghost Text behaviour and coupled note retirement remain held.</semanticate:scope>
     <semanticate:owner>HumanArchitect</semanticate:owner>
