@@ -47,4 +47,10 @@
     <correction authority="../constitution/phase-ii-directive.md#7-correct-an-earlier-assumption-about-cell-to-span-cardinality"
                 decision="../decisions/register.md#adr-001--cells-belong-to-a-materialisation--approved">The foundational relation is between a Block and its occurrences or projections. A projection may materialise its own Cells, share them where appropriate, or render without Cells. Persistent mark identity is independent of a particular presentation.</correction>
   </entry>
+  <resolution entry="MI-001" status="candidate"
+              revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b"
+              locator="../verification/cell-semantics-ii/review.md#direct-character-addressing"
+              evidence="CSIICharacterWriter CSIICharacterBrowser">
+    Cell Semantics II adds revision-bound character addressing over the native scalar writer. The exact historical anchors, the original triple and its historical authority limits remain available. Runtime acceptance is pending independent architectural review.
+  </resolution>
 </misunderstandings>
