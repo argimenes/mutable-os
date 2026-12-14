@@ -1915,4 +1915,29 @@
     <observed>The exact source reopened after native save. Independent note operations, point rebasing, both Surface faces, Table, List and task editing, supported formatting, missing-media disclosure and Ghost preservation were observed.</observed>
     <limitations>Pass is within the human-approved profile. Coupled note retirement and Ghost Text authoring, restoration and retirement are held. Publisher playback and managed image access were outside the observed result.</limitations>
   </record>
+  <record id="ContextMenuIBaseline" revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416" kind="reported-execution"
+      producer="Context Menu I" locator="../verification/context-menu-i/baseline.md" result="fail">
+    <addresses ref="assertion:ContextMenuComposition" />
+    <addresses ref="assertion:ContextMenuIUnlinkedNoteRetirement" />
+    <contradicts ref="scenario:ContextMenuI.StockFlint" />
+    <contradicts ref="scenario:ContextMenuI.UnlinkedNote" />
+    <procedure>Build the integrated stock baseline and run the isolated note and menu journeys.</procedure>
+    <expected>Flint presents a contextual action, and ordinary delete admits the explicitly unlinked note.</expected>
+    <observed>The right-click produced no stock menu item. The ordinary delete still refused the unlinked note.</observed>
+    <limitations>The Flint failure precedes the combined journey's CARDex case. Separate runs preserve each baseline refusal.</limitations>
+  </record>
+  <record id="ContextMenuIStockJourney" revision="75a0d397d624beed43b1321e807c3f0816aefaaa" kind="reported-execution"
+      producer="Context Menu I" locator="../verification/context-menu-i/stock.json" result="pass">
+    <addresses ref="assertion:ContextMenuInstrumentSovereignty" />
+    <addresses ref="assertion:ContextMenuComposition" />
+    <addresses ref="assertion:ContextMenuScopedInteraction" />
+    <addresses ref="assertion:ContextMenuIUnlinkedNoteRetirement" />
+    <supports ref="scenario:ContextMenuI.StockFlint" />
+    <supports ref="scenario:ContextMenuI.StockCardex" />
+    <supports ref="scenario:ContextMenuI.UnlinkedNote" />
+    <procedure>Drive the stock Desktop with disposable native Document and Knowledge records. Exercise the three menu modes and exact actions, then attempt linked retirement, unlink, retire and replay before Save and reopen.</procedure>
+    <expected>Menu focus and ownership stay scoped, both real actions resolve the captured target, and ordinary retirement preserves peers and source text.</expected>
+    <observed>Flint native formatting, CARDex exact inspection, dismissal and ordinary note deletion passed. One ordinary keystroke caused zero menu mounts, row mutations or service requests in the witness.</observed>
+    <limitations>Representative stock Chrome interactions. Historical submenu variants and coupled note retirement are outside this result.</limitations>
+  </record>
 </evidence>

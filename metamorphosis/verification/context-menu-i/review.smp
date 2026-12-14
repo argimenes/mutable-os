@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Witness: ../../ontology/glossary.md#term-witness.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ContextMenuIReview" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant"
+    inResponseTo="CONSOLIDATION-CONTEXT-MENU-I-001" phase="review">
+  <semanticate:baseline role="integrated-translation-base" repository="argimenes/mutable-os" revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416" tag="repertoire-recovery-ii"/>
+  <semanticate:baseline role="vincent-reviewed" repository="argimenes/mutable-os" revision="80a125b5318b63bb79508fe2ca72ec2287765125"/>
+  <semanticate:baseline role="vincent-tested" repository="argimenes/mutable-os" revision="5fc60ed56288e02c6ceb1d3e9a8bd7704878f9e7"/>
+  <semanticate:baseline role="historical-evidence" repository="argimenes/mutable-os" revision="141dc9386a9117e2b9c838a7f24236807cebad4d"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="75a0d397d624beed43b1321e807c3f0816aefaaa"/>
+
+  <semanticate:acknowledgement id="ContextMenuIRequirementsApproval" inResponseTo="RequirementsReading">
+    <semanticate:authority>CMI-ApprovalConfirmation, supplied directly in the current commissioning thread, confirmed the interpretation and identified the Human Architect's 14 December 2026 ChatGPT decisions immediately preceding the archive: “Next commission” — “Approved” and “General recommendations: accepted”. The response directs Codex Agent to proceed within the unchanged scope.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="ContextMenuIBudgetApproval" inResponseTo="BoundedQualification" approvedBy="HumanArchitect">
+    <semanticate:authority>CMI-ApprovalConfirmation in the current thread, qualification-authorisation CMI-QualificationConfirmed, identifies the same conversation's “Proposed qualification budget” — “Approved”.</semanticate:authority>
+    <semanticate:methods>Verify the integration and reuse the prior Vincent witness. Run one note lifecycle and one stock menu journey across Flint and CARDex. Reuse existing suites and bounded-work evidence.</semanticate:methods>
+    <semanticate:scope>Administrative consolidation, ordinary unlinked-note retirement and the three menu compositions through the two stock consumers.</semanticate:scope>
+    <semanticate:deliverables>Consolidation, adopted supplement, concise qualification and this response in a separate draft PR.</semanticate:deliverables>
+    <semanticate:exclusions>Core additions, compound writer, coupled note retirement, Ghost Text lifecycle and broader historical feature or performance qualification.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:observation id="ContextMenuIIntegratedTrunk" inResponseTo="ConsolidateVincent">
+    <semanticate:record>PR #22 merged with the reviewed ancestry and tree preserved. The annotated repertoire-recovery-ii tag points to the merge. Earlier milestones and DW-001 through DW-009 are intact at that checkpoint. Vincent acceptance retains the original partial qualification.</semanticate:record>
+    <semanticate:witness ref="evidence:VincentStockJourney" revision="5fc60ed56288e02c6ceb1d3e9a8bd7704878f9e7" locator="../repertoire-recovery-ii-vincent-price/report.md"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i/consolidation.md"/>
+  </semanticate:observation>
+  <semanticate:assessment id="ContextMenuIReuse" inResponseTo="RecoverContextMenu" disposition="already-satisfied">
+    <semanticate:obligation>Keep contextual command discovery, exact captured Resource dispatch and independent Application lifetime.</semanticate:obligation>
+    <semanticate:basis>The Desktop Service contract hosts the Instrument. Existing invocation capture, indexed discovery and native command admission serve Flint. CARDex retains its exact admitted Knowledge inspection.</semanticate:basis>
+    <semanticate:witness ref="evidence:SEI.CurrentCommands" revision="141dc9386a9117e2b9c838a7f24236807cebad4d" locator="../semantic-excavation-i/evidence.xml#SEI.CurrentCommands"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ContextMenuINoteOutcome" inResponseTo="EnableUnlinkedNotes" disposition="change-needed">
+    <semanticate:obligation>Retire an unlinked note with its content using ordinary native history.</semanticate:obligation>
+    <semanticate:basis>Live note anchors are values naming a note at the Page edge. The existing type-indexed Resource header read is now available in command preparation. The stock structural operation admits the unlinked case and preserves the refusal when a live point remains. Explicit unlink remains available.</semanticate:basis>
+    <semanticate:bind ref="assertion:VincentLiminalOwnership"/>
+    <semanticate:bind ref="assertion:ContextMenuIUnlinkedNoteRetirement"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ContextMenuIStock" inResponseTo="RecoverContextMenu" disposition="change-needed">
+    <semanticate:obligation>Supply the same Context Menu Instrument to independently eligible stock callers.</semanticate:obligation>
+    <semanticate:basis>The laboratory gave a source pattern, while stock needed a resident presentation. A collection of actions and optional discovery is the nearest sensible abstraction. Explicit order is retained and the first item of each ID takes precedence. The menu lends transient presentation while the supplied actions retain their owners.</semanticate:basis>
+    <semanticate:bind ref="assertion:ContextMenuInstrumentSovereignty"/>
+    <semanticate:bind ref="assertion:ContextMenuComposition"/>
+    <semanticate:bind ref="assertion:ContextMenuScopedInteraction"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ContextMenuIHolds" inResponseTo="DeferredProgrammes" disposition="deferred">
+    <semanticate:obligation>Coupled note retirement, Ghost Text lifecycle and legacy managed image recovery.</semanticate:obligation>
+    <semanticate:basis>DW-008 retains the coupled case and links the independent outcome. DW-007 and DW-009 retain their reservations and earlier evidence. Advanced historical interaction variants remain outside the commission.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="ContextMenuIDelivery" inResponseTo="RecoverContextMenu" state="delivered">
+    <semanticate:outcome>Flint uses discovered and hybrid Context Menus for its own native authoring. CARDex offers an exact menu for a real Knowledge record through the same provider. The engineering conventions are recorded in AGENTS.md and the principles.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/context-menu-i.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i/report.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="ContextMenuIExecuted" inResponseTo="ContextMenuIDelivery" state="observed"
+      revision="75a0d397d624beed43b1321e807c3f0816aefaaa" locator="stock.json">
+    <semanticate:record>Stock pointer and keyboard interaction, exact record inspection, native formatting and the note lifecycle passed. One ordinary keystroke caused zero menu mounts, unrelated CARDex row mutations or service requests. All 436 Chrysalis and 148 SQLite tests passed. The existing stock CARDex journey and Semantica checks passed.</semanticate:record>
+    <semanticate:bind ref="evidence:ContextMenuIStockJourney"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="ContextMenuIIndependentReview" inResponseTo="CONSOLIDATION-CONTEXT-MENU-I-001" state="independent-acceptance-pending">
+    <semanticate:scope>Review the separate Context Menu I draft tip. Its qualification commit carries this response and evidence over the exact tested executable identified above.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

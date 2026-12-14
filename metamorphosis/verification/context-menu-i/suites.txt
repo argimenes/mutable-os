@@ -1,0 +1,29 @@
+Context Menu I · executed qualification
+
+Executable 75a0d397d624beed43b1321e807c3f0816aefaaa.
+Node 22.12.0, Chrome 158.0.8127.108, macOS 27.2.1 arm64.
+Commands run from the repository root.
+
+npm --prefix metamorphosis/chrysalis-i run check
+  Passed TypeScript, including the public SDK consumer compile fixture.
+npm --prefix metamorphosis/chrysalis-i run build:mutable
+  Built the stock Desktop.
+node --experimental-strip-types metamorphosis/chrysalis-i/qualification/context-menu-i/browser.mjs
+  Passed the three stock composition modes and focused note lifecycle.
+  stock.json records the observed typing work and browser errors.
+MUTABLE_VINCENT_SPECIMEN=1 MUTABLE_MASQUE_SPECIMENS=1 node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/*.test.mjs
+  436 passed, 0 failed, 0 skipped. The serial command uses the Vincent Price
+  qualification settings. An initial parallel run hit six shared Cabinet
+  establishment lock refusals and skipped three opt-in specimens.
+npm run test:sqlite
+  148 passed, 0 failed, 0 skipped.
+node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs
+  Passed the existing stock journey. cardex.json records the observed
+  Knowledge requests, native file reads and detail mutations during typing and scrolling.
+python3 metamorphosis/semantica/generate_pilot.py --check
+python3 metamorphosis/semantica/validate_pilot.py
+  Passed source agreement, inventory, typed references, site locators and fingerprints.
+
+Glossary
+Qualification — a scoped runtime or structural observation tied to its executable.
+  ../../ontology/glossary.md#term-qualification
