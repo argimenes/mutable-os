@@ -28,6 +28,14 @@ The [practical directive](semantic-triangulation.md) connects this principle to 
 
 **The ability to justify an architectural mechanism does not, by itself, confer authority to introduce it.** Before undertaking substantial inferred machinery or making it a requirement, bring the concrete use, alternatives, cost and risk of deferral to the human architect. Ordinary engineering judgement and established security, correctness and integrity obligations continue to apply. [Scope and examples](semantic-triangulation.md#2-principle-of-architectural-mandate)
 
+<a id="semantic-non-entailment"></a>
+
+## Principle of Semantic Non-Entailment
+
+Sharing a capability, representation, behaviour or structure does not by itself establish shared semantic identity, ownership, authority, lifetime or obligations. Establish each relationship on independent grounds. Internal encoding conventions establish the units of an implementation. The intended public meaning needs its own authority.
+
+Semantic Triangulation tests the interpretation from independent perspectives. Architectural Mandate determines when human authority is needed. Explicit Instrument Awareness allows a participant to recognise a named Instrument through an explicit contract, within its own authority and lifetime. Apply Proportionate Rigour by spending effort in proportion to the consequences of the inference, using the existing requirements gate. [Semantic Triangulation](semantic-triangulation.md) · [Explicit Instrument Awareness in its review branch](https://github.com/argimenes/mutable-os/blob/3c84bd24d9911e463343b9b40941e24e45100c84/metamorphosis/constitution/principles.md#explicit-instrument-awareness) · [Requirements gate](../semanticate/README.md#human-approval-gates) · [Shared ontology](../ontology/glossary.md#principle-semantic-non-entailment)
+
 ## Authority and coordination
 
 **Identity, ownership, authority, presentation and activation must never be implicitly conflated.** A saved identifier names a participant across launches. Its current grant admits an operation for one lifetime. A Window, an active Application and a contextual publisher can have different owners. Record the relationships and test the refusal when only identity is shared.
@@ -147,6 +155,7 @@ The architect adopted the conservation and independence corollaries, Temporal Op
 ## Glossary
 
 - [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.
+- [Semantic Non-Entailment](../ontology/glossary.md#principle-semantic-non-entailment) — The requirement for independent grounds when inferring semantic relationships from shared characteristics.
 - [Architectural Mandate](../ontology/glossary.md#principle-architectural-mandate) — The human architect's decision on a substantial inferred architectural obligation or investment.
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
 - [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.

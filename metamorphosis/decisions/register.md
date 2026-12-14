@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="cell-semantics-i"></a>
+**14 December 2026 · Cell meaning and inference governance clarified.** The Human Architect confirmed the Cell as an abstraction of a logical character occurrence and ordinary Standoff addressing in characters and their boundary gaps. The submission approved Semantic Non-Entailment and the Register of Misunderstandings with its open taxonomy. The review records the current scalar implementation alongside this meaning. ADR-008 retains its recorded proposal status. Precise character boundaries, existing interior anchors and any implementation or qualification await further disposition. [Commission and findings](../verification/cell-semantics-i/review.md#decision-and-baselines) · [Semantic Non-Entailment](../constitution/principles.md#semantic-non-entailment) · [Register of Misunderstandings](../semantica/misunderstandings.xml)
+
 <a id="internet-content-policy"></a>
 **14 December 2026 · Internet content is accessible by default.** The Human Architect established this standing product policy in `Mutable-InternetAccessPolicy-001`. Mutable presumes access to internet content across supported content types and Applications, without product-imposed prompts or domain allowlists. Local-first governs ownership, persistence and computational locality. Apply the default when recovering media, embedded content and internet-facing Instruments. Ordinary execution isolation and the grants protecting privileged local capabilities still govern their respective operations. Future user-directed restrictions require a separate commission. [Standing working convention](../../AGENTS.md) · [Current Masque application of the policy](../verification/repertoire-recovery-i/review.smp)
 

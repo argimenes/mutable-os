@@ -9,6 +9,8 @@
 
 Assess whether a requirement is already met before proposing changes. Return material ambiguity or scope conflicts to the architect and continue independently authorised work. Consider existing evidence before proposing new tests. A coverage gap outside the approved plan stays a coverage gap until separately commissioned.
 
+At the requirements gate, distinguish an **established fact** supported by evidence, an **authorised requirement** backed by a human decision or adopted contract, an **inference** drawn from premises and a **proposal** for evaluation. For an inference that would affect domain meaning, scope, public contracts, ownership, lifetime, Core or substantial complexity, cite the premises, test a plausible counterexample and identify material alternatives. Obtain human disposition when the inference needs authority. Record it using existing observations, assessments, proposals and authority elements. Ordinary local judgement remains within the approved scope. [Semantic Non-Entailment](../constitution/principles.md#semantic-non-entailment)
+
 ## Assessment disposition
 
 `semanticate:assessment` uses an `id`, an `inResponseTo` reference to the proposed obligation or its commission, and one `disposition` value. Its `obligation` names what is being assessed and its `basis` explains the assessment briefly. Existing `bind` and `witness` references may identify applicable Semantica records and prior evidence. Identify the revision and locator when they matter to the observation.
@@ -29,4 +31,5 @@ An assessment records the assistant's judgement. Authority to act comes from the
 ## Glossary
 
 - [Architectural Mandate](../ontology/glossary.md#principle-architectural-mandate) — human authority for consequential architectural work.
+- [Semantic Non-Entailment](../ontology/glossary.md#principle-semantic-non-entailment) — the requirement for independent grounds when inferring semantic relationships from shared characteristics.
 - [Qualification](../ontology/glossary.md#term-qualification) — evidence gathered within an approved scope to judge a stated obligation.
