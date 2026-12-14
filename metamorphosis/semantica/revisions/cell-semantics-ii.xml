@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Approved requirements. Source: ../../verification/cell-semantics-ii/architect-revision.xml.
+     Approval and scope: ../../decisions/register.md#cell-semantics-ii.
+     Glossary. A logical character is an extended grapheme cluster in ordinary addressing.
+     See ../../ontology/domain-foundations.md#cell-and-character-positions.
+     Affinity is the side followed by a coincident point on insertion.
+     See ../../ontology/glossary.md#term-affinity. -->
+<revision id="CellSemanticsII" language="Semantica" version="0.3.1-experimental"
+          baseline="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416">
+  <assertion id="CellCharacterAbstraction" concerns="concept:ConservationOfIdentity"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Logical characters and ordinary Standoff coordinates, independent of storage units.</scope>
+    <when>An ordinary text consumer addresses a character, count, gap, range or point, or performs character-based annotation manipulation.</when>
+    <ensures>A logical Cell abstracts one extended grapheme cluster under the documented default segmentation policy. Ordinary addressing uses logical character positions and boundaries. Character consumers do not need Unicode scalar or UTF-16 arithmetic. The existing scalar and UTF-16 storage and projection contracts may remain where separately identified. The shared boundary translates exact positions at the relevant revision and supplies character neighbours without requiring eager Cell materialisation. Ordinary authoring never silently creates an interior endpoint. No durable Cell identity or specialised sub-character contract is implied.</ensures>
+  </assertion>
+  <assertion id="CellCoordinateContinuity" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Existing authored text, ranges, points, scalar compatibility contracts, history and saved data.</scope>
+    <when>An anchor is read, presented, written through ordinary character addressing, rebased by a native text edit, replayed or reopened.</when>
+    <ensures>Identify the unit and origin of coordinates before interpreting them. Preserve source text, native scalar wire format, authored identities, exact anchor target, affinity and existing writer authority. Derive exact character equivalents where they exist without rewriting saved anchors. An interior endpoint has no exact ordinary character image; preserve it and explicitly disclose the limitation. An exceptional anchor does not invalidate or lock its Document. Native text edits retain existing scalar rebasing and affinity, with no automatic grapheme snapping or widening. Only an intentional eligible edit may retarget an anchor. Do not silently normalise, renumber, migrate, reinterpret old integers or invent unknown legacy provenance.</ensures>
+  </assertion>
+  <assertion id="CharacterBoundaryCoherence" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>One shared logical boundary for ordinary authoring, including the future Annotation Drawer.</scope>
+    <when>Text is segmented, a native selection is translated, or a character-level command addresses a live source.</when>
+    <ensures>Use the same documented default extended grapheme policy in admitted ordinary consumers. Convert against the exact current source revision and preserve native directed selection, IME, word semantics, editing, history and explicit Save. Segmentation accounts for genuine neighbouring context across internal partitions. A stale or ambiguous command cannot retarget by using old positions. Preserve exact scalar paths for their independently established duties; distinguish them from ordinary character addressing. Reuse the existing source, input and geometry authorities. Do not introduce repeated whole-Block segmentation during normal typing, per-annotation rescans or a Drawer-specific boundary. Measure actual work before introducing additional machinery.</ensures>
+  </assertion>
+  <assertion id="CharacterAnchorEditAdmission" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Ordinary manipulation of a preserved exact authored range or point.</scope>
+    <when>A consumer inspects, removes, changes a value, moves, resizes or explicitly retargets a mark.</when>
+    <ensures>Representable character boundaries support ordinary eligible placement and manipulation through native authority. For an interior endpoint, retain exact source and presentation where supported; permit inspection, removal and admitted value edits without requiring repair. A character-based extent edit requires a deliberate valid destination rather than implicit adjustment of an unrepresentable endpoint. Preserve the same mark and segment identities and admitted point affinity. A zero-width point remains a point; a nonempty range remains a range. New finer-than-character authoring and automatic reconciliation are outside this contract.</ensures>
+  </assertion>
+  <assertion id="RespectSemanticNonEntailment" concerns="concept:SemanticNonEntailment concept:ConservationOfIdentity concept:ApplicationSovereignty"
+             bearer="concept:SemanticNonEntailment" modality="requirement">
+    <scope>Architectural interpretation and reuse across contexts.</scope>
+    <when>Shared representation, implementation, capability or behaviour motivates an architectural conclusion.</when>
+    <ensures>Establish identity, ownership, authority, lifecycle and obligations independently. Scalar storage does not establish the domain character unit; logical character semantics do not entail replacing storage or internal identities. A transient Text Label is not thereby an authored Block or Document. Preserve independent obligations without manufacturing new ones.</ensures>
+  </assertion>
+  <assertion id="ConsequentialInferenceAdmission" concerns="concept:SemanticNonEntailment concept:ApplicationSovereignty concept:ConservationOfIdentity"
+             bearer="concept:SemanticNonEntailment" modality="requirement">
+    <scope>Existing human requirements and qualification approval gates.</scope>
+    <when>An agent infers a consequential change to domain meaning, authority, public contracts, scope, lifetime or substantial complexity.</when>
+    <ensures>Distinguish established fact, authorised requirement, inference and proposal. Cite independent premises and test a plausible counterexample. Seek Human Architect disposition when required; do not infer additional work from a hypothetical defect or from broad acceptance. Keep implementation and qualification within approved bounds.</ensures>
+  </assertion>
+  <assertion id="MisunderstandingMemory" concerns="concept:ConservationOfIdentity"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Register of Misunderstandings, including MI-001.</scope>
+    <when>A recorded misunderstanding is corrected in implementation, or later evidence refines its commentary.</when>
+    <ensures>Preserve the original triple of belief, commentary and authoritative correction with evidence and taxonomy. Append implementation resolution and actual revision locators separately; distinguish a candidate remedy from accepted correction. Retain uncertainty about historical causes where unestablished. Consult relevant entries and record new ones only for evidenced misunderstandings with authorised corrections. The register confers no execution authority.</ensures>
+  </assertion>
+
+  <scenario id="CellSemantics.CharacterBoundary" exercises="assertion:CellCharacterAbstraction assertion:CharacterBoundaryCoherence" boundary="identity">
+    <given>ASCII text, a precomposed accented letter, a decomposed equivalent, a supplementary character and a joined emoji sequence, each followed by an ordinary character.</given>
+    <when>An ordinary caller counts characters, addresses the following character, and creates or moves an eligible range or point by one character.</when>
+    <ensures>Each whole logical character is addressed under the same extended grapheme policy; scalar translation selects the intended target at the current revision. No ordinary endpoint splits a cluster. Equivalent-looking text is not normalised and original scalar units remain available to the explicit compatibility contract.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.SavedCoordinate" exercises="assertion:CellCoordinateContinuity assertion:CharacterAnchorEditAdmission" boundary="identity">
+    <given>Saved decomposed e plus acute accent followed by X, with a scalar range [2,3) on X, a base-only range [0,1), and an interior point at scalar gap 1.</given>
+    <when>The Document opens, ordinary character inspection reads the anchors, the author performs an admitted value edit or deliberate retarget, and the Document is saved and reopened.</when>
+    <ensures>The X range maps exactly to character gaps [1,2). The base-only range and point retain their exact scalar anchors and are reported as lacking an exact character image until explicitly retargeted. No implicit widening or snapping occurs. Open, unrelated edits, inspection, removal and supported value changes remain available. Explicit retarget uses a legal character destination and preserves identity and admitted affinity. Existing native wire coordinates retain their original unit.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.EditChangesBoundary" exercises="assertion:CellCoordinateContinuity assertion:CharacterBoundaryCoherence assertion:CharacterAnchorEditAdmission" boundary="identity">
+    <given>The Cell Semantics I witness eX with range [0,1) and coincident before- and after-affinity points at scalar gap 1.</given>
+    <when>The native writer inserts a combining acute accent at gap 1, the author inspects the marks, then performs Undo/Redo and explicit Save/reopen.</when>
+    <ensures>Existing rebasing retains the base-only range and before point at the now-interior gap, while the after point is at the next whole-character boundary. The character-facing read reflects the current segmentation; no automatic repair occurs. Undo/Redo and reopening reproduce exact text, anchors, IDs and affinity under the native contract. When the interior anchors again have exact character equivalents, those equivalents are derived without altering them.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.SharedBoundaryWork" exercises="assertion:CharacterBoundaryCoherence assertion:CellCharacterAbstraction" boundary="lifetime">
+    <given>Ordinary typing in Text and an explicitly requested character-level annotation action in a long Text Block, including a cluster crossing a representation partition.</given>
+    <when>Relevant text changes, a previously read boundary is no longer current, and a new ordinary annotation action is performed.</when>
+    <ensures>The admitted action uses correct current segmentation and refuses or re-resolves stale input through existing authority. Ordinary typing does not incur repeated whole-Block or per-annotation segmentation solely for this boundary. Use focused actual before/after measurements and disclose limits rather than infer a performance guarantee. No special Drawer machinery is required.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.LabelCounterexample" exercises="assertion:RespectSemanticNonEntailment assertion:ConsequentialInferenceAdmission" boundary="identity">
+    <given>A transient Text Label and a renderer also used by an authored Text Block.</given>
+    <when>The label is considered while planning a shared character abstraction.</when>
+    <ensures>Its shared visual capability does not create authored Block or Document identity or lifecycle. Preserve this accepted counterexample without commissioning label construction or speculative infrastructure.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.AuthorityOfObservation" exercises="assertion:ConsequentialInferenceAdmission assertion:RespectSemanticNonEntailment" boundary="authority">
+    <given>The accepted scalar implementation, the approved logical character requirement, and an independently proposed larger storage or SDK refactor.</given>
+    <when>The agent chooses a remedy for the evidenced discrepancy.</when>
+    <ensures>Preserve observed implementation facts and approved meaning separately. Require independent grounds and human authority for material expansion. A small shared boundary is evaluated before broader machinery; approval of the feature does not authorise unrelated reconstruction.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.MisunderstandingRetention" exercises="assertion:MisunderstandingMemory" boundary="lifetime">
+    <given>MI-001 with its original commentary, authorised correction and historical evidence.</given>
+    <when>The shared character boundary is implemented and subsequently reviewed.</when>
+    <ensures>Append the candidate resolution and evidence, retaining original misunderstanding and its provenance. Record accepted correction only after human acceptance. Future commissions can consult both the definition and the misconception.</ensures>
+  </scenario>
+</revision>

@@ -350,4 +350,22 @@
     <limitations>Disposable Cabinet and candidate executable. The real workload ceiling and mounted cross-Cabinet transition remain deferred. This prior witness has no accepted-trunk status.</limitations>
     <addresses ref="assertion:SEI.InquiryReviewBoundary" />
   </record>
+  <record id="SEI.DotNetAnchorExcerpt" kind="source-observation" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" producer="CodexAgent" locator="Codex2.Web/wwwroot/Scripts/app/modules/speedy/editor-new-2.js:652-685,4038-4066,4422-4453">
+    <observed>The mapped Speedy editor constructs text SPANs from code-point iteration with line handling. The indexed start/end feed the saved DTO and reload lookup. The optional excerpt separately feeds those indices and an inclusive length to the UTF-16 substr operation.</observed>
+    <limitations>One archive source path, pinned by the historical authority register. The retained copy is the same witness. This records the code's unit mismatch rather than a reproduced historical rendering or an author decision.</limitations>
+    <addresses ref="assertion:SEI.AnnotationHistorical" />
+  </record>
+
+  <record id="SEI.HandAnchorExcerpt" kind="source-observation" revision="27dbf3825ee8226e8927342a038feeaef8e55208" producer="CodexAgent" locator="src/blocks/standoff-editor-block.ts:1021-1028,1137-1156; src/library/standoff-property.ts:265-277">
+    <observed>Inclusive Cell endpoint lookup agrees with the saved numeric endpoints. The separately serialised text uses substring with those same indices, in UTF-16 and with an exclusive end. The excerpt and annotated interval have different rules.</observed>
+    <limitations>Pinned hand-coded source, with no historical process execution. The stored numeric interval retains its own meaning independent of the optional excerpt.</limitations>
+    <addresses ref="assertion:SEI.AnnotationHistorical" />
+  </record>
+
+  <record id="SEI.V1AnchorProvenance" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="src/block-tree/inline-sequence.ts:7-27,62-81; src/block-tree/annotation-commands.ts:8-43; src/persistence/native-resource.ts:126-142; metamorphosis/chrysalis-i/media/convert.mjs:59-80,218-235">
+    <observed>The compact sequence's text units are iterated code points and its nontext atoms occupy one slot each. The fallback legacy sequence counts stored slots, including empty Cells. The versioned native envelope identifies authored-value encoding and carries no per-anchor unit marker. The Chrysalis importer translates the known inclusive convention after envelope and shape admission and handles tagged points separately.</observed>
+    <limitations>These sites establish source conventions and admission assumptions for the inspected path. They give no general conversion rule for legacy data with unknown origin or ambiguous stored slots.</limitations>
+    <addresses ref="assertion:SEI.AnnotationHistorical" />
+    <addresses ref="assertion:SEI.RichDocumentAdmission" />
+  </record>
 </evidence>

@@ -1,5 +1,7 @@
 /** Authored Standoff identities, their current extents and the owner-versioned writer port.
  * Readers can carry detached semantic data into an independent Block presentation.
+ * This port preserves native scalar coordinates. Ordinary character authoring uses
+ * the revision-bound translation in character-standoff.ts before invoking this writer.
  *
  * Glossary
  * [Standoff Property](../../ontology/glossary.md#term-property) — one authored meaning with identified extents.
