@@ -1,0 +1,1123 @@
+[
+  {
+    "id": "S01",
+    "firstFrame": 0,
+    "frames": 968,
+    "cues": [
+      {
+        "text": "Software is written in parts, but must be understood as a whole.",
+        "start": 0.85,
+        "end": 3.96467
+      },
+      {
+        "text": "The first film in this series explored that problem.",
+        "start": 4.21467,
+        "end": 6.86
+      },
+      {
+        "text": "Now consider what happens when we make architectural meaning an explicit part of the engineering",
+        "start": 7.11,
+        "end": 12.44333
+      },
+      {
+        "text": "process.",
+        "start": 12.52333,
+        "end": 13.31267
+      },
+      {
+        "text": "Code can work, and tests can pass, while a single change still causes unnecessary work,",
+        "start": 13.56267,
+        "end": 18.64
+      },
+      {
+        "text": "responsibilities become entangled, or an operation crosses a boundary it should respect.",
+        "start": 18.72,
+        "end": 23.86133
+      },
+      {
+        "text": "How do we tell the difference between software that works and software that works in accordance",
+        "start": 24.11133,
+        "end": 28.76158
+      },
+      {
+        "text": "with its architecture?",
+        "start": 28.84158,
+        "end": 30.29225
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "firstFrame": 968,
+    "frames": 1252,
+    "cues": [
+      {
+        "text": "In a text, a reference or an interpretation may span passages which are not adjacent.",
+        "start": 32.78667,
+        "end": 37.56533
+      },
+      {
+        "text": "Stand-off annotation gives that meaning a representation of its own,",
+        "start": 37.81533,
+        "end": 41.61267
+      },
+      {
+        "text": "without forcing the text to change shape.",
+        "start": 41.69267,
+        "end": 43.826
+      },
+      {
+        "text": "Software presents a similar opportunity.",
+        "start": 44.076,
+        "end": 46.52821
+      },
+      {
+        "text": "Authority, identity, a lifetime, or an obligation can be realised across several independent",
+        "start": 46.77821,
+        "end": 52.45287
+      },
+      {
+        "text": "components.",
+        "start": 52.53288,
+        "end": 53.53413
+      },
+      {
+        "text": "In Semantica, these architectural meanings have their own identities and relationships.",
+        "start": 53.78413,
+        "end": 58.77596
+      },
+      {
+        "text": "They can be linked to source locations, to scenarios that exercise them,",
+        "start": 59.02596,
+        "end": 62.97263
+      },
+      {
+        "text": "and to evidence of what actually happened.",
+        "start": 63.05262,
+        "end": 65.24996
+      },
+      {
+        "text": "The implementation remains distributed.",
+        "start": 65.49996,
+        "end": 67.8835
+      },
+      {
+        "text": "Its architectural meaning becomes something we can reason about directly.",
+        "start": 68.1335,
+        "end": 72.0375
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "firstFrame": 2220,
+    "frames": 1203,
+    "cues": [
+      {
+        "text": "We can describe a feature before deciding precisely how to implement it.",
+        "start": 74.52,
+        "end": 78.53067
+      },
+      {
+        "text": "Who has the authority to change the data?",
+        "start": 78.78067,
+        "end": 81.106
+      },
+      {
+        "text": "What must survive if a view closes?",
+        "start": 81.356,
+        "end": 83.36133
+      },
+      {
+        "text": "Which work belongs to a shared service, and which belongs to an individual consumer?",
+        "start": 83.61133,
+        "end": 88.28333
+      },
+      {
+        "text": "Which changes may be deferred, and which must be installed before anyone can observe them?",
+        "start": 88.53333,
+        "end": 93.35467
+      },
+      {
+        "text": "In Mutable, the architect and coding agent can work from the same explicit assertions.",
+        "start": 93.60467,
+        "end": 98.298
+      },
+      {
+        "text": "Scenarios can be devised from those obligations, rather than inferred solely from the code that",
+        "start": 98.548,
+        "end": 103.71067
+      },
+      {
+        "text": "happens to exist.",
+        "start": 103.79067,
+        "end": 105.22
+      },
+      {
+        "text": "The implementation may then reveal something we did not understand.",
+        "start": 105.47,
+        "end": 109.054
+      },
+      {
+        "text": "The model must be revised in the light of that discovery.",
+        "start": 109.304,
+        "end": 112.14133
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "firstFrame": 3423,
+    "frames": 1362,
+    "cues": [
+      {
+        "text": "Programming languages allow us to reuse algorithms and data structures.",
+        "start": 114.62,
+        "end": 118.75867
+      },
+      {
+        "text": "Can we also reuse an architectural understanding?",
+        "start": 119.00867,
+        "end": 121.67533
+      },
+      {
+        "text": "Imagine two consumers of a provider.",
+        "start": 121.92533,
+        "end": 124.208
+      },
+      {
+        "text": "One closes while a result is pending.",
+        "start": 124.458,
+        "end": 126.65533
+      },
+      {
+        "text": "Its acquisition must cease to be eligible.",
+        "start": 126.90533,
+        "end": 129.20933
+      },
+      {
+        "text": "The other consumer must not lose its own access, unless an independent condition changes.",
+        "start": 129.45933,
+        "end": 134.57933
+      },
+      {
+        "text": "This is a recurring pattern: a knowledge reader, a document reader,",
+        "start": 134.82933,
+        "end": 138.392
+      },
+      {
+        "text": "or an agent task may all have independently governed lifetimes.",
+        "start": 138.472,
+        "end": 142.07733
+      },
+      {
+        "text": "Semantica allows us to describe the pattern, bind its roles in different domains,",
+        "start": 142.32733,
+        "end": 146.80733
+      },
+      {
+        "text": "and ask the corresponding questions of each implementation.",
+        "start": 146.88733,
+        "end": 150.02125
+      },
+      {
+        "text": "Reusing the understanding need not mean sharing the code.",
+        "start": 150.27125,
+        "end": 153.49258
+      },
+      {
+        "text": "Nor does a passing test in one specialisation qualify another.",
+        "start": 153.74258,
+        "end": 157.51858
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "firstFrame": 4785,
+    "frames": 1431,
+    "cues": [
+      {
+        "text": "Architecture is about the arrangement of responsibilities.",
+        "start": 160.02,
+        "end": 163.25908
+      },
+      {
+        "text": "Some locations have disproportionate influence over the code around them.",
+        "start": 163.50908,
+        "end": 167.13575
+      },
+      {
+        "text": "We call these nexus points.",
+        "start": 167.38575,
+        "end": 169.09242
+      },
+      {
+        "text": "In one early Semantica experiment, we examined Mutable's Resource Service.",
+        "start": 169.34242,
+        "end": 173.84375
+      },
+      {
+        "text": "The concern was not that its file was too long.",
+        "start": 174.09375,
+        "end": 176.54708
+      },
+      {
+        "text": "It was that registration, cancellation and observation had a separable invariant,",
+        "start": 176.79708,
+        "end": 181.68242
+      },
+      {
+        "text": "while admission and persistence had their own authorities.",
+        "start": 181.76242,
+        "end": 184.66375
+      },
+      {
+        "text": "We extracted a private observation unit and retained those authorities at their original decision",
+        "start": 184.91375,
+        "end": 190.30908
+      },
+      {
+        "text": "sites.",
+        "start": 190.38908,
+        "end": 191.02908
+      },
+      {
+        "text": "The acquisition function went from one hundred and fifty-seven lines to one hundred and twenty-four,",
+        "start": 191.27908,
+        "end": 196.50575
+      },
+      {
+        "text": "and its local free-value dependencies from twelve to nine.",
+        "start": 196.58575,
+        "end": 199.72175
+      },
+      {
+        "text": "The total implementation grew slightly.",
+        "start": 199.97175,
+        "end": 202.19042
+      },
+      {
+        "text": "Cohesion, not the smallest line count, was the goal.",
+        "start": 202.44042,
+        "end": 205.23508
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "firstFrame": 6216,
+    "frames": 1561,
+    "cues": [
+      {
+        "text": "But there is another dimension to architecture: time.",
+        "start": 207.72,
+        "end": 210.92
+      },
+      {
+        "text": "A nexus point is a location of leverage.",
+        "start": 211.17,
+        "end": 213.64467
+      },
+      {
+        "text": "A coherence cadence is an occasion of leverage.",
+        "start": 213.89467,
+        "end": 216.68933
+      },
+      {
+        "text": "There exist moments in the execution of software at which coordinating several operations is",
+        "start": 216.93933,
+        "end": 222.59267
+      },
+      {
+        "text": "disproportionately advantageous.",
+        "start": 222.67267,
+        "end": 224.68692
+      },
+      {
+        "text": "A text edit, for instance, can affect text layout, annotation geometry and the rendering of overlays.",
+        "start": 224.93692,
+        "end": 230.69692
+      },
+      {
+        "text": "Each component need not independently rediscover the physical shape of the same passage.",
+        "start": 230.94692,
+        "end": 235.93892
+      },
+      {
+        "text": "At the appropriate cadence we can share necessary measurements, traversal and intermediate results.",
+        "start": 236.18892,
+        "end": 241.45825
+      },
+      {
+        "text": "This is complexity compaction: concentrating necessary work where it can be performed economically,",
+        "start": 241.70825,
+        "end": 247.23104
+      },
+      {
+        "text": "without collapsing independent responsibilities.",
+        "start": 247.31104,
+        "end": 250.03546
+      },
+      {
+        "text": "Immediate authoring, validation and history still have immediate obligations.",
+        "start": 250.28546,
+        "end": 254.59421
+      },
+      {
+        "text": "Only eligible derived work may wait.",
+        "start": 254.84421,
+        "end": 257.25487
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "firstFrame": 7777,
+    "frames": 1320,
+    "cues": [
+      {
+        "text": "An animation frame is a concrete example of such a cadence.",
+        "start": 259.75333,
+        "end": 263.252
+      },
+      {
+        "text": "In Mutable's shared frame coordinator, layout precedes measurement, and measurement precedes paint.",
+        "start": 263.502,
+        "end": 269.06967
+      },
+      {
+        "text": "But the architectural obligation is more precise than three words in a row.",
+        "start": 269.31967,
+        "end": 273.20233
+      },
+      {
+        "text": "If measurement schedules paint, eligible paint may execute in the current frame.",
+        "start": 273.45233,
+        "end": 277.88967
+      },
+      {
+        "text": "If it schedules layout, that layout must await a later pass.",
+        "start": 278.13967,
+        "end": 281.61642
+      },
+      {
+        "text": "Superseded or retired work must not enter.",
+        "start": 281.86642,
+        "end": 284.68242
+      },
+      {
+        "text": "An exact idle layout reconciliation is a distinct path.",
+        "start": 284.93242,
+        "end": 288.53775
+      },
+      {
+        "text": "These are relationships in time, spanning the coordinator, the scopes that submit work,",
+        "start": 288.78775,
+        "end": 293.60908
+      },
+      {
+        "text": "and the presentations that consume the results.",
+        "start": 293.68908,
+        "end": 296.20642
+      },
+      {
+        "text": "Representing them explicitly changes the questions our code and tests must answer.",
+        "start": 296.45642,
+        "end": 301.25642
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "firstFrame": 9097,
+    "frames": 1187,
+    "cues": [
+      {
+        "text": "We measured this principle in the stock browser.",
+        "start": 303.75333,
+        "end": 306.18533
+      },
+      {
+        "text": "A single source edit affected two live bindings.",
+        "start": 306.43533,
+        "end": 309.37933
+      },
+      {
+        "text": "It required eighteen native geometry reads.",
+        "start": 309.62933,
+        "end": 312.232
+      },
+      {
+        "text": "Add sixty-four unrelated blocks, four documents and a window: still eighteen.",
+        "start": 312.482,
+        "end": 316.93646
+      },
+      {
+        "text": "Increase the affected bindings to eight: sixty-six reads.",
+        "start": 317.18646,
+        "end": 320.76837
+      },
+      {
+        "text": "In each observed workload there was one host frame callback,",
+        "start": 321.01837,
+        "end": 324.38904
+      },
+      {
+        "text": "with no observed unrelated geometry reads or text DOM writes.",
+        "start": 324.46904,
+        "end": 328.73571
+      },
+      {
+        "text": "That is not a guarantee about every future workload or about elapsed latency.",
+        "start": 328.98571,
+        "end": 333.56438
+      },
+      {
+        "text": "It is evidence that, in these measured cases, work followed the affected relationships",
+        "start": 333.81438,
+        "end": 338.48638
+      },
+      {
+        "text": "rather than the unrelated population.",
+        "start": 338.56637,
+        "end": 340.84904
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "firstFrame": 10284,
+    "frames": 1178,
+    "cues": [
+      {
+        "text": "A test can check that a method returns the expected value.",
+        "start": 343.32,
+        "end": 346.62667
+      },
+      {
+        "text": "It can also ask whether the collaboration of several parts preserves a particular architectural",
+        "start": 346.87667,
+        "end": 351.71933
+      },
+      {
+        "text": "obligation.",
+        "start": 351.79933,
+        "end": 352.866
+      },
+      {
+        "text": "The difference is not that conventional test-driven development cannot test interactions.",
+        "start": 353.116,
+        "end": 357.724
+      },
+      {
+        "text": "It is that the obligation in Semantica has an identity independently of the test",
+        "start": 357.974,
+        "end": 362.966
+      },
+      {
+        "text": "and the implementation.",
+        "start": 363.046,
+        "end": 364.46996
+      },
+      {
+        "text": "A scenario can exercise that obligation across its actual boundaries,",
+        "start": 364.71996,
+        "end": 368.58129
+      },
+      {
+        "text": "while a later change to the meaning can identify the tests and evidence that need reconsideration.",
+        "start": 368.66129,
+        "end": 373.90929
+      },
+      {
+        "text": "We can design a test that distinguishes the behaviour we want from a plausible but incorrect",
+        "start": 374.15929,
+        "end": 378.87396
+      },
+      {
+        "text": "alternative.",
+        "start": 378.95396,
+        "end": 380.10562
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "firstFrame": 11462,
+    "frames": 1225,
+    "cues": [
+      {
+        "text": "This was not just a thought experiment.",
+        "start": 382.58667,
+        "end": 384.74133
+      },
+      {
+        "text": "During Semantic Realignment, a borrowed Gateway reader remained live after its receiving client",
+        "start": 384.99133,
+        "end": 390.45267
+      },
+      {
+        "text": "closed, even while an independent caller signal was still live.",
+        "start": 390.53267,
+        "end": 393.92467
+      },
+      {
+        "text": "The architectural meaning demanded a different lifetime: the receiving lease owns the borrowed access.",
+        "start": 394.17467,
+        "end": 399.61467
+      },
+      {
+        "text": "The correction tied pending and delivered access to that lease,",
+        "start": 399.86467,
+        "end": 403.00067
+      },
+      {
+        "text": "while allowing an independently eligible reader and the canonical writer to survive.",
+        "start": 403.08067,
+        "end": 407.83517
+      },
+      {
+        "text": "The recorded comparison reproduced the failure on the earlier code",
+        "start": 408.08517,
+        "end": 411.60517
+      },
+      {
+        "text": "and exercised the corrected behaviour.",
+        "start": 411.68517,
+        "end": 413.86117
+      },
+      {
+        "text": "The aim was not simply to close everything.",
+        "start": 414.11117,
+        "end": 416.4365
+      },
+      {
+        "text": "It was to retire exactly what should retire, and preserve what should survive.",
+        "start": 416.6865,
+        "end": 420.93183
+      }
+    ]
+  },
+  {
+    "id": "S10A",
+    "firstFrame": 12687,
+    "frames": 2409,
+    "cues": [
+      {
+        "text": "A second example concerns something as ordinary as moving a text annotation.",
+        "start": 423.42,
+        "end": 427.81467
+      },
+      {
+        "text": "In Mutable's Annotation Drawer, the author selects Bold,",
+        "start": 428.06467,
+        "end": 431.20067
+      },
+      {
+        "text": "then moves its boundaries without moving the caret.",
+        "start": 431.28067,
+        "end": 433.798
+      },
+      {
+        "text": "During construction, changing Bold rebuilt the rendered text runs.",
+        "start": 434.048,
+        "end": 437.78133
+      },
+      {
+        "text": "The renderer attempted to restore the old text selection, and the browser returned focus to the text.",
+        "start": 438.03133,
+        "end": 443.49104
+      },
+      {
+        "text": "The next command then targeted Italic, which still intersected the caret.",
+        "start": 443.74104,
+        "end": 447.73037
+      },
+      {
+        "text": "Each operation made sense in isolation.",
+        "start": 447.98037,
+        "end": 450.41237
+      },
+      {
+        "text": "Their collaboration had violated the author's intention.",
+        "start": 450.66237,
+        "end": 453.77379
+      },
+      {
+        "text": "The architecture already distinguished the active annotation from the caret,",
+        "start": 454.02379,
+        "end": 457.71446
+      },
+      {
+        "text": "and the owner of interaction from the owner of presentation.",
+        "start": 457.79446,
+        "end": 460.93046
+      },
+      {
+        "text": "Repairing the appearance of text does not confer the authority to take focus.",
+        "start": 461.18046,
+        "end": 465.40446
+      },
+      {
+        "text": "The correction was made at the source of the problem, in the text projection itself:",
+        "start": 465.65446,
+        "end": 469.87846
+      },
+      {
+        "text": "restore a displaced native selection only when that text already owns focus, or focus is unclaimed.",
+        "start": 469.95846,
+        "end": 476.05979
+      },
+      {
+        "text": "A focused regression checks that styling writes no selection while another control holds focus.",
+        "start": 476.30979,
+        "end": 481.72846
+      },
+      {
+        "text": "The mounted Drawer journey then exercises repeated edits of Bold,",
+        "start": 481.97846,
+        "end": 485.92512
+      },
+      {
+        "text": "including movement beyond the stationary caret, and checks the saved extent and native Undo and Redo.",
+        "start": 486.00512,
+        "end": 491.89112
+      },
+      {
+        "text": "The recorded correction passed both checks.",
+        "start": 492.14112,
+        "end": 494.46646
+      },
+      {
+        "text": "The same architectural meaning informs the local test and the interaction across components.",
+        "start": 494.71646,
+        "end": 499.94313
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "firstFrame": 15096,
+    "frames": 1260,
+    "cues": [
+      {
+        "text": "In the earlier Resource Service experiment, we also deliberately introduced four different faults,",
+        "start": 503.72,
+        "end": 508.86075
+      },
+      {
+        "text": "one at a time: ineffective cancellation, synchronous delivery where it should be deferred,",
+        "start": 508.94075,
+        "end": 513.61275
+      },
+      {
+        "text": "loss of continuous interval identity, and failure to check the originating Cabinet.",
+        "start": 513.69275,
+        "end": 518.72742
+      },
+      {
+        "text": "Each variant failed the intended test.",
+        "start": 518.97742,
+        "end": 521.30275
+      },
+      {
+        "text": "This is valuable evidence about the tests themselves.",
+        "start": 521.55275,
+        "end": 524.405
+      },
+      {
+        "text": "A passing test on good code is only one half of the question.",
+        "start": 524.655,
+        "end": 528.13083
+      },
+      {
+        "text": "Does it reject the particular wrong behaviour the architecture forbids?",
+        "start": 528.38083,
+        "end": 531.85817
+      },
+      {
+        "text": "Semantica TDD links the obligation, the scenario, its implementation sites and the evidence.",
+        "start": 532.10817,
+        "end": 537.91083
+      },
+      {
+        "text": "It helps us conserve architectural meaning, not merely the output of a convenient function.",
+        "start": 538.16083,
+        "end": 543.21683
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "firstFrame": 16356,
+    "frames": 1406,
+    "cues": [
+      {
+        "text": "Consider a different kind of architectural failure.",
+        "start": 545.72,
+        "end": 548.28
+      },
+      {
+        "text": "Mutable's entity-reference list could be functionally correct,",
+        "start": 548.53,
+        "end": 551.73
+      },
+      {
+        "text": "yet its experimental implementation copied references across the collection",
+        "start": 551.81,
+        "end": 556.07667
+      },
+      {
+        "text": "and disturbed unrelated DOM nodes during a local change.",
+        "start": 556.15667,
+        "end": 559.74067
+      },
+      {
+        "text": "At one thousand and twenty-four unrelated groups, twelve local edits copied twelve thousand nine",
+        "start": 559.99067,
+        "end": 565.36667
+      },
+      {
+        "text": "hundred and thirty-six references.",
+        "start": 565.44667,
+        "end": 567.62267
+      },
+      {
+        "text": "The next experimental revision carried the affected identities through the presentation layers,",
+        "start": 567.87267,
+        "end": 573.11871
+      },
+      {
+        "text": "used directed placement, and copied zero such references.",
+        "start": 573.19871,
+        "end": 576.91071
+      },
+      {
+        "text": "Twenty-four unrelated DOM removal or insertion events became zero.",
+        "start": 577.16071,
+        "end": 581.64071
+      },
+      {
+        "text": "The affected row still moved correctly.",
+        "start": 581.89071,
+        "end": 584.10938
+      },
+      {
+        "text": "This was an architectural improvement with observable consequences,",
+        "start": 584.35938,
+        "end": 588.11404
+      },
+      {
+        "text": "even though the earlier code worked.",
+        "start": 588.19404,
+        "end": 590.09271
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "firstFrame": 17762,
+    "frames": 1302,
+    "cues": [
+      {
+        "text": "Even the first successful placement measurements did not tell the whole story.",
+        "start": 592.58667,
+        "end": 596.40533
+      },
+      {
+        "text": "A later review found a selection gesture changing the disabled attributes of one thousand",
+        "start": 596.65533,
+        "end": 601.88
+      },
+      {
+        "text": "and twenty-five detached buttons.",
+        "start": 601.96,
+        "end": 603.97746
+      },
+      {
+        "text": "Earlier placement counters were already zero.",
+        "start": 604.22746,
+        "end": 606.70213
+      },
+      {
+        "text": "The missing distinction was that an object's identity and residency do not imply that it has live",
+        "start": 606.95213,
+        "end": 612.58412
+      },
+      {
+        "text": "presentation demand.",
+        "start": 612.66413,
+        "end": 614.17804
+      },
+      {
+        "text": "The corrected experiment retained the row identity while releasing unnecessary live dependencies.",
+        "start": 614.42804,
+        "end": 620.12404
+      },
+      {
+        "text": "The repeated gesture produced zero detached writes, while the visible command still responded.",
+        "start": 620.37404,
+        "end": 625.70738
+      },
+      {
+        "text": "Architectural meaning can tell us where to look for work that ordinary functional tests,",
+        "start": 625.95738,
+        "end": 630.56538
+      },
+      {
+        "text": "or even an apparently reassuring metric, might miss.",
+        "start": 630.64538,
+        "end": 633.50404
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "firstFrame": 19064,
+    "frames": 1676,
+    "cues": [
+      {
+        "text": "Engineering principles also become part of this architectural language.",
+        "start": 635.98667,
+        "end": 640.06133
+      },
+      {
+        "text": "Extension-first engineering asks whether a feature belongs in an extension",
+        "start": 640.31133,
+        "end": 644.34125
+      },
+      {
+        "text": "or really requires a change to the foundation.",
+        "start": 644.42125,
+        "end": 646.98125
+      },
+      {
+        "text": "Application sovereignty preserves independent authority.",
+        "start": 647.23125,
+        "end": 650.49525
+      },
+      {
+        "text": "Earned generality resists abstractions without demonstrated need.",
+        "start": 650.74525,
+        "end": 654.56375
+      },
+      {
+        "text": "These principles reach beyond the user interface.",
+        "start": 654.81375,
+        "end": 657.33108
+      },
+      {
+        "text": "In Persistent Inquiry, for example, a search and its recorded complete answer are distinct things.",
+        "start": 657.58108,
+        "end": 663.02108
+      },
+      {
+        "text": "An explicit search can record a reusable query, a successful execution",
+        "start": 663.27108,
+        "end": 667.70842
+      },
+      {
+        "text": "and its exact members in SQLite.",
+        "start": 667.78842,
+        "end": 670.02842
+      },
+      {
+        "text": "Ordinary search and ordinary typing retain their own responsibilities.",
+        "start": 670.27842,
+        "end": 674.43842
+      },
+      {
+        "text": "In the observed stock journey, unrelated typing produced no Inquiry I/O,",
+        "start": 674.68842,
+        "end": 679.61629
+      },
+      {
+        "text": "no Knowledge requests and no observed CARDex detail mutations.",
+        "start": 679.69629,
+        "end": 683.81363
+      },
+      {
+        "text": "This is the kind of question we can ask vertically across application, gateway and storage boundaries.",
+        "start": 684.06363,
+        "end": 689.37563
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "firstFrame": 20740,
+    "frames": 1359,
+    "cues": [
+      {
+        "text": "Software changes.",
+        "start": 691.85333,
+        "end": 693.24
+      },
+      {
+        "text": "Valuable architectural understanding should not disappear with a refactoring, a change of language,",
+        "start": 693.49,
+        "end": 698.994
+      },
+      {
+        "text": "or a new generation of the project.",
+        "start": 699.074,
+        "end": 701.16258
+      },
+      {
+        "text": "Mutable has had several incarnations.",
+        "start": 701.41258,
+        "end": 703.82238
+      },
+      {
+        "text": "Semantic excavation relates historical artefacts to a shared vocabulary",
+        "start": 704.07238,
+        "end": 708.48838
+      },
+      {
+        "text": "and contemporary implementation.",
+        "start": 708.56838,
+        "end": 710.51779
+      },
+      {
+        "text": "One programme recorded twenty-three feature observations linked to forty-three evidence records.",
+        "start": 710.76779,
+        "end": 716.24896
+      },
+      {
+        "text": "A historical document can now be recovered into a new editor with the original bytes preserved,",
+        "start": 716.49896,
+        "end": 721.91763
+      },
+      {
+        "text": "and fidelity limits made explicit.",
+        "start": 721.99763,
+        "end": 724.15229
+      },
+      {
+        "text": "We call the knowledge that remains available for future decisions semantic residue.",
+        "start": 724.40229,
+        "end": 728.92496
+      },
+      {
+        "text": "It is not simply a log of work completed.",
+        "start": 729.17496,
+        "end": 731.58563
+      },
+      {
+        "text": "It is part of the intellectual capital of the project.",
+        "start": 731.83563,
+        "end": 734.67296
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "firstFrame": 22099,
+    "frames": 1228,
+    "cues": [
+      {
+        "text": "This is a developing methodology.",
+        "start": 737.15333,
+        "end": 739.244
+      },
+      {
+        "text": "The evidence we have shown comes from actual development programmes,",
+        "start": 739.494,
+        "end": 742.886
+      },
+      {
+        "text": "but it does not establish that Semantica makes every team faster, or every codebase better.",
+        "start": 742.966,
+        "end": 748.04333
+      },
+      {
+        "text": "An early controlled reader trial did not establish a comparative advantage:",
+        "start": 748.29333,
+        "end": 752.51733
+      },
+      {
+        "text": "neither enriched reader retrieved distinctive semantic material.",
+        "start": 752.59733,
+        "end": 756.24533
+      },
+      {
+        "text": "Nor does an addressable assertion automatically make its implementation correct.",
+        "start": 756.49533,
+        "end": 761.03933
+      },
+      {
+        "text": "We must examine the evidence, recognise its limits,",
+        "start": 761.28933,
+        "end": 764.404
+      },
+      {
+        "text": "and revise our understanding when it proves inadequate.",
+        "start": 764.484,
+        "end": 767.44825
+      },
+      {
+        "text": "Even the process of defining requirements and deciding how much qualification is justified must",
+        "start": 767.69825,
+        "end": 773.43692
+      },
+      {
+        "text": "remain subject to human judgement.",
+        "start": 773.51692,
+        "end": 775.60758
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "firstFrame": 23327,
+    "frames": 1157,
+    "cues": [
+      {
+        "text": "Software engineering is not merely the production of code.",
+        "start": 778.08667,
+        "end": 781.19992
+      },
+      {
+        "text": "It is the accumulation, application and conservation of understanding.",
+        "start": 781.44992,
+        "end": 785.50325
+      },
+      {
+        "text": "By giving architectural meaning an independent existence, we can reason across files, modules,",
+        "start": 785.75325,
+        "end": 791.29992
+      },
+      {
+        "text": "languages, tests and generations of software.",
+        "start": 791.37992,
+        "end": 794.11058
+      },
+      {
+        "text": "We can consider where work belongs, when it belongs, who has the authority to perform it,",
+        "start": 794.36058,
+        "end": 798.92592
+      },
+      {
+        "text": "and what must survive change.",
+        "start": 799.00592,
+        "end": 800.73392
+      },
+      {
+        "text": "We can ask more precise questions of the code, and design tests that answer those questions.",
+        "start": 800.98392,
+        "end": 805.95458
+      },
+      {
+        "text": "Semantica.",
+        "start": 806.20458,
+        "end": 807.12192
+      },
+      {
+        "text": "Better code begins with a better representation of its meaning.",
+        "start": 807.37192,
+        "end": 810.65725
+      }
+    ]
+  }
+]

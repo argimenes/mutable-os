@@ -1,0 +1,289 @@
+<?xml version='1.0' encoding='utf-8'?>
+<production-overlay xmlns="urn:mutable:concepts:production-overlay:1" id="ShapeOfMeaning" status="production-local" method="Semantica-informed stand-off" storyboard="storyboard.md" chart-data="chart-data.json" evidence-register="evidence-register.csv" canonical-register-policy="read-only; local IDs do not enter product registers">
+  <meaning>Preserve independently addressable architectural meaning across implementation, test design, review, narration, animation and evidence. Reconcile meaning, not only IDs.</meaning>
+  <sources>
+    <source id="SRC-assertions" uri="https://github.com/argimenes/mutable-os/blob/main/metamorphosis/semantica/assertions.xml" scope="canonical assertion identities; verify current wording" />
+    <source id="SRC-cadences" uri="https://github.com/argimenes/mutable-os/blob/main/metamorphosis/constitution/coherence-cadences.md" scope="approved doctrine" />
+    <source id="SRC-atlas" uri="https://github.com/argimenes/mutable-os/blob/main/metamorphosis/atlas/computational-coherence.md" scope="implemented API table vs historical proposal distinguished" />
+    <source id="SRC-generics" uri="https://github.com/argimenes/mutable-os/blob/main/metamorphosis/semantica/proposals/semantica-v-architectural-generics.experimental.xml" scope="experimental pattern proposal; no inherited qualification" />
+    <source id="SRC-protocol" uri="https://github.com/argimenes/mutable-os/blob/main/metamorphosis/semanticate/README.md" scope="human approval gates" />
+    <source id="SRC-cohesion" uri="https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/RESOURCE_SERVICE_COHESION.md" scope="frozen Translation III report" />
+    <source id="SRC-placement" uri="https://github.com/argimenes/mutable-os/blob/8c64f5f07325d5911426f0968eb2de7dd6c68eb0/metamorphosis/chrysalis-i/experiments/semantex-i/iic-review.md" scope="pinned experimental II-C comparison" />
+    <source id="SRC-demand" uri="https://github.com/argimenes/mutable-os/blob/14835abe5c067633d3a5f1df9430ca47e6a899df/metamorphosis/chrysalis-i/experiments/semantex-i/iic-gate-a-review.md" scope="pinned Gate A correction" />
+    <source id="SRC-realignment" uri="https://github.com/argimenes/mutable-os/blob/62a4f2a572d65464a4e0c5a1da1c6acb9d1a001f/metamorphosis/verification/semantic-realignment-i/final-qualification/README.md" scope="pinned final PR16 report" />
+    <source id="SRC-convergence" uri="https://github.com/argimenes/mutable-os/blob/f698da86d981ab13443b1f9669a622ade1ce7504/metamorphosis/chrysalis-i/experiments/semantex-i/convergence-gate-b-review.md" scope="pinned Gate B report" />
+    <source id="SRC-standoff" uri="https://github.com/argimenes/mutable-os/blob/fe7f1172909672b0c754e63405e29c3451140eb1/metamorphosis/verification/cardex-standoff-i/final-qualification/README.md" scope="pinned PR17 report" />
+    <source id="SRC-inquiry" uri="https://github.com/argimenes/mutable-os/blob/e3f97214ec1b6bb1a9d330c46d5b102782e2fab2/metamorphosis/verification/persistent-inquiry-i/README.md" scope="pinned PR19 report" />
+    <source id="SRC-excavation" uri="https://github.com/argimenes/mutable-os/blob/141dc9386a9117e2b9c838a7f24236807cebad4d/metamorphosis/verification/semantic-excavation-i/README.md" scope="pinned historical evidence index" />
+    <source id="SRC-masque" uri="https://github.com/argimenes/mutable-os/pull/21" scope="PR21 preservation" />
+    <source id="SRC-vincent" uri="https://github.com/argimenes/mutable-os/pull/22" scope="PR22 preservation" />
+    <source id="SRC-trial" uri="https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/SEMANTICA_II_TRIAL_01.md" scope="frozen early reader trial" />
+    <source id="SRC-drawer-review" uri="https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/verification/annotation-editing-i/review.md" scope="pinned Annotation Editing I construction report; observed defect and corrected witness" />
+    <source id="SRC-drawer-meaning" uri="https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/semantica/revisions/annotation-editing-i.xml" scope="pinned candidate assertions and scenarios; acceptance pending at capture" />
+    <source id="SRC-drawer-projection" uri="https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/html/text-projection.ts#L230-L261" scope="source focus guard" />
+    <source id="SRC-drawer-regression" uri="https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/test/text-run-projection.test.mjs#L54-L66" scope="focused regression source" />
+    <source id="SRC-drawer-browser" uri="https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/qualification/annotation-editing-i/browser.mjs#L282-L300" scope="mounted witness source; reported pass" />
+  </sources>
+  <concepts>
+    <concept id="local:Standoff" label="Architectural stand-off" source="SRC-assertions">
+      <meaning>Represent architecture independently of source structure; link concepts, assertions, implementation sites, scenarios and evidence. Not a runtime dependency.</meaning>
+    </concept>
+    <concept id="local:Mandate" label="Human architectural mandate" source="SRC-protocol">
+      <meaning>Distinguish requirements interpretation, authorisation, implementation and bounded qualification.</meaning>
+    </concept>
+    <concept id="local:Generic" label="Architectural generic" source="SRC-generics">
+      <meaning>Reuse architectural understanding by binding pattern roles; independent qualification for each specialisation.</meaning>
+      <bind kind="experimental-pattern" ref="IndependentConsumerLifetime" />
+      <bind kind="experimental-template" ref="RetireOneOfTwo" />
+    </concept>
+    <concept id="local:Lifetime" label="Independent lifetime and eligibility" source="SRC-generics">
+      <meaning>Retire exactly the receiving acquisition, preserve independently eligible peers; provider lifetime and canonical outcome follow their own policy.</meaning>
+      <bind kind="experimental-pattern" ref="ConjunctiveEligibility" />
+      <bind kind="experimental-pattern" ref="GenerationScopedAuthority" />
+    </concept>
+    <concept id="local:Cohesion" label="Semantic cohesion and nexus" source="SRC-cohesion">
+      <meaning>Separate responsibility at a high-leverage location without transferring unrelated decision authority.</meaning>
+    </concept>
+    <concept id="local:Cadence" label="Coherence cadence and complexity compaction" source="SRC-cadences">
+      <meaning>At an owner’s cadence, repair live derived work at required fidelity from the smallest provably valid dependency set. Preserve immediate obligations.</meaning>
+      <bind kind="concept" ref="concept:ComputationalCoherence" />
+      <bind kind="concept" ref="concept:AnimationFrameCadence" />
+    </concept>
+    <concept id="local:Frame" label="Frame eligibility" source="SRC-assertions">
+      <meaning>Order layout, measure, paint; only later-phase eligible submissions can enter the same scheduled frame; idle reconciliation is distinct.</meaning>
+      <bind kind="assertion" ref="assertion:FramePhaseOrder" />
+      <bind kind="assertion" ref="assertion:FrameReentryEligibility" />
+      <bind kind="assertion" ref="assertion:FrameCoalescing" />
+      <bind kind="assertion" ref="assertion:IdleLayoutException" />
+      <bind kind="assertion" ref="assertion:CollectivePresentationCoherence" />
+      <bind kind="assertion" ref="assertion:EffectivePresentationEconomy" />
+    </concept>
+    <concept id="local:Locality" label="Computational locality" source="SRC-placement">
+      <meaning>Carry qualified affected identities through independent owners so local change need not induce population-sized work.</meaning>
+      <bind kind="assertion" ref="assertion:IncrementalMentionPresentation" />
+      <bind kind="assertion" ref="assertion:QualifiedChangeGranularity" />
+    </concept>
+    <concept id="local:Demand" label="Live demand versus identity/residency" source="SRC-demand">
+      <meaning>A retained root and identity are not justification for detached reactive work. Release demand while preserving identity when appropriate.</meaning>
+      <bind kind="assertion" ref="assertion:DemandAndEffectiveOutcomeEconomy" />
+      <bind kind="assertion" ref="assertion:SurvivingIdentityIndependentLifetime" />
+    </concept>
+    <concept id="local:TDD" label="Semantica TDD" source="SRC-cohesion">
+      <meaning>A stable obligation informs a discriminating scenario, executable tests and revision-specific observations. A passing test is insufficient evidence of sensitivity without a relevant discriminator.</meaning>
+    </concept>
+    <concept id="local:Extension" label="Extension-first, sovereignty and earned generality" source="SRC-assertions">
+      <meaning>Use existing authority/capability contracts; justify additions; keep specialist work from taxing independent ordinary operations.</meaning>
+      <bind kind="assertion" ref="assertion:SDKFirstConstruction" />
+      <bind kind="assertion" ref="assertion:FoundationalAdditionJustification" />
+      <bind kind="assertion" ref="assertion:ExtensionCostAccountability" />
+      <bind kind="concept" ref="concept:ApplicationSovereignty" />
+    </concept>
+    <concept id="local:Vertical" label="Vertical architectural coherence" source="SRC-inquiry">
+      <meaning>Maintain distinctions across application, Gateway, storage and saved identity; exact Inquiry results differ from ordinary page and from unrelated typing.</meaning>
+      <bind kind="assertion" ref="assertion:InquiryExecutionCoherence" />
+      <bind kind="assertion" ref="assertion:InquiryReciprocalMembership" />
+      <bind kind="assertion" ref="assertion:InquiryBoundedWork" />
+    </concept>
+    <concept id="local:Conservation" label="Conservation of meaning and semantic residue" source="SRC-excavation">
+      <meaning>Relate historical evidence to current vocabulary and implementation; preserve exact source material and state fidelity limits.</meaning>
+    </concept>
+    <concept id="local:Evidence" label="Qualification locality and epistemic limits" source="SRC-trial">
+      <meaning>Observed results are scoped to revision, scenario and witness. A concept, generated scenario or valid reference is not behavioural proof. Comparative benefit remains unestablished.</meaning>
+    </concept>
+    <concept id="local:FocusAuthority" label="Presentation repair and interaction authority" source="SRC-drawer-meaning">
+      <meaning>Native selection restoration must respect current focus ownership. While Drawer controls own focus the active exact annotation and segment remain independent of caret membership; a rendering change does not confer interaction authority. Returning focus to Text resumes the invocation-region policy. This is an editorial synthesis of the candidate obligations, not a new canonical assertion.</meaning>
+      <bind kind="concept" ref="concept:InteractionModeAuthority" />
+      <bind kind="concept" ref="concept:ConservationOfIdentity" />
+      <bind kind="assertion" ref="assertion:AnnotationDrawerOccurrence" />
+      <bind kind="assertion" ref="assertion:AnnotationDrawerScopedInput" />
+      <bind kind="assertion" ref="assertion:AnnotationDrawerExactEdit" />
+      <bind kind="scenario" ref="scenario:AnnotationDrawer.Overlap" />
+    </concept>
+  </concepts>
+  <scenes>
+    <scene id="S01" label="Working is not enough" locator="storyboard.md#s01">
+      <realises ref="local:Standoff" />
+      <realises ref="local:Evidence" />
+    </scene>
+    <scene id="S02" label="Architecture stands apart" locator="storyboard.md#s02">
+      <realises ref="local:Standoff" />
+      <realises ref="local:TDD" />
+    </scene>
+    <scene id="S03" label="The architecture precedes the code" locator="storyboard.md#s03">
+      <realises ref="local:Mandate" />
+      <realises ref="local:Standoff" />
+      <realises ref="local:TDD" />
+    </scene>
+    <scene id="S04" label="Architectural generics" locator="storyboard.md#s04">
+      <realises ref="local:Generic" />
+      <realises ref="local:Lifetime" />
+      <realises ref="local:Evidence" />
+    </scene>
+    <scene id="S05" label="Nexus points and semantic cohesion" locator="storyboard.md#s05">
+      <realises ref="local:Cohesion" />
+      <realises ref="local:Lifetime" />
+      <chart ref="C01-cohesion" />
+      <witness ref="E08" qualification="scoped project report; no fresh execution" />
+      <witness ref="E09" qualification="scoped project report; no fresh execution" />
+      <witness ref="E10" qualification="scoped project report; no fresh execution" />
+      <witness ref="E11" qualification="scoped project report; no fresh execution" />
+      <witness ref="E12" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S06" label="Coherence cadences" locator="storyboard.md#s06">
+      <realises ref="local:Cadence" />
+      <realises ref="local:Cohesion" />
+      <realises ref="local:Conservation" />
+    </scene>
+    <scene id="S07" label="Frames" locator="storyboard.md#s07">
+      <realises ref="local:Frame" />
+      <realises ref="local:Cadence" />
+      <realises ref="local:Lifetime" />
+    </scene>
+    <scene id="S08" label="Temporal coordination meets locality" locator="storyboard.md#s08">
+      <realises ref="local:Frame" />
+      <realises ref="local:Cadence" />
+      <realises ref="local:Locality" />
+      <realises ref="local:Evidence" />
+      <chart ref="C02-geometry" />
+      <witness ref="E15" qualification="scoped project report; no fresh execution" />
+      <witness ref="E16" qualification="scoped project report; no fresh execution" />
+      <witness ref="E17" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S09" label="The cross-boundary scenario" locator="storyboard.md#s09">
+      <realises ref="local:TDD" />
+      <realises ref="local:Generic" />
+      <realises ref="local:Lifetime" />
+    </scene>
+    <scene id="S10" label="Actual defect" locator="storyboard.md#s10">
+      <realises ref="local:TDD" />
+      <realises ref="local:Generic" />
+      <realises ref="local:Lifetime" />
+      <realises ref="local:Evidence" />
+      <witness ref="E18" qualification="scoped project report; no fresh execution" />
+      <witness ref="E20" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S10A" label="Actual defect: when rendering steals focus" locator="storyboard.md#s10a">
+      <realises ref="local:FocusAuthority" />
+      <realises ref="local:TDD" />
+      <realises ref="local:Evidence" />
+      <chart ref="C12-focus-ownership" />
+      <witness ref="E52" qualification="observed construction failure and reported correction; no independently pinned failing baseline" />
+      <witness ref="E53" qualification="reported focused regression; source inspected; no fresh execution" />
+      <witness ref="E54" qualification="reported mounted candidate witness; one Chrome installation; no fresh execution" />
+    </scene>
+    <scene id="S11" label="Tests that discriminate" locator="storyboard.md#s11">
+      <realises ref="local:TDD" />
+      <realises ref="local:Cohesion" />
+      <realises ref="local:Evidence" />
+      <chart ref="C03-discriminators" />
+      <witness ref="E13" qualification="scoped project report; no fresh execution" />
+      <witness ref="E14" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S12" label="Local change, local work" locator="storyboard.md#s12">
+      <realises ref="local:Locality" />
+      <realises ref="local:Evidence" />
+      <chart ref="C04-placement-copies" />
+      <chart ref="C05-placement-events" />
+      <witness ref="E01" qualification="scoped project report; no fresh execution" />
+      <witness ref="E02" qualification="scoped project report; no fresh execution" />
+      <witness ref="E03" qualification="scoped project report; no fresh execution" />
+      <witness ref="E04" qualification="scoped project report; no fresh execution" />
+      <witness ref="E05" qualification="scoped project report; no fresh execution" />
+      <witness ref="E06" qualification="scoped project report; no fresh execution" />
+      <witness ref="E38" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S13" label="Demand, visibility and independence" locator="storyboard.md#s13">
+      <realises ref="local:Demand" />
+      <realises ref="local:Locality" />
+      <realises ref="local:Lifetime" />
+      <chart ref="C06-detached-updates" />
+      <witness ref="E07" qualification="scoped project report; no fresh execution" />
+      <witness ref="E38" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S14" label="Extension-first and vertical coherence" locator="storyboard.md#s14">
+      <realises ref="local:Extension" />
+      <realises ref="local:Vertical" />
+      <realises ref="local:Locality" />
+      <chart ref="C07-inquiry-zero" />
+      <chart ref="C08-standoff-zero" />
+      <witness ref="E22" qualification="scoped project report; no fresh execution" />
+      <witness ref="E26" qualification="scoped project report; no fresh execution" />
+      <witness ref="E27" qualification="scoped project report; no fresh execution" />
+      <witness ref="E28" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S15" label="Meaning survives the implementation" locator="storyboard.md#s15">
+      <realises ref="local:Conservation" />
+      <realises ref="local:Cadence" />
+      <realises ref="local:Evidence" />
+      <chart ref="C09-excavation" />
+      <witness ref="E29" qualification="scoped project report; no fresh execution" />
+      <witness ref="E30" qualification="scoped project report; no fresh execution" />
+      <witness ref="E33" qualification="scoped project report; no fresh execution" />
+      <witness ref="E34" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S16" label="Evidence is not proof of everything" locator="storyboard.md#s16">
+      <realises ref="local:Mandate" />
+      <realises ref="local:Evidence" />
+      <realises ref="local:TDD" />
+      <chart ref="C10-reader-trial" />
+      <chart ref="C11-suite-continuity" />
+      <witness ref="E12" qualification="scoped project report; no fresh execution" />
+      <witness ref="E36" qualification="scoped project report; no fresh execution" />
+      <witness ref="E37" qualification="scoped project report; no fresh execution" />
+      <witness ref="E38" qualification="scoped project report; no fresh execution" />
+      <witness ref="E39" qualification="scoped project report; no fresh execution" />
+      <witness ref="E40" qualification="scoped project report; no fresh execution" />
+      <witness ref="E41" qualification="scoped project report; no fresh execution" />
+      <witness ref="E42" qualification="scoped project report; no fresh execution" />
+      <witness ref="E43" qualification="scoped project report; no fresh execution" />
+      <witness ref="E44" qualification="scoped project report; no fresh execution" />
+      <witness ref="E45" qualification="scoped project report; no fresh execution" />
+      <witness ref="E46" qualification="scoped project report; no fresh execution" />
+      <witness ref="E47" qualification="scoped project report; no fresh execution" />
+      <witness ref="E48" qualification="scoped project report; no fresh execution" />
+      <witness ref="E49" qualification="scoped project report; no fresh execution" />
+      <witness ref="E50" qualification="scoped project report; no fresh execution" />
+      <witness ref="E51" qualification="scoped project report; no fresh execution" />
+    </scene>
+    <scene id="S17" label="Closing synthesis" locator="storyboard.md#s17">
+      <realises ref="local:Standoff" />
+      <realises ref="local:Cohesion" />
+      <realises ref="local:Cadence" />
+      <realises ref="local:Lifetime" />
+      <realises ref="local:TDD" />
+      <realises ref="local:Conservation" />
+    </scene>
+  </scenes>
+  <relations>
+    <relation id="R01" from="S02" to="S03" kind="precondition">Understand independent architectural meaning before showing it as an input to planning.</relation>
+    <relation id="R02" from="S04" to="S10" kind="specialisation-witness">Reuse the conceptual roles in a concrete defect; the particular witness does not qualify the generic or another specialisation.</relation>
+    <relation id="R03" from="S04" to="S09" kind="scenario-derivation">Derive a retire-one-consumer discriminator from the recurring lifetime pattern; peer survival is part of the obligation.</relation>
+    <relation id="R04" from="S05" to="S11" kind="same-experiment">Structural cohesion and fault sensitivity belong to Translation III, not unrelated claims. Preserve the combined LOC growth caveat.</relation>
+    <relation id="R05" from="S05" to="S06" kind="contrast">A nexus is a spatial location of leverage; a cadence is a temporal occasion. Do not identify them.</relation>
+    <relation id="R06" from="S06" to="S07" kind="example">Frame cadence is one concrete implementation of temporal leverage, not the only cadence.</relation>
+    <relation id="R07" from="S07" to="S08" kind="illustration-and-witness">Phase ordering and measured one-host-callback are distinct claims; the geometry workload does not by itself test all phase semantics.</relation>
+    <relation id="R08" from="S06" to="S15" kind="historical-continuity">Recall the historical SPEEdy insight without claiming complete source archaeology.</relation>
+    <relation id="R09" from="S12" to="S13" kind="counterexample-refinement">Zero placement counters were not sufficient to establish zero detached writes; retain identity while retiring live demand.</relation>
+    <relation id="R10" from="S12" to="S16" kind="limit">Local copying/event reduction does not imply a large-collection reveal speedup.</relation>
+    <relation id="R11" from="S03" to="S16" kind="human-judgement">Approval of meaning and proportionate qualification recur at the point evidence limits are explained.</relation>
+    <relation id="R12" from="S09" to="S11" kind="test-sensitivity">Discriminators show selected wrong alternatives fail; no claim of overall mutation coverage.</relation>
+    <relation id="R13" from="S14" to="S15" kind="continuity">A new capability may preserve prior responsibilities while evolving the implementation.</relation>
+    <relation id="R14" from="S02" to="S17" kind="closure">Preserve the independent architectural strand across the film and end with the original thesis.</relation>
+    <relation id="R15" from="S09" to="S10A" kind="cross-boundary-witness">The exact editing target, current focus and caret membership are independently meaningful. Exercise the local projection guard and the end-to-end collaboration separately.</relation>
+    <relation id="R16" from="S10" to="S10A" kind="analogy-not-equivalence">Both observed defects concern inappropriate transfer of authority across otherwise legitimate operations; receiver lifetime and focus ownership are distinct obligations with separate evidence.</relation>
+    <relation id="R17" from="S10A" to="S11" kind="test-sensitivity">The observed construction failure and complementary regression/mounted witnesses precede, but are not members of, the earlier experiment's four deliberately introduced variants.</relation>
+    <relation id="R18" from="S10A" to="S16" kind="limit">Candidate evidence is revision- and environment-scoped; the earlier failure has no separately pinned executable; no independent rerun or causal comparative claim.</relation>
+  </relations>
+  <editorial-obligations>
+    <obligation id="O01" scenes="S01 S02 S03 S17" kind="meaning">Architecture spans code boundaries; stand-off supplements source understanding; no automatic compiler or proof. Do not caricature conventional TDD.</obligation>
+    <obligation id="O02" scenes="S04 S09 S10" kind="lifetime">Keep acquisition, provider, peer and canonical outcome independent. Mark generic proposal experimental; specific evidence does not transfer.</obligation>
+    <obligation id="O03" scenes="S05 S11" kind="evidence">Retain the 493 to 523 combined growth and the four selected fault variants. Do not make line count or fault count a general quality score.</obligation>
+    <obligation id="O04" scenes="S06 S07 S08" kind="temporal">Immediate authoritative installation remains immediate. Later-phase eligibility, deferral of current/earlier work, retirement and idle exception are distinct; one observed host callback does not prove all ordering rules.</obligation>
+    <obligation id="O05" scenes="S12 S13" kind="economy">Maintain difference between local structural events, reference copies and hidden attribute writes; legacy stock parity and reveal caveat visible.</obligation>
+    <obligation id="O06" scenes="S14" kind="authority">Three domain tables and exact query membership do not imply arbitrary queries or background re-execution; separate synthetic native fixture from stock journey.</obligation>
+    <obligation id="O07" scenes="S15" kind="conservation">Historical source preservation does not imply full visual fidelity. Explicitly disclose Initialis and Ghost Text holds.</obligation>
+    <obligation id="O08" scenes="S16" kind="epistemic">Comparative advantage unestablished, early reader trial discovery failure audible; tests and links are evidence of limited scope, not proof.</obligation>
+    <obligation id="O09" scenes="S01 S17" kind="creative">Maintain meaningful gold-thread continuity; use natural narration duration and established Concepts visual grammar; freedom in pacing and composition.</obligation>
+    <obligation id="O10" scenes="S09 S10A S11 S16" kind="focus-and-evidence">Preserve the distinction between active annotation identity, caret membership, native focus and selection repair. Show the correction in Text projection rather than inventing Drawer compensation. Retain the qualitative nature of the observed failure, zero selection-restoration calls in the focused test, and the separate mounted repeated-edit witness. The defect was found during construction; the reported correction passed, with independent acceptance pending at capture. No claim of a controlled comparative result or Semantica-exclusive causality.</obligation>
+  </editorial-obligations>
+</production-overlay>

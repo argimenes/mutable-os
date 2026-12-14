@@ -1,0 +1,16 @@
+{
+  "id": "018-the-shape-of-meaning",
+  "number": "018",
+  "volume": "IV — From Text to Intelligence",
+  "title": "The Shape of Meaning",
+  "subtitle": "Semantica: Architectural stand-off in practice",
+  "width": 1080,
+  "height": 1080,
+  "fps": 30,
+  "glossary": {
+    "witness": {
+      "meaning": "A reported observation attached to a specific scenario, revision and workload.",
+      "reference": "../../../metamorphosis/ontology/glossary.md#term-witness"
+    }
+  }
+}

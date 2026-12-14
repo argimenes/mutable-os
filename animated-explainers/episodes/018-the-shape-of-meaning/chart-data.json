@@ -1,0 +1,634 @@
+{
+  "title": "The Shape of Meaning — chart data",
+  "as_of": "2026-12-14",
+  "provenance": "Transcribed from repository qualification reports previously retrieved, plus 51-record curated evidence register. No new execution. All axes for counts begin at zero; zero labels explicit; no fabricated measurements. Original 51 records retained; E52–E54 add the pinned Annotation Editing I construction review and source witnesses. C12 is qualitative, with one separately labelled regression count; no fabricated baseline or additional execution.",
+  "charts": [
+    {
+      "id": "C01-cohesion",
+      "scene": "S05",
+      "title": "Cohesion, not minimum line count",
+      "kind": "paired-metric-panels",
+      "required": true,
+      "unit": "separate units",
+      "scope": "Semantica v0.2 Translation III, accepted parent vs translated implementation; source spans include nested functions",
+      "evidence_ids": [
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/RESOURCE_SERVICE_COHESION.md"
+      ],
+      "data": [
+        {
+          "label": "Acquisition function",
+          "unit": "lines",
+          "before": 157,
+          "after": 124,
+          "display": "primary"
+        },
+        {
+          "label": "Acquisition free value names",
+          "unit": "names",
+          "before": 12,
+          "after": 9,
+          "display": "primary"
+        },
+        {
+          "label": "Combined implementation",
+          "unit": "lines",
+          "before": 493,
+          "after": 523,
+          "display": "required counterpoint"
+        },
+        {
+          "label": "Resource Service module",
+          "unit": "lines",
+          "before": 388,
+          "after": 316,
+          "display": "optional"
+        },
+        {
+          "label": "Pending admission function",
+          "unit": "lines",
+          "before": 23,
+          "after": 7,
+          "display": "optional"
+        }
+      ],
+      "limitations": [
+        "Combined implementation grew by 30 lines. Free values are references to declarations elsewhere in the same file, including imports and outer bindings, excluding types, globals and property names. Not an intermodule coupling metric.",
+        "No controlled comparison of development methodologies."
+      ],
+      "series_labels": [
+        "Accepted parent",
+        "Translation III"
+      ],
+      "axis_min": 0
+    },
+    {
+      "id": "C02-geometry",
+      "scene": "S08",
+      "title": "Work follows affected bindings",
+      "kind": "bars-plus-observation-table",
+      "required": true,
+      "unit": "native Range geometry reads",
+      "scope": "PR #16 stock browser, one source edit per observed workload; executable 67bbd0488392fa6abcf7b0918a4a88b04228d896",
+      "evidence_ids": [
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/62a4f2a572d65464a4e0c5a1da1c6acb9d1a001f/metamorphosis/verification/semantic-realignment-i/final-qualification/README.md"
+      ],
+      "data": [
+        {
+          "label": "2 affected / no added unrelated",
+          "affected_bindings": 2,
+          "added_unrelated_blocks": 0,
+          "added_unrelated_documents": 0,
+          "added_unrelated_windows": 0,
+          "range_reads": 18,
+          "host_frame_callbacks": 1,
+          "unrelated_range_reads": 0,
+          "unrelated_text_dom_writes": 0,
+          "accepted_source_revisions": 1
+        },
+        {
+          "label": "2 affected / added unrelated",
+          "affected_bindings": 2,
+          "added_unrelated_blocks": 64,
+          "added_unrelated_documents": 4,
+          "added_unrelated_windows": 1,
+          "range_reads": 18,
+          "host_frame_callbacks": 1,
+          "unrelated_range_reads": 0,
+          "unrelated_text_dom_writes": 0,
+          "accepted_source_revisions": 1
+        },
+        {
+          "label": "8 affected / added unrelated",
+          "affected_bindings": 8,
+          "added_unrelated_blocks": 64,
+          "added_unrelated_documents": 4,
+          "added_unrelated_windows": 1,
+          "range_reads": 66,
+          "host_frame_callbacks": 1,
+          "unrelated_range_reads": 0,
+          "unrelated_text_dom_writes": 0,
+          "accepted_source_revisions": 1
+        }
+      ],
+      "limitations": [
+        "Three populations at one candidate, not before/after versions. Host callback counts exclude drain frames; the probe counts browser Range geometry reads and native frame requests/callback entries. Not all internal invalidations or total subscriptions were measured.",
+        "Not a latency or asymptotic proof."
+      ],
+      "axis_min": 0,
+      "y_key": "range_reads",
+      "x_key": "label",
+      "supplemental_fields": "Callback and population counts transcribed from the Work observations table in the same source report."
+    },
+    {
+      "id": "C03-discriminators",
+      "scene": "S11",
+      "title": "Four faults, four intended tests fail",
+      "kind": "outcome-cards",
+      "required": true,
+      "unit": "selected adverse variants",
+      "scope": "Translation III, four separate disposable adverse changes; translated package suite 353 passed including 30 route/observation tests",
+      "evidence_ids": [
+        "E13",
+        "E14"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/RESOURCE_SERVICE_COHESION.md"
+      ],
+      "data": [
+        {
+          "variant": "Ineffective cancellation",
+          "intended_test": "failed"
+        },
+        {
+          "variant": "Synchronous callback delivery",
+          "intended_test": "failed"
+        },
+        {
+          "variant": "Ignoring continuous interval identity",
+          "intended_test": "failed"
+        },
+        {
+          "variant": "Ignoring originating prepared Cabinet",
+          "intended_test": "failed"
+        }
+      ],
+      "limitations": [
+        "Selected sensitivity checks, not overall mutation coverage or four actual product incidents. Each variant separately introduced."
+      ],
+      "suite_context": {
+        "translated_package_passed": 353,
+        "route_observation_tests": 30
+      },
+      "supplemental_fields": "Fault labels and focused test count from the Translation III qualification section."
+    },
+    {
+      "id": "C04-placement-copies",
+      "scene": "S12",
+      "title": "Collection-sized copying eliminated",
+      "kind": "grouped-bars",
+      "required": true,
+      "unit": "array reference copies",
+      "scope": "12 local edit records per run; experimental Semantex II-B versus II-C; PR #10 and #12",
+      "evidence_ids": [
+        "E01",
+        "E03",
+        "E05"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/8c64f5f07325d5911426f0968eb2de7dd6c68eb0/metamorphosis/chrysalis-i/experiments/semantex-i/iic-review.md",
+        "https://github.com/argimenes/mutable-os/blob/0093852b6363d75b1b380d885a9a5dbd722a1c81/metamorphosis/chrysalis-i/experiments/semantex-i/iib-review.md"
+      ],
+      "data": [
+        {
+          "unrelated_groups": 64,
+          "II-B": 1416,
+          "II-C": 0
+        },
+        {
+          "unrelated_groups": 512,
+          "II-B": 6792,
+          "II-C": 0
+        },
+        {
+          "unrelated_groups": 1024,
+          "II-B": 12936,
+          "II-C": 0
+        }
+      ],
+      "limitations": [
+        "Local workload only. Legacy stock already had local DOM placement. II-C incurs additional index, presentation and bundle costs. Not a latency comparison or a universal complexity claim."
+      ],
+      "axis_min": 0,
+      "x_key": "unrelated_groups",
+      "series": [
+        "II-B",
+        "II-C"
+      ]
+    },
+    {
+      "id": "C05-placement-events",
+      "scene": "S12",
+      "title": "Unrelated DOM structural events eliminated",
+      "kind": "grouped-bars",
+      "required": true,
+      "unit": "DOM removal/insertion events",
+      "scope": "Same experimental 12-local-edit workloads as C04",
+      "evidence_ids": [
+        "E02",
+        "E04",
+        "E06",
+        "E38"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/8c64f5f07325d5911426f0968eb2de7dd6c68eb0/metamorphosis/chrysalis-i/experiments/semantex-i/iic-review.md",
+        "https://github.com/argimenes/mutable-os/blob/14835abe5c067633d3a5f1df9430ca47e6a899df/metamorphosis/chrysalis-i/experiments/semantex-i/iic-gate-a-review.md",
+        "https://github.com/argimenes/mutable-os/blob/0093852b6363d75b1b380d885a9a5dbd722a1c81/metamorphosis/chrysalis-i/experiments/semantex-i/iib-review.md"
+      ],
+      "data": [
+        {
+          "unrelated_groups": 64,
+          "II-B": 24,
+          "II-C": 0
+        },
+        {
+          "unrelated_groups": 512,
+          "II-B": 24,
+          "II-C": 0
+        },
+        {
+          "unrelated_groups": 1024,
+          "II-B": 24,
+          "II-C": 0
+        }
+      ],
+      "limitations": [
+        "Removal and insertion counted separately, not 24 distinct nodes. Legacy stock control also recorded zero unrelated structural events. Large explicit reveal at 1,078 rows remained about 6.7 seconds in both stock and Gate A II-C; Chromium layout dominated."
+      ],
+      "axis_min": 0,
+      "x_key": "unrelated_groups",
+      "series": [
+        "II-B",
+        "II-C"
+      ],
+      "reveal_caveat": {
+        "stock_seconds_range": [
+          6.7,
+          6.77
+        ],
+        "gate_a_iic_seconds_range": [
+          6.69,
+          6.71
+        ],
+        "rows": 1078,
+        "source_url": "https://github.com/argimenes/mutable-os/blob/14835abe5c067633d3a5f1df9430ca47e6a899df/metamorphosis/chrysalis-i/experiments/semantex-i/iic-gate-a-review.md"
+      }
+    },
+    {
+      "id": "C06-detached-updates",
+      "scene": "S13",
+      "title": "Invisible detached updates",
+      "kind": "paired-count",
+      "required": true,
+      "unit": "detached Link button attribute updates",
+      "scope": "PR #12 Gate A, one actual Flint selection gesture; 1,078 witnessed roots; corrected repeated gesture",
+      "evidence_ids": [
+        "E07"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/14835abe5c067633d3a5f1df9430ca47e6a899df/metamorphosis/chrysalis-i/experiments/semantex-i/iic-gate-a-review.md"
+      ],
+      "data": [
+        {
+          "label": "Original",
+          "value": 1025
+        },
+        {
+          "label": "Corrected",
+          "value": 0
+        }
+      ],
+      "limitations": [
+        "Placement counters had been zero even before correction. Visible Florence Link command still enabled. Retained hidden-root residency and large reveal cost remain."
+      ],
+      "axis_min": 0
+    },
+    {
+      "id": "C07-inquiry-zero",
+      "scene": "S14",
+      "title": "An extension need not tax ordinary typing",
+      "kind": "count-cards",
+      "required": true,
+      "unit": "observed work counts",
+      "scope": "PR #19 actual stock journey, synthetic disposable Cabinet, unrelated Ink typing; 17 recorded exact Entity members",
+      "evidence_ids": [
+        "E26",
+        "E27",
+        "E28"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/e3f97214ec1b6bb1a9d330c46d5b102782e2fab2/metamorphosis/verification/persistent-inquiry-i/README.md"
+      ],
+      "data": [
+        {
+          "label": "Query I/O",
+          "value": 0
+        },
+        {
+          "label": "Knowledge requests",
+          "value": 0
+        },
+        {
+          "label": "Observed CARDex detail mutations",
+          "value": 0
+        }
+      ],
+      "limitations": [
+        "Stock synthetic journey, not general performance claim. The separate native fixture had 27 exact GUIDs versus a 12-row ordinary page; do not conflate with stock journey."
+      ],
+      "context": {
+        "stock_members": 17,
+        "native_fixture_members": 27,
+        "native_ordinary_page_rows": 12,
+        "new_domain_tables": 3
+      }
+    },
+    {
+      "id": "C08-standoff-zero",
+      "scene": "S14",
+      "title": "Preserving independent editing work",
+      "kind": "small-matrix",
+      "required": false,
+      "unit": "observed work counts",
+      "scope": "PR #17 final stock and generated browser routes, unrelated typing and scrolling; 0/4 unrelated Documents",
+      "evidence_ids": [
+        "E22"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/fe7f1172909672b0c754e63405e29c3451140eb1/metamorphosis/verification/cardex-standoff-i/final-qualification/README.md"
+      ],
+      "data": [
+        {
+          "route": "Stock",
+          "unrelated_documents": 0,
+          "typing_knowledge": 0,
+          "typing_file_reads": 0,
+          "typing_detail_mutations": 0,
+          "scroll_knowledge": 0,
+          "scroll_file_reads": 0,
+          "scroll_detail_mutations": 0
+        },
+        {
+          "route": "Stock",
+          "unrelated_documents": 4,
+          "typing_knowledge": 0,
+          "typing_file_reads": 0,
+          "typing_detail_mutations": 0,
+          "scroll_knowledge": 0,
+          "scroll_file_reads": 0,
+          "scroll_detail_mutations": 0
+        },
+        {
+          "route": "Generated",
+          "unrelated_documents": 0,
+          "typing_knowledge": 0,
+          "typing_file_reads": 0,
+          "typing_detail_mutations": 0,
+          "scroll_knowledge": 0,
+          "scroll_file_reads": 0,
+          "scroll_detail_mutations": 0
+        },
+        {
+          "route": "Generated",
+          "unrelated_documents": 4,
+          "typing_knowledge": 0,
+          "typing_file_reads": 0,
+          "typing_detail_mutations": 0,
+          "scroll_knowledge": 0,
+          "scroll_file_reads": 0,
+          "scroll_detail_mutations": 0
+        }
+      ],
+      "limitations": [
+        "Scoped observations; not all internal work nor elapsed latency. No generated production replacement claimed."
+      ]
+    },
+    {
+      "id": "C09-excavation",
+      "scene": "S15",
+      "title": "Intellectual continuity",
+      "kind": "count-cards",
+      "required": true,
+      "unit": "distinct counts",
+      "scope": "PR #20 historical and current baseline feature index",
+      "evidence_ids": [
+        "E29",
+        "E30"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/pull/20",
+        "https://github.com/argimenes/mutable-os/blob/141dc9386a9117e2b9c838a7f24236807cebad4d/metamorphosis/verification/semantic-excavation-i/README.md"
+      ],
+      "data": [
+        {
+          "label": "Feature observations",
+          "value": 23
+        },
+        {
+          "label": "Linked evidence records",
+          "value": 43
+        }
+      ],
+      "limitations": [
+        "Documentary observations, not recovered feature completions or measured accuracy. Do not treat as same-unit chart or compute a ratio."
+      ]
+    },
+    {
+      "id": "C10-reader-trial",
+      "scene": "S16",
+      "title": "Early reader trial: comparative benefit unestablished",
+      "kind": "small-table",
+      "required": false,
+      "unit": "points out of 48",
+      "scope": "One fresh reader per condition, 10 December 2026; enrichment discovery failed",
+      "evidence_ids": [
+        "E37"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/SEMANTICA_II_TRIAL_01.md"
+      ],
+      "data": [
+        {
+          "condition": "Conventional source",
+          "score": 9,
+          "max_score": 48,
+          "outcome": "Submitted"
+        },
+        {
+          "condition": "Semantica v0.1",
+          "score": 3,
+          "max_score": 48,
+          "outcome": "Output limit during R2"
+        },
+        {
+          "condition": "Semantica v0.2",
+          "score": 10,
+          "max_score": 48,
+          "outcome": "Submitted"
+        }
+      ],
+      "limitations": [
+        "Neither enriched reader retrieved distinctive semantic material; one reader per condition; unequal retrieval and v0.1 truncation. Not a comparative reasoning benefit. Keep this caveat audible even if chart is omitted."
+      ],
+      "supplemental_fields": "v0.1 score and retrieval outcome in frozen trial aggregate table."
+    },
+    {
+      "id": "C11-suite-continuity",
+      "scene": "S16",
+      "title": "Regression qualification at reviewed revisions",
+      "kind": "line-or-table",
+      "required": false,
+      "unit": "reported passing tests",
+      "scope": "Successive reported full suites, not independent or additive across revisions",
+      "evidence_ids": [
+        "E40",
+        "E41",
+        "E42",
+        "E43",
+        "E44",
+        "E45",
+        "E46",
+        "E47",
+        "E48",
+        "E49",
+        "E50",
+        "E51"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/62a4f2a572d65464a4e0c5a1da1c6acb9d1a001f/metamorphosis/verification/semantic-realignment-i/final-qualification/README.md",
+        "https://github.com/argimenes/mutable-os/blob/fe7f1172909672b0c754e63405e29c3451140eb1/metamorphosis/verification/cardex-standoff-i/final-qualification/README.md",
+        "https://github.com/argimenes/mutable-os/blob/e3f97214ec1b6bb1a9d330c46d5b102782e2fab2/metamorphosis/verification/persistent-inquiry-i/README.md",
+        "https://github.com/argimenes/mutable-os/pull/21",
+        "https://github.com/argimenes/mutable-os/pull/22",
+        "https://github.com/argimenes/mutable-os/pull/23"
+      ],
+      "data": [
+        {
+          "pr": 16,
+          "chrysalis": 421,
+          "sqlite": 147,
+          "total": 568,
+          "draft_at_retrieval": false
+        },
+        {
+          "pr": 17,
+          "chrysalis": 430,
+          "sqlite": 148,
+          "total": 578,
+          "draft_at_retrieval": false
+        },
+        {
+          "pr": 19,
+          "chrysalis": 432,
+          "sqlite": 148,
+          "total": 580,
+          "draft_at_retrieval": false
+        },
+        {
+          "pr": 21,
+          "chrysalis": 433,
+          "sqlite": 148,
+          "total": 581,
+          "draft_at_retrieval": false
+        },
+        {
+          "pr": 22,
+          "chrysalis": 436,
+          "sqlite": 148,
+          "total": 584,
+          "draft_at_retrieval": false
+        },
+        {
+          "pr": 23,
+          "chrysalis": 436,
+          "sqlite": 148,
+          "total": 584,
+          "draft_at_retrieval": true
+        }
+      ],
+      "limitations": [
+        "Overlapping suites; PR #23 draft at retrieval. A count of tests is not a measure of test sensitivity, architecture quality or productivity."
+      ],
+      "axis_min": 0,
+      "x_key": "pr",
+      "series": [
+        "chrysalis",
+        "sqlite"
+      ]
+    },
+    {
+      "id": "C12-focus-ownership",
+      "scene": "S10A",
+      "title": "Rendering must not acquire focus authority",
+      "kind": "sequence-comparison",
+      "required": true,
+      "unit": "qualitative event sequence; focused regression count separately labelled",
+      "scope": "Annotation Editing I; reported earlier mounted construction failure and corrected executable 13a4ef3ca701dbafc3f9510d3ec647cb952f6aae, review 56fefa6a309cc80875471501307e3bb058f6d149",
+      "evidence_ids": [
+        "E52",
+        "E53",
+        "E54"
+      ],
+      "source_urls": [
+        "https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/verification/annotation-editing-i/review.md",
+        "https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/semantica/revisions/annotation-editing-i.xml",
+        "https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/html/text-projection.ts#L230-L261",
+        "https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/test/text-run-projection.test.mjs#L54-L66",
+        "https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/qualification/annotation-editing-i/browser.mjs#L282-L300"
+      ],
+      "data": [
+        {
+          "label": "Observed construction defect",
+          "status": "observed failure",
+          "steps": [
+            "Author selects Bold in Drawer",
+            "Move Bold beyond stationary caret",
+            "Text runs rebuild",
+            "Old selection restoration returns focus to Text",
+            "Next command targets Italic"
+          ],
+          "target": "Italic"
+        },
+        {
+          "label": "Corrected candidate",
+          "status": "reported corrected witness",
+          "steps": [
+            "Author selects Bold in Drawer",
+            "Move Bold beyond stationary caret",
+            "Text runs rebuild",
+            "Respect current focus; do not restore inactive Text selection",
+            "Repeated commands retain Bold"
+          ],
+          "target": "Bold"
+        }
+      ],
+      "focused_regression": {
+        "label": "Native selection restoration while button focused",
+        "selection_restore_calls": 0,
+        "button_focus_retained": true,
+        "unit": "calls to setBaseAndExtent",
+        "baseline": null,
+        "source_url": "https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/test/text-run-projection.test.mjs#L54-L66"
+      },
+      "mounted_witness": {
+        "outcome": "passed (reported)",
+        "checks": [
+          "Repeated character moves",
+          "Selected Bold retained",
+          "Boundary changes and next word",
+          "Saved Bold extent",
+          "Native Undo/Redo"
+        ],
+        "source_url": "https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/chrysalis-i/qualification/annotation-editing-i/browser.mjs#L282-L300"
+      },
+      "limitations": [
+        "Qualitative reconstruction of recorded behaviour, not footage of the failure or an experimental before/after timing chart.",
+        "Earlier failure occurred during construction, not at a separately pinned failing executable.",
+        "One Chrome installation and disposable Cabinet; candidate acceptance pending at capture; not independently rerun.",
+        "Do not infer that Semantica alone caused correction or that all focus defects are prevented."
+      ],
+      "render_instruction": "Use existing diagram primitives; no new chart framework. Show both paths and distinguish caret, target and focus. Label evidence separately."
+    }
+  ]
+}

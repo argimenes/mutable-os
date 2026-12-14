@@ -210,6 +210,14 @@ A background export finishes after its successor starts. Follow the gold thread 
 
 [Narrated film](renders/017-semantica.mp4) · [Captions](renders/017-semantica.srt) · [Title card](renders/017-title.png) · [Review package](renders/017-semantica.zip) · [Script](episodes/017-semantica/script.md) · [Production and sources](episodes/017-semantica/production.md)
 
+### Concept 018 · The Shape of Meaning
+
+*Semantica: Architectural stand-off in practice*
+
+Follow the gold strand from architectural planning into source, tests and evidence. Two recorded defects show why the receiver's lifetime and the current focus owner matter when independent components work together. Select `018-the-shape-of-meaning` in Studio.
+
+[Narrated film](renders/018-the-shape-of-meaning.mp4) · [Captions](renders/018-the-shape-of-meaning.srt) · [Title card](renders/018-title.png) · [Review package](renders/018-the-shape-of-meaning.zip) · [Storyboard](episodes/018-the-shape-of-meaning/storyboard.md) · [Production and sources](episodes/018-the-shape-of-meaning/production.md)
+
 ## Glossary
 
 A [witness](../metamorphosis/ontology/glossary.md#term-witness) is an observation with a stated scope. In episode 017, each tick marks one outcome of the illustrated overlap between two exports.

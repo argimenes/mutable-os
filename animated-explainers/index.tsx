@@ -43,6 +43,9 @@ import instruments from './episodes/016-speculative-instruments/metadata.json';
 import {Semantica, durationInFrames as semanticaFrames} from './episodes/017-semantica/scene';
 import semantica from './episodes/017-semantica/metadata.json';
 
+import {ShapeOfMeaning, durationInFrames as meaningFrames} from './episodes/018-the-shape-of-meaning/scene';
+import meaning from './episodes/018-the-shape-of-meaning/metadata.json';
+
 function MutableConcepts() {
   return <>
     <Composition id={episode.id} component={StandoffProperties}
@@ -92,6 +95,8 @@ function MutableConcepts() {
       durationInFrames={instruments.durationSeconds * instruments.fps} />
     <Composition id={semantica.id} component={Semantica} width={semantica.width} height={semantica.height}
       fps={semantica.fps} durationInFrames={semanticaFrames} />
+    <Composition id={meaning.id} component={ShapeOfMeaning} width={meaning.width} height={meaning.height}
+      fps={meaning.fps} durationInFrames={meaningFrames} />
   </>;
 }
 

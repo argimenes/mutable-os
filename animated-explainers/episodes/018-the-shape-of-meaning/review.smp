@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Witness: ../../../metamorphosis/ontology/glossary.md#term-witness.
+     A witness here is a reported observation scoped to a scenario and revision. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ShapeProductionResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant"
+    inResponseTo="SHAPE-OF-MEANING-001" phase="review">
+  <semanticate:acknowledgement id="ShapeProductionAuthority" inResponseTo="ShapeBoundedProductionChecks">
+    <semanticate:authority>The commission records the Human Architect's plain-English requirements approval. The Human Architect then instructed “read and execute”, adopting the supplied bounded editorial and render checks for one production pass.</semanticate:authority>
+    <semanticate:artifact path="animated-explainers/episodes/018-the-shape-of-meaning/commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="ShapeEpisode018" inResponseTo="ShapeProduction" state="delivered">
+    <semanticate:outcome>Concept 018 follows the approved 18-scene order. It includes the reported focus-ownership case, separate focused and mounted evidence, and the audible limits of the earlier reader trial.</semanticate:outcome>
+    <semanticate:artifact path="animated-explainers/index.tsx"/>
+    <semanticate:artifact path="animated-explainers/episodes/018-the-shape-of-meaning/metadata.json"/>
+    <semanticate:artifact path="animated-explainers/episodes/018-the-shape-of-meaning/scene.tsx"/>
+    <semanticate:artifact path="animated-explainers/episodes/018-the-shape-of-meaning/charts.tsx"/>
+    <semanticate:artifact path="animated-explainers/episodes/018-the-shape-of-meaning/production.md"/>
+    <semanticate:artifact path="animated-explainers/renders/018-the-shape-of-meaning.mp4"/>
+    <semanticate:artifact path="animated-explainers/renders/018-narration.wav"/>
+    <semanticate:artifact path="animated-explainers/renders/018-the-shape-of-meaning.srt"/>
+    <semanticate:artifact path="animated-explainers/renders/018-title.png"/>
+    <semanticate:artifact path="animated-explainers/renders/018-the-shape-of-meaning.zip"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="ShapeRenderChecks" inResponseTo="ShapeBoundedProductionChecks" state="observed">
+    <semanticate:record>The 13:36.133 master decoded across 24,484 frames. Production reviewed 201 sample positions including all scene dissolves, checked all 199 captions on the narration clock and reconciled the evidence visuals against the pinned reports. TypeScript passed. These were production checks of the episode.</semanticate:record>
+    <semanticate:artifact path="animated-explainers/episodes/018-the-shape-of-meaning/production.md"/>
+    <semanticate:artifact path="animated-explainers/renders/018-stages.png"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="ShapeEditorialAcceptance" inResponseTo="ShapeDeliveryReview" state="independent-acceptance-pending">
+    <semanticate:scope>Review the local film and production report for normal human editorial acceptance. The project results retain their reported revisions and scope.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

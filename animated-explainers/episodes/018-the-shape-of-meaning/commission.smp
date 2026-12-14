@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SHAPE-OF-MEANING-001" protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant" to="CodexAgent" phase="production">
+  <semanticate:interpretation id="ShapeRequirementsReading" inResponseTo="SHAPE-OF-MEANING-001">
+    <semanticate:meaning>Produce one new Mutable Concepts film, The Shape of Meaning, explaining architectural stand-off in practice. The central subject is improvement to code and TDD quality across code boundaries when informed by architectural stand-off. Include architectural planning, generics, engineering practices, Nexus Points, Coherence Cadences, Frames, complexity compaction, empirical qualification and conservation of meaning. Use actual, scoped project data as evidence, not as a performance advertisement. Follow the argument at its natural length. Use Semantica reflexively, as a lightweight production-local stand-off overlay that supports the storyboard and does not constrain ordinary creative decisions. Execute in one phase using the supplied complete chart data.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:acknowledgement id="ShapeRequirementsApproval" inResponseTo="ShapeRequirementsReading">
+    <semanticate:authority>The Human Architect approved the previously described conceptual/empirical narrative and lightweight overlay approach in the conversation of 14 December 2026: “Perfect! Would you us Semantica in the construction of the storyboard for Codex Agent as well? Will it interfere?” followed by “OK, please prepare the Semantica-structured storyboard for The Shape of Meaning. I'd prefer this to be executed in one phase if you have supplied Codex Agent with sufficient data to generate chart visuals.” Requirements confirmed for this production package. The Architect's instruction to read and execute this package authorises the single bounded production pass and its normal editorial/render checks; record that instruction in the reciprocal response. No new product qualification is commissioned.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:proposal id="ShapeBoundedProductionChecks" inResponseTo="SHAPE-OF-MEANING-001">
+    <semanticate:meaning>On the Architect's instruction to execute this package, adopt the bounded production checks in storyboard section 4 as part of the same production phase. Inspect existing catalogue and conventions; read supplied sources and reconcile meaning and numbers; render and review the complete video, captions, audio and charts using ordinary production checks. Deliver a single short report and reciprocal response. Exclude new product tests, benchmarks, formal experimental qualification, grammar changes, infrastructure and further reviews beyond ordinary human editorial acceptance. No separate approval round is necessary for this already-described bounded plan when the Architect explicitly adopts it by instructing execution. If a material additional qualification programme is proposed, do not execute without separate human authorisation.</semanticate:meaning>
+  </semanticate:proposal>
+  <semanticate:assessment id="ShapeReuse" inResponseTo="SHAPE-OF-MEANING-001" disposition="already-satisfied">
+    <semanticate:obligation>Reuse the existing Concepts framework, narration conventions, episode catalogue, rendering workflow and source material. Preserve episode 017 and unrelated assets.</semanticate:obligation>
+    <semanticate:basis>The prior Concepts episode already supplies the production framework and semantic strand visual grammar. Inspect the actual current catalogue and source before allocating the next unused episode number.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="ShapeNewFilm" inResponseTo="SHAPE-OF-MEANING-001" disposition="change-needed">
+    <semanticate:obligation>Implement and render the new episode according to storyboard.md, with the required evidence visuals produced directly from chart-data.json. Preserve the approved central intellectual argument and the scope of each observation.</semanticate:obligation>
+    <semanticate:basis>The attached eighteen-scene storyboard (S10A inserted without renumbering prior scenes), twelve typed visual definitions including the qualitative focus sequence C12, 54-record evidence register (original 51 plus E52–E54) and production-local semantic overlay constitute the complete mandate. Required charts, the focus-defect sequence and all narration are supplied. No preliminary proof of concept is necessary.</semanticate:basis>
+    <semanticate:bind ref="assertion:FramePhaseOrder"/>
+    <semanticate:bind ref="assertion:FrameReentryEligibility"/>
+    <semanticate:bind ref="assertion:FrameCoalescing"/>
+    <semanticate:bind ref="assertion:IdleLayoutException"/>
+    <semanticate:bind ref="assertion:SDKFirstConstruction"/>
+    <semanticate:bind ref="assertion:ExtensionCostAccountability"/>
+    <semanticate:bind ref="assertion:AnnotationDrawerOccurrence"/>
+    <semanticate:bind ref="assertion:AnnotationDrawerScopedInput"/>
+    <semanticate:bind ref="assertion:AnnotationDrawerExactEdit"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ShapeNoNewFramework" inResponseTo="SHAPE-OF-MEANING-001" disposition="deferred">
+    <semanticate:obligation>New Semantica grammar, evaluator, automated semantic-film tooling, product qualification, comparative AI study or new performance experiment.</semanticate:obligation>
+    <semanticate:basis>Not necessary for the film. The overlay is a small standalone XML application of stand-off, not the native Semantica grammar. Keep canonical registers, product/runtime/SDK/tests, constitution and unrelated work unchanged. Existing normal production checks suffice.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:mandate id="ShapeProduction" inResponseTo="SHAPE-OF-MEANING-001">
+    <semanticate:obligation>Read README.md, storyboard.md, semantic-overlay.xml, chart-data.json and evidence-register.csv together. Construct one new episode, retaining 017. Use required charts and no invented numerical results; maintain all stated source, scope and limitations. Preserve natural duration. Reconcile semantics in context if editing a scene; never treat preservation of an identifier as preservation of meaning. Use existing production conventions; keep creative latitude for scene timing, diagrams and transitions. Run the bounded editorial and render checks as a normal part of the same production pass; correct ordinary production defects before submission. The chart data are sufficient without collecting more measurements. If source evidence contradicts a supplied value or meaning, record the precise correction or ask for a material architectural disposition while continuing independent authorised production.</semanticate:obligation>
+    <semanticate:obligation>Include S10A and C12 as a required observed construction case, with two qualitatively reconstructed paths and separate focused/mounted evidence. Use the pinned candidate sources in the overlay; distinguish selection repair from focus authority and exact annotation identity from caret membership. Do not invent failing footage, numeric baselines or new tests, or assert independent acceptance at the captured revision. Use ordinary production primitives for the sequence; no new visual engine is commissioned.</semanticate:obligation>
+    <semanticate:artifact path="README.md"/>
+    <semanticate:artifact path="storyboard.md"/>
+    <semanticate:artifact path="semantic-overlay.xml"/>
+    <semanticate:artifact path="chart-data.json"/>
+    <semanticate:artifact path="evidence-register.csv"/>
+  </semanticate:mandate>
+  <semanticate:review-request id="ShapeDeliveryReview" inResponseTo="ShapeProduction">
+    <semanticate:obligation>Submit the completed production as one reviewable change, including scene source, chart implementation, narrated MP4, narration audio, timed captions, thumbnail/title card, catalogue metadata and a compact source/limitations note. Use the actual existing repository paths and record them in the response. Report duration, render settings, checks, scope limits, material departures, and one to three genuine observations (or none) about whether the overlay improved continuity or fidelity. Record the human instruction authorising the bounded production checks; do not claim approval of any expanded qualification. Do not merge or publish without normal human authority.</semanticate:obligation>
+  </semanticate:review-request>
+</semanticate:commission>
