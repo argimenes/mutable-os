@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Qualification: ../../ontology/glossary.md#term-qualification.
+     Architectural mandate: ../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CPIR-Review"
+    protocol="Semanticate-IV-draft" from="CodexAgent" to="HumanArchitect"
+    inResponseTo="CONSOLIDATION-PERSISTENT-INQUIRY-I-001" phase="review">
+  <semanticate:acknowledgement id="CPIR-Approval" inResponseTo="CONSOLIDATION-PERSISTENT-INQUIRY-I-001">
+    <semanticate:authority>The Human Architect's “Read and execute” instruction adopted the attached two-mandate package and its BoundedQualification plan.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="CPIR-Reading" inResponseTo="RequirementsReading">
+    <semanticate:meaning>Integrate the accepted Standoff profile first, then record explicitly submitted Entity Searches as reusable scoped Queries with complete immutable successful answers. Ordinary Search and independent Knowledge keep their native authority.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:qualification-authorisation id="CPIR-Budget" inResponseTo="BoundedQualification" approvedBy="HumanArchitect">
+    <semanticate:authority>The Architect authorised the package and its identified plan by instructing “Read and execute”.</semanticate:authority>
+    <semanticate:methods>Verify Standoff ancestry and migration integration. For Inquiry use focused native fixtures, one stock browser journey, indexed plans, bounded-work observations, applicable serial suites and existing structural checks.</semanticate:methods>
+    <semanticate:scope>Administrative Standoff acceptance and bounded stock Inquiry qualification.</semanticate:scope>
+    <semanticate:deliverables>One Inquiry report and this combined reciprocal response.</semanticate:deliverables>
+    <semanticate:exclusions>Standoff requalification, separate generated-view qualification, historical close investigation and wider lifecycle or performance programmes.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:baseline role="standoff-tested-executable" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a"/>
+  <semanticate:baseline role="standoff-reviewed-head" revision="fe7f1172909672b0c754e63405e29c3451140eb1"/>
+  <semanticate:baseline role="standoff-accepted-inquiry-translation-base" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" tag="cardex-standoff-i"/>
+  <semanticate:baseline role="inquiry-executable" revision="33a5787d2e6b763dce278e23044530dc9602a31f"/>
+  <semanticate:assessment id="CPIR-Reuse" inResponseTo="PersistentInquiry" disposition="already-satisfied">
+    <semanticate:obligation>Preserve the native parameterised Entity predicate, current participation, receipt and scoped Gateway delivery.</semanticate:obligation>
+    <semanticate:basis>The existing mechanisms admit and observe their own actions. The Inquiry endpoints borrow them and distinguish independent read and write grants.</semanticate:basis>
+    <semanticate:bind ref="assertion:RealignmentInquiryInstrumentAccess"/>
+    <semanticate:bind ref="assertion:RealignmentInstrumentScopedDelivery"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="CPIR-New" inResponseTo="PersistentInquiry" disposition="change-needed">
+    <semanticate:obligation>Persist scoped Questions, exact immutable answers, reciprocal pages and a restart-stable Knowledge basis.</semanticate:obligation>
+    <semanticate:basis>The baseline refused the Inquiry role, the native predicate returned ordinary pages, and the existing short-lived revision was connection-relative. The three approved domain tables and SchemaInfo basis complete the stock workflow.</semanticate:basis>
+    <semanticate:bind ref="assertion:IndependentInquirySurvival"/>
+    <semanticate:bind ref="assertion:InquiryExecutionCoherence"/>
+    <semanticate:bind ref="assertion:InquiryDurableFreshness"/>
+    <semanticate:bind ref="assertion:InquiryReciprocalMembership"/>
+    <semanticate:bind ref="assertion:InquirySovereignCapability"/>
+    <semanticate:bind ref="assertion:InquiryBoundedWork"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="CPIR-Deferred" inResponseTo="Deferred" disposition="deferred">
+    <semanticate:obligation>Background re-execution, Semantic Percolation and other Query surfaces.</semanticate:obligation>
+    <semanticate:basis>The commission reserves these for separate authority.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="CPIR-Standoff" inResponseTo="ConsolidateStandoff" state="accepted-and-consolidated">
+    <semanticate:outcome>PR #17 merged. The published annotated cardex-standoff-i tag identifies the exact accepted integration. Both reviewed ancestry and Semanticate IV remain reachable. Standoff runtime and migrations compare equal to the tested executable.</semanticate:outcome>
+    <semanticate:qualification>The historical qualification and its recorded same-session recovery, shutdown, mounted withdrawal and generated-view limits remain the scope of acceptance.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="CPIR-Inquiry" inResponseTo="PersistentInquiry" state="submitted-for-independent-review">
+    <semanticate:bind ref="revision:PersistentInquiryI"/>
+    <semanticate:outcome>Draft PR #19 targets the accepted translation base. Its head carries the report and registers for the pinned executable. Stock Entity Search issues or reuses an attributed or anonymous Query and records a successful complete execution. Queries support rename, definition revision and explicit refresh, with stored history, exact reciprocal navigation and read-time freshness.</semanticate:outcome>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="CPIR-Native" inResponseTo="CPIR-Inquiry" revisionRole="inquiry-executable" locator="native.txt">
+    <semanticate:bind ref="scenario:PersistentInquiry.IdentityAndHistory"/>
+    <semanticate:bind ref="scenario:PersistentInquiry.CompleteAtomicExecution"/>
+    <semanticate:bind ref="scenario:PersistentInquiry.RevisionAcrossRestart"/>
+    <semanticate:bind ref="scenario:PersistentInquiry.ReciprocalExactMembership"/>
+    <semanticate:bind ref="scenario:PersistentInquiry.StalePresentationAndReceipt"/>
+    <semanticate:bind ref="scenario:PersistentInquiry.AdditiveMigrationAndReopen"/>
+    <semanticate:record>Native fixtures observe receipt and scope refusals, exact membership and durable reopen, an over-budget refusal and preservation of the previous success.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:evidence id="CPIR-Stock" inResponseTo="CPIR-Inquiry" revisionRole="inquiry-executable" locator="browser.json">
+    <semanticate:bind ref="scenario:PersistentInquiry.NativeReuseAndPeeking"/>
+    <semanticate:bind ref="scenario:PersistentInquiry.DemandEconomy"/>
+    <semanticate:record>The stock journey records 17 exact members, round-trips same-label identities, peeks without writes and observes zero unrelated Inquiry and CARDex detail work during typing.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:review-request id="CPIR-Request" inResponseTo="PersistentInquiry" state="independent-acceptance-pending">
+    <semanticate:owner>Architect</semanticate:owner>
+    <semanticate:decision>Independent review in https://github.com/argimenes/mutable-os/pull/19.</semanticate:decision>
+    <semanticate:scope>Review the bounded stock profile, explicit evaluation ceilings and synthetic evidence. A research Cabinet copy and mounted cross-Cabinet Inquiry transition were not exercised.</semanticate:scope>
+  </semanticate:review-request>
+</semanticate:response>

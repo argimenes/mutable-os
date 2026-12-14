@@ -46,6 +46,8 @@
     "CardexStandoff.ExactEnrolment",
     "CardexStandoff.RealisedInstrumentEconomy",
     "CardexStandoffFinal.PreserveIntegratedEconomy",
+    "PersistentInquiry.DemandEconomy",
+    "PersistentInquiry.StalePresentationAndReceipt",
     "Realignment.BindingCycleRefusal",
     "Realignment.BindingSaveRenameReopen",
     "Realignment.BoundedQueryPage",

@@ -112,7 +112,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       } catch (error) { return { status: 'unavailable', message: error.message }; }
     }
     if (op === 'knowledge-acquire') {
-      if (!['writer', 'reader', 'reconciler', 'claim-writer', 'standoff-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
+      if (!['writer', 'reader', 'reconciler', 'claim-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
       const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
       eligible();
       if (!root.knowledge) {
@@ -127,6 +127,27 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       return { ticket: freshTicket, cabinet: root.knowledge.cabinet, noticeSequence: root.knowledgeNoticeSequence };
     }
     eligible();
+    const ticketRole = root.knowledgeTickets.get(ticket);
+    if (op === 'knowledge-inquiry-read' || op === 'knowledge-inquiry-write') {
+      if (cabinet !== root.knowledge.cabinet) throw Error('Choose the active Cabinet');
+      const writing = op === 'knowledge-inquiry-write';
+      if (ticketRole !== (writing ? 'inquiry-writer' : 'inquiry-reader'))
+        throw Error(writing ? 'Inquiry writer capability required' : 'Inquiry reader capability required');
+      if (!identity) throw Error('Local participation authority unavailable');
+      const participation = identity.captureWrite(request.participation, request.origin);
+      if (!writing) return root.knowledge.readInquiry(query, participation);
+      try {
+        const result = root.knowledge.commitInquiry(change, eligible, participation);
+        recoverKnowledgeAudit(root.knowledge);
+        return result;
+      } catch (error) {
+        if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))
+          throw Object.assign(Error('Inquiry commitment could not be confirmed'), { code: 'uncertain', cause: error });
+        throw error;
+      }
+    }
+    if (ticketRole === 'inquiry-reader' || ticketRole === 'inquiry-writer')
+      throw Error('Inquiry ticket is scoped to Inquiry operations');
     if (op === 'knowledge-resolve') return root.knowledge.resolve(ids);
     if (op === 'knowledge-search') return root.knowledge.search(query, kind);
     if (op === 'knowledge-inquire-claims') return root.knowledge.inquireClaims(query);

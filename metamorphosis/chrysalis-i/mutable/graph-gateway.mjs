@@ -15,6 +15,10 @@ export const graphRead = 'mutable/knowledge-reader@1';
 export const graphReconcile = 'mutable/reference-reconciler@1';
 export const graphWrite = 'mutable/entity-writer@1';
 export const graphClaimWrite = 'mutable/claim-writer@1';
+export const graphInquiryRead = 'mutable/inquiry-reader@1';
+export const graphInquiryWrite = 'mutable/inquiry-writer@1';
+const inquiryReader = defineServiceCapability(graphInquiryRead, value => typeof value?.read === 'function');
+const inquiryWriter = defineServiceCapability(graphInquiryWrite, value => typeof value?.write === 'function');
 export const graphStandoffWrite = 'mutable/standoff-writer@1';
 const acceptsReader = value => typeof value?.resolve === 'function' && typeof value?.observe === 'function';
 const graphReader = defineServiceCapability(graphRead, acceptsReader);
@@ -32,7 +36,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
   return {
     key: graphGatewayKey,
     title: 'Graph Gateway',
-    resident: { provides: [graphRead, graphReconcile, graphWrite, graphClaimWrite, graphStandoffWrite] },
+    resident: { provides: [graphRead, graphReconcile, graphWrite, graphClaimWrite, graphStandoffWrite, graphInquiryRead, graphInquiryWrite] },
     start(context) {
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
       const shared = createSharedKnowledgeReads(lifetime);
@@ -85,11 +89,11 @@ export function createGraphGateway(transport, current, participationFrom, allowM
        * independent of any coalesced request, including its observer and writer. */
       /* <site id="graph.admit-mutation-role" contributes="assertion:GatewayParticipationAuthority assertion:VerticalArchitecturalRealisationTrace"/> */
       function borrowGraph({ grant, signal }, role) {
-        if (role !== 'reader' && !allowMutation(grant, role)) throw Error('Knowledge mutation role refused');
+        if (role !== 'reader' && role !== 'inquiry-reader' && !allowMutation(grant, role)) throw Error('Knowledge mutation role refused');
         const activation = current();
         const scope = activation ? AbortSignal.any([signal, activation.signal]) : signal;
         const direct = acquire(scope, role);
-        if (role === 'claim-writer' || role === 'standoff-writer') return Object.freeze(direct);
+        if (['claim-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) return Object.freeze(direct);
         if (!activation) return direct.reader
           ? Object.freeze({ ...direct, reader: Object.freeze({ ...direct.reader, lifetime: scope }) })
           : Object.freeze({ ...direct, lifetime: scope });
@@ -185,6 +189,8 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         graphWriter.provide(borrow => borrowGraph(borrow, 'writer'), scope),
         claimWriter.provide(borrow => borrowGraph(borrow, 'claim-writer'), scope),
         standoffWriter.provide(borrow => borrowGraph(borrow, 'standoff-writer'), scope),
+        inquiryReader.provide(borrow => borrowGraph(borrow, 'inquiry-reader'), scope),
+        inquiryWriter.provide(borrow => borrowGraph(borrow, 'inquiry-writer'), scope),
       ]) };
     },
   };

@@ -32,6 +32,7 @@
     "CardexStandoff.StaleIntentAndWriter",
     "CardexStandoff.UnknownIsNotWithdrawn",
     "CardexStandoffFinal.PreserveIntegratedEconomy",
+    "PersistentInquiry.StalePresentationAndReceipt",
     "Realignment.AnnotationOriginNotOwnership",
     "Realignment.GraphFirstAuthoring",
     "Realignment.GraphFirstLastWitness",

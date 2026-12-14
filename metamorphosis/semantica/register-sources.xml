@@ -20,6 +20,8 @@
   <adopt path="revisions/semantic-realignment-i-completion.xml" />
   <adopt path="revisions/cardex-standoff-i.xml" />
   <adopt path="revisions/cardex-standoff-i-final-qualification.xml" />
+  <!-- PersistentInquiryI translates from accepted CARDex Standoff I, 3a6e3a7f3cb9d3f13da5476737db5930755f35ba. -->
+  <adopt path="revisions/persistent-inquiry-i.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

@@ -7,6 +7,7 @@ import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/
 import { action, el, input, latestQuery, mountKnowledgeAvailability, observeKnowledgeCommits } from './ui.mjs';
 import { mountClaimDraft, mountClaimInquiry } from './claim-instrument.mjs';
 import { createStandoffExplorer } from './standoff-explorer.mjs';
+import { mountSavedQueries, mountQueryMembership } from './inquiry-view.mjs';
 import { mountStandoffPanel } from './standoff-panel.mjs';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
@@ -15,7 +16,7 @@ const legacyFamilies = ['entities', 'relationships', 'claims'];
  * unresolved operations by durable Cabinet so forced retirement in this Desktop
  * can reopen the exact request. The returned review methods govern normal close. */
 export function mountCardex(panel, service, signal, inspectDocument, recovery = new Map(), claimRecovery = new Map()) {
-  const { reader, entityWriter, claimWriter } = service;
+  const { reader, entityWriter, claimWriter, inquiryReader, inquiryWriter } = service;
   // The revision-checked writer and the session editor expose different operations.
   const sessionWrite = !entityWriter && service.write?.bind(service);
   const families = reader.families ?? legacyFamilies;
@@ -29,6 +30,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     detail = el('div', 'record-form'),
     notice = el('p'),
     recover = el('div', 'operation-recovery');
+  const queryNotice = el('p');
+  queryNotice.setAttribute('role', 'status');
   for (const value of ['Active', 'Deleted']) filter.add(new Option(value));
   for (const value of ['name', 'type', 'id']) sort.add(new Option(value));
   notice.setAttribute('role', 'status');
@@ -54,10 +57,73 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   let claimDraft;
   let standoffPanel;
   let standoffScope;
+  // The visible Inquiry screen and Entity membership each own detached reads.
+  let savedQueryScope, membershipScope;
+  let searchTurn = 0;
+  function retireInquiryViews() {
+    savedQueryScope?.abort();
+    membershipScope?.abort();
+    savedQueryScope = membershipScope = undefined;
+    ++searchTurn;
+  }
+  function inquiryLifetime(view) {
+    const profile = service.inquiryParticipation?.();
+    return AbortSignal.any([signal, view.signal, inquiryReader.lifetime, ...(profile ? [profile] : [])]);
+  }
+  function openSavedQueries(start) {
+    if (!inquiryReader || !mayNavigate()) return;
+    closeStandoff();
+    retireInquiryViews();
+    claimDraft?.close();
+    claimDraft = undefined;
+    form = undefined;
+    kind = 'queries';
+    tools.hidden = claimInquiry.hidden = rows.hidden = pager.hidden = true;
+    detail.replaceChildren();
+    notice.textContent = '';
+    savedQueryScope = new AbortController();
+    mountSavedQueries(detail, { reader: inquiryReader, writer: inquiryWriter,
+      lifetime: inquiryLifetime(savedQueryScope), start, openEntity(target) {
+        selectFamily('entities');
+        if (kind === 'entities') return inspectRecord('entities', target);
+      } });
+  }
+
+  /** Submit the explicit Entity Search. Let the ordinary page settle before
+   * sending auxiliary recording work. Typing and peeking stay read-only.
+   * Each gesture captures its own request and originating participation. */
+  /* <site id="inquiry.submit-explicit-entity-search" contributes="assertion:IndependentInquirySurvival assertion:InquirySovereignCapability assertion:InquiryBoundedWork"/> */
+  async function submitEntitySearch() {
+    if (kind !== 'entities' || !inquiryWriter || signal.aborted) return;
+    const turn = ++searchTurn;
+    const change = { kind: 'issue', operationId: crypto.randomUUID(), definition: {
+      profile: 'native-entity-search@1', term: term.value, deleted: filter.selectedIndex === 1,
+    } };
+    offset = 0;
+    const current = () => !signal.aborted && kind === 'entities' && searchTurn === turn;
+    let origin, captureError;
+    try { origin = inquiryWriter.captureOrigin(); }
+    catch (error) { captureError = error; }
+    queryNotice.textContent = 'Recording Search history.';
+    await refresh();
+    if (signal.aborted) return;
+    try {
+      if (captureError) throw captureError;
+      const outcome = await inquiryWriter.write(change, origin);
+      if (!current()) return;
+      queryNotice.textContent = outcome.status === 'recorded' ? 'Search recorded · ' + outcome.memberCount + ' Entities.' :
+        'Search history not recorded · ' + outcome.message;
+      queryNotice.append(' ', action('Open recorded Query', () => openSavedQueries({ id: outcome.queryId })));
+    } catch (error) {
+      if (current()) queryNotice.textContent = 'Search history unavailable · ' + error.message;
+    }
+  }
+  const submitSearch = action('Search', submitEntitySearch);
   /** Open the scoped consumer and check recovery for its pinned Cabinet. */
   function exploreStandoff(start) {
     if (!service.editionStandoff || !reader.standoff || !mayNavigate()) return;
     closeStandoff();
+    retireInquiryViews();
     claimDraft?.close();
     claimDraft = undefined;
     kind = 'standoff';
@@ -161,6 +227,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   /* <site id="cardex.inspect-current-record" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:VerticalAttributedCommitmentContinuity"/> */
   function inspectRecord(family, target, acknowledgement = '') {
     if (!mayNavigate()) return;
+    membershipScope?.abort();
+    membershipScope = undefined;
     claimDraft?.close();
     claimDraft = undefined;
     const key = target?.target ?? (target?.namespace ? target : target?.id ?? target);
@@ -193,6 +261,11 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.id);
       if (editable) renderForm(record);
       else renderInspection(family, result);
+      if (inquiryReader && family === 'entities' && isCabinetKnowledgeTarget(record.target, 'entities')) {
+        membershipScope = new AbortController();
+        mountQueryMembership(detail, { reader: inquiryReader, lifetime: inquiryLifetime(membershipScope),
+          target: record.target, openQuery: openSavedQueries });
+      }
       if (claimWriter && family === 'claims' && status === 'resolved' && result.complete !== false)
         detail.append(action('Edit Claim', () => beginClaimDraft(result)));
       if (service.editionStandoff && reader.standoff && status === 'resolved' && record.target &&
@@ -253,6 +326,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   /** Display the form allowed by the active writer. Session edits use their
    * existing fields and actions. Canonical field protection belongs to the store. */
   function renderForm(record = {}) {
+    membershipScope?.abort();
+    membershipScope = undefined;
     const editing = { id: record.id, target: record.target, dirty: false };
     form = editing;
     detail.replaceChildren(el('h3', '', record.id ? 'Record details' : 'New record'));
@@ -302,6 +377,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
 
   function refresh() {
     const family = kind;
+    submitSearch.hidden = queryNotice.hidden = !inquiryWriter || family !== 'entities';
     claimInquiry.hidden = family !== 'claims' || !reader.inquireClaims;
     const inspecting = family === 'document';
     tools.hidden = inspecting;
@@ -318,7 +394,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     filter.hidden = !sessionWrite && family !== 'entities';
     create.hidden = !(sessionWrite || (entityWriter && family === 'entities'));
     create.disabled = !ready;
-    void lookup(async scope => {
+    return lookup(async scope => {
       try {
         return await reader.search(family, {
           term: term.value, deleted: filter.selectedIndex === 1, sort: sort.value, offset, limit: size,
@@ -353,6 +429,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   function selectFamily(family) {
     if (!mayNavigate()) return;
     closeStandoff();
+    retireInquiryViews();
+    queryNotice.replaceChildren();
     tools.hidden = claimInquiry.hidden = rows.hidden = pager.hidden = false;
     claimDraft?.close();
     claimDraft = undefined;
@@ -368,6 +446,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   for (const family of [...families, 'document'])
     tabs.append(action(family[0].toUpperCase() + family.slice(1), () => selectFamily(family)));
   if (service.editionStandoff && reader.standoff) tabs.append(action('Standoff', () => exploreStandoff()));
+  if (inquiryReader) tabs.append(action('Saved Queries', () => openSavedQueries()));
   const create = action('New record', () => { if (mayNavigate()) renderForm(); });
   function beginClaimDraft(inspection, fromPassage = false) {
     if (kind !== 'claims' || !claimWriter || !mayNavigate()) return;
@@ -409,9 +488,20 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   if (claimWriter) claimInquiry.prepend(action('New Claim', () => beginClaimDraft()));
   if (service.captureClaimPassage) claimInquiry.prepend(action('Draft Claim from passage', () => beginClaimDraft(undefined, true)));
   tools.append(term, filter, sort, create);
+  if (inquiryWriter) tools.append(submitSearch, queryNotice);
   panel.append(tabs, tools, claimInquiry, rows, pager, detail, recover, notice);
   mountKnowledgeAvailability(panel, reader, signal);
-  filter.onchange = sort.onchange = term.oninput = () => { offset = 0; refresh(); };
+  filter.onchange = sort.onchange = term.oninput = () => {
+    ++searchTurn;
+    queryNotice.replaceChildren();
+    offset = 0;
+    return refresh();
+  };
+  term.onkeydown = event => {
+    if (event.key !== 'Enter' || event.isComposing || event.repeat || !inquiryWriter || kind !== 'entities') return;
+    event.preventDefault();
+    void submitEntitySearch();
+  };
   /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility assertion:QualifiedKnowledgeObservation"/> */
   observeKnowledgeCommits(reader, event => {
     if (event.kind !== kind) return;

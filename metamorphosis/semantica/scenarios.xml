@@ -1208,4 +1208,44 @@
     <when>Run original eight Standoff scenarios and focused new witnesses, both full native suites serially after browser work, actual stock and isolated browser journeys, compiler checks and stock isolation. Measure unrelated typing and representative scrolling, explicit refresh and paging independently; compare original work counts and record timings as observations.</when>
     <ensures>Preserve all previously qualified identities, interpretation survival, explicit maintenance, native Save/reopen and test outcomes. Ordinary unrelated typing still causes zero new Knowledge requests and zero observed CARDex detail text DOM mutations; disclose scope of measurement and any new unrelated work. No stock dependency on the experiment, released migration checksum change, new runtime dependency or generalised annotation family is introduced. Preserve earlier evidence at its exact revision and distinguish candidate assertions, executed observations, untested clauses and architect acceptance.</ensures>
   </scenario>
+  <scenario id="PersistentInquiry.IdentityAndHistory" exercises="assertion:IndependentInquirySurvival assertion:InquiryExecutionCoherence" boundary="identity" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.IdentityAndHistory">
+    <given>A supported explicit Entity Search with an admitted Actor or null attribution, plus equivalent and different canonical filters.</given>
+    <when>Submit without naming, rename in CARDex, repeat the equivalent filter, retry one request, submit a different filter and an empty search, and reopen.</when>
+    <ensures>Timestamp-based initial name, nullable correct Actor link, stable GUID and custom name on deduplication, first/latest issuance times and immutable execution timestamps. A separate successful issuance adds an execution, retry does not. Different definitions remain distinct; no accidental cross-Actor reuse. Read-only peeking and typeahead do not issue Queries.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.CompleteAtomicExecution" exercises="assertion:InquiryExecutionCoherence assertion:InquiryReciprocalMembership" boundary="coherence" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.CompleteAtomicExecution">
+    <given>A supported search with more matches than one page, overlapping match paths and an existing successful result.</given>
+    <when>Record complete results; exercise a representative native failure or changed-basis refusal using existing test facilities.</when>
+    <ensures>The materialised distinct exact GUID set equals the expected set; no partial success or duplicated membership. Refusal or failure preserves the earlier result and does not misrepresent ordinary Search or refresh as empty success.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.RevisionAcrossRestart" exercises="assertion:InquiryDurableFreshness assertion:InquiryExecutionCoherence" boundary="persistence" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.RevisionAcrossRestart">
+    <given>A successful recorded execution in an admitted Cabinet.</given>
+    <when>Commit a covered Knowledge change, reopen through a fresh authority, rename or revise the Query, and refresh explicitly.</when>
+    <ensures>Persisted age and freshness are distinct; a stale basis survives missed notices/reopen, rename does not invalidate meaning, Query-only bookkeeping does not advance Knowledge, and refresh establishes a new result. Unknown remains explicit for uncovered conditions.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.ReciprocalExactMembership" exercises="assertion:InquiryReciprocalMembership assertion:IndependentInquirySurvival" boundary="identity" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.ReciprocalExactMembership">
+    <given>Exact Entity GUIDs including same-label peers, overlapping Query membership and recorded history.</given>
+    <when>Read forward and inverse pages and select latest versus historical membership.</when>
+    <ensures>The same exact membership rows answer both directions; inverse navigation executes no Query and history survives current metadata changes. No label substitution or cross-scope leakage.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.StalePresentationAndReceipt" exercises="assertion:InquirySovereignCapability assertion:RealignmentInstrumentScopedDelivery assertion:RealignmentDraftCommandBoundary" boundary="lifetime" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.StalePresentationAndReceipt">
+    <given>Existing Cabinet authority and scoped reader/writer and delivery contracts.</given>
+    <when>Reuse applicable existing admission/receipt/retirement witnesses and exercise changed Query endpoints in the focused native tests where needed.</when>
+    <ensures>Read access cannot implicitly publish, retry does not duplicate execution and late delivery cannot replace an ineligible presentation. Report applicability and unexercised boundaries; do not build a new multi-Cabinet qualification harness.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.NativeReuseAndPeeking" exercises="assertion:InquirySovereignCapability assertion:InquiryReciprocalMembership assertion:InquiryDurableFreshness" boundary="authority" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.NativeReuseAndPeeking">
+    <given>Stock CARDex with a supported native Entity search.</given>
+    <when>Submit, view the automatically named Query and recorded result, rename and repeat the Search, open an exact Entity and navigate back by inverse membership, peek at stored history and refresh.</when>
+    <ensures>One representative native browser journey demonstrates no naming interruption, reusable identity, exact round trip, truthful age/freshness and recorded reads without re-execution.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.AdditiveMigrationAndReopen" exercises="assertion:IndependentInquirySurvival assertion:InquiryDurableFreshness" boundary="persistence" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.AdditiveMigrationAndReopen">
+    <given>An existing migration baseline and disposable Cabinet fixture.</given>
+    <when>Apply the additive migration, store Queries and executions, reopen and inspect integrity and preserved existing data.</when>
+    <ensures>Exactly three new domain tables plus admitted indexes/metadata, released migrations unchanged, durable records and basis, original research Cabinet untouched.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.DemandEconomy" exercises="assertion:InquiryBoundedWork assertion:RealignmentBoundedWorkPreservation" boundary="coherence" origin="revisions/persistent-inquiry-i.xml#PersistentInquiry.DemandEconomy">
+    <given>Recorded results, indexed canonical keys and existing comparable bounded-work typing workload.</given>
+    <when>Read stored pages and inverse membership, inspect duplicate lookup and revision update plans, explicitly refresh and run the existing unrelated-edit preservation check.</when>
+    <ensures>Indexed, demand-scoped reads and duplicate lookup; no automatic re-execution or per-Query invalidation, no additional Query-related ordinary typing work. Report plans, counts and limits concisely.</ensures>
+  </scenario>
 </scenarios>
