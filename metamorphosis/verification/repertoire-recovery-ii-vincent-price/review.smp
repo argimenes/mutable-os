@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Witness: ../../ontology/glossary.md#term-witness. Adoption: ../../ontology/glossary.md#concept-adoption. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="VincentPrice-Review" protocol="Semanticate-IV-draft" from="CodexAgent" to="HumanArchitect"
+    inResponseTo="CONSOLIDATION-REPERTOIRE-RECOVERY-II-001" phase="review">
+  <semanticate:baseline role="integrated-translation-base" repository="argimenes/mutable-os" revision="299f33ce04c1464de829b4ccbbec977affafb77f"/>
+  <semanticate:baseline role="historical-evidence" repository="argimenes/mutable-os" revision="141dc9386a9117e2b9c838a7f24236807cebad4d"/>
+  <semanticate:acknowledgement id="Vincent-RequirementsApproval" inResponseTo="RequirementsReading">
+    <semanticate:authority>In the commissioning conversation on 14 December 2026 the Human Architect wrote “I approve the requirements interpretation and bounded qualification plan. Read and execute.”</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="Vincent-QualificationApproval" inResponseTo="BoundedQualification" approvedBy="HumanArchitect">
+    <semanticate:authority>The Human Architect's explicit 14 December 2026 commission submission quoted in Vincent-RequirementsApproval approved the attached BoundedQualification.</semanticate:authority>
+    <semanticate:methods>Inspect integrated ancestry, trees, migrations and registers. Build stock and rerun targeted existing stock smokes. Exercise a single Vincent Price journey, the focused source witness and applicable existing regression and bounded-work checks.</semanticate:methods>
+    <semanticate:scope>Administrative integration of accepted PRs #19, #20 and #21 and one stock Ink tranche against the exact Vincent Price source. It includes preservation of the Masque repertoire.</semanticate:scope>
+    <semanticate:deliverables>Compact consolidation and recovery evidence, adopted Semantica, this reciprocal response and a separate draft implementation PR.</semanticate:deliverables>
+    <semanticate:exclusions>No broad requalification, new framework, speculative Core machinery, whole-archive migration, v1 export, or additional qualification scope without human authority.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:observation id="Vincent-IntegratedTrunk" inResponseTo="ConsolidateThree">
+    <semanticate:record>PRs #19, #20 and #21 merged in order. The final integrated tree equals the smoke-tested combined tree. The administrative reconciliation conserved both adopted revisions, canonical evidence, migration bytes, DW-001 through DW-006 and the historic overlay.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/repertoire-recovery-ii-vincent-price/consolidation.md"/>
+    <semanticate:witness ref="evidence:SEI.VincentPrice" revision="sha256:ff9f3b54465a346d46583ead2e482970dd974f9ac7d51612429bd77da02177f9" locator="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+  </semanticate:observation>
+  <semanticate:assessment id="Vincent-Reuse" inResponseTo="RecoverVincent" disposition="already-satisfied">
+    <semanticate:obligation>Retain native adoption, versioned Document authority, independently mounted native Text, ordinary anchor rebasing and the earlier Masque vocabulary.</semanticate:obligation>
+    <semanticate:basis>These behaviours already have public ports. The conversion, registered Ink commands, Standoff writer and mounted views use those ports.</semanticate:basis>
+    <semanticate:bind ref="assertion:MasqueNativeAdoption"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="Vincent-Recovered" inResponseTo="RecoverVincent" disposition="change-needed">
+    <semanticate:obligation>Admit additional source-owned shapes and make their supported lifecycle available in stock Ink.</semanticate:obligation>
+    <semanticate:basis>The exact source was protected on the integrated trunk. The recovered types use extension registration and the existing converter, command, appearance and writer paths.</semanticate:basis>
+    <semanticate:bind ref="assertion:VincentNativeAdoption"/>
+    <semanticate:bind ref="assertion:VincentSurfaceAndMedia"/>
+    <semanticate:bind ref="assertion:VincentTablesTasksAndStyles"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="Vincent-WriterHold" inResponseTo="RecoverVincent" disposition="deferred">
+    <semanticate:obligation>Author, restore and remove retained Ghost Text through native history, and retire an Ink note together with its source associations.</semanticate:obligation>
+    <semanticate:basis>The public SDK discriminator showed three separate publications for the retained-selection edit, and one Undo left the source shortened. The Human Architect answered “Hold Ghost Text and coupled note retirement for architectural review.” They separately answered “Approve preservation-only adoption of the existing Ghost Text”. The preserved copy retains the exact fragment, point and provenance and identifies this limit in stock.</semanticate:basis>
+    <semanticate:bind ref="assertion:VincentGhostRetention"/>
+    <semanticate:bind ref="assertion:VincentLiminalOwnership"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+    <semanticate:artifact path="metamorphosis/verification/repertoire-recovery-ii-vincent-price/baseline.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="Vincent-LegacyMedia" inResponseTo="RecoverVincent" disposition="deferred">
+    <semanticate:obligation>Resolve the retained managed legacy asset identity to its image bytes.</semanticate:obligation>
+    <semanticate:basis>The source supplies an asset digest, original Cabinet ID, alt and dimensions. The current tranche preserves them and explicitly marks the missing presentation. The separate Fandom locator remains a supported remote image.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:assessment>
+  <semanticate:review-request id="Vincent-IndependentReview" inResponseTo="CONSOLIDATION-REPERTOIRE-RECOVERY-II-001" state="independent-acceptance-pending">
+    <semanticate:scope>Review the supported stock lifecycle, recorded preservation-only limits and the already accepted contribution ancestry. Ghost Text behaviour and coupled note retirement remain held.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

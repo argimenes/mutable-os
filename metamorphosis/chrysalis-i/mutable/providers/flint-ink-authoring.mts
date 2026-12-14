@@ -10,8 +10,8 @@ import type { Resource } from '@metamorphosis/chrysalis-i1/application';
 import type { JsonValue, Ref } from '@metamorphosis/chrysalis-i1';
 import { types } from '@metamorphosis/chrysalis-i1/foundation';
 import { editionProperties } from '@metamorphosis/chrysalis-i1/media';
-import { inkBlocks, inkMarks, inkProperties, readInkTabValues } from '@metamorphosis/chrysalis-i1/ink-repertoire';
-import { inkChildrenAllowed, inkCreateTypes, inkDelete, inkInsert } from '@metamorphosis/chrysalis-i1/ink-repertoire/commands';
+import { inkBlocks, inkMarks, inkNoteEdges, inkNoteRoles, inkOwnedRoles, inkProperties, isInkWebLocator, readInkTabValues } from '@metamorphosis/chrysalis-i1/ink-repertoire';
+import { inkAddNote, inkChildrenAllowed, inkCreateTypes, inkDelete, inkInsert } from '@metamorphosis/chrysalis-i1/ink-repertoire/commands';
 import { appendElement, appendActionButton } from '@metamorphosis/chrysalis-i1/container/html';
 import type { FlintTabs } from './flint-tabs.mts';
 
@@ -20,6 +20,7 @@ const markLabels = new Map<string, string>([
   [editionProperties.italics, 'Italic'], [types.italic, 'Italic'], [inkMarks.colour, 'Foreground colour'],
   [inkMarks.highlight, 'Source highlight'], [editionProperties.entityReference, 'Entity reference'],
   [inkMarks.initialis, 'Initialis settings'],
+  [inkMarks.background, 'Background colour'], [inkMarks.url, 'URL reference'],
 ]);
 
 function labelField(host: HTMLElement, text: string, control: HTMLInputElement | HTMLSelectElement) {
@@ -67,7 +68,7 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     labelField(host, label, input);
     return input;
   }
-  function renderStructure(lease: Resource, target: Ref, blockType: string) {
+  function renderStructure(lease: Resource, target: Ref, blockType: string, players: readonly Ref[]) {
     const group = appendElement('fieldset', body);
     appendElement('legend', group, 'Structure');
     const insert = doc.createElement('select');
@@ -76,11 +77,20 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     if (insert.options.length) {
       labelField(group, 'New Block type', insert);
       const imageUrl = textField(group, 'New image URL');
-      imageUrl.parentElement!.hidden = true;
-      insert.onchange = () => { imageUrl.parentElement!.hidden = insert.value !== inkBlocks.image; };
+      const videoUrl = textField(group, 'New video URL');
+      const player = playerField(group, players, 'New referenced player');
+      function switchInput() {
+        imageUrl.parentElement!.hidden = insert.value !== inkBlocks.image;
+        videoUrl.parentElement!.hidden = insert.value !== inkBlocks.video;
+        player.parentElement!.hidden = insert.value !== inkBlocks.resource;
+      }
+      insert.onchange = switchInput;
+      switchInput();
       appendActionButton(group, 'Insert Block', () => run(() => {
-        const args = insert.value === inkBlocks.image ? { type: insert.value, url: imageUrl.value.trim() }
-          : { type: insert.value };
+        const type = insert.value;
+        const args = type === inkBlocks.image ? { type, url: imageUrl.value.trim() }
+          : type === inkBlocks.video ? { type, url: videoUrl.value.trim() }
+            : type === inkBlocks.resource ? { type, player: player.value } : { type };
         lease.dispatch(target, inkInsert, args, { epoch: lease.epoch, revision: lease.revision });
       }));
     }
@@ -96,6 +106,12 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
       if (!siblings[index + offset]) continue;
       appendActionButton(group, label, () => run(() => lease.moveChild(position.parent, position.role, target, index + offset)));
     }
+  }
+  function playerField(host: HTMLElement, players: readonly Ref[], text: string) {
+    const select = doc.createElement('select');
+    for (const ref of players) select.add(new Option(ref.id, ref.id));
+    labelField(host, text, select);
+    return select;
   }
   function renderTabFields(lease: Resource, target: Ref) {
     const parent = lease.parent(target)?.parent;
@@ -127,10 +143,18 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     renderPropertyField(lease, target, 'Indent', inkProperties.indent, value => Number(value));
     renderPropertyField(lease, target, 'Alignment', 'mutable/block-alignment@1');
     const markKind = doc.createElement('select');
-    for (const type of [editionProperties.italics, inkMarks.colour, inkMarks.highlight])
+    for (const type of [editionProperties.italics, inkMarks.colour, inkMarks.highlight, inkMarks.background, inkMarks.url])
       markKind.add(new Option(markLabels.get(type), type));
     labelField(body, 'New range mark', markKind);
     const colour = textField(body, 'Foreground', 'red');
+    const background = textField(body, 'Background', 'yellow');
+    const locator = textField(body, 'Reference URL');
+    function markValue(type: string) {
+      if (type === inkMarks.colour) return colour.value.trim();
+      if (type === inkMarks.background) return background.value.trim();
+      if (type === inkMarks.url) return locator.value.trim();
+      return true;
+    }
     const add = appendActionButton(body, 'Mark selected text', () => run(() => {
       const capture = tabs.currentEdition()?.captureSelection(lifetime);
       const selection = capture?.selection;
@@ -139,7 +163,7 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
       lease.semantics.dispatch({
         kind: 'createProperty', type,
         owner: { kind: 'block', block: selection.block },
-        value: type === inkMarks.colour ? colour.value.trim() : true,
+        value: markValue(type),
         segments: [{ block: selection.block, anchor: { kind: 'range', start: selection.start, end: selection.end } }],
       }, lease.revision, lifetime);
       targetId = selection.block;
@@ -152,7 +176,6 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     if (!headers.size) return;
     for (const [id, header] of headers) marks.add(new Option(markLabels.get(header.type) + ' ' + id, id));
     if (selectedMarkId && headers.has(selectedMarkId)) marks.value = selectedMarkId;
-    marks.onchange = () => { selectedMarkId = marks.value; };
     labelField(body, 'Existing range mark', marks);
     appendActionButton(body, 'Remove range mark', () => run(() => {
       lease.semantics.dispatch({ kind: 'removeProperty', property: Number(marks.value) }, lease.revision, lifetime);
@@ -162,6 +185,23 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
       lease.semantics.dispatch({ kind: 'updateProperty', property: Number(marks.value), value: colour.value.trim() },
         lease.revision, lifetime);
     }));
+    appendActionButton(body, 'Apply background or URL to mark', () => run(() => {
+      const type = headers.get(marks.value)?.type;
+      if (type !== inkMarks.url && type !== inkMarks.background) throw Error('Choose a background or URL mark');
+      lease.semantics.dispatch({ kind: 'updateProperty', property: Number(marks.value), value: markValue(type) }, lease.revision, lifetime);
+    }));
+    const link = appendElement('a', body, 'Follow selected URL');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    function refreshSelectedUrl() {
+      const active = headers.get(marks.value);
+      const address = active?.type === inkMarks.url && isInkWebLocator(active.value) ? active.value : undefined;
+      link.hidden = !address;
+      if (address) link.href = address;
+      else link.removeAttribute('href');
+    }
+    marks.onchange = () => { selectedMarkId = marks.value; refreshSelectedUrl(); };
+    refreshSelectedUrl();
     const move = appendActionButton(body, 'Move mark to selection', () => run(() => {
       const selection = tabs.currentEdition()?.captureSelection(lifetime);
       const property = lease.semantics.property(Number(marks.value));
@@ -175,6 +215,39 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     }));
     move.onpointerdown = event => event.preventDefault();
   }
+  /** Show exact source points for the chosen note. Creation and unlinking change
+   * only the selected Standoff Property and leave the authored note independent. */
+  /* <site id="ink.edit-note-association" contributes="assertion:VincentLiminalOwnership"/> */
+  function renderNoteFields(lease: Resource, target: Ref) {
+    function pageFor(ref: Ref): string | undefined {
+      let current: Ref | undefined = ref;
+      while (current) {
+        if (lease.type(current) === inkBlocks.page) return current.id;
+        current = lease.parent(current)?.parent;
+      }
+    }
+    const associate = appendActionButton(body, 'Associate note at caret', () => run(() => {
+      const capture = tabs.currentEdition()?.captureSelection(lifetime);
+      const caret = capture?.caret;
+      if (!caret || !capture.current?.()) throw Error('Place the caret in source text first');
+      const source = { owner: lease.owner, id: caret.block };
+      if (lease.type(lease.parent(source)?.parent ?? lease.root) === inkBlocks.notes ||
+          pageFor(source) !== pageFor(target)) throw Error('Choose source text on the note’s Page');
+      lease.semantics.dispatch({ kind: 'createProperty', type: inkMarks.note,
+        owner: { kind: 'block', block: caret.block }, value: target.id,
+        segments: [{ block: caret.block, anchor: { kind: 'point', at: caret.at, affinity: 'after' } }],
+      }, lease.revision, lifetime);
+    }));
+    associate.onpointerdown = event => event.preventDefault();
+    for (const header of lease.semantics.headers(inkMarks.note)) {
+      if (header.value !== target.id) continue;
+      const point = lease.semantics.property(header.id)?.segments[0];
+      if (!point || point.anchor.kind !== 'point') continue;
+      appendActionButton(body, 'Unlink ' + point.block + ' at ' + point.anchor.at, () => run(() => {
+        lease.semantics.dispatch({ kind: 'removeProperty', property: header.id }, lease.revision, lifetime);
+      }));
+    }
+  }
   function renderPanel() {
     body.replaceChildren();
     let lease: Resource;
@@ -187,11 +260,15 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     presentedLease = lease;
     const select = doc.createElement('select');
     const refs = new Map<string, Ref>();
+    const players: Ref[] = [];
     function appendBlock(ref: Ref, depth: number) {
       refs.set(ref.id, ref);
-      const label = blockLabels.get(lease.type(ref)) ?? (depth ? 'Block' : 'Document');
+      const type = lease.type(ref);
+      const label = blockLabels.get(type) ?? (type === inkBlocks.notes ? 'Note edge' : depth ? 'Block' : 'Document');
       select.add(new Option('  '.repeat(depth) + label, ref.id));
-      for (const child of lease.targets(ref, 'content')) appendBlock(child, depth + 1);
+      if (type === inkBlocks.video) players.push(ref);
+      for (const role of inkOwnedRoles(type))
+        for (const child of lease.targets(ref, role)) appendBlock(child, depth + 1);
     }
     appendBlock(lease.root, 0);
     const selected = refs.get(targetId ?? tabs.currentTarget()?.id ?? '') ?? lease.root;
@@ -200,11 +277,34 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     select.onchange = () => { targetId = select.value; renderPanel(); };
     appendActionButton(body, 'Refresh Blocks', () => { targetId = undefined; renderPanel(); });
     const type = lease.type(selected);
-    renderStructure(lease, selected, type);
+    renderStructure(lease, selected, type, players);
+    if (type === inkBlocks.page) {
+      const edge = doc.createElement('select');
+      inkNoteEdges.forEach((role, index) => edge.add(new Option(Object.values(inkNoteRoles)[index], role)));
+      labelField(body, 'Note edge', edge);
+      appendActionButton(body, 'Create edge note', () => run(() => {
+        lease.dispatch(selected, inkAddNote, { role: edge.value }, { epoch: lease.epoch, revision: lease.revision });
+      }));
+    }
     if (type === inkBlocks.tab) renderTabFields(lease, selected);
     if (type === inkBlocks.cell) renderPropertyField(lease, selected, 'Cell width', inkProperties.cellWidth);
     if (type === inkBlocks.image) renderPropertyField(lease, selected, 'Image source', inkProperties.image);
-    if (type === types.text) renderTextFields(lease, selected);
+    if (type === inkBlocks.video) renderPropertyField(lease, selected, 'Video source', inkProperties.video);
+    if (type === inkBlocks.resource) {
+      const player = playerField(body, players, 'Referenced player');
+      player.value = String(lease.blockProperties(selected).find(p => p.type === inkProperties.playerReference)?.value ?? '');
+      appendActionButton(body, 'Apply referenced player', () => run(() =>
+        editBlock(lease, selected, inkProperties.playerReference, player.value)));
+    }
+    if (type === inkBlocks.listItem) renderPropertyField(lease, selected, 'Task state', inkProperties.task, value => {
+      if (value !== 'true' && value !== 'false') throw Error('Enter true or false');
+      return value === 'true';
+    });
+    if (type === types.text || type === inkBlocks.listItem) {
+      renderTextFields(lease, selected);
+      const parent = lease.parent(selected)?.parent;
+      if (parent && lease.type(parent) === inkBlocks.notes) renderNoteFields(lease, selected);
+    }
   }
   panel.ontoggle = () => { if (panel.open) renderPanel(); };
 }

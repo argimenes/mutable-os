@@ -1,0 +1,11 @@
+{
+  "browser": "158.0.8127.108",
+  "returnedExactEntity": "10000000-0000-4000-8000-000000000001",
+  "anonymous": true,
+  "memberCount": 17,
+  "executionCount": 3,
+  "peekingWrites": 0,
+  "unrelatedTypingKnowledgeRequests": 0,
+  "unrelatedTypingQueryIo": 0,
+  "unrelatedTypingDetailMutations": 0
+}

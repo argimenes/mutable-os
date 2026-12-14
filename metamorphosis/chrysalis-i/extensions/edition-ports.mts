@@ -146,6 +146,8 @@ export interface PassageCapture {
   entityReferences?(): number;
   /** Original selection interval, absent for a caret. */
   selection?: Passage;
+  /** Original collapsed selection in that Block's scalar gaps, when present. */
+  caret?: Readonly<{ block: string; at: number }>;
   /** Return literal matches at the captured revision in presentation reading order. */
   find(term: string): Passage[];
   /** Human-readable location and current text of a match, refused after a stale capture. */

@@ -37,6 +37,10 @@ export const scholarlyTypes = Object.freeze({
   page: editionProperties.page,
   hyphen: editionProperties.hyphen,
   'text/colour': inkMarks.colour,
+  'text/background-colour': inkMarks.background,
+  'reference/url': inkMarks.url,
+  'liminal/note-anchor': inkMarks.note,
+  'text/ghost': inkMarks.retainedPoint,
   'autocomplete/highlight': inkMarks.highlight,
   'style/character-surface': inkMarks.initialis,
 });
