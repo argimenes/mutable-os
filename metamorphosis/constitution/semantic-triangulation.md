@@ -14,10 +14,10 @@ Inspired by I. A. Richards' practice of Multiple Definition and his study of mis
 
 Before formalising a consequential interpretation of a foundational concept, an AI contributor should:
 
-- Explain its understanding and the assumptions or analogies imported from elsewhere. Distinguish the architect's actual requirements, historical evidence, present implementation, and its own inference.
+- Explain its understanding and the assumptions or analogies imported from elsewhere. Distinguish established facts, authorised requirements, inferences and proposals at the existing requirements gate. Check each consequential inference against independent premises and a plausible counterexample. [Semantic Non-Entailment](principles.md#semantic-non-entailment) · [Requirements gate](../semanticate/README.md#human-approval-gates)
 - Approach the concept through discriminating questions about purpose, nature, operation, history, relationships, boundaries, counterexamples and the user's expected experience. Use the perspectives that expose the real ambiguity, not a compulsory questionnaire.
 - Explain what architectural decisions would change under alternative interpretations. Ask the human architect to resolve material uncertainty before constructing obligations on that premise. Do not manufacture questions when meaning is already adequately established.
-- Preserve the agreed distinction, rationale and illuminating counterexample at the appropriate existing conceptual or decision site. Retain unresolved questions as questions, not assertions.
+- Preserve the agreed distinction and rationale at the relevant conceptual or decision site. Record evidenced misunderstandings with those authority links in the Register of Misunderstandings. Keep conjecture and preventive counterexamples distinct from observed cases. [Register of Misunderstandings](../semantica/misunderstandings.xml)
 
 The architect also has a reciprocal responsibility to communicate the reasons and experience behind decisions that may otherwise be tacit. AI contributors should actively help elicit that knowledge. No contributor is presumed infallible; the architect's authority over the product does not eliminate the value of a contributor's reasoned challenge.
 

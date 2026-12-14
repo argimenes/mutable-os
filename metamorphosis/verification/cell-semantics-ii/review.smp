@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Character occurrence: ../../ontology/domain-foundations.md#cell-and-character-positions.
+     Affinity: ../../ontology/glossary.md#term-affinity.
+     Semantic Non-Entailment: ../../ontology/glossary.md#principle-semantic-non-entailment. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="CSII-ArchitecturalReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="CELL-SEMANTICS-II-001" phase="review">
+  <semanticate:baseline role="accepted-runtime-reference" repository="argimenes/mutable-os"
+      revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416"/>
+  <semanticate:baseline role="accepted-review" repository="argimenes/mutable-os"
+      revision="3e0a1ecaf3058fa411e37557801d93201086210a"/>
+  <semanticate:baseline role="candidate-executable" repository="argimenes/mutable-os"
+      revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b"/>
+
+  <semanticate:acknowledgement id="CSII-ApprovedRequirements" inResponseTo="RequirementsReading">
+    <semanticate:authority>The Human Architect submitted the commission with “Read and execute” after the requirements and bounded qualification scopes were explicitly identified. CSII-BaselineAssessment, CSII-CharacterWitnessAssessment and CSII-InterimAssessment kept the scope and directed the separation of direct addressing, mounted validation and demand measurement.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/cell-semantics-ii/commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="CSII-BoundedWitnessScope" inResponseTo="CSII-QualificationApproval" approvedBy="HumanArchitect">
+    <semanticate:authority>The submitted commission records approval of the representative qualification plan. The Architect confirmed continued execution within that scope.</semanticate:authority>
+    <semanticate:methods>Existing Node and browser runners, three focused SDK and writer cases, matched performance measurements and baseline comparison for an adverse result.</semanticate:methods>
+    <semanticate:scope>Unicode character examples, explicit range and point placement, preserved interior anchors, Undo and Redo, manual Save and cold reopening, and focused ordinary typing and annotation work.</semanticate:scope>
+    <semanticate:deliverables>Actual results and their limits, compact reproducible evidence and this reciprocal review.</semanticate:deliverables>
+    <semanticate:exclusions>Broader Unicode and platform certification, real Cabinet mutation, migration and Annotation Drawer work remain outside the plan.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+
+  <semanticate:observation id="CSII-ConstructionBaseline" inResponseTo="EstablishCorrectionBaseline">
+    <semanticate:record>Local and remote main resolved to the accepted runtime reference. The previously accepted review is the immediate parent of the candidate implementation on feature/cell-semantics-ii. Its tree changes from the runtime reference are documentation only. The branch preserves prior review and governance in its ancestry.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/cell-semantics-ii/review.md"/>
+  </semanticate:observation>
+
+  <semanticate:fulfilment id="CSII-SharedCharacterBoundary" inResponseTo="RealiseCharacterBoundary" state="delivered">
+    <semanticate:outcome>readCharacterStandoff gives ordinary SDK callers a count, logical character access, neighbouring gaps and revision-checked anchor translation. Its characterAt(1) selects X after each of the tested ASCII, precomposed, decomposed, supplementary and joined characters. The witness uses character units directly. The mounted Atlas witness separately shows refusal of a partial native selection and admission of the exact whole-character selection. Flint Ink and Edition authoring use the same shared view. The scalar SDK remains available for established compatibility, geometry, retrieval and legacy translation.</semanticate:outcome>
+    <semanticate:bind ref="assertion:CellCharacterAbstraction"/>
+    <semanticate:bind ref="assertion:CharacterBoundaryCoherence"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/sdk/character-standoff.ts"/>
+    <semanticate:witness ref="evidence:CSIICharacterWriter" revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b" locator="metamorphosis/semantica/evidence.xml"/>
+    <semanticate:witness ref="evidence:CSIICharacterBrowserBaseline" revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416" locator="metamorphosis/semantica/evidence.xml"/>
+    <semanticate:witness ref="evidence:CSIICharacterBrowser" revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b" locator="metamorphosis/semantica/evidence.xml"/>
+  </semanticate:fulfilment>
+
+  <semanticate:fulfilment id="CSII-ExactAnchors" inResponseTo="PreserveExactAnchors" state="delivered">
+    <semanticate:outcome>The combining insertion witness preserves the base-only range and before-affinity point inside the new character. The coincident after-affinity point moves to the next character boundary. Undo, Redo and cold reconstruction preserve exact wire data. Supported value changes and removal require no repair. The stock Flint witness moves a note link to an explicit caret and saves the same Property and segment IDs with the same affinity. Core, native wire and authored source policy retain their established roles.</semanticate:outcome>
+    <semanticate:bind ref="assertion:CellCoordinateContinuity"/>
+    <semanticate:bind ref="assertion:CharacterAnchorEditAdmission"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/test/character-standoff.test.mjs"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/qualification/repertoire-recovery-ii-vincent-price/browser.mjs"/>
+  </semanticate:fulfilment>
+
+  <semanticate:evidence id="CSII-QualifiedCandidate" inResponseTo="QualifyAndRecord" state="observed"
+      revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b" locator="metamorphosis/verification/cell-semantics-ii/review.md">
+    <semanticate:record>TypeScript, 37 affected Node checks, both mounted Chrome checks and Semantica validation passed. A broad serial suite's route-observer teardown failure reproduced at the accepted baseline. An initial temporary Cabinet establishment refusal passed on serial retry. Node measured ASCII typing at a 0.003 ms median before and after, and long multi-scalar typing at 0.009 ms before and after. Cold annotation medians were 0.010 to 0.101 ms for ASCII and 0.009 to 3.269 ms for the 14,401-scalar Block. Twenty repeated inspections of the same long source took 0.036 ms with a retained table and 68.664 ms with fresh segmentation per request. The weak per-editor table has no subscription and is checked against the source and owner revision on demand. These are scoped observations.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/cell-semantics-ii/performance.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/cell-semantics-ii.xml"/>
+    <semanticate:artifact path="metamorphosis/semantica/misunderstandings.xml" locator="MI-001 candidate resolution"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md" locator="DW-011"/>
+  </semanticate:evidence>
+
+  <semanticate:fulfilment id="CSII-ChatDirective" inResponseTo="SemanticateDialogueContinuity" state="delivered">
+    <semanticate:outcome>The standing convention and protocol guidance require Semanticate for actual VS Code Chat exchanges. The construction acknowledgement, progress, interim dispositions and final review used semantic acts.</semanticate:outcome>
+    <semanticate:artifact path="AGENTS.md"/>
+    <semanticate:artifact path="metamorphosis/semanticate/README.md" locator="chat-exchanges"/>
+  </semanticate:fulfilment>
+
+  <semanticate:review-request id="CSII-IndependentAcceptance" inResponseTo="CELL-SEMANTICS-II-001" state="independent-acceptance-pending">
+    <semanticate:scope>Assess the shared character contract, exact-anchor preservation and cold request trade-off at the executable candidate. DW-011 retains its hold until independent Cell acceptance and explicit Drawer construction authority.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

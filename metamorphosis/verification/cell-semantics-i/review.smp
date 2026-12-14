@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Character occurrence: ../../ontology/domain-foundations.md#cell-and-character-positions.
+     Affinity: ../../ontology/glossary.md#term-affinity.
+     Semantic Non-Entailment: ../../ontology/glossary.md#principle-semantic-non-entailment. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="CELL-SEMANTICS-I-REVIEW" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="CELL-SEMANTICS-I-001" phase="review">
+  <semanticate:baseline role="accepted-trunk" repository="argimenes/mutable-os"
+      revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416"/>
+  <semanticate:baseline role="discovery-reference" repository="argimenes/mutable-os"
+      revision="3c84bd24d9911e463343b9b40941e24e45100c84"/>
+  <semanticate:baseline role="docs-review-content" repository="argimenes/mutable-os"
+      revision="4594d2a03b891870b61044d7100ba2a25360d35e"/>
+
+  <semanticate:acknowledgement id="CSI-HumanApproval" inResponseTo="RequirementsReading">
+    <semanticate:authority>The Human Architect's 14 December 2026 submission approved the requirements interpretation, the Register of Misunderstandings and taxonomy, and Semantic Non-Entailment. The authorised work is this focused investigation and governance documentation.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/cell-semantics-i/commission.smp"/>
+  </semanticate:acknowledgement>
+
+  <semanticate:observation id="CSI-MeaningAndEvidence" inResponseTo="EstablishCellMeaning">
+    <semanticate:authority>The clarified domain Cell represents a logical character occurrence. Ordinary Standoff addresses those occurrences and the gaps between them. ADR-001 independently establishes ephemeral Cell identity. The 9 December decision accepts the scalar-bearing foundational checkpoint as a design and regression baseline.</semanticate:authority>
+    <semanticate:record>Source shows indexed in-stream SPANs in original Codex, code-point Cells and inclusive endpoints in hand-coded Codex, compact code-point or retained-slot coordinates with inclusive ranges in Mutable I, and scalar gaps with half-open ranges and tagged points in Chrysalis. The v1 converter requires known provenance for the inclusive-to-half-open transformation. Native schema 2 extends topology and ownership while retaining scalar addressing.</semanticate:record>
+    <semanticate:record>The earliest explicit scalar proposal located in the searched Chrysalis lineage is ADR-008 in 6bd36e76ea10277b469a43aa4b11cf2639180eab. It records identity stability, surrogate integrity and grapheme-safe gestures as distinct concerns. The scalar-bearing implementation and typed SDK followed. ADR-008 remains proposed in the decision register. The review located no separate human decision adopting scalar as the ordinary domain character. The origin of that conceptual equation remains open.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/cell-semantics-i/review.md"/>
+    <semanticate:artifact path="metamorphosis/ontology/domain-foundations.md"/>
+    <semanticate:witness ref="evidence:SEI.DotNetAnchorExcerpt" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" locator="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+    <semanticate:witness ref="evidence:SEI.HandAnchorExcerpt" revision="27dbf3825ee8226e8927342a038feeaef8e55208" locator="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+    <semanticate:witness ref="evidence:SEI.V1AnchorProvenance" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+  </semanticate:observation>
+
+  <semanticate:assessment id="CSI-MinimumCorrection" inResponseTo="RecommendMinimumCorrection" disposition="investigate">
+    <semanticate:obligation>Give ordinary annotation callers character boundaries while conserving exact authored targets, affinity, identity, source text, render navigation, native history and manual Save.</semanticate:obligation>
+    <semanticate:basis>One synthetic combining insertion left a base-only range and a before-affinity point inside a displayed character. The after-affinity point moved to the next gap. Cold reconstruction preserved exact anchors and emitted identical bytes. A character-facing translation can preserve the scalar foundation where exact images exist. Existing interior anchors disprove the sufficiency of blindly translating or renumbering every endpoint. Replacing internal Cells would leave this compatibility case open. No required Core change or migration has been established.</semanticate:basis>
+    <semanticate:bind ref="assertion:CellCharacterAbstraction"/>
+    <semanticate:bind ref="assertion:CellCoordinateContinuity"/>
+    <semanticate:artifact path="metamorphosis/verification/cell-semantics-i/candidate.xml"/>
+  </semanticate:assessment>
+
+  <semanticate:fulfilment id="CSI-MisunderstandingMemory" inResponseTo="EstablishMisunderstandingRegister" state="delivered">
+    <semanticate:outcome>MI-001 records the evidenced scalar equation and the limit of the historical authority search. MI-002 records the confirmed Document and Entity Reference correction. MI-003 preserves the Phase II correction of the Cell-to-SPAN assumption. Each entry retains a belief, commentary with evidence and an authoritative correction. The open taxonomy and standing maintenance instructions are in place.</semanticate:outcome>
+    <semanticate:bind ref="assertion:MisunderstandingMemory"/>
+    <semanticate:artifact path="metamorphosis/semantica/misunderstandings.xml"/>
+    <semanticate:artifact path="AGENTS.md"/>
+  </semanticate:fulfilment>
+
+  <semanticate:fulfilment id="CSI-InferenceGovernance" inResponseTo="InferenceDiscipline" state="delivered">
+    <semanticate:outcome>Semantic Non-Entailment is recorded in the Constitution and ontology. The existing requirements gate distinguishes fact, authority, inference and proposal and calls for independent premises and a plausible counterexample when the inference is consequential. The Text Label counterexample separates visual renderer reuse from authored identity and authority. The current renderer's source requirements constrain reuse in practice.</semanticate:outcome>
+    <semanticate:bind ref="assertion:RespectSemanticNonEntailment"/>
+    <semanticate:bind ref="assertion:ConsequentialInferenceAdmission"/>
+    <semanticate:artifact path="metamorphosis/constitution/principles.md"/>
+    <semanticate:artifact path="metamorphosis/ontology/glossary.md"/>
+    <semanticate:artifact path="metamorphosis/semanticate/README.md"/>
+  </semanticate:fulfilment>
+
+  <semanticate:evidence id="CSI-Observation" inResponseTo="EstablishCellMeaning" state="observed"
+      revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416" locator="metamorphosis/verification/cell-semantics-i/observation.md">
+    <semanticate:record>On Node 22.12.0 the five text examples and one in-memory insertion exercised the production coordinate APIs, point affinity and the wire capture and reconstruction path. The recorded command reproduced all six rows. Browser behaviour was source-traced. Native UI, Cabinet operation, migration, timing and broader runtime qualification were outside this observation.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:evidence id="CSI-DocsChecks" inResponseTo="InferenceDiscipline" state="observed"
+      revision="4594d2a03b891870b61044d7100ba2a25360d35e" locator="metamorphosis/verification/cell-semantics-i/review.md">
+    <semanticate:record>The review content is committed on docs/cell-semantics-i, based on the independently verified local and remote main checkpoint. The original attachments match byte for byte. The existing repository validator passed. Focused checks verified well-formed XML, the four commission mandates and ten stable candidate IDs, ontology and scenario bindings, all three register triples and eight taxonomy tags, and the new evidence bindings and local links. Git diff checks passed.</semanticate:record>
+  </semanticate:evidence>
+
+  <semanticate:proposal id="CSI-NextDisposition" inResponseTo="RecommendMinimumCorrection">
+    <semanticate:meaning>Decide the ordinary logical character boundary policy and the disposition of exact saved interior anchors. Consider extended grapheme boundaries with an explicit reproducibility and tailoring policy. Preserve exact interior anchors and disclose the limits of ordinary adjustment until explicit retargeting or separate finer addressing is authorised. If the policy is approved, consider a narrow shared character-facing translation over existing offsets, with a separately approved bounded qualification plan.</semanticate:meaning>
+    <semanticate:meaning>DW-011 records the Drawer hold. The editorial design, focus retention, invocation-region dismissal and Escape decisions remain applicable. Resumption requires Cell disposition and construction authority.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="CSI-ArchitecturalReview" inResponseTo="CELL-SEMANTICS-I-001" state="independent-acceptance-pending">
+    <semanticate:scope>Review the findings, the governance record and the proposed policy decisions. Any subsequent runtime construction, migration or qualification requires a separate decision.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

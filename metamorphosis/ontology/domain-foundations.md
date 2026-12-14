@@ -20,6 +20,12 @@ A transclusion is intentionally a **bound image** of a source Block (progenitor)
 
 An author's intentional division of a TextBlock into two Blocks creates two distinct logical Blocks; the two pieces may initially be adjacent. A presentation engine that shows one logical TextBlock over multiple pages or visual containers has not thereby created two logical Blocks. The topology of representation need not be the topology of composition.
 
+### Cell and character positions
+
+A Cell abstracts one logical character occurrence. Ordinary Standoff addressing refers to default Unicode extended grapheme clusters and the gaps between them within the target text. Consumers can use these positions without resolving the text's encoding. A specialised annotation can use finer addressing through an explicitly authorised contract. A materialised Cell's identity belongs to its projection lifetime. Authored anchors and mark identities survive reopening independently of those objects.
+
+The Chrysalis [scalar Cell projection](glossary.md#term-cell), writer and native wire retain their scalar units. The ordinary character-facing view derives exact images against one live Block revision. A stored endpoint inside a character has no exact ordinary image. Preserve the source anchor, its affinity and the mark's identity through edits, history and Save. Inspection, supported value edits and removal remain available. Retargeting requires an explicit eligible destination. [Cell Semantics II acceptance](../decisions/register.md#cell-semantics-ii-acceptance) · [Character-facing SDK](../chrysalis-i/sdk/character-standoff.ts)
+
 ## 2. Standoff: the same mark in two different worlds
 
 A Standoff Property is **external markup anchored by reference and not by content hierarchy**. It is a mark on a text run carrying an intention, which may or may not be visualised. Stylistic, semantic and temporary uses share this fundamental nature. Overlap is possible because the marks do not live inside the text run. An author's bold mark and an Entity reference have equal structural legitimacy as marks; the semantic significance of one does not confer higher structural privilege. Two independent Entity reference annotations can coexist even when their interpretations differ. The renderer or an explicitly scoped extension may have its own presentation policy; that policy must not masquerade as a universal epistemic or structural rule.

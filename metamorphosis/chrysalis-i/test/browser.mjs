@@ -70,6 +70,25 @@ try {
   assert.equal(await field.textContent(), original);
   await page.getByRole('button', { name: 'Remove Blue range 3' }).click();
   await page.locator('.trial-blue').nth(1).waitFor({ state: 'detached' });
+  // A native selection can express a UTF-16 gap inside a displayed character.
+  // Ordinary annotation must refuse that partial selection without moving it.
+  await field.focus();
+  await setDirectedUtf16Selection(0, 0);
+  await page.keyboard.insertText('e\u0301');
+  const blueBefore = await page.getByRole('button', { name: /Remove Blue range/ }).count();
+  await setDirectedUtf16Selection(1, 0);
+  await page.getByRole('button', { name: 'Mark Blue' }).click();
+  assert.match(await page.locator('output').textContent(), /inside a character/);
+  assert.equal(await page.getByRole('button', { name: /Remove Blue range/ }).count(),
+    blueBefore, 'ordinary annotation must refuse a partial grapheme');
+  assert.deepEqual(await field.evaluate(() => [getSelection().anchorOffset, getSelection().focusOffset]), [1, 0]);
+  await setDirectedUtf16Selection(2, 0);
+  await page.getByRole('button', { name: 'Mark Blue' }).click();
+  await page.getByRole('button', { name: /Remove Blue range/ }).nth(blueBefore).waitFor();
+  assert.equal(await page.getByRole('button', { name: /Remove Blue range/ }).count(), blueBefore + 1);
+  await page.keyboard.press('Meta+z');
+  await page.keyboard.press('Meta+z');
+  assert.equal(await field.textContent(), original);
   await field.focus();
   await setDirectedUtf16Selection(0, 0);
   const debugSession = await page.context().newCDPSession(page);

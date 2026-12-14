@@ -88,6 +88,18 @@ The human architect's disposition of substantial inferred architectural work or 
 
 An extension may specialise its presentation or behaviour for a fundamental Instrument through a stable, explicit contract. Application and extension implementations remain independent, and Core stays independent of their identities and private state. For example, an annotation type may contribute a label through the Annotation Drawer's declared contract. [Constitutional principle](../constitution/principles.md#explicit-instrument-awareness)
 
+<a id="principle-semantic-non-entailment"></a>
+
+### Semantic Non-Entailment
+
+Shared representation, behaviour, structure or capability requires independent grounds before it can support a claim of shared identity, ownership, authority, lifetime or obligations. The same discipline applies to inferences from internal encoding to intended public meaning. [Constitutional principle](../constitution/principles.md#semantic-non-entailment)
+
+<a id="term-register-of-misunderstandings"></a>
+
+### Register of Misunderstandings
+
+A record of evidenced mistaken beliefs, explanatory commentary and authorised corrections. Each entry retains its evidence and links to the definition or decision that governs the corrected meaning. [Register and taxonomy](../semantica/misunderstandings.xml)
+
 ## Implementation glossary
 
 The identifiers below are stable link targets for source comments and specifications. Coordinate examples describe the Chrysalis implementation. The historical vocabulary above retains the meanings used in earlier investigations.
@@ -108,7 +120,7 @@ One 16-bit element of a JavaScript string. A supplementary scalar uses two units
 
 ### Text gap
 
-A boundary between successive units, including the start and end. In a Block containing n scalars, legal scalar gaps run from 0 through n. The interval [start, end) includes the scalar at start and excludes the scalar at end.
+A boundary between successive units, including the start and end. In the current Chrysalis SDK, a Block containing n scalars has legal scalar gaps from 0 through n. The interval [start, end) includes the scalar at start and excludes the scalar at end. The intended ordinary Standoff gap is between logical characters. [Cell and character positions](domain-foundations.md#cell-and-character-positions)
 
 <a id="term-coordinates"></a>
 
@@ -126,7 +138,7 @@ One bounded string in the TextBuffer directory, with its own index of supplement
 
 ### Chrysalis Cell
 
-A Cell gives a reader a stable way to refer to one occurrence of a Unicode scalar as surrounding text changes. For example, the two equal letters in “aa” have separate identities. A projection represents each requested identity with a frozen object. Reading a missing slot creates the remaining missing objects in its bounded page. After an edit the same page can contain old identities and unmaterialised slots. A surviving scalar keeps its Cell across edits in that projection. Separate projections may give it different objects.
+The current Chrysalis Cell projection gives a reader a stable way to refer to one occurrence of a Unicode scalar as surrounding text changes. For example, the two equal letters in “aa” have separate identities. A projection represents each requested identity with a frozen object. Reading a missing slot creates the remaining missing objects in its bounded page. After an edit the same page can contain old identities and unmaterialised slots. A surviving scalar keeps its Cell across edits in that projection. Separate projections may give it different objects. The domain Cell abstracts a logical character occurrence and has ephemeral identity. [Cell and character positions](domain-foundations.md#cell-and-character-positions) · [Register of Misunderstandings](../semantica/misunderstandings.xml)
 
 <a id="term-page"></a>
 

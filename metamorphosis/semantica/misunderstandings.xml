@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Register of Misunderstandings: ../ontology/glossary.md#term-register-of-misunderstandings.
+     Semantic Non-Entailment: ../ontology/glossary.md#principle-semantic-non-entailment. -->
+<misunderstandings>
+  <taxonomy xml:id="taxonomy">
+    <note>Use any number of applicable tags, including none. Extend the taxonomy when evidenced cases warrant it. Tags describe how a belief differs from the corrected meaning. Causes require their own evidence.</note>
+    <category id="ontological-conflation">Distinct kinds of thing treated as identical.</category>
+    <category id="semantic-narrowing">One implementation or instance mistaken for the full concept.</category>
+    <category id="semantic-inflation">Unnecessary obligations attributed to a concept.</category>
+    <category id="false-entailment">An architectural relationship inferred without sufficient premises.</category>
+    <category id="contextual-transference">A rule carried over from a context where different duties apply.</category>
+    <category id="reification">A transient representation treated as an independent entity.</category>
+    <category id="descriptive-normative-confusion">Observed behaviour mistaken for authorised meaning.</category>
+    <category id="hypothetical-actual-confusion">A conceivable problem treated as an established defect.</category>
+  </taxonomy>
+  <note>Use an entry for an evidenced misunderstanding with an authorised correction. Preserve it after implementation changes and append a resolution locator when available. Open interpretations belong in the relevant review. Authority remains with the linked definition or decision.</note>
+
+  <entry xml:id="MI-001" recorded="2026-12-14" tags="semantic-narrowing"
+         concept="../ontology/glossary.md#term-cell">
+    <belief>The individual Unicode scalar is the Cell's domain unit and the ordinary unit of Standoff addressing.</belief>
+    <commentary>The current Chrysalis projection and SDK make this equation plausible. ADR-008 proposed scalar stability and grapheme-safe edits as separate decisions, and the foundational checkpoint using scalars received broad acceptance. The earliest documented scalar proposal and implementation are known. The origin of the equation as a domain interpretation and any separate authorisation of it remain unestablished. The same-looking accented letter can occupy either one or two of today's scalar slots.
+      <source locator="../verification/cell-semantics-i/review.md#authority-of-the-scalar-contract" />
+      <source locator="https://github.com/argimenes/mutable-os/blob/50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416/metamorphosis/ontology/glossary.md#term-cell" />
+    </commentary>
+    <correction authority="../ontology/domain-foundations.md#cell-and-character-positions"
+                decision="../decisions/register.md#cell-semantics-i">A domain Cell abstracts a logical character occurrence. Ordinary Standoff uses character positions and the gaps between them. The scalar Cell projection has a separately documented implementation contract. Character-boundary policy and any runtime remedy remain for architectural decision.</correction>
+  </entry>
+
+  <entry xml:id="MI-002" recorded="2026-12-14" tags="contextual-transference false-entailment"
+         concept="../ontology/glossary.md#concept-standoff-property">
+    <belief>An unresolved Entity target compromises the referencing Document's validity and has to be resolved before editing or Save.</belief>
+    <commentary>A database foreign-key analogy extended canonical integrity across two independent authorities. The analogy was plausible because authored marks use exact Entity identities. A Document whose previously chosen referent is later unavailable is the distinguishing case.
+      <source locator="../constitution/semantic-triangulation.md#a-practical-witness-reference-versus-foreign-key" />
+      <source locator="../semantica/revisions/emergence-iib.xml" record="HistoricalReferenceContinuity" />
+    </commentary>
+    <correction authority="../ontology/domain-foundations.md#3-two-sovereign-domains"
+                decision="../semantica/revisions/emergence-iib-final.xml" record="SemanticReferentIdentity ReferenceMutabilityContinuity DocumentReferentialIndependence">Faithfully record the exact chosen Entity identity at creation or explicit reassignment. Later absence, retirement or unavailability leaves the Document valid, editable and saveable and preserves the authored reference. Knowledge may report the unavailability under its own authority.</correction>
+  </entry>
+
+  <entry xml:id="MI-003" recorded="2026-12-14" tags="false-entailment semantic-inflation"
+         concept="../ontology/glossary.md#term-cell">
+    <belief>A resident Cell and its one-to-many mapping to DOM SPANs should be the foundational link between all presentations of a Block.</belief>
+    <commentary>The Phase II directive records and corrects an earlier Cell-to-SPAN cardinality assumption. A shared resident Cell across SPANs was considered possible. A search excerpt using plain text and an SVG projection illustrate why making that possibility foundational would overconstrain presentation.
+      <source locator="../constitution/phase-ii-directive.md#7-correct-an-earlier-assumption-about-cell-to-span-cardinality" />
+      <source locator="../constitution/semantica.md#development-lifecycle" />
+    </commentary>
+    <correction authority="../constitution/phase-ii-directive.md#7-correct-an-earlier-assumption-about-cell-to-span-cardinality"
+                decision="../decisions/register.md#adr-001--cells-belong-to-a-materialisation--approved">The foundational relation is between a Block and its occurrences or projections. A projection may materialise its own Cells, share them where appropriate, or render without Cells. Persistent mark identity is independent of a particular presentation.</correction>
+  </entry>
+  <resolution entry="MI-001" status="accepted"
+              revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b"
+              locator="../verification/cell-semantics-ii/acceptance.md"
+              evidence="CSIICharacterWriter CSIICharacterBrowser">
+    The Human Architect accepted revision-bound character addressing over the native scalar writer under CSII-CONSOLIDATION-001. The exact historical anchors, the original triple and its historical authority limits remain available.
+  </resolution>
+</misunderstandings>

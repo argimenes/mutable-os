@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Architect-supplied candidate semantics for review; not implementation proof.
+     Reconcile references with the existing ontology. The intended meaning of
+     Cells has been clarified by the Architect; the implementation policy,
+     precise segmentation and remediation remain open for review.
+     Governance mandates are authorised by the companion commission. -->
+<revision id="CellSemanticsI" language="Semantica" version="0.3.1-experimental"
+          baseline="3c84bd24d9911e463343b9b40941e24e45100c84">
+  <assertion id="CellCharacterAbstraction" concerns="concept:ConservationOfIdentity"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Intended domain meaning of Cells and ordinary Standoff Property coordinates, independently of their current implementation.</scope>
+    <when>A consumer addresses a character or annotation boundary, or a user moves or adjusts an annotation in text.</when>
+    <ensures>The ordinary coordinate refers to a logical character position or a boundary between characters. Text consumers are not required to understand Unicode scalar or UTF-16 representation. Internal units may differ provided the abstraction preserves the intended positions. Finer-grained addressing is not implied; it requires an explicit, separately established contract. The meaning does not require persistent Cell identity, a particular storage structure, normalisation, or a preselected segmentation algorithm.</ensures>
+  </assertion>
+  <assertion id="CellCoordinateContinuity" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Preservation duty for any subsequently authorised coordinate correction.</scope>
+    <when>Existing authored text, ranges, points, history or imported data are considered under a proposed change of coordinate meaning.</when>
+    <ensures>Preserve intended textual targets, exact authored identities, point affinity, and source text. Identify the unit and convention of existing coordinates before interpreting or converting them. Do not silently reinterpret old numeric positions as a different unit, normalise authored text, or infer a migration requirement without evidence. The current review may establish consequences and propose remedies but may not change any of these contracts or data.</ensures>
+  </assertion>
+  <assertion id="RespectSemanticNonEntailment" concerns="concept:ConservationOfIdentity concept:ApplicationSovereignty"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Architectural interpretation and reuse of capabilities across semantic contexts.</scope>
+    <when>Two objects share an implementation, representation, structural characteristic or behaviour, or a proposed solution reuses an existing capability.</when>
+    <ensures>Shared characteristics alone do not establish common identity, authority, lifecycle, ownership or obligations. Establish such relations independently. A transient Text Label that uses Cells and an SP visual renderer is not thereby an authored Block, retrieved record or Document. An internal coordinate representation is not thereby the required domain coordinate. Preserve independently established obligations without manufacturing additional ones.</ensures>
+  </assertion>
+  <assertion id="ConsequentialInferenceAdmission" concerns="concept:ApplicationSovereignty concept:ConservationOfIdentity"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Existing human interpretation gate for substantive architectural work.</scope>
+    <when>An agent proposes a consequential conclusion affecting domain meaning, authority, public contract, lifetime, scope or architectural complexity.</when>
+    <ensures>Distinguish observed fact, authorised requirement, inference and proposal. Supply the relevant premises and evidence, and consider a plausible counterexample. A consequential unsupported inference is not an authorised requirement. Seek Human Architect disposition at the existing gate when necessary. This discipline does not add a new approval stage or burden incidental implementation decisions.</ensures>
+  </assertion>
+  <assertion id="MisunderstandingMemory" concerns="concept:ConservationOfIdentity"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Durable shared architectural knowledge and ongoing maintenance of the Register of Misunderstandings.</scope>
+    <when>A substantive mistaken architectural belief is established, its correction is authorised, or later evidence refines the explanation.</when>
+    <ensures>Retain a stable triple of mistaken belief, explanatory commentary and corrected understanding linked to its authoritative definition or decision. Preserve evidence, distinguish an unknown origin from a verified cause, and use relevant taxonomy tags only where useful. Preserve the entry after code correction; semantic correction and implementation correction are distinct. Consult applicable prior misunderstandings when interpreting affected concepts. Do not record merely hypothetical mistakes as established events, invent causes, or treat a register entry as execution authority.</ensures>
+  </assertion>
+
+  <scenario id="CellSemantics.CharacterBoundary" exercises="assertion:CellCharacterAbstraction" boundary="identity">
+    <given>Equivalent-looking accented text represented by a single scalar in one case and multiple scalars in another, together with an ordinary Standoff range and caret.</given>
+    <when>The review traces how the Cell, coordinate SDK and native editing surface address the displayed character and its adjacent boundaries.</when>
+    <ensures>Report the actual units and behaviour, including any mismatch with the intended logical character abstraction, without presupposing an implementation correction or mandating a segmentation algorithm.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.SavedCoordinate" exercises="assertion:CellCoordinateContinuity" boundary="identity">
+    <given>A saved range or point after a multi-scalar character, with its existing coordinate unit established where possible.</given>
+    <when>A different character-facing coordinate policy is considered.</when>
+    <ensures>Identify whether unchanged numeric endpoints would address different text. Preserve intended targets and affinity in the proposed remedy, disclose unknown legacy units, and perform no migration during the review.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.LabelCounterexample" exercises="assertion:RespectSemanticNonEntailment assertion:ConsequentialInferenceAdmission" boundary="identity">
+    <given>A transient strip of Cells displaying a type label, and an existing SP renderer used by authored Text.</given>
+    <when>An agent infers that renderer reuse requires authored Block or Document identity.</when>
+    <ensures>The label is a counterexample to the inference. Distinguish any actual renderer interface constraint from the label's domain identity. Propose no fabricated provenance or uncommissioned general framework.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.AuthorityOfObservation" exercises="assertion:ConsequentialInferenceAdmission assertion:MisunderstandingMemory" boundary="authority">
+    <given>The current glossary and SDK explicitly describe scalar-based coordinates, while the Architect states the intended character-based meaning.</given>
+    <when>The reviewer traces the historical adoption and considers a correction.</when>
+    <ensures>Identify present implementation as fact, the clarified meaning as authority, and the explanation of the divergence as inference until evidenced. Retain the actual misunderstanding and its correction without fabricating historical intent, and stop for a human decision on implementation.</ensures>
+  </scenario>
+  <scenario id="CellSemantics.MisunderstandingRetention" exercises="assertion:MisunderstandingMemory" boundary="lifetime">
+    <given>An established misunderstanding with commentary and an authoritative corrected definition, and a later runtime correction.</given>
+    <when>The correction is eventually implemented and accepted.</when>
+    <ensures>The original triple and evidence remain discoverable, with resolution linked separately. A future commission can consult both the authoritative definition and the earlier mistaken interpretation.</ensures>
+  </scenario>
+</revision>

@@ -187,7 +187,28 @@ try {
   await flow(flint, passageId).focus();
   await page.keyboard.press('Home');
   await apply(panel, 'Associate note at caret');
-  await typeAtEnd(flint, passageId, ' [source edit]');
+  await save(flint);
+  const noteLinkBefore = (await parse(nativeName)).standoff.find(mark => mark.value === newNote.id);
+  assert.ok(noteLinkBefore, 'the newly associated note has an authored point');
+  await typeAtEnd(flint, passageId, ' [source edit] e\u0301');
+  await button(panel, 'Refresh Blocks').click();
+  await choose(panel, newNote.id);
+  const passage = flow(flint, passageId);
+  await passage.focus();
+  // A directed native caret at EOF is the explicit destination for the existing point.
+  await passage.evaluate(element => {
+    const selection = element.ownerDocument.getSelection();
+    selection.selectAllChildren(element);
+    selection.collapseToEnd();
+  });
+  await apply(panel, /^Move link from /);
+  const destination = [...await passage.textContent()].length;
+  await save(flint);
+  const noteLinkAfter = (await parse(nativeName)).standoff.find(mark => mark.id === noteLinkBefore.id);
+  assert.deepEqual(noteLinkAfter.segments, [{
+    ...noteLinkBefore.segments[0],
+    anchor: { kind: 'point', at: destination, affinity: noteLinkBefore.segments[0].anchor.affinity },
+  }]);
   await button(panel, 'Refresh Blocks').click();
   await choose(panel, newNote.id);
   await button(panel, /^Unlink /).waitFor();
@@ -289,7 +310,8 @@ try {
   console.log(JSON.stringify({
     browser: browser.version(), owner: saved.owner, adoptedBlocks: adopted.blocks.length,
     adoptedMarks: adopted.standoff.length, sourceUnchanged: true, nativeSaveAndColdReload: true,
-    noteEdges: 4, noteAssociationAndUnlink: true, linkedNoteRetirementHeld: true,
+    noteEdges: 4, noteAssociationAndUnlink: true, noteCharacterRetargetPreservedIdentity: true,
+    linkedNoteRetirementHeld: true,
     reversibleFaceEditing: true, playerFrameReleased: true, controlledEmbedRequests: [...new Set(embeds)],
     unavailablePlayerDisclosed: true, authoredPlayerReference: true, tableCellEditing: true,
     taskToggled: true, backgroundAndUrlAuthored: true, ghostPreservationOnly: true,

@@ -1915,4 +1915,29 @@
     <observed>The exact source reopened after native save. Independent note operations, point rebasing, both Surface faces, Table, List and task editing, supported formatting, missing-media disclosure and Ghost preservation were observed.</observed>
     <limitations>Pass is within the human-approved profile. Coupled note retirement and Ghost Text authoring, restoration and retirement are held. Publisher playback and managed image access were outside the observed result.</limitations>
   </record>
+  <record id="CSIICharacterBrowserBaseline" kind="reported-execution" revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416" producer="CodexAgent" locator="verification/cell-semantics-ii/review.md#direct-character-addressing" result="fail">
+    <contradicts ref="scenario:CellSemantics.CharacterBoundary" />
+    <procedure>Apply the candidate's Atlas browser witness to the accepted executable and select the base of decomposed e plus acute, with backward direction.</procedure>
+    <expected>The ordinary Mark action refuses the interior selection and preserves its direction.</expected>
+    <observed>The refusal assertion failed. The output was Revision 12 · Modified.</observed>
+    <limitations>One mounted Chromium example against the accepted executable. The contradiction concerns the newly approved ordinary character boundary.</limitations>
+  </record>
+  <record id="CSIICharacterWriter" kind="reported-execution" revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b" producer="CodexAgent" locator="chrysalis-i/test/character-standoff.test.mjs" result="pass">
+    <supports ref="scenario:CellSemantics.CharacterBoundary" />
+    <supports ref="scenario:CellSemantics.SavedCoordinate" />
+    <supports ref="scenario:CellSemantics.EditChangesBoundary" />
+    <supports ref="scenario:CellSemantics.SharedBoundaryWork" />
+    <procedure>Run the direct character SDK, native writer, history and wire capture cases on Node 22.12.0.</procedure>
+    <expected>Direct logical indexing and character-step movement agree with the stored source targets. Existing exact and interior anchors, IDs and affinity survive edits and reopen. Typing performs no new translation reads.</expected>
+    <observed>All three focused cases passed, including a cluster spanning TextBuffer leaves, exact retarget and stale view refusal.</observed>
+    <limitations>Synthetic in-memory Documents. The count of charged reads measures the character path, independently of browser frames or filesystem access.</limitations>
+  </record>
+  <record id="CSIICharacterBrowser" kind="reported-execution" revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b" producer="CodexAgent" locator="verification/cell-semantics-ii/review.md#direct-character-addressing" result="pass">
+    <supports ref="scenario:CellSemantics.CharacterBoundary" />
+    <supports ref="scenario:CellSemantics.SavedCoordinate" />
+    <procedure>Run the Atlas native browser test and the Vincent Price stock Ink journey in Chrome 158.0.8127.108 against disposable fixtures.</procedure>
+    <expected>Refuse the partial character selection, preserve direction, accept an exact selection and allow an explicit source-point retarget through Flint.</expected>
+    <observed>Both mounted runs passed. The Flint Save witness retained the moved point's Property ID, segment ID and affinity. The stock journey completed cold reopen.</observed>
+    <limitations>These runs cover one browser engine. The stock journey uses controlled media responses and a temporary Cabinet.</limitations>
+  </record>
 </evidence>

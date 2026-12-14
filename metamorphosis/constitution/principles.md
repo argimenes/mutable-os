@@ -28,6 +28,14 @@ The [practical directive](semantic-triangulation.md) connects this principle to 
 
 **The ability to justify an architectural mechanism does not, by itself, confer authority to introduce it.** Before undertaking substantial inferred machinery or making it a requirement, bring the concrete use, alternatives, cost and risk of deferral to the human architect. Ordinary engineering judgement and established security, correctness and integrity obligations continue to apply. [Scope and examples](semantic-triangulation.md#2-principle-of-architectural-mandate)
 
+<a id="semantic-non-entailment"></a>
+
+## Principle of Semantic Non-Entailment
+
+Sharing a capability, representation, behaviour or structure does not by itself establish shared semantic identity, ownership, authority, lifetime or obligations. Establish each relationship on independent grounds. Internal encoding conventions establish the units of an implementation. The intended public meaning needs its own authority.
+
+Semantic Triangulation tests the interpretation from independent perspectives. Architectural Mandate determines when human authority is needed. Explicit Instrument Awareness allows a participant to recognise a named Instrument through an explicit contract, within its own authority and lifetime. Apply Proportionate Rigour by spending effort in proportion to the consequences of the inference, using the existing requirements gate. [Semantic Triangulation](semantic-triangulation.md) · [Explicit Instrument Awareness](#explicit-instrument-awareness) · [Requirements gate](../semanticate/README.md#human-approval-gates) · [Shared ontology](../ontology/glossary.md#principle-semantic-non-entailment)
+
 ## Authority and coordination
 
 **Identity, ownership, authority, presentation and activation must never be implicitly conflated.** A saved identifier names a participant across launches. Its current grant admits an operation for one lifetime. A Window, an active Application and a contextual publisher can have different owners. Record the relationships and test the refusal when only identity is shared.
@@ -116,10 +124,13 @@ Astra is the first consumer of the prospective SDK. To review a foundational cha
 
 The named Mutable disciplines and passport conventions are project formulations. The historical works supply narrower, attributable ideas and do not prescribe Mutable’s object model or implementation.
 
-<a id="minimum-necessary-knowledge"></a>
+<a id="explicit-instrument-awareness"></a>
+
 ### Explicit Instrument Awareness
 
 An extension may recognise a fundamental Instrument and provide specialised behaviour for it through a stable, explicit contract. The annotation type can supply an Annotation Drawer label or an action without knowing how the Drawer renders or routes input. The Instrument and extension retain their own lifetimes and authority. Core remains independent of particular Applications, Instruments and their implementation state. [Shared ontology](../ontology/glossary.md#principle-explicit-instrument-awareness) · [Extension-First Construction](extension-first-directive.md)
+
+<a id="minimum-necessary-knowledge"></a>
 
 ### Minimum Necessary Knowledge
 
@@ -151,6 +162,7 @@ The architect adopted the conservation and independence corollaries, Temporal Op
 ## Glossary
 
 - [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.
+- [Semantic Non-Entailment](../ontology/glossary.md#principle-semantic-non-entailment) — The requirement for independent grounds when inferring semantic relationships from shared characteristics.
 - [Architectural Mandate](../ontology/glossary.md#principle-architectural-mandate) — The human architect's decision on a substantial inferred architectural obligation or investment.
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
 - [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.

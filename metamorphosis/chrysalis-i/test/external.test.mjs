@@ -69,7 +69,7 @@ test('a third-party presentation registers through the exported host SDK and los
   runtime.dispose();
 });
 
-test('the semantic entry point exposes factories, Cell projection and pure Block Property operations', async () => {
+test('the semantic entry point exposes factories, character addressing, Cell projection and pure Block Property operations', async () => {
   const sdk = await import('@metamorphosis/chrysalis-i1');
   assert.deepEqual(Object.keys(sdk).sort(), [
     'admitBlockProperties',
@@ -79,6 +79,7 @@ test('the semantic entry point exposes factories, Cell projection and pure Block
     'equalSemanticValues',
     'materialiseCells',
     'prepareBlockPropertyChange',
+    'readCharacterStandoff',
     'resolveBlockProperties',
     'selectInheritableBlockProperties',
   ]);
