@@ -52,6 +52,26 @@ test('native size precedence survives reversed binding order and same-extent rep
   }
 });
 
+test('native range colour repaints only, preserves Text identity, and follows authored order', () => {
+  const dom = new JSDOM('<main></main>');
+  const surface = dom.window.document.querySelector('main');
+  const projection = createTextProjection(surface, 'AשלוםBC');
+  const update = (key, color, order) => projection.reconcileRunStyles(new Map([
+    [key, { start: 1, end: 5, style: { color, order } }],
+  ]));
+  assert.equal(update('later', 'red', 5), false);
+  const text = projection.boundaryAt(3).node;
+  assert.equal(update('earlier', 'blue', 1), false);
+  assert.equal(text.parentElement.style.color, 'red');
+  assert.equal(update('later', '#118844', 5), false);
+  assert.equal(projection.boundaryAt(3).node, text);
+  assert.equal(text.parentElement.style.color, 'rgb(17, 136, 68)');
+  assert.equal(projection.reconcileRunStyles(new Map([['later', null]])), false);
+  assert.equal(text.parentElement.style.color, 'blue');
+  assert.equal(surface.textContent, 'AשלוםBC');
+  dom.window.close();
+});
+
 test('a paired Landucci size retains both historical identities and reports its visual disposition', async () => {
   const original = await readFile(
     new URL(

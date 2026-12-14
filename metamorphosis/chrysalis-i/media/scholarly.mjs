@@ -5,6 +5,8 @@
  * [Block](../../ontology/glossary.md#concept-block) — authored unit to which a descriptor applies.
  * [Property](../../ontology/glossary.md#term-block-property) — identified authored meaning.
  */
+import { inkProperties } from '../extensions/ink-repertoire.mts';
+
 export const blockMeanings = {
   page: 'mutable/page-number@1',
   language: 'mutable/block-language@1',
@@ -14,6 +16,9 @@ export const blockMeanings = {
   'alignment/justify': 'mutable/block-alignment@1',
   'block/alignment': 'mutable/block-alignment@1',
   'block/font/size': 'mutable/text-size@1',
+  'block/font/size/h2': inkProperties.headingSize,
+  'block/alignment/center': 'mutable/block-alignment@1',
+  'block/indent': inkProperties.indent,
   'style/italics': 'mutable/block-italics@1',
 };
 const exportedSizeCarrier = 'mutable/exported-size-carrier@1';
@@ -48,7 +53,19 @@ export function mapScholarlyBlockProperties(block, text) {
       throw Error('Unqualified Block Property ' + p.type);
     let value = p.value;
     if (p.type === 'block/alignment/right') value = 'right';
-    if (p.type === 'block/alignment/left ') value = 'left';
+    if (p.type === 'block/alignment/left ') {
+      value = 'left';
+      if (block.properties.blockProperties.some(other => other.type === 'block/alignment'))
+        return { id: p.id, type: inkProperties.legacyAlign, value, meta: { source: p } };
+    }
+    if (p.type === 'block/alignment/center') value = 'center';
+    if (p.type === 'block/font/size/h2') value = 'h2';
+    if (p.type === 'block/font/size' && typeof value === 'string' && /^h[1-4]$/.test(value))
+      type = inkProperties.headingSize;
+    if (p.type === 'block/indent' && typeof value === 'string' && /^-?\d+$/.test(value))
+      value = Number(value);
+    if (type === inkProperties.headingSize || type === inkProperties.indent)
+      return { id: p.id, type, value, meta: { source: p } };
     if (p.type === 'alignment/justify') value = 'justify';
     if (p.type === 'style/italics') value = true;
     if (!validators[type](value)) throw Error('Unqualified Block Property value ' + p.type);

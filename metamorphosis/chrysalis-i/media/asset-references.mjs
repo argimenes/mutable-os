@@ -7,6 +7,8 @@
  * [Block](../../ontology/glossary.md#concept-block) — provider-owned authored content.
  */
 import { types } from '../extensions/foundation.ts';
+import { composite } from '../extensions/topology.ts';
+import { inkBlocks, inkProperties, isInkImageLocator } from '../extensions/ink-repertoire.mts';
 import { blockMeanings } from './scholarly.mjs';
 import { legacyTypes, scholarlyTypes } from './legacy-providers.mjs';
 const understoodHeaders = new Set([
@@ -24,6 +26,12 @@ const understoodHeaders = new Set([
 export function documentAssetReferences(file) {
   const local = new Set(),
     remote = new Set();
+  const inkStructure = Object.values(inkBlocks).filter(type => type !== inkBlocks.image);
+  function addImageLocator(url) {
+    if (!isInkImageLocator(url)) throw Error('Image needs a qualified source');
+    if (/^https?:\/\//i.test(url)) remote.add(url);
+    else local.add(url);
+  }
   /** Find locator fields in admitted metadata and file-valued Property payloads.
    * Scalar semantic IDs remain ordinary values. A historical file-valued reference
    * uses the same explicit-grant rule as an Image Block. */
@@ -71,9 +79,16 @@ export function documentAssetReferences(file) {
       if (typeof url !== 'string' || !url) throw Error('Image needs a source');
       if (/^https?:\/\//i.test(url)) remote.add(url);
       else local.add(url);
+    } else if (block.type === inkBlocks.image) {
+      requireKnownFields(block.data, ['alt', 'title']);
+      for (const property of block.properties)
+        if (property.type === inkProperties.image) addImageLocator(property.value);
+    } else if (inkStructure.includes(block.type) || block.type === composite.container) {
+      // These provider fields are archival spellings, not paths used by the native view.
+      requireKnownFields(block.data, ['legacyBlockType', 'legacyLocation']);
     } else if (
       ![types.document, types.text].includes(block.type) ||
-      keys.some((k) => !['text', 'title', 'legacyRootType', 'legacyRootPlacement'].includes(k))
+      keys.some((k) => !['text', 'title', 'legacyRootType', 'legacyRootPlacement', 'legacyLocation'].includes(k))
     )
       throw Error('Provider asset dependencies are unqualified for ' + block.type);
     for (const p of block.properties) {
@@ -84,7 +99,7 @@ export function documentAssetReferences(file) {
     }
     if (
       block.properties.some(
-        (p) => ![...Object.values(types), ...Object.values(blockMeanings)].includes(p.type),
+        (p) => ![...Object.values(types), ...Object.values(blockMeanings), ...Object.values(inkProperties)].includes(p.type),
       )
     )
       throw Error('Unknown Block Property dependency');

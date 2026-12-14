@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Adoption: ../../ontology/glossary.md#concept-adoption, verified publication of a native Cabinet file.
+     Occurrence: ../../ontology/glossary.md#term-occurrence, one independently mounted presentation. -->
+<revision id="RepertoireRecoveryIMasque" language="Semantica" version="0.3.1-experimental"
+          baseline="3a6e3a7f3cb9d3f13da5476737db5930755f35ba">
+  <assertion id="MasqueNativeAdoption" concerns="concept:ConservationOfIdentity concept:ResourceOwnership"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>The two independently saved Mutable v1 Masque Documents and their explicit adoption in stock Ink.</scope>
+    <when>Open the legacy source, explicitly adopt to a new native file, and cold-reload the native file.</when>
+    <ensures>Keep original bytes and separate Document owners. Preserve admitted Blocks, ordered ownership and placement identities, source values, authored defaults, Property identities, scalar extents and locators. Disclose unsupported values and missing media. Preserve the nine Initialis marks and versioned metadata while displaying ordinary glyphs with an explicit notice.</ensures>
+  </assertion>
+  <assertion id="MasqueStockLifecycle" concerns="concept:ExtensionFirstConstruction concept:ConservationOfIdentity"
+             bearer="concept:ApplicationHost concept:DocumentSessionAuthority concept:OccurrencePresentation" modality="requirement">
+    <scope>Recovered general-purpose Ink composition, text, media and typed Properties in the Masque tranche.</scope>
+    <when>Render an admitted Document, create or edit content, delete an admitted Block or Property, switch a named section, save and reopen.</when>
+    <ensures>Use the existing native writer and extension registrations for complete basic authoring of recovered types. Cold reload restores authored state. Each mounted tab row keeps its active selection local and uses the authored default on first entry. Ordinary editing must retain selection, Undo, Redo, existing Save and bounded demand.</ensures>
+  </assertion>
+  <scenario id="MasqueRecovery.Linear" exercises="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence">
+    <given>The fingerprinted linear source in a disposable Cabinet.</given>
+    <when>Open, adopt, edit text and basic Properties, create and remove a Text Block, manually save, close and reload.</when>
+    <ensures>Observe independent identity and exact preserved source values, the intentional changes, and unchanged original bytes.</ensures>
+  </scenario>
+  <scenario id="MasqueRecovery.Tabbed" exercises="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence">
+    <given>The fingerprinted tabbed source with a remote image locator and an Initialis preservation-only profile.</given>
+    <when>Open, switch into editable sections, adopt, exercise the recovered structural and Property controls, save and cold-reload.</when>
+    <ensures>Observe ordered authored ownership, tab defaults, retained annotations, disclosed unavailable media, intentional changes and unchanged source bytes.</ensures>
+  </scenario>
+</revision>

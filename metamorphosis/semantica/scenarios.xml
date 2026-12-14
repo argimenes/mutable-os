@@ -1208,4 +1208,14 @@
     <when>Run original eight Standoff scenarios and focused new witnesses, both full native suites serially after browser work, actual stock and isolated browser journeys, compiler checks and stock isolation. Measure unrelated typing and representative scrolling, explicit refresh and paging independently; compare original work counts and record timings as observations.</when>
     <ensures>Preserve all previously qualified identities, interpretation survival, explicit maintenance, native Save/reopen and test outcomes. Ordinary unrelated typing still causes zero new Knowledge requests and zero observed CARDex detail text DOM mutations; disclose scope of measurement and any new unrelated work. No stock dependency on the experiment, released migration checksum change, new runtime dependency or generalised annotation family is introduced. Preserve earlier evidence at its exact revision and distinguish candidate assertions, executed observations, untested clauses and architect acceptance.</ensures>
   </scenario>
+  <scenario id="MasqueRecovery.Linear" exercises="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence" origin="revisions/repertoire-recovery-i.xml#MasqueRecovery.Linear">
+    <given>The fingerprinted linear source in a disposable Cabinet.</given>
+    <when>Open, adopt, edit text and basic Properties, create and remove a Text Block, manually save, close and reload.</when>
+    <ensures>Observe independent identity and exact preserved source values, the intentional changes, and unchanged original bytes.</ensures>
+  </scenario>
+  <scenario id="MasqueRecovery.Tabbed" exercises="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence" origin="revisions/repertoire-recovery-i.xml#MasqueRecovery.Tabbed">
+    <given>The fingerprinted tabbed source with a remote image locator and an Initialis preservation-only profile.</given>
+    <when>Open, switch into editable sections, adopt, exercise the recovered structural and Property controls, save and cold-reload.</when>
+    <ensures>Observe ordered authored ownership, tab defaults, retained annotations, disclosed unavailable media, intentional changes and unchanged source bytes.</ensures>
+  </scenario>
 </scenarios>

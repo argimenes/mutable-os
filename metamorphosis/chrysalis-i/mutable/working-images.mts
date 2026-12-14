@@ -8,6 +8,7 @@
  */
 import { createResolver, memoryStorage } from '@metamorphosis/chrysalis-i1/application';
 import { interpretDocument } from '@metamorphosis/chrysalis-i1/media';
+import { inkMarks } from '../extensions/ink-repertoire.mts';
 import type { DocumentFile } from '../application/wire.mts';
 import type {
   PreparedCabinet,
@@ -22,7 +23,8 @@ import type {
 export function fidelityForImage(file: Pick<DocumentFile, 'standoff' | 'blocks'>) {
   const missing = new Set();
   for (const h of file.standoff ?? [])
-    if (/\/(?:page|manuscript-line|language|uppercase)@1$/.test(h.type)) missing.add(h.type);
+    if (h.type === inkMarks.initialis) missing.add('Initialis settings retained. Ordinary glyph displayed');
+    else if (/\/(?:page|manuscript-line|language|uppercase)@1$/.test(h.type)) missing.add(h.type);
   if (file.blocks.some((b) => b.type === 'legacy/image@1')) missing.add('image captions only');
   return missing.size ? 'Partial visual fidelity · ' + [...missing].join(', ') : '';
 }

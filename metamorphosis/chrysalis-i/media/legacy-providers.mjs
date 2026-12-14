@@ -10,6 +10,7 @@ import { membership } from '../extensions/topology.ts';
 import { installScholarlyBlocks, relativeSizeScale } from './scholarly.mjs';
 import { editionProperties, readableTypes } from './vocabulary.mjs';
 import { registerScholarlyUnderline } from './ink-strokes.mjs';
+import { inkMarks } from '../extensions/ink-repertoire.mts';
 export { registerScholarlyUnderline } from './ink-strokes.mjs';
 import { isRelationshipReference } from './knowledge-reference.mjs';
 import { isHistoricalTraitId } from './trait-reference.mjs';
@@ -35,6 +36,9 @@ export const scholarlyTypes = Object.freeze({
   language: editionProperties.language,
   page: editionProperties.page,
   hyphen: editionProperties.hyphen,
+  'text/colour': inkMarks.colour,
+  'autocomplete/highlight': inkMarks.highlight,
+  'style/character-surface': inkMarks.initialis,
 });
 export const legacyTypes = Object.freeze(
   Object.fromEntries(
@@ -61,7 +65,8 @@ export function installLegacyMediaProviders(registry) {
         roles: membership(),
       },
     ],
-    annotations: [...Object.entries(legacyTypes), ...Object.entries(scholarlyTypes)].map(
+    annotations: [...Object.entries(legacyTypes), ...Object.entries(scholarlyTypes)]
+      .filter(([, key]) => !Object.values(inkMarks).includes(key)).map(
       ([label, key]) => ({
         key,
         label,

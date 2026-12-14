@@ -31,10 +31,13 @@ function composeRunStyle(styles: Iterable<RunStyle>) {
     face = '',
     align = '';
   let winner: RunStyle | undefined;
+  let pigment: RunStyle | undefined;
   for (const style of styles) {
     if (style.fontWeight) weight = style.fontWeight;
     if (style.fontStyle) face = style.fontStyle;
     if (style.verticalAlign) align = style.verticalAlign;
+    if (style.color && (!pigment || (style.order ?? 0) > (pigment.order ?? 0) ||
+      ((style.order ?? 0) === (pigment.order ?? 0) && style.color > pigment.color!))) pigment = style;
     if (
       style.fontScale !== undefined &&
       (!winner ||
@@ -44,7 +47,7 @@ function composeRunStyle(styles: Iterable<RunStyle>) {
       winner = style;
   }
   const scale = (winner?.fontScale ?? 1) * (align ? 0.78 : 1);
-  return { weight, face, align, size: winner || align ? scale + 'em' : '' };
+  return { weight, face, align, size: winner || align ? scale + 'em' : '', color: pigment?.color ?? '' };
 }
 
 /** Bind a fresh passage or adopt its existing single native Text. Plain editing retains
@@ -171,6 +174,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     if (span.style.fontSize !== style.size) span.style.fontSize = style.size;
     if (span.style.fontWeight !== style.weight) span.style.fontWeight = style.weight;
     if (span.style.fontStyle !== style.face) span.style.fontStyle = style.face;
+    if (span.style.color !== style.color) span.style.color = style.color;
   }
   /** Split at an interior gap. Native splitText preserves native Ranges in plain text.
    * A moved styled suffix explicitly reports its new node to the occurrence's range owners. */

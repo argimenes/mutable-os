@@ -205,7 +205,7 @@ function mentionSource(source: EditionSource): MentionSource {
 
 /** Freeze the source invocation before the query field gains focus. Labels, previews
  * and authoring use the same Block-local scalar units and stale-revision guard. */
-function passageSource(source: EditionSource): PassageSource {
+export function passageSource(source: EditionSource): PassageSource {
   const { lease, surfaces } = source;
   /** The selected imported association authorises its lexical convention only
    * inside this publishing Edition. Qualified native targets must match all fields. */

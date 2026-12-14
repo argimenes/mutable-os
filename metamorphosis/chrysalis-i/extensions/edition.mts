@@ -12,7 +12,8 @@ import {
 } from '../html.ts';
 import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { Resource } from '../application/public.mts';
-import { editionCapabilities, type EditionSource } from './edition-context.mts';
+import { editionCapabilities, passageSource, type EditionSource } from './edition-context.mts';
+import type { PassageCapture } from './edition-ports.mts';
 export * from './edition-ports.mts';
 export { commitCapturedRelationship } from './edition-relationship-authoring.mts';
 export { approveCapturedProperty } from './edition-proposal-authoring.mts';
@@ -46,6 +47,7 @@ import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { installContainerView } from './container-html.ts';
+import { installInkRepertoireViews } from './ink-repertoire-html.mts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
 import { createEditionStandoffSource } from './edition-standoff.mts';
 import type { StandoffEditionSource } from '../mutable/standoff-contracts.mts';
@@ -130,6 +132,8 @@ export interface MountedEdition {
   inspectSelection(): boolean;
   /** Last focused text Block for owner-authorised commands. */
   activeTarget(): Ref | undefined;
+  /** Capture the current native scalar selection for a publisher-owned command. */
+  captureSelection(signal: AbortSignal): PassageCapture;
   /** Focus one exact mounted source Block at its first scalar gap. */
   focusBlock(target: Ref): boolean;
 }
@@ -403,6 +407,7 @@ export function mountEditionOccurrence(
   });
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
+  installInkRepertoireViews(views, context.registry);
   installEditionInk(views, ink);
   const typography = mountReadingTypography(
     scroll,
@@ -451,6 +456,7 @@ export function mountEditionOccurrence(
     setReadingScale: typography.setScale,
     canInspect,
     inspectSelection: () => !!selected && inspectAt(selected, selected.selection()?.head),
+    captureSelection: signal => passageSource(view).capture(signal),
     activeTarget: () => selected?.editor.target,
     focusBlock(target) {
       if (target.owner !== lease.owner) return false;

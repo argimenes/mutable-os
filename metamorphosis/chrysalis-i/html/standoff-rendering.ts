@@ -104,19 +104,21 @@ export type StandoffRenderer =
 /** Copy only supported shaping primitives at the provider boundary. A bad value
  * refuses this binding before an extension can affect the editable surface. */
 function validateNativeRunStyle(style: NativeRunStyle): NativeRunStyle {
-  const { fontWeight, fontStyle, verticalAlign, fontScale } = style;
+  const { fontWeight, fontStyle, verticalAlign, fontScale, color } = style;
   if (
     (fontWeight === undefined &&
       fontStyle === undefined &&
       verticalAlign === undefined &&
-      fontScale === undefined) ||
+      fontScale === undefined &&
+      color === undefined) ||
     (fontWeight !== undefined && fontWeight !== 'bold') ||
     (fontStyle !== undefined && fontStyle !== 'italic') ||
     (verticalAlign !== undefined && verticalAlign !== 'super') ||
-    (fontScale !== undefined && (!Number.isFinite(fontScale) || fontScale <= 0))
+    (fontScale !== undefined && (!Number.isFinite(fontScale) || fontScale <= 0)) ||
+    (color !== undefined && (typeof color !== 'string' || !/^(?:#[\da-f]{6}|[a-z]{1,20})$/i.test(color)))
   )
     throw Error('Invalid Standoff run style');
-  return Object.freeze({ fontWeight, fontStyle, verticalAlign, fontScale });
+  return Object.freeze({ fontWeight, fontStyle, verticalAlign, fontScale, color });
 }
 
 /** One installed provider. Withdrawal reaches only bindings holding this installation. */

@@ -1609,4 +1609,14 @@
     <ensures>Express the repeated and conditional domain composition of overlapping-mark selection in Semantex using the existing registered typed binding, stx:each and stx:when facilities. Supply stable row handles and declared identity keys as required by the actual compiler and Solid iteration semantics. Small reusable presentation primitives or specialist renderers may remain ordinary SolidJS. No new grammar, Explorer-specific compiler branch, dynamic markup evaluation or second command or observation owner is introduced.</ensures>
     <ensures>Mount the generated presentation in the actual isolated browser path, with the external mounting adapter responsible only for presentation adaptation and lifecycle rather than a hidden second chooser. The stock and generated views delegate the same explicit commands. Preserve scoped recovery, stock isolation, deterministic compiler output, keyboard access and the existing absence of unrelated typing or scrolling work.</ensures>
   </assertion>
+  <assertion id="MasqueNativeAdoption" concerns="concept:ConservationOfIdentity concept:ResourceOwnership" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/repertoire-recovery-i.xml#MasqueNativeAdoption">
+    <scope>The two independently saved Mutable v1 Masque Documents and their explicit adoption in stock Ink.</scope>
+    <when>Open the legacy source, explicitly adopt to a new native file, and cold-reload the native file.</when>
+    <ensures>Keep original bytes and separate Document owners. Preserve admitted Blocks, ordered ownership and placement identities, source values, authored defaults, Property identities, scalar extents and locators. Disclose unsupported values and missing media. Preserve the nine Initialis marks and versioned metadata while displaying ordinary glyphs with an explicit notice.</ensures>
+  </assertion>
+  <assertion id="MasqueStockLifecycle" concerns="concept:ExtensionFirstConstruction concept:ConservationOfIdentity" bearer="concept:ApplicationHost concept:DocumentSessionAuthority concept:OccurrencePresentation" modality="requirement" origin="revisions/repertoire-recovery-i.xml#MasqueStockLifecycle">
+    <scope>Recovered general-purpose Ink composition, text, media and typed Properties in the Masque tranche.</scope>
+    <when>Render an admitted Document, create or edit content, delete an admitted Block or Property, switch a named section, save and reopen.</when>
+    <ensures>Use the existing native writer and extension registrations for complete basic authoring of recovered types. Cold reload restores authored state. Each mounted tab row keeps its active selection local and uses the authored default on first entry. Ordinary editing must retain selection, Undo, Redo, existing Save and bounded demand.</ensures>
+  </assertion>
 </assertions>

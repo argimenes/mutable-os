@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Adoption: ../../ontology/glossary.md#concept-adoption. Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="RRI-Masque-Review" protocol="Semanticate-IV-draft" from="CodexAgent" to="Architect"
+    inResponseTo="REPERTOIRE-RECOVERY-I-MASQUE-001" phase="review">
+  <semanticate:baseline role="accepted-implementation" repository="argimenes/mutable-os" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba"/>
+  <semanticate:baseline role="historical-evidence" repository="argimenes/mutable-os" revision="141dc9386a9117e2b9c838a7f24236807cebad4d"/>
+  <semanticate:acknowledgement id="RRI-Received" inResponseTo="RRI-Masque-Authorisation">
+    <semanticate:authority>The Human Architect submitted RRI-RequirementsApproval and RRI-Compatibility, confirming the requirements and adopting explicit native conversion with immutable v1 originals and no silent loss.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="RRI-ApprovedScope" inResponseTo="REPERTOIRE-RECOVERY-I-MASQUE-001" approvedBy="HumanArchitect">
+    <semanticate:authority>The Human Architect submitted RRI-QualificationApproval and thereby approved BoundedQualification from the submitted commission.</semanticate:authority>
+    <semanticate:methods>One stock end-to-end journey per pinned specimen in a disposable Cabinet, focused lifecycle and persistence discriminators, adversarial missing-media evidence and applicable existing regression checks, including bounded-work checks on affected presentation.</semanticate:methods>
+    <semanticate:scope>Recovered stock Masque repertoire, its native authoring and persistence boundaries, and explicit disclosure of partial fidelity.</semanticate:scope>
+    <semanticate:deliverables>Stock functionality, adopted Semantica supplement, concise evidence and this reciprocal response, submitted for independent review as a separate draft PR.</semanticate:deliverables>
+    <semanticate:exclusions>Vincent Price, Dialectic, v1 export, additional qualification programmes, new qualification infrastructure, deferred work execution and Core additions without explicit separate approval.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:assessment id="RRI-Reuse" inResponseTo="RecoverMasque" disposition="already-satisfied">
+    <semanticate:obligation>Preserve existing Cabinet adoption, native Text authoring, Block and Standoff authorities, occurrence isolation, history and independent media locators.</semanticate:obligation>
+    <semanticate:basis>Stock already owns these authorities. The independent legacy inputs use the existing native open/adopt path, and registered commands send the existing assembly and Property operations to the scoped writer.</semanticate:basis>
+    <semanticate:bind ref="assertion:DocumentNegotiationAndLeaseIndependence"/>
+    <semanticate:bind ref="assertion:DocumentReferentialIndependence"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="RRI-Recovery" inResponseTo="RecoverMasque" disposition="change-needed">
+    <semanticate:obligation>Admit the recorded Masque shapes and expose stock authoring for those owned compositions.</semanticate:obligation>
+    <semanticate:basis>Both exact files refused before the change. The existing portable-resource converter and native extension registry now provide their route, with authored tab defaults distinct from occurrence state.</semanticate:basis>
+    <semanticate:bind ref="assertion:MasqueNativeAdoption"/>
+    <semanticate:bind ref="assertion:MasqueStockLifecycle"/>
+    <semanticate:witness ref="evidence:SEI.PoeTabbed" revision="sha256:2b8f2d68e44165080060c27f8f1e6c5b886d2f450c3710dc2b6c6c6188d508bd" locator="https://github.com/argimenes/mutable-os/blob/141dc9386a9117e2b9c838a7f24236807cebad4d/metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+    <semanticate:witness ref="evidence:SEI.PoeLinear" revision="sha256:fd53ec2dccd36089a7c05705bd3d8446f1953a9959160cd555fbc54849f54879" locator="https://github.com/argimenes/mutable-os/blob/141dc9386a9117e2b9c838a7f24236807cebad4d/metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="RRI-PresentationChange" inResponseTo="RRI-CoreProtection" disposition="change-needed">
+    <semanticate:obligation>Extend the scoped native run presentation with foreground colour only.</semanticate:obligation>
+    <semanticate:basis>The Human Architect selected “Approve the narrowly scoped shared renderer change for range foreground colour” in the commission conversation. Colour-only updates reuse run reconciliation and exclude glyph metrics invalidation. The writer, topology and history Core remain unchanged.</semanticate:basis>
+    <semanticate:bind ref="assertion:OccurrenceTypography"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="RRI-Initialis" inResponseTo="RecoverMasque" disposition="deferred">
+    <semanticate:obligation>Initialis rendering and editing. Retain marks and their exact authored settings now, display ordinary glyphs and explicitly disclose partial fidelity.</semanticate:obligation>
+    <semanticate:basis>The Human Architect selected this specific preservation-only profile in the commission conversation. DW-005 records the renderer and authoring work for separate reconsideration.</semanticate:basis>
+    <semanticate:witness ref="evidence:SEI.PoeTextPresentation" revision="141dc9386a9117e2b9c838a7f24236807cebad4d" locator="https://github.com/argimenes/mutable-os/blob/141dc9386a9117e2b9c838a7f24236807cebad4d/metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="RRI-ImageLoadPolicy" inResponseTo="RRI-Compatibility" disposition="change-needed">
+    <semanticate:obligation>Permit explicit stock viewing of HTTP and HTTPS image locators. Preserve the authored URL and disclose request failure in the occurrence.</semanticate:obligation>
+    <semanticate:basis>Stock Content Security Policy blocked the saved remote locator. After seeing the proposal for an explicit Load image action, the Human Architect answered “Allow loading of all HTTPs and HTTP URLs”. The Desktop permits those schemes for images. The registered image view waits for user activation before issuing a request. Local asset-grant and adoption rules are unchanged.</semanticate:basis>
+    <semanticate:bind ref="assertion:MasqueNativeAdoption"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="RRI-DeferredMaintenance" inResponseTo="DeferredWork-AutonomousMaintenance-001" state="delivered">
+    <semanticate:outcome>AGENTS.md records autonomous maintenance, and DW-005 retains the approved Initialis deferral. Entries require separate authority for execution.</semanticate:outcome>
+    <semanticate:artifact path="AGENTS.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:fulfilment>
+</semanticate:response>
