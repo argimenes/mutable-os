@@ -15,7 +15,7 @@ import { inkBlocks, inkProperties, isInkImageLocator } from './ink-repertoire.mt
 export const inkInsert = 'ink/insert-block@1';
 export const inkDelete = 'ink/retire-subtree@1';
 export const inkCreateTypes = Object.freeze({
-  Text: types.text, Container: composite.container, Page: inkBlocks.page, 'Tab row': inkBlocks.tabs,
+  Text: types.text, Container: composite.container, Page: inkBlocks.page, 'Tab row': inkBlocks.tabRow,
   Tab: inkBlocks.tab, Grid: inkBlocks.grid, 'Grid row': inkBlocks.row, 'Grid cell': inkBlocks.cell,
   Image: inkBlocks.image,
 });
@@ -28,7 +28,7 @@ interface Candidate {
   place: Assembly['place'][number][];
 }
 const groups = new Map<string, string>([
-  [inkBlocks.tabs, inkBlocks.tab], [inkBlocks.tab, inkBlocks.page],
+  [inkBlocks.tabRow, inkBlocks.tab], [inkBlocks.tab, inkBlocks.page],
   [inkBlocks.grid, inkBlocks.row], [inkBlocks.row, inkBlocks.cell],
 ]);
 const generic = new Set<string>([types.document, composite.container, inkBlocks.page, inkBlocks.cell]);

@@ -262,8 +262,8 @@ function mapPortableDocument(source, report) {
 }
 const inkCompositeTypes = new Map([
   ['container-block', composite.container], ['page-block', inkBlocks.page],
-  ['document-tab-row-block', inkBlocks.tabs], ['document-tab-block', inkBlocks.tab],
-  ['tab-row-block', inkBlocks.tabs], ['tab-block', inkBlocks.tab],
+  ['document-tab-row-block', inkBlocks.tabRow], ['document-tab-block', inkBlocks.tab],
+  ['tab-row-block', inkBlocks.tabRow], ['tab-block', inkBlocks.tab],
   ['grid-block', inkBlocks.grid], ['grid-row-block', inkBlocks.row], ['grid-cell-block', inkBlocks.cell],
 ]);
 
@@ -325,7 +325,7 @@ function mapInkCompositionBlock(block, sources, compound) {
     permitFields(metadata, type === inkBlocks.cell ? ['width'] : [], 'compound metadata');
   }
   const result = make({ legacyBlockType: block.type });
-  if (type === inkBlocks.tabs) {
+  if (type === inkBlocks.tabRow) {
     const children = (block.children ?? []).map(edge => {
       const target = sources.get(requireOwnedLocalTargetId(edge));
       requireMedia(target && inkCompositeTypes.get(target.type) === inkBlocks.tab, 'Expected an owned tab');
@@ -334,7 +334,7 @@ function mapInkCompositionBlock(block, sources, compound) {
     const defaults = children.filter(child => child.properties.metadata?.active === true);
     requireMedia(defaults.length <= 1, 'Multiple authored tab defaults');
     const names = Object.fromEntries(children.map(child => [child.id, child.properties.metadata?.name]));
-    result.properties.push(descriptor(inkProperties.tabs, { names, initial: defaults[0]?.id ?? null }));
+    result.properties.push(descriptor(inkProperties.tabRow, { names, initial: defaults[0]?.id ?? null }));
   }
   if (type === inkBlocks.cell && metadata.width !== undefined)
     result.properties.push(descriptor(inkProperties.cellWidth, metadata.width));

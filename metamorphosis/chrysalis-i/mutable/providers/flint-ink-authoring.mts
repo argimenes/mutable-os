@@ -8,11 +8,11 @@
  */
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
 import type { JsonValue, Ref } from '@metamorphosis/chrysalis-i1';
-import { types } from '../../extensions/foundation.ts';
-import { editionProperties } from '../../media/vocabulary.mjs';
-import { inkBlocks, inkMarks, inkProperties, readInkTabValues } from '../../extensions/ink-repertoire.mts';
-import { inkChildrenAllowed, inkCreateTypes, inkDelete, inkInsert } from '../../extensions/ink-repertoire-commands.mts';
-import { appendElement, appendActionButton } from '../../extensions/container-html.ts';
+import { types } from '@metamorphosis/chrysalis-i1/foundation';
+import { editionProperties } from '@metamorphosis/chrysalis-i1/media';
+import { inkBlocks, inkMarks, inkProperties, readInkTabValues } from '@metamorphosis/chrysalis-i1/ink-repertoire';
+import { inkChildrenAllowed, inkCreateTypes, inkDelete, inkInsert } from '@metamorphosis/chrysalis-i1/ink-repertoire/commands';
+import { appendElement, appendActionButton } from '@metamorphosis/chrysalis-i1/container/html';
 import type { FlintTabs } from './flint-tabs.mts';
 
 const blockLabels = new Map(Object.entries(inkCreateTypes).map(([label, type]) => [type as string, label]));
@@ -100,7 +100,7 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
   function renderTabFields(lease: Resource, target: Ref) {
     const parent = lease.parent(target)?.parent;
     if (!parent) return;
-    const old = readInkTabValues(lease.blockProperties(parent).find(p => p.type === inkProperties.tabs)?.value);
+    const old = readInkTabValues(lease.blockProperties(parent).find(p => p.type === inkProperties.tabRow)?.value);
     const label = textField(body, 'Tab label', old?.names[target.id] ?? '');
     const defaultTab = doc.createElement('input');
     defaultTab.type = 'checkbox';
@@ -109,7 +109,7 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
     appendActionButton(body, 'Apply tab settings', () => run(() => {
       const names = { ...old?.names, [target.id]: label.value.trim() };
       const initial = defaultTab.checked ? target.id : old?.initial === target.id ? null : old?.initial ?? null;
-      editBlock(lease, parent, inkProperties.tabs, { names, initial });
+      editBlock(lease, parent, inkProperties.tabRow, { names, initial });
     }));
   }
   function renderPropertyField(lease: Resource, target: Ref, label: string, type: string, convert = (value: string): JsonValue => value) {

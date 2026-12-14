@@ -12,7 +12,7 @@ import { membership, owned, sequence } from './topology.ts';
 
 export const inkBlocks = Object.freeze({
   page: 'ink/page@1',
-  tabs: 'ink/tabs@1',
+  tabRow: 'ink/tab-row@1',
   tab: 'ink/tab@1',
   grid: 'ink/grid@1',
   row: 'ink/grid-row@1',
@@ -20,7 +20,7 @@ export const inkBlocks = Object.freeze({
   image: 'ink/image@1',
 });
 export const inkProperties = Object.freeze({
-  tabs: 'ink/tab-labels-and-default@1',
+  tabRow: 'ink/tab-labels-and-default@1',
   cellWidth: 'ink/grid-cell-width@1',
   image: 'ink/image-source@1',
   legacyAlign: 'ink/legacy-left-alignment@1',
@@ -77,8 +77,8 @@ export function installInkRepertoire(registry: Registry) {
   }
   const layout = [
     [inkBlocks.page, 'generic', 'document.content'],
-    [inkBlocks.tabs, 'generic', inkBlocks.tab],
-    [inkBlocks.tab, inkBlocks.tabs, inkBlocks.page],
+    [inkBlocks.tabRow, 'generic', inkBlocks.tab],
+    [inkBlocks.tab, inkBlocks.tabRow, inkBlocks.page],
     [inkBlocks.grid, 'generic', inkBlocks.row],
     [inkBlocks.row, inkBlocks.grid, inkBlocks.cell],
     [inkBlocks.cell, inkBlocks.row, 'document.content'],
@@ -107,7 +107,7 @@ export function installInkRepertoire(registry: Registry) {
       navigation: child ? { ...sequence('content'), verticalTraversal: 'sequential' as const } : undefined,
     })),
     blockProperties: [
-      descriptor(inkProperties.tabs, inkBlocks.tabs, value => !!readInkTabValues(value)),
+      descriptor(inkProperties.tabRow, inkBlocks.tabRow, value => !!readInkTabValues(value)),
       descriptor(inkProperties.cellWidth, inkBlocks.cell, isWidth),
       descriptor(inkProperties.image, inkBlocks.image, isInkImageLocator),
       descriptor(inkProperties.legacyAlign, 'standoff.text', value => value === 'left'),

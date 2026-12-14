@@ -79,7 +79,7 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
   const tabPolicies = new WeakMap<HTMLElement, { apply(value: unknown): void; generation: number }>();
   const imageLocators = new WeakMap<HTMLElement, (value: unknown) => void>();
 
-  views.register(inkBlocks.tabs, port => {
+  views.register(inkBlocks.tabRow, port => {
     presentTabs(port, apply => tabPolicies.set(port.host, { apply, generation: 0 }));
     port.onClose(() => tabPolicies.delete(port.host));
   });
@@ -162,7 +162,7 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
     port.onClose(releaseImage);
   });
 
-  views.registerBlockEffect(registry, inkProperties.tabs, ({ content }, { value }) => {
+  views.registerBlockEffect(registry, inkProperties.tabRow, ({ content }, { value }) => {
     const policy = tabPolicies.get(content);
     if (!policy) return () => {};
     const generation = ++policy.generation;

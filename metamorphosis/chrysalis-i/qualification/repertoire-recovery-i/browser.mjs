@@ -205,7 +205,7 @@ try {
       const row = added.find(block => block.type === 'ink/grid-row@1');
       const grid = added.find(block => block.type === 'ink/grid@1');
       const createdImage = added.find(block => block.type === 'ink/image@1');
-      const newTabs = added.find(block => block.type === 'ink/tabs@1');
+      const newTabs = added.find(block => block.type === 'ink/tab-row@1');
       await choose(panel, row.id);
       await insert(panel, 'Grid cell');
       await choose(panel, grid.id);
@@ -216,9 +216,11 @@ try {
       await insert(panel, 'Tab');
       await choose(panel, saved.root);
       await insert(panel, 'Grid');
+      await insert(panel, 'Tab row');
+      await insert(panel, 'Image', 'http://upload.wikimedia.org/not-loaded-tombstone.png');
       const expanded = await saveNative(page, flint, nativeName);
       const secondGroup = expanded.blocks.filter(block => !saved.blocks.some(previous => previous.id === block.id));
-      for (const type of ['ink/tab@1','ink/grid@1','ink/grid-row@1','ink/grid-cell@1','ink/page@1']) {
+      for (const type of ['ink/tab@1', 'ink/grid@1', 'ink/grid-row@1', 'ink/grid-cell@1', 'ink/page@1', 'ink/tab-row@1', 'ink/image@1']) {
         const options = await panel.getByLabel('Ink Block', { exact: true }).locator('option').evaluateAll(nodes => nodes.map(node => node.value));
         const extra = secondGroup.find(block => block.type === type && options.includes(block.id));
         assert.ok(extra, `new ${type} remains an independent deletable member`);
@@ -275,6 +277,22 @@ try {
       assert.equal(await panel.getByLabel('Existing range mark').inputValue(), foreground);
       await button(panel, 'Remove range mark').click();
       await flow.locator('span[style*="color: blue"]').waitFor({ state: 'detached' });
+      for (const label of ['Italic', 'Source highlight']) {
+        const existing = panel.getByLabel('Existing range mark').locator('option');
+        const before = await existing.evaluateAll(nodes => nodes.map(node => node.value));
+        await flow.focus();
+        await page.keyboard.press('Home');
+        await page.keyboard.press('Shift+ArrowRight');
+        await panel.getByLabel('New range mark').selectOption({ label });
+        await button(panel, 'Mark selected text').click();
+        assert.equal(await panel.locator('output').textContent(), 'Ink edit applied');
+        const after = await existing.evaluateAll(nodes => nodes.map(node => node.value));
+        const added = after.filter(value => !before.includes(value));
+        assert.equal(added.length, 1);
+        await panel.getByLabel('Existing range mark').selectOption(added[0]);
+        await button(panel, 'Remove range mark').click();
+        assert.deepEqual(await existing.evaluateAll(nodes => nodes.map(node => node.value)), before);
+      }
     }
     await choose(panel, latest.id);
     await button(panel, 'Delete Block and owned content').click();
@@ -306,7 +324,7 @@ try {
       nativeSaveAndColdReload: true, sourceUnchanged: true,
       ...(filename === tabbed[0]
         ? { remoteImageOutcomes: ['explicit HTTPS load with fixture bytes', 'explicit HTTP locator reported unavailable'], authoredTabDefault: true }
-        : { rangeForeground: ['created', 'changed', 'removed'] }) };
+        : { rangeForeground: ['created', 'changed', 'removed'], italicAndHighlight: ['created', 'removed'] }) };
     await reopened.close();
     await stopStock();
   }
