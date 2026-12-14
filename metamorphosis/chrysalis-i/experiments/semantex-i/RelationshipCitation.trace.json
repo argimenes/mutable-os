@@ -43,6 +43,7 @@
     "CardexStandoff.RealisedInstrumentEconomy",
     "CardexStandoff.UnknownIsNotWithdrawn",
     "CardexStandoffFinal.PreserveIntegratedEconomy",
+    "PersistentInquiry.StalePresentationAndReceipt",
     "Realignment.AnnotationOriginNotOwnership",
     "Realignment.AssociationWitnessNavigation",
     "Realignment.DistinctAssociationSameEndpoints",

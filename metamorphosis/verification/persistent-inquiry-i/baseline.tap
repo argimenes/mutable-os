@@ -1,0 +1,46 @@
+(node:32738) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:32750) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native Inquiry captures exact complete answers, scoped identities and durable history
+not ok 1 - native Inquiry captures exact complete answers, scoped identities and durable history
+  ---
+  duration_ms: 127.267625
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/persistent-inquiry.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose a Knowledge capability role'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    dispatchKnowledgeRequest (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:115:104)
+    dispatchFileRequest (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:334:45)
+    async Object.open (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/persistent-inquiry.test.mjs:35:14)
+    async TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/persistent-inquiry.test.mjs:69:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: an over-budget Inquiry preserves the previous complete result and ordinary Search
+not ok 2 - an over-budget Inquiry preserves the previous complete result and ordinary Search
+  ---
+  duration_ms: 11.158959
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/persistent-inquiry.test.mjs:156:1'
+  failureType: 'testCodeFailure'
+  error: 'Choose a Knowledge capability role'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    dispatchKnowledgeRequest (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:115:104)
+    dispatchFileRequest (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:334:45)
+    async Object.open (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/persistent-inquiry.test.mjs:35:14)
+    async TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/persistent-inquiry.test.mjs:158:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 807.013458

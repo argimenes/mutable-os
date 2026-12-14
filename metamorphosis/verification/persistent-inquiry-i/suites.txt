@@ -1,0 +1,41 @@
+Executable 33a5787d2e6b763dce278e23044530dc9602a31f
+check exit 0
+stock-build exit 0
+browser.json exit 0
+chrysalis.tap exit 0
+sqlite-build exit 0
+sqlite.tap exit 0
+registers exit 0
+structural exit 0
+
+Chrysalis
+1..432
+# tests 432
+# suites 0
+# pass 432
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 36016.019333
+
+SQLite
+1..148
+# tests 148
+# suites 0
+# pass 148
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25359.56175
+
+Structural validation
+141 concepts, 154 assertions, 228 anchors, 180 scenarios, 244 canonical edges, 195 evidence records; 2548 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
+
+Prior candidate at fc0f0d3b3b25a404e54acdff8dc19de14d385b89
+not ok 81 - I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+  error: 'cabinet-knowledge.mjs → ../../../src/knowledge-sqlite/persistent-inquiry.mjs'
+The boundary failure moved command qualification into the existing SQLite foundation port. The boundary test and final suites passed.

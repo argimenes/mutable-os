@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Source revision: ../../ontology/glossary.md#term-source-revision, the commit used for inspection.
+     Cabinet: ../../ontology/glossary.md#concept-cabinet, the local authority boundary for Knowledge.
+     Witness: ../../ontology/glossary.md#term-witness, scoped evidence of an observation. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SEI-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="SEMANTIC-EXCAVATION-I-001" phase="review">
+  <semanticate:baseline role="accepted-trunk" repository="argimenes/mutable-os" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" tag="cardex-standoff-i"/>
+  <semanticate:baseline role="retained-mutable-v1-source" repository="argimenes/mutable-os" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba"/>
+  <semanticate:baseline role="netcore-archive" repository="argimenes/codex.netcore" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539"/>
+  <semanticate:baseline role="hand-coded-comparison" repository="argimenes/speedy-ts" revision="27dbf3825ee8226e8927342a038feeaef8e55208"/>
+  <semanticate:baseline role="hand-coded-repository-tip" repository="argimenes/speedy-ts" revision="5cb144cb2052cfde64ead65eff5f20b974906168"/>
+  <semanticate:baseline role="hand-coded-saved-example" repository="argimenes/codex-data" revision="b544ed4b22558245cbb1f210a8ea08e93abc00a5"/>
+  <semanticate:baseline role="netcore-portable-text-evidence" repository="argimenes/codex-data" revision="39760b838db528a57a3744392e0348e7b00af9f4"/>
+  <semanticate:baseline role="netcore-graph-export-evidence" repository="argimenes/codex-data" revision="6d111994dfd87a8a21b91d2451b486bf90e0232d"/>
+  <semanticate:baseline role="inquiry-draft-19" repository="argimenes/mutable-os" revision="e3f97214ec1b6bb1a9d330c46d5b102782e2fab2"/>
+  <semanticate:baseline role="inquiry-candidate-executable" repository="argimenes/mutable-os" revision="33a5787d2e6b763dce278e23044530dc9602a31f"/>
+  <semanticate:acknowledgement id="SEI-Authority" inResponseTo="SEMANTIC-EXCAVATION-I-001">
+    <semanticate:authority>The Human Architect attached SEMANTIC-EXCAVATION-I-001 to the workspace conversation and instructed “Read and execute”. The attachment authorises bounded historical source and Document inspection and the stated documentation work. There was no design, runtime qualification or acceptance decision in this instruction.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SEI-Reading" inResponseTo="SEMANTIC-EXCAVATION-I-001">
+    <semanticate:meaning>Recover the semantics and use of saved rich Mutable v1 Documents, compare historical mechanisms with accepted stock and available Chrysalis SDK/laboratory support, and submit observations and a candidate tranche for human decision.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:evidence id="SEI-Coverage" inResponseTo="SEMANTIC-EXCAVATION-I-001" state="observed" locator="evidence.xml">
+    <semanticate:record>The .NET source was readable in the existing local archive, with archive-to-revision provenance in the historical authority register. The adjacent speedy-ts checkout supplied the exact comparison commit. The main repository retains the Solid v1 product under src and its Chrysalis successor under metamorphosis/chrysalis-i. The 2026 retained-tree pin locates the code read here, while d7f3c3a45b45ef4ef6bfb496c997f26044ec1941 records the original handoff. Local saved specimens are pinned by SHA-256 and exact resource/Block locators. The last-known accepted trunk matches local and remote main and the cardex-standoff-i tag. Inquiry PR #19 was open and draft at its separately named head.</semanticate:record>
+    <semanticate:limitation>No specific inspected family was blocked by source access. Direct reads used named local Document paths. The private upstream was not required because its local archive was available. No surviving deployment provenance or live historical Neo4j dataset was available in the admitted sources. The hand-coded comparison excludes the later AI experiment. The precise last wholly hand-authored full-tree checkpoint, some historical runtime defaults, asset availability and which saved specimens were used independently remain unverified.</semanticate:limitation>
+    <semanticate:witness ref="evidence:SEI.DotNetEditor" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" locator="../semantic-audit-i/authority-register.md"/>
+    <semanticate:witness ref="evidence:SEI.HandInteraction" revision="27dbf3825ee8226e8927342a038feeaef8e55208" locator="../semantic-audit-i/authority-register.md"/>
+    <semanticate:witness ref="evidence:SEI.CardexWitness" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a" locator="../cardex-standoff-i/final-qualification/scenarios.md"/>
+    <semanticate:witness ref="evidence:SEI.InquiryWitness" revision="33a5787d2e6b763dce278e23044530dc9602a31f" locator="https://github.com/argimenes/mutable-os/blob/e3f97214ec1b6bb1a9d330c46d5b102782e2fab2/metamorphosis/verification/persistent-inquiry-i/README.md"/>
+  </semanticate:evidence>
+  <semanticate:observation id="SEI-HistoricalCapabilities" inResponseTo="ExcavateRepertoire">
+    <semanticate:record>Observed historical strengths without established stock parity include the rich owned Document compositions, separate note/Portal/reading surfaces, the mature Annotation Monitor, wider Scry domains and collective review, the concrete identity pipeline, and broader Knowledge curation and research instruments.</semanticate:record>
+    <semanticate:bind ref="assertion:SEI.RichDocumentAdmission"/>
+    <semanticate:bind ref="assertion:SEI.AnnotationHistorical"/>
+    <semanticate:bind ref="assertion:SEI.Scry"/>
+    <semanticate:bind ref="assertion:SEI.PipelineManager"/>
+    <semanticate:bind ref="assertion:SEI.CardexKnowledge"/>
+  </semanticate:observation>
+  <semanticate:observation id="SEI-CurrentCapabilities" inResponseTo="SemanticFindings">
+    <semanticate:record>Preservation candidates include current occurrence-specific scope, explicit stale-invocation refusal, exact Cabinet and Actor admission, separately authored Graph associations, qualified live binding, and Document-source protection when a legacy shape is unsupported. Lab tab focus and Grid navigation demonstrate reusable policies at their own scope. Persistent Inquiry's exact stored result history is a current candidate-only capability.</semanticate:record>
+    <semanticate:bind ref="assertion:SEI.ContextMenu"/>
+    <semanticate:bind ref="assertion:SEI.GridAndTable"/>
+    <semanticate:bind ref="assertion:SEI.PortalAndTransclusion"/>
+    <semanticate:bind ref="assertion:SEI.InquiryReviewBoundary"/>
+  </semanticate:observation>
+  <semanticate:observation id="SEI-ChangedMeanings" inResponseTo="SemanticFindings">
+    <semanticate:record>Legacy saved tab active can represent a stored default while current tab gates keep occurrence selection independent. A hosted Document tab does not stand for an authored inline panel. A live Block binding preserves a source identity while detaching duplicates it. Authored notes, derived Gloss cards and spatial sticky placements have different owners. Search results, historically authored passages and recorded exact Query membership have different lifetimes.</semanticate:record>
+    <semanticate:bind ref="assertion:SEI.InlineTabsAndPages"/>
+    <semanticate:bind ref="assertion:SEI.Marginalia"/>
+    <semanticate:bind ref="assertion:SEI.PortalAndTransclusion"/>
+    <semanticate:bind ref="assertion:SEI.InquiryReviewBoundary"/>
+  </semanticate:observation>
+  <semanticate:assessment id="SEI-Preserve" inResponseTo="ExcavateRepertoire" disposition="already-satisfied">
+    <semanticate:obligation>Retain the existing flat Text admission and sources' refusal boundary, and reuse independently scoped navigation and writer capabilities where they already satisfy a later requirement.</semanticate:obligation>
+    <semanticate:basis>The portable mapping protects unsupported content. Current trial topology and stock bindings already establish several separate reusable operations. These observations do not qualify rich .ink conversion.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.RichDocumentAdmission"/>
+    <semanticate:bind ref="assertion:SEI.PortalAndTransclusion"/>
+    <semanticate:witness ref="evidence:SEI.Media" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="evidence.xml#SEI.Media"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-FirstRecoveryTranche" inResponseTo="ExcavateRepertoire" disposition="investigate">
+    <semanticate:obligation>Consider image-and-caption Documents as the first product recovery tranche. Pair Images of Leonardo and His Circle with Testing DCP Images of Leonardo’s Circle as the companion Grid specimen.</semanticate:obligation>
+    <semanticate:basis>Both are saved v1 Documents combining ordered owned Containers, image values, caption Text, styles, Entity references and dialectic anchors. The linear composition and the single Grid row with three cells isolate the additional topology in a real mixed Document. The existing stock Text/image and SDK ownership, navigation and Standoff capabilities provide a bounded starting point. An approved tranche would owe render-existing, create, basic caption/image/structure edits, delete, manual Save and faithful cold reload. Compare order, ownership, values, linked mark identities and image locator resolution, including missing assets. Establish admissible handling of the existing dialectic data and fidelity at the whole-file boundary before promising completion.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.GridAndTable"/>
+    <semanticate:witness ref="evidence:SEI.LeonardoLinear" revision="sha256:1152a1afa2f8619609d04111f657910ad83e7af909dbf83c26c877d6ed8d05ef" locator="evidence.xml#SEI.LeonardoLinear"/>
+    <semanticate:witness ref="evidence:SEI.Leonardo" revision="sha256:5c447ac5c65ffed38d8b482bd98ea0e6102320351d513d7d1f34f82757a9f0ca" locator="evidence.xml#SEI.Leonardo"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-LaterProgrammes" inResponseTo="ExcavateInstruments" disposition="deferred">
+    <semanticate:obligation>Retain Keats and the Consciousness table as subsequent recovery candidates and preserve the stated order of instrument programmes.</semanticate:obligation>
+    <semanticate:basis>Keats couples Page, tab, TEI content mode and marks. The Consciousness composition couples a table, authored layout and Gloss. Each adds separate lifecycle and meaning choices. The commissioned forward inventory covers Context Menu, annotation editing, Scry, Pipeline Manager and CARDex, with implementation and qualification reserved for later approved commissions.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.InlineTabsAndPages"/>
+    <semanticate:bind ref="assertion:SEI.GlossRepertoire"/>
+  </semanticate:assessment>
+  <semanticate:question id="SEI-RecoveryBoundary" inResponseTo="ExcavateRepertoire">
+    <semanticate:meaning>For the first tranche, should faithful reopening include a v1-readable output file, or may an explicitly adopted Chrysalis file be the editable result alongside the original? Which existing dialectic marks must remain editable, and which may initially round-trip as retained authored values? A decision is needed before designing recovery.</semanticate:meaning>
+  </semanticate:question>
+  <semanticate:question id="SEI-ProductOrder" inResponseTo="ExcavateRepertoire">
+    <semanticate:meaning>Does the Architect prioritise the paired image Documents, or should the first recovery target be Keats or the Consciousness table because its research value outweighs the wider compatibility surface?</semanticate:meaning>
+  </semanticate:question>
+  <semanticate:fulfilment id="SEI-Observations" inResponseTo="SemanticFindings" state="delivered">
+    <semanticate:outcome>Submitted AS-IS observations and exact evidence for review. No admission to the normative register, SDK change or proposed Core addition.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/repertoire.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/instruments.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="SEI-Conventions" inResponseTo="StandingConventions" disposition="change-needed">
+    <semanticate:obligation>Record the agreed standing conventions and four deferred items in the working documentation.</semanticate:obligation>
+    <semanticate:basis>The submitted commission explicitly asks for these documentation changes. DW-001 through DW-004 remain deferred and require their own later authorisation.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="SEI-StandingDelivery" inResponseTo="StandingConventions" state="delivered">
+    <semanticate:outcome>Basic recovery lifecycle, SDK-first review, Core approval, Semantica-family exchange and the four approved deferred entries are documented independently of the observations.</semanticate:outcome>
+    <semanticate:artifact path="AGENTS.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SEI-DocumentChecks" inResponseTo="SEI-Observations" state="observed" locator="evidence.xml">
+    <semanticate:record>Checked XML parsing, observation and evidence references, revision-scoped source paths, local specimen SHA-256 fingerprints and documentation diff hygiene.</semanticate:record>
+    <semanticate:limitation>Documentation checks only. Runtime behaviour is represented by source reads or by existing separately scoped witnesses.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:acknowledgement id="SEI-002-Authority" inResponseTo="SEMANTIC-EXCAVATION-I-002">
+    <semanticate:authority>The Human Architect submitted the bounded addendum with “Also read and execute this.”</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SEI-002-Reading" inResponseTo="SEMANTIC-EXCAVATION-I-002">
+    <semanticate:meaning>Make the same observations discoverable and recheckable from pinned source while keeping source observations, executed witnesses, historic intentions and unadopted recovery decisions distinct.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:assessment id="SEI-002-Reuse" inResponseTo="SEMANTIC-EXCAVATION-I-002" disposition="already-satisfied">
+    <semanticate:obligation>Preserve the existing source references and sufficient observations.</semanticate:obligation>
+    <semanticate:basis>The existing historical authority register pins the .NET and hand-coded references. Accepted Chrysalis already has owning sites including scry.retain-literal-term and cardex.inspect-current-record. Existing observation identities and the same historical and current evidence are retained.</semanticate:basis>
+    <semanticate:witness ref="evidence:SEI.ScryCurrent" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="evidence.xml#SEI.ScryCurrent"/>
+    <semanticate:witness ref="evidence:SEI.Cardex" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="evidence.xml#SEI.Cardex"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-002-Index" inResponseTo="SEMANTIC-EXCAVATION-I-002" disposition="change-needed">
+    <semanticate:obligation>Provide an entry point indexed by feature and an external source-location overlay with reverse links to each observation.</semanticate:obligation>
+    <semanticate:basis>The approved addendum requires discoverability. Archived source, retained executable reference code, generated output and saved Documents are better served by a pinned overlay than by editing the reference material. The comparison records remain the sole account of their findings.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-002-Unknowns" inResponseTo="SEMANTIC-EXCAVATION-I-002" disposition="investigate">
+    <semanticate:obligation>If required by a future commission, establish historical usage and replay boundaries that the surviving evidence cannot resolve.</semanticate:obligation>
+    <semanticate:basis>No deployed .NET database or exact deployment marker is available. Separate authored slideshow and accordion lifecycles, StickyTab round trip and public availability of the referenced images remain unverified. See SEI-Coverage and the individual observation records. Further investigation awaits separate human authority.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="SEI-002-Delivery" inResponseTo="SEMANTIC-EXCAVATION-I-002" state="delivered">
+    <semanticate:outcome>The feature index and source overlay link .NET, hand-coded, retained v1 and Chrysalis sites and fingerprinted Documents to existing observation IDs in both directions. Current site annotations are reused. No historical reference copy was annotated in place, and no archival content or executable behaviour changed.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+    <semanticate:artifact path="metamorphosis/atlas/block-recovery.md"/>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="SEI-ReviewRequest" inResponseTo="SEMANTIC-EXCAVATION-I-002" authority="Architect">
+    <semanticate:status>Both commissions submitted together on docs/semantic-excavation-i for architectural review.</semanticate:status>
+  </semanticate:review-request>
+  <semanticate:acknowledgement id="SEI-ExemplarCorrection-Ack" inResponseTo="SEI-ExemplarCorrection">
+    <semanticate:authority>The Human Architect requested general-purpose rich Ink exemplars and authorised read-only source and saved-Document inspection in SEI-ExemplarCorrection.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SEI-ExemplarCorrection-Reading" inResponseTo="SEI-ExemplarCorrection">
+    <semanticate:meaning>Keep the Leonardo findings as historical evidence. Supersede their recommended first tranche and the related Dialectic-editing question. Use actual rich Ink compositions to identify reusable product capabilities and material fidelity choices before another commission.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:assessment id="SEI-RevisedFirstRecoveryTranche" inResponseTo="SEI-ReconsiderExemplars" disposition="change-needed">
+    <semanticate:obligation>Replace the original exemplar recommendation with the tabbed Masque of the Red Death as the primary Ink specimen and the separately saved linear Masque as its companion control.</semanticate:obligation>
+    <semanticate:basis>The pair covers ordered Text, authored Page tabs, a two-cell Grid, a URL-image, heading size, alignment and indentation, and standard Standoff styling and Entity marks. The linear file isolates the legacy Text and mark representation from nested composition. Both contain only general Ink features and locally available file evidence. This assessment changes the recommendation only. The Basic Recovery lifecycle remains a requirement for any future approved product tranche.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.PoeGeneralInk"/>
+    <semanticate:witness ref="evidence:SEI.PoeTabbed" revision="sha256:2b8f2d68e44165080060c27f8f1e6c5b886d2f450c3710dc2b6c6c6188d508bd" locator="evidence.xml#SEI.PoeTabbed"/>
+    <semanticate:witness ref="evidence:SEI.PoeLinear" revision="sha256:fd53ec2dccd36089a7c05705bd3d8446f1953a9959160cd555fbc54849f54879" locator="evidence.xml#SEI.PoeLinear"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-PoeCapabilityFit" inResponseTo="SEI-AlternativeExemplars" disposition="investigate">
+    <semanticate:obligation>Use the existing Text and Standoff authorities and the laboratory ownership, tab and Grid capabilities when later assessing the complete Masque lifecycle.</semanticate:obligation>
+    <semanticate:basis>I3/I4 demonstrate tab activation, role-local Grid navigation and Grid creation. Stock has typed marks and Entity-reference surfaces, plus some typography adapters. The gaps are compound legacy admission and whole-file fidelity, per-cell sizing, image rendering and basic editing, unmapped typography, and the Initialis and saved autocomplete/highlight representations. These gaps are recovery scope candidates. Runtime correctness and a supported recovery profile await a separate commission.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.PoeGeneralInk"/>
+    <semanticate:witness ref="evidence:SEI.Topology" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="evidence.xml#SEI.Topology"/>
+    <semanticate:witness ref="evidence:SEI.Media" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="evidence.xml#SEI.Media"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-FollowOnInkExemplars" inResponseTo="SEI-AlternativeExemplars" disposition="deferred">
+    <semanticate:obligation>Use Vincent Price for a later narrow recovery slice covering note or media compositions, and Medieval when positioned image content is in scope.</semanticate:obligation>
+    <semanticate:basis>Vincent Price has four genuine note edges and combines a Table, checkbox state, reversible media and a retained fragment. Medieval removes Knowledge dependencies but requires image-as-container and precise absolute positioning. Each exposes meaningful capabilities beyond the coherent first tranche.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.VincentComposedReading"/>
+    <semanticate:bind ref="assertion:SEI.MedievalImageOverlay"/>
+    <semanticate:witness ref="evidence:SEI.VincentPrice" revision="sha256:ff9f3b54465a346d46583ead2e482970dd974f9ac7d51612429bd77da02177f9" locator="evidence.xml#SEI.VincentPrice"/>
+    <semanticate:witness ref="evidence:SEI.Medieval" revision="sha256:3b75f9536625247767155685a827cec7e178e779b580b970bf270b6b4548f425" locator="evidence.xml#SEI.Medieval"/>
+  </semanticate:assessment>
+  <semanticate:question id="SEI-PoeFidelityDecision" inResponseTo="SEI-ExemplarCorrection">
+    <semanticate:meaning>Should first-tranche completion require the original Initialis appearance, or may a readable glyph with retained Initialis metadata be the approved fallback? The saved autocomplete/highlight values need a disposition on visibility and preservation. The earlier file-format question remains applicable: may faithful reopening use an explicitly adopted Chrysalis file, or is v1-readable output required? Confirm also whether the stored active tab is an initial default while live views keep independent selections.</semanticate:meaning>
+  </semanticate:question>
+  <semanticate:fulfilment id="SEI-ExemplarCorrection-Delivery" inResponseTo="SEI-ExemplarCorrection" state="delivered">
+    <semanticate:outcome>The existing comparison and overlay now bind two Masque saves, Vincent Price and Medieval. The source-inspection recommendation supersedes SEI-FirstRecoveryTranche. No implementation, conversion or qualification was commissioned.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/repertoire.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+  </semanticate:fulfilment>
+</semanticate:response>

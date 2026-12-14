@@ -1,3 +1,9 @@
+/** Native Entity search and indexed CARDex projections. Query predicates bind
+ * values and are shared by the ordinary native page and explicit recording.
+ *
+ * Glossary
+ * [Entity](../../metamorphosis/ontology/glossary.md#concept-entity) — an independently addressed Knowledge record.
+ */
 import {createHash} from 'node:crypto';
 export const eligible="s.typename='codex/entity-reference' AND s.isDeleted=0 AND s.isRetired=0 AND s.resolution IN ('direct','resolved') AND r.typename='document-block' AND r.indexStatus IN ('complete','incomplete')";
 const text=(v,max=1000)=>{if(typeof v!=='string'||v.length>max||v.includes('\0'))throw Error('Invalid search value');return v;};
@@ -23,6 +29,17 @@ export function compileEntityQuery(request,{omitText=false}={}){
  }
  if(f.claimType||f.role||f.claimOther){let sql='EXISTS(SELECT 1 FROM ClaimParticipant p JOIN Claim c ON c.guid=p.claimGuid WHERE p.entityGuid=e.guid';if(f.claimType){sql+=' AND c.typename=?';args.push(text(f.claimType,256));}if(f.role){sql+=' AND p.role=?';args.push(text(f.role,256));}if(f.claimOther){sql+=' AND EXISTS(SELECT 1 FROM ClaimParticipant o WHERE o.claimGuid=c.guid AND o.entityGuid=?)';args.push(text(f.claimOther,512));}parts.push(sql+')');}
  return {where:parts.join(' AND ')||'1',args,target};
+}
+/** Compile the exact stock Cabinet Entity predicate. The caller controls
+ * pagination and sort separately from the filter's meaning. */
+export function compileNativeEntitySearch({ term, deleted }) {
+ const {where,args}=compileEntityQuery({query:term,status:deleted?'deleted':'active'},{omitText:true});
+ if(!term)return {where,args};
+ const match=compileEntityQuery({query:term,status:'all'});
+ const pattern=like(term);
+ return {where:where+" AND ("+match.where+
+   " OR lower(e.typename) LIKE ? ESCAPE '\\' OR lower(e.guid) LIKE ? ESCAPE '\\')",
+   args:[...args,...match.args,pattern,pattern]};
 }
 export function pageOffset(request,configuration){
  if(!request.after)return 0;let cursor;try{cursor=JSON.parse(Buffer.from(request.after,'base64url').toString());}catch{throw Error('Invalid page');}

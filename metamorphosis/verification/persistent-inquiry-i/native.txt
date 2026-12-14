@@ -1,0 +1,14 @@
+Candidate 33a5787d2e6b763dce278e23044530dc9602a31f. Extract from the serial Chrysalis suite.
+
+# Subtest: native Inquiry captures exact complete answers, scoped identities and durable history
+ok 288 - native Inquiry captures exact complete answers, scoped identities and durable history
+  ---
+  duration_ms: 286.721375
+  ...
+# {"exactMembers":27,"ordinaryPage":12,"historyCount":3,"indexPlans":["IX_Query_Definition","IX_QueryResultMember_Entity","QueryResultMember primary key"]}
+# Subtest: an over-budget Inquiry preserves the previous complete result and ordinary Search
+ok 289 - an over-budget Inquiry preserves the previous complete result and ordinary Search
+  ---
+  duration_ms: 158.124292
+  ...
+# (Use `node --trace-warnings ...` to show where the warning was created)

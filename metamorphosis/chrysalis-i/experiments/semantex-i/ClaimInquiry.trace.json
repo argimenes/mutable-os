@@ -35,6 +35,8 @@
     "CardexStandoff.ExactEnrolment",
     "CardexStandoff.RealisedInstrumentEconomy",
     "CardexStandoffFinal.PreserveIntegratedEconomy",
+    "PersistentInquiry.DemandEconomy",
+    "PersistentInquiry.StalePresentationAndReceipt",
     "Realignment.BoundedQueryPage",
     "Realignment.CardinalFiveRoles",
     "Realignment.FlintOrdinaryWork",
