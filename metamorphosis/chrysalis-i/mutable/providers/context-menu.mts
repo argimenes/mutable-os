@@ -1,0 +1,337 @@
+/** Mount one caller-owned Context Menu presenter. It renders eligible Controls
+ * and routes temporary input. Existing Applications and writers admit operations.
+ * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence) — one independently mounted surface.
+ * [Viewport](../../../ontology/glossary.md#term-viewport) — origin for CSS-pixel placement during an open menu.
+ */
+import { inputGateway, type captureInvocation } from '@metamorphosis/chrysalis-i1/application';
+import { createControlIcon } from '../icons.mjs';
+
+/** Display metadata for one contribution. Its optional signal belongs to that
+ * provider generation, while the panel owns its own preparation lifetime. */
+interface ControlLabel {
+  readonly id: string;
+  readonly label: string;
+  readonly glyph?: string;
+  readonly shortcut?: string;
+  readonly unavailable?: string;
+  readonly lifetime?: AbortSignal;
+}
+export type ContextControl = ControlLabel & (
+  | { readonly kind: 'action'; /** SVG or text label remains accessible when compact. */ readonly iconOnly?: boolean;
+      /** Toggle or mutually exclusive state is supplied by the domain owner. */ readonly state?: { readonly kind: 'toggle' | 'choice'; readonly checked: boolean };
+      run(scope: AbortSignal): unknown }
+  | { readonly kind: 'children'; items(): readonly ContextControl[] }
+  | { readonly kind: 'panel'; /** Mount native draft controls; return the explicit submit action. */
+      prepare(host: HTMLFormElement, scope: AbortSignal): { apply(): unknown; label: string } }
+  | { readonly kind: 'group' | 'segment'; readonly direction?: 'row' | 'column'; readonly items: readonly ContextControl[] }
+  | { readonly kind: 'info' | 'separator' }
+);
+export interface ContextMenuRequest {
+  /** Menu anchor in viewport CSS pixels, for the captured gesture. */
+  readonly point: { readonly x: number; readonly y: number };
+  /** Explicit controls preserve caller order. Absent discovery means zero catalogue queries. */
+  readonly items?: readonly ContextControl[];
+  discover?(): readonly ContextControl[];
+  restoreFocus(): void;
+  reportFailure(reason: unknown): void;
+}
+
+/** Recognise a physical keyboard menu gesture eligible for caller checks. */
+export function isContextMenuKey(event: KeyboardEvent) {
+  return (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) &&
+    !event.defaultPrevented && !event.isComposing && event.keyCode !== 229 && !event.repeat &&
+    !event.altKey && !event.ctrlKey && !event.metaKey;
+}
+
+/** Anchor at a pointer or at the eligible focused element for a keyboard invocation. */
+export function contextMenuPoint(event: MouseEvent | KeyboardEvent, element: HTMLElement) {
+  if ('clientX' in event) return { x: event.clientX, y: event.clientY };
+  const bounds = element.getBoundingClientRect();
+  return { x: bounds.left, y: bounds.bottom };
+}
+
+/** Discover once for the captured target, binding each action and choice to the
+ * exact executable generation. A later provider cannot inherit these closures. */
+export function discoverContextControls(invocation: ReturnType<typeof captureInvocation>): ContextControl[] {
+  return invocation.discover({ modality: 'context-menu', bindRegistration: true }).flatMap<ContextControl>(command => {
+    const { key, title, choices, args, registration } = command;
+    if (!registration || command.status === 'forbidden' || registration.aborted) return [];
+    const action = (id: string, label: string, values: object): ContextControl => ({
+      id, label, kind: 'action', lifetime: registration,
+      unavailable: command.status === 'available' ? undefined : command.status,
+      run(scope) { return invocation.invoke(key, values, undefined, AbortSignal.any([registration, scope])); },
+    });
+    if (choices) return choices.map(choice => action(JSON.stringify([key, canonicalArguments(choice.args)]), choice.label, choice.args));
+    if (typeof args !== 'object' || args.type !== 'object' || (Array.isArray(args.required) && args.required.length)) return [];
+    return [action(key, title, {})];
+  });
+}
+
+/** Canonicalise detached JSON choices before comparing their control identities. */
+function canonicalArguments(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalArguments);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, child]) => [key, canonicalArguments(child)]));
+  return value;
+}
+
+/** Paint a reusable Control for the owning contextual or embedded presenter. */
+export function paintContextControl(button: HTMLButtonElement, item: ControlLabel, compact = false) {
+  button.type = 'button';
+  button.title = item.unavailable ?? item.label;
+  button.setAttribute('aria-label', item.label);
+  if (item.glyph) button.append(createControlIcon(item.glyph));
+  if (!compact) button.append(item.label);
+  if (item.shortcut) {
+    const shortcut = button.ownerDocument.createElement('kbd');
+    shortcut.textContent = item.shortcut;
+    button.append(shortcut);
+  }
+}
+
+/** Compose one surface in authorial order. Grouping keeps layout but does not
+ * hide duplicate control IDs in the same surface. Children define their own
+ * composition when the user opens them. */
+export function composeContextControls(explicit: readonly ContextControl[], discovered: readonly ContextControl[]) {
+  const seen = new Set<string>();
+  function retain(items: readonly ContextControl[]): ContextControl[] {
+    const result: ContextControl[] = [];
+    for (const item of items) {
+      if (seen.has(item.id) || item.lifetime?.aborted) continue;
+      seen.add(item.id);
+      if (item.kind === 'group' || item.kind === 'segment') {
+        const children = retain(item.items);
+        if (children.length) result.push({ ...item, items: children });
+      } else result.push(item);
+    }
+    return result;
+  }
+  return retain([...explicit, ...discovered]);
+}
+
+/** Compose one independently retireable Instrument per calling Application. A
+ * later gesture replaces only this presenter's active surface. */
+/* <site id="context-menu.mount-caller-instrument" contributes="assertion:ContextMenuComposition assertion:InstrumentPresentationIndependence assertion:ContextMenuScopedLifetime"/> */
+export function createContextMenu(document: Document, owner: AbortSignal) {
+  type Input = { gesture: string; event: KeyboardEvent };
+  const gateway = inputGateway<Input, symbol>();
+  const inputScope = Symbol('context menu');
+  const releaseMode = gateway.register<(packet: Input) => 'native' | 'consume'>('context menu surface', (packet, route) => route(packet));
+  let retire: (() => void) | undefined;
+  owner.addEventListener('abort', releaseMode, { once: true });
+
+  /** Capture explicit and discovered controls by qualified ID, then mount the
+   * popup for this invocation. A retired or empty request leaves native input. */
+  return function showContextMenu(request: ContextMenuRequest, source: AbortSignal) {
+    if (source.aborted || owner.aborted) return false;
+    const composed = composeContextControls(request.items ?? [], request.discover?.() ?? []);
+    if (!composed.length || source.aborted || owner.aborted) return false;
+    retire?.();
+    const active = new AbortController();
+    const signal = AbortSignal.any([active.signal, owner, source]);
+    const root = document.createElement('div');
+    root.className = 'context-menu-root';
+    root.popover = 'manual';
+    const layers: Surface[] = [];
+    retire = () => closeMenu(false);
+
+    /** One open frame and its viewport surface. Child release resumes its parent. */
+    interface Surface {
+      readonly node: HTMLElement;
+      readonly events: AbortController;
+      readonly opener?: HTMLButtonElement;
+      readonly close: (reason?: string) => void;
+    }
+    function closeMenu(restore: boolean) {
+      if (active.signal.aborted) return;
+      const held = root.contains(document.activeElement);
+      layers[0]?.close('menu retired');
+      root.remove();
+      active.abort();
+      retire = undefined;
+      if (restore && held && !source.aborted && !owner.aborted) request.restoreFocus();
+    }
+    /** Reveal a retained refusal without editing or changing the target. */
+    function publishFailure(surface: HTMLElement, error: unknown) {
+      if (signal.aborted) return;
+      request.reportFailure(error);
+      const status = surface.querySelector<HTMLElement>('.context-menu-error');
+      if (status) status.textContent = error instanceof Error ? error.message : String(error);
+    }
+
+    /** Place a surface using one geometry read per open layer. Cascade when there
+     * is usable space, otherwise keep the child inside the root's visible lane. */
+    function placeSurface(surface: Surface) {
+      const viewport = document.documentElement;
+      const { clientWidth: width, clientHeight: height } = viewport;
+      const bounds = surface.node.getBoundingClientRect();
+      const anchor = surface.opener?.getBoundingClientRect();
+      const parent = layers.at(-2);
+      const compact = !!anchor && (width < 640 || (anchor.right + bounds.width > width - 8 && anchor.left < bounds.width + 8));
+      if (compact && parent) parent.node.hidden = true;
+      const right = anchor && anchor.right + bounds.width <= width - 8;
+      const x = !anchor || compact ? request.point.x : right ? anchor.right + 3 : anchor.left - bounds.width - 3;
+      const y = !anchor || compact ? request.point.y : anchor.top;
+      surface.node.style.left = `${Math.max(6, Math.min(x, width - bounds.width - 6))}px`;
+      surface.node.style.top = `${Math.max(6, Math.min(y, height - bounds.height - 6))}px`;
+    }
+
+    /** Return the visible menu buttons in the opened frame only. The form route
+     * stays native and never consumes its text/navigation keys. */
+    function routeSurface(surface: Surface, packet: Input) {
+      const { event, gesture } = packet;
+      if (event.isComposing || event.keyCode === 229 || event.defaultPrevented) return 'native';
+      if (gesture === 'Escape' || (gesture === 'ArrowLeft' && surface.opener && !surface.node.querySelector('form'))) {
+        if (surface.opener) surface.close('return');
+        else closeMenu(true);
+        return 'consume';
+      }
+      if (surface.node.querySelector('form')) return 'native';
+      if (gesture === 'Tab') { closeMenu(true); return 'native'; }
+      if (gesture === 'ArrowRight') {
+        const focused = document.activeElement as HTMLButtonElement | null;
+        if (focused?.hasAttribute('aria-haspopup')) focused.click();
+        return 'consume';
+      }
+      const buttons = Array.from(surface.node.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+      if (!buttons.length) return 'native';
+      const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      const next = gesture === 'Home' ? 0 : gesture === 'End' ? buttons.length - 1 :
+        gesture === 'ArrowDown' ? (current + 1) % buttons.length :
+        gesture === 'ArrowUp' ? (current <= 0 ? buttons.length - 1 : current - 1) : -1;
+      if (next === -1) return 'native';
+      buttons[next].focus();
+      return 'consume';
+    }
+
+    /** Append a leaf or a layout group. Provider withdrawal disables retained
+     * controls and retires any child draft borrowing that generation. */
+    function renderControl(host: Element, item: ContextControl, surface: Surface) {
+      if (item.lifetime?.aborted) return;
+      if (item.kind === 'group' || item.kind === 'segment') {
+        const group = document.createElement('div');
+        group.className = `context-menu-${item.kind}`;
+        group.dataset.direction = item.direction ?? 'column';
+        group.setAttribute('role', 'group');
+        if (item.label) {
+          group.setAttribute('aria-label', item.label);
+          const caption = document.createElement('small');
+          caption.textContent = item.label;
+          group.append(caption);
+        }
+        for (const child of item.items) renderControl(group, child, surface);
+        host.append(group);
+        return;
+      }
+      if (item.kind === 'separator' || item.kind === 'info') {
+        const node = document.createElement(item.kind === 'separator' ? 'hr' : 'small');
+        node.textContent = item.label;
+        host.append(node);
+        return;
+      }
+      const button = document.createElement('button');
+      paintContextControl(button, item, item.kind === 'action' && item.iconOnly);
+      button.disabled = !!item.unavailable;
+      if (item.unavailable) button.setAttribute('aria-description', item.unavailable);
+      button.setAttribute('role', item.kind === 'action' && item.state
+        ? item.state.kind === 'toggle' ? 'menuitemcheckbox' : 'menuitemradio' : 'menuitem');
+      if (item.kind === 'action' && item.state) button.setAttribute('aria-checked', String(item.state.checked));
+      if (item.kind !== 'action') {
+        button.setAttribute('aria-haspopup', item.kind === 'children' ? 'menu' : 'dialog');
+        button.setAttribute('aria-expanded', 'false');
+        button.append(createControlIcon('chevron-right'));
+      }
+      item.lifetime?.addEventListener('abort', () => {
+        button.disabled = true;
+        layers.find(layer => layer.opener === button)?.close('withdrawn');
+      }, { once: true, signal: surface.events.signal });
+      button.addEventListener('click', () => {
+        if (signal.aborted || item.lifetime?.aborted) return;
+        try {
+          const child = layers[layers.indexOf(surface) + 1];
+          if (child) child.close('superseded');
+          if (item.kind === 'children') appendSurface(composeContextControls(item.items(), []), button, item.label);
+          else if (item.kind === 'panel') appendSurface([], button, item.label, item);
+          else if (item.kind === 'action') {
+            const scope = AbortSignal.any([signal, surface.events.signal, ...(item.lifetime ? [item.lifetime] : [])]);
+            const result = item.run(scope);
+            void Promise.resolve(result).then(() => closeMenu(true), error => publishFailure(surface.node, error));
+          }
+        } catch (error) { publishFailure(surface.node, error); }
+      }, { signal: surface.events.signal });
+      host.append(button);
+    }
+
+    /** Mount one menu or native draft surface in the existing mode stack. */
+    function appendSurface(items: readonly ContextControl[], opener?: HTMLButtonElement, label = 'Context menu',
+      draft?: Extract<ContextControl, { kind: 'panel' }>) {
+      const node = document.createElement('section');
+      node.className = 'context-menu';
+      node.setAttribute('role', draft ? 'dialog' : 'menu');
+      node.setAttribute('aria-label', label);
+      const events = new AbortController();
+      const close = gateway.enter(inputScope, 'context menu surface', (packet: Input) => routeSurface(surface, packet), reason => {
+        const held = node.contains(document.activeElement);
+        const index = layers.indexOf(surface);
+        if (index !== -1) layers.splice(index, 1);
+        events.abort();
+        node.remove();
+        opener?.setAttribute('aria-expanded', 'false');
+        const front = layers.at(-1);
+        if (front) front.node.hidden = false;
+        if ((reason === 'return' || reason === 'withdrawn') && held && opener?.isConnected && !opener.disabled)
+          opener.focus({ preventScroll: true });
+        else if (reason === 'withdrawn' && held) front?.node.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
+      });
+      const surface = { node, events, opener, close } satisfies Surface;
+      layers.push(surface);
+      if (opener) opener.setAttribute('aria-expanded', 'true');
+      if (!draft && opener) {
+        const back = document.createElement('button');
+        back.type = 'button'; back.textContent = 'Back'; back.setAttribute('role', 'menuitem');
+        back.addEventListener('click', () => close('return'), { signal: events.signal });
+        node.append(back);
+      }
+      try {
+        if (draft) {
+          const form = document.createElement('form');
+          const scope = AbortSignal.any([signal, events.signal, ...(draft.lifetime ? [draft.lifetime] : [])]);
+          const prepared = draft.prepare(form, scope);
+          const title = document.createElement('strong'); title.textContent = label;
+          form.prepend(title);
+          const controls = document.createElement('div'); controls.className = 'context-menu-form-actions';
+          const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel';
+          cancel.addEventListener('click', () => close('return'), { signal: events.signal });
+          const apply = document.createElement('button'); apply.type = 'submit'; apply.textContent = prepared.label;
+          controls.append(cancel, apply);
+          form.append(controls);
+          form.addEventListener('submit', event => {
+            event.preventDefault();
+            if (apply.disabled || scope.aborted) return;
+            apply.disabled = true;
+            void Promise.resolve().then(() => { scope.throwIfAborted(); return prepared.apply(); })
+              .then(() => closeMenu(true), error => { apply.disabled = false; publishFailure(node, error); });
+          }, { signal: events.signal });
+          node.append(form);
+        } else for (const item of items) renderControl(node, item, surface);
+        const status = document.createElement('p'); status.className = 'context-menu-error'; status.setAttribute('role', 'status');
+        node.append(status);
+        root.append(node);
+        placeSurface(surface);
+        (node.querySelector<HTMLElement>('input, select, textarea, button:not(:disabled)') ?? node).focus({ preventScroll: true });
+      } catch (error) { close('failed'); throw error; }
+    }
+    signal.addEventListener('abort', () => closeMenu(false), { once: true });
+    document.addEventListener('pointerdown', event => { if (!root.contains(event.target as Node)) closeMenu(false); }, { signal, capture: true });
+    document.addEventListener('focusin', event => { if (!root.contains(event.target as Node)) closeMenu(false); }, { signal });
+    document.defaultView?.addEventListener('resize', () => closeMenu(true), { signal });
+    root.addEventListener('keydown', event => {
+      if (gateway.route({ gesture: event.key, event }, inputScope) !== 'consume') return;
+      event.preventDefault(); event.stopPropagation();
+    }, { signal });
+    document.body.append(root);
+    try { root.showPopover(); appendSurface(composed); }
+    catch (error) { closeMenu(false); throw error; }
+    return true;
+  };
+}

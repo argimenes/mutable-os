@@ -649,3 +649,71 @@ footer {
 .annotation-status:not([hidden]) { padding: 4px 10px 7px; color: #674834; font-size: 12px; }
 .annotation-drawer[data-docked="true"] .annotation-action-row { flex-wrap: wrap; }
 .annotation-drawer[data-docked="true"] .annotation-actions { flex-wrap: wrap; }
+
+/* Context Menu and embedded control segments share Classic component paint.
+   The open layer uses viewport-relative CSS pixels and owns its scroll area. */
+.context-menu-root {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  color: var(--ink);
+}
+.context-menu {
+  position: fixed;
+  pointer-events: auto;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  min-width: min(226px, calc(100vw - 12px));
+  max-width: min(368px, calc(100vw - 12px));
+  max-height: calc(100dvh - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: var(--instrument-shadow);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+.context-menu button, .embedded-formatting button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.context-menu button:disabled { opacity: .54; cursor: default; }
+.context-menu button[aria-checked="true"] {
+  background: var(--control-hover);
+  border-color: var(--focus);
+}
+.context-menu button[aria-haspopup] svg:last-child, .context-menu kbd { margin-inline-start: auto; }
+.context-menu small { padding-inline: 5px; }
+.context-menu-group, .context-menu-segment { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.context-menu [data-direction="column"] { display: grid; }
+.context-menu-segment { border: 1px solid var(--line); border-radius: 7px; padding: 3px; }
+.embedded-formatting { padding: 1px 3px; }
+.embedded-formatting button { min-height: 27px; padding-inline: 6px; }
+.context-menu form { display: grid; gap: 7px; padding: 5px; }
+.context-menu form label { display: grid; gap: 3px; }
+.context-menu form input { min-width: 0; width: 100%; }
+.context-menu form strong { font: 17px Georgia, Cambria, serif; }
+.context-menu-form-actions { display: flex; justify-content: end; gap: 6px; }
+.context-menu-form-actions button { border-color: var(--line); }
+.context-menu-form-actions button[type="submit"] { background: var(--control-hover); }
+.context-menu-error { color: #824e36; margin: 0; padding: 3px 5px; }
+.context-menu-error:empty { display: none; }
+.context-grid-choices { display: grid; grid-template-columns: repeat(5, 28px); gap: 4px; }
+.context-grid-choices button { aspect-ratio: 1; min-height: 0; border: 1px solid var(--line); }
+.context-grid-choices button[data-included="true"] { background: var(--control-hover); border-color: var(--annotation); }
+.context-grid-choices button[aria-pressed="true"] { border: 2px solid var(--focus); }
+.context-grid-fields { display: flex; gap: 8px; }
+.context-grid-fields label { max-width: 92px; }

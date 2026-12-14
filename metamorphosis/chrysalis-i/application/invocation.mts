@@ -50,6 +50,11 @@ export function captureInvocation(
   const captured = {
     ref: targetRef,
     expected: Object.freeze(expected),
+    /** Recheck this source and borrow one known executable generation, without discovery. */
+    registration(key: string) {
+      requireCurrentSource();
+      return resource.commandRegistration?.(key);
+    },
     discover(filters?: DiscoveryQuery) {
       requireCurrentSource();
       return resource.discover(targetRef, filters, capturedInput);

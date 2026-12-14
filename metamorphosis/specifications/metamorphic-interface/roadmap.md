@@ -28,6 +28,16 @@ Motion expresses metamorphosis and meaningful continuity, not decorative spectac
 
 Recover the historical Semantic Pivot as an embeddable system-wide Instrument using present-day Mutable authorities, not a transplant of the old editor. The original historical assessment and implementation provide a concrete source of meaning. Anchor to an exact admitted mention and referent; the Semantic Harness keeps the central Text exposed, with translucent, articulated perspectives around it. Initial perspectives: Mentions, Claims, Relations, Provenance. Retain compact synopses, independent unfolding, bounded readers, session drafts and explicit pin/re-anchor/collapse. Reconcile the historical Traits perspective and full authoring scope at the Pivot requirements gate. Existing Graph, Document, occurrence and interaction authorities govern reads and writes; saved mention coverage and unsaved local evidence remain distinct. No Graph Undo inferred from Document Undo. The Pivot is the synthesis of Classic, contextual controls and Ovid, not a prerequisite for any of them.
 
+## V. Morphogenesis — The Biography of Forms
+
+**Approved principle and future programme · 15 December 2026.** A morphic artefact can acquire independently authored Forms through deliberate metamorphosis. The Active Form owns the current authoring state. A departing Morphic Frame retains a snapshot of the Form’s authored state in Morphic Memory without retaining the old Undo/Redo stack. A Dormant Form can relinquish live resources. Returning to it activates its remembered state. Form switching has its own intent and does not replay Undo. Nothing propagates implicitly between Forms. State Transformation is an explicit transfer.
+
+“The trail itself is the artefact.” The Morphic Trail expresses authored, cultivable Morphic Lineage. Forms can be extracted or cloned into independent existence and the Trail can be pruned. Start with straightforward authored snapshots. Precise extraction identity, nested ownership, frame retention and state transfer require future design.
+
+Morphic Resonance is speculative. It investigates structural correspondence, semantic correspondence, intellectual relevance between Forms, reusable transformation patterns and optional AI-assisted discovery. Resonance communicates relevance, not mutation. [Approved direction](../../verification/context-menu-i-construction/commission.smp#RecordMorphogenesis)
+
+The [original PDF](roadmap.pdf) records the approved four-waypoint revision of 14 December. The [current PDF](roadmap-current.pdf) appends the approved Waypoint V addendum while preserving the original pages.
+
 ## Shared design and governance
 
 Contextual Proximity; Presentation Independence of Instruments; Metamorphic Continuity; Mustering Point; Visual Semantic Vocabulary; Conservation of Identity. These are architectural meanings, not instructions to create a corresponding class or Service. Use existing Semantica and Semantex; preserve Application Sovereignty, Extension-first construction, native input, independent lifetimes and bounded work. Apply the requirements interpretation gate before architecture, and human review of proportionate qualification before expanding it. Record semantic deltas and retain useful Semantic Residue. Each waypoint requires a visual specimen, agreed architectural meaning, real mounted stock delivery, concise qualification, independent acceptance, consolidation and a milestone. Distinguish historical evidence from newly observed behaviour. Preserve separate acceptance for each waypoint; carry unresolved requirements forward visibly. Semantic Lens I and Reference Reconciliation I remain on the broader roadmap, as does the shelved Symbiosis investigation; none is silently cancelled or a prerequisite for this chapter.
@@ -40,3 +50,9 @@ Contextual Proximity; Presentation Independence of Instruments; Metamorphic Cont
 - Scoped presentation assets: https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/metamorphosis/chrysalis-i/html/presentation-styles.ts
 - Historical Pivot: https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/PIVOT_ARCHITECTURAL_ASSESSMENT.md
 - AEI review: https://github.com/argimenes/mutable-os/blob/56fefa6a309cc80875471501307e3bb058f6d149/metamorphosis/verification/annotation-editing-i/review.md
+
+## Glossary
+
+- [Morphogenesis](../../ontology/glossary.md#principle-morphogenesis) — Deliberate authoring of Forms and their trail.
+- [Document](../../ontology/glossary.md#concept-document) — The authored fragment. A Form’s remembered authored state is independent of runtime history.
+- [Conservation of Identity](../../ontology/glossary.md#principle-conservation-of-identity) — The governing distinction between continuity and a deliberately new authored identity.

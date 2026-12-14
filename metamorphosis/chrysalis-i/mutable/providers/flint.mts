@@ -16,7 +16,7 @@ import type {
 import { editionThemes } from '@metamorphosis/chrysalis-i1/edition';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { filename } from '../../host/window-controls.mjs';
-import { action } from '../ui.mjs';
+import { action, report } from '../ui.mjs';
 import { decorateControl } from '../icons.mjs';
 import { mountFlintWindow } from './flint-window.mts';
 import { createFlintTabs } from './flint-tabs.mts';
@@ -24,6 +24,8 @@ import { createFlintFileCommands } from './flint-files.mts';
 import { mountFlintInkAuthoring } from './flint-ink-authoring.mts';
 import { createAnnotationDrawer } from '../annotation-drawer/controller.mts';
 import { createInkDrawerProviders } from '../annotation-drawer/providers.mts';
+import { formattingControls, toggleInkFormatting } from './flint-context-menu.mts';
+import { paintContextControl } from './context-menu.mts';
 // Visible labels remain the command names. The decoration is chosen once at
 // Window mount and never reacts to selection, typing or file state.
 const controlIcons: Readonly<Record<string, string | undefined>> = {
@@ -188,6 +190,26 @@ export function flintDefinition(
         },
       });
       toolbar.append(annotations);
+      const formatting = toolbar.ownerDocument.createElement('div');
+      formatting.className = 'context-menu-segment embedded-formatting';
+      formatting.setAttribute('role', 'group');
+      formatting.setAttribute('aria-label', 'Formatting');
+      for (const control of formattingControls) {
+        const button = toolbar.ownerDocument.createElement('button');
+        paintContextControl(button, control, true);
+        button.onpointerdown = event => event.preventDefault();
+        button.onclick = () => {
+          try {
+            const capture = tabs.currentEdition()?.captureSelection(ctx.signal);
+            const range = capture?.selection;
+            if (!range || !capture.current?.()) throw Error('Select text in this Flint reading first.');
+            const { lease } = tabs.currentFile().client;
+            toggleInkFormatting(lease, { owner: lease.owner, id: range.block }, range, control.type, lease.revision, ctx.signal);
+          } catch (error) { report(error); }
+        };
+        formatting.append(button);
+      }
+      toolbar.append(formatting);
       for (const theme of (presentation.themes ?? editionThemes).discover('typography')) {
         // Preserve the original edition's version-one command addresses. Other
         // publishers and versions keep their entire namespaced package identity.

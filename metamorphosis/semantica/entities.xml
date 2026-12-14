@@ -9,6 +9,7 @@
   <principle id="ConservationOfSemanticGranularity" definition="Preserve useful qualified knowledge of the exact change across boundaries unless loss of granularity is justified by contract, correctness and measured total cost." />
   <principle id="NonRediscovery" definition="Retain economical access to established information when validity, reuse and total maintenance cost justify it; a corollary of existing nexus and work conservation disciplines." />
   <principle id="DemandProportionalComputation" definition="Discretionary derived work follows eligible demand, required fidelity and provider disposition, without weakening unconditional authoritative obligations." />
+  <principle id="Morphogenesis" definition="A morphic artefact has an authored and cultivable lineage of Forms. Form switching reactivates remembered authored state. State Transformation is intentional and independent of switching or Undo." />
   <principle id="ConservationOfIdentity" definition="Retain meaningful identity of surviving things across transformation while assigning fresh identity to distinct replacements and retired generations." />
   <principle id="EffectiveChange" definition="Downstream work follows meaningful change or invalidation in the receiving contract; preserve authored changes even when their observable effect is masked." />
   <principle id="IndependenceOfLifetimes" definition="Cooperation and visual containment do not couple independent governing lifetimes or dispositions; join only actual eligibility dependencies." />
@@ -52,7 +53,8 @@
   <identity id="CabinetActivation" definition="Prepared Cabinet object identity, distinct from enduring Cabinet directory or transport ID." />
   <identity id="CanonicalRoute" definition="Enduring Workspace route ID in its Cabinet; separate routes can address the same Document." />
   <identity id="ApplicationGrant" definition="Opaque host-issued live generation object, distinct from enduring instance ID." />
-  <identity id="DocumentIdentity" definition="Qualified pair of Document owner and root ID; filename is a locator." />
+  <identity id="OwnerQualifiedIdentity" definition="A Block is qualified by its optional OwnerGUID and its local GUID. Null owner denotes independent identity. Parentage, presentation and storage do not entail ownership." />
+  <identity id="DocumentIdentity" definition="The root DocumentBlock GUID canonically identifies the bounded authored BlockGraph fragment. Filename locates a representation and title supplies the human-readable name." />
   <contract id="AcquireClient" definition="Public resource acquisition contract returns a revocable client and may return no canonical route or presentation." />
   <contract id="ResourceClient" definition="Public client carrying a lease and session with optional canonical route membership." />
   <contract id="ClientRelease" definition="Public release(keepRoute=false) retires one live client; true retains canonical membership." />

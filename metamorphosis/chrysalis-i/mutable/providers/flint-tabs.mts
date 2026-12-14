@@ -29,6 +29,8 @@ import { action, el, report } from '../ui.mjs';
 import type { FlintWindow } from './flint-window.mts';
 import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block-bindings.mts';
 import { readFlintState, readResourceOffer } from './flint-state.mts';
+import { createContextMenu } from './context-menu.mts';
+import { bindFlintContextMenu } from './flint-context-menu.mts';
 /** One bound file operation. Save/Adoption can borrow this handle without access to
  * the tab collection, DOM projection or public context publication. */
 interface FlintFile {
@@ -128,6 +130,7 @@ export function createFlintTabs(
   // Installed vocabulary belongs to the resource composition. Existing
   // delivered clients can retain their presenters during Gateway replacement.
   const registry = resources.media.registry;
+  const showMenu = createContextMenu(reading.ownerDocument, ctx.signal);
 
   /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
   /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
@@ -147,6 +150,7 @@ export function createFlintTabs(
           const mounted = mountEditionOccurrence(lease, element, {
             ...presentation,
             annotationDrawer,
+            bindTextSurface: surface => bindFlintContextMenu(ctx, lease, surface, pane, showMenu),
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,

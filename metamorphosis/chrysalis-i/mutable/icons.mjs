@@ -3,7 +3,7 @@
  * Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) — the view that owns the SVG node.
  */
 import {
-  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Copy, Droplet, Ellipsis,
+  AlignLeft, AlignCenter, AlignRight, Bold, Italic, Underline, Link2, Grid3X3, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Copy, Droplet, Ellipsis,
   Eye, FilePlus, FolderOpen, MessageSquareText, Minus, PanelsTopLeft, Plus, Redo2,
   Save, Search, Undo2, X, createElement,
 } from 'lucide';
@@ -17,6 +17,8 @@ const glyphs = {
   close: X, colour: Droplet, 'new-file': FilePlus, 'open-folder': FolderOpen,
   copy: Copy, annotations: MessageSquareText, window: PanelsTopLeft,
   save: Save, undo: Undo2, redo: Redo2,
+  bold: Bold, italic: Italic, underline: Underline, link: Link2, grid: Grid3X3,
+  'align-left': AlignLeft, 'align-center': AlignCenter, 'align-right': AlignRight,
 };
 
 /** Create one fresh decorative SVG in the current browser Document. Its owning

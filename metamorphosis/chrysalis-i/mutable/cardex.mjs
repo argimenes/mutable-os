@@ -10,6 +10,7 @@ import { createStandoffExplorer } from './standoff-explorer.mjs';
 import { mountSavedQueries, mountQueryMembership } from './inquiry-view.mjs';
 import { mountStandoffPanel } from './standoff-panel.mjs';
 import { decorateControl } from './icons.mjs';
+import { createContextMenu, contextMenuPoint, isContextMenuKey } from './providers/context-menu.mts';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
 
@@ -18,6 +19,9 @@ const legacyFamilies = ['entities', 'relationships', 'claims'];
  * can reopen the exact request. The returned review methods govern normal close. */
 export function mountCardex(panel, service, signal, inspectDocument, recovery = new Map(), claimRecovery = new Map()) {
   panel.classList.add('cardex');
+  const showMenu = createContextMenu(panel.ownerDocument, signal);
+  // Published result rows retire together on replacement or view exit.
+  let recordRows;
   const { reader, entityWriter, claimWriter, inquiryReader, inquiryWriter } = service;
   // The revision-checked writer and the session editor expose different operations.
   const sessionWrite = !entityWriter && service.write?.bind(service);
@@ -83,6 +87,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     claimDraft?.close();
     claimDraft = undefined;
     form = undefined;
+    recordRows?.abort();
     selectCardexView('queries');
     tools.hidden = claimInquiry.hidden = rows.hidden = pager.hidden = true;
     detail.replaceChildren();
@@ -132,6 +137,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     retireInquiryViews();
     claimDraft?.close();
     claimDraft = undefined;
+    recordRows?.abort();
     selectCardexView('standoff');
     form = undefined;
     detail.replaceChildren();
@@ -382,6 +388,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   }
 
   function refresh() {
+    recordRows?.abort();
     const family = kind;
     submitSearch.hidden = queryNotice.hidden = !inquiryWriter || family !== 'entities';
     claimInquiry.hidden = family !== 'claims' || !reader.inquireClaims;
@@ -410,13 +417,17 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       }
     }, result => {
       if (!result) return;
+      recordRows = new AbortController();
+      const rowLifetime = AbortSignal.any([signal, recordRows.signal, ...(reader.lifetime ? [reader.lifetime] : [])]);
       rows.replaceChildren();
       for (const record of result.rows) {
-        const row = action(record.name, () => {
+        const openRecord = () => {
           if (!mayNavigate()) return;
           if (sessionWrite) renderForm(record);
           else return inspectRecord(family, record);
-        }, 'record-row');
+        };
+        const row = action(record.name, openRecord, 'record-row');
+        bindRowMenu(row, rowLifetime, openRecord);
         row.append(el('small', '', record.type ?? (record.temporary ? 'Session record' : '')));
         rows.append(row);
       }
@@ -430,6 +441,29 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         }),
       );
     });
+  }
+
+  /** Offer only the captured result's existing reader action. The list's
+   * generation and the Cabinet reader determine row eligibility. */
+  /* <site id="cardex.offer-row-context" contributes="assertion:ContextMenuInvocationIdentity assertion:ContextMenuComposition"/> */
+  function bindRowMenu(row, lifetime, openRecord) {
+    function offer(event) {
+      if (event.defaultPrevented || lifetime.aborted || !row.isConnected) return;
+      try {
+        if (!showMenu({ point: contextMenuPoint(event, row),
+          items: [{ id: 'cardex/inspect-record', kind: 'action', label: 'Inspect record', glyph: 'inspect', run(scope) {
+            scope.throwIfAborted();
+            if (row.isConnected) return openRecord();
+          } }],
+          restoreFocus() { if (row.isConnected) row.focus({ preventScroll: true }); },
+          reportFailure(reason) { notice.textContent = reason.message ?? String(reason); },
+        }, lifetime)) return;
+        event.preventDefault(); event.stopPropagation();
+      } catch (error) { notice.textContent = error.message; }
+    }
+    row.addEventListener('contextmenu', offer, { signal: lifetime });
+    row.addEventListener('keydown', event => { if (isContextMenuKey(event)) offer(event); }, { signal: lifetime });
+    row.setAttribute('aria-keyshortcuts', 'Shift+F10 ContextMenu');
   }
 
   function selectFamily(family) {
