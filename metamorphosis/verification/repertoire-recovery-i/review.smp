@@ -5,6 +5,7 @@
     inResponseTo="REPERTOIRE-RECOVERY-I-MASQUE-001" phase="review">
   <semanticate:baseline role="accepted-implementation" repository="argimenes/mutable-os" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba"/>
   <semanticate:baseline role="historical-evidence" repository="argimenes/mutable-os" revision="141dc9386a9117e2b9c838a7f24236807cebad4d"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="72fded1b6378e0ab266c55941be0038344398910"/>
   <semanticate:acknowledgement id="RRI-Received" inResponseTo="RRI-Masque-Authorisation">
     <semanticate:authority>The Human Architect submitted RRI-RequirementsApproval and RRI-Compatibility, confirming the requirements and adopting explicit native conversion with immutable v1 originals and no silent loss.</semanticate:authority>
   </semanticate:acknowledgement>
@@ -44,9 +45,30 @@
     <semanticate:basis>Stock Content Security Policy blocked the saved remote locator. The Human Architect first answered “Allow loading of all HTTPs and HTTP URLs”. RRI-MediaPolicyCorrection then required ordinary image presentation by default without prompts or domain allowlists. The Desktop permits those schemes for images only. The registered view loads on mount or locator change. Existing executable-content restrictions and file grants retain their original authority.</semanticate:basis>
     <semanticate:bind ref="assertion:MasqueNativeAdoption"/>
   </semanticate:assessment>
+  <semanticate:fulfilment id="RRI-InternetContentPolicy" inResponseTo="Mutable-InternetAccessPolicy-001" state="delivered">
+    <semanticate:outcome>The standing default applies to all supported content types and Applications. Mutable's local-first ownership, persistence and computation and its execution isolation and privileged local grants still govern their respective operations. The commissioned Masque implementation already applies the default to authored HTTP and HTTPS images. Other content types and Instruments use the policy as their support is recovered.</semanticate:outcome>
+    <semanticate:artifact path="AGENTS.md"/>
+    <semanticate:artifact path="metamorphosis/decisions/register.md#internet-content-policy"/>
+    <semanticate:bind ref="evidence:MasqueStockJourneys"/>
+  </semanticate:fulfilment>
   <semanticate:fulfilment id="RRI-DeferredMaintenance" inResponseTo="DeferredWork-AutonomousMaintenance-001" state="delivered">
-    <semanticate:outcome>AGENTS.md records autonomous maintenance, and DW-005 retains the approved Initialis deferral. Entries require separate authority for execution.</semanticate:outcome>
+    <semanticate:outcome>AGENTS.md records autonomous maintenance. DW-005 records the approved Initialis rendering and editing deferral, and DW-006 records Cabinet-relative image presentation. Entries require separate authority for execution.</semanticate:outcome>
     <semanticate:artifact path="AGENTS.md"/>
     <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
   </semanticate:fulfilment>
+  <semanticate:fulfilment id="RRI-StockDelivery" inResponseTo="RecoverMasque" state="delivered">
+    <semanticate:outcome>The independent tabbed and linear Masque Documents open and adopt in stock Flint/Ink. Its authoring commands use the native writer. Save and a cold reopen preserve admitted values and the original legacy files retain their exact bytes.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/repertoire-recovery-i.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/repertoire-recovery-i/report.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="RRI-QualificationResults" inResponseTo="RRI-StockDelivery" state="observed"
+      revision="72fded1b6378e0ab266c55941be0038344398910" locator="report.md">
+    <semanticate:record>Both stock journeys and the independent typography control passed. The applicable suites passed 433 Chrysalis tests and 148 SQLite tests with zero failures and skips. The report pins the adverse baseline, measurements, verbatim inspection and limits.</semanticate:record>
+    <semanticate:bind ref="evidence:MasqueAcceptedSourceRefusal"/>
+    <semanticate:bind ref="evidence:MasqueStockJourneys"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="RRI-IndependentReview" inResponseTo="REPERTOIRE-RECOVERY-I-MASQUE-001" state="independent-acceptance-pending">
+    <semanticate:scope>Judge the recovered stock lifecycle, adoption and independent source preservation within RRI-ApprovedScope, including the preservation-only Initialis disposition and the limits of the remote-media evidence.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
 </semanticate:response>

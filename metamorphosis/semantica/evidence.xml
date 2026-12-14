@@ -1820,4 +1820,24 @@
     <observed>Zero scoped transport and DOM counts for typing and scrolling. Both full native suites passed with zero skips. Restored stock has zero experiment inputs and migration bytes agree.</observed>
     <limitations>Stock growth is the primary locator. Companion generated growth, full TAP, stock isolation and benchmark logs provide distinct observations. Headless timing is diagnostic.</limitations>
   </record>
+  <record id="MasqueAcceptedSourceRefusal" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" kind="reported-execution" producer="Repertoire Recovery I" locator="../verification/repertoire-recovery-i/baseline.tap" result="fail">
+    <addresses ref="assertion:MasqueNativeAdoption" />
+    <supports ref="scenario:MasqueRecovery.Linear" />
+    <supports ref="scenario:MasqueRecovery.Tabbed" />
+    <procedure>Apply the focused source witnesses to the accepted implementation and pass both fingerprinted v1 Documents through the portable-resource converter.</procedure>
+    <expected>Both supported source shapes reach the native read and adoption path.</expected>
+    <observed>The converter refused each source with Unsupported Text Block field children.</observed>
+    <limitations>This discriminator establishes source refusal before stock authoring begins.</limitations>
+  </record>
+
+  <record id="MasqueStockJourneys" revision="72fded1b6378e0ab266c55941be0038344398910" kind="reported-execution" producer="Repertoire Recovery I" locator="../verification/repertoire-recovery-i/browser.json" result="pass">
+    <addresses ref="assertion:MasqueNativeAdoption" />
+    <addresses ref="assertion:MasqueStockLifecycle" />
+    <supports ref="scenario:MasqueRecovery.Linear" />
+    <supports ref="scenario:MasqueRecovery.Tabbed" />
+    <procedure>Open disposable copies of the two exact sources in stock Ink, verify native adoption, exercise the recovered controls, manually save, restart and reopen. Compare source digests and native structures. Exercise default image loading and missing-media disclosure through browser responses.</procedure>
+    <expected>Both independent Documents preserve their identities and admitted values, commit intentional edits and reopen while both originals retain their exact bytes.</expected>
+    <observed>Both journeys passed. HTTPS fixture media appeared on mount. The replacement HTTP URL was requested and its failure shown while the authored locator survived.</observed>
+    <limitations>Controlled browser responses exercise request and presentation. Publisher availability, Initialis rendering and editing, Cabinet-relative images and advanced multi-Block annotation editing are outside the qualified result.</limitations>
+  </record>
 </evidence>

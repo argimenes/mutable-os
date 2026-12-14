@@ -1,0 +1,38 @@
+{
+  "browser": "158.0.8127.108",
+  "observations": {
+    "Tabbed.ink": {
+      "owner": "5de5c3e7-983d-4467-829e-46cbdbe52b53",
+      "convertedBlocks": 51,
+      "convertedMarks": 153,
+      "created": 13,
+      "removed": "core/container@1",
+      "nativeSaveAndColdReload": true,
+      "sourceUnchanged": true,
+      "remoteImageOutcomes": [
+        "HTTPS rendered on mount with fixture bytes",
+        "HTTP loaded on locator change and disclosed as unavailable"
+      ],
+      "authoredTabDefault": true
+    },
+    "Linear.ink": {
+      "owner": "1c48f303-09a5-433e-a4f9-f329ac3fb0ac",
+      "convertedBlocks": 33,
+      "convertedMarks": 121,
+      "created": 1,
+      "removed": "core/text@1",
+      "nativeSaveAndColdReload": true,
+      "sourceUnchanged": true,
+      "rangeForeground": [
+        "created",
+        "changed",
+        "removed"
+      ],
+      "italicAndHighlight": [
+        "created",
+        "removed"
+      ]
+    }
+  },
+  "errors": []
+}
