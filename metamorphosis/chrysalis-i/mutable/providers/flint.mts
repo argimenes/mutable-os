@@ -17,12 +17,22 @@ import { editionThemes } from '@metamorphosis/chrysalis-i1/edition';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { filename } from '../../host/window-controls.mjs';
 import { action } from '../ui.mjs';
+import { decorateControl } from '../icons.mjs';
 import { mountFlintWindow } from './flint-window.mts';
 import { createFlintTabs } from './flint-tabs.mts';
 import { createFlintFileCommands } from './flint-files.mts';
 import { mountFlintInkAuthoring } from './flint-ink-authoring.mts';
 import { createAnnotationDrawer } from '../annotation-drawer/controller.mts';
 import { createInkDrawerProviders } from '../annotation-drawer/providers.mts';
+// Visible labels remain the command names. The decoration is chosen once at
+// Window mount and never reacts to selection, typing or file state.
+const controlIcons: Readonly<Record<string, string | undefined>> = {
+  'resource.new': 'new-file', 'resource.external': 'open-folder',
+  'resource.save': 'save', 'resource.adopt': 'copy',
+  'history.undo': 'undo', 'history.redo': 'redo',
+  'occurrence.duplicate': 'window', 'resource.close': 'close',
+};
+
 const definition = 'mutable/flint@1';
 /** Compose independently owned tab state, file operations and Window controls. The
  * provider defines its own commands; the host owns instance activation and input routing. */
@@ -46,7 +56,7 @@ export function flintDefinition(
       const window = mountFlintWindow(ctx, resources);
       const releaseChrome = environment.acquireStylesheet(window.toolbar.parentElement!, {
         id: 'flint/window@1', scope: 'component',
-        rules: `.flint-body {
+        rules: `:scope {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -64,7 +74,12 @@ export function flintDefinition(
     grid-template-columns: 110px 1fr;
   }
 }
-.toolbar { background:var(--surface); color:var(--ink) }`,
+.toolbar { background:var(--surface); color:var(--ink); gap:3px; }
+.toolbar > button, .toolbar summary { min-height:28px; }
+.toolbar > details > summary { padding:5px 8px; cursor:pointer; }
+.reader { background:var(--paper); }
+.folio { padding-top:18px; }
+`,
       });
       ctx.signal.addEventListener('abort', releaseChrome, { once: true });
       const drawerProviders = createInkDrawerProviders(ctx);
@@ -98,7 +113,9 @@ export function flintDefinition(
         available?: () => boolean,
       ) {
         ctx.bind({ key, run, gesture, available });
-        toolbar.append(action(label, () => ctx.execute(key)));
+        const button = action(label, () => ctx.execute(key));
+        const icon = controlIcons[key];
+        toolbar.append(icon ? decorateControl(button, icon) : button);
       }
       control('New', 'resource.new', () =>
         tabs.performFileWork(async () => {
@@ -150,7 +167,7 @@ export function flintDefinition(
         toolbar.append(panel);
         ctx.own(presentBindingPanel(body, tabs.bindingControls, ctx.signal));
       }
-      const inspect = action('Inspect annotation', () => ctx.execute('edition.inspect'));
+      const inspect = decorateControl(action('Inspect annotation', () => ctx.execute('edition.inspect')), 'inspect');
       ctx.bind({
         key: 'edition.inspect',
         gesture: 'Alt+Enter',
@@ -160,8 +177,8 @@ export function flintDefinition(
       });
       inspect.onpointerdown = (event: PointerEvent) => event.preventDefault();
       toolbar.append(inspect);
-      const annotations = action('Annotations…', () => ctx.execute('edition.annotations'));
-      annotations.onpointerdown = event => event.preventDefault();
+      const annotations = decorateControl(action('Annotations…', () => ctx.execute('edition.annotations')), 'annotations');
+      annotations.onpointerdown = (event: PointerEvent) => event.preventDefault();
       ctx.bind({
         key: 'edition.annotations',
         gesture: 'Mod+/',

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="MUTABLE-CLASSIC-I-CONSTRUCTION-001" protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant" to="CodexAgent" status="effective-on-architect-submission">
+  <semanticate:context>
+    <semanticate:title>Metamorphic Interface — Mutable Classic I · Visual Foundations</semanticate:title>
+    <semanticate:authority>On 14 December 2026 the Human Architect confirmed the requirements reading, agreed to the four-waypoint implementation order, approved the plan and authorised commencement. Annotation Editing I was separately accepted and its consolidation commissioned. The supplied roadmap and screenshot are approved direction and reference; the candidate meaning is architect-supplied for reconciliation. This commission authorises Classic I only, not later waypoint construction.</semanticate:authority>
+    <semanticate:baseline role="last-observed-main" repository="argimenes/mutable-os" revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d"/>
+    <semanticate:baseline role="accepted-aei-executable" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae"/>
+    <semanticate:baseline role="accepted-aei-review" revision="56fefa6a309cc80875471501307e3bb058f6d149"/>
+    <semanticate:import id="ApprovedRoadmap" path="roadmap.md"/>
+    <semanticate:import id="ClassicMeaning" path="mutable-classic-i.xml"/>
+    <semanticate:import id="VisualReference" path="reference/mutable-classic-approved.webp"/>
+  </semanticate:context>
+  <semanticate:interpretation id="ClassicRequirementsReading">
+    <semanticate:meaning>Make Classic the default for Documents and interfaces, not mandatory uniformity. Adopt the approved Georgia-based, paper-and-sage, minimal-chrome aesthetic with a reusable Lucide visual vocabulary. Preserve separately selectable theme policies and native authority. Show it in actual stock Flint, CARDex and the Annotation Drawer.</semanticate:meaning>
+    <semanticate:meaning>Start with existing theme registration, scoped assets and common presentation helpers. Context Menu, floating palettes, Ovid and the Pivot are explicit roadmap commitments, but do not implement them here. Use the existing geometry and input contracts for native caret styling; a contextual ornament is a bounded optional witness if those contracts suffice, otherwise record it for Ovid. No separate theme or animation service.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:acknowledgement id="ClassicApproval" inResponseTo="ClassicRequirementsReading">
+    <semanticate:authority>Human Architect: “Confirmed.” (requirements), “Agreed.” (implementation order), “Everything approved. Let's start.” The visual reference is the previously approved mockup; specific numeric design targets are starting values for refinement, not new immutable obligations.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:mandate id="EstablishBaselineAndRoadmap" actor="Architect">
+    <semanticate:execution>Verify that the already-approved AEI consolidation is complete on main, including executable correspondence and milestone. If it is not, complete the prior consolidation commission first (check dock overflow only if reproduced, close DW-011, retain DW-012/DW-013 dispositions, preserve the focus correction). Do not merge the later Shape of Meaning work as part of AEI acceptance. Preserve all subsequent work without rewriting history. Resolve material baseline conflicts with the Human Architect before Classic construction.</semanticate:execution>
+    <semanticate:execution>Record the approved four-waypoint roadmap as a durable repository document, link it from the live roadmap/decision register rather than replacing historical milestones, and preserve the original visual reference byte-for-byte. Reconcile architect-supplied meaning against accepted Semantica IDs and register semantics; use the existing evaluator/register workflow, lightweight semantic delta review and affected scenarios. Mark proposed concepts as proposed until adopted. Record the actual integration baseline in the adopted revision.</semanticate:execution>
+    <semanticate:outcome>One approved roadmap and one coherent accepted starting point. Only Classic I begins.</semanticate:outcome>
+  </semanticate:mandate>
+  <semanticate:mandate id="RegisterClassicPolicies" actor="Architect">
+    <semanticate:execution>Inspect extensions/themes.mts, reading-typography.mts, registered typography providers, profile-controls.mjs, shell composition and presentation-styles.ts at the accepted baseline. Register namespaced, discoverable Classic interface and reading policies using the existing versioned package contract. Resolve Classic as the stock fallback only when no explicit applicable choice is present. Preserve existing independent selections and existing theme precedence; disclose any actual legacy preference ambiguity instead of rewriting preferences or invented migration rules. Existing interface selection is paint-only (paper, ink, annotation, surface, focus); use it as such. Place component borders, spacing, shadow and metric policies in scoped component assets, not unrestricted interface theme CSS. Use existing invalidation for real metric changes. Preserve document-authoring and personal magnification semantics.</semanticate:execution>
+    <semanticate:bind ref="assertion:ClassicIndependentDefaults"/>
+    <semanticate:bind ref="assertion:ClassicPresentationCoherence"/>
+  </semanticate:mandate>
+  <semanticate:mandate id="RealiseClassicVisualLanguage" actor="Architect">
+    <semanticate:execution>Produce a Semantex visual specimen from the approved reference before undertaking broad stock styling. Use a concise, recognisable common visual vocabulary: Georgia with offline serif fallback for reading, generous typesetting, neutral ivory surfaces, charcoal, restrained sage, light border/shadow, compact rounded control groups, legible contrast and minimal chrome. The supplied palette and spacing targets are starting values, not a pixel oracle. Do not embed a proprietary font without an appropriate licence. Adopt the Lucide library or an existing licensed compatible package through ordinary presentation library composition, not a Service or core domain catalogue. Use accessible names/tooltips and keyboard focus. Give stock Flint's existing controls, CARDex and the existing Annotation Drawer a visually coherent treatment without inventing new functionality or wholesale UI redesign. Do not let icon-only controls obscure command discoverability. Reuse detached labels and shared CSS assets where suitable.</semanticate:execution>
+    <semanticate:execution>Make the native caret and selection sage-themed and visible. Do not replace native caret/IME handling. A tiny contextual Mustering Point ornament can be shown on an already-open instrument only if current scoped geometry supplies it economically; otherwise explicitly retain it for Ovid I. Floating, docking, clustering and new motion primitives belong to later waypoints. No persistent decoration measurement on ordinary typing.</semanticate:execution>
+    <semanticate:bind ref="assertion:ClassicVisualVocabulary"/>
+    <semanticate:bind ref="assertion:ClassicCaretNonEntailment"/>
+  </semanticate:mandate>
+  <semanticate:mandate id="QualifyAndReportClassic" actor="Architect">
+    <semanticate:execution>Proportionate evidence budget: existing TypeScript/affected focused tests and Semantica/Semantex validation; one compact mounted stock journey with actual Flint, CARDex and Drawer screenshots, including a constrained viewport; a bounded theme independence and metric-vs-paint witness; and a native caret/focus/ordinary-typing regression witness reusing the accepted AEI path. These are four witness groups, not four new harnesses. Reuse existing tools and tests, record actual observed results and environment, identify gaps explicitly. Visual human review is mandatory and cannot be replaced by passing assertions. Do not expand qualification significantly without explicit human approval; a real material defect may block delivery and require a focused correction. No speculative tests or optimisation. No automatic integration or milestone acceptance.</semanticate:execution>
+    <semanticate:bind ref="scenario:MutableClassic.DefaultsAndOverrides"/>
+    <semanticate:bind ref="scenario:MutableClassic.StockVisualWitness"/>
+    <semanticate:bind ref="scenario:MutableClassic.ThemeCadence"/>
+    <semanticate:bind ref="scenario:MutableClassic.NativeCaretAndFocus"/>
+    <semanticate:outcome>Reviewable stock Classic candidate with concise visual, semantic and executable evidence, scoped limits and a clear next waypoint.</semanticate:outcome>
+  </semanticate:mandate>
+  <semanticate:constraint>Context Menu I, Ovid I (including Palette I) and Pivot I remain sequenced, not authorised for construction. Do not introduce a new Service, Gateway, global state manager, new theme engine or animation framework. Preserve Application Sovereignty, scoped lifetimes, focus authority, authorial identity and saved semantics. No unsolicited work on Symbiosis, Semantic Lens or Reference Reconciliation.</semanticate:constraint>
+  <semanticate:response-request>Return a reciprocal Semanticate response identifying the accepted AEI baseline, roadmap and adopted meaning paths, qualified executable and review head, actual screenshots/specimen, witness results and limits, semantic deltas and unresolved issues. Request independent acceptance; leave Classic integration and milestone pending.</semanticate:response-request>
+</semanticate:commission>

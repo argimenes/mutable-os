@@ -9,6 +9,7 @@ import { mountClaimDraft, mountClaimInquiry } from './claim-instrument.mjs';
 import { createStandoffExplorer } from './standoff-explorer.mjs';
 import { mountSavedQueries, mountQueryMembership } from './inquiry-view.mjs';
 import { mountStandoffPanel } from './standoff-panel.mjs';
+import { decorateControl } from './icons.mjs';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
 
@@ -16,6 +17,7 @@ const legacyFamilies = ['entities', 'relationships', 'claims'];
  * unresolved operations by durable Cabinet so forced retirement in this Desktop
  * can reopen the exact request. The returned review methods govern normal close. */
 export function mountCardex(panel, service, signal, inspectDocument, recovery = new Map(), claimRecovery = new Map()) {
+  panel.classList.add('cardex');
   const { reader, entityWriter, claimWriter, inquiryReader, inquiryWriter } = service;
   // The revision-checked writer and the session editor expose different operations.
   const sessionWrite = !entityWriter && service.write?.bind(service);
@@ -32,6 +34,9 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     recover = el('div', 'operation-recovery');
   const queryNotice = el('p');
   queryNotice.setAttribute('role', 'status');
+  tabs.setAttribute('aria-label', 'CARDex views');
+  filter.setAttribute('aria-label', 'Record status');
+  sort.setAttribute('aria-label', 'Sort records by');
   for (const value of ['Active', 'Deleted']) filter.add(new Option(value));
   for (const value of ['name', 'type', 'id']) sort.add(new Option(value));
   notice.setAttribute('role', 'status');
@@ -39,6 +44,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   const lookup = latestQuery(signal);
   const lookupDetail = latestQuery(signal);
   let kind = families[0] ?? 'document';
+  const viewButtons = new Map();
   let offset = 0;
   // The current pane object guards asynchronous detail and save publication.
   let form;
@@ -77,7 +83,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     claimDraft?.close();
     claimDraft = undefined;
     form = undefined;
-    kind = 'queries';
+    selectCardexView('queries');
     tools.hidden = claimInquiry.hidden = rows.hidden = pager.hidden = true;
     detail.replaceChildren();
     notice.textContent = '';
@@ -118,7 +124,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       if (current()) queryNotice.textContent = 'Search history unavailable · ' + error.message;
     }
   }
-  const submitSearch = action('Search', submitEntitySearch);
+  const submitSearch = decorateControl(action('Search', submitEntitySearch), 'search');
   /** Open the scoped consumer and check recovery for its pinned Cabinet. */
   function exploreStandoff(start) {
     if (!service.editionStandoff || !reader.standoff || !mayNavigate()) return;
@@ -126,7 +132,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     retireInquiryViews();
     claimDraft?.close();
     claimDraft = undefined;
-    kind = 'standoff';
+    selectCardexView('standoff');
     form = undefined;
     detail.replaceChildren();
     notice.textContent = '';
@@ -434,7 +440,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     tools.hidden = claimInquiry.hidden = rows.hidden = pager.hidden = false;
     claimDraft?.close();
     claimDraft = undefined;
-    kind = family;
+    selectCardexView(family);
     offset = 0;
     term.value = '';
     filter.selectedIndex = 0;
@@ -443,11 +449,26 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     notice.textContent = '';
     refresh();
   }
+  /** Reflect an admitted navigation in the view strip. Each existing caller
+   * checks its own authority before asking this presentation to change tabs. */
+  function selectCardexView(view) {
+    kind = view;
+    for (const [key, button] of viewButtons) {
+      if (key === view) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  function appendViewButton(key, label, run) {
+    const button = action(label, run);
+    viewButtons.set(key, button);
+    tabs.append(button);
+  }
   for (const family of [...families, 'document'])
-    tabs.append(action(family[0].toUpperCase() + family.slice(1), () => selectFamily(family)));
-  if (service.editionStandoff && reader.standoff) tabs.append(action('Standoff', () => exploreStandoff()));
-  if (inquiryReader) tabs.append(action('Saved Queries', () => openSavedQueries()));
-  const create = action('New record', () => { if (mayNavigate()) renderForm(); });
+    appendViewButton(family, family[0].toUpperCase() + family.slice(1), () => selectFamily(family));
+  if (service.editionStandoff && reader.standoff) appendViewButton('standoff', 'Standoff', () => exploreStandoff());
+  if (inquiryReader) appendViewButton('queries', 'Saved Queries', () => openSavedQueries());
+  selectCardexView(kind);
+  const create = decorateControl(action('New record', () => { if (mayNavigate()) renderForm(); }), 'new-file');
   function beginClaimDraft(inspection, fromPassage = false) {
     if (kind !== 'claims' || !claimWriter || !mayNavigate()) return;
     let passage;

@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="metamorphic-interface"></a>
+**14 December 2026 · Metamorphic Interface roadmap approved.** Mutable Classic I is authorised for construction on accepted Annotation Editing I. Context Menu I, Ovid I and the Pivot I each require their own construction approval. The approved screenshot informs Classic I and includes ideas reserved for the later waypoints. [Roadmap and reference](../specifications/metamorphic-interface/roadmap.md) · [Commission](../verification/mutable-classic-i/commission.smp)
+
 <a id="annotation-editing-i-acceptance"></a>
 **14 December 2026 · Annotation Editing I accepted and consolidated.** The Human Architect accepted the stock Ink Drawer within six reviewed witness groups and commissioned its consolidation. The annotated `annotation-editing-i` milestone marks the accepted trunk. DW-011 is fulfilled. DW-012 and DW-013 retain their recorded dispositions. [Acceptance and executable correspondence](../verification/annotation-editing-i/acceptance.md) · [Deferred Work Register](../semantica/deferred.md)
 

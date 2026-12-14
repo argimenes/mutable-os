@@ -7,7 +7,10 @@ import { transformAsync } from '@babel/core';
 import solid from 'babel-preset-solid';
 import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+const require = createRequire(import.meta.url);
+const lucideLicence = await readFile(path.resolve(path.dirname(require.resolve('lucide')), '../../LICENSE'), 'utf8');
 const root = fileURLToPath(new URL('../', import.meta.url)),
   out = root + 'dist/mutable/';
 await mkdir(out, { recursive: true });
@@ -19,6 +22,7 @@ await build({
   format: 'esm',
   conditions: ['browser'],
   outfile: out + 'app.js',
+  banner: { js: '/* Lucide icons\n' + lucideLicence + '*/' },
   plugins: [{
     name: 'stock-annotation-drawer-semantex',
     setup(builder) {

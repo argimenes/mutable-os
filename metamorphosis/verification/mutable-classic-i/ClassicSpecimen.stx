@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Classic visual specimen using the admitted Drawer composition.
+     Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="AnnotationDrawer" controller="AnnotationDrawerController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:AnnotationDrawerOccurrence"/>
+  <stx:realises assertion="assertion:ClassicVisualVocabulary"/>
+  <stx:presentation>
+    <AnnotationDrawerSurface name="Annotations" stx:bind-placement="controller.placement">
+      <stx:when test="controller.hasMarks">
+        <AnnotationLabelStrip name="Annotations at caret">
+          <stx:each source="controller.marks" as="mark" key="identity">
+            <AnnotationMarkLabel stx:bind-presentation="mark.presentation" stx:bind-selected="mark.selected" stx:bind-onSelect="mark.select"/>
+          </stx:each>
+          <AnnotationGlyph glyph="close" name="Close annotations" group="close" modifiedName="" stx:bind-enabled="controller.canClose" stx:bind-onRun="controller.close"/>
+        </AnnotationLabelStrip>
+        <AnnotationActionRow stx:bind-caption="controller.activeCaption" stx:bind-detail="controller.activeDetail">
+          <stx:each source="controller.inlineActions" as="action" key="identity">
+            <AnnotationProviderGlyph stx:bind-glyph="action.glyph" stx:bind-name="action.name" stx:bind-enabled="action.enabled" stx:bind-onRun="action.run"/>
+          </stx:each>
+          <AnnotationGlyph glyph="chevrons-left" name="Previous word" group="move" modifiedName="" stx:bind-enabled="controller.canMovePreviousWord" stx:bind-onRun="controller.movePreviousWord"/>
+          <AnnotationGlyph glyph="chevron-left" name="Move earlier one character" group="move" modifiedName="" stx:bind-enabled="controller.canMoveEarlier" stx:bind-onRun="controller.moveEarlier"/>
+          <AnnotationGlyph glyph="chevron-right" name="Move later one character" group="move" modifiedName="" stx:bind-enabled="controller.canMoveLater" stx:bind-onRun="controller.moveLater"/>
+          <AnnotationGlyph glyph="chevrons-right" name="Next word" group="move" modifiedName="" stx:bind-enabled="controller.canMoveNextWord" stx:bind-onRun="controller.moveNextWord"/>
+          <stx:when test="controller.hasRangeExtentActions">
+            <AnnotationGlyph glyph="plus" name="Extend end" group="extent" modifiedName="Extend start" stx:bind-enabled="controller.canExtend" stx:bind-onRun="controller.extend"/>
+            <AnnotationGlyph glyph="minus" name="Shorten end" group="extent" modifiedName="Shorten start" stx:bind-enabled="controller.canShorten" stx:bind-onRun="controller.shorten"/>
+          </stx:when>
+          <AnnotationGlyph glyph="ellipsis" name="Annotation actions" group="more" modifiedName="" stx:bind-enabled="controller.canShowMore" stx:bind-onRun="controller.toggleMore"/>
+        </AnnotationActionRow>
+      </stx:when>
+    </AnnotationDrawerSurface>
+  </stx:presentation>
+</stx:instrument>

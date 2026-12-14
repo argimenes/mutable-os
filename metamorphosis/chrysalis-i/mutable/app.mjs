@@ -8,6 +8,7 @@ import { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
 import { createThemeCatalogue, mountInterfaceTheme } from '@metamorphosis/chrysalis-i1/themes';
 import { registerContemporaryTypography, registerVenetianTypography } from '@metamorphosis/chrysalis-i1/edition';
 import { slate } from '../extensions/typography/slate.mts';
+import { classicInterface, classicReading } from '../extensions/typography/classic.mts';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
@@ -44,7 +45,19 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
   registerVenetianTypography(themes);
   registerContemporaryTypography(themes);
   themes.registerPackage(slate);
+  themes.registerPackage(classicInterface);
+  themes.registerPackage(classicReading);
   const palette = mountInterfaceTheme(document.documentElement, environment, themes);
+  // The desktop owns the initial paint. The Profile picker still stores an
+  // empty choice for contextual defaults and skips unavailable package IDs.
+  /* <site id="classic.resolve-stock-appearance" contributes="assertion:ClassicIndependentDefaults"/> */
+  const appearance = { select: (id) => palette.select(id ?? classicInterface.id) };
+  appearance.select();
+  // The production page owns this palette lease for its browsing lifetime.
+  // A suspended back/forward-cache page retains the same mounted Desktop.
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) palette.close();
+  });
   const documents = createDocumentGateway(resources.participants);
   const desktop = await startDesktop({
     services: resources,
@@ -65,7 +78,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           agentExtensions.map(extension => extension.provider),
           grant => shell.host.authenticate(grant)?.definition === 'mutable/research-agent@1',
         ),
-        createIdentificationGateway(transport, themes, palette,
+        createIdentificationGateway(transport, themes, appearance,
           grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
         createGraphGateway(transport, () => resources.knowledgeActivation, context => {
           const token = context.service(writeParticipation);
@@ -92,10 +105,24 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
             }
             return reader;
           }
+          const preferences = context.service(localIdentification)?.typography;
           return {
             themes,
             approvedCaptureEffects,
-            typography: context.service(localIdentification)?.typography,
+            typography: {
+              observePreferences: preferences?.observePreferences,
+              // The edition must still withdraw its observation when the
+              // underlying port expires. The stock fallback remains available.
+              lifetime: preferences?.lifetime,
+              // Stock fallback occupies the last position. An eligible Profile
+              // choice still feeds the existing edition precedence resolution.
+              /* <site id="classic.resolve-stock-reading" contributes="assertion:ClassicIndependentDefaults"/> */
+              readPreferences() {
+                const personal = preferences?.lifetime.aborted ? undefined : preferences?.readPreferences();
+                const theme = personal?.theme && themes.find(personal.theme) ? personal.theme : classicReading.id;
+                return { ...personal, theme };
+              },
+            },
             readKnowledge(source, target, inspection) {
               const reader = borrowInspectionReader(inspection);
               return reader ? reader.inspect('claims', target, inspection, source) : { status: 'unavailable' };
@@ -136,11 +163,6 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
         })),
       ];
     },
-  });
-  // The production page owns this palette lease for its browsing lifetime.
-  // A suspended back/forward-cache page retains the same mounted Desktop.
-  window.addEventListener('pagehide', event => {
-    if (!event.persisted) palette.close();
   });
   return desktop;
 }
