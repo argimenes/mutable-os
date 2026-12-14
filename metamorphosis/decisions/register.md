@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="mutable-classic-i-acceptance"></a>
+**15 December 2026 · Mutable Classic I accepted and consolidated.** The Human Architect accepted the Classic executable within its four reviewed qualification groups and authorised Context Menu I design. The annotated `mutable-classic-i` milestone marks the accepted trunk. Context Menu I construction has a separate approval gate. [Acceptance and executable correspondence](../verification/mutable-classic-i/acceptance.md) · [Approved roadmap](../specifications/metamorphic-interface/roadmap.md)
+
 <a id="metamorphic-interface"></a>
 **14 December 2026 · Metamorphic Interface roadmap approved.** Mutable Classic I is authorised for construction on accepted Annotation Editing I. Context Menu I, Ovid I and the Pivot I each require their own construction approval. The approved screenshot informs Classic I and includes ideas reserved for the later waypoints. [Roadmap and reference](../specifications/metamorphic-interface/roadmap.md) · [Commission](../verification/mutable-classic-i/commission.smp)
 

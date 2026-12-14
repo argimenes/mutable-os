@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission
+    xmlns:semanticate="urn:mutable:semanticate:1"
+    id="METAMORPHIC-INTERFACE-II-DESIGN-001"
+    protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant"
+    to="CodexAgent">
+
+  <semanticate:context>
+    <semanticate:title>
+      Mutable Classic I — Consolidation
+      and Context Menu I — Design
+    </semanticate:title>
+
+    <semanticate:authority>
+      The Human Architect has approved the independent
+      acceptance recommendation for Mutable Classic I
+      and authorised progression to the next waypoint
+      of the Metamorphic Interface roadmap.
+
+      Classic I is accepted within its four approved
+      qualification groups. Context Menu I design is
+      authorised; production construction requires
+      separate approval of the resulting design.
+    </semanticate:authority>
+
+    <semanticate:baseline
+        role="accepted-aei-main"
+        revision="c783945ce630c2f31b6ebafc1d2d18eb48fd1ebc"/>
+
+    <semanticate:baseline
+        role="accepted-classic-executable"
+        revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de"/>
+
+    <semanticate:baseline
+        role="accepted-classic-review"
+        revision="61cf3e91de6e6e3fa119d21e4293378f52a8d264"/>
+
+    <semanticate:import id="Roadmap"
+        path="metamorphosis/specifications/metamorphic-interface/roadmap.md"/>
+
+    <semanticate:import id="ApprovedClassicReference"
+        path="metamorphosis/specifications/metamorphic-interface/reference/mutable-classic-approved.webp"/>
+
+    <semanticate:import id="ClassicReview"
+        path="metamorphosis/verification/mutable-classic-i/review.md"/>
+
+    <semanticate:import id="ClassicMeaning"
+        path="metamorphosis/semantica/revisions/mutable-classic-i.xml"/>
+
+    <semanticate:import id="AnnotationEditingMeaning"
+        path="metamorphosis/semantica/revisions/annotation-editing-i.xml"/>
+
+    <semanticate:import id="HistoricalMenuContract"
+        path="src/runtime/block-menu-types.ts"/>
+
+    <semanticate:import id="HistoricalMenuRecovery"
+        path="docs/development/BACKGROUND_CONTEXT_MENU_MIGRATION.md"/>
+
+    <semanticate:import id="ExistingLookupMenu"
+        path="metamorphosis/chrysalis-i/host/lookup-result-menu.mjs"/>
+
+    <semanticate:import id="CommandContracts"
+        path="metamorphosis/chrysalis-i/application/command-contracts.mts"/>
+
+    <semanticate:import id="InputGateway"
+        path="metamorphosis/chrysalis-i/application/input.ts"/>
+
+    <semanticate:import id="DeferredWork"
+        path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:context>
+
+  <semanticate:mandate id="ConsolidateClassicI">
+    <semanticate:outcome>
+      One accepted, integrated Classic checkpoint,
+      preserving the reviewed executable and evidence.
+    </semanticate:outcome>
+
+    <semanticate:execution>
+      Verify remote ancestry and the accepted candidate.
+      Integrate the reviewed Classic implementation
+      into main and publish the annotated milestone
+      mutable-classic-i.
+
+      Verify executable correspondence using the
+      established integration procedure.
+
+      Record Human Architect acceptance and preserve
+      the declared qualification limitations.
+    </semanticate:execution>
+
+    <semanticate:execution>
+      Retain DW-012 and DW-013 independently.
+
+      Preserve DW-014, the Mustering Point ornament,
+      for Ovid I.
+
+      Record the reproduced viewport dock defect
+      and its accepted correction.
+
+      Preserve the approved four-waypoint roadmap.
+    </semanticate:execution>
+
+    <semanticate:constraint>
+      No new qualification campaign, theme migration,
+      broad visual redesign or speculative optimisation.
+    </semanticate:constraint>
+  </semanticate:mandate>
+
+  <semanticate:interpretation id="ContextMenuRequirements">
+    <semanticate:meaning>
+      The Context Menu is a composable contextual
+      Instrument, not merely a vertical command list.
+
+      It presents operations at their intended locus
+      of use, following Contextual Proximity.
+
+      It supports traditional actions alongside
+      reusable Palette Segments, graphical controls
+      and compact contextual input panels.
+    </semanticate:meaning>
+
+    <semanticate:meaning>
+      Command, Control, Palette Segment and Surface
+      are independently meaningful concepts.
+
+      A command does not acquire a dependency upon
+      the presentation through which it is invoked.
+
+      A control may be presented in an embedded,
+      contextual or future floating surface without
+      changing the meaning of its operation.
+    </semanticate:meaning>
+
+    <semanticate:meaning>
+      The invocation captures its intended target,
+      applicable authority, occurrence and relevant
+      revision.
+
+      Moving focus into the menu, a submenu or a
+      contextual input does not implicitly retarget
+      an operation.
+
+      Existing native input and authoritative command
+      admission remain in force.
+    </semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:mandate id="ExcavateMenuCapabilities">
+    <semanticate:outcome>
+      A concise capability and Semantic Residue
+      assessment informing the new design.
+    </semanticate:outcome>
+
+    <semanticate:execution>
+      Inspect the existing command discovery,
+      applicability, argument schemas, contextual
+      invocation and Input Gateway mechanisms.
+
+      Recover useful menu behaviours from historical
+      Mutable and current lookup result menus.
+
+      Determine which capabilities can be reused
+      unchanged and identify concrete missing
+      contracts, if any.
+
+      Do not transplant historical implementation
+      assumptions into Chrysalis.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="DesignComposableMenu">
+    <semanticate:outcome>
+      An extension-first composition model that
+      supports independent presentation of controls
+      and Palette Segments.
+    </semanticate:outcome>
+
+    <semanticate:execution>
+      Design support for:
+
+      - Ordinary text-labelled actions.
+      - Optional icons and keyboard shortcuts.
+      - Separators and informational items.
+      - Titled or untitled groups.
+      - Toggle and mutually exclusive choices.
+      - Nested menus.
+      - Graphical-only actions.
+      - Horizontal and vertical action strips.
+      - Graphical choice palettes.
+      - Compact contextual input panels.
+      - Miniature structural composers.
+
+      Support caller-defined composition,
+      discovered extension contributions,
+      and combinations of both.
+    </semanticate:execution>
+
+    <semanticate:execution>
+      Distinguish a Palette Segment from a mere
+      visual separator or arbitrary list of items.
+
+      A Palette Segment is an independently
+      meaningful collection of related controls,
+      suitable for contextual presentation and
+      subsequent embedding or transformation.
+
+      Prepare the design for future detachment,
+      floating, docking, juxtaposition and mustering
+      without implementing those behaviours now.
+
+      Do not introduce authored Block identities
+      solely to represent ephemeral menu surfaces.
+    </semanticate:execution>
+
+    <semanticate:execution>
+      Reuse Classic's iconography, presentation assets
+      and existing rendering foundations.
+
+      Keep menu composition independent of the
+      underlying domain implementations.
+
+      The core must not know particular Flint,
+      CARDex, Ink or Standoff Property menu items.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="DesignContextualInputs">
+    <semanticate:outcome>
+      Compact, visually intelligible authoring
+      controls located at their intended context.
+    </semanticate:outcome>
+
+    <semanticate:execution>
+      Produce design specimens for:
+
+      - Text formatting and semantic annotation.
+      - Save As with filename entry.
+      - Reference URL entry.
+      - Grid dimension selection.
+      - Tab creation with editable labels.
+      - Contextual creation of liminal notes.
+
+      Determine how inputs express candidate
+      arguments to existing command authorities.
+
+      Distinguish provisional input from an
+      admitted authored operation.
+
+      Where actual authoring capability is missing,
+      record the limitation rather than inventing
+      successful behaviour.
+    </semanticate:execution>
+
+    <semanticate:execution>
+      Preserve native fields, IME, keyboard
+      accessibility and explicit Apply/Cancel.
+
+      Contextual input panels may use an appropriate
+      interaction surface rather than forcing all
+      input into conventional menu semantics.
+
+      Investigate SemanticInput reuse only where
+      justified by the field's actual requirements.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="DesignInvocationAndLifetime">
+    <semanticate:outcome>
+      Exact contextual targeting with independent
+      presentation and interaction lifetimes.
+    </semanticate:outcome>
+
+    <semanticate:execution>
+      Reuse the existing Input Gateway, contextual
+      invocation and command admission mechanisms.
+
+      Address right-click, eligible keyboard
+      invocation, nested input scopes, Escape,
+      outside dismissal and intentional focus transfer.
+
+      Distinguish the invoking target from the
+      physically focused control.
+
+      Preserve the exact target throughout nested
+      menus and provisional input, revalidating
+      eligibility at command execution.
+
+      Source retirement and provider withdrawal
+      must terminate affected eligibility.
+    </semanticate:execution>
+
+    <semanticate:execution>
+      Apply the Semantic Residue of Annotation
+      Editing I's focus-stealing defect.
+
+      A presentation change does not acquire
+      interaction authority.
+
+      Selection restoration must not steal
+      intentional focus from another control.
+
+      Dismissal restores focus only where the
+      original destination remains appropriate.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ProduceSemantexDesign">
+    <semanticate:outcome>
+      A visually compelling, reviewable Context Menu
+      design in the Mutable Classic language.
+    </semanticate:outcome>
+
+    <semanticate:execution>
+      Prepare Semantex specimens demonstrating:
+
+      1. A conventional compact contextual menu.
+      2. An annotation menu with Palette Segments.
+      3. Expanded contextual input panels.
+      4. A graphical structural composer.
+      5. The same reusable controls embedded
+         in a Flint-style toolbar.
+
+      Use genuine Classic visual assets where possible.
+
+      Preserve the approved reference as the
+      aesthetic authority.
+
+      Demonstrate desktop and constrained placement.
+    </semanticate:execution>
+
+    <semanticate:constraint>
+      Specimens are design evidence, not evidence
+      of delivered production functionality.
+
+      Do not introduce a new Semantex language,
+      general rendering engine or framework
+      merely to produce a specimen.
+    </semanticate:constraint>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ReconcileSemantica">
+    <semanticate:outcome>
+      A concise candidate architectural description
+      suitable for Human Architect approval.
+    </semanticate:outcome>
+
+    <semanticate:execution>
+      Use the accompanying architect-supplied
+      candidate assertions as the starting meaning.
+
+      Reconcile them against the existing ontology,
+      authoritative decisions and accepted source
+      contracts.
+
+      Apply Semantic Delta Review and preserve
+      applicable existing assertion identities.
+
+      Identify genuine architectural generics,
+      avoiding unnecessary new runtime abstractions.
+
+      Return material ambiguities to the architect.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:constraint id="ArchitecturalEconomy">
+    No new resident Service, Context Gateway,
+    universal event infrastructure, global selection
+    manager, animation engine or parallel command
+    registry.
+
+    No production construction of Context Menu I
+    until design acceptance.
+
+    No construction of Ovid I or the Pivot I.
+
+    No substantial qualification apparatus.
+
+    Preserve Application Sovereignty,
+    Extension-first construction,
+    Conservation of Identity,
+    Semantic Non-Entailment and
+    existing Coherence Cadences.
+  </semanticate:constraint>
+
+  <semanticate:review-request id="ContextMenuDesignReview">
+    <semanticate:deliverables>
+      - Classic consolidation and milestone record.
+      - Context Menu capability assessment.
+      - Proposed composition and invocation contracts.
+      - Semantex specimens and visual captures.
+      - Candidate Semantica with semantic delta.
+      - Explicit implementation boundaries.
+      - Proposed bounded construction qualification.
+      - Any unresolved architectural decisions.
+    </semanticate:deliverables>
+
+    <semanticate:scope>
+      Return for independent architectural and
+      visual review before Context Menu construction.
+    </semanticate:scope>
+
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+
+  <semanticate:response-request>
+    Respond in Semanticate with reciprocal fulfilment,
+    exact revision references, artifact locations,
+    disclosed limitations and review requests.
+  </semanticate:response-request>
+
+</semanticate:commission>
