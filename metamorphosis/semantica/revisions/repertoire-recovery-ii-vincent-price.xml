@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantica candidate requirements, subject to human confirmation; not implementation evidence.
+     The baseline is the last verified accepted trunk before consolidation. Record the actual
+     post-consolidation translation base separately. Historical observations are not normative.
+     Glossary: metamorphosis/ontology/glossary.md (Block, Occurrence, Adoption, Standoff Property). -->
+<revision id="RepertoireRecoveryIIVincentPrice" language="Semantica" version="0.3.1-experimental"
+          baseline="3a6e3a7f3cb9d3f13da5476737db5930755f35ba">
+  <assertion id="VincentNativeAdoption" concerns="concept:ConservationOfIdentity concept:ResourceOwnership concept:ExtensionFirstConstruction"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>The fingerprinted Vincent Price v1 Document and its native stock Ink result, including its earlier Masque-compatible repertoire and additional authored values.</scope>
+    <when>Explicitly adopt the legacy file, edit any recovered content, manually save and reopen from disk.</when>
+    <ensures>Preserve the original bytes, independent Document owner, Block and placement identities, authored order, typed values and relationships, Property identities and correct range/point semantics. Apply the approved Masque conversion policy. Never silently discard or flatten unsupported authored meaning. Surface any remaining compatibility decision and distinguish preservation-only from full recovery.</ensures>
+    <ensures>Recover the stock lifecycle of the additional features actually used by SEI.VincentPrice, reusing existing native Text, Container, Page, Tab and other suitable providers. Each admitted recovered feature can be rendered, created, meaningfully edited, deleted, manually saved and faithfully cold-reloaded. The native writer owns changes, dirty state and history; use the existing SDK and extension mechanisms. Preserve ordinary text, selection, Undo/Redo, source identity and admitted Masque behaviour. No Core addition without explicit human approval.</ensures>
+  </assertion>
+  <assertion id="VincentLiminalOwnership" concerns="concept:ResourceOwnership concept:ConservationOfIdentity"
+             bearer="concept:DocumentSessionAuthority concept:OccurrencePresentation" modality="requirement">
+    <scope>Headnotes, footnotes, leftnotes and rightnotes, their owned edge content and exact source-point associations.</scope>
+    <when>Render a Page with four edges; create or edit a note, associate or unlink a source anchor, edit adjacent text, delete a note, save and reopen.</when>
+    <ensures>Recover the four historically distinct note edges as general-purpose Ink functionality. Preserve which owner and edge owns each note, its editable content and the exact source and target identities of its associations. Correctly translate the historical zero-width anchors into native point semantics. Ordinary text edits preserve or update anchored positions through existing native rules.</ensures>
+    <ensures>Provide basic UI for creating, editing, associating, unlinking and deleting notes. Unlinking one association is not deletion of independently authored note content; deleting a note handles its own associations through the admitted writer without corrupting peers or unrelated text. Preserve authored content on Save/reopen. Derive labels, ordinals and layout from the appropriate occurrence; do not store viewport geometry as authored meaning. Advanced page layout may be deferred explicitly rather than introducing a new pagination subsystem.</ensures>
+  </assertion>
+  <assertion id="VincentSurfaceAndMedia" concerns="concept:ResourceOwnership concept:ConservationOfIdentity concept:ApplicationSovereignty"
+             bearer="concept:DocumentSessionAuthority concept:OccurrencePresentation" modality="requirement">
+    <scope>Owned front/reverse Surface faces, a supported video Block and a Resource Information Block referring to that player.</scope>
+    <when>Create or flip a Surface, enter either face, edit or delete face content, mount a video, revise its locator, inspect resource information, save and reopen.</when>
+    <ensures>Recover the independently editable front and reverse authored faces with exact identity, order and relationship preservation. A flip selects a presentation, not a content mutation or durable shared active state. Both faces remain authorable and their contents persist when hidden or when the occurrence closes. Reuse existing occurrence mounting, navigation and retirement rather than a second host.</ensures>
+    <ensures>Recover basic supported video authoring and presentation, including the versioned YouTube locator used by the specimen, and its referenced Resource Information as a distinct Block. Preserve or edit authored media values and the exact player reference. Media and informational content can be added, edited and deleted through the native authoring lifecycle. Apply Presumption of Access: load ordinary supported internet media without manual permission prompts or domain allowlists; normal player interaction may initiate playback. Preserve execution isolation and privileged local capability grants. Unavailable content is disclosed while keeping its authored locator; no fabricated playback or publisher-availability claim. Release occurrence-local player resources on retirement.</ensures>
+  </assertion>
+  <assertion id="VincentTablesTasksAndStyles" concerns="concept:ResourceOwnership concept:ConservationOfIdentity"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>The historical Table, Lists and task state, and additional basic formatting and URL reference values in Vincent Price.</scope>
+    <when>Create a Table or List, enter and edit content, toggle a task, apply or change an admitted Property, delete and reopen.</when>
+    <ensures>Recover basic Table structure with ordered rows and cells, editable owned content and usable creation and deletion controls. Distinguish Table matrix meaning from Grid layout; do not pretend generic Grid alone recovers Table semantics. Retain any admitted authored dimensions and values present in the specimen. Advanced row/column operations, sizing, merged cells or sorting beyond the basic recovery profile may be deferred explicitly.</ensures>
+    <ensures>Recover Lists and editable checked/unchecked task state, preserving each authored item's identity, content and state across Save/reload. Use existing List capabilities where sufficient. Recover the basic additional foreground/background colour, URL reference, heading and other actual Block/Standoff Properties required for the specimen, including the ability to create, edit and remove admitted marks and values. Reuse existing typed property validation, history and range rendering. Distinguish display-only effects from geometry-affecting changes; keep ordinary typing independent of unrelated view or authoring panel work.</ensures>
+  </assertion>
+  <assertion id="VincentGhostRetention" concerns="concept:ConservationOfIdentity concept:ResourceOwnership"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Ghost Text as retained authored fragments, their exact source anchors, provenance and restoration lifecycle.</scope>
+    <when>Inspect an existing ghost, author a new retained fragment, edit surrounding source, restore or explicitly remove it, manually save and reopen.</when>
+    <ensures>Recover the historical retained-fragment behaviour established by SEI.VincentPrice and SEI.VincentInteractions. A ghost point refers to a separately owned retained fragment, not ordinary inline hidden text, an accidental undo snapshot or discarded content. Preserve the exact source and target identities and relevant authored source/retirement metadata, and translate point anchors without corrupting scalar boundaries.</ensures>
+    <ensures>Provide basic UI for authoring a retained fragment, inspecting its text, restoring it through the existing writer, and explicitly removing it with its appropriate relationships. Use the historical owner paths to determine the precise restoration and retirement semantics; if ambiguity would alter authored meaning, seek a human decision rather than invent it. Retain data and relationships across Save/reload and preserve native Undo/Redo for committed changes. No new global history, hidden persistence or speculative recovery framework.</ensures>
+  </assertion>
+
+  <scenario id="VincentRecovery.NativeAdoption" exercises="assertion:VincentNativeAdoption assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence">
+    <given>The exact fingerprinted v1 Vincent Price Document and a disposable Cabinet.</given>
+    <when>Explicitly adopt it in stock Ink, compare source and native structure, perform representative basic authoring and manual Save, close and cold-reopen.</when>
+    <ensures>Original bytes unchanged; admitted owner, placements, values, points, marks and references preserved except intentional edits; native state survives cold reload. Disclosed limitations do not count as recovered features.</ensures>
+  </scenario>
+  <scenario id="VincentRecovery.FourNoteEdges" exercises="assertion:VincentLiminalOwnership assertion:VincentNativeAdoption" boundary="identity">
+    <given>The four saved distinct note edge containers and zero-width source associations.</given>
+    <when>Inspect each edge, create and edit note content, associate and unlink a note, edit nearby text, delete a note, save and reopen.</when>
+    <ensures>Exact note identities, edge and anchor meaning survive; independent notes and unrelated text are conserved; authored changes persist. Presentation state does not become authored topology.</ensures>
+  </scenario>
+  <scenario id="VincentRecovery.ReversibleMedia" exercises="assertion:VincentSurfaceAndMedia assertion:VincentNativeAdoption" boundary="lifetime">
+    <given>The saved reversible video Surface, its reverse Resource Information reference and a controlled supported media response.</given>
+    <when>Enter both faces, edit and create representative face/media content, change a locator, observe loading and unavailability, remove a created instance, save and reopen.</when>
+    <ensures>Both faces are editable; selection and media resources belong to the occurrence. Exact locator and Resource Information target survive. The default access policy is exercised without a publisher-availability or privileged-access claim.</ensures>
+  </scenario>
+  <scenario id="VincentRecovery.TableTaskAndGhost" exercises="assertion:VincentTablesTasksAndStyles assertion:VincentGhostRetention assertion:VincentNativeAdoption" boundary="persistence">
+    <given>The saved Table, Lists, checked and unchecked items, additional marks and exact ghost anchor/retained Text fragment.</given>
+    <when>Use the stock basic Table and List authoring controls, toggle a task, edit admitted Properties, create and inspect a ghost, restore a retained fragment, delete created content, manually save and cold-reopen.</when>
+    <ensures>Native editable structure, task and Property values, and ghost lifecycle preserve their meaning and relationships. No unintentional loss, alternate persistence authority or new unrelated typing work. Reuse focused native evidence where the single stock journey cannot discriminate a guarantee.</ensures>
+  </scenario>
+</revision>

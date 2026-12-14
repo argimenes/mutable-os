@@ -17,6 +17,7 @@ export const blockMeanings = {
   'block/alignment': 'mutable/block-alignment@1',
   'block/font/size': 'mutable/text-size@1',
   'block/font/size/h2': inkProperties.headingSize,
+  'block/font/size/h3': inkProperties.headingSize,
   'block/alignment/center': 'mutable/block-alignment@1',
   'block/indent': inkProperties.indent,
   'style/italics': 'mutable/block-italics@1',
@@ -59,7 +60,7 @@ export function mapScholarlyBlockProperties(block, text) {
         return { id: p.id, type: inkProperties.legacyAlign, value, meta: { source: p } };
     }
     if (p.type === 'block/alignment/center') value = 'center';
-    if (p.type === 'block/font/size/h2') value = 'h2';
+    if (type === inkProperties.headingSize) value = p.type.split('/').at(-1);
     if (p.type === 'block/font/size' && typeof value === 'string' && /^h[1-4]$/.test(value))
       type = inkProperties.headingSize;
     if (p.type === 'block/indent' && typeof value === 'string' && /^-?\d+$/.test(value))

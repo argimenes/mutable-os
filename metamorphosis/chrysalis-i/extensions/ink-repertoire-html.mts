@@ -8,7 +8,8 @@
 import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { ViewPort, createViews } from '../html.ts';
 import { appendActionButton, appendElement } from './container-html.ts';
-import { inkBlocks, inkMarks, inkProperties, isInkColour, isInkImageLocator, readInkTabValues } from './ink-repertoire.mts';
+import { inkBlocks, inkMarks, inkPaintColour, inkProperties, isInkImageLocator, readInkTabValues } from './ink-repertoire.mts';
+import { mountInkNoteEdges } from './ink-rich-views.mts';
 
 type Views = ReturnType<typeof createViews>;
 const headings = { h1: '3rem', h2: '2.5rem', h3: '2rem', h4: '1.5rem' } as const;
@@ -91,6 +92,7 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
       const content = appendElement(tag, port.host);
       content.setAttribute('data-ink-block', type);
       port.children('content', content);
+      if (type === inkBlocks.page) mountInkNoteEdges(port);
       port.presentBlockProperties?.({ content, semantics: port.host });
     });
   }
@@ -112,8 +114,9 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
     figure.dataset.inkBlock = inkBlocks.image;
     const description = appendElement('figcaption', figure);
     description.setAttribute('role', 'status');
-    const alt = String(port.settings().alt ?? '');
-    const label = String(port.settings().title ?? alt);
+    const settings = port.settings();
+    const alt = String(settings.alt ?? '');
+    const label = String(settings.title ?? alt);
     let locator: string | undefined;
     let loadingImage: HTMLImageElement | undefined;
     function describe(value: string) {
@@ -153,7 +156,7 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
       releaseImage();
       locator = isInkImageLocator(value) ? value : undefined;
       if (locator && /^https?:\/\//i.test(locator)) presentRemoteImage(locator);
-      else describe(locator ? 'Image unavailable in this view' : 'No image source');
+      else describe(locator || settings.legacyInlineImage ? 'Image unavailable in this view' : 'No image source');
     }
     imageLocators.set(port.host, update);
     update(undefined);
@@ -193,7 +196,10 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
   }
 
   views.registerStandoffRenderer(inkMarks.colour, {
-    resolveRunStyle: header => isInkColour(header.value) ? { color: header.value } : undefined,
+    resolveRunStyle: header => {
+      const color = inkPaintColour(header.value);
+      return color ? { color } : undefined;
+    },
   });
   // The historical source decorated its saved match with pink. Use the existing
   // occurrence geometry and an SVG path rather than introducing another range model.

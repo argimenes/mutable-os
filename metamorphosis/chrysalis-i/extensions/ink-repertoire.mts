@@ -18,6 +18,18 @@ export const inkBlocks = Object.freeze({
   row: 'ink/grid-row@1',
   cell: 'ink/grid-cell@1',
   image: 'ink/image@1',
+  surface: 'ink/reversible-surface@1',
+  face: 'ink/surface-face@1',
+  video: 'ink/video@1',
+  resource: 'ink/resource-information@1',
+  table: 'ink/table@1',
+  tableRow: 'ink/table-row@1',
+  tableCell: 'ink/table-cell@1',
+  list: 'ink/list@1',
+  listItem: 'ink/list-item@1',
+  notes: 'ink/note-edge@1',
+  retainedFragments: 'ink/retained-fragments@1',
+  retainedText: 'ink/retained-text@1',
 });
 export const inkProperties = Object.freeze({
   tabRow: 'ink/tab-labels-and-default@1',
@@ -26,17 +38,43 @@ export const inkProperties = Object.freeze({
   legacyAlign: 'ink/legacy-left-alignment@1',
   indent: 'ink/paragraph-indent@1',
   headingSize: 'ink/heading-size@1',
+  task: 'ink/task-state@1',
+  video: 'ink/video-locator@1',
+  playerReference: 'ink/player-reference@1',
 });
 export const inkMarks = Object.freeze({
   colour: 'ink/range-foreground@1',
   highlight: 'ink/legacy-source-highlight@1',
   initialis: 'ink/legacy-initialis@1',
+  background: 'ink/range-background@1',
+  url: 'ink/url-reference@1',
+  note: 'ink/note-anchor@1',
+  retainedPoint: 'ink/retained-point@1',
 });
+
+/** Distinct Page-owned roles. The keys are also the historical wire spellings. */
+export const inkNoteRoles = Object.freeze({
+  'liminal:north': 'Headnotes', 'liminal:south': 'Footnotes',
+  'liminal:west': 'Left notes', 'liminal:east': 'Right notes',
+});
+export const inkNoteRole = (role: string) => 'ink/' + role.slice('liminal:'.length) + '-notes@1';
+export const inkNoteEdges = Object.keys(inkNoteRoles).map(inkNoteRole);
+/** Roles visited by an explicit authoring inventory or subtree retirement. */
+export function inkOwnedRoles(type: string): readonly string[] {
+  return type === inkBlocks.page ? ['content', ...inkNoteEdges] : ['content'];
+}
 
 const namedColours = new Set(['black', 'white', 'red', 'green', 'blue', 'yellow',
   'orange', 'purple', 'brown', 'gray', 'grey', 'navy', 'maroon', 'teal', 'pink']);
-export const isInkColour = (value: unknown): value is string =>
-  typeof value === 'string' && (/^#[\da-fA-F]{6}$/.test(value) || namedColours.has(value.toLowerCase()));
+/** Keep the authored spelling on the Property and translate RGB only at paint time. */
+export function inkPaintColour(value: unknown): string | undefined {
+  if (typeof value !== 'string') return;
+  if (/^#[\da-fA-F]{6}$/.test(value) || namedColours.has(value.toLowerCase())) return value;
+  const rgb = /^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i.exec(value);
+  if (rgb && rgb.slice(1).every(part => Number(part) <= 255))
+    return '#' + rgb.slice(1).map(part => Number(part).toString(16).padStart(2, '0')).join('');
+}
+export const isInkColour = (value: unknown): value is string => inkPaintColour(value) !== undefined;
 const isWidth = (value: unknown) =>
   typeof value === 'string' && /^(?:\d+(?:\.\d+)?)(?:%|px)$/.test(value) && Number.parseFloat(value) > 0;
 export function isInkImageLocator(value: unknown): value is string {
@@ -48,6 +86,23 @@ export function isInkImageLocator(value: unknown): value is string {
     } catch { return false; }
   }
   return !/^[/\\]|^[\w+.-]+:/.test(value);
+}
+
+export function isInkWebLocator(value: unknown): value is string {
+  return isInkImageLocator(value) && /^https?:\/\//i.test(value);
+}
+
+/** Identify supported YouTube player content without making a request or altering
+ * the stored locator. The browser view alone chooses the embedding address. */
+export function inkVideoId(locator: unknown): string | undefined {
+  if (!isInkWebLocator(locator)) return;
+  const url = new URL(locator);
+  if (url.port) return;
+  const id = url.hostname === 'youtu.be' ? url.pathname.slice(1)
+    : ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)
+      ? (url.pathname === '/watch' ? url.searchParams.get('v') : /^\/(?:embed|shorts)\/([\w-]+)$/.exec(url.pathname)?.[1])
+      : undefined;
+  if (id && /^[\w-]{11}$/.test(id)) return id;
 }
 
 /** Tab labels and the initial choice are authored for the row by its own child IDs.
@@ -83,6 +138,15 @@ export function installInkRepertoire(registry: Registry) {
     [inkBlocks.row, inkBlocks.grid, inkBlocks.cell],
     [inkBlocks.cell, inkBlocks.row, 'document.content'],
     [inkBlocks.image, 'generic', undefined],
+    [inkBlocks.surface, 'generic', inkBlocks.face],
+    [inkBlocks.face, inkBlocks.surface, 'document.content'],
+    [inkBlocks.video, 'generic', undefined],
+    [inkBlocks.resource, 'generic', undefined],
+    [inkBlocks.table, 'generic', inkBlocks.tableRow],
+    [inkBlocks.tableRow, inkBlocks.table, inkBlocks.tableCell],
+    [inkBlocks.tableCell, inkBlocks.tableRow, 'document.content'],
+    [inkBlocks.list, 'generic', inkBlocks.listItem],
+    [inkBlocks.listItem, 'generic', inkBlocks.list],
   ] as const;
   function descriptor(
     key: string,
@@ -95,17 +159,37 @@ export function installInkRepertoire(registry: Registry) {
     };
   }
   registry.install({
-    blocks: layout.map(([key, parent, child]) => ({
+    blocks: [...layout.map(([key, parent, child]) => ({
       key,
       capabilities: [
         key, 'visual.surface',
         ...(parent === 'generic' ? ['document.content'] : []),
         ...(child ? ['composition.host', 'text.composite'] : []),
+        ...(key === inkBlocks.listItem ? ['standoff.text', 'text.layout'] : []),
       ],
-      roles: endpoints(parent, child),
-      movableRoles: child ? ['content'] : [],
+      roles: [
+        ...endpoints(parent, child).map(role =>
+          key === inkBlocks.surface && role.end === 'subject' ? { ...role, min: 2, max: 2 } : role),
+        ...(key === inkBlocks.page ? inkNoteEdges.map(role => owned(role, inkBlocks.notes, 'subject')) : []),
+      ],
+      movableRoles: child ? inkOwnedRoles(key) : [],
       navigation: child ? { ...sequence('content'), verticalTraversal: 'sequential' as const } : undefined,
-    })),
+    })), {
+      key: inkBlocks.notes,
+      capabilities: [inkBlocks.notes, 'composition.host', 'text.composite', 'visual.surface'],
+      roles: [...inkNoteEdges.map(role => owned(role, inkBlocks.page, 'object')),
+        owned('content', 'document.content', 'subject')],
+      movableRoles: ['content'],
+      navigation: sequence('content'),
+    }, {
+      key: inkBlocks.retainedFragments,
+      capabilities: ['document.content', 'composition.host', 'visual.surface'],
+      roles: [...membership(), owned('content', inkBlocks.retainedText, 'subject')],
+    }, {
+      key: inkBlocks.retainedText,
+      capabilities: [inkBlocks.retainedText, 'standoff.text', 'text.layout', 'visual.surface'],
+      roles: [owned('content', 'composition.host', 'object')],
+    }],
     blockProperties: [
       descriptor(inkProperties.tabRow, inkBlocks.tabRow, value => !!readInkTabValues(value)),
       descriptor(inkProperties.cellWidth, inkBlocks.cell, isWidth),
@@ -114,13 +198,21 @@ export function installInkRepertoire(registry: Registry) {
       descriptor(inkProperties.indent, 'standoff.text', value => typeof value === 'number' && Number.isSafeInteger(value)),
       descriptor(inkProperties.headingSize, 'standoff.text',
         value => typeof value === 'string' && /^h[1-4]$/.test(value)),
+      descriptor(inkProperties.task, inkBlocks.listItem, value => typeof value === 'boolean'),
+      descriptor(inkProperties.video, inkBlocks.video, value => !!inkVideoId(value)),
+      descriptor(inkProperties.playerReference, inkBlocks.resource, value => typeof value === 'string' && !!value),
     ],
     annotations: ([
       [inkMarks.colour, 'Foreground colour', isInkColour],
       [inkMarks.highlight, 'Legacy source highlight', (value: unknown) => value === '' || value === true],
       [inkMarks.initialis, 'Initialis (retained settings)', (value: unknown) => value === null],
+      [inkMarks.background, 'Background colour', isInkColour],
+      [inkMarks.url, 'URL reference', isInkWebLocator],
+      [inkMarks.note, 'Note anchor', (value: unknown) => typeof value === 'string' && !!value],
+      [inkMarks.retainedPoint, 'Retained fragment point', (value: unknown) => typeof value === 'string' && !!value],
     ] as const).map(([key, label, validateValue]): AnnotationType => ({
-      key, label, validateValue, anchorKinds: ['range'], includeStart: false, includeEnd: false,
+      key, label, validateValue, anchorKinds: [key === inkMarks.note || key === inkMarks.retainedPoint ? 'point' : 'range'],
+      includeStart: false, includeEnd: false,
     })),
   });
 }

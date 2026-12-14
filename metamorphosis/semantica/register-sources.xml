@@ -23,6 +23,7 @@
   <!-- PersistentInquiryI translates from accepted CARDex Standoff I, 3a6e3a7f3cb9d3f13da5476737db5930755f35ba. -->
   <adopt path="revisions/persistent-inquiry-i.xml" />
   <adopt path="revisions/repertoire-recovery-i.xml" />
+  <adopt path="revisions/repertoire-recovery-ii-vincent-price.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

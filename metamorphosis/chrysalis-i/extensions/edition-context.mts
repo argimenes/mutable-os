@@ -272,7 +272,8 @@ export function passageSource(source: EditionSource): PassageSource {
       const surface = source.selected();
       if (!surface) throw Error('Select a text passage');
       const scope = AbortSignal.any([scopeToOccurrence(source, signal), surface.signal]);
-      const directed = surface.selection() ?? { anchor: 0, head: 0 };
+      const selection = surface.selection();
+      const directed = selection ?? { anchor: 0, head: 0 };
       const invocation = captureInvocation(lease, surface.editor.target, directed, scope);
       const start = Math.min(directed.anchor, directed.head),
         end = Math.max(directed.anchor, directed.head);
@@ -362,6 +363,7 @@ export function passageSource(source: EditionSource): PassageSource {
           return new Set(hits.filter(hit => entityTypes.includes(hit.header.type)).map(hit => hit.header.id)).size;
         },
         selection: start < end ? { block: surface.editor.target.id, start, end } : undefined,
+        caret: start === end && selection ? { block, at: start } : undefined,
         find(term) {
           checkCapture();
           const hits: Passage[] = [];

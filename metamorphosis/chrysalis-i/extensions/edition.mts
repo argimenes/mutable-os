@@ -7,6 +7,7 @@
 import {
   createViews,
   type PresentationInspection,
+  type TextViewOptions,
   type TextSurface,
   type createRenderingEnvironments,
 } from '../html.ts';
@@ -48,6 +49,7 @@ import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { installContainerView } from './container-html.ts';
 import { installInkRepertoireViews } from './ink-repertoire-html.mts';
+import { installInkRichViews } from './ink-rich-views.mts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
 import { createEditionStandoffSource } from './edition-standoff.mts';
 import type { StandoffEditionSource } from '../mutable/standoff-contracts.mts';
@@ -275,7 +277,7 @@ export function mountEditionOccurrence(
     undefined,
     { environments: context.environment },
   );
-  installFoundationViews(views, context.registry, {
+  const textOptions: TextViewOptions = {
     showOwnerStatus: false,
     readOnly: context.nativeReadOnly,
     rememberSelectionOnBlur: !context.readOnly,
@@ -347,7 +349,8 @@ export function mountEditionOccurrence(
         { once: true },
       );
     },
-  });
+  };
+  installFoundationViews(views, context.registry, textOptions);
   installContainerView(views);
   views.register(blockBindingType, port => {
     const address = port.settings();
@@ -408,6 +411,7 @@ export function mountEditionOccurrence(
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
   installInkRepertoireViews(views, context.registry);
+  installInkRichViews(views, context.registry, lease, textOptions);
   installEditionInk(views, ink);
   const typography = mountReadingTypography(
     scroll,

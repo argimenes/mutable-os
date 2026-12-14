@@ -55,11 +55,11 @@ const server = http.createServer(async (req, res) => {
       return json(403, 'Local Desktop only');
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    // Documents may show authored remote images. The local Desktop still admits
-    // scripts and connections only from its own origin and grants no file access to a URL.
+    // Internet media uses image destinations or isolated HTTPS player frames. The
+    // Desktop's own scripts and connections still belong to its local origin.
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; img-src 'self' http: https:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "default-src 'self'; img-src 'self' http: https:; frame-src https:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     );
     const asset = {
       '/': 'index.html',

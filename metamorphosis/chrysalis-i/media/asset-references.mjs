@@ -26,7 +26,8 @@ const understoodHeaders = new Set([
 export function documentAssetReferences(file) {
   const local = new Set(),
     remote = new Set();
-  const inkStructure = Object.values(inkBlocks).filter(type => type !== inkBlocks.image);
+  const inkStructure = Object.values(inkBlocks).filter(type =>
+    type !== inkBlocks.image && type !== inkBlocks.listItem && type !== inkBlocks.retainedText);
   function addImageLocator(url) {
     if (!isInkImageLocator(url)) throw Error('Image needs a qualified source');
     if (/^https?:\/\//i.test(url)) remote.add(url);
@@ -37,7 +38,7 @@ export function documentAssetReferences(file) {
    * uses the same explicit-grant rule as an Image Block. */
   function collectMetadataLocators(value, field = '') {
     if (typeof value === 'string') {
-      const addressField = /^(url|src|href|path|filename|uri|imageurl|sourceurl)$/i.test(field);
+      const addressField = /^(url|src|href|path|filename|uri|imageurl|sourceurl|canonicalurl)$/i.test(field);
       const fileValue =
         field === 'value' &&
         /\.(?:png|jpe?g|gif|svg|webp|pdf|mp[34]|wav|ink)(?:[?#].*)?$/i.test(value);
@@ -80,15 +81,21 @@ export function documentAssetReferences(file) {
       if (/^https?:\/\//i.test(url)) remote.add(url);
       else local.add(url);
     } else if (block.type === inkBlocks.image) {
-      requireKnownFields(block.data, ['alt', 'title']);
+      requireKnownFields(block.data, ['alt', 'title', 'legacyInlineImage']);
+      collectMetadataLocators(block.data.legacyInlineImage);
       for (const property of block.properties)
         if (property.type === inkProperties.image) addImageLocator(property.value);
     } else if (inkStructure.includes(block.type) || block.type === composite.container) {
       // These provider fields are archival spellings, not paths used by the native view.
-      requireKnownFields(block.data, ['legacyBlockType', 'legacyLocation']);
+      requireKnownFields(block.data, ['legacyBlockType', 'legacyLocation', 'legacyComposition', 'legacyOwnershipRole',
+        'face', 'ordered', 'legacyVideo']);
+      collectMetadataLocators(block.data.legacyVideo);
+      for (const property of block.properties)
+        if (property.type === inkProperties.video) addImageLocator(property.value);
     } else if (
-      ![types.document, types.text].includes(block.type) ||
-      keys.some((k) => !['text', 'title', 'legacyRootType', 'legacyRootPlacement', 'legacyLocation'].includes(k))
+      ![types.document, types.text, inkBlocks.listItem, inkBlocks.retainedText].includes(block.type) ||
+      keys.some((k) => !['text', 'title', 'legacyRootType', 'legacyRootPlacement', 'legacyLocation',
+        'legacyTextMetadata'].includes(k))
     )
       throw Error('Provider asset dependencies are unqualified for ' + block.type);
     for (const p of block.properties) {
@@ -120,7 +127,7 @@ export function documentAssetReferences(file) {
     }
     if (mark.owner) requireKnownFields(mark.owner, ['kind', 'block']);
     collectMetadataLocators(mark.meta);
-    collectMetadataLocators(mark.value, 'value');
+    collectMetadataLocators(mark.value, mark.type === scholarlyTypes['reference/url'] ? 'url' : 'value');
   }
   return { local: [...local], remote: [...remote] };
 }

@@ -1258,4 +1258,24 @@
     <when>Open, switch into editable sections, adopt, exercise the recovered structural and Property controls, save and cold-reload.</when>
     <ensures>Observe ordered authored ownership, tab defaults, retained annotations, disclosed unavailable media, intentional changes and unchanged source bytes.</ensures>
   </scenario>
+  <scenario id="VincentRecovery.NativeAdoption" exercises="assertion:VincentNativeAdoption assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle" boundary="persistence" origin="revisions/repertoire-recovery-ii-vincent-price.xml#VincentRecovery.NativeAdoption">
+    <given>The exact fingerprinted v1 Vincent Price Document and a disposable Cabinet.</given>
+    <when>Explicitly adopt it in stock Ink, compare source and native structure, perform representative basic authoring and manual Save, close and cold-reopen.</when>
+    <ensures>Original bytes unchanged; admitted owner, placements, values, points, marks and references preserved except intentional edits; native state survives cold reload. Disclosed limitations do not count as recovered features.</ensures>
+  </scenario>
+  <scenario id="VincentRecovery.FourNoteEdges" exercises="assertion:VincentLiminalOwnership assertion:VincentNativeAdoption" boundary="identity" origin="revisions/repertoire-recovery-ii-vincent-price.xml#VincentRecovery.FourNoteEdges">
+    <given>The four saved distinct note edge containers and zero-width source associations.</given>
+    <when>Inspect each edge, create and edit note content, associate and unlink a note, edit nearby text, delete a note, save and reopen.</when>
+    <ensures>Exact note identities, edge and anchor meaning survive; independent notes and unrelated text are conserved; authored changes persist. Presentation state does not become authored topology.</ensures>
+  </scenario>
+  <scenario id="VincentRecovery.ReversibleMedia" exercises="assertion:VincentSurfaceAndMedia assertion:VincentNativeAdoption" boundary="lifetime" origin="revisions/repertoire-recovery-ii-vincent-price.xml#VincentRecovery.ReversibleMedia">
+    <given>The saved reversible video Surface, its reverse Resource Information reference and a controlled supported media response.</given>
+    <when>Enter both faces, edit and create representative face/media content, change a locator, observe loading and unavailability, remove a created instance, save and reopen.</when>
+    <ensures>Both faces are editable; selection and media resources belong to the occurrence. Exact locator and Resource Information target survive. The default access policy is exercised without a publisher-availability or privileged-access claim.</ensures>
+  </scenario>
+  <scenario id="VincentRecovery.TableTaskAndGhost" exercises="assertion:VincentTablesTasksAndStyles assertion:VincentGhostRetention assertion:VincentNativeAdoption" boundary="persistence" origin="revisions/repertoire-recovery-ii-vincent-price.xml#VincentRecovery.TableTaskAndGhost">
+    <given>The saved Table, Lists, checked and unchecked items, additional marks and exact ghost anchor/retained Text fragment.</given>
+    <when>Use the stock basic Table and List authoring controls, toggle a task, edit admitted Properties, create and inspect a ghost, restore a retained fragment, delete created content, manually save and cold-reopen.</when>
+    <ensures>Native editable structure, task and Property values, and ghost lifecycle preserve their meaning and relationships. No unintentional loss, alternate persistence authority or new unrelated typing work. Reuse focused native evidence where the single stock journey cannot discriminate a guarantee.</ensures>
+  </scenario>
 </scenarios>

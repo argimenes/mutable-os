@@ -1,0 +1,23 @@
+{
+  "browser": "158.0.8127.108",
+  "owner": "8c53c863-ab68-4c64-954b-d5653885c27d",
+  "adoptedBlocks": 54,
+  "adoptedMarks": 32,
+  "sourceUnchanged": true,
+  "nativeSaveAndColdReload": true,
+  "noteEdges": 4,
+  "noteAssociationAndUnlink": true,
+  "linkedNoteRetirementHeld": true,
+  "reversibleFaceEditing": true,
+  "playerFrameReleased": true,
+  "controlledEmbedRequests": [
+    "/embed/ZzyYzK94UU4",
+    "/embed/AAAAAAAAAAA"
+  ],
+  "unavailablePlayerDisclosed": true,
+  "authoredPlayerReference": true,
+  "tableCellEditing": true,
+  "taskToggled": true,
+  "backgroundAndUrlAuthored": true,
+  "ghostPreservationOnly": true
+}
