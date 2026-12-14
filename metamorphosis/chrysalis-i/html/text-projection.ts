@@ -231,8 +231,13 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
    * operation displaced either endpoint, avoiding focus/caret changes in another occurrence. */
   function keepDirectedSelection(mutate: () => void) {
     const sel = doc.getSelection();
+    const active = doc.activeElement;
     let saved: [number, number] | undefined;
-    if (sel && surface.contains(sel.anchorNode) && surface.contains(sel.focusNode)) {
+    // Chromium can leave the last Text selection installed after focus moves to
+    // a control. setBaseAndExtent on that old selection would refocus contenteditable
+    // when a mark changes its run boundaries. Only repair a live Text selection.
+    if ((active === surface || active === doc.body) && sel &&
+        surface.contains(sel.anchorNode) && surface.contains(sel.focusNode)) {
       try {
         saved = [
           offsetAt(sel.anchorNode, sel.anchorOffset),

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Semantic Non-Entailment: ../../ontology/glossary.md#principle-semantic-non-entailment.
+     Explicit Instrument Awareness: ../../ontology/glossary.md#principle-explicit-instrument-awareness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="CSII-ConsolidationReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="CSII-CONSOLIDATION-001" phase="review">
+  <semanticate:baseline role="accepted-executable" repository="argimenes/mutable-os"
+      revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b"/>
+  <semanticate:baseline role="review-head" repository="argimenes/mutable-os"
+      revision="164a568112332d01486fd10590f61577393204e4"/>
+  <semanticate:baseline role="consolidated-main" repository="argimenes/mutable-os"
+      revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d" tag="cell-semantics-ii"/>
+  <semanticate:baseline role="reviewed-drawer-design" repository="argimenes/mutable-os"
+      revision="3c84bd24d9911e463343b9b40941e24e45100c84"/>
+
+  <semanticate:fulfilment id="CSII-Milestone" inResponseTo="ConsolidateCellSemanticsII" state="delivered">
+    <semanticate:outcome>Main integrates both reviewed parents through merge 4f85cd5fa1db6dd65dfb87828e1a265c9a5e36b7. The full merge tree matches the review head and the consolidated executable matches the accepted executable. The annotated milestone points to the production acceptance record. MI-001 links to the accepted correction and retains its original triple byte for byte. DW-013 records the separately reproduced route-observer teardown defect. The prior qualification limits remain in the acceptance record.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/cell-semantics-ii/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/misunderstandings.xml" locator="MI-001"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md" locator="DW-013"/>
+  </semanticate:fulfilment>
+
+  <semanticate:assessment id="CSII-AcquisitionInvestigation" inResponseTo="DeferCharacterViewPerformanceInvestigation" disposition="deferred">
+    <semanticate:obligation>Determine the cost of repeated character-view acquisition on long Text during representative Drawer caret movement.</semanticate:obligation>
+    <semanticate:basis>The view reads source text before checking reuse of the grapheme table. A full-source read can return the existing cached string. A deferred representative qualification must distinguish acquisition calls, actual source assembly, segmentation requests and elapsed time before considering an optimisation. There is no established Drawer performance defect.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md" locator="DW-012"/>
+  </semanticate:assessment>
+
+  <semanticate:fulfilment id="CSII-DrawerReconciled" inResponseTo="ReconcileAnnotationDrawerDesign" state="delivered">
+    <semanticate:outcome>The Drawer design branch includes the accepted main checkpoint and retains the reviewed preview and historical evidence. Its design uses transient Styled Text Label strips, the accepted character-facing contract, and the approved caret-following, focus-retention, invocation-region dismissal and Escape policies. Explicit Instrument Awareness and Semantic Non-Entailment coexist in its Constitution and ontology. The candidate is ready for a separate construction commission, with DW-011 held until that authority is explicit.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/candidate.xml"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md" locator="DW-011"/>
+  </semanticate:fulfilment>
+
+  <semanticate:observation id="CSII-ConsolidationChecks" inResponseTo="ReconcileAnnotationDrawerDesign">
+    <semanticate:record>The merged historical overlays retain all 51 source records. The original design attachments, Semantex and preview match the reviewed branch byte for byte. The existing Semantica validator passed. The existing Semantex compiler resolved 36 sites, five candidate assertions and five candidate scenarios in memory. These checks concern integration and design consistency.</semanticate:record>
+  </semanticate:observation>
+</semanticate:response>

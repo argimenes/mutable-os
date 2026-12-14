@@ -21,6 +21,8 @@ import { mountFlintWindow } from './flint-window.mts';
 import { createFlintTabs } from './flint-tabs.mts';
 import { createFlintFileCommands } from './flint-files.mts';
 import { mountFlintInkAuthoring } from './flint-ink-authoring.mts';
+import { createAnnotationDrawer } from '../annotation-drawer/controller.mts';
+import { createInkDrawerProviders } from '../annotation-drawer/providers.mts';
 const definition = 'mutable/flint@1';
 /** Compose independently owned tab state, file operations and Window controls. The
  * provider defines its own commands; the host owns instance activation and input routing. */
@@ -65,12 +67,14 @@ export function flintDefinition(
 .toolbar { background:var(--surface); color:var(--ink) }`,
       });
       ctx.signal.addEventListener('abort', releaseChrome, { once: true });
+      const drawerProviders = createInkDrawerProviders(ctx);
       const tabs = createFlintTabs(
         ctx,
         resources,
         { ...(presentation), environment },
         window,
         input.routes,
+        source => createAnnotationDrawer(source, drawerProviders),
       );
       const { save, adopt } = createFlintFileCommands(tabs, resources, shell, ctx.signal);
       const { toolbar } = window;
@@ -156,6 +160,17 @@ export function flintDefinition(
       });
       inspect.onpointerdown = (event: PointerEvent) => event.preventDefault();
       toolbar.append(inspect);
+      const annotations = action('Annotations…', () => ctx.execute('edition.annotations'));
+      annotations.onpointerdown = event => event.preventDefault();
+      ctx.bind({
+        key: 'edition.annotations',
+        gesture: 'Mod+/',
+        available: () => !!tabs.currentEdition()?.annotationDrawer,
+        run: () => {
+          if (!tabs.currentEdition()?.annotationDrawer?.toggle()) shell.notice('Place the caret in editable Text first.');
+        },
+      });
+      toolbar.append(annotations);
       for (const theme of (presentation.themes ?? editionThemes).discover('typography')) {
         // Preserve the original edition's version-one command addresses. Other
         // publishers and versions keep their entire namespaced package identity.

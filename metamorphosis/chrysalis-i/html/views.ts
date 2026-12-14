@@ -214,6 +214,11 @@ export function createViews(
     registerStandoffRenderer(type: string, provider: StandoffRenderer) {
       return renderers.register(type, provider);
     },
+    /** Read a visual registration without running authored callbacks. A detached
+     * sample uses only declared constant styling and its own presentation. */
+    standoffVisual(type: string) {
+      return renderers.lookup(type);
+    },
     /** Bind a registered semantic type to one HTML effect used for live and retrieved occurrences.
      * One view registry shares one semantic registry, preventing conflicting type interpretations. */
     registerBlockEffect(provider: InstalledVocabulary, type: string, effect: BlockPropertyEffect) {

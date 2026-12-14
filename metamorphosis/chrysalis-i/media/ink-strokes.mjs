@@ -6,17 +6,23 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — independently mounted view.
  * [Segment](../../ontology/glossary.md#term-segment) — one anchored extent with keyed line fragments.
  */
+/** Build the standard open underline path in the caller's CSS-pixel space. */
+export function scholarlyStrokePath(x, y, width) {
+  return 'M ' + x + ' ' + y + ' h ' + Math.max(2, width);
+}
+
 /** Register a local stroke using the supplied CSS colour. A host with an ink port
  * and an emphasis provider also gets the existing centre-out reveal and revocation.
  * Each drawing visits its own measured fragments and performs no layout reads. */
 export function registerScholarlyUnderline(views, type, stroke, emphasis) {
   views.registerStandoffRenderer(type, {
+    labelStroke: stroke,
     render(slice, drawing) {
       // A stand-alone media host can present these intervals without an edition
       // emphasis provider. Each fragment uses the same retained geometry and key.
       if (!emphasis || !drawing.ink) {
         for (const box of slice.fragments) {
-          drawing.path(box.key, 'M ' + box.x + ' ' + box.laneY + ' h ' + Math.max(2, box.width), stroke);
+          drawing.path(box.key, scholarlyStrokePath(box.x, box.laneY, box.width), stroke);
         }
         return;
       }
@@ -37,7 +43,7 @@ export function registerScholarlyUnderline(views, type, stroke, emphasis) {
           );
         drawing.ink(
           box.key,
-          'M ' + box.x + ' ' + box.laneY + ' h ' + Math.max(2, box.width),
+          scholarlyStrokePath(box.x, box.laneY, width),
           stroke,
           (receive, isDrawingLive) => emphasis.observe(slice.header.id, receive, isDrawingLive),
           { origin, delay, duration },

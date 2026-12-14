@@ -58,3 +58,7 @@ Separate discoveries about existing behaviour from proposals to change intended 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose correctness or cost has disproportionate consequences for its callers.
 - [Qualification](../ontology/glossary.md#term-qualification) — Evidence used to judge a scoped requirement at an identified revision.
 - [Lifetime-scoped observation](../ontology/glossary.md#concept-lifetime-scoped-observation) — A provider accepts revocable registrations and rechecks eligibility before entering each callback.
+
+## Semantic Delta Review
+
+When reconciling consequential architectural statements, cite the applicable authorised decision and compare the prior and current meanings. Mark the delta as preserved, refined, superseded, conflicted or introduced. Prefer the latest applicable authorised decision. A document date alone confers no authority. Use one existing scenario or distinguishing counterexample when the interpretation is at risk, and record affected obligations, scenarios, bindings, source or documentation. Return unresolved material conflicts to the existing requirements gate. Scale the review to consequential change. [Semantic Non-Entailment](principles.md#semantic-non-entailment) · [Semantic Triangulation](semantic-triangulation.md)

@@ -114,6 +114,7 @@
     <requires>Qualify new capabilities against their intended meaning, including independent consumption where practicable.</requires>
   </principle>
   <principle id="ExtensionFirstConstruction" definition="Construct product functionality through declared extension contracts, composition and specialisation before introducing foundational machinery." />
+  <principle id="ExplicitInstrumentAwareness" definition="Extensions may recognise fundamental Instruments and offer specialised behaviour through stable explicit contracts. Extension and Instrument implementations remain independent, and Core stays independent of specific Applications, Instruments and their private state." />
   <participant id="ChangeAuthor" definition="The participant responsible for proposing and realising an engineering change." />
   <participant id="ArchitecturalReviewer" definition="The participant responsible for adjudicating changes to architectural meaning and foundational responsibilities." />
   <operation id="ExtensionConstruction" definition="Realisation of a functional requirement through declared public extension capabilities." />

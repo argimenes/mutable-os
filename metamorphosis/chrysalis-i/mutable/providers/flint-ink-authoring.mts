@@ -15,6 +15,7 @@ import { inkBlocks, inkMarks, inkNoteEdges, inkNoteRoles, inkOwnedRoles, inkProp
 import { inkAddNote, inkChildrenAllowed, inkCreateTypes, inkDelete, inkInsert } from '@metamorphosis/chrysalis-i1/ink-repertoire/commands';
 import { appendElement, appendActionButton } from '@metamorphosis/chrysalis-i1/container/html';
 import type { FlintTabs } from './flint-tabs.mts';
+import { mayAssociateInkNote } from '../annotation-drawer/providers.mts';
 
 const blockLabels = new Map(Object.entries(inkCreateTypes).map(([label, type]) => [type as string, label]));
 const markLabels = new Map<string, string>([
@@ -247,13 +248,6 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
    * only the selected Standoff Property and leave the authored note independent. */
   /* <site id="ink.edit-note-association" contributes="assertion:VincentLiminalOwnership"/> */
   function renderNoteFields(lease: Resource, target: Ref) {
-    function pageFor(ref: Ref): string | undefined {
-      let current: Ref | undefined = ref;
-      while (current) {
-        if (lease.type(current) === inkBlocks.page) return current.id;
-        current = lease.parent(current)?.parent;
-      }
-    }
     /** Admit the active source caret on the note's Page. A new or moved note
      * point requires an exact character gap and keeps the requested affinity. */
     function captureNoteDestination(affinity: 'before' | 'after') {
@@ -261,8 +255,7 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
       const caret = capture?.caret;
       if (!caret || !capture.current?.()) throw Error('Place the caret in source text first');
       const source = { owner: lease.owner, id: caret.block };
-      if (lease.type(lease.parent(source)?.parent ?? lease.root) === inkBlocks.notes ||
-          pageFor(source) !== pageFor(target)) throw Error('Choose source text on the note’s Page');
+      if (!mayAssociateInkNote(lease, source, target)) throw Error('Choose source text on the note’s Page');
       const placement = prepareCharacterPlacement(lease, caret.block, { kind: 'point', at: caret.at, affinity });
       return { ...placement, block: caret.block };
     }

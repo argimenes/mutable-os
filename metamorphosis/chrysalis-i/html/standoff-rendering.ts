@@ -95,6 +95,8 @@ export type StandoffRenderer =
   | {
       /** Geometry-dependent drawing may also use browser-interpolated compositing. */
       readonly effect?: 'paint' | 'compositing';
+      /** Colour of a standard detached underline sample, independent of source drawing authority. */
+      readonly labelStroke?: string;
       /** Stroke placement is the compatible default. Raw boxes reserve no lane or line spacing. */
       readonly placement?: 'none' | 'stroke';
       /** Present one affected Segment after the coordinator has finished reading layout. */
@@ -176,7 +178,10 @@ export class StandoffRenderers {
       if (placement !== 'stroke' && placement !== 'none') throw Error('Unknown fragment placement');
       const effect = offered.effect ?? 'paint';
       if (effect !== 'paint' && effect !== 'compositing') throw Error('Invalid drawing effect');
-      provider = Object.freeze({ render, placement, effect });
+      const labelStroke = offered.labelStroke;
+      if (labelStroke !== undefined && (typeof labelStroke !== 'string' || !labelStroke))
+        throw Error('Invalid detached stroke sample');
+      provider = Object.freeze({ render, placement, effect, ...(labelStroke && { labelStroke }) });
     }
     const lifetime = new Channel<never>();
     const entry: RenderRegistration = Object.freeze({

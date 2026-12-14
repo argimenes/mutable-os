@@ -47,6 +47,15 @@
     <correction authority="../constitution/phase-ii-directive.md#7-correct-an-earlier-assumption-about-cell-to-span-cardinality"
                 decision="../decisions/register.md#adr-001--cells-belong-to-a-materialisation--approved">The foundational relation is between a Block and its occurrences or projections. A projection may materialise its own Cells, share them where appropriate, or render without Cells. Persistent mark identity is independent of a particular presentation.</correction>
   </entry>
+  <entry xml:id="MI-004" recorded="2026-12-14" tags="semantic-inflation"
+         concept="../ontology/glossary.md#term-occurrence">
+    <belief>The Drawer may follow the caret throughout eligible Text in the invoking Document view, including across Text Blocks.</belief>
+    <commentary>The reconciled design described view-wide following while retaining correct occurrence and writer scope. Those scopes do not establish the text extent of the invoking gesture. A caret outside the original envelope in the same Block distinguishes the two policies. The origin of the broader reading is unestablished.
+      <source locator="https://github.com/argimenes/mutable-os/blob/541cddca6d5d80dab1711f0373c76cab90421e20/metamorphosis/verification/annotation-editing-i-design/design.md#the-view-follows-the-caret-edits-keep-their-target" />
+    </commentary>
+    <correction authority="revisions/annotation-editing-i.xml" record="AnnotationDrawerOccurrence"
+                decision="../verification/annotation-editing-i/commission.smp#ReconcileMeaningAndBaseline">Text focus follows within the original local envelope of ranges intersecting the invoking caret, with outer gaps included for dismissal only. A point-only or empty invocation retains one gap. Departure and Block crossing dismiss. Drawer focus retains the exact target for continued manipulation.</correction>
+  </entry>
   <resolution entry="MI-001" status="accepted"
               revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b"
               locator="../verification/cell-semantics-ii/acceptance.md"

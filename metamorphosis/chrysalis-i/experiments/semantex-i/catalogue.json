@@ -5,9 +5,118 @@
     "standoffProperty": "../../../ontology/glossary.md#concept-standoff-property"
   },
   "roots": [
+    "AnnotationDrawerSurface",
     "InstrumentPanel"
   ],
   "components": {
+    "AnnotationCommandButton": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "label": "string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:void"
+      },
+      "children": []
+    },
+    "AnnotationStatusRegion": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "status": "accessor:string"
+      },
+      "children": []
+    },
+    "AnnotationDrawerSurface": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "name": "string",
+        "placement": "accessor:drawer-placement"
+      },
+      "children": [
+        "AnnotationLabelStrip",
+        "AnnotationActionRow",
+        "AnnotationSecondaryPanel",
+        "AnnotationStatusRegion"
+      ]
+    },
+    "AnnotationLabelStrip": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "name": "string"
+      },
+      "children": [
+        "AnnotationMarkLabel",
+        "AnnotationGlyph"
+      ]
+    },
+    "AnnotationMarkLabel": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "presentation": "accessor:drawer-label-presentation",
+        "selected": "accessor:boolean",
+        "onSelect": "callback:void"
+      },
+      "children": []
+    },
+    "AnnotationActionRow": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "caption": "accessor:string",
+        "detail": "accessor:string"
+      },
+      "children": [
+        "AnnotationGlyph",
+        "AnnotationProviderGlyph"
+      ]
+    },
+    "AnnotationGlyph": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "glyph": "string",
+        "name": "string",
+        "group": "string",
+        "modifiedName": "string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:drawer-gesture"
+      },
+      "children": []
+    },
+    "AnnotationProviderGlyph": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "glyph": "accessor:string",
+        "name": "accessor:string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:void"
+      },
+      "children": []
+    },
+    "AnnotationSecondaryPanel": {
+      "module": "./annotation-drawer-views.js",
+      "props": {},
+      "children": [
+        "AnnotationCommandButton",
+        "AnnotationTypedFields",
+        "AnnotationSegmentChoices"
+      ]
+    },
+    "AnnotationTypedFields": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "fields": "accessor:drawer-fields",
+        "onEdit": "callback:drawer-field-change",
+        "onApply": "callback:void",
+        "onCancel": "callback:void"
+      },
+      "children": []
+    },
+    "AnnotationSegmentChoices": {
+      "module": "./annotation-drawer-views.js",
+      "props": {
+        "segments": "accessor:drawer-segment-choices",
+        "onSelect": "callback:drawer-segment-identity"
+      },
+      "children": []
+    },
     "InstrumentPanel": {
       "module": "./components",
       "props": {
@@ -477,6 +586,64 @@
     }
   },
   "controllers": {
+    "AnnotationDrawerController": {
+      "module": "./annotation-drawer-contracts.mts",
+      "bindings": {
+        "activeCaption": "accessor:string",
+        "canEditExtent": "accessor:boolean",
+        "editExtent": "callback:void",
+        "activeDetail": "accessor:string",
+        "addAnchor": "callback:drawer-gesture",
+        "applyField": "callback:void",
+        "canAddAnchor": "accessor:boolean",
+        "canClose": "accessor:boolean",
+        "canExtend": "accessor:boolean",
+        "canExtendStart": "accessor:boolean",
+        "canMoveEarlier": "accessor:boolean",
+        "canMoveLater": "accessor:boolean",
+        "canMoveNextWord": "accessor:boolean",
+        "canMovePreviousWord": "accessor:boolean",
+        "canRemoveAnnotation": "accessor:boolean",
+        "canRemoveSegment": "accessor:boolean",
+        "canReveal": "accessor:boolean",
+        "canShorten": "accessor:boolean",
+        "canShortenStart": "accessor:boolean",
+        "canShowMore": "accessor:boolean",
+        "cancelField": "callback:void",
+        "close": "callback:drawer-gesture",
+        "editField": "callback:drawer-field-change",
+        "empty": "accessor:boolean",
+        "emptyCaption": "accessor:string",
+        "emptyDetail": "accessor:string",
+        "extend": "callback:drawer-gesture",
+        "extendStart": "callback:void",
+        "feedback": "accessor:string",
+        "fields": "accessor:drawer-fields",
+        "hasLinkedSegments": "accessor:boolean",
+        "hasMarks": "accessor:boolean",
+        "hasRangeExtentActions": "accessor:boolean",
+        "inlineActions": "accessor:drawer-actions",
+        "marks": "accessor:drawer-marks",
+        "moreOpen": "accessor:boolean",
+        "moveEarlier": "callback:drawer-gesture",
+        "moveLater": "callback:drawer-gesture",
+        "moveNextWord": "callback:drawer-gesture",
+        "movePreviousWord": "callback:drawer-gesture",
+        "placement": "accessor:drawer-placement",
+        "removeAnnotation": "callback:void",
+        "removeSegment": "callback:void",
+        "reveal": "callback:void",
+        "segments": "accessor:drawer-segment-choices",
+        "selectSegment": "callback:drawer-segment-identity",
+        "shorten": "callback:drawer-gesture",
+        "shortenStart": "callback:void",
+        "singleSegment": "accessor:boolean",
+        "toggleMore": "callback:drawer-gesture"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": []
+    },
     "LERController": {
       "module": "./ler-controller",
       "bindings": {
@@ -949,6 +1116,25 @@
     }
   },
   "rows": {
+    "accessor:drawer-marks": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "presentation": "accessor:drawer-label-presentation",
+        "selected": "accessor:boolean",
+        "select": "callback:void"
+      }
+    },
+    "accessor:drawer-actions": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "glyph": "accessor:string",
+        "name": "accessor:string",
+        "enabled": "accessor:boolean",
+        "run": "callback:void"
+      }
+    },
     "accessor:StandoffCaptureChoice": {
       "identity": "identity",
       "bindings": {

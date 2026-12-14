@@ -82,6 +82,12 @@ Reciprocal inquiry into a consequential concept through multiple perspectives, s
 
 The human architect's disposition of substantial inferred architectural work or obligations. A contributor explains the concrete need, alternatives, costs and risk of deferral. Established obligations continue to govern ordinary work. [Constitutional principle](../constitution/principles.md#principle-of-architectural-mandate)
 
+<a id="principle-explicit-instrument-awareness"></a>
+
+### Explicit Instrument Awareness
+
+An extension may specialise its presentation or behaviour for a fundamental Instrument through a stable, explicit contract. Application and extension implementations remain independent, and Core stays independent of their identities and private state. For example, an annotation type may contribute a label through the Annotation Drawer's declared contract. [Constitutional principle](../constitution/principles.md#explicit-instrument-awareness)
+
 <a id="principle-semantic-non-entailment"></a>
 
 ### Semantic Non-Entailment

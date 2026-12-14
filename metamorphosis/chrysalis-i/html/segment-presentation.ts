@@ -581,6 +581,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       },
       snapshot: feed.snapshot,
       requestFragments,
+      projectViewportBoxes: geometry.projectViewportBoxes,
       observeGeometry,
       overflowSegments: () => Object.freeze([...overflow]),
       metrics: () => Object.freeze({ ...geometry.work(), ...work }),

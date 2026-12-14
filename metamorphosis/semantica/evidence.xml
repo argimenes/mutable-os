@@ -1940,4 +1940,29 @@
     <observed>Both mounted runs passed. The Flint Save witness retained the moved point's Property ID, segment ID and affinity. The stock journey completed cold reopen.</observed>
     <limitations>These runs cover one browser engine. The stock journey uses controlled media responses and a temporary Cabinet.</limitations>
   </record>
+  <record id="AEIStockDrawer" kind="reported-execution" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" producer="CodexAgent" locator="verification/annotation-editing-i/review.md#stock-drawer" result="pass">
+    <supports ref="scenario:AnnotationDrawer.Overlap" />
+    <supports ref="scenario:AnnotationDrawer.InvocationRegion" />
+    <supports ref="scenario:AnnotationDrawer.Point" />
+    <supports ref="scenario:AnnotationDrawer.FieldsAndExit" />
+    <procedure>Build the stock desktop. Run the mounted Ink fixture through original-region navigation, ordered controls, native fields, exact writes, history, manual Save and cold reopening. Capture normal and docked screenshots. Run the focused native selection and operation checks.</procedure>
+    <expected>The invoking region controls lifetime. Drawer focus retains the selected exact target. Writes preserve source scope. Native history and persistence retain the expected anchors. The dock preserves the scrollport.</expected>
+    <observed>Same-Block departure past the boundary, crossing into another Block, leaving a bare gap and Escape closed the Drawer. Repeated Bold edits and both boundary paths addressed the selected segment. Whole-word, interior-retarget, shared-segment and zero-width note witnesses passed. Native composition, explicit colour Apply, history, persistence and dock height passed.</observed>
+    <limitations>One mounted Chrome engine and disposable Ink Cabinet. The selector and authoring fixture use selected character, word, overlap, field and point examples.</limitations>
+  </record>
+  <record id="AEIProviderPresentation" kind="reported-execution" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" producer="CodexAgent" locator="verification/annotation-editing-i/review.md#provider-presentation-and-actions" result="pass">
+    <supports ref="scenario:AnnotationDrawer.LabelOverride" />
+    <supports ref="scenario:AnnotationDrawer.SpecialisedAction" />
+    <procedure>Observe mounted Bold, Italic, Entity, note and plain labels in the stock strip. Compare a retained label node across caret movement. Use stock Scry and CARDex to exercise the exact source request.</procedure>
+    <expected>Reuse admitted visual operations and the provider override. Retain an unchanged label. Deliver a selection only to the original eligible reference while CARDex follows its independent reader authority.</expected>
+    <observed>Bold weight, Italic slant, Entity SVG underline, note dagger, plain fallback and unchanged Bold node were observed. Scry wrote the original header after caret movement and refused after source revision changed. CARDex opened the admitted Entity.</observed>
+    <limitations>The execution samples selected stock registrations and one Knowledge fixture. The visual-only label input follows from the source contract.</limitations>
+  </record>
+  <record id="AEIDrawerDemand" kind="reported-execution" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" producer="CodexAgent" locator="verification/annotation-editing-i/review.md#dw-012-character-view-demand" result="pass">
+    <supports ref="scenario:AnnotationDrawer.Demand" />
+    <procedure>Temporarily count character-view acquisitions, reader calls, cached strings, buffer assemblies and segmentations. Compare matched closed and open caret stops; type with the Drawer closed, edit a mark twice, then change Text inside the original region.</procedure>
+    <expected>Passive movement and ordinary typing avoid character acquisition. Explicit edits use the accepted on-demand view and reuse its derived information where valid.</expected>
+    <observed>In 10,560 scalars with 12 labels, sixteen caret stops on each path, closed typing and a relevant splice all charged zero. Two explicit moves charged two reader calls, one cached string return, one assembly and one segmentation. The splice dismissed the Drawer.</observed>
+    <limitations>One same-build ASCII fixture. Counts cover the reported probe sites. Elapsed observations include frame pacing and automation. No latency or broader workload guarantee.</limitations>
+  </record>
 </evidence>

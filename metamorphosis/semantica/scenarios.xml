@@ -1313,4 +1313,39 @@
     <when>The shared character boundary is implemented and subsequently reviewed.</when>
     <ensures>Append the candidate resolution and evidence, retaining original misunderstanding and its provenance. Record accepted correction only after human acceptance. Future commissions can consult both the definition and the misconception.</ensures>
   </scenario>
+  <scenario id="AnnotationDrawer.Overlap" exercises="assertion:AnnotationDrawerOccurrence assertion:AnnotationDrawerExactEdit assertion:AnnotationDrawerLabelPresentation" boundary="identity" origin="revisions/annotation-editing-i.xml#AnnotationDrawer.Overlap">
+    <given>One local Text occurrence with overlapping styled marks, a shared annotation and a coincident point; the Drawer is invoked inside the ranges.</given>
+    <when>The author navigates within the original region, selects a shared segment and manipulates it repeatedly while Drawer controls have focus, including movement outside the stationary caret.</when>
+    <ensures>Local membership updates during caret following, eligible selection and unchanged labels survive, and the Drawer retains its active exact segment throughout continuous manipulation. Local extent commands name only that segment; header edits and whole removal disclose their wider scope. Selecting another segment alone does not move the caret.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.InvocationRegion" exercises="assertion:AnnotationDrawerOccurrence assertion:AnnotationDrawerScopedInput" boundary="lifetime" origin="revisions/annotation-editing-i.xml#AnnotationDrawer.InvocationRegion">
+    <given>Two intersecting but non-nested ranges share the invoking caret; another mark extends beyond their original union, and further eligible Text exists in the same view. A separate invocation can occur at a point or at a bare caret.</given>
+    <when>The author follows the caret to an original outer gap, then beyond it while still in the same Block, or crosses into another Block. In the point-only or bare-caret case, the author leaves the invoking gap. Alternatively the author presses Escape while ordinary Drawer input is eligible.</when>
+    <ensures>The region never expands transitively. The outer gap is allowed without changing half-open membership, but ordinary departure and Block crossing dismiss. Point-only and empty invocation close on gap departure. Escape dismisses with the agreed inner-field/IME precedence and retires the frame. This distinguishes authorised region semantics from view-wide following. Intentional focus is preserved.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.LabelOverride" exercises="assertion:AnnotationDrawerLabelPresentation" boundary="lifetime" origin="revisions/annotation-editing-i.xml#AnnotationDrawer.LabelOverride">
+    <given>Bold, Italic and a themed SVG-underlined Entity Reference, an eligible property providing a custom AD label, and a property lacking suitable detached styling.</given>
+    <when>The Drawer displays the marks, an applicable theme or value changes, and the author moves within and then out of their overlap.</when>
+    <ensures>Ordinary styles reuse actual visual capabilities, the provider override takes precedence, and the unsuitable mark uses plain text. Intrinsic styling survives selected-state treatment. Unchanged strips are reused and obsolete strips release resources. No label creates authored resources, fabricated retrieval/source provenance, semantic side effects or Document authority.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.Point" exercises="assertion:AnnotationDrawerExactEdit assertion:AnnotationDrawerTypedFields" boundary="identity" origin="revisions/annotation-editing-i.xml#AnnotationDrawer.Point">
+    <given>An eligible bare caret at a logical character boundary, a provider-admitted point type, and an existing exact interior point or range in multi-scalar text.</given>
+    <when>The author creates, discovers, moves and inspects a point, edits an admitted value, performs character and word movement and range extent changes on ordinary marks, explicitly retargets an interior mark or removes it, and invokes native Undo/Redo and Save/reopen.</when>
+    <ensures>Character and word actions use accepted character boundaries; no partial character is newly authored by ordinary action. Point identity, zero extent and admitted affinity survive native history and persistence. Interior anchors remain exact until deliberate valid retargeting or removal. Range expansion and contraction preserve nonempty extents; opposite-boundary controls invoke their actual intended commands. No implicit repair or extra source mutation.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.SpecialisedAction" exercises="assertion:AnnotationDrawerTypedFields assertion:AnnotationDrawerScopedInput assertion:AnnotationDrawerExactEdit" boundary="identity" origin="revisions/annotation-editing-i.xml#AnnotationDrawer.SpecialisedAction">
+    <given>An Entity Reference selected in the Drawer with admitted Search and Inspect contributions; another reference is available elsewhere.</given>
+    <when>The author invokes Scry, changes caret or active annotation, then explicitly selects an eligible match. A separate invocation loses target admission or is cancelled before delivery. The author invokes CARDex inspection.</when>
+    <ensures>An admitted result affects only the originally targeted live header via native Document authority and preserves unrelated extents and history. A stale, retired or cancelled invocation refuses. The current caret's reference is never accidentally updated. CARDex inspection follows its own authority without granting a mutation.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.FieldsAndExit" exercises="assertion:AnnotationDrawerOccurrence assertion:AnnotationDrawerScopedInput assertion:AnnotationDrawerTypedFields" boundary="lifetime" origin="revisions/annotation-editing-i.xml#AnnotationDrawer.FieldsAndExit">
+    <given>A Drawer with an active typed field draft and a constrained reading viewport.</given>
+    <when>The author uses IME, the Drawer docks, focus moves outside or an inner chooser and then the Drawer are dismissed by Escape, or the source retires.</when>
+    <ensures>The dock preserves source layout and scrollport dimensions. Native field input and composition remain native. Drafts never change targets or commit through focus or caret movement. Escape respects inner handling and ultimately closes; intentional focus is not stolen. Retirement releases presentation and input scope and prevents expired edits.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.Demand" exercises="assertion:AnnotationDrawerOccurrence assertion:AnnotationDrawerLabelPresentation" boundary="lifetime" origin="revisions/annotation-editing-i.xml#AnnotationDrawer.Demand">
+    <given>A long Text Block and a representative set of overlapping marks, with the Drawer closed, then opened at an eligible caret.</given>
+    <when>The author types with the Drawer closed, traverses the original region with unchanged text, makes a relevant text change, and closes the Drawer.</when>
+    <ensures>No unconditional Drawer discovery, rendering, geometry or character-view demand occurs on closed-drawer typing. Open demand uses the existing indexed reads, cached geometry and revision-bound character view; unchanged labels are reused. Record the DW-012 acquisition, editor read, actual buffer assembly, segmentation and elapsed-time observations separately. Measurements establish any need for further optimisation; no speculative subsystem is implied. Dismissal releases Drawer-only demand.</ensures>
+  </scenario>
 </scenarios>

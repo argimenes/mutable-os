@@ -51,6 +51,22 @@ test('independent crossing and coincident styles preserve directed selections an
   p.dispose();
 });
 
+test('style repair never restores an inactive Text selection over a focused control', (t) => {
+  const { host, projection, document } = createExample(t, 'abcdef');
+  const selection = document.getSelection();
+  selection.setBaseAndExtent(host.firstChild, 4, host.firstChild, 2);
+  const button = document.createElement('button');
+  document.body.append(button);
+  button.focus();
+  let repairs = 0;
+  const restore = selection.setBaseAndExtent.bind(selection);
+  selection.setBaseAndExtent = (...args) => { repairs++; return restore(...args); };
+  projection.setRunStyle('moved', 1, 3, { fontWeight: 'bold' });
+  assert.equal(repairs, 0);
+  assert.equal(document.activeElement, button);
+  assert.equal(host.textContent, 'abcdef');
+});
+
 test('replacements agree with canonical edge policy across random overlapping styles', (t) => {
   let text = 'abcdefghijklm';
   const { host, projection: p } = createExample(t, text);

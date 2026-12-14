@@ -477,7 +477,9 @@ def main():
     parser.add_argument('--check', action='store_true', help='refuse stale generated files')
     args = parser.parse_args()
     outputs = {}
-    for source in sorted(HERE.glob('*.stx')):
+    # The stock Drawer uses the same catalogue, compiler and structural check.
+    drawer = HERE.parents[1] / 'mutable' / 'annotation-drawer' / 'AnnotationDrawer.stx'
+    for source in [*sorted(HERE.glob('*.stx')), drawer]:
         tsx, trace = compile_instrument(source.name, source.read_text())
         outputs[source.with_suffix('.generated.tsx')] = tsx
         outputs[source.with_suffix('.trace.json')] = json.dumps(trace, indent=2) + '\n'

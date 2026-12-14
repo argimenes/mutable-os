@@ -34,7 +34,7 @@ The [practical directive](semantic-triangulation.md) connects this principle to 
 
 Sharing a capability, representation, behaviour or structure does not by itself establish shared semantic identity, ownership, authority, lifetime or obligations. Establish each relationship on independent grounds. Internal encoding conventions establish the units of an implementation. The intended public meaning needs its own authority.
 
-Semantic Triangulation tests the interpretation from independent perspectives. Architectural Mandate determines when human authority is needed. Explicit Instrument Awareness allows a participant to recognise a named Instrument through an explicit contract, within its own authority and lifetime. Apply Proportionate Rigour by spending effort in proportion to the consequences of the inference, using the existing requirements gate. [Semantic Triangulation](semantic-triangulation.md) · [Explicit Instrument Awareness in its review branch](https://github.com/argimenes/mutable-os/blob/3c84bd24d9911e463343b9b40941e24e45100c84/metamorphosis/constitution/principles.md#explicit-instrument-awareness) · [Requirements gate](../semanticate/README.md#human-approval-gates) · [Shared ontology](../ontology/glossary.md#principle-semantic-non-entailment)
+Semantic Triangulation tests the interpretation from independent perspectives. Architectural Mandate determines when human authority is needed. Explicit Instrument Awareness allows a participant to recognise a named Instrument through an explicit contract, within its own authority and lifetime. Apply Proportionate Rigour by spending effort in proportion to the consequences of the inference, using the existing requirements gate. [Semantic Triangulation](semantic-triangulation.md) · [Explicit Instrument Awareness](#explicit-instrument-awareness) · [Requirements gate](../semanticate/README.md#human-approval-gates) · [Shared ontology](../ontology/glossary.md#principle-semantic-non-entailment)
 
 ## Authority and coordination
 
@@ -124,7 +124,14 @@ Astra is the first consumer of the prospective SDK. To review a foundational cha
 
 The named Mutable disciplines and passport conventions are project formulations. The historical works supply narrower, attributable ideas and do not prescribe Mutable’s object model or implementation.
 
+<a id="explicit-instrument-awareness"></a>
+
+### Explicit Instrument Awareness
+
+An extension may recognise a fundamental Instrument and provide specialised behaviour for it through a stable, explicit contract. The annotation type can supply an Annotation Drawer label or an action without knowing how the Drawer renders or routes input. The Instrument and extension retain their own lifetimes and authority. Core remains independent of particular Applications, Instruments and their implementation state. [Shared ontology](../ontology/glossary.md#principle-explicit-instrument-awareness) · [Extension-First Construction](extension-first-directive.md)
+
 <a id="minimum-necessary-knowledge"></a>
+
 ### Minimum Necessary Knowledge
 
 Give each component the knowledge needed for its own responsibilities. Place infrastructure details with the providers that negotiate access, coordinate eligible work and maintain coherence. Consumers depend on the capabilities they use and their admission, lifetime and failure contracts. An authority continues to admit operations and establish outcomes when a Gateway negotiates access on its behalf. Demonstrate this principle by removing concrete infrastructure dependencies from consuming components and substituting an independently registered provider.
