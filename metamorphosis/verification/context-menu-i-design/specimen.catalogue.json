@@ -1,0 +1,126 @@
+{
+  "__glossary": {
+    "occurrence": "../../ontology/glossary.md#term-occurrence",
+    "capturedInvocation": "../../ontology/glossary.md#term-captured-invocation"
+  },
+  "roots": [
+    "Gallery"
+  ],
+  "components": {
+    "Gallery": {
+      "module": "./specimen-views",
+      "props": {},
+      "children": [
+        "Case"
+      ]
+    },
+    "Case": {
+      "module": "./specimen-views",
+      "props": {
+        "name": "string",
+        "layout": "string"
+      },
+      "children": [
+        "Surface",
+        "Reading"
+      ]
+    },
+    "Surface": {
+      "module": "./specimen-views",
+      "props": {
+        "name": "string",
+        "kind": "string"
+      },
+      "children": [
+        "Group",
+        "PaletteSegment",
+        "Draft",
+        "Information"
+      ]
+    },
+    "Group": {
+      "module": "./specimen-views",
+      "props": {
+        "label": "string",
+        "layout": "string"
+      },
+      "children": [
+        "Control"
+      ]
+    },
+    "PaletteSegment": {
+      "module": "./specimen-views",
+      "props": {
+        "segment": "string",
+        "title": "string"
+      },
+      "children": []
+    },
+    "Control": {
+      "module": "./specimen-views",
+      "props": {
+        "glyph": "string",
+        "label": "string",
+        "shortcut": "string",
+        "kind": "string",
+        "reason": "string"
+      },
+      "children": []
+    },
+    "Reading": {
+      "module": "./specimen-views",
+      "props": {
+        "text": "string",
+        "selection": "string",
+        "tail": "string"
+      },
+      "children": []
+    },
+    "Draft": {
+      "module": "./specimen-views",
+      "props": {
+        "title": "string",
+        "action": "string",
+        "availability": "string"
+      },
+      "children": [
+        "Group",
+        "Field",
+        "GridPreview"
+      ]
+    },
+    "Information": {
+      "module": "./specimen-views",
+      "props": {
+        "text": "string"
+      },
+      "children": []
+    },
+    "Field": {
+      "module": "./specimen-views",
+      "props": {
+        "label": "string",
+        "kind": "string",
+        "value": "string"
+      },
+      "children": []
+    },
+    "GridPreview": {
+      "module": "./specimen-views",
+      "props": {
+        "rows": "string",
+        "columns": "string"
+      },
+      "children": []
+    }
+  },
+  "controllers": {
+    "DesignSpecimen": {
+      "module": "./specimen-views",
+      "bindings": {},
+      "requiredUses": [],
+      "requiredDependencies": []
+    }
+  },
+  "rows": {}
+}

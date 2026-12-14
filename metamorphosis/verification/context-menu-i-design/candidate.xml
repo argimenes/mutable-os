@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="ContextMenuIDesign"
+    language="Semantica"
+    version="0.3.1-experimental" baseline="ede572fb38d17f03c10ab765df1f889ce9e0c960">
+
+  <!-- Candidate for design review. The canonical registers remain at accepted Classic.
+       Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation. -->
+
+  <assertion id="ContextMenuComposition"
+      concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty"
+      bearer="concept:OccurrencePresentation"
+      modality="requirement">
+
+    <scope>
+      Composition of contextual Instruments.
+    </scope>
+
+    <when>
+      A caller invokes a Context Menu or an
+      eligible extension contributes controls.
+    </when>
+
+    <ensures>
+      Compose caller-defined and discovered
+      contributions through public contracts.
+
+      Offer exact caller composition, eligible discovery or their combination.
+      Explicit items keep their order. In a hybrid the first stable control or
+      choice identity prevails. Support local grouping and independently meaningful
+      Palette Segments, actions, choices, nested surfaces and contextual inputs.
+
+      Neither the core nor the generic menu
+      interprets application-specific operations.
+    </ensures>
+  </assertion>
+
+  <assertion id="InstrumentPresentationIndependence"
+      concerns="concept:OccurrencePresentation concept:SemanticNonEntailment"
+      bearer="concept:OccurrencePresentation"
+      modality="requirement">
+
+    <scope>
+      Controls and Palette Segments presented
+      in independently owned surfaces.
+    </scope>
+
+    <when>
+      An admitted control is presented in a
+      Context Menu or embedded palette.
+    </when>
+
+    <ensures>
+      Preserve the meaning of the underlying
+      operation independently of its presentation.
+
+      Presentation does not confer mutation,
+      resource, persistence or input authority.
+
+      Do not require a menu-specific command
+      implementation.
+
+      Preserve the independently named control and Palette Segment definitions when
+      they are mounted in contextual and embedded surfaces. Later transformation
+      remains an independent authority decision.
+    </ensures>
+  </assertion>
+
+  <assertion id="ContextMenuInvocationIdentity"
+      concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+      bearer="concept:InteractionModeAuthority concept:DocumentSessionAuthority"
+      modality="requirement">
+
+    <scope>
+      Contextual invocation and subsequent
+      command preparation.
+    </scope>
+
+    <when>
+      Focus, selection or presentation changes
+      after an operation's invocation is captured.
+    </when>
+
+    <ensures>
+      Preserve the exact intended target.
+
+      Revalidate relevant authority, identity,
+      revision and applicability at execution.
+
+      Never silently retarget a command to the
+      currently focused occurrence.
+
+      Refuse expired or ambiguous invocations. Document writes use the captured
+      lease epoch, version and detached source. Other operations revalidate through
+      their own authorities with their applicable identity and lifetime.
+    </ensures>
+  </assertion>
+
+  <assertion id="ContextualDraftIndependence"
+      concerns="concept:SemanticNonEntailment concept:InteractionModeAuthority"
+      bearer="concept:InteractionModeAuthority"
+      modality="requirement">
+
+    <scope>
+      Contextual native fields and miniature
+      composition Instruments.
+    </scope>
+
+    <when>
+      A user enters arguments or previews a
+      proposed structural operation.
+    </when>
+
+    <ensures>
+      Provisional values remain distinct from
+      authored state.
+
+      Explicit submission prepares arguments for existing owner admission.
+      If there is no admitted operation, the proposed control makes no authored claim.
+
+      Cancellation creates no unintended
+      authored mutation.
+
+      Preserve native input, IME and intentional
+      focus ownership.
+    </ensures>
+  </assertion>
+
+  <assertion id="ContextMenuScopedLifetime"
+      concerns="concept:LifetimeScopedObservation concept:OccurrencePresentation"
+      bearer="concept:InteractionModeAuthority"
+      modality="requirement">
+
+    <scope>
+      Menu, submenu, control and invocation
+      presentation lifetimes.
+    </scope>
+
+    <when>
+      An Instrument opens, changes scope,
+      dismisses or loses source eligibility.
+    </when>
+
+    <ensures>
+      Use existing scoped input and presentation
+      facilities.
+
+      Withdraw affected registrations, drafts
+      and dependent work at their proper boundary.
+
+      Preserve unrelated Instruments and Application lifetimes. Restore focus only
+      when the closing scope held it and an appropriate destination is still eligible.
+
+      Closed menus introduce no unconditional
+      discovery, geometry or rendering work
+      into ordinary text editing.
+    </ensures>
+  </assertion>
+
+  <scenario id="ContextMenu.Composition"
+      exercises="assertion:ContextMenuComposition assertion:InstrumentPresentationIndependence"
+      boundary="authority">
+
+    <given>
+      An extension-defined annotation segment,
+      ordinary caller-defined commands and
+      independently available structural controls.
+    </given>
+
+    <when>
+      Compose a contextual menu and present
+      the annotation segment in an embedded
+      Application surface.
+    </when>
+
+    <ensures>
+      Reuse control semantics and command identity
+      without menu-specific domain implementations.
+    </ensures>
+  </scenario>
+
+  <scenario id="ContextMenu.ExactTarget"
+      exercises="assertion:ContextMenuInvocationIdentity"
+      boundary="identity">
+
+    <given>
+      Two distinct eligible editing targets.
+    </given>
+
+    <when>
+      Invoke the menu on the first target,
+      move focus into a nested control,
+      and subsequently submit an operation.
+    </when>
+
+    <ensures>
+      Affect only the original eligible target,
+      or refuse if its invocation has expired.
+    </ensures>
+  </scenario>
+
+  <scenario id="ContextMenu.ProvisionalComposition"
+      exercises="assertion:ContextualDraftIndependence assertion:ContextMenuInvocationIdentity"
+      boundary="authority">
+
+    <given>
+      A contextual structural composer and
+      a captured insertion location.
+    </given>
+
+    <when>
+      Change its proposed parameters,
+      cancel one proposal and submit another.
+    </when>
+
+    <ensures>
+      Parameter changes and cancellation do
+      not author unintended content.
+
+      Submission invokes the existing authority
+      against the intended location.
+    </ensures>
+  </scenario>
+
+  <scenario id="ContextMenu.Retirement"
+      exercises="assertion:ContextMenuScopedLifetime"
+      boundary="lifetime">
+
+    <given>
+      An open contextual menu with nested input
+      and another independent Instrument.
+    </given>
+
+    <when>
+      Withdraw the menu's provider or retire
+      its invoking source.
+    </when>
+
+    <ensures>
+      Expire affected controls and pending work
+      without disturbing the independent Instrument.
+
+      Preserve intentional focus and refuse
+      late operations on expired targets.
+    </ensures>
+  </scenario>
+
+</revision>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ContextMenuI-DesignReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant" phase="review"
+    inResponseTo="METAMORPHIC-INTERFACE-II-DESIGN-001">
+  <semanticate:baseline role="accepted-classic-main" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960" tag="mutable-classic-i"/>
+  <semanticate:baseline role="accepted-classic-executable" revision="5d02cfbf5887952dea5da9ee3a4a7ef7f28994de"/>
+  <semanticate:baseline role="accepted-classic-review" revision="61cf3e91de6e6e3fa119d21e4293378f52a8d264"/>
+  <semanticate:baseline role="prior-context-menu-candidate-review" revision="08ab3c948a69fd7108399d3ce69f210d08956c27"/>
+  <semanticate:acknowledgement id="ContextMenuI-DesignAuthority" inResponseTo="ContextMenuRequirements">
+    <semanticate:authority>The Human Architect submitted the commission and requested “Read and execute”. Its authority records acceptance of Classic within the four reviewed groups and authorises the stated requirements reading for Context Menu I design. Construction and its qualification each have a separate approval gate.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/consolidation-commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="ClassicI-AcceptedMilestone" inResponseTo="ConsolidateClassicI" state="delivered">
+    <semanticate:outcome>The remote reviewed SHA was the accepted review. Merge 09959de5f3be371200f71ef65b675ab76ac07593 has the accepted AEI trunk and reviewed Classic head as parents and matches the reviewed tree. All seven stock assets match the accepted executable byte for byte. Remote main and the annotated mutable-classic-i tag peel to ede572fb38d17f03c10ab765df1f889ce9e0c960. The accepted viewport dock correction, its limits, DW-012, DW-013, DW-014 and the approved roadmap are preserved.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/mutable-classic-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ContextMenuI-CapabilityAndResidue" inResponseTo="ExcavateMenuCapabilities" state="delivered">
+    <semanticate:outcome>The minimum construction path uses the existing public command catalogue, argument checks, capture and Input Gateway. The older reviewed candidate supplies explicit and hybrid composition and exact CARDex and Flint source evidence. The lookup result menu and Annotation Editing correction supply child mode and focus ownership evidence. The current source-only occurrence input mode cannot route a focused overlay or modified invocation.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/capabilities.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ContextMenuI-CompositionAndInput" inResponseTo="DesignComposableMenu" state="delivered">
+    <semanticate:outcome>The design distinguishes the command owner, contributed Control, local group, reusable Palette Segment and independently mounted Surface. Explicit, discovered and hybrid arrangements use existing admission. Nested surfaces borrow the same capture. Local arguments are prepared on Apply and refused when the capture or provider expires. Retirement and intentional focus follow their scoped owners.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/design.md" locator="Composition contract proposed for construction · Invocation and lifetime"/>
+    <semanticate:bind ref="assertion:ContextMenuComposition"/>
+    <semanticate:bind ref="assertion:ContextMenuInvocationIdentity"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ContextMenuI-AuthoringDesign" inResponseTo="DesignContextualInputs" state="delivered">
+    <semanticate:outcome>All six authoring states are documented. The real URL and existing note-link authorities are available under exact captured eligibility. Native authored Save As for an already bound file, arbitrary Ink Grid dimensions, labels at Tab creation and combined note creation and linking await disposition. Existing verified Adoption, fixed Ink Grid and separate note operations remain viable.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/design.md" locator="Contextual authoring specimens"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md" locator="DW-015–DW-019"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ContextMenuI-ScopedInvocation" inResponseTo="DesignInvocationAndLifetime" state="delivered">
+    <semanticate:outcome>The design provides one captured target across menu, nested menu and native fields. It distinguishes physical focus and invocation authority, and defines reactions to Escape, outside dismissal, native IME and retirement. The same-key registration question is recorded as a concrete construction decision.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/design.md" locator="Invocation and lifetime · Decisions for review"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ContextMenuI-Specimens" inResponseTo="ProduceSemantexDesign" state="delivered">
+    <semanticate:outcome>Five Semantex cases render the conventional menu, annotation Palette Segment, contextual inputs, structural panels and embedded Flint controls in Classic. Chrome captured desktop and 390 CSS pixel layouts. Both mounts of the formatting segment have the same command labels. These are static design observations and compiler checks.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/ContextMenuSpecimens.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/specimen.trace.json"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/desktop.png"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/constrained.png"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="ContextMenuI-ReconciledCandidate" inResponseTo="ReconcileSemantica" state="delivered">
+    <semanticate:outcome>All submitted assertion and scenario identities survive in the design-local candidate. The earlier isolated ContextMenuComposition meaning informs exact and hybrid policies. Adopted Classic and Drawer assertions retain authority. The candidate records consequential proposals and explicit alternatives for Architect disposition.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/candidate.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/reconciliation.md"/>
+  </semanticate:fulfilment>
+  <semanticate:proposal id="ContextMenuI-BoundedConstructionQualification" inResponseTo="ContextMenuDesignReview">
+    <semanticate:meaning>Propose four groups: composition and actual stock visual evidence, exact target and lifetime including withdrawal, native draft and existing owner admission, and bounded presentation work. Reuse one mounted journey and affected checks. Production authoring and construction qualification await approval.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-design/qualification.md"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="ContextMenuI-IndependentDesignReview" inResponseTo="ContextMenuDesignReview" state="independent-acceptance-pending">
+    <semanticate:scope>Review the design and Classic captures on docs/context-menu-i-design. Disposition the authority gaps and lifetime question, plus the bounded qualification plan before commissioning construction.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
