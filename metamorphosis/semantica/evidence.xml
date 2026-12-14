@@ -1994,4 +1994,34 @@
     <observed>Native selection, occurrence history, repeated exact-target commands, native field IME and manual Save and reopen passed. One closed-Drawer insertion charged zero stylesheet-head mutations and zero Document-file requests.</observed>
     <limitations>Work counts apply to the tested insertion interval. No timing or cross-browser result follows.</limitations>
   </record>
+  <record id="CMICompositionWitness" kind="reported-execution" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54" producer="CodexAgent" locator="verification/context-menu-i-construction/review.md#four-witness-groups" result="pass">
+    <supports ref="scenario:ContextMenu.Composition" />
+    <procedure>Run the stock Flint and CARDex journey and capture the desktop and constrained panel.</procedure>
+    <expected>Exact explicit CARDex, discover-only Text, and a hybrid Flint selection can coexist without sharing capture or command authority.</expected>
+    <observed>Explicit CARDex charged zero discovery. Pointer offered Ink Delete, selected Flint had formatting and discovery, and both formatting presentations applied a native Bold mark.</observed>
+    <limitations>One stock Cabinet in Chrome. Entity and alignment authoring were outside mounted exercise.</limitations>
+  </record>
+  <record id="CMIInvocationAndRetirementWitness" kind="reported-execution" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54" producer="CodexAgent" locator="verification/context-menu-i-construction/review.md#four-witness-groups" result="pass">
+    <supports ref="scenario:ContextMenu.ExactTarget" />
+    <supports ref="scenario:ContextMenu.Retirement" />
+    <supports ref="scenario:ContextMenu.RegistrationReplacement" />
+    <procedure>Run focus, stale capture and retiring-source cases through mounted stock, and exercise same-key withdrawal through the public writer.</procedure>
+    <expected>Exact original target, harmless dismissal and no use of a substitute registration.</expected>
+    <observed>The stale URL command refused, focus resumed the live parent, retirement closed its drafts and CARDex remained available. A retained registration rejected invocation after withdrawal and a fresh discovery invoked the successor.</observed>
+    <limitations>Same-key generation replacement is a focused writer witness.</limitations>
+  </record>
+  <record id="CMIInkAuthoringWitness" kind="reported-execution" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54" producer="CodexAgent" locator="verification/context-menu-i-construction/review.md#four-witness-groups" result="pass">
+    <supports ref="scenario:ContextMenu.ProvisionalComposition" />
+    <procedure>Exercise native fields, cancellation, apply, history and manual Save and reopen in the actual stock journey.</procedure>
+    <expected>Provisional state has no authored effect and explicit admission preserves the captured source.</expected>
+    <observed>URL, existing-note link with before affinity, dimensioned Ink Grid and labelled Tabs used existing write paths. Undo and Redo restored the compositions. Cancel left saved bytes and the tab clean.</observed>
+    <limitations>Save As is withheld at the documented native identity and SQL projection boundaries.</limitations>
+  </record>
+  <record id="CMISaveAsProjectionControl" kind="reported-execution" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960" producer="CodexAgent" locator="verification/context-menu-i-construction/identity.md#concrete-gaps" result="fail">
+    <contradicts ref="scenario:ContextMenu.DerivedDocument" />
+    <procedure>Verify distinct native owners with matching local Block IDs and run the existing cross-resource projection conflict test.</procedure>
+    <expected>A derivative can retain local IDs and project independently after the approved reconciliation.</expected>
+    <observed>The native resolver saved distinct owners with local doc and text IDs. The accepted SQL projection refuses a repeated Block GUID under a different resource.</observed>
+    <limitations>The accepted projection conflict is isolated from file persistence. No derivative Save As was executed.</limitations>
+  </record>
 </evidence>
