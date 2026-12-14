@@ -7,7 +7,7 @@
              bearer="concept:DocumentSessionAuthority" modality="requirement">
     <scope>The two independently saved Mutable v1 Masque Documents and their explicit adoption in stock Ink.</scope>
     <when>Open the legacy source, explicitly adopt to a new native file, and cold-reload the native file.</when>
-    <ensures>Keep original bytes and separate Document owners. Preserve admitted Blocks, ordered ownership and placement identities, source values, authored defaults, Property identities, scalar extents and locators. Disclose unsupported values and missing media. Preserve the nine Initialis marks and versioned metadata while displaying ordinary glyphs with an explicit notice.</ensures>
+    <ensures>Keep original bytes and separate Document owners. Preserve admitted Blocks, ordered ownership and placement identities, source values, authored defaults, Property identities, scalar extents and locators. Display an authored HTTP or HTTPS image by default when its Ink occurrence mounts. Image loading conveys no remote executable or Desktop authority. Disclose unsupported values and missing media. Preserve the nine Initialis marks and versioned metadata while displaying ordinary glyphs with an explicit notice.</ensures>
   </assertion>
   <assertion id="MasqueStockLifecycle" concerns="concept:ExtensionFirstConstruction concept:ConservationOfIdentity"
              bearer="concept:ApplicationHost concept:DocumentSessionAuthority concept:OccurrencePresentation" modality="requirement">

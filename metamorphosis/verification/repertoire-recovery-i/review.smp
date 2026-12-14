@@ -39,9 +39,9 @@
     <semanticate:basis>The Human Architect selected this specific preservation-only profile in the commission conversation. DW-005 records the renderer and authoring work for separate reconsideration.</semanticate:basis>
     <semanticate:witness ref="evidence:SEI.PoeTextPresentation" revision="141dc9386a9117e2b9c838a7f24236807cebad4d" locator="https://github.com/argimenes/mutable-os/blob/141dc9386a9117e2b9c838a7f24236807cebad4d/metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
   </semanticate:assessment>
-  <semanticate:assessment id="RRI-ImageLoadPolicy" inResponseTo="RRI-Compatibility" disposition="change-needed">
-    <semanticate:obligation>Permit explicit stock viewing of HTTP and HTTPS image locators. Preserve the authored URL and disclose request failure in the occurrence.</semanticate:obligation>
-    <semanticate:basis>Stock Content Security Policy blocked the saved remote locator. After seeing the proposal for an explicit Load image action, the Human Architect answered “Allow loading of all HTTPs and HTTP URLs”. The Desktop permits those schemes for images. The registered image view waits for user activation before issuing a request. Local asset-grant and adoption rules are unchanged.</semanticate:basis>
+  <semanticate:assessment id="RRI-ImageLoadPolicy" inResponseTo="RRI-MediaPolicyCorrection" disposition="change-needed">
+    <semanticate:obligation>Show authored HTTP and HTTPS images by default. Preserve the URL and disclose request failure in the occurrence.</semanticate:obligation>
+    <semanticate:basis>Stock Content Security Policy blocked the saved remote locator. The Human Architect first answered “Allow loading of all HTTPs and HTTP URLs”. RRI-MediaPolicyCorrection then required ordinary image presentation by default without prompts or domain allowlists. The Desktop permits those schemes for images only. The registered view loads on mount or locator change. Existing executable-content restrictions and file grants retain their original authority.</semanticate:basis>
     <semanticate:bind ref="assertion:MasqueNativeAdoption"/>
   </semanticate:assessment>
   <semanticate:fulfilment id="RRI-DeferredMaintenance" inResponseTo="DeferredWork-AutonomousMaintenance-001" state="delivered">

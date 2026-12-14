@@ -126,12 +126,11 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
       loadingImage.remove();
       loadingImage = undefined;
     }
-    /** A locator only names a resource. Explicit activation issues the image
-     * request. Each changed locator or retired occurrence releases its attempt. */
-    /* <site id="ink.load-http-image-explicitly" contributes="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle"/> */
-    function loadImage() {
-      if (!locator || !/^https?:\/\//i.test(locator)) return;
-      releaseImage();
+    /** The mounted view loads its authored HTTP(S) image through the ordinary
+     * browser image element. Changing the locator or retiring the view releases
+     * that attempt. A failed request leaves the authored value visible. */
+    /* <site id="ink.load-http-image-on-mount" contributes="assertion:MasqueNativeAdoption assertion:MasqueStockLifecycle"/> */
+    function presentRemoteImage(url: string) {
       const image = figure.ownerDocument.createElement('img');
       image.alt = alt;
       image.style.maxWidth = '100%';
@@ -148,14 +147,13 @@ export function installInkRepertoireViews(views: Views, registry: InstalledVocab
       image.onerror = () => {
         if (loadingImage === image) describe('Image unavailable');
       };
-      image.src = locator;
+      image.src = url;
     }
-    const load = appendActionButton(figure, 'Load image', loadImage);
     function update(value: unknown) {
       releaseImage();
       locator = isInkImageLocator(value) ? value : undefined;
-      load.hidden = !locator || !/^https?:\/\//i.test(locator);
-      describe(load.hidden ? (locator ? 'Image unavailable in this view' : 'No image source') : 'Image not loaded');
+      if (locator && /^https?:\/\//i.test(locator)) presentRemoteImage(locator);
+      else describe(locator ? 'Image unavailable in this view' : 'No image source');
     }
     imageLocators.set(port.host, update);
     update(undefined);

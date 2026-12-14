@@ -143,14 +143,17 @@ try {
     const page = await browser.newPage({ viewport: { width: 1620, height: 1050 } });
     page.setDefaultTimeout(10000);
     page.on('pageerror', error => errors.push(error.message));
-    let imageRequests = 0;
+    const imageRequests = [];
     await page.route(/^https?:\/\/upload\.wikimedia\.org\//, route => {
-      imageRequests++;
+      imageRequests.push(route.request().url());
       if (!route.request().url().includes('/wikipedia/')) return route.abort();
       return route.fulfill({ contentType: 'image/svg+xml',
         body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="black"/></svg>' });
     });
-    await page.goto(address);
+    const initial = await page.goto(address);
+    const policy = initial.headers()['content-security-policy'];
+    assert.match(policy, /(?:^|; )img-src 'self' http: https:(?:;|$)/);
+    assert.match(policy, /(?:^|; )script-src 'self' 'unsafe-eval'(?:;|$)/);
     const flint = flintOf(page);
     const originalButton = cabinetFile(flint, filename);
     await originalButton.click();
@@ -158,11 +161,10 @@ try {
     if (filename === tabbed[0]) {
       await flint.getByRole('tab', { name: 'Wikipedia' }).waitFor();
       assert.equal(await flint.getByRole('tab', { name: 'Wikipedia' }).getAttribute('aria-selected'), 'true');
-      assert.equal(imageRequests, 0);
-      await button(flint, 'Load image').first().click();
       await flint.locator('.folio:visible figure[data-ink-block="ink/image@1"] img').first().waitFor();
       assert.equal(await flint.locator('.folio:visible figure[data-ink-block="ink/image@1"] img').first()
         .evaluate(image => image.naturalWidth), 8);
+      assert.ok(imageRequests.some(url => url.includes('/wikipedia/')));
       await flint.getByText(/Initialis settings retained/).first().waitFor();
       await flint.getByRole('tab', { name: 'Default' }).click();
       assert.equal(await flint.getByRole('tab', { name: 'Default' }).getAttribute('aria-selected'), 'true');
@@ -230,14 +232,13 @@ try {
       }
       await choose(panel, createdImage.id);
       await panel.getByLabel('Image source', { exact: true }).fill('http://upload.wikimedia.org/another-unavailable.png');
+      const missingRequests = () => imageRequests.filter(url => url.endsWith('/another-unavailable.png')).length;
+      const beforeMissing = missingRequests();
       await button(panel, 'Apply image source').click();
       const missing = flint.locator('figure').filter({ hasText: 'another-unavailable' });
-      await missing.getByText(/Image not loaded/).waitFor();
-      const beforeMissing = imageRequests;
-      await button(missing, 'Load image').click();
       await flint.getByText(/Image unavailable.*another-unavailable/).waitFor();
       assert.equal(await missing.locator('img').getAttribute('src'), 'http://upload.wikimedia.org/another-unavailable.png');
-      assert.equal(imageRequests, beforeMissing + 1);
+      assert.equal(missingRequests(), beforeMissing + 1);
       await choose(panel, newTab.id);
       await panel.getByLabel('Tab label').fill('New section');
       await panel.getByLabel('Open this tab by default').check();
@@ -309,7 +310,7 @@ try {
     const restarted = await startStock();
     const reopened = await browser.newPage({ viewport: { width: 1620, height: 1050 } });
     reopened.on('pageerror', error => errors.push(error.message));
-    await reopened.route('https://upload.wikimedia.org/**', route => route.abort());
+    await reopened.route(/^https?:\/\/upload\.wikimedia\.org\//, route => route.abort());
     await reopened.goto(restarted);
     await cabinetFile(flintOf(reopened), nativeName).click();
     await flintOf(reopened).locator('.folio:visible .flow').first().waitFor();
@@ -323,7 +324,7 @@ try {
       convertedMarks: converted.standoff.length, created: added.length, removed: latest.type,
       nativeSaveAndColdReload: true, sourceUnchanged: true,
       ...(filename === tabbed[0]
-        ? { remoteImageOutcomes: ['explicit HTTPS load with fixture bytes', 'explicit HTTP locator reported unavailable'], authoredTabDefault: true }
+        ? { remoteImageOutcomes: ['HTTPS rendered on mount with fixture bytes', 'HTTP loaded on locator change and disclosed as unavailable'], authoredTabDefault: true }
         : { rangeForeground: ['created', 'changed', 'removed'], italicAndHighlight: ['created', 'removed'] }) };
     await reopened.close();
     await stopStock();
