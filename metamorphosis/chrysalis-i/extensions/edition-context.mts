@@ -4,6 +4,7 @@
  * Glossary
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one presentation, with independent focus and coordinates.
  * [Lease](../../ontology/glossary.md#term-lease) — the publishing application's revocable resource access.
+ * [Logical character](../../ontology/domain-foundations.md#cell-and-character-positions) — The unit of ordinary Standoff placement in a Block.
  */
 import type { Resource } from '../application/public.mts';
 import { captureInvocation } from '../application/invocation.mts';
@@ -25,6 +26,7 @@ import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } 
 import { consumeCapturedPropertyApproval } from './edition-proposal-authoring.mts';
 import { editionProperties } from '../media/vocabulary.mjs';
 import { isImportedRelationshipTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { readCharacterStandoff } from '../sdk.ts';
 
 export interface EditionSource {
   /** Browser owner of canonical resource access, retained for the mounted edition only. */
@@ -293,6 +295,16 @@ export function passageSource(source: EditionSource): PassageSource {
       };
       const selectedText = surface.editor.readRange(start, end);
       const block = surface.editor.target.id;
+      /** Translate an explicit new mark's passage against the captured owner revision.
+       * Reads, navigation and existing mark updates retain their exact source offsets. */
+      function characterPlacement(passage: Passage) {
+        const editor = lease.editor({ owner: lease.owner, id: passage.block });
+        const characters = readCharacterStandoff(editor, rev);
+        const anchor = characters.requireCharacterAnchor({
+          kind: 'range', start: passage.start, end: passage.end,
+        });
+        return { block: passage.block, anchor: characters.toScalarAnchor(anchor) };
+      }
       const sourceEvidence = start < end ? Object.freeze({
         identity: Symbol('captured passage'), document: lease.owner, revision: rev,
         extent: Object.freeze({ block, start, end }), quote: selectedText,
@@ -321,7 +333,7 @@ export function passageSource(source: EditionSource): PassageSource {
           /* <site id="realignment.cite-independent-claim" contributes="assertion:RealignmentIndependentDomainExistence"/> */
           lease.semantics.dispatch({
             kind: 'createProperty', owner: { kind: 'document' }, type: editionProperties.claimReference,
-            value: { ...target }, segments: [{ block, anchor: { kind: 'range', start, end } }],
+            value: { ...target }, segments: [characterPlacement({ block, start, end })],
           }, rev, authoring);
           restoreRevision = lease.revision;
         } : undefined,
@@ -335,7 +347,7 @@ export function passageSource(source: EditionSource): PassageSource {
           /* <site id="realignment.author-relationship-reference" contributes="assertion:RealignmentRelationshipMarkAuthorship assertion:RealignmentIndependentDomainExistence"/> */
           lease.semantics.dispatch(property === undefined ? {
             kind: 'createProperty', owner: { kind: 'document' }, type: editionProperties.relationshipReference,
-            value: { ...target }, segments: [{ block, anchor: { kind: 'range', start, end } }],
+            value: { ...target }, segments: [characterPlacement({ block, start, end })],
           } : { kind: 'updateProperty', property, value: { ...target } }, rev, authoring);
           restoreRevision = lease.revision;
         } : undefined,
@@ -351,7 +363,7 @@ export function passageSource(source: EditionSource): PassageSource {
             owner: effect.owner === 'block' ? { kind: 'block', block } : { kind: 'document' },
             type: effect.type,
             value,
-            segments: [{ block, anchor: { kind: 'range', start, end } }],
+            segments: [characterPlacement({ block, start, end })],
           }, rev, authoring);
           restoreRevision = lease.revision;
         } : undefined,
@@ -442,10 +454,7 @@ export function passageSource(source: EditionSource): PassageSource {
                   owner: { kind: 'document' },
                   type: editionProperties.entityReference,
                   value: target.target ? { ...target.target } : target.id,
-                  segments: hits.map(({ block, start, end }) => ({
-                    block,
-                    anchor: { kind: 'range', start, end },
-                  })),
+                  segments: hits.map(characterPlacement),
                 },
                 rev,
                 authoring,

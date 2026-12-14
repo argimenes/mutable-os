@@ -5,9 +5,10 @@
  * Glossary
  * [Document](../../../ontology/glossary.md#concept-document) — owner of authored content and history.
  * [Standoff Property](../../../ontology/glossary.md#concept-standoff-property) — meaning anchored to a text extent.
+ * [Logical character](../../../ontology/domain-foundations.md#cell-and-character-positions) — The unit of ordinary annotation placement.
  */
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
-import type { JsonValue, Ref } from '@metamorphosis/chrysalis-i1';
+import { readCharacterStandoff, type JsonValue, type Ref, type StandoffAnchor } from '@metamorphosis/chrysalis-i1';
 import { types } from '@metamorphosis/chrysalis-i1/foundation';
 import { editionProperties } from '@metamorphosis/chrysalis-i1/media';
 import { inkBlocks, inkMarks, inkNoteEdges, inkNoteRoles, inkOwnedRoles, inkProperties, isInkWebLocator, readInkTabValues } from '@metamorphosis/chrysalis-i1/ink-repertoire';
@@ -22,6 +23,18 @@ const markLabels = new Map<string, string>([
   [inkMarks.initialis, 'Initialis settings'],
   [inkMarks.background, 'Background colour'], [inkMarks.url, 'URL reference'],
 ]);
+
+/** Validate an active Block's captured source range or caret for ordinary placement.
+ * Keep the derived character positions local to this explicit action and pass the
+ * same owner revision to the lease's writer. Never move the native selection. */
+/* <site id="flint.prepare-character-standoff" contributes="assertion:CharacterBoundaryCoherence assertion:CharacterAnchorEditAdmission"/> */
+function prepareCharacterPlacement(lease: Resource, block: string, anchor: StandoffAnchor) {
+  const characters = readCharacterStandoff(lease.editor({ owner: lease.owner, id: block }), lease.revision);
+  return {
+    anchor: characters.toScalarAnchor(characters.requireCharacterAnchor(anchor)),
+    revision: characters.revision,
+  };
+}
 
 function labelField(host: HTMLElement, text: string, control: HTMLInputElement | HTMLSelectElement) {
   control.setAttribute('aria-label', text);
@@ -160,12 +173,15 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
       const selection = capture?.selection;
       if (!selection || !capture.current?.()) throw Error('Select text in the active Document first');
       const type = markKind.value;
+      const placement = prepareCharacterPlacement(lease, selection.block, {
+        kind: 'range', start: selection.start, end: selection.end,
+      });
       lease.semantics.dispatch({
         kind: 'createProperty', type,
         owner: { kind: 'block', block: selection.block },
         value: markValue(type),
-        segments: [{ block: selection.block, anchor: { kind: 'range', start: selection.start, end: selection.end } }],
-      }, lease.revision, lifetime);
+        segments: [{ block: selection.block, anchor: placement.anchor }],
+      }, placement.revision, lifetime);
       targetId = selection.block;
     }));
     add.onpointerdown = event => event.preventDefault();
@@ -191,31 +207,43 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
       lease.semantics.dispatch({ kind: 'updateProperty', property: Number(marks.value), value: markValue(type) }, lease.revision, lifetime);
     }));
     const link = appendElement('a', body, 'Follow selected URL');
+    const anchorStatus = appendElement('p', body);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    function refreshSelectedUrl() {
+    /** Disclose an interior endpoint for the selected mark on explicit panel
+     * refresh. Exact inspection, value editing and removal remain available. */
+    function refreshSelectedMark() {
       const active = headers.get(marks.value);
       const address = active?.type === inkMarks.url && isInkWebLocator(active.value) ? active.value : undefined;
       link.hidden = !address;
       if (address) link.href = address;
       else link.removeAttribute('href');
+      const property = active && lease.semantics.property(active.id);
+      const selectedSegment = property?.segments.find(segment => segment.block === target.id);
+      const interior = selectedSegment &&
+        readCharacterStandoff(lease.editor(target)).readAnchor(selectedSegment.anchor).kind === 'interior';
+      anchorStatus.hidden = !interior;
+      anchorStatus.textContent = interior ? 'An endpoint is inside a character. Select a whole-character destination to move this mark.' : '';
     }
-    marks.onchange = () => { selectedMarkId = marks.value; refreshSelectedUrl(); };
-    refreshSelectedUrl();
+    marks.onchange = () => { selectedMarkId = marks.value; refreshSelectedMark(); };
+    refreshSelectedMark();
     const move = appendActionButton(body, 'Move mark to selection', () => run(() => {
       const selection = tabs.currentEdition()?.captureSelection(lifetime);
       const property = lease.semantics.property(Number(marks.value));
       if (!selection?.selection || selection.selection.block !== target.id || !selection.current?.())
         throw Error('Select text in the chosen Block first');
       if (!property || property.segments.length !== 1) throw Error('Choose a single-range mark');
+      const placement = prepareCharacterPlacement(lease, target.id, {
+        kind: 'range', start: selection.selection.start, end: selection.selection.end,
+      });
       lease.semantics.dispatch({
         kind: 'setAnchor', property: property.id, segment: property.segments[0].id,
-        block: target.id, anchor: { kind: 'range', start: selection.selection.start, end: selection.selection.end },
-      }, lease.revision, lifetime);
+        block: target.id, anchor: placement.anchor,
+      }, placement.revision, lifetime);
     }));
     move.onpointerdown = event => event.preventDefault();
   }
-  /** Show exact source points for the chosen note. Creation and unlinking change
+  /** Show exact source points for the chosen note. Creation, retargeting and unlinking change
    * only the selected Standoff Property and leave the authored note independent. */
   /* <site id="ink.edit-note-association" contributes="assertion:VincentLiminalOwnership"/> */
   function renderNoteFields(lease: Resource, target: Ref) {
@@ -226,26 +254,49 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
         current = lease.parent(current)?.parent;
       }
     }
-    const associate = appendActionButton(body, 'Associate note at caret', () => run(() => {
+    /** Admit the active source caret on the note's Page. A new or moved note
+     * point requires an exact character gap and keeps the requested affinity. */
+    function captureNoteDestination(affinity: 'before' | 'after') {
       const capture = tabs.currentEdition()?.captureSelection(lifetime);
       const caret = capture?.caret;
       if (!caret || !capture.current?.()) throw Error('Place the caret in source text first');
       const source = { owner: lease.owner, id: caret.block };
       if (lease.type(lease.parent(source)?.parent ?? lease.root) === inkBlocks.notes ||
           pageFor(source) !== pageFor(target)) throw Error('Choose source text on the note’s Page');
+      const placement = prepareCharacterPlacement(lease, caret.block, { kind: 'point', at: caret.at, affinity });
+      return { ...placement, block: caret.block };
+    }
+    const associate = appendActionButton(body, 'Associate note at caret', () => run(() => {
+      const placement = captureNoteDestination('after');
       lease.semantics.dispatch({ kind: 'createProperty', type: inkMarks.note,
-        owner: { kind: 'block', block: caret.block }, value: target.id,
-        segments: [{ block: caret.block, anchor: { kind: 'point', at: caret.at, affinity: 'after' } }],
-      }, lease.revision, lifetime);
+        owner: { kind: 'block', block: placement.block }, value: target.id,
+        segments: [{ block: placement.block, anchor: placement.anchor }],
+      }, placement.revision, lifetime);
     }));
     associate.onpointerdown = event => event.preventDefault();
     for (const header of lease.semantics.headers(inkMarks.note)) {
       if (header.value !== target.id) continue;
       const point = lease.semantics.property(header.id)?.segments[0];
       if (!point || point.anchor.kind !== 'point') continue;
-      appendActionButton(body, 'Unlink ' + point.block + ' at ' + point.anchor.at, () => run(() => {
+      const address = readCharacterStandoff(lease.editor({ owner: lease.owner, id: point.block })).readAnchor(point.anchor);
+      const position = address.kind === 'exact' && address.anchor.kind === 'point'
+        ? ' at character gap ' + address.anchor.at
+        : ' inside a character';
+      appendActionButton(body, 'Unlink ' + point.block + position, () => run(() => {
         lease.semantics.dispatch({ kind: 'removeProperty', property: header.id }, lease.revision, lifetime);
       }));
+      const move = appendActionButton(body, 'Move link from ' + point.block + position + ' to caret', () => run(() => {
+        const current = lease.semantics.segment(point.id);
+        if (current?.header.id !== header.id || current.header.value !== target.id ||
+            current.segment.anchor.kind !== 'point') throw Error('Choose an active note link.');
+        const placement = captureNoteDestination(current.segment.anchor.affinity);
+        if (placement.block !== current.segment.block) throw Error('Place the caret in the link’s source Block.');
+        lease.semantics.dispatch({
+          kind: 'setAnchor', property: current.header.id, segment: current.segment.id,
+          block: placement.block, anchor: placement.anchor,
+        }, placement.revision, lifetime);
+      }));
+      move.onpointerdown = event => event.preventDefault();
     }
   }
   function renderPanel() {

@@ -4,9 +4,9 @@
  * scope. Text commands use Block-local Unicode scalar gaps; native selection images use
  * UTF-16. The runtime owns mutable state and exposes read ports and subscription
  * lifetimes. For a semantic extension, install an AnnotationType in the registry
- * supplied to createRuntime, then dispatch through the target editor, for example
- * `editor.dispatch({kind: 'annotate', type: 'notes/citation@1', start: 0, end: 1}, editor.revision)`.
- * The range must exist and contain text. Keep the unsubscribe function returned
+ * supplied to createRuntime. Use `readCharacterStandoff` to translate an ordinary
+ * character range at a current editor revision before dispatching through the
+ * native writer. Keep the unsubscribe function returned
  * by editor.subscribe when projecting subsequent changes. For a complete
  * separately registered text Block and HTML view, see [the provider qualification](./test/external.test.mjs).
  * See the [SDK guide](./SDK-GUIDE.md) for public entry points, authority and lifecycle.
@@ -30,5 +30,7 @@ export type * from './sdk/diagnostics.ts';
 export type * from './sdk/text-coordinates.ts';
 export type * from './sdk/cell-projection.ts';
 export type * from './sdk/standoff.ts';
+export type * from './sdk/character-standoff.ts';
+export { readCharacterStandoff } from './sdk/character-standoff.ts';
 export type * from './sdk/retrieval.ts';
 export type * from './sdk/block-properties.ts';

@@ -18,6 +18,7 @@ import type {
   RetrievedBlock,
   SourceInterval,
 } from '../sdk.ts';
+import { readCharacterStandoff } from '../sdk.ts';
 import { createMarkHighlight, reconcileHighlightEndpoints } from './mark-highlight.ts';
 import type { ViewPort } from './views.ts';
 import { inspector as mountRangeInspector } from './inspector.ts';
@@ -519,14 +520,24 @@ export function mountText(
       if (!selectionUtf16Range || selectionUtf16Range[0] === selectionUtf16Range[1]) {
         throw Error('Select text in the passage first.');
       }
+      // Native selection can stop inside a logical character. Validate the
+      // captured source interval without moving the selection or snapping it.
+      const characters = readCharacterStandoff(editor);
+      const selectedCharacters = characters.requireCharacterAnchor({
+        kind: 'range',
+        start: editor.scalarAt(selectionUtf16Range[0]),
+        end: editor.scalarAt(selectionUtf16Range[1]),
+      });
+      const placement = characters.toScalarAnchor(selectedCharacters);
+      if (placement.kind !== 'range') throw Error('Select a text range.');
       editor.dispatch(
         {
           kind: 'annotate',
-          start: editor.scalarAt(selectionUtf16Range[0]),
-          end: editor.scalarAt(selectionUtf16Range[1]),
+          start: placement.start,
+          end: placement.end,
           type: style.type.key,
         },
-        editor.revision,
+        characters.revision,
       );
     });
   }

@@ -22,9 +22,9 @@ An author's intentional division of a TextBlock into two Blocks creates two dist
 
 ### Cell and character positions
 
-A Cell abstracts one logical character occurrence. Ordinary Standoff addressing refers to character occurrences and the gaps between them within the target text. Consumers can use those positions without resolving the text's encoding. A specialised annotation can use finer addressing through an explicitly authorised contract. A materialised Cell's identity belongs to its projection lifetime. Authored anchors and mark identities survive reopening independently of those objects.
+A Cell abstracts one logical character occurrence. Ordinary Standoff addressing refers to default Unicode extended grapheme clusters and the gaps between them within the target text. Consumers can use these positions without resolving the text's encoding. A specialised annotation can use finer addressing through an explicitly authorised contract. A materialised Cell's identity belongs to its projection lifetime. Authored anchors and mark identities survive reopening independently of those objects.
 
-Chrysalis currently implements a [scalar Cell projection](glossary.md#term-cell) and a [scalar Standoff SDK](../chrysalis-i/sdk/standoff.ts). The choice of logical character boundaries and the treatment of exact existing anchors within a logical character remain technical decisions for review. [Cell Semantics I authority and findings](../verification/cell-semantics-i/review.md#decision-and-baselines)
+The Chrysalis [scalar Cell projection](glossary.md#term-cell), writer and native wire retain their scalar units. The ordinary character-facing view derives exact images against one live Block revision. A stored endpoint inside a character has no exact ordinary image. Preserve the source anchor, its affinity and the mark's identity through edits, history and Save. Inspection, supported value edits and removal remain available. Retargeting requires an explicit eligible destination. [Cell Semantics II decision](../decisions/register.md#cell-semantics-ii) · [Character-facing candidate SDK](../chrysalis-i/sdk/character-standoff.ts)
 
 ## 2. Standoff: the same mark in two different worlds
 
