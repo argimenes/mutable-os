@@ -1,6 +1,6 @@
 /** Published shapes of the Semantex presentation and the optional property
  * contributions. These shapes confer no Document or Knowledge authority.
- * Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) owns this presentation.
+ * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence) owns this presentation.
  */
 import type { JsonValue, SegmentHit, Ref } from '../../sdk.ts';
 import type { Resource } from '../../application/public.mts';

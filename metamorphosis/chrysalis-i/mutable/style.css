@@ -470,7 +470,7 @@ footer {
 #local-profile label { display: grid; gap: 0.2rem; }
 #local-profile small { overflow-wrap: anywhere; }
 
-/* Caret-local Annotation Drawer. See Occurrence in ../ontology/glossary.md#term-occurrence. */
+/* Caret-local Annotation Drawer. See Occurrence in ../../ontology/glossary.md#term-occurrence. */
 .annotation-drawer-position {
   position: fixed;
   z-index: 9;

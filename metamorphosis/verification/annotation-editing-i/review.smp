@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Affinity: ../../ontology/glossary.md#term-affinity.
+     Bounded work: ../../ontology/glossary.md#term-bounded-work. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="AEI-ConstructionReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant"
+    inResponseTo="ANNOTATION-EDITING-I-CONSTRUCTION-001" phase="review">
+  <semanticate:baseline role="accepted-trunk" repository="argimenes/mutable-os"
+      revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d"/>
+  <semanticate:baseline role="reviewed-design" repository="argimenes/mutable-os"
+      revision="541cddca6d5d80dab1711f0373c76cab90421e20"/>
+  <semanticate:baseline role="candidate-executable" repository="argimenes/mutable-os"
+      revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae"/>
+
+  <semanticate:acknowledgement id="AEI-ApprovedConstructionScope" inResponseTo="AEI-BoundedQualification">
+    <semanticate:authority>The submitted commission records the Human Architect's approval of the requirements reading and six qualification groups. The Human Architect requested execution.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i/commission.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i/architect-meaning.xml"/>
+  </semanticate:acknowledgement>
+
+  <semanticate:fulfilment id="AEI-ReconciledMeaning" inResponseTo="ReconcileMeaningAndBaseline" state="delivered">
+    <semanticate:outcome>The original invocation region governs caret following. A mark encountered there cannot extend the region. In the observed same-Block counterexample, the Drawer stayed open at the original outer gap and closed one gap beyond it. The revised meaning preserves all five assertion identities and the previously approved visual and character boundaries. Semantic Delta Review records the superseded reading. MI-004 documents that misunderstanding and MI-001 retains its existing resolution.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i/reconciliation.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/annotation-editing-i.xml"/>
+    <semanticate:artifact path="metamorphosis/semantica/misunderstandings.xml" locator="MI-004"/>
+  </semanticate:fulfilment>
+
+  <semanticate:fulfilment id="AEI-WorkingStockDrawer" inResponseTo="RealiseDrawerInstrument" state="delivered">
+    <semanticate:outcome>Flint opens the stock two-line Drawer from Annotations… or the scoped Command+/ or Control+/ command at eligible Ink Text. The overlay uses existing fragment geometry and docks when space or safe placement is unavailable. The mounted dock retained the original scrollport height. Drawer focus retained the exact source target through repeated moves after its mark left the caret.</semanticate:outcome>
+    <semanticate:bind ref="assertion:AnnotationDrawerOccurrence"/>
+    <semanticate:bind ref="assertion:AnnotationDrawerScopedInput"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/annotation-drawer/AnnotationDrawer.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i/annotation-drawer.png"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i/annotation-drawer-docked.png"/>
+  </semanticate:fulfilment>
+
+  <semanticate:fulfilment id="AEI-DetachedLabels" inResponseTo="RealiseStyledTextLabels" state="delivered">
+    <semanticate:outcome>Detached labels reuse the native text runs and scholarly SVG stroke under visual-only inputs. The mounted strip showed Bold, Italic, Entity underline, the property-supplied note dagger and the plain fallback. The Bold label node survived caret movement. Explicit Instrument Awareness governs the property contribution. Semantic Non-Entailment limits the label's authority to transient presentation.</semanticate:outcome>
+    <semanticate:bind ref="assertion:AnnotationDrawerLabelPresentation"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/annotation-drawer/annotation-drawer-contracts.mts"/>
+    <semanticate:witness ref="evidence:AEIProviderPresentation" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" locator="metamorphosis/semantica/evidence.xml"/>
+  </semanticate:fulfilment>
+
+  <semanticate:fulfilment id="AEI-NativeExactEdits" inResponseTo="RealiseExactAnnotationEditing" state="delivered">
+    <semanticate:outcome>Range and point controls use the accepted character view and native writer. The mounted journey observed both range boundaries, whole-word movement, explicit retargeting of a saved interior anchor, editing one segment of a shared annotation, point creation and movement, native history and manual Save and reopen. Scry wrote the original reference after the caret moved and refused after the original source revision changed. CARDex opened independently.</semanticate:outcome>
+    <semanticate:bind ref="assertion:AnnotationDrawerExactEdit"/>
+    <semanticate:bind ref="assertion:AnnotationDrawerTypedFields"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/annotation-drawer/operations.mts"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/annotation-drawer/providers.mts"/>
+    <semanticate:witness ref="evidence:AEIStockDrawer" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" locator="metamorphosis/semantica/evidence.xml"/>
+  </semanticate:fulfilment>
+
+  <semanticate:evidence id="AEI-QualificationResults" inResponseTo="QualifyDrawerAndRecord" state="observed"
+      revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" locator="metamorphosis/verification/annotation-editing-i/review.md">
+    <semanticate:record>TypeScript, 41 focused Node checks, generated Semantex, Semantica validation and the mounted Chrome 158 stock journey passed. The mounted journey caught an inactive source selection restore that stole Drawer focus. The projection correction and continuous exact-target regression passed on the candidate. One installed browser, a disposable Cabinet and selected Unicode and provider cases bound the observations. The separately recorded route-observer teardown defect remains DW-013.</semanticate:record>
+    <semanticate:witness ref="evidence:AEIDrawerDemand" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" locator="metamorphosis/semantica/evidence.xml"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/qualification/annotation-editing-i/browser.mjs"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md" locator="DW-011, DW-012, DW-013"/>
+  </semanticate:evidence>
+
+  <semanticate:assessment id="AEI-DemandDisposition" inResponseTo="QualifyDrawerAndRecord" disposition="already-satisfied">
+    <semanticate:obligation>Measure the potential repeated acquisition cost recorded under DW-012.</semanticate:obligation>
+    <semanticate:basis>In the 10,560-scalar fixture with 12 labels, the 16 open and 16 closed caret stops each incurred zero acquisitions, as did closed typing and a relevant splice. Two deliberate moves incurred two editor reads, one cached string return, one buffer assembly and one segmentation. The matched traversal took 250.1 ms closed and 243.5 ms open, including frame pacing. The measured path warrants no optimisation. Reconsider only if demand materially changes.</semanticate:basis>
+  </semanticate:assessment>
+
+  <semanticate:review-request id="AEI-IndependentAcceptance" inResponseTo="ANNOTATION-EDITING-I-CONSTRUCTION-001"
+      state="independent-acceptance-pending">
+    <semanticate:scope>Recommend acceptance of the candidate within the six approved witness groups. Review the executable pin and this evidence on the local feature/annotation-editing-i branch. DW-011 records candidate fulfilment pending that decision. Integration and the milestone await independent acceptance.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

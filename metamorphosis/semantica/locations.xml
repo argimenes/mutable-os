@@ -181,7 +181,7 @@
   <file path="chrysalis-i/mutable/agents-gateway.mts" realisationBlob="3857681d367305c6999a0df66d426c18299dc8a1" executableSourceSha256="464795e801ab4c70fb1b19bc59b21ba5fc82a1f2456eb681a4755c451712812c">
     <locator ref="anchor:agents.admit-bounded-execution" annotationLine="160" followingLine="161" />
   </file>
-  <file path="chrysalis-i/mutable/annotation-drawer/controller.mts" realisationBlob="d23206429c999f3284eb84bef5aeff43ec0c0975" executableSourceSha256="9ec087fa2154c6fa7b84e005a121d3cf967b9662e02a357c33b53e1313ccedbe">
+  <file path="chrysalis-i/mutable/annotation-drawer/controller.mts" realisationBlob="a8b552f08676bc67301aa676cc7db3447de6aba3" executableSourceSha256="7de1273dcae1d96b91126755cde898c9b0b051b034084bfc5774c2fe7b803823">
     <locator ref="anchor:drawer.dispatch-exact-edit" annotationLine="150" followingLine="151" />
     <locator ref="anchor:drawer.reuse-detached-label" annotationLine="182" followingLine="183" />
     <locator ref="anchor:drawer.refresh-original-region" annotationLine="235" followingLine="236" />

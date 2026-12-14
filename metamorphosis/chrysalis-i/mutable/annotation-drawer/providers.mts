@@ -1,6 +1,6 @@
 /** Ink's property contributions to the public Drawer contract. The Drawer does
  * not interpret Entity or note data. Ink uses existing Scry and CARDex offers.
- * Glossary. [Explicit Instrument Awareness](../../ontology/glossary.md#principle-explicit-instrument-awareness).
+ * Glossary. [Explicit Instrument Awareness](../../../ontology/glossary.md#principle-explicit-instrument-awareness).
  */
 import type { ApplicationContext } from '../../desktop/host.mts';
 import type { Resource } from '../../application/public.mts';

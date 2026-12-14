@@ -1,8 +1,8 @@
 /** Own one open Drawer session and its exact native targets. The Edition lends
  * the active surface, geometry and Document lease. The Drawer owns only
  * presentation, a revision-pinned draft, and abortable interactions.
- * Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence).
- * [Standoff Property](../../ontology/glossary.md#concept-standoff-property).
+ * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence).
+ * [Standoff Property](../../../ontology/glossary.md#concept-standoff-property).
  */
 import { batch, createComponent, createMemo, createRoot, createSignal } from 'solid-js';
 import { render } from 'solid-js/web';

@@ -1,6 +1,6 @@
 /** Project the Drawer from the already measured exact caret and known strokes.
  * The owner lends a frame for this read. The result is only viewport CSS pixels.
- * Glossary. [Frame](../../ontology/glossary.md#term-animation-frame).
+ * Glossary. [Frame](../../../ontology/glossary.md#term-animation-frame).
  */
 import type { DrawerEditionSource } from '../../extensions/edition.mts';
 import type { PresentationInspection } from '../../html.ts';

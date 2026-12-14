@@ -1,6 +1,6 @@
 /** Pure Drawer decisions. The controller supplies source identity and the
  * accepted character view. This module neither reads nor writes a Document.
- * Glossary. [Text gap](../../ontology/glossary.md#term-text-gap) — Block-local boundary.
+ * Glossary. [Text gap](../../../ontology/glossary.md#term-text-gap) — Block-local boundary.
  */
 import { wordSpans } from '../../../../src/input/word-selection.ts';
 import type { BlockScalarGap, CharacterStandoff, Splice, StandoffAnchor } from '../../sdk.ts';

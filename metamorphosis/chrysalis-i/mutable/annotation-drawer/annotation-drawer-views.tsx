@@ -1,6 +1,6 @@
 /** Visual primitives used by the stock Semantex Drawer. Their inputs are local
  * display data and command callbacks. No view acquires a Document or writer.
- * Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence).
+ * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence).
  */
 import { For, Index, Show, type JSX } from 'solid-js';
 import { scholarlyStrokePath } from '../../media/ink-strokes.mjs';

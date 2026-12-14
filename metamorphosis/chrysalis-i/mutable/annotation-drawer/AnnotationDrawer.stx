@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Stock Ink Instrument. Component bindings use the trusted Semantex catalogue.
      Behaviour and detached rendering are scoped by Annotation Editing I.
-     Glossary: ../../ontology/glossary.md#term-occurrence;
-     ../../ontology/glossary.md#principle-explicit-instrument-awareness. -->
+     Glossary. See ../../../ontology/glossary.md#term-occurrence and
+     ../../../ontology/glossary.md#principle-explicit-instrument-awareness. -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1" id="AnnotationDrawer" controller="AnnotationDrawerController" lifetime="InstrumentInstance">
   <stx:realises assertion="assertion:AnnotationDrawerOccurrence"/>
   <stx:realises assertion="assertion:AnnotationDrawerLabelPresentation"/>
