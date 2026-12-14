@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="annotation-editing-i-acceptance"></a>
+**14 December 2026 · Annotation Editing I accepted and consolidated.** The Human Architect accepted the stock Ink Drawer within six reviewed witness groups and commissioned its consolidation. The annotated `annotation-editing-i` milestone marks the accepted trunk. DW-011 is fulfilled. DW-012 and DW-013 retain their recorded dispositions. [Acceptance and executable correspondence](../verification/annotation-editing-i/acceptance.md) · [Deferred Work Register](../semantica/deferred.md)
+
 <a id="cell-semantics-ii-acceptance"></a>
 **14 December 2026 · Cell Semantics II accepted and consolidated.** The Human Architect accepted executable `3f190b36922d6d89f83c7b2cec06d985a98b2e7b` within the reviewed qualification limits. Merge `4f85cd5fa1db6dd65dfb87828e1a265c9a5e36b7` integrates reviewed head `164a568112332d01486fd10590f61577393204e4` into `main`. The `cell-semantics-ii` tag marks the documented acceptance. DW-012 records potential character-view acquisition cost, DW-013 records the separate route-observer teardown defect and DW-011 keeps Drawer construction held for an explicit mandate. [Acceptance record](../verification/cell-semantics-ii/acceptance.md) · [Deferred Work Register](../semantica/deferred.md)
 
