@@ -1,76 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Candidate Semantex layout. Existing component catalogue; proposed controller
-     supplied as a review-only fragment. No production registration.
+<!-- Design-only catalogue additions and controller signatures are declared in
+     catalogue.fragment.json. These are presentation components in the existing
+     language, with placement and renderer isolation in candidate.xml.
      Glossary: ../../ontology/glossary.md#term-occurrence;
-     ../../ontology/glossary.md#concept-standoff-property. -->
+     ../../ontology/glossary.md#principle-explicit-instrument-awareness. -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1" id="AnnotationDrawer" controller="AnnotationDrawerController" lifetime="InstrumentInstance">
   <stx:realises assertion="assertion:AnnotationDrawerOccurrence"/>
+  <stx:realises assertion="assertion:AnnotationDrawerLabelPresentation"/>
   <stx:realises assertion="assertion:AnnotationDrawerExactEdit"/>
   <stx:realises assertion="assertion:AnnotationDrawerScopedInput"/>
   <stx:realises assertion="assertion:AnnotationDrawerTypedFields"/>
   <stx:presentation>
-    <InstrumentPanel title="Annotations" stx:bind-status="controller.context">
-      <CommandButton label="Close" stx:bind-enabled="controller.closeAvailable" stx:bind-onRun="controller.close"/>
-      <stx:when test="controller.empty">
-        <StatusRegion stx:bind-status="controller.emptyMessage"/>
-        <CommandButton label="Add annotation…" stx:bind-enabled="controller.canAdd" stx:bind-onRun="controller.add"/>
-      </stx:when>
-      <stx:when test="controller.overlap">
-        <StandoffCaptureChoiceList>
+    <AnnotationDrawerSurface name="Annotations" stx:bind-placement="controller.placement">
+      <stx:when test="controller.hasMarks">
+        <AnnotationLabelStrip name="Annotations at caret">
           <stx:each source="controller.marks" as="mark" key="identity">
-            <StandoffCaptureChoiceButton stx:bind-label="mark.label" stx:bind-enabled="mark.enabled" stx:bind-onRun="mark.select"/>
+            <AnnotationMarkLabel stx:bind-presentation="mark.presentation" stx:bind-selected="mark.selected" stx:bind-onSelect="mark.select"/>
           </stx:each>
-        </StandoffCaptureChoiceList>
-      </stx:when>
-      <stx:when test="controller.selected">
-        <StatusRegion stx:bind-status="controller.markSummary"/>
-        <SourcePassage stx:bind-quote="controller.sourceText"/>
-        <stx:when test="controller.point">
-          <StatusRegion stx:bind-status="controller.pointSummary"/>
-        </stx:when>
-        <stx:when test="controller.shared">
-          <StatusRegion stx:bind-status="controller.segmentSummary"/>
-          <CommandButton label="Previous segment" stx:bind-enabled="controller.hasPreviousSegment" stx:bind-onRun="controller.previousSegment"/>
-          <CommandButton label="Next segment" stx:bind-enabled="controller.hasNextSegment" stx:bind-onRun="controller.nextSegment"/>
-        </stx:when>
-        <CommandButton label="Show in text" stx:bind-enabled="controller.canReveal" stx:bind-onRun="controller.reveal"/>
-        <CommandButton label="Move earlier one Cell" stx:bind-enabled="controller.canMoveEarlier" stx:bind-onRun="controller.moveEarlier"/>
-        <CommandButton label="Move later one Cell" stx:bind-enabled="controller.canMoveLater" stx:bind-onRun="controller.moveLater"/>
-        <CommandButton label="Advanced settings" stx:bind-enabled="controller.canShowAdvanced" stx:bind-onRun="controller.toggleAdvanced"/>
-        <stx:when test="controller.advanced">
-          <StatusRegion stx:bind-status="controller.identitySummary"/>
-          <CommandButton label="Previous word" stx:bind-enabled="controller.canMovePreviousWord" stx:bind-onRun="controller.movePreviousWord"/>
-          <CommandButton label="Next word" stx:bind-enabled="controller.canMoveNextWord" stx:bind-onRun="controller.moveNextWord"/>
-          <stx:when test="controller.editRange">
-            <InstrumentToolbar>
-              <FilterInput label="Start gap" stx:bind-value="controller.startGap" stx:bind-onInput="controller.setStartGap"/>
-              <FilterInput label="End gap (exclusive)" stx:bind-value="controller.endGap" stx:bind-onInput="controller.setEndGap"/>
-            </InstrumentToolbar>
-            <CommandButton label="Apply extent" stx:bind-enabled="controller.canApplyExtent" stx:bind-onRun="controller.applyExtent"/>
-            <CommandButton label="Use captured selection" stx:bind-enabled="controller.canUseSelection" stx:bind-onRun="controller.useSelection"/>
+          <AnnotationGlyph glyph="close" name="Close annotations" group="close" modifiedName="" stx:bind-enabled="controller.canClose" stx:bind-onRun="controller.close"/>
+        </AnnotationLabelStrip>
+        <AnnotationActionRow stx:bind-caption="controller.activeCaption" stx:bind-detail="controller.activeDetail">
+          <stx:each source="controller.inlineActions" as="action" key="identity">
+            <AnnotationProviderGlyph stx:bind-glyph="action.glyph" stx:bind-name="action.name" stx:bind-enabled="action.enabled" stx:bind-onRun="action.run"/>
+          </stx:each>
+          <AnnotationGlyph glyph="chevrons-left" name="Previous word" group="move" modifiedName="" stx:bind-enabled="controller.canMovePreviousWord" stx:bind-onRun="controller.movePreviousWord"/>
+          <AnnotationGlyph glyph="chevron-left" name="Move earlier one character" group="move" modifiedName="" stx:bind-enabled="controller.canMoveEarlier" stx:bind-onRun="controller.moveEarlier"/>
+          <AnnotationGlyph glyph="chevron-right" name="Move later one character" group="move" modifiedName="" stx:bind-enabled="controller.canMoveLater" stx:bind-onRun="controller.moveLater"/>
+          <AnnotationGlyph glyph="chevrons-right" name="Next word" group="move" modifiedName="" stx:bind-enabled="controller.canMoveNextWord" stx:bind-onRun="controller.moveNextWord"/>
+          <stx:when test="controller.hasRangeExtentActions">
+            <AnnotationGlyph glyph="plus" name="Extend end" group="extent" modifiedName="Extend start" stx:bind-enabled="controller.canExtend" stx:bind-onRun="controller.extend"/>
+            <AnnotationGlyph glyph="minus" name="Shorten end" group="extent" modifiedName="Shorten start" stx:bind-enabled="controller.canShorten" stx:bind-onRun="controller.shorten"/>
           </stx:when>
-          <stx:when test="controller.editValue">
-            <StatusRegion stx:bind-status="controller.valueScope"/>
-            <InstrumentToolbar>
-              <FilterInput label="Value" stx:bind-value="controller.value" stx:bind-onInput="controller.setValue"/>
-            </InstrumentToolbar>
-            <CommandButton label="Apply value" stx:bind-enabled="controller.canApplyValue" stx:bind-onRun="controller.applyValue"/>
-            <CommandButton label="Cancel value edit" stx:bind-enabled="controller.canCancelValue" stx:bind-onRun="controller.cancelValue"/>
-          </stx:when>
-        </stx:when>
-        <stx:when test="controller.shared">
-          <CommandButton label="Remove this segment" stx:bind-enabled="controller.canRemoveSegment" stx:bind-onRun="controller.removeSegment"/>
-          <CommandButton label="Remove whole annotation…" stx:bind-enabled="controller.canRemoveAnnotation" stx:bind-onRun="controller.removeAnnotation"/>
-        </stx:when>
-        <stx:when test="controller.singleSegment">
-          <CommandButton label="Remove annotation" stx:bind-enabled="controller.canRemoveAnnotation" stx:bind-onRun="controller.removeAnnotation"/>
-        </stx:when>
+          <AnnotationGlyph glyph="ellipsis" name="Annotation actions" group="more" modifiedName="" stx:bind-enabled="controller.canShowMore" stx:bind-onRun="controller.toggleMore"/>
+        </AnnotationActionRow>
       </stx:when>
-      <stx:when test="controller.stale">
-        <StatusRegion stx:bind-status="controller.staleMessage"/>
-        <CommandButton label="Refresh from caret" stx:bind-enabled="controller.canRefresh" stx:bind-onRun="controller.refresh"/>
+      <stx:when test="controller.empty">
+        <AnnotationActionRow stx:bind-caption="controller.emptyCaption" stx:bind-detail="controller.emptyDetail">
+          <stx:when test="controller.canAddAnchor">
+            <AnnotationGlyph glyph="plus" name="Add anchor" group="primary" modifiedName="" stx:bind-enabled="controller.canAddAnchor" stx:bind-onRun="controller.addAnchor"/>
+          </stx:when>
+          <AnnotationGlyph glyph="close" name="Close annotations" group="close" modifiedName="" stx:bind-enabled="controller.canClose" stx:bind-onRun="controller.close"/>
+        </AnnotationActionRow>
+      </stx:when>
+      <stx:when test="controller.moreOpen">
+        <AnnotationSecondaryPanel>
+          <stx:when test="controller.hasRangeExtentActions">
+            <CommandButton label="Extend start" stx:bind-enabled="controller.canExtendStart" stx:bind-onRun="controller.extendStart"/>
+            <CommandButton label="Shorten start" stx:bind-enabled="controller.canShortenStart" stx:bind-onRun="controller.shortenStart"/>
+          </stx:when>
+          <AnnotationTypedFields stx:bind-fields="controller.fields" stx:bind-onEdit="controller.editField" stx:bind-onApply="controller.applyField" stx:bind-onCancel="controller.cancelField"/>
+          <stx:when test="controller.hasLinkedSegments">
+            <AnnotationSegmentChoices stx:bind-segments="controller.segments" stx:bind-onSelect="controller.selectSegment"/>
+            <CommandButton label="Remove this segment" stx:bind-enabled="controller.canRemoveSegment" stx:bind-onRun="controller.removeSegment"/>
+            <CommandButton label="Remove whole annotation…" stx:bind-enabled="controller.canRemoveAnnotation" stx:bind-onRun="controller.removeAnnotation"/>
+          </stx:when>
+          <stx:when test="controller.singleSegment">
+            <CommandButton label="Remove annotation" stx:bind-enabled="controller.canRemoveAnnotation" stx:bind-onRun="controller.removeAnnotation"/>
+          </stx:when>
+          <CommandButton label="Show in text" stx:bind-enabled="controller.canReveal" stx:bind-onRun="controller.reveal"/>
+        </AnnotationSecondaryPanel>
       </stx:when>
       <StatusRegion stx:bind-status="controller.feedback"/>
-    </InstrumentPanel>
+    </AnnotationDrawerSurface>
   </stx:presentation>
 </stx:instrument>

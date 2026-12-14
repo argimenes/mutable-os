@@ -366,4 +366,14 @@
     <addresses ref="assertion:SEI.AnnotationHistorical" />
     <addresses ref="assertion:SEI.AnnotationCurrent" />
   </record>
+  <record id="SEI.DotNetStyledAnnotationLabels" kind="source-observation" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" producer="Annotation Editing I design refinement" locator="Codex2.Web/wwwroot/Scripts/app/parts/text-add.js:484-499,521,538-561; Codex2.Web/wwwroot/Scripts/app/modules/speedy/monitor-bar.js:67-116; Codex2.Web/wwwroot/Scripts/app/tags/style.js:1098-1112,1179-1183; Codex2.Web/wwwroot/Scripts/app/tags/semantic.js:924-939; Codex2.Web/wwwroot/Content/app/admin.css:831-833; Codex2.Web/wwwroot/Content/app/admin2.css:1068-1070">
+    <observed>MonitorBar calls the registered labelRenderer and inserts the returned markup in its label span. Bold and Italics return styled labels. Plain Underline supplies a text class but no label override. Agent supplies an output-agent Entity label, with optional hover text and a separate name attribute selector. Two checked stylesheets give that label different coloured borders underneath.</observed>
+    <limitations>The source establishes type-owned styled labels. It does not establish reuse of a Text Block renderer or a particular deployed browser palette. No verified screenshot of these exact monitor labels was located.</limitations>
+    <addresses ref="assertion:SEI.AnnotationHistorical" />
+  </record>
+  <record id="SEI.V1AnnotationLabelBoundary" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="Annotation Editing I design refinement" locator="src/rendering/annotation-monitor.tsx:179-183,209-217">
+    <observed>The monitor's list displays a type string and endpoints. Registered annotationUI details are a separate optional view that receives a detached property image. This V1 path does not paint each list label through the ordinary annotation renderer.</observed>
+    <limitations>Observed in the pinned monitor path. No new visual witness or runtime inspection.</limitations>
+    <addresses ref="assertion:SEI.AnnotationCurrent" />
+  </record>
 </evidence>

@@ -3,205 +3,273 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Annotation Drawer · static design review</title>
-<!-- Glossary
-     Occurrence: ../../ontology/glossary.md#term-occurrence
-     Standoff Property: ../../ontology/glossary.md#concept-standoff-property
-     Preview: ../../ontology/glossary.md#term-preview -->
+<title>Annotation Drawer · design refinement</title>
+<!-- Static proposal. Glossary: ../../ontology/glossary.md#term-occurrence;
+     ../../ontology/glossary.md#concept-standoff-property. -->
 <style>
-  :root {
-    color-scheme: light;
-    --ink: #212924;
-    --quiet: #4f5e53;
-    --page: #f3f1e8;
-    --panel: #fffdf7;
-    --line: #d9ded1;
-    --leaf: #25624d;
-    --green: #e8f1e8;
-    --umber: #723f32;
-    --plum: #885178;
-    font: 15px/1.45 system-ui, sans-serif;
-    background: #e8ece5;
-    color: var(--ink);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; }
-  main { width: min(1080px, 100% - 38px); margin: 35px auto 45px; }
-  h1, h2, h3, p, blockquote { margin: 0; }
-  h1 { font: 500 clamp(2rem, 5vw, 3rem)/1.05 Georgia, serif; }
-  h2 { font-size: 1rem; }
-  h3 { font-size: .88rem; }
-  .intro { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
-  .intro p { color: var(--quiet); }
-  .folio {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid #c3cbbf;
-    border-radius: 15px;
-    background: var(--page);
-    box-shadow: 0 14px 35px #26382914;
-  }
-  .tabbar {
-    display: flex; align-items: center; gap: 14px;
-    padding: 11px 19px;
-    background: #304b3f; color: #fffdf6;
-    font-size: .86rem;
-  }
-  .tabbar small { margin-left: auto; }
-  .folio-body { min-height: 500px; padding: 22px clamp(14px, 5vw, 60px) 26px; }
-  .paper-text {
-    color: #39392e;
-    font: 1.14rem/1.8 Georgia, serif;
-    max-width: 43ch;
-  }
-  .source { width: max-content; max-width: 100%; }
-  .source-stack { position: relative; }
-  .underlined {
-    position: relative;
-    box-shadow: 0 2px var(--panel), 0 4px var(--leaf);
-    background: #dcebe1;
-  }
-  .entity { text-decoration: underline dashed var(--plum); text-underline-offset: .48em; }
-  .caret {
-    display: inline-block;
-    width: 0; height: 1.15em;
-    border-left: 2px solid #234c3a;
-    vertical-align: -.25em;
-  }
-  .drawer {
-    position: absolute; z-index: 1; top: calc(100% + 19px); left: 0;
-    width: min(740px, 100%);
-    border: 1px solid #abbfac; border-radius: 11px;
-    background: var(--panel);
-    box-shadow: 0 11px 29px #193e2625;
-  }
-  .drawer::before {
-    content: "";
-    position: absolute; top: -6px; left: 2.9rem;
-    width: 10px; height: 10px;
-    transform: rotate(45deg);
-    background: var(--green);
-    border-left: 1px solid #abbfac; border-top: 1px solid #abbfac;
-  }
-  .drawer > header, .compact-header {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 10px 14px;
-    background: var(--green); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0;
-  }
-  .drawer > header small, .muted { color: var(--quiet); }
-  .drawer-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.45fr); }
-  .marks { padding: 13px; border-right: 1px solid var(--line); }
-  .mark {
-    display: flex; flex-direction: column; gap: 2px;
-    min-width: 0; margin: 5px 0; padding: 7px 9px;
-    border: 1px solid transparent; border-radius: 6px;
-  }
-  .mark small { color: var(--quiet); }
-  .mark.selected { background: #eaf2e8; border-color: #a3bca7; box-shadow: inset 3px 0 var(--leaf); }
-  .details { padding: 13px 15px 16px; }
-  .details blockquote { margin: 5px 0 8px; font: 1.05rem/1.45 Georgia, serif; }
-  .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; }
-  .control {
-    display: inline-block; max-width: 100%; padding: 4px 7px;
-    border-radius: 5px; border: 1px solid #b9c8ba;
-    background: #f5f7f0; color: #2d4836; font-size: .76rem;
-  }
-  .primary { border-color: #426952; background: #365d49; color: #fff; }
-  .danger { color: var(--umber); }
-  .drawer > footer { padding: 8px 14px; border-top: 1px solid var(--line); color: var(--quiet); font-size: .78rem; }
-  .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-  .state { overflow: hidden; border: 1px solid #c6d1c3; border-radius: 10px; background: var(--panel); }
-  .state .inside { padding: 12px; }
-  .state .inside p + p { margin-top: 5px; }
-  .wide { grid-column: 1 / -1; }
-  .advanced { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-  .advanced section { min-width: 0; }
-  .advanced small { display: block; margin-top: 4px; color: var(--quiet); }
-  .field-label { display: block; font-size: .77rem; margin-top: 6px; }
-  .field-value { display: block; margin: 3px 0; padding: 5px 7px; border: 1px solid #c4ccc0; border-radius: 5px; background: white; }
-  .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 50%; background: var(--leaf); }
-  .note { margin-top: 12px; color: var(--quiet); font-size: .8rem; }
-  .following { margin-top: 17px; color: #69685b; }
-  @media (max-width: 700px) {
-    .intro { align-items: start; flex-direction: column; }
-    .drawer { position: relative; top: auto; margin-top: 19px; }
-    .drawer-body, .states, .advanced { grid-template-columns: minmax(0, 1fr); }
-    .marks { border-right: 0; border-bottom: 1px solid var(--line); }
-    .folio-body { min-height: 0; padding: 16px 12px; }
-  }
+:root {
+  color-scheme: light;
+  --paper:#fcfaf3; --linen:#eeeae0; --panel:#fffdf8; --ink:#272a24; --quiet:#586156;
+  --line:#dedbd0; --edge:#c7cabd; --wash:#edf2e9; --focus:#326956;
+  --ink-entity:#23796e; --date:#70582b; --danger:#8c3d37;
+  background:var(--linen); color:var(--ink); font:14px/1.45 system-ui,sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; }
+main { width:min(1100px,calc(100% - 44px)); margin:27px auto 32px; }
+h1,h2,h3,p { margin:0; }
+h1 { font:500 clamp(2.65rem,5vw,4rem)/.94 Georgia,serif; letter-spacing:-.055em; }
+h2 { font:500 1.22rem/1.22 Georgia,serif; }
+.intro { display:flex; align-items:end; justify-content:space-between; gap:1rem; padding:6px 1px 19px; }
+.intro p,.note { color:var(--quiet); font-size:.83rem; }
+.document {
+  position:relative; border:1px solid #cfcbbd; border-radius:15px; overflow:hidden;
+  background:var(--paper); box-shadow:0 13px 32px #312b1c14;
+}
+.document-bar {
+  display:flex; align-items:center; justify-content:space-between; padding:10px 21px;
+  border-bottom:1px solid var(--line); color:#4f594e; background:#f6f4eb;
+}
+.document-name { display:flex; align-items:center; gap:9px; }
+.document-name strong { color:#344639; font-weight:630; }
+.rule { width:15px; height:1px; background:#7a9a83; }
+.editing-surface { min-height:300px; padding:23px clamp(20px,7vw,94px) 25px; position:relative; }
+.document-title { color:#30342a; font:500 clamp(1.5rem,3vw,2.2rem)/1.14 Georgia,serif; letter-spacing:-.034em; margin-bottom:9px; }
+.copy { color:#38382f; font:1.13rem/1.84 Georgia,serif; max-width:52rem; }
+.new-paragraph { margin-top:.72rem; }
+.text-line { position:relative; }
+.live-word,.reference-label { text-decoration:underline; text-decoration-color:var(--ink-entity); text-underline-offset:.25em; text-decoration-thickness:1px; }
+.live-word { background:#e6eee5; font-weight:bold; font-style:italic; text-shadow:none; }
+.caret { display:inline-block; width:0; height:1.16em; vertical-align:-.16em; border-left:1.5px solid #1e5342; }
+.point-mark { color:#426453; font:600 14px Georgia,serif; vertical-align:.48em; margin-inline:1px; }
+.drawer {
+  border:1px solid #b9c5b8; border-radius:11px; color:var(--ink); background:var(--panel);
+  box-shadow:0 8px 17px #2f422e22,0 1px 3px #33302210;
+}
+.live-drawer {
+  position:absolute; z-index:2; top:calc(100% + 15px); left:0;
+  width:min(518px,100%);
+}
+.live-drawer::before {
+  content:""; position:absolute; top:-5px; left:var(--seam,11.45em); width:8px; height:8px;
+  border-top:1px solid #b9c5b8; border-left:1px solid #b9c5b8; background:#f8f9f2; transform:rotate(45deg);
+}
+.label-strip {
+  display:flex; align-items:center; gap:4px; padding:5px 7px;
+  min-height:41px; border-radius:10px 10px 0 0; border-bottom:1px solid #e3e6db; background:#f8f9f2;
+}
+.label {
+  display:inline-flex; align-items:center; gap:5px; padding:4px 9px; min-height:27px;
+  border:1px solid transparent; border-radius:5px; white-space:nowrap;
+}
+.label.selected { color:#203e30; background:var(--wash); border-color:#c5d4c6; }
+.label.selected::before { content:""; width:4px; height:4px; border-radius:50%; background:var(--focus); }
+.label-tail { margin-left:auto; }
+.mark-sample { font:1.02rem/1.25 Georgia,serif; }
+.teimark { text-decoration:none; color:#3e4337; }
+.calendar-mark { display:inline-block; width:11px; height:10px; border:1px solid var(--date); border-radius:2px; position:relative; }
+.calendar-mark::before { content:""; position:absolute; inset:2px 0 auto; border-top:1px solid var(--date); }
+.row { display:flex; align-items:center; min-height:44px; padding:5px 7px 5px 11px; gap:6px; }
+.target { display:flex; align-items:baseline; gap:6px; min-width:0; }
+.target-name { color:#243a2e; font:500 1.13rem/1.27 Georgia,serif; white-space:nowrap; }
+.target-note { color:var(--quiet); font-size:.74rem; white-space:nowrap; }
+.group { display:flex; align-items:center; gap:1px; flex-shrink:0; }
+.offset { margin-left:auto; }
+.movement,.extent,.secondary { border-left:1px solid #dfe4d9; padding-left:5px; }
+.tool {
+  display:inline-flex; align-items:center; justify-content:center; width:29px; height:29px;
+  border:1px solid transparent; border-radius:5px; color:#3f5046; flex-shrink:0;
+}
+.tool.tint { background:#edf3ea; border-color:#dce7da; color:#2e5d49; }
+.tool.current { border-color:#629381; box-shadow:inset 0 0 0 1px #8cae9e; }
+.tool.unavailable { color:#aaa89b; }
+.i { display:inline-block; width:15px; height:15px; position:relative; }
+.chev::before,.chev::after {
+  content:""; position:absolute; top:4px; left:4px; width:6px; height:6px;
+  border-top:1.55px solid currentColor; border-right:1.55px solid currentColor;
+  transform:rotate(45deg);
+}
+.chev::after { display:none; }
+.chev.double::before { left:2px; }
+.chev.double::after { display:block; left:7px; }
+.chev.left { transform:scaleX(-1); }
+.plus::before,.plus::after,.minus::before {
+  content:""; position:absolute; top:7px; left:3px; width:9px; height:1.55px; background:currentColor;
+}
+.plus::after { transform:rotate(90deg); }
+.close { transform:rotate(45deg); }
+.search::before {
+  content:""; position:absolute; width:7px; height:7px; top:1px; left:1px;
+  border:1.5px solid currentColor; border-radius:50%;
+}
+.search::after {
+  content:""; position:absolute; width:6px; height:1.5px; top:10px; left:9px; background:currentColor;
+  transform:rotate(45deg); transform-origin:left;
+}
+.inspect::before { content:""; position:absolute; width:10px; height:9px; left:1px; top:4px; border:1.4px solid currentColor; border-radius:2px; }
+.inspect::after { content:"↗"; padding-left:1px; position:absolute; top:-4px; right:-1px; background:var(--panel); font:13px/1 system-ui; }
+.dots { font:600 16px/.73 system-ui; letter-spacing:.09em; transform:translateY(-2px); }
+.edit { transform:rotate(-39deg); }
+.edit::before { content:""; position:absolute; width:9px; height:3px; border:1.3px solid currentColor; top:5px; left:4px; }
+.edit::after { content:""; position:absolute; top:5px; left:1px; border:2px solid transparent; border-right-color:currentColor; }
+.keyline { display:flex; flex-wrap:wrap; padding:10px 6px 15px; gap:15px; color:var(--quiet); font-size:.78rem; }
+kbd { font:inherit; padding:1px 4px; border:1px solid #d4d2c5; border-radius:3px; background:#f9f7ee; color:#354038; }
+.specimens { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.specimen {
+  min-width:0; padding:13px 15px; min-height:143px;
+  background:#f6f3e9; border:1px solid #d8d3c5; border-radius:10px;
+}
+.specimen h2 { margin-bottom:7px; color:#39483a; }
+.specimen-copy { font:1rem/1.42 Georgia,serif; color:#3e4137; margin:5px 0 8px; }
+.specimen .drawer { width:max-content; max-width:100%; box-shadow:0 3px 9px #2f422e15; }
+.specimen .row { min-height:38px; padding-top:3px; padding-bottom:3px; }
+.specimen .label-strip { min-height:34px; padding-top:3px; padding-bottom:3px; }
+.specimen .group .tool { width:25px; height:25px; }
+.preview-menu {
+  display:grid; min-width:170px; width:max-content; max-width:100%; margin-top:5px;
+  padding:3px; border:1px solid #cbd1c2; border-radius:6px; background:var(--panel); font-size:.78rem;
+}
+.preview-menu span { display:block; padding:3px 7px; min-height:22px; }
+.preview-menu .chosen { background:var(--wash); border-radius:3px; }
+.date-stroke { text-decoration:underline; text-decoration-color:var(--date); text-underline-offset:.23em; }
+.date-layout { display:flex; align-items:start; flex-wrap:wrap; gap:7px; }
+.viewport {
+  position:relative; overflow:hidden; min-height:92px; padding:7px 9px;
+  border:1px solid #dad9cb; border-radius:6px; background:var(--paper);
+}
+.viewport .copy { font-size:.96rem; line-height:1.42; }
+.docked { position:absolute; bottom:3px; right:3px; padding-inline:7px; }
+.docked .tool { width:24px; height:24px; }
+.note { margin-top:12px; }
+@media(max-width:650px) {
+  main { width:calc(100% - 24px); margin-top:16px; }
+  .intro { align-items:start; flex-direction:column; gap:5px; }
+  .editing-surface { min-height:365px; padding-inline:13px; }
+  .copy { font-size:1rem; }
+  .live-drawer { bottom:11px; top:auto; position:fixed; position:absolute; left:9px; right:9px; width:auto; }
+  .text-line { position:static; }
+  .live-drawer::before { display:none; }
+  .row { flex-wrap:wrap; gap:2px 4px; }
+  .offset { margin-left:0; }
+  .label-strip { overflow:auto; }
+  .specimens { grid-template-columns:1fr; }
+}
 </style>
 </head>
 <body>
 <main>
-  <header class="intro">
-    <div><h1>Annotation Drawer</h1><p>Static design preview · sample Document</p></div>
-  </header>
-  <section class="folio" aria-label="Overlapping annotations at the caret">
-    <header class="tabbar"><strong>Field notes</strong><span>Document</span><small>Saved</small></header>
-    <div class="folio-body">
-      <p class="paper-text">The river was still at dawn. By evening,</p>
-      <div class="source-stack">
-      <p class="paper-text source">the <span class="underlined"><span class="entity">riv<span class="caret" aria-label="Caret"></span>er</span> turned silver</span> beneath the bridge.</p>
-      <section class="drawer" aria-label="Annotations">
-        <header><div><h2>Annotations</h2><small>Three marks at this caret</small></div><span class="control">Close</span></header>
-        <div class="drawer-body">
-          <section class="marks" aria-label="Overlapping marks">
-            <h3>Marks</h3>
-            <div class="mark selected"><strong>Foreground <small>· Selected</small></strong><small>“river turned silver” · 2 segments</small></div>
-            <div class="mark"><strong>Entity reference</strong><small>“river” · River Lune</small></div>
-            <div class="mark"><strong>Note anchor</strong><small>Point · Footnote</small></div>
-          </section>
-          <section class="details" aria-label="Selected annotation">
-            <h3>Foreground <span class="muted">· Segment 1 of 2</span></h3>
-            <blockquote>“river turned silver”</blockquote>
-            <small class="muted">Field notes · Block 2</small>
-            <div class="buttons"><span class="control">Previous segment</span><span class="control">Next segment</span><span class="control">Show in text</span></div>
-            <div class="buttons"><span class="control">← 1 Cell</span><span class="control">1 Cell →</span><span class="control">Advanced settings</span></div>
-            <div class="buttons"><span class="control danger">Remove this segment</span><span class="control danger">Remove whole annotation…</span></div>
-          </section>
-        </div>
-        <footer>↑ ↓ Choose a mark · Tab Move to controls · Esc Close</footer>
-      </section>
-      </div>
-      <p class="paper-text following">Beyond the bridge, the current ran quietly.</p>
-    </div>
-  </section>
+  <header class="intro"><h1>Annotation Drawer</h1><p>Ink · design refinement</p></header>
 
-  <section class="states" aria-label="Other drawer states">
-    <article class="state"><header class="compact-header"><h2>Empty selection</h2><span class="control">Close</span></header>
-      <div class="inside"><p>No annotations in this selection.</p><div class="buttons"><span class="control primary">Add annotation…</span></div></div>
-    </article>
-    <article class="state"><header class="compact-header"><h2>One mark</h2><span class="control">Close</span></header>
-      <div class="inside"><p><strong>Emphasis</strong> · “at dawn”</p><div class="buttons"><span class="control">← 1 Cell</span><span class="control">1 Cell →</span><span class="control danger">Remove annotation</span></div></div>
-    </article>
-    <article class="state"><header class="compact-header"><h2>Point selected</h2><span class="control">Close</span></header>
-      <div class="inside"><p><strong>Note anchor</strong> · Gap 7</p><p class="muted">Footnote · After affinity</p><div class="buttons"><span class="control">← 1 Cell</span><span class="control">1 Cell →</span></div></div>
-    </article>
-    <article class="state wide"><header class="compact-header"><h2>Advanced settings</h2><span class="muted">Foreground · Segment 1 of 2</span></header>
-      <div class="inside advanced">
-        <section>
-          <h3>Extent in this Block</h3>
-          <small>Scalar gaps, counted from the Block start</small>
-          <div class="field-label">Start gap<span class="field-value">4</span></div>
-          <div class="field-label">End gap (exclusive)<span class="field-value">23</span></div>
-          <div class="buttons"><span class="control primary">Apply extent</span><span class="control">Use captured selection</span></div>
+  <article class="document" aria-label="Annotation Drawer at the caret">
+    <header class="document-bar"><span class="document-name"><span class="rule"></span><strong>Field notebook</strong></span><small>Reading view</small></header>
+    <div class="editing-surface">
+      <h2 class="document-title">Along the Lune</h2>
+      <p class="copy">The light held long enough to see the bend from the bridge.</p>
+      <div class="text-line">
+        <p class="copy">Below us the <span class="live-word">River Lu<span class="caret" aria-label="Caret"></span>ne</span> widened into a sheet of pewter.</p>
+        <section class="drawer live-drawer" aria-label="Annotations at the caret">
+          <div class="label-strip" aria-label="Overlapping marks">
+            <span class="label mark-sample"><b>Bold</b></span>
+            <span class="label mark-sample"><em>Italic</em></span>
+            <span class="label mark-sample reference-label selected" aria-current="true">Entity reference</span>
+            <span class="tool label-tail" title="Close annotations" aria-label="Close annotations" role="img"><i class="i plus close"></i></span>
+          </div>
+          <div class="row" aria-label="Entity reference actions">
+            <span class="target"><span class="target-name">River Lune</span></span>
+            <span class="group">
+              <span class="tool tint" title="Search for an Entity in Scry" aria-label="Search for an Entity in Scry" role="img"><i class="i search"></i></span>
+              <span class="tool" title="Inspect in CARDex" aria-label="Inspect in CARDex" role="img"><i class="i inspect"></i></span>
+            </span>
+            <span class="group movement offset" aria-label="Move range">
+              <span class="tool" title="Previous word" aria-label="Previous word" role="img"><i class="i chev double left"></i></span>
+              <span class="tool" title="Move earlier one character" aria-label="Move earlier one character" role="img"><i class="i chev left"></i></span>
+              <span class="tool" title="Move later one character" aria-label="Move later one character" role="img"><i class="i chev"></i></span>
+              <span class="tool" title="Next word" aria-label="Next word" role="img"><i class="i chev double"></i></span>
+            </span>
+            <span class="group extent" aria-label="Change extent">
+              <span class="tool" title="Extend end · Shift-click extends start" aria-label="Extend end" role="img"><i class="i plus"></i></span>
+              <span class="tool" title="Shorten end · Shift-click shortens start" aria-label="Shorten end" role="img"><i class="i minus"></i></span>
+            </span>
+            <span class="group secondary">
+              <span class="tool" title="Annotation actions" aria-label="Annotation actions" role="img"><i class="dots">···</i></span>
+            </span>
+          </div>
         </section>
-        <section>
-          <h3>Shared value</h3>
-          <small>Applies to all 2 segments</small>
-          <div class="field-label">Colour<span class="field-value"><i class="swatch" aria-hidden="true"></i>#25624D</span></div>
-          <div class="buttons"><span class="control primary">Apply value</span><span class="control">Cancel value edit</span></div>
-        </section>
-        <section>
-          <h3>Segments</h3>
-          <div class="mark selected"><strong>Field notes · Block 2 <small>· Selected</small></strong><small>“river turned silver” · s-17</small></div>
-          <div class="mark"><strong>Field notes · Block 5</strong><small>“silver ripples” · s-32</small></div>
-          <small>Shared annotation ID · a-08</small>
-        </section>
+      </div>
+      <p class="copy new-paragraph">Beyond the bend, a single lamp came on at the lock keeper’s house.</p>
+      <p class="copy">We marked the place where the right bank slipped from view.</p>
+    </div>
+  </article>
+  <div class="keyline" aria-label="Keyboard cues">
+    <span><kbd>⌘ /</kbd> Open or focus the drawer</span>
+    <span><kbd>←</kbd> <kbd>→</kbd> Choose a mark in the strip</span>
+    <span><kbd>Esc</kbd> Return to text</span>
+  </div>
+
+  <section class="specimens" aria-label="Other drawer states">
+    <article class="specimen">
+      <h2>Type-owned label</h2>
+      <p class="specimen-copy">The register is dated <span class="date-stroke">12 October 1802</span>.</p>
+      <div class="date-layout">
+        <div class="drawer">
+          <div class="label-strip"><span class="label selected mark-sample teimark"><i class="calendar-mark" aria-hidden="true"></i> TEI Date</span></div>
+          <div class="row"><span class="target-name">12 October 1802</span><span class="tool current" title="Annotation actions" aria-label="Annotation actions, focused" role="img"><i class="dots">···</i></span></div>
+        </div>
+        <div class="preview-menu" aria-label="Secondary actions">
+          <span class="chosen">Edit date…</span><span>Adjust boundaries…</span><span>Extend start</span><span>Shorten start</span>
+        </div>
+      </div>
+    </article>
+    <article class="specimen">
+      <h2>Zero-width anchor</h2>
+      <p class="specimen-copy">At the footbridge<span class="point-mark">†</span><span class="caret" aria-label="Point gap"></span>, turn north.</p>
+      <div class="drawer">
+        <div class="label-strip"><span class="label selected mark-sample"><strong class="point-mark">†</strong> Note anchor</span></div>
+        <div class="row">
+          <span class="target"><span class="target-name">Footnote 3</span><span class="target-note">After insertion</span></span>
+          <span class="group movement">
+            <span class="tool" title="Previous word boundary" aria-label="Previous word boundary" role="img"><i class="i chev double left"></i></span>
+            <span class="tool" title="Move earlier one character" aria-label="Move earlier one character" role="img"><i class="i chev left"></i></span>
+            <span class="tool" title="Move later one character" aria-label="Move later one character" role="img"><i class="i chev"></i></span>
+            <span class="tool" title="Next word boundary" aria-label="Next word boundary" role="img"><i class="i chev double"></i></span>
+          </span>
+          <span class="tool" title="Edit note association" aria-label="Edit note association" role="img"><i class="i edit"></i></span>
+          <span class="tool" title="Anchor actions" aria-label="Anchor actions" role="img"><i class="dots">···</i></span>
+        </div>
+      </div>
+    </article>
+    <article class="specimen">
+      <h2>Empty caret</h2>
+      <p class="specimen-copy">The towpath ends here<span class="caret" aria-label="Caret"></span>.</p>
+      <div class="drawer">
+        <div class="row"><span>No annotations here</span><span class="tool tint" title="Add anchor" aria-label="Add anchor" role="img"><i class="i plus"></i></span></div>
+      </div>
+      <div class="preview-menu" aria-label="Available anchor types"><span class="chosen"><strong>†</strong>&nbsp; Link existing note…</span></div>
+    </article>
+    <article class="specimen">
+      <h2>Docked at the view edge</h2>
+      <div class="viewport">
+        <p class="copy">The bank shelves away by the <span class="reference-label">River Lune</span><span class="caret" aria-label="Caret"></span>.</p>
+        <p class="copy">A low wall marks the end of the path.</p>
+        <div class="drawer row docked">
+          <span class="mark-sample reference-label">Entity reference</span>
+          <span class="group movement" aria-label="Move range">
+            <span class="tool" title="Previous word" aria-label="Previous word" role="img"><i class="i chev double left"></i></span>
+            <span class="tool" title="Move earlier one character" aria-label="Move earlier one character" role="img"><i class="i chev left"></i></span>
+            <span class="tool" title="Move later one character" aria-label="Move later one character" role="img"><i class="i chev"></i></span>
+            <span class="tool" title="Next word" aria-label="Next word" role="img"><i class="i chev double"></i></span>
+          </span>
+          <span class="group extent" aria-label="Change extent">
+            <span class="tool" title="Extend end" aria-label="Extend end" role="img"><i class="i plus"></i></span>
+            <span class="tool" title="Shorten end" aria-label="Shorten end" role="img"><i class="i minus"></i></span>
+          </span>
+          <span class="tool" title="Show source" aria-label="Show source" role="img"><i class="i inspect"></i></span>
+          <span class="tool" title="Annotation actions" aria-label="Annotation actions" role="img"><i class="dots">···</i></span>
+        </div>
       </div>
     </article>
   </section>
-  <p class="note">The preview depicts published annotations and the drawer's review states. Its controls are static.</p>
+  <p class="note">Static proposal. Controls show intended placement, styling and focus.</p>
 </main>
 </body>
 </html>

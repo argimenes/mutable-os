@@ -1,43 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Candidate only. Glossary: ../../ontology/glossary.md#concept-standoff-property;
-     ../../ontology/glossary.md#term-occurrence; ../../ontology/glossary.md#term-input-frame.
-     The review does not add these obligations to the adopted register. -->
-<revision id="AnnotationEditingIDesign" language="Semantica" version="0.3.1-experimental"
-          baseline="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416">
+<!-- Candidate reconciled from AnnotationEditingI-DesignRefinement.xml.
+     AnnotationDrawerOccurrence supersedes the fixed-anchor policy at 785119dd.
+     Exact-edit, scoped input and typed-field identities continue. Labels and
+     provider action scenarios extend the candidate. No adopted runtime revision.
+     Glossary: ../../ontology/glossary.md#principle-explicit-instrument-awareness;
+     ../../ontology/glossary.md#term-occurrence; ../../ontology/glossary.md#term-text-gap. -->
+<revision id="AnnotationEditingIDesignRefinement" language="Semantica" version="0.3.1-experimental"
+          baseline="785119dd92f4c1d22e7f0008a31515ff53c5c2c2">
   <assertion id="AnnotationDrawerOccurrence" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation"
              bearer="concept:OccurrencePresentation" modality="requirement">
-    <scope>Candidate modeless drawer attached to one invoking Text occurrence.</scope>
-    <when>A native pointer hit or directed selection enters the drawer and the view scrolls, reflows, becomes constrained or retires.</when>
-    <ensures>Use the captured invoking gap from the exact occurrence. Place the reveal below the painted underline reserve based on the existing geometry authority, using a docked fallback for unavailable clearance or room. The placement, motion, selected rows and temporary emphasis belong to the occurrence. Dismissal releases them and restores the original eligible selection only when the drawer still owns focus.</ensures>
+    <scope>One live modeless AD in its owning Document view.</scope>
+    <when>The author invokes the AD, moves the source caret or directed selection, or the source geometry changes.</when>
+    <ensures>Resolve the current eligible Text occurrence and exact caret gap within the owning view. Overlay beneath the caret and actual painted underline stack without modifying or resizing the Text scrollport. Dock as an overlay within that view when safe below-caret placement is unavailable. Preserve annotation selection while the same authored target remains eligible; contract on an empty overlap set. Observe existing caret and geometry authorities only while open. Closing or source retirement releases the presentation and scoped input. Do not transfer to another Document view by position.</ensures>
+  </assertion>
+  <assertion id="AnnotationDrawerLabelPresentation" concerns="concept:OccurrencePresentation concept:ApplicationSovereignty"
+             bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Representation of an admitted registered Standoff Property in the AD.</scope>
+    <when>A property enters, remains in or leaves the visible overlap set, or its relevant presentation changes.</when>
+    <ensures>Prefer a property-supplied AD label renderer. Otherwise use a miniature chromeless Text Block and the existing visual SP renderer when the style is suitable for a label; use a plain type label when no suitable visual style exists. Pass only the relevant presentation values. The exemplar is transient and non-authoritative: no persisted annotation, Knowledge write, independent history or ordinary semantic lifecycle side effect. Preserve unchanged label presentations and retire obsolete ones. Use the approved Explicit Instrument Awareness principle. The SP may know the AD's declared contract while both implementations and Core remain independent. Use a plain label when the existing renderer cannot be isolated from source-dependent effects.</ensures>
   </assertion>
   <assertion id="AnnotationDrawerExactEdit" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
              bearer="concept:DocumentSessionAuthority" modality="requirement">
-    <scope>Candidate local overlap inspection, exact shared Property or segment edits, history and persistence.</scope>
-    <when>An author targets a mark at a caret gap or selection, selects a segment, or applies an admitted edit.</when>
-    <ensures>Distinguish the authored header, the segment and the mounted presentation. A header change is shared, an extent change is local to the selected segment, and whole removal is explicit. Bind each action to the live owner, epoch and exact current identities. Native point affinity, half-open ranges, final segment policy, editor history and explicit Save remain authoritative. A read-only or stale source shows a recovery path without writing.</ensures>
+    <scope>Range and point manipulation of an exact authored property or segment.</scope>
+    <when>An author invokes a movement, resize, creation, removal or other admitted native edit.</when>
+    <ensures>Single chevrons translate a range by one admitted character step expressed in native scalar gaps. Double chevrons select the adjacent whole word relative to the start. Preserve valid character boundaries and refuse an ambiguous move rather than splitting a displayed character. Point movement preserves zero width and admitted affinity. Plus and minus change the end by default. Shift-click or the labelled start actions address the start independently. Point creation at an eligible caret is a point, never a fabricated range. Expose only meaningful admitted operations. Keep shared header and selected segment distinct, preserve identity, native boundary policy, writer, history and Save. A stale or read-only target cannot write.</ensures>
   </assertion>
   <assertion id="AnnotationDrawerScopedInput" concerns="concept:InteractionModeAuthority concept:LifetimeScopedObservation"
              bearer="concept:InteractionModeAuthority" modality="requirement">
-    <scope>Candidate keyboard and pointer control while an Annotation Drawer is active.</scope>
-    <when>The author invokes the drawer, selects a mark or segment, adjusts capture or extent, edits a field, or dismisses the presentation.</when>
-    <ensures>Use local activation and explicit scopes for list navigation and authoring gestures. Native fields and IME own their ordinary input. Preview and opening make no authored edit. Apply enters the existing writer only for admitted targets. A focus exit or retirement leaves no drawer input route active and does not retarget a later command.</ensures>
+    <scope>Source navigation and drawer-local interaction.</scope>
+    <when>Focus moves between Text, drawer controls, native fields or another instrument.</when>
+    <ensures>Text retains ordinary navigation and authoring; the AD observes eligible caret changes. Drawer-local commands act only while their input scope is eligible. Native fields and IME retain ordinary behaviour. Pending edits and specialised invocations keep their exact original authored target or are explicitly cancelled; caret movement never silently retargets them. Retire obsolete input frames and restore focus only to an eligible source without stealing intentional new focus.</ensures>
   </assertion>
   <assertion id="AnnotationDrawerTypedFields" concerns="concept:ApplicationSovereignty concept:OccurrencePresentation"
              bearer="concept:InteractionModeAuthority" modality="requirement">
-    <scope>Candidate typed value, numeric gap and affinity fields.</scope>
-    <when>The current provider permits an edit for the exact Property and its selected segment.</when>
-    <ensures>Render a typed field with a clear label, current value, pending validation and explicit Apply or Cancel. Preserve opaque values and fields outside the provider's contract. Semantex's existing generic controls express conditional sections and callbacks. Source-relative placement, focus handoff, selected row state, painted clearance and native field selection rules remain presentation and interaction contracts rather than additional markup primitives.</ensures>
+    <scope>Provider-owned value controls and contextual specialised actions.</scope>
+    <when>A registered type admits editing or a contextual action for the selected property.</when>
+    <ensures>Use appropriate type-owned controls and concise symbolic actions; ordinary edits are immediately discoverable, structural inspection secondary. Expose only admitted actions and preserve opaque values and unrelated fields. A specialised action may invoke Scry, CARDex or another eligible instrument via stable contracts. Any returned selection is applied only to the originally targeted live property through its authorised owner; otherwise disclose unavailability. The type owns action eligibility and value semantics. An explicit search choice may update the captured header only through the originating Document writer. Inspection can follow the admitted Knowledge target independently.</ensures>
   </assertion>
-  <scenario id="AnnotationDrawer.Overlap" exercises="assertion:AnnotationDrawerOccurrence assertion:AnnotationDrawerExactEdit"
+  <scenario id="AnnotationDrawer.Overlap" exercises="assertion:AnnotationDrawerOccurrence assertion:AnnotationDrawerExactEdit assertion:AnnotationDrawerLabelPresentation"
             boundary="identity">
-    <given>A backward Text selection at an overlap with a point and a shared Property with segments in two Blocks.</given>
-    <when>Open at the moving endpoint and choose another header and then one of its segments.</when>
-    <ensures>The drawer retains its invoking gap and exact owner. A local extent edit would name the selected segment alone. A shared value or whole removal would name the header and explicitly indicate all affected segments.</ensures>
+    <given>An open AD showing overlapping styled properties, a shared annotation and a coincident point.</given>
+    <when>The author moves within a mark, then to another eligible Text Block in the same view, and chooses a shared segment.</when>
+    <ensures>Unchanged labels and eligible selection survive; the overlay follows the caret; exact point and range membership updates. Segment navigation alone does not retarget the caret. Any local edit names the selected segment; shared value/removal names the header and exposes its scope.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.LabelOverride" exercises="assertion:AnnotationDrawerLabelPresentation"
+            boundary="lifetime">
+    <given>A bold mark, a coloured SVG-underlined reference and a non-styling TEI type supplying an AD renderer.</given>
+    <when>The AD presents them, the reference styling changes, and the author leaves the overlap set.</when>
+    <ensures>Ordinary styled labels use existing rendering; the custom renderer takes precedence. No exemplars become authored marks or initiate semantic side effects. Unchanged presentations are reused and retired ones release resources.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.Point" exercises="assertion:AnnotationDrawerExactEdit"
+            boundary="identity">
+    <given>An eligible bare caret and a type admitting a zero-width anchor.</given>
+    <when>The author creates, discovers and moves the point and inspects its supported affinity.</when>
+    <ensures>The point remains at an exact gap, keeps its identity and does not gain textual extent. Expand/contract are not ordinary point actions. Native history and persistence govern the committed operations.</ensures>
+  </scenario>
+  <scenario id="AnnotationDrawer.SpecialisedAction" exercises="assertion:AnnotationDrawerTypedFields assertion:AnnotationDrawerScopedInput assertion:AnnotationDrawerExactEdit"
+            boundary="identity">
+    <given>An Entity Reference selected in the AD and an admitted search action.</given>
+    <when>Scry is invoked, the caret moves, and the author explicitly selects a match.</when>
+    <ensures>The match may update only the original eligible annotation via native authority. An expired target is refused; a different current caret annotation is never modified by that result.</ensures>
   </scenario>
   <scenario id="AnnotationDrawer.FieldsAndExit" exercises="assertion:AnnotationDrawerOccurrence assertion:AnnotationDrawerScopedInput assertion:AnnotationDrawerTypedFields"
             boundary="lifetime">
-    <given>A drawer with a pending typed value and an underlying view at a constrained edge.</given>
-    <when>Enter and cancel IME composition, dismiss the field, and close the drawer while its invoking occurrence is live.</when>
-    <ensures>The field receives native composition, the docked fallback exposes the same actions, and closing releases the preview and frame. The pending value is not saved or authored. Focus returns to the eligible invoking occurrence.</ensures>
+    <given>An AD with a pending typed field draft and constrained viewport geometry.</given>
+    <when>The author uses IME, docks, navigates away or closes the drawer.</when>
+    <ensures>The source layout does not reflow; native field input is preserved. A draft never silently changes target or commits through movement. Closing or retirement releases presentation, drafts as appropriate and input scope without stealing intentional focus.</ensures>
   </scenario>
 </revision>

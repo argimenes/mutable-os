@@ -117,6 +117,10 @@ Astra is the first consumer of the prospective SDK. To review a foundational cha
 The named Mutable disciplines and passport conventions are project formulations. The historical works supply narrower, attributable ideas and do not prescribe Mutable’s object model or implementation.
 
 <a id="minimum-necessary-knowledge"></a>
+### Explicit Instrument Awareness
+
+An extension may recognise a fundamental Instrument and provide specialised behaviour for it through a stable, explicit contract. The annotation type can supply an Annotation Drawer label or an action without knowing how the Drawer renders or routes input. The Instrument and extension retain their own lifetimes and authority. Core remains independent of particular Applications, Instruments and their implementation state. [Shared ontology](../ontology/glossary.md#principle-explicit-instrument-awareness) · [Extension-First Construction](extension-first-directive.md)
+
 ### Minimum Necessary Knowledge
 
 Give each component the knowledge needed for its own responsibilities. Place infrastructure details with the providers that negotiate access, coordinate eligible work and maintain coherence. Consumers depend on the capabilities they use and their admission, lifetime and failure contracts. An authority continues to admit operations and establish outcomes when a Gateway negotiates access on its behalf. Demonstrate this principle by removing concrete infrastructure dependencies from consuming components and substituting an independently registered provider.

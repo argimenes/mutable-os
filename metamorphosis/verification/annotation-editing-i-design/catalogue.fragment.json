@@ -1,79 +1,183 @@
 {
   "__glossary": {
-    "controller": "Proposed occurrence-owned presentation contract; ../../ontology/glossary.md#term-occurrence",
-    "accessor": "Bound view read; ../../ontology/glossary.md#term-capability",
-    "callback": "Owner-provided command entry; ../../ontology/glossary.md#term-invocation",
-    "draft": "Catalogue fragment for design inspection only. The module path describes a proposed controller and does not resolve to a shipped implementation."
+    "occurrence": "The live view lifetime that owns these bindings. ../../ontology/glossary.md#term-occurrence",
+    "invocation": "The exact captured owner action. ../../ontology/glossary.md#term-invocation",
+    "draft": "Proposed components and signatures for in-memory design inspection. Module paths denote candidate implementations and are not installed."
+  },
+  "roots": [
+    "AnnotationDrawerSurface"
+  ],
+  "components": {
+    "AnnotationDrawerSurface": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "name": "string",
+        "placement": "accessor:drawer-placement"
+      },
+      "children": [
+        "AnnotationLabelStrip",
+        "AnnotationActionRow",
+        "AnnotationSecondaryPanel",
+        "StatusRegion"
+      ]
+    },
+    "AnnotationLabelStrip": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "name": "string"
+      },
+      "children": [
+        "AnnotationMarkLabel",
+        "AnnotationGlyph"
+      ]
+    },
+    "AnnotationMarkLabel": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "presentation": "accessor:drawer-label-presentation",
+        "selected": "accessor:boolean",
+        "onSelect": "callback:void"
+      },
+      "children": []
+    },
+    "AnnotationActionRow": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "caption": "accessor:string",
+        "detail": "accessor:string"
+      },
+      "children": [
+        "AnnotationGlyph",
+        "AnnotationProviderGlyph"
+      ]
+    },
+    "AnnotationGlyph": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "glyph": "string",
+        "name": "string",
+        "group": "string",
+        "modifiedName": "string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:drawer-gesture"
+      },
+      "children": []
+    },
+    "AnnotationProviderGlyph": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "glyph": "accessor:string",
+        "name": "accessor:string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:void"
+      },
+      "children": []
+    },
+    "AnnotationSecondaryPanel": {
+      "module": "./annotation-drawer-review-views",
+      "props": {},
+      "children": [
+        "CommandButton",
+        "AnnotationTypedFields",
+        "AnnotationSegmentChoices"
+      ]
+    },
+    "AnnotationTypedFields": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "fields": "accessor:drawer-fields",
+        "onEdit": "callback:drawer-field-change",
+        "onApply": "callback:void",
+        "onCancel": "callback:void"
+      },
+      "children": []
+    },
+    "AnnotationSegmentChoices": {
+      "module": "./annotation-drawer-review-views",
+      "props": {
+        "segments": "accessor:drawer-segment-choices",
+        "onSelect": "callback:drawer-segment-identity"
+      },
+      "children": []
+    }
   },
   "controllers": {
     "AnnotationDrawerController": {
       "module": "./annotation-drawer-contracts",
       "bindings": {
-        "add": "callback:void",
-        "advanced": "accessor:boolean",
-        "applyExtent": "callback:void",
-        "applyValue": "callback:void",
-        "canAdd": "accessor:boolean",
-        "canApplyExtent": "accessor:boolean",
-        "canApplyValue": "accessor:boolean",
-        "canCancelValue": "accessor:boolean",
+        "activeCaption": "accessor:string",
+        "activeDetail": "accessor:string",
+        "addAnchor": "callback:drawer-gesture",
+        "applyField": "callback:void",
+        "canAddAnchor": "accessor:boolean",
+        "canClose": "accessor:boolean",
+        "canExtend": "accessor:boolean",
+        "canExtendStart": "accessor:boolean",
         "canMoveEarlier": "accessor:boolean",
         "canMoveLater": "accessor:boolean",
         "canMoveNextWord": "accessor:boolean",
         "canMovePreviousWord": "accessor:boolean",
-        "canRefresh": "accessor:boolean",
         "canRemoveAnnotation": "accessor:boolean",
         "canRemoveSegment": "accessor:boolean",
         "canReveal": "accessor:boolean",
-        "canShowAdvanced": "accessor:boolean",
-        "canUseSelection": "accessor:boolean",
-        "cancelValue": "callback:void",
-        "close": "callback:void",
-        "closeAvailable": "accessor:boolean",
-        "context": "accessor:string",
-        "editRange": "accessor:boolean",
-        "editValue": "accessor:boolean",
+        "canShorten": "accessor:boolean",
+        "canShortenStart": "accessor:boolean",
+        "canShowMore": "accessor:boolean",
+        "cancelField": "callback:void",
+        "close": "callback:drawer-gesture",
+        "editField": "callback:drawer-field-change",
         "empty": "accessor:boolean",
-        "emptyMessage": "accessor:string",
-        "endGap": "accessor:string",
+        "emptyCaption": "accessor:string",
+        "emptyDetail": "accessor:string",
+        "extend": "callback:drawer-gesture",
+        "extendStart": "callback:void",
         "feedback": "accessor:string",
-        "hasNextSegment": "accessor:boolean",
-        "hasPreviousSegment": "accessor:boolean",
-        "identitySummary": "accessor:string",
-        "markSummary": "accessor:string",
-        "marks": "accessor:StandoffCaptureChoice",
-        "moveEarlier": "callback:void",
-        "moveLater": "callback:void",
-        "moveNextWord": "callback:void",
-        "movePreviousWord": "callback:void",
-        "nextSegment": "callback:void",
-        "overlap": "accessor:boolean",
-        "point": "accessor:boolean",
-        "pointSummary": "accessor:string",
-        "previousSegment": "callback:void",
-        "refresh": "callback:void",
+        "fields": "accessor:drawer-fields",
+        "hasLinkedSegments": "accessor:boolean",
+        "hasMarks": "accessor:boolean",
+        "hasRangeExtentActions": "accessor:boolean",
+        "inlineActions": "accessor:drawer-actions",
+        "marks": "accessor:drawer-marks",
+        "moreOpen": "accessor:boolean",
+        "moveEarlier": "callback:drawer-gesture",
+        "moveLater": "callback:drawer-gesture",
+        "moveNextWord": "callback:drawer-gesture",
+        "movePreviousWord": "callback:drawer-gesture",
+        "placement": "accessor:drawer-placement",
         "removeAnnotation": "callback:void",
         "removeSegment": "callback:void",
         "reveal": "callback:void",
-        "segmentSummary": "accessor:string",
-        "selected": "accessor:boolean",
-        "setEndGap": "callback:string",
-        "setStartGap": "callback:string",
-        "setValue": "callback:string",
-        "shared": "accessor:boolean",
+        "segments": "accessor:drawer-segment-choices",
+        "selectSegment": "callback:drawer-segment-identity",
+        "shorten": "callback:drawer-gesture",
+        "shortenStart": "callback:void",
         "singleSegment": "accessor:boolean",
-        "sourceText": "accessor:string",
-        "stale": "accessor:boolean",
-        "staleMessage": "accessor:string",
-        "startGap": "accessor:string",
-        "toggleAdvanced": "callback:void",
-        "useSelection": "callback:void",
-        "value": "accessor:string",
-        "valueScope": "accessor:string"
+        "toggleMore": "callback:drawer-gesture"
       },
       "roles": {},
       "requiredUses": [],
       "requiredDependencies": []
+    }
+  },
+  "rows": {
+    "accessor:drawer-marks": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "presentation": "accessor:drawer-label-presentation",
+        "selected": "accessor:boolean",
+        "select": "callback:void"
+      }
+    },
+    "accessor:drawer-actions": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "glyph": "accessor:string",
+        "name": "accessor:string",
+        "enabled": "accessor:boolean",
+        "run": "callback:void"
+      }
     }
   }
 }
