@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotation Drawer · static design review</title>
+<!-- Glossary
+     Occurrence: ../../ontology/glossary.md#term-occurrence
+     Standoff Property: ../../ontology/glossary.md#concept-standoff-property
+     Preview: ../../ontology/glossary.md#term-preview -->
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #212924;
+    --quiet: #4f5e53;
+    --page: #f3f1e8;
+    --panel: #fffdf7;
+    --line: #d9ded1;
+    --leaf: #25624d;
+    --green: #e8f1e8;
+    --umber: #723f32;
+    --plum: #885178;
+    font: 15px/1.45 system-ui, sans-serif;
+    background: #e8ece5;
+    color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(1080px, 100% - 38px); margin: 35px auto 45px; }
+  h1, h2, h3, p, blockquote { margin: 0; }
+  h1 { font: 500 clamp(2rem, 5vw, 3rem)/1.05 Georgia, serif; }
+  h2 { font-size: 1rem; }
+  h3 { font-size: .88rem; }
+  .intro { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+  .intro p { color: var(--quiet); }
+  .folio {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #c3cbbf;
+    border-radius: 15px;
+    background: var(--page);
+    box-shadow: 0 14px 35px #26382914;
+  }
+  .tabbar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 11px 19px;
+    background: #304b3f; color: #fffdf6;
+    font-size: .86rem;
+  }
+  .tabbar small { margin-left: auto; }
+  .folio-body { min-height: 500px; padding: 22px clamp(14px, 5vw, 60px) 26px; }
+  .paper-text {
+    color: #39392e;
+    font: 1.14rem/1.8 Georgia, serif;
+    max-width: 43ch;
+  }
+  .source { width: max-content; max-width: 100%; }
+  .source-stack { position: relative; }
+  .underlined {
+    position: relative;
+    box-shadow: 0 2px var(--panel), 0 4px var(--leaf);
+    background: #dcebe1;
+  }
+  .entity { text-decoration: underline dashed var(--plum); text-underline-offset: .48em; }
+  .caret {
+    display: inline-block;
+    width: 0; height: 1.15em;
+    border-left: 2px solid #234c3a;
+    vertical-align: -.25em;
+  }
+  .drawer {
+    position: absolute; z-index: 1; top: calc(100% + 19px); left: 0;
+    width: min(740px, 100%);
+    border: 1px solid #abbfac; border-radius: 11px;
+    background: var(--panel);
+    box-shadow: 0 11px 29px #193e2625;
+  }
+  .drawer::before {
+    content: "";
+    position: absolute; top: -6px; left: 2.9rem;
+    width: 10px; height: 10px;
+    transform: rotate(45deg);
+    background: var(--green);
+    border-left: 1px solid #abbfac; border-top: 1px solid #abbfac;
+  }
+  .drawer > header, .compact-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 14px;
+    background: var(--green); border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0;
+  }
+  .drawer > header small, .muted { color: var(--quiet); }
+  .drawer-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.45fr); }
+  .marks { padding: 13px; border-right: 1px solid var(--line); }
+  .mark {
+    display: flex; flex-direction: column; gap: 2px;
+    min-width: 0; margin: 5px 0; padding: 7px 9px;
+    border: 1px solid transparent; border-radius: 6px;
+  }
+  .mark small { color: var(--quiet); }
+  .mark.selected { background: #eaf2e8; border-color: #a3bca7; box-shadow: inset 3px 0 var(--leaf); }
+  .details { padding: 13px 15px 16px; }
+  .details blockquote { margin: 5px 0 8px; font: 1.05rem/1.45 Georgia, serif; }
+  .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; }
+  .control {
+    display: inline-block; max-width: 100%; padding: 4px 7px;
+    border-radius: 5px; border: 1px solid #b9c8ba;
+    background: #f5f7f0; color: #2d4836; font-size: .76rem;
+  }
+  .primary { border-color: #426952; background: #365d49; color: #fff; }
+  .danger { color: var(--umber); }
+  .drawer > footer { padding: 8px 14px; border-top: 1px solid var(--line); color: var(--quiet); font-size: .78rem; }
+  .states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .state { overflow: hidden; border: 1px solid #c6d1c3; border-radius: 10px; background: var(--panel); }
+  .state .inside { padding: 12px; }
+  .state .inside p + p { margin-top: 5px; }
+  .wide { grid-column: 1 / -1; }
+  .advanced { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+  .advanced section { min-width: 0; }
+  .advanced small { display: block; margin-top: 4px; color: var(--quiet); }
+  .field-label { display: block; font-size: .77rem; margin-top: 6px; }
+  .field-value { display: block; margin: 3px 0; padding: 5px 7px; border: 1px solid #c4ccc0; border-radius: 5px; background: white; }
+  .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 50%; background: var(--leaf); }
+  .note { margin-top: 12px; color: var(--quiet); font-size: .8rem; }
+  .following { margin-top: 17px; color: #69685b; }
+  @media (max-width: 700px) {
+    .intro { align-items: start; flex-direction: column; }
+    .drawer { position: relative; top: auto; margin-top: 19px; }
+    .drawer-body, .states, .advanced { grid-template-columns: minmax(0, 1fr); }
+    .marks { border-right: 0; border-bottom: 1px solid var(--line); }
+    .folio-body { min-height: 0; padding: 16px 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div><h1>Annotation Drawer</h1><p>Static design preview · sample Document</p></div>
+  </header>
+  <section class="folio" aria-label="Overlapping annotations at the caret">
+    <header class="tabbar"><strong>Field notes</strong><span>Document</span><small>Saved</small></header>
+    <div class="folio-body">
+      <p class="paper-text">The river was still at dawn. By evening,</p>
+      <div class="source-stack">
+      <p class="paper-text source">the <span class="underlined"><span class="entity">riv<span class="caret" aria-label="Caret"></span>er</span> turned silver</span> beneath the bridge.</p>
+      <section class="drawer" aria-label="Annotations">
+        <header><div><h2>Annotations</h2><small>Three marks at this caret</small></div><span class="control">Close</span></header>
+        <div class="drawer-body">
+          <section class="marks" aria-label="Overlapping marks">
+            <h3>Marks</h3>
+            <div class="mark selected"><strong>Foreground <small>· Selected</small></strong><small>“river turned silver” · 2 segments</small></div>
+            <div class="mark"><strong>Entity reference</strong><small>“river” · River Lune</small></div>
+            <div class="mark"><strong>Note anchor</strong><small>Point · Footnote</small></div>
+          </section>
+          <section class="details" aria-label="Selected annotation">
+            <h3>Foreground <span class="muted">· Segment 1 of 2</span></h3>
+            <blockquote>“river turned silver”</blockquote>
+            <small class="muted">Field notes · Block 2</small>
+            <div class="buttons"><span class="control">Previous segment</span><span class="control">Next segment</span><span class="control">Show in text</span></div>
+            <div class="buttons"><span class="control">← 1 Cell</span><span class="control">1 Cell →</span><span class="control">Advanced settings</span></div>
+            <div class="buttons"><span class="control danger">Remove this segment</span><span class="control danger">Remove whole annotation…</span></div>
+          </section>
+        </div>
+        <footer>↑ ↓ Choose a mark · Tab Move to controls · Esc Close</footer>
+      </section>
+      </div>
+      <p class="paper-text following">Beyond the bridge, the current ran quietly.</p>
+    </div>
+  </section>
+
+  <section class="states" aria-label="Other drawer states">
+    <article class="state"><header class="compact-header"><h2>Empty selection</h2><span class="control">Close</span></header>
+      <div class="inside"><p>No annotations in this selection.</p><div class="buttons"><span class="control primary">Add annotation…</span></div></div>
+    </article>
+    <article class="state"><header class="compact-header"><h2>One mark</h2><span class="control">Close</span></header>
+      <div class="inside"><p><strong>Emphasis</strong> · “at dawn”</p><div class="buttons"><span class="control">← 1 Cell</span><span class="control">1 Cell →</span><span class="control danger">Remove annotation</span></div></div>
+    </article>
+    <article class="state"><header class="compact-header"><h2>Point selected</h2><span class="control">Close</span></header>
+      <div class="inside"><p><strong>Note anchor</strong> · Gap 7</p><p class="muted">Footnote · After affinity</p><div class="buttons"><span class="control">← 1 Cell</span><span class="control">1 Cell →</span></div></div>
+    </article>
+    <article class="state wide"><header class="compact-header"><h2>Advanced settings</h2><span class="muted">Foreground · Segment 1 of 2</span></header>
+      <div class="inside advanced">
+        <section>
+          <h3>Extent in this Block</h3>
+          <small>Scalar gaps, counted from the Block start</small>
+          <div class="field-label">Start gap<span class="field-value">4</span></div>
+          <div class="field-label">End gap (exclusive)<span class="field-value">23</span></div>
+          <div class="buttons"><span class="control primary">Apply extent</span><span class="control">Use captured selection</span></div>
+        </section>
+        <section>
+          <h3>Shared value</h3>
+          <small>Applies to all 2 segments</small>
+          <div class="field-label">Colour<span class="field-value"><i class="swatch" aria-hidden="true"></i>#25624D</span></div>
+          <div class="buttons"><span class="control primary">Apply value</span><span class="control">Cancel value edit</span></div>
+        </section>
+        <section>
+          <h3>Segments</h3>
+          <div class="mark selected"><strong>Field notes · Block 2 <small>· Selected</small></strong><small>“river turned silver” · s-17</small></div>
+          <div class="mark"><strong>Field notes · Block 5</strong><small>“silver ripples” · s-32</small></div>
+          <small>Shared annotation ID · a-08</small>
+        </section>
+      </div>
+    </article>
+  </section>
+  <p class="note">The preview depicts published annotations and the drawer's review states. Its controls are static.</p>
+</main>
+</body>
+</html>

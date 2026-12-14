@@ -350,4 +350,20 @@
     <limitations>Disposable Cabinet and candidate executable. The real workload ceiling and mounted cross-Cabinet transition remain deferred. This prior witness has no accepted-trunk status.</limitations>
     <addresses ref="assertion:SEI.InquiryReviewBoundary" />
   </record>
+  <record id="SEI.DotNetMonitorPointerRoutes" kind="source-observation" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" producer="Annotation Editing I design review" locator="Codex2.Web/wwwroot/Scripts/app/parts/text-add.js:141-169,314-320,346-356,564-576,621-688; Codex2.Web/wwwroot/Scripts/app/modules/speedy/editor-new-2.js:823-857; Codex2.Web/wwwroot/Scripts/app/modules/speedy/monitor-bar.js:271-373; Codex2.Web/wwwroot/Static/Templates/Text/text-editor-2.html:414-421; Codex2.Web/wwwroot/Static/Templates/Text/context-menu.html:3-33">
+    <observed>Native contextmenu and Alt+Space open the draggable monitor. The configured selection callback opens a separate ContextMenu, and the configured Control-click body is commented out. The monitor uses a caret arrow and a side-biased body. The alternate in-flow monitor slot and footer toggle belong to the editor template. Shift-click combines a shift and expansion or contraction in the monitor handlers.</observed>
+    <limitations>Source in the byte-matched .NET archive. No deployed focus, pointer sequence or animation observation.</limitations>
+    <addresses ref="assertion:SEI.AnnotationHistorical" />
+  </record>
+  <record id="SEI.HandMonitorWordAndRow" kind="source-observation" revision="27dbf3825ee8226e8927342a038feeaef8e55208" producer="Annotation Editing I design review" locator="src/assets/codex.css:172-186; src/blocks/document-block.ts:1791-1834; src/blocks/monitor-block.tsx:68-77,202-245,261-304; src/library/standoff-property.ts:85-101,105-119,126-156">
+    <observed>The open monitor is positioned below the cached invoking Cell. Word movement replaces both ends with the adjacent whole word rather than preserving length. A pointer type click toggles row controls without changing the keyboard active index. Keyboard d directly destroys the Property. The pointer delete handler also filters the row.</observed>
+    <limitations>Observed in the pinned client implementation, without replaying the historical application.</limitations>
+    <addresses ref="assertion:SEI.AnnotationHistorical" />
+  </record>
+  <record id="SEI.V1MonitorAnchorAndScopes" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="Annotation Editing I design review" locator="src/input/binding-catalog.ts:38-57; src/input/gateway.ts:628-647; src/rendering/annotation-monitor.tsx:34-102,147-221; src/block-tree/annotation-commands.ts:8-43">
+    <observed>The normal V1 gateway lists left-Cell inclusive range hits and exact gap points at the captured anchor. After opening, it anchors the panel to the selected annotation start, except after a manual drag. Plain list/action arrows navigate with separate scopes. Alt+arrows snap to adjacent whole words, and text inputs keep native editing. The other segment rows in the expanded shared mark are informational, while separate buttons act on the selected segment or the whole annotation.</observed>
+    <limitations>Pinned V1 sources and existing scenario assertions. No fresh runtime qualification.</limitations>
+    <addresses ref="assertion:SEI.AnnotationHistorical" />
+    <addresses ref="assertion:SEI.AnnotationCurrent" />
+  </record>
 </evidence>

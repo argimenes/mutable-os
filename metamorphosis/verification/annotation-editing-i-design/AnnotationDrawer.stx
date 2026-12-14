@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate Semantex layout. Existing component catalogue; proposed controller
+     supplied as a review-only fragment. No production registration.
+     Glossary: ../../ontology/glossary.md#term-occurrence;
+     ../../ontology/glossary.md#concept-standoff-property. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="AnnotationDrawer" controller="AnnotationDrawerController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:AnnotationDrawerOccurrence"/>
+  <stx:realises assertion="assertion:AnnotationDrawerExactEdit"/>
+  <stx:realises assertion="assertion:AnnotationDrawerScopedInput"/>
+  <stx:realises assertion="assertion:AnnotationDrawerTypedFields"/>
+  <stx:presentation>
+    <InstrumentPanel title="Annotations" stx:bind-status="controller.context">
+      <CommandButton label="Close" stx:bind-enabled="controller.closeAvailable" stx:bind-onRun="controller.close"/>
+      <stx:when test="controller.empty">
+        <StatusRegion stx:bind-status="controller.emptyMessage"/>
+        <CommandButton label="Add annotation…" stx:bind-enabled="controller.canAdd" stx:bind-onRun="controller.add"/>
+      </stx:when>
+      <stx:when test="controller.overlap">
+        <StandoffCaptureChoiceList>
+          <stx:each source="controller.marks" as="mark" key="identity">
+            <StandoffCaptureChoiceButton stx:bind-label="mark.label" stx:bind-enabled="mark.enabled" stx:bind-onRun="mark.select"/>
+          </stx:each>
+        </StandoffCaptureChoiceList>
+      </stx:when>
+      <stx:when test="controller.selected">
+        <StatusRegion stx:bind-status="controller.markSummary"/>
+        <SourcePassage stx:bind-quote="controller.sourceText"/>
+        <stx:when test="controller.point">
+          <StatusRegion stx:bind-status="controller.pointSummary"/>
+        </stx:when>
+        <stx:when test="controller.shared">
+          <StatusRegion stx:bind-status="controller.segmentSummary"/>
+          <CommandButton label="Previous segment" stx:bind-enabled="controller.hasPreviousSegment" stx:bind-onRun="controller.previousSegment"/>
+          <CommandButton label="Next segment" stx:bind-enabled="controller.hasNextSegment" stx:bind-onRun="controller.nextSegment"/>
+        </stx:when>
+        <CommandButton label="Show in text" stx:bind-enabled="controller.canReveal" stx:bind-onRun="controller.reveal"/>
+        <CommandButton label="Move earlier one Cell" stx:bind-enabled="controller.canMoveEarlier" stx:bind-onRun="controller.moveEarlier"/>
+        <CommandButton label="Move later one Cell" stx:bind-enabled="controller.canMoveLater" stx:bind-onRun="controller.moveLater"/>
+        <CommandButton label="Advanced settings" stx:bind-enabled="controller.canShowAdvanced" stx:bind-onRun="controller.toggleAdvanced"/>
+        <stx:when test="controller.advanced">
+          <StatusRegion stx:bind-status="controller.identitySummary"/>
+          <CommandButton label="Previous word" stx:bind-enabled="controller.canMovePreviousWord" stx:bind-onRun="controller.movePreviousWord"/>
+          <CommandButton label="Next word" stx:bind-enabled="controller.canMoveNextWord" stx:bind-onRun="controller.moveNextWord"/>
+          <stx:when test="controller.editRange">
+            <InstrumentToolbar>
+              <FilterInput label="Start gap" stx:bind-value="controller.startGap" stx:bind-onInput="controller.setStartGap"/>
+              <FilterInput label="End gap (exclusive)" stx:bind-value="controller.endGap" stx:bind-onInput="controller.setEndGap"/>
+            </InstrumentToolbar>
+            <CommandButton label="Apply extent" stx:bind-enabled="controller.canApplyExtent" stx:bind-onRun="controller.applyExtent"/>
+            <CommandButton label="Use captured selection" stx:bind-enabled="controller.canUseSelection" stx:bind-onRun="controller.useSelection"/>
+          </stx:when>
+          <stx:when test="controller.editValue">
+            <StatusRegion stx:bind-status="controller.valueScope"/>
+            <InstrumentToolbar>
+              <FilterInput label="Value" stx:bind-value="controller.value" stx:bind-onInput="controller.setValue"/>
+            </InstrumentToolbar>
+            <CommandButton label="Apply value" stx:bind-enabled="controller.canApplyValue" stx:bind-onRun="controller.applyValue"/>
+            <CommandButton label="Cancel value edit" stx:bind-enabled="controller.canCancelValue" stx:bind-onRun="controller.cancelValue"/>
+          </stx:when>
+        </stx:when>
+        <stx:when test="controller.shared">
+          <CommandButton label="Remove this segment" stx:bind-enabled="controller.canRemoveSegment" stx:bind-onRun="controller.removeSegment"/>
+          <CommandButton label="Remove whole annotation…" stx:bind-enabled="controller.canRemoveAnnotation" stx:bind-onRun="controller.removeAnnotation"/>
+        </stx:when>
+        <stx:when test="controller.singleSegment">
+          <CommandButton label="Remove annotation" stx:bind-enabled="controller.canRemoveAnnotation" stx:bind-onRun="controller.removeAnnotation"/>
+        </stx:when>
+      </stx:when>
+      <stx:when test="controller.stale">
+        <StatusRegion stx:bind-status="controller.staleMessage"/>
+        <CommandButton label="Refresh from caret" stx:bind-enabled="controller.canRefresh" stx:bind-onRun="controller.refresh"/>
+      </stx:when>
+      <StatusRegion stx:bind-status="controller.feedback"/>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

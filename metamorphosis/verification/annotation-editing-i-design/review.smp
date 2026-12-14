@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Source anchor: ../../ontology/glossary.md#term-source-anchor.
+     Architectural Mandate: ../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="AnnotationEditingIDesignReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANNOTATION-EDITING-I-DESIGN-001" phase="design-review">
+  <semanticate:baseline role="accepted-reference" repository="argimenes/mutable-os" revision="50dd0656ad7d41b6b9a5f18cb63eeaa3b2de6416" tag="repertoire-recovery-ii"/>
+  <semanticate:baseline role="historical-evidence" repository="argimenes/mutable-os" revision="141dc9386a9117e2b9c838a7f24236807cebad4d"/>
+  <semanticate:baseline role="netcore-archive" repository="argimenes/codex.netcore" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539"/>
+  <semanticate:baseline role="hand-coded-comparison" repository="argimenes/speedy-ts" revision="27dbf3825ee8226e8927342a038feeaef8e55208"/>
+  <semanticate:baseline role="retained-v1" repository="argimenes/mutable-os" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba"/>
+  <semanticate:baseline role="context-menu-draft-reference" repository="argimenes/mutable-os" revision="08ab3c948a69fd7108399d3ce69f210d08956c27"/>
+  <semanticate:acknowledgement id="AnnotationEditingIDesignApproval" inResponseTo="RequirementsReading">
+    <semanticate:authority>In the current commissioning thread the Human Architect submitted ANNOTATION-EDITING-I-DESIGN-001 and replied “Confirmed” to the agent's plain-English interpretation that bounded the work to historical comparison and one Semantex Annotation Drawer design review. The confirmation is for design review.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:observation id="AnnotationDrawerHistoricalFindings" inResponseTo="ExcavateAnnotationUI">
+    <semanticate:record>The .NET monitor puts a caret arrow by the source and a draggable inspector beside the editor. Type schemas control value and attribute interactions. The hand-coded monitor anchors below a cached Cell, but its row visibility and keyboard selection are separate. Both hand-coded Codex and retained V1 snap word movements to full adjacent word extents. V1 adds a shared versus selected segment distinction, a scope-aware keyboard route and native history. Its anchor follows the selected annotation start after opening. These decisions were traced in source, with the historical appearance inferred from layout declarations unless a visual witness is cited.</semanticate:record>
+    <semanticate:witness ref="evidence:SEI.DotNetMonitorPointerRoutes" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" locator="../semantic-excavation-i/evidence.xml#SEI.DotNetMonitorPointerRoutes"/>
+    <semanticate:witness ref="evidence:SEI.HandMonitorWordAndRow" revision="27dbf3825ee8226e8927342a038feeaef8e55208" locator="../semantic-excavation-i/evidence.xml#SEI.HandMonitorWordAndRow"/>
+    <semanticate:witness ref="evidence:SEI.V1MonitorAnchorAndScopes" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="../semantic-excavation-i/evidence.xml#SEI.V1MonitorAnchorAndScopes"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/history.md"/>
+  </semanticate:observation>
+  <semanticate:assessment id="AnnotationDrawerExistingAuthority" inResponseTo="DesignAnnotationDrawer" disposition="already-satisfied">
+    <semanticate:obligation>Retain authored Standoff identity and Document owner, history, native persistence and ordinary input.</semanticate:obligation>
+    <semanticate:basis>The accepted SDK already distinguishes header changes, segment placement and removal. Apply these primitives with exact read and write grants. The current occurrence geometry and input gateway are plausible reuse points. Context Menu I remains an independently reviewable draft and supplies an optional approach to the launcher.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="AnnotationDrawerPrerequisites" inResponseTo="DesignAnnotationDrawer" disposition="investigate">
+    <semanticate:obligation>Establish the minimum geometry and provider contract needed for the candidate before commissioning runtime work.</semanticate:obligation>
+    <semanticate:basis>Trace a bounded caret and painted underline clearance read for installed renderers, with a docked path when that value is unavailable. Resolve word boundaries with native semantics and choose only type-owned value and attribute adapters whose lifecycle and authority can be demonstrated. Existing primitive and scoped input facilities justify no proposed Core addition. A native command docked in its original viewing scope suffices for the input profile proposed here.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:proposal id="AnnotationDrawerCandidate" inResponseTo="DesignAnnotationDrawer">
+    <semanticate:meaning>Use one modeless drawer opened below the invoking caret and its live underline stack. Default to the source overlay. When clearance cannot be supplied or the controls cannot fit, dock within the invoking view. Keep the invocation anchored while mark and segment selections change. Disclose missing capabilities. Retain the stock selection, writer, native shortcuts and persistence contracts.</semanticate:meaning>
+    <semanticate:meaning>Register the launch action independently of the drawer keyboard frame. Use a drawer-local, focus-scoped frame only while mounted, with no separately activated Annotation Manager mode. Use the historic whole-word snap as the explicit Previous word and Next word commands. Keep separate native Apply actions for extent and value.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/AnnotationDrawer.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/catalogue.fragment.json"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/candidate.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/preview.html"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-editing-i-design/preview.png"/>
+  </semanticate:proposal>
+  <semanticate:assessment id="AnnotationDrawerFutureCompoundEdit" inResponseTo="ScopeAndCoreProtection" disposition="deferred">
+    <semanticate:obligation>Explore a provider operation requiring coherent shared value and segment changes only if a concrete authored invariant demonstrates the need.</semanticate:obligation>
+    <semanticate:basis>The current value and segment commands already handle ordinary actions. DW-010 records the historic combined Apply and a reconsideration trigger. DW-007 and DW-008 retain the Ghost Text and coupled note holds.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:assessment>
+  <semanticate:review-request id="AnnotationDrawerHumanDesignReview" inResponseTo="ANNOTATION-EDITING-I-DESIGN-001" state="design-review-pending">
+    <semanticate:scope>Review the default overlay with a docked fallback and the proposed choice of word snap versus a length-preserving word displacement. Assess the modeless focus-scoped interaction and the proposed minimum provider needs. Any runtime phase requires a separate construction and qualification decision.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

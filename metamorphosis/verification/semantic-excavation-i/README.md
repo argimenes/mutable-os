@@ -23,7 +23,7 @@ The revised first-tranche recommendation is the tabbed *Masque of the Red Death*
 | Sentence and Block spotlight | [Repertoire](repertoire.xml) · `SEI.Spotlights` | `SEI.DotNetEditor`, `SEI.Reading` | `SEI.ScryCurrent`, `SEI.Standoff` |
 | Scholarly compositions and Folio | [Repertoire](repertoire.xml) · `SEI.ScholarlyCompositions` | `SEI.Keats`, `SEI.Consciousness`, `SEI.Folio` | `SEI.Media`, `SEI.Topology` |
 | Context Menu | [Instruments](instruments.xml) · `SEI.ContextMenu` | `SEI.DotNetEditor`, `SEI.HandInteraction`, `SEI.V1Menu` | `SEI.CurrentCommands` |
-| Annotation editing | [Instruments](instruments.xml) · `SEI.AnnotationHistorical`, `SEI.AnnotationCurrent` | `SEI.DotNetEditor`, `SEI.DotNetClaimPassage`, `SEI.HandInteraction`, `SEI.V1Monitor` | `SEI.Flint`, `SEI.Standoff`, `SEI.CardexWitness` |
+| Annotation editing | [Instruments](instruments.xml) · `SEI.AnnotationHistorical`, `SEI.AnnotationCurrent` · [follow-up source comparison](../annotation-editing-i-design/history.md) | `SEI.DotNetEditor`, `SEI.DotNetClaimPassage`, `SEI.HandInteraction`, `SEI.V1Monitor` | `SEI.Flint`, `SEI.Standoff`, `SEI.CardexWitness` |
 | Scry | [Instruments](instruments.xml) · `SEI.Scry` | `SEI.ScryV1` | `SEI.ScryCurrent`, `SEI.CurrentCommands` |
 | Pipeline Manager | [Instruments](instruments.xml) · `SEI.PipelineManager` | `SEI.Pipeline`, `SEI.CarouselGallery` | `SEI.CurrentCommands`, `SEI.Cardex` |
 | CARDex and Persistent Inquiry | [Instruments](instruments.xml) · `SEI.CardexKnowledge`, `SEI.InquiryReviewBoundary` | `SEI.DotNetAdmin`, `SEI.DotNetClaimExport`, `SEI.DotNetClaimPassage` | `SEI.Cardex`, `SEI.CardexWitness`, `SEI.InquiryCandidate`, `SEI.InquiryWitness` |
