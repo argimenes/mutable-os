@@ -228,7 +228,16 @@ export class DocumentWriter<Scope extends string | null = string> {
         owner.assertReadable();
         return !!owner.#journal.peek('redo');
       },
-      /** Capture content identity for a manual save. Confirmation can arrive after another edit. Ignore acknowledgements older than the last confirmed capture. */
+      /** Capture content identity for a manual save. Confirmation can arrive after another edit. Ignore acknowledgements older than the last confirmed capture.
+       *
+       * Pseudocode
+       * Capture the content state represented by this save and end its typing group.
+       * When the save succeeds, remember the captured state, even if the writer has moved on.
+       * Example: if the save captures “cat” and the author types “s” before it finishes,
+       *   “cats” stays dirty. Undoing back to the saved “cat” makes it clean.
+       * Ignore a completion older than the last acknowledged save. Tell dirty listeners
+       *   only when the current content changes between saved and unsaved.
+       */
       checkpoint() {
         owner.assertReadable();
         const token = owner.#journal.contentToken;
@@ -590,7 +599,16 @@ export class DocumentWriter<Scope extends string | null = string> {
   }
 
   /** Sole entry for new edits and replay. The last owner subscriber may still resolve
-   * Block detail. Terminal resource callbacks run after detail expires, under the same guard. */
+   * Block detail. Terminal resource callbacks run after detail expires, under the same guard.
+   *
+   * Pseudocode
+   * Refuse a command based on a stale revision, or one submitted while another edit publishes.
+   * Keep the writer reserved from admission until the last synchronous observer returns.
+   * If preparation refuses the command, restore the available semantic IDs.
+   * Expire per-Block change details before releasing resources dropped from history.
+   * Example: a listener may inspect a moved mark while handling the edit. A later close
+   *   callback runs after that lookup has expired.
+   */
   #atRevision<R extends Receipt>(expected: number, operation: () => R): R {
     this.assertReadable();
     if (this.#busy) throw Error('mutation during admission or publication');
@@ -649,7 +667,15 @@ export class DocumentWriter<Scope extends string | null = string> {
     if (this.#catalogue.document !== null) throw Error('Expected an independent writer');
     return this.#atRevision(expectedRevision, transfer);
   }
-  /** Admit a graph-owned relationship edit against the owner revision. A split may also truncate a Text Block. Plan both halves before installing either. */
+  /** Admit a graph-owned relationship edit against the owner revision. A split may also truncate a Text Block. Plan both halves before installing either.
+   *
+   * Pseudocode
+   * Prepare the topology change and any accompanying text or mark changes at the same revision.
+   * For a split, stage the left Block without the suffix and check that the new right Block
+   *   contains that exact suffix. Prepare the annotation segments that cross or follow the cut.
+   * After the caller’s final admission check, commit everything as one undoable change.
+   * Return the owner revision and whether an edit was installed.
+   */
   commitStructuralEdit(
     revision: number,
     prepareRelationshipEdit: () => RelationshipEdit | undefined,
@@ -763,7 +789,15 @@ export class DocumentWriter<Scope extends string | null = string> {
   }
 
   /** Replay the owner entry regardless of active text capabilities. A bound editor can
-   * recover native selection only for an entry affecting its own occurrence and Block. */
+   * recover native selection only for an entry affecting its own occurrence and Block.
+   *
+   * Pseudocode
+   * Read the next owner-wide history entry in the requested direction. If there is none, report no change.
+   * Use the inverse edit for undo or the saved forward edit for redo. Publish it as a new revision.
+   * Return saved focus only to the originating scope, or selection to the matching Block and occurrence.
+   * Example: undo can restore a retired paragraph even when invoked by a different panel.
+   *   That panel receives saved focus only if it shares the original scope.
+   */
   #replayHistory(direction: 'undo' | 'redo', origin?: EditOrigin, state?: TextState) {
     if (direction !== 'undo' && direction !== 'redo') throw Error('unknown replay direction');
     const entry = this.#journal.peek(direction);
@@ -825,7 +859,16 @@ export class DocumentWriter<Scope extends string | null = string> {
    * A forward replacement supplies its prepared buffer. Replay translates the
    * saved splice against the current text and stages it here. The kind selects
    * new history or stack traversal. A structure-only edit publishes to graph
-   * and owner observers. A combined edit first notifies the affected Text Block. */
+   * and owner observers. A combined edit first notifies the affected Text Block.
+   *
+   * Pseudocode
+   * For replay, prepare the saved replacement against the current text. For a fresh edit,
+   *   work out whether removed ranges also require a change to their Property membership.
+   * Install the edit, update history and advance the owner revision before notifying anyone.
+   * Then notify text, component, relationship and owner listeners in that order.
+   * Example: when a paragraph splits, its first text listener can already read the new
+   *   paragraph and its moved marks at the committed revision.
+   */
   #installAndPublishEdit(
     edit: Edit,
     kind: CommitKind,
@@ -860,7 +903,14 @@ export class DocumentWriter<Scope extends string | null = string> {
     this.#publishOwnerChange(metadata, wasDirty);
   }
   /** Install the prepared images without callbacks. History, participant revisions and
-   * content identity become coherent before returning. A partial internal failure seals the owner. */
+   * content identity become coherent before returning. A partial internal failure seals the owner.
+   *
+   * Pseudocode
+   * Install text, component values, ownership and local mark changes under the writer’s guard.
+   * Update the Standoff catalogue, stamp revisions and record history before making the edit observable.
+   * If an internal failure interrupts installation, seal the owner and report that it must be reopened.
+   * Example: if a mark index fails after a text write, an observer cannot read a half-installed edit.
+   */
   #installPreparedEdit(
     edit: Edit,
     kind: CommitKind,

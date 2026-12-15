@@ -66,7 +66,14 @@ interface MembershipLifetime {
  * checking ancestry and final cardinality. Each child may be placed only once.
  * Invalid plans throw before activation. Return a replayable relationship edit
  * or undefined when the plan records no placement or retirement. An explicit
- * same-slot placement still records a transition for the two notification phases. */
+ * same-slot placement still records a transition for the two notification phases.
+ *
+ * Pseudocode
+ * Stage only the child lists, parent links and role counts touched by this plan.
+ * Apply placements in order, counting each index after that child has been detached.
+ * Example: a later placement sees the paragraph inserted by an earlier step in the same plan.
+ * Check the final ownership, cardinality and ancestry before handing replay images to the writer.
+ */
 export function prepareOwnershipAssembly(
   plan: Assembly,
   store: AssemblyMembershipStore,
@@ -239,7 +246,14 @@ export function prepareOwnershipAssembly(
 /** Retain exactly the ownership images and activation/notification operations
  * needed by the writer's history entry. Install all reciprocal links before
  * toggling membership. After the writer advances its revision, release all old
- * occurrences before mounting replacements, including in reverse replay. */
+ * occurrences before mounting replacements, including in reverse replay.
+ *
+ * Pseudocode
+ * On commit, install proposed links and activate new Blocks. On undo, restore the original links
+ *   and reactivate retired Blocks. Stamp every touched relationship before delivery.
+ * When a Block changes parents, let the old parent release its occurrence before a new one mounts it.
+ * Retain created and retired nodes while the history entry can still reactivate them.
+ */
 function createAssemblyReplay(
   memberships: Map<GraphNode, MembershipImages>,
   created: Map<string, GraphNode>,

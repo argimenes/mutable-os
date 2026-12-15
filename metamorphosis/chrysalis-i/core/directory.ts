@@ -15,7 +15,14 @@ const SPREAD_CUTOFF = 1024;
 
 /** Replace an inclusive span (also accepts index zero in an empty directory).
  * The usual edit mutates the original array. A large paste builds a directory
- * without passing one argument per page. Callers must retain the return value. */
+ * without passing one argument per page. Callers must retain the return value.
+ *
+ * Pseudocode
+ * Keep the pages before and after the removed span and put the replacement pages between them.
+ * Use splice for a small set of incoming pages. For a large paste, concatenate the three spans
+ *   so each replacement page need not become a separate function argument.
+ * Example: replacing the middle page in [A, B, C] with [X, Y] keeps the same A and C objects.
+ */
 export function replaceDirectoryPageSpan<T>(
   directory: T[],
   firstRemovedIndex: number,

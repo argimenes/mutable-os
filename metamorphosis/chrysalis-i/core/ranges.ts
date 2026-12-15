@@ -17,7 +17,15 @@ import type { AnnotationType, Mark } from '../sdk.ts';
  * when both gaps survive unchanged, a frozen new image if they move, or
  * undefined on registered retirement. A completely replaced segment covers
  * the nonempty replacement by default. Only explicit deletion policy can
- * turn a consumed range into an intentional point. */
+ * turn a consumed range into an intentional point.
+ *
+ * Pseudocode
+ * If the mark is a point inside the cut, use its affinity to choose an edge of the replacement.
+ * If text is inserted at a range boundary, use the type’s start or end inclusion policy.
+ * If the cut consumes a range, keep it on the replacement by default, or apply its retirement
+ *   or deletion policy. For a partial cut, preserve the surviving edges.
+ * Example: replacing all of bold “cat” with “dog” normally leaves “dog” bold.
+ */
 export function projectMarkAcrossReplacement(
   mark: Mark,
   cutStart: number,

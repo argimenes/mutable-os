@@ -92,7 +92,15 @@ export class HistoryJournal {
   // counts publications even when replay returns to a previously saved state.
   /** Retained totals include both stacks. The redo counters measure the subset
    * that a new edit will discard. Replay transfers ownership without changing
-   * total retention. A new edit may coalesce typing, then evict old undo entries. */
+   * total retention. A new edit may coalesce typing, then evict old undo entries.
+   *
+   * Pseudocode
+   * On undo or redo, move the entry between stacks and recover its before or after content identity.
+   * For a new edit, abandon the redo branch and queue the resources it still holds for release.
+   * If adjacent insertions belong to the same typing group, Block and occurrence within the time
+   *   window, extend the last entry. For example, typing “c”, “a”, “t” can yield one undo step.
+   * Otherwise, keep a new entry. Drop the oldest entries when a configured limit is exceeded.
+   */
   recordCommit(
     edit: Edit,
     kind: Command['kind'] | 'move' | 'semantic' | 'component',

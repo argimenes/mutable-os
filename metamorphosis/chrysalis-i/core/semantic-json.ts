@@ -8,7 +8,14 @@
  */
 import type { JsonValue } from '../sdk.ts';
 
-/** Capture JSON without invoking toJSON, dropping undefined fields, or retaining writable caller objects. */
+/** Capture JSON without invoking toJSON, dropping undefined fields, or retaining writable caller objects.
+ *
+ * Pseudocode
+ * Keep valid primitive values. For arrays and plain objects, visit their children, then freeze the copy.
+ * Refuse an invalid value or a reference that leads back to an ancestor.
+ * Example: if an extension supplies { labels: [“draft”] }, later changes to its array leave
+ *   the admitted value as it was when captured.
+ */
 export function captureSemanticValue(value: unknown, ancestors = new Set<object>()): JsonValue {
   if (value === null || typeof value === 'boolean' || typeof value === 'string') return value;
   if (

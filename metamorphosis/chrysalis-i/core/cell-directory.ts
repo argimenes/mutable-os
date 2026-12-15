@@ -122,7 +122,13 @@ export class CellDirectory {
    * reads in that page can reuse their Cells. Allocate slots as needed and
    * freeze only missing identities. With diagnostics, charge search comparisons
    * and each new Cell. The page strategy and its alternatives were measured in
-   * [I1-C](../CONSOLIDATION.md). */
+   * [I1-C](../CONSOLIDATION.md).
+   *
+   * Pseudocode
+   * Find the page containing this scalar. Return its Cell right away if the slot is filled.
+   * Otherwise read that page’s text once and fill its missing slots.
+   * Example: reading “b” can allocate the nearby “c” so a later lookup reuses that object.
+   */
   getOrMaterialiseCell(scalarIndex: number): Cell | undefined {
     if (!Number.isInteger(scalarIndex) || scalarIndex < 0 || scalarIndex >= this.scalarLength) {
       return;
@@ -156,7 +162,14 @@ export class CellDirectory {
    * insertedScalars counts the replacement. Preserve every surviving Cell
    * reference, leave inserted slots empty and repair subsequent page ends.
    * The writer has installed the new text, so copying survivors must use the old
-   * pages. The next lookup can then read the new text at the repaired positions. */
+   * pages. The next lookup can then read the new text at the repaired positions.
+   *
+   * Pseudocode
+   * Take surviving Cell references from the two old boundary pages and place them at their new offsets.
+   * Leave the replacement’s slots empty. Replace the touched pages and repair cumulative ends.
+   * Example: replacing the middle of “abc” with “XY” preserves the original “a” and “c” objects.
+   *   Later reads allocate the Cells for “X” and “Y” from the committed text.
+   */
   reconcileCellsAfterTextReplacement(
     startScalarGap: number,
     removedScalars: number,

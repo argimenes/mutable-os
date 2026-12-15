@@ -324,7 +324,15 @@ export class StandoffCatalogue {
       .sort(this.#comparePropertyOrder);
   }
   /** Read only the target Block and its indexed hits. Half-open range queries exclude a point
-   * at the end; an exact position query includes all points at that gap, including EOF. */
+   * at the end; an exact position query includes all points at that gap, including EOF.
+   *
+   * Pseudocode
+   * Capture the request, then resolve the live Text Block and validate positions in its scalar gaps.
+   * For a whole Block, use the local inventory. For a range or gap, ask the matching local index.
+   * Example: querying gap 4 can find a point at the end of the Block. A range ending at gap 4
+   *   excludes that point because its end is exclusive.
+   * Return each matching segment with its Property, in authored order.
+   */
   query(block: string, supplied: SegmentQuery) {
     // A getter on a caller-supplied interval may release this owner. Finish capturing it
     // before resolving the active target for the final read.
@@ -371,7 +379,14 @@ export class StandoffCatalogue {
       );
   }
   /** Install both directions of membership together. Coordinates install under the same writer guard.
-   * Every index is coherent before the first observer; no user callbacks run here. */
+   * Every index is coherent before the first observer; no user callbacks run here.
+   *
+   * Pseudocode
+   * Remove the old bindings and their membership counts, then install the destination bindings.
+   * Update the header and type indexes under the same writer guard as the Block-local anchors.
+   * Example: a moved segment keeps its identity, and looking it up after publication leads to
+   *   its new Block and the anchor stored there.
+   */
   installSemanticPatch(patch: SemanticPatch) {
     for (const { after } of patch.headers) {
       if (after?.owner.kind === 'document' && !this.#documentTargets.has(after.id)) {
@@ -425,7 +440,15 @@ export class StandoffCatalogue {
     }
   }
   /** Produce reversible membership images for legacy single-range creation and text-driven retirement.
-   * Unchanged and rebound ranges have no catalogue writes. Count retired siblings without reading them. */
+   * Unchanged and rebound ranges have no catalogue writes. Count retired siblings without reading them.
+   *
+   * Pseudocode
+   * For a newly annotated range, prepare its header and binding. For a retired segment, save its old binding.
+   * If the edit retires all segments of a Property, check whether its type permits retiring the header.
+   * Example: deleting the only marked phrase can remove its Property, while deleting one of two
+   *   extents leaves the shared Property available through the other extent.
+   * Moving the endpoints of a surviving mark needs no membership change.
+   */
   prepareLocalMembershipChanges(edit: BlockEdit): SemanticPatch | undefined {
     let patch: SemanticPatch | undefined;
     const retiring = new Map<number, number>();
@@ -572,7 +595,15 @@ export class StandoffCatalogue {
     plan.getOrAddBlockParticipant(state).properties.push({ kind: 'created', after });
   }
   /** Prepare a complete reversible semantic operation against the current owner revision.
-   * Failure leaves the header table, Block indexes, revision and history unchanged. */
+   * Failure leaves the header table, Block indexes, revision and history unchanged.
+   *
+   * Pseudocode
+   * For creation, reserve IDs and prepare the new Property and its extents.
+   * For an existing Property, compare any new value and prepare changes to the affected Blocks.
+   * Example: relocating a segment from paragraph A to paragraph B prepares a departure and an arrival
+   *   with the same segment ID. Removing the last segment follows the annotation type’s removal policy.
+   * Return an edit for the Document writer and report whether the command changed anything.
+   */
   prepareSemanticCommand(command: SemanticCommand) {
     if (command.kind === 'createProperty') {
       const property = this.#host.allocateSemanticId();

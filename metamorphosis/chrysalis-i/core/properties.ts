@@ -137,7 +137,15 @@ export class Properties {
   }
   /** Produce reversible history images only for exceptional boundaries. A pure insertion yields no images.
    * installPropertyChanges will translate the suffix when the writer commits. For a removal, consult endpoints
-   * in the consumed span and the cut edges instead of scanning all Properties. */
+   * in the consumed span and the cut edges instead of scanning all Properties.
+   *
+   * Pseudocode
+   * An insertion can move existing endpoints using their affinities. Return an empty exception list.
+   * For a cut, find endpoints consumed by the cut or affected by its edges.
+   * For each affected mark, apply its type’s policy and save the old and new images where needed.
+   * Example: deleting all the words under a mark may retire it. A mark beyond the cut
+   *   simply shifts with its anchors when the writer installs the edit.
+   */
   planPropertyChangesForReplacement(splice: Splice): PropertyChange[] {
     if (!splice.removedScalars) {
       return [];
@@ -214,7 +222,14 @@ export class Properties {
   }
   /** Install a writer-admitted forward or inverse change set. Detach under old
    * coordinates, translate survivors, then index post-edit handles. All input
-   * IDs and policies must have been admitted before entering this mutation. */
+   * IDs and policies must have been admitted before entering this mutation.
+   *
+   * Pseudocode
+   * Remove changed endpoint memberships using the old positions.
+   * Shift surviving suffix anchors to follow their text, then attach the new endpoints.
+   * Example: after deleting the first word, a mark on the last word moves with it.
+   *   The writer keeps its ID and can use the same installation order for undo.
+   */
   installPropertyChanges(
     changes: readonly PropertyChange[],
     splice: Splice | undefined,

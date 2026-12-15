@@ -3,6 +3,13 @@
  * of registrations. Listeners may withdraw themselves or other listeners
  * during publication. A listener failure is reported without aborting delivery.
  *
+ * Pseudocode
+ * Register a listener for future changes and give its caller a way to withdraw.
+ * When publishing, deliver to listeners that are still registered.
+ * Example: if one listener closes a panel during delivery, skip the panel's
+ * withdrawn registration when its turn arrives. If a listener throws, report
+ * that failure and let the remaining listeners receive the change.
+ *
  * Glossary
  * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  * [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.

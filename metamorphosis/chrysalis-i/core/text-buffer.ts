@@ -227,7 +227,16 @@ export class TextBuffer {
    * string. Reject invalid or reversed gaps and malformed Unicode. Return the
    * inserted scalar count and an installer. Only diagnostics change during
    * preparation. The writer must install once against the same directory state.
-   * The closure itself has no single-use or generation guard. */
+   * The closure itself has no single-use or generation guard.
+   *
+   * Pseudocode
+   * Find the leaves containing the two scalar gaps and check the replacement string.
+   * For a small edit that fits one leaf, prepare that leaf’s new text and coordinates.
+   * If the edit needs new leaves, pack the surviving left text, the insertion and the surviving right text.
+   *   Include a small right neighbour when it fits. Keep untouched leaves and their local indexes.
+   * Return the inserted scalar count and an installer that replaces the affected text,
+   * updates its coordinates and invalidates the cached whole-Block string.
+   */
   prepareTextReplacement(start: number, end: number, inserted: string): PreparedTextReplacement {
     const firstLeaf = this.#findLeafIndexForGap(start, 'scalarEnd');
     let lastLeaf = this.#findLeafIndexForGap(end, 'scalarEnd');

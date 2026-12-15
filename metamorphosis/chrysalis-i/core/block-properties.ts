@@ -52,7 +52,14 @@ function capturePropertyValue(
 /** Capture one entity's complete locally implied slot list before installation or presentation.
  * Intrinsic outputs are terminal defaults. They do not recursively invoke another intrinsic.
  * An absent target, forbidden entity scope or invalid JSON/value refuses the whole list.
- * A known well-formed slot for a different Block capability simply does not apply here. */
+ * A known well-formed slot for a different Block capability simply does not apply here.
+ *
+ * Pseudocode
+ * Ask the entity’s installed type what other presentation slots its value implies.
+ * Validate the whole answer and keep the slots that apply to this Block’s capabilities.
+ * Example: a heading can supply a default size. That size contributes a value without
+ *   starting another chain of implied properties.
+ */
 export function captureIntrinsicContributions(
   registry: InstalledVocabulary,
   capabilities: readonly string[],
@@ -141,7 +148,15 @@ export function admitBlockProperties(
 /** Prepare one edit against an admitted scope. A group replacement occupies the
  * prior slot and keeps its identity. Return the original image for equal values.
  * Work follows this scope's direct descriptors. Ancestors and descendants are
- * resolved separately by readers. */
+ * resolved separately by readers.
+ *
+ * Pseudocode
+ * For removal, find the descriptor by ID and return an image with that entry omitted.
+ * For assignment, validate the type, scope and value, including any entity defaults it implies.
+ * Find the descriptor occupying the same group. If its value is equal, reuse the current image.
+ * Example: choosing a new heading level replaces the existing heading slot and preserves
+ *   its descriptor ID. Setting the same level again gives the writer no change to commit.
+ */
 export function prepareBlockPropertyChange(
   registry: InstalledVocabulary,
   capabilities: readonly string[],

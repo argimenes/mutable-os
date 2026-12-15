@@ -255,7 +255,14 @@ const independentAcquisitions = new WeakMap<IndependentBlock, IndependentAcquisi
 /** Admit an ordinary singleton from typed JSON, using its installed provider. The
  * caller receives the independent authority. Mandatory peers and owner-root types
  * cannot enter this single-Block path. No host, lookup registry for individuals or
- * Document is created. */
+ * Document is created.
+ *
+ * Pseudocode
+ * Resolve the Block’s installed type and check it can stand on its own.
+ * Give the Block a private writer and bind a text editor if its type supplies text.
+ * Example: a standalone paragraph can be edited through this handle before it belongs to a Document.
+ * When adoption succeeds, the same handle reports the new address and its old writer is sealed.
+ */
 /* <site id="graph.admit-independent-block" contributes="assertion:IndependentBlockNativeSemantics"/> */
 export function createIndependentBlock(registry: Registry, record: IndependentBlockRecord): IndependentBlock {
   const node = buildDetachedNode(registry, record, { blockProperties: true }, 'seed-authored', owner => {
@@ -324,7 +331,14 @@ function bindOneWayTransferToMembership(relationship: RelationshipEdit, transfer
   };
 }
 
-/** Admit identities, then edges, then ownership invariants before binding editors. Return the frozen runtime only when those stages succeed. */
+/** Admit identities, then edges, then ownership invariants before binding editors. Return the frozen runtime only when those stages succeed.
+ *
+ * Pseudocode
+ * Admit all Block identities first, so an edge can name a Block that appears later in the input.
+ * Resolve edges and check the ownership forest before binding editors to their owners.
+ * Reserve restored mark and segment IDs, then restore their authored membership.
+ * Return the runtime only after lookup, editing and relationships can read the coherent graph.
+ */
 export function createRuntime(
   registry: Registry,
   graph: Graph,
@@ -547,7 +561,14 @@ export function createRuntime(
             admittedIds.get(encodeBlockIdentity(right.owner, right.id))!,
         );
     },
-    /** Route an owner-relative plan through its writer. Structural history retains node identity, including editors that will reactivate on replay. */
+    /** Route an owner-relative plan through its writer. Structural history retains node identity, including editors that will reactivate on replay.
+     *
+     * Pseudocode
+     * Use the root’s writer to stage the placements and any accompanying text and annotations.
+     * For a split, bind the new right-hand editor only to the exact suffix of the left Block.
+     * Commit against the caller’s revision and return whether anything changed.
+     * If admission fails, close staged editors that never entered the live graph.
+     */
     assemble(root, plan, revision, origin, admit) {
       const { owner } = requireOwnerRoot(root).ref;
       const writer = writers.get(owner)!;
@@ -616,7 +637,16 @@ export function createRuntime(
     },
     /** Offer the same independent node to a Document. Guard both revisions
      * while preparing its topology and Block-owned Standoff. A final receiving
-     * refusal leaves the original writer and all its handles intact. */
+     * refusal leaves the original writer and all its handles intact.
+     *
+     * Pseudocode
+     * Hold both expected revisions while preparing the Block’s receiving address, placement and marks.
+     * If the receiving Document refuses, restore the source node’s address and leave its old ports usable.
+     * Once admitted, seal the source before any receiving listener sees the Block. Publish the new address
+     *   and return a receipt mapping old Standoff handles to their receiving handles.
+     * Example: undoing placement can remove the adopted paragraph from the Document. It stays under
+     *   the receiving writer’s authority and can reappear on redo.
+     */
     /* <site id="graph.adopt-independent-block" contributes="assertion:OneWayIndependentBlockAdoption"/> */
     adoptIndependentBlock(root, block, placement, versions, admit) {
       const { parent, role, index } = placement;

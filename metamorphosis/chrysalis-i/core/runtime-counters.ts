@@ -7,7 +7,13 @@
  */
 import type { Work, Diagnostics } from '../sdk.ts';
 
-/** Start every cumulative count and current gauge at zero for a new host lifetime. */
+/** Start every cumulative count and current gauge at zero for a new host lifetime.
+ *
+ * Pseudocode
+ * Give the runtime fresh work counters and diagnostic gauges, all starting at zero.
+ * The runtime’s writers charge their own operations to these shared objects.
+ * Example: a graph starts counting from zero even if another graph is already open and editing.
+ */
 export function createRuntimeCounters() {
   const work: Work = {
     blockReads: 0,

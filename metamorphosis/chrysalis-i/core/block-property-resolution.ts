@@ -34,7 +34,15 @@ export function selectInheritableBlockProperties(registry: InstalledVocabulary, 
  * Output order compares group strings as UTF-16 code units, independently of host locale.
  * Unknown authored extensions remain in storage and contribute no effect. Known invalid
  * presentation inputs throw before any result escapes. Cost follows local values, parent
- * slots and applicable defaults. No other Blocks or mounted occurrences are consulted. */
+ * slots and applicable defaults. No other Blocks or mounted occurrences are consulted.
+ *
+ * Pseudocode
+ * Fill one slot per group from registered defaults, host defaults and eligible inherited values.
+ * Apply entity-implied defaults, then explicit entity values, then the occurrence’s overrides.
+ * Example: a heading can suggest a size, the Block can supply a size explicitly, and one
+ *   mounted occurrence can display a different size of its own.
+ * Return the winners in group order with their sources so the caller can explain each choice.
+ */
 export function resolveBlockProperties(
   registry: InstalledVocabulary,
   input: BlockPropertyResolutionInput,

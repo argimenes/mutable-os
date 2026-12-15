@@ -121,7 +121,14 @@ export type Entry = Edit & {
    * occurrence. */
   origin?: EditOrigin;
 };
-/** Construct the inverse for undo. Exchange text payloads, Property images and relationship actions without changing the original entry. */
+/** Construct the inverse for undo. Exchange text payloads, Property images and relationship actions without changing the original entry.
+ *
+ * Pseudocode
+ * Exchange each recorded action with its inverse and keep the original entry for redo.
+ * Example: if a split moved a mark to the right Block, undo removes it there, restores
+ *   its saved left extent and returns the right Block’s membership to the pre-split state.
+ * Reverse the recorded catalogue images so related changes unwind in the opposite order.
+ */
 export function invertEditForUndo(edit: Edit): Edit {
   if (edit.component) {
     const { install, restore, publish, retainedUnits } = edit.component;

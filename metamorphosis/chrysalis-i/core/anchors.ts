@@ -208,7 +208,15 @@ export class Anchors {
 
   /** Translate keys >= firstKey by a signed distance in encoded-key units.
    * Whole suffix pages cost one base write each. Only the straddling page
-   * needs individual handle writes. No ID sets or interval nodes are rebuilt. */
+   * needs individual handle writes. No ID sets or interval nodes are rebuilt.
+   *
+   * Pseudocode
+   * Find the first page that can contain an endpoint at or beyond the cutoff.
+   * If the whole page moves, change its base once. If the cutoff falls inside the page,
+   *   move just the handles at or beyond it.
+   * Example: after inserting at the start of a Block, a page of later marks can follow its
+   *   text with one base change while the marks keep their existing handles.
+   */
   translateAnchorSuffix(firstKey: number, keyDelta: number) {
     if (!keyDelta) {
       return;

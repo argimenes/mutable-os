@@ -18,7 +18,15 @@ import { CellDirectory } from './cell-directory.ts';
 
 /** Create a lazy Cell projection of the editor’s current text. A caller may read cells from an
  * earlier listener during publication, before our subscription receives the
- * delta. Both paths advance the same revision cursor exactly once. */
+ * delta. Both paths advance the same revision cursor exactly once.
+ *
+ * Pseudocode
+ * Borrow the editor’s scalar positions and subscribe once. Allocate Cell objects on reads.
+ * If a listener asks for a Cell before this subscription receives the edit, apply the
+ *   editor’s current publication first. Apply each revision at most once.
+ * Example: after an insertion before “B”, the first listener can read the same “B” Cell
+ *   at its new index. Closing the projection drops its pages and the borrowed reader.
+ */
 export function createCellProjection(editor: CellProjectionSource): CellProjection {
   // Clear the source itself at closure. A consumer can keep the empty projection indefinitely.
   let source: CellProjectionSource | undefined = editor;

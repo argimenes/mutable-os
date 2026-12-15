@@ -55,7 +55,15 @@ export class BlockPublication {
     return state.properties.describePropertyDuringPublication(id, delta.splice, changes.get(id));
   }
   /** Install every active participant's delta before the first listener can ask
-   * for another Block's detail. Primary listeners precede additional participants. */
+   * for another Block's detail. Primary listeners precede additional participants.
+   *
+   * Pseudocode
+   * Prepare an immutable change description for the primary Block and each active participant.
+   * Make all descriptions available together, then notify the primary Block first.
+   * Example: the listener for the left half of a split can inspect the right half’s
+   *   change immediately, even before the right half’s listener is called.
+   * The writer expires these lookups after synchronous publication.
+   */
   publishBlockChanges(edit: Edit, baseRevision: number, metadata: OwnerState) {
     const { text } = edit;
     if (!text) return;

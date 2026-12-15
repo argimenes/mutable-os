@@ -115,7 +115,13 @@ export function requireCompatibleRole(
 }
 
 /** Resolve both ends before staging a placement. Movement cannot turn a
- * reference into ownership even when the two endpoint capabilities match. */
+ * reference into ownership even when the two endpoint capabilities match.
+ *
+ * Pseudocode
+ * Find the parent’s outgoing rule for this child and the child’s incoming rule for this parent.
+ * Both rules must describe ownership. Return the pair so the caller can validate and update counts.
+ * Example: an allowed cross-reference to a paragraph is insufficient to place it as a child.
+ */
 export function requireOwnedRoles(parent: GraphNode, role: string, child: GraphNode) {
   const subject = requireCompatibleRole(parent, 'subject', role, child);
   const object = requireCompatibleRole(child, 'object', role, parent);

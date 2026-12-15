@@ -154,7 +154,14 @@ export function createRegistry(): Registry {
   // capabilities its Block actually offers, independent of other registered types.
   const defaultsByCapability = new Map<string, BlockPropertyType[]>();
   return Object.freeze<Registry>({
-    /** Prepare every declaration before publishing any. Freeze policy data while preserving executable extension callbacks by reference. */
+    /** Prepare every declaration before publishing any. Freeze policy data while preserving executable extension callbacks by reference.
+     *
+     * Pseudocode
+     * Read and validate all Block, annotation and Block Property definitions in the proposed batch.
+     * After the last provider call, check the captured keys against one another and the live registry.
+     * Only then install the batch and index its defaults by capability.
+     * Example: if the last annotation is invalid, an earlier Block from this batch stays uninstalled.
+     */
     install(batch) {
       const batchKeys = new Set<string>();
       /** Reserve a validated key in this tentative batch. Reject collisions with earlier entries in the shared namespace. */
@@ -321,7 +328,13 @@ export function createRegistry(): Registry {
     /** Give pre-admission tools a frozen snapshot of the registry's installed Block types.
      * Sort type keys and copy declared labels and roles on demand. The read visits only
      * registered Block definitions and calls no provider policy. Lend the function without
-     * the registry when a tool needs only metadata. */
+     * the registry when a tool needs only metadata.
+     *
+     * Pseudocode
+     * Read the installed definitions in key order and copy their declared capabilities and roles.
+     * Represent an unlimited role maximum as null in the returned metadata.
+     * Example: a tool can show which Block roles are available before a Document admits an instance.
+     */
     /* <site id="registry.describe-installed-block-types" contributes="assertion:PreAdmissionBlockTypologyDiscovery"/> */
     describeBlockTypes() {
       const definitions = [...blocks.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));

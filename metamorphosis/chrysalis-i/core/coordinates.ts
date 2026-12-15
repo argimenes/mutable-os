@@ -128,7 +128,14 @@ export class LeafTextCoordinates {
 
   /** Invert a leaf-local UTF-16 gap. A preceding pair contributes an extra
    * unit only if the gap clears both halves. Reject a gap inside the pair,
-   * a fractional gap or a gap outside the leaf. Only diagnostics change. */
+   * a fractional gap or a gap outside the leaf. Only diagnostics change.
+   *
+   * Pseudocode
+   * Count the supplementary characters whose UTF-16 pairs begin before this gap.
+   * If the gap is between the two units of one pair, refuse it. Otherwise subtract one
+   *   extra unit for each complete pair to get the leaf-local scalar gap.
+   * Example: after “😀” in “A😀B”, UTF-16 gap 3 is scalar gap 2. UTF-16 gap 2 splits “😀”.
+   */
   utf16GapToScalarGap(unitGap: number) {
     const positions = this.#supplementaryPositions;
     const unitLength = this.scalarLength + positions.length;

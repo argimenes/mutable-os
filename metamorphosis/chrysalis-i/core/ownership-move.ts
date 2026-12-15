@@ -17,7 +17,14 @@ import { requireOwnedRoles, type GraphNode } from './graph-node.ts';
  * moving A to index 2 in [A,B,C] produces [B,C,A]. Validate net cardinalities
  * before touching either list. Work follows the two role sequences, declared
  * rules and destination ancestry. The callback charges failed deliveries only.
- * History replay runs in stack order so the saved lists and indices are current. */
+ * History replay runs in stack order so the saved lists and indices are current.
+ *
+ * Pseudocode
+ * Find the child’s current parent and check both roles permit the move.
+ * Validate the net counts after leaving and entering, and reject a move under the child’s own subtree.
+ * Read the destination index after accounting for detachment. A drop into the same slot changes nothing.
+ * Prepare both placements for the writer. On replay, move the same child back to its original slot.
+ */
 export function prepareOwnershipMove(
   child: GraphNode,
   destination: GraphNode,

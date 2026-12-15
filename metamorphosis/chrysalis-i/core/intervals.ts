@@ -174,7 +174,14 @@ export class Intervals {
   }
 
   /** Invoke hit once per range sharing a scalar with [startScalar,endScalar)
-   * or point in that interval. The caller admits a nonempty interval. */
+   * or point in that interval. The caller admits a nonempty interval.
+   *
+   * Pseudocode
+   * Skip branches whose furthest endpoint is already behind the query, and stop when starts reach its end.
+   * Report ranges sharing text with the query and points within it. Check the left boundary separately
+   *   for points that the branch test can skip.
+   * Example: a point at gap 2 is included in [2, 4). A point at gap 4 is outside it.
+   */
   visitOverlappingPropertyIds(startScalar: number, endScalar: number, hit: (id: number) => void) {
     const work = this.#work;
     // Skip a whole branch whose furthest end has already been passed. After

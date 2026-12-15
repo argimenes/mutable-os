@@ -25,12 +25,12 @@
     <locator ref="anchor:workspace.link-restored-native-lease" annotationLine="520" followingLine="521" />
     <locator ref="anchor:workspace.remove-route" annotationLine="548" followingLine="549" />
   </file>
-  <file path="chrysalis-i/core/graph.ts" baselineBlob="689da8d4821758c41e0e7932e23ee49814ccae15" realisationBlob="a7773d80fb42da8b370eddfd0f7bb271ba430ae5" executableSourceSha256="79087f5293cfd533ea2ac66ead3cb6ed712565670017ac548b21f2f2d6154855">
-    <locator ref="anchor:graph.admit-independent-block" annotationLine="259" followingLine="260" />
-    <locator ref="anchor:graph.adopt-independent-block" annotationLine="620" followingLine="621" />
+  <file path="chrysalis-i/core/graph.ts" baselineBlob="689da8d4821758c41e0e7932e23ee49814ccae15" realisationBlob="31493e85e28dfd41ccb04bb57d7b9910ed9f2fc1" executableSourceSha256="7f0c2ecad65df8a4d7bde570884338352b087bf2af3ace5c6770b3510490e118">
+    <locator ref="anchor:graph.admit-independent-block" annotationLine="266" followingLine="267" />
+    <locator ref="anchor:graph.adopt-independent-block" annotationLine="650" followingLine="651" />
   </file>
-  <file path="chrysalis-i/core/registry.ts" baselineBlob="4417a5306e65a178ff1b563574365b010b15461c" realisationBlob="8daf2cde0374f3b557f73b249ae616d2b2dd83d6" executableSourceSha256="4945e2eb1a723e92c2ec76e00b7ce95dab132fc99a03f75253a927a1d74b3b3b">
-    <locator ref="anchor:registry.describe-installed-block-types" annotationLine="325" followingLine="326" />
+  <file path="chrysalis-i/core/registry.ts" baselineBlob="4417a5306e65a178ff1b563574365b010b15461c" realisationBlob="dfd7a91a79599030eea4a44b22112e5de1982f55" executableSourceSha256="ef60797d84ad22993814fb85ee64a7f62d4fe02605ae46571b6ec1767a4ec0c5">
+    <locator ref="anchor:registry.describe-installed-block-types" annotationLine="338" followingLine="339" />
   </file>
   <file path="chrysalis-i/desktop/capabilities.mts" baselineBlob="fc792b72d15fd437ba262c2ba5e9d82334b6fb0e" realisationBlob="36add310f7ea42b831b44ade683f39138d023821" executableSourceSha256="cfd9a1ca705b37679e9630e06646ea29bd1f13d7df899283027e6d882015ccd1">
     <locator ref="anchor:service.guard-scoped-capability-invocation" annotationLine="447" followingLine="448" />

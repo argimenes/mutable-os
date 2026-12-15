@@ -16,7 +16,15 @@ import type { SemanticPatch, SplitPlanning } from './standoff.ts';
  * Visit suffix hits and points at EOF, retaining left-side splice exceptions
  * planned by the ordinary text engine. Refuse an unbound destination or a
  * Block-owned segment that would leave its owner before any installation.
- * Undefined means this split has no semantic transfer. */
+ * Undefined means this split has no semantic transfer.
+ *
+ * Pseudocode
+ * Find marks on the suffix, including points at the old end. A before-affinity point at the cut stays left.
+ * For a mark entirely on the right, carry its segment ID to the new Block and measure from the cut.
+ * If a mark crosses the cut, keep its left segment and add a right segment to the same Property.
+ * Example: splitting marked “red fox” just before “fox” leaves one Property with two extents.
+ * Return both Blocks’ changes and the membership changes for the writer to commit together.
+ */
 export function prepareSplitSegmentEdits(
   catalogue: SplitPlanning,
   left: BlockEdit,

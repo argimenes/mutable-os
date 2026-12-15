@@ -14,7 +14,14 @@ import { Channel } from './subscriptions.ts';
 
 /** Create an isolated writer for one loaded shell. The application shares the
  * interactive Document retention limit of 512 entries. Placement channels
- * belong to the shell that creates them and end on withdrawal or retirement. */
+ * belong to the shell that creates them and end on withdrawal or retirement.
+ *
+ * Pseudocode
+ * Start a writer at the shell’s loaded revision. Offer its checkpoint, replay and commit operations.
+ * Give each observed placement its own channel. Publishing a placement revision wakes that channel.
+ * Example: moving a panel can be undoable and mark the shell dirty even though its Document text
+ *   belongs to a different writer.
+ */
 export function createWorkspaceAuthority(owner: string, registry: Registry, revision: number) {
   const { work, detail } = createRuntimeCounters();
   const writer = new DocumentWriter(owner, registry, work, detail, { revision, historyLimit: 512 });
