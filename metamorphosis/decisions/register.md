@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="capabilities-ii-acceptance"></a>
+**15 December 2026 · Capabilities II typology discovery accepted.** The Human Architect accepted the bounded detached SDK discovery surface at reviewed head `0349541c` and commissioned Ontogenesis II separately. The annotated `capabilities-ii` milestone marks the consolidated baseline. [Acceptance and executable correspondence](../verification/capabilities-ii/acceptance.md)
+
 <a id="capabilities-i-acceptance"></a>
 **15 December 2026 · Capabilities I discovery accepted.** The Human Architect accepted discovery at `5b01be3b` and separately authorised the bounded read-only Block typology view and its three witnesses in CAPABILITIES-II-001. The annotated `capabilities-i` milestone marks the consolidated discovery and the starting point for construction. [Acceptance and baseline](../verification/capabilities-i/acceptance.md)
 
