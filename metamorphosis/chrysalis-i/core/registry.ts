@@ -4,6 +4,7 @@
  *
  * Glossary
  * [Capability](../../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+ * [Typology](../../ontology/glossary.md#term-typology) — Declared capabilities and relationship roles of one versioned Block type.
  * [Relationship role](../../ontology/glossary.md#term-role) — The declaration governing one end of a named edge.
  * [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
  * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
@@ -145,6 +146,7 @@ export function requireBlockPropertyType(
 }
 /** Create an isolated type namespace shared by graphs that receive this registry. */
 export function createRegistry(): Registry {
+  /** Installed Block definitions. Both exact lookup and discovery read this authoritative map. */
   const blocks = new Map<string, BlockType>();
   const annotations = new Map<string, AnnotationType>();
   const blockProperties = new Map<string, BlockPropertyType>();
@@ -310,6 +312,33 @@ export function createRegistry(): Registry {
       for (const definition of admittedAnnotations) {
         annotations.set(definition.key, definition);
       }
+    },
+    /** Give pre-admission tools a frozen snapshot of the registry's installed Block types.
+     * Sort type keys and copy declared labels and roles on demand. The read visits only
+     * registered Block definitions and calls no provider policy. Lend the function without
+     * the registry when a tool needs only metadata. */
+    /* <site id="registry.describe-installed-block-types" contributes="assertion:PreAdmissionBlockTypologyDiscovery"/> */
+    describeBlockTypes() {
+      const definitions = [...blocks.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+      const descriptions = definitions.map(({ key, capabilities, roles }) => {
+        const roleDescriptions = roles.map(({ name, end, kind, peer, min, max }) =>
+          Object.freeze({
+            name,
+            end,
+            kind,
+            peer,
+            min,
+            // JSON has no Infinity. Null explicitly preserves the unbounded rule.
+            max: max === Infinity ? null : max,
+          }),
+        );
+        return Object.freeze({
+          key,
+          capabilities: Object.freeze([...capabilities]),
+          roles: Object.freeze(roleDescriptions),
+        });
+      });
+      return Object.freeze(descriptions);
     },
     /** Return the admitted Block contract or reject an uninstalled key. */
     block(key) {

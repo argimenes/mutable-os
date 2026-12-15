@@ -11,6 +11,9 @@
     <locator ref="anchor:workspace.add-route" annotationLine="479" followingLine="480" />
     <locator ref="anchor:workspace.remove-route" annotationLine="508" followingLine="509" />
   </file>
+  <file path="chrysalis-i/core/registry.ts" baselineBlob="4417a5306e65a178ff1b563574365b010b15461c" realisationBlob="5065238afd88141378006bd5d0a93874b094e12b" executableSourceSha256="37c32c8212ac575c19ff3e6f4395b8b0535f88b4085dce589e7bea025ac38f4d">
+    <locator ref="anchor:registry.describe-installed-block-types" annotationLine="320" followingLine="321" />
+  </file>
   <file path="chrysalis-i/desktop/capabilities.mts" baselineBlob="fc792b72d15fd437ba262c2ba5e9d82334b6fb0e" realisationBlob="36add310f7ea42b831b44ade683f39138d023821" executableSourceSha256="cfd9a1ca705b37679e9630e06646ea29bd1f13d7df899283027e6d882015ccd1">
     <locator ref="anchor:service.guard-scoped-capability-invocation" annotationLine="447" followingLine="448" />
   </file>

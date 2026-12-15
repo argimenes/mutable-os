@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Typology: ../../ontology/glossary.md#term-typology.
+     Cardinality: ../../ontology/glossary.md#term-cardinality.
+     Registration: ../../ontology/glossary.md#term-registration. -->
+<revision id="CapabilitiesII"
+    language="Semantica"
+    version="0.3.1-experimental"
+    baseline="97a152311d3d088c291e282ce77e56f477d5f161">
+  <assertion id="PreAdmissionBlockTypologyDiscovery"
+      concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ApplicationSovereignty"
+      bearer="concept:ChangeAuthor" modality="requirement">
+    <scope>Discovery of installed native Block typologies from the Chrysalis SDK before graph admission.</scope>
+    <when>Local tooling requests registered typology metadata without knowing type keys in advance.</when>
+    <ensures>Return detached machine-readable metadata derived from the registry's installed Block definitions. Include exact versioned type keys, capability labels and endpoint constraints with their actual direction, kind, peer and cardinalities. An extension enters this view by successful native registration. A rejected batch contributes nothing. Reading does not invoke provider handlers, construct an individual, expose registration or execution authority, or assert a live provider or permission. Preserve exact lookup and graph admission.</ensures>
+  </assertion>
+  <scenario id="CapabilitiesII.DetachedTypologyDiscovery"
+      exercises="assertion:PreAdmissionBlockTypologyDiscovery" boundary="authority">
+    <given>A read-only caller and a registry with stock types, plus an independently loaded extension with owned and reference roles and finite and unbounded cardinalities. No live Blocks or presentations have been constructed.</given>
+    <when>Read before and after successful registration, and after rejection of a batch with a duplicate key.</when>
+    <ensures>The new type appears through the same reader as stock types. The JSON-round-trippable image preserves all declared endpoint metadata without executable members or mutable registry references. The earlier image retains its old contents and the failed batch adds nothing.</ensures>
+  </scenario>
+</revision>

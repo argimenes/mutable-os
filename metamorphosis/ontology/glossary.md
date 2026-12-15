@@ -77,7 +77,7 @@ The [Ontogenesis I commission](../verification/ontogenesis-i/commission.md#2-sem
 | Term | Meaning |
 |---|---|
 | <a id="concept-ontogenesis"></a>Ontogenesis | Bringing a runtime individual into existence. An individual can re-enter runtime with its existing identity. |
-| <a id="term-typology"></a>Typology | Classification determining structural and behavioural capabilities. In Chrysalis a versioned Block registry key resolves its declared capabilities and relationship roles. |
+| <a id="term-typology"></a>Typology | Classification determining structural and behavioural capabilities. In Chrysalis a versioned Block registry key resolves its declared capabilities and relationship roles. [Typology discovery](../chrysalis-i/sdk/registration.ts) exposes a detached metadata snapshot before admission. Readiness and permission to act require their own authority. |
 | <a id="term-identification"></a>Identification | Establishing an individual’s identity. Retaining an established identifier and allocating a fresh identifier serve different intents. |
 | <a id="term-identity-qualification"></a>Identity qualification | Giving a local identity its logical ownership context. See [owner](#term-owner) and [Block](#concept-block). Semantica [qualification](#term-qualification) gathers evidence about an obligation. |
 | <a id="term-composition"></a>Composition | Assembling constituents into a coherent structure under the applicable [relationship roles](#term-ownership-membership). |

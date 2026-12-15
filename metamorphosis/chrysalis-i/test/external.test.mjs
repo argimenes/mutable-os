@@ -6,6 +6,7 @@
  * Glossary
  * [Lease](../../ontology/glossary.md#term-lease) — The editor handle granted to a mounted third-party presentation.
  * [Headless editor](../../ontology/glossary.md#term-headless-editor) — A separate runtime handle independent of that occurrence’s lifetime.
+ * [Typology](../../ontology/glossary.md#term-typology) — Versioned Block classification available for inspection before a graph exists.
  * [Package export](../../ontology/glossary.md#term-package-export) — An explicitly exposed consumer entry point.
  * [Unmount](../../ontology/glossary.md#term-unmount) — Dispose one occurrence and revoke the handles and subscriptions it owns.
  */
@@ -153,6 +154,60 @@ test('atomic registration reserves the exact detached provider keys after all ca
   }] }), /duplicate type/);
   assert.equal(registry.annotation(nested.key).label, 'Original');
   assert.throws(() => registry.annotation(outer.key), /unknown annotation/);
+});
+
+/** Exercise discovery as a local tool holding only the public reader. A successful
+ * read must depend on installed metadata alone, even with executable policies present. */
+test('independent extension typologies are discoverable before Block admission', () => {
+  const registry = createRegistry();
+  installFoundation(registry);
+  const { describeBlockTypes } = registry;
+  const before = describeBlockTypes();
+  assert.ok(before.some(description => description.key === types.text));
+
+  const providerKey = 'sample/independent@3';
+  registry.install({ blocks: [{
+    key: providerKey,
+    capabilities: ['sample.parent', 'sample.target'],
+    roles: [
+      { name: 'parts', end: 'subject', kind: 'owned', peer: 'sample.part', min: 0, max: Infinity },
+      { name: 'links', end: 'object', kind: 'reference', peer: 'sample.source', min: 1, max: 3 },
+    ],
+    movableRoles: ['parts'],
+    validateData: () => assert.fail('Discovery invoked a settings validator'),
+    navigation: {
+      enter: () => assert.fail('Discovery entered a navigation domain'),
+      step: () => assert.fail('Discovery stepped through a navigation domain'),
+    },
+  }] });
+
+  const after = describeBlockTypes();
+  const description = after.find(entry => entry.key === providerKey);
+  assert.deepEqual(description, {
+    key: providerKey,
+    capabilities: ['sample.parent', 'sample.target'],
+    roles: [
+      { name: 'parts', end: 'subject', kind: 'owned', peer: 'sample.part', min: 0, max: null },
+      { name: 'links', end: 'object', kind: 'reference', peer: 'sample.source', min: 1, max: 3 },
+    ],
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(after)), after);
+  assert.deepEqual(after.map(entry => entry.key), [...before.map(entry => entry.key), providerKey].sort());
+  assert.equal(describeBlockTypes.install, undefined);
+  const installed = registry.block(providerKey);
+  assert.notEqual(description.capabilities, installed.capabilities);
+  assert.notEqual(description.roles[0], installed.roles[0]);
+  assert.equal(installed.roles[0].max, Infinity);
+  assert.throws(() => { description.roles[0].max = 0; }, TypeError);
+  assert.throws(() => description.capabilities.push('sample.extra'), TypeError);
+  assert.throws(() => after.pop(), TypeError);
+
+  const refusedKey = 'sample/refused@1';
+  assert.throws(() => registry.install({ blocks: [
+    { key: refusedKey, capabilities: [], roles: [] }, installed,
+  ] }), /duplicate type/);
+  assert.deepEqual(describeBlockTypes(), after);
+  assert.throws(() => registry.block(refusedKey), /unknown block type/);
 });
 
 test('a projection releases even a source that ends inside subscription registration', async () => {

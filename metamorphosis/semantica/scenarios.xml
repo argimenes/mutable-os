@@ -1442,4 +1442,9 @@
       late operations on expired targets.
     </ensures>
   </scenario>
+  <scenario id="CapabilitiesII.DetachedTypologyDiscovery" exercises="assertion:PreAdmissionBlockTypologyDiscovery" boundary="authority" origin="revisions/capabilities-ii.xml#CapabilitiesII.DetachedTypologyDiscovery">
+    <given>A read-only caller and a registry with stock types, plus an independently loaded extension with owned and reference roles and finite and unbounded cardinalities. No live Blocks or presentations have been constructed.</given>
+    <when>Read before and after successful registration, and after rejection of a batch with a duplicate key.</when>
+    <ensures>The new type appears through the same reader as stock types. The JSON-round-trippable image preserves all declared endpoint metadata without executable members or mutable registry references. The earlier image retains its old contents and the failed batch adds nothing.</ensures>
+  </scenario>
 </scenarios>

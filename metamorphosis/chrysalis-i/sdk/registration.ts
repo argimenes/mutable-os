@@ -1,7 +1,8 @@
-/** Install provider declarations and nominate navigable children inside a mounted scope.
+/** Install provider declarations, describe installed Block typologies and nominate navigable children.
  *
  * Glossary
  * [Registry](../../ontology/glossary.md#term-registry) — Installed definitions against which instances are admitted.
+ * [Typology](../../ontology/glossary.md#term-typology) — Classification that declares a Block type's capabilities and roles.
  * [Ref](../../ontology/glossary.md#term-ref) — Identifies one Block by its owner and local ID.
  * [Role](../../ontology/glossary.md#term-role) — A named, constrained relationship endpoint.
  */
@@ -92,6 +93,27 @@ export interface BlockType {
   /** Endpoint constraints used to validate owned and reference relationships for this Block type. */
   readonly roles: readonly Role[];
 }
+
+/** A detached endpoint declaration using the same relationship counts as Role. */
+export interface BlockTypologyRole extends Omit<Role, 'max'> {
+  /** Maximum number of matching relationships. Null represents the installed rule's unbounded maximum. */
+  readonly max: number | null;
+}
+
+/** Machine-readable compatibility metadata for one installed Block type. */
+export interface BlockTypologyDescription {
+  /** Exact versioned registry key stored in Block records. */
+  readonly key: string;
+  /** Registered capability labels in declaration order. */
+  readonly capabilities: readonly string[];
+  /** Registered relationship endpoints in declaration order. */
+  readonly roles: readonly BlockTypologyRole[];
+}
+
+/** Read a new frozen metadata snapshot of installed Block types in code-unit key order.
+ * Composition can lend this function on its own to tools preparing a graph. */
+export type BlockTypologyReader = () => readonly BlockTypologyDescription[];
+
 /** Endpoint affinity for inserted text. includeStart/includeEnd determine whether insertion
  * at the respective scalar gap becomes part of the range. */
 export interface AnnotationType {
@@ -135,6 +157,8 @@ export interface RegistrationBatch {
 export interface Registry {
   /** Validate all three type families and publish the entire batch together. Invalid or duplicate definitions fail before publication. */
   install(batch: RegistrationBatch): void;
+  /** Describe installed types without constructing Blocks or lending any registration or execution right. */
+  readonly describeBlockTypes: BlockTypologyReader;
   /** Get the installed Block definition for the exact key. An unknown key raises an error. */
   block(key: string): BlockType;
   /** Look up an available whole-Block meaning. Missing support is explicit to opaque-data readers. */
