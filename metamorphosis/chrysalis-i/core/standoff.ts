@@ -1,4 +1,4 @@
-/** Maintain one Document writer's authored header table, segment membership and type index.
+/** Maintain one writer's authored header table, segment membership and type index.
  * The containing writer installs prepared patches alongside Block-local endpoint changes.
  * Text edits that only move surviving endpoints have no catalogue work.
  *
@@ -14,17 +14,21 @@ import type {
   AnnotationType,
   Mark,
   PropertyChange,
-  SegmentHit,
+  SegmentHit as SDKSegmentHit,
   SegmentPlacement,
   SegmentQuery,
   SemanticCommand,
   StandoffAnchor,
-  StandoffHeader,
-  StandoffProperty,
+  StandoffHeader as SDKStandoffHeader,
+  StandoffProperty as SDKStandoffProperty,
   StandoffSegment,
 } from '../sdk.ts';
 import type { BlockEdit, Edit, TextState } from './document-edit.ts';
 import { requireAdmittedAnchorKind, requireAdmittedPropertyValue } from './registry.ts';
+
+type StandoffHeader = SDKStandoffHeader<number, string | null>;
+type StandoffProperty = SDKStandoffProperty<string | null>;
+type SegmentHit = SDKSegmentHit<number, string | null>;
 
 /** Cache the serialized value/metadata charge when its immutable header is admitted. A text edit
  * that retires the last segment or an inverse that restores it then charges only a numeric lookup.
@@ -184,8 +188,8 @@ interface CatalogueHost {
   resolveAnnotationPolicy(type: string): AnnotationType;
 }
 export class StandoffCatalogue {
-  /** Stable owner of transaction authority. Headers declare their own semantic owner. */
-  readonly document: string;
+  /** Document scope of the writer, or null while authoring one independent Block. */
+  readonly document: string | null;
   /** Writer services borrowed for preparation and indexed reads. */
   readonly #host: CatalogueHost;
   /** Sole header by Property handle. Header changes replace this immutable value. */
@@ -219,7 +223,7 @@ export class StandoffCatalogue {
   }
   /** Borrowed runtime counters. Inventory and joined hits have distinct charges so local work is measurable. */
   #diagnostics: Diagnostics;
-  constructor(document: string, host: CatalogueHost, diagnostics: Diagnostics) {
+  constructor(document: string | null, host: CatalogueHost, diagnostics: Diagnostics) {
     this.document = document;
     this.#host = host;
     const catalogue = this;
@@ -479,21 +483,25 @@ export class StandoffCatalogue {
   }
   /** Prepare one patch for an authored structural assembly. Only the provided
    * staged Block resolver may supply text. Header identities and ranks advance
-   * in the receiving owner and segment ranks stay relative to their header. */
+   * in the receiving owner and segment ranks stay relative to their header. A transfer
+   * caller can record the staged handles in input order for its final receipt. */
   prepareAssemblyStandoff(
     drafts: readonly AssemblyPropertySeed[],
     requireNewTextBlock: CatalogueHost['requireActiveTextBlock'],
+    recordHandles?: (property: number, segments: readonly StandoffSegment[]) => void,
   ): ReturnType<SemanticPlan['prepareOwnerEdit']> | undefined {
     if (!drafts.length) return;
     const plan = new SemanticPlan();
     for (const draft of drafts) {
       const id = this.#host.allocateSemanticId();
-      this.#stagePropertyCreation(plan, {
+      const record = {
         ...draft, id, document: this.document, order: id,
         segments: draft.segments.map((segment, index) => ({
           ...segment, id: index ? this.#host.allocateSemanticId() : id,
         })),
-      }, 'authoring', requireNewTextBlock);
+      };
+      this.#stagePropertyCreation(plan, record, 'authoring', requireNewTextBlock);
+      recordHandles?.(id, record.segments);
     }
     return plan.prepareOwnerEdit();
   }
@@ -510,6 +518,9 @@ export class StandoffCatalogue {
     if (!Number.isSafeInteger(order) || order < 0) throw Error('Invalid Property order');
     const policy = this.#host.resolveAnnotationPolicy(type);
     const supplied = record.owner;
+    if (this.document === null && supplied.kind !== 'block') {
+      throw Error('Independent Standoff must belong to its Block');
+    }
     const owner =
       supplied.kind === 'block'
         ? { kind: 'block' as const, block: supplied.block }

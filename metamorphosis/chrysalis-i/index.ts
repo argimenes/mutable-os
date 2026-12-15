@@ -11,7 +11,7 @@
  */
 export type * from './sdk.ts';
 export { createRegistry } from './core/registry.ts';
-export { createRuntime } from './core/graph.ts';
+export { createIndependentBlock, createRuntime } from './core/graph.ts';
 export { createCellProjection, createCellProjection as materialiseCells } from './core/cells.ts';
 export { readCharacterStandoff } from './sdk.ts';
 export { resolveBlockProperties, selectInheritableBlockProperties } from './core/block-property-resolution.ts';

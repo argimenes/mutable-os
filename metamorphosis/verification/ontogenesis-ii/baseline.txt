@@ -1,0 +1,5 @@
+Node v22.12.0
+Installed standard Text endpoints: content=0, left=0, center=0, right=0
+Owner value: null Refused: invalid or duplicate identity
+Owner value: "document" Refused: invalid ownership root
+Control: same Text typology with an admitted Document root and content edge reads abc.

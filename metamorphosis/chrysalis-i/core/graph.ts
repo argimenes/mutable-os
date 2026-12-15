@@ -13,7 +13,11 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
 import type {
+  BlockAddress,
   BlockAdmissionRecord,
+  BlockAdoptionReceipt,
+  IndependentBlock,
+  IndependentBlockRecord,
   BlockPropertyDescriptor,
   Graph,
   Ref,
@@ -27,10 +31,10 @@ import {
   prepareBlockPropertyChange,
   emptyBlockProperties,
 } from './block-properties.ts';
-import type { OwnerComponentEdit } from './document-edit.ts';
+import type { OwnerComponentEdit, RelationshipEdit } from './document-edit.ts';
 import { requireCompatibleRole, type GraphNode } from './graph-node.ts';
 import { prepareOwnershipMove } from './ownership-move.ts';
-import { prepareOwnershipAssembly } from './structure.ts';
+import { prepareOwnershipAssembly, type AssemblyMembershipStore } from './structure.ts';
 import { createRuntimeCounters } from './runtime-counters.ts';
 import { Channel } from './subscriptions.ts';
 import { DocumentWriter } from './document.ts';
@@ -149,6 +153,177 @@ function admitInitialRelationships(
     from.links.outgoing.set(role, targets);
   }
 }
+/** Cold restoration preserves supplied revisions and marks. Live admission uses a detached seed. */
+type BlockAdmission = 'restore' | 'create' | 'seed-authored';
+
+/** Validate one typed record and return an unlinked node. The caller owns
+ * the address policy and binds any admitted text to its writer afterward. */
+function buildDetachedNode<Owner extends string | null>(
+  registry: Registry,
+  block: Omit<BlockAdmissionRecord, 'owner'> & { readonly owner: Owner },
+  baseline: RuntimeAdmissionBaseline,
+  admission: BlockAdmission,
+  requireAddress: (owner: Owner, id: string) => void,
+): GraphNode<BlockAddress<Owner>> {
+  const { owner, id, type, text, marks, contentRevision, relationshipRevision } = block;
+  const definition = registry.block(type);
+  if (typeof id !== 'string' || !id) throw Error('invalid or duplicate identity');
+  requireAddress(owner, id);
+  // Restored marks and component clocks describe an existing resource. A dynamic
+  // creation starts with the requested text; later Property changes use its writer.
+  const hasText = definition.capabilities.includes('standoff.text');
+  if (hasText ? typeof text !== 'string' || !text.isWellFormed() : text !== undefined) {
+    throw Error('invalid text component');
+  }
+  if (marks !== undefined && (admission !== 'restore' || !hasText || !Array.isArray(marks))) {
+    throw Error('marks require a restored text component');
+  }
+  for (const revision of [contentRevision, relationshipRevision]) {
+    if (
+      revision !== undefined &&
+      (admission !== 'restore' ||
+        !Number.isSafeInteger(revision) ||
+        revision < 0 ||
+        revision > (baseline.revision ?? 0))
+    ) {
+      throw Error('invalid restored Block revision');
+    }
+  }
+  if (!hasText && contentRevision !== undefined) throw Error('content revision requires text');
+  const descriptors = block.properties;
+  if (admission === 'create' && descriptors !== undefined)
+    throw Error('Author Block Properties through the Document edit authority after creation');
+  if (!baseline.blockProperties && descriptors?.length) throw Error('Block Properties disabled');
+  const settings = cloneAndFreezeSettings(block.settings);
+  // Mutable JSON stores editable text at data.text. A second setting with that
+  // name could pass core admission and then disappear when the editor saves.
+  if (hasText && Object.hasOwn(settings, 'text')) {
+    throw Error('Text Block settings reserve text for editable content');
+  }
+  if (definition.validateData && definition.validateData(settings) !== true) {
+    throw Error('Block data rejected by ' + definition.key + ' (invalid settings)');
+  }
+  return {
+    ref: Object.freeze({ owner, id }),
+    def: definition,
+    content:
+      text === undefined
+        ? { kind: 'structural' }
+        : { kind: 'seed', text, marks, revision: contentRevision },
+    relationshipRevision,
+    properties:
+      descriptors === undefined
+        ? emptyBlockProperties
+        : admitBlockProperties(registry, definition.capabilities, 'entity', descriptors),
+    membershipHolds: 0,
+    settings,
+    changes: new Channel(),
+    links: { outgoing: new Map(), counts: new Map() },
+  };
+}
+
+/** Transfer an admitted text seed to its writer. The bound port survives reversible
+ * retirement. Assembly seeds cannot carry marks or restored revision numbers, so their
+ * remaining binding work is internal TextBuffer allocation with validated scalar input. */
+function bindNodeContent<Address extends BlockAddress>(node: GraphNode<Address>, writer: DocumentWriter<string | null>) {
+  const content = node.content;
+  if (content.kind === 'seed') {
+    const editor = writer.bindTextBlockEditor(
+      node.ref,
+      content.text,
+      content.marks,
+      content.revision,
+    );
+    node.content = { kind: 'editor', editor };
+    return editor;
+  }
+}
+
+/** The SDK alone can lend a source handle that names an actual live individual. */
+interface IndependentAcquisition {
+  /** The same identity-bearing node that a receiving graph will install. */
+  readonly node: GraphNode<BlockAddress>;
+  /** Single semantic writer without a Document scope. */
+  readonly writer: DocumentWriter<null>;
+  /** Exact admitted vocabulary, including the annotation policies used by this writer. */
+  readonly registry: Registry;
+  /** Commit the new address and seal old ports without running observer code. */
+  commitAdoption(reference: Ref): void;
+}
+const independentAcquisitions = new WeakMap<IndependentBlock, IndependentAcquisition>();
+
+/** Admit an ordinary singleton from typed JSON, using its installed provider. The
+ * caller receives the independent authority. Mandatory peers and owner-root types
+ * cannot enter this single-Block path. No host, lookup registry for individuals or
+ * Document is created. */
+/* <site id="graph.admit-independent-block" contributes="assertion:IndependentBlockNativeSemantics"/> */
+export function createIndependentBlock(registry: Registry, record: IndependentBlockRecord): IndependentBlock {
+  const node = buildDetachedNode(registry, record, { blockProperties: true }, 'seed-authored', owner => {
+    if (owner !== null) throw Error('An independent Block requires a null owner');
+  });
+  if (node.def.capabilities.includes('owner.root')) throw Error('Expected an ordinary Block typology');
+  for (const role of node.def.roles) {
+    if (role.min > 0) throw Error('missing role: ' + role.name);
+  }
+  const { work, detail } = createRuntimeCounters();
+  const writer = new DocumentWriter(null, registry, work, detail, {});
+  let editor = bindNodeContent(node, writer);
+  let reference: BlockAddress = node.ref;
+  /** Borrow only this still-independent writer. Prior returned ports consult its seal. */
+  function requireIndependentWriter() {
+    const acquisition = independentAcquisitions.get(block);
+    if (!acquisition) throw Error('Independent authority retired');
+    return acquisition.writer;
+  }
+  const block = Object.freeze<IndependentBlock>({
+    get reference() { return reference; },
+    type: node.def.key,
+    get revision() { return requireIndependentWriter().authority.revision; },
+    get editor() {
+      requireIndependentWriter();
+      return editor;
+    },
+    get semantics() { return requireIndependentWriter().authority.semantics; },
+    dispose() {
+      const authority = independentAcquisitions.get(block)?.writer;
+      if (!authority) return;
+      if (authority.busy) throw Error('cannot dispose during admission or publication');
+      independentAcquisitions.delete(block);
+      editor = undefined;
+      authority.beginOwnerClosure();
+      authority.disposeOwnerState();
+    },
+  });
+  independentAcquisitions.set(block, {
+    node,
+    writer,
+    registry,
+    commitAdoption(newReference) {
+      writer.beginOwnerClosure();
+      reference = newReference;
+      independentAcquisitions.delete(block);
+      editor = undefined;
+    },
+  });
+  return block;
+}
+
+/** Reserve the transfer's one irreversible authority transition for first installation.
+ * Later owner-local Undo and Redo replay membership alone. Drop the source closure
+ * before the Document journal retains the relationship edit. */
+function bindOneWayTransferToMembership(relationship: RelationshipEdit, transfer: () => void): RelationshipEdit {
+  let pending: (() => void) | undefined = transfer;
+  return {
+    ...relationship,
+    installMembershipChange() {
+      const commit = pending;
+      pending = undefined;
+      commit?.();
+      relationship.installMembershipChange();
+    },
+  };
+}
+
 /** Admit identities, then edges, then ownership invariants before binding editors. Return the frozen runtime only when those stages succeed. */
 export function createRuntime(
   registry: Registry,
@@ -189,79 +364,19 @@ export function createRuntime(
     }
     return node;
   }
-  /** Validate identity, text capability and settings into an unlinked node. Registration and editor binding belong to later admission stages. */
-  function buildDetachedNode(
-    block: BlockAdmissionRecord,
-    admission: 'restore' | 'create' | 'seed-authored',
-  ): GraphNode {
-    const { owner, id, type, text, marks, contentRevision, relationshipRevision } = block;
-    const definition = registry.block(type);
-    if (
-      typeof owner !== 'string' ||
-      typeof id !== 'string' ||
-      !id ||
-      !owner ||
-      admittedIds.has(encodeBlockIdentity(owner, id))
-    ) {
-      throw Error('invalid or duplicate identity');
-    }
-    // Restored marks and component clocks describe an existing resource. A dynamic
-    // creation starts with the requested text; later Property changes use its writer.
-    const hasText = definition.capabilities.includes('standoff.text');
-    if (hasText ? typeof text !== 'string' || !text.isWellFormed() : text !== undefined) {
-      throw Error('invalid text component');
-    }
-    if (marks !== undefined && (admission !== 'restore' || !hasText || !Array.isArray(marks))) {
-      throw Error('marks require a restored text component');
-    }
-    for (const revision of [contentRevision, relationshipRevision]) {
-      if (
-        revision !== undefined &&
-        (admission !== 'restore' ||
-          !Number.isSafeInteger(revision) ||
-          revision < 0 ||
-          revision > (baseline.revision ?? 0))
-      ) {
-        throw Error('invalid restored Block revision');
+  /** Admit a Block in this graph's owned address space before installing its relationships. */
+  function buildDetachedOwnedNode(block: BlockAdmissionRecord, admission: BlockAdmission) {
+    return buildDetachedNode(registry, block, baseline, admission, (owner, id) => {
+      if (typeof owner !== 'string' || !owner || admittedIds.has(encodeBlockIdentity(owner, id))) {
+        throw Error('invalid or duplicate identity');
       }
-    }
-    if (!hasText && contentRevision !== undefined) throw Error('content revision requires text');
-    const descriptors = block.properties;
-    if (admission === 'create' && descriptors !== undefined)
-      throw Error('Author Block Properties through the Document edit authority after creation');
-    if (!baseline.blockProperties && descriptors?.length) throw Error('Block Properties disabled');
-    const settings = cloneAndFreezeSettings(block.settings);
-    // Mutable JSON stores editable text at data.text. A second setting with that
-    // name could pass core admission and then disappear when the editor saves.
-    if (hasText && Object.hasOwn(settings, 'text')) {
-      throw Error('Text Block settings reserve text for editable content');
-    }
-    if (definition.validateData && definition.validateData(settings) !== true) {
-      throw Error('Block data rejected by ' + definition.key + ' (invalid settings)');
-    }
-    return {
-      ref: Object.freeze({ owner, id }),
-      def: definition,
-      content:
-        text === undefined
-          ? { kind: 'structural' }
-          : { kind: 'seed', text, marks, revision: contentRevision },
-      relationshipRevision,
-      properties:
-        descriptors === undefined
-          ? emptyBlockProperties
-          : admitBlockProperties(registry, definition.capabilities, 'entity', descriptors),
-      membershipHolds: 0,
-      settings,
-      changes: new Channel(),
-      links: { outgoing: new Map(), counts: new Map() },
-    };
+    });
   }
   /** Restore nodes before resolving edges so a reference can target a later record.
    * Root admission establishes the writer independently of node order or text capability. */
   function admitInitialBlocks() {
     for (const block of graph.blocks) {
-      const node = buildDetachedNode(block, 'restore');
+      const node = buildDetachedOwnedNode(block, 'restore');
       if (node.def.capabilities.includes('owner.root')) {
         if (writers.has(node.ref.owner)) {
           throw Error('duplicate owner root');
@@ -288,22 +403,6 @@ export function createRuntime(
     work.listenerFailures++;
   }
 
-  /** Transfer an admitted text seed to its writer. The bound port survives reversible
-   * retirement. Assembly seeds cannot carry marks or restored revision numbers, so their
-   * remaining binding work is internal TextBuffer allocation with validated scalar input. */
-  function bindNodeContent(node: GraphNode, writer: DocumentWriter) {
-    const content = node.content;
-    if (content.kind === 'seed') {
-      const editor = writer.bindTextBlockEditor(
-        node.ref,
-        content.text,
-        content.marks,
-        content.revision,
-      );
-      node.content = { kind: 'editor', editor };
-      return editor;
-    }
-  }
   /** Installation toggles live lookup and the writer's matching text capability together.
    * A first activation reserves the original enumeration slot; replay reuses it. */
   function setBlockActive(node: GraphNode, active: boolean) {
@@ -341,6 +440,30 @@ export function createRuntime(
   function editorIfAvailable(ref: Ref) {
     const content = requireActiveNode(ref).content;
     return content.kind === 'editor' ? content.editor : undefined;
+  }
+
+  /** Stage topology against one Document's real active nodes and writer. Creation
+   * and adoption share role, ancestry, placement, replay and retirement admission. */
+  function prepareDocumentMemberships(
+    owner: string,
+    writer: DocumentWriter,
+    plan: import('../sdk.ts').Assembly,
+    createDetachedBlock: AssemblyMembershipStore['createDetachedBlock'],
+    options: { truncated?: GraphNode; adopted?: GraphNode } = {},
+  ) {
+    return prepareOwnershipAssembly(plan, {
+      getLiveBlock: id => requireActiveNode({ owner, id }),
+      createDetachedBlock,
+      requireRetirableBlock(node) {
+        if (node.content.kind !== 'editor') return;
+        const hits = writer.authority.semantics.query(node.ref.id, { kind: 'block' });
+        if (hits.some(hit => hit.header.owner.kind === 'document')) {
+          throw Error('Move or remove the Document-owned segments before retiring this Block');
+        }
+      },
+      lifetime,
+      countListenerFailure,
+    }, options);
   }
 
   admitInitialBlocks();
@@ -462,35 +585,17 @@ export function createRuntime(
         return editor;
       }
       function prepareMemberships() {
-        return prepareOwnershipAssembly(
-          plan,
-          {
-            getLiveBlock: (id) => requireActiveNode({ owner, id }),
-            createDetachedBlock(block) {
-              const node = buildDetachedNode({ ...block, owner }, plan.standoff ? 'seed-authored' : 'create');
-              if (node.ref.id === destinationId) destination = node;
-              if (plan.standoff?.length && node.content.kind === 'seed') {
-                if (authoredEditors.has(node.ref.id)) throw Error('Duplicate new Text Block');
-                const editor = bindNodeContent(node, writer)!;
-                writer.setEditorActive(editor, false);
-                authoredEditors.set(node.ref.id, editor);
-              }
-              return node;
-            },
-            requireRetirableBlock(node) {
-              if (node.content.kind !== 'editor') return;
-              const hits = writer.authority.semantics.query(node.ref.id, { kind: 'block' });
-              if (hits.some((hit) => hit.header.owner.kind === 'document')) {
-                throw Error(
-                  'Move or remove the Document-owned segments before retiring this Block',
-                );
-              }
-            },
-            lifetime,
-            countListenerFailure,
-          },
-          truncatedBlock,
-        );
+        return prepareDocumentMemberships(owner, writer, plan, block => {
+          const node = buildDetachedOwnedNode({ ...block, owner }, plan.standoff ? 'seed-authored' : 'create');
+          if (node.ref.id === destinationId) destination = node;
+          if (plan.standoff?.length && node.content.kind === 'seed') {
+            if (authoredEditors.has(node.ref.id)) throw Error('Duplicate new Text Block');
+            const editor = bindNodeContent(node, writer)!;
+            writer.setEditorActive(editor, false);
+            authoredEditors.set(node.ref.id, editor);
+          }
+          return node;
+        }, { truncated: truncatedBlock });
       }
       try {
         return writer.commitStructuralEdit(
@@ -507,6 +612,81 @@ export function createRuntime(
         // the new editor active and this release is then a no-op.
         if (destination?.content.kind === 'editor')
           writer.closeInactiveEditor(destination.content.editor);
+      }
+    },
+    /** Offer the same independent node to a Document. Guard both revisions
+     * while preparing its topology and Block-owned Standoff. A final receiving
+     * refusal leaves the original writer and all its handles intact. */
+    /* <site id="graph.adopt-independent-block" contributes="assertion:OneWayIndependentBlockAdoption"/> */
+    adoptIndependentBlock(root, block, placement, versions, admit) {
+      const { parent, role, index } = placement;
+      const { sourceRevision, targetRevision } = versions;
+      const destination = requireOwnerRoot(root);
+      if (!destination.def.capabilities.includes('document')) throw Error('Expected a receiving Document');
+      const source = independentAcquisitions.get(block);
+      if (!source) throw Error('Independent authority retired');
+      const { node, writer: sourceWriter } = source;
+      if (registry !== source.registry) throw Error('Adoption requires the same installed vocabulary');
+      if (!baseline.blockProperties && node.properties.length) throw Error('Block Properties disabled');
+      const { owner } = destination.ref;
+      const originalRef = node.ref;
+      const originalContent = node.content;
+      const reference = Object.freeze({ owner, id: originalRef.id });
+      const writer = writers.get(owner)!;
+      let adopted = false;
+      try {
+        return sourceWriter.runIndependentTransferAtRevision(sourceRevision, () => {
+          const properties = originalContent.kind === 'editor' ? sourceWriter.authority.semantics.properties() : [];
+          const text = originalContent.kind === 'editor' ? originalContent.editor.read() : undefined;
+          const standoff: Array<BlockAdoptionReceipt['standoff'][number]> = [];
+          let receivingEditor: import('../sdk.ts').Editor | undefined;
+          try {
+            const receipt = writer.commitStructuralEdit(targetRevision, () => {
+              if (admittedIds.has(encodeBlockIdentity(owner, reference.id))) {
+                throw Error('Destination Block ID already reserved');
+              }
+              // Only the receiving transaction sees this staged address. The
+              // independent handle still reports its prior address until publication.
+              node.ref = reference;
+              node.content = text === undefined ? { kind: 'structural' } : { kind: 'seed', text };
+              // The staged address is owned and there is no independent editor
+              // in the staged node. The receiver can now plan ordinary membership.
+              const receivingNode = node as GraphNode;
+              const plan = { place: [{ child: reference.id, parent, role, index }] };
+              const relationship = prepareDocumentMemberships(owner, writer, plan, () => {
+                throw Error('Adoption cannot create another Block');
+              }, { adopted: receivingNode })!;
+              receivingEditor = bindNodeContent(receivingNode, writer);
+              if (receivingEditor) writer.setEditorActive(receivingEditor, false);
+              return bindOneWayTransferToMembership(relationship, () => {
+                source.commitAdoption(reference);
+                adopted = true;
+              });
+            }, undefined, undefined, admit, properties.length ? () => writer.prepareAssemblyStandoff(
+              properties,
+              () => receivingEditor,
+              (id, segments) => {
+                const oldProperty = properties[standoff.length];
+                standoff.push(Object.freeze({
+                  from: oldProperty.id, to: id,
+                  segments: Object.freeze(segments.map((segment, offset) =>
+                    Object.freeze({ from: oldProperty.segments[offset].id, to: segment.id }))),
+                }));
+              },
+            ) : undefined);
+            return Object.freeze({ ...receipt, block, reference, standoff: Object.freeze(standoff) });
+          } finally {
+            if (!adopted) {
+              node.ref = originalRef;
+              node.content = originalContent;
+            }
+            if (receivingEditor) writer.closeInactiveEditor(receivingEditor);
+          }
+        });
+      } finally {
+        // Notify old subscribers only after the receiving writer has finalised
+        // publication. It sealed their acquisition before its first observer.
+        if (adopted) sourceWriter.disposeOwnerState();
       }
     },
     /** Validate one move against the post-detachment destination index and net endpoint counts. The writer consumes the reversible installer. The caller receives the owner revision and whether the move changed it. */

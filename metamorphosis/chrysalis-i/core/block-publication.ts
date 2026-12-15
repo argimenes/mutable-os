@@ -7,16 +7,16 @@
  * [Document](../../ontology/glossary.md#concept-document) — Transaction owner.
  * [Delta](../../ontology/glossary.md#term-delta) — A committed Block-local change.
  */
-import type { Delta, Diagnostics, OwnerState, PropertyChange, Work } from '../sdk.ts';
+import type { BlockAddress, Delta, Diagnostics, OwnerState, PropertyChange, Work } from '../sdk.ts';
 import type { BlockEdit, Edit, TextState } from './document-edit.ts';
 
 export class BlockPublication {
   /** Primary participant gets a direct slot on the ordinary single-Block typing path. */
-  #publishing?: Delta;
+  #publishing?: Delta<BlockAddress>;
   /** Allocated only for additional participating Blocks. */
-  #participantDeltas?: Map<TextState, Delta>;
+  #participantDeltas?: Map<TextState, Delta<BlockAddress>>;
   /** Exceptional Mark changes indexed only on the first detail request for that delta. */
-  #changesByPublication?: Map<Delta, Map<number, PropertyChange>>;
+  #changesByPublication?: Map<Delta<BlockAddress>, Map<number, PropertyChange>>;
   /** Borrowed cumulative action and delivery counters. */
   #work: Work;
   /** Borrowed cumulative eligibility counters. */
@@ -33,7 +33,7 @@ export class BlockPublication {
       : this.#participantDeltas?.get(state);
   }
   /** Resolve a local Mark at this revision only while its own Block is publishing. */
-  describePublishedMark(state: TextState, delta: Delta, id: number) {
+  describePublishedMark(state: TextState, delta: Delta<BlockAddress>, id: number) {
     if (
       !delta ||
       (delta !== this.#publishing && delta !== this.#participantDeltas?.get(state)) ||
@@ -61,7 +61,7 @@ export class BlockPublication {
     if (!text) return;
     const revision = metadata.revision;
     /** Capture this target's immutable publication before any observer may request another target's detail. */
-    const makeDelta = (block: BlockEdit): Delta => {
+    const makeDelta = (block: BlockEdit): Delta<BlockAddress> => {
       const { state, properties, splice, headers } = block;
       this.#work.changedSegments += properties.length;
       if (!Object.isFrozen(properties)) {
@@ -78,7 +78,7 @@ export class BlockPublication {
         ...(headers && { headers: Object.freeze(headers) }),
       });
     };
-    const notifyBlock = (state: TextState, delta: Delta) => {
+    const notifyBlock = (state: TextState, delta: Delta<BlockAddress>) => {
       this.#detail.eligibleBlockListeners += state.listeners.size;
       state.listeners.notifyEligibleListeners(
         delta,

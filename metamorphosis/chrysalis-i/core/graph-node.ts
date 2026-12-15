@@ -14,6 +14,7 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — a mounted appearance of a Block, potentially one of several.
  */
 import type {
+  BlockAddress,
   BlockAdmissionRecord,
   BlockType,
   BlockPropertyDescriptor,
@@ -44,7 +45,7 @@ export interface GraphLinks {
 
 /** A structural Block carries no text payload. A text candidate transfers its seed
  * to a bound editor exactly once, discarding the source string and mark descriptors. */
-export type NodeContent =
+export type NodeContent<Address extends BlockAddress = Ref> =
   | {
       /** An authored structural Block with no text capability to bind. */
       readonly kind: 'structural';
@@ -63,13 +64,13 @@ export type NodeContent =
       /** The writer has taken ownership of the seed. */
       readonly kind: 'editor';
       /** Stable text port, including during temporary inactivity while history retains the node. */
-      readonly editor: Editor;
+      readonly editor: Editor<Address>;
     };
 
 /** Stable Block identity shared by active lookup and reversible history. */
-export interface GraphNode {
-  /** Frozen owner-qualified identity. Reactivation returns this same object. */
-  readonly ref: Ref;
+export interface GraphNode<Address extends BlockAddress = Ref> {
+  /** Current frozen address. Only one-way adoption replaces it, on the same individual. */
+  ref: Address;
   /** Registered capabilities, roles and admission policy. */
   readonly def: BlockType;
   /** Validated presentation and provider settings, cloned and frozen at admission. */
@@ -81,7 +82,7 @@ export interface GraphNode {
   /** Allocated on first observation and closed on final retirement or disposal. Ordinary text edits skip it. */
   propertyChanges?: Channel<number>;
   /** Structural or text-specific state. Restored text inputs cease to be retained on binding. */
-  content: NodeContent;
+  content: NodeContent<Address>;
   /** Reversible ownership image shared by move, assembly, admission and lookup. */
   links: GraphLinks;
   /** Owner revision of the most recent relationship change affecting this node,

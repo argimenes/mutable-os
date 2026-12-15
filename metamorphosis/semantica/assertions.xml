@@ -1900,4 +1900,14 @@
     <when>Local tooling requests registered typology metadata without knowing type keys in advance.</when>
     <ensures>Return detached machine-readable metadata derived from the registry's installed Block definitions. Include exact versioned type keys, capability labels and endpoint constraints with their actual direction, kind, peer and cardinalities. An extension enters this view by successful native registration. A rejected batch contributes nothing. Reading does not invoke provider handlers, construct an individual, expose registration or execution authority, or assert a live provider or permission. Preserve exact lookup and graph admission.</ensures>
   </assertion>
+  <assertion id="IndependentBlockNativeSemantics" concerns="concept:SemanticNonEntailment concept:ConservationOfIdentity concept:ExtensionFirstConstruction" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/ontogenesis-ii.xml#IndependentBlockNativeSemantics">
+    <scope>Read a typed JSON singleton for independent admission through the installed native Block vocabulary.</scope>
+    <when>The registered ordinary Block has no mandatory peers and has a null domain owner.</when>
+    <ensures>Admit one live individual under an explicit independent writer lifetime, without establishing a Document, synthetic owner or presentation. Its text and Block-owned Standoff use native revision, anchor validation and coherent publication. Unknown types and missing mandatory peers still refuse admission. Typology inspection grants no authoring access.</ensures>
+  </assertion>
+  <assertion id="OneWayIndependentBlockAdoption" concerns="concept:ConservationOfIdentity concept:ResourceOwnership concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/ontogenesis-ii.xml#OneWayIndependentBlockAdoption">
+    <scope>One-way adoption of an independently edited Block into a compatible receiving Document using the same installed vocabulary.</scope>
+    <when>The holder offers the live individual at its current revision and the receiving writer admits its role, revision and ownership.</when>
+    <ensures>Install the same individual and Block ID with a receiving qualified address. Preserve its authored text, Standoff values and anchors, issuing receiving session handles with explicit correspondence. Before receiving publication expire the independent authority. An ordinary refusal leaves each writer intact. Receiving Undo and Redo change active Document membership without reviving the independent writer.</ensures>
+  </assertion>
 </assertions>

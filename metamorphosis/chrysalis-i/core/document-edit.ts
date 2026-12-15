@@ -5,7 +5,7 @@
  * [Publication](../../ontology/glossary.md#term-publication) — Synchronous observation after all touched records agree.
  * [Text splice](../../ontology/glossary.md#term-splice) — Reversible replacement in one Block.
  */
-import type { Delta, EditOrigin, PropertyChange, Ref, Splice } from '../sdk.ts';
+import type { BlockAddress, Delta, EditOrigin, PropertyChange, Splice } from '../sdk.ts';
 import type { SemanticPatch } from './standoff.ts';
 import type { Channel } from './subscriptions.ts';
 import type { TextBuffer } from './text-buffer.ts';
@@ -20,15 +20,15 @@ export interface TextState {
   contentRevision?: number;
   /** Owner-field subscriptions made through this editor. Terminal retirement withdraws them with their close hooks. */
   ownerSubscriptions: Set<() => void>;
-  /** Stable owner and local Block identity used to target published changes. */
-  ref: Ref;
+  /** Exact address for this editor acquisition. An independent acquisition has no owner. */
+  ref: BlockAddress;
   /** Authoritative text and coordinate directory for this bound Block. */
   buffer: TextBuffer;
   /** Authoritative live standoff records and their indices for this Block, updated with its text
    * before delivery. */
   properties: Properties;
   /** Block-specific subscribers eligible for text or Property deltas affecting this state. */
-  listeners: Channel<Delta>;
+  listeners: Channel<Delta<BlockAddress>>;
 }
 // Only the graph owner constructs these validated, reversible relationship edits.
 export interface RelationshipEdit {

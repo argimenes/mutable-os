@@ -22,10 +22,10 @@ import type {
   History,
   OwnerState,
   Command,
+  BlockAddress,
   Editor,
   AnnotationType,
   PropertyChange,
-  Ref,
   Registry,
   RuntimeAdmissionBaseline,
   Splice,
@@ -90,7 +90,7 @@ function requireActiveTextState(state: TextState) {
  * [State topology](../../atlas/data-structure-passports.md#chrysalis-state-topology).
  * A receipt is issued after synchronous delivery. All ordinary reads and writes
  * through a bound editor must first establish that its owner and Block are live. */
-export class DocumentWriter {
+export class DocumentWriter<Scope extends string | null = string> {
   /** Borrowed type registry used to admit annotation policies before the writer installs ranges. */
   #registry: Registry;
   /** Runtime-wide action and delivery counters shared by all its Document writers. */
@@ -153,17 +153,17 @@ export class DocumentWriter {
   #states = new Set<TextState>();
   /** Weak lookup associating each bound editor with its Block state through deactivation and
    * replay. */
-  #byEditor = new WeakMap<Editor, TextState>();
+  #byEditor = new WeakMap<Editor<BlockAddress>, TextState>();
   /** Borrowed runtime diagnostics for indexing, history retention and subscriber eligibility. */
   #detail: Diagnostics;
   /** Frozen owner-scoped view for querying replay availability and capturing manual-save
    * acknowledgements. */
   readonly history: History;
   /** Public owner port, stable through all changes in Block membership. */
-  readonly authority: DocumentAuthority;
+  readonly authority: DocumentAuthority<Scope>;
   /** Admit the initial publication revision and history policy. Counters are borrowed from the runtime. A restored unsaved owner starts with a distinct saved token. */
   constructor(
-    document: string,
+    document: Scope,
     registry: Registry,
     work: Work,
     detail: Diagnostics,
@@ -187,7 +187,7 @@ export class DocumentWriter {
     this.authority = this.#createDocumentAuthority();
   }
   /** Bind indexed Block lookup, ID reservation and registered type policy to this writer's catalogue. */
-  #createSemanticCatalogue(document: string) {
+  #createSemanticCatalogue(document: Scope) {
     return new StandoffCatalogue(
       document,
       {
@@ -259,9 +259,11 @@ export class DocumentWriter {
     });
   }
   /** Expose the revision-checked command and query ports shared by every Block under this owner. */
-  #createDocumentAuthority(): DocumentAuthority {
+  #createDocumentAuthority(): DocumentAuthority<Scope> {
     const owner = this;
-    return Object.freeze<DocumentAuthority>({
+    // The catalogue captures this writer's scope once and checks it for every
+    // admitted header. Its private history accepts either scope for replay.
+    return Object.freeze<DocumentAuthority<string | null>>({
       get revision() {
         owner.assertReadable();
         return owner.#revision;
@@ -271,7 +273,7 @@ export class DocumentWriter {
         return owner.#hasUnsavedChanges();
       },
       history: this.history,
-      semantics: Object.freeze<DocumentAuthority['semantics']>({
+      semantics: Object.freeze<DocumentAuthority<string | null>['semantics']>({
         headers: (type) => {
           this.assertReadable();
           return this.#catalogue.listHeadersOfType(type);
@@ -315,7 +317,7 @@ export class DocumentWriter {
         this.assertReadable();
         return this.#meta[field].registerListener(receive, close, fail);
       },
-    });
+    }) as DocumentAuthority<Scope>;
   }
   /** Reject a request made through a retained public view after its owner has been disposed. */
   assertReadable() {
@@ -342,12 +344,12 @@ export class DocumentWriter {
     );
   }
   /** Bind a stable Editor to one Block. Validate restored nonempty scalar ranges and owner-wide IDs while populating its indices. Admission errors abort the caller’s admission. */
-  bindTextBlockEditor(
-    ref: Ref,
+  bindTextBlockEditor<Address extends BlockAddress>(
+    ref: Address,
     text: string,
     marks: readonly Mark[] = [],
     contentRevision?: number,
-  ): Editor {
+  ): Editor<Address> {
     const state: TextState = {
       lifetime: 'active',
       ownerSubscriptions: new Set(),
@@ -397,7 +399,7 @@ export class DocumentWriter {
       owner.assertReadable();
       requireActiveTextState(state);
     }
-    const editor = Object.freeze<Editor>({
+    const editor = Object.freeze<Editor<BlockAddress>>({
       target: ref,
       get publishing() {
         requireActiveBlock();
@@ -486,7 +488,8 @@ export class DocumentWriter {
       },
     });
     this.#byEditor.set(editor, state);
-    return editor;
+    // Every delivery for this editor is addressed to its captured state.ref.
+    return editor as Editor<Address>;
   }
   /** Switch a bound editor between live membership and history retention without changing its object identity. */
   setEditorActive(editor: Editor, active: boolean) {
@@ -630,6 +633,7 @@ export class DocumentWriter {
   prepareAssemblyStandoff(
     drafts: readonly import('../sdk.ts').AssemblyPropertySeed[],
     findNewEditor: (block: string) => Editor | undefined,
+    recordHandles?: Parameters<StandoffCatalogue['prepareAssemblyStandoff']>[2],
   ) {
     if (!this.#semanticAuthoring && drafts.length) throw Error('Semantic authoring disabled');
     return this.#catalogue.prepareAssemblyStandoff(drafts, block => {
@@ -637,7 +641,13 @@ export class DocumentWriter {
       const state = editor && this.#byEditor.get(editor);
       if (!state || state.lifetime !== 'retained') throw Error('Standoff seed requires a new Text Block');
       return state;
-    });
+    }, recordHandles);
+  }
+  /** Hold one independent writer's expected revision through receiving admission.
+   * Reentrant writes cannot race the snapshot or the one-way authority transfer. */
+  runIndependentTransferAtRevision<Result extends Receipt>(expectedRevision: number, transfer: () => Result): Result {
+    if (this.#catalogue.document !== null) throw Error('Expected an independent writer');
+    return this.#atRevision(expectedRevision, transfer);
   }
   /** Admit a graph-owned relationship edit against the owner revision. A split may also truncate a Text Block. Plan both halves before installing either. */
   commitStructuralEdit(
