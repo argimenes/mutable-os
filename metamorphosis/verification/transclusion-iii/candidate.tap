@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: lease closure ends dependent readers once and leaves a sibling editor active
+ok 1 - lease closure ends dependent readers once and leaves a sibling editor active
+  ---
+  duration_ms: 115.4905
+  ...
+# Subtest: moving between adjacent mounted paragraphs visits one candidate regardless of sibling count
+ok 2 - moving between adjacent mounted paragraphs visits one candidate regardless of sibling count
+  ---
+  duration_ms: 120.3045
+  ...
+# Subtest: ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+ok 3 - ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+  ---
+  duration_ms: 870.205666
+  ...
+# Subtest: Flint Echo input and Standoff follow one unmounted native Originator and two independent occurrences
+ok 4 - Flint Echo input and Standoff follow one unmounted native Originator and two independent occurrences
+  ---
+  duration_ms: 269.427208
+  ...
+# Subtest: Flint Echo source history and dirty attribution survive downgrade and reference-only Save
+ok 5 - Flint Echo source history and dirty attribution survive downgrade and reference-only Save
+  ---
+  duration_ms: 61.039834
+  ...
+# Subtest: same-Document Flint binding rehoists independently and retires access with its native route
+ok 6 - same-Document Flint binding rehoists independently and retires access with its native route
+  ---
+  duration_ms: 74.21975
+  ...
+# Subtest: a provisional descendant and its parent offsets have no canonical Block selection
+ok 7 - a provisional descendant and its parent offsets have no canonical Block selection
+  ---
+  duration_ms: 228.488875
+  ...
+# Subtest: service Save finalises once for independent registrations and never replays a snapshot
+ok 8 - service Save finalises once for independent registrations and never replays a snapshot
+  ---
+  duration_ms: 122.584792
+  ...
+# Subtest: a binding reader retires with its receiving client while the source peers stay eligible
+ok 9 - a binding reader retires with its receiving client while the source peers stay eligible
+  ---
+  duration_ms: 31.2295
+  ...
+# Subtest: stock native reconstitution retains an unavailable Originator reference and expires live authority
+ok 10 - stock native reconstitution retains an unavailable Originator reference and expires live authority
+  ---
+  duration_ms: 354.48525
+  ...
+# Subtest: typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+ok 11 - typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+  ---
+  duration_ms: 277.308708
+  ...
+# Subtest: non-presented read lease shares current source revisions while refusing all native writes
+ok 12 - non-presented read lease shares current source revisions while refusing all native writes
+  ---
+  duration_ms: 83.720333
+  ...
+# Subtest: a final writer discard retires live and pending readers without preserving unsaved text
+ok 13 - a final writer discard retires live and pending readers without preserving unsaved text
+  ---
+  duration_ms: 51.182958
+  ...
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+ok 14 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 113.245542
+  ...
+# Subtest: headless same-Document Echoes follow native initial state, text, Standoff and source replay
+ok 15 - headless same-Document Echoes follow native initial state, text, Standoff and source replay
+  ---
+  duration_ms: 81.342667
+  ...
+# Subtest: resident cross-Document Echo edits and Standoff belong only to the Originator writer
+ok 16 - resident cross-Document Echo edits and Standoff belong only to the Originator writer
+  ---
+  duration_ms: 18.301125
+  ...
+# Subtest: source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+ok 17 - source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+  ---
+  duration_ms: 43.973709
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2560.39525

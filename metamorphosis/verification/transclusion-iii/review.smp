@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Echo: ../../ontology/glossary.md#term-echo.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Originator: ../../ontology/glossary.md#term-originator. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="TransclusionIII-Review"
+    protocol="Semanticate-IV-draft" from="CodexAgent" to="Architect"
+    inResponseTo="TRANSCLUSION-III-001" phase="review">
+  <semanticate:baseline role="accepted-transclusion-ii-executable" repository="argimenes/mutable-os" revision="134727955cec5ab39d85c350852ca00c6b7fc4c3"/>
+  <semanticate:baseline role="accepted-transclusion-ii-evidence" repository="argimenes/mutable-os" revision="f3a319e129299a5777ec30402242d73482f00f6e"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="70f269953febee4d641ad605d73b22dbe69afa99" tag="transclusion-ii"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="a61601c28d8b31745a72fa30901573c6b04b9295"/>
+
+  <semanticate:acknowledgement id="TransclusionIII-Authority" inResponseTo="TRANSCLUSION-III-001">
+    <semanticate:authority>The commission records the Architect's “All approved! Let's go.” It accepts the reviewed Transclusion II slice and approves ordinary resident Text Echo construction and the three mounted witnesses, together with Loom roadmap and deferred-register maintenance.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="TransclusionIII-Interpretation" inResponseTo="RequirementsReading">
+    <semanticate:meaning>Flint presents existing authored Text and Standoff through a current native Echo. The receiving occurrence owns input and presentation. The Originator's current lease and writer own accepted replacement, local mark creation and history. Reference persistence and live access have different lifetimes.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="TransclusionIII-TransclusionIIConsolidation" inResponseTo="ConsolidateTransclusionII" state="delivered">
+    <semanticate:outcome>Merge 164611cf29cde5a1f6d88ada61c5a1a98b0254d7 preserves the reviewed Transclusion II tree. Main and annotated transclusion-ii identify 70f269953febee4d641ad605d73b22dbe69afa99. The three saved-data witnesses, TypeScript and Semantica checks passed on integration. Accepted reference restoration, exact unloaded reads and scoped reconstruction partially fulfil DW-023.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-ii/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="TransclusionIII-MountedEcho" inResponseTo="MountResidentTextEcho" state="delivered">
+    <semanticate:outcome>Flint issues an occurrence-owned offer from its existing source client and connects the exact authored receiving binding through the Workspace Gateway. The registered Text renderer follows accepted deltas and scopes mounted input to replacement and local Standoff creation. The native source writer retains dirty attribution and replay. Same-Document insertion and cold route restoration use exact current native clients. Unhoisting withdraws its connection and retains the receiving relation. Retired authoring cannot revive across a new source epoch.</semanticate:outcome>
+    <semanticate:bind ref="assertion:MountedResidentTextEcho"/>
+    <semanticate:bind ref="assertion:ResidentEchoWriterAuthority"/>
+    <semanticate:bind ref="assertion:EchoPersistenceByReference"/>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-iii/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-iii/design.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="TransclusionIII-Qualification" inResponseTo="MountedEchoThreeWitnessBudget" state="observed" locator="README.md#three-qualified-witnesses">
+    <semanticate:record>Three baseline gaps distinguished the mounted bypass, missing offer and same-Document refusal. The candidate passed three mounted witnesses and fourteen selected regressions, TypeScript, the stock build and Semantica validation. The witnessed replacement caused no additional whole-text or mark-inventory reads and zero storage calls through the resource storage provider.</semanticate:record>
+    <semanticate:limitation>Disposable native data and the stock Flint tab and renderer paths in jsdom. Native focus and DOM Range ownership were checked. Browser paint and latency were outside this qualification. The separate CARDex late-Claim failure remains recorded. The full route-admission observation file reproduced its existing post-test asynchronous exception on both baseline and candidate.</semanticate:limitation>
+    <semanticate:witness ref="evidence:TransclusionIIIMountedControl" revision="70f269953febee4d641ad605d73b22dbe69afa99" locator="baseline.tap"/>
+    <semanticate:witness ref="evidence:TransclusionIIIMountedWitness" revision="a61601c28d8b31745a72fa30901573c6b04b9295" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:fulfilment id="TransclusionIII-Roadmap" inResponseTo="ReconcileRoadmapAndDeferredWork" state="delivered">
+    <semanticate:outcome>DW-027 is proposed for closure within the commissioned slice. DW-028 remains open. The roadmap records Viewport I and dependent Split View I. DW-029 records the deliberate intra-Block virtualisation deferral and its performance or architectural investigation trigger. Saved read-side Agent Access I remains independent.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+    <semanticate:artifact path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="TransclusionIII-IndependentAcceptance" inResponseTo="TRANSCLUSION-III-001" authority="Architect">
+    <semanticate:status>Submitted for independent architectural review on review/transclusion-iii-mounted-echo. The evidence head identifies the tested executable. Future presentation or authoring construction requires separate commission.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>
