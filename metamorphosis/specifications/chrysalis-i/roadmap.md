@@ -24,7 +24,7 @@ status: authoritative-roadmap
 
 | Waypoint | Scope and dependencies |
 | --- | --- |
-| **Viewport I** | Submitted for independent review. Stock Flint windows the native root content role and keeps demanded and pinned Blocks whole. The Chrome journey covers ordinary scrolling, logical navigation and native authoring, Standoff and a receiving Text Echo. Nested compositions mount inside their hoisted root child. [Review evidence](../../verification/viewport-i/README.md) |
+| **Viewport I** | Accepted for the stock Flint root content role. The Chrome journey covers ordinary scrolling, logical navigation, native authoring, Standoff and receiving Text Echo lifetime. Nested compositions mount inside their hoisted root child. [Acceptance and qualified scope](../../verification/viewport-i/acceptance.md) |
 | **Split View I** | Follows Viewport I. Share one Document runtime, writer, authored BlockGraph, history and dirty state across up to four simultaneous presentations. Start with horizontal or vertical division for two panes and extend the layouts to three or four. Scroll, focus, selection, demanded Blocks, Cells and geometry belong to each pane. Closing a pane releases its own presentation. Layout changes neither author Document content nor create Echo bindings or saved discovery entries. Four is the initial presentation policy. |
 | **Agent Access I** | Its read-side discovery can proceed independently of Viewport I and Split View I when commissioned. Mixed Probe and pane composition and broader Echo typologies are later work. |
 
