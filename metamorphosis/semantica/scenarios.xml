@@ -1467,4 +1467,14 @@
     <when>Call restore and inspect the live graph and authored identity through the SDK.</when>
     <ensures>The owner, Blocks, Standoff, saved revision and authored order survive. Restoration never invokes the installed creator. Disposing the graph retires its issued access.</ensures>
   </scenario>
+  <scenario id="IdentityRealignmentII.LegacyAndCanonicalRoot" exercises="assertion:NativeCanonicalRootCompatibility" boundary="identity" origin="revisions/identity-realignment-ii.xml#IdentityRealignmentII.LegacyAndCanonicalRoot">
+    <given>Two native Documents with the same root-local and constituent IDs under different owners.</given>
+    <when>Open, save and reopen both, then create a fresh native Document through Loom.</when>
+    <ensures>The existing owner and root pair survive and the new owner equals its new root, with coherent content membership.</ensures>
+  </scenario>
+  <scenario id="IdentityRealignmentII.SavedEditionRecovery" exercises="assertion:VerifiedNativeSavedEdition" boundary="persistence" origin="revisions/identity-realignment-ii.xml#IdentityRealignmentII.SavedEditionRecovery">
+    <given>Two verified native saves with an equal local Text ID and separate qualified descriptors.</given>
+    <when>Refuse one edition build after file acknowledgement, retry the verified generation and supersede a delayed build with a later Save.</when>
+    <ensures>Both owners resolve exactly. Unavailable or stale coverage is separate from file success. The latest verified edition alone supplies current data.</ensures>
+  </scenario>
 </scenarios>

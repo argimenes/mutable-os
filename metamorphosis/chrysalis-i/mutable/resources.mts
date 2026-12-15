@@ -286,6 +286,26 @@ export function createResourceService(
       operations--;
     }
   }
+  /** Capture the exact client and its Cabinet before publishing a new binding.
+   * The client and active Cabinet can cancel preparation. A successful host
+   * acknowledgement describes the derivative alone. */
+  async function saveAs(client: ResourceClient, key: string, lifetime?: AbortSignal) {
+    const activation = cabinets.knowledgeActivation;
+    if (!activation || !client.blockBindingScope || !clients.has(client) || client.draft)
+      throw Error('Choose a saved native Document in the active Cabinet');
+    const leaseLifetime = new AbortController();
+    const releaseLeaseObserver = client.lease.onClose(() => leaseLifetime.abort());
+    const negotiation = AbortSignal.any([activation.signal, leaseLifetime.signal, ...(lifetime ? [lifetime] : [])]);
+    operations++;
+    try {
+      negotiation.throwIfAborted();
+      const from = client.lease.captureForDerivation();
+      return await transport.call('save-as', { root: activation.root, key, from }, negotiation);
+    } finally {
+      releaseLeaseObserver();
+      operations--;
+    }
+  }
   /** Copy an external working image through the active Cabinet's native
    * publication authority. Keep the source lease and captured Cabinet interval
    * eligible through negotiation. The host owns effects after installation. */
@@ -346,6 +366,7 @@ export function createResourceService(
     isClient,
     wouldDiscard,
     save,
+    saveAs,
     adopt,
     list,
     get current() {
@@ -376,6 +397,7 @@ export function createResourceService(
     acquire,
     wouldDiscard,
     save,
+    saveAs,
     adopt,
     prepare: cabinets.prepare,
     release: cabinets.release,

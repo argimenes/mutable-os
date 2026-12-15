@@ -121,7 +121,7 @@ test('save records the current target, semantic header, opaque IDs and authored 
   const saved = JSON.parse(capture.bytes);
   assert.deepEqual(saved.standoff, expected);
   assert.deepEqual(
-    saved.blocks.filter((block) => block.id !== 'doc').map((block) => block.rev),
+    saved.blocks.filter((block) => block.id !== saved.root).map((block) => block.rev),
     [3, 4],
   );
   // A later digest must stay dirty when the earlier capture receives its acknowledgement.

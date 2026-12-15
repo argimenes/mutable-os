@@ -197,7 +197,7 @@ test('asset publication, collisions, rejected Save, uncertain acknowledgement, r
   file.blocks.push(
     makeBlock('image', 'legacy/image@1', { url: 'illustration.png', alt: 'ink drawing' }),
   );
-  file.relations.push(relation('plate', 'owned', 'content', 'doc', 'assets', 'image', 1));
+  file.relations.push(relation('plate', 'owned', 'content', file.root, 'assets', 'image', 1));
   let failure = 'flush';
   const { host, external, A, parent, name, bytes } = await fixture(t, file, {
     atStage: (stage) => {

@@ -47,12 +47,14 @@ function createFixture(storage = memoryStorage()) {
       {
         kind: 'assemble',
         create: [{ id: 'line', type: types.text, text: 'one' }],
-        place: [{ child: 'line', parent: 'doc', role: 'content', index: 1 }],
+        place: [{ child: 'line', role: 'content', index: 1 }],
       },
     ],
     ['sample/remove-text@1', { kind: 'assemble', place: [], retire: ['line'] }],
   ]) {
-    commands.register({ key, action: 'structure', args: argumentsOf(), prepare: () => plan });
+    commands.register({ key, action: 'structure', contextual: true, args: argumentsOf(), prepare: (_args, state) => ({
+      ...plan, place: plan.place.map(edge => ({ ...edge, parent: state.root.id })),
+    }) });
   }
   const resolver = createResolver({
     registry,
@@ -113,7 +115,7 @@ test('non-text Document survives first and last text, structural replay, manual 
   assert.equal(file.standoff.length, 0);
   assert.deepEqual(
     file.blocks.map((b) => b.id),
-    ['doc', 'text'],
+    [seed.root, 'text'],
   );
   observer.close();
   doc.close();

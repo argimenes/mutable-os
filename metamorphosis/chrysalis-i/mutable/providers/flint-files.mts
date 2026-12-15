@@ -13,10 +13,11 @@ import { filename } from '../../host/window-controls.mjs';
 /** Bind file commands to one Window and its participant-level resources. The tab owner
  * guards final closure while work or an acknowledged copy awaits handover. */
 export function createFlintFileCommands(
-  tabs: Pick<FlintTabs, 'currentFile' | 'selectStoredBinding' | 'openTab' | 'finishAdoption'>,
-  resources: Pick<ParticipantResources, 'save' | 'adopt' | 'transport'>,
+  tabs: Pick<FlintTabs, 'currentFile' | 'hasSelection' | 'selectStoredBinding' | 'openTab' | 'finishAdoption'>,
+  resources: Pick<ParticipantResources, 'save' | 'saveAs' | 'adopt' | 'transport'>,
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
   signal: AbortSignal,
+  chooseFilename = filename,
 ) {
   /** Save or adopt the selected Document through its file owner. Authored
    * references take part in bytes and history like other Properties. */
@@ -46,7 +47,7 @@ export function createFlintFileCommands(
     try {
       if (t.adopted && t.adopted.revision !== t.client.lease.revision) t.adopted = undefined;
       if (!t.adopted) {
-        const key = await filename(
+        const key = await chooseFilename(
           'Copy to Cabinet · new native filename',
           t.client.name.replace(/\.[^.]*$/, '') + '.chrysalis.ink',
         );
@@ -71,5 +72,31 @@ export function createFlintFileCommands(
       t.busy = false;
     }
   }
-  return { save, adopt };
+  /** Derive from the invoking tab and open a separate client after acknowledgement.
+   * The originating tab and its source writer remain live. */
+  async function saveAs() {
+    const t = tabs.currentFile();
+    const sourceKey = t.client.key;
+    if (!sourceKey || t.client.draft || !t.client.lease.stored || !t.client.blockBindingScope)
+      throw Error('Choose a saved native Document in the active Cabinet');
+    if (t.busy) return;
+    t.busy = true;
+    try {
+      const key = await chooseFilename('Save As · new native filename',
+        sourceKey.replace(/\.(?:ink|json)$/i, '') + '-copy.ink');
+      if (!key) return;
+      signal.throwIfAborted();
+      const receipt = await resources.saveAs(t.client, key, signal);
+      if (signal.aborted) return;
+      const notice = 'Saved ' + receipt.key + (receipt.edition.status === 'current' ? '' : ' · saved search not current');
+      shell.notice(notice);
+      if (tabs.hasSelection() && tabs.currentFile() === t) {
+        await tabs.openTab({ key: receipt.key });
+        await shell.saveLayout();
+      }
+    } finally {
+      t.busy = false;
+    }
+  }
+  return { save, adopt, saveAs };
 }

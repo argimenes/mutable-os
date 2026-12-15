@@ -15,7 +15,8 @@ import type {
   WorkspaceRoute,
   Workspace,
 } from '@metamorphosis/chrysalis-i1/application';
-import type { Ref, InstalledVocabulary } from '../sdk.ts';
+import type { Ref, InstalledVocabulary, RetrievedBlock, RetrievedBlockDescriptor } from '../sdk.ts';
+import type { SavedEditionCoverage } from '../host/saved-editions.mts';
 import type {
   ApplicationGrant,
   Arrangement,
@@ -58,7 +59,18 @@ interface CabinetReplies {
   /** Borrowed contents of a Cabinet file. */ inspect: SelectedFile;
   /** Result of a native reveal request. */ reveal: unknown;
   /** Successful exclusive publication. */ adopt: unknown;
+  /** Independently acknowledged native derivative and its saved coverage. */ 'save-as': DerivedSaveReceipt;
+  /** Exact saved Block lookup in the verified Cabinet, independent of residency. */ 'saved-block': {
+    /** Current, stale or unavailable coverage. */ edition: SavedEditionCoverage;
+    /** Exact requested data when present in the current edition. */ block?: RetrievedBlock | RetrievedBlockDescriptor;
+  };
+  /** Coverage after an explicit build from a verified stored generation. */ 'retry-saved-edition': SavedEditionCoverage;
   /** Immediate children of one folder. */ list: CabinetEntry[];
+}
+export interface DerivedSaveReceipt extends StoredReceipt {
+  /** Exclusive destination filename within the captured Cabinet. */ key: string;
+  /** Canonical identity of the new Document. */ owner: string;
+  /** Independent saved edition outcome for the installed file. */ edition: SavedEditionCoverage;
 }
 export interface CabinetTransport {
   /** Send an ordinary Cabinet operation and receive its operation-specific reply. */ call<
@@ -169,7 +181,7 @@ export interface ResourceAcquisition {
 export interface ParticipantResources
   extends Pick<
     ResourceService,
-    'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'adopt' | 'list'
+    'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'saveAs' | 'adopt' | 'list'
   > {
   /** Borrow a qualified non-presented reader while the receiving client,
    * Cabinet activation and caller lifetime all remain eligible. */
@@ -221,6 +233,8 @@ export interface ResourceService {
     closing: ReadonlySet<string>,
   ): boolean;
   /** Save one native binding. */ save(client: ResourceClient): Promise<void>;
+  /** Derive a saved native client into an unoccupied file in its active Cabinet. */
+  saveAs(client: ResourceClient, key: string, lifetime?: AbortSignal): Promise<DerivedSaveReceipt>;
   /** Publish a new verified binding for an external working copy. */ adopt(
     client: ResourceClient,
     key: string,

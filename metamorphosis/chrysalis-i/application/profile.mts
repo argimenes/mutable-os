@@ -182,18 +182,20 @@ export function relation(
     order,
   };
 }
-/** Seed a Document with one editable Text Block and its owned content edge. The caller
- * chooses when to persist it. */
+/** Seed a fresh Document with a canonical root, one Text Block and an owned content edge.
+ * Existing images are read through their stored root field. The caller chooses when to save. */
+/* <site id="identity.seed-canonical-document-root" contributes="assertion:NativeCanonicalRootCompatibility"/> */
 export function newDocument(owner: string = crypto.randomUUID(), text = ''): DocumentFile {
+  const child = owner === 'text' ? 'text-1' : 'text';
   return {
     format: 'mutable.chrysalis',
     schema: 1,
     kind: 'document',
     owner,
-    root: 'doc',
+    root: owner,
     rev: 0,
-    blocks: [makeBlock('doc', 'core/document@1'), makeBlock('text', 'core/text@1', { text })],
-    relations: [relation('content', 'owned', 'content', 'doc', owner, 'text')],
+    blocks: [makeBlock(owner, 'core/document@1'), makeBlock(child, 'core/text@1', { text })],
+    relations: [relation('content', 'owned', 'content', owner, owner, child)],
     standoff: [],
   };
 }

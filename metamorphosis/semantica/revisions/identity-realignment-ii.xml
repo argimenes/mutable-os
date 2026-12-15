@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Owner-qualified identity: ../../ontology/glossary.md#concept-owner-qualified-identity.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<revision id="IdentityRealignmentII" language="Semantica" version="0.3.1-experimental"
+    baseline="f3026eb3b91f7b994b12f8d05476e8f337d0f0a6">
+  <assertion id="NativeCanonicalRootCompatibility"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Canonical Document identity at native admission, creation and saved publication.</scope>
+    <when>A supported existing image is admitted or a fresh native Document is created.</when>
+    <ensures>Use the envelope owner as canonical external Document identity. Locate the native root with the stored owner and root pair. Preserve both stored fields on ordinary Save and restoration. A fresh seed uses its newly allocated canonical GUID for both owner and root, with coherent local relations.</ensures>
+  </assertion>
+  <assertion id="VerifiedNativeSavedEdition"
+      concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:SemanticNonEntailment"
+      bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Stock Cabinet publication and exact reading of derived saved Block editions.</scope>
+    <when>A native save or explicit verified retry offers a file generation for indexing.</when>
+    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads remain independent of residency and mutation grants.</ensures>
+  </assertion>
+  <scenario id="IdentityRealignmentII.LegacyAndCanonicalRoot"
+      exercises="assertion:NativeCanonicalRootCompatibility" boundary="identity">
+    <given>Two native Documents with the same root-local and constituent IDs under different owners.</given>
+    <when>Open, save and reopen both, then create a fresh native Document through Loom.</when>
+    <ensures>The existing owner and root pair survive and the new owner equals its new root, with coherent content membership.</ensures>
+  </scenario>
+  <scenario id="IdentityRealignmentII.SavedEditionRecovery"
+      exercises="assertion:VerifiedNativeSavedEdition" boundary="persistence">
+    <given>Two verified native saves with an equal local Text ID and separate qualified descriptors.</given>
+    <when>Refuse one edition build after file acknowledgement, retry the verified generation and supersede a delayed build with a later Save.</when>
+    <ensures>Both owners resolve exactly. Unavailable or stale coverage is separate from file success. The latest verified edition alone supplies current data.</ensures>
+  </scenario>
+</revision>

@@ -670,7 +670,7 @@ test('recursively nested Lists traverse in both directions and retain their tree
   const result = navigator.resolve(ref('reeds-text'), { direction: 'right', advance: true });
   assert.deepEqual(
     result.path.map((r) => r.id),
-    ['doc', 'itinerary', 'bank', 'features', 'reeds', 'samples', 'stem', 'stem-text'],
+    [cold.root.id, 'itinerary', 'bank', 'features', 'reeds', 'samples', 'stem', 'stem-text'],
   );
   assert.deepEqual(cold.targets(ref('features'), 'items'), [ref('reeds'), ref('silt')]);
   assert.equal(cold.editor(ref('stem-text')).read(), 'Pressed Stem sample');

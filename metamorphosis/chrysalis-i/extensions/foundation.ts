@@ -28,6 +28,7 @@ import {
   foundationBlockProperties,
   foundationBlockPropertyKeys,
 } from './foundation-block-properties.ts';
+import { validateDocumentProvenance } from './document-origin.ts';
 
 export const types = Object.freeze({
   ...foundationBlockPropertyKeys,
@@ -92,6 +93,7 @@ export function installFoundation(registry: Registry, authoring = true) {
     },
     {
       key: types.document,
+      validateData: validateDocumentProvenance,
       capabilities: [
         'owner.root',
         'document',

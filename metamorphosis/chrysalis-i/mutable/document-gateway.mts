@@ -74,6 +74,11 @@ export function createDocumentGateway(resources: ParticipantResources):
         requireDeliveredClient(client);
         return resources.save(client);
       },
+      async saveAs(client, key, lifetime) {
+        signal.throwIfAborted();
+        requireDeliveredClient(client);
+        return resources.saveAs(client, key, lifetime ? AbortSignal.any([signal, lifetime]) : signal);
+      },
       async adopt(client, key, chooseAsset) {
         signal.throwIfAborted();
         requireDeliveredClient(client);

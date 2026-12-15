@@ -25,7 +25,7 @@ const registry = createRegistry();
 installFoundation(registry);
 installReadingStatus(registry, createViews());
 const saved = newDocument('scholar', 'A🌿 scholarly passage.');
-saved.blocks.find((block) => block.id === 'doc').properties = [
+saved.blocks.find((block) => block.id === saved.root).properties = [
   { id: 'review', type: readingStatus, value: 'reviewed', meta: {} },
   { id: 'ink', type: types.textColour, value: '#703214', meta: {} },
 ];

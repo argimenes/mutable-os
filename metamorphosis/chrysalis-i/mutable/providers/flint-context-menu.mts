@@ -171,7 +171,12 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
         if (children.length) items.push({ id: 'ink/insert', label: 'Insert', glyph: 'plus', kind: 'children', items: () => children });
       }
       if (!discoverOnly) items.push({ id: 'flint/save-as', label: 'Save As…', glyph: 'copy', kind: 'action',
-        unavailable: 'Save As awaits compatible Document identity and searchable projection authority.', run() {} });
+        unavailable: lease.stored ? undefined : 'Save this native Document first.',
+        run(scope) {
+          scope.throwIfAborted();
+          if (pane.hidden || lease.closed) throw Error('The invoking Document is no longer selected');
+          return ctx.execute('resource.save-as');
+        } });
       if (!show({ point: contextMenuPoint(event, element), items, discover: () => discoverContextControls(capture),
         restoreFocus() {
           if (signal.aborted || pane.hidden || !element.isConnected) return;

@@ -32,7 +32,7 @@ const foreground = 'core/text-colour@1';
 const size = 'core/font-size@1';
 const background = 'core/background@1';
 const opaqueType = 'witness/opaque@7';
-const root = { owner: 'saved', id: 'doc' };
+const root = { owner: 'saved', id: 'saved' };
 const text = { owner: 'saved', id: 'text' };
 const wireProperty = (id, type, value) => ({
   id,
@@ -287,7 +287,7 @@ test('general saved index retrieves a structural Block and its provider settings
     const descriptor = await retrieveSavedBlockDescriptor(reader, root, {
       expectedRevision: file.rev,
     });
-    assert.deepEqual(reads, [['block', 'doc']]);
+    assert.deepEqual(reads, [['block', root.id]]);
     if (builder === indexSavedBlocks) {
       assert.equal(descriptor.settings.text, 'a structural setting');
       assert.deepEqual(descriptor.blockProperties, [
@@ -297,8 +297,8 @@ test('general saved index retrieves a structural Block and its provider settings
     } else assert.equal(descriptor, undefined);
     assert.equal(await retrieveAnnotatedBlock(reader, root), undefined);
     assert.deepEqual(reads, [
-      ['block', 'doc'],
-      ['block', 'doc'],
+      ['block', root.id],
+      ['block', root.id],
     ]);
     assert.equal((await retrieveSavedBlockDescriptor(reader, text)).blockProperties[0].value, 1);
   }
