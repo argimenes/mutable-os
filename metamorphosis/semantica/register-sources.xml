@@ -36,6 +36,7 @@
   <adopt path="revisions/transclusion-ii.xml" />
   <adopt path="revisions/transclusion-iii.xml" />
   <adopt path="revisions/viewport-i.xml" />
+  <adopt path="revisions/split-view-i.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

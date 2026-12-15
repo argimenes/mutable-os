@@ -15,12 +15,22 @@ const disk = memoryStorage(), system = memoryStorage();
 const clients = new Map();
 const media = mediaServices();
 let host;
+let workspace;
 let watchedRoutes = 0;
+// Count writes through the stock Document storage port. Seeding the disposable
+// fixture uses disk.replace directly and does not contribute to this count.
+let documentWrites = 0;
 const connections = [];
 
 export async function setup() {
   const services = createResourceService({
-    storage: (_root, internal) => internal ? system : disk,
+    storage: (_root, internal) => internal ? system : {
+      ...disk,
+      replace(...args) {
+        documentWrites++;
+        return disk.replace(...args);
+      },
+    },
     async call(op, body) {
       if (op === 'choices') return [];
       if (op === 'activate') return { id: 'root', name: 'Viewport', choice: 'test', blockBindingScope: scope };
@@ -51,6 +61,7 @@ export async function setup() {
   });
   await desktop.activate('test');
   host = desktop.host;
+  workspace = services.current.workspace;
 }
 
 /** Generate one native Document with short ordinary Blocks, one pre-authored
@@ -86,7 +97,8 @@ export function readNative(key, block) {
   const ref = { owner: lease.owner, id: block };
   const text = lease.type(ref) === 'core/text@1';
   return { revision: lease.revision, dirty: lease.dirty, oldest: lease.oldestUndoableRevision,
-    settings: lease.settings(ref), ref, routes: watchedRoutes,
+    settings: lease.settings(ref), ref, routes: watchedRoutes, documentWrites,
+    epoch: lease.epoch, workspaceRoutes: workspace.routes.length,
     text: text ? lease.editor(ref).read() : undefined,
     standoff: text ? lease.semantics.query(block, { kind: 'block' }).map(hit => hit.segment.anchor) : undefined };
 }

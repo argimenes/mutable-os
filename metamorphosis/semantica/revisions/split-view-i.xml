@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Viewport: ../../ontology/glossary.md#term-viewport.
+     Lease: ../../ontology/glossary.md#term-lease. -->
+<revision id="SplitViewI" language="Semantica" version="0.3.1-experimental"
+    baseline="df5a22cd8fac200b931731c7f28149986e1b367a">
+  <assertion id="SplitViewSharedAuthorship"
+      concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment"
+      bearer="concept:PresentationIndependentAcquisition concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Several transient presentations of one native Document in a Flint tab.</scope>
+    <when>A pane mounts, gains input focus, follows a source transaction or retires.</when>
+    <ensures>Reuse the tab's native Document and shared authored revision, writer, Standoff, history and dirty checkpoint. Each pane owns its viewport, native occurrence lifetimes and logical selection. Only the active input occurrence projects the native browser selection. Eligible dormant selections follow source edits without diverting focus.</ensures>
+    <ensures>Layout and local retirement have presentation effects only. Closing a pane preserves eligible peers, binding identity and the tab's native writer. Later hoisting reads current source state and obtains current dependent access.</ensures>
+  </assertion>
+  <scenario id="SplitViewI.SharedAuthorship"
+      exercises="assertion:SplitViewSharedAuthorship assertion:MountedResidentTextEcho" boundary="coherence">
+    <given>Two Flint panes over one native Document client and a dormant directed selection.</given>
+    <when>Edit Text in one pane, replay history and create Standoff in the other.</when>
+    <ensures>Both panes show the accepted Text and Standoff. The dormant selection follows native edits. One lease, revision, history and authored dirty state account for the changes.</ensures>
+  </scenario>
+  <scenario id="SplitViewI.IndependentDemand"
+      exercises="assertion:SplitViewSharedAuthorship assertion:ViewportWholeBlockPresentation" boundary="coherence">
+    <given>Two visible sibling panes in a Document with more logical Blocks than fit.</given>
+    <when>Scroll independently, navigate into an absent child and switch active input between panes.</when>
+    <ensures>Each viewport maintains its own demand and input pins. Native logical navigation raises the eligible child and the selected pane's directed caret or selection restores without synchronising scroll.</ensures>
+  </scenario>
+  <scenario id="SplitViewI.PaneRetirement"
+      exercises="assertion:SplitViewSharedAuthorship assertion:ViewportWholeBlockPresentation assertion:EchoPersistenceByReference" boundary="lifetime">
+    <given>A single tab with an already mounted native Document showing a Text Block.</given>
+    <when>Use both two-pane arrangements, add panes to the initial limit of four and retire them while one survives.</when>
+    <ensures>Each removed occurrence retires independently. The original surviving mount and native Document remain active. Current authored content, Standoff, route and history survive pane-only operations.</ensures>
+  </scenario>
+</revision>

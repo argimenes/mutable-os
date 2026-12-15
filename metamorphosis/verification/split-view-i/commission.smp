@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SPLIT-VIEW-I-001" protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant" to="CodexAgent" status="approved-bounded-construction">
+
+  <semanticate:context>
+    <semanticate:title>Split View I — Independent Presentations, Shared Authorship</semanticate:title>
+    <semanticate:authority>
+      Human Architect decision, 15 December 2026: the Architect was asked to
+      approve Viewport I's acceptance, the plain-language interpretation of
+      Split View I and the proposed three-witness qualification budget.
+      The Architect answered, “All approved.”
+      Both human gates are satisfied for the interpretation and budget below.
+      This commission authorises consolidation of the reviewed Viewport I
+      candidate, followed by bounded Split View I construction and qualification.
+      The independent Viewport I review was documentary and selected-source
+      review, not an independent execution of the reported tests.
+    </semanticate:authority>
+    <semanticate:baseline role="accepted-transclusion-iii-main"
+        repository="argimenes/mutable-os" tag="transclusion-iii"
+        revision="7146d9f29971340a62a63de849bf948a67e59ed4"/>
+    <semanticate:baseline role="reviewed-viewport-i-executable"
+        repository="argimenes/mutable-os"
+        revision="c9ce226fbd8148748bd2fae82e5f71c63f8e0cfe"/>
+    <semanticate:baseline role="reviewed-viewport-i-evidence"
+        repository="argimenes/mutable-os"
+        revision="f9eba376a23378f815f424de34148f275c2e5b3c"/>
+    <semanticate:import id="ViewportICommission" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/verification/viewport-i/commission.smp"/>
+    <semanticate:import id="ViewportIReport" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/verification/viewport-i/README.md"/>
+    <semanticate:import id="ViewportIReview" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/verification/viewport-i/review.smp"/>
+    <semanticate:import id="ViewportIDesign" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/verification/viewport-i/design.md"/>
+    <semanticate:import id="LoomRoadmap" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+    <semanticate:import id="DeferredWork" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/semantica/deferred.md"/>
+    <semanticate:import id="SemanticaMethod" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/constitution/semantica.md"/>
+    <semanticate:import id="SemanticateIV" revisionRole="reviewed-viewport-i-evidence"
+        path="metamorphosis/semanticate/README.md"/>
+  </semanticate:context>
+
+  <semanticate:interpretation id="SplitViewIRequirements">
+    <semanticate:meaning>
+      1. In stock Flint, one native Document may have one to four simultaneous
+      presentations in panes, with horizontal and vertical divisions for two
+      panes and usable arrangements for three and four. Each is a presentation
+      of the same Document, not a cloned Document, new authored Block, Echo
+      binding, or transclusion. Provide ordinary means to add and close panes;
+      do not make a new general docking system a prerequisite.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      2. Authorship is shared. There is one authoritative Document runtime,
+      BlockGraph, native writer, revision, history, dirty state and authored
+      Standoff inventory. An admitted change made through one pane becomes
+      current in every eligible presentation, including when affected Blocks
+      become mounted later. Undo and Redo through eligible panes operate on
+      the same native history, not independent pane histories. Preserve the
+      authority of existing Echo Originators and the receiving bindings.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      3. Presentation is independent. Each pane has its own scroll position,
+      logical caret and selection state, viewport demand and local geometry.
+      The active input pane owns native browser focus and DOM selection;
+      inactive panes may retain logical state without competing for native
+      focus. Reconcile presentation state with accepted edits through existing
+      contracts. Do not force synchronized scrolling, caret stealing or a
+      remount of the entire Document in every pane merely because another
+      pane changes its demand or edits shared content.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      4. Pane lifetimes are independent. Closing a pane retires only its
+      presentation and occurrence-owned resources. The Document and
+      surviving panes retain authored state and history. Layout, pane-local
+      state and mounting demand are presentation policy, not authored changes.
+      The existing Document/application lifetime still governs the final
+      presentation and admitted closing behaviour. Persistent pane layouts
+      across application restarts are not required.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      5. Carry Viewport I's whole-Block economy into multiple presentations.
+      Each pane independently hoists its demanded whole Blocks, including
+      necessary overscan and input pins. Multiple panes may materialise the
+      same logical Block through distinct occurrence lifetimes. Unhoisting
+      or closing one must not invalidate another occurrence. Reuse the
+      accepted whole-Block and existing editing scope; no intra-Block
+      virtualisation or expanded selection/authoring repertoire is requested.
+    </semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:mandate id="ConsolidateViewportI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Accept the bounded Viewport I candidate on main and establish its
+      annotated viewport-i milestone before starting Split View I.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Read applicable repository instructions. Verify actual main,
+      review/viewport-i-whole-block, exact reviewed executable, evidence head
+      and their ancestry. If the reviewed scope and evidence are already
+      integrated, record the actual disposition without merging again.
+      Otherwise use the normal protected integration process, preserving
+      provenance and unrelated accepted work. Verify that the reviewed
+      executable is integrated, not replaced by unreviewed runtime changes.
+      Record the exact integrated SHA, acceptance scope, executable and
+      evidence identities, and annotated milestone target. Do not move
+      a conflicting existing tag, bypass protections or invent policy
+      to resolve material conflicts; return such discrepancies for decision.
+    </semanticate:execution>
+    <semanticate:execution>
+      Reuse the reported Chrome journey (three approved concerns), seventeen
+      selected regressions, TypeScript, stock build and Semantica validation.
+      Run ordinary integration checks proportionate to actual integration,
+      rather than recommissioning Viewport I. Preserve the reported evidence:
+      64- and 128-Block Documents initially mounted ten views each;
+      the same scroll attached fifteen and detached ten in each;
+      logical navigation reached an initially absent successor; later mounting
+      exposed current headless edits; an old Standoff Range and Echo connection
+      retired, and a fresh connection displayed current source text while
+      the receiver remained clean at revision zero. Treat these as observed
+      counts and behaviour, not an end-to-end constant-complexity proof
+      or perceived-latency measurement.
+    </semanticate:execution>
+    <semanticate:acceptance>
+      Record acceptance of whole-Block viewport-demand presentation for the
+      qualified stock Flint path. Preserve root-level Document-role child
+      scope, existing Block-local editing and whole composition rendering
+      for admitted nested content. Browser perceived latency, long nested
+      compositions, intra-Block materialisation and broader browser/input
+      coverage remain unqualified. Keep the existing CARDex and route-admission
+      failures separately documented; do not fix them incidentally. DW-027
+      remains closed for ordinary mounted Text only; DW-028 and DW-029 retain
+      their existing dispositions, as do DW-023 through DW-026 and other
+      uncommissioned work. Start Split View I from the actual accepted baseline.
+    </semanticate:acceptance>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="AssessSplitViewI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Establish the actual gap between one viewport-demanded presentation
+      and multiple independently resident presentations over a single
+      Document runtime, and select a minimal source-grounded design.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Inspect current Flint composition, Document runtime and admission,
+      existing presentation identities, Edition context and navigation broker,
+      HTML views and block-viewport machinery, shared Frame Coordinator,
+      native selection, writer/history and Echo occurrence contracts.
+      Reuse source sites, including block-viewport.ts, views.ts, edition.mts
+      and edition-context.mts where relevant; resolve their actual paths and
+      semantics in the accepted source. Identify any single-presentation
+      assumptions that materially prevent the approved behaviour before
+      changing them. Distinguish an established gap from a theoretical danger.
+    </semanticate:execution>
+    <semanticate:execution>
+      Use existing Semantica assertions, architectural generics, lifetimes
+      and scenarios, including ViewportWholeBlockPresentation, where they
+      already express the obligation. Add or amend only necessary semantic
+      relationships and stable scenarios grounded in the approved meaning and
+      actual gaps. Locate assertions at the appropriate cross-code boundaries
+      and nexus points; maintain Semantica TDD through the three authorised
+      witnesses. Generate or maintain affected registers using existing tools.
+      Do not treat additional markup, assertions or test lines as success
+      metrics. Prefer a narrow adaptation to new frameworks. Return any
+      material reinterpretation, scope expansion or increased qualification
+      budget to the Human Architect before implementing it.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ConstructSplitViewI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Deliver the approved one-to-four-pane experience in stock Flint over
+      one native Document, with independent presentation and coherent
+      shared authorship.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Implement the minimal pane controls and layout needed for the approved
+      arrangements using the source-grounded design. Retain the ordinary
+      single-pane experience. Keep layout and composition policy within the
+      sovereign Application; reusable presentation/domain contracts must be
+      platform-independent and extension-first. No Flint singleton, active-Flint
+      dependency or other Application-specific coupling in core.
+    </semanticate:execution>
+    <semanticate:execution>
+      Route edits through established native authority and edit propagation,
+      not pane-owned document copies, writers, persistence or parallel history.
+      Keep local materialised Cells, DOM Ranges, geometry and presentation
+      lifetimes distinct. Resolve which pane owns active input and navigation.
+      Preserve logical selection and caret state for inactive panes through
+      existing editing contracts; switching active panes must not gratuitously
+      reset another pane's state. Reuse the existing input gateway and logical
+      navigation contract so an absent logical target can be mounted on demand.
+      Use shared cadences for accepted changes and local presentation work,
+      avoiding whole-Document rebuilding merely to fan out local changes.
+    </semanticate:execution>
+    <semanticate:execution>
+      Apply Viewport I's independent demand, overscan and input-pin policy
+      per pane, without making all logical Blocks resident in each pane.
+      Keep occurrence-specific resources scoped to their presentation.
+      Closing or unhoisting one occurrence retires only its local resources
+      and eligible offers/connections, without affecting another occurrence's
+      admitted access. An existing authored Echo may be presented in
+      several panes through distinct occurrence connections while preserving
+      its one receiving binding and Originator authority. Reuse the existing
+      qualified Echo behaviours; no wider Echo authoring is commissioned.
+    </semanticate:execution>
+    <semanticate:acceptance>
+      The stock Application offers the approved arrangements, shared native
+      state and independent presentation demands/lifetimes. Pane-only
+      operations do not manufacture authored changes, durable identities,
+      Echo bindings, additional histories or storage writes. Preserve the
+      existing native editing and accepted Viewport/Transclusion scope.
+      Document defects or limitations rather than hiding or silently changing
+      the semantics. Raise fundamental constitutional violations as blocking
+      red flags; identify exemplary practice and preserved successful behaviour.
+    </semanticate:acceptance>
+  </semanticate:mandate>
+
+  <semanticate:qualification-authorisation id="SplitViewIThreeWitnessBudget"
+      inResponseTo="ConstructSplitViewI" approvedBy="HumanArchitect">
+    <semanticate:authority>
+      The Human Architect explicitly approved the three-witness qualification
+      budget on 15 December 2026. It covers shared authorship, independent
+      viewport demand, and independent presentation lifetimes. It permits one
+      bounded real Chrome journey exercising these concerns, the nearest
+      existing regression tests and ordinary TypeScript, stock build and
+      Semantica validation. It does not authorise a broad new qualification
+      programme or elaborate evidence machinery.
+    </semanticate:authority>
+    <semanticate:methods>
+      Reuse actual stock Flint, representative disposable native Documents,
+      existing harnesses and focused tests. Exercise the three concerns in
+      the bounded journey and use relevant existing regression evidence
+      rather than multiplying permutations. Record actual native and browser
+      observations, initial and steady-state mount counts as appropriate,
+      exact executable, conditions, result and limit. If a witness fails,
+      distinguish a new defect from the accepted baseline and correct within
+      the commissioned scope. Seek approval for material expansion.
+    </semanticate:methods>
+    <semanticate:scope>
+      Witness SV-I-1 — Shared authorship. With at least two panes presenting
+      the same native Document, edit representative Text and exercise admitted
+      Standoff creation or change through the panes. Observe accepted current
+      state in eligible mounted presentations and relevant later mounts.
+      Exercise Undo and Redo via the shared native history, including a
+      different pane from the initiating edit. Verify single Document
+      authority, coherent Text/Standoff, native dirty/revision attribution,
+      and no duplicate Document or pane history.
+
+      Witness SV-I-2 — Independent viewports. In a representative multi-Block
+      Document, independently scroll/navigate two panes to different
+      logical regions, including an initially absent navigation target if
+      relevant to the existing navigation contract. Show local caret/selection
+      and demand, mount counts and retained position of the other pane;
+      verify the real active DOM input ownership on pane switching. Show
+      that each pane mounts demanded Blocks with necessary overscan/pins
+      rather than eagerly materialising every logical Block. Record observed
+      counts, not an arbitrary latency target or complexity proof.
+
+      Witness SV-I-3 — Independent presentation lifetimes. In the stock
+      journey, exercise horizontal and vertical split arrangements and open
+      panes up to four, then close panes while others remain. Verify that
+      each presentation's retiring resources are local and surviving
+      panes retain their authored state, native history and relevant
+      presentation state. Use a representative shared Block occurrence,
+      observing independent retirement and preservation of the other
+      occurrence. Pane-only operations must not dirty or revise authored
+      content or introduce additional Echo bindings. Reuse accepted Echo
+      and Viewport lifetime witnesses for previously qualified behaviour;
+      do not create a new broad transclusion test campaign.
+    </semanticate:scope>
+    <semanticate:deliverables>
+      One concise source-grounded review and reciprocal Semanticate response
+      with three actual witness results and relevant source anchors, conditions,
+      pass/fail and limits; disposition of existing selected regressions and
+      ordinary required checks; exact executable and evidence revisions
+      separately, plus review branch. Reuse existing records/registers.
+      Record any remaining weakness, including unmeasured performance.
+      Submit for independent review, not self-acceptance.
+    </semanticate:deliverables>
+    <semanticate:exclusions>
+      No exhaustive layout/Block-type/browser/input/selection matrix, new
+      performance campaign, arbitrary latency guarantees, global complexity
+      proof, new generic test frameworks, separate dossiers for each pane,
+      or qualification of unrelated defects or future features.
+      Additional qualification requires explicit human approval.
+    </semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+
+  <semanticate:reservation id="SplitViewIExclusions" owner="Architect">
+    No multi-Document pane composition, mixed Probe/pane work, synchronized
+    scrolling, general-purpose docking/window/tab platform, new persistence
+    format or required saved pane layout; no expanded Echo authoring (DW-028),
+    intra-Block virtualisation (DW-029), or changes to outstanding
+    DW-023 through DW-026. No speculative global view manager or second writer,
+    durable Cells or new authored identity scheme. Agent Access I remains
+    independently commissionable; Metamorphic Interface work remains paused.
+    Preserve established failure dispositions and do not qualify uncommissioned
+    features. Do not present simulated, mocked or provisional implementation
+    as completed functionality; such realisation needs specific authorisation.
+  </semanticate:reservation>
+
+  <semanticate:mandate id="RecordSplitViewDisposition" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Maintain the Loom roadmap and affected semantic records with the
+      actual Viewport I acceptance and Split View I review dispositions.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Record the actual accepted Viewport I integration and bounded scope,
+      preserve existing deferred-work dispositions, and record Split View I
+      as submitted for independent architectural review when qualified.
+      Distinguish delivered candidate, empirical evidence, accepted
+      functionality and future roadmap. Do not self-accept Split View I
+      or start the next milestone. No duplicate registers or paperwork campaign.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:reply-contract>
+    Acknowledge the actual Human Architect decision and both satisfied
+    gates. Report Viewport I integration status, main SHA, reviewed
+    executable/evidence identities, annotated viewport-i milestone and exact
+    acceptance scope. If consolidation is blocked, report the blocker rather
+    than proceed on an uncertain baseline. Respond to SPLIT-VIEW-I-001 in
+    Semanticate with source-grounded assessment, bounded construction outcome,
+    relevant adopted/reused assertions and scenarios, the three authorised
+    witness results and their evidential limits, ordinary validation,
+    architectural red/green flags or preserved plums where applicable,
+    deferred/unresolved matters, exact executable and evidence SHAs, and
+    review branch. Report material deviations promptly. No automatic
+    acceptance of this candidate or subsequent construction. Stop at review.
+  </semanticate:reply-contract>
+</semanticate:commission>

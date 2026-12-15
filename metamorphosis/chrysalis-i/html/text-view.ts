@@ -117,8 +117,9 @@ export interface TextSurface {
     | undefined;
   /** Convert a viewport point in CSS pixels into a Block-local scalar gap; undefined when the point is outside this text. */
   hit(x: number, y: number): BlockScalarGap | undefined;
-  /** Focus this occurrence and restore the supplied directed scalar gaps, clamped to the current text length. */
-  restore(anchor: BlockScalarGap, head: BlockScalarGap): void;
+  /** Focus this occurrence and restore directed scalar gaps clamped to current
+   * Text length. A pane can request its existing scroll position. */
+  restore(anchor: BlockScalarGap, head: BlockScalarGap, preventScroll?: boolean): void;
   /** Add temporary CSS Highlight ranges for these scalar intervals. Return the cleanup for just this preview. */
   preview(
     scalarRanges: readonly {
@@ -152,6 +153,8 @@ export interface TextViewOptions {
   keyScope?(occurrence: HTMLElement): object;
   /** Allow a borrower to read the last directed selection after focus transfer. */
   rememberSelectionOnBlur?: boolean;
+  /** Rebase the dormant scalar bookmark while the pane retains this occurrence. */
+  retainSelectionThroughEdits?: boolean;
   /** Restore a structural bookmark through this occurrence’s host after history replay. */
   restoreFocus?(occurrence: HTMLElement, bookmark: import('../sdk.ts').FocusBookmark): void;
   /** Receive the mounted input adapter so the host can register scoped gestures and menus. */
@@ -413,6 +416,7 @@ export function mountText(
       navigation: port.navigation,
       externalKeys: !!options.keyScope,
       rememberSelectionOnBlur: options.rememberSelectionOnBlur,
+      retainSelectionThroughEdits: options.retainSelectionThroughEdits,
       historyFocus: options.restoreFocus &&
         options.keyScope && {
           scope: options.keyScope(port.occurrence),

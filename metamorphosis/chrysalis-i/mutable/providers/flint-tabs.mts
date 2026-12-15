@@ -31,6 +31,7 @@ import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block
 import { readFlintState, readResourceOffer } from './flint-state.mts';
 import { createContextMenu } from './context-menu.mts';
 import { bindFlintContextMenu } from './flint-context-menu.mts';
+import { createFlintPaneLayout, type FlintSplitDirection } from './flint-panes.mts';
 /** One bound file operation. Save/Adoption can borrow this handle without access to
  * the tab collection, DOM projection or public context publication. */
 interface FlintFile {
@@ -43,8 +44,10 @@ interface FlintFile {
 }
 interface FlintTab {
   /** Resource and file-operation state. */ file: FlintFile;
-  /** Per-occurrence scrolling container. */ pane: HTMLElement;
-  /** The public presentation and its current logical caret. */ view: MountedEdition;
+  /** The tab's transient layout. Mounts share exactly one file client. */ layout: HTMLElement;
+  /** Active occurrence's scrolling container. */ readonly pane: HTMLElement;
+  /** Active occurrence's presentation and logical caret. */ readonly view: MountedEdition;
+  /** Independent session mounts and their active Edition. */ panes: ReturnType<typeof createFlintPaneLayout>;
   /** Revokes this tab's admission callback before its client retires. */ cancelAdmission?: () => void;
   /** Releases this source's availability to borrowers before the tab lease closes. */
   withdrawBindingSource?: () => void;
@@ -114,10 +117,10 @@ export function createFlintTabs(
   function select(tab: FlintTab) {
     if (active && active !== tab) {
       active.view.annotationDrawer?.close();
-      active.pane.hidden = true;
+      active.layout.hidden = true;
     }
     active = tab;
-    tab.pane.hidden = false;
+    tab.layout.hidden = false;
     if (tab.pendingScroll !== undefined) {
       tab.pane.scrollTop = tab.pendingScroll;
       tab.pendingScroll = undefined;
@@ -141,11 +144,13 @@ export function createFlintTabs(
   /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
   /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
   async function acquireTab(request: ResourceRequest, scroll: number, requestedSelection: number) {
-    let client: ResourceClient | undefined, view: MountedEdition | undefined;
+    let client: ResourceClient | undefined;
     let constructing: FlintTab | undefined;
     let priorSelection: FlintTab | undefined;
-    const pane = el('article', 'folio');
-    pane.hidden = true;
+    let panes: ReturnType<typeof createFlintPaneLayout> | undefined;
+    const layout = el('section', 'flint-pane-layout');
+    const editions = new WeakMap<HTMLElement, MountedEdition>();
+    layout.hidden = true;
     try {
       client = await resources.acquire({
         grant: ctx.grant,
@@ -156,8 +161,9 @@ export function createFlintTabs(
           const mounted = mountEditionOccurrence(lease, element, {
             ...presentation,
             virtualizeDocument: true,
+            retainPanePosition: true,
             annotationDrawer,
-            bindTextSurface: surface => bindFlintContextMenu(ctx, lease, surface, pane, showMenu),
+            bindTextSurface: surface => bindFlintContextMenu(ctx, lease, surface, element, showMenu),
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
@@ -177,19 +183,34 @@ export function createFlintTabs(
               },
             } : undefined,
           });
-          view = mounted;
-          return mounted.close;
+          editions.set(element, mounted);
+          return () => { editions.delete(element); mounted.close(); };
         },
       });
       ctx.signal.throwIfAborted();
-      reading.append(pane);
+      reading.append(layout);
       /* <site id="flint.mount-client" contributes="concept:PresentationIndependentAcquisition"/> */
-      client.session.mount(pane, client.lease.root);
-      if (!view) throw Error('Edition presenter did not mount');
+      const acquired = client;
+      const readingPanes = createFlintPaneLayout(layout, surface => {
+        const release = acquired.session.mount(surface, acquired.lease.root);
+        const view = editions.get(surface);
+        if (view) return { view, release };
+        release();
+        throw Error('Edition presenter did not mount');
+      }, () => {
+        if (constructing && active === constructing && !ctx.signal.aborted) {
+          selectionRequest++;
+          ctx.publish(constructing.view.capabilities);
+        }
+      });
+      panes = readingPanes;
+      readingPanes.addPane();
       const tab: FlintTab = {
         file: { client, busy: false },
-        pane,
-        view,
+        layout,
+        panes: readingPanes,
+        get pane() { return readingPanes.active!.surface; },
+        get view() { return readingPanes.active!.view; },
         pendingScroll: scroll,
         button: action(client.name, () => {
           selectionRequest++;
@@ -233,7 +254,7 @@ export function createFlintTabs(
         if (active === constructing) {
           active = priorSelection;
           if (active) {
-            active.pane.hidden = false;
+            active.layout.hidden = false;
             active.button.classList.add('current');
           }
           title.textContent = active?.file.client.name ?? 'Flint';
@@ -242,8 +263,11 @@ export function createFlintTabs(
         tabs.delete(constructing);
         constructing.button.remove();
       }
-      pane.remove();
-      client?.release(!!request.route);
+      try { panes?.close(); }
+      finally {
+        layout.remove();
+        client?.release(!!request.route);
+      }
       if (error instanceof Error && 'code' in error && error.code === 'protected') {
         await dialog(error.message, ['Close']);
         return;
@@ -259,9 +283,14 @@ export function createFlintTabs(
     t.cancelAdmission?.();
     t.withdrawBindingSource?.();
     tabs.delete(t);
-    t.file.client.release(keep);
-    t.button.remove();
-    t.pane.remove();
+    try { t.panes.close(); }
+    finally {
+      try { t.file.client.release(keep); }
+      finally {
+        t.button.remove();
+        t.layout.remove();
+      }
+    }
   }
   async function closeTab(t: FlintTab | undefined, force = false) {
     if (!t) return;
@@ -334,7 +363,7 @@ export function createFlintTabs(
       version: 1,
       tabs: [...tabs]
         .filter((t) => t.file.client.route && t.file.client.lease.stored)
-        .map((t) => ({ id: t.file.client.route, scroll: t.pendingScroll ?? t.pane.scrollTop })),
+        .map((t) => ({ id: t.file.client.route, scroll: t.pendingScroll ?? t.panes.first.surface.scrollTop })),
       active: active?.file.client.route,
     }),
     dirty: () => pending > 0 || [...tabs].some((t) => t.file.busy || t.file.client.lease.dirty),
@@ -452,6 +481,10 @@ export function createFlintTabs(
     currentFile: () => current().file,
     currentEdition: () => active?.view,
     currentTarget: () => current().view.activeTarget(),
+    paneCount: () => active?.panes.count ?? 0,
+    addPane: (split: FlintSplitDirection) => current().panes.addPane(split),
+    focusNextPane: () => current().panes.focusNextPane(),
+    closePane: () => current().panes.closeSelectedPane(),
     hasSelection: () => !!active,
     closeSelected: () => closeTab(active),
   };

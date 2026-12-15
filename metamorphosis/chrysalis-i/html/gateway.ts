@@ -16,7 +16,6 @@ import { createTextProjection, type TextProjection } from './text-projection.ts'
 import { bindOccurrenceSelection, type SelectionUnits } from './occurrence-selection.ts';
 import type {
   BlockScalarGap,
-  BlockUtf16Gap,
   Delta,
   Direction,
   Editor,
@@ -29,14 +28,14 @@ const arrows: Readonly<Record<string, Direction | undefined>> = {
   ArrowUp: 'up',
   ArrowDown: 'down',
 };
-/** Map a selection endpoint through a committed splice. Gaps inside or touching the
- * replacement land at its right edge; later gaps shift by the change in UTF-16 length. */
-function rebaseUtf16Gap(
-  gap: BlockUtf16Gap,
-  at: BlockUtf16Gap,
+/** Map a selection endpoint through a committed splice in one coordinate unit
+ * throughout. Gaps inside or touching the replacement land at its right edge. */
+function rebaseSelectionGap(
+  gap: number,
+  at: number,
   removed: number,
   inserted: number,
-): BlockUtf16Gap {
+): number {
   if (gap < at) {
     return gap;
   }
@@ -69,6 +68,8 @@ interface NativeInputHost {
   externalKeys?: boolean;
   /** Retain the directed selection through a focus transfer at the same owner revision. */
   rememberSelectionOnBlur?: boolean;
+  /** Rebase a dormant pane's scalar selection while its exact Text occurrence lives. */
+  retainSelectionThroughEdits?: boolean;
   /** Owner of structural history bookmarks for the invoking window, when supplied. */
   historyFocus?: {
     /** Identity used to confine a structural history bookmark to this mounted presentation. */
@@ -103,6 +104,7 @@ export function bindNativeEditingGateway(
     navigation,
     externalKeys = false,
     rememberSelectionOnBlur = false,
+    retainSelectionThroughEdits = false,
     historyFocus,
     exactCaret,
     compositionChanged,
@@ -212,17 +214,23 @@ export function bindNativeEditingGateway(
    * caller positions its own caret. A concurrent edit invalidates an active native
    * composition draft. */
   function reconcileNativeTextWithDelta(delta: Delta) {
+    const textReplacement = delta.splice;
+    if (retainSelectionThroughEdits && remembered && textReplacement) {
+      const { at, removedScalars, insertedScalars } = textReplacement;
+      remembered.anchor = rebaseSelectionGap(remembered.anchor, at, removedScalars, insertedScalars);
+      remembered.head = rebaseSelectionGap(remembered.head, at, removedScalars, insertedScalars);
+    }
     if (composition) {
       endCompositionAndRestoreProjection(delta.splice);
       surface.blur();
       report('Composition cancelled after a concurrent edit.');
       return;
     }
-    const textReplacement = delta.splice;
     if (!textReplacement) {
       return;
     }
-    const directedSelection = dispatchingHere ? undefined : readDirectedUtf16Selection();
+    const ownsNativeSelection = !retainSelectionThroughEdits || surface.ownerDocument.activeElement === surface;
+    const directedSelection = dispatchingHere || !ownsNativeSelection ? undefined : readDirectedUtf16Selection();
     projection.replaceData(
       textReplacement.unit,
       textReplacement.removed.length,
@@ -230,13 +238,13 @@ export function bindNativeEditingGateway(
     );
     if (directedSelection) {
       setDirectedUtf16Selection(
-        rebaseUtf16Gap(
+        rebaseSelectionGap(
           directedSelection.anchor,
           textReplacement.unit,
           textReplacement.removed.length,
           textReplacement.inserted.length,
         ),
-        rebaseUtf16Gap(
+        rebaseSelectionGap(
           directedSelection.head,
           textReplacement.unit,
           textReplacement.removed.length,
@@ -424,7 +432,7 @@ export function bindNativeEditingGateway(
         anchor: number;
         /** Saved moving scalar endpoint, preserving backwards selections. */
         head: number;
-        /** Owner revision at capture; later edits expire the stored selection. */
+        /** Owner revision at capture for an ordinary revocable blur bookmark. */
         revision: number;
       }
     | undefined;
@@ -639,12 +647,14 @@ export function bindNativeEditingGateway(
     apply: reconcileNativeTextWithDelta,
     keydown,
     selected: readOrderedUtf16Range,
-    /** Return directed scalar gaps for command invocation. While focus is elsewhere, a blur
-     * bookmark is usable only at the same revision. */
+    /** Read directed scalar gaps for this surface. An ordinary blur bookmark
+     * expires with its revision. A retained pane rebases its own bookmark. */
     directed() {
+      const bookmark = remembered && (retainSelectionThroughEdits || remembered.revision === editor.revision)
+        ? remembered : undefined;
       if (rememberSelectionOnBlur && surface.ownerDocument.activeElement !== surface &&
-          remembered?.revision === editor.revision)
-        return { anchor: remembered.anchor, head: remembered.head };
+          bookmark)
+        return { anchor: bookmark.anchor, head: bookmark.head };
       const directedUnits = readDirectedUtf16Selection();
       if (directedUnits) {
         return {
@@ -654,15 +664,15 @@ export function bindNativeEditingGateway(
       }
       if (
         surface.ownerDocument.activeElement !== surface &&
-        remembered?.revision === editor.revision
+        bookmark
       ) {
-        return { anchor: remembered.anchor, head: remembered.head };
+        return { anchor: bookmark.anchor, head: bookmark.head };
       }
     },
     /** Restore a structural bookmark in scalar gaps, clamped to the current Block length before
      * converting to DOM offsets. */
-    restoreSelection(anchor: BlockScalarGap, head: BlockScalarGap) {
-      surface.focus();
+    restoreSelection(anchor: BlockScalarGap, head: BlockScalarGap, preventScroll = false) {
+      surface.focus({ preventScroll });
       setDirectedUtf16Selection(
         editor.unitAt(Math.min(anchor, editor.length)),
         editor.unitAt(Math.min(head, editor.length)),

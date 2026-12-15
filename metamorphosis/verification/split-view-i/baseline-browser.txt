@@ -1,0 +1,15 @@
+{"browser":"159.0.8154.59","initialPanes":1,"splitAvailable":false}
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: stock Flint must expose split controls for the open Document
+    at file://metamorphosis/chrysalis-i/qualification/split-view-i/browser.mjs:53:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.12.0
