@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="context-menu-i-construction-acceptance"></a>
+**15 December 2026 · Context Menu I Construction and Ontogenesis I discovery accepted.** Context Menu I Construction (PR #24) is accepted within its reported qualification scope. Save As (DW-015) is deferred to Identity Realignment. PR #23 is superseded for Context Menu I, with its independent note-retirement implementation and evidence archived for subsequent integration. Ontogenesis I is accepted as discovery at `e155963c`. The combined baseline carries the annotated `ontogenesis-i-discovery` tag and is the starting point for Capabilities I. [Acceptance and baseline](../verification/context-menu-i-construction/acceptance.md) · [Discovery](../verification/ontogenesis-i/README.md)
+
 <a id="document-owner-qualified-identity"></a>
 **15 December 2026 · Document identity, Owner-qualified Identity and Morphogenesis approved.** The Human Architect identified the root DocumentBlock GUID as canonical, distinguished filename and title, and adopted the optional OwnerGUID and local GUID as a qualified Block identity. Save As establishes a new root and explicit derivation. Representation compatibility and searchable projection implementation have separate boundaries. Morphogenesis is the fifth Metamorphic Interface waypoint and awaits future design. [Domain foundations](../ontology/domain-foundations.md#owner-qualified-identity--15-december-2026) · [Approved commission](../verification/context-menu-i-construction/commission.smp) · [Roadmap](../specifications/metamorphic-interface/roadmap.md)
 

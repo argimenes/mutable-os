@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Source revision: ../../ontology/glossary.md#term-source-revision.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ContextMenuOntogenesisConsolidation" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="CMI-CONSTRUCTION-001" phase="review">
+  <semanticate:baseline role="previous-accepted-trunk" repository="argimenes/mutable-os" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960"/>
+  <semanticate:baseline role="accepted-context-menu-executable" repository="argimenes/mutable-os" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54"/>
+  <semanticate:baseline role="accepted-context-menu-review" repository="argimenes/mutable-os" revision="c5b19e27bdba9b1154ce67c879d12f87a0ac6505"/>
+  <semanticate:baseline role="accepted-ontogenesis-discovery" repository="argimenes/mutable-os" revision="e155963cf1a1f8a781929bcfb7d91f01efd926ce"/>
+  <semanticate:baseline role="superseded-pr23-review-and-note-retirement-archive" repository="argimenes/mutable-os" revision="08ab3c948a69fd7108399d3ce69f210d08956c27" tag="archive/context-menu-i-pr-23"/>
+  <semanticate:baseline role="context-menu-integration" repository="argimenes/mutable-os" revision="58c5834a2888b086e8a9089ca92ef5552e536770" tag="context-menu-i"/>
+  <semanticate:baseline role="combined-integration" repository="argimenes/mutable-os" revision="3ebd34e88d5e8de8f6d39c10238d2b7b57b27bd2"/>
+  <semanticate:acknowledgement id="ContextMenuOntogenesisHumanDecision" inResponseTo="CMI-CONSTRUCTION-001">
+    <semanticate:authority>Human Architect, workspace conversation, 15 December 2026. “Accept Context Menu I Construction (PR #24) within its reported qualification scope, with Save As explicitly deferred to Identity Realignment.
+
+Reconcile and close PR #23 as superseded, preserving independently valuable note-retirement work and its evidence for subsequent integration.
+
+Accept and consolidate Ontogenesis I discovery at `e155963c`.
+
+Complete ordinary integration checks, consolidate accepted work onto `main`, record the resulting baseline, and proceed immediately with Capabilities I.
+
+Do not initiate additional feature construction or extensive qualification work merely to complete consolidation.”</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="ContextMenuOntogenesisBaseline" inResponseTo="CMI-CONSTRUCTION-001" state="delivered">
+    <semanticate:outcome>Accepted Context Menu I Construction and Ontogenesis I discovery are consolidated. Save As belongs to Identity Realignment. The superseded PR #23 is preserved as an annotated historical checkpoint with its independent note-retirement evidence. The accepted executable was preserved and ordinary integration checks passed.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-construction/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/ontogenesis-i/README.md"/>
+  </semanticate:fulfilment>
+</semanticate:response>

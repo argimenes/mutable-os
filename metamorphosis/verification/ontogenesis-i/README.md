@@ -1,5 +1,7 @@
 # Ontogenesis I · Architectural discovery
 
+**Accepted discovery · 15 December 2026.** The Human Architect accepted the discovery at `e155963c` and consolidated it with Context Menu I Construction. The source observations below retain the original evidence boundaries. [Acceptance and baseline](../context-menu-i-construction/acceptance.md)
+
 **Submitted for independent architectural review · 15 December 2026.** Accepted Mutable baseline `ede572fb38d17f03c10ab765df1f889ce9e0c960`. Context Menu I authority is read separately from its draft candidate `c5b19e27bdba9b1154ce67c879d12f87a0ac6505`. The commission authorises discovery, documentation and register maintenance. [Commission](commission.md) · [Reciprocal Semanticate review](review.smp) · [Pathway register and migration matrix](pathways.md) · [Identity and historical residue](identity-and-residue.md) · [Source-location overlay](evidence.xml)
 
 **Recommendation.** Retain `createRuntime` and the live writer’s assembly path. They already share the operation that turns a typed, identified Block record into a runtime node. Review evolution of that boundary if independent clients need the same unhoisted admission guarantees and can share them without taking over identity, persistence or host authority. A new Gateway would presently wrap an existing admission kernel while leaving the consequential policies with their current owners. [Runtime](../../chrysalis-i/core/graph.ts#L153) · [Extension-First and Earned Generality](../../constitution/extension-first-directive.md#earned-generality)
