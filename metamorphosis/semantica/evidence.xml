@@ -2054,4 +2054,20 @@
     <observed>All eleven checks passed. The independent range tracked insertion and deletion. Receiving refusal preserved the original scopes. The receiving observer saw the old writer expired and the new Standoff installed. Undo and Redo restored the same receiving editor and did not revive the independent acquisition.</observed>
     <limitations>Witnesses cover the local SDK slice with a shared installed vocabulary. No mounted connection, resident actor adapter, transport, or broad performance qualification was attempted.</limitations>
   </record>
+  <record id="LoomIGatewayBaseline" kind="reported-execution" revision="64fab992361d21e4b925a1a9e6e9edab51004a68" producer="CodexAgent" locator="verification/loom-i/baseline.tap" result="fail">
+    <contradicts ref="scenario:LoomI.FreshHeadlessCreation" />
+    <contradicts ref="scenario:LoomI.RealisedDocument" />
+    <procedure>Invoke both new public SDK fixtures with the accepted Ontogenesis II source and the fixtures overlaid, before changing the executable.</procedure>
+    <expected>The public application SDK issues a Loom port with explicit fresh and restore operations.</expected>
+    <observed>Both fixtures failed at the missing createLoom package export.</observed>
+    <limitations>This is a control for the missing Gateway. It makes no claim of failure in the existing native constructors.</limitations>
+  </record>
+  <record id="LoomINativeGatewayWitness" kind="reported-execution" revision="9396d83eeafc90791bdcc8f0405a5aff06fd37a6" producer="CodexAgent" locator="verification/loom-i/candidate.tap" result="pass">
+    <supports ref="scenario:LoomI.FreshHeadlessCreation" />
+    <supports ref="scenario:LoomI.RealisedDocument" />
+    <procedure>Run the two public Loom fixtures and eight relevant Registry, independent Block, native graph and semantic editor checks on Node 22.12.0.</procedure>
+    <expected>Fresh requests create different live identities and use provider seed preparation only where authorised. A realised Document reuses stored identity, authored order, text and Standoff through native admission.</expected>
+    <observed>All ten checks passed. The Loom-produced singleton retained its live identity at adoption and lost its independent authoring port. Restoration kept the saved revision, owner and authored data and never invoked the registered starter. TypeScript and Semantica structural checks passed.</observed>
+    <limitations>Local SDK evidence covers the supported native profile and a single extension creator. Broader format, presentation, performance and external authority were outside the qualification scope.</limitations>
+  </record>
 </evidence>

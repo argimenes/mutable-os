@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+ok 1 - admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+  ---
+  duration_ms: 41.804625
+  ...
+# Subtest: cold admission checks restored components and every owner against one captured baseline
+ok 2 - cold admission checks restored components and every owner against one captured baseline
+  ---
+  duration_ms: 2.171834
+  ...
+# Subtest: atomic registration reserves the exact detached provider keys after all callbacks return
+ok 3 - atomic registration reserves the exact detached provider keys after all callbacks return
+  ---
+  duration_ms: 3.795542
+  ...
+# Subtest: independent extension typologies are discoverable before Block admission
+ok 4 - independent extension typologies are discoverable before Block admission
+  ---
+  duration_ms: 7.157916
+  ...
+# Subtest: ordinary independent Text uses the native writer before ownership or presentation
+ok 5 - ordinary independent Text uses the native writer before ownership or presentation
+  ---
+  duration_ms: 50.937541
+  ...
+# Subtest: adoption admits the same individual once, transfers Standoff and revokes the old writer
+ok 6 - adoption admits the same individual once, transfers Standoff and revokes the old writer
+  ---
+  duration_ms: 31.404
+  ...
+# Subtest: Loom creates fresh independently editable Blocks and lends native adoption the same live individual
+ok 7 - Loom creates fresh independently editable Blocks and lends native adoption the same live individual
+  ---
+  duration_ms: 29.656792
+  ...
+# Subtest: Loom restores the authored Document and never invokes a creation handler
+ok 8 - Loom restores the authored Document and never invokes a creation handler
+  ---
+  duration_ms: 8.995917
+  ...
+# Subtest: both ownership scopes use the same mutation vocabulary and mixed text/segment replay
+ok 9 - both ownership scopes use the same mutation vocabulary and mixed text/segment replay
+  ---
+  duration_ms: 76.704791
+  ...
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 10 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 39.057667
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1809.472125
