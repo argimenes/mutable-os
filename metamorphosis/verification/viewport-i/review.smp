@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Viewport: ../../ontology/glossary.md#term-viewport.
+     Occurrence: ../../ontology/glossary.md#term-occurrence. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ViewportI-Review"
+    protocol="Semanticate-IV-draft" from="CodexAgent" to="Architect"
+    inResponseTo="VIEWPORT-I-001" phase="review">
+  <semanticate:baseline role="accepted-transclusion-iii-executable" repository="argimenes/mutable-os" revision="a61601c28d8b31745a72fa30901573c6b04b9295"/>
+  <semanticate:baseline role="accepted-transclusion-iii-evidence" repository="argimenes/mutable-os" revision="7b7050c3f05a1e1b696a31454a2adb55b631455f"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="7146d9f29971340a62a63de849bf948a67e59ed4" tag="transclusion-iii"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="c9ce226fbd8148748bd2fae82e5f71c63f8e0cfe"/>
+
+  <semanticate:acknowledgement id="ViewportI-Authority" inResponseTo="VIEWPORT-I-001">
+    <semanticate:authority>The recorded Architect's “It does and I approve of the qualification budget. Proceed with the Semantication.” confirms both gates for the five-point interpretation and the three-witness real-browser budget.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="ViewportI-Interpretation" inResponseTo="ViewportIRequirements">
+    <semanticate:meaning>Hoist whole demanded or pinned Blocks per Flint presentation. Native ownership and logical operations survive the absence of a view. A later Split View commission can reuse the per-presentation boundary.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="ViewportI-TransclusionIII" inResponseTo="ConsolidateTransclusionIII" state="delivered">
+    <semanticate:outcome>Merge 4234ee4386988c482500d837c58660e94093f8cf preserves the exact reviewed Transclusion III tree. Main and annotated transclusion-iii identify 7146d9f29971340a62a63de849bf948a67e59ed4. The three mounted witnesses, TypeScript and Semantica integration checks passed. DW-027 is closed for ordinary mounted resident Text.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-iii/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="ViewportI-NativeLifetime" inResponseTo="ViewportIAssessment" disposition="already-satisfied">
+    <semanticate:obligation>Native authored ownership, registered child lifetime and source-mediated Echo editing.</semanticate:obligation>
+    <semanticate:basis>Existing native lease, occurrence and Gateway contracts supply the authoritative boundaries. The prior Solid virtual flow supplied evidence for estimated extents, pinned demand and stable mounted keys. Existing Chrysalis navigation already resolves native logical routes.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="ViewportI-RoleDemand" inResponseTo="ViewportIAssessment" disposition="change-needed">
+    <semanticate:obligation>Whole-Block demand and logical reveal for unmounted children.</semanticate:obligation>
+    <semanticate:basis>The stock eager role renderer mounted all children. A root role window and its activation gate specialise existing view mounting and native navigation. Explicit logical instrument reads use the same native lease.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/viewport-i/design.md"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="ViewportI-WholeBlockPresentation" inResponseTo="ConstructViewportI" state="delivered">
+    <semanticate:outcome>Stock Flint mounts the visible, overscanned and pinned root-role children through the existing registry. Measured extent changes join the shared frame cadence. Native navigation raises an exact logical destination before focus. Removing a view retires its resources and Echo access while the native Document retains all authored state.</semanticate:outcome>
+    <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+    <semanticate:bind ref="assertion:MountedResidentTextEcho"/>
+    <semanticate:artifact path="metamorphosis/verification/viewport-i/README.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="ViewportI-Qualification" inResponseTo="ViewportIThreeWitnessBudget" state="observed" locator="README.md#three-qualified-witnesses">
+    <semanticate:record>Chrome observed 10 initially mounted views and then 15 attached and 10 detached during the measured scroll in each of the 64- and 128-Block files. An ArrowRight raised p27 from p26 and native selection, replacement, Undo and offscreen edits remained coherent. Scrolling removed the Standoff Range and retired the first Echo connection. A new connection followed the changed Originator while the receiving file stayed clean at revision 0. Seventeen selected regressions, TypeScript, stock build and Semantica checks passed.</semanticate:record>
+    <semanticate:limitation>DOM counts measure the admitted scroll window, with logical setup and native loading separate. Layout was real Chrome with disposable data. The journey did not measure perceived latency, other browsers or long nested compositions. The known CARDex and route-admission failures remain separately documented.</semanticate:limitation>
+    <semanticate:witness ref="evidence:ViewportIInitialMountControl" revision="7146d9f29971340a62a63de849bf948a67e59ed4" locator="baseline-browser.txt"/>
+    <semanticate:witness ref="evidence:ViewportIStockBrowserWitness" revision="c9ce226fbd8148748bd2fae82e5f71c63f8e0cfe" locator="candidate-browser.txt"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="ViewportI-IndependentAcceptance" inResponseTo="RecordViewportDisposition" authority="Architect">
+    <semanticate:status>Submitted on review/viewport-i-whole-block. DW-028 and DW-029 retain their earlier dispositions. Split View I remains a separately authorised waypoint and read-side Agent Access I remains independent.</semanticate:status>
+    <semanticate:artifact path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+  </semanticate:review-request>
+</semanticate:response>

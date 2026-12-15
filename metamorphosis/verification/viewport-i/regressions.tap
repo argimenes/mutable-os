@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: the original region is local, inclusive at its outer gaps, and never grows transitively
+ok 1 - the original region is local, inclusive at its outer gaps, and never grows transitively
+  ---
+  duration_ms: 3.08225
+  ...
+# Subtest: ordinary movement preserves logical character length and affinity and independently adjusts either boundary
+ok 2 - ordinary movement preserves logical character length and affinity and independently adjusts either boundary
+  ---
+  duration_ms: 127.419667
+  ...
+# Subtest: withdrawal and mount retirement in a refresh exclude pending peers
+ok 3 - withdrawal and mount retirement in a refresh exclude pending peers
+  ---
+  duration_ms: 17.232125
+  ...
+# Subtest: moving between adjacent mounted paragraphs visits one candidate regardless of sibling count
+ok 4 - moving between adjacent mounted paragraphs visits one candidate regardless of sibling count
+  ---
+  duration_ms: 331.755875
+  ...
+# Subtest: provider withdrawal, rebinding, cancellation and occurrence retirement spare live siblings during a flush
+ok 5 - provider withdrawal, rebinding, cancellation and occurrence retirement spare live siblings during a flush
+  ---
+  duration_ms: 24.393125
+  ...
+# Subtest: synchronous reconciliation takes only the requested pending layout and cannot reenter or force another consumer
+ok 6 - synchronous reconciliation takes only the requested pending layout and cannot reenter or force another consumer
+  ---
+  duration_ms: 10.157334
+  ...
+# Subtest: ordinary headless edits publish immediately without requesting a presentation frame
+ok 7 - ordinary headless edits publish immediately without requesting a presentation frame
+  ---
+  duration_ms: 30.920375
+  ...
+# Subtest: ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+ok 8 - ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+  ---
+  duration_ms: 1897.835667
+  ...
+# Subtest: Flint Echo input and Standoff follow one unmounted native Originator and two independent occurrences
+ok 9 - Flint Echo input and Standoff follow one unmounted native Originator and two independent occurrences
+  ---
+  duration_ms: 800.0045
+  ...
+# Subtest: Flint Echo source history and dirty attribution survive downgrade and reference-only Save
+ok 10 - Flint Echo source history and dirty attribution survive downgrade and reference-only Save
+  ---
+  duration_ms: 125.395417
+  ...
+# Subtest: same-Document Flint binding rehoists independently and retires access with its native route
+ok 11 - same-Document Flint binding rehoists independently and retires access with its native route
+  ---
+  duration_ms: 146.287375
+  ...
+# Subtest: a provisional descendant and its parent offsets have no canonical Block selection
+ok 12 - a provisional descendant and its parent offsets have no canonical Block selection
+  ---
+  duration_ms: 800.156
+  ...
+# Subtest: a binding reader retires with its receiving client while the source peers stay eligible
+ok 13 - a binding reader retires with its receiving client while the source peers stay eligible
+  ---
+  duration_ms: 298.077417
+  ...
+# Subtest: stock native reconstitution retains an unavailable Originator reference and expires live authority
+ok 14 - stock native reconstitution retains an unavailable Originator reference and expires live authority
+  ---
+  duration_ms: 616.644
+  ...
+# Subtest: typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+ok 15 - typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+  ---
+  duration_ms: 360.949708
+  ...
+# Subtest: non-presented read lease shares current source revisions while refusing all native writes
+ok 16 - non-presented read lease shares current source revisions while refusing all native writes
+  ---
+  duration_ms: 205.214625
+  ...
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+ok 17 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 151.401417
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5753.696084

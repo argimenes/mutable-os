@@ -2157,4 +2157,20 @@
     <observed>All seventeen selected tests passed. Actual mounted input and mark creation advanced the Originator. Native replay and read-only source delivery remained coherent. Unhoisting a receiving mount left its peer live. Cold restoration acquired a fresh connection and an old one could not author. The bounded input observation charged zero additional full text and mark-inventory reads and zero storage calls.</observed>
     <limitations>Disposable Cabinet storage and DOM fixtures test occurrence lifetimes and native range endpoints. The qualification supplies no independent browser timing or viewport measurement.</limitations>
   </record>
+  <record id="ViewportIInitialMountControl" kind="reported-execution" revision="7146d9f29971340a62a63de849bf948a67e59ed4" producer="CodexAgent" locator="verification/viewport-i/baseline-browser.txt" result="fail">
+    <contradicts ref="scenario:ViewportI.DemandEconomy" />
+    <procedure>Overlay the stock Flint browser journey on accepted Transclusion III. Scroll the 64- and 128-Block native Documents.</procedure>
+    <expected>The presentation initially hoists only a demand-sized subset and changes the subset during ordinary scrolling.</expected>
+    <observed>All logical rows were mounted initially. Scrolling attached and detached zero matching wrappers. The demand discriminator failed.</observed>
+    <limitations>The baseline control distinguishes eager presentation work. It does not contradict previously accepted native Text or Echo authoring.</limitations>
+  </record>
+  <record id="ViewportIStockBrowserWitness" kind="reported-execution" revision="c9ce226fbd8148748bd2fae82e5f71c63f8e0cfe" producer="CodexAgent" locator="verification/viewport-i/candidate-browser.txt" result="pass">
+    <supports ref="scenario:ViewportI.DemandEconomy" />
+    <supports ref="scenario:ViewportI.LogicalNavigation" />
+    <supports ref="scenario:ViewportI.OccurrenceLifetime" />
+    <procedure>Run the three focused concerns in the stock Flint Chrome journey and reuse seventeen nearest native regressions.</procedure>
+    <expected>Whole view demand and pinning preserve native navigation, authored state, Standoff, and scoped Echo lifetime.</expected>
+    <observed>Comparable scroll demand mounted ten initially and attached fifteen and detached ten in both cases. Ordinary ArrowRight hoisted the absent successor, directed selection and native Undo held, and a later hoist read an offscreen edit. Removing a marked Block and an Echo released the Range and old offer. Their new occurrences retained the binding and native source state.</observed>
+    <limitations>Small disposable native Documents with existing top-level Text and an ordinary mounted Text Echo. The observations establish the exercised result and local wrapper changes without establishing general latency or all registered typologies.</limitations>
+  </record>
 </evidence>
