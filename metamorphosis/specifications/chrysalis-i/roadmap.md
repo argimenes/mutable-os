@@ -26,7 +26,7 @@ status: authoritative-roadmap
 | --- | --- |
 | **Viewport I** | Accepted for the stock Flint root content role. The Chrome journey covers ordinary scrolling, logical navigation, native authoring, Standoff and receiving Text Echo lifetime. Nested compositions mount inside their hoisted root child. [Acceptance and qualified scope](../../verification/viewport-i/acceptance.md) |
 | **Split View I** | Accepted in stock Flint for one to four independently scrolled transient panes over one native tab lease. The browser journey covers both two-pane divisions, shared Text and Standoff, independent demand and pane retirement. [Acceptance and qualified scope](../../verification/split-view-i/acceptance.md) |
-| **Agent Access I** | Its read-side discovery can proceed independently of Viewport I and Split View I when commissioned. Mixed Probe and pane composition and broader Echo typologies are later work. |
+| **Agent Access I** | Submitted for independent architectural review. A local headless consumer reads the existing Application, Block and command descriptions and the Document Gateway's admitted native route descriptions. The evidence covers detached metadata, extension registration and read-side authority. Mixed Probe and pane composition and broader Echo typologies remain future work. [Review evidence](../../verification/agent-access-i/README.md) |
 
 The Architect deferred intra-Block virtualisation. Reconsider partial Text Block materialisation after a representative long-Block performance problem or an approved investigation into shaping, wrapping and Standoff geometry. [DW-029](../../semantica/deferred.md#dw-029-intra-block-virtualisation)
 

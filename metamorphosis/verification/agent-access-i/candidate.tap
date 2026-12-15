@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: Agent Access I headless discovery
+    # Subtest: AA-I-1 · detached owner-provided descriptions and native availability
+    ok 1 - AA-I-1 · detached owner-provided descriptions and native availability
+      ---
+      duration_ms: 6.13225
+      ...
+    # Subtest: AA-I-2 · independent registration appears through the same readers
+    ok 2 - AA-I-2 · independent registration appears through the same readers
+      ---
+      duration_ms: 3.0285
+      ...
+    # Subtest: AA-I-3 · scoped resource discovery grants no native mutation
+    ok 3 - AA-I-3 · scoped resource discovery grants no native mutation
+      ---
+      duration_ms: 5.121917
+      ...
+    1..3
+ok 1 - Agent Access I headless discovery
+  ---
+  duration_ms: 192.154417
+  ...
+# AA-I-1 observed live admitted route, ready Document provider, detached JSON and Save described as unavailable on the read lease.
+# AA-I-2 observed exact extension keys through three existing matching readers. Provider stayed registered and all executable sentinels stayed idle.
+# AA-I-3 observed own and sibling isolation, no reads or writes during discovery, unchanged revision/history/dirty/Text/Standoff/work, retained and restored unknown status, and borrower expiry.
+1..1
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1518.254334
