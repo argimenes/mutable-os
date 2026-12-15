@@ -1368,4 +1368,78 @@
     <when>Navigate natively, operate an annotation control repeatedly with Drawer focus, then dismiss or change focus.</when>
     <ensures>Native caret and selection are legible, focus ownership and exact target survive, the decoration (if present) neither intercepts input nor introduces authored content, and no late presentation work revives a retired surface.</ensures>
   </scenario>
+  <scenario id="ContextMenu.RegistrationReplacement" exercises="assertion:ContextMenuScopedLifetime assertion:ContextMenuInvocationIdentity" boundary="lifetime" origin="revisions/context-menu-i.xml#ContextMenu.RegistrationReplacement">
+    <given>A discovered command or rich control prepared under installation A.</given>
+    <when>A is removed and B occupies the same logical key before delivery.</when>
+    <ensures>The retained request cannot invoke B. Fresh discovery and unrelated instruments remain eligible.</ensures>
+  </scenario>
+  <scenario id="ContextMenu.DerivedDocument" exercises="assertion:DerivedDocumentIdentity" boundary="persistence" origin="revisions/context-menu-i.xml#ContextMenu.DerivedDocument">
+    <given>Two native Documents with the same local text ID, targeted internal references and independent external references.</given>
+    <when>Persist a derivative of one with unsaved changes and refresh its searchable copies.</when>
+    <ensures>Canonical Document IDs and qualified rows remain distinct, typed internal references are requalified, and original bytes and external references remain intact.</ensures>
+  </scenario>
+  <scenario id="ContextMenu.Composition" exercises="assertion:ContextMenuComposition assertion:InstrumentPresentationIndependence" boundary="authority" origin="revisions/context-menu-i.xml#ContextMenu.Composition">
+    <given>
+      An extension-defined annotation segment,
+      ordinary caller-defined commands and
+      independently available structural controls.
+    </given>
+    <when>
+      Compose a contextual menu and present
+      the annotation segment in an embedded
+      Application surface.
+    </when>
+    <ensures>
+      Reuse control semantics and command identity
+      without menu-specific domain implementations.
+    </ensures>
+  </scenario>
+  <scenario id="ContextMenu.ExactTarget" exercises="assertion:ContextMenuInvocationIdentity" boundary="identity" origin="revisions/context-menu-i.xml#ContextMenu.ExactTarget">
+    <given>
+      Two distinct eligible editing targets.
+    </given>
+    <when>
+      Invoke the menu on the first target,
+      move focus into a nested control,
+      and subsequently submit an operation.
+    </when>
+    <ensures>
+      Affect only the original eligible target,
+      or refuse if its invocation has expired.
+    </ensures>
+  </scenario>
+  <scenario id="ContextMenu.ProvisionalComposition" exercises="assertion:ContextualDraftIndependence assertion:ContextMenuInvocationIdentity" boundary="authority" origin="revisions/context-menu-i.xml#ContextMenu.ProvisionalComposition">
+    <given>
+      A contextual structural composer and
+      a captured insertion location.
+    </given>
+    <when>
+      Change its proposed parameters,
+      cancel one proposal and submit another.
+    </when>
+    <ensures>
+      Parameter changes and cancellation do
+      not author unintended content.
+
+      Submission invokes the existing authority
+      against the intended location.
+    </ensures>
+  </scenario>
+  <scenario id="ContextMenu.Retirement" exercises="assertion:ContextMenuScopedLifetime" boundary="lifetime" origin="revisions/context-menu-i.xml#ContextMenu.Retirement">
+    <given>
+      An open contextual menu with nested input
+      and another independent Instrument.
+    </given>
+    <when>
+      Withdraw the menu's provider or retire
+      its invoking source.
+    </when>
+    <ensures>
+      Expire affected controls and pending work
+      without disturbing the independent Instrument.
+
+      Preserve intentional focus and refuse
+      late operations on expired targets.
+    </ensures>
+  </scenario>
 </scenarios>

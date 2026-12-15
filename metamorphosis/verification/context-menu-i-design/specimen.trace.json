@@ -1,0 +1,399 @@
+{
+  "instrument": "ContextMenuSpecimens",
+  "source": "ContextMenuSpecimens.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:ContextMenuComposition",
+      "line": 5,
+      "column": 3
+    },
+    {
+      "id": "assertion:InstrumentPresentationIndependence",
+      "line": 6,
+      "column": 3
+    },
+    {
+      "id": "assertion:ContextualDraftIndependence",
+      "line": 7,
+      "column": 3
+    },
+    {
+      "id": "assertion:ClassicVisualVocabulary",
+      "line": 8,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "ContextMenu.Composition",
+    "ContextMenu.ProvisionalComposition",
+    "MutableClassic.StockVisualWitness"
+  ],
+  "sites": [
+    {
+      "element": "Gallery",
+      "line": 10,
+      "column": 5,
+      "generatedLine": 8
+    },
+    {
+      "element": "Case",
+      "line": 11,
+      "column": 7,
+      "generatedLine": 9
+    },
+    {
+      "element": "Surface",
+      "line": 12,
+      "column": 9,
+      "generatedLine": 10
+    },
+    {
+      "element": "Group",
+      "line": 13,
+      "column": 11,
+      "generatedLine": 11
+    },
+    {
+      "element": "Control",
+      "line": 14,
+      "column": 13,
+      "generatedLine": 12
+    },
+    {
+      "element": "Control",
+      "line": 15,
+      "column": 13,
+      "generatedLine": 13
+    },
+    {
+      "element": "Control",
+      "line": 16,
+      "column": 13,
+      "generatedLine": 14
+    },
+    {
+      "element": "Group",
+      "line": 18,
+      "column": 11,
+      "generatedLine": 16
+    },
+    {
+      "element": "Control",
+      "line": 19,
+      "column": 13,
+      "generatedLine": 17
+    },
+    {
+      "element": "Information",
+      "line": 21,
+      "column": 11,
+      "generatedLine": 19
+    },
+    {
+      "element": "Surface",
+      "line": 23,
+      "column": 9,
+      "generatedLine": 21
+    },
+    {
+      "element": "Group",
+      "line": 24,
+      "column": 11,
+      "generatedLine": 22
+    },
+    {
+      "element": "Control",
+      "line": 25,
+      "column": 13,
+      "generatedLine": 23
+    },
+    {
+      "element": "Control",
+      "line": 26,
+      "column": 13,
+      "generatedLine": 24
+    },
+    {
+      "element": "Control",
+      "line": 27,
+      "column": 13,
+      "generatedLine": 25
+    },
+    {
+      "element": "Case",
+      "line": 31,
+      "column": 7,
+      "generatedLine": 29
+    },
+    {
+      "element": "Reading",
+      "line": 32,
+      "column": 9,
+      "generatedLine": 30
+    },
+    {
+      "element": "Surface",
+      "line": 33,
+      "column": 9,
+      "generatedLine": 31
+    },
+    {
+      "element": "PaletteSegment",
+      "line": 34,
+      "column": 11,
+      "generatedLine": 32
+    },
+    {
+      "element": "Group",
+      "line": 35,
+      "column": 11,
+      "generatedLine": 33
+    },
+    {
+      "element": "Control",
+      "line": 36,
+      "column": 13,
+      "generatedLine": 34
+    },
+    {
+      "element": "Control",
+      "line": 37,
+      "column": 13,
+      "generatedLine": 35
+    },
+    {
+      "element": "Control",
+      "line": 38,
+      "column": 13,
+      "generatedLine": 36
+    },
+    {
+      "element": "Group",
+      "line": 40,
+      "column": 11,
+      "generatedLine": 38
+    },
+    {
+      "element": "Control",
+      "line": 41,
+      "column": 13,
+      "generatedLine": 39
+    },
+    {
+      "element": "Control",
+      "line": 42,
+      "column": 13,
+      "generatedLine": 40
+    },
+    {
+      "element": "Control",
+      "line": 43,
+      "column": 13,
+      "generatedLine": 41
+    },
+    {
+      "element": "Case",
+      "line": 47,
+      "column": 7,
+      "generatedLine": 45
+    },
+    {
+      "element": "Surface",
+      "line": 48,
+      "column": 9,
+      "generatedLine": 46
+    },
+    {
+      "element": "Draft",
+      "line": 49,
+      "column": 11,
+      "generatedLine": 47
+    },
+    {
+      "element": "Field",
+      "line": 50,
+      "column": 13,
+      "generatedLine": 48
+    },
+    {
+      "element": "Surface",
+      "line": 53,
+      "column": 9,
+      "generatedLine": 51
+    },
+    {
+      "element": "Draft",
+      "line": 54,
+      "column": 11,
+      "generatedLine": 52
+    },
+    {
+      "element": "Field",
+      "line": 55,
+      "column": 13,
+      "generatedLine": 53
+    },
+    {
+      "element": "Case",
+      "line": 59,
+      "column": 7,
+      "generatedLine": 57
+    },
+    {
+      "element": "Surface",
+      "line": 60,
+      "column": 9,
+      "generatedLine": 58
+    },
+    {
+      "element": "Draft",
+      "line": 61,
+      "column": 11,
+      "generatedLine": 59
+    },
+    {
+      "element": "GridPreview",
+      "line": 62,
+      "column": 13,
+      "generatedLine": 60
+    },
+    {
+      "element": "Group",
+      "line": 63,
+      "column": 13,
+      "generatedLine": 61
+    },
+    {
+      "element": "Control",
+      "line": 64,
+      "column": 15,
+      "generatedLine": 62
+    },
+    {
+      "element": "Surface",
+      "line": 68,
+      "column": 9,
+      "generatedLine": 66
+    },
+    {
+      "element": "Draft",
+      "line": 69,
+      "column": 11,
+      "generatedLine": 67
+    },
+    {
+      "element": "Field",
+      "line": 70,
+      "column": 13,
+      "generatedLine": 68
+    },
+    {
+      "element": "Field",
+      "line": 71,
+      "column": 13,
+      "generatedLine": 69
+    },
+    {
+      "element": "Surface",
+      "line": 74,
+      "column": 9,
+      "generatedLine": 72
+    },
+    {
+      "element": "Draft",
+      "line": 75,
+      "column": 11,
+      "generatedLine": 73
+    },
+    {
+      "element": "Field",
+      "line": 76,
+      "column": 13,
+      "generatedLine": 74
+    },
+    {
+      "element": "Group",
+      "line": 77,
+      "column": 13,
+      "generatedLine": 75
+    },
+    {
+      "element": "Control",
+      "line": 78,
+      "column": 15,
+      "generatedLine": 76
+    },
+    {
+      "element": "Case",
+      "line": 83,
+      "column": 7,
+      "generatedLine": 81
+    },
+    {
+      "element": "Surface",
+      "line": 84,
+      "column": 9,
+      "generatedLine": 82
+    },
+    {
+      "element": "Group",
+      "line": 85,
+      "column": 11,
+      "generatedLine": 83
+    },
+    {
+      "element": "Control",
+      "line": 86,
+      "column": 13,
+      "generatedLine": 84
+    },
+    {
+      "element": "PaletteSegment",
+      "line": 88,
+      "column": 11,
+      "generatedLine": 86
+    },
+    {
+      "element": "Group",
+      "line": 89,
+      "column": 11,
+      "generatedLine": 87
+    },
+    {
+      "element": "Control",
+      "line": 90,
+      "column": 13,
+      "generatedLine": 88
+    },
+    {
+      "element": "Reading",
+      "line": 93,
+      "column": 9,
+      "generatedLine": 91
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "viewports": [
+    [
+      1440,
+      940
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "captures": [
+    [
+      1440,
+      1485
+    ],
+    [
+      390,
+      2432
+    ]
+  ]
+}

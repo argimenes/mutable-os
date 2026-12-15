@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="document-owner-qualified-identity"></a>
+**15 December 2026 · Document identity, Owner-qualified Identity and Morphogenesis approved.** The Human Architect identified the root DocumentBlock GUID as canonical, distinguished filename and title, and adopted the optional OwnerGUID and local GUID as a qualified Block identity. Save As establishes a new root and explicit derivation. Representation compatibility and searchable projection implementation have separate boundaries. Morphogenesis is the fifth Metamorphic Interface waypoint and awaits future design. [Domain foundations](../ontology/domain-foundations.md#owner-qualified-identity--15-december-2026) · [Approved commission](../verification/context-menu-i-construction/commission.smp) · [Roadmap](../specifications/metamorphic-interface/roadmap.md)
+
 <a id="mutable-classic-i-acceptance"></a>
 **15 December 2026 · Mutable Classic I accepted and consolidated.** The Human Architect accepted the Classic executable within its four reviewed qualification groups and authorised Context Menu I design. The annotated `mutable-classic-i` milestone marks the accepted trunk. Context Menu I construction has a separate approval gate. [Acceptance and executable correspondence](../verification/mutable-classic-i/acceptance.md) · [Approved roadmap](../specifications/metamorphic-interface/roadmap.md)
 

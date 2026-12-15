@@ -129,6 +129,8 @@ export interface ResolvedCommandTarget {
   save(): Promise<SavedReceipt>;
 }
 interface InstalledCommand<A extends object = object> {
+  /** Released by this registration, independently of a replacement at the same key. */
+  lifetime: AbortController;
   /** Installation-owned discovery metadata shared across callers. Availability is resolved per target. */
   descriptor: Omit<CommandDescription, 'available'>;
 
@@ -260,6 +262,7 @@ function createCommandCatalogue() {
   }
   return {
     contribute: catalog.contribute,
+    registration: (key: string) => definitions.get(key)?.lifetime.signal,
     /** Return detached descriptors and choices for this request. Choice enumeration may query
      * the Document and runs only for available commands. */
     discover(context: ResolvedCommandTarget, filters?: DiscoveryQuery, input?: InvocationInput) {
@@ -273,7 +276,8 @@ function createCommandCatalogue() {
             ? structuredClone(command.choices(context.state(), input))
             : undefined;
         return [
-          { ...structuredClone(command.descriptor), ...metadata, status: availability, choices },
+          { ...structuredClone(command.descriptor), ...metadata, status: availability, choices,
+            ...(filters?.bindRegistration && { registration: command.lifetime.signal }) },
         ];
       });
     },
@@ -305,6 +309,7 @@ function createCommandCatalogue() {
       const { prepare, contextual } = definition;
       const registration: InstalledCommand<A> = {
         descriptor,
+        lifetime: new AbortController(),
         validate: argumentCompiler.compile<A>(descriptor.args),
         applicable,
         choices,
@@ -319,6 +324,7 @@ function createCommandCatalogue() {
         }
         catalog.remove(key);
         definitions.delete(key);
+        registration.lifetime.abort();
       };
     },
     describe(context: ResolvedCommandTarget) {
@@ -474,7 +480,7 @@ function createCommandCatalogue() {
  * corresponding admission service, which accepts authority ports assembled by a live lease. */
 type CommandAdmission = Pick<
   ReturnType<typeof createCommandCatalogue>,
-  'discover' | 'describe' | 'dispatch'
+  'discover' | 'describe' | 'dispatch' | 'registration'
 >;
 const admissionByRegistry = new WeakMap<CommandRegistry, CommandAdmission>();
 

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Design-only projections of controls and local drafts in Classic.
+     Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="ContextMenuSpecimens" controller="DesignSpecimen" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:ContextMenuComposition"/>
+  <stx:realises assertion="assertion:InstrumentPresentationIndependence"/>
+  <stx:realises assertion="assertion:ContextualDraftIndependence"/>
+  <stx:realises assertion="assertion:ClassicVisualVocabulary"/>
+  <stx:presentation>
+    <Gallery>
+      <Case name="Document actions" layout="conventional">
+        <Surface name="Document commands" kind="menu">
+          <Group label="" layout="rows">
+            <Control glyph="save" label="Save" shortcut="⌘ S" kind="action" reason=""/>
+            <Control glyph="copy" label="Save As…" shortcut="" kind="unavailable" reason="A bound Document’s Save As authority is awaiting a decision."/>
+            <Control glyph="plus" label="Insert" shortcut="" kind="submenu" reason=""/>
+          </Group>
+          <Group label="" layout="rows">
+            <Control glyph="undo" label="Undo" shortcut="⌘ Z" kind="action" reason=""/>
+          </Group>
+          <Information text="Save As awaits a file authority decision."/>
+        </Surface>
+        <Surface name="Insert" kind="submenu">
+          <Group label="" layout="vertical-strip">
+            <Control glyph="chevron-left" label="Back" shortcut="" kind="action" reason=""/>
+            <Control glyph="grid" label="Grid…" shortcut="" kind="action" reason=""/>
+            <Control glyph="window" label="Tabs…" shortcut="" kind="action" reason=""/>
+          </Group>
+        </Surface>
+      </Case>
+      <Case name="Annotations at a selection" layout="reading">
+        <Reading text="The artists’ correspondence traces a network of collaboration across" selection="Florence" tail="during the Renaissance."/>
+        <Surface name="Text and references" kind="dialog">
+          <PaletteSegment segment="text-formatting" title="Formatting"/>
+          <Group label="References" layout="strip">
+            <Control glyph="link" label="Reference URL" shortcut="" kind="icon" reason=""/>
+            <Control glyph="search" label="Link an entity" shortcut="" kind="icon" reason=""/>
+            <Control glyph="annotations" label="Link a note" shortcut="" kind="icon" reason=""/>
+          </Group>
+          <Group label="Alignment" layout="choices">
+            <Control glyph="align-left" label="Align left" shortcut="" kind="graphical-choice-on" reason=""/>
+            <Control glyph="align-center" label="Centre" shortcut="" kind="graphical-choice" reason=""/>
+            <Control glyph="align-right" label="Align right" shortcut="" kind="graphical-choice" reason=""/>
+          </Group>
+        </Surface>
+      </Case>
+      <Case name="Contextual inputs" layout="inputs">
+        <Surface name="Save As" kind="dialog">
+          <Draft title="Save As" action="Save copy" availability="A bound Document’s Save As authority is awaiting a decision.">
+            <Field label="Filename" kind="text" value="Florence correspondence.ink"/>
+          </Draft>
+        </Surface>
+        <Surface name="Reference URL" kind="dialog">
+          <Draft title="Reference URL" action="Apply" availability="">
+            <Field label="URL" kind="url" value="https://example.org/letters/1507"/>
+          </Draft>
+        </Surface>
+      </Case>
+      <Case name="Structural composition" layout="structure">
+        <Surface name="Grid dimensions" kind="dialog">
+          <Draft title="Insert Grid" action="Insert custom grid" availability="Custom Ink dimensions are awaiting a writer decision.">
+            <GridPreview rows="2" columns="3"/>
+            <Group label="" layout="rows">
+              <Control glyph="grid" label="Insert starter grid · 1 row, 2 columns" shortcut="" kind="action" reason=""/>
+            </Group>
+          </Draft>
+        </Surface>
+        <Surface name="New tabs" kind="dialog">
+          <Draft title="New tabs" action="Create labelled tabs" availability="Labels at creation are awaiting a writer decision.">
+            <Field label="First tab" kind="text" value="Notes"/>
+            <Field label="Second tab" kind="text" value="Sources"/>
+          </Draft>
+        </Surface>
+        <Surface name="Liminal note" kind="dialog">
+          <Draft title="Note at the caret" action="Create and link" availability="Creating and linking in one step is awaiting a writer decision.">
+            <Field label="Note text" kind="textarea" value="Compare the letters from March."/>
+            <Group label="" layout="rows">
+              <Control glyph="link" label="Link an existing note…" shortcut="" kind="action" reason=""/>
+            </Group>
+          </Draft>
+        </Surface>
+      </Case>
+      <Case name="Embedded Flint toolbar" layout="embedded">
+        <Surface name="Flint toolbar" kind="toolbar">
+          <Group label="" layout="strip">
+            <Control glyph="save" label="Save" shortcut="" kind="action" reason=""/>
+          </Group>
+          <PaletteSegment segment="text-formatting" title="Formatting"/>
+          <Group label="" layout="strip">
+            <Control glyph="annotations" label="Annotations…" shortcut="" kind="action" reason=""/>
+          </Group>
+        </Surface>
+        <Reading text="The artists’ correspondence traces a network of collaboration across" selection="Florence" tail="during the Renaissance."/>
+      </Case>
+    </Gallery>
+  </stx:presentation>
+</stx:instrument>

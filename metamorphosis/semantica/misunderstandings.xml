@@ -13,7 +13,7 @@
     <category id="descriptive-normative-confusion">Observed behaviour mistaken for authorised meaning.</category>
     <category id="hypothetical-actual-confusion">A conceivable problem treated as an established defect.</category>
   </taxonomy>
-  <note>Use an entry for an evidenced misunderstanding with an authorised correction. Preserve it after implementation changes and append a resolution locator when available. Open interpretations belong in the relevant review. Authority remains with the linked definition or decision.</note>
+  <note>Use an entry for an evidenced misunderstanding with an authorised correction. Preserve it after implementation changes and append a resolution locator when available. Entries may carry optional provenance for originator, recorder, correcting authority and source. Human, AI and jointly authored entries use the same structure. Record only evidenced attribution. Open interpretations belong in the relevant review. Authority remains with the linked definition or decision.</note>
 
   <entry xml:id="MI-001" recorded="2026-12-14" tags="semantic-narrowing"
          concept="../ontology/glossary.md#term-cell">
@@ -62,4 +62,15 @@
               evidence="CSIICharacterWriter CSIICharacterBrowser">
     The Human Architect accepted revision-bound character addressing over the native scalar writer under CSII-CONSOLIDATION-001. The exact historical anchors, the original triple and its historical authority limits remain available.
   </resolution>
+  <entry xml:id="MI-005" recorded="2026-12-15" tags="false-entailment semantic-inflation"
+         concept="../ontology/glossary.md#concept-owner-qualified-identity">
+    <provenance originator="ChatGPT architectural collaborator" recorder="Codex Agent"
+                correctingAuthority="Human Architect" source="../verification/context-menu-i-construction/commission.smp#RecordArchitecturalMisunderstanding" />
+    <belief>Save As was initially considered to require cloning independently identified constituent Blocks, regenerating their GUIDs wholesale and potentially substantial remapping. The concern contributed to deferring general Save As.</belief>
+    <commentary>The collaborator subsequently recognised that storage location does not establish identity. The Human Architect clarified the bounded BlockGraph, root identity, derivation and owner-qualified constituent identity. The recommendation changed. The earlier inference concerned architecture and complexity and establishes no runtime defect.
+      <source locator="../verification/context-menu-i-construction/commission.smp#RecordArchitecturalMisunderstanding" />
+    </commentary>
+    <correction authority="../ontology/domain-foundations.md#owner-qualified-identity--15-december-2026"
+                decision="../verification/context-menu-i-construction/commission.smp#DW015SaveAs">Use the canonical root DocumentBlock GUID and a new root with derivedFrom for Save As. Filename, title, ownership and representation keep their independent meanings. Preserve local constituent GUIDs under the new owner and establish compatibility through actual reference and persistence contracts.</correction>
+  </entry>
 </misunderstandings>

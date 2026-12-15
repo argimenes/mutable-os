@@ -14,6 +14,10 @@ import { inkBlocks, inkNoteEdges, inkOwnedRoles, inkProperties, inkVideoId, isIn
 
 export const inkInsert = 'ink/insert-block@1';
 export const inkDelete = 'ink/retire-subtree@1';
+export const inkComposeGrid = 'ink/compose-grid@1';
+export const inkComposeTabs = 'ink/compose-tabs@1';
+/** Maximum authored rows, columns or tabs per interactive composition. Bounds submitted work. */
+export const inkComposerLimit = 8;
 export const inkAddNote = 'ink/add-edge-note@1';
 export const inkCreateTypes = Object.freeze({
   Text: types.text, Container: composite.container, Page: inkBlocks.page, 'Tab row': inkBlocks.tabRow,
@@ -93,8 +97,62 @@ function collectRetirements(context: CommandState, root: Ref): string[] {
   return retired;
 }
 
+/** Stage an empty Ink Block and its placement without default descendants. The
+ * composer supplies all children and the Document admits the plan atomically. */
+function stageInkComposerBlock(plan: Candidate, type: string, parent: string, index: number) {
+  const block = { id: crypto.randomUUID(), type };
+  plan.create.push(block);
+  plan.place.push({ parent, child: block.id, role: 'content', index });
+  return block;
+}
+
+/** Prepare native Grid and Tab assemblies limited to the addressed container. */
+/* <site id="ink.prepare-contextual-composers" contributes="assertion:ContextualDraftIndependence"/> */
+function installInkComposers(commands: CommandRegistry) {
+  const dimension = { type: 'integer', minimum: 1, maximum: inkComposerLimit };
+  const target = (context: CommandState, type: string) =>
+    (context.movable(context.target, 'content') && inkChildrenAllowed(context.type(context.target), type)) || 'irrelevant';
+  commands.register<{ rows: number; columns: number }>({
+    key: inkComposeGrid, title: 'Insert Ink Grid', targetKind: 'block', contextual: true, action: 'structure',
+    args: { ...argumentsOf({ rows: dimension, columns: dimension }), required: ['rows', 'columns'] },
+    applicable: context => target(context, inkBlocks.grid),
+    prepare({ rows, columns }, context) {
+      if (target(context, inkBlocks.grid) !== true) throw Error('This Block cannot own an Ink Grid');
+      const plan: Candidate = { create: [], place: [] };
+      const grid = stageInkComposerBlock(plan, inkBlocks.grid, context.target.id, context.targets(context.target, 'content').length);
+      for (let row = 0; row < rows; row++) {
+        const group = stageInkComposerBlock(plan, inkBlocks.row, grid.id, row);
+        for (let column = 0; column < columns; column++) seedBlock(plan, inkBlocks.cell, { parent: group.id, index: column });
+      }
+      return { kind: 'assemble', ...plan };
+    },
+  });
+  commands.register<{ labels: string[] }>({
+    key: inkComposeTabs, title: 'Insert labelled Ink Tabs', targetKind: 'block', contextual: true, action: 'structure',
+    args: { ...argumentsOf({ labels: { type: 'array', minItems: 1, maxItems: inkComposerLimit,
+      items: { type: 'string', minLength: 1, maxLength: 120 } } }), required: ['labels'] },
+    applicable: context => target(context, inkBlocks.tabRow),
+    prepare({ labels }, context) {
+      if (target(context, inkBlocks.tabRow) !== true) throw Error('This Block cannot own an Ink Tab Row');
+      const plan: Candidate = { create: [], place: [] };
+      const row = stageInkComposerBlock(plan, inkBlocks.tabRow, context.target.id, context.targets(context.target, 'content').length);
+      const names: Record<string, string> = {};
+      labels.forEach((label, index) => {
+        if (!label.trim()) throw Error('Enter a label for each Tab');
+        const tab = stageInkComposerBlock(plan, inkBlocks.tab, row.id, index);
+        names[tab.id] = label.trim();
+        seedBlock(plan, inkBlocks.page, { parent: tab.id, index: 0 });
+      });
+      plan.create[0] = { ...row, properties: [{ id: row.id + '/labels', type: inkProperties.tabRow,
+        value: { names, initial: Object.keys(names)[0] } }] };
+      return { kind: 'assemble', ...plan, standoff: [] };
+    },
+  });
+}
+
 /* <site id="ink.author-owned-composition" contributes="assertion:MasqueStockLifecycle"/> */
 export function installInkRepertoireCommands(commands: CommandRegistry) {
+  installInkComposers(commands);
   commands.register<{ type: string; url?: string; player?: string }>({
     key: inkInsert,
     title: 'Insert Ink Block',
@@ -156,4 +214,5 @@ export function installInkRepertoireCommands(commands: CommandRegistry) {
       return { kind: 'assemble', place: [], retire: collectRetirements(context, context.target) };
     },
   });
+  commands.contribute('ink', inkDelete, { modalities: ['context-menu'] });
 }

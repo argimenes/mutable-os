@@ -29,7 +29,7 @@ const markLabels = new Map<string, string>([
  * Keep the derived character positions local to this explicit action and pass the
  * same owner revision to the lease's writer. Never move the native selection. */
 /* <site id="flint.prepare-character-standoff" contributes="assertion:CharacterBoundaryCoherence assertion:CharacterAnchorEditAdmission"/> */
-function prepareCharacterPlacement(lease: Resource, block: string, anchor: StandoffAnchor) {
+export function prepareCharacterPlacement(lease: Resource, block: string, anchor: StandoffAnchor) {
   const characters = readCharacterStandoff(lease.editor({ owner: lease.owner, id: block }), lease.revision);
   return {
     anchor: characters.toScalarAnchor(characters.requireCharacterAnchor(anchor)),

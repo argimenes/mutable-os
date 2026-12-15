@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Invocation: ../../ontology/glossary.md#term-invocation.
+     Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CMI-ConstructionReview"
+    protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant"
+    inResponseTo="CMI-CONSTRUCTION-001" phase="review">
+  <semanticate:baseline role="accepted-trunk" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960" tag="mutable-classic-i"/>
+  <semanticate:baseline role="approved-design" revision="67589997f18a08c62c8b2ceda0e66a7f69632ec2"/>
+  <semanticate:baseline role="candidate-executable" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54"/>
+  <semanticate:qualification-authorisation id="CMI-BoundedQualification" inResponseTo="CMI-CONSTRUCTION-001" approvedBy="HumanArchitect">
+    <semanticate:authority>The Human Architect submitted CMI-CONSTRUCTION-001 for execution. Its mandate records approval of the requirements, visual refinements, dispositions and bounded qualification.</semanticate:authority>
+    <semanticate:methods>Focused existing Node and SQL tests, a single stock browser journey, baseline and candidate work counters, and the established semantic checks.</semanticate:methods>
+    <semanticate:scope>The four approved composition, target/lifetime, native authoring, and bounded-work groups.</semanticate:scope>
+    <semanticate:deliverables>Reconciled source, roadmap, exact executable, scoped witness results and limitations.</semanticate:deliverables>
+    <semanticate:exclusions>Broad qualification, general identity migration, Ovid, Pivot, Morphogenesis implementation and independent acceptance.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:fulfilment id="CMI-Instruments" inResponseTo="ComposeInstruments" state="delivered">
+    <semanticate:outcome>Flint and CARDex mount independent Classic presenters. A native pointer hit can discover, CARDex supplies an exact explicit action, and selected Flint composes a hybrid. Embedded and contextual formatting share definitions with independent captures. Nested menus use the existing Input Gateway frames.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/providers/context-menu.mts"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-construction/context-menu-desktop.png"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-construction/context-menu-constrained.png"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="CMI-Authoring" inResponseTo="DW016GridComposition" state="delivered">
+    <semanticate:outcome>Ink Grid dimensions and Tab labels use coherent native assemblies with Undo and Redo. Native Standoff supplies URL and existing-note link operations. The mounted note preserved chosen affinity. Separate note creation and linking retain their independent authorities.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/extensions/ink-repertoire-commands.mts"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="CMI-InstallationEligibility" inResponseTo="DW019RegistrationIdentity" state="delivered">
+    <semanticate:outcome>A discovery-bound signal and a direct key borrow carry the exact command installation. Its withdrawal expires retained actions and child drafts. The same-key replacement test refuses the old invocation and admits fresh discovery.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/test/context-menu-i.test.mjs"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="CMI-SaveAsDisposition" inResponseTo="DW015SaveAs" disposition="investigate">
+    <semanticate:obligation>Persist a native derivative with a canonical root and qualified searchable constituent identities.</semanticate:obligation>
+    <semanticate:basis>The runtime already stores qualified references. Existing native roots can share the local doc ID. Existing SQL uses globally unique Block GUIDs and rejects same-local-ID projections from different resources. The stock file path has no compatible saved Block publisher for its native envelope. Seek an approved root compatibility rule and a scoped projection intervention. Save As remains unavailable.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-construction/identity.md"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="CMI-DomainAndResidue" inResponseTo="ReconcileApprovedDesign" state="delivered">
+    <semanticate:outcome>Preserved the five reviewed assertion identities and earlier revision-pinned evidence. Recorded canonical Document identity, Owner-qualified Identity, the attributed MI-005 misunderstanding and Morphogenesis as Waypoint V. Preserved the original roadmap PDF and appended the current addendum in a separate edition.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/context-menu-i.xml"/>
+    <semanticate:artifact path="metamorphosis/semantica/misunderstandings.xml" locator="MI-005"/>
+    <semanticate:artifact path="metamorphosis/specifications/metamorphic-interface/roadmap.md"/>
+    <semanticate:artifact path="metamorphosis/specifications/metamorphic-interface/roadmap-current.pdf"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="CMI-QualifiedScope" inResponseTo="CMI-CONSTRUCTION-001" state="observed" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54" locator="metamorphosis/verification/context-menu-i-construction/review.md">
+    <semanticate:record>TypeScript, 45 Node checks, two SQL projection checks, Semantica, Semantex and a stock Chrome journey passed. The work witness observed zero added closed-menu discovery, popup measurements, mounts, registrations and file requests. Same-key replacement is covered by a focused public-writer check. Save As is blocked by the documented identity and index boundaries. Other browser engines and typing latency were outside qualification.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-construction/mounted.json"/>
+    <semanticate:artifact path="metamorphosis/verification/context-menu-i-construction/bounded-work.json"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="CMI-IndependentAcceptance" inResponseTo="CMI-CONSTRUCTION-001" state="independent-acceptance-pending">
+    <semanticate:scope>Independently assess the implemented scope and provide the rooted compatibility and projection disposition for Save As. No final acceptance or consolidation has been recorded.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

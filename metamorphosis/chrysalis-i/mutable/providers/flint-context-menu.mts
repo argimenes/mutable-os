@@ -1,0 +1,187 @@
+/** Translate a Flint gesture into controls for the exact Ink Text occurrence.
+ * The mounted editor supplies scalar gaps. The Document lease owns every write.
+ * Glossary. [Captured invocation](../../../ontology/glossary.md#term-captured-invocation) — one target and owner version.
+ * [Text gap](../../../ontology/glossary.md#term-text-gap) — Unicode scalar boundary from the start of a Block here.
+ */
+import { captureInvocation, type Resource } from '@metamorphosis/chrysalis-i1/application';
+import type { ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
+import type { TextSurface } from '@metamorphosis/chrysalis-i1/html';
+import type { Ref } from '../../sdk.ts';
+import { prepareCharacterPlacement } from './flint-ink-authoring.mts';
+import { inkBlocks, inkMarks, isInkWebLocator } from '../../extensions/ink-repertoire.mts';
+import { inkChildrenAllowed, inkComposeGrid, inkComposeTabs } from '../../extensions/ink-repertoire-commands.mts';
+import { types } from '../../extensions/foundation.ts';
+import { editionProperties } from '../../media/vocabulary.mjs';
+import { isCabinetKnowledgeTarget } from '../../media/knowledge-reference.mjs';
+import type { KnowledgeRecord } from '../knowledge-contracts.mts';
+import { createInkDrawerProviders, mayAssociateInkNote } from '../annotation-drawer/providers.mts';
+import {
+  contextMenuPoint, discoverContextControls, isContextMenuKey,
+  type ContextControl, type ContextMenuRequest,
+} from './context-menu.mts';
+import { prepareGridDraft, prepareTabsDraft, draftInput } from './ink-context-drafts.mts';
+import { report } from '../ui.mjs';
+
+/** Identity-bearing definitions used in both the local toolbar and the menu.
+ * Each mount supplies its own capture and state. */
+export const formattingControls = Object.freeze([
+  { id: 'ink/format-bold', label: 'Bold', glyph: 'bold', type: editionProperties.bold },
+  { id: 'ink/format-italic', label: 'Italic', glyph: 'italic', type: editionProperties.italics },
+  { id: 'ink/format-underline', label: 'Underline', glyph: 'underline', type: types.underlineBlue },
+]);
+
+/** Prepare a range operation at the selected Block and exact owner revision. */
+export function writeInkRange(lease: Resource, source: Ref, range: { start: number; end: number },
+  mark: { type: string; value: string | boolean | Record<string, string> }, revision: number, signal: AbortSignal) {
+  signal.throwIfAborted();
+  if (lease.revision !== revision) throw Error('Source changed. Reopen the interaction.');
+  const { anchor } = prepareCharacterPlacement(lease, source.id, { kind: 'range', ...range });
+  return lease.semantics.dispatch({ kind: 'createProperty', owner: { kind: 'block', block: source.id },
+    ...mark, segments: [{ block: source.id, anchor }] }, revision, signal);
+}
+
+/** Read a single exactly matched mark for a toggle. Partial coverage cannot
+ * authorise removing the entire selected property. */
+function exactFormattingMark(lease: Resource, source: Ref, range: { start: number; end: number }, type: string) {
+  return lease.semantics.query(source.id, { kind: 'intersect', ...range }).find(({ header, segment }) =>
+    header.type === type && segment.anchor.kind === 'range' && segment.anchor.start === range.start &&
+    segment.anchor.end === range.end);
+}
+
+/** Toggle only the exact eligible occurrence and segment. Shared property
+ * segments outside this range retain their own coverage. */
+export function toggleInkFormatting(lease: Resource, source: Ref, range: { start: number; end: number },
+  type: string, revision: number, signal: AbortSignal) {
+  signal.throwIfAborted();
+  if (lease.revision !== revision) throw Error('Source changed. Reopen the interaction.');
+  const hit = exactFormattingMark(lease, source, range, type);
+  if (!hit) return writeInkRange(lease, source, range, { type, value: true }, revision, signal);
+  const property = lease.semantics.property(hit.header.id);
+  return lease.semantics.dispatch(property?.segments.length === 1
+    ? { kind: 'removeProperty', property: hit.header.id }
+    : { kind: 'removeSegment', property: hit.header.id, segment: hit.segment.id }, revision, signal);
+}
+
+type ShowMenu = (request: ContextMenuRequest, source: AbortSignal) => boolean;
+
+/** Bind only physical invocation to the mounted Text. Pointer selection is
+ * captured before native secondary-pointer focus changes. Ordinary typing never
+ * reads menu selections, providers, geometry or the Document here. */
+/* <site id="flint.capture-context-invocation" contributes="assertion:ContextMenuInvocationIdentity assertion:ContextMenuScopedLifetime"/> */
+export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, surface: TextSurface, pane: HTMLElement, show: ShowMenu) {
+  const { element, signal } = surface;
+  let bookmark: { revision: number; pointer: number; selection: ReturnType<TextSurface['selection']> } | undefined;
+  element.addEventListener('pointerdown', event => {
+    if (event.button === 2 && !surface.composing()) bookmark = { revision: lease.revision, pointer: event.pointerId, selection: surface.selection() };
+  }, { signal, capture: true });
+  /** Resolve one trusted local target before any transfer of focus. */
+  function openMenu(event: MouseEvent | KeyboardEvent) {
+    if (event.defaultPrevented || surface.composing() || pane.hidden || signal.aborted || !element.isConnected ||
+      event.target instanceof Element && event.target.closest('input,select,textarea,[data-native-context-menu]')) return;
+    const pointer = 'clientX' in event;
+    const previous = bookmark;
+    bookmark = undefined;
+    const matches = pointer && previous && 'pointerId' in event && previous.pointer === event.pointerId && previous.revision === lease.revision;
+    const selection = (matches ? previous.selection : surface.selection());
+    const hit = pointer ? surface.hit(event.clientX, event.clientY) : selection?.head;
+    if (hit === undefined) return;
+    const start = Math.min(selection?.anchor ?? hit, selection?.head ?? hit);
+    const end = Math.max(selection?.anchor ?? hit, selection?.head ?? hit);
+    const inSelection = !!selection && start !== end && (!pointer || (hit >= start && hit < end));
+    const input = inSelection ? { ...selection, hit } : { anchor: hit, head: hit, hit };
+    const source = surface.editor.target;
+    try {
+      const capture = captureInvocation(lease, source, input, signal);
+      const revision = capture.expected.revision;
+      const items: ContextControl[] = [];
+      if (inSelection) {
+        const range = { start, end };
+        items.push({ id: 'ink/text-formatting', label: 'Formatting', kind: 'segment', direction: 'row', items:
+          formattingControls.map(control => ({ ...control, kind: 'action', iconOnly: true,
+            state: { kind: 'toggle', checked: !!exactFormattingMark(lease, source, range, control.type) },
+            run(scope) { toggleInkFormatting(lease, source, range, control.type, revision, scope); },
+          })) });
+        items.push({ id: 'ink/references', label: 'References', kind: 'segment', direction: 'row', items: [
+          { id: 'ink/reference-url', label: 'Reference URL…', glyph: 'link', kind: 'panel', prepare(host, scope) {
+            const address = draftInput(host, 'URL', 'url');
+            return { label: 'Apply', apply() {
+              if (!isInkWebLocator(address.value.trim())) throw Error('Enter an admitted web URL');
+              writeInkRange(lease, source, range, { type: inkMarks.url, value: address.value.trim() }, revision, scope);
+            } };
+          } },
+          { id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'action', run() {
+            // An explicit handoff gives Scry its own lifetime. It remains tied
+            // to the accepted source occurrence and captured Document revision.
+            void ctx.open({ kind: 'mutable/entity-candidate@1', value: {
+              signal, label: surface.editor.readRange(start, end), choose(record: KnowledgeRecord) {
+                if (record.deleted || !isCabinetKnowledgeTarget(record.target, 'entities')) throw Error('Choose an available Cabinet Entity');
+                writeInkRange(lease, source, range, { type: editionProperties.entityReference, value: { ...record.target } }, revision, signal);
+              },
+            } }).catch(report);
+          } },
+        ] });
+      } else {
+        const notes = createInkDrawerProviders(ctx).anchors(lease, source);
+        if (notes.length) items.push({ id: 'ink/link-note', label: 'Link existing note…', glyph: 'link', kind: 'panel',
+          prepare(host, scope) {
+            const doc = host.ownerDocument;
+            const note = doc.createElement('select'); note.setAttribute('aria-label', 'Note');
+            for (const candidate of notes) note.add(new Option(candidate.label, String(candidate.value)));
+            const affinity = doc.createElement('select'); affinity.setAttribute('aria-label', 'Affinity');
+            affinity.add(new Option('After insertion', 'after')); affinity.add(new Option('Before insertion', 'before'));
+            host.append(note, affinity);
+            return { label: 'Apply', apply() {
+              scope.throwIfAborted();
+              if (lease.revision !== revision) throw Error('Source changed. Reopen the interaction.');
+              if (!mayAssociateInkNote(lease, source, { owner: lease.owner, id: note.value })) throw Error('Choose a note on this Page');
+              const { anchor } = prepareCharacterPlacement(lease, source.id, { kind: 'point', at: hit,
+                affinity: affinity.value === 'before' ? 'before' : 'after' });
+              lease.semantics.dispatch({ kind: 'createProperty', owner: { kind: 'block', block: source.id },
+                type: inkMarks.note, value: note.value, segments: [{ block: source.id, anchor }] }, revision, scope);
+            } };
+          },
+        });
+      }
+      const owner = lease.parent(source)?.parent;
+      // A bare pointer hit in a root-level Text offers the discovered Block
+      // actions. Keyboard invocation offers insertion even at a bare caret.
+      const discoverOnly = !!(pointer && !items.length && owner && lease.type(owner) === types.document);
+      if (!discoverOnly && inSelection) {
+        const type = 'mutable/block-alignment@1';
+        const current = lease.blockProperties(source).find(property => property.type === type)?.value ?? 'left';
+        items.push({ id: 'ink/alignment', label: 'Alignment', kind: 'group', direction: 'row', items:
+          ['left', 'center', 'right'].map(value => ({ id: `ink/align-${value}`, label: `Align ${value}`,
+            glyph: `align-${value}`, kind: 'action', iconOnly: true, state: { kind: 'choice', checked: current === value },
+            run(scope) {
+              scope.throwIfAborted();
+              lease.changeBlockProperty(source, { kind: 'set', type, value }, revision);
+            },
+          })),
+        });
+      }
+      if (!discoverOnly && owner && lease.revision === revision && inkChildrenAllowed(lease.type(owner), inkBlocks.grid)) {
+        const structural = captureInvocation(lease, owner, {}, signal);
+        const gridLifetime = structural.registration(inkComposeGrid);
+        const tabsLifetime = structural.registration(inkComposeTabs);
+        const children: ContextControl[] = [];
+        if (gridLifetime) children.push({ id: inkComposeGrid, label: 'Grid…', glyph: 'grid', kind: 'panel', lifetime: gridLifetime,
+          prepare: (host, scope) => prepareGridDraft(host, args => structural.invoke(inkComposeGrid, args, undefined, scope)) });
+        if (tabsLifetime) children.push({ id: inkComposeTabs, label: 'Tabs…', glyph: 'window', kind: 'panel', lifetime: tabsLifetime,
+          prepare: (host, scope) => prepareTabsDraft(host, args => structural.invoke(inkComposeTabs, args, undefined, scope)) });
+        if (children.length) items.push({ id: 'ink/insert', label: 'Insert', glyph: 'plus', kind: 'children', items: () => children });
+      }
+      if (!discoverOnly) items.push({ id: 'flint/save-as', label: 'Save As…', glyph: 'copy', kind: 'action',
+        unavailable: 'Save As awaits compatible Document identity and searchable projection authority.', run() {} });
+      if (!show({ point: contextMenuPoint(event, element), items, discover: () => discoverContextControls(capture),
+        restoreFocus() {
+          if (signal.aborted || pane.hidden || !element.isConnected) return;
+          if (lease.revision === revision) surface.restore(input.anchor, input.head);
+          else element.focus({ preventScroll: true });
+        }, reportFailure: report }, signal)) return;
+      event.preventDefault(); event.stopPropagation();
+    } catch (error) { report(error); }
+  }
+  element.addEventListener('contextmenu', openMenu, { signal });
+  element.addEventListener('keydown', event => { if (isContextMenuKey(event)) openMenu(event); }, { signal });
+  element.setAttribute('aria-keyshortcuts', 'Alt+Enter Shift+F10 ContextMenu');
+}

@@ -94,6 +94,8 @@ export interface EditionPresentationServices extends ScholarlyReaders {
 }
 export interface EditionOptions extends EditionPresentationServices {
   /** Optional publisher-supplied Drawer. Registration adds no closed-drawer observations. */
+  /** Bind optional publisher gestures as each eligible native Text occurrence mounts. */
+  bindTextSurface?: (surface: TextSurface) => void;
   annotationDrawer?: (source: DrawerEditionSource) => { toggle(): boolean; close(): void };
   /** Optional subtree root for a separately mounted source occurrence. */
   root?: Ref;
@@ -336,6 +338,7 @@ export function mountEditionOccurrence(
         focusedBoundStandoff = undefined;
       });
       s.element.setAttribute('aria-keyshortcuts', 'Alt+Enter');
+      if (!context.readOnly && !context.nativeReadOnly) context.bindTextSurface?.(s);
       on('click', (e) => {
         if (e.altKey && !e.defaultPrevented && !s.composing())
           inspectAt(s, s.hit(e.clientX, e.clientY));
@@ -410,7 +413,7 @@ export function mountEditionOccurrence(
     port.host.append(unlink, detach);
     port.onClose(context.blockBinding.observe(address, (source, root, readOnly, savedReferenceSource) => {
       const borrowing = mountEditionOccurrence(source, body, {
-        ...context, root, blockBinding: undefined, savedReferenceSource,
+        ...context, root, blockBinding: undefined, bindTextSurface: undefined, savedReferenceSource,
         readOnly, nativeReadOnly: readOnly,
       });
       const peers = boundStandoff.get(source.owner) ?? new Set();

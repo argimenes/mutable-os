@@ -1,0 +1,21 @@
+{
+  "browser": "158.0.8127.108",
+  "explicitCardex": true,
+  "hybridFlint": true,
+  "nativeIme": true,
+  "exactBoldAndUrl": true,
+  "staleCaptureRefused": true,
+  "sourceRetirement": true,
+  "existingNoteAffinity": true,
+  "gridAndTabsHistory": true,
+  "manualSaveAndReopen": true,
+  "typingWork": {
+    "rowMutations": 0,
+    "mounts": 0,
+    "measures": 0,
+    "registrations": 0,
+    "discoveries": 0,
+    "fileRequests": 0
+  },
+  "errors": []
+}

@@ -576,6 +576,10 @@ export function createResidentLease(
       requireLiveLease();
       return resident.authority.history.oldestUndoableRevision;
     },
+    commandRegistration(key) {
+      requireLiveLease();
+      return commands.registration(key);
+    },
     discover(ref, filters, input) {
       return commands.discover(createLeaseCommandContext(ref), filters, input);
     },

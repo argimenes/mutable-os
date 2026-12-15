@@ -148,6 +148,8 @@ export interface Resource extends Topology, BlockPropertyReader {
   /** Query descriptors against this target and captured input. Returned availability can
    * change before invocation. */
   discover(ref: Ref, filters?: DiscoveryQuery, input?: InvocationInput): DiscoveredCommand[];
+  /** Borrow a known installation without enumerating the command catalogue. No execution grant is conveyed. */
+  commandRegistration?(key: string): AbortSignal | undefined;
   /** Get detached command descriptors with availability evaluated for the supplied target or lease default. */
   describe(ref?: Ref): CommandDescription[];
   /** Execute the registered command for the chosen target at the captured epoch and revision.

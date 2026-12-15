@@ -247,6 +247,8 @@ export interface Vocabulary {
 /** Combine exact tag/category/modality or relation filters with a case-insensitive
  * key/title/alias search. */
 export interface DiscoveryQuery {
+  /** Retain an independently revocable installation handle for a local surface. Omit for detached discovery. */
+  bindRegistration?: boolean;
   /** Restrict candidates to contributions indexed for this presentation channel. */
   modality?: string;
   /** Case-insensitive substring matched against command key, title or aliases. */
@@ -272,6 +274,8 @@ export interface DiscoveredCommand
     Required<Omit<Vocabulary, 'modalities'>> {
   /** Availability at discovery time. Unavailable entries may carry a provider’s reason. */
   status: string;
+  /** Present only on request. Aborts when this exact executable registration is withdrawn. */
+  registration?: AbortSignal;
   /** Identities of providers contributing the exposed descriptive vocabulary. */
   contributors: readonly string[];
   /** Optional detached alternatives produced only for an available command. */

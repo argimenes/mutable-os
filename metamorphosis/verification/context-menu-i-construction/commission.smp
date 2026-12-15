@@ -1,0 +1,956 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<semanticate:commission
+    xmlns:semanticate="urn:mutable:semanticate:1"
+    id="CMI-CONSTRUCTION-001"
+    phase="construction">
+
+  <semanticate:mandate>
+    Construct Context Menu I according to the
+    independently reviewed design and the Human
+    Architect's subsequent approved clarifications.
+
+    The Human Architect has approved the requirements,
+    visual refinements, deferred-work dispositions
+    and bounded qualification approach.
+
+    Construction is authorised. Independent final
+    acceptance and consolidation remain reserved.
+  </semanticate:mandate>
+
+  <semanticate:baseline>
+    <semanticate:artifact
+        ref="ede572fb38d17f03c10ab765df1f889ce9e0c960"
+        role="accepted-baseline"/>
+
+    <semanticate:artifact
+        ref="67589997"
+        path="metamorphosis/verification/context-menu-i-design/"
+        role="approved-design"/>
+
+    <semanticate:artifact
+        ref="67589997"
+        path="metamorphosis/verification/context-menu-i-design/candidate.xml"
+        role="semantic-candidate"/>
+
+    <semanticate:artifact
+        ref="67589997"
+        path="metamorphosis/verification/context-menu-i-design/qualification.md"
+        role="qualification-basis"/>
+  </semanticate:baseline>
+
+  <semanticate:directive id="ReconcileApprovedDesign">
+
+    Reconcile the approved design with the current
+    accepted trunk before construction.
+
+    Preserve meaningful historical assertions,
+    scenario identities, evidence and Semantic Residue
+    from the earlier Context Menu candidate.
+
+    Do not mistake retained assertion identifiers
+    for proof of retained meaning.
+
+    Identify material semantic changes explicitly.
+    Do not import unaccepted implementation or
+    qualification claims indiscriminately.
+
+    Retain the five reviewed candidate assertions:
+
+      ContextMenuComposition
+      InstrumentPresentationIndependence
+      ContextMenuInvocationIdentity
+      ContextualDraftIndependence
+      ContextMenuScopedLifetime
+
+    Reconcile and extend their clauses and witnesses
+    only where the approved construction requires it.
+
+  </semanticate:directive>
+
+  <!-- ======================================== -->
+  <!-- AUTHORITATIVE DOMAIN CLARIFICATIONS       -->
+  <!-- ======================================== -->
+
+  <semanticate:directive id="DocumentOntology">
+
+    Record the following Human Architect clarification
+    in the Domain Foundations, glossary and relevant
+    semantic contracts.
+
+    A Document is a logically bounded fragment of
+    the BlockGraph rooted in a DocumentBlock.
+
+    The root DocumentBlock GUID is the canonical
+    identifier of the Document.
+
+    The filename identifies its filesystem
+    representation.
+
+    The title attribute supplies its human-readable
+    name.
+
+    These are distinct concepts.
+
+    A Document may exist entirely in memory.
+    Its serialised bytes could be stored in any
+    suitable persistence medium.
+
+    Mutable ordinarily persists its authored
+    Document BlockGraph as JSON in a local file,
+    generally within the Cabinet.
+
+    On Save, the backend also stores copies of
+    constituent Blocks in the datastore to support
+    textual search and Entity linking.
+
+    Do not mistake these searchable copies for
+    an additional Document authoring authority.
+
+    Do not infer that independently authored Graph
+    Knowledge is reconstructable from Documents.
+
+    A successful file Save is not invalidated by
+    failure to refresh a searchable projection.
+    Expose projection staleness where relevant.
+
+    Preserve ordinary Document editability and
+    persistence when referenced Knowledge is
+    unavailable.
+
+    Retain existing qualified ambiguity handling
+    for competing filesystem representations.
+
+    These clarifications do not commission a new
+    persistence subsystem, synchronisation protocol,
+    Corpus Service or distributed transaction.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="OwnerQualifiedIdentity">
+
+    Adopt Owner-qualified Identity as an architectural
+    generic, with the following confirmed meanings.
+
+      GUID:
+        The identifier of a Block within its
+        logical ownership scope.
+
+      OwnerGUID:
+        The optional identifier of its logical owner.
+
+      Qualified identity:
+        The combination of OwnerGUID and GUID.
+
+    A null OwnerGUID denotes an independently
+    identified Block.
+
+    OwnerGUID is the canonical term. Do not substitute
+    ContextGUID for the ownership relationship.
+
+    Logical ownership, immediate structural parentage,
+    presentation context and physical storage are
+    independently meaningful.
+
+    Rearrangement within an ownership scope does not
+    itself change qualified identity.
+
+    Transclusion or presentation in another context
+    does not itself transfer ownership.
+
+    Qualified identity need not be stored as a
+    concatenated string or redundant third field.
+
+    Prefer existing typed reference structures and
+    native composite addressing where appropriate.
+
+    First inspect the accepted implementation:
+
+      - Block and Document identity representations.
+      - Owner-scoped runtime references.
+      - Wire-format membership and relationship targets.
+      - Datastore Block and annotation addressing.
+      - Search and Entity-link projections.
+      - Existing copy, adoption and reference handling.
+
+    Determine whether the approved meaning requires
+    implementation changes or primarily reconciles
+    existing mechanisms.
+
+    Do not infer authorisation for a comprehensive
+    identity migration.
+
+    If a substantial migration is genuinely necessary
+    to fulfil Save As, return the concrete affected
+    contracts and smallest viable intervention for
+    Human Architect decision.
+
+    Do not postpone unrelated Context Menu construction
+    merely because this investigation is outstanding.
+
+  </semanticate:directive>
+
+  <!-- ======================================== -->
+  <!-- SEMANTIC RESIDUE AND PROVENANCE            -->
+  <!-- ======================================== -->
+
+  <semanticate:directive id="RecordArchitecturalMisunderstanding">
+
+    Append an evidenced entry to the Register of
+    Misunderstandings using the next available
+    stable identifier.
+
+    Preserve existing entries and their provenance.
+
+    Originator:
+      ChatGPT architectural collaborator.
+
+    Recorder:
+      Codex Agent.
+
+    Correcting authority:
+      Human Architect.
+
+    Date:
+      2026-12-15.
+
+    Source:
+      Human Architect and ChatGPT discussion concerning
+      Document identity, Save As and OwnerGUID,
+      conveyed by CMI-CONSTRUCTION-001.
+
+    Belief:
+
+      Save As was initially considered to require
+      general cloning of independently identified
+      constituent Blocks, wholesale regeneration
+      of their GUIDs and potentially substantial
+      identity-remapping machinery.
+
+      This concern contributed to a recommendation
+      to defer general Save As.
+
+    Commentary:
+
+      The architectural collaborator subsequently
+      recognised that storage location does not
+      establish semantic identity.
+
+      The Human Architect clarified the ontology
+      of a Document as a bounded BlockGraph fragment
+      rooted in a canonically identified DocumentBlock.
+
+      The Human Architect proposed explicit
+      derivation provenance for Save As and
+      owner-qualified constituent Block identities.
+
+      The earlier recommendation was therefore
+      revised.
+
+      The misunderstanding concerns architectural
+      interpretation and premature assumptions
+      about implementation complexity.
+
+      It is not evidence of an existing runtime defect.
+
+    Correction:
+
+      Document identity is established by its root
+      DocumentBlock GUID.
+
+      Filename, title, ownership and representation
+      have independent meanings.
+
+      Save As establishes a new Document identity
+      with an explicit derivedFrom reference.
+
+      Owner-qualified identity allows corresponding
+      constituent Blocks to retain local GUIDs while
+      belonging to independently identified Documents.
+
+      Actual reference and persistence implications
+      must be determined from existing contracts,
+      not inferred from hypothetical complexity.
+
+    Apply existing misunderstanding taxonomy where
+    appropriate, without inventing unsupported causes.
+
+    Establish lightweight optional provenance for
+    future misunderstanding entries, distinguishing
+    originator, recorder, correcting authority and
+    source.
+
+    Human, AI and jointly authored misunderstandings
+    are equally eligible for recording.
+
+    Do not retroactively attribute older entries
+    whose origins are unestablished.
+
+    Reuse the current register structure where possible.
+    Extend it minimally if necessary.
+
+    Preserve the original mistaken interpretation
+    alongside its correction and authority locator.
+
+    This is a learning mechanism, not a blame ledger.
+
+  </semanticate:directive>
+
+  <!-- ======================================== -->
+  <!-- APPROVED DEFERRED-WORK DISPOSITIONS       -->
+  <!-- ======================================== -->
+
+  <semanticate:directive id="DW015SaveAs">
+
+    Disposition: AUTHORISED WITH APPROVED SEMANTICS.
+
+    Provide Save As for an eligible native Document
+    through the reviewed contextual filename input.
+
+    Initially target the current Cabinet.
+
+    Capture the current authored Document state,
+    including unsaved authored changes.
+
+    Establish a new root DocumentBlock GUID.
+
+    Preserve constituent local Block GUIDs through
+    owner-qualified identity, subject to reconciliation
+    with the accepted implementation.
+
+    Requalify ownership and internal references
+    where their semantics require it.
+
+    Preserve genuinely external references,
+    Entity references and valid media references.
+
+    Do not assume that all GUID-valued properties
+    refer to locally owned Blocks.
+
+    Do not silently duplicate independently authored
+    Graph enrichments.
+
+    Establish a semantic reference on the new Document:
+
+      derivedFrom -> source Document GUID
+
+    This relationship records derivation. It does not
+    establish synchronisation, replacement, exclusive
+    succession or shared mutation authority.
+
+    Retain the Document title unless the user
+    explicitly changes it.
+
+    Exclude runtime state, ephemeral Cells, caches,
+    subscriptions and previous Undo/Redo histories.
+
+    Preserve the original Document and its saved file.
+
+    Do not acknowledge unsaved source changes as saved
+    merely because the derivative has been persisted.
+
+    Refuse filename collisions in this initial scope.
+
+    After successful persistence, associate the
+    invoking presentation with the derived Document.
+
+    Other independent presentations remain associated
+    with their existing resources.
+
+    Store the new Document's constituent Block
+    projections through the appropriate backend
+    persistence path.
+
+    Preserve ordinary file Save success if projection
+    maintenance fails; expose the resulting limitation.
+
+    Reuse existing persistence and authoring authority.
+    Do not create a competing writer.
+
+    Cross-Cabinet packaging, arbitrary external export,
+    comprehensive version control and general genealogy
+    interfaces are outside this commission.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="DW016GridComposition">
+
+    Disposition: AUTHORISED.
+
+    Provide dimension-aware contextual Grid composition.
+
+    Support a graphical selection instrument with
+    accessible keyboard and numeric alternatives.
+
+    Provisional dimensions remain draft state.
+
+    Submit one coherent authored operation through
+    the existing assembly authority.
+
+    Distinguish the actual stock Ink composition
+    contract from other registered Grid capabilities.
+
+    Do not conflate different Block providers merely
+    because their visual presentations resemble grids.
+
+    If existing authority cannot economically
+    support the approved operation, disclose the
+    concrete obstacle rather than introducing
+    a broad new core assembly system.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="DW017LabelledTabs">
+
+    Disposition: AUTHORISED.
+
+    Provide contextual Tab composition with user-
+    supplied labels.
+
+    Labels are part of the proposed authored structure.
+
+    Submit one coherent operation through the
+    existing assembly authority.
+
+    Do not simulate atomic composition through
+    a silent succession of unrelated rename commands.
+
+    If the necessary authority is unavailable,
+    disclose the exact missing capability.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="DW018LiminalNotes">
+
+    Disposition: PARTIALLY DEFERRED.
+
+    Support linking an existing eligible note at
+    the captured intended text gap with its correct
+    affinity and ownership context.
+
+    Use the existing note-linking authority.
+
+    Combined creation of a new note and its source
+    link remains a separate authoring commission.
+
+    Do not infer coupled note and source lifetimes.
+
+    Preserve the distinct deferred decisions
+    concerning Ghost Text and coupled note retirement.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="DW019RegistrationIdentity">
+
+    Disposition: REQUIRED.
+
+    A stable logical command key does not prove
+    continuity of an admitted registration.
+
+    If provider A is withdrawn and provider B is
+    subsequently registered under the same key,
+    a retained control or draft associated with A
+    must not invoke B.
+
+    Apply this requirement to rich contributions
+    and ordinary registry-discovered commands.
+
+    Prefer the smallest identity-bearing admission
+    or borrow available from the existing catalogue.
+
+    Do not introduce a second command registry,
+    universal Gateway or global Instrument Service.
+
+    Preserve unaffected registrations and
+    independent Instrument lifetimes.
+
+  </semanticate:directive>
+
+  <!-- ======================================== -->
+  <!-- CONTEXT MENU CONSTRUCTION                 -->
+  <!-- ======================================== -->
+
+  <semanticate:directive id="ComposeInstruments">
+
+    Implement the reviewed ordered composition
+    contract for actions, choices, groups, separators,
+    information, nested surfaces, Palette Segments
+    and contextual panels.
+
+    Preserve the distinction between an authored
+    operation, a contributed Control, its arrangement
+    and its mounted presentation.
+
+    Support explicit, discovered and hybrid composition.
+
+    Explicit composition performs zero discovery.
+
+    Hybrid composition preserves explicit order,
+    appends eligible discovered contributions and
+    resolves duplicates by qualified control or
+    choice identity.
+
+    Equal labels do not imply equal identity.
+
+    Preserve named Palette Segment definitions across
+    contextual and embedded Flint presentations.
+
+    Each mounted surface owns its invocation,
+    interaction state and lifetime independently.
+
+    Neither the core nor generic Context Menu interprets
+    application-specific operation semantics.
+
+    Maintain Application Sovereignty and Extension-
+    first Construction throughout.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="PreserveInvocation">
+
+    Capture the exact intended invocation before
+    transferring focus into the menu.
+
+    Use existing source-local selection and hit
+    information.
+
+    A pointer invocation inside an eligible selection
+    retains that directed selection.
+
+    A pointer invocation outside it captures its own
+    eligible target, without borrowing another
+    occurrence's selection.
+
+    Keyboard invocation uses the eligible focused
+    object or captured selection.
+
+    Preserve native context behaviour for fields,
+    IME and opaque widgets where they own the gesture.
+
+    Consume the native event only when an appropriate
+    Context Menu is admitted.
+
+    Document operations use the captured identity,
+    lease epoch, revision, exact eligible boundaries
+    and appropriate authority.
+
+    CARDex operations use their applicable record,
+    Cabinet and reader authority.
+
+    Do not manufacture Document revision semantics
+    for non-Document operations.
+
+    Revalidate at execution.
+
+    Refuse stale or ambiguous invocations.
+
+    Never substitute the currently focused target
+    for the captured intended target.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="NativeInteractionAndLifetimes">
+
+    Use existing Input Gateway instances and scoped
+    interaction facilities.
+
+    Preserve native field input, IME and appropriate
+    keyboard navigation.
+
+    Support the reviewed menu navigation, nested
+    dismissal and constrained-width behaviour.
+
+    Escape closes the appropriate child scope before
+    its living parent.
+
+    Restore focus only where the closing scope owned
+    it and the restoration destination remains eligible.
+
+    Preserve intentional focus transfers and
+    outside gestures.
+
+    Provisional arguments and composition previews
+    remain distinct from authored state.
+
+    Cancellation produces no unintended mutation.
+
+    Submission uses the existing appropriate authority.
+
+    Withdraw affected drafts, registrations and
+    pending work when their source or provider retires.
+
+    Retirement does not roll back a previously
+    committed authored operation.
+
+    Preserve unrelated Applications and Instruments.
+
+  </semanticate:directive>
+
+  <semanticate:directive id="ClassicVisualRefinement">
+
+    Realise the reviewed Semantex design using
+    Mutable Classic and the approved Lucide-style
+    iconography.
+
+    Give independently meaningful Palette Segments
+    recognisable individual visual boundaries.
+
+    Compact familiar icon controls may omit visible
+    labels where appropriate, but retain accessible
+    names and meaningful discoverability.
+
+    Reuse existing paint and typography policies.
+
+    Preserve desktop cascading menus and the
+    reviewed constrained-width inline child surfaces.
+
+    Clamp presentation to the relevant visible
+    viewport through existing geometry facilities.
+
+    Visual boundaries do not establish new domain
+    authority or global registration requirements.
+
+    This prepares the Instruments for future Ovid
+    transformations without implementing detachment,
+    docking or the Ovid animation programme now.
+
+  </semanticate:directive>
+
+  <!-- ======================================== -->
+  <!-- ROADMAP AND SEMANTIC RESIDUE              -->
+  <!-- ======================================== -->
+
+  <semanticate:directive id="RecordMorphogenesis">
+
+    Append Waypoint V to the Metamorphic Interface
+    roadmap, after the existing four waypoints.
+
+      I.   Mutable Classic
+      II.  Context Menu
+      III. Ovid
+      IV.  The Pivot
+      V.   Morphogenesis — The Biography of Forms
+
+    Preserve the earlier roadmap and its historical
+    meaning.
+
+    Record Morphogenesis as an approved principle
+    and future programme, not current construction.
+
+    A morphic artefact can acquire independently
+    authored Forms through deliberate metamorphosis.
+
+    A departing Form retains an authored snapshot
+    of its state without its historical Undo/Redo stack.
+
+    Returning to a dormant Form reactivates its
+    remembered authored state.
+
+    This is Form switching, not Undo.
+
+    State does not propagate implicitly between
+    Forms. State Transformation is a distinct,
+    intentional operation.
+
+    Dormant Forms need not retain live computational
+    resources.
+
+    Record the confirmed intention:
+
+      "The trail itself is the artefact."
+
+    The Morphic Trail is authored and cultivable.
+    It is not an immutable forensic ledger.
+
+    Individual Forms may be extracted or cloned
+    into independent authored existence.
+
+    The Trail may be pruned.
+
+    Preserve the conceptual vocabulary:
+
+      Morphogenesis
+      Morphic Lineage
+      Form
+      Morphic Frame
+      Morphic Memory
+      Morphic Trail
+      Active Form
+      Dormant Form
+      State Transformation
+
+    Retain straightforward snapshots as the initial
+    preferred approach. Do not prematurely optimise
+    storage or introduce delta reconstruction.
+
+    Record Morphic Resonance as a speculative
+    extension investigating:
+
+      - Structural correspondence.
+      - Semantic correspondence.
+      - Intellectual relevance between Forms.
+      - Reusable transformation patterns.
+      - Optional AI-assisted discovery.
+
+    Preserve the constraint:
+
+      Resonance communicates relevance, not mutation.
+
+    The precise identity semantics of extraction,
+    nested ownership, historical frame retention
+    and explicit state transfer remain for the
+    future Morphogenesis design.
+
+    Do not implement Morphogenesis or Morphic
+    Resonance in this commission.
+
+    Update the roadmap's PDF representation where
+    the existing generation procedure permits.
+
+  </semanticate:directive>
+
+  <!-- ======================================== -->
+  <!-- SEMANTICA AND BOUNDED QUALIFICATION       -->
+  <!-- ======================================== -->
+
+  <semanticate:qualification>
+
+    <semanticate:directive id="SemanticConstructionDiscipline">
+
+      Use Semantica TDD.
+
+      Reconcile affected assertions against the
+      approved meanings before changing implementation.
+
+      Add concise semantic clauses and discriminating
+      scenarios for the genuinely new obligations.
+
+      Reuse existing authoritative concepts and
+      assertion identities where their meanings fit.
+
+      Do not create redundant registers or assertions
+      merely to mirror every commission paragraph.
+
+      Include backend persistence and datastore query
+      boundaries in relevant semantic qualification.
+
+      Generate registers through the established
+      machinery.
+
+      Preserve change-focused review, source sites,
+      observed witnesses and missing evidence.
+
+      Use the following four witness groups.
+
+    </semanticate:directive>
+
+    <semanticate:witness id="CMIComposition">
+
+      Exercise explicit, discovered and hybrid
+      composition through real stock contributors.
+
+      Demonstrate independent contextual and
+      embedded formatting presentations.
+
+      Verify explicit CARDex composition does not
+      discover Flint contributions.
+
+      Execute a real native annotation operation.
+
+      Inspect Classic desktop and constrained-width
+      presentation, including Palette Segment
+      boundaries.
+
+    </semanticate:witness>
+
+    <semanticate:witness id="CMITargetAndLifetime">
+
+      Exercise pointer and keyboard invocation,
+      focus transfer, nested navigation and dismissal.
+
+      Distinguish the captured target from a second
+      eligible target.
+
+      Exercise stale capture, source retirement,
+      provider withdrawal and same-key replacement.
+
+      Demonstrate that affected work expires while
+      an unrelated Instrument remains available.
+
+      Check intentional focus ownership.
+
+    </semanticate:witness>
+
+    <semanticate:witness id="CMINativeAuthoring">
+
+      Exercise native field input and IME.
+
+      Demonstrate cancellation without authored edits.
+
+      Submit representative real operations through
+      the existing owner authorities.
+
+      For implemented Grid and Tab composers, verify
+      coherent composition and relevant Undo/Redo.
+
+      For Save As, demonstrate:
+
+        - New Document identity and derivedFrom.
+        - Distinct qualified constituent identities.
+        - Conserved local identifiers.
+        - Correct internal and external references.
+        - Original saved file preserved.
+        - Source dirty state not falsely acknowledged.
+        - Successful opening of the derivative.
+        - Appropriate searchable Block projection.
+        - Independent presentation ownership.
+
+      Use focused persistence checks for failure
+      and collision behaviour.
+
+      Verify implemented operations rather than
+      speculative future identity scenarios.
+
+      Report any operation blocked by a demonstrated
+      missing authority.
+
+    </semanticate:witness>
+
+    <semanticate:witness id="CMIBoundedWork">
+
+      Reuse the existing stock ordinary-input fixture.
+
+      Compare matched baseline and candidate observer
+      windows while contextual menus are closed and
+      an unrelated view is mounted.
+
+      Count attributed discovery, geometry measurement,
+      rendering, registration and Document-file work.
+
+      Closed menus introduce zero unconditional
+      menu-specific work into ordinary typing.
+
+      Open-surface measurement and discovery remain
+      demand-bounded.
+
+      Preserve existing manual Save and native input.
+
+      Do not interpret headless frame intervals as
+      qualified typing-latency measurements.
+
+    </semanticate:witness>
+
+    <semanticate:directive id="QualificationBudget">
+
+      Use one compact stock browser journey, a few
+      focused discriminating tests and the affected
+      existing regression suites.
+
+      Reuse established fixtures and runner mechanisms.
+
+      Preserve exact executable and evidence pins.
+
+      Report uncovered cases and actual limitations.
+
+      Avoid a broad browser matrix, speculative
+      stress campaign, new qualification framework
+      or disproportionate reporting apparatus.
+
+      A larger qualification obligation requires
+      a concrete demonstrated risk and separate
+      Human Architect approval.
+
+    </semanticate:directive>
+
+  </semanticate:qualification>
+
+  <!-- ======================================== -->
+  <!-- CONSTRUCTION BOUNDARIES AND DELIVERY      -->
+  <!-- ======================================== -->
+
+  <semanticate:constraints>
+
+    No Ovid construction.
+    No Pivot construction.
+    No Morphogenesis construction.
+    No general identity migration without approval.
+    No new general-purpose Gateway.
+    No competing Document writer.
+    No global Context Menu singleton.
+    No compulsory provenance subsystem.
+
+    Fundamental violations of Application Sovereignty,
+    Extension-first Construction, authority boundaries
+    or platform independence are blocking RED FLAGS.
+
+    Exemplary architectural economy, reuse and
+    computational preservation merit GREEN FLAGS.
+
+    Distinguish observed defects from hypothetical
+    concerns.
+
+  </semanticate:constraints>
+
+  <semanticate:deliverables>
+
+    <semanticate:artifact
+        role="construction"
+        description="Context Menu I production implementation"/>
+
+    <semanticate:artifact
+        role="semantics"
+        description="Reconciled Semantica assertions and scenario witnesses"/>
+
+    <semanticate:artifact
+        role="semantic-residue"
+        description="Document and Owner-qualified Identity clarifications"/>
+
+    <semanticate:artifact
+        role="learning"
+        description="Attributed misunderstanding and correction"/>
+
+    <semanticate:artifact
+        role="roadmap"
+        description="Morphogenesis waypoint and speculative Morphic Resonance"/>
+
+    <semanticate:artifact
+        role="review"
+        description="Compact construction evidence and Semanticate response"/>
+
+  </semanticate:deliverables>
+
+  <semanticate:responseRequirement>
+
+    Respond using the established Semanticate IV
+    protocol and repository conventions.
+
+    Distinguish:
+
+      - Fulfilled approved requirements.
+      - Implemented semantic clarifications.
+      - Existing mechanisms reused.
+      - Actual architectural changes.
+      - Observed evidence and limitations.
+      - Deferred or blocked operations.
+      - RED FLAGS and GREEN FLAGS.
+
+    Specifically explain whether Owner-qualified
+    Identity was already supported by the accepted
+    implementation and what changes, if any, were
+    actually necessary for Save As.
+
+    Identify the new Misunderstandings Register entry
+    and its attribution.
+
+    Supply exact executable and evidence revisions,
+    relevant artifact locators and the candidate PR.
+
+    Close deferred-work entries only in accordance
+    with established acceptance policy.
+
+    Do not merge or publish a final acceptance tag
+    before independent Human Architect acceptance.
+
+  </semanticate:responseRequirement>
+
+</semanticate:commission>
