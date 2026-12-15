@@ -2207,4 +2207,20 @@
     <observed>All three witnesses passed. The guarded route reader isolated siblings and refused retired and foreign grants. A restored dormant route reported unknown. Native authored state, runtime work counters and file and Workspace storage operations were unchanged during discovery.</observed>
     <limitations>A trusted local composition, a root-bound native command reader and two small in-memory Documents. Setup performed authorised reads. The observation establishes no external disclosure or general readiness guarantee.</limitations>
   </record>
+  <record id="StandoffPersistenceIBaselineGap" kind="reported-execution" revision="bb33423d543a42e639413a019b880c6b75a5cf70" producer="CodexAgent" locator="verification/standoff-persistence-i/baseline.tap" result="fail">
+    <contradicts ref="scenario:StandoffPersistenceI.Discovery" />
+    <procedure>Overlay the candidate witness on the inspected trunk. Save two native Entity references through the Flint file command, close the source and request exact Entity inspection through a new Cabinet activation.</procedure>
+    <expected>Inspect the Entity with the native and historical saved witnesses visible together.</expected>
+    <observed>The saved file contained both native Property identities and Flint acknowledged the Save. The historical specimen answered the retained SQL query. The stock exact inspection returned no saved-source membership.</observed>
+    <limitations>Disposable Cabinet and stock headless command and request. Failure identifies the corpus discovery gap, while native file acknowledgement passed.</limitations>
+  </record>
+  <record id="StandoffPersistenceISavedCorpusWitness" kind="reported-execution" revision="e6963bb5ea38c642dc444f20f31c40b6f523f68f" producer="CodexAgent" locator="verification/standoff-persistence-i/candidate.tap" result="pass">
+    <supports ref="scenario:StandoffPersistenceI.Discovery" />
+    <supports ref="scenario:StandoffPersistenceI.Reconciliation" />
+    <supports ref="scenario:StandoffPersistenceI.Retry" />
+    <procedure>Run Flint Save, exact queries, Save As, Adoption, an injected build failure and ordinary retry. Restart the production Desktop with one missing derived source and inspect Florence in stock Chrome.</procedure>
+    <expected>Match saved native Property identities and original payloads, return indexed single extents, and preserve historical bytes, file acknowledgement and enrolled Graph enrichment.</expected>
+    <observed>The SQL keys matched the saved images. Entity and range plans used the intended indexes. An old generation was withheld after the injected failure and discovery recovered the exact saved generation. Chrome showed the recovered native Copy and historical Codex result without opening the source or enrolling it.</observed>
+    <limitations>One disposable schema-16 migration and one genuine historical specimen. Full-corpus migration, real Cabinet deployment and multi-extent range discovery remain outside qualification.</limitations>
+  </record>
 </evidence>

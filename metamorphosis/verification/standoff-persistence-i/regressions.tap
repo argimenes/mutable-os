@@ -1,0 +1,419 @@
+(node:24339) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:24354) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: stock authorities conserve the enrolled mark and its distinct interpretations when the occurrence is withdrawn
+ok 1 - stock authorities conserve the enrolled mark and its distinct interpretations when the occurrence is withdrawn
+  ---
+  duration_ms: 1725.411625
+  ...
+# Subtest: native source peers share authored identity while an independent copy enrols separately
+ok 2 - native source peers share authored identity while an independent copy enrols separately
+  ---
+  duration_ms: 814.603041
+  ...
+# Subtest: inverse pages hold the exact matching set while unrelated enrolled work grows
+ok 3 - inverse pages hold the exact matching set while unrelated enrolled work grows
+  ---
+  duration_ms: 1912.136125
+  ...
+# {"matching":3,"unrelated":[0,40],"requestedPage":2,"plans":["SEARCH CardexStandoffWitness USING COVERING INDEX IX_CardexStandoffWitness_Target (authoredEntityGuid=? AND markGuid>?)","SEARCH CardexStandoffRelation USING COVERING INDEX IX_CardexStandoffRelation_Entity (targetEntityGuid=? AND markGuid>?)"]}
+# Subtest: retired Standoff detail delivery cannot supersede an independent reader
+ok 4 - retired Standoff detail delivery cannot supersede an independent reader
+  ---
+  duration_ms: 367.409042
+  ...
+# Subtest: Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+ok 5 - Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+  ---
+  duration_ms: 459.895958
+  ...
+# {"nativeRefreshes":11,"exactEditionNavigations":1}
+# Subtest: Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+ok 6 - Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+  ---
+  duration_ms: 1110.697292
+  ...
+# {"firstPageReturnRevision":"2:131","revision":"2:131","staleControls":{"previous":false,"next":false},"requestsAfterStale":[]}
+# {"nativePages":15,"authoredMatches":25,"enrichmentMatches":4}
+# Subtest: retiring one Standoff writer leaves an independently acquired peer eligible
+ok 7 - retiring one Standoff writer leaves an independently acquired peer eligible
+  ---
+  duration_ms: 236.938542
+  ...
+# Subtest: Standoff verification at canonical installation rejects a saved generation held across Save
+ok 8 - Standoff verification at canonical installation rejects a saved generation held across Save
+  ---
+  duration_ms: 235.160292
+  ...
+# Subtest: Standoff capture keeps exact choice handles when overlapping identities survive recapture
+ok 9 - Standoff capture keeps exact choice handles when overlapping identities survive recapture
+  ---
+  duration_ms: 0.96875
+  ...
+# (node:24361) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit Cabinet lifecycle, selection capabilities, portable direct names and nested stewardship
+ok 10 - explicit Cabinet lifecycle, selection capabilities, portable direct names and nested stewardship
+  ---
+  duration_ms: 198.52425
+  ...
+# Subtest: occurrences share one Cabinet writer; copied and moved Cabinets keep independent resource locations
+ok 11 - occurrences share one Cabinet writer; copied and moved Cabinets keep independent resource locations
+  ---
+  duration_ms: 120.335792
+  ...
+# Subtest: in-flight Adoption fences destination and draft; accepted manual Save remains pinned across switch
+ok 12 - in-flight Adoption fences destination and draft; accepted manual Save remains pinned across switch
+  ---
+  duration_ms: 107.830042
+  ...
+# Subtest: asset publication, collisions, rejected Save, uncertain acknowledgement, retry and incomplete receipt recovery
+ok 13 - asset publication, collisions, rejected Save, uncertain acknowledgement, retry and incomplete receipt recovery
+  ---
+  duration_ms: 141.943875
+  ...
+# Subtest: refuse ambiguous destination after interrupted installation, including fresh host before recovery
+ok 14 - refuse ambiguous destination after interrupted installation, including fresh host before recovery
+  ---
+  duration_ms: 61.088542
+  ...
+# Subtest: scalar inclusive ends and explicit empty points distinguish supplementary and combining characters
+ok 15 - scalar inclusive ends and explicit empty points distinguish supplementary and combining characters
+  ---
+  duration_ms: 0.585625
+  ...
+# Subtest: protected original reopens with a restored provider; unknown asset fields have no relocation authority
+ok 16 - protected original reopens with a restored provider; unknown asset fields have no relocation authority
+  ---
+  duration_ms: 57.69575
+  ...
+# (node:24363) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a third-party presentation registers through the exported host SDK and loses its lease at unmount
+ok 17 - a third-party presentation registers through the exported host SDK and loses its lease at unmount
+  ---
+  duration_ms: 25.191041
+  ...
+# Subtest: the semantic entry point exposes factories, character addressing, Cell projection and pure Block Property operations
+ok 18 - the semantic entry point exposes factories, character addressing, Cell projection and pure Block Property operations
+  ---
+  duration_ms: 0.88975
+  ...
+# Subtest: a bounded-read consumer can construct independent lazy projections through public contracts
+ok 19 - a bounded-read consumer can construct independent lazy projections through public contracts
+  ---
+  duration_ms: 15.373208
+  ...
+# Subtest: atomic registration reserves the exact detached provider keys after all callbacks return
+ok 20 - atomic registration reserves the exact detached provider keys after all callbacks return
+  ---
+  duration_ms: 1.297167
+  ...
+# Subtest: independent extension typologies are discoverable before Block admission
+ok 21 - independent extension typologies are discoverable before Block admission
+  ---
+  duration_ms: 3.944792
+  ...
+# Subtest: a projection releases even a source that ends inside subscription registration
+ok 22 - a projection releases even a source that ends inside subscription registration
+  ---
+  duration_ms: 0.649291
+  ...
+# Subtest: JavaScript providers cannot retain mutable values through installed string declarations
+ok 23 - JavaScript providers cannot retain mutable values through installed string declarations
+  ---
+  duration_ms: 0.659334
+  ...
+# (node:24364) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: legacy native roots retain their addresses and fresh Loom uses the canonical root
+ok 24 - legacy native roots retain their addresses and fresh Loom uses the canonical root
+  ---
+  duration_ms: 197.286583
+  ...
+# Subtest: native Save As captures a dirty revision and installs an independent derivative
+ok 25 - native Save As captures a dirty revision and installs an independent derivative
+  ---
+  duration_ms: 142.445792
+  ...
+# Subtest: verified stock saves isolate qualified editions and allow a failed or superseded build to recover
+ok 26 - verified stock saves isolate qualified editions and allow a failed or superseded build to recover
+  ---
+  duration_ms: 97.645541
+  ...
+# (node:24370) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: stock native reconstitution retains an unavailable Originator reference and expires live authority
+ok 27 - stock native reconstitution retains an unavailable Originator reference and expires live authority
+  ---
+  duration_ms: 187.910292
+  ...
+# Subtest: explicit Cabinet reconstruction discovers qualified saved relationships and reads unloaded annotated Text
+ok 28 - explicit Cabinet reconstruction discovers qualified saved relationships and reads unloaded annotated Text
+  ---
+  duration_ms: 53.4115
+  ...
+# Subtest: stock publication removes obsolete inverse references and reports stale and ambiguous evidence
+ok 29 - stock publication removes obsolete inverse references and reports stale and ambiguous evidence
+  ---
+  duration_ms: 44.086916
+  ...
+# (node:24371) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 30 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 30.336375
+  ...
+# Subtest: legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+ok 31 - legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+  ---
+  duration_ms: 5.500333
+  ...
+# Subtest: unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+ok 32 - unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+  ---
+  duration_ms: 7.5275
+  ...
+# Subtest: lease grants cover every header target and both sides of reassignment before mutation
+ok 33 - lease grants cover every header target and both sides of reassignment before mutation
+  ---
+  duration_ms: 45.953916
+  ...
+# Subtest: a header update checks and publishes to the same two participants as unrelated saved content grows
+ok 34 - a header update checks and publishes to the same two participants as unrelated saved content grows
+  ---
+  duration_ms: 29.765
+  ...
+# Subtest: writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+ok 35 - writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+  ---
+  duration_ms: 1.956125
+  ...
+# Subtest: an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+ok 36 - an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+  ---
+  duration_ms: 1.824542
+  ...
+# Subtest: a discontinuous saved header at the numeric limit recovers all admitted segments
+ok 37 - a discontinuous saved header at the numeric limit recovers all admitted segments
+  ---
+  duration_ms: 1.004458
+  ...
+# Subtest: a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+ok 38 - a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+  ---
+  duration_ms: 2.508333
+  ...
+# Subtest: authored Property and Segment ties survive changing runtime handles and repeated captures
+ok 39 - authored Property and Segment ties survive changing runtime handles and repeated captures
+  ---
+  duration_ms: 7.8785
+  ...
+# Subtest: retiring and replaying tied Properties and Segments preserves authored precedence
+ok 40 - retiring and replaying tied Properties and Segments preserves authored precedence
+  ---
+  duration_ms: 1.423625
+  ...
+# (node:24372) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Cardex SQLite measurements {"baseline":{"searchMs":0.27583400000000324,"openMs":0.07220799999998917,"saveMs":0.7084580000000074},"unrelatedEntities":10000,"searchMs":2.0715000000000146,"openMs":0.08483300000000327,"saveMs":0.6353340000000003,"affectedRecords":1}
+# Pivot dense fixture {"edges":3000,"summaryMs":3.5006670000000213,"firstTwoPagesMs":4.438582999999994}
+# Subtest: additive migration preserves existing Entity values and identities
+ok 41 - additive migration preserves existing Entity values and identities
+  ---
+  duration_ms: 52.207
+  ...
+# Subtest: atomic fields/aliases, Unicode semantics, inline Description and receipt retry remain local
+ok 42 - atomic fields/aliases, Unicode semantics, inline Description and receipt retry remain local
+  ---
+  duration_ms: 25.9755
+  ...
+# Subtest: revision guards cover Entity and independent alias changes
+ok 43 - revision guards cover Entity and independent alias changes
+  ---
+  duration_ms: 19.218583
+  ...
+# Subtest: invalid graph annotations, structural Description, duplicate aliases and budget fail before writes
+ok 44 - invalid graph annotations, structural Description, duplicate aliases and budget fail before writes
+  ---
+  duration_ms: 18.27675
+  ...
+# Subtest: soft deletion preserves dependencies, uses revisions and receipts, and restores without changing the canonical name
+ok 45 - soft deletion preserves dependencies, uses revisions and receipts, and restores without changing the canonical name
+  ---
+  duration_ms: 20.810708
+  ...
+# Subtest: bounded search pages and a single-record save with 10,000 unrelated Entities
+ok 46 - bounded search pages and a single-record save with 10,000 unrelated Entities
+  ---
+  duration_ms: 283.144209
+  ...
+# Subtest: plain Entity writers invalidate only replaced rich values
+ok 47 - plain Entity writers invalidate only replaced rich values
+  ---
+  duration_ms: 19.606667
+  ...
+# Subtest: local rich Description links and superscripts persist without global rows; bad annotations roll back
+ok 48 - local rich Description links and superscripts persist without global rows; bad annotations roll back
+  ---
+  duration_ms: 18.118875
+  ...
+# Subtest: logical counts, qualifying Documents, distinct Claims and self-relationships; global sort before paging
+ok 49 - logical counts, qualifying Documents, distinct Claims and self-relationships; global sort before paging
+  ---
+  duration_ms: 32.618583
+  ...
+# Subtest: plain Description projection, AND filters, partial bulk conflicts, and stale pages stay usable
+ok 50 - plain Description projection, AND filters, partial bulk conflicts, and stale pages stay usable
+  ---
+  duration_ms: 19.642333
+  ...
+# Subtest: Cardex semantic actions reuse canonical Claim and Relationship writers
+ok 51 - Cardex semantic actions reuse canonical Claim and Relationship writers
+  ---
+  duration_ms: 21.721042
+  ...
+# Subtest: legacy UTF-16 source ranges convert to verified scalar boundaries without changing text
+ok 52 - legacy UTF-16 source ranges convert to verified scalar boundaries without changing text
+  ---
+  duration_ms: 17.818666
+  ...
+# Subtest: mention filtering searches the displayed excerpt rather than invisible distant Block text
+ok 53 - mention filtering searches the displayed excerpt rather than invisible distant Block text
+  ---
+  duration_ms: 17.94375
+  ...
+# Subtest: canonical Entity and authority lookups expose the saved Cardex image without extra mutations
+ok 54 - canonical Entity and authority lookups expose the saved Cardex image without extra mutations
+  ---
+  duration_ms: 18.455083
+  ...
+# Subtest: an exact Pivot synopsis shares CARDex counts, including a self-link only once
+ok 55 - an exact Pivot synopsis shares CARDex counts, including a self-link only once
+  ---
+  duration_ms: 19.036375
+  ...
+# Subtest: unlink requires an exact revision, preserves endpoints and respects dependent records and retry receipts
+ok 56 - unlink requires an exact revision, preserves endpoints and respects dependent records and retry receipts
+  ---
+  duration_ms: 19.802792
+  ...
+# Subtest: Traits count only authored Trait claims and unlinking a participant retains claim and qualifiers
+ok 57 - Traits count only authored Trait claims and unlinking a participant retains claim and qualifiers
+  ---
+  duration_ms: 19.372084
+  ...
+# Subtest: a highly connected Pivot anchor returns one synopsis and bounded disjoint relationship pages
+ok 58 - a highly connected Pivot anchor returns one synopsis and bounded disjoint relationship pages
+  ---
+  duration_ms: 61.184459
+  ...
+# (node:24373) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh/repeated migration preserves identities, checksums and independent databases
+ok 59 - fresh/repeated migration preserves identities, checksums and independent databases
+  ---
+  duration_ms: 43.19275
+  ...
+# Subtest: version 10 upgrades to the current schema and reopens without changing authored associations
+ok 60 - version 10 upgrades to the current schema and reopens without changing authored associations
+  ---
+  duration_ms: 32.411667
+  ...
+# Subtest: rejects future version without mutating database
+ok 61 - rejects future version without mutating database
+  ---
+  duration_ms: 17.538292
+  ...
+# Subtest: rejects version disagreement without mutating database
+ok 62 - rejects version disagreement without mutating database
+  ---
+  duration_ms: 17.112209
+  ...
+# Subtest: rejects checksum without mutating database
+ok 63 - rejects checksum without mutating database
+  ---
+  duration_ms: 17.118833
+  ...
+# Subtest: rejects kind without mutating database
+ok 64 - rejects kind without mutating database
+  ---
+  duration_ms: 16.62025
+  ...
+# Subtest: rejects value grammar without mutating database
+ok 65 - rejects value grammar without mutating database
+  ---
+  duration_ms: 17.134667
+  ...
+# Subtest: rejects application id without mutating database
+ok 66 - rejects application id without mutating database
+  ---
+  duration_ms: 16.645208
+  ...
+# Subtest: rejects missing index without mutating database
+ok 67 - rejects missing index without mutating database
+  ---
+  duration_ms: 17.315333
+  ...
+# Subtest: rejects extra schema without mutating database
+ok 68 - rejects extra schema without mutating database
+  ---
+  duration_ms: 17.307083
+  ...
+# Subtest: failed future migration rolls back DDL, data and migration metadata together
+ok 69 - failed future migration rolls back DDL, data and migration metadata together
+  ---
+  duration_ms: 18.769708
+  ...
+# Subtest: successful future migration is transactional and repeatable; old runner rejects it
+ok 70 - successful future migration is transactional and repeatable; old runner rejects it
+  ---
+  duration_ms: 33.620083
+  ...
+# Subtest: Entity identity, alias origins, relationship endpoints and strict authored-value storage
+ok 71 - Entity identity, alias origins, relationship endpoints and strict authored-value storage
+  ---
+  duration_ms: 17.348333
+  ...
+# Subtest: source consistency, unresolved targets, linked segments and half-open ranges
+ok 72 - source consistency, unresolved targets, linked segments and half-open ranges
+  ---
+  duration_ms: 18.596666
+  ...
+# Subtest: FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+ok 73 - FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+  ---
+  duration_ms: 19.521292
+  ...
+# Subtest: derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+ok 74 - derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+  ---
+  duration_ms: 18.604583
+  ...
+# Subtest: representative query plans have indexed access in both directions and for ranges
+ok 75 - representative query plans have indexed access in both directions and for ranges
+  ---
+  duration_ms: 16.5355
+  ...
+# Subtest: audit constraints and rollback are isolated from current state
+ok 76 - audit constraints and rollback are isolated from current state
+  ---
+  duration_ms: 18.822666
+  ...
+# Subtest: Standoff migration preserves every released checksum and independent Graph rows after derived clear
+ok 77 - Standoff migration preserves every released checksum and independent Graph rows after derived clear
+  ---
+  duration_ms: 32.595708
+  ...
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14360.351

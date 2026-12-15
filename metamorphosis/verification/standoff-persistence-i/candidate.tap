@@ -1,0 +1,25 @@
+(node:24338) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:24357) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"nativeProperties":2,"expected":"p1","cardexSavedSources":{"rows":[{"document":"2f006e9a-7fce-4b67-8771-3a0ba9d26d4e","property":"101fd643-e610-544e-9e04-990f7e1bb670","title":null,"path":"Historical Codex.json","blocks":["7ee88989-ffc4-4c5e-ba36-daf488e82585"],"kind":"historical"},{"document":"efa6e8de-bca0-4e3d-b55e-92457db70d21","property":"p1","typename":"mutable/entity-reference@1","block":"text","startGap":2,"endGap":17,"path":"Native.ink","title":null,"generation":"be848e03215a0ea107463eff42f6791d5c149cd2d3d5b2e18efe177b8fa21564","kind":"native","blocks":["text"],"coordinate":"scalar-half-open"}],"coverage":"current","next":null}}
+# {"entityPlan":["SEARCH p USING INDEX IX_NativeStandoff_Entity (targetEntityGuid=?)","SEARCH s USING INDEX sqlite_autoindex_NativeStandoffSource_1 (document=?)"],"rangePlan":["SEARCH NativeStandoffProperty USING INDEX IX_NativeStandoff_Block_Range (document=? AND block=? AND startGap<?)"],"schema":17}
+# (node:24359) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"stockCardex":["Historical Codex.json · 7ee88989-ffc4-4c5e-ba36-daf488e82585 · Codex","Copy.ink · text [2, 17) · Native"]}
+# {"first":["p1","p2"],"copy":["p1","p2"],"adopted":["p2"],"updated":["p2"],"failedCoverage":"partial","recoveredCoverage":"current","enrichmentConserved":true}
+# Subtest: a verified Flint Save adds the native source to CARDex after restart
+ok 1 - a verified Flint Save adds the native source to CARDex after restart
+  ---
+  duration_ms: 18451.377875
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19765.662833
