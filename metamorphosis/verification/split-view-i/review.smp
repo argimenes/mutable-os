@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Viewport: ../../ontology/glossary.md#term-viewport. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="SplitViewI-Review"
+    protocol="Semanticate-IV-draft" from="CodexAgent" to="Architect"
+    inResponseTo="SPLIT-VIEW-I-001" phase="review">
+  <semanticate:baseline role="accepted-viewport-i-executable" repository="argimenes/mutable-os" revision="c9ce226fbd8148748bd2fae82e5f71c63f8e0cfe"/>
+  <semanticate:baseline role="accepted-viewport-i-evidence" repository="argimenes/mutable-os" revision="f9eba376a23378f815f424de34148f275c2e5b3c"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="df5a22cd8fac200b931731c7f28149986e1b367a" tag="viewport-i"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="08689e87534282a574933272c8eb641b4c6b25cc"/>
+
+  <semanticate:acknowledgement id="SplitViewI-Authority" inResponseTo="SPLIT-VIEW-I-001">
+    <semanticate:authority>The recorded Human Architect's “All approved” satisfies both gates for the five-point interpretation and three-witness Chrome budget. It accepts the reviewed Viewport I scope.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="SplitViewI-ViewportAcceptance" inResponseTo="ConsolidateViewportI" state="delivered">
+    <semanticate:outcome>Merge a25e4bc9a0f46a2f57bab9bc78197c63ddc6507a preserves the exact reviewed Viewport I tree. Main and annotated viewport-i identify df5a22cd8fac200b931731c7f28149986e1b367a. Integration reran its stock Chrome journey, TypeScript and Semantica checks. Acceptance covers whole root-role child demand and the existing Block-local native scope in stock Flint.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/viewport-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="SplitViewI-Gap" inResponseTo="AssessSplitViewI" disposition="change-needed">
+    <semanticate:obligation>Expose independent sessions of presentation demand, active Edition context and retained selections for one shared writer.</semanticate:obligation>
+    <semanticate:basis>The native resource session already mounts and retires independent occurrences. Viewport I already owns demand per mount. Stock Flint held one Edition per tab and the ordinary HTML blur bookmark expired across revisions. Add the layout in Flint and a presentation-local bookmark policy using native splices.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/split-view-i/design.md"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="SplitViewI-IndependentPanes" inResponseTo="ConstructSplitViewI" state="delivered">
+    <semanticate:outcome>Flint presents one acquired native Document in up to four independently scrolling folios. Active pane selection publishes that Edition's capabilities. Inactive bookmarks rebase locally and restore without moving the pane's viewport. Pane retirement closes only its mount. The existing native history, dirty checkpoint and receiving Echo authority remain shared or occurrence-scoped according to their established owners.</semanticate:outcome>
+    <semanticate:bind ref="assertion:SplitViewSharedAuthorship"/>
+    <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+    <semanticate:bind ref="assertion:MountedResidentTextEcho"/>
+    <semanticate:artifact path="metamorphosis/verification/split-view-i/README.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SplitViewI-Qualification" inResponseTo="SplitViewIThreeWitnessBudget" state="observed" locator="README.md#three-qualified-witnesses">
+    <semanticate:record>One stock Chrome journey observed shared Text and Standoff, cross-pane Undo and Redo, rebased backward selection, one lease epoch and route, and no Document writes. The independent viewports held 14 and 21 of 96 Blocks at the sampled positions. ArrowRight mounted p55, and switching restored native selection without moving the other folio. Both two-pane divisions and retirement from four panes to one preserved the original peer and revision 4. Seventeen selected regressions, the existing Viewport and route-admission Chrome journeys, TypeScript, the stock build and Semantica checks passed.</semanticate:record>
+    <semanticate:limitation>The browser observations use disposable native Text and report sampled demand, focus, geometry, and lifetimes. Perceived latency, broader input methods and a layout or typology matrix were outside the approved qualification. The previously recorded CARDex and Node route-admission failures retain their existing dispositions.</semanticate:limitation>
+    <semanticate:witness ref="evidence:SplitViewISinglePaneControl" revision="df5a22cd8fac200b931731c7f28149986e1b367a" locator="baseline-browser.txt"/>
+    <semanticate:witness ref="evidence:SplitViewIStockBrowserWitness" revision="08689e87534282a574933272c8eb641b4c6b25cc" locator="candidate-browser.txt"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="SplitViewI-IndependentAcceptance" inResponseTo="RecordSplitViewDisposition" authority="Architect">
+    <semanticate:status>Submitted on review/split-view-i-independent-panes for independent architectural acceptance. The Loom roadmap records the submission, and the existing deferred-work dispositions remain in force.</semanticate:status>
+    <semanticate:artifact path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+  </semanticate:review-request>
+</semanticate:response>

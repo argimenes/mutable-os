@@ -2173,4 +2173,20 @@
     <observed>Comparable scroll demand mounted ten initially and attached fifteen and detached ten in both cases. Ordinary ArrowRight hoisted the absent successor, directed selection and native Undo held, and a later hoist read an offscreen edit. Removing a marked Block and an Echo released the Range and old offer. Their new occurrences retained the binding and native source state.</observed>
     <limitations>Small disposable native Documents with existing top-level Text and an ordinary mounted Text Echo. The observations establish the exercised result and local wrapper changes without establishing general latency or all registered typologies.</limitations>
   </record>
+  <record id="SplitViewISinglePaneControl" kind="reported-execution" revision="df5a22cd8fac200b931731c7f28149986e1b367a" producer="CodexAgent" locator="verification/split-view-i/baseline-browser.txt" result="fail">
+    <contradicts ref="scenario:SplitViewI.PaneRetirement" />
+    <procedure>Overlay the Split View browser fixture on the accepted Viewport I source and open the same native Document.</procedure>
+    <expected>Flint exposes the split controls while the native Document is open.</expected>
+    <observed>Flint opened one viewport-demanded folio. Split controls were absent and the discriminator failed.</observed>
+    <limitations>The baseline diagnoses stock composition. The existing native session already accepts independent mounts.</limitations>
+  </record>
+  <record id="SplitViewIStockBrowserWitness" kind="reported-execution" revision="08689e87534282a574933272c8eb641b4c6b25cc" producer="CodexAgent" locator="verification/split-view-i/candidate-browser.txt" result="pass">
+    <supports ref="scenario:SplitViewI.SharedAuthorship" />
+    <supports ref="scenario:SplitViewI.IndependentDemand" />
+    <supports ref="scenario:SplitViewI.PaneRetirement" />
+    <procedure>Run the three approved concerns in one stock Flint Chrome journey with disposable native storage.</procedure>
+    <expected>Independent panes share authored state and history, maintain local demand and input and retire independently.</expected>
+    <observed>Native edit, Standoff and cross-pane history used one lease and Workspace route. The dormant reversed selection followed the splice and restored on return. The scrolled pane raised its next absent target, while the peer view and position survived. Both two-pane arrangements reached four panes and returned to one without additional authoring or storage writes.</observed>
+    <limitations>Ordinary Text in one representative native Document. Sampled demand and node identity establish bounded observations without a user-visible latency or universal layout claim.</limitations>
+  </record>
 </evidence>

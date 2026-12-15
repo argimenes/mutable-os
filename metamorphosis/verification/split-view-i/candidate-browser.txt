@@ -1,0 +1,4 @@
+{"browser":"159.0.8154.59","initialPanes":1,"splitAvailable":true}
+{"sharedAuthorship":{"edited":1,"afterReplayAndStandoff":4,"acquisitions":1,"workspaceRoutes":1,"documentWrites":0,"sameEpoch":true,"rebased":{"active":true,"pane":"Reading pane 2","block":"p0","anchor":8,"head":5,"selected":"rag"}}}
+{"independentViewports":{"leftMounted":14,"rightMounted":21,"leftScroll":0,"rightScroll":2215,"edge":"p54","next":"p55","reading":{"active":true,"pane":"Reading pane 2","block":"p55","anchor":2,"head":0,"selected":"Pa"}}}
+{"independentLifetimes":{"columns":true,"rows":true,"peakPanes":4,"survivingOccurrence":true,"finalPanes":1,"nativeRevision":4,"faults":[]}}
