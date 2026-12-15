@@ -2103,4 +2103,22 @@
     <observed>All 22 checks passed, including the ordinary-input work bound. Flint Save As installed an independent valid Document and refused replacement of an occupied target. A failed edition was stale despite an acknowledged file write, verified retry recovered coverage, and a later Save suppressed an older completion.</observed>
     <limitations>Headless stock command and file service with a disposable Cabinet and supported native providers. No mounted Save As journey, real Cabinet, retained SQL change or inverse transclusion coverage.</limitations>
   </record>
+  <record id="TransclusionIGatewayControl" kind="reported-execution" revision="dbf78f57f6a61e6b7b08e87fcd5ae347d58003e3" producer="CodexAgent" locator="verification/transclusion-i/baseline.tap" result="fail">
+    <contradicts ref="scenario:TransclusionI.HeadlessPropagation" />
+    <contradicts ref="scenario:TransclusionI.SourceAttribution" />
+    <contradicts ref="scenario:TransclusionI.RefusalAndRetirement" />
+    <procedure>Overlay the three public Echo fixtures on the accepted Identity Realignment II source.</procedure>
+    <expected>Acquire a headless resident Echo through the live native Workspace.</expected>
+    <observed>Each witness failed at the missing createTransclusionGateway method after creating native resident participants.</observed>
+    <limitations>The control concerns the missing headless Gateway. It does not report failure in previously accepted Flint bindings. Scratch paths and trailing whitespace were normalised in TAP.</limitations>
+  </record>
+  <record id="TransclusionIResidentWitness" kind="reported-execution" revision="5b8f57b1b70a872cf5057f7871eb3ae9d031d48a" producer="CodexAgent" locator="verification/transclusion-i/candidate.tap" result="pass">
+    <supports ref="scenario:TransclusionI.HeadlessPropagation" />
+    <supports ref="scenario:TransclusionI.SourceAttribution" />
+    <supports ref="scenario:TransclusionI.RefusalAndRetirement" />
+    <procedure>Run the three Echo witnesses and ten selected existing native binding, lease, Standoff and bounded-work checks in Node 22.12.0.</procedure>
+    <expected>Same-Document and same-Workspace resident Echoes receive authoritative deltas. Scoped intentions commit once under the source writer, while refusal, downgrade and retirement block writes without creating receiver state.</expected>
+    <observed>All 13 tests passed. The initial Text and marks followed source transactions and replay. A receiver stayed clean after its reference Save while source Text and Standoff edits advanced the Originator. Native work counters found no extra Text or mark reads during delivery. Workspace mismatch and authority withdrawal refused. Old connections stayed retired after the source reopened.</observed>
+    <limitations>Headless local fixture with live route admission and a single Text type. Saving the existing reference supplies preservation evidence only. Full Echo reconstitution, mounted behavior and inverse indexing were outside the approved slice.</limitations>
+  </record>
 </evidence>
