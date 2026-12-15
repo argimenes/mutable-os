@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="LOOM-CONSOLIDATION-I-001" protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant" to="CodexAgent" status="approved-bounded-construction">
+
+  <semanticate:context>
+    <semanticate:title>Agent Access I Acceptance and Loom Repository Housekeeping</semanticate:title>
+    <semanticate:authority>
+      On 15 December 2026 the Human Architect was asked to approve Agent
+      Access I's acceptance and a bounded repository housekeeping exercise
+      before resuming the Metamorphic Interface Roadmap, without a new
+      runtime qualification programme. The Architect replied “Confirmed.”
+      This authorises consolidation and the read-only reconciliation and
+      preservation audit below. Substantive conflicts, lost functionality
+      and proposed destructive branch operations require a separate decision.
+      The independent Agent Access I review examined published source and
+      evidence, not an independent rerun of the executable.
+    </semanticate:authority>
+    <semanticate:baseline role="accepted-split-view-i-main"
+        repository="argimenes/mutable-os" tag="split-view-i"
+        revision="7b41ac5708ed56407a5c21c6c74c165873354457"/>
+    <semanticate:baseline role="reviewed-agent-access-i-executable"
+        repository="argimenes/mutable-os"
+        revision="9345344e55c5cddfdcdf388961655d226ea02772"/>
+    <semanticate:baseline role="reviewed-agent-access-i-evidence"
+        repository="argimenes/mutable-os"
+        revision="cc2f74169de6202c2c0aa5da61d27ba4bc6172f4"/>
+    <semanticate:import id="AgentAccessIReview" revisionRole="reviewed-agent-access-i-evidence"
+        path="metamorphosis/verification/agent-access-i/review.smp"/>
+    <semanticate:import id="AgentAccessIReport" revisionRole="reviewed-agent-access-i-evidence"
+        path="metamorphosis/verification/agent-access-i/README.md"/>
+    <semanticate:import id="AgentAccessICommission" revisionRole="reviewed-agent-access-i-evidence"
+        path="metamorphosis/verification/agent-access-i/commission.smp"/>
+    <semanticate:import id="LoomRoadmap" revisionRole="reviewed-agent-access-i-evidence"
+        path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+    <semanticate:import id="InterfaceRoadmap" revisionRole="reviewed-agent-access-i-evidence"
+        path="metamorphosis/specifications/metamorphic-interface/roadmap.md"/>
+  </semanticate:context>
+
+  <semanticate:interpretation id="HousekeepingRequirements">
+    <semanticate:meaning>
+      Accept the exact reviewed Agent Access I candidate; distinguish
+      completion of the commissioned Loom sequence from completion of all
+      deferred Loom-related work. Establish a clean, verifiable baseline.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      Reconcile historical branches by identifying what is already
+      preserved, what is superseded, and what genuinely remains unintegrated.
+      An unmerged commit or closed PR is not by itself a missing feature.
+      Preserve independent video-production assets without conflating them
+      with Annotation Editing I acceptance. Recommend safe branch cleanup
+      only after confirming preservation and active-work status.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      Housekeeping is not a runtime construction milestone. Resume Ovid I
+      and Palette I only under a separately approved requirements
+      interpretation, visual design and qualification budget.
+    </semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:mandate id="ConsolidateAgentAccessI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Accepted Agent Access I integrated on main with exact reviewed
+      provenance and an annotated agent-access-i milestone.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Read repository governance. Verify live main, the review branch
+      review/agent-access-i-read-side, tested executable, evidence head,
+      and ancestry. The reviewed executable was one commit ahead of the
+      accepted baseline; its evidence head added review and evidence records
+      only. If already integrated, verify and record without merging again.
+      Otherwise use ordinary protected integration conventions. Preserve
+      the reviewed runtime tree, evidence lineage and unrelated accepted work.
+      Confirm the actual integrated main SHA and annotated tag target;
+      do not move conflicting tags or bypass protections.
+      Stop for decision on material changes to the reviewed runtime or
+      conflicts requiring new policy. Record acceptance and update the
+      existing Loom roadmap and affected evidence records proportionately.
+    </semanticate:execution>
+    <semanticate:acceptance>
+      Accept read-side discovery for the demonstrated trusted local,
+      headless consumer: existing detached Application and Block descriptions,
+      native command metadata for an expressly admitted target, and eligible
+      bound Document route descriptions with observed live or unknown status.
+      Preserve existing acquisition, command admission and grant ownership.
+      Discovery confers no authorial authority. Reuse three headless
+      witnesses, eighteen selected regressions, TypeScript, stock build and
+      Semantica validation; keep the actual evidence limits. No external
+      transport, command bridge, agent authorship, broad performance or
+      security claim. Retain DW-023 through DW-029 and the documented
+      CARDex and Node route-admission failure dispositions.
+    </semanticate:acceptance>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ReconcileHistoricalBranches" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Concise branch reconciliation and preservation recommendations
+      pinned to the actual integrated baseline, with no loss of work.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Refresh remote refs, open PRs, closed-but-unmerged PRs and milestone
+      tags after consolidation. The earlier audit saw zero open PRs,
+      32 fully integrated non-main branches and three branches with unique
+      ancestry, including the then-pending Split View I candidate. Treat
+      that as historical evidence, not current state. Compare actual branch
+      tips against integrated main by ancestry and, where appropriate,
+      patch/content equivalence; distinguish already integrated commits
+      from unique but superseded or independently useful changes.
+    </semanticate:execution>
+    <semanticate:execution>
+      Reconcile feature/annotation-editing-i (observed tip
+      f24a73fefe0dfdea4c8efab2a09aaa3da40ee5d2).
+      Its unique historical commit concerned The Shape of Meaning, including
+      storyboard, production, scene, semantic overlay and media assets.
+      The Interface roadmap already distinguishes it from the accepted
+      Annotation Editing I executable. Confirm whether the independent
+      production assets are present elsewhere, or remain on this branch.
+      Preserve the exact commit and assets. Recommend a separately scoped
+      independent integration or archival disposition as appropriate;
+      do not merge old runtime work wholesale or delete the branch.
+    </semanticate:execution>
+    <semanticate:execution>
+      Reconcile feature/context-menu-i (observed tip
+      08ab3c948a69fd7108399d3ce69f210d08956c27), closed PR 23 and merged
+      PR 24 (feature/context-menu-i-construction). Examine the actual
+      accepted implementations, evidence, and outstanding differences:
+      especially the original Context Menu Instrument and eligible note
+      retirement behaviour. Distinguish equivalent/replaced behaviour,
+      intentional scope differences and genuine missing functionality.
+      Do not assume the closed PR was superseded in every respect.
+      Preserve its unique source and evidence; report any actual missing
+      functionality or substantive conflict for Human Architect decision.
+      No reopening, blind merge, cherry-pick or runtime repair is authorised.
+    </semanticate:execution>
+    <semanticate:execution>
+      For other historical branches, identify which tips are contained
+      in main, covered by an appropriate permanent accepted tag or other
+      verified preserved ref, and no longer needed by active work,
+      open PRs, dependent branches or deployment/release workflows.
+      Identify any ambiguous cases as keep or investigate. Produce a
+      proposed prune list with exact branch names and tip SHAs, basis
+      for preservation, and explicit exceptions. Do not delete, rename,
+      force-update, rewrite, or otherwise destructively alter remote or
+      local branches or tags. Human approval of the proposed exact list
+      is required before branch deletion. Do not disturb active unrelated work.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:qualification-authorisation id="HousekeepingBudget"
+      inResponseTo="ReconcileHistoricalBranches" approvedBy="HumanArchitect">
+    <semanticate:authority>
+      The Architect confirmed the bounded exercise with no new runtime
+      qualification programme. Ordinary integration checks for the accepted
+      Agent Access I candidate and read-only Git ancestry/content,
+      PR, tag and preservation checks are sufficient.
+    </semanticate:authority>
+    <semanticate:methods>
+      Reuse existing review evidence. Report actual checks, source/commit
+      references and any limitations. If integration alters the reviewed
+      runtime or a real missing capability is found, stop and request
+      approval before commissioning any additional runtime work or tests.
+    </semanticate:methods>
+    <semanticate:scope>
+      One concise reconciliation: accepted Agent Access I lineage and tag;
+      the exact outstanding differences in the two named historical branches;
+      and remote branch/PR/tag inventory with safe-prune recommendations
+      and retained exceptions.
+    </semanticate:scope>
+    <semanticate:deliverables>
+      A concise acceptance and housekeeping record and reciprocal Semanticate
+      response, sufficient for the Architect to approve or reject the
+      proposed branch dispositions. Use existing records and links; no
+      duplicate registers, new Semantica language elements or new scenarios.
+    </semanticate:deliverables>
+    <semanticate:exclusions>
+      New runtime test suites, broad regression campaign, new benchmarks,
+      architectural redesign, autonomous branch pruning or additional
+      implementation milestones.
+    </semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+
+  <semanticate:reservation id="HousekeepingExclusions" owner="Architect">
+    Do not alter the independent branches, tag history or preserved evidence
+    during this audit. No new product construction, no unrelated defect fix,
+    no external agent transport, no broader Echo qualification or deferred
+    feature activation. Ovid I, Palette I, Pivot I and Morphogenesis
+    remain subject to separate decisions and are not authorised here.
+  </semanticate:reservation>
+
+  <semanticate:reply-contract>
+    Respond to LOOM-CONSOLIDATION-I-001 in Semanticate. Acknowledge
+    the actual confirmation and limited budget. Report Agent Access I
+    integration, exact main/executable/evidence SHAs and annotated
+    milestone target, ordinary integration validation, and accepted scope.
+    Return current inventory counts, the two branch-specific reconciliation
+    findings with source references, and proposed exact branch dispositions
+    and prune list. Identify preservation ambiguities and outstanding
+    decisions. Report any material conflict or new defect without
+    broadening scope. Stop for the Architect's branch-disposition decision
+    and separate Ovid I requirements gate.
+  </semanticate:reply-contract>
+</semanticate:commission>
