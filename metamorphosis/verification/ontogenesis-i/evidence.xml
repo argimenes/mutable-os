@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Source anchor: ../../ontology/glossary.md#term-source-anchor.
+     Source revision: ../../ontology/glossary.md#term-source-revision.
+     Each locator names the inspected source within the pinned repository or archive. -->
+<evidence>
+  <record id="OI.Kernel" kind="source-observation" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/graph.ts#buildDetachedNode,admitInitialBlocks,admitInitialRelationships,bindNodeContent,assemble; metamorphosis/chrysalis-i/core/structure.ts#prepareOwnershipAssembly; metamorphosis/chrysalis-i/sdk/registration.ts#BlockType">
+    <observed>Cold and live admission share buildDetachedNode. Registry descriptors give capabilities and roles, along with optional JSON settings validation. The initial graph checks exact endpoints and the ownership forest. Live assembly uses the existing writer and replays retained nodes. Text binding allocates a buffer and editor. Cell projection has its own entry point.</observed>
+    <limitations>The SDK consumes decoded records. Shared node construction alone does not establish the same identity intent, transaction or validation scope for each caller.</limitations>
+  </record>
+  <record id="OI.HostSeparation" kind="source-observation" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/document.mts#decodeDocumentGraph,reconstruct; metamorphosis/chrysalis-i/application/resolver.mts#loadAndRegisterResident,acquireLease; metamorphosis/chrysalis-i/application/workspace-routes.mts#attachResourceRoute; metamorphosis/chrysalis-i/desktop/host.mts#startApplication; metamorphosis/chrysalis-i/mutable/providers/flint-block-bindings.mts#createFlintBlockBindings">
+    <observed>Document restore rejects foreign relation endpoints at the native decoder. Separate typed routes and Block bindings can resolve external targets later. Resolver residency and Application startup admit different participants under different scopes. Another presentation can borrow the same live source or trigger Document retrieval on demand.</observed>
+    <limitations>A live receiver route is evidence of an admitted address within its own contract. It establishes no core relationship with a missing endpoint and confers no source ownership.</limitations>
+  </record>
+  <record id="OI.Headless" kind="reported-execution" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960" producer="CodexAgent" locator="metamorphosis/chrysalis-i/index.ts#createRegistry,createRuntime; metamorphosis/chrysalis-i/extensions/foundation.ts#installFoundation; metamorphosis/chrysalis-i/test/document-graph.test.mjs">
+    <observed>Node 22.12.0 with experimental type stripping. All nine existing document-graph tests passed. A separate read-only SDK probe installed Foundation, admitted an owner with Document root and owned Text child, and inspected type and parent without DOM, Application, Workspace, storage or resolver. Each constituent admitted separately was refused. The probe installed a custom owner.root type with optional sees reference endpoints and admitted a single live Block with documentAuthority. A pair of such roots with the same local ID and distinct owners admitted the declared reference without structural membership. Missing endpoint and unregistered type each raised an error. Successful probe runtimes were disposed.</observed>
+    <limitations>No new suite or runtime change. The probe observes a limited set of input shapes and uses SDK type, parent, targets and documentAuthority reads. There was no mounted or newly commissioned performance qualification.</limitations>
+  </record>
+  <record id="OI.IdentityRuntime" kind="source-observation" revision="ede572fb38d17f03c10ab765df1f889ce9e0c960" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/profile.mts#newDocument; metamorphosis/chrysalis-i/sdk/records.ts#BlockReference; metamorphosis/chrysalis-i/application/resolver.mts#loadAndRegisterResident; src/knowledge-sqlite/saved-projection.ts:96; src/knowledge-sqlite/reconcile.mjs:38; src/knowledge-sqlite/migrations/mutable/0001-foundation.sql:73; src/application/document-save.test.tsx:68">
+    <observed>Native Documents seeded under different owners can share local doc and text IDs. SQL projects authored local Block IDs through a globally unique field and rejects an existing row claimed by another owner. The retained v1 Save As witness expects the destination bytes to retain the prior resource ID.</observed>
+    <limitations>The SQL contradiction is a source-level compatibility finding for the intended derivation path. The retained Save As witness describes the separate v1 implementation.</limitations>
+  </record>
+  <record id="OI.IdentityAuthority" kind="source-observation" revision="c5b19e27bdba9b1154ce67c879d12f87a0ac6505" producer="CodexAgent" locator="metamorphosis/verification/context-menu-i-construction/commission.smp; metamorphosis/verification/context-menu-i-construction/identity.md; metamorphosis/ontology/domain-foundations.md; metamorphosis/semantica/{misunderstandings.xml,deferred.md}#MI-005,DW-015">
+    <observed>The candidate records the Human Architect’s approved canonical root identity, optional OwnerGUID, constituent identity preservation and Save As provenance. MI-005 records the earlier wholesale GUID-remap assumption. DW-015 retains the file and projection compatibility decision.</observed>
+    <limitations>The candidate is read for authority and evidence of an unresolved implementation boundary. Its executable is outside the accepted baseline used in this discovery.</limitations>
+  </record>
+  <record id="OI.PortableExport" kind="source-observation" revision="d62dbf6bba689d0076f34fe33a83bf88103a7539" producer="CodexAgent" locator="codex.netcore-master/Codex2.Web/Areas/Admin/Controllers/TextController.cs:923-989; codex.netcore-master/Codex2.Core/Services/Texts/TextService.cs:726-783">
+    <observed>ToExportDto reuses the Text GUID for its main-list DTO, generates child Block IDs and preserves selected annotation IDs. CloneAsync clears the Text GUID, gives cloned marks new GUIDs and separately writes known referent relations.</observed>
+    <limitations>The byte-matched archive supports source observation; it supplies neither the deployed build nor a live historical dataset for these operations.</limitations>
+  </record>
+  <record id="OI.HandBuilder" kind="source-observation" revision="5cb144cb2052cfde64ead65eff5f20b974906168" producer="CodexAgent" locator="argimenes/speedy-ts:src/universe-block.ts:895-909,1208-1224,1457-1499; src/blocks/abstract-block.ts:44-74">
+    <observed>Registered builders compose DTOs with a container and manager, preserve supplied IDs, create client identity, admit mounted objects and provide error and unknown fallbacks. The server template path delegates into Document Window creation.</observed>
+    <limitations>This path does not establish a stand-alone headless product contract or a general template identity policy.</limitations>
+  </record>
+  <record id="OI.SavedShell" kind="source-observation" revision="39760b838db528a57a3744392e0348e7b00af9f4" producer="CodexAgent" locator="argimenes/codex-data:workspaces/template-test.json#workspace-block/document-window-block/document-block">
+    <observed>The saved specimen identifies a Workspace, Window layout metadata and a nested Document separately.</observed>
+    <limitations>Its filename and content cannot prove the command that generated it or subsequent save and reopen behaviour.</limitations>
+  </record>
+</evidence>
