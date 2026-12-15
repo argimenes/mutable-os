@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="VIEWPORT-I-001" protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant" to="CodexAgent" status="approved-bounded-construction">
+
+  <semanticate:context>
+    <semanticate:title>Viewport I — Whole-Block Virtualisation</semanticate:title>
+    <semanticate:authority>
+      Human Architect decisions, 15 December 2026: following the independent review
+      of the reported Transclusion III work, the Architect accepted the roadmap
+      recommendations and requested the next milestone. The assistant then stated
+      the Viewport I requirements interpretation and proposed three focused
+      qualification concerns, with a real browser journey and reuse of existing
+      regressions. The Architect expressly confirmed: “It does and I approve of
+      the qualification budget. Proceed with the Semantication.”
+      The two Semanticate IV human gates are satisfied for this interpretation
+      and budget. This authorises the bounded consolidation and Viewport I
+      construction below; it does not authorise Split View I or wider work.
+      The review of Transclusion III was documentary and selected-source review,
+      not an independent rerun of its tests.
+    </semanticate:authority>
+    <semanticate:baseline role="accepted-transclusion-ii-main"
+        repository="argimenes/mutable-os" revision="70f269953febee4d641ad605d73b22dbe69afa99"
+        tag="transclusion-ii"/>
+    <semanticate:baseline role="reviewed-transclusion-iii-executable"
+        repository="argimenes/mutable-os" revision="a61601c28d8b31745a72fa30901573c6b04b9295"/>
+    <semanticate:baseline role="reviewed-transclusion-iii-evidence"
+        repository="argimenes/mutable-os" revision="7b7050c3f05a1e1b696a31454a2adb55b631455f"/>
+    <semanticate:import id="TransclusionIIICommission" revisionRole="reviewed-transclusion-iii-evidence"
+        path="metamorphosis/verification/transclusion-iii/commission.smp"/>
+    <semanticate:import id="TransclusionIIIReport" revisionRole="reviewed-transclusion-iii-evidence"
+        path="metamorphosis/verification/transclusion-iii/README.md"/>
+    <semanticate:import id="TransclusionIIIReview" revisionRole="reviewed-transclusion-iii-evidence"
+        path="metamorphosis/verification/transclusion-iii/review.smp"/>
+    <semanticate:import id="LoomRoadmap" revisionRole="reviewed-transclusion-iii-evidence"
+        path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+    <semanticate:import id="DeferredWork" revisionRole="reviewed-transclusion-iii-evidence"
+        path="metamorphosis/semantica/deferred.md"/>
+    <semanticate:import id="SemanticaMethod" revisionRole="reviewed-transclusion-iii-evidence"
+        path="metamorphosis/constitution/semantica.md"/>
+    <semanticate:import id="SemanticateIV" revisionRole="reviewed-transclusion-iii-evidence"
+        path="metamorphosis/semanticate/README.md"/>
+  </semanticate:context>
+
+  <semanticate:interpretation id="ViewportIRequirements">
+    <semanticate:meaning>
+      1. A Document's existence is independent of its presentation. Viewport I
+      presents a Document without requiring the DOM, Cells, geometry or mounted
+      view of every logical Block to coexist. Hoist whole Blocks for actual
+      viewport demand, sufficient overscan and necessary input-sensitive pins.
+      Unhoist occurrences no longer needed, without destroying authored Blocks.
+      A hoisted ordinary Text Block may still materialise its full text.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      2. Logical navigation, directed selection and authoring remain coherent
+      across mounted/unmounted boundaries. An operation whose logical target
+      exists does not fail solely because its presentation is absent. Preserve
+      native/headless authoring and the existing documented editing contracts.
+      Bring demanded material into presentation when the interaction needs it;
+      do not equate browser DOM Range materialisation with logical selection.
+      Do not discard a live input interaction solely because passive viewport
+      demand changed. No new input mode or editing repertoire is requested.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      3. The Document runtime, authored BlockGraph, Block identity, text,
+      authored Standoff, native writer, revision, history, dirty state and
+      receiving Echo bindings remain authoritative independently of presentation.
+      Scroll position, mounted occurrences, materialised Cells, local selection,
+      caret, focus, geometry, DOM Ranges and presentation resource lifetimes
+      belong to their presentation. Hoisting and unhoisting alone are not
+      authored changes, do not create history entries, dirty Documents, or
+      change saved images and do not manufacture additional Echo bindings.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      4. Reuse the existing Mutable OS #1 virtual text-flow ideas, Chrysalis
+      viewport, geometry, occurrence, lifecycle, native selection, editing and
+      rendering machinery where suitable. Assess actual capabilities and gaps
+      before proposing mechanisms; do not port legacy assumptions uncritically.
+      Preserve Application Sovereignty, Extension-First Architecture, platform
+      independence, and the distinction between per-presentation policy and
+      shared domain contracts. Flint must not become a special case in the core.
+      A narrow extension or adaptation is preferable to speculative infrastructure.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      5. Prepare a reusable per-presentation contract for later Split View I
+      without constructing panes, layouts or multi-pane behaviour now. This is
+      whole-Block virtualisation, not partial materialisation of a long Text run.
+      Split View I remains a distinct future waypoint requiring its own commission over
+      one Document writer, BlockGraph and history.
+    </semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:mandate id="ConsolidateTransclusionIII" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Accept and consolidate the exact reviewed Transclusion III executable and
+      evidence into main; establish annotated transclusion-iii milestone and close
+      DW-027 only for the qualified mounted ordinary Text Echo scope.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Read applicable repository instructions. Inspect actual main, review/transclusion-iii-mounted-echo,
+      exact tested executable, evidence head and ancestry. If already integrated
+      with the accepted evidence and scope, record the actual disposition rather
+      than merge again. Otherwise integrate through the normal branch/PR process,
+      preserving reviewed provenance, unrelated accepted work and evidence
+      ancestry. Confirm that the reviewed executable, not an unreviewed runtime
+      substitution, is integrated. Record the exact integrated main SHA and target
+      of the annotated milestone, distinguishing evidence and tested executable.
+      Do not move a conflicting existing tag, bypass protections, rewrite history,
+      or resolve material conflicts by inventing architectural policy. Return
+      discrepancies for a human decision.
+    </semanticate:execution>
+    <semanticate:execution>
+      Reuse the three mounted witnesses, fourteen selected regressions and
+      reported TypeScript, build and Semantica checks. Ordinary integration
+      checks are proportionate to the actual integration; no new Transclusion III
+      qualification campaign is commissioned. Scope is resident ordinary Text
+      Echoes supporting native replacement and local Standoff creation,
+      source-owned history and dirty attribution, downgrade, independently
+      retiring occurrences and reference persistence. Preserve disclosed jsdom
+      versus browser-paint limits. The separately recorded CARDex late-Claim
+      failure and post-test asynchronous route-admission exception reproduced on
+      the accepted baseline and candidate are retained as known issues; do not
+      incidentally fix either or silently broaden acceptance. Investigate a new
+      regression only within the approved boundary; return nontrivial new work
+      for decision.
+    </semanticate:execution>
+    <semanticate:acceptance>
+      Actual ancestry, integration diff, milestone target and acceptance record
+      identify the reviewed scope, evidence and limitations. DW-027 is closed for
+      the mounted ordinary Text case. DW-028 and DW-029 remain open or deferred
+      with their existing meaning. Do not close the outstanding portion of DW-023,
+      DW-024, DW-025, DW-026 or other uncommissioned work. Begin Viewport I only
+      from the actual accepted integration baseline.
+    </semanticate:acceptance>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ViewportIAssessment" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Source-grounded assessment of the existing virtual-flow capability and
+      precise whole-Block presentation gap, selecting the simplest justified
+      approach consistent with the approved requirements.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Resolve the relevant concepts, assertions, scenarios, historical evidence
+      and actual native and stock source sites. Inspect Mutable OS #1's virtual
+      text flow if present and accessible; distinguish observed historical code
+      from supposition. Inspect the current Chrysalis viewport, mount and
+      occurrence lifetimes, native Block topology and logical navigation,
+      selection and input gateway, Cell materialisation, frame coordinator,
+      geometry/invalidation, registered renderers and Flint composition. Inspect
+      accepted mounted Text Echo behaviour and its rehoisting boundaries.
+    </semanticate:execution>
+    <semanticate:execution>
+      Record assessment dispositions (already-satisfied, change-needed,
+      investigate, deferred), with concise evidence and revision/locator where
+      useful. Identify what actual work and lifetime are affected by a viewport
+      change, who owns each decision, and where current contracts are sufficient.
+      Prefer reuse; preserve useful existing behavior (plums). Reconcile meaningful
+      semantic obligations with the current catalogue and generics rather than
+      inventing duplicates or claiming inheritance of behavioural qualification.
+      A separate runtime abstraction, new authority, persistence redesign,
+      universal geometry cache, or new platform dependency requires human
+      approval if genuinely necessary. If the intended experience cannot be
+      realised within the approved scope, return the material decision rather
+      than enlarge the mandate.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ConstructViewportI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Stock Flint presents a logically complete Document by bounded, demand-driven
+      whole-Block hoisting, preserving all admitted authored authority and
+      ordinary interactions independent of whether a particular Block is mounted.
+    </semanticate:outcome>
+    <semanticate:execution>
+      After the assessment, formalise only the necessary Viewport I semantic
+      delta. Cite existing definitions and assertions first. Where an approved
+      obligation is not adequately represented, create a minimal stable assertion
+      or scenario linked to the exercised boundary and concrete source site,
+      not a catalogue merely mirroring implementation. Do not require a new
+      generic or grammar change; specialise a relevant accepted generic only if
+      its applicability is real. Use Semantica TDD for the actual integration gap
+      and approved behaviours. Preserve previous semantic identities and evidence
+      at their real revisions. Rebind changed anchors using existing register
+      generation/check mechanisms. Retain coverage gaps rather than expanding
+      qualification without consent.
+    </semanticate:execution>
+    <semanticate:execution>
+      Implement the simplest reusable per-presentation demand/lifetime contract
+      consistent with the assessment. Use the existing registered Block views,
+      native Document access, editor and occurrence boundaries. Maintain usable
+      scrolling, demanded materialisation, and logical access to unmounted
+      Blocks, reusing existing layout and geometry knowledge. Assess estimates
+      and invalidation as necessary to support a usable ordinary viewport; retain
+      the precision of known changes and avoid rebuilding unrelated mounted
+      views on each local edit or scroll update. Do not impose a universal
+      scheduler, duplicate the event bus or introduce a separate writer. Initial
+      Document loading, necessary explicit global operations and one-time
+      structure/index maintenance are distinct from steady-state local
+      materialisation or editing; report which costs actually occurred rather
+      than claim unsupported total-complexity bounds.
+    </semanticate:execution>
+    <semanticate:execution>
+      Preserve actual arrow/key navigation, selection endpoint identity and
+      focus semantics when the next logical target is outside mounted demand.
+      Preserve eligible active input and selection where required by existing
+      native interaction contracts, including appropriate pinning rather than
+      destroying the input owner. A headless edit to an unmounted Block must
+      update authoritative state and appear on later hoisting through existing
+      source-backed reads. The same applies to accepted changes of authored
+      Standoff within the commissioned repertoire. Use existing viewport and
+      frame cadences where appropriate, with canonical work still performed at
+      its owning cadence.
+    </semanticate:execution>
+    <semanticate:execution>
+      On unhoisting retire the occurrence's own listeners, materialised Cells,
+      geometry, DOM Ranges, presentation effects and eligible occurrence-owned
+      Echo connection. Preserve the authored Block, exact receiving binding,
+      source/peer authority, history and dirty state. Rehoisting obtains current
+      eligible access and current source state, never revives a retired grant.
+      Keep whole-block rendering for native Text and supported existing
+      registered Block cases. Do not extend Echo authoring or renderer typology
+      as part of this milestone. For an existing type whose presentation cannot
+      be made viewport-compatible within the approved boundary, report the exact
+      limitation rather than silently removing or corrupting the authored Block.
+    </semanticate:execution>
+    <semanticate:acceptance>
+      A representative Document can scroll with demanded Blocks materialised,
+      including explicit overscan/pin policy and no dependency on all Block DOM
+      coexisting. Logical navigation, selection and authoring remain coherent;
+      independent native/headless edits remain authoritative; unhoisting and
+      rehoisting preserve admitted authored state, native history, Standoff and
+      reference-only Echo bindings. The implementation is usable in the existing
+      stock Flint path, preserves relevant established contracts and is scoped to
+      one presentation. Split View I must remain unimplemented.
+    </semanticate:acceptance>
+  </semanticate:mandate>
+
+  <semanticate:qualification-authorisation id="ViewportIThreeWitnessBudget"
+      inResponseTo="ConstructViewportI" approvedBy="HumanArchitect">
+    <semanticate:authority>
+      On 15 December 2026 the Human Architect explicitly confirmed the
+      interpretation and three-witness budget and instructed the assistant to
+      proceed with the Semantication. The budget comprises demand/computational
+      economy, navigation/authoring, and presentation lifetime. A real browser
+      journey is included because scrolling, layout and geometry are intrinsic to
+      this milestone. Existing regressions and ordinary required TypeScript,
+      stock build and Semantica consistency checks may be reused. It is not an
+      authorisation for a broad qualification dossier, exhaustive permutations,
+      new generic test frameworks or an expanded benchmark programme.
+    </semanticate:authority>
+    <semanticate:methods>
+      Use the actual normal stock Flint composition in a representative real
+      browser with modest disposable native Documents; reuse suitable existing
+      harnesses, fixtures, counters and native tests. Exercise the three approved
+      concerns in one or a small coherent set of journeys rather than multiplying
+      witnesses for every theoretical case. Where a focused baseline discriminator
+      is practical, capture the actual gap before changing it or reuse existing
+      evidence. Use scoped positive/adverse observations. Count directly observed
+      work and explain measurement boundaries, initialisation and necessary
+      overscan/pins. Do not mistake jsdom results for visual/browser geometry or
+      headless timing for perceived latency.
+    </semanticate:methods>
+    <semanticate:scope>
+      Witness V-I-1 — Demand and computational economy. Observe ordinary stock
+      scrolling in a representative multi-Block Document. Hold viewport demand
+      and relevant input state comparable while varying unrelated logical
+      population (two modest sizes are sufficient). Show which Blocks are
+      mounted, hoisted and unhoisted and the principal measured local
+      presentation work. Distinguish visible/overscan/pinned Blocks from
+      unrelated unmounted material. Show that ordinary demand-driven
+      presentation does not require all Blocks' DOM to coexist. Record initial
+      setup and steady-state work separately; no arbitrary latency target,
+      global asymptotic-complexity proof or universal zero-work assertion.
+
+      Witness V-I-2 — Navigation and authoring. Through actual stock input,
+      move across a whole-Block hoisting boundary using ordinary logical
+      navigation and exercise representative directed selection/authoring
+      across that boundary within admitted editing contracts. Verify the
+      intended target, focus and selection, then make a native/headless edit
+      to an unmounted logical Block and confirm its correct current state on
+      later presentation. Preserve ordinary native editing history and avoid
+      inferring broader repertoire coverage from this case.
+
+      Witness V-I-3 — Presentation lifetime. Exercise unhoisting and rehoisting
+      a supported ordinary Text Block carrying authored Standoff and a receiving
+      reference-only Text Echo within representative Document content. Verify
+      exact identity/binding retention, current source-backed state and native
+      history/dirty attribution; occurrence resources and grants retire only
+      with their owning presentation. Demonstrate that presentation-only
+      scrolling/unhoisting does not become an authored change, and that
+      established authorised source changes can reach the rehoisted Echo.
+      Reuse the Transclusion III expiry and persistence witnesses for already
+      covered behaviours instead of commissioning a second Echo campaign.
+    </semanticate:scope>
+    <semanticate:deliverables>
+      One concise source-grounded review, the three actual witness observations
+      with workload, locator, executable revision, pass/fail and evidential limits,
+      ordinary required validation disposition, and a reciprocal Semanticate
+      review response. Cite existing evidence rather than duplicate it. Generate
+      or maintain only relevant semantic registers using existing tools. Return
+      exact tested executable and evidence revision separately; do not claim
+      independent acceptance before the Architect reviews the bounded candidate.
+    </semanticate:deliverables>
+    <semanticate:exclusions>
+      No comprehensive performance/benchmark suite, quantitative perceived-latency
+      guarantee, full selection/IME/browser/Block-type cross-product, new test
+      infrastructure, exhaustive lifetime matrix, proof-checking machinery,
+      or qualification of uncommissioned features. Keep materially uncovered
+      obligations or limitations visible. Return material qualification changes
+      to the Human Architect for explicit authorisation before proceeding.
+    </semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+
+  <semanticate:reservation id="ViewportIExclusions" owner="Architect">
+    No intra-Block virtualisation or partial Text shaping/wrapping/Standoff
+    geometry construction; keep DW-029 with its existing representative
+    long-Block performance/investigation trigger. No Split View I, multiple
+    pane layout or layout policy, mixed Probe/pane construction, wider resident
+    Echo authoring (DW-028), new typologies, unavailable-source presentation
+    cache, durable saved-index retention, Emancipation, Agent Access I
+    implementation, or changes to Document persistence or authored identity.
+    Agent Access I read-side discovery remains independently commissionable.
+    Metamorphic Interface work remains paused. No speculative global viewport
+    framework, generic UI platform, new scheduler, parallel history, persistent
+    Cells, duplicate semantic registers or formal proof obligation merely to
+    express the interpretation. Do not route Application-specific policy into
+    core. Do not imply a simulated or provisional implementation is complete;
+    restricted provisional realisation requires its own human authorisation.
+  </semanticate:reservation>
+
+  <semanticate:mandate id="RecordViewportDisposition" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Keep the existing Loom roadmap and deferred-work register coherent with
+      the accepted Transclusion III scope and the Viewport I candidate.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Record acceptance/closure of DW-027 only after actual authorised
+      consolidation. Preserve DW-028, DW-029 and other existing dispositions.
+      Record Viewport I submitted for independent architectural review, with
+      any exact scope limitations and the next waypoint Split View I after
+      separate human decision. Do not self-accept the Viewport I candidate or
+      start next construction. Distinguish existing functionality, delivered
+      candidate, qualification observations, accepted functionality and roadmap.
+      Use existing records and stable IDs; no duplicate register or extra
+      paperwork campaign.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:reply-contract>
+    First acknowledge the actual Architect decision and approved budget.
+    Report the Transclusion III integration status, exact tested/evidence/main
+    revisions and milestone, DW-027 disposition and any material discrepancy.
+    Then respond in Semanticate IV to VIEWPORT-I-001 with concise assessment
+    dispositions and source basis; construction outcome; relevant adopted
+    assertions/scenarios and implementation anchors (or existing ones reused);
+    the three bounded witness results, conditions, observations and limits;
+    routine validated checks; any blocking architectural red flags, exemplary
+    green flags and preserved plums; unresolved/deferred matters; the branch
+    and exact executable/evidence SHAs submitted for independent review.
+    Distinguish empirical results from inference and proposed next work.
+    No additional report suite, unapproved expansion, automatic merge of the
+    Viewport I candidate or next milestone work. Stop at independent review.
+  </semanticate:reply-contract>
+</semanticate:commission>

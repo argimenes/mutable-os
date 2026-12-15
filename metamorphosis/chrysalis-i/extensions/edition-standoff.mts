@@ -22,15 +22,17 @@ export function createEditionStandoffSource(source: EditionSource): StandoffEdit
     if (!mark || mark.type !== editionProperties.entityReference) return;
     const target = qualifyEntityReference(mark.value, cabinet);
     if (!target || target.cabinet !== cabinet) return;
-    const segment = mark.segments.find(piece => surfaces.has(piece.block));
-    if (segment) return { target, segment, surface: surfaces.get(segment.block)! };
+    for (const segment of mark.segments) {
+      const editor = source.readTextEditor?.(segment.block) ?? surfaces.get(segment.block)?.editor;
+      if (editor) return { target, segment, editor };
+    }
   }
   function resolveDirect(address: StandoffAddress, cabinet: string): LiveStandoff | undefined {
     const current = resolveLiveSegment(address, cabinet);
     if (!current) return;
-    const { target, segment: { anchor }, surface } = current;
+    const { target, segment: { anchor }, editor } = current;
     const excerpt = anchor.kind === 'range'
-      ? surface.editor.readRange(anchor.start, Math.min(anchor.end, anchor.start + 160))
+      ? editor.readRange(anchor.start, Math.min(anchor.end, anchor.start + 160))
       : 'Point';
     const saved = lease.dirty ? undefined : source.savedReferenceSource?.();
     return { ...address, target, excerpt, ...(saved && { binding: { ...saved, document: lease.owner } }) };
@@ -75,7 +77,9 @@ export function createEditionStandoffSource(source: EditionSource): StandoffEdit
         return borrowed.reader.navigate(address, cabinet);
       }
       const { anchor } = current.segment;
-      current.surface.restore(anchor.kind === 'range' ? anchor.start : anchor.at,
+      const surface = source.revealTextBlock?.(current.segment.block) ?? surfaces.get(current.segment.block);
+      if (!surface) throw Error('The exact mark has no eligible Text surface.');
+      surface.restore(anchor.kind === 'range' ? anchor.start : anchor.at,
         anchor.kind === 'range' ? anchor.end : anchor.at);
     },
   };

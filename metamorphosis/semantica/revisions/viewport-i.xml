@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Viewport: ../../ontology/glossary.md#term-viewport.
+     Occurrence: ../../ontology/glossary.md#term-occurrence. -->
+<revision id="ViewportI" language="Semantica" version="0.3.1-experimental"
+    baseline="7146d9f29971340a62a63de849bf948a67e59ed4">
+  <assertion id="ViewportWholeBlockPresentation"
+      concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment"
+      bearer="concept:PresentationIndependentAcquisition" modality="requirement">
+    <scope>One native Document presentation's ordered whole-Block content and input demand.</scope>
+    <when>Viewport demand, native input pins, topology or an explicit logical reveal changes.</when>
+    <ensures>Hoist whole demanded or pinned Blocks through their registered views. Retire independent unneeded occurrences. Retain authored identity, Standoff, native writer state, receiving references and history irrespective of presentation. Logical navigation can hoist an eligible target before exact caret focus. Only the current occurrence lends its presentation resources and dependent Echo access.</ensures>
+  </assertion>
+  <scenario id="ViewportI.DemandEconomy" exercises="assertion:ViewportWholeBlockPresentation" boundary="coherence">
+    <given>Stock Flint opens two representative native Documents with comparable viewport conditions and different logical Block counts.</given>
+    <when>Scroll a fixed ordinary distance in each Document.</when>
+    <ensures>Only a demand-sized set of whole views changes. Additional unrelated logical Blocks remain without DOM.</ensures>
+  </scenario>
+  <scenario id="ViewportI.LogicalNavigation" exercises="assertion:ViewportWholeBlockPresentation" boundary="coherence">
+    <given>An eligible logical destination just outside a mounted Flint demand window.</given>
+    <when>Use ordinary arrow navigation, reverse a native selection, edit and replay. Author separately in an unmounted Block and scroll to it.</when>
+    <ensures>The logical destination hoists before physical focus. The scoped writer preserves selection and history. A focused row remains pinned while the viewport moves and a later hoist reads the offscreen edit.</ensures>
+  </scenario>
+  <scenario id="ViewportI.OccurrenceLifetime"
+      exercises="assertion:ViewportWholeBlockPresentation assertion:EchoPersistenceByReference assertion:MountedResidentTextEcho" boundary="lifetime">
+    <given>A saved Text Block with authored Standoff and a receiving ordinary Text Echo in the same Flint presentation.</given>
+    <when>Scroll both out of demand, change the Originator through its native writer and return.</when>
+    <ensures>Old DOM ranges and the prior dependent connection retire. Rehoisting reads current source state with a fresh Echo. The receiving placement, authored Text/Standoff, revision, dirty state and history remain unchanged by viewport activity.</ensures>
+  </scenario>
+</revision>
