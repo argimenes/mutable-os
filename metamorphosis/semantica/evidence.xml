@@ -2070,4 +2070,19 @@
     <observed>All ten checks passed. The Loom-produced singleton retained its live identity at adoption and lost its independent authoring port. Restoration kept the saved revision, owner and authored data and never invoked the registered starter. TypeScript and Semantica structural checks passed.</observed>
     <limitations>Local SDK evidence covers the supported native profile and a single extension creator. Broader format, presentation, performance and external authority were outside the qualification scope.</limitations>
   </record>
+  <record id="IdentityRealignmentITwoOwners" kind="reported-execution" revision="644d891e6c837b6b555b30c8bbe671c1715e1f9c" producer="CodexAgent" locator="verification/identity-realignment-i/observation.md#result" result="pass">
+    <supports ref="assertion:NativeCheckpointAuthority" />
+    <supports ref="assertion:RealignmentBindingPersistenceContinuity" />
+    <procedure>Open two native schema 1 and 2 images with equal local IDs through the resolver in memory, save and reopen one, read their saved Block descriptors and exercise retained SQL ingestion on supported legacy-format equivalents.</procedure>
+    <expected>Native admission and saved descriptor keys distinguish both owners, while the retained SQL bare-GUID constraint refuses the second equivalent after the first is projected.</expected>
+    <observed>Native Save kept owner, local root and the typed Entity value. Both qualified saved descriptors were readable after eviction. The supported legacy SQL equivalent failed for the second owner before any rows published, while the native envelope was refused by the older codec at format admission.</observed>
+    <limitations>Synthetic memory fixture at accepted Loom source. The SQL result is scope-specific. The exact lookup covers a known binding and available edition. No real Cabinet or derivation was executed.</limitations>
+  </record>
+  <record id="IdentityRealignmentIStockPublication" kind="source-observation" revision="644d891e6c837b6b555b30c8bbe671c1715e1f9c" producer="CodexAgent" locator="verification/identity-realignment-i/README.md#stock-save-saved-index-and-retained-sql" result="conflict">
+    <contradicts ref="scenario:ContextMenu.DerivedDocument" />
+    <procedure>Trace stock Save and Adoption from resource service and browser transport through host file dispatch, then trace Graph publication, saved Block builder callers and the separate retained SQL indexer.</procedure>
+    <expected>The eventual native Save As operation publishes a distinct saved source and makes searchable copies independently of file acknowledgement.</expected>
+    <observed>Current stock Save has conditional file publication and an optional Workspace route, with no native saved-search edition publication. Save As is expressly unavailable. The retained SQL saved indexer belongs to a separate host.</observed>
+    <limitations>This source observation identifies an outstanding requirement. It is not a test of a Save As operation, a stock SQL collision or the contents of a user Cabinet.</limitations>
+  </record>
 </evidence>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Owner-qualified identity: ../../ontology/glossary.md#concept-owner-qualified-identity.
+     Derivation: ../../ontology/glossary.md#term-derivation.
+     Epoch: ../../ontology/glossary.md#term-epoch. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="IdentityRealignmentI-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="IDENTITY-REALIGNMENT-I-001" phase="review">
+  <semanticate:baseline role="accepted-loom-i-executable" repository="argimenes/mutable-os" revision="9396d83eeafc90791bdcc8f0405a5aff06fd37a6"/>
+  <semanticate:baseline role="accepted-loom-i-evidence" repository="argimenes/mutable-os" revision="2f4829ab74b000c097dfa2b4dd093ae3eff67494"/>
+  <semanticate:baseline role="integrated-discovery-baseline" repository="argimenes/mutable-os" revision="644d891e6c837b6b555b30c8bbe671c1715e1f9c" tag="loom-i"/>
+
+  <semanticate:acknowledgement id="IdentityRealignmentI-Authority" inResponseTo="IDENTITY-REALIGNMENT-I-001">
+    <semanticate:authority>The 15 December 2026 commission records the Human Architect's “Agreed. Let's go.” approving Loom I consolidation and focused compatibility discovery. Native format, publication and construction decisions remain with the Human Architect.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="IdentityRealignmentI-Requirements" inResponseTo="RequirementsReading">
+    <semanticate:meaning>The root DocumentBlock GUID is canonical. Establish how the current envelope, runtime, Cabinet and projections express it and qualify local Block IDs. Preserve the existing identity and authority boundaries. Trace Save As derivation and resident versus saved Originator access. Submit compatibility options and a proposed witness plan for decision.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="IdentityRealignmentI-LoomConsolidation" inResponseTo="ConsolidateLoomI" state="delivered">
+    <semanticate:outcome>Merge 070a681c71425a3f017fa26ebd5ccec99a294255 preserves the reviewed Loom evidence tree and executable. The accepted baseline 644d891e is on remote main and annotated loom-i. Both public Loom fixtures, TypeScript and structural Semantica validation passed.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/loom-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="IdentityRealignmentI-NativeAndSavedAddress" inResponseTo="IdentityCompatibilityDiscovery" disposition="already-satisfied">
+    <semanticate:obligation>Distinguish two native and saved Blocks with the same local ID under different owners.</semanticate:obligation>
+    <semanticate:basis>The native resolver and existing saved Block SDK distinguish both exact qualified references. The resolver also confines leases and epochs. A supplied saved edition can resolve the known unloaded target without opening a runtime. Stock publication of that edition and inverse reference discovery are separate work.</semanticate:basis>
+    <semanticate:bind ref="assertion:NativeCheckpointAuthority"/>
+    <semanticate:bind ref="assertion:RealignmentBindingPersistenceContinuity"/>
+    <semanticate:witness ref="evidence:IdentityRealignmentITwoOwners" revision="644d891e6c837b6b555b30c8bbe671c1715e1f9c" locator="observation.md#result"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="IdentityRealignmentI-PublicationGap" inResponseTo="IdentityCompatibilityDiscovery" disposition="change-needed">
+    <semanticate:obligation>Publish a searchable derivative through a native Save As path with separate saved and index outcomes.</semanticate:obligation>
+    <semanticate:basis>Stock native replacement verifies owner and binding then saves bytes. It has no native saved-search publisher. The retained SQL codec rejects the native envelope, and its actual SQL boundary refused an equivalent supported legacy tree with equal local IDs under a second owner. That SQL collision belongs to the retained path.</semanticate:basis>
+    <semanticate:bind ref="assertion:DerivedDocumentIdentity"/>
+    <semanticate:bind ref="assertion:RealignmentProjectionEnrichmentConservation"/>
+    <semanticate:witness ref="evidence:IdentityRealignmentIStockPublication" revision="644d891e6c837b6b555b30c8bbe671c1715e1f9c" locator="README.md#stock-save-saved-index-and-retained-sql"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="IdentityRealignmentI-Discovery" inResponseTo="IdentityCompatibilityDiscovery" state="delivered">
+    <semanticate:outcome>The report separates canonical meaning and native address, identifies preserved native guarantees, compares qualified projection choices and traces actual stock Save, Graph, native binding and saved lookup. It proposes reading the existing durable owner as the canonical legacy identity, using the qualified saved Block edition for stock publication, and retaining typed source provenance across derivation.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/identity-realignment-i/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/identity-realignment-i/observation.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="IdentityRealignmentI-DisposableEvidence" inResponseTo="BoundedDiscoveryEvidence" state="observed" locator="observation.md#result">
+    <semanticate:record>Two native profiles shared doc and text tokens under distinct owners. Native memory admission, save, alias refusal, lease renewal and unloaded saved descriptor lookup passed. The actual retained projector and SQL schema 16 refused the Chrysalis envelope and isolated the bare-ID collision under an older supported format.</semanticate:record>
+    <semanticate:limitation>There was no authorised real Cabinet sample. Stock publication was inspected in source. Derivation and persistent reverse indexing were assessed as proposals. The fixture does not qualify Save As, a production migration or Echo transactions.</semanticate:limitation>
+    <semanticate:witness ref="evidence:IdentityRealignmentITwoOwners" revision="644d891e6c837b6b555b30c8bbe671c1715e1f9c" locator="observation.md#result"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="IdentityRealignmentI-ArchitecturalDecision" inResponseTo="IDENTITY-REALIGNMENT-I-001" authority="Architect">
+    <semanticate:status>Submitted for independent architectural review on review/identity-realignment-i-discovery. Please approve the legacy compatibility rule and fresh seed spelling, the stock saved publication mechanism, and typed derivedFrom with scoped reference translation before Save As construction. Decide the resident Transclusion I scope separately. It can use current qualified references and leases with approved source writer delegation. Persistent indexing requires the address, relation and publication decisions. Please approve a proportionate qualification plan before commissioning construction.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>
