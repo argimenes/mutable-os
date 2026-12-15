@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Echo: ../../ontology/glossary.md#term-echo.
+     Originator: ../../ontology/glossary.md#term-originator.
+     Lease: ../../ontology/glossary.md#term-lease. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="TransclusionI-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="TRANSCLUSION-I-001" phase="review">
+  <semanticate:baseline role="accepted-identity-ii-executable" repository="argimenes/mutable-os" revision="077486c0c412e417ac46dcc45d6593a23589c37a"/>
+  <semanticate:baseline role="accepted-identity-ii-evidence" repository="argimenes/mutable-os" revision="8f0789a7fadc14227e9ea15b60e2ac1380bfb6a4"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="dbf78f57f6a61e6b7b08e87fcd5ae347d58003e3" tag="identity-realignment-ii"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="5b8f57b1b70a872cf5057f7871eb3ae9d031d48a"/>
+
+  <semanticate:acknowledgement id="TransclusionI-Authority" inResponseTo="TRANSCLUSION-I-001">
+    <semanticate:authority>The 15 December 2026 commission records the Human Architect's “Agreed. Let's do this from now on and also create the next Semantication.” This approves Identity Realignment II consolidation and the supported DW-015 disposition, resident Echo construction and its three witnesses, explicit reference-only Echo persistence and ongoing deferred-work register maintenance.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="TransclusionI-Requirements" inResponseTo="RequirementsReading">
+    <semanticate:meaning>The Originator's native lease and writer own content, Standoff, history and accepted edits. A headless Echo depends on that source within a verified resident Workspace session. Its receiving binding, when authored, carries a source reference and its own placement identity. Its connection and native delivery belong to the live session.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="TransclusionI-IdentityConsolidation" inResponseTo="ConsolidateIdentityRealignmentII" state="delivered">
+    <semanticate:outcome>The reviewed source and evidence are integrated through merge e36ce4fa189a560833be099933955d72e551c750. Remote main and annotated identity-realignment-ii identify dbf78f57. The three focused Identity Realignment fixtures, TypeScript and Semantica validation passed on integration. DW-015 is fulfilled for the supported native Save As slice.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/identity-realignment-ii/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="TransclusionI-PersistenceAndDeferrals" inResponseTo="RecordPersistenceAndDeferrals" state="delivered">
+    <semanticate:outcome>EchoPersistenceByReference is an adopted normative assertion linked to the existing binding address validator and prior realignment contracts. The standing register instruction is recorded in the Semanticate workflow. DW-023 covers durable editions, reference-only reconstruction, unloaded resolution and inverse discovery under authorised Transclusion II. DW-024 covers measured freshness cost when repeated demand warrants it. DW-025 covers a possible derived read-only cache when a concrete presentation needs it. DW-026 reserves Emancipation for separate transfer authority. DW-020 through DW-022 remain open.</semanticate:outcome>
+    <semanticate:bind ref="assertion:EchoPersistenceByReference"/>
+    <semanticate:bind ref="assertion:RealignmentIntentionalBlockBinding"/>
+    <semanticate:bind ref="assertion:RealignmentSharedBlockEditAuthority"/>
+    <semanticate:bind ref="assertion:RealignmentBindingPersistenceContinuity"/>
+    <semanticate:bind ref="assertion:RealignmentUnlinkDetachDistinct"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="TransclusionI-ResidentGateway" inResponseTo="ConstructResidentTransclusion" state="delivered">
+    <semanticate:outcome>A live Workspace creates the Gateway with its Resolver and session lifetime. An actual source lease and its admitted route qualify the Text and produce a transferable offer. Connecting requires the receiver's exact issued lease and admitted route in the same Workspace. The default request is read-write, subject to native actor permission and the source-owned policy at admission. The source may downgrade the offer or retire it. Withdrawal remains local to a connection or its enclosing authority. The Echo acquires a coherent baseline and observes native Text and Standoff deltas. Scoped replacement and local property creation run through the Originator's writer, history and dirty state. Receiver binding and placement are separately authored. Runtime connection retirement never mutates the saved binding. A later epoch requires a new eligible offer and connection.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/application/transclusion.mts"/>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-i/README.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="TransclusionI-Qualification" inResponseTo="ResidentEchoThreeWitnessBudget" state="observed" locator="README.md#qualification-and-cost">
+    <semanticate:record>All three public fixtures failed at the missing Workspace Gateway on the baseline. All three passed at 5b8f57b1b70a872cf5057f7871eb3ae9d031d48a with ten existing focused checks. The sources were actual native resident Text writers and the Workspace had zero Windows. TypeScript and Semantica validation passed. The existing counters detected no additional whole Text or mark reads during the observed source edit and Echo delivery.</semanticate:record>
+    <semanticate:limitation>The exercised API is headless and restricted to resident Text, replacement and local Standoff creation. Stock mounted binding semantics remain separate. The receiving reference was saved, while full persistent reconstitution, unloaded access, independent Originator authoring and inverse discovery remain outside this qualification.</semanticate:limitation>
+    <semanticate:witness ref="evidence:TransclusionIGatewayControl" revision="dbf78f57f6a61e6b7b08e87fcd5ae347d58003e3" locator="baseline.tap"/>
+    <semanticate:witness ref="evidence:TransclusionIResidentWitness" revision="5b8f57b1b70a872cf5057f7871eb3ae9d031d48a" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="TransclusionI-IndependentAcceptance" inResponseTo="TRANSCLUSION-I-001" authority="Architect">
+    <semanticate:status>Submitted for independent acceptance on review/transclusion-i-resident-echo. The branch head contains evidence and documentation after the tested executable. Transclusion II and the registered deferred work require their own commissions.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

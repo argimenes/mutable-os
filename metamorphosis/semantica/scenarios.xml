@@ -1477,4 +1477,19 @@
     <when>Refuse one edition build after file acknowledgement, retry the verified generation and supersede a delayed build with a later Save.</when>
     <ensures>Both owners resolve exactly. Unavailable or stale coverage is separate from file success. The latest verified edition alone supplies current data.</ensures>
   </scenario>
+  <scenario id="TransclusionI.HeadlessPropagation" exercises="assertion:ResidentEchoConnection" boundary="coherence" origin="revisions/transclusion-i.xml#TransclusionI.HeadlessPropagation">
+    <given>A real resident Text with Standoff and two headless dependent Echoes, including an authored same-Document binding.</given>
+    <when>Observe both, author Text and replay under the native source, then close one Echo.</when>
+    <ensures>Both receive the same native sequence after their coherent initial state. One retirement leaves the other and the Originator active.</ensures>
+  </scenario>
+  <scenario id="TransclusionI.SourceAttribution" exercises="assertion:ResidentEchoWriterAuthority" boundary="authority" origin="revisions/transclusion-i.xml#TransclusionI.SourceAttribution">
+    <given>Two exact native leases in one Workspace and a saved receiving structural binding.</given>
+    <when>Replace source text and create a local Standoff property through the receiving Echo.</when>
+    <ensures>Each accepted intention advances only the source revision and is observed there and through eligible Echoes. Native Undo operates on the source. The receiver's established authored checkpoint stays clean.</ensures>
+  </scenario>
+  <scenario id="TransclusionI.RefusalAndRetirement" exercises="assertion:ResidentEchoWriterAuthority assertion:ResidentEchoConnection" boundary="lifetime" origin="revisions/transclusion-i.xml#TransclusionI.RefusalAndRetirement">
+    <given>An issued offer and an eligible reader, plus another Workspace in the same local Cabinet.</given>
+    <when>Refuse an intention, downgrade during admission, receive a direct source edit, reject a foreign participant and close and reopen the source.</when>
+    <ensures>Refused and retired writers have no effect. Eligible readers still follow direct source edits until the acquired source retires. The reopened source cannot renew old authority.</ensures>
+  </scenario>
 </scenarios>

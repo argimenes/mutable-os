@@ -70,6 +70,13 @@ A **Block entity** is an authoritative owned Block, distinct from the scholarly 
 
 **Managed Text Range / Text Layer.** A managed Text Range is an identified textual contribution with mutable placement, presentation and canonical participation. A Text Layer groups such ranges for bulk operations. Ranges may interleave in a common materialised sequence. A Standoff segment annotates an extent or gap; an independently managed marker may contribute text at that gap. [Contracts](../specifications/chrysalis-i/text-layers.md)
 
+### Transclusion terminology
+
+| Term | Meaning |
+|---|---|
+| <a id="term-originator"></a>Originator | An authored Block eligible to be followed by a dependent Echo. Its own writer holds authorial authority. |
+| <a id="term-echo"></a>Echo | A dependent live connection to an Originator. Its authored receiving binding, when present, persists the qualified source by reference. The connection and the source content have separate lifetimes. [EchoPersistenceByReference](../semantica/revisions/transclusion-i.xml) |
+
 ### Ontogenesis I terminology
 
 The [Ontogenesis I commission](../verification/ontogenesis-i/commission.md#2-semantic-vocabulary) supplies these meanings for discovery. Implementation guarantees and the disposition of any proposed Gateway are recorded in the [discovery review](../verification/ontogenesis-i/README.md).

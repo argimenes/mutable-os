@@ -34,6 +34,7 @@ const addressSchema = {
   properties: { scope: identifier, owner: identifier, block: identifier, hint: identifier },
 };
 /** Validate the durable address without requiring the source to be available. */
+/* <site id="transclusion.binding-address-by-reference" contributes="assertion:EchoPersistenceByReference"/> */
 export function isBlockBindingAddress(data: Readonly<Record<string, unknown>>): data is Readonly<Record<string, unknown>> & BlockBindingAddress {
   const isIdentifier = (value: unknown) =>
     typeof value === 'string' && value.length > 0 && value.length <= identifier.maxLength;
@@ -59,7 +60,9 @@ export function installBlockBinding(registry: Registry, commands: CommandRegistr
     args: { type: 'object', additionalProperties: false, required: ['id', 'source'],
       properties: { id: identifier, source: addressSchema } },
     prepare({ id, source }, state) {
-      if (source.owner === state.root.owner) throw Error('Choose the source in another Document.');
+      if (source.owner === state.root.owner &&
+          (source.block === id || !state.capabilities({ owner: source.owner, id: source.block }).includes('standoff.text')))
+        throw Error('Choose an existing Text Originator for a same-Document binding');
       return {
         kind: 'assemble',
         create: [{ id, type: blockBindingType, settings: { ...source } }],

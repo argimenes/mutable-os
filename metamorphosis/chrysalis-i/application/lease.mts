@@ -10,13 +10,29 @@
  * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
  * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
  */
-import type { BlockPropertyCommand, Editor, Ref, Receipt, SemanticCommand } from '../sdk.ts';
+import type { BlockPropertyCommand, Editor, Ref, Receipt, SegmentHit, SegmentQuery, SemanticCommand } from '../sdk.ts';
 import type { ResidentDocument } from './document.mts';
 import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
 import type { SavedReceipt } from './command-contracts.mts';
 import type { LeasedStandoff, Resource } from './resource-contracts.mts';
 import type { ResolvedCommandTarget } from './commands.mts';
 import { commandKey, refusal } from './commands.mts';
+import type { EchoIntent } from './transclusion.mts';
+
+/** Private lease adaptor borrowed by the Workspace Gateway for one admitted Text. */
+export interface LeasedTextOriginator {
+  /** Existing native source editor. The Gateway lends only its read and delta operations. */
+  readonly editor: Editor;
+  /** Resolve the live actor's edit grant on this particular Text. */
+  canEdit(): boolean;
+  /** Query Standoff anchored on this Text. */
+  queryStandoff(query: SegmentQuery): readonly SegmentHit[];
+  /** Invoke the native replace registration with the connection's final admission guard. */
+  replace(intent: Extract<EchoIntent, { kind: 'replace' }>, revision: number, admit: () => void): Receipt;
+  /** Admit a Block-owned property under the native Standoff writer's final guard. */
+  createProperty(intent: Extract<EchoIntent, { kind: 'createProperty' }>, revision: number,
+    admit: () => void): Receipt & { readonly property: number };
+}
 
 /** An interrupted internal installation seals the owner. Preserve that recovery reason
  * through target resolution and let the final client choose an explicit discard. */
@@ -36,6 +52,7 @@ export function createResidentLease(
   actor: unknown,
   residency: LeaseResidency,
   commandServices: LeaseCommandServices,
+  registerLease?: (lease: Resource, borrowText: (ref: Ref) => LeasedTextOriginator) => void,
 ): Resource {
   const { registry, commands, authorize } = commandServices;
   const runtime = resident.runtime;
@@ -456,7 +473,31 @@ export function createResidentLease(
     ports.view = view;
     return view;
   }
-  return Object.freeze<Resource>({
+  /** Restrict the resolver's potential source choice to an actual text editor and
+   * reuse the actor's exact lease command context and revision checks. */
+  function borrowTextOriginator(ref: Ref): LeasedTextOriginator {
+    const editor = createOrReuseLeaseEditor(ref);
+    const target = editor.target;
+    const context = createLeaseCommandContext(target);
+    return {
+      editor,
+      canEdit: () => context.permits('edit'),
+      queryStandoff: query => semantics.query(target.id, query),
+      replace({ start, end, text }, revision, admit) {
+        return requireWriterReceipt(commands.dispatch({
+          key: commandKey('replace'), primitive: 'replace', args: { start, end, text },
+          expected: { epoch: resident.epoch, revision },
+        }, context, { current: admit }));
+      },
+      createProperty({ type, value, meta, anchor }, revision, admit) {
+        return dispatchLeasedStandoff({
+          kind: 'createProperty', type, value, meta,
+          owner: { kind: 'block', block: target.id }, segments: [{ block: target.id, anchor }],
+        }, revision, admit);
+      },
+    };
+  }
+  const resource = Object.freeze<Resource>({
     semantics,
     get blockPropertiesEnabled() {
       requireLiveLease();
@@ -635,4 +676,6 @@ export function createResidentLease(
       residency.releaseClient(releaseLeaseResources);
     },
   });
+  registerLease?.(resource, borrowTextOriginator);
+  return resource;
 }

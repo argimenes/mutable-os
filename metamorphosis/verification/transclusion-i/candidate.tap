@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: lease closure ends dependent readers once and leaves a sibling editor active
+ok 1 - lease closure ends dependent readers once and leaves a sibling editor active
+  ---
+  duration_ms: 25.57175
+  ...
+# Subtest: retiring the initial editor removes its discovery hint until structural undo
+ok 2 - retiring the initial editor removes its discovery hint until structural undo
+  ---
+  duration_ms: 8.758042
+  ...
+# Subtest: ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+ok 3 - ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+  ---
+  duration_ms: 334.084541
+  ...
+# Subtest: final authorization observes cancellation of either captured lifetime on a still-live Document
+ok 4 - final authorization observes cancellation of either captured lifetime on a still-live Document
+  ---
+  duration_ms: 28.4225
+  ...
+# Subtest: both ownership scopes use the same mutation vocabulary and mixed text/segment replay
+ok 5 - both ownership scopes use the same mutation vocabulary and mixed text/segment replay
+  ---
+  duration_ms: 41.451333
+  ...
+# Subtest: typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+ok 6 - typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+  ---
+  duration_ms: 159.960541
+  ...
+# Subtest: non-presented read lease shares current source revisions while refusing all native writes
+ok 7 - non-presented read lease shares current source revisions while refusing all native writes
+  ---
+  duration_ms: 71.91925
+  ...
+# Subtest: a final writer discard retires live and pending readers without preserving unsaved text
+ok 8 - a final writer discard retires live and pending readers without preserving unsaved text
+  ---
+  duration_ms: 21.651
+  ...
+# Subtest: detach preserves qualified reference identity and never substitutes a different source capture
+ok 9 - detach preserves qualified reference identity and never substitutes a different source capture
+  ---
+  duration_ms: 237.182375
+  ...
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+ok 10 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 177.1005
+  ...
+# Subtest: headless same-Document Echoes follow native initial state, text, Standoff and source replay
+ok 11 - headless same-Document Echoes follow native initial state, text, Standoff and source replay
+  ---
+  duration_ms: 109.125292
+  ...
+# Subtest: resident cross-Document Echo edits and Standoff belong only to the Originator writer
+ok 12 - resident cross-Document Echo edits and Standoff belong only to the Originator writer
+  ---
+  duration_ms: 27.27525
+  ...
+# Subtest: source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+ok 13 - source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+  ---
+  duration_ms: 32.094125
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1266.799792

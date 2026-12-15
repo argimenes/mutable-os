@@ -9,15 +9,20 @@
   <file path="chrysalis-i/application/profile.mts" baselineBlob="4d0d0a7cf10f75acda1585bc9e0938149aa6edb1" realisationBlob="70b4ff6b599b510c6b05eddb8498912f62c2446f" executableSourceSha256="b75ca32fb653101b1162a092cb7fa9cd492a225fc65c7e6aab46ef8fb61767f0">
     <locator ref="anchor:identity.seed-canonical-document-root" annotationLine="187" followingLine="188" />
   </file>
-  <file path="chrysalis-i/application/resource-contracts.mts" baselineBlob="943bdebb87a27030a42cf5ffa63813a44d955959" realisationBlob="f53d9e5380ae32cd07e07570ad79df702cc05524" executableSourceSha256="ced6b357001890342ae4a77abfadcec33b8529bba3e4ffed1106e65a85a06421">
-    <locator ref="anchor:sdk.workspace-remove" annotationLine="294" followingLine="295" />
+  <file path="chrysalis-i/application/resource-contracts.mts" baselineBlob="943bdebb87a27030a42cf5ffa63813a44d955959" realisationBlob="9aa564271725472e5d27e4d8461ad903df76f0a9" executableSourceSha256="80ef40dcc0dbaef0301a7bec1353ef730d8b2ef8ffb3815a7b2581640b28b9eb">
+    <locator ref="anchor:sdk.workspace-remove" annotationLine="300" followingLine="301" />
   </file>
   <file path="chrysalis-i/application/storage.mjs" baselineBlob="6115c10bec01c105f2ad859662336b0ad6540719" realisationBlob="f98e990080ef3bb8e86a2bd478b3bd4530828ace" executableSourceSha256="4d96c353ac402457f26d4f4ab6605ce38a463c0aa0cdbfdfcb70ac3197b8aabe">
     <locator ref="anchor:storage.reconcile-captured-bytes" annotationLine="71" followingLine="72" />
   </file>
-  <file path="chrysalis-i/application/workspace.mts" baselineBlob="a50ddd42aa74407131de3e45b829ba0f9479a3da" realisationBlob="e48ab32d73ff65de6a0ee91cea19e33dc2153970" executableSourceSha256="a1ec882486ded72f7edb0c56a665d09d2eb624984891cff0db0dc55e75193c80">
-    <locator ref="anchor:workspace.add-route" annotationLine="479" followingLine="480" />
-    <locator ref="anchor:workspace.remove-route" annotationLine="508" followingLine="509" />
+  <file path="chrysalis-i/application/transclusion.mts" realisationBlob="355cf6c8c1e3e154bab802af9dc1155dd37e89dc" executableSourceSha256="6a13b7b7c2aa49c965bfeb82d4be84cef83661c7a28af9ed781f6aced1e1684c">
+    <locator ref="anchor:transclusion.connect-resident-echo" annotationLine="209" followingLine="210" />
+    <locator ref="anchor:transclusion.observe-native-deltas" annotationLine="261" followingLine="262" />
+    <locator ref="anchor:transclusion.delegate-originator-edit" annotationLine="280" followingLine="281" />
+  </file>
+  <file path="chrysalis-i/application/workspace.mts" baselineBlob="a50ddd42aa74407131de3e45b829ba0f9479a3da" realisationBlob="3ff64e4c68db704c160c8e7bb8ffea71967c5e35" executableSourceSha256="1d18916927287783ec2a05a54e0cf44360e4ba1867a3cd6e5d7f1b0cb6fe7b9d">
+    <locator ref="anchor:workspace.add-route" annotationLine="500" followingLine="501" />
+    <locator ref="anchor:workspace.remove-route" annotationLine="532" followingLine="533" />
   </file>
   <file path="chrysalis-i/core/graph.ts" baselineBlob="689da8d4821758c41e0e7932e23ee49814ccae15" realisationBlob="a7773d80fb42da8b370eddfd0f7bb271ba430ae5" executableSourceSha256="79087f5293cfd533ea2ac66ead3cb6ed712565670017ac548b21f2f2d6154855">
     <locator ref="anchor:graph.admit-independent-block" annotationLine="259" followingLine="260" />
@@ -65,10 +70,11 @@
     <locator ref="anchor:realignment.association-inspection-read" annotationLine="25" followingLine="26" />
     <locator ref="anchor:realignment.binding-inspection-read" annotationLine="29" followingLine="30" />
   </file>
-  <file path="chrysalis-i/extensions/block-binding.mts" realisationBlob="184c8e6f1a524c5a5b45cbd9ae5922b9d04cb76f" executableSourceSha256="c9b5c92c8beb113e10e5437bce4d6cad20f89d09216ac127cc496deffb4a4016">
-    <locator ref="anchor:realignment.place-native-block-binding" annotationLine="54" followingLine="55" />
-    <locator ref="anchor:realignment.unlink-native-block-binding" annotationLine="71" followingLine="72" />
-    <locator ref="anchor:realignment.copy-authored-blocks" annotationLine="83" followingLine="84" />
+  <file path="chrysalis-i/extensions/block-binding.mts" realisationBlob="9c6f1bbb7c63ed03ad8ddfc956345d2c31921d15" executableSourceSha256="23be56157cb5c3fdff9196081893b87c81441b697b249e559b8ea48d5604c6ac">
+    <locator ref="anchor:transclusion.binding-address-by-reference" annotationLine="37" followingLine="38" />
+    <locator ref="anchor:realignment.place-native-block-binding" annotationLine="55" followingLine="56" />
+    <locator ref="anchor:realignment.unlink-native-block-binding" annotationLine="74" followingLine="75" />
+    <locator ref="anchor:realignment.copy-authored-blocks" annotationLine="86" followingLine="87" />
   </file>
   <file path="chrysalis-i/extensions/block-copy.mts" realisationBlob="0e8bb0845be7fa4f58d00c7f6c44366c5b387aa6" executableSourceSha256="237fcb081c51dbfea6202ca16ba2f9318adc994dc5b2f1bb02d01f2d768f892e">
     <locator ref="anchor:realignment.admit-exact-detach-source" annotationLine="155" followingLine="156" />

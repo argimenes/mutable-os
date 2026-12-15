@@ -1930,4 +1930,22 @@
     <when>A native save or explicit verified retry offers a file generation for indexing.</when>
     <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads remain independent of residency and mutation grants.</ensures>
   </assertion>
+  <assertion id="EchoPersistenceByReference" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ResourceOwnership concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-i.xml#EchoPersistenceByReference">
+    <scope>Intentional Echo bindings in a receiving BlockGraph and authoritative authored state of their Originators, including unavailable Originators.</scope>
+    <when>Persist or reconstitute the receiving Document, observe or author through a live Echo, or lose or renew an eligible Originator connection.</when>
+    <ensures>Persist the Echo by reference: its distinct dependent instance or binding identity, qualified Originator address, placement and applicable receiving-owned durable configuration. Persist the Originator's authored content and Standoff under its own authorial authority; do not establish duplicate authoritative content, independent Echo file identity, a competing writer or independent authored history.</ensures>
+    <ensures>Reconstitution retains an unresolved Echo binding when the Originator is unavailable, without guessing the source, fabricating content or silently detaching it. Session handles, connection state, transaction history and transient projections are not authored Echo persistence.</ensures>
+    <ensures>Receiving-owned authored binding and placement changes affect the receiving Document; accepted content or Standoff changes through the Echo belong to the Originator's writer, history and dirty state. Authoritative content delivery alone does not constitute an authored receiving-document mutation.</ensures>
+    <exception>A separately approved derived cache may represent a known source generation with explicit freshness and availability, but is disposable, non-authoritative and grants no independent editing or persistence. Explicit detach or derivation separately authorises creation of independent content.</exception>
+  </assertion>
+  <assertion id="ResidentEchoConnection" concerns="concept:OwnerQualifiedIdentity concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/transclusion-i.xml#ResidentEchoConnection">
+    <scope>Live dependent access to eligible leased Text from actual resident participants of one Workspace session.</scope>
+    <when>The Originator offers access and the receiver connects for headless observation.</when>
+    <ensures>Verify the exact source and receiver leases, their Workspace participation and the binding when supplied. Return a dependent connection with coherent initial text and Standoff and deliver native source deltas without copying authored state. Source, receiver, route or session retirement ends eligible access. Withdrawing one Echo preserves other eligible connections and the source.</ensures>
+  </assertion>
+  <assertion id="ResidentEchoWriterAuthority" concerns="concept:ResourceOwnership concept:DocumentSessionAuthority concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/transclusion-i.xml#ResidentEchoWriterAuthority">
+    <scope>Source-mediated Text and local Standoff intentions through a live Echo in the issuing Workspace.</scope>
+    <when>The receiver presents a scoped intention at an expected source revision.</when>
+    <ensures>Use the issuing lease and the Originator's admission, revision, transaction and history. Check source policy, exact target and both participants at the final boundary. Refusal preserves native and dependent state. Successful authoring belongs to the Originator's dirty state and history. A downgrade preserves eligible reading. A retired offer cannot author in a later lease epoch.</ensures>
+  </assertion>
 </assertions>

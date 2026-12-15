@@ -15,6 +15,10 @@
  */
 export type * from './resource-contracts.mts';
 export type * from './command-contracts.mts';
+export type {
+  EchoIntent, EchoSnapshot, OriginatorDelegation, OriginatorOffer, ResidentEcho,
+  TransclusionGateway, WorkspaceTransclusionOptions,
+} from './transclusion.mts';
 export type { WireBlock, WireRelation } from './wire.mts';
 export { createResolver } from './resolver.mts';
 export { createLoom } from './loom.mts';
