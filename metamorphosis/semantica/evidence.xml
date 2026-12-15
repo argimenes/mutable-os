@@ -2121,4 +2121,22 @@
     <observed>All 13 tests passed. The initial Text and marks followed source transactions and replay. A receiver stayed clean after its reference Save while source Text and Standoff edits advanced the Originator. Native work counters found no extra Text or mark reads during delivery. Workspace mismatch and authority withdrawal refused. Old connections stayed retired after the source reopened.</observed>
     <limitations>Headless local fixture with live route admission and a single Text type. Saving the existing reference supplies preservation evidence only. Full Echo reconstitution, mounted behavior and inverse indexing were outside the approved slice.</limitations>
   </record>
+  <record id="TransclusionIISavedDiscoveryControl" kind="reported-execution" revision="79f61a4bcdea1989b6be5e27e9dc67d37a2a14df" producer="CodexAgent" locator="verification/transclusion-ii/baseline.tap" result="fail">
+    <supports ref="assertion:EchoPersistenceByReference" />
+    <contradicts ref="scenario:TransclusionII.CabinetReconstruction" />
+    <contradicts ref="scenario:TransclusionII.EditionCoherence" />
+    <procedure>Overlay the three focused saved-transclusion witnesses on accepted Transclusion I and run the previous native reference-only binding check with them.</procedure>
+    <expected>Native restoration preserves the receiving relationship. Cabinet discovery and unloaded saved resolution use checked saved files.</expected>
+    <observed>The prior binding and unlink check passed. The new persistence scenario verified restored binding identity, settings and placement before reaching the missing rebuild. The other two new witnesses reached the missing discovery or rebuild operations.</observed>
+    <limitations>This is a saved discovery gap control. The observed restoration preservation is only one part of the persistence scenario.</limitations>
+  </record>
+  <record id="TransclusionIISavedDiscoveryWitness" kind="reported-execution" revision="134727955cec5ab39d85c350852ca00c6b7fc4c3" producer="CodexAgent" locator="verification/transclusion-ii/candidate.tap" result="pass">
+    <supports ref="scenario:TransclusionII.ReferenceReconstitution" />
+    <supports ref="scenario:TransclusionII.CabinetReconstruction" />
+    <supports ref="scenario:TransclusionII.EditionCoherence" />
+    <procedure>Run three stock disposable Cabinet witnesses and eleven existing native persistence, binding, resident authority and ordinary-input checks.</procedure>
+    <expected>Reopen a durable receiving reference, discover qualified saved relationships across activations, read unloaded Text and retire obsolete relationship evidence.</expected>
+    <observed>All fourteen tests passed. Reopen preserved the reference while its source was absent and later exact reading did not revive live authority. Rebuild and queries prepared zero saved Block editions until an Originator read requested one. Stock Save replaced the inverse match. Changed and competing native files were identified as stale or ambiguous.</observed>
+    <limitations>Headless native schema 1 and 2 fixtures on a small disposable Cabinet. Runtime-free discovery was verified in the actual host path. Edition build counts and source-level work bounds do not establish representative filesystem latency.</limitations>
+  </record>
 </evidence>

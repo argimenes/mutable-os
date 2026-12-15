@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+ok 1 - ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+  ---
+  duration_ms: 1194.051917
+  ...
+# Subtest: legacy native roots retain their addresses and fresh Loom uses the canonical root
+ok 2 - legacy native roots retain their addresses and fresh Loom uses the canonical root
+  ---
+  duration_ms: 523.053792
+  ...
+# Subtest: native Save As captures a dirty revision and installs an independent derivative
+ok 3 - native Save As captures a dirty revision and installs an independent derivative
+  ---
+  duration_ms: 512.016625
+  ...
+# Subtest: verified stock saves isolate qualified editions and allow a failed or superseded build to recover
+ok 4 - verified stock saves isolate qualified editions and allow a failed or superseded build to recover
+  ---
+  duration_ms: 233.757292
+  ...
+# Subtest: stock native reconstitution retains an unavailable Originator reference and expires live authority
+ok 5 - stock native reconstitution retains an unavailable Originator reference and expires live authority
+  ---
+  duration_ms: 638.387583
+  ...
+# Subtest: explicit Cabinet reconstruction discovers qualified saved relationships and reads unloaded annotated Text
+ok 6 - explicit Cabinet reconstruction discovers qualified saved relationships and reads unloaded annotated Text
+  ---
+  duration_ms: 393.606625
+  ...
+# Subtest: stock publication removes obsolete inverse references and reports stale and ambiguous evidence
+ok 7 - stock publication removes obsolete inverse references and reports stale and ambiguous evidence
+  ---
+  duration_ms: 112.344833
+  ...
+# Subtest: typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+ok 8 - typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+  ---
+  duration_ms: 454.542959
+  ...
+# Subtest: a final writer discard retires live and pending readers without preserving unsaved text
+ok 9 - a final writer discard retires live and pending readers without preserving unsaved text
+  ---
+  duration_ms: 250.899167
+  ...
+# Subtest: detach preserves qualified reference identity and never substitutes a different source capture
+ok 10 - detach preserves qualified reference identity and never substitutes a different source capture
+  ---
+  duration_ms: 512.590583
+  ...
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+ok 11 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 318.744041
+  ...
+# Subtest: headless same-Document Echoes follow native initial state, text, Standoff and source replay
+ok 12 - headless same-Document Echoes follow native initial state, text, Standoff and source replay
+  ---
+  duration_ms: 283.25875
+  ...
+# Subtest: resident cross-Document Echo edits and Standoff belong only to the Originator writer
+ok 13 - resident cross-Document Echo edits and Standoff belong only to the Originator writer
+  ---
+  duration_ms: 97.564375
+  ...
+# Subtest: source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+ok 14 - source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+  ---
+  duration_ms: 65.122209
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3875.855541

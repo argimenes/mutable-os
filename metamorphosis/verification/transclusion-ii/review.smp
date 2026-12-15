@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Cabinet: ../../ontology/glossary.md#concept-cabinet.
+     Echo: ../../ontology/glossary.md#term-echo.
+     Originator: ../../ontology/glossary.md#term-originator. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="TransclusionII-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="TRANSCLUSION-II-001" phase="review">
+  <semanticate:baseline role="accepted-transclusion-i-executable" repository="argimenes/mutable-os" revision="5b8f57b1b70a872cf5057f7871eb3ae9d031d48a"/>
+  <semanticate:baseline role="accepted-transclusion-i-evidence" repository="argimenes/mutable-os" revision="f49df9d47254a5e17bcb2dd8e18570dc36205e06"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="79f61a4bcdea1989b6be5e27e9dc67d37a2a14df" tag="transclusion-i"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="134727955cec5ab39d85c350852ca00c6b7fc4c3"/>
+
+  <semanticate:acknowledgement id="TransclusionII-Authority" inResponseTo="TRANSCLUSION-II-001">
+    <semanticate:authority>The commission records the Human Architect's “accepted. proceed to transclusion II as noted”. It approves consolidation of the reviewed Transclusion I slice, the four stated Transclusion II requirements and their three qualification concerns.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="TransclusionII-Requirements" inResponseTo="RequirementsReading">
+    <semanticate:meaning>Preserve the native receiving binding, then derive Cabinet discovery and exact read access from verified saved files. Restoring a relationship and reading a source edition are distinct from making a new live connection or acquiring authority to edit.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="TransclusionII-TransclusionIConsolidation" inResponseTo="ConsolidateTransclusionI" state="delivered">
+    <semanticate:outcome>Merge dd0e4d229ad42ddd2e48f9b953bd8f0de69a5ce1 preserves the exact reviewed tree. Main and the annotated transclusion-i milestone identify 79f61a4bcdea1989b6be5e27e9dc67d37a2a14df. The three resident tests, TypeScript and Semantica checks passed on integration.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="TransclusionII-SavedDiscovery" inResponseTo="ConstructSavedTransclusion" state="delivered">
+    <semanticate:outcome>The stock native binding already restores by reference. Explicit reconstruction adds an activation-local inventory of qualified receiving placements and exact Text addresses from checked native schema 1 and 2 files. The typed Cabinet transport exposes reconstruction, inbound, outgoing and known unresolved discovery, and exact saved descriptor or annotated Text access. Only an addressed saved source prepares Text rows through the existing edition reader. Ordinary Save, Save As and completed Adoption refresh the affected location. Incomplete traversal, known ambiguity, a retired activation and changed bytes have explicit failure or coverage outcomes. The current saved token remains separate from a live or dirty source revision.</semanticate:outcome>
+    <semanticate:bind ref="assertion:EchoPersistenceByReference"/>
+    <semanticate:bind ref="assertion:CabinetSavedTransclusionDiscovery"/>
+    <semanticate:bind ref="assertion:CurrentSavedTransclusionEdition"/>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-ii/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/transclusion-ii/design.md"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/host/saved-transclusions.mts"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="TransclusionII-Qualification" inResponseTo="SavedTransclusionThreeWitnessBudget" state="observed" locator="README.md#qualification-and-cost">
+    <semanticate:record>The accepted baseline retained the reference and passed its existing binding and unlink check. All three overlaid witnesses reached a missing cabinet discovery operation. At the candidate, three witnesses and eleven regressions passed, including native saved edition recovery, resident authority and bounded typing checks. TypeScript, the stock bundle and Semantica validation passed. Zero edition builds ran during rebuild and relationship discovery. Three addressed reads built their respective editions, including one after reactivation.</semanticate:record>
+    <semanticate:limitation>Disposable Cabinet and installed headless Text scope. Rebuild coverage describes inspected saved files. It requires an explicit refresh for unseen external changes. The cost record is source-level with edition-build counts. A separate CARDex late-Claim fixture failed at the same site on baseline and candidate.</semanticate:limitation>
+    <semanticate:witness ref="evidence:TransclusionIISavedDiscoveryControl" revision="79f61a4bcdea1989b6be5e27e9dc67d37a2a14df" locator="baseline.tap"/>
+    <semanticate:witness ref="evidence:TransclusionIISavedDiscoveryWitness" revision="134727955cec5ab39d85c350852ca00c6b7fc4c3" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:fulfilment id="TransclusionII-Deferrals" inResponseTo="MaintainDeferredWork" state="delivered">
+    <semanticate:outcome>DW-023 is proposed for partial disposition at independent acceptance. Reference restoration, unloaded Text access and explicit Cabinet reconstruction are witnessed. A durable derivative awaits a measured requirement and separate approval. DW-024 retains representative verification cost investigation. DW-027 records mounted Echo integration and DW-028 records expansion of the supported resident Text and Standoff repertoire. Other reservations retain their earlier dispositions.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="TransclusionII-IndependentAcceptance" inResponseTo="TRANSCLUSION-II-001" authority="Architect">
+    <semanticate:status>Submitted for independent acceptance on review/transclusion-ii-saved-discovery. The evidence head pins the tested executable. A proposal for durable storage, mounted Echoes, wider authoring or broader qualification requires a separate Human Architect decision.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

@@ -1,0 +1,63 @@
+TAP version 13
+# Subtest: stock native reconstitution retains an unavailable Originator reference and expires live authority
+not ok 1 - stock native reconstitution retains an unavailable Originator reference and expires live authority
+  ---
+  duration_ms: 235.970709
+  location: '/privatemetamorphosis/chrysalis-i/test/saved-transclusion.test.mjs:56:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected an ordinary Cabinet-relative resource name'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    relativeMediaName (file:///privatemetamorphosis/chrysalis-i/host/cabinet-files.mjs:34:11)
+    Object.resolve (file:///privatemetamorphosis/chrysalis-i/host/cabinet-files.mjs:104:19)
+    async dispatchFileRequest (file:///privatemetamorphosis/chrysalis-i/mutable/cabinet-service.mjs:390:22)
+    async TestContext.<anonymous> (file:///privatemetamorphosis/chrysalis-i/test/saved-transclusion.test.mjs:108:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: explicit Cabinet reconstruction discovers qualified saved relationships and reads unloaded annotated Text
+not ok 2 - explicit Cabinet reconstruction discovers qualified saved relationships and reads unloaded annotated Text
+  ---
+  duration_ms: 23.130333
+  location: '/privatemetamorphosis/chrysalis-i/test/saved-transclusion.test.mjs:130:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected an ordinary Cabinet-relative resource name'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    relativeMediaName (file:///privatemetamorphosis/chrysalis-i/host/cabinet-files.mjs:34:11)
+    Object.resolve (file:///privatemetamorphosis/chrysalis-i/host/cabinet-files.mjs:104:19)
+    async dispatchFileRequest (file:///privatemetamorphosis/chrysalis-i/mutable/cabinet-service.mjs:390:22)
+    async TestContext.<anonymous> (file:///privatemetamorphosis/chrysalis-i/test/saved-transclusion.test.mjs:148:17)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: stock publication removes obsolete inverse references and reports stale and ambiguous evidence
+not ok 3 - stock publication removes obsolete inverse references and reports stale and ambiguous evidence
+  ---
+  duration_ms: 23.083792
+  location: '/privatemetamorphosis/chrysalis-i/test/saved-transclusion.test.mjs:183:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected an ordinary Cabinet-relative resource name'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    relativeMediaName (file:///privatemetamorphosis/chrysalis-i/host/cabinet-files.mjs:34:11)
+    Object.resolve (file:///privatemetamorphosis/chrysalis-i/host/cabinet-files.mjs:104:19)
+    async dispatchFileRequest (file:///privatemetamorphosis/chrysalis-i/mutable/cabinet-service.mjs:390:22)
+    async TestContext.<anonymous> (file:///privatemetamorphosis/chrysalis-i/test/saved-transclusion.test.mjs:190:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+ok 4 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 92.418417
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1590.6965

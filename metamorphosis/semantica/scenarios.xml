@@ -1492,4 +1492,19 @@
     <when>Refuse an intention, downgrade during admission, receive a direct source edit, reject a foreign participant and close and reopen the source.</when>
     <ensures>Refused and retired writers have no effect. Eligible readers still follow direct source edits until the acquired source retires. The reopened source cannot renew old authority.</ensures>
   </scenario>
+  <scenario id="TransclusionII.ReferenceReconstitution" exercises="assertion:EchoPersistenceByReference assertion:ResidentEchoWriterAuthority" boundary="persistence" origin="revisions/transclusion-ii.xml#TransclusionII.ReferenceReconstitution">
+    <given>A saved receiving binding, exact Originator address and an issued native live Echo.</given>
+    <when>Retire both leases, remove the source file, reopen the receiving Document and restore only the saved source bytes.</when>
+    <ensures>The receiving identity, placement and source address persist without copied source text or Standoff. The saved source becomes readable by address. The retired offer cannot connect, and unsaved source edits remain outside the saved result.</ensures>
+  </scenario>
+  <scenario id="TransclusionII.CabinetReconstruction" exercises="assertion:CabinetSavedTransclusionDiscovery assertion:CurrentSavedTransclusionEdition" boundary="persistence" origin="revisions/transclusion-ii.xml#TransclusionII.CabinetReconstruction">
+    <given>Several previously unloaded saved Documents, equal local Text IDs under different owners and a typed receiving relationship.</given>
+    <when>Rebuild explicitly, discover exact inbound and outgoing bindings, read saved annotated Text and repeat after Cabinet reactivation.</when>
+    <ensures>Matches are owner-qualified and equivalent after reconstruction. Incomplete traversal is declared. The source edition is built only when requested, with neither side acquired as a live Document.</ensures>
+  </scenario>
+  <scenario id="TransclusionII.EditionCoherence" exercises="assertion:CabinetSavedTransclusionDiscovery assertion:CurrentSavedTransclusionEdition assertion:VerifiedNativeSavedEdition" boundary="coherence" origin="revisions/transclusion-ii.xml#TransclusionII.EditionCoherence">
+    <given>Known saved receiving bindings and supported Text Originators in one Cabinet.</given>
+    <when>A stock Save replaces a binding, an external replacement changes the receiver and reconstruction finds a competing source owner.</when>
+    <ensures>Old inverse matches cease to be current. A stale observed relationship and an ambiguous source are distinguishable from verified current data and a complete empty observation.</ensures>
+  </scenario>
 </scenarios>
