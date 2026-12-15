@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="AGENT-ACCESS-I-001" protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant" to="CodexAgent" status="approved-bounded-construction">
+
+  <semanticate:context>
+    <semanticate:title>Agent Access I — Read-Side Capability and Resource Discovery</semanticate:title>
+    <semanticate:authority>
+      Human Architect decision, 15 December 2026: following independent
+      documentary and selected-source review of Split View I, the Architect
+      was asked to approve its acceptance, the plain-language interpretation
+      of Agent Access I and the three-witness headless qualification budget.
+      The Architect answered “All approved.”
+      Both Semanticate IV human gates are satisfied for the interpretation
+      and budget below. This authorises the bounded consolidation and
+      discovery work, not external agent transport or agent authorship.
+      The Split View I review did not independently rerun the reported tests.
+    </semanticate:authority>
+    <semanticate:baseline role="accepted-viewport-i-main"
+        repository="argimenes/mutable-os" tag="viewport-i"
+        revision="df5a22cd8fac200b931731c7f28149986e1b367a"/>
+    <semanticate:baseline role="reviewed-split-view-i-executable"
+        repository="argimenes/mutable-os"
+        revision="08689e87534282a574933272c8eb641b4c6b25cc"/>
+    <semanticate:baseline role="reviewed-split-view-i-evidence"
+        repository="argimenes/mutable-os"
+        revision="367e19bd487b9c54940fcd6a4ac86e98901d58a7"/>
+    <semanticate:import id="SplitViewICommission" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/verification/split-view-i/commission.smp"/>
+    <semanticate:import id="SplitViewIReport" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/verification/split-view-i/README.md"/>
+    <semanticate:import id="SplitViewIReview" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/verification/split-view-i/review.smp"/>
+    <semanticate:import id="CapabilitiesIICommission" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/verification/capabilities-ii/commission.smp"/>
+    <semanticate:import id="LoomRoadmap" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+    <semanticate:import id="DeferredWork" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/semantica/deferred.md"/>
+    <semanticate:import id="SemanticaMethod" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/constitution/semantica.md"/>
+    <semanticate:import id="SemanticateIV" revisionRole="reviewed-split-view-i-evidence"
+        path="metamorphosis/semanticate/README.md"/>
+  </semanticate:context>
+
+  <semanticate:interpretation id="AgentAccessIRequirements">
+    <semanticate:meaning>
+      1. A prospective agent consumer should be able to discover what
+      Mutable knows how to do without exercising authorial authority.
+      Provide machine-readable, headless discovery of registered Application,
+      Block and command metadata. Preserve exact registered identities and
+      existing declared meanings rather than inventing capability descriptions.
+      Discovery is a read-side operation, not command execution.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      2. The consumer should also discover eligible resources and their
+      available capabilities without bringing a graphical presentation into
+      existence. Eligibility is relative to the existing admitted consumer
+      scope, resource owner and access policy. Discover resource descriptors
+      and supported availability information only as the relevant owner
+      permits; do not enumerate protected resources or infer access from
+      an address or installed definition. This is discovery metadata, not a
+      new general-purpose content extraction or corpus ingestion facility.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      3. Keep descriptive metadata, actual live provider readiness, eligible
+      resource access, callable operations, invocation authority and write
+      permission semantically distinct. A registered capability need not
+      be live; a discoverable command need not be permitted; a discoverable
+      resource need not be writable. Do not create a privilege or admit a
+      writer merely by describing something. Respect the existing scopes,
+      grants, lifetimes and owner authority. If readiness information
+      is unavailable under an existing contract, distinguish unknown or
+      unavailable from an affirmative claim rather than fabricating it.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      4. Preserve extension-first discovery. A compatible new extension's
+      admitted registrations are observable through the same applicable
+      discovery paths as stock registrations without editing Core cases,
+      manually copying a catalogue or changing agent-specific code.
+      Expose detached descriptive records rather than executable handlers,
+      mutable registration internals or live mutation-capability handles.
+    </semanticate:meaning>
+    <semanticate:meaning>
+      5. Qualify the consumer-facing discovery contract locally and headlessly
+      using existing owner-produced discovery and access mechanisms. No
+      autonomous agent execution, external agent transport, agent authorship,
+      broad combined catalogue service, mixed Probe/pane composition or
+      orchestration system is part of Agent Access I. The milestone need
+      not call a language model or create a graphical Application instance.
+    </semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:mandate id="ConsolidateSplitViewI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Consolidate the reviewed Split View I executable and evidence into
+      main and establish the annotated split-view-i milestone.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Read applicable repository instructions. Check current main, annotated
+      viewport-i, review/split-view-i-independent-panes, the reviewed
+      executable and evidence head, and their actual ancestry. At review
+      main and viewport-i identified df5a22cd; the review branch identified
+      367e19bd. The reviewed executable was one commit ahead of that accepted
+      baseline; its evidence head was one further commit ahead, changing
+      evidence and review records only. If already integrated, verify and
+      record the actual disposition rather than merging again.
+      Otherwise integrate through the normal protected repository process,
+      preserving reviewed provenance and unrelated accepted work.
+      Confirm the reviewed executable is integrated rather than substituting
+      unreviewed runtime changes. Record exact main SHA, reviewed executable,
+      evidence identity and annotated milestone target. Do not move a
+      conflicting tag, bypass protections or resolve substantive conflicts
+      by inventing policy; report discrepancies to the Human Architect.
+    </semanticate:execution>
+    <semanticate:execution>
+      Reuse the three commissioned Chrome witness results, seventeen selected
+      regressions, existing Viewport I and route-admission Chrome journeys,
+      TypeScript, stock build and Semantica validation. Perform only ordinary
+      integration checks proportionate to the actual integration. Do not
+      recommission the prior qualification. Preserve the reported observations:
+      shared Text and Standoff, cross-pane Undo/Redo, rebased backward
+      selection, one native acquisition and Workspace route, same lease
+      epoch and zero Document writes; separate viewport counts of 14 and
+      21 of 96 logical Blocks at sampled positions; both two-pane divisions
+      and retirement from four panes to one without loss of the surviving
+      native occurrence, revision, history or dirty state.
+    </semanticate:execution>
+    <semanticate:acceptance>
+      Accept one to four transient independent panes over one native
+      Document lease in stock Flint, with whole-Block viewport demand,
+      eligible local selection retention, shared native authorship and
+      independent presentation retirement. Preserve the evidence boundary:
+      one native Text Document in Chrome; multi-pane Echo behaviour uses
+      prior occurrence-lifetime evidence rather than a dedicated new Echo
+      witness; perceived latency, other typologies and broader input methods
+      remain unqualified. Do not claim general complexity or performance
+      guarantees. Permit neither wider Echo authoring nor intra-Block
+      virtualisation; retain DW-028 and DW-029, DW-027's scoped closure
+      and DW-023 through DW-026 as recorded. The known CARDex and Node
+      route-admission failures remain separate. Begin Agent Access I only
+      from the actual accepted integrated baseline.
+    </semanticate:acceptance>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="AssessAgentAccessI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Establish which of the approved read-side requirements are already
+      satisfied and identify the smallest concrete remaining discovery gap
+      from the perspective of an independently developed local consumer.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Inspect the accepted Application and command descriptions, Capabilities
+      II installed Block typology metadata, registry and SDK read boundaries,
+      Workspace resource discovery, applicable native leases and existing
+      owner-scoped read surfaces. Consult the actual accepted source,
+      semantic assertions, scenarios, qualification and relevant roadmap.
+      Identify each concrete consumer need, its existing owner-produced
+      description or resource discovery path, and the missing connection,
+      if any. Preserve the distinction between installed definition, live
+      provider, resource admission and authority. Do not infer an obligation
+      to centralise separate catalogues merely because one consumer reads
+      several of them.
+    </semanticate:execution>
+    <semanticate:execution>
+      If the existing contract already supports the approved headless
+      consumer, qualify and document its use; a discovery-only outcome is
+      valid. Otherwise design the smallest addition at the existing owning
+      read boundary that enables the demonstrated missing use. Reuse
+      detached Application, command and Block metadata and existing eligible
+      resource discovery. Do not introduce parallel registries, a universal
+      discovery broker or a new authorisation model to anticipate later work.
+      Return material changes in meaning, authority, architecture, cost
+      or qualification budget for explicit human decision before proceeding.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ConstructAgentAccessI" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Demonstrate a local headless consumer's bounded, machine-readable
+      discovery of Mutable's registered capabilities and eligible resources,
+      without creating a presentation or gaining mutation authority.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Reuse existing public read interfaces and owner-produced records as
+      far as they satisfy the approved consumer. Add only source-grounded
+      access or descriptive adaptation required by a concrete missing use.
+      Preserve separate owner-produced catalogues; consumers may read the
+      applicable descriptions together without establishing a new common
+      service or duplicating authoritative facts. Prefer exact versioned
+      identifiers, existing declared roles and compatibility semantics, and
+      serialisable detached metadata. Do not invent settings schemas,
+      operation descriptions, type capability labels or readiness promises.
+      Do not expose registration installation, mutable internals, executable
+      functions, live writers, secrets or new authorial grants in discovery
+      results. Preserve existing command admission and resource acquisition
+      as separate operations with their established authority.
+    </semanticate:execution>
+    <semanticate:execution>
+      Discover eligible resource descriptors and capability availability
+      using the current consumer's admitted scope and existing owner policy;
+      use a modest disposable native resource for qualification. Headless
+      discovery alone must not start an Application presentation, hoist
+      authored Blocks or materialise Cells, change content or Standoff,
+      advance authored revision/history or dirty state, or perform authored
+      storage writes. Reuse any necessary lawful read-side access rather
+      than promising zero reads or inventing an independent data store.
+      Distinguish observations of availability from a guarantee of future
+      eligibility; do not give a stale descriptor the force of a live grant.
+      No implicit command execution, automatic promotion from reading
+      to writing, or speculative agent lifecycle machinery.
+    </semanticate:execution>
+    <semanticate:execution>
+      Exercise an independently registered compatible extension through the
+      same relevant read contract. Qualification must rest on actual admitted
+      definitions and existing owner behaviour, not a manually curated agent
+      vocabulary. Preserve Extension-First Architecture, Application
+      Sovereignty, Platform Independence, Computational Coherence,
+      Semantic Non-Entailment and proportionate qualification. Keep
+      presentation policy out of domain discovery and agent-specific policy
+      out of generic Core. If a fundamental architectural violation appears,
+      report it as a blocking red flag; identify exemplary reuse and plums.
+    </semanticate:execution>
+    <semanticate:acceptance>
+      A representative local consumer retrieves useful detached Application,
+      Block and command descriptions, and eligible resource and applicable
+      availability information, without a graphical presentation or authorial
+      action. Newly admitted extension metadata appears through existing
+      discovery without special cases. Discovery does not enlarge access or
+      confer mutation authority. Where the requirement is already fulfilled,
+      cite its owning contract and demonstrate it rather than rewriting it.
+      Maintain only necessary Semantica assertions, scenarios, source anchors
+      and evidence using existing register tooling. No language/schema
+      expansion or parallel qualification register.
+    </semanticate:acceptance>
+  </semanticate:mandate>
+
+  <semanticate:qualification-authorisation id="AgentAccessIThreeWitnessBudget"
+      inResponseTo="ConstructAgentAccessI" approvedBy="HumanArchitect">
+    <semanticate:authority>
+      On 15 December 2026 the Human Architect explicitly approved three
+      focused headless witnesses: machine-readable capability discovery,
+      extension-provided discoverability and respect for access boundaries
+      without mutation authority. The budget permits relevant existing
+      regressions and ordinary TypeScript, build and Semantica validation.
+      It does not authorise a browser campaign, comprehensive agent security
+      audit or agent orchestration framework.
+    </semanticate:authority>
+    <semanticate:methods>
+      Use real existing local SDK and owner-produced discovery paths and one
+      small representative headless consumer in the existing harness. Use
+      actual registration and admitted resource behaviour, a disposable
+      native resource, and focused positive/negative observations. Reuse
+      existing qualification for already demonstrated contracts. Identify
+      baseline gaps only when actually observed. Record the precise surface,
+      fixture, scope, observed result and limits; distinguish compatible
+      descriptive metadata from actual access. No language-model call,
+      production external agent connection or graphical journey is required.
+    </semanticate:methods>
+    <semanticate:scope>
+      Witness AA-I-1 — Headless, machine-readable capability discovery.
+      Through the approved public read paths, retrieve representative
+      registered Application, Block and command descriptions and an eligible
+      native resource descriptor with applicable capability/availability
+      information. Check faithful identifiers and detached serialisable data.
+      Observe that no graphical presentation is needed and no discovered
+      command or authored action is invoked. Show how installed metadata
+      and live resource eligibility remain distinguishable.
+
+      Witness AA-I-2 — Extension-provided capabilities become discoverable.
+      Admit a small independently registered compatible extension using
+      the ordinary registration mechanism. Demonstrate its actual applicable
+      metadata appears through the same discovery contract, reflecting its
+      admitted declarations, without an agent-specific case, manual
+      catalogue update or instantiation solely to discover its definition.
+      Reuse Capabilities II's existing registration and detached metadata
+      qualification for unchanged behaviours rather than repeating every
+      registration permutation.
+
+      Witness AA-I-3 — Access boundaries and non-entailment of mutation.
+      Within a controlled local disposable fixture, demonstrate the difference
+      between an eligible and an ineligible resource under the existing
+      consumer access policy. Discovery does not disclose protected resource
+      descriptors, mint a mutation grant, expose executable mutation handles
+      or make a registered operation eligible by description alone. Observe
+      unchanged native authored revision, history, dirty state and authored
+      storage writes across the discovery-only exercise. Reuse the existing
+      refusal and grant-lifetime regressions for unchanged admission
+      behaviour; no unrelated permission-system construction or audit.
+    </semanticate:scope>
+    <semanticate:deliverables>
+      A concise source-grounded assessment and review, identifying whether
+      construction was necessary, exact tested executable and evidence heads,
+      the three bounded witness observations with pass/fail and limits,
+      relevant selected regression and routine validation results, and a
+      reciprocal Semanticate review response. Reference existing evidence
+      instead of duplicating it. Report the actual review branch and retain
+      unresolved concerns. Submit for independent acceptance.
+    </semanticate:deliverables>
+    <semanticate:exclusions>
+      No browser qualification campaign, broad performance suite, exhaustive
+      permission or capability matrix, new test framework, general security
+      audit, external transport testing, actual agent invocation, autonomous
+      action or comprehensive requalification of established admission
+      contracts. Any material expansion needs human approval.
+    </semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+
+  <semanticate:reservation id="AgentAccessIExclusions" owner="Architect">
+    No external Agents Gateway adapter or transport, agent execution or
+    authoring, background agent orchestration, graph or Document mutation,
+    new authentication or permission model, broad corpus extraction,
+    general command invocation bridge, composite catalogue platform,
+    mixed Probe/pane composition, new renderer or viewport mechanism.
+    No reopening unrelated Interface work, DW-023 outstanding durable
+    retention, DW-024 freshness-cost investigation, DW-025 cache, DW-026
+    Emancipation, DW-028 wider Echo authorship or DW-029 intra-Block
+    virtualisation. Metamorphic Interface work remains paused.
+    Preserve established authorial and access boundaries without constructing
+    scaffolding for speculative future capabilities. Do not claim mocked
+    or provisional realisation as completed functionality.
+  </semanticate:reservation>
+
+  <semanticate:mandate id="RecordAgentAccessDisposition" actor="Architect" state="approved">
+    <semanticate:outcome>
+      Keep the Loom roadmap and affected existing semantic records coherent
+      with actual Split View I acceptance and Agent Access I review.
+    </semanticate:outcome>
+    <semanticate:execution>
+      Record Split View I accepted scope, actual integrated baseline and
+      milestone; retain existing deferred-work dispositions. Record the
+      bounded Agent Access I discovery candidate and observed limits.
+      Distinguish implemented, previously satisfied, empirically qualified,
+      accepted and proposed capabilities. Do not self-accept Agent Access I
+      or commence a subsequent milestone. Do not manufacture a new
+      roadmap item merely to extend the current commission.
+    </semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:reply-contract>
+    Acknowledge the Human Architect's actual approval of both gates.
+    Report Split View I integration, accepted main SHA, annotated
+    split-view-i milestone and preservation of exact reviewed scope/evidence.
+    Respond to AGENT-ACCESS-I-001 with the actual source-grounded satisfaction
+    assessment, any minimal construction and the owning discovery surfaces,
+    reused or changed semantic assertions and scenarios, three authorised
+    headless witness results and their evidential limits, selected regressions,
+    ordinary checks, blocking red flags or exemplary green flags and plums,
+    remaining deferred matters, exact tested executable and evidence SHAs,
+    and review branch. Report discrepancies promptly. Stop at independent
+    review: no automatic acceptance or additional milestone construction.
+  </semanticate:reply-contract>
+</semanticate:commission>
