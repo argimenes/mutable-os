@@ -37,6 +37,9 @@ export function createResourceService(
   const observations = createAdmissionObservations();
   const clients = new Set<ResourceClient>(),
     clientDrafts = new WeakMap<ResourceClient, Draft>();
+  // Native Echo offers require both delivered clients to belong to the
+  // uninterrupted Cabinet selection, even if a prepared root is reused.
+  const clientIntervals = new WeakMap<ResourceClient, object>();
   // New filename bindings have no canonical Workspace reference until the writer acknowledges its first Save.
   const pendingRoutes = new Map<ResourceClient, () => void>();
   const ownership = createRouteOwnership(),
@@ -52,6 +55,34 @@ export function createResourceService(
   );
   // Current accepted Save and Adoption operations. Reads, mounts and background queries do not change this count.
   let operations = 0;
+  /** Give an existing source client an occurrence-scoped offer and connect its
+   * exact receiving binding through the active Workspace. No resource is loaded
+   * and no source grant is available from the binding alone. */
+  /* <site id="resources.connect-mounted-text-echo" contributes="assertion:MountedResidentTextEcho"/> */
+  const connectBlockEcho: NonNullable<ParticipantResources['connectBlockEcho']> =
+    ({ receiver, binding, source, target, lifetime }) => {
+      const cabinet = cabinets.current, activation = cabinets.knowledgeActivation;
+      const scope = cabinet?.blockBindingScope;
+      const interval = cabinets.observationInterval;
+      if (!cabinet || !activation || !scope || receiver.blockBindingScope !== scope ||
+          source.blockBindingScope !== scope || receiver.owner !== source.owner ||
+          clientIntervals.get(source) !== interval || clientIntervals.get(receiver) !== interval ||
+          !clients.has(source) || !clients.has(receiver) || !source.route || !receiver.route)
+        throw Error('The source and receiving clients need current Workspace routes in this Cabinet');
+      const signal = AbortSignal.any([lifetime, activation.signal]);
+      signal.throwIfAborted();
+      const gateway = cabinet.workspace.createTransclusionGateway(cabinet.resolver, { lifetime: signal, cabinetScope: scope });
+      const issued = gateway.offerOriginator({ source: { lease: source.lease, route: source.route }, target });
+      try {
+        const echo = gateway.connectEcho(issued.offer, { receiver: { lease: receiver.lease, route: receiver.route }, binding });
+        echo.signal.addEventListener('abort', issued.close, { once: true });
+        return echo;
+      } catch (error) {
+        issued.close();
+        throw error;
+      }
+    };
+
   /** Borrow an exact source from the existing resolver on explicit demand.
    * Native acquisition verifies its owner and Block at the resident or a known
    * location. The receiving client, Cabinet activation and caller each bound
@@ -241,6 +272,7 @@ export function createResourceService(
       Object.freeze(client);
       /* <site id="resources.register-client" contributes="assertion:InstallLiveCleanup"/> */
       clients.add(client);
+      clientIntervals.set(client, interval);
       /* <site id="resources.install-live-abort" contributes="assertion:InstallLiveCleanup"/> */
       signal.addEventListener('abort', retireWithOwner, { once: true });
       /* <site id="resources.install-lease-close" contributes="assertion:InstallLiveCleanup assertion:ReleasePolarity"/> */
@@ -363,6 +395,7 @@ export function createResourceService(
     },
     acquire,
     borrowBlockSource,
+    connectBlockEcho,
     isClient,
     wouldDiscard,
     save,

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Echo: ../../ontology/glossary.md#term-echo.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Originator: ../../ontology/glossary.md#term-originator. -->
+<revision id="TransclusionIII" language="Semantica" version="0.3.1-experimental"
+    baseline="70f269953febee4d641ad605d73b22dbe69afa99">
+  <assertion id="MountedResidentTextEcho"
+      concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Ordinary resident Text Echoes in mounted native Document presentations under an eligible Workspace.</scope>
+    <when>A receiving binding hoists eligible Text, submits supported input, follows native deltas or retires.</when>
+    <ensures>Use a current resident Echo for accepted Text and local Standoff creation, source delivery and authoring admission. Preserve native coordinates, source-owned revision, dirty state and history. Source Undo and Redo propagate as native deltas. The occurrence owns its input, selection, geometry and disposers.</ensures>
+    <ensures>Unhoist expires the dependent access without deleting the receiving binding or retiring peer occurrences. A later mount and a restored Workspace route require new checks on the current lease and offer. An unavailable source leaves the exact persisted relationship intact.</ensures>
+  </assertion>
+  <scenario id="TransclusionIII.MountedSourceDelivery"
+      exercises="assertion:MountedResidentTextEcho assertion:ResidentEchoConnection" boundary="coherence">
+    <given>Two Flint Echo occurrences and an eligible Originator with no mounted source surface.</given>
+    <when>Use native browser Text input and the registered mark action at one occurrence, then edit directly at the source.</when>
+    <ensures>Both occurrences reflect resulting Text and Standoff with independent selection and DOM range endpoints. Ordinary mounted replacement adds no whole-source text or mark reads and no storage calls.</ensures>
+  </scenario>
+  <scenario id="TransclusionIII.MountedAuthoringAuthority"
+      exercises="assertion:MountedResidentTextEcho assertion:ResidentEchoWriterAuthority assertion:EchoPersistenceByReference" boundary="authority">
+    <given>Two saved native Documents in one verified Workspace, with a saved receiving binding and an eligible source offer.</given>
+    <when>Author through the mounted Echo, replay at the source and downgrade the offer before another input.</when>
+    <ensures>The source owns the one edit and replay and only its dirty state changes. The downgraded input leaves the source unchanged and source changes remain readable. The receiving saved file retains its owned reference.</ensures>
+  </scenario>
+  <scenario id="TransclusionIII.MountedOccurrenceRetirement"
+      exercises="assertion:MountedResidentTextEcho assertion:EchoPersistenceByReference assertion:ResidentEchoConnection" boundary="lifetime">
+    <given>A persisted same-Document Flint binding and independently mounted receiving occurrences.</given>
+    <when>Retire one mount, hoist it again, restore the native Document under a new lease and finally revoke the current route.</when>
+    <ensures>Retirement removes its own surface and eligibility only. A current new occurrence can use a new offer. The old connection cannot author, and loss of the current route leaves the original receiving reference intact.</ensures>
+  </scenario>
+</revision>

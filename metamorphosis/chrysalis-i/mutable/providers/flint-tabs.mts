@@ -156,8 +156,10 @@ export function createFlintTabs(
             title: client.name,
             savedReferenceSource: () => client?.savedSource,
             blockBinding: client.blockBindingScope ? {
-              observe: (address, mount, unavailable) => bindings.observe(address, {
-                receivingScope: client?.blockBindingScope,
+              observe: (binding, address, mount, unavailable) => bindings.observe(address, {
+                receiver: client!,
+                binding,
+                connect: resources.connectBlockEcho,
                 borrow: client && resources.borrowBlockSource
                   ? lifetime => resources.borrowBlockSource!(client!, address, lifetime) : undefined,
                 mount, unavailable,

@@ -293,6 +293,13 @@ export interface Workspace {
     owner: import('./workspace-routes.mts').ParticipantIdentity,
     lease: Resource,
   ): string;
+  /** Attach a reacquired native lease to an existing route after the trusted
+   * Cabinet acquisition checks its reservation, grant and saved binding. */
+  admitRestoredResourceRoute(
+    id: string,
+    owner: import('./workspace-routes.mts').ParticipantIdentity,
+    lease: Resource,
+  ): void;
   /** Adopt one legacy Window route following authenticated arrangement restoration. */ claimLegacyRoute(
     id: string,
     owner: import('./workspace-routes.mts').ParticipantIdentity,

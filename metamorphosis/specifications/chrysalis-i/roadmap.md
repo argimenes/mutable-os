@@ -18,6 +18,18 @@ status: authoritative-roadmap
 **10 December 2026.** I-B is undergoing human acceptance review after Authority, Coherence and Core Consolidation. I-C remains suspended. [Candidate and qualification](../../verification/authority-coherence/report.md)
 
 
+## Loom presentation waypoints
+
+**15 December 2026.** The Human Architect approved the following sequence as roadmap commitments. Each construction waypoint requires its own commission. The historical I6 qualification outline below retains the broader questions it recorded. [Approved sequence](../../verification/transclusion-iii/commission.smp#ReconcileRoadmapAndDeferredWork)
+
+| Waypoint | Scope and dependencies |
+| --- | --- |
+| **Viewport I** | Next presentation waypoint. Hoist whole Blocks according to each viewport's demand, overscan and necessary input pins. Preserve logical navigation, selection and headless authoring with absent Block DOM. The commissioned assessment should examine Mutable OS #1's virtual text flow and the existing Chrysalis viewport, geometry and lifetime contracts before choosing implementation. |
+| **Split View I** | Follows Viewport I. Share one Document runtime, writer, authored BlockGraph, history and dirty state across up to four simultaneous presentations. Start with horizontal or vertical division for two panes and extend the layouts to three or four. Scroll, focus, selection, demanded Blocks, Cells and geometry belong to each pane. Closing a pane releases its own presentation. Layout changes neither author Document content nor create Echo bindings or saved discovery entries. Four is the initial presentation policy. |
+| **Agent Access I** | Its read-side discovery can proceed independently of Viewport I and Split View I when commissioned. Mixed Probe and pane composition and broader Echo typologies are later work. |
+
+The Architect deferred intra-Block virtualisation. Reconsider partial Text Block materialisation after a representative long-Block performance problem or an approved investigation into shaping, wrapping and Standoff geometry. [DW-029](../../semantica/deferred.md#dw-029-intra-block-virtualisation)
+
 ## Current sequence · Final Chrysalis to Emergence I
 
 **9 December 2026.** The architect accepted Final Chrysalis as the baseline. The following sequence governs delivery. The I1–I9 table retains its historical capability and qualification obligations. [Final Chrysalis](../../verification/final-chrysalis/report.md) · [Emergence I-A implementation and evidence](../../verification/emergence-ia/report.md)

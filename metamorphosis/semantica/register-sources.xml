@@ -34,6 +34,7 @@
   <adopt path="revisions/identity-realignment-ii.xml" />
   <adopt path="revisions/transclusion-i.xml" />
   <adopt path="revisions/transclusion-ii.xml" />
+  <adopt path="revisions/transclusion-iii.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

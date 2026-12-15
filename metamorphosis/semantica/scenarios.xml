@@ -1507,4 +1507,19 @@
     <when>A stock Save replaces a binding, an external replacement changes the receiver and reconstruction finds a competing source owner.</when>
     <ensures>Old inverse matches cease to be current. A stale observed relationship and an ambiguous source are distinguishable from verified current data and a complete empty observation.</ensures>
   </scenario>
+  <scenario id="TransclusionIII.MountedSourceDelivery" exercises="assertion:MountedResidentTextEcho assertion:ResidentEchoConnection" boundary="coherence" origin="revisions/transclusion-iii.xml#TransclusionIII.MountedSourceDelivery">
+    <given>Two Flint Echo occurrences and an eligible Originator with no mounted source surface.</given>
+    <when>Use native browser Text input and the registered mark action at one occurrence, then edit directly at the source.</when>
+    <ensures>Both occurrences reflect resulting Text and Standoff with independent selection and DOM range endpoints. Ordinary mounted replacement adds no whole-source text or mark reads and no storage calls.</ensures>
+  </scenario>
+  <scenario id="TransclusionIII.MountedAuthoringAuthority" exercises="assertion:MountedResidentTextEcho assertion:ResidentEchoWriterAuthority assertion:EchoPersistenceByReference" boundary="authority" origin="revisions/transclusion-iii.xml#TransclusionIII.MountedAuthoringAuthority">
+    <given>Two saved native Documents in one verified Workspace, with a saved receiving binding and an eligible source offer.</given>
+    <when>Author through the mounted Echo, replay at the source and downgrade the offer before another input.</when>
+    <ensures>The source owns the one edit and replay and only its dirty state changes. The downgraded input leaves the source unchanged and source changes remain readable. The receiving saved file retains its owned reference.</ensures>
+  </scenario>
+  <scenario id="TransclusionIII.MountedOccurrenceRetirement" exercises="assertion:MountedResidentTextEcho assertion:EchoPersistenceByReference assertion:ResidentEchoConnection" boundary="lifetime" origin="revisions/transclusion-iii.xml#TransclusionIII.MountedOccurrenceRetirement">
+    <given>A persisted same-Document Flint binding and independently mounted receiving occurrences.</given>
+    <when>Retire one mount, hoist it again, restore the native Document under a new lease and finally revoke the current route.</when>
+    <ensures>Retirement removes its own surface and eligibility only. A current new occurrence can use a new offer. The old connection cannot author, and loss of the current route leaves the original receiving reference intact.</ensures>
+  </scenario>
 </scenarios>

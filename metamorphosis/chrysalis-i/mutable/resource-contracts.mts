@@ -10,6 +10,7 @@ import type {
   ApplicationSession,
   createResolver,
   Resource,
+  ResidentEcho,
   StorageProvider,
   StoredReceipt,
   WorkspaceRoute,
@@ -214,6 +215,15 @@ export interface ParticipantResources
    * Cabinet activation and caller lifetime all remain eligible. */
   borrowBlockSource?(receiver: ResourceClient, source: import('../extensions/block-binding.mts').BlockBindingAddress,
     lifetime: AbortSignal): Promise<Resource>;
+  /** Issue an occurrence-owned source offer from two already acquired native
+   * clients of this Application. Both routes must still be admitted. */
+  connectBlockEcho?(request: {
+    /** Client owning the authored receiving binding. */ receiver: ResourceClient;
+    /** Existing receiving Block address. */ binding: Ref;
+    /** Client already holding native source access, possibly the receiver. */ source: ResourceClient;
+    /** Qualified source Text in that client. */ target: Ref;
+    /** Presenter-owned lifetime. Retires the offer and connection together. */ lifetime: AbortSignal;
+  }): ResidentEcho;
   /** Resolve installed types for rendering and navigation. Installers keep their own registry. */
   readonly media: {
     /** Live resolution of installed Block, property and annotation types for a participant. */

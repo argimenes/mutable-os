@@ -8,9 +8,10 @@
  */
 import type { Ref } from '@metamorphosis/chrysalis-i1';
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
-import type { ResourceClient } from '@metamorphosis/chrysalis-i1/desktop/resources';
+import type { ParticipantResources, ResourceClient } from '@metamorphosis/chrysalis-i1/desktop/resources';
+import { types } from '@metamorphosis/chrysalis-i1/foundation';
 import {
-  insertBlockBinding, unlinkBlockBinding, type BlockBindingAddress,
+  insertBlockBinding, unlinkBlockBinding, type BlockBindingAddress, type BoundEditionPresentation,
   blockCopyReaderForLease, captureBlockCopy, commitBlockCopy, readCopySourceBlocks,
 } from '@metamorphosis/chrysalis-i1/edition';
 
@@ -41,32 +42,37 @@ export function createFlintBlockBindings() {
     const publish = () => observers.get(key)?.forEach(refresh => refresh());
     publish();
     const stop = client.lease.onClose(withdraw);
+    const stopAdmission = client.onRouteAdmitted?.(publish);
     function withdraw() {
       if (!members.delete(client)) return;
       if (!members.size) clients.delete(key);
       stop();
+      stopAdmission?.();
       publish();
     }
     return withdraw;
   }
 
-  /** Present the eligible writer from this Window when one exists. Otherwise
-   * borrow a non-presented read through the Document Gateway. Each receiving
-   * occurrence owns its pending admission, mount and structure observations. */
+  /** Present the existing source client through an ordinary Text Echo when
+   * possible. This observation owns the dependent occurrence and any borrowed
+   * reader. A legacy composed binding retains its existing presentation path. */
   /* <site id="realignment.borrow-live-source-block" contributes="assertion:RealignmentSharedBlockEditAuthority assertion:RealignmentBoundedWorkPreservation"/> */
   function observe(address: BlockBindingAddress, options: {
-    readonly receivingScope?: string;
+    /** Exact receiving client and authored native placement. */ readonly receiver: ResourceClient;
+    readonly binding: Ref;
+    connect?: ParticipantResources['connectBlockEcho'];
     borrow?(lifetime: AbortSignal): Promise<Resource>;
-    mount(lease: Resource, target: Ref, readOnly: boolean, savedSource?: () => ResourceClient['savedSource']): () => void;
+    mount(presentation: BoundEditionPresentation): () => void;
     unavailable(diagnostic?: string): void;
   }) {
-    if (options.receivingScope !== address.scope) {
+    const { receiver, binding } = options;
+    if (receiver.blockBindingScope !== address.scope) {
       options.unavailable('Source belongs to a different Cabinet');
       return () => {};
     }
     const key = sourceKey(address), target = { owner: address.owner, id: address.block };
     const listeners = observers.get(key) ?? new Set<() => void>();
-    let writer: Resource | undefined, reader: Resource | undefined, active: Resource | undefined;
+    let writer: ResourceClient | undefined, reader: Resource | undefined, active: Resource | undefined;
     let request: AbortController | undefined;
     let mounted: (() => void) | undefined;
     let stopStructure: (() => void) | undefined;
@@ -85,15 +91,38 @@ export function createFlintBlockBindings() {
     function refreshPresentation() {
       if (active && isEligibleSource(active, target)) {
         if (mounted) return;
+        const occurrence = new AbortController();
         try {
           const displayed = active;
-          const savedSource = displayed === writer
-            ? () => [...(clients.get(key) ?? [])].find(client => client.lease === displayed)?.savedSource
+          const source = displayed === writer?.lease ? writer : undefined;
+          const ordinaryText = displayed.type(target) === types.text;
+          const echo = ordinaryText && source && options.connect
+            ? options.connect({ receiver, binding, source, target, lifetime: occurrence.signal })
             : undefined;
-          mounted = options.mount(displayed, target, displayed === reader, savedSource);
+          const readOnly = ordinaryText
+            ? echo?.permission !== 'read-write'
+            : displayed === reader;
+          const closeView = options.mount({ lease: displayed, target, readOnly, echo,
+            savedSource: source && (() => source.savedSource) });
+          function retireEchoPresentation() {
+            mounted?.();
+            mounted = undefined;
+            options.unavailable('Live Echo access retired');
+          }
+          mounted = () => {
+            echo?.signal.removeEventListener('abort', retireEchoPresentation);
+            try { closeView(); }
+            finally { occurrence.abort(); }
+          };
+          if (echo?.signal.aborted) retireEchoPresentation();
+          else echo?.signal.addEventListener('abort', retireEchoPresentation, { once: true });
           return;
         }
-        catch (error) { options.unavailable(error instanceof Error ? error.message : String(error)); return; }
+        catch (error) {
+          occurrence.abort();
+          options.unavailable(error instanceof Error ? error.message : String(error));
+          return;
+        }
       }
       mounted?.(); mounted = undefined;
       options.unavailable('Source Block retired or unsupported');
@@ -131,14 +160,15 @@ export function createFlintBlockBindings() {
       if (closing && !closing.closed) closing.close();
     }
     function reconcileClient() {
-      const next = [...(clients.get(key) ?? [])].find(client =>
-        client.lease.stored && !client.lease.closed && client.blockBindingScope === address.scope)?.lease;
-      if (next && next === writer && active === next) return;
+      const sameDocument = receiver.lease.owner === address.owner;
+      const next = sameDocument ? receiver : [...(clients.get(key) ?? [])].find(client =>
+        client.lease.stored && !client.lease.closed && client.blockBindingScope === address.scope);
+      if (next && next === writer && active === next.lease) { refreshStructure(); return; }
       if (!next && (request || active === reader && reader && !reader.closed)) return;
       releasePresentation();
       closeReader();
       writer = next;
-      if (next) { followLease(next); return; }
+      if (next) { followLease(next.lease); return; }
       if (!options.borrow) { options.unavailable(); return; }
       const pending = new AbortController();
       request = pending;
@@ -159,7 +189,9 @@ export function createFlintBlockBindings() {
     listeners.add(reconcileClient);
     observers.set(key, listeners);
     reconcileClient();
+    const stopAdmission = receiver.onRouteAdmitted?.(refreshPresentation);
     return () => {
+      stopAdmission?.();
       listeners.delete(reconcileClient);
       if (!listeners.size) observers.delete(key);
       releasePresentation();
@@ -184,8 +216,11 @@ export function createFlintBlockBindings() {
   function insert(client: ResourceClient) {
     const lease = client.lease;
     const source = selected;
-    if (!source || client.blockBindingScope !== source.scope || lease.owner === source.owner)
-      throw Error('Choose a source in a different Document in this Cabinet.');
+    if (!source || client.blockBindingScope !== source.scope)
+      throw Error('Choose a source in this Cabinet.');
+    if (lease.owner === source.owner &&
+        lease.type({ owner: source.owner, id: source.block }) !== types.text)
+      throw Error('Choose an ordinary Text Block for a same-Document Echo.');
     const owners = clients.get(sourceKey(source));
     if (![...(owners ?? [])].some(c => c.blockBindingScope === source.scope &&
         isEligibleSource(c.lease, { owner: source.owner, id: source.block })))

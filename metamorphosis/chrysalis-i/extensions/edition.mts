@@ -52,6 +52,8 @@ import { installInkRepertoireViews } from './ink-repertoire-html.mts';
 import { installInkRichViews } from './ink-rich-views.mts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
 import { createEditionStandoffSource } from './edition-standoff.mts';
+import { createResidentEchoEditor } from './edition-echo.mts';
+import type { ResidentEcho } from '@metamorphosis/chrysalis-i1/application';
 import type { StandoffEditionSource } from '../mutable/standoff-contracts.mts';
 export { insertBlockBinding, unlinkBlockBinding, blockBindingType, isBlockBindingAddress,
   type BlockBindingAddress, type BlockBindingPanelPort } from './block-binding.mts';
@@ -99,10 +101,11 @@ export interface EditionOptions extends EditionPresentationServices {
   annotationDrawer?: (source: DrawerEditionSource) => { toggle(): boolean; close(): void };
   /** Optional subtree root for a separately mounted source occurrence. */
   root?: Ref;
+  /** Bind this single ordinary Text occurrence to its scoped native Echo. */
+  echo?: ResidentEcho;
   /** Borrow one live source presentation under the publisher life and Cabinet scope. */
   blockBinding?: {
-    observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref, readOnly: boolean,
-      savedReferenceSource?: EditionOptions['savedReferenceSource']) => () => void,
+    observe(binding: Ref, address: BlockBindingAddress, mount: (source: BoundEditionPresentation) => () => void,
       unavailable: (diagnostic?: string) => void): () => void;
     unlink(binding: Ref): unknown;
     /** Copy the selected live source into this receiving placement. */
@@ -120,6 +123,14 @@ export interface EditionOptions extends EditionPresentationServices {
   title?: string;
   /** Saved Cabinet binding supplied by the publishing Application. */
   savedReferenceSource?: () => { key: string; activation: string; token: string } | undefined;
+}
+/** One eligible bound presentation, owned by its receiving occurrence. */
+export interface BoundEditionPresentation {
+  /** Source read capabilities and independent detach capture. */ lease: Resource;
+  /** Qualified source Text or legacy composed root. */ target: Ref;
+  /** Scoped connection for ordinary resident Text. */ echo?: ResidentEcho;
+  /** Read-only source mode at mount. */ readOnly: boolean;
+  /** Source's acknowledged saved location when its publisher has one. */ savedSource?: EditionOptions['savedReferenceSource'];
 }
 export interface MountedEdition {
   /** Switch or retire the optional Drawer owned by this mount. */
@@ -308,6 +319,11 @@ export function mountEditionOccurrence(
   const textOptions: TextViewOptions = {
     showOwnerStatus: false,
     readOnly: context.nativeReadOnly,
+    restrictedCommands: !!context.echo,
+    permitsMountedEditing: context.echo && (() => {
+      const echo = context.echo!;
+      return !echo.signal.aborted && echo.permission === 'read-write';
+    }),
     rememberSelectionOnBlur: !context.readOnly,
     navigationScrollport: scroll,
     clipboard: navigator.clipboard,
@@ -411,10 +427,11 @@ export function mountEditionOccurrence(
     detach.textContent = 'Detach Block';
     detach.disabled = true;
     port.host.append(unlink, detach);
-    port.onClose(context.blockBinding.observe(address, (source, root, readOnly, savedReferenceSource) => {
+    port.onClose(context.blockBinding.observe(port.ref, address, ({ lease: source, target: root, readOnly, echo, savedSource }) => {
+      body.classList.toggle('resident-text-echo', !!echo);
       const borrowing = mountEditionOccurrence(source, body, {
-        ...context, root, blockBinding: undefined, bindTextSurface: undefined, savedReferenceSource,
-        readOnly, nativeReadOnly: readOnly,
+        ...context, root, echo, blockBinding: undefined, bindTextSurface: undefined, savedReferenceSource: savedSource,
+        readOnly: readOnly || !!echo, nativeReadOnly: readOnly,
       });
       const peers = boundStandoff.get(source.owner) ?? new Set();
       boundStandoff.set(source.owner, peers);
@@ -426,7 +443,8 @@ export function mountEditionOccurrence(
         try { context.blockBinding?.detach(port.ref, source, root); }
         catch (error) { status.textContent = error instanceof Error ? error.message : String(error); }
       };
-      status.textContent = readOnly ? 'Bound Block · read only' : 'Bound Block';
+      status.textContent = echo ? (readOnly ? 'Text Echo · read only' : 'Text Echo')
+        : (readOnly ? 'Bound Block · read only' : 'Bound Block');
       return () => {
         body.removeEventListener('focusin', selectBorrowedStandoff);
         if (focusedBoundStandoff === borrowing.standoff) focusedBoundStandoff = undefined;
@@ -434,6 +452,7 @@ export function mountEditionOccurrence(
         if (!peers.size) boundStandoff.delete(source.owner);
         detach.disabled = true;
         detach.onclick = null;
+        body.classList.remove('resident-text-echo');
         borrowing.close();
       };
     }, unavailable));
@@ -454,7 +473,14 @@ export function mountEditionOccurrence(
   );
   let release: () => void;
   try {
-    release = views.mount(lease, context.root ?? lease.root, scroll);
+    const echo = context.echo;
+    const root = context.root ?? lease.root;
+    // Only the view mount receives this shadowed editor. Other Edition reads
+    // use the source's existing leases, coordinate and semantic indices.
+    const presentationLease = echo ? Object.create(lease, {
+      editor: { value: (target: Ref) => createResidentEchoEditor(lease.editor(target), echo) },
+    }) as Resource : lease;
+    release = views.mount(presentationLease, root, scroll);
   } catch (error) {
     lifetime.abort();
     typography.close();

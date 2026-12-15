@@ -7,7 +7,7 @@
  * [Originator](../../ontology/glossary.md#term-originator) — Existing authored Block followed by Echoes.
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Offset between Unicode scalars from the source Text's start.
  */
-import type { Delta, JsonValue, Receipt, Ref, SegmentHit, SegmentQuery, StandoffAnchor, StandoffHeader } from '../sdk.ts';
+import type { Delta, EditOrigin, Editor, JsonValue, Receipt, Ref, SegmentHit, SegmentQuery, StandoffAnchor, StandoffHeader } from '../sdk.ts';
 import { blockBindingType, isBlockBindingAddress } from '../extensions/block-binding.mts';
 import type { LeasedTextOriginator } from './lease.mts';
 import type { Resource } from './resource-contracts.mts';
@@ -67,6 +67,10 @@ export interface EchoSnapshot {
   readonly standoff: readonly SegmentHit[];
 }
 
+/** Presentation-local native history metadata. These UTF-16 bookmarks and
+ * opaque grouping identities carry no permission to replay or write. */
+export type EchoEditOrigin = Pick<EditOrigin, 'occurrence' | 'typingGroup' | 'before' | 'after'>;
+
 export interface ResidentEcho {
   /** Dependent connection identity for this session. */
   readonly id: string;
@@ -86,8 +90,11 @@ export interface ResidentEcho {
   queryStandoff(query: SegmentQuery): readonly SegmentHit[];
   /** Capture coherent initial state and register direct native deltas in one turn. */
   observe(receive: (delta: Delta) => void): { initial: EchoSnapshot; unsubscribe: () => void };
+  /** Follow native deltas without repeating the initial whole-Block reads. A
+   * synchronous presenter can first read its initial text in the same turn. */
+  subscribe: Editor['subscribe'];
   /** Submit a scoped intention to the original writer at its expected revision. */
-  dispatch(intent: EchoIntent, revision: number): Receipt & { readonly property?: number };
+  dispatch(intent: EchoIntent, revision: number, origin?: EchoEditOrigin): Receipt & { readonly property?: number };
   /** Release this Echo and its dependent registrations. */
   close(): void;
 }
@@ -248,6 +255,29 @@ export function createResidentTransclusionGateway(
         if (!writable || !source.allowsWriting()) throw Error('Echo is read-only');
       }
 
+      /** Subscribe directly to this source's native publication, with withdrawal
+       * owned by the Echo. Each delivered delta rechecks both participants. */
+      const subscribe: Editor['subscribe'] = (receive, onClose, onFailure) => {
+        requireLiveEcho();
+        const release = editor.subscribe(delta => {
+          try { requireLiveEcho(); } catch { close(); return; }
+          receive(delta);
+        }, close, reason => {
+          unsubscribe();
+          onFailure?.(reason);
+        });
+        function unsubscribe() {
+          connection.signal.removeEventListener('abort', retire);
+          release();
+        }
+        function retire() {
+          unsubscribe();
+          onClose?.();
+        }
+        connection.signal.addEventListener('abort', retire, { once: true });
+        return unsubscribe;
+      };
+
       return Object.freeze<ResidentEcho>({
         id: crypto.randomUUID(),
         originator,
@@ -258,6 +288,7 @@ export function createResidentTransclusionGateway(
         close,
         read() { requireLiveEcho(); return editor.read(); },
         queryStandoff(query) { requireLiveEcho(); return source.text.queryStandoff(query); },
+        subscribe,
         /* <site id="transclusion.observe-native-deltas" contributes="assertion:ResidentEchoConnection"/> */
         observe(receive) {
           requireLiveEcho();
@@ -266,19 +297,13 @@ export function createResidentTransclusionGateway(
           });
           // The reads and registration are synchronous native operations. No caller
           // code runs between the captured reads and registration of the listener.
-          const release = editor.subscribe(delta => {
-            try { requireLiveEcho(); } catch { close(); return; }
+          const unsubscribe = subscribe(delta => {
             if (delta.revision > initial.revision) receive(delta);
-          }, close, unsubscribe);
-          function unsubscribe() {
-            connection.signal.removeEventListener('abort', unsubscribe);
-            release();
-          }
-          connection.signal.addEventListener('abort', unsubscribe, { once: true });
+          });
           return { initial, unsubscribe };
         },
         /* <site id="transclusion.delegate-originator-edit" contributes="assertion:ResidentEchoWriterAuthority"/> */
-        dispatch(intent, revision) {
+        dispatch(intent, revision, origin) {
           requireWriteConnection();
           const proposed = structuredClone(intent);
           if (proposed.kind !== 'replace' && proposed.kind !== 'createProperty')
@@ -296,7 +321,9 @@ export function createResidentTransclusionGateway(
             requireWriteConnection();
           }
           return proposed.kind === 'replace'
-            ? source.text.replace(proposed, revision, admitEchoIntention)
+            ? source.text.replace(proposed, revision, admitEchoIntention, origin && {
+              occurrence: origin.occurrence, typingGroup: origin.typingGroup, before: origin.before, after: origin.after,
+            })
             : source.text.createProperty(proposed, revision, admitEchoIntention);
         },
       });
