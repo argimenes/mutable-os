@@ -29,7 +29,7 @@ const tone = 'review/tone@1';
 const origin = 'review/convention@1';
 const parentOnly = 'review/parent-only@1';
 const ref = { owner: 'witness', id: 'text' };
-const root = { owner: ref.owner, id: 'doc' };
+const root = { owner: ref.owner, id: ref.owner };
 const descriptor = (id, type, value) => ({ id, type, value, meta: {} });
 
 /** Rebuild a private namespace from exactly one edition. Retain its rows for the legacy

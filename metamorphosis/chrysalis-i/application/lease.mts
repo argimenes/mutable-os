@@ -603,6 +603,15 @@ export function createResidentLease(
         throw refusal('invalid', 'Expected storage acknowledgement');
       return receipt;
     },
+    /** Read a coherent image for a new binding. The captured checkpoint belongs to
+     * the source writer and is never acknowledged by this operation. */
+    captureForDerivation() {
+      if (!createLeaseCommandContext(root).permits('save'))
+        throw refusal('forbidden', 'Save authority required to derive a Document');
+      const token = residency.acknowledgedToken();
+      if (token === null) throw refusal('missing', 'Save the source Document before deriving it');
+      return { key: residency.key, owner: resident.owner, token, bytes: resident.wire!.capture().bytes };
+    },
     work() {
       requireLiveLease();
       return runtime.work();

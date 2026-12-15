@@ -24,6 +24,9 @@ import {
   selectedDependencies,
 } from '../host/cabinet-adoption.mjs';
 import { parseFile } from '../application/profile.mts';
+import { admitDocumentImage } from '../application/document.mts';
+import { createSavedEditions } from '../host/saved-editions.mts';
+import { prepareDocumentDerivation } from '../host/document-derivation.mjs';
 import { parseMediaJson, mediaServices, requireMediaProviders, interpretDocument } from '../media/convert.mjs';
 import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 const execute = promisify(execFile);
@@ -46,7 +49,7 @@ async function interpretReferenceDocument(bytes) {
   return { owner: file.owner, references };
 }
 /** Hold only selected paths and pinned file adapters. No editable Document exists here. */
-export function createDesktopFileService(choices = [], publishKnowledge = () => {}) {
+export function createDesktopFileService(choices = [], publishKnowledge = () => {}, { buildSavedEdition } = {}) {
   const { registry } = mediaServices();
   const grants = new Map(),
     roots = new Map(),
@@ -317,9 +320,22 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       const id = randomUUID();
       const disk = await localFolder(folder.root, (_, k) => folder.resolve(k, true));
       const system = await localFolder(folder.marker, () => folder.verifyRoot());
+      const blockBindingScope = createHash('sha256').update('mutable/block-binding@1:' + folder.bindingIdentity).digest('hex');
+      const editions = createSavedEditions({
+        registry,
+        build: buildSavedEdition,
+        async read(key) {
+          await folder.resolve(key, true);
+          return disk.read(key);
+        },
+        requireActive() {
+          if (!roots.has(id)) throw Error('Saved edition Cabinet retired');
+          folder.verifyRootAtCommit();
+        },
+      });
       checkSession();
       roots.set(id, {
-        folder, disk, system,
+        folder, disk, system, blockBindingScope, editions,
         // The role lives only for this server route or until explicit release.
         knowledgeTickets: new Map(),
         // Counts newly committed Knowledge notices on this route, excluding
@@ -328,7 +344,6 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       });
       let restoreChoice = choice;
       if (g.kind !== 'cabinet' || dir !== g.location) restoreChoice = addChoice('cabinet', dir);
-      const blockBindingScope = createHash('sha256').update('mutable/block-binding@1:' + folder.bindingIdentity).digest('hex');
       return { id, name: path.basename(dir), choice: restoreChoice, blockBindingScope };
     }
     if (op === 'external') {
@@ -353,6 +368,12 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     const { folder, disk, system } = root;
     await folder.verifyRoot();
     if (op.startsWith('knowledge-')) return dispatchKnowledgeRequest(root, body, checkSession, identity);
+    if (op === 'saved-block') {
+      const { ref } = body;
+      if (!ref || typeof ref.owner !== 'string' || typeof ref.id !== 'string')
+        throw Error('Expected an owner-qualified saved Block');
+      return root.editions.readSavedBlock(ref, body.annotated === true);
+    }
     if (op === 'list') return folder.enumerate(key ?? '');
     if (op === 'reveal') {
       if (process.platform !== 'darwin') throw Error('Reveal requires Finder on this host');
@@ -371,9 +392,40 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       const image = await disk.read(key);
       if (image) {
         parseMediaJson(image.bytes);
-        requireMediaProviders(parseFile(image.bytes, 'document'), registry);
+        const native = parseFile(image.bytes, 'document');
+        requireMediaProviders(native, registry);
+        root.editions.observeBinding(native.owner, key);
       }
       return image ?? null;
+    }
+    if (op === 'retry-saved-edition') {
+      if (typeof body.owner !== 'string' || typeof body.token !== 'string')
+        throw Error('Expected the verified saved Document generation');
+      const stored = await disk.read(key);
+      if (!stored || stored.token !== body.token) return { status: 'unavailable' };
+      parseMediaJson(stored.bytes);
+      const document = parseFile(stored.bytes, 'document');
+      if (document.owner !== body.owner) return { status: 'unavailable' };
+      requireMediaProviders(document, registry);
+      // Explicit retry may start in a new activation with only file bytes. Native
+      // admission checks the image once. The saved reader itself opens no writer.
+      admitDocumentImage(registry, document, false).runtime.dispose();
+      return root.editions.publishSavedEdition(key, body.owner, body.token);
+    }
+    if (op === 'save-as') {
+      const { from } = body;
+      if (await disk.read(key)) throw Object.assign(Error('Destination already exists'), { code: 'conflict' });
+      const derivative = await prepareDocumentDerivation({
+        folder, registry, cabinet: root.blockBindingScope, from, key,
+      });
+      await root.editions.requireUnambiguousBinding(from.owner, from.key);
+      const installed = await disk.replace(key, null, derivative.bytes, () => {
+        checkSession();
+        if (roots.get(body.root) !== root) throw Error('Save As Cabinet retired');
+        derivative.admitInstallation();
+      });
+      const edition = await root.editions.publishSavedEdition(key, derivative.owner, installed.token);
+      return { ...installed, key, owner: derivative.owner, edition };
     }
     if (op === 'inspect') {
       const file = await selectLocalFile(location),
@@ -399,7 +451,9 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         requireMediaProviders(original, registry);
         if (original.owner !== native.owner) throw Error('Destination Document identity changed');
       }
-      return disk.replace(key, expected, bytes);
+      const installed = await disk.replace(key, expected, bytes);
+      const edition = await root.editions.publishSavedEdition(key, native.owner, installed.token);
+      return { ...installed, edition };
     }
     const selected = sources.get(body.source);
     if (!selected) throw Error('Source selection expired');

@@ -104,7 +104,7 @@ export function laboratory(owner = crypto.randomUUID()) {
   function appendTextBlock(parent, id, value, role) {
     appendOwnedBlock(parent, id, 'core/text@1', { text: value }, role);
   }
-  const sequence = appendOwnedBlock('doc', 'sequence', composite.container, {
+  const sequence = appendOwnedBlock(file.root, 'sequence', composite.container, {
     label: 'Reading sequence',
   });
   appendTextBlock(sequence, 'opening', 'At the river mouth');
@@ -112,7 +112,7 @@ export function laboratory(owner = crypto.randomUUID()) {
     source: 'Field notebook · independent Excerpt Block',
   });
   appendTextBlock(quote, 'excerpt-text', 'The tide turns at dusk.');
-  const tabs = appendOwnedBlock('doc', 'tabs', composite.tabs, {
+  const tabs = appendOwnedBlock(file.root, 'tabs', composite.tabs, {
     label: 'Field notes',
     labels: ['Passage', 'Grid', 'Margins'],
   });
@@ -145,8 +145,8 @@ export function laboratory(owner = crypto.randomUUID()) {
     appendTextBlock(id, id + '-text', value);
     return id;
   }
-  appendTextBlock('doc', 'list-before', 'Survey itinerary');
-  const itinerary = appendOwnedBlock('doc', 'itinerary', list);
+  appendTextBlock(file.root, 'list-before', 'Survey itinerary');
+  const itinerary = appendOwnedBlock(file.root, 'itinerary', list);
   const bank = appendListItem(itinerary, 'bank', 'Riverbank');
   const features = appendOwnedBlock(bank, 'features', list);
   const reeds = appendListItem(features, 'reeds', 'Reed bed');
@@ -154,7 +154,7 @@ export function laboratory(owner = crypto.randomUUID()) {
   appendListItem(samples, 'stem', 'Stem sample');
   appendListItem(features, 'silt', 'Silt deposit');
   appendListItem(itinerary, 'estuary', 'Estuary');
-  appendTextBlock('doc', 'list-after', 'End of itinerary');
+  appendTextBlock(file.root, 'list-after', 'End of itinerary');
   const glosses = appendOwnedBlock(margin, 'gloss-list', list, {}, 'right');
   const gloss = appendListItem(glosses, 'gloss', 'Marginal observations');
   appendListItem(appendOwnedBlock(gloss, 'gloss-details', list), 'shell', 'Shell fragments');

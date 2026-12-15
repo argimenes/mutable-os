@@ -131,10 +131,10 @@ const server = http.createServer(async (req, res) => {
       const checkSession = () => {
         if (session !== admittedSession)
           throw Object.assign(Error('Desktop session retired'), { code: 'unavailable' });
-        // A pending Adoption can receive cancellation through its own request.
+        // A pending Adoption or Save As can receive cancellation through its own request.
         // An admitted Save and acknowledged domain writes keep their existing policy.
-        if (body.op === 'adopt' && res.destroyed)
-          throw Object.assign(Error('Adoption request retired'), { code: 'unavailable' });
+        if (['adopt', 'save-as'].includes(body.op) && res.destroyed)
+          throw Object.assign(Error('File publication request retired'), { code: 'unavailable' });
       };
       const result = typeof body.op === 'string' && body.op.startsWith('identity-')
         ? await identity.request(body)

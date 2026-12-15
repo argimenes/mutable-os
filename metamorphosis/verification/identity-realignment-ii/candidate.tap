@@ -1,0 +1,135 @@
+TAP version 13
+# Subtest: DocumentGateway.NarrowNegotiationRetirement
+ok 1 - DocumentGateway.NarrowNegotiationRetirement
+  ---
+  duration_ms: 445.257917
+  ...
+# Subtest: non-text Document survives first and last text, structural replay, manual save and cold load
+ok 2 - non-text Document survives first and last text, structural replay, manual save and cold load
+  ---
+  duration_ms: 196.825834
+  ...
+# Subtest: manual Document capture preserves mixed registered/opaque slots and actual component revisions
+ok 3 - manual Document capture preserves mixed registered/opaque slots and actual component revisions
+  ---
+  duration_ms: 176.203417
+  ...
+# Subtest: saved Block and fragment carry direct headings and derived ancestor provenance in bounded reads across refreshed editions
+ok 4 - saved Block and fragment carry direct headings and derived ancestor provenance in bounded reads across refreshed editions
+  ---
+  duration_ms: 121.238875
+  ...
+# Subtest: general saved index retrieves a structural Block and its provider settings in one row
+ok 5 - general saved index retrieves a structural Block and its provider settings in one row
+  ---
+  duration_ms: 27.060917
+  ...
+# Error: Could not parse CSS stylesheet
+#     at exports.createStylesheet (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/helpers/stylesheets.js:37:21)
+#     at HTMLStyleElementImpl._updateAStyleBlock (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:68:5)
+#     at HTMLStyleElementImpl._attach (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/HTMLStyleElement-impl.js:19:12)
+#     at HTMLHeadElementImpl._insert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:837:14)
+#     at HTMLHeadElementImpl._preInsert (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:758:10)
+#     at HTMLHeadElementImpl.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/nodes/Node-impl.js:595:17)
+#     at HTMLHeadElement.insertBefore (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/node_modules/jsdom/lib/jsdom/living/generated/Node.js:384:60)
+#     at Object.acquirePresentationStylesheet [as acquireStylesheet] (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/html/presentation-styles.ts:63:14)
+#     at Object.mount (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/html/views.ts:715:75)
+#     at TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs:276:25) @scope ([data-mutable-component-styles~="foundation/text-focus@1"]) to ([data-mutable-component-styles]) {.flow:focus-visible {
+#   box-shadow: inset 2px 0 var(--focus, \#478675);
+#   outline: 1px dotted var(--focus, \#789885);
+# }
+# }
+# Subtest: a wrapped placement targets its own Block and only inherited changes reach mounted descendants
+ok 6 - a wrapped placement targets its own Block and only inherited changes reach mounted descendants
+  ---
+  duration_ms: 588.415875
+  ...
+# Subtest: source defaults retain their presentation layer across depth, reconstruction, refresh and override removal
+ok 7 - source defaults retain their presentation layer across depth, reconstruction, refresh and override removal
+  ---
+  duration_ms: 288.867834
+  ...
+# Subtest: asset publication, collisions, rejected Save, uncertain acknowledgement, retry and incomplete receipt recovery
+ok 8 - asset publication, collisions, rejected Save, uncertain acknowledgement, retry and incomplete receipt recovery
+  ---
+  duration_ms: 628.371959
+  ...
+# Subtest: recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+ok 9 - recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+  ---
+  duration_ms: 216.642833
+  ...
+# Subtest: split and list exit preserve scalar gaps, content, empty-container retirement and reversible placement
+ok 10 - split and list exit preserve scalar gaps, content, empty-container retirement and reversible placement
+  ---
+  duration_ms: 198.281792
+  ...
+# Subtest: compound refusal leaves previous graph, dirty and revision intact including a late invalid edge or annotated split
+ok 11 - compound refusal leaves previous graph, dirty and revision intact including a late invalid edge or annotated split
+  ---
+  duration_ms: 151.444958
+  ...
+# Subtest: ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+ok 12 - ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+  ---
+  duration_ms: 510.7315
+  ...
+# Subtest: generated membership IDs cannot collide with arbitrary original relation or new Block IDs
+ok 13 - generated membership IDs cannot collide with arbitrary original relation or new Block IDs
+  ---
+  duration_ms: 21.001542
+  ...
+# Subtest: legacy native roots retain their addresses and fresh Loom uses the canonical root
+ok 14 - legacy native roots retain their addresses and fresh Loom uses the canonical root
+  ---
+  duration_ms: 307.347167
+  ...
+# Subtest: native Save As captures a dirty revision and installs an independent derivative
+ok 15 - native Save As captures a dirty revision and installs an independent derivative
+  ---
+  duration_ms: 192.725125
+  ...
+# Subtest: verified stock saves isolate qualified editions and allow a failed or superseded build to recover
+ok 16 - verified stock saves isolate qualified editions and allow a failed or superseded build to recover
+  ---
+  duration_ms: 187.63875
+  ...
+# Subtest: adoption admits the same individual once, transfers Standoff and revokes the old writer
+ok 17 - adoption admits the same individual once, transfers Standoff and revokes the old writer
+  ---
+  duration_ms: 98.059292
+  ...
+# Subtest: Loom creates fresh independently editable Blocks and lends native adoption the same live individual
+ok 18 - Loom creates fresh independently editable Blocks and lends native adoption the same live individual
+  ---
+  duration_ms: 31.60475
+  ...
+# Subtest: Loom restores the authored Document and never invokes a creation handler
+ok 19 - Loom restores the authored Document and never invokes a creation handler
+  ---
+  duration_ms: 9.924708
+  ...
+# Subtest: uncertain read-back retains the old Resource checkpoint until a later explicit Save
+ok 20 - uncertain read-back retains the old Resource checkpoint until a later explicit Save
+  ---
+  duration_ms: 391.842833
+  ...
+# Subtest: intact replacement and authoritative refusal each require one request
+ok 21 - intact replacement and authoritative refusal each require one request
+  ---
+  duration_ms: 143.190458
+  ...
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 22 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 39.095583
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4805.4375

@@ -292,7 +292,7 @@ test('a wrapped placement targets its own Block and only inherited changes reach
     { kind: 'set', type: types.fontSize, value: 22 },
     resource.revision,
   );
-  assert.deepEqual(reads, ['doc']);
+  assert.deepEqual(reads, [resource.root.id]);
   assert.equal(first.style.fontSize, '13px');
   assert.equal(peer.style.fontSize, '22px');
   assert.equal(placementReads, 1);

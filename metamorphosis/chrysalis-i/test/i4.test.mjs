@@ -262,7 +262,7 @@ test('split and list exit preserve scalar gaps, content, empty-container retirem
   assert.deepEqual(authoredContent(await save()), before);
   invoke('core/redo@1', 'opening');
   invoke('list/boundary@1', newText);
-  assert.equal(lease.parent(ref(newText)).parent.id, 'doc');
+  assert.equal(lease.parent(ref(newText)).parent.id, lease.root.id);
   assert(!children('itinerary', 'items').includes(newItem));
   invoke('core/undo@1', 'opening');
   assert.equal(lease.parent(ref(newText)).parent.id, newItem);
@@ -313,7 +313,7 @@ test('compound refusal leaves previous graph, dirty and revision intact includin
       ],
     }),
   });
-  assert.throws(() => invoke('test/invalid@1', 'doc'), /cyclic/);
+  assert.throws(() => invoke('test/invalid@1', lease.root.id), /cyclic/);
   assert.throws(() => lease.type(ref('draft')));
   assert.equal(lease.dirty, false);
   assert.equal(lease.revision, version);
@@ -631,7 +631,7 @@ test('generated membership IDs cannot collide with arbitrary original relation o
       })),
     }),
   });
-  invoke('fixture/create@1', 'doc');
+  invoke('fixture/create@1', lease.root.id);
   const file = await save();
   const relationIds = file.relations.map((r) => r.id);
   assert.equal(new Set(relationIds).size, relationIds.length);

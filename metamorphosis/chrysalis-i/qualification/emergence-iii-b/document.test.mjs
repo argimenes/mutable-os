@@ -35,7 +35,7 @@ async function documentCabinet(t) {
   const asset = path.join(home, 'plate.png');
   const document = newDocument('outside', 'original source');
   document.blocks.push(makeBlock('plate-content', 'legacy/image@1', { url: 'plate.png', alt: 'ink drawing' }));
-  document.relations.push(relation('plate-link', 'owned', 'content', 'doc', 'outside', 'plate-content', 1));
+  document.relations.push(relation('plate-link', 'owned', 'content', document.root, 'outside', 'plate-content', 1));
   const original = JSON.stringify(document);
   const assetBytes = Buffer.from([0, 255, 1, 6]);
   await fs.writeFile(source, original);

@@ -50,6 +50,17 @@ export interface StoredReceipt {
   /** Provider’s reported level of persistence or content verification for this acknowledged write. */
   durability: string;
 }
+/** One authorised source revision and its separately acknowledged native binding. */
+export interface DerivationCapture {
+  /** Cabinet-relative filename of the source resident. */
+  key: string;
+  /** Canonical source Document identity. */
+  owner: string;
+  /** Token of the last acknowledged source file. It can precede the captured edits. */
+  token: string;
+  /** Complete native image of the captured live revision. */
+  bytes: string;
+}
 /** read returns the current bytes and opaque token, or absence. replace must
  * compare the expected token (null for creation) before replacing bytes.
  * A lost acknowledgement is uncertain and requires read-back before retry. */
@@ -170,6 +181,8 @@ export interface Resource extends Topology, BlockPropertyReader {
   /** Capture and save this resident Document to its bound key. The receipt names the captured
    * revision, which may already precede live edits. */
   save(): Promise<SavedReceipt>;
+  /** Capture the current revision under this lease's Save grant for independent derivation. */
+  captureForDerivation(): DerivationCapture;
   /** Copy runtime work counters for qualification while this lease remains live. */
   work(): Readonly<Work>;
   /** Register a callback released with this lease. Return an unregister function for earlier removal. */

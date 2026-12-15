@@ -1920,4 +1920,14 @@
     <when>The supplied JSON passes native profile and graph admission for its existing owner and provider definitions.</when>
     <ensures>Reuse the native graph and Standoff decoder with the stored qualified identities, text and ordered relationships. Use saved revision and admit no fresh authoring recipes. The isolated runtime has its own disposal duty. File residency requires the resolver's separate admission.</ensures>
   </assertion>
+  <assertion id="NativeCanonicalRootCompatibility" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/identity-realignment-ii.xml#NativeCanonicalRootCompatibility">
+    <scope>Canonical Document identity at native admission, creation and saved publication.</scope>
+    <when>A supported existing image is admitted or a fresh native Document is created.</when>
+    <ensures>Use the envelope owner as canonical external Document identity. Locate the native root with the stored owner and root pair. Preserve both stored fields on ordinary Save and restoration. A fresh seed uses its newly allocated canonical GUID for both owner and root, with coherent local relations.</ensures>
+  </assertion>
+  <assertion id="VerifiedNativeSavedEdition" concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/identity-realignment-ii.xml#VerifiedNativeSavedEdition">
+    <scope>Stock Cabinet publication and exact reading of derived saved Block editions.</scope>
+    <when>A native save or explicit verified retry offers a file generation for indexing.</when>
+    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads remain independent of residency and mutation grants.</ensures>
+  </assertion>
 </assertions>

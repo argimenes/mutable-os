@@ -48,6 +48,8 @@ export interface LeaseResidency {
   key: string;
   /** Whether storage acknowledged this binding. */
   stored(): boolean;
+  /** Last acknowledged token for this load's file. */
+  acknowledgedToken(): string | null;
   /** Whether closing this client would discard the last live view. */
   isFinalClient(): boolean;
   /** Capture at the current revision and conditionally install the bytes. */
@@ -175,6 +177,7 @@ export function createResolver({
       key: slot.key,
       /** Has an earlier Save or open established an acknowledged binding? */
       stored: () => binding.stored,
+      acknowledgedToken: () => binding.acknowledgedToken,
       /** Only live clients participate in the decision to discard dirty content. */
       isFinalClient: () => slot.clients === 1,
       /** Capture the current checkpoint and hold a separate pin during the queued write. */

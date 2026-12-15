@@ -93,7 +93,13 @@ export function flintDefinition(
         input.routes,
         source => createAnnotationDrawer(source, drawerProviders),
       );
-      const { save, adopt } = createFlintFileCommands(tabs, resources, shell, ctx.signal);
+      const { save, adopt, saveAs } = createFlintFileCommands(tabs, resources, shell, ctx.signal);
+      ctx.bind({
+        key: 'resource.save-as',
+        run: () => tabs.performFileWork(saveAs),
+        available: () => tabs.hasSelection() && tabs.currentFile().client.lease.stored &&
+          !tabs.currentFile().client.draft && !!tabs.currentFile().client.blockBindingScope,
+      });
       const { toolbar } = window;
       const history = (direction: 'undo' | 'redo') => {
         const t = tabs.currentFile(),

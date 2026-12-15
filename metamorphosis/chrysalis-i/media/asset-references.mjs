@@ -11,6 +11,8 @@ import { composite } from '../extensions/topology.ts';
 import { inkBlocks, inkProperties, isInkImageLocator } from '../extensions/ink-repertoire.mts';
 import { blockMeanings } from './scholarly.mjs';
 import { legacyTypes, scholarlyTypes } from './legacy-providers.mjs';
+import { blockBindingType, isBlockBindingAddress } from '../extensions/block-binding.mts';
+import { validateDocumentProvenance } from '../extensions/document-origin.ts';
 const understoodHeaders = new Set([
   ...Object.values(legacyTypes),
   ...Object.values(scholarlyTypes),
@@ -22,8 +24,9 @@ const understoodHeaders = new Set([
   types.underlineBlue,
 ]);
 /** List local file dependencies relative to the source Document. HTTP(S) targets remain
- * remote locators. Unknown payloads refuse relocation while the source remains readable. */
-export function documentAssetReferences(file) {
+ * remote locators. Derivation in the same Cabinet can preserve typed Cabinet references
+ * and validated provenance. External Adoption keeps its existing dependency boundary. */
+export function documentAssetReferences(file, { sameCabinetDerivation = false } = {}) {
   const local = new Set(),
     remote = new Set();
   const inkStructure = Object.values(inkBlocks).filter(type =>
@@ -73,7 +76,11 @@ export function documentAssetReferences(file) {
   for (const block of file.blocks) {
     requireKnownFields(block, ['id', 'type', 'rev', 'data', 'properties']);
     const keys = Object.keys(block.data);
-    if (block.type === 'legacy/image@1') {
+    if (sameCabinetDerivation && block.type === blockBindingType) {
+      // The binding's optional filename is an advisory Cabinet source hint.
+      // Its target stays external to any moved or derived receiving image.
+      if (!isBlockBindingAddress(block.data)) throw Error('Invalid Block binding dependency');
+    } else if (block.type === 'legacy/image@1') {
       if (keys.some((k) => !['url', 'alt', 'title'].includes(k)))
         throw Error('Unknown image dependency');
       const url = block.data.url;
@@ -94,8 +101,10 @@ export function documentAssetReferences(file) {
         if (property.type === inkProperties.video) addImageLocator(property.value);
     } else if (
       ![types.document, types.text, inkBlocks.listItem, inkBlocks.retainedText].includes(block.type) ||
-      keys.some((k) => !['text', 'title', 'legacyRootType', 'legacyRootPlacement', 'legacyLocation',
-        'legacyTextMetadata'].includes(k))
+      keys.some((k) => !(sameCabinetDerivation && k === 'derivedFrom' &&
+        block.type === types.document && validateDocumentProvenance(block.data)) &&
+        !['text', 'title', 'legacyRootType', 'legacyRootPlacement', 'legacyLocation',
+          'legacyTextMetadata'].includes(k))
     )
       throw Error('Provider asset dependencies are unqualified for ' + block.type);
     for (const p of block.properties) {
