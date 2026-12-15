@@ -11,8 +11,8 @@ import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 export const entityTypes = readableTypes(editionProperties.entityReference);
 
 /** Start one Cabinet-qualified membership projection for the edition. A
- * committed edit examines only affected headers. Each mounted Text Block has
- * one subscription even if the edition has several presentations of it. */
+ * committed edit examines only affected headers. A viewport uses native Text
+ * subscriptions while explicitly demanded so scrolling cannot change membership. */
 export function observeMentions(view, changed, cabinet, groups = new Map()) {
   const { lease } = view;
   // A Property id owns the previous group key and Segment ids, including when
@@ -21,6 +21,10 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
   const segmentHeader = new Map();
   // Active mounted peers per Text Block and the lease's one delta registration.
   const observed = new Map();
+  // Whole-edition consumers borrow native Text and topology subscriptions
+  // only for the lifetime of their existing mention demand.
+  const logicalText = new Map(), logicalParents = new Map();
+  const hasLogicalText = !!view.readLogicalTextTree?.();
 
   function replaceProperty(id, affected) {
     const old = byHeader.get(id),
@@ -65,6 +69,7 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
   /** Subscribe to a mounted surface's Text Block through the edition lease.
    * Its mounted siblings can maintain membership when this surface retires. */
   function observeSurface(surface) {
+    if (hasLogicalText) return;
     const target = surface.editor.target;
     let block = observed.get(target.id);
     if (!block) {
@@ -83,9 +88,39 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
     surface.signal.addEventListener('abort', forget, { once: true });
   }
 
+  /** Reconcile logical subscriptions on an authored structural change. Plain
+   * text delivery continues to use each Block's changed header identifiers. */
+  function updateLogicalSubscriptionDirectory() {
+    const tree = view.readLogicalTextTree?.();
+    if (!tree) return;
+    reconcileNativeReaders(logicalText, tree.text, ref => lease.editor(ref).subscribe(updateFromTextBlock));
+    reconcileNativeReaders(logicalParents, tree.parents, ref =>
+      lease.subscribeStructure(ref, event => {
+        if (event.phase === 'release') return;
+        updateLogicalSubscriptionDirectory();
+        const affected = new Set(), headers = new Set(byHeader.keys());
+        for (const type of entityTypes)
+          for (const header of lease.semantics.headers(type)) headers.add(header.id);
+        for (const id of headers) replaceProperty(id, affected);
+        if (affected.size) changed([...affected]);
+      }));
+  }
+  /** Add or retire the native observers associated with exact logical IDs. */
+  function reconcileNativeReaders(readers, refs, observe) {
+    const next = new Set(refs.map(ref => ref.id));
+    for (const [id, release] of readers) {
+      if (next.has(id)) continue;
+      release();
+      readers.delete(id);
+    }
+    for (const ref of refs)
+      if (!readers.has(ref.id)) readers.set(ref.id, observe(ref));
+  }
+
   for (const type of entityTypes)
     for (const h of lease.semantics.headers(type)) replaceProperty(h.id);
-  for (const surface of view.mentionSurfaces?.() ?? view.surfaces.values()) observeSurface(surface);
+  if (hasLogicalText) updateLogicalSubscriptionDirectory();
+  else for (const surface of view.mentionSurfaces?.() ?? view.surfaces.values()) observeSurface(surface);
 
   return {
     groups,
@@ -96,6 +131,10 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
         block.release();
       }
       observed.clear();
+      for (const directory of [logicalText, logicalParents]) {
+        for (const release of directory.values()) release();
+        directory.clear();
+      }
     },
   };
 }

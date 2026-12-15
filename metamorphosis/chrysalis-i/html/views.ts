@@ -27,6 +27,7 @@ import type { StandoffAuthority } from '../sdk.ts';
 import type { MarkStyle } from './text-view.ts';
 import { mountNavigation, type Activate, type CaretTarget } from './navigation.ts';
 import type { navigatorFor } from '../navigation.ts';
+import { mountBlockViewport, type BlockViewport } from './block-viewport.ts';
 import type {
   Editor,
   NavigationIntent,
@@ -181,6 +182,8 @@ export function createViews(
     semanticPresentation?: boolean;
     /** Host-owned Window cadences shared with independently configured registries. */
     environments?: ReturnType<typeof createRenderingEnvironments>;
+    /** Enable demand at the native Document root's content role in this mount. */
+    documentViewport?: (viewport: BlockViewport) => void;
   } = {},
 ) {
   const views = new Map<string, View>();
@@ -637,22 +640,38 @@ export function createViews(
             }
             let releaseOrder: (() => void) | undefined;
             onClose(() => releaseOrder?.());
+            const publishOrder = navigationSession?.rememberMountedRole
+              ? (children: readonly Ref[], ordinals: ReadonlyMap<string, number>) => {
+                  releaseOrder?.();
+                  releaseOrder = navigationSession.rememberMountedRole(ref, role, children, ordinals);
+                }
+              : undefined;
+            /* <site id="viewport.root-content-role-demand" contributes="assertion:ViewportWholeBlockPresentation"/> */
+            if (options.documentViewport && typeof ResizeObserver !== 'undefined' &&
+                ref.owner === root.owner && ref.id === root.id && role === 'content' &&
+                runtime.type(root) === 'core/document@1') {
+              const viewport = mountBlockViewport({
+                host: element, scroll: surface, frame: acquireFrameScope(), mountChild: mountChildInNewWrapper,
+              });
+              onClose(viewport.close);
+              if (navigationSession) onClose(navigationSession.gate(ref, (child) => { viewport.reveal(child); }));
+              const sync = (change?: RelationshipChange) => {
+                const children = targets(role);
+                publishOrder?.(children, new Map(children.map((child, i) =>
+                  [JSON.stringify([child.owner, child.id]), i])));
+                viewport.setChildren(children, change?.phase === 'release');
+              };
+              options.documentViewport(viewport);
+              sync();
+              subscribeRole(role, sync);
+              return;
+            }
             const reconcileRoleChildren = mountOrderedRoleChildren(
               role,
               element,
               () => targets(role),
               (child) => mountChildInNewWrapper(child, element),
-              navigationSession?.rememberMountedRole
-                ? (children, ordinals) => {
-                    releaseOrder?.();
-                    releaseOrder = navigationSession.rememberMountedRole(
-                      ref,
-                      role,
-                      children,
-                      ordinals,
-                    );
-                  }
-                : undefined,
+              publishOrder,
             );
             subscribeRole(role, reconcileRoleChildren);
           },

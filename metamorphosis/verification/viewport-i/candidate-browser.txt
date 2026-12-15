@@ -1,0 +1,107 @@
+{
+  "browser": "159.0.8154.59",
+  "demand": [
+    {
+      "size": 64,
+      "initial": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "after": [
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26"
+      ],
+      "hoisted": 15,
+      "unhoisted": 10,
+      "observed": {
+        "attached": 15,
+        "detached": 10,
+        "transientOrMoved": 0
+      }
+    },
+    {
+      "size": 128,
+      "initial": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "after": [
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26"
+      ],
+      "hoisted": 15,
+      "unhoisted": 10,
+      "observed": {
+        "attached": 15,
+        "detached": 10,
+        "transientOrMoved": 0
+      }
+    }
+  ],
+  "faults": []
+}
+{
+  "navigation": {
+    "edge": "p26",
+    "successor": "p27",
+    "directed": {
+      "anchor": 2,
+      "head": 0,
+      "text": "Pa"
+    },
+    "pinned": true,
+    "offscreenEdit": "p90"
+  }
+}
+{
+  "lifetime": {
+    "markRetired": true,
+    "sourceEditFollowed": true,
+    "freshEcho": true,
+    "receiverRevision": 0,
+    "receiverDirty": false,
+    "faults": []
+  }
+}

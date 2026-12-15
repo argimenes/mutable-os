@@ -49,6 +49,8 @@ interface FlintTab {
   /** Releases this source's availability to borrowers before the tab lease closes. */
   withdrawBindingSource?: () => void;
   /** This tab's selectable title. */ button: HTMLButtonElement;
+  /** Saved presentation offset in CSS pixels. Apply after this folio first has layout. */
+  pendingScroll?: number;
 }
 /** Build an empty tab owner. Subsequent restore or open attempts enrol cleanup before
  * publishing a ready occurrence. Another instance cannot access this private collection. */
@@ -116,6 +118,10 @@ export function createFlintTabs(
     }
     active = tab;
     tab.pane.hidden = false;
+    if (tab.pendingScroll !== undefined) {
+      tab.pane.scrollTop = tab.pendingScroll;
+      tab.pendingScroll = undefined;
+    }
 
     for (const t of tabs) t.button.classList.toggle('current', t === tab);
     title.textContent = tab.file.client.name;
@@ -149,6 +155,7 @@ export function createFlintTabs(
           if (!client) throw Error('Resource client unavailable for mounting');
           const mounted = mountEditionOccurrence(lease, element, {
             ...presentation,
+            virtualizeDocument: true,
             annotationDrawer,
             bindTextSurface: surface => bindFlintContextMenu(ctx, lease, surface, pane, showMenu),
             registry,
@@ -183,6 +190,7 @@ export function createFlintTabs(
         file: { client, busy: false },
         pane,
         view,
+        pendingScroll: scroll,
         button: action(client.name, () => {
           selectionRequest++;
           select(tab);
@@ -214,7 +222,6 @@ export function createFlintTabs(
       };
       client.lease.subscribeOwner('dirty', showDirty);
       showDirty();
-      pane.scrollTop = scroll;
       priorSelection = active;
       if (!active || selectionRequest === requestedSelection) select(tab);
       if (client.route) unresolved.delete(client.route);
@@ -327,7 +334,7 @@ export function createFlintTabs(
       version: 1,
       tabs: [...tabs]
         .filter((t) => t.file.client.route && t.file.client.lease.stored)
-        .map((t) => ({ id: t.file.client.route, scroll: t.pane.scrollTop })),
+        .map((t) => ({ id: t.file.client.route, scroll: t.pendingScroll ?? t.pane.scrollTop })),
       active: active?.file.client.route,
     }),
     dirty: () => pending > 0 || [...tabs].some((t) => t.file.busy || t.file.client.lease.dirty),

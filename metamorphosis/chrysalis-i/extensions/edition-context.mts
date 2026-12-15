@@ -26,13 +26,20 @@ import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } 
 import { consumeCapturedPropertyApproval } from './edition-proposal-authoring.mts';
 import { editionProperties } from '../media/vocabulary.mjs';
 import { isImportedRelationshipTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { readCharacterStandoff } from '../sdk.ts';
+import { readCharacterStandoff, type Editor, type Ref } from '../sdk.ts';
 
 export interface EditionSource {
   /** Browser owner of canonical resource access, retained for the mounted edition only. */
   lease: Resource;
   /** Mounted surfaces in reading order. Only this adapter and the presenter see editable ports. */
   surfaces: Map<string, TextSurface>;
+  /** Enumerate native Text and container identities on an explicit logical
+   * query while whole-Block demand is active. Other editions use mounted reads. */
+  readLogicalTextTree?(): { text: readonly Ref[]; parents: readonly Ref[] } | undefined;
+  /** Read one exact native Text, including offscreen Blocks in a viewport edition. */
+  readTextEditor?(id: string): Editor | undefined;
+  /** Raise the owning view for an explicit navigation or focus request. */
+  revealTextBlock?(id: string): TextSurface | undefined;
   /** Latest registered source-local geometry observation handles. */
   presentations: Map<string, PresentationInspection>;
   /** Enumerate all live surface peers when mention demand first starts. */
@@ -142,20 +149,22 @@ function mentionSource(source: EditionSource): MentionSource {
       });
       const start = (s: (typeof hits)[number]) =>
         s.anchor.kind === 'range' ? s.anchor.start : s.anchor.at;
+      const logical = source.readLogicalTextTree?.();
+      const ordinals = logical ? new Map(logical.text.map((ref, i) => [ref.id, i])) : source.order;
       hits.sort(
         (a, b) =>
-          (source.order.get(a.block) ?? 0) - (source.order.get(b.block) ?? 0) ||
+          (ordinals.get(a.block) ?? 0) - (ordinals.get(b.block) ?? 0) ||
           start(a) - start(b),
       );
       return hits.flatMap(({ id, block, anchor }) => {
-        const s = surfaces.get(block);
-        return s
+        const editor = source.readTextEditor?.(block) ?? surfaces.get(block)?.editor;
+        return editor
           ? [
               {
                 id,
                 block,
                 text:
-                  anchor.kind === 'range' ? s.editor.readRange(anchor.start, anchor.end) : 'Point',
+                  anchor.kind === 'range' ? editor.readRange(anchor.start, anchor.end) : 'Point',
               },
             ]
           : [];
@@ -163,9 +172,9 @@ function mentionSource(source: EditionSource): MentionSource {
     },
     excerpts(block, ids, changed, signal) {
       const scope = scopeToOccurrence(source, signal),
-        surface = surfaces.get(block);
-      if (!surface) return;
-      const stop = surface.editor.subscribe((delta) => {
+        editor = source.readTextEditor?.(block) ?? surfaces.get(block)?.editor;
+      if (!editor) return;
+      const stop = editor.subscribe((delta) => {
         const splice = delta.splice;
         if (!splice) return;
         const affected = new Set(
@@ -176,7 +185,7 @@ function mentionSource(source: EditionSource): MentionSource {
         for (const h of lease.semantics.query(block, { kind: 'at', at: splice.at }))
           affected.add(h.segment.id);
         if (splice.insertedScalars)
-          for (const mark of surface.editor.intersect(
+          for (const mark of editor.intersect(
             splice.at,
             splice.at + splice.insertedScalars,
           ))
@@ -185,7 +194,7 @@ function mentionSource(source: EditionSource): MentionSource {
           if (!ids.has(id)) continue;
           const anchor = lease.semantics.segment(id)?.segment.anchor;
           if (anchor?.kind === 'range')
-            changed(id, surface.editor.readRange(anchor.start, anchor.end));
+            changed(id, editor.readRange(anchor.start, anchor.end));
         }
       });
       scope.addEventListener('abort', stop, { once: true });
@@ -194,7 +203,7 @@ function mentionSource(source: EditionSource): MentionSource {
       source.signal.throwIfAborted();
       const hit = lease.semantics.segment(id);
       if (!hit) return;
-      const s = surfaces.get(hit.segment.block);
+      const s = source.revealTextBlock?.(hit.segment.block) ?? surfaces.get(hit.segment.block);
       if (!s) return;
       const a = hit.segment.anchor;
       s.element.scrollIntoView({ block: 'center' });
@@ -226,7 +235,7 @@ export function passageSource(source: EditionSource): PassageSource {
         for (const header of lease.semantics.headers(editionProperties.relationshipReference)) {
           if (!citesAssociation(header.value, association)) continue;
           for (const placement of lease.semantics.property(header.id)?.segments ?? []) {
-            if (!surfaces.has(placement.block)) continue;
+            if (!surfaces.has(placement.block) && !source.readTextEditor?.(placement.block)) continue;
             if (rows.length === 32) return { rows, more: true };
             const { anchor, block } = placement;
             rows.push({ document: lease.owner, association, block, property: header.id, segment: placement.id,
@@ -242,7 +251,7 @@ export function passageSource(source: EditionSource): PassageSource {
         if (witness.document !== lease.owner || found?.header.id !== witness.property ||
             found.header.type !== editionProperties.relationshipReference ||
             !citesAssociation(found.header.value, witness.association)) throw Error('Relationship citation is no longer present.');
-        const surface = surfaces.get(found.segment.block);
+        const surface = source.revealTextBlock?.(found.segment.block) ?? surfaces.get(found.segment.block);
         if (!surface) throw Error('The cited passage is no longer presented.');
         const { anchor } = found.segment;
         surface.restore(anchor.kind === 'range' ? anchor.start : anchor.at, anchor.kind === 'range' ? anchor.end : anchor.at);
@@ -314,6 +323,7 @@ export function passageSource(source: EditionSource): PassageSource {
           .filter(hit => hit.header.type === editionProperties.relationshipReference)
           .map(hit => [hit.header.id, { id: hit.header.id, value: hit.header.value }])).values()]
         : [];
+      let capturedOrdinals: ReadonlyMap<string, number> | undefined;
       return {
         sourceEvidence,
         savedClaimEvidence: sourceEvidence ? () => {
@@ -380,25 +390,30 @@ export function passageSource(source: EditionSource): PassageSource {
           checkCapture();
           const hits: Passage[] = [];
           if (!term) return hits;
-          for (const [block, s] of surfaces) {
-            const text = s.editor.read();
+          const logical = source.readLogicalTextTree?.();
+          const blocks = logical?.text.map(ref => ref.id) ?? [...surfaces.keys()];
+          capturedOrdinals = new Map(blocks.map((id, index) => [id, index]));
+          for (const block of blocks) {
+            const editor = source.readTextEditor?.(block) ?? surfaces.get(block)?.editor;
+            if (!editor) continue;
+            const text = editor.read();
             let offset = 0;
             for (let at = text.indexOf(term, offset); at >= 0; at = text.indexOf(term, offset)) {
               offset = at + term.length;
-              hits.push({ block, start: s.editor.scalarAt(at), end: s.editor.scalarAt(offset) });
+              hits.push({ block, start: editor.scalarAt(at), end: editor.scalarAt(offset) });
             }
           }
           return hits;
         },
         label(hit) {
           checkCapture();
-          const s = surfaces.get(hit.block);
-          if (!s) throw Error('Passage is unavailable');
+          const editor = source.readTextEditor?.(hit.block) ?? surfaces.get(hit.block)?.editor;
+          if (!editor) throw Error('Passage is unavailable');
           return (
             '¶ ' +
-            ((source.order.get(hit.block) ?? 0) + 1) +
+            (((capturedOrdinals ?? source.order).get(hit.block) ?? 0) + 1) +
             ' · ' +
-            s.editor.readRange(hit.start, hit.end)
+            editor.readRange(hit.start, hit.end)
           );
         },
         preview(hits) {
@@ -507,7 +522,7 @@ function overviewSource(source: EditionSource): OverviewSource {
     },
     navigate(id) {
       source.signal.throwIfAborted();
-      const s = source.surfaces.get(id);
+      const s = source.revealTextBlock?.(id) ?? source.surfaces.get(id);
       if (!s) return;
       const e = source.scroll,
         box = s.element.getBoundingClientRect();
@@ -537,6 +552,8 @@ function overviewSource(source: EditionSource): OverviewSource {
       for (const [id, s] of source.surfaces) {
         elements.set(s.element, id);
         resize.observe(s.element);
+        const forget = () => { resize.unobserve(s.element); elements.delete(s.element); };
+        s.signal.addEventListener('abort', forget, { signal: scope, once: true });
       }
       resize.observe(e);
       e.addEventListener('scroll', updateViewport, { signal: scope, passive: true });

@@ -515,10 +515,13 @@ function openDrawer(
       if ((property()?.segments.length ?? 0) > 1 && !document.defaultView?.confirm('Remove the whole annotation and all its segments?')) return;
       commit({ kind: 'removeProperty', property: header.id }, lease.revision);
     }),
-    canReveal: () => !!active() && !!source.surfaceFor(active()!.segment.block),
+    canReveal: () => {
+      const block = active()?.segment.block;
+      return block !== undefined && (source.canRevealBlock?.(block) ?? !!source.surfaceFor(block));
+    },
     reveal: () => run(() => {
       const segment = requireActive().segment;
-      const destination = source.surfaceFor(segment.block);
+      const destination = source.revealBlock?.(segment.block) ?? source.surfaceFor(segment.block);
       if (!destination) throw Error('This segment is not mounted in this Edition.');
       const { anchor } = segment;
       destination.restore(anchor.kind === 'range' ? anchor.start : anchor.at, anchor.kind === 'range' ? anchor.end : anchor.at);

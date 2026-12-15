@@ -53,6 +53,7 @@ import { installInkRichViews } from './ink-rich-views.mts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
 import { createEditionStandoffSource } from './edition-standoff.mts';
 import { createResidentEchoEditor } from './edition-echo.mts';
+import type { BlockViewport } from '../html/block-viewport.ts';
 import type { ResidentEcho } from '@metamorphosis/chrysalis-i1/application';
 import type { StandoffEditionSource } from '../mutable/standoff-contracts.mts';
 export { insertBlockBinding, unlinkBlockBinding, blockBindingType, isBlockBindingAddress,
@@ -103,6 +104,8 @@ export interface EditionOptions extends EditionPresentationServices {
   root?: Ref;
   /** Bind this single ordinary Text occurrence to its scoped native Echo. */
   echo?: ResidentEcho;
+  /** Use whole-Block viewport demand in this native Document occurrence. */
+  virtualizeDocument?: boolean;
   /** Borrow one live source presentation under the publisher life and Cabinet scope. */
   blockBinding?: {
     observe(binding: Ref, address: BlockBindingAddress, mount: (source: BoundEditionPresentation) => () => void,
@@ -162,6 +165,10 @@ export interface DrawerEditionSource {
   selected(): TextSurface | undefined;
   /** Resolve another exact live Text target for an explicit Show in text action. */
   surfaceFor(block: string): TextSurface | undefined;
+  /** Report a logical Text destination without activating its occurrence. */
+  canRevealBlock?(block: string): boolean;
+  /** Hoist an exact destination for the explicit Show in text action. */
+  revealBlock?(block: string): TextSurface | undefined;
   /** Geometry belonging to the supplied exact mounted surface. */
   inspection(surface: TextSurface): PresentationInspection | undefined;
   /** Native writer and reader of the active Document. */
@@ -195,6 +202,38 @@ export function mountEditionOccurrence(
   // enumerate every mounted geometry owner when this edition changes typography.
   const typographicOccurrences = new Set<PresentationInspection>();
   const geometryBySurface = new WeakMap<HTMLElement, PresentationInspection>();
+  let viewport: BlockViewport | undefined;
+  /** Raise the owning root child for an explicitly requested logical target.
+   * Nested topology stays with the native lease and its registered views. */
+  function revealTextBlock(id: string) {
+    const existing = surfaces.get(id);
+    if (existing || !viewport) return existing;
+    let child = { owner: lease.owner, id };
+    for (let placement = lease.parent(child); placement; placement = lease.parent(child)) {
+      if (placement.parent.id === lease.root.id) {
+        viewport.reveal(child);
+        return surfaces.get(id);
+      }
+      child = placement.parent;
+    }
+  }
+  /** Enumerate the authored Text and container references only for explicit
+   * whole-edition instruments. Ordinary demand frames never call this. */
+  function readLogicalTextTree() {
+    if (!viewport) return;
+    const text: Ref[] = [], parents: Ref[] = [];
+    const pending = [lease.root];
+    while (pending.length) {
+      const ref = pending.pop()!;
+      const type = context.registry.block(lease.type(ref));
+      if (type.capabilities.includes('standoff.text')) text.push(ref);
+      const roles = type.roles.filter(role => role.kind === 'owned' && role.end === 'subject');
+      if (roles.length) parents.push(ref);
+      for (const role of roles.reverse())
+        for (const child of [...lease.targets(ref, role.name)].reverse()) pending.push(child);
+    }
+    return { text, parents };
+  }
   // The navigation map chooses one surface per Block. Membership demand must
   // see each mounted peer so one occurrence's retirement cannot remove the
   // last observation while a different occurrence of the Block still edits.
@@ -211,6 +250,18 @@ export function mountEditionOccurrence(
     lease,
     scroll,
     surfaces,
+    readLogicalTextTree,
+    revealTextBlock,
+    readTextEditor(block) {
+      const current = surfaces.get(block);
+      if (current || !viewport) return current?.editor;
+      const ref = { owner: lease.owner, id: block };
+      try {
+        if (context.registry.block(lease.type(ref)).capabilities.includes('standoff.text')) return lease.editor(ref);
+      } catch {
+        // A retired or non-Text reference has no logical Text projection.
+      }
+    },
     order,
     presentations,
     *mentionSurfaces() {
@@ -314,7 +365,10 @@ export function mountEditionOccurrence(
   const views = createViews(
     (graph, root) => navigatorFor(context.registry, graph, root),
     undefined,
-    { environments: context.environment },
+    {
+      environments: context.environment,
+      documentViewport: context.virtualizeDocument ? mounted => { viewport = mounted; } : undefined,
+    },
   );
   const textOptions: TextViewOptions = {
     showOwnerStatus: false,
@@ -431,6 +485,7 @@ export function mountEditionOccurrence(
       body.classList.toggle('resident-text-echo', !!echo);
       const borrowing = mountEditionOccurrence(source, body, {
         ...context, root, echo, blockBinding: undefined, bindTextSurface: undefined, savedReferenceSource: savedSource,
+        virtualizeDocument: false,
         readOnly: readOnly || !!echo, nativeReadOnly: readOnly,
       });
       const peers = boundStandoff.get(source.owner) ?? new Set();
@@ -514,6 +569,8 @@ export function mountEditionOccurrence(
     annotationDrawer: !context.readOnly && !context.nativeReadOnly ? context.annotationDrawer?.({
       selected: () => selected,
       surfaceFor: block => surfaces.get(block),
+      canRevealBlock: block => !!view.readTextEditor?.(block),
+      revealBlock: revealTextBlock,
       inspection: surface => geometryBySurface.get(surface.element),
       lease,
       signal: lifetime.signal,
@@ -531,7 +588,7 @@ export function mountEditionOccurrence(
     activeTarget: () => selected?.editor.target,
     focusBlock(target) {
       if (target.owner !== lease.owner) return false;
-      const surface = surfaces.get(target.id);
+      const surface = revealTextBlock(target.id);
       if (!surface) return false;
       surface.restore(0, 0);
       return true;

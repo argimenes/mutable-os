@@ -1522,4 +1522,19 @@
     <when>Retire one mount, hoist it again, restore the native Document under a new lease and finally revoke the current route.</when>
     <ensures>Retirement removes its own surface and eligibility only. A current new occurrence can use a new offer. The old connection cannot author, and loss of the current route leaves the original receiving reference intact.</ensures>
   </scenario>
+  <scenario id="ViewportI.DemandEconomy" exercises="assertion:ViewportWholeBlockPresentation" boundary="coherence" origin="revisions/viewport-i.xml#ViewportI.DemandEconomy">
+    <given>Stock Flint opens two representative native Documents with comparable viewport conditions and different logical Block counts.</given>
+    <when>Scroll a fixed ordinary distance in each Document.</when>
+    <ensures>Only a demand-sized set of whole views changes. Additional unrelated logical Blocks remain without DOM.</ensures>
+  </scenario>
+  <scenario id="ViewportI.LogicalNavigation" exercises="assertion:ViewportWholeBlockPresentation" boundary="coherence" origin="revisions/viewport-i.xml#ViewportI.LogicalNavigation">
+    <given>An eligible logical destination just outside a mounted Flint demand window.</given>
+    <when>Use ordinary arrow navigation, reverse a native selection, edit and replay. Author separately in an unmounted Block and scroll to it.</when>
+    <ensures>The logical destination hoists before physical focus. The scoped writer preserves selection and history. A focused row remains pinned while the viewport moves and a later hoist reads the offscreen edit.</ensures>
+  </scenario>
+  <scenario id="ViewportI.OccurrenceLifetime" exercises="assertion:ViewportWholeBlockPresentation assertion:EchoPersistenceByReference assertion:MountedResidentTextEcho" boundary="lifetime" origin="revisions/viewport-i.xml#ViewportI.OccurrenceLifetime">
+    <given>A saved Text Block with authored Standoff and a receiving ordinary Text Echo in the same Flint presentation.</given>
+    <when>Scroll both out of demand, change the Originator through its native writer and return.</when>
+    <ensures>Old DOM ranges and the prior dependent connection retire. Rehoisting reads current source state with a fresh Echo. The receiving placement, authored Text/Standoff, revision, dirty state and history remain unchanged by viewport activity.</ensures>
+  </scenario>
 </scenarios>

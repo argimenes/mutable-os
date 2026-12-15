@@ -1964,4 +1964,9 @@
     <ensures>Use a current resident Echo for accepted Text and local Standoff creation, source delivery and authoring admission. Preserve native coordinates, source-owned revision, dirty state and history. Source Undo and Redo propagate as native deltas. The occurrence owns its input, selection, geometry and disposers.</ensures>
     <ensures>Unhoist expires the dependent access without deleting the receiving binding or retiring peer occurrences. A later mount and a restored Workspace route require new checks on the current lease and offer. An unavailable source leaves the exact persisted relationship intact.</ensures>
   </assertion>
+  <assertion id="ViewportWholeBlockPresentation" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:PresentationIndependentAcquisition" modality="requirement" origin="revisions/viewport-i.xml#ViewportWholeBlockPresentation">
+    <scope>One native Document presentation's ordered whole-Block content and input demand.</scope>
+    <when>Viewport demand, native input pins, topology or an explicit logical reveal changes.</when>
+    <ensures>Hoist whole demanded or pinned Blocks through their registered views. Retire independent unneeded occurrences. Retain authored identity, Standoff, native writer state, receiving references and history irrespective of presentation. Logical navigation can hoist an eligible target before exact caret focus. Only the current occurrence lends its presentation resources and dependent Echo access.</ensures>
+  </assertion>
 </assertions>
