@@ -232,6 +232,13 @@ export async function openWorkspace(
   // Runtime proof of the exact lease used to admit a route in this Workspace.
   // Persisted routes contain identity and location, not live participation.
   const routesByLease = new WeakMap<Resource, Set<string>>();
+  /** Remember actual participation for this lease. A later residency has to
+   * enter again through native acquisition even when the route ID survives. */
+  function attachLeaseToResourceRoute(lease: Resource, id: string) {
+    const live = routesByLease.get(lease) ?? new Set<string>();
+    live.add(id);
+    routesByLease.set(lease, live);
+  }
   const transclusionRouteChanges = writer.createPlacementChannel();
   let placementSlots = indexPlacementSlots();
   let surfaceViews = indexSurfaceViews();
@@ -505,10 +512,19 @@ export async function openWorkspace(
       );
       const id = crypto.randomUUID();
       commitWorkspaceStructure(() => attachResourceRoute(file, owner, lease, id));
-      const live = routesByLease.get(lease) ?? new Set<string>();
-      live.add(id);
-      routesByLease.set(lease, live);
+      attachLeaseToResourceRoute(lease, id);
       return id;
+    },
+    /** Restore the existing route's live witness after its owning Cabinet has
+     * reserved it. This neither installs a new route nor mutates authored bytes. */
+    /* <site id="workspace.link-restored-native-lease" contributes="assertion:MountedResidentTextEcho assertion:ResidentEchoConnection"/> */
+    admitRestoredResourceRoute(id, owner, lease) {
+      const route = routes.get(id);
+      requireValue(route && route.definition === owner.definition && route.instanceId === owner.id &&
+        lease.stored && !lease.closed && route.key === lease.key &&
+        route.document.owner === lease.owner && route.document.id === lease.root.id,
+      'The restored route does not identify this active Document lease');
+      attachLeaseToResourceRoute(lease, id);
     },
     claimLegacyRoute(id, owner) {
       const route = routes.get(id);

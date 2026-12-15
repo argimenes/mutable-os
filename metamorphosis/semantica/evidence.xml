@@ -2139,4 +2139,22 @@
     <observed>All fourteen tests passed. Reopen preserved the reference while its source was absent and later exact reading did not revive live authority. Rebuild and queries prepared zero saved Block editions until an Originator read requested one. Stock Save replaced the inverse match. Changed and competing native files were identified as stale or ambiguous.</observed>
     <limitations>Headless native schema 1 and 2 fixtures on a small disposable Cabinet. Runtime-free discovery was verified in the actual host path. Edition build counts and source-level work bounds do not establish representative filesystem latency.</limitations>
   </record>
+  <record id="TransclusionIIIMountedControl" kind="reported-execution" revision="70f269953febee4d641ad605d73b22dbe69afa99" producer="CodexAgent" locator="verification/transclusion-iii/baseline.tap" result="fail">
+    <contradicts ref="scenario:TransclusionIII.MountedSourceDelivery" />
+    <contradicts ref="scenario:TransclusionIII.MountedAuthoringAuthority" />
+    <contradicts ref="scenario:TransclusionIII.MountedOccurrenceRetirement" />
+    <procedure>Run the mounted candidate fixture against the accepted Transclusion II integration without changing its stock Flint or native runtime sources.</procedure>
+    <expected>Flint mounts only scoped native Echo input and admits an intentional same-Document Text binding.</expected>
+    <observed>A borrowed mounted Text forwarded unrestricted native Undo. No Gateway offer was issued by that path. Flint rejected same-Document binding insertion.</observed>
+    <limitations>The existing borrowed mount could already deliver native Text and Standoff. The controls distinguish scoped authority and same-Document insertion.</limitations>
+  </record>
+  <record id="TransclusionIIIMountedWitness" kind="reported-execution" revision="a61601c28d8b31745a72fa30901573c6b04b9295" producer="CodexAgent" locator="verification/transclusion-iii/candidate.tap" result="pass">
+    <supports ref="scenario:TransclusionIII.MountedSourceDelivery" />
+    <supports ref="scenario:TransclusionIII.MountedAuthoringAuthority" />
+    <supports ref="scenario:TransclusionIII.MountedOccurrenceRetirement" />
+    <procedure>Run three mounted Flint native input fixtures and fourteen existing nearest regressions in Node 22.12.0.</procedure>
+    <expected>Mounted edits arrive under a current native Echo. Source updates and replay reach independent occurrences. Unhoisting and route expiry affect only eligible access.</expected>
+    <observed>All seventeen selected tests passed. Actual mounted input and mark creation advanced the Originator. Native replay and read-only source delivery remained coherent. Unhoisting a receiving mount left its peer live. Cold restoration acquired a fresh connection and an old one could not author. The bounded input observation charged zero additional full text and mark-inventory reads and zero storage calls.</observed>
+    <limitations>Disposable Cabinet storage and DOM fixtures test occurrence lifetimes and native range endpoints. The qualification supplies no independent browser timing or viewport measurement.</limitations>
+  </record>
 </evidence>

@@ -54,6 +54,14 @@ export function createDocumentGateway(resources: ParticipantResources):
         if (!resources.borrowBlockSource) throw Error('Document source reading unavailable');
         return resources.borrowBlockSource(receiver, source, scope);
       },
+      connectBlockEcho(request) {
+        requireDeliveredClient(request.source);
+        requireDeliveredClient(request.receiver);
+        const lifetime = AbortSignal.any([signal, request.lifetime]);
+        lifetime.throwIfAborted();
+        if (!resources.connectBlockEcho) throw Error('Resident Echo unavailable');
+        return resources.connectBlockEcho({ ...request, lifetime });
+      },
       abandonRoute(owner, route) {
         signal.throwIfAborted();
         if (owner !== grant) throw Error('Document route belongs to a different Application');

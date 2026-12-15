@@ -292,6 +292,12 @@ select {
 .folio output {
   display: none;
 }
+/* The dependent Text editor exposes its local mark actions and input refusal
+   feedback here. The receiving Window's document controls retain their scope. */
+.folio .resident-text-echo .tools:not(:empty),
+.folio .resident-text-echo output:not(:empty) {
+  display: block;
+}
 .standoff-drawing {
   pointer-events: none;
 }

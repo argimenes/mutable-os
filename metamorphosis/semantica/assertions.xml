@@ -1958,4 +1958,10 @@
     <when>A verified native installation changes a binding, or a consumer asks for a saved relationship or source.</when>
     <ensures>The current relation and source data agree with the qualified observed file generations. A newer verified installation supersedes old contributions. Changed files, competing owners and incomplete coverage withhold current data. Saved information describes a verified saved edition independently of unsaved writer state, live offers, leases and permission.</ensures>
   </assertion>
+  <assertion id="MountedResidentTextEcho" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/transclusion-iii.xml#MountedResidentTextEcho">
+    <scope>Ordinary resident Text Echoes in mounted native Document presentations under an eligible Workspace.</scope>
+    <when>A receiving binding hoists eligible Text, submits supported input, follows native deltas or retires.</when>
+    <ensures>Use a current resident Echo for accepted Text and local Standoff creation, source delivery and authoring admission. Preserve native coordinates, source-owned revision, dirty state and history. Source Undo and Redo propagate as native deltas. The occurrence owns its input, selection, geometry and disposers.</ensures>
+    <ensures>Unhoist expires the dependent access without deleting the receiving binding or retiring peer occurrences. A later mount and a restored Workspace route require new checks on the current lease and offer. An unavailable source leaves the exact persisted relationship intact.</ensures>
+  </assertion>
 </assertions>

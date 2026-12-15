@@ -136,6 +136,11 @@ export interface TextSurface {
 export interface TextViewOptions {
   /** Present live source deltas without an input gateway, authoring tools or native editable surface. */
   readOnly?: boolean;
+  /** Offer replacement and local mark creation without removal or owner history controls. */
+  restrictedCommands?: boolean;
+  /** Recheck narrow live write access on focus or refusal. Admission remains
+   * with the source and can still refuse the proposed edit. */
+  permitsMountedEditing?: () => boolean;
   /** Use a shaped horizontal CSS-pixel column for vertical entry into another Text Block.
    * Older consumers can continue requesting their scalar-gap transfer policy. */
   navigationScrollport?:HTMLElement;
@@ -254,6 +259,17 @@ export function mountText(
   const list = article.querySelector('ul')!;
   const status = article.querySelector('output')!;
   const events = new AbortController();
+  /** Reflect a permanent downgrade when the user enters the surface or a
+   * proposed edit is refused. Keep the existing read and selection projection. */
+  function reflectScopedPermission() {
+    if (options.permitsMountedEditing?.() !== false) return;
+    editableSurface.setAttribute('contenteditable', 'false');
+    editableSurface.setAttribute('aria-readonly', 'true');
+    editableSurface.tabIndex = 0;
+    for (const button of toolbar.querySelectorAll('button')) button.disabled = true;
+  }
+  if (options.permitsMountedEditing)
+    editableSurface.addEventListener('focus', reflectScopedPermission, { signal: events.signal });
   const styleByType = new Map(styles.map((style) => [style.type.key, style]));
   const rangeInspector = mountRangeInspector(list, editor, styleByType, events.signal);
   const highlightsByMark = new Map<
@@ -383,6 +399,7 @@ export function mountText(
     editor,
     (message) => {
       status.textContent = message;
+      reflectScopedPermission();
     },
     rebuildHighlightsAndInspector,
     {
@@ -501,7 +518,7 @@ export function mountText(
     );
     toolbar.append(el);
   }
-  if (input) list.addEventListener(
+  if (input && !options.restrictedCommands) list.addEventListener(
     'click',
     (event) => {
       const target = event.target;
@@ -544,7 +561,7 @@ export function mountText(
       );
     });
   }
-  if (input) for (const kind of ['undo', 'redo'] as const) {
+  if (input && !options.restrictedCommands) for (const kind of ['undo', 'redo'] as const) {
     appendToolbarButton(kind === 'undo' ? 'Undo' : 'Redo', () => input.history(kind));
   }
   function refreshHistoryAndDirtyIndicators() {

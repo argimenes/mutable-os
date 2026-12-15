@@ -17,7 +17,7 @@ import type { SavedReceipt } from './command-contracts.mts';
 import type { LeasedStandoff, Resource } from './resource-contracts.mts';
 import type { ResolvedCommandTarget } from './commands.mts';
 import { commandKey, refusal } from './commands.mts';
-import type { EchoIntent } from './transclusion.mts';
+import type { EchoEditOrigin, EchoIntent } from './transclusion.mts';
 
 /** Private lease adaptor borrowed by the Workspace Gateway for one admitted Text. */
 export interface LeasedTextOriginator {
@@ -28,7 +28,8 @@ export interface LeasedTextOriginator {
   /** Query Standoff anchored on this Text. */
   queryStandoff(query: SegmentQuery): readonly SegmentHit[];
   /** Invoke the native replace registration with the connection's final admission guard. */
-  replace(intent: Extract<EchoIntent, { kind: 'replace' }>, revision: number, admit: () => void): Receipt;
+  replace(intent: Extract<EchoIntent, { kind: 'replace' }>, revision: number,
+    admit: () => void, origin?: EchoEditOrigin): Receipt;
   /** Admit a Block-owned property under the native Standoff writer's final guard. */
   createProperty(intent: Extract<EchoIntent, { kind: 'createProperty' }>, revision: number,
     admit: () => void): Receipt & { readonly property: number };
@@ -483,11 +484,11 @@ export function createResidentLease(
       editor,
       canEdit: () => context.permits('edit'),
       queryStandoff: query => semantics.query(target.id, query),
-      replace({ start, end, text }, revision, admit) {
+      replace({ start, end, text }, revision, admit, origin) {
         return requireWriterReceipt(commands.dispatch({
           key: commandKey('replace'), primitive: 'replace', args: { start, end, text },
           expected: { epoch: resident.epoch, revision },
-        }, context, { current: admit }));
+        }, context, { current: admit, origin }));
       },
       createProperty({ type, value, meta, anchor }, revision, admit) {
         return dispatchLeasedStandoff({

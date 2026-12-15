@@ -103,6 +103,7 @@ export function createRouteOwnership() {
           throw Error('The restored filename now identifies another Document');
         /* <site id="route.claim-legacy" contributes="concept:LegacyRouteClaim"/> */
         if (record.legacy) cabinet.workspace.claimLegacyRoute(record.id, owner);
+        cabinet.workspace.admitRestoredResourceRoute(record.id, owner, lease);
       } else if (!routeId) {
         /* <site id="route.commit-new" contributes="concept:DurableRouteCreation assertion:FirstSaveAdmission"/> */
         routeId = cabinet.workspace.addResourceRoute(owner, lease);
