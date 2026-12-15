@@ -2085,4 +2085,22 @@
     <observed>Current stock Save has conditional file publication and an optional Workspace route, with no native saved-search edition publication. Save As is expressly unavailable. The retained SQL saved indexer belongs to a separate host.</observed>
     <limitations>This source observation identifies an outstanding requirement. It is not a test of a Save As operation, a stock SQL collision or the contents of a user Cabinet.</limitations>
   </record>
+  <record id="IdentityRealignmentIIControl" kind="reported-execution" revision="f3026eb3b91f7b994b12f8d05476e8f337d0f0a6" producer="CodexAgent" locator="verification/identity-realignment-ii/baseline.tap" result="fail">
+    <contradicts ref="scenario:IdentityRealignmentII.LegacyAndCanonicalRoot" />
+    <contradicts ref="scenario:IdentityRealignmentII.SavedEditionRecovery" />
+    <contradicts ref="scenario:ContextMenu.DerivedDocument" />
+    <procedure>Overlay the candidate's three public and stock-path fixtures on the accepted discovery tree.</procedure>
+    <expected>Fresh canonical root, native independent Save As and exact verified stock edition lookup through the approved paths.</expected>
+    <observed>Legacy Save and reopen ran before the fresh root mismatch. Flint lacked the Save As file command and the stock Cabinet dispatcher lacked the saved Block lookup operation.</observed>
+    <limitations>Disposable native source and fixture overlay. Temporary source paths and trailing whitespace were normalised in TAP.</limitations>
+  </record>
+  <record id="IdentityRealignmentIINativeWitness" kind="reported-execution" revision="077486c0c412e417ac46dcc45d6593a23589c37a" producer="CodexAgent" locator="verification/identity-realignment-ii/candidate.tap" result="pass">
+    <supports ref="scenario:IdentityRealignmentII.LegacyAndCanonicalRoot" />
+    <supports ref="scenario:IdentityRealignmentII.SavedEditionRecovery" />
+    <supports ref="scenario:ContextMenu.DerivedDocument" />
+    <procedure>Run three approved native witnesses and 19 existing changed-boundary checks in Node 22.12.0. Check TypeScript, build the stock Mutable application and validate Semantica.</procedure>
+    <expected>Native legacy spelling survives. Fresh and derived Documents use canonical roots. Save As preserves authored state and independently meaningful references. Exact saved publication recovers from failure and refuses superseded results.</expected>
+    <observed>All 22 checks passed, including the ordinary-input work bound. Flint Save As installed an independent valid Document and refused replacement of an occupied target. A failed edition was stale despite an acknowledged file write, verified retry recovered coverage, and a later Save suppressed an older completion.</observed>
+    <limitations>Headless stock command and file service with a disposable Cabinet and supported native providers. No mounted Save As journey, real Cabinet, retained SQL change or inverse transclusion coverage.</limitations>
+  </record>
 </evidence>

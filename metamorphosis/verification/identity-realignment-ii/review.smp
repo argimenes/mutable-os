@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Owner-qualified identity: ../../ontology/glossary.md#concept-owner-qualified-identity.
+     Derivation: ../../ontology/glossary.md#term-derivation.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="IdentityRealignmentII-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="IDENTITY-REALIGNMENT-II-001" phase="review">
+  <semanticate:baseline role="accepted-discovery" repository="argimenes/mutable-os" revision="a4707829889b6d270c3ff7e72e9358f28f550cab"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="f3026eb3b91f7b994b12f8d05476e8f337d0f0a6" tag="identity-realignment-i"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="077486c0c412e417ac46dcc45d6593a23589c37a"/>
+
+  <semanticate:acknowledgement id="IdentityRealignmentII-Authority" inResponseTo="IDENTITY-REALIGNMENT-II-001">
+    <semanticate:authority>The Human Architect's “Approved. Let's do it.”, recorded in the 15 December 2026 commission, authorises discovery consolidation, decisions A–D and the three-witness construction and qualification scope.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="IdentityRealignmentII-Reading" inResponseTo="RequirementsReading">
+    <semanticate:meaning>Use the existing owner as the canonical external Document ID and preserve the stored native root address. Fresh and derived files give the root the new canonical GUID. Reuse the existing saved Block SDK to publish verified editions after native writes. Save As preserves supported authored and independently meaningful references while issuing a separate writer. Resident Transclusion I remains a separate commission.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="IdentityRealignmentII-DiscoveryConsolidation" inResponseTo="ConsolidateIdentityDiscovery" state="delivered">
+    <semanticate:outcome>Merge 5635f2f23715056c06cde610e676c7ad77626e79 preserves the accepted discovery tree. Remote main and the annotated identity-realignment-i tag identify checkpoint f3026eb3. Ordinary Semantica and diff checks passed.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/identity-realignment-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="IdentityRealignmentII-NativeConstruction" inResponseTo="ConstructIdentityRealignmentII" state="delivered">
+    <semanticate:outcome>Legacy owner A and local root doc survive reopen and ordinary Save. Fresh and derived files use the new canonical GUID for both owner and root. Native Save As captures the dirty revision under the invoking lease, installs a separate exclusive binding and stores provider-validated derivedFrom in the derivative root's data. A copied external binding to A/text still names A/text. The internal owned edge stays within the derivative. Flint opens the result through its existing tab and resource authority.</semanticate:outcome>
+    <semanticate:outcome>Stock native saves publish qualified editions from the verified installed file generation. Exact lookup opens no runtime. Stale data is withheld from current lookup. A failed or superseded edition has its own outcome, and an explicit token-verified retry can rebuild it without rewriting the file.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/identity-realignment-ii/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/identity-realignment-ii/design.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/identity-realignment-ii.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="IdentityRealignmentII-Qualification" inResponseTo="ThreeWitnessBudget" state="observed" locator="README.md#qualification-and-disposition">
+    <semanticate:record>On the accepted baseline the three fixtures found a literal fresh root, missing Flint Save As operation and missing stock saved Block route. At 077486c0c412e417ac46dcc45d6593a23589c37a all three and 19 selected native checks passed. TypeScript, the Mutable bundle and structural Semantica checks passed. The existing bounded-work check still found no extra discovery, snapshot or topology work during input.</semanticate:record>
+    <semanticate:limitation>Save As accepts a saved native source in the active Cabinet. Unsupported provider payloads or relocation that would change a relative asset are refused. Edition coverage is activation-local and exact lookup only. The stock command was exercised through its real file-command, resource and host path with a disposable Cabinet and headless presentation callbacks. No real Cabinet or mounted Save As journey was qualified.</semanticate:limitation>
+    <semanticate:witness ref="evidence:IdentityRealignmentIIControl" revision="f3026eb3b91f7b994b12f8d05476e8f337d0f0a6" locator="baseline.tap"/>
+    <semanticate:witness ref="evidence:IdentityRealignmentIINativeWitness" revision="077486c0c412e417ac46dcc45d6593a23589c37a" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="IdentityRealignmentII-IndependentAcceptance" inResponseTo="IDENTITY-REALIGNMENT-II-001" authority="Architect">
+    <semanticate:status>Submitted on review/identity-realignment-ii for independent acceptance of the native slice. DW-015 remains open pending that acceptance. DW-021 and DW-022 remain deferred. Transclusion I awaits its separately approved commission.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>
