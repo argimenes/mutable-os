@@ -1948,4 +1948,14 @@
     <when>The receiver presents a scoped intention at an expected source revision.</when>
     <ensures>Use the issuing lease and the Originator's admission, revision, transaction and history. Check source policy, exact target and both participants at the final boundary. Refusal preserves native and dependent state. Successful authoring belongs to the Originator's dirty state and history. A downgrade preserves eligible reading. A retired offer cannot author in a later lease epoch.</ensures>
   </assertion>
+  <assertion id="CabinetSavedTransclusionDiscovery" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-ii.xml#CabinetSavedTransclusionDiscovery">
+    <scope>Derived discovery of intentional receiving bindings in supported native saved Documents of one verified Cabinet.</scope>
+    <when>A headless consumer requests coverage reconstruction or saved inbound, outgoing or unresolved discovery.</when>
+    <ensures>Derive each match from a qualified authored binding and receiving placement in checked saved bytes. An explicit rebuild includes previously unobserved native files without acquiring any live source or receiver. Availability and absence are limited to the verified scope and reported coverage.</ensures>
+  </assertion>
+  <assertion id="CurrentSavedTransclusionEdition" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-ii.xml#CurrentSavedTransclusionEdition">
+    <scope>Saved receiving observations and exact saved Text Originator reads within one Cabinet activation.</scope>
+    <when>A verified native installation changes a binding, or a consumer asks for a saved relationship or source.</when>
+    <ensures>The current relation and source data agree with the qualified observed file generations. A newer verified installation supersedes old contributions. Changed files, competing owners and incomplete coverage withhold current data. Saved information describes a verified saved edition independently of unsaved writer state, live offers, leases and permission.</ensures>
+  </assertion>
 </assertions>

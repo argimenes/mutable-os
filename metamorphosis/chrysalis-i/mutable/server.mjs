@@ -131,10 +131,10 @@ const server = http.createServer(async (req, res) => {
       const checkSession = () => {
         if (session !== admittedSession)
           throw Object.assign(Error('Desktop session retired'), { code: 'unavailable' });
-        // A pending Adoption or Save As can receive cancellation through its own request.
-        // An admitted Save and acknowledged domain writes keep their existing policy.
-        if (['adopt', 'save-as'].includes(body.op) && res.destroyed)
-          throw Object.assign(Error('File publication request retired'), { code: 'unavailable' });
+        // Deferred derivation, Adoption and explicit discovery rebuild are cancellable
+        // before their commitment boundaries. An admitted ordinary Save can finish.
+        if (['adopt', 'save-as', 'rebuild-transclusion-index'].includes(body.op) && res.destroyed)
+          throw Object.assign(Error('Cabinet request retired'), { code: 'unavailable' });
       };
       const result = typeof body.op === 'string' && body.op.startsWith('identity-')
         ? await identity.request(body)

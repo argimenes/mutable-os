@@ -145,16 +145,22 @@ export function createSavedEditions(options: {
   }
 
   /** Read a known qualified address without acquiring the source runtime.
-   * Two verification steps bracket the detached row read. */
-  async function readSavedBlock(ref: Ref, annotated: boolean) {
+   * Two verification steps bracket the detached row read. When a discovery
+   * caller supplies an expected binding, only that location and token can serve. */
+  async function readSavedBlock(ref: Ref, annotated: boolean, expected?: {
+    /** Verified Cabinet-relative location of the inventory observation. */ key: string;
+    /** Exact file generation observed by the inventory. */ token: string;
+  }) {
     try {
       const match = await locateSavedEdition(ref.owner);
+      if (expected && (match?.key !== expected.key || match.token !== expected.token))
+        return { edition: { status: 'unavailable' } as SavedEditionCoverage };
       const edition = match?.edition;
       if (!edition || edition.token !== match?.token) return { edition: describeCoverage(match) };
       const reader = { async read(key: string) { return edition.rows.get(key); } };
       const block = await (annotated ? retrieveAnnotatedBlock(reader, ref) : retrieveSavedBlockDescriptor(reader, ref));
       const verified = await locateSavedEdition(ref.owner);
-      if (verified?.edition !== edition || verified.token !== edition.token)
+      if (verified?.edition !== edition || verified.key !== match.key || verified.token !== edition.token)
         return { edition: { status: 'unavailable' } as SavedEditionCoverage };
       return { edition: describeCoverage(verified), block };
     } catch {

@@ -14,6 +14,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { localFolder } from '../host/folder.mjs';
 import {
+  digest,
   openCabinetDirectory,
   relativeMediaName,
   selectLocalFile,
@@ -26,12 +27,47 @@ import {
 import { parseFile } from '../application/profile.mts';
 import { admitDocumentImage } from '../application/document.mts';
 import { createSavedEditions } from '../host/saved-editions.mts';
+import { createSavedTransclusions, defaultSavedTransclusionEntryBudget } from '../host/saved-transclusions.mts';
+import { isBlockBindingAddress } from '../extensions/block-binding.mts';
 import { prepareDocumentDerivation } from '../host/document-derivation.mjs';
 import { parseMediaJson, mediaServices, requireMediaProviders, interpretDocument } from '../media/convert.mjs';
 import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 const execute = promisify(execFile);
 const systemKeys = new Set(['workspace.json', 'desktop.json']);
 const referenceTypes = new Set(readableTypes(editionProperties.entityReference));
+
+/** Check the native wire profile and installed types without constructing a
+ * Document. Keep a plausible owner from unsupported native data so a competing
+ * filename cannot be mistaken for an independently verified saved source. */
+function inspectSavedNativeDocument(bytes, registry) {
+  const envelope = JSON.parse(bytes);
+  if (envelope?.format !== 'mutable.chrysalis' || envelope.kind === 'workspace') return;
+  try {
+    parseMediaJson(bytes);
+    const file = parseFile(bytes, 'document');
+    requireMediaProviders(file, registry);
+    for (const block of file.blocks) {
+      const provider = registry.block(block.type);
+      const { text, ...settings } = block.data;
+      const textBearing = provider.capabilities.includes('standoff.text');
+      if (textBearing && (typeof text !== 'string' || !text.isWellFormed()))
+        throw Error('Invalid saved Text');
+      if (provider.validateData && provider.validateData(textBearing ? settings : block.data) !== true)
+        throw Error('Invalid Block settings');
+    }
+    return { file };
+  } catch {
+    return { unsupportedOwner: typeof envelope.owner === 'string' ? envelope.owner : undefined };
+  }
+}
+
+/** Accept only the installed scoped address shape. Its filename hint is never used
+ * to select a file. A foreign source may be reported by a saved reference. */
+function requireSavedAddress(source) {
+  if (!source || typeof source !== 'object' || !isBlockBindingAddress(source))
+    throw Error('Expected a Cabinet- and owner-qualified saved Originator');
+  return { ...source };
+}
 
 /** Normalise a saved file with the installed media interpreter. The rank and
  * half-open Block-local scalar extents identify candidate Property captures. */
@@ -321,6 +357,10 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       const disk = await localFolder(folder.root, (_, k) => folder.resolve(k, true));
       const system = await localFolder(folder.marker, () => folder.verifyRoot());
       const blockBindingScope = createHash('sha256').update('mutable/block-binding@1:' + folder.bindingIdentity).digest('hex');
+      function requireActive() {
+        if (!roots.has(id)) throw Error('Saved edition Cabinet retired');
+        folder.verifyRootAtCommit();
+      }
       const editions = createSavedEditions({
         registry,
         build: buildSavedEdition,
@@ -328,14 +368,25 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
           await folder.resolve(key, true);
           return disk.read(key);
         },
-        requireActive() {
-          if (!roots.has(id)) throw Error('Saved edition Cabinet retired');
-          folder.verifyRootAtCommit();
+        requireActive,
+      });
+      const transclusions = createSavedTransclusions({
+        scope: blockBindingScope,
+        editions,
+        requireActive,
+        inspect: bytes => inspectSavedNativeDocument(bytes, registry),
+        files: {
+          enumerate: folder.enumerate,
+          async read(key) {
+            await requireVerifiedBinding(folder, key);
+            await folder.resolve(key, true);
+            return disk.read(key);
+          },
         },
       });
       checkSession();
       roots.set(id, {
-        folder, disk, system, blockBindingScope, editions,
+        folder, disk, system, blockBindingScope, editions, transclusions,
         // The role lives only for this server route or until explicit release.
         knowledgeTickets: new Map(),
         // Counts newly committed Knowledge notices on this route, excluding
@@ -368,6 +419,25 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     const { folder, disk, system } = root;
     await folder.verifyRoot();
     if (op.startsWith('knowledge-')) return dispatchKnowledgeRequest(root, body, checkSession, identity);
+    if (op === 'rebuild-transclusion-index' || op === 'saved-transclusions' || op === 'saved-originator') {
+      if (body.scope !== root.blockBindingScope) throw Error('Expected the active Cabinet scope');
+      checkSession();
+      if (op === 'rebuild-transclusion-index') {
+        const { maxEntries = defaultSavedTransclusionEntryBudget } = body;
+        if (!Number.isSafeInteger(maxEntries) || maxEntries <= 0)
+          throw Error('Expected a positive Cabinet rebuild entry budget');
+        return root.transclusions.rebuild(maxEntries, checkSession);
+      }
+      if (op === 'saved-originator')
+        return root.transclusions.readOriginator(requireSavedAddress(body.source), body.annotated === true);
+      const { query } = body;
+      if (query?.kind === 'inbound')
+        return root.transclusions.discover({ kind: 'inbound', source: requireSavedAddress(query.source) });
+      if (query?.kind === 'outgoing' && typeof query.owner === 'string' && query.owner.length)
+        return root.transclusions.discover({ kind: 'outgoing', owner: query.owner });
+      if (query?.kind === 'unresolved') return root.transclusions.discover({ kind: 'unresolved' });
+      throw Error('Expected a saved Transclusion query');
+    }
     if (op === 'saved-block') {
       const { ref } = body;
       if (!ref || typeof ref.owner !== 'string' || typeof ref.id !== 'string')
@@ -419,11 +489,13 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         folder, registry, cabinet: root.blockBindingScope, from, key,
       });
       await root.editions.requireUnambiguousBinding(from.owner, from.key);
-      const installed = await disk.replace(key, null, derivative.bytes, () => {
-        checkSession();
-        if (roots.get(body.root) !== root) throw Error('Save As Cabinet retired');
-        derivative.admitInstallation();
-      });
+      const installed = await root.transclusions.followInstallation(key, () =>
+        disk.replace(key, null, derivative.bytes, () => {
+          checkSession();
+          if (roots.get(body.root) !== root) throw Error('Save As Cabinet retired');
+          derivative.admitInstallation();
+        }),
+      );
       const edition = await root.editions.publishSavedEdition(key, derivative.owner, installed.token);
       return { ...installed, key, owner: derivative.owner, edition };
     }
@@ -451,7 +523,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         requireMediaProviders(original, registry);
         if (original.owner !== native.owner) throw Error('Destination Document identity changed');
       }
-      const installed = await disk.replace(key, expected, bytes);
+      const installed = await root.transclusions.followInstallation(key, () => disk.replace(key, expected, bytes));
       const edition = await root.editions.publishSavedEdition(key, native.owner, installed.token);
       return { ...installed, edition };
     }
@@ -475,9 +547,13 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     admitAdoptionInstallation();
     /* <site id="service.admit-adoption-installation" contributes="assertion:DocumentNegotiationAndLeaseIndependence"/> */
-    return publishAdoptedImage(folder, key, bytes, dependencies, () =>
-      disk.replace(key, null, bytes, admitAdoptionInstallation),
-    ).then(() => true);
+    await root.transclusions.followInstallation(key, async () => {
+      await publishAdoptedImage(folder, key, bytes, dependencies, () =>
+        disk.replace(key, null, bytes, admitAdoptionInstallation),
+      );
+      return { token: digest(bytes) };
+    });
+    return true;
   }
   return Object.assign(dispatchFileRequest, {
     retireKnowledge() {

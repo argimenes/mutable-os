@@ -18,6 +18,13 @@ import type {
 import type { Ref, InstalledVocabulary, RetrievedBlock, RetrievedBlockDescriptor } from '../sdk.ts';
 import type { SavedEditionCoverage } from '../host/saved-editions.mts';
 import type {
+  SavedOriginatorRead, SavedTransclusionCoverage, SavedTransclusionDiscovery, SavedTransclusionQuery,
+} from '../host/saved-transclusions.mts';
+import type { BlockBindingAddress } from '../extensions/block-binding.mts';
+export type {
+  SavedOriginatorRead, SavedTransclusionCoverage, SavedTransclusionDiscovery, SavedTransclusionMatch, SavedTransclusionQuery,
+} from '../host/saved-transclusions.mts';
+import type {
   ApplicationGrant,
   Arrangement,
   createApplicationHost,
@@ -65,6 +72,9 @@ interface CabinetReplies {
     /** Exact requested data when present in the current edition. */ block?: RetrievedBlock | RetrievedBlockDescriptor;
   };
   /** Coverage after an explicit build from a verified stored generation. */ 'retry-saved-edition': SavedEditionCoverage;
+  /** Coverage of an explicit inventory of saved native Transclusion. */ 'rebuild-transclusion-index': SavedTransclusionCoverage;
+  /** Observed receiving relationships with source and generation status. */ 'saved-transclusions': SavedTransclusionDiscovery;
+  /** Exact supported saved Text from the verified source edition. */ 'saved-originator': SavedOriginatorRead;
   /** Immediate children of one folder. */ list: CabinetEntry[];
 }
 export interface DerivedSaveReceipt extends StoredReceipt {
@@ -77,15 +87,32 @@ export interface CabinetTransport {
     K extends keyof CabinetReplies,
   >(
     op: K,
-    body?: Record<string, unknown>,
-    /** Optional operation lifetime relayed by the transport. Adoption must
-     * check it before installing its destination and suppress late delivery. */
-    negotiation?: AbortSignal,
+    /** Typed body for saved Transclusion operations and an optional negotiation signal.
+     * Adopt, Save As and explicit rebuild can retire before their commitment boundary. */
+    ...request: K extends keyof SavedTransclusionRequests
+      ? [body: SavedTransclusionRequests[K], negotiation?: AbortSignal]
+      : [body?: Record<string, unknown>, negotiation?: AbortSignal]
   ): Promise<CabinetReplies[K]>;
   /** Bind conditional reads and replacements to one root and namespace. */ storage(
     root: string,
     system?: boolean,
   ): StorageProvider;
+}
+
+interface SavedTransclusionScope {
+  /** Route issued for the active Cabinet. */ root: string;
+  /** Cabinet namespace against which owner identities are interpreted. */ scope: string;
+}
+interface SavedTransclusionRequests {
+  /** Capture coverage by explicit traversal of the selected Cabinet. */
+  'rebuild-transclusion-index': SavedTransclusionScope & {
+    /** Maximum entries to classify in this request. An omitted value uses the host default. */
+    maxEntries?: number;
+  };
+  /** Ask about one exact source, receiving owner or known unresolved relationships. */
+  'saved-transclusions': SavedTransclusionScope & { query: SavedTransclusionQuery };
+  /** Read one exact Text, with optional content and Standoff rather than only its descriptor. */
+  'saved-originator': SavedTransclusionScope & { source: BlockBindingAddress; annotated?: boolean };
 }
 export interface PreparedCabinet extends RootGrant {
   /** Authoritative Workspace routes, loaded before publishing an incoming Cabinet. */ workspace: Workspace;
