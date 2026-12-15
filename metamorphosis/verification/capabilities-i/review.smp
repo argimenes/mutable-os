@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Capability: ../../ontology/glossary.md#term-capability.
+     Grant: ../../ontology/glossary.md#term-grant. Lease: ../../ontology/glossary.md#term-lease.
+     Source revision: ../../ontology/glossary.md#term-source-revision. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="CapabilitiesI-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="CAPABILITIES-I-001" phase="review">
+  <semanticate:baseline role="accepted-trunk" repository="argimenes/mutable-os" revision="0c034571f1b77a1f423ce105835f7991550ecba2" tag="ontogenesis-i-discovery"/>
+  <semanticate:baseline role="prior-ontogenesis-witness" repository="argimenes/mutable-os" revision="e155963cf1a1f8a781929bcfb7d91f01efd926ce"/>
+  <semanticate:baseline role="accepted-context-menu-executable" repository="argimenes/mutable-os" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54"/>
+  <semanticate:baseline role="superseded-context-menu-historical-review" repository="argimenes/mutable-os" revision="08ab3c948a69fd7108399d3ce69f210d08956c27" tag="archive/context-menu-i-pr-23"/>
+
+  <semanticate:acknowledgement id="CapabilitiesI-Authority" inResponseTo="CAPABILITIES-I-001">
+    <semanticate:authority>Human Architect, workspace conversation, 15 December 2026. “Your requirements reading is correct. Please use the attached CAPABILITIES-I-001 Semanticate commission as the authoritative brief.” The reply authorises discovery and proportionate realignment assessment from the consolidated baseline, names the four future consumers and requires independent architectural review before implementation.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="CapabilitiesI-Reading" inResponseTo="RequirementsReading">
+    <semanticate:meaning>Find what Mutable already declares and describes, which live provider can supply a typed interface, how a consumer obtains it and what makes the grant or connection expire. Follow real Block, Document, Application, Graph, Instrument and agent operations. Then identify what Loom, Transclusion Gateway, Probes and Agents Gateway can reuse, which gaps are real and the smallest step worth reviewing. This is discovery. Runtime design, construction and qualification need separate authority.</semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:assessment id="CapabilitiesI-Baseline" inResponseTo="BaselineAndAuthority" disposition="already-satisfied">
+    <semanticate:obligation>Pin the accepted implementation and the authority of prior evidence.</semanticate:obligation>
+    <semanticate:basis>Accepted remote and local main agreed at 0c034571. Ontogenesis I supplied the historical headless observations. Context Menu I Construction, Annotation Editing I and Persistent Inquiry I are accepted. The superseded Context Menu PR remains a historical archive. No Semantic Lens implementation was established from the available branches or the roadmap.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="CapabilitiesI-Metadata" inResponseTo="MapExistingCapabilityArchitecture" disposition="already-satisfied">
+    <semanticate:obligation>Reuse existing machine-readable descriptions at their admitted boundaries.</semanticate:obligation>
+    <semanticate:basis>Application discovery derives detached declarations from definitions without starting providers. Command discovery and describe return versioned schema and availability values for an eligible target. Data-only contextual offers and callable factories have distinct publication contracts. The inventory identifies where typed local interfaces lack a portable operation description.</semanticate:basis>
+    <semanticate:bind ref="assertion:ResidentServiceRegistration"/>
+    <semanticate:bind ref="assertion:ContextMenuInvocationIdentity"/>
+    <semanticate:witness ref="evidence:CMIInvocationAndRetirementWitness" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54" locator="../context-menu-i-construction/review.md#four-witness-groups"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="CapabilitiesI-PortAcquisition" inResponseTo="DiscoverCallableAccessAndLifetimes" disposition="already-satisfied">
+    <semanticate:obligation>Trace real typed access, independent scopes, retirement and headless authored operations.</semanticate:obligation>
+    <semanticate:basis>Scry borrows a passage port from the selected occurrence and a separately ready Graph reader. Each is guarded under its own generation and relevant request/authority lifetime. The Document Gateway preserves independently admitted client leases while refusing retired negotiations. The native owner writer offers headless Text and Standoff operations, and presentation-geometry access has its own occurrence lifetime.</semanticate:basis>
+    <semanticate:bind ref="assertion:ResidentServiceConsumerIndependence"/>
+    <semanticate:bind ref="assertion:ServiceRequiredAcquisitionReadiness"/>
+    <semanticate:bind ref="assertion:DocumentNegotiationAndLeaseIndependence"/>
+    <semanticate:witness ref="evidence:ResidentFoundationIIIA1CheckedPort" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" locator="../../semantica/evidence.xml#L1109"/>
+    <semanticate:witness ref="evidence:ResidentFoundationIIIA1DocumentAuthority" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" locator="../../semantica/evidence.xml#L1128"/>
+    <semanticate:witness ref="evidence:ResidentFoundationIIIA1ComposedRetirement" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" locator="../../semantica/evidence.xml#L1135"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="CapabilitiesI-NativeTypologyEnumeration" inResponseTo="RealignmentAssessment" disposition="change-needed">
+    <semanticate:obligation>Expose a portable view of installed Block typologies if the Architect confirms required pre-admission enumeration for a concrete consumer.</semanticate:obligation>
+    <semanticate:basis>The accepted Chrysalis registry resolves exact definitions and defaults, without a public detached enumeration operation. Existing Application and command descriptions offer independent premises for deriving metadata from already validated definitions. A compatible headless consumer inspecting a saved Block whose provider is unavailable separates descriptor metadata from current readiness. Prefer a small owner-produced view to a shadow catalogue or a new service. SDK change and related qualification require separate authority.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="CapabilitiesI-OptionalDiscovery" inResponseTo="AssessRoadmapConsumers" disposition="investigate">
+    <semanticate:obligation>Determine whether a selected Probe or other client needs discovery before residency or notification when an optional port becomes available.</semanticate:obligation>
+    <semanticate:basis>Optional declarations currently describe intent and do not impose readiness. A caller can try a new borrow later. The Minimap already handles missing per-Block geometry in a live occurrence. Headless topology and local events exist. Cross-provider matching, observation and reacquisition need a real caller and scoped rules before any further generalisation.</semanticate:basis>
+    <semanticate:witness ref="evidence:AEIStockDrawer" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" locator="../annotation-editing-i/review.md#stock-drawer"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="CapabilitiesI-DependentAuthority" inResponseTo="AssessRoadmapConsumers" disposition="deferred">
+    <semanticate:obligation>Establish source-granted editing for later Transclusion and external authoring authority for Agent Access within their respective commissions.</semanticate:obligation>
+    <semanticate:basis>Existing Flint bindings reuse an eligible writer or borrow an exact source read-only, and the stock agent can propose a scoped annotation that a human separately admits. Neither witness establishes a general delegable writer, remote grant or published operation catalogue. Keep existing owners, scoped events, conditional revisions, manual Save and outcome reporting when assessing a concrete dependent use.</semanticate:basis>
+    <semanticate:bind ref="assertion:RealignmentBindingPersistenceContinuity"/>
+    <semanticate:bind ref="assertion:AgentExecutionAndReviewSeparation"/>
+    <semanticate:bind ref="assertion:AgentExtensionRegistrationContinuity"/>
+    <semanticate:witness ref="evidence:RealignmentLocalBindings" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" locator="../../semantica/evidence.xml#L1401"/>
+    <semanticate:witness ref="evidence:EmergenceIIID1IndependentTaskRetirement" revision="380554c5b16ec117dfad8a8c6399b6aed2a9742a" locator="../../semantica/evidence.xml#L1365"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="CapabilitiesI-QualificationScope" inResponseTo="QualificationReserved" disposition="deferred">
+    <semanticate:obligation>Qualify an implementation only after a future scope and plan are approved.</semanticate:obligation>
+    <semanticate:basis>Capabilities I inspected pinned source and consulted existing evidence. No runtime execution, benchmark or new qualification was undertaken. There is no portable external authority or generalized optional reacquisition claim. The candidate discriminators in the report remain for independent review.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="CapabilitiesI-Delivery" inResponseTo="DiscoveryDelivery" state="delivered">
+    <semanticate:outcome>Submitted the integrated inventory, call chains, roadmap assessment, constitutional flags and open decisions. Existing runtime, persistence, SDK and adopted registers retain their current provisions.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/capabilities-i/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/capabilities-i/commission.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/capabilities-i/review.smp"/>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="CapabilitiesI-IndependentReview" inResponseTo="CAPABILITIES-I-001" authority="Architect">
+    <semanticate:status>Submitted for independent architectural review. Choose whether to retain existing access as sufficient for the next caller, or separately approve the bounded metadata requirement for Capabilities II. Source-granted transclusion edits, external agent authority and optional-port notification remain open where needed.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>
