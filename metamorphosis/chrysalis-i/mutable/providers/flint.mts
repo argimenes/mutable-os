@@ -20,6 +20,7 @@ import { action, report } from '../ui.mjs';
 import { decorateControl } from '../icons.mjs';
 import { mountFlintWindow } from './flint-window.mts';
 import { createFlintTabs } from './flint-tabs.mts';
+import { flintPaneLimit } from './flint-panes.mts';
 import { createFlintFileCommands } from './flint-files.mts';
 import { mountFlintInkAuthoring } from './flint-ink-authoring.mts';
 import { createAnnotationDrawer } from '../annotation-drawer/controller.mts';
@@ -229,6 +230,37 @@ export function flintDefinition(
       );
       control('Undo', 'history.undo', () => history('undo'));
       control('Redo', 'history.redo', () => history('redo'));
+      const splitControls = toolbar.ownerDocument.createElement('details');
+      splitControls.className = 'flint-split-controls';
+      const splitMenu = toolbar.ownerDocument.createElement('summary');
+      splitMenu.textContent = 'Split view';
+      splitControls.append(splitMenu);
+      const canSplit = () => tabs.hasSelection() && tabs.paneCount() < flintPaneLimit;
+      const hasPeers = () => tabs.paneCount() > 1;
+      const paneCommands = [
+        { label: 'Split side by side', key: 'reading.split-columns', run: () => tabs.addPane('columns'), available: canSplit },
+        { label: 'Split above and below', key: 'reading.split-rows', run: () => tabs.addPane('rows'), available: canSplit },
+        { label: 'Focus next pane', key: 'reading.focus-next-pane', run: tabs.focusNextPane, available: hasPeers },
+        { label: 'Close pane', key: 'reading.close-pane', run: tabs.closePane, available: hasPeers },
+      ];
+      const paneButtons = paneCommands.map(({ label, key, run, available }) => {
+        ctx.bind({ key, available, run: () => {
+          if (run()) ctx.selectContext();
+        } });
+        const button = action(label, async () => {
+          await ctx.execute(key);
+          refreshPaneControls();
+        });
+        button.onpointerdown = event => event.preventDefault();
+        splitControls.append(button);
+        return { button, available };
+      });
+      function refreshPaneControls() {
+        for (const { button, available } of paneButtons) button.disabled = !available();
+      }
+      splitControls.addEventListener('toggle', refreshPaneControls, { signal: ctx.signal });
+      splitControls.addEventListener('focusin', refreshPaneControls, { signal: ctx.signal });
+      toolbar.append(splitControls);
       for (const d of ctx.discover().filter((d) => d.requires?.length)) {
         const button = action(d.title, () => ctx.launch(d.key));
         button.onpointerdown = (e: PointerEvent) => e.preventDefault();

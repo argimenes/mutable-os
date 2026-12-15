@@ -17,6 +17,8 @@ interface MountedRow {
 export interface BlockViewport {
   /** Raise one exact logical child synchronously for an impending focus or inspection. */
   reveal(ref: Ref): boolean;
+  /** Retain the one root child that owns this pane's dormant input bookmark. */
+  keepReadingPosition(ref?: Ref): void;
   /** Reconcile the role's logical children after an authored topology change.
    * The release phase removes departed occurrences before another parent mounts them. */
   setChildren(children: readonly Ref[], releaseOnly?: boolean): void;
@@ -111,6 +113,8 @@ export function mountBlockViewport(options: {
   /** Half-open, zero-based sibling window last requested by viewport demand. */
   let windowStart = 0, windowEnd = 0;
   let requested: string | undefined;
+  /** Exact identity of the pane's retained input row, if any. */
+  let readingPosition: string | undefined;
   let composing: string | undefined;
   let dragOrigin: string | undefined;
   let inputPins = new Set<string>();
@@ -142,7 +146,7 @@ export function mountBlockViewport(options: {
     if (!active) return;
     const wanted = new Set<number>();
     for (let i = windowStart; i < Math.min(windowEnd, children.length); i++) wanted.add(i);
-    for (const key of [...inputPins, requested]) {
+    for (const key of [...inputPins, requested, readingPosition]) {
       const index = key === undefined ? undefined : ordinals.get(key);
       if (index !== undefined) wanted.add(index);
     }
@@ -287,6 +291,12 @@ export function mountBlockViewport(options: {
         scheduleDemand();
       });
       return true;
+    },
+    keepReadingPosition(ref) {
+      const key = ref && keyOf(ref);
+      if (!active || key === readingPosition) return;
+      readingPosition = key;
+      scheduleDemand();
     },
     close() {
       if (!active) return;

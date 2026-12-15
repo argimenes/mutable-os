@@ -1537,4 +1537,19 @@
     <when>Scroll both out of demand, change the Originator through its native writer and return.</when>
     <ensures>Old DOM ranges and the prior dependent connection retire. Rehoisting reads current source state with a fresh Echo. The receiving placement, authored Text/Standoff, revision, dirty state and history remain unchanged by viewport activity.</ensures>
   </scenario>
+  <scenario id="SplitViewI.SharedAuthorship" exercises="assertion:SplitViewSharedAuthorship assertion:MountedResidentTextEcho" boundary="coherence" origin="revisions/split-view-i.xml#SplitViewI.SharedAuthorship">
+    <given>Two Flint panes over one native Document client and a dormant directed selection.</given>
+    <when>Edit Text in one pane, replay history and create Standoff in the other.</when>
+    <ensures>Both panes show the accepted Text and Standoff. The dormant selection follows native edits. One lease, revision, history and authored dirty state account for the changes.</ensures>
+  </scenario>
+  <scenario id="SplitViewI.IndependentDemand" exercises="assertion:SplitViewSharedAuthorship assertion:ViewportWholeBlockPresentation" boundary="coherence" origin="revisions/split-view-i.xml#SplitViewI.IndependentDemand">
+    <given>Two visible sibling panes in a Document with more logical Blocks than fit.</given>
+    <when>Scroll independently, navigate into an absent child and switch active input between panes.</when>
+    <ensures>Each viewport maintains its own demand and input pins. Native logical navigation raises the eligible child and the selected pane's directed caret or selection restores without synchronising scroll.</ensures>
+  </scenario>
+  <scenario id="SplitViewI.PaneRetirement" exercises="assertion:SplitViewSharedAuthorship assertion:ViewportWholeBlockPresentation assertion:EchoPersistenceByReference" boundary="lifetime" origin="revisions/split-view-i.xml#SplitViewI.PaneRetirement">
+    <given>A single tab with an already mounted native Document showing a Text Block.</given>
+    <when>Use both two-pane arrangements, add panes to the initial limit of four and retire them while one survives.</when>
+    <ensures>Each removed occurrence retires independently. The original surviving mount and native Document remain active. Current authored content, Standoff, route and history survive pane-only operations.</ensures>
+  </scenario>
 </scenarios>

@@ -106,6 +106,8 @@ export interface EditionOptions extends EditionPresentationServices {
   echo?: ResidentEcho;
   /** Use whole-Block viewport demand in this native Document occurrence. */
   virtualizeDocument?: boolean;
+  /** Retain the last native input position while this pane is inactive. */
+  retainPanePosition?: boolean;
   /** Borrow one live source presentation under the publisher life and Cabinet scope. */
   blockBinding?: {
     observe(binding: Ref, address: BlockBindingAddress, mount: (source: BoundEditionPresentation) => () => void,
@@ -154,6 +156,8 @@ export interface MountedEdition {
   inspectSelection(): boolean;
   /** Last focused text Block for owner-authorised commands. */
   activeTarget(): Ref | undefined;
+  /** Restore the last eligible pane-local position without moving its scrollport. */
+  restorePanePosition(): boolean;
   /** Capture the current native scalar selection for a publisher-owned command. */
   captureSelection(signal: AbortSignal): PassageCapture;
   /** Focus one exact mounted source Block at its first scalar gap. */
@@ -203,19 +207,22 @@ export function mountEditionOccurrence(
   const typographicOccurrences = new Set<PresentationInspection>();
   const geometryBySurface = new WeakMap<HTMLElement, PresentationInspection>();
   let viewport: BlockViewport | undefined;
+  /** Find the native Document role child that owns this descendant's view. */
+  function findViewportChild(target: Ref): Ref | undefined {
+    let child = target;
+    for (let placement = lease.parent(child); placement; placement = lease.parent(child)) {
+      if (placement.parent.id === lease.root.id) return child;
+      child = placement.parent;
+    }
+  }
   /** Raise the owning root child for an explicitly requested logical target.
    * Nested topology stays with the native lease and its registered views. */
   function revealTextBlock(id: string) {
     const existing = surfaces.get(id);
     if (existing || !viewport) return existing;
-    let child = { owner: lease.owner, id };
-    for (let placement = lease.parent(child); placement; placement = lease.parent(child)) {
-      if (placement.parent.id === lease.root.id) {
-        viewport.reveal(child);
-        return surfaces.get(id);
-      }
-      child = placement.parent;
-    }
+    const child = findViewportChild({ owner: lease.owner, id });
+    if (child) viewport.reveal(child);
+    return surfaces.get(id);
   }
   /** Enumerate the authored Text and container references only for explicit
    * whole-edition instruments. Ordinary demand frames never call this. */
@@ -246,6 +253,8 @@ export function mountEditionOccurrence(
   const boundStandoff = new Map<string, Set<StandoffEditionSource>>();
   /** Reader owning the last text focus if it was inside a borrowed placement. */
   let focusedBoundStandoff: StandoffEditionSource | undefined;
+  /** Live dependent Edition that can restore its own pane-local input. */
+  let focusedBinding: MountedEdition | undefined;
   const view: EditionSource = {
     lease,
     scroll,
@@ -378,7 +387,8 @@ export function mountEditionOccurrence(
       const echo = context.echo!;
       return !echo.signal.aborted && echo.permission === 'read-write';
     }),
-    rememberSelectionOnBlur: !context.readOnly,
+    rememberSelectionOnBlur: !context.readOnly || context.retainPanePosition,
+    retainSelectionThroughEdits: context.retainPanePosition,
     navigationScrollport: scroll,
     clipboard: navigator.clipboard,
     presentation(inspection, id) {
@@ -406,6 +416,9 @@ export function mountEditionOccurrence(
       on('focus', () => {
         selected = s;
         focusedBoundStandoff = undefined;
+        focusedBinding = undefined;
+        if (context.retainPanePosition && viewport)
+          viewport.keepReadingPosition(findViewportChild(s.editor.target));
       });
       s.element.setAttribute('aria-keyshortcuts', 'Alt+Enter');
       if (!context.readOnly && !context.nativeReadOnly) context.bindTextSurface?.(s);
@@ -434,7 +447,10 @@ export function mountEditionOccurrence(
       s.signal.addEventListener(
         'abort',
         () => {
-          if (selected === s) selected = undefined;
+          if (selected === s) {
+            selected = undefined;
+            if (context.retainPanePosition && !focusedBinding) viewport?.keepReadingPosition();
+          }
           peers.delete(s);
           if (surfaces.get(id) === s) {
             const peer = peers.values().next().value;
@@ -491,7 +507,14 @@ export function mountEditionOccurrence(
       const peers = boundStandoff.get(source.owner) ?? new Set();
       boundStandoff.set(source.owner, peers);
       peers.add(borrowing.standoff);
-      const selectBorrowedStandoff = () => { focusedBoundStandoff = borrowing.standoff; };
+      const selectBorrowedStandoff = () => {
+        focusedBoundStandoff = borrowing.standoff;
+        if (context.retainPanePosition) {
+          selected = undefined;
+          focusedBinding = borrowing;
+          if (viewport) viewport.keepReadingPosition(findViewportChild(port.ref));
+        }
+      };
       body.addEventListener('focusin', selectBorrowedStandoff);
       detach.disabled = false;
       detach.onclick = () => {
@@ -503,6 +526,10 @@ export function mountEditionOccurrence(
       return () => {
         body.removeEventListener('focusin', selectBorrowedStandoff);
         if (focusedBoundStandoff === borrowing.standoff) focusedBoundStandoff = undefined;
+        if (focusedBinding === borrowing) {
+          focusedBinding = undefined;
+          viewport?.keepReadingPosition();
+        }
         peers.delete(borrowing.standoff);
         if (!peers.size) boundStandoff.delete(source.owner);
         detach.disabled = true;
@@ -586,6 +613,16 @@ export function mountEditionOccurrence(
     inspectSelection: () => !!selected && inspectAt(selected, selected.selection()?.head),
     captureSelection: signal => passageSource(view).capture(signal),
     activeTarget: () => selected?.editor.target,
+    /* <site id="edition.restore-pane-position" contributes="assertion:SplitViewSharedAuthorship"/> */
+    restorePanePosition() {
+      if (lifetime.signal.aborted) return false;
+      if (focusedBinding) return focusedBinding.restorePanePosition();
+      if (!selected || selected.signal.aborted || selected.composing()) return false;
+      const position = selected.selection();
+      if (!position) return false;
+      selected.restore(position.anchor, position.head, true);
+      return true;
+    },
     focusBlock(target) {
       if (target.owner !== lease.owner) return false;
       const surface = revealTextBlock(target.id);
