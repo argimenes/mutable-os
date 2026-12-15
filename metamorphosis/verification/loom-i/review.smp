@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Loom: ../../ontology/glossary.md#term-loom.
+     Reconstitution: ../../ontology/glossary.md#term-reconstitution.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="LoomI-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="LOOM-I-001" phase="review">
+  <semanticate:baseline role="accepted-ontogenesis-ii-executable" repository="argimenes/mutable-os" revision="a7bfcff5d44147b4b98af0955b00cc30ad753f71"/>
+  <semanticate:baseline role="accepted-ontogenesis-ii-evidence" repository="argimenes/mutable-os" revision="1e7f09f5a2700c171ab23f6cb2c5e622b4adf334"/>
+  <semanticate:baseline role="integrated-loom-construction-baseline" repository="argimenes/mutable-os" revision="64fab992361d21e4b925a1a9e6e9edab51004a68" tag="ontogenesis-ii"/>
+  <semanticate:baseline role="tested-loom-executable" repository="argimenes/mutable-os" revision="9396d83eeafc90791bdcc8f0405a5aff06fd37a6"/>
+
+  <semanticate:acknowledgement id="LoomI-Authority" inResponseTo="LOOM-I-001">
+    <semanticate:authority>The 15 December 2026 commission records “Approved. Let's go.” as the Human Architect's authorisation for Ontogenesis II acceptance, the Loom I requirements and bounded construction, and proportionate qualification.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="LoomI-Reading" inResponseTo="RequirementsReading">
+    <semanticate:meaning>A trusted local caller draws a live independent Block or a supported headless Document from JSON through the Loom port. Fresh creation and reconstitution use separate calls. The creator supplies fresh singleton seed data. The Gateway and native starter supply fresh identity where appropriate. The native decoder preserves authored identity, roles and Standoff on explicit restoration.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="LoomI-OntogenesisIIConsolidation" inResponseTo="ConsolidateOntogenesisII" state="delivered">
+    <semanticate:outcome>Merge fab832f58b33a0e3a3b4e35409f2d8e3d0e14327 preserves the reviewed evidence tree and the qualified executable. Remote main and the annotated ontogenesis-ii milestone name the acceptance checkpoint 64fab992. Both public independent fixtures, TypeScript and Semantica structural validation passed during ordinary integration.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/ontogenesis-ii/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="LoomI-NativeAdmissionDelta" inResponseTo="ConstructLoom" disposition="change-needed">
+    <semanticate:obligation>Issue a callable local port with explicit new-creation and native restore intents while preserving the existing native authority.</semanticate:obligation>
+    <semanticate:basis>The Registry already resolves exact typologies and lends detached metadata. Ontogenesis II and the Document decoder already admit the required products. The missing seam was a JSON invocation with explicit intent and the optional extension-owned preparation of a fresh independent singleton. A saved extension Text with a different current starter discriminates fresh creation from restoration.</semanticate:basis>
+    <semanticate:bind ref="assertion:LoomFreshCreation"/>
+    <semanticate:bind ref="assertion:LoomNativeReconstitution"/>
+    <semanticate:bind ref="assertion:IndependentBlockNativeSemantics"/>
+    <semanticate:bind ref="assertion:OneWayIndependentBlockAdoption"/>
+    <semanticate:witness ref="evidence:LoomIGatewayBaseline" revision="64fab992361d21e4b925a1a9e6e9edab51004a68" locator="baseline.tap"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="LoomI-LocalGateway" inResponseTo="ConstructLoom" state="delivered">
+    <semanticate:outcome>createIndependentBlock admits a fresh GUID under null ownership through the existing writer. Its installed creator runs only for that fresh singleton path. createDocument uses the native starter and a fresh owner. restoreDocument preserves the stored owner and qualified Block identities, authored Standoff, relationship order and saved baseline through native admission. The local caller owns disposal. The resolver retains its separate file, binding and lease admission. The same Loom singleton and GUID can pass through native adoption, which retires its independent writer.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/application/loom.mts"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/loom-i.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/loom-i/README.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="LoomI-NarrowQualification" inResponseTo="ProportionateLoomQualification" state="observed" locator="README.md#qualification">
+    <semanticate:record>Both fixtures failed at the missing Gateway export on the baseline. Both passed on 9396d83eeafc90791bdcc8f0405a5aff06fd37a6 with eight selected existing checks. TypeScript and Semantica structural validation passed. Source inspection traced the fresh identities and restored state through native admission without adding work to the editor path.</semanticate:record>
+    <semanticate:limitation>The independent path admits a fresh seed. Standalone reconstitution is DW-022 and still-unowned presentation is DW-021. Scope is local, headless and restricted to the supported native profile. Qualification did not extend to a mounted journey, performance benchmark, new grant infrastructure or external authority.</semanticate:limitation>
+    <semanticate:witness ref="evidence:LoomINativeGatewayWitness" revision="9396d83eeafc90791bdcc8f0405a5aff06fd37a6" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="LoomI-IndependentAcceptance" inResponseTo="LOOM-I-001" authority="Architect">
+    <semanticate:status>Submitted for independent architectural review on review/loom-i-ontogenic-gateway. The evidence checkpoint is the tip of that branch, whose parent holds the exact tested executable.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

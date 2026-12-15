@@ -30,6 +30,7 @@
   <adopt path="revisions/context-menu-i.xml" />
   <adopt path="revisions/capabilities-ii.xml" />
   <adopt path="revisions/ontogenesis-ii.xml" />
+  <adopt path="revisions/loom-i.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>
