@@ -17,6 +17,7 @@ import type {
   ResourceClient,
   ResourceAcquisition,
   ResourceRequest,
+  DocumentRouteDescription,
   ResolvedModel,
   Draft,
   ResourceService,
@@ -381,6 +382,29 @@ export function createResourceService(
   }
   const isClient = (value: unknown): value is ResourceClient =>
     clients.has(value as ResourceClient);
+
+  /** Sample the caller's eligible bound routes and matching live clients. Only
+   * current Cabinet clients contribute availability, and only rows admitted
+   * by route ownership are disclosed. This explicit read never opens a lease
+   * or consults a file, Document graph or presentation. */
+  /* <site id="resources.describe-document-routes" contributes="assertion:AgentAccessScopedDocumentDiscovery"/> */
+  function describeDocumentRoutes(grant: ResourceAcquisition['grant']): readonly DocumentRouteDescription[] {
+    const routes = ownership.readAdmittedBoundRoutes(grant, cabinets.current);
+    if (!routes.length) return [];
+    const interval = cabinets.observationInterval;
+    const deliveredByRoute = new Map<string, ResourceClient>();
+    for (const client of clients) {
+      if (client.route && clientIntervals.get(client) === interval && !client.lease.closed)
+        deliveredByRoute.set(client.route, client);
+    }
+    return routes.map(({ id, definition, key, document }) => {
+      const delivered = deliveredByRoute.get(id);
+      const live = delivered && delivered.key === key &&
+        delivered.lease.root.owner === document.owner && delivered.lease.root.id === document.id;
+      return { id, definition, key, document, availability: live ? 'live' : 'unknown' };
+    });
+  }
+
   const list = (key = '') => transport.call('list', { root: cabinets.root().id, key });
   // Applications receive a separate object. A narrowed TypeScript type alone would
   // still expose every administrative method to JavaScript consumers.
@@ -394,6 +418,7 @@ export function createResourceService(
       ownership.abandonRoute(grant, cabinets.root(), routeId);
     },
     acquire,
+    describeDocumentRoutes,
     borrowBlockSource,
     connectBlockEcho,
     isClient,

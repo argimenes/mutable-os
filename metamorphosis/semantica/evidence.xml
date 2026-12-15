@@ -2189,4 +2189,22 @@
     <observed>Native edit, Standoff and cross-pane history used one lease and Workspace route. The dormant reversed selection followed the splice and restored on return. The scrolled pane raised its next absent target, while the peer view and position survived. Both two-pane arrangements reached four panes and returned to one without additional authoring or storage writes.</observed>
     <limitations>Ordinary Text in one representative native Document. Sampled demand and node identity establish bounded observations without a user-visible latency or universal layout claim.</limitations>
   </record>
+  <record id="AgentAccessIBaselineResourceGap" kind="reported-execution" revision="7b41ac5708ed56407a5c21c6c74c165873354457" producer="CodexAgent" locator="verification/agent-access-i/baseline.tap" result="fail">
+    <contradicts ref="scenario:AgentAccessI.DetachedDiscovery" />
+    <contradicts ref="scenario:AgentAccessI.AuthoritySeparation" />
+    <supports ref="scenario:AgentAccessI.ExtensionDiscovery" />
+    <procedure>Overlay the three-witness consumer fixture on the accepted Split View I source.</procedure>
+    <expected>Use the admitted Document Gateway borrow to describe the caller's Workspace routes and observe their availability.</expected>
+    <observed>Application, Block and command extension discovery passed unchanged. The resource and authority witnesses stopped at the absent route-description method.</observed>
+    <limitations>This control locates a disclosure gap without contradicting the existing resource acquisition and native admission behaviour.</limitations>
+  </record>
+  <record id="AgentAccessIHeadlessWitnesses" kind="reported-execution" revision="9345344e55c5cddfdcdf388961655d226ea02772" producer="CodexAgent" locator="verification/agent-access-i/candidate.tap" result="pass">
+    <supports ref="scenario:AgentAccessI.DetachedDiscovery" />
+    <supports ref="scenario:AgentAccessI.ExtensionDiscovery" />
+    <supports ref="scenario:AgentAccessI.AuthoritySeparation" />
+    <procedure>Exercise one headless consumer over the actual local SDK, Document Gateway and resolver with two disposable native Documents.</procedure>
+    <expected>Return only detached owner descriptions and eligible native routes, reflect admitted extensions, and preserve authored state and authority.</expected>
+    <observed>All three witnesses passed. The guarded route reader isolated siblings and refused retired and foreign grants. A restored dormant route reported unknown. Native authored state, runtime work counters and file and Workspace storage operations were unchanged during discovery.</observed>
+    <limitations>A trusted local composition, a root-bound native command reader and two small in-memory Documents. Setup performed authorised reads. The observation establishes no external disclosure or general readiness guarantee.</limitations>
+  </record>
 </evidence>

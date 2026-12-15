@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Capability: ../../ontology/glossary.md#term-capability.
+     Lease: ../../ontology/glossary.md#term-lease. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="AgentAccessI-Review" protocol="Semanticate-IV-draft" from="CodexAgent" to="Architect"
+    inResponseTo="AGENT-ACCESS-I-001" phase="review">
+  <semanticate:baseline role="accepted-split-view-i-main" repository="argimenes/mutable-os" revision="7b41ac5708ed56407a5c21c6c74c165873354457" tag="split-view-i"/>
+  <semanticate:baseline role="reviewed-split-view-i-executable" repository="argimenes/mutable-os" revision="08689e87534282a574933272c8eb641b4c6b25cc"/>
+  <semanticate:baseline role="reviewed-split-view-i-evidence" repository="argimenes/mutable-os" revision="367e19bd487b9c54940fcd6a4ac86e98901d58a7"/>
+  <semanticate:baseline role="agent-access-i-tested-executable" repository="argimenes/mutable-os" revision="9345344e55c5cddfdcdf388961655d226ea02772"/>
+
+  <semanticate:acknowledgement id="AgentAccessI-Authority" inResponseTo="AGENT-ACCESS-I-001">
+    <semanticate:authority>The Architect's recorded “All approved” accepted Split View I within its reviewed scope and satisfied both Agent Access I gates for the interpretation and the three-witness headless budget.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="AgentAccessI-SplitViewAcceptance" inResponseTo="ConsolidateSplitViewI" state="delivered">
+    <semanticate:outcome>Merge 628785208a03151671c947f0a83484c7ab0426c1 preserved the exact Split View I executable and evidence tree. Main and annotated split-view-i identify 7b41ac5708ed56407a5c21c6c74c165873354457. Acceptance covers one to four transient stock Flint panes over one lease, whole-Block demand, eligible local selection, shared native authorship and independent retirement. The reported Chrome and regression evidence was preserved and ordinary TypeScript and Semantica checks passed.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/split-view-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="AgentAccessI-ExistingReaders" inResponseTo="AssessAgentAccessI" disposition="already-satisfied">
+    <semanticate:obligation>Discover installed Application and Block metadata and registered native command descriptions for an expressly admitted target.</semanticate:obligation>
+    <semanticate:basis>The Desktop catalogue, Capabilities II registry reader and native lease already own the detached records. Provider readiness is a separate Desktop observation. Command availability belongs to the target and caller's actual lease.</semanticate:basis>
+    <semanticate:bind ref="assertion:PreAdmissionBlockTypologyDiscovery"/>
+    <semanticate:bind ref="assertion:ResidentServiceRegistration"/>
+    <semanticate:artifact path="metamorphosis/verification/agent-access-i/assessment.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="AgentAccessI-RouteGap" inResponseTo="AssessAgentAccessI" disposition="change-needed">
+    <semanticate:obligation>Discover native Document routes admitted to this exact grant without acquiring a client.</semanticate:obligation>
+    <semanticate:basis>The Workspace recovery inventory and the Cabinet directory serve independent scopes. The existing route guard owns participant membership. The bounded Document Gateway read uses the same guard and current Cabinet clients to expose point-in-time descriptive data.</semanticate:basis>
+    <semanticate:bind ref="assertion:AgentAccessScopedDocumentDiscovery"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="AgentAccessI-LocalDiscovery" inResponseTo="ConstructAgentAccessI" state="delivered">
+    <semanticate:outcome>The holder of an admitted Document Gateway borrow can inspect bound native route descriptions. Availability is live for a matching delivered client in the current Cabinet interval, otherwise unknown. The discovery returns detached data. The native resolver and command owner retain acquisition and authoring decisions. A replacement provider can omit the new read.</semanticate:outcome>
+    <semanticate:bind ref="assertion:GatewayParticipationAuthority"/>
+    <semanticate:bind ref="assertion:HeadlessNoManufacturedWindow"/>
+    <semanticate:artifact path="metamorphosis/verification/agent-access-i/README.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="AgentAccessI-HeadlessQualification" inResponseTo="AgentAccessIThreeWitnessBudget" state="observed" locator="README.md#three-authorised-witnesses">
+    <semanticate:record>Three witnesses passed. The local consumer retrieved detached stock descriptions and an eligible live Document route. Independent extension declarations appeared through the same readers without invocation. Same-definition siblings saw only their own routes, a restored route without a lease showed unknown, and a closed borrow refused entry. Revision, Undo history, dirty state, Text, Standoff, work counters and storage activity were unchanged during discovery. Eighteen selected regressions, TypeScript, the stock build and Semantica checks passed.</semanticate:record>
+    <semanticate:limitation>Two small native Documents in disposable memory storage and a trusted, headless local composition. Fixture setup used authorised reads. The witness covers selected native command metadata and readiness under a specific lease. External disclosure, other access scopes and broad performance qualification remain outside this evidence.</semanticate:limitation>
+    <semanticate:witness ref="evidence:AgentAccessIBaselineResourceGap" revision="7b41ac5708ed56407a5c21c6c74c165873354457" locator="baseline.tap"/>
+    <semanticate:witness ref="evidence:AgentAccessIHeadlessWitnesses" revision="9345344e55c5cddfdcdf388961655d226ea02772" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="AgentAccessI-IndependentAcceptance" inResponseTo="RecordAgentAccessDisposition" authority="Architect">
+    <semanticate:status>Submitted on review/agent-access-i-read-side. The Loom roadmap records the candidate while the existing deferred-work dispositions remain in force.</semanticate:status>
+    <semanticate:artifact path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+  </semanticate:review-request>
+</semanticate:response>

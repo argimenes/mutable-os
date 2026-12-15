@@ -41,12 +41,24 @@ export function createDocumentGateway(resources: ParticipantResources):
       delivered.add(client);
       return client;
     }
+    const describeDocumentRoutes = resources.describeDocumentRoutes?.bind(resources);
     return {
       get media() {
         signal.throwIfAborted();
         return resources.media;
       },
       acquire: acquireForBorrower,
+      // Keep older providers replaceable when they cannot describe eligible routes.
+      ...(describeDocumentRoutes && {
+        /* <site id="service.describe-admitted-document-routes" contributes="assertion:AgentAccessScopedDocumentDiscovery"/> */
+        describeDocumentRoutes(requester) {
+          signal.throwIfAborted();
+          if (requester !== grant) throw Error('Document discovery belongs to a different Application');
+          const descriptions = describeDocumentRoutes(grant);
+          signal.throwIfAborted();
+          return descriptions;
+        },
+      }),
       async borrowBlockSource(receiver, source, lifetime) {
         requireDeliveredClient(receiver);
         const scope = AbortSignal.any([signal, lifetime]);

@@ -42,6 +42,36 @@ export function createRouteOwnership() {
       throw Error('Resource acquisition requires a live Application grant');
     return identity;
   }
+  /** Check whether this exact host generation may address a bound route. The
+   * canonical route must agree with the host's assignment or this grant's
+   * admitted membership. Occupation and file verification belong to acquisition. */
+  function isBoundRouteAdmittedToGrant(
+    route: WorkspaceRoute | undefined,
+    owner: ReturnType<typeof authenticate>,
+    membership: ReadonlySet<string> | undefined,
+  ): route is WorkspaceRoute & { key: string } {
+    return !!route?.key &&
+      route.definition === owner.definition &&
+      (!route.instanceId || route.instanceId === owner.id) &&
+      (owner.routes.has(route.id) || membership?.has(route.id) === true);
+  }
+
+  /** Read detached bound routes the exact live grant can address in the
+   * selected Cabinet. Resolves only assigned or admitted IDs and makes no
+   * reservations, file reads or changes to Workspace membership. */
+  /* <site id="route.read-admitted-bound-routes" contributes="assertion:AgentAccessScopedDocumentDiscovery"/> */
+  function readAdmittedBoundRoutes(grant: ApplicationGrant, cabinet: PreparedCabinet | undefined) {
+    const owner = authenticate(grant);
+    const membership = admitted.get(grant);
+    const routes: Array<WorkspaceRoute & { key: string }> = [];
+    if (!cabinet) return routes;
+    for (const id of new Set([...owner.routes.ids(), ...(membership ?? [])])) {
+      const route = cabinet.workspace.getResourceRoute(id);
+      if (isBoundRouteAdmittedToGrant(route, owner, membership)) routes.push(route);
+    }
+    return routes;
+  }
+
   /** Reserve a named reference before the first asynchronous read. A new binding receives
    * an identity only after its Document Save is acknowledged. Failure relinquishes the
    * reservation. A later generation is protected by identity comparison on every release. */
@@ -65,12 +95,7 @@ export function createRouteOwnership() {
     if (id) {
       record = cabinet?.workspace.getResourceRoute(id);
       /* <site id="route.restore-admission" contributes="concept:CanonicalRouteOwnership"/> */
-      if (
-        !record?.key ||
-        record.definition !== owner.definition ||
-        (record.instanceId && record.instanceId !== owner.id) ||
-        (!owner.routes.has(id) && !admitted.get(grant)?.has(id))
-      )
+      if (!isBoundRouteAdmittedToGrant(record, owner, admitted.get(grant)))
         throw Error('Workspace route does not belong to this Application grant');
       /* <site id="route.reserve-existing" contributes="concept:ExclusiveRouteReservation assertion:ReserveBeforeIO"/> */
       if (occupiedInRoot!.has(id)) throw Error('Workspace route already acquired');
@@ -198,5 +223,5 @@ export function createRouteOwnership() {
       cabinet.workspace.removeResourceRoute(id, owner);
     }
   }
-  return { bindHost, reserve, abandonRoute, abandonRoutes };
+  return { bindHost, reserve, readAdmittedBoundRoutes, abandonRoute, abandonRoutes };
 }
