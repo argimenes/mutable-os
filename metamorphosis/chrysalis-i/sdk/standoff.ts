@@ -47,9 +47,9 @@ export interface StandoffSegment<Identity extends string | number = number> {
   /** Numeric snapshot valid at the revision read. */
   readonly anchor: StandoffAnchor;
 }
-export interface StandoffHeader<Identity extends string | number = number> {
-  /** Transaction authority's Document ID. */
-  readonly document: string;
+export interface StandoffHeader<Identity extends string | number = number, Scope extends string | null = string> {
+  /** Transaction authority's Document ID, or null for an independent Block's writer. */
+  readonly document: Scope;
   /** Stable numeric handle in a live Document or an opaque persisted ID in a retrieved edition. */
   readonly id: Identity;
   /** Authored owner determining eligible target Blocks. */
@@ -64,7 +64,7 @@ export interface StandoffHeader<Identity extends string | number = number> {
    * the admitted Property array. Session handles have no ordering meaning. */
   readonly order: number;
 }
-export interface StandoffProperty extends StandoffHeader {
+export interface StandoffProperty<Scope extends string | null = string> extends StandoffHeader<number, Scope> {
   /** All active segments in authored order at the same revision. */
   readonly segments: readonly StandoffSegment[];
 }
@@ -105,9 +105,9 @@ interface SegmentTarget extends PropertyTarget {
   segment: number;
 }
 /** A Block query returns each matching segment and its current header. */
-export interface SegmentHit<Identity extends string | number = number> {
+export interface SegmentHit<Identity extends string | number = number, Scope extends string | null = string> {
   /** Shared, immutable header at the revision read. */
-  readonly header: StandoffHeader<Identity>;
+  readonly header: StandoffHeader<Identity, Scope>;
   /** Detached placement in its original Block coordinates. */
   readonly segment: StandoffSegment<Identity>;
 }
@@ -126,17 +126,17 @@ export type SegmentQuery =
       /** Inclusive lower scalar gap. */ start: BlockScalarGap;
       /** Exclusive upper scalar gap for point membership. A range ending here can be contained. */ end: BlockScalarGap;
     };
-export interface StandoffAuthority {
+export interface StandoffAuthority<Scope extends string | null = string> {
   /** Active immutable headers in authored order for this registered key. Reads no segment extents. */
-  headers(type: string): readonly StandoffHeader[];
+  headers(type: string): readonly StandoffHeader<number, Scope>[];
   /** Resolve one live segment and its header without enumerating sibling extents. */
-  segment(id: number): SegmentHit | undefined;
+  segment(id: number): SegmentHit<number, Scope> | undefined;
   /** Read one header and all its active extents in authored order. */
-  property(id: number): StandoffProperty | undefined;
+  property(id: number): StandoffProperty<Scope> | undefined;
   /** Explicit inventory, restricted to the type index when a key is supplied. */
-  properties(type?: string): readonly StandoffProperty[];
+  properties(type?: string): readonly StandoffProperty<Scope>[];
   /** Read local matches with their headers, in Property and Segment authored order. */
-  query(block: string, query: SegmentQuery): readonly SegmentHit[];
+  query(block: string, query: SegmentQuery): readonly SegmentHit<number, Scope>[];
   /** Commit once against the expected owner revision. An actor adapter may check the complete
    * participant list under the writer guard as its final admission step. Throwing refuses
    * the entire change. The receipt identifies the affected Property. */

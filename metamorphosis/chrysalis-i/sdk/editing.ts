@@ -6,7 +6,7 @@
  * [UTF-16 gap](../../ontology/glossary.md#term-utf16-unit) — Boundary measured in code units from the start of the native Text.
  * [History checkpoint](../../ontology/glossary.md#term-checkpoint) — Content identity captured for explicit save acknowledgement.
  */
-import type { BlockReference, PropertySegmentSnapshot } from './records.ts';
+import type { BlockAddress, BlockReference, PropertySegmentSnapshot } from './records.ts';
 import type { BlockScalarGap, BlockUtf16Gap, DirectedUtf16Selection } from './text-coordinates.ts';
 
 export type PropertyChange =
@@ -59,11 +59,11 @@ export interface Splice {
 /** One accepted writer revision. The splice implies reversible suffix movement.
  * properties lists exceptions requiring explicit images, including creation and
  * retirement. A subscriber can resolve exact images during synchronous delivery. */
-export interface Delta {
+export interface Delta<Address extends BlockAddress = BlockReference> {
   /** Changed semantic headers applicable to this target. Absence means no header damage. */
   readonly headers?: readonly number[];
-  /** Owner-qualified Block that received this text or Property change. */
-  readonly target: BlockReference;
+  /** Address of the Block that received this text or Property change in this writer. */
+  readonly target: Address;
   /** Owner revision after the change was installed. */
   readonly revision: number;
   /** Whether the owner’s installed content differs from its acknowledged save checkpoint. */
@@ -169,11 +169,11 @@ export interface OwnerState {
 /** A Block-local editing port over its Document writer. Dispatch requires the
  * current owner revision. read() may assemble the entire Block. Use readRange
  * for local work. Keep the release function from each subscription. */
-export interface Editor {
+export interface Editor<Address extends BlockAddress = BlockReference> {
   /** This target's accepted delta during synchronous publication. */
-  readonly publishing: Delta | undefined;
+  readonly publishing: Delta<Address> | undefined;
   /** Stable reference of the text Block this port addresses. */
-  readonly target: BlockReference;
+  readonly target: Address;
   /** Current revision shared by all Blocks in the Document owner. */
   readonly revision: number; // owner version
   /** Whether this owner has content beyond its acknowledged save checkpoint. */
@@ -190,7 +190,7 @@ export interface Editor {
   /** Resolve the before/after image for one ID during this target's synchronous delivery.
    * The first request indexes all exceptional changes in this delta. Further requests
    * reuse that index. A noncurrent delta or another target fails the publication check. */
-  detail(delta: Delta, id: number): MarkDetail;
+  detail(delta: Delta<Address>, id: number): MarkDetail;
   /** Current IDs with either endpoint at this scalar gap. */
   boundaries(gap: BlockScalarGap): readonly number[];
   /** Materialise the current complete mark inventory for this Block. Incremental consumers
@@ -217,7 +217,7 @@ export interface Editor {
   /** Receive this Block’s edits synchronously after installation. Retain the returned
    * unsubscribe handle; the optional callbacks report closure and observer failure. */
   subscribe(
-    receive: (delta: Delta) => void,
+    receive: (delta: Delta<Address>) => void,
     onOwnerClose?: () => void,
     onFailure?: (reason: unknown) => void,
   ): () => void;
@@ -244,9 +244,9 @@ export interface History {
 }
 
 /** Observe and replay one resident Document without borrowing a text Block. Every live Block in that owner resolves to the same authority. Closure revokes it. */
-export interface DocumentAuthority extends OwnerState {
+export interface DocumentAuthority<Scope extends string | null = string> extends OwnerState {
   /** Revision-checked authoring and indexed reads for both Property owner scopes. */
-  readonly semantics: import('./standoff.ts').StandoffAuthority;
+  readonly semantics: import('./standoff.ts').StandoffAuthority<Scope>;
   /** Inspect the owner's shared undo history and capture a token for manual save acknowledgement. */
   readonly history: History;
   /** Replay the next retained owner history entry at the expected current revision. The origin restricts focus restoration to its initiating occurrence or scope. */

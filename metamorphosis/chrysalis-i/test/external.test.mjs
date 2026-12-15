@@ -75,6 +75,7 @@ test('the semantic entry point exposes factories, character addressing, Cell pro
   assert.deepEqual(Object.keys(sdk).sort(), [
     'admitBlockProperties',
     'createCellProjection',
+    'createIndependentBlock',
     'createRegistry',
     'createRuntime',
     'equalSemanticValues',

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Ontogenesis: ../../ontology/glossary.md#concept-ontogenesis.
+     Block adoption: ../../ontology/glossary.md#term-block-adoption.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="OntogenesisII-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="ONTOGENESIS-II-001" phase="review">
+  <semanticate:baseline role="accepted-capabilities-ii-executable" repository="argimenes/mutable-os" revision="c3a3d84cb1c792114d38c363f2908beb3831663e"/>
+  <semanticate:baseline role="accepted-capabilities-ii-evidence" repository="argimenes/mutable-os" revision="0349541caeaa61571a18f7fa6c645e5b9506edcb"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="b08037c9615f005cb829d38aeb7dff6c870f9dcf" tag="capabilities-ii"/>
+  <semanticate:baseline role="tested-ontogenesis-ii-executable" repository="argimenes/mutable-os" revision="a7bfcff5d44147b4b98af0955b00cc30ad753f71"/>
+
+  <semanticate:acknowledgement id="OntogenesisII-Authority" inResponseTo="ONTOGENESIS-II-001">
+    <semanticate:authority>The 15 December 2026 commission records the Human Architect's “Agreed! Let's go.” The Architect provided ONTOGENESIS-II-001 and directed “Read and execute”. This adopted the seven-point requirements, Capabilities II consolidation, and the three narrow qualification concerns in SmallQualificationBudget.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="OntogenesisII-Reading" inResponseTo="RequirementsReading">
+    <semanticate:meaning>Use the existing native editor and Standoff writer to admit and edit ordinary Text with a null OwnerGUID before it is owned or presented. Distinguish the issued independent writer lifetime from domain ownership. Transfer that live individual through the receiving Document's relationship and revision checks. Preserve the existing owned routes and report the boundary of independent presentation.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:acknowledgement id="OntogenesisII-TransferDecision" inResponseTo="EstablishIndependentExistence">
+    <semanticate:authority>In the workspace the Architect was asked whether Ontogenesis II may use a one-way ownership transfer that preserves the Block GUID and authored Standoff, issues receiving session handles with an explicit correspondence, expires independent editing and history at commit, lets receiving Undo and Redo retire and restore the adopted Block without reviving its original writer, and refuses a destination Block ID collision. The Architect selected “Approve the scoped one-way transfer”.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="OntogenesisII-CapabilitiesIIConsolidation" inResponseTo="ConsolidateCapabilitiesII" state="delivered">
+    <semanticate:outcome>Consolidated the accepted evidence through merge ac51ac48c420a2a73b6dc394ea7e7ac248cb36bf. Local and remote main and the annotated capabilities-ii milestone identify the recorded baseline b08037c9. The merge tree equals the reviewed evidence tree and its executable matches c3a3d84c.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/capabilities-ii/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="OntogenesisII-BaselineGap" inResponseTo="EstablishIndependentExistence" disposition="change-needed">
+    <semanticate:obligation>Admit an ordinary unowned individual and offer its native semantics before host use.</semanticate:obligation>
+    <semanticate:basis>The installed Text typology's incoming role minima were zero. Cold graph admission still refused a null owner and, separately, rejected a synthetic string-owner singleton for lack of membership. The same Text admitted under a true Document. The prior registry description supplies metadata and no executable access. The native receiver's existing same-owner Assembly could not transfer the source's live identity and write grant.</semanticate:basis>
+    <semanticate:bind ref="assertion:IndependentBlockNativeSemantics"/>
+    <semanticate:witness ref="evidence:OntogenesisIIIndependentControl" revision="b08037c9615f005cb829d38aeb7dff6c870f9dcf" locator="baseline.tap"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="OntogenesisII-SemanticSlice" inResponseTo="EstablishIndependentExistence" state="delivered">
+    <semanticate:outcome>The SDK admits ordinary independent Blocks with the native writer and explicitly transfers the same individual at the receiving Document boundary. Publication follows source authority retirement, and receiving history can replay membership without reopening the source. Scope, open presentation gap and source-level limits are recorded in the report.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/ontogenesis-ii/README.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/ontogenesis-ii.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="OntogenesisII-ApprovedQualification" inResponseTo="SmallQualificationBudget" state="observed" locator="README.md#qualification">
+    <semanticate:record>The two public API fixtures established native headless editing and one-way adoption. The latter included an existing equal numeric Standoff handle, a destination Block ID collision, a receiving refusal, an observer seeing the source already expired, and receiving Undo and Redo. Nine selected owned checks include native admission, semantic replay, same-Document split and measured bounded work. TypeScript and structural Semantica checks passed.</semanticate:record>
+    <semanticate:limitation>The mounted presenter boundary was inspected in source. No mounted, external authority or persistence qualification was commissioned for the independent slice. The evidence head adds records and documentation only.</semanticate:limitation>
+    <semanticate:witness ref="evidence:OntogenesisIIOwnershipWitness" revision="a7bfcff5d44147b4b98af0955b00cc30ad753f71" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="OntogenesisII-IndependentAcceptance" inResponseTo="ONTOGENESIS-II-001" authority="Architect">
+    <semanticate:status>Submitted on review/ontogenesis-ii-independent-block for independent architectural acceptance. The headless slice and one-way transfer are qualified within the recorded scope. Connecting an unowned Block to a presenter, product lease/Agent adapters and Loom remain separate.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

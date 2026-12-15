@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Ontogenesis: ../../ontology/glossary.md#concept-ontogenesis.
+     Owner-qualified identity: ../../ontology/glossary.md#concept-owner-qualified-identity.
+     Standoff: ../../ontology/glossary.md#term-standoff. -->
+<revision id="OntogenesisII" language="Semantica" version="0.3.1-experimental"
+    baseline="b08037c9615f005cb829d38aeb7dff6c870f9dcf">
+  <assertion id="IndependentBlockNativeSemantics"
+      concerns="concept:SemanticNonEntailment concept:ConservationOfIdentity concept:ExtensionFirstConstruction"
+      bearer="concept:ChangeAuthor" modality="requirement">
+    <scope>Read a typed JSON singleton for independent admission through the installed native Block vocabulary.</scope>
+    <when>The registered ordinary Block has no mandatory peers and has a null domain owner.</when>
+    <ensures>Admit one live individual under an explicit independent writer lifetime, without establishing a Document, synthetic owner or presentation. Its text and Block-owned Standoff use native revision, anchor validation and coherent publication. Unknown types and missing mandatory peers still refuse admission. Typology inspection grants no authoring access.</ensures>
+  </assertion>
+  <assertion id="OneWayIndependentBlockAdoption"
+      concerns="concept:ConservationOfIdentity concept:ResourceOwnership concept:CommittedOutcomeIntegrity"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>One-way adoption of an independently edited Block into a compatible receiving Document using the same installed vocabulary.</scope>
+    <when>The holder offers the live individual at its current revision and the receiving writer admits its role, revision and ownership.</when>
+    <ensures>Install the same individual and Block ID with a receiving qualified address. Preserve its authored text, Standoff values and anchors, issuing receiving session handles with explicit correspondence. Before receiving publication expire the independent authority. An ordinary refusal leaves each writer intact. Receiving Undo and Redo change active Document membership without reviving the independent writer.</ensures>
+  </assertion>
+  <scenario id="OntogenesisII.IndependentText" exercises="assertion:IndependentBlockNativeSemantics" boundary="authority">
+    <given>Registered ordinary Text described as JSON with null owner, no host and no Cell projection.</given>
+    <when>Create a Block-owned Standoff range, insert a scalar within it and delete text before it, then inspect the authored revision and range.</when>
+    <ensures>The same unowned reference receives coherent native publications and current authored anchors. Document-owned Standoff and missing mandatory peers are refused.</ensures>
+  </scenario>
+  <scenario id="OntogenesisII.ReceivingAdoption" exercises="assertion:OneWayIndependentBlockAdoption" boundary="identity">
+    <given>An edited independent Text Block and a Document with an existing Standoff handle equal to the source handle.</given>
+    <when>Refuse a Block ID collision and a receiving admission check, then adopt into an eligible role and replay through receiving Undo and Redo.</when>
+    <ensures>Refusal preserves source and destination authority. Success keeps the individual and Block ID, qualifies its address, and reports new receiving handles without disturbing the existing mark. Old ports are expired at receiving publication. Replay retains the adopted identity without reopening the source writer.</ensures>
+  </scenario>
+</revision>

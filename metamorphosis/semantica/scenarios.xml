@@ -1447,4 +1447,14 @@
     <when>Read before and after successful registration, and after rejection of a batch with a duplicate key.</when>
     <ensures>The new type appears through the same reader as stock types. The JSON-round-trippable image preserves all declared endpoint metadata without executable members or mutable registry references. The earlier image retains its old contents and the failed batch adds nothing.</ensures>
   </scenario>
+  <scenario id="OntogenesisII.IndependentText" exercises="assertion:IndependentBlockNativeSemantics" boundary="authority" origin="revisions/ontogenesis-ii.xml#OntogenesisII.IndependentText">
+    <given>Registered ordinary Text described as JSON with null owner, no host and no Cell projection.</given>
+    <when>Create a Block-owned Standoff range, insert a scalar within it and delete text before it, then inspect the authored revision and range.</when>
+    <ensures>The same unowned reference receives coherent native publications and current authored anchors. Document-owned Standoff and missing mandatory peers are refused.</ensures>
+  </scenario>
+  <scenario id="OntogenesisII.ReceivingAdoption" exercises="assertion:OneWayIndependentBlockAdoption" boundary="identity" origin="revisions/ontogenesis-ii.xml#OntogenesisII.ReceivingAdoption">
+    <given>An edited independent Text Block and a Document with an existing Standoff handle equal to the source handle.</given>
+    <when>Refuse a Block ID collision and a receiving admission check, then adopt into an eligible role and replay through receiving Undo and Redo.</when>
+    <ensures>Refusal preserves source and destination authority. Success keeps the individual and Block ID, qualifies its address, and reports new receiving handles without disturbing the existing mark. Old ports are expired at receiving publication. Replay retains the adopted identity without reopening the source writer.</ensures>
+  </scenario>
 </scenarios>

@@ -26,6 +26,7 @@ export type * from './sdk/records.ts';
 export type * from './sdk/registration.ts';
 export type * from './sdk/editing.ts';
 export type * from './sdk/runtime.ts';
+export type * from './sdk/independent-block.ts';
 export type * from './sdk/diagnostics.ts';
 export type * from './sdk/text-coordinates.ts';
 export type * from './sdk/cell-projection.ts';

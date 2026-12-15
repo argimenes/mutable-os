@@ -2038,4 +2038,20 @@
     <observed>All six checks passed. The fixture confirmed exact key, labels, roles, finite and unbounded metadata, snapshot isolation, and continued exact lookup after failed installation.</observed>
     <limitations>Local Node SDK evidence under the three approved concerns. It supplies no mounted, timing, external transport or new grant qualification.</limitations>
   </record>
+  <record id="OntogenesisIIIndependentControl" kind="reported-execution" revision="b08037c9615f005cb829d38aeb7dff6c870f9dcf" producer="CodexAgent" locator="verification/ontogenesis-ii/baseline.tap" result="fail">
+    <contradicts ref="scenario:OntogenesisII.IndependentText" />
+    <contradicts ref="scenario:OntogenesisII.ReceivingAdoption" />
+    <procedure>Run both new public package fixtures with the accepted executable. Inspect stock Text role minimums and exercise the planned input against the accepted graph.</procedure>
+    <expected>A typed ordinary Block with null domain ownership can be admitted and edited with no host.</expected>
+    <observed>Both fixtures require the missing independent SDK factory. The baseline graph probe separately refused null identity and a string-owner singleton. A true Document/content relation admitted the same Text type.</observed>
+    <limitations>This is a control for the previously unsatisfied requirement. Its Document case is only a headless admission control.</limitations>
+  </record>
+  <record id="OntogenesisIIOwnershipWitness" kind="reported-execution" revision="a7bfcff5d44147b4b98af0955b00cc30ad753f71" producer="CodexAgent" locator="verification/ontogenesis-ii/candidate.tap" result="pass">
+    <supports ref="scenario:OntogenesisII.IndependentText" />
+    <supports ref="scenario:OntogenesisII.ReceivingAdoption" />
+    <procedure>Exercise the two public headless cases and nine selected owned registry, graph, text/Standoff and split checks using Node 22.12.0.</procedure>
+    <expected>Ordinary independent Text publishes coherent native edits. The receiving writer alone publishes after authorised transfer, retaining the individual and Standoff while permitting only receiving replay.</expected>
+    <observed>All eleven checks passed. The independent range tracked insertion and deletion. Receiving refusal preserved the original scopes. The receiving observer saw the old writer expired and the new Standoff installed. Undo and Redo restored the same receiving editor and did not revive the independent acquisition.</observed>
+    <limitations>Witnesses cover the local SDK slice with a shared installed vocabulary. No mounted connection, resident actor adapter, transport, or broad performance qualification was attempted.</limitations>
+  </record>
 </evidence>

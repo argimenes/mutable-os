@@ -35,7 +35,7 @@ interface MembershipImages {
   proposed: GraphLinks;
 }
 /** The graph supplies owner-scoped lookup, creation of detached nodes, and reversible activation inside the writer transaction. */
-interface AssemblyMembershipStore {
+export interface AssemblyMembershipStore {
   /** Resolve an existing active local ID in this assembly's owner; a missing or retired Block
    * rejects admission. */
   getLiveBlock(id: string): GraphNode;
@@ -70,7 +70,12 @@ interface MembershipLifetime {
 export function prepareOwnershipAssembly(
   plan: Assembly,
   store: AssemblyMembershipStore,
-  truncatedBlock?: GraphNode,
+  { truncated, adopted }: {
+    /** Existing Text Block shortened by a split. */
+    truncated?: GraphNode;
+    /** Existing independent node entering this Document's membership for the first time. */
+    adopted?: GraphNode;
+  } = {},
 ): RelationshipEdit | undefined {
   const created = new Map<string, GraphNode>();
   const retired = new Set<GraphNode>();
@@ -107,14 +112,16 @@ export function prepareOwnershipAssembly(
     outgoing.set(subject, (outgoing.get(subject) ?? 0) + amount);
     incoming.set(object, (incoming.get(object) ?? 0) + amount);
   }
-  for (const block of plan.create ?? []) {
-    const node = store.createDetachedBlock(block);
+  /** Stage an individual entering this owner. Replay retains the node regardless of its origin. */
+  function stageEnteringMembership(node: GraphNode) {
     if (created.has(node.ref.id) || node.def.capabilities.includes('owner.root')) {
       throw Error('invalid or duplicate new Block');
     }
     created.set(node.ref.id, node);
     stageWritableLinks(node);
   }
+  if (adopted) stageEnteringMembership(adopted);
+  for (const block of plan.create ?? []) stageEnteringMembership(store.createDetachedBlock(block));
   // Clone each touched role array once. Undo retains the original array and
   // untouched roles can share it safely throughout staging.
   function stageWritableChildSequence(parent: GraphNode, role: string) {
@@ -166,7 +173,7 @@ export function prepareOwnershipAssembly(
   }
   for (const id of plan.retire ?? []) {
     const node = resolveStagedOrLiveBlock(id);
-    if (node === truncatedBlock) throw Error('cannot truncate and retire the same Block');
+    if (node === truncated) throw Error('cannot truncate and retire the same Block');
     store.requireRetirableBlock(node);
     if (changes.has(node) || !readStagedOrLiveLinks(node).membership) {
       throw Error('only attached, unplaced Blocks can retire');

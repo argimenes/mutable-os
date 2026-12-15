@@ -29,6 +29,7 @@
   <adopt path="revisions/mutable-classic-i.xml" />
   <adopt path="revisions/context-menu-i.xml" />
   <adopt path="revisions/capabilities-ii.xml" />
+  <adopt path="revisions/ontogenesis-ii.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

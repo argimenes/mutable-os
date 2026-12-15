@@ -11,6 +11,10 @@
     <locator ref="anchor:workspace.add-route" annotationLine="479" followingLine="480" />
     <locator ref="anchor:workspace.remove-route" annotationLine="508" followingLine="509" />
   </file>
+  <file path="chrysalis-i/core/graph.ts" baselineBlob="689da8d4821758c41e0e7932e23ee49814ccae15" realisationBlob="a7773d80fb42da8b370eddfd0f7bb271ba430ae5" executableSourceSha256="79087f5293cfd533ea2ac66ead3cb6ed712565670017ac548b21f2f2d6154855">
+    <locator ref="anchor:graph.admit-independent-block" annotationLine="259" followingLine="260" />
+    <locator ref="anchor:graph.adopt-independent-block" annotationLine="620" followingLine="621" />
+  </file>
   <file path="chrysalis-i/core/registry.ts" baselineBlob="4417a5306e65a178ff1b563574365b010b15461c" realisationBlob="5065238afd88141378006bd5d0a93874b094e12b" executableSourceSha256="37c32c8212ac575c19ff3e6f4395b8b0535f88b4085dce589e7bea025ac38f4d">
     <locator ref="anchor:registry.describe-installed-block-types" annotationLine="320" followingLine="321" />
   </file>

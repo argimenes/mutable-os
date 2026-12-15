@@ -8,6 +8,7 @@
 import type { Assembly, BlockReference, Move, Position, RelationshipChange } from './records.ts';
 import type { DocumentAuthority, EditOrigin, Editor, History, Receipt } from './editing.ts';
 import type { Diagnostics, RuntimeWork } from './diagnostics.ts';
+import type { BlockAdoptionPlacement, BlockAdoptionReceipt, BlockAdoptionVersions, IndependentBlock } from './independent-block.ts';
 
 /** Inspect the live composition through a read port. Navigation and renderers can depend on these four queries without receiving edit, history or lifetime authority. */
 export interface Topology {
@@ -58,6 +59,16 @@ export interface Runtime extends Topology, BlockPropertyReader {
     origin?: EditOrigin,
     admit?: () => void,
   ): Receipt;
+  /** Admit an independent individual into this Document's writer in one commit. A final
+   * receiving admission check may refuse before source authority is retired. A caller already
+   * needs this trusted runtime port and the independent handle. Refused preparation leaves both live. */
+  adoptIndependentBlock(
+    root: BlockReference,
+    block: IndependentBlock,
+    placement: BlockAdoptionPlacement,
+    versions: BlockAdoptionVersions,
+    admit?: () => void,
+  ): BlockAdoptionReceipt;
   /** Return the available edit revision for the referenced text or absence. File capture uses
    * it for runtime-created Blocks. */
   editorRevision(ref: BlockReference): number | undefined;

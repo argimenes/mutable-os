@@ -14,6 +14,20 @@ export interface BlockReference {
   /** Block identifier local to that owner. Other owners may reuse the same string. */
   readonly id: string;
 }
+/** Address of an independently admitted Block before it acquires a domain owner. */
+export interface IndependentBlockReference {
+  /** Explicit absence of a domain owner. A writer lifetime does not supply an OwnerGUID. */
+  readonly owner: null;
+  /** This individual's identity, retained when a Document adopts it. */
+  readonly id: string;
+}
+/** An owned address or the pre-adoption address of the same individual. */
+export interface BlockAddress<Owner extends string | null = string | null> {
+  /** Logical owner, or null before independent existence takes on ownership. */
+  readonly owner: Owner;
+  /** Block identity in this ownership scope. */
+  readonly id: string;
+}
 /** Locate an ownership relationship by its parent and role. An ordered placement also needs the child’s index within that role. */
 export interface Position {
   /** Owner-qualified reference to the parent that currently owns the child. */
