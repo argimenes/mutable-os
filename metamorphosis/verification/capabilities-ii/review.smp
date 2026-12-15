@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Typology: ../../ontology/glossary.md#term-typology.
+     Cardinality: ../../ontology/glossary.md#term-cardinality.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="CapabilitiesII-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="CAPABILITIES-II-001" phase="review">
+  <semanticate:baseline role="accepted-discovery-head" repository="argimenes/mutable-os" revision="5b01be3b22d2b28761bf32dd25fead2386a8b0aa"/>
+  <semanticate:baseline role="integrated-construction-baseline" repository="argimenes/mutable-os" revision="97a152311d3d088c291e282ce77e56f477d5f161" tag="capabilities-i"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="c3a3d84cb1c792114d38c363f2908beb3831663e"/>
+
+  <semanticate:acknowledgement id="CapabilitiesII-Authority" inResponseTo="CAPABILITIES-II-001">
+    <semanticate:authority>The commission records the Human Architect’s “Approved! Let's go.” on 15 December 2026. The Architect supplied CAPABILITIES-II-001 and directed “read and execute”. It authorises Capabilities I consolidation, the bounded read-only registry change and the qualification in BoundedQualificationApproved.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="CapabilitiesII-Reading" inResponseTo="RequirementsReading">
+    <semanticate:meaning>Give local tooling a way to list installed Block types and inspect their declared capabilities and relationship limits before it makes a Block. Use the real registrations as the source. A detached description does not create a Block, promise that a proposed graph is valid, lend a provider or grant an edit.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="CapabilitiesII-CapabilitiesIConsolidated" inResponseTo="ConsolidateCapabilitiesI" state="delivered">
+    <semanticate:outcome>Consolidated the exact discovery head through merge 1b8bf56ee854fb01431ba30d17e7a15c9667932b. Local and remote main and the annotated capabilities-i milestone identify the recorded acceptance baseline 97a15231. The discovery merge tree equalled the accepted discovery head.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/capabilities-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="CapabilitiesII-BaselineGap" inResponseTo="ConstructTypologyDiscovery" disposition="change-needed">
+    <semanticate:obligation>List compatible installed Block typologies through the public SDK before admitting a graph.</semanticate:obligation>
+    <semanticate:basis>The accepted Registry can resolve known keys and preserves admission, but its public interface has no detached enumeration. A fresh caller without those keys cannot use the existing exact lookup to discover them. Application and command metadata supply independent precedents for deriving descriptions directly from admitted declarations.</semanticate:basis>
+    <semanticate:bind ref="assertion:PreAdmissionBlockTypologyDiscovery"/>
+    <semanticate:witness ref="evidence:CapabilitiesIITypologyBaseline" revision="97a152311d3d088c291e282ce77e56f477d5f161" locator="baseline.tap"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="CapabilitiesII-TypologyRead" inResponseTo="ConstructTypologyDiscovery" state="delivered">
+    <semanticate:outcome>Registry.describeBlockTypes can be lent as a standalone read callable. It returns a frozen, detached JSON image of the installed Block types, sorted by exact key. The role maximum uses null for unbounded in the description and still uses Infinity in the installed rule. The code visits registered definitions only at explicit read time. Existing lookup, installation and admission retain their owners and contracts.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/capabilities-ii/README.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/capabilities-ii.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="CapabilitiesII-ApprovedQualification" inResponseTo="BoundedQualificationApproved" state="observed" locator="README.md#bounded-qualification">
+    <semanticate:record>The approved independent-extension and pre-admission concerns share one public package fixture. The same fixture records the absent baseline method and passes at c3a3d84c. Five existing registry and graph checks also passed. TypeScript and the structural Semantica checks passed. The evidence head adds documentation and test results only.</semanticate:record>
+    <semanticate:limitation>The evidence covers the tested local SDK paths. The browser, benchmark, transport, general grant and dependent milestone exclusions remain as approved.</semanticate:limitation>
+    <semanticate:witness ref="evidence:CapabilitiesIITypologyCandidate" revision="c3a3d84cb1c792114d38c363f2908beb3831663e" locator="candidate.tap"/>
+  </semanticate:evidence>
+  <semanticate:review-request id="CapabilitiesII-IndependentAcceptance" inResponseTo="CAPABILITIES-II-001" authority="Architect">
+    <semanticate:status>Submitted as a separate candidate on feature/capabilities-ii-typology-discovery. Review the bounded SDK addition and its evidence before acceptance. The shared catalogue, Loom, Probes, external Agent Access, Echo edit delegation and Identity Realignment retain their separate dispositions.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

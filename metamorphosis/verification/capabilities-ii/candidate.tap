@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a root with no text owns creation, removal, stable replay and dirty identity
+ok 1 - a root with no text owns creation, removal, stable replay and dirty identity
+  ---
+  duration_ms: 13.079333
+  ...
+# Subtest: admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+ok 2 - admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+  ---
+  duration_ms: 2.315125
+  ...
+# Subtest: cold admission checks restored components and every owner against one captured baseline
+ok 3 - cold admission checks restored components and every owner against one captured baseline
+  ---
+  duration_ms: 1.785625
+  ...
+# Subtest: atomic registration reserves the exact detached provider keys after all callbacks return
+ok 4 - atomic registration reserves the exact detached provider keys after all callbacks return
+  ---
+  duration_ms: 5.267125
+  ...
+# Subtest: independent extension typologies are discoverable before Block admission
+ok 5 - independent extension typologies are discoverable before Block admission
+  ---
+  duration_ms: 5.7085
+  ...
+# Subtest: JavaScript providers cannot retain mutable values through installed string declarations
+ok 6 - JavaScript providers cannot retain mutable values through installed string declarations
+  ---
+  duration_ms: 1.954417
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 477.099833
