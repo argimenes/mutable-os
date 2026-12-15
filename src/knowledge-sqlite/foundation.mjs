@@ -19,6 +19,7 @@ import { confirmReferenceInterpretation, prepareReferenceInterpretationLookup } 
 import * as indexing from './reconcile.mjs';
 import { readPersistentInquiry, commitPersistentInquiry, qualifyInquiryCommand } from './persistent-inquiry.mjs';
 import { readCardexStandoff, commitCardexStandoff, refreshCardexStandoff } from './cardex-standoff.mjs';
+import { publishNativeStandoff, readEntityStandoffSources, readNativeStandoffRange } from './native-standoff.mjs';
 function checkFiles(home, kind = 'mutable') {
   for (const suffix of ['', '-wal', '-shm', '-journal']) regularFile(path.join(home, `${kind}.db${suffix}`), true);
 }
@@ -158,6 +159,24 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
         return commitPersistentInquiry(mutable, ledger, { ...request, actorGuid: admission.actorGuid }, admission);
       },
       readStandoff(request) { active(); return readCardexStandoff(mutable, request); },
+      /** Read one derived generation header for incremental publication. */
+      nativeStandoffSource(document) {
+        active();
+        return mutable.prepare('SELECT * FROM NativeStandoffSource WHERE document = ?').get(document);
+      },
+      /** Keep the saved index write under the foundation's store reservation. */
+      publishNativeStandoff(source, rows, check) {
+        active(); writable();
+        return publishNativeStandoff(mutable, source, rows, check);
+      },
+      readEntityStandoffSources(entity, page) {
+        active();
+        return mutable.transaction(() => readEntityStandoffSources(mutable, entity, page))();
+      },
+      readNativeStandoffRange(query) {
+        active();
+        return mutable.transaction(() => readNativeStandoffRange(mutable, query))();
+      },
       commitStandoff(request, admission) { active(); writable(); return commitCardexStandoff(mutable, ledger, request, admission); },
       refreshStandoff(id, source, check) { active(); writable(); return refreshCardexStandoff(mutable, id, source, check); },
       auditStatus() { active(); return ledger.status(); },

@@ -251,6 +251,24 @@ export function openCabinetKnowledge(root) {
         verifyCurrentStore();
         return foundation.readStandoff(qualifyStandoffRead(request, cabinet, isCabinetKnowledgeTarget));
       },
+      /** Private host projection ports. The caller owns file-generation
+       * admission. Reuse the same Cabinet store without issuing a Graph write. */
+      nativeStandoffSource(document) {
+        verifyCurrentStore();
+        return foundation.nativeStandoffSource(document);
+      },
+      publishNativeStandoff(source, rows, check) {
+        verifyCurrentStore();
+        return foundation.publishNativeStandoff(source, rows, check);
+      },
+      readEntityStandoffSources(entity, page) {
+        verifyCurrentStore();
+        return foundation.readEntityStandoffSources(entity, page);
+      },
+      readNativeStandoffRange(query) {
+        verifyCurrentStore();
+        return foundation.readNativeStandoffRange(query);
+      },
       /** Reuse the canonical ledger and declared participation. A retry checks
        * the original request and does not require the earlier file to survive. */
       /* <site id="standoff.qualify-writer-receipt" contributes="assertion:CardexStandoffActivationAndReceiptContinuity"/> */

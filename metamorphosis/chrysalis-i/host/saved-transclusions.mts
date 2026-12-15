@@ -206,6 +206,9 @@ export function createSavedTransclusions({
   // Count in-flight stock installations, including preparation and directory
   // acknowledgement. A query cannot claim complete coverage during that gap.
   let installing = 0;
+  /** Count installations in flight at each filename, including the gap between
+   * disk acknowledgement and inventory observation. */
+  const installingPaths = new Map<string, number>();
 
   /** Describe the observed inventory without walking files or relationship rows. */
   function describeCoverage(changedDuringRequest = false): SavedTransclusionCoverage {
@@ -266,6 +269,7 @@ export function createSavedTransclusions({
     install: () => Promise<Receipt>,
   ): Promise<Receipt> {
     installing++;
+    installingPaths.set(key, (installingPaths.get(key) ?? 0) + 1);
     publication++;
     try {
       const receipt = await install();
@@ -277,6 +281,9 @@ export function createSavedTransclusions({
       throw error;
     } finally {
       installing--;
+      const remaining = installingPaths.get(key)! - 1;
+      if (remaining) installingPaths.set(key, remaining);
+      else installingPaths.delete(key);
       publication++;
     }
   }
@@ -442,5 +449,22 @@ export function createSavedTransclusions({
     return { coverage: describeCoverage(), status: checked === 'current' ? 'unavailable' : checked };
   }
 
-  return { rebuild, discover, readOriginator, followInstallation };
+  /** Let the Cabinet's saved mark index reuse the verified traversal. A second
+   * plausible path for an owner makes even an otherwise supported file ineligible. */
+  function nativeSourceBindings() {
+    return Array.from(inventory.files.values(), observed => ({
+      key: observed.key, owner: observed.owner, token: observed.token,
+      eligible: !!observed.document && inventory.owners.get(observed.owner)?.size === 1,
+    }));
+  }
+
+  /** Check one binding without enumerating the Cabinet on Save or Entity lookup. */
+  function hasNativeSourceBinding(owner: string, key: string, token: string, allowInstallation = false) {
+    const observed = inventory.files.get(key);
+    return observed?.owner === owner && observed.token === token && !!observed.document &&
+      (allowInstallation || !installingPaths.has(key)) &&
+      !inventory.unverified.has(key) && !pending.has(key) && inventory.owners.get(owner)?.size === 1;
+  }
+
+  return { rebuild, discover, readOriginator, followInstallation, nativeSourceBindings, hasNativeSourceBinding };
 }

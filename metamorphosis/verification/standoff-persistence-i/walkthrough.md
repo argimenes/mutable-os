@@ -1,0 +1,23 @@
+# Save a mention and find it in CARDex
+
+**Observed baseline.** At `bb33423d543a42e639413a019b880c6b75a5cf70`, Flint saved a native letter with two Entity annotations and acknowledged the file. A separately indexed Codex specimen had a Florence occurrence. After closing the native source and opening a new Cabinet activation, CARDex resolved Florence without any saved membership. The retained projector refused the native envelope, and the saved Block edition served exact Block reads through a separate path. [Baseline](baseline.tap) · [Prior observation](../identity-realignment-i/observation.md) · [Saved Block design](../identity-realignment-ii/design.md)
+
+**Approved result.** A scholar who saves a marked letter can find it alongside the historical witness from the Entity's CARDex record, without reopening the letter or enrolling the mark in the Graph. The saved file keeps authority over the authored mark. [Commission](commission.smp#ConfirmedRequirements) · [Standoff Index Principle](../../constitution/principles.md#standoff-index-principle)
+
+## Candidate journey
+
+1. **Save the letter.** Flint sends the selected tab to its resource authority. The native lease captures one revision. The Cabinet admits and acknowledges a conditional replacement and retains the installed byte token. Save As installs a different owner under an unused filename. Adoption verifies the installed native copy before handing it back to Flint. [Flint commands](../../chrysalis-i/mutable/providers/flint-files.mts) · [Resource Save](../../chrysalis-i/mutable/resources.mts#L309) · [Cabinet installation routes](../../chrysalis-i/mutable/cabinet-service.mjs) · [Conditional file acknowledgement](../../chrysalis-i/host/folder.mjs)
+2. **Index the saved marks.** With Knowledge open, the host follows the acknowledged binding into the native source index. It rechecks the bytes after preparation and commits one Document's rows together. The same owner and property pair names the mark on every ordinary Save. File-local coordinates are zero-based Unicode scalar gaps, with an exclusive end. The row stores the authored property JSON, including opaque extension data and every extent. A missing explicit annotation author remains null. [Saved Standoff publisher](../../chrysalis-i/host/saved-standoff.mjs) · [SQL transaction](../../../src/knowledge-sqlite/native-standoff.mjs)
+3. **Open the Entity.** CARDex's exact inspection explicitly requests saved witnesses. The Graph Gateway includes the source page in its read key to keep ordinary record inspection separate. If necessary, the Cabinet uses the already available native inventory traversal to recover saved files, including files with no indexed generation. It returns a page of retained Codex rows and a page of native rows whose path and token still match. A native row supplies its Document, Block and extent information. Enrolled annotations and enrichments remain available through their existing Graph inquiry. No source editor participates in this discovery. [Stock CARDex inspection](../../chrysalis-i/mutable/cardex.mjs) · [Graph Gateway](../../chrysalis-i/mutable/graph-gateway.mjs) · [Cabinet dispatch](../../chrysalis-i/mutable/cabinet-service.mjs) · [Saved inventory](../../chrysalis-i/host/saved-transclusions.mts)
+
+## If publication fails
+
+The new file token can acknowledge a clean editor while SQLite retains its previous complete image. An Entity read rejects the previous token, reports partial coverage and retries known failed bindings on later demand. If Knowledge was closed when Flint saved, the first eligible discovery opens the ordinary reader and recovers from the saved file. Previously saved native files also recover on a new Cabinet activation. Missing, competing or unreadable files cannot supply current rows. A verified Save that removes an annotation replaces its source membership while retaining independent Graph rows. [File receipt](../../chrysalis-i/mutable/cabinet-service.mjs) · [Recovery and freshness](../../chrysalis-i/host/saved-standoff.mjs)
+
+The walkthrough describes candidate behaviour. The [qualification review](review.md) records the observed paths and boundaries of that evidence.
+
+## Glossary
+
+- [Binding](../../ontology/glossary.md#term-binding) — Verified location and token of the current saved image.
+- [Standoff Property](../../ontology/glossary.md#concept-standoff-property) — Authored annotation with its own durable identity and externally anchored extents.
+- [Text gap](../../ontology/glossary.md#term-text-gap) — Boundary counted from the start of one saved Text Block in Unicode scalars.

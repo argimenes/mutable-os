@@ -1980,4 +1980,14 @@
     <when>A caller holding the Document Gateway's current borrow requests its eligible route descriptions.</when>
     <ensures>Project only bound routes the existing Application grant and Workspace membership admit. Return detached canonical identity and an observation of a live client in the current Cabinet activation, or report availability as unknown. Discovery grants no access, opens no resource or presentation, and publishes no authored or Workspace change.</ensures>
   </assertion>
+  <assertion id="VerifiedNativeStandoffSource" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/standoff-persistence-i.xml#VerifiedNativeStandoffSource">
+    <scope>Derived SQLite membership for eligible saved native Standoff in a Cabinet.</scope>
+    <when>A verified native generation is saved, reconciled or read for source discovery.</when>
+    <ensures>Preserve one owner-qualified identity and the complete wire property. Index eligible Entity identity and exact single-extent scalar ranges. Publish a complete source generation coherently and report outdated or unavailable coverage without changing file acknowledgement.</ensures>
+  </assertion>
+  <assertion id="SavedEntityCorpusDiscovery" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/standoff-persistence-i.xml#SavedEntityCorpusDiscovery">
+    <scope>CARDex exact Entity inspection over native and retained historical saved sources.</scope>
+    <when>A reader asks which saved sources contain references to the Entity.</when>
+    <ensures>Discover verifiable native source membership alongside indexed historical membership without source residency or explicit Graph enrolment. Keep independent Graph enrichments under their existing authority.</ensures>
+  </assertion>
 </assertions>

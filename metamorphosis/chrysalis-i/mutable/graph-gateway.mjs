@@ -157,12 +157,14 @@ export function createGraphGateway(transport, current, participationFrom, allowM
               method: 'inquireClaims', family: 'claims', args: worker => [page, worker], keyArgs: page,
             }, request);
           },
-          async inspect(family, target, request, source) {
+          /** Share matching exact inspections within one activation. A CARDex
+           * saved-source page is a distinct read from the same record alone. */
+          async inspect(family, target, request, source, savedSourcePage) {
             const key = typeof target === 'string' ? target : structuredClone(target);
             return readShared({
               method: 'inspect', family, ids: source ? undefined : affectedIds([key]),
-              args: worker => [family, key, worker, source],
-              keyArgs: [exactTarget(key, family), source],
+              args: worker => [family, key, worker, source, savedSourcePage],
+              keyArgs: [exactTarget(key, family), source, savedSourcePage],
             }, request);
           },
         });

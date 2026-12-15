@@ -28,6 +28,8 @@ import { parseFile } from '../application/profile.mts';
 import { admitDocumentImage } from '../application/document.mts';
 import { createSavedEditions } from '../host/saved-editions.mts';
 import { createSavedTransclusions, defaultSavedTransclusionEntryBudget } from '../host/saved-transclusions.mts';
+import { createSavedStandoffIndex } from '../host/saved-standoff.mjs';
+import { cabinetKnowledgeScopeEntryBudget } from '../../../src/knowledge-sqlite/vault-scope.mjs';
 import { isBlockBindingAddress } from '../extensions/block-binding.mts';
 import { prepareDocumentDerivation } from '../host/document-derivation.mjs';
 import { parseMediaJson, mediaServices, requireMediaProviders, interpretDocument } from '../media/convert.mjs';
@@ -35,6 +37,13 @@ import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 const execute = promisify(execFile);
 const systemKeys = new Set(['workspace.json', 'desktop.json']);
 const referenceTypes = new Set(readableTypes(editionProperties.entityReference));
+
+/** Check a page before either source query computes its SQLite offset. */
+function standoffSourcePage(page = 0) {
+  if (!Number.isSafeInteger(page) || page < 0 || page > 33333)
+    throw Error('Invalid saved Standoff page');
+  return page;
+}
 
 /** Check the native wire profile and installed types without constructing a
  * Document. Keep a plausible owner from unsupported native data so a competing
@@ -85,7 +94,7 @@ async function interpretReferenceDocument(bytes) {
   return { owner: file.owner, references };
 }
 /** Hold only selected paths and pinned file adapters. No editable Document exists here. */
-export function createDesktopFileService(choices = [], publishKnowledge = () => {}, { buildSavedEdition } = {}) {
+export function createDesktopFileService(choices = [], publishKnowledge = () => {}, { buildSavedEdition, buildSavedStandoff } = {}) {
   const { registry } = mediaServices();
   const grants = new Map(),
     roots = new Map(),
@@ -123,6 +132,26 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     root?.knowledge?.close();
     return !!root;
   }
+  /** Borrow one Knowledge store for readers and saved source publication. An
+   * in-flight import cannot reopen a store after its Cabinet activation ends. */
+  async function acquireCabinetKnowledge(root, requireActive) {
+    const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+    requireActive();
+    return root.knowledge ??= openCabinetKnowledge(root.folder.root);
+  }
+
+  /** After disk acknowledgement, publish the exact saved token through an
+   * open Knowledge store. A cold store is opened by its ordinary reader, whose
+   * first discovery recovers the file. Save must never run store establishment
+   * or Cabinet traversal. The derived outcome cannot change the file receipt. */
+  async function publishAcknowledgedStandoff(root, key, owner, token) {
+    if (!root.knowledge) return { status: 'pending' };
+    try {
+      return await root.savedStandoff.publish(root.knowledge, key, owner, token);
+    } catch {
+      return { status: 'unavailable' };
+    }
+  }
   /** Dispatch the limited Knowledge protocol. Each ticket is tied to an
    * authenticated Desktop Application grant by the composition's SDK adapter. */
   /* <site id="persistence.knowledge-grants" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation assertion:KnowledgeAvailabilityDistinction"/> */
@@ -142,21 +171,14 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         'mutable.db-shm', 'audit.db-shm', 'mutable.db-journal', 'audit.db-journal']
         .some(file => existsSync(path.join(home, file)))) return { status: 'not-established' };
       try {
-        if (!root.knowledge) {
-          const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
-          eligible();
-          root.knowledge ??= openCabinetKnowledge(root.folder.root);
-        }
+        if (!root.knowledge) await acquireCabinetKnowledge(root, eligible);
         return root.knowledge.availability();
       } catch (error) { return { status: 'unavailable', message: error.message }; }
     }
     if (op === 'knowledge-acquire') {
       if (!['writer', 'reader', 'reconciler', 'claim-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
-      const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+      if (!root.knowledge) await acquireCabinetKnowledge(root, eligible);
       eligible();
-      if (!root.knowledge) {
-        root.knowledge = openCabinetKnowledge(root.folder.root);
-      }
       if (!root.knowledgeReplayAttempted) {
         root.knowledgeReplayAttempted = true;
         recoverKnowledgeAudit(root.knowledge);
@@ -192,11 +214,29 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     if (op === 'knowledge-inquire-claims') return root.knowledge.inquireClaims(query);
     if (op === 'knowledge-inspect') {
       if (cabinet !== undefined && cabinet !== root.knowledge.cabinet) return { status: 'unavailable' };
-      return root.knowledge.inspect(kind, recordId, source);
+      const result = root.knowledge.inspect(kind, recordId, source);
+      if (request.savedSources !== true || kind !== 'entities' || !result.record) return result;
+      const page = standoffSourcePage(request.savedSourcePage);
+      let savedSources;
+      try { savedSources = await root.savedStandoff.readEntity(root.knowledge, recordId, page); }
+      catch { savedSources = { coverage: 'unavailable', rows: [], next: null }; }
+      eligible();
+      return { ...result, savedSources };
     }
     if (op === 'knowledge-standoff-read' || op === 'knowledge-standoff-write' || op === 'knowledge-standoff-refresh') {
       if (cabinet !== root.knowledge.cabinet) throw Error('Choose the active Cabinet');
-      if (op === 'knowledge-standoff-read') return root.knowledge.readStandoff(query);
+      if (op === 'knowledge-standoff-read') {
+        if (query?.kind !== 'saved-native-range') return root.knowledge.readStandoff(query);
+        const { document, block, start, end } = query;
+        if (typeof document !== 'string' || !document || typeof block !== 'string' || !block ||
+          !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end <= start)
+          throw Error('Expected a qualified native scalar range');
+        const result = await root.savedStandoff.readRange(root.knowledge, {
+          document, block, start, end, page: standoffSourcePage(query.page),
+        });
+        eligible();
+        return result;
+      }
       if (root.knowledgeTickets.get(ticket) !== 'standoff-writer') throw Error('Standoff writer capability required');
       const { observeCardexSavedMark } = await import('../host/cardex-standoff.mjs');
       const inputs = { folder: root.folder, activation: id, cabinet };
@@ -384,9 +424,20 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
           },
         },
       });
+      const savedStandoff = createSavedStandoffIndex({
+        inventory: transclusions, requireActive, build: buildSavedStandoff,
+        // Recover throughout the ordinary admitted Knowledge scope. The
+        // smaller interactive Transclusion rebuild default is unchanged.
+        rebuildInventory: () => transclusions.rebuild(cabinetKnowledgeScopeEntryBudget, requireActive),
+        async read(key) {
+          await requireVerifiedBinding(folder, key);
+          await folder.resolve(key, true);
+          return disk.read(key);
+        },
+      });
       checkSession();
       roots.set(id, {
-        folder, disk, system, blockBindingScope, editions, transclusions,
+        folder, disk, system, blockBindingScope, editions, transclusions, savedStandoff,
         // The role lives only for this server route or until explicit release.
         knowledgeTickets: new Map(),
         // Counts newly committed Knowledge notices on this route, excluding
@@ -480,7 +531,12 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       // Explicit retry may start in a new activation with only file bytes. Native
       // admission checks the image once. The saved reader itself opens no writer.
       admitDocumentImage(registry, document, false).runtime.dispose();
-      return root.editions.publishSavedEdition(key, body.owner, body.token);
+      return root.transclusions.followInstallation(key, async () => ({ token: body.token }))
+        .then(async () => {
+          const edition = await root.editions.publishSavedEdition(key, body.owner, body.token);
+          const standoffIndex = await publishAcknowledgedStandoff(root, key, body.owner, body.token);
+          return { ...edition, standoffIndex };
+        });
     }
     if (op === 'save-as') {
       const { from } = body;
@@ -497,7 +553,8 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         }),
       );
       const edition = await root.editions.publishSavedEdition(key, derivative.owner, installed.token);
-      return { ...installed, key, owner: derivative.owner, edition };
+      const standoffIndex = await publishAcknowledgedStandoff(root, key, derivative.owner, installed.token);
+      return { ...installed, key, owner: derivative.owner, edition, standoffIndex };
     }
     if (op === 'inspect') {
       const file = await selectLocalFile(location),
@@ -525,7 +582,8 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       }
       const installed = await root.transclusions.followInstallation(key, () => disk.replace(key, expected, bytes));
       const edition = await root.editions.publishSavedEdition(key, native.owner, installed.token);
-      return { ...installed, edition };
+      const standoffIndex = await publishAcknowledgedStandoff(root, key, native.owner, installed.token);
+      return { ...installed, edition, standoffIndex };
     }
     const selected = sources.get(body.source);
     if (!selected) throw Error('Source selection expired');
@@ -547,12 +605,13 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     admitAdoptionInstallation();
     /* <site id="service.admit-adoption-installation" contributes="assertion:DocumentNegotiationAndLeaseIndependence"/> */
-    await root.transclusions.followInstallation(key, async () => {
+    const installed = await root.transclusions.followInstallation(key, async () => {
       await publishAdoptedImage(folder, key, bytes, dependencies, () =>
         disk.replace(key, null, bytes, admitAdoptionInstallation),
       );
       return { token: digest(bytes) };
     });
+    await publishAcknowledgedStandoff(root, key, native.owner, installed.token);
     return true;
   }
   return Object.assign(dispatchFileRequest, {

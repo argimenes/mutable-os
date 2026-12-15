@@ -159,6 +159,14 @@ An authoritative entity exists independently of its runtime and visual represent
 
 The architect adopted the conservation and independence corollaries, Temporal Opportunity, Contingent Debt and the restriction on Provisional Realisation on 12 December 2026. They clarify the existing principles and cadence doctrine. [Adopted supplement](conservation-and-temporal-opportunity.md)
 
+Apply the [Time Travelling Feature principle](conservation-and-temporal-opportunity.md#b21-time-travelling-feature) to preserve inexpensive, verified paths from a simple feature to a more expressive one.
+
+### Standoff Index Principle
+
+The author’s Document governs its saved Standoff Properties. The purpose of the SQLite Standoff index is to connect Entities to Text Blocks and through them to Documents. Publish searchable membership from verified saved generations, preserving source identity and authored data. Native file acknowledgement and the currency of corpus discovery have separate owners and outcomes.
+
+Index maintenance preserves independently authored Knowledge, including relationships attached to an enriched representation of a mark. Withdrawing a saved source occurrence changes the source index. Withdrawing a Graph association requires its own authority. [Sovereign domains](../ontology/domain-foundations.md#3-two-sovereign-domains) · [Standoff Persistence I commission](../verification/standoff-persistence-i/commission.smp)
+
 ## Glossary
 
 - [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.

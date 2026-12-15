@@ -48,6 +48,12 @@ At qualification, ask a fresh reader to trace an ordinary edit, an exceptional p
 
 Every implementation should improve the conditions under which subsequent implementations are developed. Preserve the purpose, constraints and rationale of each significant decision in source so successive human and artificial developers inherit a working understanding. When an invariant changes, update the explanation and its executable witness together.
 
+## Architectural walkthroughs
+
+Write or update a concise, purpose-first walkthrough when an operation crosses a significant architectural boundary. Trace one actual caller’s intention through the authority that admits it, the transformations it performs, the durable and derived representations it produces, and the result the caller can observe. Follow a material refusal or failure through recovery. Include lifetime and freshness when they affect the result, and link the actual entry points and owning code.
+
+Identify what was observed in the baseline, what the architect approved, what the candidate implements, and what the focused witness demonstrated. Use the walkthrough to check whether the journey is coherent across layers. Keep procedure-level pseudocode alongside the implementation it explains.
+
 ## Source and acceptance requirements
 
 Begin each substantive module with its architectural role, collaborators and ownership. Describe the lifetime, representation and invariants of nontrivial structures before presenting their maintenance algorithms. Give significant functions, including local callbacks, a contract visible before their bodies. State what the inputs measure, what the result means, what may change or fail, who may observe the change and what work it can require. Use an example where coordinate conversion, branching semantics or ownership would otherwise require mental simulation.
