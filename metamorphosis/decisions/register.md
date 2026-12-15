@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="capabilities-i-acceptance"></a>
+**15 December 2026 · Capabilities I discovery accepted.** The Human Architect accepted discovery at `5b01be3b` and separately authorised the bounded read-only Block typology view and its three witnesses in CAPABILITIES-II-001. The annotated `capabilities-i` milestone marks the consolidated discovery and the starting point for construction. [Acceptance and baseline](../verification/capabilities-i/acceptance.md)
+
 <a id="context-menu-i-construction-acceptance"></a>
 **15 December 2026 · Context Menu I Construction and Ontogenesis I discovery accepted.** Context Menu I Construction (PR #24) is accepted within its reported qualification scope. Save As (DW-015) is deferred to Identity Realignment. PR #23 is superseded for Context Menu I, with its independent note-retirement implementation and evidence archived for subsequent integration. Ontogenesis I is accepted as discovery at `e155963c`. The combined baseline carries the annotated `ontogenesis-i-discovery` tag and is the starting point for Capabilities I. [Acceptance and baseline](../verification/context-menu-i-construction/acceptance.md) · [Discovery](../verification/ontogenesis-i/README.md)
 
