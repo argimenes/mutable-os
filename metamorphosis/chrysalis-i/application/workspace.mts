@@ -14,6 +14,9 @@ import { createRegistry, admitBlockProperties, prepareBlockPropertyChange } from
 import type { Registry } from '../sdk.ts';
 import { installFoundation } from '@metamorphosis/chrysalis-i1/foundation';
 import { createWorkspaceAuthority } from '#workspace-authority';
+import { requireResidentEchoAuthority } from './resolver.mts';
+import { createResidentTransclusionGateway } from './transclusion.mts';
+import type { Resource } from './resource-contracts.mts';
 import {
   captureWireBlockProperties,
   registeredWireBlockProperties,
@@ -226,6 +229,10 @@ export async function openWorkspace(
   const writer = createWorkspaceAuthority(file.owner, registry, file.rev);
   const binding = bindFileForConditionalSave(storage, key, record?.token ?? null);
   const listeners = new Map<string, ReturnType<typeof writer.createPlacementChannel>>();
+  // Runtime proof of the exact lease used to admit a route in this Workspace.
+  // Persisted routes contain identity and location, not live participation.
+  const routesByLease = new WeakMap<Resource, Set<string>>();
+  const transclusionRouteChanges = writer.createPlacementChannel();
   let placementSlots = indexPlacementSlots();
   let surfaceViews = indexSurfaceViews();
   /** Index current wire array positions by client ID; rebuild only on shell structural edits. */
@@ -320,7 +327,10 @@ export async function openWorkspace(
         restore() {
           installShellImage(change.apply(file, false));
         },
-        publish: closeRemovedPlacementListeners,
+        publish(revision) {
+          transclusionRouteChanges.publish(revision);
+          closeRemovedPlacementListeners();
+        },
       };
     });
   }
@@ -476,6 +486,17 @@ export async function openWorkspace(
     getResourceRoute(id) {
       return structuredClone(routes.get(id));
     },
+    createTransclusionGateway(resolver, options) {
+      return createResidentTransclusionGateway({
+        ...requireResidentEchoAuthority(resolver),
+        hasParticipant(lease, id) {
+          const route = routes.get(id);
+          return !!route && !!routesByLease.get(lease)?.has(id) && route.key === lease.key &&
+            route.document.owner === lease.owner && route.document.id === lease.root.id;
+        },
+        observeRoutes: receive => transclusionRouteChanges.registerListener(receive),
+      }, options);
+    },
     /* <site id="workspace.add-route" implements="concept:DurableRouteCreation" contributes="assertion:FirstSaveAdmission assertion:HeadlessNoManufacturedWindow"/> */
     addResourceRoute(owner, lease) {
       requireValue(
@@ -484,6 +505,9 @@ export async function openWorkspace(
       );
       const id = crypto.randomUUID();
       commitWorkspaceStructure(() => attachResourceRoute(file, owner, lease, id));
+      const live = routesByLease.get(lease) ?? new Set<string>();
+      live.add(id);
+      routesByLease.set(lease, live);
       return id;
     },
     claimLegacyRoute(id, owner) {

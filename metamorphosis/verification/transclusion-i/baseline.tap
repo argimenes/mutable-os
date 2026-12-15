@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: headless same-Document Echoes follow native initial state, text, Standoff and source replay
+not ok 1 - headless same-Document Echoes follow native initial state, text, Standoff and source replay
+  ---
+  duration_ms: 30.432917
+  location: '/private<baseline-checkout>/metamorphosis/chrysalis-i/test/transclusion.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: 'f.workspace.createTransclusionGateway is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///private<baseline-checkout>/metamorphosis/chrysalis-i/test/transclusion.test.mjs:50:31)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: resident cross-Document Echo edits and Standoff belong only to the Originator writer
+not ok 2 - resident cross-Document Echo edits and Standoff belong only to the Originator writer
+  ---
+  duration_ms: 8.74175
+  location: '/private<baseline-checkout>/metamorphosis/chrysalis-i/test/transclusion.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: 'f.workspace.createTransclusionGateway is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///private<baseline-checkout>/metamorphosis/chrysalis-i/test/transclusion.test.mjs:100:31)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+not ok 3 - source policy can refuse, downgrade and retire an Echo without reviving its old epoch
+  ---
+  duration_ms: 9.202542
+  location: '/private<baseline-checkout>/metamorphosis/chrysalis-i/test/transclusion.test.mjs:133:1'
+  failureType: 'testCodeFailure'
+  error: 'f.workspace.createTransclusionGateway is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///private<baseline-checkout>/metamorphosis/chrysalis-i/test/transclusion.test.mjs:139:31)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 350.736375

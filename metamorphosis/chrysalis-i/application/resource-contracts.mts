@@ -279,6 +279,12 @@ export interface WorkspaceRoute {
   /** True only for an existing I2 Window chain. */ legacy?: boolean;
 }
 export interface Workspace {
+  /** Lend a headless Transclusion Gateway for the exact routes and native leases
+   * admitted in this live Workspace, scoped to the host's session lifetime. */
+  createTransclusionGateway(
+    resolver: Resolver,
+    options: import('./transclusion.mts').WorkspaceTransclusionOptions,
+  ): import('./transclusion.mts').TransclusionGateway;
   /** Read all resource references (with or without presentation) at an explicit recovery boundary. */ readonly routes: readonly WorkspaceRoute[];
   /** Read one detached canonical route by ID without copying unrelated participants. */ getResourceRoute(
     id: string,

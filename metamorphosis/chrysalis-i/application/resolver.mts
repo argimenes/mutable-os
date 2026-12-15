@@ -18,12 +18,27 @@ import {
   boundFile as bindFileForConditionalSave,
 } from './storage.mjs';
 import type { CommandRegistry, Grant, SavedReceipt } from './command-contracts.mts';
-import type { OpenOptions, Resolver, StorageProvider } from './resource-contracts.mts';
+import type { OpenOptions, Resolver, Resource, StorageProvider } from './resource-contracts.mts';
 import type { Ref, Registry } from '../sdk.ts';
 import { commandAdmission } from './commands.mts';
 import type { ResidentDocument } from './document.mts';
 import { refusal } from './commands.mts';
-import { createResidentLease } from './lease.mts';
+import { createResidentLease, type LeasedTextOriginator } from './lease.mts';
+
+/** The Workspace uses this private association to recognise the native resolver
+ * and leases it actually issued. Addresses alone carry no admission authority. */
+const echoAuthorityByResolver = new WeakMap<Resolver, {
+  /** Test the issued lease against its resolver's exact current resident slot. */
+  isResident(lease: Resource): boolean;
+  /** Borrow the native scoped source adaptor of an eligible lease. */
+  borrowText(lease: Resource, ref: Ref): LeasedTextOriginator;
+}>();
+
+export function requireResidentEchoAuthority(resolver: Resolver) {
+  const authority = echoAuthorityByResolver.get(resolver);
+  requireValue(authority, 'Expected a native Workspace Resolver');
+  return authority;
+}
 
 /** Policy and command services owned by the host, shared across client leases. */
 export interface LeaseCommandServices {
@@ -113,7 +128,7 @@ export function createResolver({
   /** Verified storage key of an already resident semantic owner. This is a hint for an exact acquisition. */
   currentResidentLocation(owner: string): string | undefined;
   /** Join the same resident by exact reference without granting any mutation or Save. */
-  openReadOnlyResource(key: string, ref: Ref, signal?: AbortSignal): Promise<import('./resource-contracts.mts').Resource>;
+  openReadOnlyResource(key: string, ref: Ref, signal?: AbortSignal): Promise<Resource>;
   /** Read the last acknowledged file token for the given live resident epoch.
    * Absence signals an unacknowledged image or a different/retired resident. */
   readAcknowledgedGeneration(key: string, epoch: string): string | undefined;
@@ -122,6 +137,11 @@ export function createResolver({
   // ownership only after admission. They are removed together on the final pin release.
   const slotsByFile = new Map<string, ResidentSlot>();
   const slotByOwner = new Map<string, ResidentSlot>();
+  // The lease object is the key, independent of actor text or a reused epoch name.
+  const issuedEchoLeases = new WeakMap<Resource, {
+    /** Original resident slot, kept only while the lease is reachable. */ slot: ResidentSlot;
+    /** Access to the issued lease's restricted native text adaptor. */ borrowText: (ref: Ref) => LeasedTextOriginator;
+  }>();
   // Shared by leases in this resolver. The registry supplies Block capabilities, commands
   // mediate writer admission and authorize supplies this host's policy for the calling actor.
   const commandServices = { registry, commands: commandAdmission(commands), authorize };
@@ -263,6 +283,10 @@ export function createResolver({
       const target = Object.freeze(ref ? { ...ref } : { owner: resident.owner, id: resident.root });
       requireValue(target.owner === resident.owner, 'Stored Document identity mismatch');
       resident.runtime.type(target);
+      const issuingSlot = slot;
+      function registerEchoLease(lease: Resource, borrowText: (ref: Ref) => LeasedTextOriginator) {
+        issuedEchoLeases.set(lease, { slot: issuingSlot, borrowText });
+      }
       if (readOnly) {
         const capturedSlot = slot;
         const reader = createResidentLease(resident, target, actor, {
@@ -272,12 +296,12 @@ export function createResolver({
             capturedSlot.readers.delete(retire);
             try { cleanup(); } finally { releaseResidentPin(capturedSlot); }
           },
-        }, { ...commandServices, authorize: () => false });
+        }, { ...commandServices, authorize: () => false }, registerEchoLease);
         const retire = () => reader.close();
         capturedSlot.readers.add(retire);
         return reader;
       }
-      const lease = createResidentLease(resident, target, actor, residency, commandServices);
+      const lease = createResidentLease(resident, target, actor, residency, commandServices, registerEchoLease);
       // Only a successfully constructed lease inherits this pending acquisition's pin.
       slot.clients++;
       return lease;
@@ -291,7 +315,7 @@ export function createResolver({
       }
     }
   }
-  return Object.freeze({
+  const resolver = Object.freeze({
     currentResidentLocation: (owner: string) => slotByOwner.get(owner)?.key,
     openReadOnlyResource: (key: string, ref: Ref, signal?: AbortSignal) =>
       acquireLease(key, { ref, signal }, true),
@@ -309,4 +333,18 @@ export function createResolver({
     create: (key: string, options: NonNullable<Parameters<Resolver['create']>[1]> = {}) =>
       acquireLease(key, { ...options, seed: options.seed ?? newDocument(undefined, options.text) }),
   });
+  /** Check an actual lease against both native resident indices without storage I/O. */
+  function isResident(lease: Resource) {
+    const issued = issuedEchoLeases.get(lease);
+    return !!issued && !lease.closed && !issued.slot.discarded &&
+      slotByOwner.get(lease.owner) === issued.slot && slotsByFile.get(lease.key) === issued.slot;
+  }
+  echoAuthorityByResolver.set(resolver, {
+    isResident,
+    borrowText(lease, ref) {
+      requireValue(isResident(lease), 'Originator lease is no longer resident in this Resolver');
+      return issuedEchoLeases.get(lease)!.borrowText(ref);
+    },
+  });
+  return resolver;
 }
