@@ -1975,4 +1975,9 @@
     <ensures>Reuse the tab's native Document and shared authored revision, writer, Standoff, history and dirty checkpoint. Each pane owns its viewport, native occurrence lifetimes and logical selection. Only the active input occurrence projects the native browser selection. Eligible dormant selections follow source edits without diverting focus.</ensures>
     <ensures>Layout and local retirement have presentation effects only. Closing a pane preserves eligible peers, binding identity and the tab's native writer. Later hoisting reads current source state and obtains current dependent access.</ensures>
   </assertion>
+  <assertion id="AgentAccessScopedDocumentDiscovery" concerns="concept:SemanticNonEntailment concept:ApplicationSovereignty concept:GrantScopedMembership" bearer="concept:ResourceService concept:DocumentGateway" modality="requirement" origin="revisions/agent-access-i.xml#AgentAccessScopedDocumentDiscovery">
+    <scope>Read-side discovery of bound native Document routes for a local Application participant in the active Cabinet.</scope>
+    <when>A caller holding the Document Gateway's current borrow requests its eligible route descriptions.</when>
+    <ensures>Project only bound routes the existing Application grant and Workspace membership admit. Return detached canonical identity and an observation of a live client in the current Cabinet activation, or report availability as unknown. Discovery grants no access, opens no resource or presentation, and publishes no authored or Workspace change.</ensures>
+  </assertion>
 </assertions>

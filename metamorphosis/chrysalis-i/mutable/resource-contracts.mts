@@ -204,6 +204,20 @@ export interface ResourceAcquisition {
     element: HTMLElement,
   ): () => void;
 }
+/** A point-in-time description of an admitted bound route in the active Cabinet. */
+export interface DocumentRouteDescription {
+  /** Canonical Workspace route identity. */
+  readonly id: string;
+  /** Exact installed Application definition that owns the route. */
+  readonly definition: string;
+  /** Cabinet-relative saved binding from the canonical route. */
+  readonly key: string;
+  /** Detached owner-qualified Document root reference. */
+  readonly document: Readonly<Ref>;
+  /** Live when a matching delivered native client is in the active Cabinet interval.
+   * Unknown when no such client is observed. A copy carries no future eligibility. */
+  readonly availability: 'live' | 'unknown';
+}
 /** Public ports for normal Applications. The frozen runtime object omits every root administration,
  * persistence and authenticator-installation operation. Interactive picker grants require user input. */
 export interface ParticipantResources
@@ -211,6 +225,9 @@ export interface ParticipantResources
     ResourceService,
     'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'saveAs' | 'adopt' | 'list'
   > {
+  /** Describe the caller's admitted bound native routes without acquiring a
+   * client. The Gateway binds this optional owner read to its original borrower. */
+  describeDocumentRoutes?(grant: ApplicationGrant): readonly DocumentRouteDescription[];
   /** Borrow a qualified non-presented reader while the receiving client,
    * Cabinet activation and caller lifetime all remain eligible. */
   borrowBlockSource?(receiver: ResourceClient, source: import('../extensions/block-binding.mts').BlockBindingAddress,

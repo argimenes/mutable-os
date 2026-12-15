@@ -1552,4 +1552,19 @@
     <when>Use both two-pane arrangements, add panes to the initial limit of four and retire them while one survives.</when>
     <ensures>Each removed occurrence retires independently. The original surviving mount and native Document remain active. Current authored content, Standoff, route and history survive pane-only operations.</ensures>
   </scenario>
+  <scenario id="AgentAccessI.DetachedDiscovery" exercises="assertion:AgentAccessScopedDocumentDiscovery assertion:PreAdmissionBlockTypologyDiscovery assertion:ResidentServiceRegistration" boundary="authority" origin="revisions/agent-access-i.xml#AgentAccessI.DetachedDiscovery">
+    <given>A local headless consumer with the owner-produced readers and an eligible native Document.</given>
+    <when>Read installed Application, Block and command metadata and sample resource availability.</when>
+    <ensures>Exact versioned keys and declared metadata survive JSON round-trip. Live readiness and resource eligibility follow their existing owner checks. No presentation or command runs.</ensures>
+  </scenario>
+  <scenario id="AgentAccessI.ExtensionDiscovery" exercises="assertion:PreAdmissionBlockTypologyDiscovery assertion:ResidentServiceRegistration" boundary="authority" origin="revisions/agent-access-i.xml#AgentAccessI.ExtensionDiscovery">
+    <given>Independent compatible Application, Block and command declarations for an extension.</given>
+    <when>Register them through the installed definitions and repeat the same discovery reads.</when>
+    <ensures>New entries appear without starting the new definition or invoking authorial behaviour. Previous detached records keep their earlier values.</ensures>
+  </scenario>
+  <scenario id="AgentAccessI.AuthoritySeparation" exercises="assertion:AgentAccessScopedDocumentDiscovery assertion:GatewayParticipationAuthority assertion:HeadlessNoManufacturedWindow" boundary="lifetime" origin="revisions/agent-access-i.xml#AgentAccessI.AuthoritySeparation">
+    <given>Two instances of the same definition and distinct admitted native routes within one Cabinet.</given>
+    <when>Read each scope, then retire a lease and withdraw the discovery borrow.</when>
+    <ensures>Neither reads the other's route. An own retained route may survive as a descriptor with unknown availability. The withdrawn read refuses entry. Observations and copied descriptions create no mutation authority and leave authored revision, history, dirty state and storage writes unchanged.</ensures>
+  </scenario>
 </scenarios>

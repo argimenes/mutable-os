@@ -101,8 +101,9 @@ export function createApplicationHost(options: HostOptions = {}) {
     if (!row?.instance || live.get(row.id) !== row) throw Error('Unavailable Application target');
     return row;
   }
-  /** Return detached facts about one live grant. A foreign host or forged object
-   * cannot authenticate. A starter may use its grant during resource acquisition. */
+  /** Return facts about one live grant to the composing authority. A foreign
+   * host or forged object cannot authenticate. The route membership reader
+   * allows the resource owner to look up only this grant's assigned IDs. */
   function authenticate(grant: ApplicationGrant) {
     const row = grants.get(grant);
     if (!row || live.get(row.id) !== row) return undefined;
@@ -110,7 +111,13 @@ export function createApplicationHost(options: HostOptions = {}) {
       id: row.id,
       definition: row.definition.key,
       signal: row.life.signal,
-      routes: Object.freeze({ has: (id: string) => row.admittedRoutes.has(id) }),
+      routes: Object.freeze({
+        has: (id: string) => row.admittedRoutes.has(id),
+        ids: (): readonly string[] => {
+          row.life.signal.throwIfAborted();
+          return [...row.admittedRoutes];
+        },
+      }),
     });
   }
   function requireLive(row: Resident) {
