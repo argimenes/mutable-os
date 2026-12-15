@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Loom: ../../ontology/glossary.md#term-loom.
+     Reconstitution: ../../ontology/glossary.md#term-reconstitution.
+     Standoff: ../../ontology/glossary.md#term-standoff. -->
+<revision id="LoomI" language="Semantica" version="0.3.1-experimental"
+    baseline="64fab992361d21e4b925a1a9e6e9edab51004a68">
+  <assertion id="LoomFreshCreation"
+      concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ConservationOfIdentity"
+      bearer="concept:ChangeAuthor" modality="requirement">
+    <scope>A local caller uses the issued Loom port with identity-free JSON to create an independent singleton or use the native Document starter.</scope>
+    <when>The exact installed singleton typology or the existing Document profile admits the requested data.</when>
+    <ensures>The optional installed singleton creator prepares only text and settings. Loom supplies the new singleton GUID and delegates native admission with null owner. The native Document starter supplies a fresh owner and internally coherent references. The caller receives real scoped writer access and owns disposal. An invalid seed is refused before a live handle is issued.</ensures>
+  </assertion>
+  <assertion id="LoomNativeReconstitution"
+      concerns="concept:ConservationOfIdentity concept:SemanticNonEntailment concept:CommittedOutcomeIntegrity"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>A local caller explicitly requests admission of a supported realised native Document image.</scope>
+    <when>The supplied JSON passes native profile and graph admission for its existing owner and provider definitions.</when>
+    <ensures>Reuse the native graph and Standoff decoder with the stored qualified identities, text and ordered relationships. Use saved revision and admit no fresh authoring recipes. The isolated runtime has its own disposal duty. File residency requires the resolver's separate admission.</ensures>
+  </assertion>
+  <scenario id="LoomI.FreshHeadlessCreation" exercises="assertion:LoomFreshCreation" boundary="identity">
+    <given>An installed extension Text typology with a creator and a trusted local Loom caller.</given>
+    <when>Invoke the same identity-free JSON twice. Use one native writer and the existing Document starter, then offer the edited Block to the receiving Runtime.</when>
+    <ensures>Both individuals are unowned and have distinct GUIDs. The extension supplies only seed data and the native writer edits text and Standoff. Adoption preserves the live instance and GUID and retires the old port. An unknown typology or invalid seed refuses admission.</ensures>
+  </scenario>
+  <scenario id="LoomI.RealisedDocument" exercises="assertion:LoomNativeReconstitution" boundary="identity">
+    <given>A saved native Document image with an extension typology, authored text and Standoff, and relationship rows given out of sibling order.</given>
+    <when>Call restore and inspect the live graph and authored identity through the SDK.</when>
+    <ensures>The owner, Blocks, Standoff, saved revision and authored order survive. Restoration never invokes the installed creator. Disposing the graph retires its issued access.</ensures>
+  </scenario>
+</revision>

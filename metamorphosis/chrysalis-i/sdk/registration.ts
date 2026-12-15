@@ -5,6 +5,7 @@
  * [Typology](../../ontology/glossary.md#term-typology) — Classification that declares a Block type's capabilities and roles.
  * [Ref](../../ontology/glossary.md#term-ref) — Identifies one Block by its owner and local ID.
  * [Role](../../ontology/glossary.md#term-role) — A named, constrained relationship endpoint.
+ * [Loom](../../ontology/glossary.md#term-loom) — Local entry for producing live Blocks from JSON.
  */
 import type { BlockPropertyType } from './block-properties.ts';
 import type { BlockReference } from './records.ts';
@@ -75,6 +76,14 @@ export interface NavigationPolicy {
     intent: NavigationIntent,
   ): NavigationStep;
 }
+/** Provider-owned data for a fresh independent Block of an already selected typology. */
+export interface IndependentCreationSeed {
+  /** Initial editable text when this typology exposes native text. */
+  readonly text?: string;
+  /** Authored settings passed to ordinary admission, including any provider defaults. */
+  readonly settings?: Readonly<Record<string, JsonValue>>;
+}
+
 /** Declare the semantic capabilities and relationship obligations shared by instances of one Block type. The registry checks and retains this provider declaration before instances are admitted. */
 export interface BlockType {
   /** Policy that nominates or orders focus destinations for this type. Omission leaves traversal to the enclosing domain. */
@@ -90,6 +99,10 @@ export interface BlockType {
    * version. False or an exception refuses admission. Editable text has a separate
    * representation and never enters this callback. Editing and history do not call it. */
   readonly validateData?: (settings: Readonly<Record<string, unknown>>) => boolean;
+  /** Prepare the complete text and settings for fresh independent creation through Loom.
+   * The input is detached, deeply frozen JSON. Return seed data or throw to refuse.
+   * Loom supplies identity and runs native admission after this call. */
+  readonly prepareIndependentCreation?: (seed: IndependentCreationSeed) => IndependentCreationSeed;
   /** Endpoint constraints used to validate owned and reference relationships for this Block type. */
   readonly roles: readonly Role[];
 }

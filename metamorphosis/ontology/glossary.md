@@ -84,9 +84,10 @@ The [Ontogenesis I commission](../verification/ontogenesis-i/commission.md#2-sem
 | <a id="term-reconstitution"></a>Reconstitution | Bringing a previously serialised individual into runtime existence with its established identity. |
 | <a id="term-derivation"></a>Derivation | Creating a new individual from an existing individual. The applicable policy governs identity, references and provenance. |
 | <a id="term-hoisting"></a>Hoisting | An appropriate host admitting an existing individual. Logical ownership, residency, activation and [presentation](#rendering-and-presentation) have their own conditions. |
+| <a id="term-independent-block"></a>Independent Block | A live Block with a null domain owner and its own issued writer. |
 | <a id="term-block-adoption"></a>Block adoption | Admission of an independent Block into a Document's ownership. The individual retains its Block ID, gains a qualified address and uses the receiving writer. In the one-way transfer, the independent writer retires and receiving history can retire or restore the adopted membership. Cabinet [Adoption](#concept-adoption) is a storage operation. |
 
-**Loom** is the proposed Gateway coordinating BlockGraph ontogenesis. **Weaving** is the proposed name for one invocation. Both names belong to the proposal under review.
+<a id="term-loom"></a>**Loom** is the local Gateway for explicit creation and reconstitution. The Loom I review candidate covers independent singleton creation and native Document admission. **Weaving** remains a proposed name for an invocation. [Loom I design](../verification/loom-i/design.md)
 
 ## Semantica glossary
 

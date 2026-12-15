@@ -169,7 +169,7 @@ export function createRegistry(): Registry {
         }
         batchKeys.add(key);
       }
-      /** Admit owned-child declarations and traversal callbacks together so hosts cannot see a partially checked Block contract. */
+      /** Admit each Block's roles and provider callbacks together before publishing the batch. */
       const admittedBlocks = Array.from(
         requireRegistrationList(batch.blocks ?? [], 'blocks'),
         (provider) => {
@@ -178,6 +178,7 @@ export function createRegistry(): Registry {
             roles: offeredRoles,
             navigation: offeredNavigation,
             validateData,
+            prepareIndependentCreation,
             capabilities,
             movableRoles,
           } = provider;
@@ -197,6 +198,9 @@ export function createRegistry(): Registry {
           if (!admittedCapabilities.every(isNonemptyName)) throw Error('invalid capability name');
           if (validateData !== undefined && typeof validateData !== 'function') {
             throw Error('invalid data validator');
+          }
+          if (prepareIndependentCreation !== undefined && typeof prepareIndependentCreation !== 'function') {
+            throw Error('invalid independent Block creator');
           }
           const roles = Array.from(
             requireRegistrationList(offeredRoles, 'roles'),
@@ -228,6 +232,7 @@ export function createRegistry(): Registry {
             navigation,
             movableRoles: movable,
             validateData,
+            prepareIndependentCreation,
             roles: Object.freeze(roles),
             capabilities: admittedCapabilities,
           });

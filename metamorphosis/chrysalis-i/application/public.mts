@@ -17,6 +17,8 @@ export type * from './resource-contracts.mts';
 export type * from './command-contracts.mts';
 export type { WireBlock, WireRelation } from './wire.mts';
 export { createResolver } from './resolver.mts';
+export { createLoom } from './loom.mts';
+export type { Loom, LoomDocument } from './loom.mts';
 export { openWorkspace } from './workspace.mts';
 export {
   commandRegistry,

@@ -10,6 +10,7 @@
  * [Mark](../../ontology/glossary.md#term-property) — scalar interval for one property in a Text Block.
  * [Membership](../../ontology/glossary.md#term-ownership-membership) — owned edge placing a child in a parent role.
  * [Checkpoint](../../ontology/glossary.md#term-checkpoint) — acknowledgement bound to captured content.
+ * [Epoch](../../ontology/glossary.md#term-epoch) — one resolver residency's load identity.
  */
 import type { Block, DocumentAuthority, Ref, Registry, Runtime } from '../sdk.ts';
 import type { DocumentFile, WireRelation } from './wire.mts';
@@ -127,15 +128,36 @@ function decodeDocumentGraph(
   return { blocks, edges, standoff, admittedPropertyIds, opaqueTypesByBlock };
 }
 
-/** Build live Blocks, marks and ordered relationships for one file and assign a new epoch.
- * Unsupported shapes fail admission. Capture, route lookup and first-editor access all
- * refer to this same runtime. */
+/** Build one resolver residency from an admitted file. Its epoch distinguishes this
+ * load from later acquisitions of the same owner. Ownership of the runtime passes
+ * to the resolver, which closes it on eviction. */
 export function reconstruct(
   registry: Registry,
   file: DocumentFile,
   unsaved: boolean,
   blockPropertiesEnabled = true,
 ): ResidentDocument {
+  return {
+    ...admitDocumentImage(registry, file, unsaved, blockPropertiesEnabled),
+    epoch: crypto.randomUUID(),
+  };
+}
+
+/** One native Document graph and its wire identity mapping before resolver residency. */
+interface AdmittedDocumentImage extends Omit<ResidentDocument, 'epoch' | 'wire'> {
+  /** Original wire template, alive with this runtime and its explicit save projection. */
+  wire: NonNullable<ResidentDocument['wire']>;
+}
+
+/** Admit live Blocks, marks and ordered relationships from a checked Document image.
+ * The caller owns the runtime. Unsupported shapes fail native admission. Route,
+ * Standoff, save projection and first-editor access all refer to the same graph. */
+export function admitDocumentImage(
+  registry: Registry,
+  file: DocumentFile,
+  unsaved: boolean,
+  blockPropertiesEnabled = true,
+): AdmittedDocumentImage {
   const { owner } = file;
   const { blocks, edges, standoff, admittedPropertyIds, opaqueTypesByBlock } = decodeDocumentGraph(
     registry,
@@ -331,18 +353,16 @@ export function reconstruct(
   };
   return {
     wire,
-    /** Resident runtime owned and disposed by the resolver when its final pin is released. */
+    /** Runtime owned and disposed by the caller. */
     runtime,
     /** Independent owner authority, including revision, dirty state and history for empty Documents. */
     authority,
     /** Owner-local ID of the admitted Document root. */
     root: file.root,
-    /** Stable semantic identity read from the bound file. */
+    /** Stable semantic identity from the supplied image. */
     owner,
     /** Owner-qualified reference to the first admitted editable Text Block. */
 
     first: firstText && Object.freeze({ owner, id: firstText.id }),
-    /** Fresh identity of this resident load; it changes when a later acquisition reconstructs the owner. */
-    epoch: crypto.randomUUID(),
   };
 }
