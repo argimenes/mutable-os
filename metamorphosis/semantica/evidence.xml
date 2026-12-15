@@ -2024,4 +2024,18 @@
     <observed>The native resolver saved distinct owners with local doc and text IDs. The accepted SQL projection refuses a repeated Block GUID under a different resource.</observed>
     <limitations>The accepted projection conflict is isolated from file persistence. No derivative Save As was executed.</limitations>
   </record>
+  <record id="CapabilitiesIITypologyBaseline" kind="reported-execution" revision="97a152311d3d088c291e282ce77e56f477d5f161" producer="CodexAgent" locator="verification/capabilities-ii/baseline.tap" result="fail">
+    <contradicts ref="scenario:CapabilitiesII.DetachedTypologyDiscovery" />
+    <procedure>Run the added third-party SDK fixture against the unchanged accepted registry using the independent extension typologies test filter.</procedure>
+    <expected>The metadata-only caller can read typologies through the public registry without an instance.</expected>
+    <observed>The baseline had no describeBlockTypes method. The fixture failed at its first public metadata call.</observed>
+    <limitations>The fixture was the only executable edit relative to the pinned baseline in this control. No prior registry defect was claimed.</limitations>
+  </record>
+  <record id="CapabilitiesIITypologyCandidate" kind="reported-execution" revision="c3a3d84cb1c792114d38c363f2908beb3831663e" producer="CodexAgent" locator="verification/capabilities-ii/candidate.tap" result="pass">
+    <supports ref="scenario:CapabilitiesII.DetachedTypologyDiscovery" />
+    <procedure>Run the third-party fixture and five selected existing registry and headless graph checks on Node 22.12.0.</procedure>
+    <expected>Installed definitions yield detached JSON descriptions without invoking provider policies or acquiring any live Block authority. Failed installation and existing graph refusal retain their prior boundaries.</expected>
+    <observed>All six checks passed. The fixture confirmed exact key, labels, roles, finite and unbounded metadata, snapshot isolation, and continued exact lookup after failed installation.</observed>
+    <limitations>Local Node SDK evidence under the three approved concerns. It supplies no mounted, timing, external transport or new grant qualification.</limitations>
+  </record>
 </evidence>

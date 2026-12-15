@@ -1895,4 +1895,9 @@
     <when>An eligible Document is persisted as a derivative in its Cabinet.</when>
     <ensures>Persist a new root GUID with derivedFrom, retaining the title, constituent local GUIDs, unsaved authored state and correctly qualified references. Preserve source bytes, dirty state and independent presentations. Refuse filename collision. Search copies are derivative and any projection failure stays separate from successful file persistence.</ensures>
   </assertion>
+  <assertion id="PreAdmissionBlockTypologyDiscovery" concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ApplicationSovereignty" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/capabilities-ii.xml#PreAdmissionBlockTypologyDiscovery">
+    <scope>Discovery of installed native Block typologies from the Chrysalis SDK before graph admission.</scope>
+    <when>Local tooling requests registered typology metadata without knowing type keys in advance.</when>
+    <ensures>Return detached machine-readable metadata derived from the registry's installed Block definitions. Include exact versioned type keys, capability labels and endpoint constraints with their actual direction, kind, peer and cardinalities. An extension enters this view by successful native registration. A rejected batch contributes nothing. Reading does not invoke provider handlers, construct an individual, expose registration or execution authority, or assert a live provider or permission. Preserve exact lookup and graph admission.</ensures>
+  </assertion>
 </assertions>
