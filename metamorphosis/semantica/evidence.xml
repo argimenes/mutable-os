@@ -2223,4 +2223,18 @@
     <observed>The SQL keys matched the saved images. Entity and range plans used the intended indexes. An old generation was withheld after the injected failure and discovery recovered the exact saved generation. Chrome showed the recovered native Copy and historical Codex result without opening the source or enrolling it.</observed>
     <limitations>One disposable schema-16 migration and one genuine historical specimen. Full-corpus migration, real Cabinet deployment and multi-extent range discovery remain outside qualification.</limitations>
   </record>
+  <record id="StandoffPersistenceIEarlyCoverageControl" kind="reported-execution" revision="3f2bc802f8d4ecc0d9523d6a4f9222408a9f26a0" producer="CodexAgent" locator="verification/standoff-persistence-i/correction-baseline.tap" result="fail">
+    <contradicts ref="scenario:StandoffPersistenceI.Retry" />
+    <procedure>Overlay the witness preserved at 0ee39a889af7b39efdbdf31e09c2eb98cedfc102. Use real file acknowledgement, Cabinet inventory and SQLite with a controlled failure in the new file's inventory read.</procedure>
+    <expected>Discovery reports partial coverage on an empty page and indexes the acknowledged generation once the read is available.</expected>
+    <observed>The file and directory acknowledged the Save. The page stayed empty and current even after verification was made available. One traversal and zero builds were observed.</observed>
+    <limitations>Headless host boundary with an injected inventory read failure and a disposable Cabinet.</limitations>
+  </record>
+  <record id="StandoffPersistenceIEarlyCoverageRecovery" kind="reported-execution" revision="3ceb2c3e6b2f0e41272a2f1a1de5e7807d972c97" producer="CodexAgent" locator="verification/standoff-persistence-i/correction-candidate.tap" result="pass">
+    <supports ref="scenario:StandoffPersistenceI.Retry" />
+    <procedure>Repeat acknowledged Save with the inventory read withheld. Query concurrently during the refusal, restore the read and request ordinary discovery. Run the existing post-registration build-failure witness.</procedure>
+    <expected>Keep the receipt and report empty partial coverage. Verify and publish the exact saved source once available. Keep the established build-failure recovery.</expected>
+    <observed>Both readers returned empty partial coverage with a shared retry. The next eligible discovery returned the saved Property and token with current coverage. The focused fixture counted three inventory reads, one initial traversal and one index build. The existing corpus witness recovered its failed build and conserved independent enrichment.</observed>
+    <limitations>The new failure is injected at the real host inventory boundary. The earlier Chrome and preservation records remain evidence at their own executable revisions.</limitations>
+  </record>
 </evidence>
