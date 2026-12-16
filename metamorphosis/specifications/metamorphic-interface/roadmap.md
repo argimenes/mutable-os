@@ -30,6 +30,8 @@ Create a compact reusable contextual Instrument using registered contributions, 
 
 **Accepted · 16 December 2026.** Representation Flow I, Native Document Loading I and Temporal Flow I are consolidated. The accepted loading path addresses checked-file reuse and eligible Resolver residency. The Workspace timing recheck preserves the matched observations and their limits. Document Caching and Semantic Prefetch I resumes at Human Approval I for revised design. Construction needs Human Approval II and qualification needs explicit authorization. Pivot Recovery Assessment I follows as a separate assessment. [Consolidation](../../verification/semantica-flow-consolidation-i/acceptance.md) · [Historical cache review](https://github.com/argimenes/mutable-os/blob/a3a2f6c935e5a162b9c242d6070523d6b12a5a8c/metamorphosis/verification/document-caching-semantic-prefetch-i/design.md)
 
+The revised cache design proposes exact closed-wire proof, settled Entity metadata, SDK-only association with a separate Core decision and an optional later Workspace hint. Construction and qualification remain at their respective gates. [Resumed design](../../verification/document-caching-semantic-prefetch-i/resumed-design.md) · [Revised qualification](../../verification/document-caching-semantic-prefetch-i/resumed-qualification.md)
+
 ### Separately approved future outcomes
 
 - **Explorer independence.** Saved Document acquisition uses the admitted Workspace route and can have its own eligibility and failure boundary. Explorer availability and cancellation have separate obligations. [DW-048](../../semantica/deferred.md#dw-048-restore-explorer-independence)

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Qualification: ../../ontology/glossary.md#term-qualification.
+     Witness: ../../ontology/glossary.md#term-witness.
+     Architectural mandate: ../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="DocumentCachingSemanticPrefetchI-DesignReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-001"
+    phase="review">
+  <semanticate:baseline role="accepted-investigation-runtime" repository="argimenes/mutable-os"
+      revision="2f1a458cdfa19d577324365b9f96beb16e81399d"/>
+  <semanticate:acknowledgement id="DocumentCachingSemanticPrefetchI-Acknowledgement"
+      inResponseTo="DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-001">
+    <semanticate:authority>The Human Architect confirmed the four-capability requirements and authorized investigation, bounded observations and design delivery. The decision record reserves Human Approval II of the actual design under DesignOnlyGate.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="DocumentCachingSemanticPrefetchI-ApprovedMeaning"
+      inResponseTo="AuthorityAndIdentity">
+    <semanticate:meaning>Reuse recently verified native Documents. Reuse eligible Entity records across Graph reads. Resolve and prefetch Entity metadata by qualified Document identity, using live membership or explicitly saved coverage. After a successful Workspace Save, retain small hints of actually used identities and rehydrate in the background after visible restoration. Native files, authoring sessions, Graph and Audit retain their respective authorities. The cache may be discarded.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:assessment id="DocumentCachingSemanticPrefetchI-PreserveExisting"
+      inResponseTo="BoundedAsIsAssessment" disposition="already-satisfied">
+    <semanticate:obligation>Share an eligible active native writer and overlapping Graph retrieval. Preserve exact conditional file acknowledgement, independent Workspace and layout receipts, and saved coverage.</semanticate:obligation>
+    <semanticate:basis>Concurrent Resolver acquisitions shared one provider read and epoch. Overlapping qualified Entity readers shared one 47-ID batch. The two Workspace files were saved in their existing order and the reopened route loaded one native Document.</semanticate:basis>
+    <semanticate:witness revision="2f1a458cdfa19d577324365b9f96beb16e81399d" locator="baseline.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="DocumentCachingSemanticPrefetchI-Gaps"
+      inResponseTo="BoundedAsIsAssessment" disposition="change-needed">
+    <semanticate:obligation>Cover post-release Document reuse, settled Entity reuse, GUID membership and Workspace-scoped rehydration.</semanticate:obligation>
+    <semanticate:basis>Flint's explicit native open selected and read the same file separately, including after final close. Sequential LER requests repeated shared IDs. Endpoint labels lack the Entity row revision. The saved head supports addressed generations and rows through existing SQLite authority; the requested association and private Workspace hint are absent.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/document-caching-semantic-prefetch-i/as-is.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="DocumentCachingSemanticPrefetchI-Deferred"
+      inResponseTo="SubmitEconomicalDesign" disposition="deferred">
+    <semanticate:obligation>Hold richer native representations, wider Graph result caches and stock off-thread dispatch for separately justified decisions.</semanticate:obligation>
+    <semanticate:basis>Wire reuse preserves retirement and avoids keeping a dormant writer. A read-only Worker can perform the 47 targeted lookups, but the cold cost and actual stock adapter limitations favor bounded main-event-loop reads within the independent Node process first. The approved initial family covers Entity metadata.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:assessment>
+  <semanticate:proposal id="DocumentCachingSemanticPrefetchI-ProposedDesign"
+      inResponseTo="SubmitEconomicalDesign">
+    <semanticate:meaning>Use one verified native read and a bounded wire image, an activation-scoped Entity map with field and revision eligibility, an admitted GUID reader and guarded identity-only prefetch, and an optional slot-scoped SQLite manifest after actual Workspace acknowledgement. Reuse current SDK, Resolver, Graph Gateway and storage ownership. Submit the narrow semantic header observer to explicit Core approval. Follow the phased order and preservation contracts in the design.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/document-caching-semantic-prefetch-i/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/document-caching-semantic-prefetch-i/qualification-plan.md"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="DocumentCachingSemanticPrefetchI-HumanApprovalII"
+      inResponseTo="DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-001">
+    <semanticate:scope>Approve the verified wire and Entity policies, live and saved lookup contract, phased asynchronous host retrieval, and later Workspace manifest. Decide explicitly whether to approve the narrow Core header observer or limit the first delivery to existing SDK demand and initial offers. Grant or reserve qualification authorization separately for the three proposed scenario families.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
