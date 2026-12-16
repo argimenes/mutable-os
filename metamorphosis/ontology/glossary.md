@@ -104,6 +104,12 @@ The [Ontogenesis I commission](../verification/ontogenesis-i/commission.md#2-sem
 
 Reciprocal inquiry into a consequential concept through multiple perspectives, such as its purpose, behaviour, boundaries and history. Contributors use these perspectives to expose differences in understanding and preserve significant misunderstandings and their remedies in the project's shared semantic knowledge. [Constitutional principle](../constitution/principles.md#principle-of-semantic-triangulation)
 
+<a id="principle-primacy-of-local-persistence"></a>
+**Primacy of Local Persistence.** An eligible native Save preserves recoverable authored data despite validation or secondary publication failure. The file receipt and index coverage belong to different authorities. [Constitution](../constitution/principles.md#primacy-of-local-persistence)
+
+<a id="principle-block-universality"></a>
+**Block Universality.** An independently meaningful Document constituent is a Block. Its role, ownership and access remain distinct. [Constitution](../constitution/principles.md#block-universality)
+
 <a id="principle-cabinet-sovereignty"></a>
 **Cabinet Sovereignty.** Mutable manages native Documents, Graph data and derived indexes in a Cabinet. Import and export are the explicit boundaries with other applications. Managed consistency includes targeted storage admission, integrity and recovery. [Constitution](../constitution/principles.md#cabinet-sovereignty)
 

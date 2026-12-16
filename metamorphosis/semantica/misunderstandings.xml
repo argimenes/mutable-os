@@ -87,4 +87,16 @@
       Creation sequence and Property-array position carry no inherent Standoff meaning. An installed renderer may define local precedence. Preserve historical wire data, genuine extent and structural meaning, and existing compatibility obligations until a scoped transition is approved.
     </correction>
   </entry>
+  <entry xml:id="MI-007" recorded="2026-12-16" tags="false-entailment semantic-inflation"
+         concept="../ontology/glossary.md#principle-primacy-of-local-persistence">
+    <belief>Native Save may refuse an otherwise safe file installation when its secondary indexing intent cannot be durably recorded.</belief>
+    <commentary>The refined design proposed the refusal to preserve recoverability across interruption. The amendment records its initial approval under NATIVE-INDEX-PERSISTENCE-I-003 and the subsequent overriding authority decision. A writable native destination with an unavailable private index-intent directory distinguishes preservation of authored bytes from recoverable index bookkeeping. The approved design at the earlier revision remains as historical evidence of the trade-off.
+      <source locator="https://github.com/argimenes/mutable-os/blob/aae701e77ab8ba5d47e166377b560fbfd6c08b51/metamorphosis/verification/native-index-persistence-i/design.md#managed-save-and-interruption-recovery" />
+      <source locator="../verification/native-index-persistence-i/local-persistence-amendment.smp#PreinstallRefusalSuperseded" />
+    </commentary>
+    <correction authority="../constitution/principles.md#primacy-of-local-persistence"
+                decision="../verification/native-index-persistence-i/local-persistence-amendment.smp#PrimacyOfLocalPersistence">
+      Retain economical intent accounting when possible. Its failure leaves a separate index gap while the eligible conditional file installation proceeds. Acknowledge only the actual file outcome and preserve writer and binding authority.
+    </correction>
+  </entry>
 </misunderstandings>
