@@ -15,6 +15,10 @@
 
 The source-reference catalogue selects symbols where changing an assumption could affect persisted material, identity, access to user work or typing cost. The earlier [architecture overview](../../docs/architecture/OVERVIEW.md) is especially helpful for canonical records and projection. Read it alongside the later [Cell qualification](../../RESIDENT_CELL_BOUNDARY_QUALIFICATION_REPORT.md) and [application lifecycle report](../../MUTABLE_APPLICATION_INDEPENDENCE_AND_LIFECYCLE_REPORT.md).
 
+## Chrysalis authored source scope
+
+Use the [revision-pinned Chrysalis coverage reconciliation](../atlas/representation-flow/README.md#checked-revisions-and-inventories) to identify stock modules, compatible and experimental providers, generated representations, fixtures and validation material. The Atlas traces the actual consumers and authority crossings for each module family. The repository tree remains the file inventory.
+
 ## Glossary
 
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

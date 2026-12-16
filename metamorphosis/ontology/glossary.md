@@ -137,6 +137,12 @@ Shared representation, behaviour, structure or capability requires independent g
 
 A record of evidenced mistaken beliefs, explanatory commentary and authorised corrections. Each entry retains its evidence and links to the definition or decision that governs the corrected meaning. [Register and taxonomy](../semantica/misunderstandings.xml)
 
+<a id="term-representation-contract"></a>
+**Representation Contract** describes what a representation can supply to a consumer, given its referent, form, generation, authority, environment, fidelity, admission evidence and eligible lifetime. [Resource passport extension](resource-model.md#representation-contract)
+
+<a id="term-semantic-input-output"></a>
+**Semantic input or output** is a representation, guarantee, effect or meaningful absence required or supplied at an operation's coherence point. Its scope follows the architectural caller and authority. [Flow convention](representation-flow.md#operation-contract)
+
 ## Implementation glossary
 
 The identifiers below are stable link targets for source comments and specifications. Coordinate examples describe the Chrysalis implementation. The historical vocabulary above retains the meanings used in earlier investigations.

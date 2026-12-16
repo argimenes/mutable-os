@@ -1,5 +1,7 @@
 # Chrysalis I
 
+[Chrysalis representation-flow map](../atlas/representation-flow/README.md) traces these source families from caller and authority to the representation each operation delivers. It includes accepted-source links, alternate entry points and the scoped work evidence.
+
 **Current milestone · Human Legibility and Design Assurance.** The trial increments below are available for inspection. Feature work is frozen until independent review and explicit human acceptance of the design assurance milestone. [Report and verification](../verification/design-assurance/report.md)
 
 **I4 · Input Modalities and Command Infrastructure.** Open **Interaction Laboratory** for nested List authoring, slash commands, the Context Menu and the source-bound semantic tool. [Launch, contracts and qualification](I4.md)
