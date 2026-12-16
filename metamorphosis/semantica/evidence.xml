@@ -2237,4 +2237,23 @@
     <observed>Both readers returned empty partial coverage with a shared retry. The next eligible discovery returned the saved Property and token with current coverage. The focused fixture counted three inventory reads, one initial traversal and one index build. The existing corpus witness recovered its failed build and conserved independent enrichment.</observed>
     <limitations>The new failure is injected at the real host inventory boundary. The earlier Chrome and preservation records remain evidence at their own executable revisions.</limitations>
   </record>
+  <record id="NativeIndexPersistenceI-Candidate" kind="reported-execution"
+      revision="6927b84e640fdda85b552cc69d80c427fef8f096" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/qualification.tap" result="pass">
+    <supports ref="scenario:NativeIndexPersistenceI.Reopen" />
+    <supports ref="scenario:NativeIndexPersistenceI.Sparse" />
+    <supports ref="scenario:NativeIndexPersistenceI.Interruption" />
+    <procedure>Exercise the three authorised families through the existing disposable Cabinet witness, native Flint commands, Cabinet dispatch, real SQLite and stock Chrome CARDex. Terminate two child Save processes after actual file acknowledgement.</procedure>
+    <expected>Indexed native and historical identities persist. Sparse projection writes follow changed Blocks. Private intent failure preserves the actual file receipt, known coverage and recoverable targets.</expected>
+    <observed>Stock Chrome returned historical and native memberships. The 1,200-Block edit changed one Block and one mark. Failed intent recording still acknowledged native bytes and left later edits dirty and empty coverage partial. Interruption with a surviving marker and targeted recovery without a marker both resolved the exact generation. Independent enrichment survived.</observed>
+    <limitations>One disposable Cabinet and fixture family, no worst-case latency or heap ceiling measured. The broader regression selection reproduced an independent late Claim detail fixture failure on both candidate and baseline.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-ClaimBaselineControl" kind="reported-execution"
+      revision="bd95cc2b571f4392802e30bbf235470b303ed093" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/baseline-claim.tap" result="fail">
+    <procedure>Run the isolated late CARDex Claim-notice regression at the unmodified design baseline, using the installed dependencies.</procedure>
+    <expected>The existing test selects a Claim detail before delivering its late notice.</expected>
+    <observed>The preceding button lookup was undefined at the same source line as on the candidate.</observed>
+    <limitations>Establishes a reproducible pre-existing fixture failure, with its root cause outside this native-index qualification.</limitations>
+  </record>
 </evidence>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Publication: ../../ontology/glossary.md#term-publication.
+     Token: ../../ontology/glossary.md#term-token. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="NativeIndexPersistenceI-ConstructionReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="NATIVE-INDEX-PERSISTENCE-I-005" phase="review">
+  <semanticate:baseline role="approved-design" repository="argimenes/mutable-os"
+      revision="bd95cc2b571f4392802e30bbf235470b303ed093"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os"
+      revision="6927b84e640fdda85b552cc69d80c427fef8f096"/>
+  <semanticate:fulfilment id="NativeIndexI-Constructed" inResponseTo="ResumeApprovedConstruction" state="delivered">
+    <semanticate:outcome>Native Save preserves the actual file receipt independently of index-intent failure. The persistent Cabinet index supplies qualified Blocks, scalar pages, native and historical saved-source discovery and managed interruption recovery. Worker preparation is read-only. The existing Cabinet writer owns the atomic delta.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/native-index-persistence-i/implementation.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/native-index-persistence-i.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="NativeIndexI-ScopedWitnesses" state="observed" locator="qualification.md">
+    <semanticate:record>All three approved families passed. The sparse fixture of 1,200 Blocks changed one Block and one mark, with no routine reread of the installed image. Across 51 selected checks, one CARDex Claim UI check failed on both the candidate and independently checked baseline.</semanticate:record>
+    <semanticate:witness ref="evidence:NativeIndexPersistenceI-Candidate"
+        revision="6927b84e640fdda85b552cc69d80c427fef8f096" locator="qualification.tap"/>
+    <semanticate:witness ref="evidence:NativeIndexPersistenceI-ClaimBaselineControl"
+        revision="bd95cc2b571f4392802e30bbf235470b303ed093" locator="baseline-claim.tap"/>
+    <semanticate:limitation>The fixture does not establish a maximum synchronous SQL cost or a production-scale memory bound. A file Save with no surviving tracking evidence can require later targeted recovery.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="NativeIndexI-IndependentReview" inResponseTo="NATIVE-INDEX-PERSISTENCE-I-005"
+      authority="HumanArchitect">
+    <semanticate:status>Submitted for independent architectural review on review/standoff-persistence-i. Human Approval III remains pending.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>
