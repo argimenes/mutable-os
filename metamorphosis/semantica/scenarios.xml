@@ -1606,4 +1606,19 @@
     <when>Save, observe the pending generation, interrupt recoverable publication, and exercise load and Save As during an established index outage with staggered retry deadlines.</when>
     <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Native load and eligible Save As complete during the outage. After restoration both known eligible bindings become exact automatically, even when the earlier attempt settles before the later deadline. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation. A verified competing source still refuses derivation.</ensures>
   </scenario>
+  <scenario id="NativeDocumentLoadingI.ColdSource" exercises="assertion:NativeAcquisitionRepresentationReuse assertion:NativeFileOperationsIndependentOfIndex" boundary="lifetime" origin="revisions/native-document-loading-i.xml#NativeDocumentLoadingI.ColdSource">
+    <given>A qualified native file is cold and is requested through Explorer or an admitted Workspace route.</given>
+    <when>The file provider admits its exact current generation and the browser requests an editable native representation.</when>
+    <ensures>One ordinary full source retrieval and transfer feeds one final browser admission and runtime. Independent host obligations coexist with file and Graph availability distinctions.</ensures>
+  </scenario>
+  <scenario id="NativeDocumentLoadingI.LiveAndSaved" exercises="assertion:EligibleResidencyBeforeReconstruction assertion:DocumentGatewaySharedAcquisition assertion:VerifiedNativeSavedEdition" boundary="authority" origin="revisions/native-document-loading-i.xml#NativeDocumentLoadingI.LiveAndSaved">
+    <given>Two eligible acquisitions target one live Document, and an addressed saved Block has an earlier persisted generation.</given>
+    <when>One caller borrows the live source while another explicitly requests its saved Block.</when>
+    <ensures>Share eligible live work without another reconstruction. Each lease can retire independently. Saved coverage answers its own addressed generation without requiring a live runtime.</ensures>
+  </scenario>
+  <scenario id="NativeDocumentLoadingI.RestoredGeneration" exercises="assertion:NativeAcquisitionRepresentationReuse assertion:EligibleResidencyBeforeReconstruction assertion:ManagedNativeIndexEconomy" boundary="persistence" origin="revisions/native-document-loading-i.xml#NativeDocumentLoadingI.RestoredGeneration">
+    <given>An acknowledged native Save is followed by dirty authoring that is discarded before reopening.</given>
+    <when>An eligible restored route requests the native Document and the Graph or derived index is independently unavailable.</when>
+    <ensures>Open the installed generation through the existing binding and Workspace authority. Preserve exact saved content and independent Knowledge, and report derived coverage separately.</ensures>
+  </scenario>
 </scenarios>

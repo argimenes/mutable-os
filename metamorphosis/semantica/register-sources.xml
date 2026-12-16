@@ -40,6 +40,7 @@
   <adopt path="revisions/agent-access-i.xml" />
   <adopt path="revisions/standoff-persistence-i.xml" />
   <adopt path="revisions/native-index-persistence-i.xml" />
+  <adopt path="revisions/native-document-loading-i.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

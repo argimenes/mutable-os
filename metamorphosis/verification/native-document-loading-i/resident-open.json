@@ -1,0 +1,71 @@
+{
+  "chrome": "159.0.8154.59",
+  "observations": [
+    {
+      "stage": "initial",
+      "tabs": 1,
+      "documentParses": 5,
+      "operations": [
+        {
+          "op": "inspect",
+          "key": "Small.ink",
+          "status": 200,
+          "bytes": 8224
+        },
+        {
+          "op": "release-source",
+          "status": 200,
+          "bytes": 4
+        },
+        {
+          "op": "read",
+          "key": "Small.ink",
+          "status": 200,
+          "bytes": 8158
+        }
+      ]
+    },
+    {
+      "stage": "resident",
+      "tabs": 2,
+      "documentParses": 3,
+      "operations": [
+        {
+          "op": "inspect",
+          "key": "Small.ink",
+          "status": 200,
+          "bytes": 8224
+        },
+        {
+          "op": "release-source",
+          "status": 200,
+          "bytes": 4
+        }
+      ]
+    },
+    {
+      "stage": "reopened",
+      "tabs": 1,
+      "documentParses": 5,
+      "operations": [
+        {
+          "op": "inspect",
+          "key": "Small.ink",
+          "status": 200,
+          "bytes": 8224
+        },
+        {
+          "op": "release-source",
+          "status": 200,
+          "bytes": 4
+        },
+        {
+          "op": "read",
+          "key": "Small.ink",
+          "status": 200,
+          "bytes": 8158
+        }
+      ]
+    }
+  ]
+}
