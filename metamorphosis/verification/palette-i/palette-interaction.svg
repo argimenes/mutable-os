@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="416" viewBox="0 0 1110 416" role="img" aria-labelledby="title description">
+  <title id="title">Palette I proposed presentation and independent witness</title>
+  <desc id="description">In the Flint menu, a Palette button opens a child with the existing Formatting and Alignment rows. A separate inline qualification panel shows the same six actions for the same selected Text. Selection and active Left alignment are marked in sage.</desc>
+  <!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+       Captured invocation: ../../ontology/glossary.md#term-captured-invocation. -->
+  <defs>
+    <style>
+      text { fill: #383a36; font-family: system-ui, sans-serif; }
+      .heading { font-family: Georgia, serif; font-size: 22px; font-weight: 600; }
+      .excerpt { font-family: Georgia, serif; font-size: 18px; }
+      .body { font-size: 14px; }
+      .small { font-size: 12px; }
+      .paper { fill: #f8f6f5; stroke: #c5c2bb; }
+      .surface { fill: #f6f4f0; stroke: #c5c2bb; }
+      .active { fill: #dce4de; stroke: #527469; }
+      .line { fill: none; stroke: #383a36; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+      .rule { stroke: #c5c2bb; }
+      .arrow { fill: none; stroke: #527469; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <g id="formatting-row">
+      <rect class="surface" width="221" height="39" rx="7"/>
+      <text class="small" x="9" y="24">Formatting</text>
+      <path class="line" d="M106 12h5a4 4 0 0 1 0 8h-5zm0 8h6a4 4 0 0 1 0 8h-6z M143 12h9m-5 0-4 16m-5 0h9 M177 12v8a5.5 5.5 0 0 0 11 0v-8m-13 16h15"/>
+    </g>
+    <g id="alignment-row">
+      <text class="small" x="9" y="23">Alignment</text>
+      <rect class="active" x="94" y="3" width="34" height="31" rx="5"/>
+      <path class="line" d="M104 13h14m-14 5h9m-9 5h14 M138 13h14m-11 5h8m-11 5h14 M175 13h14m-9 5h9m-14 5h14"/>
+    </g>
+  </defs>
+
+  <rect width="1110" height="416" fill="#f1efeb"/>
+  <rect class="paper" x="20" y="20" width="690" height="376" rx="13"/>
+  <rect class="paper" x="730" y="20" width="360" height="376" rx="13"/>
+  <text class="heading" x="43" y="56">Stock Flint</text>
+  <text class="heading" x="754" y="56">Independent host</text>
+  <text class="small" x="43" y="82">Proposed Context Menu for selected Text</text>
+  <text class="small" x="754" y="82">Qualification specimen</text>
+  <path class="rule" d="M43 98h644m67 0h312"/>
+
+  <rect x="45" y="116" width="110" height="26" rx="3" fill="#dce4de"/>
+  <text class="excerpt" x="48" y="135">Peer passage.</text>
+  <rect class="surface" x="45" y="151" width="270" height="190" rx="9"/>
+  <rect class="active" x="52" y="158" width="256" height="31" rx="5"/>
+  <text class="body" x="64" y="179">Palette</text>
+  <path class="line" d="m285 169 4 5-4 5"/>
+  <rect class="surface" x="52" y="196" width="256" height="32" rx="5"/>
+  <text class="small" x="64" y="216">References</text>
+  <text class="small" x="137" y="216">Reference URL…</text>
+  <text class="small" x="240" y="216">Link Entity…</text>
+  <text class="body" x="64" y="253">Insert</text>
+  <path class="line" d="m285 243 4 5-4 5"/>
+  <text class="body" x="64" y="286">Save As…</text>
+  <text class="body" x="64" y="319">Delete Ink Block</text>
+
+  <path class="arrow" d="M324 173h46m-7-5 7 5-7 5"/>
+  <rect class="surface" x="379" y="151" width="239" height="130" rx="9"/>
+  <rect class="active" x="386" y="158" width="224" height="28" rx="5"/>
+  <text class="body" x="398" y="177">Back</text>
+  <use href="#formatting-row" x="388" y="192"/>
+  <use href="#alignment-row" x="388" y="236"/>
+  <text class="small" x="379" y="313">Back or Escape returns to Palette.</text>
+  <text class="small" x="379" y="336">Choosing a control applies to the captured Text.</text>
+
+  <rect class="surface" x="754" y="122" width="312" height="168" rx="9"/>
+  <text class="body" x="772" y="149" font-weight="600">Palette</text>
+  <rect class="paper" x="995" y="132" width="55" height="26" rx="5"/>
+  <text class="small" x="1006" y="149">Close</text>
+  <use href="#formatting-row" x="772" y="167"/>
+  <use href="#alignment-row" x="772" y="215"/>
+  <text class="small" x="772" y="273">Captured source · “Peer passage.”</text>
+  <text class="small" x="754" y="313">Same definitions and captured action binding.</text>
+  <text class="small" x="754" y="336">The panel owns its focus and dismissal.</text>
+</svg>
