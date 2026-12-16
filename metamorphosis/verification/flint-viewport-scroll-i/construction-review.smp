@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Viewport: ../../ontology/glossary.md#term-viewport.
+     Occurrence: ../../ontology/glossary.md#term-occurrence. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="FlintViewportScrollI-ConstructionReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="FLINT-VIEWPORT-SCROLL-I-002" phase="review">
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os"
+      revision="4d437f707a867576494dd815cfb1177c1c779965"/>
+  <semanticate:assessment id="FlintViewportScrollI-QualifiedCandidate" disposition="change-implemented">
+    <semanticate:obligation>Preserve retained native occurrences during ordinary viewport demand, and maintain the still-eligible reading edge after preceding idle layout displacement.</semanticate:obligation>
+    <semanticate:basis>Stable spacer boundaries and wrapper placement before child mounting keep the physical occurrence intact. Measure observes the live viewport and Layout rechecks expired observations. The compensation is the remaining observed displacement and clears after use. The next demand uses the actual position.</semanticate:basis>
+    <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+    <semanticate:witness revision="4d437f707a867576494dd815cfb1177c1c779965" locator="qualification.md"/>
+    <semanticate:artifact path="metamorphosis/verification/flint-viewport-scroll-i/implementation.md"/>
+    <semanticate:artifact path="metamorphosis/verification/flint-viewport-scroll-i/qualification.md"/>
+    <semanticate:limitation>The Mac two-finger trackpad witness remains pending. The qualification document supplies the isolated launch and physical acceptance steps.</semanticate:limitation>
+  </semanticate:assessment>
+  <semanticate:review-request id="FlintViewportScrollI-HumanApprovalIII"
+      inResponseTo="FLINT-VIEWPORT-SCROLL-I-002">
+    <semanticate:scope>Review the exact candidate and the three approved witness families on review/flint-viewport-scroll-i. Complete the physical trackpad witness and decide Human Approval III.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
