@@ -1995,4 +1995,9 @@
     <when>A managed native file has acknowledged, a reader opens an indexed Cabinet, or a consumer reads an addressed saved Block or fragment.</when>
     <ensures>Reuse admitted content for background preparation. Compare the affected owner's persisted inputs and mutate only changed derived records plus the complete Document head. Read persisted heads, requested pages and eligible postings without routine Cabinet traversal, corpus validation or Document reconstruction. Preserve unmarked Block addressability, exact recorded generations and independent canonical Graph and Audit.</ensures>
   </assertion>
+  <assertion id="NativeFileOperationsIndependentOfIndex" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/native-index-persistence-i.xml#NativeFileOperationsIndependentOfIndex">
+    <scope>Actual native file load and Save As within a verified Cabinet.</scope>
+    <when>The derived native index is absent or throws during a binding lookup.</when>
+    <ensures>Return the admitted native bytes or install the eligible derivative under the existing native authority. A failed lookup establishes neither a competing binding nor its absence. Existing verified competing bindings still refuse derivation, and unavailable index coverage remains visible and eligible for targeted recovery.</ensures>
+  </assertion>
 </assertions>

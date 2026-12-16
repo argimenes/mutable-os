@@ -35,11 +35,12 @@ export function readNativeBlockParts(db, document, block, text, postings) {
 
 /** Install one prepared native delta. Check the old head and live authority on the
  * same synchronous reservation as SQL and FTS. Failure leaves the previous edition.
- * Counters charge actual prepared row operations for this transaction only. */
+ * Counters charge actual prepared row operations for this transaction only.
+ * Elapsed milliseconds cover the synchronous invocation through successful
+ * return, including SQLite's final commit. */
 /* <site id="native-index.commit-owner-delta" contributes="assertion:ManagedNativeIndexEconomy"/> */
 export function commitNativeDocumentDelta(db, plan, check) {
-  const started = performance.now();
-  return db.transaction(() => {
+  const transaction = db.transaction(() => {
     check();
     const { head, previous, blocks, marks, relations } = plan;
     const document = head.document;
@@ -49,7 +50,7 @@ export function commitNativeDocumentDelta(db, plan, check) {
     if (prior?.profile && prior.path !== head.path) throw Error('Competing native Document binding');
     const other = db.prepare('SELECT document FROM NativeStandoffSource WHERE path=? AND document<>? LIMIT 1').get(head.path, document);
     if (other) throw Error('Competing native Document at this binding');
-    if (prior?.generation === head.generation && prior.profile === head.profile) return { writes: 0, milliseconds: performance.now() - started };
+    if (prior?.generation === head.generation && prior.profile === head.profile) return { writes: 0 };
 
     db.prepare(`INSERT INTO NativeStandoffSource(document,path,generation,title,rangeOmissions,root,revision,profile,wireSchema)
       VALUES (@document,@path,@generation,@title,@rangeOmissions,@root,@revision,@profile,@wireSchema)
@@ -112,9 +113,12 @@ export function commitNativeDocumentDelta(db, plan, check) {
     return {
       writes: writes + marks.remove.length + marks.write.length + relations.remove.length + relations.write.length,
       ftsWrites, blockWrites, changedBlocks: blocks.write.map(({ row }) => row.block),
-      markWrites: marks.remove.length + marks.write.length, milliseconds: performance.now() - started,
+      markWrites: marks.remove.length + marks.write.length,
     };
-  }).immediate();
+  });
+  const started = performance.now();
+  const mutations = transaction.immediate();
+  return { ...mutations, milliseconds: performance.now() - started };
 }
 
 /** Supply only the keyed rows requested by the shared Block assembler, while head

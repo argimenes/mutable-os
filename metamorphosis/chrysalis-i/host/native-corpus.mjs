@@ -250,8 +250,35 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
     if (!attempt.queued) deferRetry();
   }
 
-  /** Compare an already validated actual load against recorded publication.
-   * This creates no authored write and does nothing for an exact indexed binding. */
+  /** Consult the derived head for an admitted native operation. Only a successful
+   * read can establish a matching or competing indexed path. This catches just
+   * secondary store access. Native file admission and canonical Knowledge readers
+   * keep their own errors. */
+  function consultIndexedNativeBinding(store, owner) {
+    if (store) {
+      try { return { status: 'consulted', head: store.nativeStandoffSource(owner) }; }
+      catch { return { status: 'unavailable' }; }
+    }
+    return { status: 'unavailable' };
+  }
+
+  /** Refuse a known competing source before the derivative is installed. Live
+   * pending/installing bindings remain evidence even if the derived head is
+   * unavailable. The caller separately verifies the actual source and target. */
+  function refuseKnownDerivationBindingConflict(store, { owner, key }) {
+    const competing = [...pending.values(), ...installing.values()].some(
+      attempt => attempt.owner === owner && attempt.key !== key,
+    );
+    if (competing) throw Error('Source Document has an ambiguous Cabinet binding');
+    const observation = consultIndexedNativeBinding(store, owner);
+    if (observation.status === 'consulted' && observation.head && observation.head.path !== key)
+      throw Error('Source Document has an ambiguous Cabinet binding');
+  }
+
+  /** Account for an admitted file load without changing its receipt. When the
+   * indexed head cannot be checked, keep this exact image pending for ordinary
+   * targeted publication using the existing bounded queue. */
+  /* <site id="native-index.observe-native-load" contributes="assertion:NativeFileOperationsIndependentOfIndex"/> */
   function observeLoaded(store, key, image, token, bytes) {
     if (installing.has(key)) return;
     const existing = pending.get(key);
@@ -259,8 +286,10 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
       pump(existing, { image, encodedBytes: bytes });
       return;
     }
-    const indexed = store?.nativeStandoffSource(image.owner);
-    if (indexed?.path === key && indexed.generation === token && indexed.profile === nativeProjectionProfile && !existing) return;
+    const observation = consultIndexedNativeBinding(store, image.owner);
+    const indexed = observation.head;
+    if (observation.status === 'consulted' && indexed?.path === key && indexed.generation === token &&
+        indexed.profile === nativeProjectionProfile && !existing) return;
     const attempt = { key, owner: image.owner, id: randomUUID(), token, expected: token, durable: false };
     if (remember(attempt)) pump(attempt, { image, encodedBytes: bytes });
   }
@@ -450,9 +479,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
       });
     },
     isKnownGap,
-    hasCompetingBinding(owner, key) {
-      return [...pending.values(), ...installing.values()].some(attempt => attempt.owner === owner && attempt.key !== key);
-    },
+    refuseKnownDerivationBindingConflict,
     close() {
       closed = true;
       cancelled.abort();

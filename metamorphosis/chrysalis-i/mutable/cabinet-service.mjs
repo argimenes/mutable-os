@@ -579,9 +579,8 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       const derivative = await prepareDocumentDerivation({
         folder, registry, cabinet: root.blockBindingScope, from, key,
       });
-      const indexed = root.knowledge?.nativeStandoffSource(from.owner);
-      if ((indexed && indexed.path !== from.key) || corpus.hasCompetingBinding(from.owner, from.key))
-        throw Error('Source Document has an ambiguous Cabinet binding');
+      /* <site id="native-index.admit-derivative-binding" contributes="assertion:NativeFileOperationsIndependentOfIndex assertion:DerivedDocumentIdentity"/> */
+      corpus.refuseKnownDerivationBindingConflict(root.knowledge, from);
       const installed = await installNativeSource(root, key, derivative.image, derivative.bytes, prepare =>
         disk.replace(key, null, derivative.bytes, () => {
           checkSession();

@@ -10,6 +10,13 @@
     <when>A managed native file has acknowledged, a reader opens an indexed Cabinet, or a consumer reads an addressed saved Block or fragment.</when>
     <ensures>Reuse admitted content for background preparation. Compare the affected owner's persisted inputs and mutate only changed derived records plus the complete Document head. Read persisted heads, requested pages and eligible postings without routine Cabinet traversal, corpus validation or Document reconstruction. Preserve unmarked Block addressability, exact recorded generations and independent canonical Graph and Audit.</ensures>
   </assertion>
+  <assertion id="NativeFileOperationsIndependentOfIndex"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:SemanticNonEntailment"
+      bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Actual native file load and Save As within a verified Cabinet.</scope>
+    <when>The derived native index is absent or throws during a binding lookup.</when>
+    <ensures>Return the admitted native bytes or install the eligible derivative under the existing native authority. A failed lookup establishes neither a competing binding nor its absence. Existing verified competing bindings still refuse derivation, and unavailable index coverage remains visible and eligible for targeted recovery.</ensures>
+  </assertion>
   <scenario id="NativeIndexPersistenceI.Reopen"
       exercises="assertion:ManagedNativeIndexEconomy assertion:SavedEntityCorpusDiscovery assertion:VerifiedNativeSavedEdition" boundary="persistence">
     <given>A small native Save and retained historical mention in one disposable Cabinet.</given>
@@ -23,9 +30,9 @@
     <ensures>Mutate just the changed Block, applicable pages, mark and search entries. Keep equal rows and scope foreground acknowledgement separately from publication.</ensures>
   </scenario>
   <scenario id="NativeIndexPersistenceI.Interruption"
-      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation" boundary="persistence">
+      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation assertion:NativeFileOperationsIndependentOfIndex" boundary="persistence">
     <given>A writable managed native binding and an unavailable secondary intent store.</given>
-    <when>Save, observe the pending generation, and interrupt recoverable publication boundaries.</when>
-    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation.</ensures>
+    <when>Save, observe the pending generation, interrupt recoverable publication, then exercise load and Save As during an established index outage.</when>
+    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation. Native load and eligible Save As complete during the index outage. A verified competing source still refuses derivation.</ensures>
   </scenario>
 </revision>

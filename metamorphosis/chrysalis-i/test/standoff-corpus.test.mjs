@@ -555,6 +555,76 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
     blockCommit = undefined;
   }
 
+  // Exercise both native file routes with an already-open store whose pinned
+  // current database is temporarily unavailable. The native source and destination
+  // remain eligible. Restore the very same database before retrying publication.
+  const sourceBeforeOutage = await fs.readFile(path.join(folder, key), 'utf8');
+  const from = current.captureForDerivation();
+  const derivativeKey = 'During index outage.ink';
+  const parkedDatabase = dbPath + '-witness';
+  await fs.rename(dbPath, parkedDatabase);
+  let loadResult, derivationResult, unavailable;
+  try {
+    unavailable = await call('knowledge-status', { root: editingRoot });
+    [loadResult, derivationResult] = await Promise.allSettled([
+      call('read', { root: editingRoot, key }),
+      call('save-as', { root: editingRoot, key: derivativeKey, from }),
+    ]);
+    await assert.rejects(discover(sharedEntity), error => error.code === 'ENOENT');
+    await assert.rejects(call('save-as', { root: editingRoot, key: 'Stale source copy.ink',
+      from: { ...from, token: '0'.repeat(64) } }), /opened Document differs from the saved source/);
+    await assert.rejects(fs.stat(path.join(folder, 'Stale source copy.ink')), { code: 'ENOENT' });
+  } finally { await fs.rename(parkedDatabase, dbPath); }
+  console.log(JSON.stringify({
+    scenario: 'established-index-unavailable', knowledge: unavailable.status,
+    nativeLoad: loadResult.status, nativeLoadError: loadResult.reason?.code,
+    saveAs: derivationResult.status, saveAsError: derivationResult.reason?.code,
+  }));
+  assert.equal(unavailable.status, 'unavailable');
+  assert.equal(loadResult.status, 'fulfilled', 'an admitted native load survives index lookup failure');
+  assert.equal(derivationResult.status, 'fulfilled', 'an admitted Save As survives index lookup failure');
+  assert.deepEqual(loadResult.value, { bytes: sourceBeforeOutage, token: from.token });
+  const derivativeReceipt = derivationResult.value;
+  assert.equal(derivativeReceipt.durability, 'file-and-directory-sync');
+  assert.equal(derivativeReceipt.standoffIndex.status, 'pending');
+  assert.equal(derivativeReceipt.edition.status, 'unavailable');
+  const derivativeBytes = await fs.readFile(path.join(folder, derivativeKey), 'utf8');
+  const derivative = JSON.parse(derivativeBytes);
+  assert.equal((await import('node:crypto')).createHash('sha256').update(derivativeBytes).digest('hex'), derivativeReceipt.token);
+  assert.equal(derivativeReceipt.owner, derivative.owner);
+  assert.notEqual(derivative.owner, from.owner);
+  assert.equal(derivative.owner, derivative.root);
+  assert.deepEqual(derivative.blocks.find(row => row.id === derivative.root).data.derivedFrom, {
+    type: 'mutable/document-reference@1', cabinet: resumed.blockBindingScope, document: from.owner,
+  });
+  assert.equal(await fs.readFile(path.join(folder, key), 'utf8'), sourceBeforeOutage);
+  assert.equal(current.captureForDerivation().token, from.token);
+  assert.equal(current.dirty, true, 'Save As cannot advance the source checkpoint');
+  // Use the ordinary targeted retry after restoring the same store. An outage
+  // need not settle in the original background attempt.
+  const retry = await call('retry-saved-edition', {
+    root: editingRoot, key: derivativeKey, owner: derivative.owner, token: derivativeReceipt.token,
+  });
+  assert.equal(retry.token, derivativeReceipt.token);
+  await indexReady(editingRoot, derivative.owner, derivativeReceipt.token);
+  const recoveredSource = await indexReady(editingRoot, from.owner, from.token);
+  assert.equal(recoveredSource.edition.token, from.token);
+  assert.deepEqual((await call('knowledge-standoff-read', {
+    root: editingRoot, ticket: editingTicket, cabinet, query: { kind: 'record', id: enrolled.id },
+  })).associations.map(row => row.id), [association.id]);
+
+  // A different direct path claiming the same owner remains a real conflict
+  // when the established index successfully identifies the admitted source.
+  const aliasKey = 'Competing native binding.ink';
+  const alias = path.join(folder, aliasKey);
+  await fs.writeFile(alias, sourceBeforeOutage);
+  try {
+    await assert.rejects(call('save-as', { root: editingRoot, key: 'Refused copy.ink',
+      from: { ...from, key: aliasKey } }), /ambiguous Cabinet binding/);
+    await assert.rejects(fs.stat(path.join(folder, 'Refused copy.ink')), { code: 'ENOENT' });
+  } finally { await fs.unlink(alias); }
+  await assert.rejects(call('save-as', { root: editingRoot, key: derivativeKey, from }), /Destination already exists/);
+
   // Publish the later edit but interrupt cleanup: a new host must settle a
   // surviving exact intent from the committed head, without a second SQL delta.
   let cleanupReached;
