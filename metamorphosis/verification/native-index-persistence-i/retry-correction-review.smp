@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Cabinet: ../../ontology/glossary.md#concept-cabinet.
+     Qualification: ../../ontology/glossary.md#term-qualification.
+     Token: ../../ontology/glossary.md#term-token. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="NativeIndexPersistenceI-KnownPendingRetryReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="NATIVE-INDEX-PERSISTENCE-I-007" phase="review">
+  <semanticate:baseline role="reviewed-executable" repository="argimenes/mutable-os"
+      revision="f2df9cea9d3c212ba804c9936b578235f85e00d4"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os"
+      revision="0951b19be55ee14a484f8ed2b6402c9b40837203"/>
+  <semanticate:fulfilment id="KnownNativePendingRetryWake"
+      inResponseTo="ResolveKnownPendingRetry" state="delivered">
+    <semanticate:outcome>The first shared wake used the restored database to settle the source before the derivative was eligible. The old selection returned with no timer, leaving the derivative pending past its deadline. The correction keeps the existing timer on its ordinary cadence when only future eligible work remains.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/native-index-persistence-i/implementation.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/native-index-persistence-i.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="NativeIndexI-StaggeredRetry" state="observed" locator="qualification.md#known-pending-retry">
+    <semanticate:record>The corrected interruption witness recovered both exact generations automatically after restoring the established index. Read-only observations showed partial coverage until the derivative published. The two bindings accounted for two named recovery reads and one preparation and commit. Conflict guards, native file receipt, source checkpoint, independent Graph enrichment and lost-trace recovery passed. All three scenario families and stock Chrome CARDex passed. The 51-check run repeated one known baseline Claim-detail failure.</semanticate:record>
+    <semanticate:witness ref="evidence:NativeIndexPersistenceI-StaggeredRetryControl"
+        revision="f2df9cea9d3c212ba804c9936b578235f85e00d4" locator="retry-baseline.tap"/>
+    <semanticate:witness ref="evidence:NativeIndexPersistenceI-StaggeredRetryWitness"
+        revision="0951b19be55ee14a484f8ed2b6402c9b40837203" locator="retry-qualification.tap"/>
+    <semanticate:limitation>The simulated host clock establishes the staggered condition. The exact interleaving of the earlier development timeout and production retry latency remain unknown. Qualified DW-038 within this reproduced case.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="NativeIndexI-RetryIndependentReview"
+      inResponseTo="NATIVE-INDEX-PERSISTENCE-I-007" authority="HumanArchitect">
+    <semanticate:status>Submitted for independent architectural review on review/standoff-persistence-i. Human Approval III remains pending.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

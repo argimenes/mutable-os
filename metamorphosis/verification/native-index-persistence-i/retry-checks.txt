@@ -1,0 +1,27 @@
+Tested correction 0951b19be55ee14a484f8ed2b6402c9b40837203
+Baseline runtime f2df9cea9d3c212ba804c9936b578235f85e00d4 with the corrected witness overlaid.
+Host Apple M1 arm64, macOS 27.2.1, Node 22.12.0
+
+Baseline control
+node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/standoff-corpus.test.mjs
+The derivative stayed unavailable after its deadline while the restored source had recovered.
+See retry-baseline.tap.
+
+Corrected executable
+PASS npm --prefix metamorphosis/chrysalis-i run build:mutable
+PASS npx tsc -p metamorphosis/chrysalis-i/tsconfig.json
+PASS npm run typecheck
+PASS python3 metamorphosis/semantica/generate_pilot.py --check
+PASS python3 metamorphosis/semantica/validate_pilot.py
+
+SPI_BROWSER=1 node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/{standoff-corpus,standoff-coverage,identity-realignment,saved-transclusion,independent-block-retrieval,cascade-editions,mutable-replacement,standoff-persistence,semantic-realignment,cardex-standoff}.test.mjs
+50 passed. The known late Claim-detail failure repeated.
+All three scenario families and stock Chrome CARDex passed.
+See retry-qualification.tap.
+
+The isolated prior Claim baseline and earlier latency qualification were retained at
+their recorded revisions. No production retry timing was measured by the mock clock.
+
+Glossary
+Qualification means scoped evidence at a tested executable.
+../../ontology/glossary.md#term-qualification

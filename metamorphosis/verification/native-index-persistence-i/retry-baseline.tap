@@ -1,0 +1,43 @@
+(node:34088) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:34089) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:34089) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"scenario":"small","receiptMs":27.941291999999976,"readyMs":356.9939999999999,"stages":[{"stage":"enumeration","path":"","entries":1},{"stage":"admission","bytes":2201,"milliseconds":1.3218340000000808},{"stage":"predecessor","reads":0,"bytes":0},{"stage":"intent","milliseconds":14.490290999999957},{"stage":"file-receipt","milliseconds":23.01491599999997},{"stage":"preparation","milliseconds":317.8304169999999,"workerMs":1.514208999999937,"comparisonRows":0,"resolvedContexts":2,"snapshotBytes":2201,"workerHeapBytes":20684376},{"stage":"publication","writes":8,"ftsWrites":1,"blockWrites":2,"changedBlocks":["a76d4918-ba90-42b6-a1e6-cedc54486e63","text"],"markWrites":2,"milliseconds":1.5717919999999594}]}
+# {"nativeProperties":2,"expected":"p1","cardexSavedSources":{"rows":[{"document":"2f006e9a-7fce-4b67-8771-3a0ba9d26d4e","property":"7ee6be7f-e85d-50d6-ba07-9719e61050b3","title":null,"path":"Historical Codex.json","blocks":["7ee88989-ffc4-4c5e-ba36-daf488e82585"],"kind":"historical"},{"document":"a76d4918-ba90-42b6-a1e6-cedc54486e63","property":"p1","typename":"mutable/entity-reference@1","block":"text","startGap":2,"endGap":17,"path":"Native.ink","title":null,"generation":"13c0ad8ee547aca93b8247581be7c3ad095240a0a6283a9d519e6cd46b6319f1","kind":"native","blocks":["text"],"coordinate":"scalar-half-open"}],"next":null,"coverage":"current"}}
+# {"entityPlan":["SEARCH p USING INDEX IX_NativeStandoff_Entity (targetEntityGuid=?)","SEARCH s USING INDEX sqlite_autoindex_NativeStandoffSource_1 (document=?)"],"rangePlan":["SEARCH NativeStandoffProperty USING INDEX IX_NativeStandoff_Block_Range (document=? AND block=? AND startGap<?)"],"schema":18}
+# (node:34089) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"scenario":"sparse","blocks":1200,"wireBytes":3537563,"largeAckMs":65.08987499999989,"largeReadyMs":518.035292,"sparseAckMs":130.79925000000003,"sparseReadyMs":178.15054099999998,"httpSamples":12,"httpMaxMs":21.961416999999983,"heapBytes":55825608,"delta":{"stage":"publication","writes":6,"ftsWrites":2,"blockWrites":1,"changedBlocks":["chapter-0"],"markWrites":1,"milliseconds":1.1906249999997272},"stages":[{"stage":"admission","bytes":3537900,"milliseconds":32.09875000000011},{"stage":"predecessor","reads":1,"bytes":3537563},{"stage":"intent","milliseconds":12.481790999999703},{"stage":"file-receipt","milliseconds":74.97608300000002},{"stage":"preparation","milliseconds":21.11612500000001,"workerMs":15.561750000000302,"comparisonRows":2406,"resolvedContexts":0,"snapshotBytes":3537900,"workerHeapBytes":39545072},{"stage":"publication","writes":6,"ftsWrites":2,"blockWrites":1,"changedBlocks":["chapter-0"],"markWrites":1,"milliseconds":1.1906249999997272}]}
+# {"scenario":"failed-intent","token":"e13787235689b4d06d99b6ae0397e635390de29f2e6dd7134cfd613276929f1a","readyMs":37.183958000000075,"emptyCoverage":"partial","authoredBytes":1676}
+# (node:34089) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# {"scenario":"staggered-retry-outage","refusedAtMs":[0,250],"refused":[{"stage":"deferred","key":"Native.ink","message":"ENOENT: no such file or directory, lstat '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/standoff-persistence-kgEro1/Cabinet/.mutable/mutable.db'"},{"stage":"deferred","key":"During index outage.ink","message":"ENOENT: no such file or directory, lstat '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/standoff-persistence-kgEro1/Cabinet/.mutable/mutable.db'"}],"knowledge":"unavailable","nativeLoad":"fulfilled","saveAs":"fulfilled"}
+# {"scenario":"first-retry-wake","atMs":1000,"source":"current","derivative":"unavailable","recoveredFiles":["Native.ink"]}
+# {"scenario":"second-retry-wake","atMs":2000,"derivativeEligibleAtMs":1250,"derivative":"not published","recoveredFiles":["Native.ink"]}
+# Subtest: a verified Flint Save adds the native source to CARDex after restart
+not ok 1 - a verified Flint Save adds the native source to CARDex after restart
+  ---
+  duration_ms: 12385.742125
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/standoff-corpus.test.mjs:182:1'
+  failureType: 'testCodeFailure'
+  error: 'Background readiness was not established: {"edition":{"status":"unavailable","token":"3636ff7b1013a7f037745eeb3d3b7cb939b8ca89ca0e679938f2b43ebce10b8a"}}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'fail'
+  stack: |-
+    observeEventually (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/standoff-corpus.test.mjs:63:10)
+    async TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/standoff-corpus.test.mjs:614:29)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12931.935417
