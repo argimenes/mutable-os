@@ -1,0 +1,250 @@
+(node:43911) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "159.0.8154.59",
+  "demand": [
+    {
+      "size": 64,
+      "initial": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "after": [
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26"
+      ],
+      "hoisted": 15,
+      "unhoisted": 10,
+      "observed": {
+        "attached": 15,
+        "detached": 10,
+        "transientOrMoved": 0
+      }
+    },
+    {
+      "size": 128,
+      "initial": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "after": [
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26"
+      ],
+      "hoisted": 15,
+      "unhoisted": 10,
+      "observed": {
+        "attached": 15,
+        "detached": 10,
+        "transientOrMoved": 0
+      }
+    }
+  ],
+  "faults": []
+}
+{
+  "navigation": {
+    "edge": "p26",
+    "successor": "p27",
+    "directed": {
+      "anchor": 2,
+      "head": 0,
+      "text": "Pa"
+    },
+    "pinned": true,
+    "offscreenEdit": "p90"
+  }
+}
+{
+  "lifetime": {
+    "markRetired": true,
+    "sourceEditFollowed": true,
+    "freshEcho": true,
+    "receiverRevision": 0,
+    "receiverDirty": false,
+    "faults": []
+  }
+}
+{
+  "retainedOccurrence": {
+    "peak": 14,
+    "bound": 17,
+    "reversal": 0,
+    "sawInterior": true,
+    "closedInterior": true,
+    "sameCaret": true,
+    "moves": 0,
+    "attached": true,
+    "sameFocus": true
+  },
+  "nativeArrowDown": {
+    "keys": [
+      {
+        "offset": 225,
+        "top": 176,
+        "line": 193.84375,
+        "content": 369.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 281,
+        "top": 177,
+        "line": 219.84375,
+        "content": 396.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 337,
+        "top": 314,
+        "line": 109.84375,
+        "content": 423.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 393,
+        "top": 314,
+        "line": 136.84375,
+        "content": 450.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 449,
+        "top": 314,
+        "line": 163.84375,
+        "content": 477.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 505,
+        "top": 314,
+        "line": 190.84375,
+        "content": 504.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 561,
+        "top": 314,
+        "line": 217.84375,
+        "content": 531.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 617,
+        "top": 449,
+        "line": 109.84375,
+        "content": 558.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 673,
+        "top": 449,
+        "line": 136.84375,
+        "content": 585.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 729,
+        "top": 449,
+        "line": 163.84375,
+        "content": 612.84375,
+        "sameNode": true,
+        "focused": true
+      },
+      {
+        "offset": 785,
+        "top": 449,
+        "line": 190.84375,
+        "content": 639.84375,
+        "sameNode": true,
+        "focused": true
+      }
+    ],
+    "settledKey": {
+      "offset": 785,
+      "top": 449,
+      "line": 190.84375,
+      "content": 639.84375,
+      "sameNode": true,
+      "focused": true
+    }
+  }
+}
+{
+  "idleAnchor": {
+    "beforeIdle": {
+      "edge": -18.25,
+      "top": 269,
+      "precedingHeight": 43.1875,
+      "sameAnchor": true
+    },
+    "liveIdle": {
+      "edge": 62.75,
+      "top": 269,
+      "precedingHeight": 124.1875,
+      "sameAnchor": true
+    },
+    "afterIdle": {
+      "edge": -18.25,
+      "top": 350,
+      "precedingHeight": 124.1875,
+      "sameAnchor": true
+    },
+    "settledIdle": {
+      "edge": -18.25,
+      "top": 350,
+      "precedingHeight": 124.1875,
+      "sameAnchor": true
+    }
+  }
+}

@@ -179,8 +179,9 @@
     <locator ref="anchor:transclusion-ii.rebuild-saved-bindings" annotationLine="296" followingLine="297" />
     <locator ref="anchor:transclusion-ii.read-unloaded-originator" annotationLine="431" followingLine="432" />
   </file>
-  <file path="chrysalis-i/html/block-viewport.ts" realisationBlob="9fb26bb84ef9fd78f8f5745b8e28eb2b294a503d" executableSourceSha256="f9f1cf2e35070e2fb019e22c0db050e5cce1d6e4d9723b8549b8103881fdf2ae">
-    <locator ref="anchor:viewport.mount-demanded-role" annotationLine="83" followingLine="84" />
+  <file path="chrysalis-i/html/block-viewport.ts" realisationBlob="122e6b90b1e4bd18c56cadb5b0e7b96e56cd7af2" executableSourceSha256="234e7a4738f877e085879785ac227f295336d68b4d5803ce0c4cf180e097295c">
+    <locator ref="anchor:viewport.mount-demanded-role" annotationLine="125" followingLine="126" />
+    <locator ref="anchor:viewport.measure-reading-edge" annotationLine="335" followingLine="336" />
   </file>
   <file path="chrysalis-i/html/frame-coordinator.ts" baselineBlob="a53f74e979f12578becb7ffb5f441faa2e7c2fe6" realisationBlob="da62185bd3fddb53ca43a8cc57eee1d1f699d5d7" executableSourceSha256="6c4bcd6cfd28552a602c5f215b8c5bc2abcb867eb8ad922837cd7e91907223b6">
     <locator ref="anchor:frame.phase-order" annotationLine="13" followingLine="14" />
@@ -213,8 +214,8 @@
     <locator ref="anchor:typography.compose-run" annotationLine="28" followingLine="29" />
     <locator ref="anchor:presentation.reconcile-native" annotationLine="269" followingLine="270" />
   </file>
-  <file path="chrysalis-i/html/views.ts" baselineBlob="d1647b3fa02eabd0bc68fbd0f10f5d4b544a2628" realisationBlob="3485519dda405d211e2e24617d3ce858dcb67ac5" executableSourceSha256="bb5d6cea0df0ecaf3a6c4c9126c06aaa6df464563298af73c3c810d04676c207">
-    <locator ref="anchor:viewport.root-content-role-demand" annotationLine="649" followingLine="650" />
+  <file path="chrysalis-i/html/views.ts" baselineBlob="d1647b3fa02eabd0bc68fbd0f10f5d4b544a2628" realisationBlob="c5bb7aaff2dd21f4f6184cc2f1a44fc1ba2d091d" executableSourceSha256="be53fbbe5b6838f4d74fe9453577bf9778e1d2c36d4d0eb508a03e1491b1c010">
+    <locator ref="anchor:viewport.root-content-role-demand" annotationLine="650" followingLine="651" />
   </file>
   <file path="chrysalis-i/media/archive-traits.mjs" realisationBlob="3478eeb136e18686704e860ddcff5c5d3012485a" executableSourceSha256="7abf51f6cb5accb80fc8bb64c67faa5ca157387a0b1900160a68c1d076ed826a">
     <locator ref="anchor:media.load-trait-catalogue" annotationLine="31" followingLine="32" />
