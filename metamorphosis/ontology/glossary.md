@@ -40,7 +40,7 @@ Use the [confirmed domain foundations](domain-foundations.md) for Mutable's core
 | <a id="concept-command"></a>Command / Event | Interaction primitives | A command requests an operation that can be refused. An event reports input or something that occurred. State whether an event is native, provisional or committed. |
 | <a id="concept-transaction"></a>Transaction | Behavioural primitive | A set of validated changes with an atomic publication boundary. Undo grouping and durable historical capture are related but distinct concerns. |
 | <a id="concept-capability"></a>Capability / permission | Scoped contract / authority | A capability exposes a supported operation for a target. Permission and current availability determine whether this caller can use it now. |
-| <a id="concept-cabinet"></a>Cabinet | Persistent filesystem home | An ordinary local directory containing a `.mutable` system directory. Authored media uses ordinary files and folders. |
+| <a id="concept-cabinet"></a>Cabinet | Persistent filesystem home | An ordinary local directory containing a `.mutable` system directory. Authored media uses ordinary files and folders. Mutable manages their native consistency under [Cabinet Sovereignty](#principle-cabinet-sovereignty). |
 | <a id="concept-adoption"></a>Adoption | Storage operation | Copy or convert an external file and its dependent assets into the active Cabinet and establish a verified binding. The original stays untouched. |
 | <a id="concept-vault"></a>Vault / Cavern | Retired terminology | Historical names for storage or startup scope. Cabinet is the definitive replacement. A Scroll Space remains a distinct authored arrangement with its own binding and history. |
 | <a id="term-geometry-demand"></a>Geometry demand | Occurrence-owned measurement request | A renderer or component requests fragments for projected text. A raw component lease is pinned to Block-local scalar gaps at one source revision and mount. Coincident projected UTF-16 intervals can share a physical image. |
@@ -103,6 +103,9 @@ The [Ontogenesis I commission](../verification/ontogenesis-i/commission.md#2-sem
 ### Semantic Triangulation
 
 Reciprocal inquiry into a consequential concept through multiple perspectives, such as its purpose, behaviour, boundaries and history. Contributors use these perspectives to expose differences in understanding and preserve significant misunderstandings and their remedies in the project's shared semantic knowledge. [Constitutional principle](../constitution/principles.md#principle-of-semantic-triangulation)
+
+<a id="principle-cabinet-sovereignty"></a>
+**Cabinet Sovereignty.** Mutable manages native Documents, Graph data and derived indexes in a Cabinet. Import and export are the explicit boundaries with other applications. Managed consistency includes targeted storage admission, integrity and recovery. [Constitution](../constitution/principles.md#cabinet-sovereignty)
 
 <a id="principle-architectural-mandate"></a>
 

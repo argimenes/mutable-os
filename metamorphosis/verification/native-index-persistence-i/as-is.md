@@ -50,6 +50,10 @@ A separate in-memory SQLite check of migration 17 and the real SQL located the E
 
 The retrospective covers the priority stock caller paths above, including the important adjacent Core decisions. Detailed structure moves and splits, TextBuffer/interval internals, every Graph and agent action, and cross-Application variant paths remain for a separately staged retrospective. Existing Core pseudocode and prior reports remain the source for those areas. The [Deferred Work Register](../../semantica/deferred.md#dw-031-retrospective-depth) records the proposed next inspection scope. The [Misunderstandings Register](../../semantica/misunderstandings.xml) has relevant identity and referential-independence corrections. The trace found no additional evidenced historical misunderstanding requiring an entry.
 
+## Refinement boundary
+
+The first retrospective remains an AS-IS account. The two descendant walks have different purposes and costs. Knowledge admission enumerates directory entries and checks markers/paths without reading ordinary Document contents. It occurs on store open or reopen, with reuse after acquisition. Separate discovery recovery may open and parse candidate files. Whole-store SQLite integrity and foreign-key verification is a third operation at Knowledge open. The managed Cabinet refinement addresses these boundaries separately. The earlier ordering witness documented compatibility behaviour. The Human Architect has since clarified the Standoff meaning recorded in MI-006. [Confirmed refinements](design-refinement.smp#ConfirmedDesignRefinements) · [Revised scope and read design](design.md#cabinet-admission-and-ordinary-reads) · [MI-006](../../semantica/misunderstandings.xml#MI-006)
+
 ## Glossary
 
 - [Binding](../../ontology/glossary.md#term-binding) — Cabinet path and conditional byte identity.

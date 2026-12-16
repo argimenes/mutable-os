@@ -16,6 +16,10 @@ At the requirements gate, distinguish an **established fact** supported by evide
 
 When a recommendation, limit or investigation is consciously postponed, reconcile it in the [Deferred Work Register](../semantica/deferred.md). Reuse existing stable IDs where they fit, record the originating evidence and reconsideration trigger, and cite the relevant IDs in commissions and reviews. The register records a handover. Execution requires its own authority.
 
+## Review delivery
+
+Codex Agent owns its review commits. Before submitting for Human Approval II, commit and push the authorised design and documentation to the designated review branch. Cite the exact pushed commit and accessible source-linked artifacts. After explicitly approved construction and qualification, commit and push the authorised executable and evidence before requesting Human Approval III. Cite the exact tested executable, evidence and review revisions as applicable. Keep unrelated working-tree changes outside the review commit. Merge, tag, consolidate or deploy only with the applicable authorisation. A review commit supplies material for a decision. The decision itself still needs explicit human approval.
+
 ## Chat exchanges
 
 Every prompt prepared for Codex Agent in VS Code Chat and every Codex Agent response uses Semanticate in the chat itself. Use the existing namespace, acts, stable IDs and references for commissions, approvals conveyed by the architectural assistant, acknowledgement, interpretation, questions, progress, findings and review. Put the plain-English requirements reading inside an interpretation act. Record informal human instructions and decisions faithfully and apply the existing approval gates. Tool logs, source code and product documentation keep their ordinary formats.

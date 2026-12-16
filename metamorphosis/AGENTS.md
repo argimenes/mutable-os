@@ -11,7 +11,7 @@ Read the [mandate](constitution/foundational-directive.md), [Phase II directive]
 - Attribute observed behaviour to a repository revision and a named symbol or test. Record the workload and environment for measurements. Treat older guides as leads to verify.
 - Label each model AS-IS, TO-BE or TRANSITION. Keep one identifier for each architectural entity across diagrams. Update passports, links, the matrix and question register together when a boundary changes.
 - Preserve user terminology. Record collisions in the glossary. Add a layer only when a concrete responsibility and a caller justify it.
-- Reserve approval for a recorded human decision. When scope, compatibility or interaction policy is unresolved, state the alternatives, consequences and evidence required.
+- Commit and push scoped design or qualified delivery to its designated review branch before the corresponding [Semanticate review](semanticate/README.md#review-delivery). Reserve approval for a recorded human decision. When scope, compatibility or interaction policy is unresolved, state the alternatives, consequences and evidence required.
 
 Apply the [Human Legibility and Design Assurance standard](constitution/human-legibility.md) throughout Chrysalis. The first audit was returned for comprehensive reform. The foundational design assurance gate was satisfied for I5 on 9 December 2026. Each construction stage retains its source-level qualification obligations.
 

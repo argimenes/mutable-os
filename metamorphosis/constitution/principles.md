@@ -167,9 +167,15 @@ Semantic correctness preserves intended meaning. Architectural correctness place
 
 Keep processing, transfer and writes as local as practicable to the actual change. Preserve the nearest sensible abstraction and account for real dependencies. Examples of scope amplification include a Block lookup rebuilding a Document, one mark edit replacing all its Document’s marks and an Entity inspection traversing the Cabinet. Explain when dependency propagation, establishment or recovery warrants broader work.
 
+### Cabinet Sovereignty
+
+Mutable manages the consistency of native Documents, Graph data and derived indexes within its Cabinet. Bringing data in from another application and supplying data to another application use explicit import and export boundaries. Managed Save, import, Adoption and authorised lifecycle operations establish the generations that persistent discovery may use. Direct external authoring of native files or Graph stores, filesystem surveillance for such editing and automatic repair of its annotation effects are outside the ordinary managed contract. Any future shared authoring or interoperability design needs its own commission.
+
+Preserve targeted file, path, identity and writer admission, conditional replacement, accidental damage handling and recovery of interrupted managed operations. Validate descendant Cabinet markers when establishing a Cabinet in an unmanaged location or deliberately investigating a topology problem. An established Cabinet reopens using its directly admitted root and stores. Ordinary indexed reads depend on managed publication and known gaps, with targeted validation when a file is actually opened. [Confirmed Cabinet policy](../verification/native-index-persistence-i/design-refinement.smp#ConfirmedDesignRefinements) · [Cabinet Sovereignty glossary](../ontology/glossary.md#principle-cabinet-sovereignty)
+
 ### Persistent Corpus Index Principle
 
-Keep corpus-wide discovery and addressed retrieval in a persistent queryable index. Native files govern authored Blocks and marks. SQLite owns the persistent index and independently authored Graph knowledge. Backend memory holds active work and bounded demand-driven caches. Frontend memory holds residents, and the DOM holds presentations. Account for the truth source, environment, trigger, bound, release and restart behaviour of substantial collections. Ordinary startup, Save and discovery must avoid work that grows silently with Cabinet size. Disclose cadence, failure and coverage for establishment, external reconciliation and explicit recovery.
+Keep corpus-wide discovery and addressed retrieval in a persistent queryable index. Native files govern authored Blocks and marks. SQLite owns the persistent index and independently authored Graph knowledge. Backend memory holds active work and bounded demand-driven caches. Frontend memory holds residents, and the DOM holds presentations. Account for the truth source, environment, trigger, bound, release and restart behaviour of substantial collections. Ordinary startup, Save and discovery must avoid work that grows silently with Cabinet size. Disclose cadence, failure and coverage for establishment, interrupted managed publication and explicit recovery.
 
 ### Reuse Before Reinvention
 
@@ -180,6 +186,8 @@ Surface consequential scope amplification, unbounded memory, redundant stored or
 ### Standoff Index Principle
 
 The author’s Document governs its saved Standoff Properties. The purpose of the SQLite Standoff index is to connect Entities to Text Blocks and through them to Documents. Publish searchable membership from verified saved generations, preserving source identity and authored data. Native file acknowledgement and the currency of corpus discovery have separate owners and outcomes.
+
+Creation sequence and serialised Property-array position carry no inherent Standoff meaning. Preserve saved wire fields and genuinely authored extents, structure and type-specific values. Presentation providers own their explicitly scoped precedence rules. [Confirmed ordering decision](../verification/native-index-persistence-i/design-refinement.smp#ConfirmedDesignRefinements)
 
 Index maintenance preserves independently authored Knowledge, including relationships attached to an enriched representation of a mark. Withdrawing a saved source occurrence changes the source index. Withdrawing a Graph association requires its own authority. [Sovereign domains](../ontology/domain-foundations.md#3-two-sovereign-domains) · [Standoff Persistence I commission](../verification/standoff-persistence-i/commission.smp)
 
