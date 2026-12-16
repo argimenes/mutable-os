@@ -45,6 +45,8 @@ These entries record when to reconsider bounded work. An entry confers no author
 
 | <a id="dw-037-claim-detail-witness"></a>DW-037 | Investigation | Reconcile the late CARDex Claim commit-notice regression witness with its UI fixture. The expected button is absent before the notice is delivered. [Candidate and baseline evidence](../verification/native-index-persistence-i/qualification.md#review-checks-and-limitations) | The isolated failure reproduced at the approved design baseline and Native Index candidate. The cause of the missing Claim button is unestablished. The native index commission preserves the Claim UI and its authority. | A scoped Claim UI or fixture investigation distinguishes the production journey from the headless setup. |
 
+| <a id="dw-038-native-index-automatic-retry"></a>DW-038 | Investigation | Examine automatic retry after an established native index becomes unavailable and is restored while multiple file operations are pending. [Development observation](../verification/native-index-persistence-i/focused-retry-observation.tap) · [Focused correction evidence](../verification/native-index-persistence-i/qualification.md#focused-correction) | Both file operations completed, but the development check that only waited for publication timed out. The qualified journey uses the existing targeted retry after restoration. The timeout's cause and additional interleavings remain unestablished. | An approved scheduler investigation or another observed stall distinguishes retry timing from store or worker availability. |
+
 ## Glossary
 
 - [Cabinet](../ontology/glossary.md#concept-cabinet) — A local directory with a Mutable system directory and its own Knowledge boundary.

@@ -38,7 +38,28 @@ The review follows the real browser checkpoint caller, Node installer, typed wor
 
 ## Focused correction
 
-The [focused correction commission](focused-correction.smp) authorises the native file lookup isolation and the full synchronous SQLite measurement. The original metrics above describe the earlier tested candidate. The 0.80 and 0.58 ms observations excluded final commit and cannot be compared directly with the corrected transaction timings.
+**Tested correction:** `f2df9cea9d3c212ba804c9936b578235f85e00d4`. [Focused commission](focused-correction.smp) · [Implementation walkthrough](implementation.md#native-load-and-save-as-during-index-unavailability) · [Correction transcript](focused-qualification.tap)
+
+**Before and after in scenario 3.** On the exact reviewed executable `6927b84e640fdda85b552cc69d80c427fef8f096`, with only the witness extended, temporarily moving the already-open SQLite file caused both native load and otherwise eligible Save As to reject with `ENOENT`. With the correction, the same control returned the admitted source bytes and token, and Save As returned a durable receipt for a distinct owner with qualified source provenance. The original bytes, owner and checkpoint were unchanged. The source's later edit remained dirty. Derived coverage reported pending/unavailable. Actual canonical Graph access failed during the outage. A stale source token, an occupied destination and a successfully identified competing source path still refused derivation. After the same database file was restored, the existing targeted retry published the derivative and the source again gave an exact result. The independent Graph enrichment survived. [Baseline failure](focused-baseline.tap) · [Candidate control](focused-qualification.tap)
+
+A development run that waited for background publication without requesting a targeted retry timed out after both file operations succeeded. The qualified route explicitly requests the existing retry after restoration. Automatic retry in all outage interleavings remains unverified. [Development observation](focused-retry-observation.tap) · [DW-038](../../semantica/deferred.md#dw-038-native-index-automatic-retry)
+
+**Remeasurement within scenarios 1 and 2.** Same fixture, Apple M1 arm64, macOS 27.2.1, Node 22.12.0 and local disposable SQLite migration-18 Cabinet. Timings below are milliseconds. The timer starts immediately before invoking the synchronous SQLite transaction and stops after the successful return from commit. The original 0.80 and 0.58 ms samples above ended inside the callback and cannot support a before/after improvement or regression claim.
+
+| Stage | Small first Save | Sparse replacement |
+| --- | ---: | ---: |
+| Save to file receipt at caller | 28.85 | 129.31 |
+| Host submitted-image admission | 1.26 | 27.77 |
+| Private intent write/sync | 12.54 | 13.97 |
+| Host installer to returned receipt, including intent | 23.96 | 81.43 |
+| Preparation wall time including clone/dispatch and applicable cold acquisition | 342.44 | 20.27 |
+| Worker comparison and plan | 1.65 | 15.38 |
+| Full synchronous transaction through final commit | 1.47 | 1.03 |
+| Save to observed exact Block readiness | 382.77 | 173.94 |
+
+The small case recorded eight derived writes, two Block writes, two mark writes and one FTS operation. The sparse case used the same 1,200 Blocks and 3,537,900-byte replacement image. It recorded one predecessor read, no routine reread of the installed file, 2,406 scoped comparison rows, six derived writes, one changed Block, one mark insertion and two FTS operations. The unchanged Block and mark remained identical. Eleven overlapping loopback HTTP/Graph samples peaked at 18.61 ms. At the sparse sample, host and worker heap snapshots were 49.9 and 39.7 MB. These observations do not establish network latency, peak or retained memory, or a worst-case bound on commit time. Separate frontend capture, transfer and final SQLite sync costs were not isolated. The recorded transaction duration includes sync if SQLite performed it on return.
+
+**Checks.** Stock build, Chrysalis and repository TypeScript, generated Semantica register agreement and structural validation passed. The same 51-check regression selection passed 50 checks, including the three approved families and stock Chrome CARDex. The previously reproduced late CARDex Claim-detail failure repeated. Leave its separate investigation under DW-037. [Focused command record](focused-checks.txt) · [Correction transcript](focused-qualification.tap)
 
 ## Glossary
 

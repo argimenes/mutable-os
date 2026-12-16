@@ -2256,4 +2256,25 @@
     <observed>The preceding button lookup was undefined at the same source line as on the candidate.</observed>
     <limitations>Establishes a reproducible pre-existing fixture failure, with its root cause outside this native-index qualification.</limitations>
   </record>
+  <record id="NativeIndexPersistenceI-EstablishedIndexOutageControl" kind="reported-execution"
+      revision="6927b84e640fdda85b552cc69d80c427fef8f096" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/focused-baseline.tap" result="fail">
+    <contradicts ref="assertion:NativeFileOperationsIndependentOfIndex" />
+    <procedure>Extend the existing interruption witness at the reviewed executable. Temporarily move the established SQLite file in the disposable Cabinet and call the native load and eligible Save As routes.</procedure>
+    <expected>Load returns the admitted source and Save As acknowledges the eligible derivative while the derived lookup is unavailable.</expected>
+    <observed>Both routes rejected with ENOENT. A canonical Graph read also rejected during the outage.</observed>
+    <limitations>The test overlay changes only the witness. The controlled outage uses a temporarily missing database file in an established store.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-FocusedCorrectionWitness" kind="reported-execution"
+      revision="f2df9cea9d3c212ba804c9936b578235f85e00d4" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/focused-qualification.tap" result="pass">
+    <supports ref="assertion:NativeFileOperationsIndependentOfIndex" />
+    <supports ref="scenario:NativeIndexPersistenceI.Reopen" />
+    <supports ref="scenario:NativeIndexPersistenceI.Sparse" />
+    <supports ref="scenario:NativeIndexPersistenceI.Interruption" />
+    <procedure>Repeat the outage control and existing conflict checks, restore the original database and request ordinary targeted retry. Repeat the small and sparse measurements with the timer outside the synchronous transaction. Run stock Chrome CARDex discovery and the selected regressions.</procedure>
+    <expected>Native load and eligible Save As complete, preserve their file identities and report the pending index gap. Known conflicts still refuse, canonical Graph access keeps its failure contract and retry restores the exact saved generation. Transaction timing includes successful return from commit.</expected>
+    <observed>Load returned the original bytes and token. Save As acknowledged a durable derivative with a distinct owner and verified provenance. Conflict refusals and independent Graph enrichment held. Targeted retry recovered exact discovery. Full synchronous transaction samples were 1.47 ms for the small Save and 1.03 ms for the sparse edit of a 1,200-Block file.</observed>
+    <limitations>Disposable Cabinet and local headless timing samples. Automatic recovery across outage interleavings remains unverified. The selected regression run passed 50 of 51 checks and repeated the separate baseline Claim-detail failure.</limitations>
+  </record>
 </evidence>

@@ -1,0 +1,20 @@
+Tested correction: f2df9cea9d3c212ba804c9936b578235f85e00d4
+Runtime control: 6927b84e640fdda85b552cc69d80c427fef8f096, with only the witness extended.
+Host: Apple M1 arm64, macOS 27.2.1, Node 22.12.0
+
+PASS npm --prefix metamorphosis/chrysalis-i run build:mutable
+PASS npx tsc -p metamorphosis/chrysalis-i/tsconfig.json
+PASS npm run typecheck
+PASS python3 metamorphosis/semantica/generate_pilot.py --check
+PASS python3 metamorphosis/semantica/validate_pilot.py
+
+SPI_BROWSER=1 node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/{standoff-corpus,standoff-coverage,identity-realignment,saved-transclusion,independent-block-retrieval,cascade-editions,mutable-replacement,standoff-persistence,semantic-realignment,cardex-standoff}.test.mjs
+     50 passed and one known baseline failure. See focused-qualification.tap.
+
+The baseline control ran the existing standoff-corpus witness with the focused
+outage observation added and the reviewed executable source still in place.
+     Both load and Save As rejected with ENOENT. See focused-baseline.tap.
+
+Glossary
+Qualification: scoped evidence at a tested executable.
+../../ontology/glossary.md#term-qualification
