@@ -16,6 +16,7 @@ import { localFolder } from '../host/folder.mjs';
 import {
   digest,
   openCabinetDirectory,
+  readCheckedLocalSource,
   relativeMediaName,
   selectLocalFile,
 } from '../host/cabinet-files.mjs';
@@ -24,7 +25,7 @@ import {
   requireVerifiedBinding,
   selectedDependencies,
 } from '../host/cabinet-adoption.mjs';
-import { parseFile } from '../application/profile.mts';
+import { parseFile, parseNativeDocumentCandidate } from '../application/profile.mts';
 import { admitDocumentImage } from '../application/document.mts';
 import { defaultSavedTransclusionEntryBudget } from '../host/saved-transclusions.mts';
 import { inspectVaultScope, lockManagedCabinet } from '../../../src/knowledge-sqlite/vault-scope.mjs';
@@ -102,6 +103,53 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     sources = new Map(),
     managedCabinets = new Map();
   const scheduler = createNativeIndexScheduler();
+
+  /** Supply a single checked native image for Resolver admission, or the
+   * metadata match for an already admitted writer. An Explorer selection of
+   * another format owns a grant over the same checked buffer. Verify root and
+   * session after I/O before offering any result or recording index work. */
+  /* <site id="native-index.share-checked-acquisition-source" contributes="assertion:NativeAcquisitionRepresentationReuse assertion:NativeFileOperationsIndependentOfIndex"/> */
+  async function readCabinetDocumentSource(root, request, location, requireRoute) {
+    const { key, observation, select } = request;
+    if (observation !== undefined && (typeof observation !== 'string' || !/^[a-f0-9]{64}$/.test(observation)))
+      throw Error('Invalid resident binding observation');
+    let source;
+    try {
+      source = await readCheckedLocalSource(location, { observation, nativeBinding: true });
+    } catch (error) {
+      requireRoute();
+      if (error.code === 'ENOENT') return { kind: 'missing' };
+      throw error;
+    }
+    requireRoute();
+    if (source.kind === 'unchanged') return source;
+
+    let bytes, native;
+    try {
+      bytes = new TextDecoder('utf-8', { fatal: true }).decode(source.bytes);
+      native = parseNativeDocumentCandidate(bytes);
+      if (native) requireMediaProviders(native, registry);
+    } catch (failure) {
+      // A failed native profile or invalid wire cannot become a portable draft.
+      if (!select) throw failure;
+      throw Object.assign(Error('Protected source · ' + failure.message), { code: 'protected' });
+    }
+    if (!native) {
+      if (!select) return { kind: 'selection' };
+      const grant = randomUUID();
+      sources.set(grant, source);
+      return { kind: 'selection', selection: {
+        source: grant, name: path.basename(key), text: bytes, token: source.token,
+      } };
+    }
+    // Pseudocode: offer the host-admitted object to the managed index, then
+    // lend the browser the same exact wire generation for its own admission.
+    root.managed.corpus.observeLoaded(root.knowledge, key, native, source.token, source.bytes.length);
+    return {
+      kind: 'native', bytes, token: source.token, observation: source.observation,
+      owner: native.owner, root: native.root,
+    };
+  }
   function addChoice(kind, location) {
     // A stable label lets this browser remember which re-granted choice it used.
     // Only entries in this host's explicit grants map can be selected.
@@ -548,6 +596,8 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     await requireVerifiedBinding(folder, key);
     const location = await folder.resolve(key, true);
+    if (op === 'read-document-source')
+      return readCabinetDocumentSource(root, body, location, requireRoute);
     if (op === 'read') {
       const image = await disk.read(key);
       if (image) {

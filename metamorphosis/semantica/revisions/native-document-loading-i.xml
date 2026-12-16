@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Representation Reuse: ../../ontology/glossary.md#principle-representation-reuse.
+     Residency Before Reconstruction: ../../ontology/glossary.md#principle-residency-before-reconstruction.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<revision id="NativeDocumentLoadingI" language="Semantica" version="0.3.1-experimental"
+    baseline="2f1a458cdfa19d577324365b9f96beb16e81399d">
+  <assertion id="NativeAcquisitionRepresentationReuse"
+      concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:ResourceOwnership"
+      bearer="concept:DocumentGateway concept:DocumentSessionAuthority concept:CabinetPersistence"
+      modality="requirement">
+    <scope>Native Document acquisition in an admitted Cabinet, including first presentation and headless acquisition.</scope>
+    <when>A caller requests a supported native Document through its ordinary authorized binding or admitted route.</when>
+    <ensures>Reuse the available exact generation and admitted representation across compatible stages. Explain repeated retrieval, transfer, parsing, validation or construction when separate authority, execution, fidelity, generation or recovery needs it.</ensures>
+    <ensures>Preserve appropriate root, binding, provider, fidelity and ownership checks, conditional persistence, explicit working-copy and protected-source behavior, and independent native index coverage.</ensures>
+  </assertion>
+  <assertion id="EligibleResidencyBeforeReconstruction"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ResourceOwnership"
+      bearer="concept:DocumentGateway concept:DocumentSessionAuthority"
+      modality="requirement">
+    <scope>Reuse of an identified native resource through existing live, in-flight and saved access contracts.</scope>
+    <when>An eligible caller requests an identified Document or Block, or a previous acquisition withdraws.</when>
+    <ensures>Check applicable existing qualified residency before retrieving or constructing another representation. Reuse only within the applicable identity, Cabinet activation, binding, generation and grant. Preserve independent lease, route, occurrence and saved coverage authority.</ensures>
+    <ensures>Retirement releases the applicable resources when existing pins permit. A successful lookup adds no persistence authority, authorship, or obligation to retain closed documents. Preserve exact addressed saved Block reads independently of whole-Document reconstruction.</ensures>
+  </assertion>
+  <scenario id="NativeDocumentLoadingI.ColdSource"
+      exercises="assertion:NativeAcquisitionRepresentationReuse assertion:NativeFileOperationsIndependentOfIndex" boundary="lifetime">
+    <given>A qualified native file is cold and is requested through Explorer or an admitted Workspace route.</given>
+    <when>The file provider admits its exact current generation and the browser requests an editable native representation.</when>
+    <ensures>One ordinary full source retrieval and transfer feeds one final browser admission and runtime. Independent host obligations coexist with file and Graph availability distinctions.</ensures>
+  </scenario>
+  <scenario id="NativeDocumentLoadingI.LiveAndSaved"
+      exercises="assertion:EligibleResidencyBeforeReconstruction assertion:DocumentGatewaySharedAcquisition assertion:VerifiedNativeSavedEdition"
+      boundary="authority">
+    <given>Two eligible acquisitions target one live Document, and an addressed saved Block has an earlier persisted generation.</given>
+    <when>One caller borrows the live source while another explicitly requests its saved Block.</when>
+    <ensures>Share eligible live work without another reconstruction. Each lease can retire independently. Saved coverage answers its own addressed generation without requiring a live runtime.</ensures>
+  </scenario>
+  <scenario id="NativeDocumentLoadingI.RestoredGeneration"
+      exercises="assertion:NativeAcquisitionRepresentationReuse assertion:EligibleResidencyBeforeReconstruction assertion:ManagedNativeIndexEconomy"
+      boundary="persistence">
+    <given>An acknowledged native Save is followed by dirty authoring that is discarded before reopening.</given>
+    <when>An eligible restored route requests the native Document and the Graph or derived index is independently unavailable.</when>
+    <ensures>Open the installed generation through the existing binding and Workspace authority. Preserve exact saved content and independent Knowledge, and report derived coverage separately.</ensures>
+  </scenario>
+</revision>

@@ -111,5 +111,8 @@ export async function connectDesktop() {
     },
   });
   addEventListener('pagehide', () => stream.cancel(), { once: true });
-  return { call, storage, observeKnowledge, signal: connection.signal };
+  return {
+    call, storage, observeKnowledge, signal: connection.signal,
+    supportsCheckedDocumentSources: /** @type {const} */ (true),
+  };
 }

@@ -35,9 +35,26 @@ export function relativeMediaName(key) {
   return key;
 }
 const sameNode = (a, b) => a.dev === b.dev && a.ino === b.ino;
-/** Select exactly one regular file in trusted host code. Open without following a final
- * symlink. Keep its bytes and canonical origin together for the lifetime of the grant. */
+/** Associate a sampled file identity with the resident slot. This hash covers
+ * metadata only. The content token is computed from the full buffer separately. */
+function bindingObservation(stat) {
+  return digest([stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs, stat.nlink].join(':'));
+}
+
+/** Select an exact regular file for a media grant, retaining its buffer and
+ * canonical origin for the grant's lifetime. */
 export async function selectLocalFile(filename) {
+  const source = await readCheckedLocalSource(filename);
+  if (source.kind !== 'file') throw Error('Expected an exact media selection');
+  return { location: source.location, bytes: source.bytes, token: source.token };
+}
+
+/** Compare one current binding for a filename offer or read its exact content.
+ * The open no-follow handle supplies before/after identity and version checks.
+ * A matched observation supplies only live eligibility. Otherwise return one
+ * buffer, its content token and observation. Refuse indirect/unstable bindings
+ * and close the handle before returning. Native binding also excludes hard links. */
+export async function readCheckedLocalSource(filename, { observation, nativeBinding = false } = {}) {
   const requested = path.resolve(filename);
   const parent = await fs.realpath(path.dirname(requested));
   const location = path.join(parent, path.basename(requested));
@@ -46,17 +63,21 @@ export async function selectLocalFile(filename) {
     constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
   );
   try {
-    const before = await handle.stat();
+    const before = await handle.stat({ bigint: true });
     if (!before.isFile()) throw Error('Select a regular media file');
-    const bytes = await handle.readFile(),
-      after = await handle.stat();
-    if (
-      before.size !== after.size ||
-      before.mtimeMs !== after.mtimeMs ||
-      !sameNode(after, await fs.lstat(location))
-    )
+    if (nativeBinding && before.nlink !== 1n) throw Error('Ambiguous write binding');
+    const observed = bindingObservation(before);
+    // Pseudocode: skip content on a metadata match. Check the actual path and
+    // handle again on both paths before returning either proof.
+    const bytes = observation === observed ? undefined : await handle.readFile();
+    const after = await handle.stat({ bigint: true });
+    const bound = await fs.lstat(location, { bigint: true });
+    const canonical = await fs.realpath(location);
+    if (!bound.isFile() || bindingObservation(after) !== observed || bindingObservation(bound) !== observed ||
+        path.dirname(canonical) !== parent)
       throw Error('Selection changed during read');
-    return { location: await fs.realpath(location), bytes, token: digest(bytes) };
+    if (bytes === undefined) return { kind: /** @type {const} */ ('unchanged') };
+    return { kind: /** @type {const} */ ('file'), location: canonical, bytes, token: digest(bytes), observation: observed };
   } finally {
     await handle.close();
   }

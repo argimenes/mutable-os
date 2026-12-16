@@ -18,7 +18,8 @@ import {
   boundFile as bindFileForConditionalSave,
 } from './storage.mjs';
 import type { CommandRegistry, Grant, SavedReceipt } from './command-contracts.mts';
-import type { OpenOptions, Resolver, Resource, StorageProvider } from './resource-contracts.mts';
+import type { OpenOptions, Resolver, Resource, StorageProvider, StoredFile } from './resource-contracts.mts';
+import type { DocumentFile } from './wire.mts';
 import type { Ref, Registry } from '../sdk.ts';
 import { commandAdmission } from './commands.mts';
 import type { ResidentDocument } from './document.mts';
@@ -72,6 +73,31 @@ export interface LeaseResidency {
   /** Detach one client before its external callbacks run, releasing its pin even on failure. */
   releaseClient(cleanup: () => void): void;
 }
+
+/** Proof from a checked Cabinet source. Only the native arm can feed a writer. */
+export type CheckedDocumentSource =
+  | (StoredFile & {
+      kind: 'native';
+      /** Owner and local root admitted by the host for these exact bytes. */
+      owner: string;
+      root: string;
+      /** Opaque current file metadata. It permits reuse of an already admitted binding. */
+      observation: string;
+    })
+  /** Metadata matched the live recipient's supplied observation. */
+  | { kind: 'unchanged' }
+  /** The binding is absent under the admitted root. */
+  | { kind: 'missing' }
+  /** An independently authorized media-selection path is required. */
+  | { kind: 'selection' };
+
+export type ReadCheckedDocumentSource = (key: string, request: {
+  /** Offer a resident metadata comparison before reading the whole image. */
+  observation?: string;
+  /** Lifetime of this slot's load or the independent offered-binding check. */
+  signal: AbortSignal;
+}) => Promise<CheckedDocumentSource>;
+
 interface ResidentSlot {
   /** Filename reserved before I/O. */
   key: string;
@@ -84,6 +110,12 @@ interface ResidentSlot {
   readers: Set<() => void>;
   /** Acquisitions awaiting admission as read-only leases. Excludes writer and Save pins. */
   pendingReaders: number;
+  /** Fresh filename offers awaiting proof against this already admitted writer. */
+  pendingOffers: number;
+  /** True when the pending result will originate in a stored file, rather than a seed. */
+  openingStoredSource: boolean;
+  /** Withdraw checked source retrieval when the final pending pin leaves. */
+  loading: AbortController;
   /** A final writer explicitly discarded this resident, including pending reads. */
   discarded?: boolean;
   /** Bind resident and lifecycle together after successful admission. */
@@ -97,6 +129,10 @@ interface ResidentSlot {
   resident?: ResidentDocument;
   /** Read acknowledgement of this slot's actual storage binding. */
   acknowledgedToken?: () => string | null;
+  /** Optional identity/version observation for the slot's acknowledged binding. */
+  observation?: string;
+  /** Small provider diagnostic derived from the admitted browser image. */
+  fidelity?: string;
 }
 // Storage keys, semantic owners, client leases and resident epochs are distinct.
 /** Create an isolated residency table for this storage/registry pair. Authorization
@@ -107,6 +143,8 @@ export function createResolver({
   commands,
   authorize = () => true,
   blockProperties = true,
+  readDocumentSource,
+  describeFidelity,
 }: {
   /** Enable whole-Block authoring and presentation for this resolver's resident Documents. */
   blockProperties?: boolean;
@@ -121,6 +159,10 @@ export function createResolver({
 
   /** Live actor policy for one action on one target. Omission permits local access. */
   authorize?: LeaseCommandServices['authorize'];
+  /** Optional checked Cabinet reader. Other providers retain their storage API. */
+  readDocumentSource?: ReadCheckedDocumentSource;
+  /** Validate media-provider admission and report fidelity from admitted native data. */
+  describeFidelity?: (file: DocumentFile) => string;
 }): Resolver & {
   /** Capture a live slot at an explicit host Adoption boundary. Includes current edits;
    * grants neither write authority nor a save acknowledgement to the old binding. */
@@ -129,6 +171,10 @@ export function createResolver({
   currentResidentLocation(owner: string): string | undefined;
   /** Join the same resident by exact reference without granting any mutation or Save. */
   openReadOnlyResource(key: string, ref: Ref, signal?: AbortSignal): Promise<Resource>;
+  /** Resolve a fresh filename offer, checking the resident binding if it already exists. */
+  openOfferedResource(key: string, readSource: ReadCheckedDocumentSource, signal: AbortSignal): Promise<Resource>;
+  /** Read the small fidelity diagnostic belonging to this exact live epoch. */
+  readFidelity(key: string, epoch: string): string | undefined;
   /** Read the last acknowledged file token for the given live resident epoch.
    * Absence signals an unacknowledged image or a different/retired resident. */
   readAcknowledgedGeneration(key: string, epoch: string): string | undefined;
@@ -167,25 +213,57 @@ export function createResolver({
         }
       });
     }
+    slot.loading.abort();
   }
-  /** Read or seed one key and reject absent, conflicting or cancelled acquisitions before
-   * publishing the reconstructed owner and compare-and-replace binding. */
-  async function loadAndRegisterResident(slot: ResidentSlot, seed?: object) {
-    const record = await storage.read(slot.key);
-    if (!slot.pins) {
+  /** Supply the resident and its conditional writer to all eligible waiters.
+   * Read one stored generation or verify that the seed's name is vacant.
+   * Admit the wire, reject competing ownership, and reconstruct once. Keep
+   * fidelity and binding observations with this slot for later reuse. */
+  /* <site id="resolver.admit-checked-source" contributes="assertion:NativeAcquisitionRepresentationReuse assertion:EligibleResidencyBeforeReconstruction"/> */
+  async function loadAndRegisterResident(
+    slot: ResidentSlot,
+    seed?: object,
+    readSource = readDocumentSource,
+  ) {
+    const source = !seed && readSource ? await readSource(slot.key, { signal: slot.loading.signal }) : undefined;
+    const record = source === undefined ? await storage.read(slot.key)
+      : source.kind === 'native' ? source : null;
+    if (slotsByFile.get(slot.key) !== slot || !slot.pins) {
       throw refusal('disposed', 'All acquisitions were cancelled');
     }
+    if (source?.kind === 'selection') throw refusal('selection-required', 'Expected a native Document');
+    if (source?.kind === 'unchanged') throw Error('A cold acquisition requires exact Document bytes');
     if (seed && record) {
       throw refusal('conflict', 'Document filename already exists');
     }
     if (!seed && !record) {
       throw refusal('missing', 'Document file is missing');
     }
-    const file = parseFile(seed ? JSON.stringify(seed) : record!.bytes, 'document');
+    /** Preserve Flint's protected native refusal for failures of browser admission. */
+    function refuseInvalidNativeImage(failure: unknown): never {
+      if (source?.kind !== 'native' || !(failure instanceof Error)) throw failure;
+      throw Object.assign(Error('Protected source · ' + failure.message, { cause: failure }), { code: 'protected' });
+    }
+    let file: DocumentFile;
+    try {
+      file = parseFile(seed ? JSON.stringify(seed) : record!.bytes, 'document',
+        source?.kind === 'native' ? { rejectSignedZero: true } : undefined);
+    } catch (failure) {
+      refuseInvalidNativeImage(failure);
+    }
+    if (source?.kind === 'native' && (source.owner !== file.owner || source.root !== file.root))
+      throw refusal('conflict', 'Stored Document identity mismatch');
     if (slotByOwner.has(file.owner)) {
       throw refusal('conflict', 'Document ID already bound to another filename');
     }
-    const resident = reconstructResidentDocument(registry, file, !!seed, blockProperties);
+    let resident: ResidentDocument;
+    try {
+      slot.fidelity = seed ? undefined : describeFidelity?.(file);
+      resident = reconstructResidentDocument(registry, file, !!seed, blockProperties);
+    } catch (failure) {
+      refuseInvalidNativeImage(failure);
+    }
+    slot.observation = source?.kind === 'native' ? source.observation : undefined;
     /** Compare-and-replace token and save queue attached to this filename. */
     const binding = bindFileForConditionalSave(storage, slot.key, record?.token ?? null);
     slot.acknowledgedToken = () => binding.acknowledgedToken;
@@ -203,9 +281,15 @@ export function createResolver({
       /** Capture the current checkpoint and hold a separate pin during the queued write. */
       save() {
         const { acknowledge, bytes, revision } = resident.wire!.capture();
+        // The storage receipt proves content, but carries no observation of
+        // the installed file's metadata. Renew only on a later exact match.
+        slot.observation = undefined;
         slot.pins++;
         return binding
-          .write(bytes, acknowledge)
+          .write(bytes, () => {
+            slot.observation = undefined;
+            acknowledge();
+          })
           .then(({ durability }) => ({ revision, changed: false, durability }))
           .finally(() => releaseResidentPin(slot));
       },
@@ -217,7 +301,7 @@ export function createResolver({
           cleanup();
         } finally {
           try {
-            if (!slot.clients && (slot.readers.size || slot.pendingReaders)) {
+            if (!slot.clients && (slot.readers.size || slot.pendingReaders || slot.pendingOffers)) {
               let discard = true;
               try { discard = resident.authority.dirty; } catch { /* Sealed content is not readable. */ }
               if (discard) {
@@ -240,12 +324,49 @@ export function createResolver({
     slotByOwner.set(file.owner, slot);
     return { resident, residency };
   }
+
+  /** Compare a fresh filename offer to the still-current acknowledged binding.
+   * A metadata hit needs the original observation and token. Exact fallback
+   * checks owner, root and actual generation, then can renew the observation.
+   * Neither result changes what the writer has acknowledged or installs data. */
+  /* <site id="resolver.verify-live-filename-offer" contributes="assertion:EligibleResidencyBeforeReconstruction"/> */
+  async function verifyResidentOffer(slot: ResidentSlot, readSource: ReadCheckedDocumentSource, signal: AbortSignal) {
+    signal.throwIfAborted();
+    const observation = slot.observation;
+    const token = slot.acknowledgedToken?.();
+    // Pseudocode: request one checked observation. Reject retired slots,
+    // then compare the returned metadata proof or exact source identity.
+    const checked = await readSource(slot.key, { observation, signal });
+    signal.throwIfAborted();
+    if (slotsByFile.get(slot.key) !== slot || slot.discarded)
+      throw refusal('disposed', 'The resident Document was retired');
+    const currentToken = slot.acknowledgedToken?.();
+    if (checked.kind === 'unchanged') {
+      if (!observation || slot.observation !== observation || currentToken !== token)
+        throw refusal('conflict', 'The native binding changed during verification. Open it again.');
+      return currentToken;
+    }
+    if (checked.kind === 'missing') throw refusal('missing', 'Document file is missing');
+    if (checked.kind === 'selection') throw refusal('selection-required', 'Expected a native Document');
+    if (checked.owner !== slot.resident?.owner || checked.root !== slot.resident.root)
+      throw refusal('conflict', 'The filename now identifies a different Document');
+    if (checked.token !== currentToken)
+      throw refusal('conflict', 'The filename contains a different saved generation of this Document');
+    slot.observation = checked.observation;
+    return checked.token;
+  }
   /** Join an existing load or reserve the filename before starting I/O. Aborting one waiter
    * releases only its pin. On success the new lease inherits that pin. */
-  async function acquireLease(key: string, { seed, ref, signal, actor }: OpenOptions = {}, readOnly = false) {
+  async function acquireLease(
+    key: string,
+    { seed, ref, signal, actor }: OpenOptions = {},
+    readOnly = false,
+    offeredSource?: ReadCheckedDocumentSource,
+  ) {
     validateStorageKey(key);
     signal?.throwIfAborted();
     let slot = slotsByFile.get(key);
+    const verifyOffer = !!(offeredSource && slot && (slot.resident || !slot.openingStoredSource));
     if (slot && seed) {
       throw refusal('conflict', 'Filename already bound');
     }
@@ -259,27 +380,41 @@ export function createResolver({
         clients: 0,
         readers: new Set(),
         pendingReaders: 0,
+        pendingOffers: 0,
+        openingStoredSource: !seed,
+        loading: new AbortController(),
       };
       slotsByFile.set(key, slot);
       /** Shared load promise joined by concurrent opens of this filename. */
-      slot.ready = loadAndRegisterResident(slot, seed);
+      slot.ready = loadAndRegisterResident(slot, seed, offeredSource ?? readDocumentSource);
     } else {
       slot.pins++;
     }
     if (readOnly) slot.pendingReaders++;
+    if (verifyOffer) slot.pendingOffers++;
     let abort: (() => void) | undefined;
     try {
+      const ready = slot.ready!;
+      const checkedSlot = slot;
+      let verifiedToken: string | null | undefined;
+      const admitted = verifyOffer ? ready.then(async result => {
+        verifiedToken = await verifyResidentOffer(checkedSlot, offeredSource!, signal!);
+        return result;
+      }) : ready;
       const { resident, residency } = await (signal
         ? Promise.race([
-            slot.ready!,
+            admitted,
             new Promise<never>((_, reject) => {
               abort = () => reject(signal.reason);
               signal.addEventListener('abort', abort, { once: true });
             }),
           ])
-        : slot.ready!);
+        : admitted);
       signal?.throwIfAborted();
-      if (slot.discarded) throw refusal('disposed', 'The source writer discarded this generation; open it again');
+      if (slot.discarded || slotsByFile.get(key) !== slot || slotByOwner.get(resident.owner) !== slot)
+        throw refusal('disposed', 'The source writer retired this generation; open it again');
+      if (verifyOffer && verifiedToken !== slot.acknowledgedToken?.())
+        throw refusal('conflict', 'The native binding changed during verification. Open it again.');
       const target = Object.freeze(ref ? { ...ref } : { owner: resident.owner, id: resident.root });
       requireValue(target.owner === resident.owner, 'Stored Document identity mismatch');
       resident.runtime.type(target);
@@ -310,6 +445,7 @@ export function createResolver({
       throw e;
     } finally {
       if (readOnly) slot.pendingReaders--;
+      if (verifyOffer) slot.pendingOffers--;
       if (abort) {
         signal?.removeEventListener('abort', abort);
       }
@@ -319,6 +455,12 @@ export function createResolver({
     currentResidentLocation: (owner: string) => slotByOwner.get(owner)?.key,
     openReadOnlyResource: (key: string, ref: Ref, signal?: AbortSignal) =>
       acquireLease(key, { ref, signal }, true),
+    openOfferedResource: (key: string, readSource: ReadCheckedDocumentSource, signal: AbortSignal) =>
+      acquireLease(key, { signal }, false, readSource),
+    readFidelity(key: string, epoch: string) {
+      const slot = slotsByFile.get(key);
+      return slot?.resident?.epoch === epoch ? slot.fidelity : undefined;
+    },
     readAcknowledgedGeneration(key: string, epoch: string) {
       const slot = slotsByFile.get(key);
       if (!slot || slot.resident?.epoch !== epoch) return;

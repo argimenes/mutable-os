@@ -1,0 +1,1725 @@
+{
+  "ports": {
+    "base": "2f1a458cdfa19d577324365b9f96beb16e81399d",
+    "candidate": "48f82f27c5016e001f9880a93f71d0c71907b907"
+  },
+  "chrome": "159.0.8154.59",
+  "fixture": {
+    "images": {
+      "native": {
+        "Small.ink": {
+          "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+          "root": "5840e715-655b-4373-a76e-9e040b08da88",
+          "blocks": 2,
+          "bytes": 7223,
+          "token": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef"
+        },
+        "Large.ink": {
+          "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+          "root": "6b33649b-801d-4605-ab45-0107ac04c67c",
+          "blocks": 200,
+          "bytes": 167472,
+          "token": "7559c28b0160f0ad21b6e37e1fd2ba91bda0946e161f518983a66a41155c6db6"
+        }
+      },
+      "arrangement": {
+        "workspace.json": {
+          "bytes": 1817,
+          "token": "f5e955cd126d06343bcc545ef1c94acb2492977ee8a77fcfd694d13a32a13748",
+          "decoded": {
+            "format": "mutable.chrysalis",
+            "schema": 2,
+            "kind": "workspace",
+            "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+            "root": "ws",
+            "rev": 2,
+            "blocks": [
+              {
+                "id": "ws",
+                "type": "core/workspace@1",
+                "rev": 0,
+                "data": {},
+                "properties": []
+              },
+              {
+                "id": "da8739b9-0d29-4541-892c-ae411156bc73",
+                "type": "core/application@1",
+                "rev": 0,
+                "data": {
+                  "participation": "route-owner@1",
+                  "instance": "d1ea7f9a-beb3-4bad-a67f-8b054259fff9",
+                  "definition": "mutable/flint@1"
+                },
+                "properties": []
+              }
+            ],
+            "relations": [
+              {
+                "id": "0bc9966f-a02a-4ad1-b63f-bac48292ce2b",
+                "kind": "owned",
+                "role": "core/application@1",
+                "subject": "ws",
+                "object": {
+                  "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+                  "id": "da8739b9-0d29-4541-892c-ae411156bc73"
+                },
+                "order": 0
+              },
+              {
+                "id": "18e1b47c-7e1f-4b74-b8e1-27aa05771a88",
+                "kind": "reference",
+                "role": "core/opens@1",
+                "subject": "da8739b9-0d29-4541-892c-ae411156bc73",
+                "object": {
+                  "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+                  "id": "5840e715-655b-4373-a76e-9e040b08da88"
+                },
+                "order": 0
+              },
+              {
+                "id": "6ed8cac8-f5e0-4aab-a983-8670710a3e72",
+                "kind": "reference",
+                "role": "core/opens@1",
+                "subject": "da8739b9-0d29-4541-892c-ae411156bc73",
+                "object": {
+                  "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+                  "id": "6b33649b-801d-4605-ab45-0107ac04c67c"
+                },
+                "order": 1
+              }
+            ],
+            "locations": [
+              {
+                "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+                "path": "Small.ink"
+              },
+              {
+                "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+                "path": "Large.ink"
+              }
+            ],
+            "placements": []
+          }
+        },
+        "desktop.json": {
+          "bytes": 540,
+          "token": "3f14e203e3e76fce79f0a33933113e57af53eb6ba435cbdc583b4ebf64a372e7",
+          "decoded": {
+            "schema": 2,
+            "instances": [
+              {
+                "id": "d1ea7f9a-beb3-4bad-a67f-8b054259fff9",
+                "definition": "mutable/flint@1",
+                "state": {
+                  "version": 1,
+                  "tabs": [
+                    {
+                      "id": "18e1b47c-7e1f-4b74-b8e1-27aa05771a88",
+                      "scroll": 0
+                    },
+                    {
+                      "id": "6ed8cac8-f5e0-4aab-a983-8670710a3e72",
+                      "scroll": 0
+                    }
+                  ],
+                  "active": "6ed8cac8-f5e0-4aab-a983-8670710a3e72"
+                },
+                "routes": [
+                  "18e1b47c-7e1f-4b74-b8e1-27aa05771a88",
+                  "6ed8cac8-f5e0-4aab-a983-8670710a3e72"
+                ],
+                "bounds": {
+                  "x": 96,
+                  "y": 18,
+                  "width": 1140,
+                  "height": 875,
+                  "z": 6
+                }
+              }
+            ],
+            "active": "d1ea7f9a-beb3-4bad-a67f-8b054259fff9",
+            "sourceId": "d1ea7f9a-beb3-4bad-a67f-8b054259fff9"
+          }
+        }
+      }
+    },
+    "index": {
+      "established": 1,
+      "nativeFiles": 2,
+      "heads": [
+        {
+          "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+          "key": "Large.ink",
+          "token": "7559c28b0160f0ad21b6e37e1fd2ba91bda0946e161f518983a66a41155c6db6"
+        },
+        {
+          "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+          "key": "Small.ink",
+          "token": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef"
+        }
+      ]
+    }
+  },
+  "pairs": [
+    [
+      {
+        "id": "pair-1-base",
+        "role": "base",
+        "visibleMs": 579.580042,
+        "navigation": {
+          "responseEnd": 14.700000017881393,
+          "domContentLoadedEventEnd": 165.90000000596046
+        },
+        "marks": [
+          {
+            "stage": "json",
+            "at": 331.80000001192093,
+            "kind": "workspace",
+            "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+            "ms": 0.09999999403953552
+          },
+          {
+            "stage": "json",
+            "at": 339.5,
+            "kind": "desktop",
+            "ms": 0.09999999403953552
+          },
+          {
+            "stage": "reconcile-arrangement",
+            "at": 339.7000000178814
+          },
+          {
+            "stage": "route-reserved",
+            "at": 379.59999999403954,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "json",
+            "at": 398.80000001192093,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.09999999403953552
+          },
+          {
+            "stage": "admit-native",
+            "at": 399.09999999403954
+          },
+          {
+            "stage": "json",
+            "at": 399.2000000178814,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.10000002384185791
+          },
+          {
+            "stage": "construct",
+            "at": 401.09999999403954,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "constructed",
+            "at": 406.09999999403954,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 406.5,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 428.59999999403954,
+            "key": "Small.ink",
+            "text": "The new Signoria entered into office. That evening Andrea de"
+          },
+          {
+            "stage": "route-reserved",
+            "at": 428.7000000178814,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "json",
+            "at": 485.7000000178814,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.800000011920929
+          },
+          {
+            "stage": "admit-native",
+            "at": 485.90000000596046
+          },
+          {
+            "stage": "json",
+            "at": 486.5,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.5999999940395355
+          },
+          {
+            "stage": "construct",
+            "at": 497.09999999403954,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "constructed",
+            "at": 503.40000000596046,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 503.5,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 508.40000000596046,
+            "key": "Large.ink",
+            "text": "30th November (the day of Sant' Andrea — a Friday). The Pope"
+          }
+        ],
+        "requests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "at": 234.590087890625,
+            "responseEnd": 244.710087890625,
+            "envelopeBytes": 87,
+            "sourceBytes": 0
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "at": 268.989013671875,
+            "responseEnd": 271.793013671875,
+            "envelopeBytes": 109,
+            "sourceBytes": 0
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "at": 275.672119140625,
+            "responseEnd": 286.325119140625,
+            "envelopeBytes": 225,
+            "sourceBytes": 0
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "at": 287.360107421875,
+            "responseEnd": 289.625107421875,
+            "envelopeBytes": 2146,
+            "sourceBytes": 1817
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "at": 336.573974609375,
+            "responseEnd": 339.417974609375,
+            "envelopeBytes": 687,
+            "sourceBytes": 540
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "at": 348.130126953125,
+            "responseEnd": 378.58812695312497,
+            "envelopeBytes": 71,
+            "sourceBytes": 0
+          },
+          {
+            "op": "read",
+            "key": "Small.ink",
+            "status": 200,
+            "at": 380.364990234375,
+            "responseEnd": 392.907990234375,
+            "envelopeBytes": 8158,
+            "sourceBytes": 7223
+          },
+          {
+            "op": "read",
+            "key": "Large.ink",
+            "status": 200,
+            "at": 429.243896484375,
+            "responseEnd": 483.509896484375,
+            "envelopeBytes": 185945,
+            "sourceBytes": 167472
+          }
+        ],
+        "hostRequests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "ms": 5.8728329999999005
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "ms": 1.5706660000000738
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "ms": 9.721082999999908
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "ms": 1.2622499999999945
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "ms": 1.403957999999875
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "ms": 29.986499999999978
+          },
+          {
+            "op": "read",
+            "key": "Small.ink",
+            "status": 200,
+            "ms": 11.490500000000111
+          },
+          {
+            "op": "read",
+            "key": "Large.ink",
+            "status": 200,
+            "ms": 22.63558399999988
+          }
+        ],
+        "hostSource": [
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "bound-file",
+            "bytes": 7223,
+            "ms": 0.19100000000003092
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.17608300000006238
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "bound-file",
+            "bytes": 167472,
+            "ms": 0.17775000000006003
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.8541669999999613
+          }
+        ]
+      },
+      {
+        "id": "pair-1-candidate",
+        "role": "candidate",
+        "visibleMs": 443.0557909999998,
+        "navigation": {
+          "responseEnd": 9.099999994039536,
+          "domContentLoadedEventEnd": 126
+        },
+        "marks": [
+          {
+            "stage": "json",
+            "at": 230.30000001192093,
+            "kind": "workspace",
+            "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+            "ms": 0
+          },
+          {
+            "stage": "json",
+            "at": 236.80000001192093,
+            "kind": "desktop",
+            "ms": 0.10000002384185791
+          },
+          {
+            "stage": "reconcile-arrangement",
+            "at": 237
+          },
+          {
+            "stage": "route-reserved",
+            "at": 259.90000000596046,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "admit-native",
+            "at": 281.69999998807907
+          },
+          {
+            "stage": "json",
+            "at": 281.80000001192093,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0
+          },
+          {
+            "stage": "construct",
+            "at": 283.69999998807907,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "constructed",
+            "at": 287.59999999403954,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 287.90000000596046,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 299,
+            "key": "Small.ink",
+            "text": "The new Signoria entered into office. That evening Andrea de"
+          },
+          {
+            "stage": "route-reserved",
+            "at": 299.19999998807907,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "admit-native",
+            "at": 358.19999998807907
+          },
+          {
+            "stage": "json",
+            "at": 358.90000000596046,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.7000000178813934
+          },
+          {
+            "stage": "construct",
+            "at": 367,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "constructed",
+            "at": 373.30000001192093,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 373.5,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 377.90000000596046,
+            "key": "Large.ink",
+            "text": "30th November (the day of Sant' Andrea — a Friday). The Pope"
+          }
+        ],
+        "requests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "at": 160.454833984375,
+            "responseEnd": 164.382833984375,
+            "envelopeBytes": 87,
+            "sourceBytes": 0
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "at": 178.22509765625,
+            "responseEnd": 180.91009765625,
+            "envelopeBytes": 109,
+            "sourceBytes": 0
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "at": 182.70166015625,
+            "responseEnd": 193.69666015625,
+            "envelopeBytes": 225,
+            "sourceBytes": 0
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "at": 194.23193359375,
+            "responseEnd": 196.38993359375,
+            "envelopeBytes": 2146,
+            "sourceBytes": 1817
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "at": 234.390869140625,
+            "responseEnd": 236.613869140625,
+            "envelopeBytes": 687,
+            "sourceBytes": 540
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "at": 242.184814453125,
+            "responseEnd": 256.384814453125,
+            "envelopeBytes": 71,
+            "sourceBytes": 0
+          },
+          {
+            "op": "read-document-source",
+            "key": "Small.ink",
+            "status": 200,
+            "at": 260.873779296875,
+            "responseEnd": 271.598779296875,
+            "envelopeBytes": 8348,
+            "sourceBytes": 7223
+          },
+          {
+            "op": "read-document-source",
+            "key": "Large.ink",
+            "status": 200,
+            "at": 299.848876953125,
+            "responseEnd": 356.849876953125,
+            "envelopeBytes": 186135,
+            "sourceBytes": 167472
+          }
+        ],
+        "hostRequests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "ms": 1.7665419999999585
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "ms": 2.05600000000004
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "ms": 9.017166999999972
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "ms": 1.1580410000000256
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "ms": 1.2418329999999287
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "ms": 13.458167000000003
+          },
+          {
+            "op": "read-document-source",
+            "key": "Small.ink",
+            "status": 200,
+            "ms": 9.708917000000042
+          },
+          {
+            "op": "read-document-source",
+            "key": "Large.ink",
+            "status": 200,
+            "ms": 21.716707999999926
+          }
+        ],
+        "hostSource": [
+          {
+            "kind": "handle",
+            "key": "Small.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "checked-handle",
+            "bytes": 7223,
+            "ms": 0.0930830000000924
+          },
+          {
+            "kind": "parse",
+            "caller": "checked-admission",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.26929200000006404
+          },
+          {
+            "kind": "handle",
+            "key": "Large.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "checked-handle",
+            "bytes": 167472,
+            "ms": 0.08270799999991141
+          },
+          {
+            "kind": "parse",
+            "caller": "checked-admission",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.9171250000000555
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "pair-2-candidate",
+        "role": "candidate",
+        "visibleMs": 444.9870000000001,
+        "navigation": {
+          "responseEnd": 6,
+          "domContentLoadedEventEnd": 120.59999999403954
+        },
+        "marks": [
+          {
+            "stage": "json",
+            "at": 228.90000000596046,
+            "kind": "workspace",
+            "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+            "ms": 0
+          },
+          {
+            "stage": "json",
+            "at": 236.5,
+            "kind": "desktop",
+            "ms": 0
+          },
+          {
+            "stage": "reconcile-arrangement",
+            "at": 236.80000001192093
+          },
+          {
+            "stage": "route-reserved",
+            "at": 258.30000001192093,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "admit-native",
+            "at": 272.09999999403954
+          },
+          {
+            "stage": "json",
+            "at": 272.09999999403954,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0
+          },
+          {
+            "stage": "construct",
+            "at": 274.2000000178814,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "constructed",
+            "at": 278.2000000178814,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 278.5,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 291,
+            "key": "Small.ink",
+            "text": "The new Signoria entered into office. That evening Andrea de"
+          },
+          {
+            "stage": "route-reserved",
+            "at": 291.2000000178814,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "admit-native",
+            "at": 366.2000000178814
+          },
+          {
+            "stage": "json",
+            "at": 366.90000000596046,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.699999988079071
+          },
+          {
+            "stage": "construct",
+            "at": 376,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "constructed",
+            "at": 382.90000000596046,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 383.2000000178814,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 387.90000000596046,
+            "key": "Large.ink",
+            "text": "30th November (the day of Sant' Andrea — a Friday). The Pope"
+          }
+        ],
+        "requests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "at": 154.549072265625,
+            "responseEnd": 159.120072265625,
+            "envelopeBytes": 87,
+            "sourceBytes": 0
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "at": 174.380126953125,
+            "responseEnd": 177.723126953125,
+            "envelopeBytes": 109,
+            "sourceBytes": 0
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "at": 179.526123046875,
+            "responseEnd": 187.429123046875,
+            "envelopeBytes": 225,
+            "sourceBytes": 0
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "at": 188.542236328125,
+            "responseEnd": 190.689236328125,
+            "envelopeBytes": 2146,
+            "sourceBytes": 1817
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "at": 233.68505859375,
+            "responseEnd": 236.27105859375,
+            "envelopeBytes": 687,
+            "sourceBytes": 540
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "at": 242.30517578125,
+            "responseEnd": 257.39017578125,
+            "envelopeBytes": 71,
+            "sourceBytes": 0
+          },
+          {
+            "op": "read-document-source",
+            "key": "Small.ink",
+            "status": 200,
+            "at": 259.281005859375,
+            "responseEnd": 271.319005859375,
+            "envelopeBytes": 8348,
+            "sourceBytes": 7223
+          },
+          {
+            "op": "read-document-source",
+            "key": "Large.ink",
+            "status": 200,
+            "at": 291.84521484375,
+            "responseEnd": 364.74321484375,
+            "envelopeBytes": 186135,
+            "sourceBytes": 167472
+          }
+        ],
+        "hostRequests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "ms": 1.8438330000000178
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "ms": 1.7170830000000024
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "ms": 6.801042000000052
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "ms": 1.2306250000000318
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "ms": 1.4730420000000777
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "ms": 14.356999999999971
+          },
+          {
+            "op": "read-document-source",
+            "key": "Small.ink",
+            "status": 200,
+            "ms": 10.953375000000051
+          },
+          {
+            "op": "read-document-source",
+            "key": "Large.ink",
+            "status": 200,
+            "ms": 23.65325000000007
+          }
+        ],
+        "hostSource": [
+          {
+            "kind": "handle",
+            "key": "Small.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "checked-handle",
+            "bytes": 7223,
+            "ms": 0.12391700000000583
+          },
+          {
+            "kind": "parse",
+            "caller": "checked-admission",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.4109999999999445
+          },
+          {
+            "kind": "handle",
+            "key": "Large.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "checked-handle",
+            "bytes": 167472,
+            "ms": 0.09362500000008822
+          },
+          {
+            "kind": "parse",
+            "caller": "checked-admission",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 1.0174580000000333
+          }
+        ]
+      },
+      {
+        "id": "pair-2-base",
+        "role": "base",
+        "visibleMs": 444.0452089999999,
+        "navigation": {
+          "responseEnd": 6.299999982118607,
+          "domContentLoadedEventEnd": 119.59999999403954
+        },
+        "marks": [
+          {
+            "stage": "json",
+            "at": 233.89999997615814,
+            "kind": "workspace",
+            "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+            "ms": 0.09999999403953552
+          },
+          {
+            "stage": "json",
+            "at": 241.59999999403954,
+            "kind": "desktop",
+            "ms": 0
+          },
+          {
+            "stage": "reconcile-arrangement",
+            "at": 241.89999997615814
+          },
+          {
+            "stage": "route-reserved",
+            "at": 262.69999998807907,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "json",
+            "at": 283.7999999821186,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.09999999403953552
+          },
+          {
+            "stage": "admit-native",
+            "at": 284.19999998807907
+          },
+          {
+            "stage": "json",
+            "at": 284.19999998807907,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0
+          },
+          {
+            "stage": "construct",
+            "at": 286.09999999403954,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "constructed",
+            "at": 290.19999998807907,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 290.5,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 302.39999997615814,
+            "key": "Small.ink",
+            "text": "The new Signoria entered into office. That evening Andrea de"
+          },
+          {
+            "stage": "route-reserved",
+            "at": 302.59999999403954,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "json",
+            "at": 359.19999998807907,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.5999999940395355
+          },
+          {
+            "stage": "admit-native",
+            "at": 359.2999999821186
+          },
+          {
+            "stage": "json",
+            "at": 359.89999997615814,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.5999999940395355
+          },
+          {
+            "stage": "construct",
+            "at": 367.89999997615814,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "constructed",
+            "at": 374.69999998807907,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 375,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 379.5,
+            "key": "Large.ink",
+            "text": "30th November (the day of Sant' Andrea — a Friday). The Pope"
+          }
+        ],
+        "requests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "at": 158.0478515625,
+            "responseEnd": 162.9258515625,
+            "envelopeBytes": 87,
+            "sourceBytes": 0
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "at": 179.753173828125,
+            "responseEnd": 183.354173828125,
+            "envelopeBytes": 109,
+            "sourceBytes": 0
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "at": 184.720947265625,
+            "responseEnd": 192.902947265625,
+            "envelopeBytes": 225,
+            "sourceBytes": 0
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "at": 193.921142578125,
+            "responseEnd": 195.960142578125,
+            "envelopeBytes": 2146,
+            "sourceBytes": 1817
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "at": 238.220947265625,
+            "responseEnd": 241.272947265625,
+            "envelopeBytes": 687,
+            "sourceBytes": 540
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "at": 247.589111328125,
+            "responseEnd": 261.720111328125,
+            "envelopeBytes": 71,
+            "sourceBytes": 0
+          },
+          {
+            "op": "read",
+            "key": "Small.ink",
+            "status": 200,
+            "at": 263.366943359375,
+            "responseEnd": 273.444943359375,
+            "envelopeBytes": 8158,
+            "sourceBytes": 7223
+          },
+          {
+            "op": "read",
+            "key": "Large.ink",
+            "status": 200,
+            "at": 302.9599609375,
+            "responseEnd": 357.2869609375,
+            "envelopeBytes": 185945,
+            "sourceBytes": 167472
+          }
+        ],
+        "hostRequests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "ms": 1.9581249999999955
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "ms": 2.476332999999954
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "ms": 7.133791999999971
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "ms": 1.1553750000000491
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "ms": 2.0734160000000657
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "ms": 13.379249999999956
+          },
+          {
+            "op": "read",
+            "key": "Small.ink",
+            "status": 200,
+            "ms": 9.02070900000001
+          },
+          {
+            "op": "read",
+            "key": "Large.ink",
+            "status": 200,
+            "ms": 23.456916999999976
+          }
+        ],
+        "hostSource": [
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "bound-file",
+            "bytes": 7223,
+            "ms": 0.18962499999997817
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.15629200000000765
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "bound-file",
+            "bytes": 167472,
+            "ms": 0.1764580000000251
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.9180000000000064
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "id": "pair-3-base",
+        "role": "base",
+        "visibleMs": 433.55183299999953,
+        "navigation": {
+          "responseEnd": 6.9000000059604645,
+          "domContentLoadedEventEnd": 122
+        },
+        "marks": [
+          {
+            "stage": "json",
+            "at": 227.5,
+            "kind": "workspace",
+            "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+            "ms": 0.09999999403953552
+          },
+          {
+            "stage": "json",
+            "at": 234.30000001192093,
+            "kind": "desktop",
+            "ms": 0
+          },
+          {
+            "stage": "reconcile-arrangement",
+            "at": 234.5
+          },
+          {
+            "stage": "route-reserved",
+            "at": 256.40000000596046,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "json",
+            "at": 272.5,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.09999999403953552
+          },
+          {
+            "stage": "admit-native",
+            "at": 272.90000000596046
+          },
+          {
+            "stage": "json",
+            "at": 272.90000000596046,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0
+          },
+          {
+            "stage": "construct",
+            "at": 274.90000000596046,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "constructed",
+            "at": 278.80000001192093,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 279.10000002384186,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 290.30000001192093,
+            "key": "Small.ink",
+            "text": "The new Signoria entered into office. That evening Andrea de"
+          },
+          {
+            "stage": "route-reserved",
+            "at": 290.60000002384186,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "json",
+            "at": 353.60000002384186,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.7000000178813934
+          },
+          {
+            "stage": "admit-native",
+            "at": 353.80000001192093
+          },
+          {
+            "stage": "json",
+            "at": 354.5,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.699999988079071
+          },
+          {
+            "stage": "construct",
+            "at": 363.5,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "constructed",
+            "at": 370.5,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 370.7000000178814,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 375.40000000596046,
+            "key": "Large.ink",
+            "text": "30th November (the day of Sant' Andrea — a Friday). The Pope"
+          }
+        ],
+        "requests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "at": 156.55419921875,
+            "responseEnd": 161.49719921875,
+            "envelopeBytes": 87,
+            "sourceBytes": 0
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "at": 176.5458984375,
+            "responseEnd": 180.5458984375,
+            "envelopeBytes": 109,
+            "sourceBytes": 0
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "at": 183.467041015625,
+            "responseEnd": 191.320041015625,
+            "envelopeBytes": 225,
+            "sourceBytes": 0
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "at": 192.180908203125,
+            "responseEnd": 194.342908203125,
+            "envelopeBytes": 2146,
+            "sourceBytes": 1817
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "at": 231.552978515625,
+            "responseEnd": 234.209978515625,
+            "envelopeBytes": 687,
+            "sourceBytes": 540
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "at": 240.48095703125,
+            "responseEnd": 255.53295703125,
+            "envelopeBytes": 71,
+            "sourceBytes": 0
+          },
+          {
+            "op": "read",
+            "key": "Small.ink",
+            "status": 200,
+            "at": 257.219970703125,
+            "responseEnd": 266.917970703125,
+            "envelopeBytes": 8158,
+            "sourceBytes": 7223
+          },
+          {
+            "op": "read",
+            "key": "Large.ink",
+            "status": 200,
+            "at": 291.14306640625,
+            "responseEnd": 351.54106640625,
+            "envelopeBytes": 185945,
+            "sourceBytes": 167472
+          }
+        ],
+        "hostRequests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "ms": 1.7489170000000058
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "ms": 2.1417090000001053
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "ms": 6.35841599999992
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "ms": 1.1622079999999642
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "ms": 1.5615000000000236
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "ms": 14.270999999999958
+          },
+          {
+            "op": "read",
+            "key": "Small.ink",
+            "status": 200,
+            "ms": 8.641541000000075
+          },
+          {
+            "op": "read",
+            "key": "Large.ink",
+            "status": 200,
+            "ms": 25.255209000000036
+          }
+        ],
+        "hostSource": [
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "bound-file",
+            "bytes": 7223,
+            "ms": 0.18374999999991815
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.1694590000000744
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "bound-file",
+            "bytes": 167472,
+            "ms": 0.15658299999995506
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 0.8905420000000959
+          }
+        ]
+      },
+      {
+        "id": "pair-3-candidate",
+        "role": "candidate",
+        "visibleMs": 653.7842499999988,
+        "navigation": {
+          "responseEnd": 6.899999976158142,
+          "domContentLoadedEventEnd": 122.5
+        },
+        "marks": [
+          {
+            "stage": "json",
+            "at": 321.09999999403954,
+            "kind": "workspace",
+            "owner": "2120faaf-aff7-40f8-a00d-a2635b55b1b6",
+            "ms": 0.10000002384185791
+          },
+          {
+            "stage": "json",
+            "at": 337.39999997615814,
+            "kind": "desktop",
+            "ms": 0
+          },
+          {
+            "stage": "reconcile-arrangement",
+            "at": 337.7999999821186
+          },
+          {
+            "stage": "route-reserved",
+            "at": 388.89999997615814,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "admit-native",
+            "at": 422.89999997615814
+          },
+          {
+            "stage": "json",
+            "at": 423,
+            "kind": "native",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.10000002384185791
+          },
+          {
+            "stage": "construct",
+            "at": 427.2999999821186,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "constructed",
+            "at": 435.2999999821186,
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 435.89999997615814,
+            "key": "Small.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 460.09999999403954,
+            "key": "Small.ink",
+            "text": "The new Signoria entered into office. That evening Andrea de"
+          },
+          {
+            "stage": "route-reserved",
+            "at": 460.39999997615814,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "admit-native",
+            "at": 569.5
+          },
+          {
+            "stage": "json",
+            "at": 570.5,
+            "kind": "native",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 1
+          },
+          {
+            "stage": "construct",
+            "at": 581,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "constructed",
+            "at": 589,
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c"
+          },
+          {
+            "stage": "deliver-lease",
+            "at": 589.1999999880791,
+            "key": "Large.ink"
+          },
+          {
+            "stage": "visible-route",
+            "at": 594.7999999821186,
+            "key": "Large.ink",
+            "text": "30th November (the day of Sant' Andrea — a Friday). The Pope"
+          }
+        ],
+        "requests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "at": 167.287841796875,
+            "responseEnd": 176.271841796875,
+            "envelopeBytes": 87,
+            "sourceBytes": 0
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "at": 197.151611328125,
+            "responseEnd": 216.10661132812498,
+            "envelopeBytes": 109,
+            "sourceBytes": 0
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "at": 218.077880859375,
+            "responseEnd": 238.939880859375,
+            "envelopeBytes": 225,
+            "sourceBytes": 0
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "at": 240.93798828125,
+            "responseEnd": 245.88898828125,
+            "envelopeBytes": 2146,
+            "sourceBytes": 1817
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "at": 330.041015625,
+            "responseEnd": 335.214015625,
+            "envelopeBytes": 687,
+            "sourceBytes": 540
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "at": 352.126953125,
+            "responseEnd": 387.329953125,
+            "envelopeBytes": 71,
+            "sourceBytes": 0
+          },
+          {
+            "op": "read-document-source",
+            "key": "Small.ink",
+            "status": 200,
+            "at": 391.19384765625,
+            "responseEnd": 422.78384765625,
+            "envelopeBytes": 8348,
+            "sourceBytes": 7223
+          },
+          {
+            "op": "read-document-source",
+            "key": "Large.ink",
+            "status": 200,
+            "at": 461.5849609375,
+            "responseEnd": 567.8039609375,
+            "envelopeBytes": 186135,
+            "sourceBytes": 167472
+          }
+        ],
+        "hostRequests": [
+          {
+            "op": "identity-read",
+            "status": 200,
+            "ms": 6.553083000000015
+          },
+          {
+            "op": "choices",
+            "status": 200,
+            "ms": 4.864291999999978
+          },
+          {
+            "op": "activate",
+            "status": 200,
+            "ms": 18.69445799999994
+          },
+          {
+            "op": "system-read",
+            "key": "workspace.json",
+            "status": 200,
+            "ms": 2.9294589999999516
+          },
+          {
+            "op": "system-read",
+            "key": "desktop.json",
+            "status": 200,
+            "ms": 2.8772920000000113
+          },
+          {
+            "op": "list",
+            "key": "",
+            "status": 200,
+            "ms": 33.62858300000005
+          },
+          {
+            "op": "read-document-source",
+            "key": "Small.ink",
+            "status": 200,
+            "ms": 28.948833000000036
+          },
+          {
+            "op": "read-document-source",
+            "key": "Large.ink",
+            "status": 200,
+            "ms": 34.41474999999991
+          }
+        ],
+        "hostSource": [
+          {
+            "kind": "handle",
+            "key": "Small.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "checked-handle",
+            "bytes": 7223,
+            "ms": 0.4141659999999092
+          },
+          {
+            "kind": "parse",
+            "caller": "checked-admission",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.9656670000000531
+          },
+          {
+            "kind": "handle",
+            "key": "Large.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "checked-handle",
+            "bytes": 167472,
+            "ms": 0.1462500000000091
+          },
+          {
+            "kind": "parse",
+            "caller": "checked-admission",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 1.2121250000000146
+          }
+        ]
+      }
+    ]
+  ]
+}

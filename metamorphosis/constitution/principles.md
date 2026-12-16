@@ -193,6 +193,14 @@ Inspect existing stores, reconciliation, scheduling, identity and revision machi
 
 Surface consequential scope amplification, unbounded memory, redundant stored or transmitted data, rereading available material, wholesale replacement, synchronously blocking on deferrable work and duplicate infrastructure as soon as they are found. Before adopting an exception, obtain a human decision grounded in the caller need, alternatives and cost. [Design disclosure and timeline](human-legibility.md#pre-implementation-algorithm-disclosure)
 
+### Representation Reuse
+
+Reuse a representation already retrieved, decoded, admitted or transformed when its provenance, authority, fidelity and lifetime satisfy the next operation. Give any repeated read, transfer, parse, scan, copy or instantiation a specific technical reason. Independent trust or execution boundaries, changes of generation, required validation and recovery can justify repetition. Moving through a software layer supplies no independent justification. This principle extends [Reuse Before Reinvention](#reuse-before-reinvention) to work on actual data. Its application preserves bounded work, Cabinet Sovereignty and the existing independent file receipt and derived publication of Primacy of Local Persistence. The first visible presentation should wait only for work needed to present an admitted source. [Approved interpretation](../verification/native-document-loading-i/commission.smp#RepresentationReuse)
+
+### Residency Before Reconstruction
+
+Before retrieving, decoding or instantiating an identified resource, use the existing Gateway and owner to determine whether an eligible representation or in-flight acquisition can serve the request. Check scope, identity, generation, authority and lifetime at delivery. An already instantiated authoring resource can serve a separate occurrence within its grants. A saved projection can serve an eligible saved read within its coverage. This rule governs selection of a representation. Any extension of its lifetime or access requires independent grounds. Preserve the difference between ordinary reuse and an explicitly required integrity, freshness or recovery check. [Approved interpretation](../verification/native-document-loading-i/commission.smp#ResidentIdentity)
+
 ### Standoff Index Principle
 
 The author’s Document governs its saved Standoff Properties. The purpose of the SQLite Standoff index is to connect Entities to Text Blocks and through them to Documents. Publish searchable membership from verified saved generations, preserving source identity and authored data. Native file acknowledgement and the currency of corpus discovery have separate owners and outcomes.
@@ -206,6 +214,8 @@ Index maintenance preserves independently authored Knowledge, including relation
 - [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.
 - [Semantic Non-Entailment](../ontology/glossary.md#principle-semantic-non-entailment) — The requirement for independent grounds when inferring semantic relationships from shared characteristics.
 - [Architectural Mandate](../ontology/glossary.md#principle-architectural-mandate) — The human architect's decision on a substantial inferred architectural obligation or investment.
+- [Representation Reuse](../ontology/glossary.md#principle-representation-reuse) — Reuse available data when it meets the receiving authority and representation contract.
+- [Residency Before Reconstruction](../ontology/glossary.md#principle-residency-before-reconstruction) — Resolve eligible existing resources before doing the work to create new representations.
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
 - [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
 - [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.

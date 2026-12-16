@@ -10,7 +10,7 @@
  * [Lease](../../ontology/glossary.md#term-lease) — one client's revocable access to a resident writer.
  */
 import { applicationRegistry } from '@metamorphosis/chrysalis-i1/application';
-import type { ApplicationSession } from '@metamorphosis/chrysalis-i1/application';
+import type { ApplicationSession, Resource } from '@metamorphosis/chrysalis-i1/application';
 import { documentAssetReferences } from '@metamorphosis/chrysalis-i1/media';
 import type {
   ParticipantResources,
@@ -23,6 +23,7 @@ import type {
   ResourceService,
   CabinetTransport,
   PreparedCabinet,
+  SelectedFile,
 } from './resource-contracts.mts';
 import { createRouteOwnership } from './route-ownership.mts';
 import { createWorkingImages } from './working-images.mts';
@@ -149,8 +150,59 @@ export function createResourceService(
     if (!cabinet) throw Error('Open a Cabinet first');
     if (!request.key) throw Error('Expected a Cabinet-relative filename');
     if (request.create) return { key: request.key, create: true };
+    if (transport.supportsCheckedDocumentSources) return { key: request.key, offeredNative: true };
     const selection = await transport.call('inspect', { root: cabinet.id, key: request.key });
     return working.selectedModel(selection, request.key, cabinet);
+  }
+
+  /** Resolve a fresh Explorer offer to a scoped native lease or a converted
+   * working image. The Resolver shares only native admission. A portable
+   * selection grant belongs to the initiating filename offer and is released
+   * if that offer ends before conversion can take responsibility for it. */
+  async function acquireFilenameOffer(
+    cabinet: PreparedCabinet,
+    key: string,
+    lifetime: AbortSignal,
+  ): Promise<ResolvedModel & { lease?: Resource }> {
+    /** Selection captured for this single caller, until handed to conversion. */
+    let selected: SelectedFile | undefined;
+    try {
+      // Pseudocode: enter the slot first. Route a separate media grant only
+      // to its initiator. Other callers can share the verified native result.
+      const lease = await cabinet.resolver.openOfferedResource(key, async (fileKey, { observation, signal }) => {
+        signal.throwIfAborted();
+        // Receive a possible selection grant even after local withdrawal so
+        // the same caller can release it. Native slot delivery still checks
+        // cancellation and can serve another eligible waiter.
+        const reply = await transport.call('read-document-source', {
+          root: cabinet.id, key: fileKey, observation, select: true,
+        });
+        if (reply.kind === 'selection' && 'selection' in reply) {
+          if (lifetime.aborted || signal.aborted) {
+            await transport.call('release-source', { source: reply.selection.source });
+          } else {
+            selected = reply.selection;
+          }
+        }
+        signal.throwIfAborted();
+        return reply;
+      }, lifetime);
+      return { key, lease };
+    } catch (error) {
+      lifetime.throwIfAborted();
+      if ((error as { code?: string }).code !== 'selection-required') throw error;
+      // A strict route or another Explorer can have won the cold slot. If
+      // it found portable media, this borrower needs its own source grant.
+      selected ??= await transport.call('inspect', { root: cabinet.id, key });
+      lifetime.throwIfAborted();
+      const source = selected;
+      selected = undefined;
+      const model = await working.selectedModel(source, key, cabinet);
+      if (!model.draft) throw Error('The selected source changed during acquisition. Open it again.');
+      return model;
+    } finally {
+      if (selected) await transport.call('release-source', { source: selected.source }).catch(console.error);
+    }
   }
   /** Allocate a leased resource session for the supplied provider. The caller owns presentation
    * and decides when to release the live client; route retention is independent of mount lifetime. */
@@ -165,15 +217,27 @@ export function createResourceService(
     const cabinet = cabinets.current,
       claim = ownership.reserve(grant, cabinet, request.route, negotiation);
     const { definition, id: owner, signal } = claim.owner;
+    // Fresh filename proofs are valid only through their original activation.
+    // Admitted routes keep the existing delivery-time observation contract.
+    const activation = cabinets.knowledgeActivation;
+    let pending = claim.pending;
     let session: ApplicationSession<HTMLElement> | undefined, draft: Draft | undefined;
+    /** Native offer's lease until the Application session takes ownership. */
+    let offeredLease: Resource | undefined;
     try {
       /* <site id="resources.resolve-model" contributes="concept:ResourceAcquisition"/> */
-      const model: ResolvedModel = claim.record
+      let model: ResolvedModel = claim.record
         ? { key: claim.record.key, route: claim.record }
         : await resolveModel(request, cabinet);
+      if (model.offeredNative && cabinet && model.key) {
+        if (activation) pending = AbortSignal.any([claim.pending, activation.signal]);
+        const offered = await acquireFilenameOffer(cabinet, model.key, pending);
+        model = offered;
+        offeredLease = offered.lease;
+      }
       draft = model.draft;
       if (draft) draft.count++;
-      claim.pending.throwIfAborted();
+      pending.throwIfAborted();
       /* <site id="resources.after-model-io" contributes="assertion:RestoreRevalidation"/> */
       if (cabinet !== cabinets.current) throw Error('Cabinet changed');
       const resolver = draft?.resolver ?? cabinet?.resolver,
@@ -183,9 +247,9 @@ export function createResourceService(
       // this one acquisition and cannot be accidentally reused for another client.
       const sessions = applicationRegistry<HTMLElement>();
       sessions.register(definition, async () => ({
-        resource: await (model.create
-          ? resolver.create(key, { text: model.text, signal: claim.pending })
-          : resolver.open(key, { signal: claim.pending })),
+        resource: offeredLease ?? await (model.create
+          ? resolver.create(key, { text: model.text, signal: pending })
+          : resolver.open(key, { signal: pending })),
         present,
       }));
       /* <site id="resources.open-session" contributes="concept:ResourceAcquisition"/> */
@@ -193,7 +257,8 @@ export function createResourceService(
         key,
       });
       session = opened;
-      claim.pending.throwIfAborted();
+      offeredLease = undefined;
+      pending.throwIfAborted();
       /* <site id="resources.after-session-io" contributes="assertion:RestoreRevalidation"/> */
       if (cabinet !== cabinets.current) throw Error('Cabinet changed');
       const lease = session.resource;
@@ -247,7 +312,7 @@ export function createResourceService(
           if (token) return { key: model.key, token, activation: cabinet.id };
         },
         name: draft?.name ?? key.split('/').at(-1) ?? key,
-        fidelity: draft?.fidelity ?? cabinet?.fidelity.get(key),
+        fidelity: draft?.fidelity ?? resolver.readFidelity(key, lease.epoch),
         /* <site id="resources.release-client" implements="concept:ClientRelease"/> */
         release(keepRoute = false) {
           if (!clients.delete(client)) return;
@@ -285,6 +350,7 @@ export function createResourceService(
       /* <site id="resources.failed-acquire" contributes="assertion:PendingAbortRetention"/> */
       claim.release('RetainMembership');
       session?.close({ discard: true });
+      offeredLease?.close({ discard: true });
       if (draft) {
         draft.count--;
         await working.forgetUnusedDraft(draft);

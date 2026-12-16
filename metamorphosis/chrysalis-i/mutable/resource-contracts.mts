@@ -17,6 +17,7 @@ import type {
   Workspace,
 } from '@metamorphosis/chrysalis-i1/application';
 import type { Ref, InstalledVocabulary, RetrievedBlock, RetrievedBlockDescriptor } from '../sdk.ts';
+import type { CheckedDocumentSource } from '../application/resolver.mts';
 import type { SavedEditionCoverage } from '../host/saved-editions.mts';
 import type {
   SavedOriginatorRead, SavedTransclusionCoverage, SavedTransclusionDiscovery, SavedTransclusionQuery,
@@ -65,6 +66,8 @@ interface CabinetReplies {
   /** Release acknowledgement. */ 'release-source': unknown;
   /** Borrowed contents of an external selection. */ external: SelectedFile;
   /** Borrowed contents of a Cabinet file. */ inspect: SelectedFile;
+  /** Checked native evidence, or an Explorer-owned grant for non-native media. */
+  'read-document-source': CheckedDocumentSource | { kind: 'selection'; selection: SelectedFile };
   /** Result of a native reveal request. */ reveal: unknown;
   /** Successful exclusive publication. */ adopt: unknown;
   /** Independently acknowledged native derivative and its saved coverage. */ 'save-as': DerivedSaveReceipt;
@@ -84,6 +87,8 @@ export interface DerivedSaveReceipt extends StoredReceipt {
   /** Independent saved edition outcome for the installed file. */ edition: SavedEditionCoverage;
 }
 export interface CabinetTransport {
+  /** This adapter can negotiate a checked native source from the installed host. */
+  supportsCheckedDocumentSources?: true;
   /** Send an ordinary Cabinet operation and receive its operation-specific reply. */ call<
     K extends keyof CabinetReplies,
   >(
@@ -128,10 +133,6 @@ export interface PreparedCabinet extends RootGrant {
   /** Authoritative Workspace routes, loaded before publishing an incoming Cabinet. */ workspace: Workspace;
   /** Access to application-independent arrangement storage. */ system: StorageProvider;
   /** Native resource authority for this activation. */ resolver: ReturnType<typeof createResolver>;
-  /** Open-time visual fidelity notices keyed by relative filename. */ fidelity: Map<
-    string,
-    string
-  >;
   /** Untrusted arrangement bytes parsed by the migration or host boundary. */ layout?: unknown;
   /** Conditionally publish the captured Desktop image at this Cabinet. Verify a pending
    * lost acknowledgement against its original image before a later replacement. */
@@ -321,6 +322,8 @@ export interface ResourceService {
 }
 export interface ResolvedModel {
   /** Cabinet-relative file or draft-specific binding. */ key?: string;
+  /** A fresh filename offer uses Resolver-first admission when the host supports it. */
+  offeredNative?: true;
   /** Live external or temporary working image. */ draft?: Draft;
   /** Authorisation to create an unbound native file or temporary image. */ create?: boolean;
   /** Optional text for a newly created temporary image. */ text?: string;

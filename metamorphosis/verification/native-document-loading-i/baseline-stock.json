@@ -1,0 +1,279 @@
+{
+  "baseline": true,
+  "head": "2f1a458cdfa19d577324365b9f96beb16e81399d",
+  "fixtures": {
+    "Small.ink": {
+      "bytes": 7223,
+      "blocks": 2,
+      "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+      "root": "5840e715-655b-4373-a76e-9e040b08da88",
+      "sha256": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef"
+    },
+    "Large.ink": {
+      "bytes": 167472,
+      "blocks": 200,
+      "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+      "root": "6b33649b-801d-4605-ab45-0107ac04c67c",
+      "sha256": "7559c28b0160f0ad21b6e37e1fd2ba91bda0946e161f518983a66a41155c6db6"
+    }
+  },
+  "cases": {
+    "explorer": {
+      "small": {
+        "counts": {
+          "parses": 5,
+          "parseMs": 1.199999988079071,
+          "reconstructions": 2,
+          "reconstructionMs": 7.4000000059604645,
+          "admissions": 3
+        },
+        "firstVisibleMs": 233.68420800000058,
+        "requests": [
+          {
+            "op": "inspect",
+            "status": 200,
+            "envelopeBytes": 8224,
+            "sourceBytes": 7223,
+            "token": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef"
+          },
+          {
+            "op": "read",
+            "status": 200,
+            "envelopeBytes": 8158,
+            "sourceBytes": 7223,
+            "token": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef"
+          }
+        ],
+        "host": [
+          {
+            "kind": "handle",
+            "key": "Small.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "checked-handle",
+            "bytes": 7223,
+            "ms": 0.2207090000001699
+          },
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "bound-file",
+            "bytes": 7223,
+            "ms": 0.26545900000019174
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+            "ms": 0.21754200000032142
+          }
+        ]
+      },
+      "resident": {
+        "counts": {
+          "parses": 3,
+          "parseMs": 0.4000000059604645,
+          "reconstructions": 1,
+          "reconstructionMs": 1.0999999940395355,
+          "admissions": 2
+        },
+        "firstVisibleMs": 108.9845830000013,
+        "requests": [
+          {
+            "op": "inspect",
+            "status": 200,
+            "envelopeBytes": 8224,
+            "sourceBytes": 7223,
+            "token": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef"
+          }
+        ],
+        "host": [
+          {
+            "kind": "handle",
+            "key": "Small.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Small.ink",
+            "caller": "checked-handle",
+            "bytes": 7223,
+            "ms": 0.229750000000422
+          }
+        ]
+      },
+      "large": {
+        "counts": {
+          "parses": 5,
+          "parseMs": 6.300000011920929,
+          "reconstructions": 2,
+          "reconstructionMs": 20.700000017881393,
+          "admissions": 3
+        },
+        "firstVisibleMs": 266.9027499999993,
+        "requests": [
+          {
+            "op": "inspect",
+            "status": 200,
+            "envelopeBytes": 186011,
+            "sourceBytes": 167472,
+            "token": "7559c28b0160f0ad21b6e37e1fd2ba91bda0946e161f518983a66a41155c6db6"
+          },
+          {
+            "op": "read",
+            "status": 200,
+            "envelopeBytes": 185945,
+            "sourceBytes": 167472,
+            "token": "7559c28b0160f0ad21b6e37e1fd2ba91bda0946e161f518983a66a41155c6db6"
+          }
+        ],
+        "host": [
+          {
+            "kind": "handle",
+            "key": "Large.ink"
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "checked-handle",
+            "bytes": 167472,
+            "ms": 0.6439170000003287
+          },
+          {
+            "kind": "read",
+            "key": "Large.ink",
+            "caller": "bound-file",
+            "bytes": 167472,
+            "ms": 5.817917000000307
+          },
+          {
+            "kind": "parse",
+            "caller": "other",
+            "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+            "ms": 2.699749999999767
+          }
+        ]
+      }
+    },
+    "protected": [
+      {
+        "op": "inspect",
+        "status": 200,
+        "envelopeBytes": 8229,
+        "sourceBytes": 7224,
+        "token": "7f038ea6cb420e3f7d6c3475512f32fc640f1def171cc4d15c9dfdf748263e19"
+      }
+    ],
+    "portable": {
+      "counts": {
+        "parses": 2,
+        "parseMs": 0.20000001788139343,
+        "reconstructions": 2,
+        "reconstructionMs": 1.699999988079071,
+        "admissions": 2
+      },
+      "firstVisibleMs": 96.6437079999996,
+      "requests": [
+        {
+          "op": "inspect",
+          "status": 200,
+          "envelopeBytes": 6355,
+          "sourceBytes": 5668,
+          "token": "8af378052355de213f5e284833ba1c7888fa9a73820c47cfcdc1a4eb84ec5d5e"
+        }
+      ],
+      "host": [
+        {
+          "kind": "handle",
+          "key": "Portable.ink"
+        },
+        {
+          "kind": "read",
+          "key": "Portable.ink",
+          "caller": "checked-handle",
+          "bytes": 5668,
+          "ms": 0.18483399999968242
+        }
+      ]
+    },
+    "restored": {
+      "counts": {
+        "parses": 4,
+        "parseMs": 2,
+        "reconstructions": 2,
+        "reconstructionMs": 16.899999976158142,
+        "admissions": 2
+      },
+      "requests": {
+        "Small.ink": [
+          {
+            "op": "read",
+            "status": 200,
+            "envelopeBytes": 8158,
+            "sourceBytes": 7223,
+            "token": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef"
+          }
+        ],
+        "Large.ink": [
+          {
+            "op": "read",
+            "status": 200,
+            "envelopeBytes": 185945,
+            "sourceBytes": 167472,
+            "token": "7559c28b0160f0ad21b6e37e1fd2ba91bda0946e161f518983a66a41155c6db6"
+          }
+        ]
+      },
+      "workspaceVisibleMs": 941.7016250000015,
+      "host": [
+        {
+          "kind": "read",
+          "key": "Small.ink",
+          "caller": "bound-file",
+          "bytes": 7223,
+          "ms": 1.9902499999998327
+        },
+        {
+          "kind": "parse",
+          "caller": "other",
+          "owner": "5840e715-655b-4373-a76e-9e040b08da88",
+          "ms": 0.25995899999998073
+        },
+        {
+          "kind": "read",
+          "key": "Large.ink",
+          "caller": "bound-file",
+          "bytes": 167472,
+          "ms": 1.2336669999999685
+        },
+        {
+          "kind": "parse",
+          "caller": "other",
+          "owner": "6b33649b-801d-4605-ab45-0107ac04c67c",
+          "ms": 1.6790830000004462
+        }
+      ]
+    },
+    "save": {
+      "bytes": 242974,
+      "token": "d80f38105a0ffa3547b81ae0802d36c044b031de657e4d5eff6c1439daabc157",
+      "operations": [
+        "replace",
+        "system-write",
+        "system-write"
+      ],
+      "predecessorRead": {
+        "kind": "read",
+        "key": "Large.ink",
+        "caller": "bound-file",
+        "bytes": 167472,
+        "ms": 1.3219999999996617
+      },
+      "publishedExactToken": true,
+      "discardPreservedToken": true
+    }
+  },
+  "chrome": "159.0.8154.59",
+  "independentGraphPreserved": true
+}

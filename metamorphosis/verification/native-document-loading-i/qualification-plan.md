@@ -1,0 +1,19 @@
+# Native Document Loading I · Proposed qualification
+
+**Scope for explicit human authorization.** Three scenario families. Pin baseline and candidate independently and use disposable Cabinets. Run the nearest existing witnesses and introduce only discriminating controls. Candidate construction, qualification and independent review await their respective approvals.
+
+| Family | Result and work witness |
+| --- | --- |
+| 1. Ordinary cold native acquisition | Run stock Flint Explorer and an already-admitted route on the existing Landucci expanded and primary files. Compare canonical content, legacy owner/root, opaque values, Standoff and fidelity diagnostics. Count each file-handle content read, HTTP source body and envelope, browser Document-producing parse and runtime construction, separately from host admission. Compare elapsed admission, reconstruction and first-visible proxy against the same baseline where practical. Require one full retrieval and transfer, one browser admission and one final browser runtime on ordinary cold success. Keep protected or portable behavior as a targeted compatibility control in this family when it exercises the shared discriminator. |
+| 2. Resident, concurrent and addressed sources | Use one existing browser duplicate/Explorer case and one eligible overlap control through the native slot. Check qualified owner's continuity, distinct lease/occurrence lifetimes, mount independence, withdrawal and final cleanup. Require zero full content read, browser Document parses and runtime construction on an eligible settled hit. Report the fresh-filename metadata request separately. Use Split View or a current headless borrower for the shared-writer witness. Reuse the existing verified saved Block call and check head/token, demanded rows and zero whole-Document runtime constructions. Use the existing detached view checks for different owner/local-ID pairs and page locality. |
+| 3. Exact persistence and restore | Save an authored edit, then acquire by ordinary reopen or restored Workspace route after final close. Verify the exact file token, bytes and checkpoint, and unchanged independent Graph record. Include one adverse binding/admission control, such as replacement under a different owner or a protected malformed file at the requested binding, and preserve applicable refusal and dirty-last-client behavior. Reuse current accepted adverse Save, independent Graph and route restoration evidence. Measure actual source and system calls and report durable receipt separately from index and arrangement publication. |
+
+**Methods and deliverables.** Record fixture hashes, environment, precise counters, relevant allocations and any retained-memory estimate, and publish one brief evidence summary per family, with adverse control and exact code revision. Mark physical I/O, heap behavior, unobserved races and latency separately from inference. Use current build, focused tests, Chrysalis TypeScript and Semantica checks. Inspect caller signatures and lifetime/authority breakpoints in the actual source, including source grant cleanup, final pin retirement and unaffected typing. Verify through behavior and counters that idle cache work, wider scans or recurring editor work were not added.
+
+**Exclusions.** Exhaustive browser matrices, corpus traversal, general cache or Registry qualification, timing thresholds, permanent instrumentation, rerunning accepted unrelated work and production Cabinet modification. Review the implementation, independent evidence and departures before Human Approval III.
+
+## Glossary
+
+- [Qualification](../../ontology/glossary.md#term-qualification) — Agreed checks on behavior and cost at an exact executable.
+- [Witness](../../ontology/glossary.md#term-witness) — A scoped observation for a requirement or decision.
+- [Bounded work](../../ontology/glossary.md#term-bounded-work) — Work tied to the requested source, dependencies and explicit limits.

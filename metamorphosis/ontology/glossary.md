@@ -110,6 +110,12 @@ Reciprocal inquiry into a consequential concept through multiple perspectives, s
 <a id="principle-block-universality"></a>
 **Block Universality.** An independently meaningful Document constituent is a Block. Its role, ownership and access remain distinct. [Constitution](../constitution/principles.md#block-universality)
 
+<a id="principle-representation-reuse"></a>
+**Representation Reuse** is the economic principle of reusing the result of a read, decode, admission or transformation when its provenance, authority, fidelity and lifetime satisfy the next operation. Justify equivalent repeated work by the actual caller and boundary. [Principle](../constitution/principles.md#representation-reuse)
+
+<a id="principle-residency-before-reconstruction"></a>
+**Residency Before Reconstruction** is the acquisition principle of checking for an eligible resident or in-flight representation before another retrieval or reconstruction. Identity and residency confer no new authority or retention requirement. [Principle](../constitution/principles.md#residency-before-reconstruction)
+
 <a id="principle-cabinet-sovereignty"></a>
 **Cabinet Sovereignty.** Mutable manages native Documents, Graph data and derived indexes in a Cabinet. Import and export are the explicit boundaries with other applications. Managed consistency includes targeted storage admission, integrity and recovery. [Constitution](../constitution/principles.md#cabinet-sovereignty)
 

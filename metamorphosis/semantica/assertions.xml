@@ -2005,4 +2005,16 @@
     <when>An eligible unqueued binding remains deferred after an earlier retry wake or another attempt settles.</when>
     <ensures>Keep a future shared retry wake on the ordinary cadence. After transient unavailability clears, offer the still-eligible binding automatically once its deadline has passed. Preserve coverage, actual native and Graph authority, cancellation, supersession and the existing queue bounds. Work whose tracking evidence was lost can still require targeted re-observation.</ensures>
   </assertion>
+  <assertion id="NativeAcquisitionRepresentationReuse" concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:ResourceOwnership" bearer="concept:DocumentGateway concept:DocumentSessionAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/native-document-loading-i.xml#NativeAcquisitionRepresentationReuse">
+    <scope>Native Document acquisition in an admitted Cabinet, including first presentation and headless acquisition.</scope>
+    <when>A caller requests a supported native Document through its ordinary authorized binding or admitted route.</when>
+    <ensures>Reuse the available exact generation and admitted representation across compatible stages. Explain repeated retrieval, transfer, parsing, validation or construction when separate authority, execution, fidelity, generation or recovery needs it.</ensures>
+    <ensures>Preserve appropriate root, binding, provider, fidelity and ownership checks, conditional persistence, explicit working-copy and protected-source behavior, and independent native index coverage.</ensures>
+  </assertion>
+  <assertion id="EligibleResidencyBeforeReconstruction" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ResourceOwnership" bearer="concept:DocumentGateway concept:DocumentSessionAuthority" modality="requirement" origin="revisions/native-document-loading-i.xml#EligibleResidencyBeforeReconstruction">
+    <scope>Reuse of an identified native resource through existing live, in-flight and saved access contracts.</scope>
+    <when>An eligible caller requests an identified Document or Block, or a previous acquisition withdraws.</when>
+    <ensures>Check applicable existing qualified residency before retrieving or constructing another representation. Reuse only within the applicable identity, Cabinet activation, binding, generation and grant. Preserve independent lease, route, occurrence and saved coverage authority.</ensures>
+    <ensures>Retirement releases the applicable resources when existing pins permit. A successful lookup adds no persistence authority, authorship, or obligation to retain closed documents. Preserve exact addressed saved Block reads independently of whole-Document reconstruction.</ensures>
+  </assertion>
 </assertions>
