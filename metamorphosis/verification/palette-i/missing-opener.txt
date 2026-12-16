@@ -1,0 +1,22 @@
+Approved design executable 2b1ec7e9722fafa2fa658f090402d84d249b2525
+Stock bundle with the initial Palette browser witness overlaid.
+
+(node:36864) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36873) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36873) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 7500ms exceeded.
+Call log:
+  - waiting for getByRole('menu', { name: 'Context menu', exact: true }).getByRole('menuitem', { name: 'Palette', exact: true }) to be visible
+
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/context-menu-i/browser.mjs:189:18 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

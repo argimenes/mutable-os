@@ -20,6 +20,8 @@ import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
 import { mediaServices } from '../../media/convert.mjs';
 import { inkAddNote, inkInsert } from '../../extensions/ink-repertoire-commands.mts';
 import { inkBlocks, inkMarks, inkNoteEdges } from '../../extensions/ink-repertoire.mts';
+import { editionProperties } from '../../media/vocabulary.mjs';
+import { qualifyIndependentPalette, readPaletteControls } from './palette-browser.mjs';
 
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))('playwright-core');
 const root = await mkdtemp(path.join(tmpdir(), 'mutable-context-menu-'));
@@ -27,6 +29,24 @@ const cabinet = path.join(root, 'Cabinet');
 const filename = 'Context.ink';
 const button = (scope, name) => scope.getByRole('button', { name, exact: true });
 let server, browser;
+
+/** Count calls at the two existing demand boundaries in the disposable browser
+ * response only. The stock source and bundle on disk receive no probe hook. */
+async function installContextWorkProbe(page) {
+  await page.addInitScript(() => { globalThis.__cmiWork = { discoveries: 0, palettePreparations: 0 }; });
+  await page.route('**/app.js', async route => {
+    const response = await route.fetch();
+    let body = await response.text();
+    for (const [signature, count] of [
+      ['function discoverContextControls(invocation) {', 'discoveries'],
+      ['function prepareFlintTextPalette() {', 'palettePreparations'],
+    ]) {
+      assert.equal(body.split(signature).length, 2, signature);
+      body = body.replace(signature, signature + `globalThis.__cmiWork.${count}++;`);
+    }
+    await route.fulfill({ response, body });
+  });
+}
 
 /** Seed an exact linked note and its independent peer through the public writer. A real
  * local Knowledge reader subsequently resolves the distinct record identities. */
@@ -80,7 +100,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1540, height: 1050 } });
   page.setDefaultTimeout(7500);
   const errors = [];
-  if (process.env.CMI_DISCOVERY_PROBE === '1') await page.addInitScript(() => { globalThis.__cmiDiscovery = 0; });
+  if (process.env.CMI_DISCOVERY_PROBE === '1') await installContextWorkProbe(page);
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(line.match(/http:\/\/\S+/)[0]);
   const pane = title => page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$', 'i') }) }).first();
@@ -89,6 +109,7 @@ try {
   const flow = ref => flint.locator(`.folio:visible [data-block="${ref.id}"] .flow`).first();
   const menu = page.getByRole('menu', { name: 'Context menu', exact: true });
   const menuItem = name => menu.getByRole('menuitem', { name, exact: true });
+  const palette = page.getByRole('menu', { name: 'Palette', exact: true });
   await file.click();
   await flow(fixture.source).waitFor();
   const passage = flow(fixture.source);
@@ -97,6 +118,7 @@ try {
   const draft = name => page.getByRole('dialog', { name, exact: true });
   const artifacts = process.env.CMI_ARTIFACTS;
   const latestFile = () => readFile(path.join(cabinet, filename), 'utf8');
+  const fixtureBytes = await latestFile();
 
   /** Count actual input-period DOM events attributed to menu presentation and an
    * unrelated view. The optional discovery count comes from a disposable build. */
@@ -108,14 +130,17 @@ try {
     const transport = [];
     const countTransport = request => { if (new URL(request.url()).pathname === '/file') transport.push(request.url()); };
     const start = await cardex.locator('.records').evaluateHandle(rows => {
-      let rowMutations = 0, mounts = 0, measures = 0, registrations = 0;
+      let rowMutations = 0, mounts = 0, measures = 0, registrations = 0, paletteMounts = 0;
       const observeRows = new MutationObserver(records => { rowMutations += records.length; });
       const observeMenus = new MutationObserver(records => {
         for (const record of records) for (const node of record.addedNodes)
-          if (node instanceof Element && node.matches('.context-menu-root')) mounts++;
+          if (node instanceof Element) {
+            if (node.matches('.context-menu-root')) mounts++;
+            if (node.matches('.context-menu[aria-label="Palette"]')) paletteMounts++;
+          }
       });
       observeRows.observe(rows, { subtree: true, childList: true, attributes: true, characterData: true });
-      observeMenus.observe(document.body, { childList: true });
+      observeMenus.observe(document.body, { childList: true, subtree: true });
       const rectangle = Element.prototype.getBoundingClientRect;
       const listen = EventTarget.prototype.addEventListener;
       Element.prototype.getBoundingClientRect = function () {
@@ -126,14 +151,15 @@ try {
         if (this instanceof Element && this.closest('.context-menu-root')) registrations++;
         return listen.apply(this, args);
       };
-      if (globalThis.__cmiDiscovery !== undefined) globalThis.__cmiDiscovery = 0;
+      const before = { ...globalThis.__cmiWork };
       return async () => {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         observeRows.disconnect(); observeMenus.disconnect();
         Element.prototype.getBoundingClientRect = rectangle;
         EventTarget.prototype.addEventListener = listen;
-        return { rowMutations, mounts, measures, registrations,
-          ...(globalThis.__cmiDiscovery !== undefined && { discoveries: globalThis.__cmiDiscovery }) };
+        const work = { rowMutations, mounts, measures, registrations, paletteMounts };
+        for (const [key, count] of Object.entries(before)) work[key] = globalThis.__cmiWork[key] - count;
+        return work;
       };
     });
     page.on('request', countTransport);
@@ -153,12 +179,12 @@ try {
     console.log(JSON.stringify({ baseline: true, browser: browser.version(), typingWork, errors }));
   } else {
     const row = cardex.locator('.record-row').filter({ hasText: fixture.target.name });
-    const priorDiscovery = await page.evaluate(() => globalThis.__cmiDiscovery);
+    const priorDiscovery = await page.evaluate(() => globalThis.__cmiWork?.discoveries);
     await row.focus();
     await page.keyboard.press('Shift+F10');
     await menuItem('Inspect record').waitFor();
     assert.deepEqual(await menu.getByRole('menuitem').allTextContents(), ['Inspect record']);
-    assert.equal(await page.evaluate(() => globalThis.__cmiDiscovery), priorDiscovery);
+    assert.equal(await page.evaluate(() => globalThis.__cmiWork?.discoveries), priorDiscovery);
     await page.keyboard.press('Escape');
     assert.ok(await row.evaluate(element => element === document.activeElement));
     await row.click({ button: 'right' });
@@ -178,21 +204,53 @@ try {
     await menuItem('Delete Ink Block').waitFor();
     assert.deepEqual(await menu.getByRole('menuitem').allTextContents(), ['Delete Ink Block']);
     await page.keyboard.press('Escape');
+    const priorPreparations = await page.evaluate(() => globalThis.__cmiWork?.palettePreparations);
     await selectText(passage);
     await page.keyboard.press('Shift+F10');
-    await menu.getByRole('menuitemcheckbox', { name: 'Bold' }).waitFor();
+    const opener = menuItem('Palette');
+    await opener.waitFor();
+    assert.equal(await opener.getAttribute('data-context-control'), 'ink/text-palette');
+    await menuItem('Reference URL…').waitFor();
+    await menuItem('Insert').waitFor();
+    assert.equal(await page.evaluate(() => globalThis.__cmiWork?.palettePreparations), priorPreparations);
+    await opener.focus();
+    await page.keyboard.press('ArrowRight');
+    const bold = palette.getByRole('menuitemcheckbox', { name: 'Bold' });
+    await bold.waitFor();
+    const preparationsAfterReveal = await page.evaluate(() => globalThis.__cmiWork?.palettePreparations);
+    const palettePreparationsOnReveal = preparationsAfterReveal === undefined ? undefined : preparationsAfterReveal - priorPreparations;
+    if (palettePreparationsOnReveal !== undefined) assert.equal(palettePreparationsOnReveal, 1);
+    assert.equal(await palette.count(), 1);
+    const stockControls = await readPaletteControls(palette, 'aria-checked');
+    assert.deepEqual(stockControls.map(row => [row.id, row.actions.map(action => action.id)]), [
+      ['ink/text-formatting', ['ink/format-bold', 'ink/format-italic', 'ink/format-underline']],
+      ['ink/alignment', ['ink/align-left', 'ink/align-center', 'ink/align-right']],
+    ]);
     assert.deepEqual(await flint.getByRole('group', { name: 'Formatting' }).getByRole('button').evaluateAll(nodes =>
       nodes.map(node => node.getAttribute('aria-label'))), ['Bold', 'Italic', 'Underline']);
     await menuItem('Delete Ink Block').waitFor();
-    if (artifacts) { await mkdir(artifacts, { recursive: true }); await page.screenshot({ path: path.join(artifacts, 'context-menu-desktop.png') }); }
-    await menu.getByRole('menuitemcheckbox', { name: 'Bold' }).click();
-    await passage.locator('b, strong, [style*="bold"]').first().waitFor();
-    assert.equal(await flow(fixture.pageSource).locator('[style*="bold"], b, strong').count(), 0);
+    if (artifacts) { await mkdir(artifacts, { recursive: true }); await page.screenshot({ path: path.join(artifacts, 'palette-stock.png') }); }
+    await page.keyboard.press('Escape');
+    await palette.waitFor({ state: 'detached' });
+    assert.ok(await opener.evaluate(element => element === document.activeElement));
+    await page.keyboard.press('ArrowRight');
+    await bold.click();
+    const boldText = passage.locator('b, strong, [style*="bold"]').first();
+    await boldText.waitFor();
+    await palette.waitFor({ state: 'detached' });
+    assert.ok(await passage.evaluate(element => element === document.activeElement));
+    assert.equal(await pagePassage.locator('[style*="bold"], b, strong').count(), 0);
     await button(flint, 'Undo').click();
+    await boldText.waitFor({ state: 'detached' });
+    await button(flint, 'Redo').click();
+    await boldText.waitFor();
+
+    // The embedded toolbar still uses the same formatting operation directly.
     await selectText(passage);
     await button(flint.getByRole('group', { name: 'Formatting' }), 'Bold').click();
-    await passage.locator('b, strong, [style*="bold"]').first().waitFor();
+    await boldText.waitFor({ state: 'detached' });
     await button(flint, 'Undo').click();
+    await boldText.waitFor();
 
     const beforeDraft = await latestFile();
     const openUrl = async () => {
@@ -211,7 +269,7 @@ try {
     assert.ok(await menuItem('Reference URL…').evaluate(element => element === document.activeElement));
     await page.keyboard.press('Escape');
     assert.equal(await latestFile(), beforeDraft);
-    assert.doesNotMatch(await flint.locator('.tabbar .current').textContent(), /•/);
+    assert.match(await flint.locator('.tabbar .current').textContent(), /•/);
 
     await openUrl();
     await draft('Reference URL…').getByRole('textbox', { name: 'URL' }).fill('https://example.org/captured');
@@ -266,11 +324,17 @@ try {
     await button(flint, 'Save').click();
     assert.equal((await replacement).status(), 200);
     const saved = JSON.parse(await latestFile());
+    const boldMarks = saved.standoff.filter(mark => mark.type === editionProperties.bold);
+    assert.equal(boldMarks.length, 1);
+    assert.deepEqual(boldMarks[0].segments.map(({ block, anchor }) => [block, anchor]),
+      [[fixture.source.id, { kind: 'range', start: 0, end: Array.from('Peer passage.').length }]]);
     const link = saved.standoff.find(mark => mark.value === 'https://example.org/captured');
     assert.equal(link.segments[0].block, fixture.source.id);
     assert.equal(saved.standoff.find(mark => mark.type === inkMarks.note && mark.value === fixture.peer.id).segments[0].anchor.affinity, 'before');
     await page.reload();
     await flint.getByRole('tab', { name: 'Evidence', exact: true }).waitFor();
+    await boldText.waitFor();
+    assert.equal(await pagePassage.locator('[style*="bold"], b, strong').count(), 0);
     const constrained = { width: 620, height: 610 };
     await page.setViewportSize(constrained);
     await flint.evaluate(node => { node.style.left = '54px'; node.style.top = '8px'; node.style.width = '500px'; node.style.height = '465px'; });
@@ -284,8 +348,13 @@ try {
     await menu.waitFor({ state: 'detached' });
     await cardex.locator('.record-row').first().waitFor({ state: 'attached' });
     assert.deepEqual(errors, []);
+    const independent = await qualifyIndependentPalette(browser, {
+      bytes: fixtureBytes, sourceRef: fixture.source, peerRef: fixture.pageSource, filename,
+    }, stockControls, artifacts);
     console.log(JSON.stringify({ browser: browser.version(), explicitCardex: true, hybridFlint: true, nativeIme: true,
-      exactBoldAndUrl: true, staleCaptureRefused: true, sourceRetirement: true, existingNoteAffinity: true, gridAndTabsHistory: true, manualSaveAndReopen: true, typingWork, errors }, null, 2));
+      exactBoldAndUrl: true, staleCaptureRefused: true, sourceRetirement: true, existingNoteAffinity: true,
+      gridAndTabsHistory: true, manualSaveAndReopen: true, paletteBackFocus: true, palettePreparationsOnReveal,
+      paletteMountsOnReveal: 1, stockControls, savedPaletteMark: boldMarks[0], independent, typingWork, errors }, null, 2));
   }
 } finally {
   await browser?.close();

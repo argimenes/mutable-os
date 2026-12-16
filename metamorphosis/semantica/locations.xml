@@ -320,14 +320,16 @@
   <file path="chrysalis-i/mutable/profile-controls.mjs" realisationBlob="d3ad2bbd5157d05d15f0179089f2105f5fa973b7" executableSourceSha256="7922043b79a11773a1b9d8c6707c619ad6b0bc501de8bfe689210138825d9018">
     <locator ref="anchor:identity.reconcile-selection-acknowledgement" annotationLine="81" followingLine="82" />
   </file>
-  <file path="chrysalis-i/mutable/providers/context-menu.mts" realisationBlob="88252de6b4b88401aaadf7f05172a657d1f58cb9" executableSourceSha256="cce8afe72374a4f767fa9ceeb81306019551416a8b67b371c400bfd34b06c321">
-    <locator ref="anchor:context-menu.mount-caller-instrument" annotationLine="114" followingLine="115" />
+  <file path="chrysalis-i/mutable/providers/context-menu.mts" realisationBlob="53e7042c56bc7eca1fce5d01d6239f112e11dec5" executableSourceSha256="09bf1de435e91f292203ac907d69ed7fc66d76abe988f3c8ae03bd6d2ff445a2">
+    <locator ref="anchor:context-menu.mount-bound-action" annotationLine="131" followingLine="132" />
+    <locator ref="anchor:context-menu.mount-caller-instrument" annotationLine="185" followingLine="186" />
   </file>
   <file path="chrysalis-i/mutable/providers/flint-block-bindings.mts" realisationBlob="65c5c07b42beaf2647ea3e2ccb0c8c07fbbf580d" executableSourceSha256="06cfb0ef8ca837df40c7c1a0a29539a2ffbd5b599010d0d340e458e5ad7c0490">
     <locator ref="anchor:realignment.borrow-live-source-block" annotationLine="59" followingLine="60" />
   </file>
-  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="7f714c73f4861aa8c49c7860467dd591da83509a" executableSourceSha256="a3345aeb6a260c2f59abfa7d97fc67aeb507e94a4dd6d840c17422bf344a9438">
-    <locator ref="anchor:flint.capture-context-invocation" annotationLine="70" followingLine="71" />
+  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="66d1644f889ccb086553978af082ea58dc9fdcc7" executableSourceSha256="7b324adf76a46097e28bf23d93e22df23c86c069fcdba95cafb4d5e7dfc8e858">
+    <locator ref="anchor:flint.prepare-text-palette" annotationLine="82" followingLine="83" />
+    <locator ref="anchor:flint.capture-context-invocation" annotationLine="139" followingLine="140" />
   </file>
   <file path="chrysalis-i/mutable/providers/flint-files.mts" baselineBlob="11b67d60b5f3cb865f557f6a28c20d43c23a30e5" realisationBlob="33d20b88c89e9683486bf5db46343fa4fdb77b1e" executableSourceSha256="e03dd467ec7da6169cd310a0e5ce82245aa10763580a48cbba56f70063e6a1a9">
     <locator ref="anchor:flint.save-independent-document" annotationLine="24" followingLine="25" />

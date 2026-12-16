@@ -2296,4 +2296,16 @@
     <observed>The first wake settled the source while discovery remained partial. The second wake recovered the derivative at its exact receipt with one worker preparation and one SQLite publication in the outage segment. Discovery returned to current, and both actual file outcomes and independent Graph enrichment were preserved.</observed>
     <limitations>Two tracked bindings and one controlled transient outage using a simulated retry clock. Continuing failure, supersession, retirement and lost tracking evidence retain their own boundaries. Production retry latency and all interleavings remain unmeasured.</limitations>
   </record>
+  <record id="PaletteI-StockAndIndependent" kind="reported-execution"
+      revision="8f7883df84e29c2f02d4be6401a08ffe52b8c53f" producer="CodexAgent"
+      locator="verification/palette-i/qualification.md" result="pass">
+    <supports ref="scenario:ContextMenu.Composition" />
+    <supports ref="assertion:InstrumentPresentationIndependence" />
+    <supports ref="assertion:ContextMenuInvocationIdentity" />
+    <supports ref="assertion:ContextMenuScopedLifetime" />
+    <procedure>Exercise the stock Flint Palette in disposable Chrome and present the same bound controls inline against the same native fixture. Verify replay, Save and reopen, focus, and exact source eligibility. Repeat with the closed-menu work counters.</procedure>
+    <expected>Keep the six controls and original Text authority in both mounts. Retire each presentation independently and preserve zero added Palette work in closed-menu typing.</expected>
+    <observed>The stock Palette authored one Bold mark on the intended Text and preserved it through Save and reopen. The independent witness matched the visible stock control identities and states, applied Center to the original Text with peer focus, undid it and refused revised, hidden and retired sources. Deliberate reveal prepared one Palette. Closed-menu typing recorded zero Palette preparations, mounts, discovery and relevant presentation and file work.</observed>
+    <limitations>One disposable document, Chrome and representative Bold and Center operations. No user-facing independent hosting or motion qualification and no typing-latency measurement.</limitations>
+  </record>
 </evidence>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="PaletteI-DesignReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="PALETTE-I-001" phase="review">
+  <semanticate:baseline role="accepted-main" repository="argimenes/mutable-os"
+      revision="25a2292debb4552f42603e040c2991d48c290c84" tag="native-index-persistence-i"/>
+  <semanticate:baseline role="historical-standoff-checkpoint" repository="argimenes/mutable-os"
+      revision="756eb1c6e0d0adf1275f8075e75549faffec3b5e" tag="standoff-persistence-i"/>
+  <semanticate:assessment id="PaletteI-ExistingControls" inResponseTo="InventoryAndDesignPaletteI"
+      disposition="already-satisfied">
+    <semanticate:obligation>Reuse established controls, exact source binding and native authority.</semanticate:obligation>
+    <semanticate:basis>Stock Flint shares the three formatting definitions and edit operation across menu and toolbar. The mounted baseline passed exact Bold, URL, existing-note, Grid and Tabs journeys and preserved explicit CARDex inspection. The source supplies Alignment and Entity controls. These two have no separate mounted authoring observation in the reused baseline.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/palette-i/as-is.md"/>
+    <semanticate:witness revision="25a2292debb4552f42603e040c2991d48c290c84"
+        locator="baseline-browser.json"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="PaletteI-IndependentBinding" inResponseTo="InventoryAndDesignPaletteI"
+      disposition="change-needed">
+    <semanticate:obligation>Offer an in-menu Palette button and demonstrate the same bound Palette in an independent host.</semanticate:obligation>
+    <semanticate:basis>The current menu shows its groups directly. The embedded toolbar takes a new capture for its own actions. They share definitions and the editing operation, while mounted action bindings still belong to separate implementations.</semanticate:basis>
+    <semanticate:bind ref="assertion:InstrumentPresentationIndependence"/>
+    <semanticate:bind ref="assertion:ContextMenuInvocationIdentity"/>
+  </semanticate:assessment>
+  <semanticate:proposal id="PaletteI-BoundedDesign" inResponseTo="InventoryAndDesignPaletteI">
+    <semanticate:meaning>Put the existing Formatting and Alignment rows behind one Palette opener in the selected-text menu. Share the complete six-control binding with a plain inline specimen under an eligible supplied Flint occurrence. Preserve each host's focus and retirement policy and the exact source at native admission. Reuse the existing child popup, control painting and writing operations.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/palette-i/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/palette-i/palette-interaction.svg"/>
+  </semanticate:proposal>
+  <semanticate:proposal id="PaletteI-QualificationBudget" inResponseTo="InventoryAndDesignPaletteI">
+    <semanticate:meaning>Use one disposable Ink Document for the stock Palette journey and the independent host witness. Reuse the existing CARDex, registration and closed-menu typing controls. Approval covers the proposed tests only with the matching construction authority.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/palette-i/design.md" locator="Proposed qualification budget"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="PaletteI-HumanApprovalII" inResponseTo="PALETTE-I-001">
+    <semanticate:scope>Approve the first six controls and their additional disclosure, the shared binding and mount boundary, and the two-journey qualification budget with existing preservation controls. Author-facing detachment and Ovid arrangement remain deferred.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

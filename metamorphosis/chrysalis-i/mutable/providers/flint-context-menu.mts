@@ -62,6 +62,75 @@ export function toggleInkFormatting(lease: Resource, source: Ref, range: { start
     : { kind: 'removeSegment', property: hit.header.id, segment: hit.segment.id }, revision, signal);
 }
 
+/** An inactive tab can stay connected under its hidden layout. Check only on
+ * contextual demand. A peer may hold focus while this Text stays eligible. */
+function isFlintTextVisible(element: HTMLElement) {
+  return element.isConnected && !element.closest('[hidden],[inert]');
+}
+
+const alignmentProperty = 'mutable/block-alignment@1';
+const alignmentChoices = ['left', 'center', 'right'] as const;
+
+type PaletteAction = Extract<ContextControl, { kind: 'action' }>;
+type PaletteRow = Extract<ContextControl, { kind: 'group' | 'segment' }> & { items: readonly PaletteAction[] };
+
+/** Capture the Flint Palette for one mounted Text and its directed scalar gaps.
+ * Return a preparation closure with no target input. On reveal, verify the
+ * original Text and sample formatting and alignment. Each action checks the
+ * same capture again before using the existing writer. Focusing a peer leaves
+ * Center addressed to the original eligible Block. Hiding its tab refuses it. */
+/* <site id="flint.prepare-text-palette" contributes="assertion:InstrumentPresentationIndependence assertion:ContextMenuInvocationIdentity assertion:ContextMenuComposition"/> */
+export function bindFlintTextPalette(
+  lease: Resource,
+  surface: TextSurface,
+  selection: { readonly anchor: number; readonly head: number },
+) {
+  const source = { ...surface.editor.target };
+  const { epoch, revision } = lease;
+  const { anchor, head } = selection;
+  const range = { start: Math.min(anchor, head), end: Math.max(anchor, head) };
+  const { signal, element } = surface;
+  function requirePaletteSource(presentation?: AbortSignal) {
+    presentation?.throwIfAborted();
+    if (signal.aborted || lease.closed) throw Error('Invoking occurrence closed');
+    if (!isFlintTextVisible(element)) throw Error('The invoking Text is no longer visible');
+    if (lease.epoch !== epoch || lease.revision !== revision) throw Error('Source changed. Reopen the interaction.');
+    const target = surface.editor.target;
+    if (source.owner !== lease.owner || target.owner !== source.owner || target.id !== source.id)
+      throw Error('The invoking Text does not match this Palette');
+  }
+  return function prepareFlintTextPalette(): readonly PaletteRow[] {
+    requirePaletteSource();
+    if (!Number.isSafeInteger(range.start) || !Number.isSafeInteger(range.end) ||
+        range.start < 0 || range.start >= range.end || range.end > surface.editor.length)
+      throw Error('Select text in the invoking TextBlock first');
+
+    const alignment = lease.blockProperties(source).find(property => property.type === alignmentProperty)?.value ?? 'left';
+    return [
+      { id: 'ink/text-formatting', label: 'Formatting', kind: 'segment', direction: 'row',
+        items: formattingControls.map(control => ({
+          ...control, kind: 'action', iconOnly: true,
+          state: { kind: 'toggle', checked: !!exactFormattingMark(lease, source, range, control.type) },
+          run(scope) {
+            requirePaletteSource(scope);
+            toggleInkFormatting(lease, source, range, control.type, revision, AbortSignal.any([signal, scope]));
+          },
+        })),
+      },
+      { id: 'ink/alignment', label: 'Alignment', kind: 'group', direction: 'row',
+        items: alignmentChoices.map(value => ({
+          id: `ink/align-${value}`, label: `Align ${value}`, glyph: `align-${value}`, kind: 'action', iconOnly: true,
+          state: { kind: 'choice', checked: alignment === value },
+          run(scope) {
+            requirePaletteSource(scope);
+            lease.changeBlockProperty(source, { kind: 'set', type: alignmentProperty, value }, revision);
+          },
+        })),
+      },
+    ];
+  };
+}
+
 type ShowMenu = (request: ContextMenuRequest, source: AbortSignal) => boolean;
 
 /** Bind only physical invocation to the mounted Text. Pointer selection is
@@ -76,7 +145,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
   }, { signal, capture: true });
   /** Resolve one trusted local target before any transfer of focus. */
   function openMenu(event: MouseEvent | KeyboardEvent) {
-    if (event.defaultPrevented || surface.composing() || pane.hidden || signal.aborted || !element.isConnected ||
+    if (event.defaultPrevented || surface.composing() || pane.hidden || signal.aborted || !isFlintTextVisible(element) ||
       event.target instanceof Element && event.target.closest('input,select,textarea,[data-native-context-menu]')) return;
     const pointer = 'clientX' in event;
     const previous = bookmark;
@@ -96,11 +165,8 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
       const items: ContextControl[] = [];
       if (inSelection) {
         const range = { start, end };
-        items.push({ id: 'ink/text-formatting', label: 'Formatting', kind: 'segment', direction: 'row', items:
-          formattingControls.map(control => ({ ...control, kind: 'action', iconOnly: true,
-            state: { kind: 'toggle', checked: !!exactFormattingMark(lease, source, range, control.type) },
-            run(scope) { toggleInkFormatting(lease, source, range, control.type, revision, scope); },
-          })) });
+        items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
+          items: bindFlintTextPalette(lease, surface, input) });
         items.push({ id: 'ink/references', label: 'References', kind: 'segment', direction: 'row', items: [
           { id: 'ink/reference-url', label: 'Reference URL…', glyph: 'link', kind: 'panel', prepare(host, scope) {
             const address = draftInput(host, 'URL', 'url');
@@ -146,19 +212,6 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
       // A bare pointer hit in a root-level Text offers the discovered Block
       // actions. Keyboard invocation offers insertion even at a bare caret.
       const discoverOnly = !!(pointer && !items.length && owner && lease.type(owner) === types.document);
-      if (!discoverOnly && inSelection) {
-        const type = 'mutable/block-alignment@1';
-        const current = lease.blockProperties(source).find(property => property.type === type)?.value ?? 'left';
-        items.push({ id: 'ink/alignment', label: 'Alignment', kind: 'group', direction: 'row', items:
-          ['left', 'center', 'right'].map(value => ({ id: `ink/align-${value}`, label: `Align ${value}`,
-            glyph: `align-${value}`, kind: 'action', iconOnly: true, state: { kind: 'choice', checked: current === value },
-            run(scope) {
-              scope.throwIfAborted();
-              lease.changeBlockProperty(source, { kind: 'set', type, value }, revision);
-            },
-          })),
-        });
-      }
       if (!discoverOnly && owner && lease.revision === revision && inkChildrenAllowed(lease.type(owner), inkBlocks.grid)) {
         const structural = captureInvocation(lease, owner, {}, signal);
         const gridLifetime = structural.registration(inkComposeGrid);
@@ -179,7 +232,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
         } });
       if (!show({ point: contextMenuPoint(event, element), items, discover: () => discoverContextControls(capture),
         restoreFocus() {
-          if (signal.aborted || pane.hidden || !element.isConnected) return;
+          if (signal.aborted || pane.hidden || !isFlintTextVisible(element)) return;
           if (lease.revision === revision) surface.restore(input.anchor, input.head);
           else element.focus({ preventScroll: true });
         }, reportFailure: report }, signal)) return;
