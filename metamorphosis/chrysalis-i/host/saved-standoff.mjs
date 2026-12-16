@@ -71,12 +71,15 @@ export function buildSavedStandoff(bytes, cabinet) {
  * failed rebuild can be retried by ordinary discovery. Each Save handles one
  * acknowledged file, regardless of how many other files the Cabinet contains. */
 export function createSavedStandoffIndex({ read, inventory, rebuildInventory, requireActive, build = buildSavedStandoff }) {
-  /** Most recent incomplete attempt per path. Pending keys suppress affected rows. */
+  /** Latest outstanding generation per filename. A newer acknowledgement
+   * replaces the entry. Publication removes it. Each entry owns its in-flight retry. */
   const pending = new Map();
   /** First complete or limited traversal for this activation, shared across readers. */
   let recovery;
-  /** Current breadth of the latest traversal, with unverified files accounted for separately. */
-  let coverage;
+  /** Whether the initial sweep of eligible observed sources finished. */
+  let inventoried = false;
+  /** Whether the sweep withheld a source because eligibility could not be established. */
+  let withheldDuringSweep = false;
 
   /** Verify a database generation against the observed Cabinet binding and disk. */
   async function isCurrent({ document, path, generation }) {
@@ -90,20 +93,27 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
     }
   }
 
-  /** Publish one acknowledged file. SQL failures or superseding writes leave the
+  /** Retain a file receipt at acknowledgement, before inventory observation
+   * or either derived publication yields. The handle binds later work to it. */
+  function rememberAcknowledgedSource(key, owner, token) {
+    const attempt = { key, owner, token, publication: undefined };
+    pending.set(key, attempt);
+    return attempt;
+  }
+
+  /** Publish one remembered file. SQL failures or superseding writes leave the
    * prior generation available for diagnosis and retry. Readers verify its token.
    *
    * Pseudocode
+   * On discovery, give inventory verification one chance to recover this file.
    * Check the file still has the exact saved token. Reuse an already indexed token.
    * Prepare one Document's rows, then check the token and activation again.
-   * If a newer Save won, leave that attempt in charge. If the index failed,
-   * remember this filename for retry and allow the successful file Save to finish.
+   * If a newer Save won, leave its entry in charge. If verification or the
+   * index fails, keep this receipt outstanding for the next discovery.
    */
   /* <site id="standoff.publish-saved-native" contributes="assertion:VerifiedNativeStandoffSource"/> */
-  async function publish(store, key, owner, token) {
-    if (!inventory.hasNativeSourceBinding(owner, key, token, true)) return { status: 'unavailable' };
-    const attempt = { key, owner, token };
-    pending.set(key, attempt);
+  async function publishSource(store, attempt, retryVerification) {
+    const { key, owner, token } = attempt;
     function checkAttempt() {
       requireActive();
       if (pending.get(key) !== attempt || !inventory.hasNativeSourceBinding(owner, key, token))
@@ -111,6 +121,9 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
     }
     let prior;
     try {
+      requireActive();
+      if (retryVerification) await inventory.reverifyNativeSourceBinding(owner, key, token);
+      checkAttempt();
       const file = await read(key);
       checkAttempt();
       if (file?.token !== token) throw Error('Saved Standoff file changed');
@@ -129,6 +142,24 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
     }
   }
 
+  /** Share publication for the same receipt across simultaneous readers. A
+   * cold Knowledge store leaves the receipt outstanding until discovery. */
+  function publish(store, attempt, retryVerification = false) {
+    if (pending.get(attempt.key) !== attempt) return { status: 'unavailable' };
+    if (!store) return { status: 'pending' };
+    return attempt.publication ??= publishSource(store, attempt, retryVerification)
+      .finally(() => { attempt.publication = undefined; });
+  }
+
+  /** Publish a verified inventory observation without superseding a different
+   * acknowledged receipt. Used by the initial sweep and the existing explicit retry. */
+  function publishObservedSource(store, key, owner, token) {
+    if (!inventory.hasNativeSourceBinding(owner, key, token)) return { status: 'unavailable' };
+    const attempt = pending.get(key);
+    if (attempt && (attempt.owner !== owner || attempt.token !== token)) return { status: 'unavailable' };
+    return publish(store, attempt ?? rememberAcknowledgedSource(key, owner, token));
+  }
+
   /** Recover native files from the existing inventory on first discovery.
    *
    * Pseudocode
@@ -137,17 +168,19 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
    * On later reads, retry just the failed bindings. An older letter can become
    * discoverable after restart while its editor stays closed. */
   async function recover(store) {
-    if (!coverage && !recovery) {
+    if (!inventoried && !recovery) {
       recovery = (async () => {
         const found = await rebuildInventory();
         if (found.changedDuringRequest) return;
-        let ambiguous = false;
         for (const source of inventory.nativeSourceBindings()) {
           requireActive();
-          if (!source.eligible) { ambiguous = true; continue; }
-          await publish(store, source.key, source.owner, source.token);
+          if (!source.eligible) {
+            if (!pending.has(source.key)) withheldDuringSweep = true;
+            continue;
+          }
+          await publishObservedSource(store, source.key, source.owner, source.token);
         }
-        coverage = { state: ambiguous || found.state !== 'complete' ? 'partial' : 'complete' };
+        inventoried = true;
       })().finally(() => { recovery = undefined; });
       // Surface a failed initial build on this response. Pending files retry
       // on the next demand, so a failed build cannot look current already.
@@ -155,12 +188,7 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
       return;
     }
     if (recovery) { await recovery; return; }
-    for (const attempt of [...pending.values()]) {
-      const { key, owner, token } = attempt;
-      if (pending.get(key) !== attempt) continue;
-      if (inventory.hasNativeSourceBinding(owner, key, token))
-        await publish(store, key, owner, token);
-    }
+    for (const attempt of [...pending.values()]) await publish(store, attempt, true);
   }
 
   /** Read the retained Codex page and native page for the same Entity.
@@ -178,11 +206,14 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
     for (const row of found.native) {
       if (!verified.has(row.document)) verified.set(row.document, await isCurrent(row));
     }
-    const native = found.native.filter(row => verified.get(row.document) && !pending.has(row.path) &&
+    const outstandingOwners = new Set(Array.from(pending.values(), attempt => attempt.owner));
+    const native = found.native.filter(row => verified.get(row.document) && !outstandingOwners.has(row.document) &&
+      !pending.has(row.path) &&
       inventory.hasNativeSourceBinding(row.document, row.path, row.generation));
     return {
       rows: [...found.historical, ...native],
-      coverage: coverage?.state === 'complete' && !pending.size && found.native.length === native.length ? 'current' : 'partial',
+      coverage: inventoried && !withheldDuringSweep && inventory.hasCompleteNativeInventory() &&
+        !pending.size && found.native.length === native.length ? 'current' : 'partial',
       next: found.more ? page + 1 : null,
     };
   }
@@ -192,7 +223,8 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
   async function readRange(store, query) {
     await recover(store);
     const found = store.readNativeStandoffRange(query);
-    if (!found.source || !await isCurrent(found.source) || pending.has(found.source.path))
+    if (!found.source || !await isCurrent(found.source) || pending.has(found.source.path) ||
+      [...pending.values()].some(attempt => attempt.owner === found.source.document))
       return { status: 'unavailable', rows: [], next: null };
     return {
       status: found.source.rangeOmissions ? 'partial' : 'current', rows: found.rows,
@@ -200,5 +232,5 @@ export function createSavedStandoffIndex({ read, inventory, rebuildInventory, re
     };
   }
 
-  return { publish, readEntity, readRange };
+  return { rememberAcknowledgedSource, publish, publishObservedSource, readEntity, readRange };
 }

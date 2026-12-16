@@ -54,6 +54,8 @@ Write or update a concise, purpose-first walkthrough when an operation crosses a
 
 Identify what was observed in the baseline, what the architect approved, what the candidate implements, and what the focused witness demonstrated. Use the walkthrough to check whether the journey is coherent across layers. Keep procedure-level pseudocode alongside the implementation it explains.
 
+Use the Standoff Persistence I Save-to-CARDex walkthrough as the reference exemplar. Match its clarity about the observed baseline, approved outcome, responsibilities along the caller's journey, and failure and recovery. Link the implementation and evidence directly, and choose a form suited to the operation. [Save-to-CARDex walkthrough](../verification/standoff-persistence-i/walkthrough.md)
+
 ## Source and acceptance requirements
 
 Begin each substantive module with its architectural role, collaborators and ownership. Describe the lifetime, representation and invariants of nontrivial structures before presenting their maintenance algorithms. Give significant functions, including local callbacks, a contract visible before their bodies. State what the inputs measure, what the result means, what may change or fail, who may observe the change and what work it can require. Use an example where coordinate conversion, branching semantics or ownership would otherwise require mental simulation.

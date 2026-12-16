@@ -12,9 +12,9 @@
 
 ## If publication fails
 
-The new file token can acknowledge a clean editor while SQLite retains its previous complete image. An Entity read rejects the previous token, reports partial coverage and retries known failed bindings on later demand. If Knowledge was closed when Flint saved, the first eligible discovery opens the ordinary reader and recovers from the saved file. Previously saved native files also recover on a new Cabinet activation. Missing, competing or unreadable files cannot supply current rows. A verified Save that removes an annotation replaces its source membership while retaining independent Graph rows. [File receipt](../../chrysalis-i/mutable/cabinet-service.mjs) · [Recovery and freshness](../../chrysalis-i/host/saved-standoff.mjs)
+The new file token can acknowledge a clean editor while SQLite retains its previous image. The host records the filename, owner and token at acknowledgement, before it tries to verify the binding. If verification or indexing is unavailable, CARDex shows partial coverage even when the Entity page is empty. On later discovery the host rechecks the affected filename through Cabinet authority. Once the binding is eligible, it indexes the matching token and clears the gap. A newer acknowledged Save takes over the filename. [File receipt](../../chrysalis-i/mutable/cabinet-service.mjs) · [Recovery and freshness](../../chrysalis-i/host/saved-standoff.mjs) · [Binding verification](../../chrysalis-i/host/saved-transclusions.mts)
 
-The walkthrough describes candidate behaviour. The [qualification review](review.md) records the observed paths and boundaries of that evidence.
+If Knowledge was closed when Flint saved, discovery opens the ordinary reader and recovers from the saved file. Previously saved native files also recover on a new Cabinet activation. Missing, competing or unreadable files cannot supply current rows. A verified Save that removes an annotation replaces its source membership while retaining independent Graph rows. [Original qualification review](review.md) · [Coverage correction review](correction-review.smp)
 
 ## Glossary
 

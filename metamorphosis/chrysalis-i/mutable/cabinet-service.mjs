@@ -140,17 +140,22 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     return root.knowledge ??= openCabinetKnowledge(root.folder.root);
   }
 
-  /** After disk acknowledgement, publish the exact saved token through an
-   * open Knowledge store. A cold store is opened by its ordinary reader, whose
-   * first discovery recovers the file. Save must never run store establishment
-   * or Cabinet traversal. The derived outcome cannot change the file receipt. */
-  async function publishAcknowledgedStandoff(root, key, owner, token) {
-    if (!root.knowledge) return { status: 'pending' };
-    try {
-      return await root.savedStandoff.publish(root.knowledge, key, owner, token);
-    } catch {
-      return { status: 'unavailable' };
-    }
+  /** Install a native image and account for its Standoff publication.
+   *
+   * Pseudocode
+   * Keep the durable receipt as soon as the installer acknowledges the file.
+   * Before inventory checks can yield, record which generation may contribute
+   * marks. After verification, offer it to the open Knowledge store. Return the
+   * same file acknowledgement even when the derived index has a gap. */
+  async function installNativeSource(root, key, owner, install) {
+    let attempt;
+    const installed = await root.transclusions.followInstallation(key, async () => {
+      const receipt = await install();
+      attempt = root.savedStandoff.rememberAcknowledgedSource(key, owner, receipt.token);
+      return receipt;
+    });
+    const standoffIndex = await root.savedStandoff.publish(root.knowledge, attempt);
+    return { ...installed, standoffIndex };
   }
   /** Dispatch the limited Knowledge protocol. Each ticket is tied to an
    * authenticated Desktop Application grant by the composition's SDK adapter. */
@@ -534,7 +539,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       return root.transclusions.followInstallation(key, async () => ({ token: body.token }))
         .then(async () => {
           const edition = await root.editions.publishSavedEdition(key, body.owner, body.token);
-          const standoffIndex = await publishAcknowledgedStandoff(root, key, body.owner, body.token);
+          const standoffIndex = await root.savedStandoff.publishObservedSource(root.knowledge, key, body.owner, body.token);
           return { ...edition, standoffIndex };
         });
     }
@@ -545,7 +550,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         folder, registry, cabinet: root.blockBindingScope, from, key,
       });
       await root.editions.requireUnambiguousBinding(from.owner, from.key);
-      const installed = await root.transclusions.followInstallation(key, () =>
+      const installed = await installNativeSource(root, key, derivative.owner, () =>
         disk.replace(key, null, derivative.bytes, () => {
           checkSession();
           if (roots.get(body.root) !== root) throw Error('Save As Cabinet retired');
@@ -553,8 +558,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         }),
       );
       const edition = await root.editions.publishSavedEdition(key, derivative.owner, installed.token);
-      const standoffIndex = await publishAcknowledgedStandoff(root, key, derivative.owner, installed.token);
-      return { ...installed, key, owner: derivative.owner, edition, standoffIndex };
+      return { ...installed, key, owner: derivative.owner, edition };
     }
     if (op === 'inspect') {
       const file = await selectLocalFile(location),
@@ -580,10 +584,9 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         requireMediaProviders(original, registry);
         if (original.owner !== native.owner) throw Error('Destination Document identity changed');
       }
-      const installed = await root.transclusions.followInstallation(key, () => disk.replace(key, expected, bytes));
+      const installed = await installNativeSource(root, key, native.owner, () => disk.replace(key, expected, bytes));
       const edition = await root.editions.publishSavedEdition(key, native.owner, installed.token);
-      const standoffIndex = await publishAcknowledgedStandoff(root, key, native.owner, installed.token);
-      return { ...installed, edition, standoffIndex };
+      return { ...installed, edition };
     }
     const selected = sources.get(body.source);
     if (!selected) throw Error('Source selection expired');
@@ -605,13 +608,12 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     admitAdoptionInstallation();
     /* <site id="service.admit-adoption-installation" contributes="assertion:DocumentNegotiationAndLeaseIndependence"/> */
-    const installed = await root.transclusions.followInstallation(key, async () => {
+    await installNativeSource(root, key, native.owner, async () => {
       await publishAdoptedImage(folder, key, bytes, dependencies, () =>
         disk.replace(key, null, bytes, admitAdoptionInstallation),
       );
       return { token: digest(bytes) };
     });
-    await publishAcknowledgedStandoff(root, key, native.owner, installed.token);
     return true;
   }
   return Object.assign(dispatchFileRequest, {

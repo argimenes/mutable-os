@@ -1578,8 +1578,8 @@
     <ensures>The changed Document supplies its exact new source membership. The equal local IDs remain distinct. The independent enrichment keeps its identity.</ensures>
   </scenario>
   <scenario id="StandoffPersistenceI.Retry" exercises="assertion:VerifiedNativeStandoffSource" boundary="persistence" origin="revisions/standoff-persistence-i.xml#StandoffPersistenceI.Retry">
-    <given>A complete prior index generation exists.</given>
-    <when>A later verified file Save succeeds but its derived build fails.</when>
-    <ensures>The file acknowledgement stands. Discovery withholds prior native rows and discloses incomplete coverage. Subsequent demand can rebuild the exact saved generation.</ensures>
+    <given>Initial discovery is complete. The target Entity may have no matching indexed source at the saved filename.</given>
+    <when>A file Save is acknowledged while binding verification or derived publication is unavailable.</when>
+    <ensures>The file acknowledgement stands. Discovery withholds stale native rows and discloses incomplete coverage even on an empty page. Subsequent demand can verify and publish the exact acknowledged generation.</ensures>
   </scenario>
 </scenarios>

@@ -161,15 +161,15 @@
   <file path="chrysalis-i/host/saved-editions.mts" realisationBlob="a197422ea81efcd84ce37e96cdce510194e8fe6b" executableSourceSha256="b7cb786d6de439ad2e63d1342d4861151356923b62f6e33e9d3dba4c4082a0ae">
     <locator ref="anchor:identity.publish-verified-edition" annotationLine="107" followingLine="108" />
   </file>
-  <file path="chrysalis-i/host/saved-standoff.mjs" realisationBlob="070cb804f95127ac46647ff83ced2156078c959e" executableSourceSha256="0f8d16d30213215895d3f6837dc5a9dc2e994f90190e7c0383b15874451b3a0e">
-    <locator ref="anchor:standoff.publish-saved-native" annotationLine="102" followingLine="103" />
-    <locator ref="anchor:standoff.read-corpus-sources" annotationLine="173" followingLine="174" />
+  <file path="chrysalis-i/host/saved-standoff.mjs" realisationBlob="faee0fae07ea7246f1782a522d5b8c8464d1bfd9" executableSourceSha256="ca4ede53aa0696eb13e8f85de360de133991d5c0561b2d1752d02b6fb2915774">
+    <locator ref="anchor:standoff.publish-saved-native" annotationLine="114" followingLine="115" />
+    <locator ref="anchor:standoff.read-corpus-sources" annotationLine="201" followingLine="202" />
   </file>
-  <file path="chrysalis-i/host/saved-transclusions.mts" realisationBlob="7eb930735c0a78b94ade5ecdbe2bbf39b81552c9" executableSourceSha256="7e481fba2c453145012a061496ab940eeb39f5d4e33063605dfc871a674a25de">
+  <file path="chrysalis-i/host/saved-transclusions.mts" realisationBlob="205e8a4112505b5ecf5aaadab825987a448106a7" executableSourceSha256="c179c0505476067121ab1366da8fa3e75c37a996caa3df0da3489e442151f1f6">
     <locator ref="anchor:transclusion-ii.project-saved-bindings" annotationLine="165" followingLine="166" />
     <locator ref="anchor:transclusion-ii.follow-native-installation" annotationLine="241" followingLine="242" />
-    <locator ref="anchor:transclusion-ii.rebuild-saved-bindings" annotationLine="294" followingLine="295" />
-    <locator ref="anchor:transclusion-ii.read-unloaded-originator" annotationLine="429" followingLine="430" />
+    <locator ref="anchor:transclusion-ii.rebuild-saved-bindings" annotationLine="296" followingLine="297" />
+    <locator ref="anchor:transclusion-ii.read-unloaded-originator" annotationLine="431" followingLine="432" />
   </file>
   <file path="chrysalis-i/html/block-viewport.ts" realisationBlob="9fb26bb84ef9fd78f8f5745b8e28eb2b294a503d" executableSourceSha256="f9f1cf2e35070e2fb019e22c0db050e5cce1d6e4d9723b8549b8103881fdf2ae">
     <locator ref="anchor:viewport.mount-demanded-role" annotationLine="83" followingLine="84" />
@@ -251,12 +251,12 @@
     <locator ref="anchor:persistence.workspace-ack" annotationLine="101" followingLine="102" />
     <locator ref="anchor:persistence.desktop-write" annotationLine="103" followingLine="104" />
   </file>
-  <file path="chrysalis-i/mutable/cabinet-service.mjs" baselineBlob="f06752c7325975b7d0531a93ec6d85c643e78695" realisationBlob="e765ecac48ec80f9df4f0e3e59edcf9be51907a7" executableSourceSha256="546a744c5c04b3303795fae6477f791df222e7dcbafb9e4cde5e2c440f8c836d">
-    <locator ref="anchor:persistence.knowledge-grants" annotationLine="157" followingLine="158" />
-    <locator ref="anchor:service.authorize-reference-interpretation" annotationLine="285" followingLine="286" />
-    <locator ref="anchor:service.authorize-knowledge-write" annotationLine="324" followingLine="325" />
-    <locator ref="anchor:service.publish-established-knowledge-commit" annotationLine="354" followingLine="355" />
-    <locator ref="anchor:service.admit-adoption-installation" annotationLine="607" followingLine="608" />
+  <file path="chrysalis-i/mutable/cabinet-service.mjs" baselineBlob="f06752c7325975b7d0531a93ec6d85c643e78695" realisationBlob="949ea2bee0ac4031bfc1c178eb78c4b59f060b1d" executableSourceSha256="394b7b7bd75ea350a033bd9dd5cbaea62d9c4c324ccf8ac3dd18904672497316">
+    <locator ref="anchor:persistence.knowledge-grants" annotationLine="162" followingLine="163" />
+    <locator ref="anchor:service.authorize-reference-interpretation" annotationLine="290" followingLine="291" />
+    <locator ref="anchor:service.authorize-knowledge-write" annotationLine="329" followingLine="330" />
+    <locator ref="anchor:service.publish-established-knowledge-commit" annotationLine="359" followingLine="360" />
+    <locator ref="anchor:service.admit-adoption-installation" annotationLine="610" followingLine="611" />
   </file>
   <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="7c22fede6aa7f0559d2380d14546f051eebcb88b" executableSourceSha256="217ec280a5c2166eaf0acdb754070143e9f6183a495c07ee07b75da9e13a158c">
     <locator ref="anchor:inquiry.submit-explicit-entity-search" annotationLine="106" followingLine="107" />

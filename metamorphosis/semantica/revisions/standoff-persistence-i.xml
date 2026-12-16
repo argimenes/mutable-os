@@ -8,7 +8,7 @@
       bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement">
     <scope>Derived SQLite membership for eligible saved native Standoff in a Cabinet.</scope>
     <when>A verified native generation is saved, reconciled or read for source discovery.</when>
-    <ensures>Preserve one owner-qualified identity and the complete wire property. Index eligible Entity identity and exact single-extent scalar ranges. Publish a complete source generation coherently and report outdated or unavailable coverage without changing file acknowledgement.</ensures>
+    <ensures>Preserve one owner-qualified identity and the complete wire property. Index eligible Entity identity and exact single-extent scalar ranges. Publish a complete source generation coherently. Account for an acknowledged generation while its binding verification or index publication remains unavailable, including when no matching indexed rows exist. File acknowledgement stands independently.</ensures>
   </assertion>
   <assertion id="SavedEntityCorpusDiscovery"
       concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection"
@@ -31,8 +31,8 @@
   </scenario>
   <scenario id="StandoffPersistenceI.Retry"
       exercises="assertion:VerifiedNativeStandoffSource" boundary="persistence">
-    <given>A complete prior index generation exists.</given>
-    <when>A later verified file Save succeeds but its derived build fails.</when>
-    <ensures>The file acknowledgement stands. Discovery withholds prior native rows and discloses incomplete coverage. Subsequent demand can rebuild the exact saved generation.</ensures>
+    <given>Initial discovery is complete. The target Entity may have no matching indexed source at the saved filename.</given>
+    <when>A file Save is acknowledged while binding verification or derived publication is unavailable.</when>
+    <ensures>The file acknowledgement stands. Discovery withholds stale native rows and discloses incomplete coverage even on an empty page. Subsequent demand can verify and publish the exact acknowledged generation.</ensures>
   </scenario>
 </revision>
