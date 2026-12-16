@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Representation Contract: ../../ontology/glossary.md#term-representation-contract.
+     Semantic input or output: ../../ontology/glossary.md#term-semantic-input-output.
+     Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SemanticaRepresentationFlowI-AssessmentReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SEMANTICA-REPRESENTATION-FLOW-I-001"
+    phase="review">
+  <semanticate:baseline role="accepted-investigation-runtime" repository="argimenes/mutable-os" revision="2f1a458cdfa19d577324365b9f96beb16e81399d"/>
+  <semanticate:baseline role="native-loading-design" repository="argimenes/mutable-os" revision="cb52809fcd979e640c04ca72634d0cd3148d7f5a"/>
+  <semanticate:baseline role="suspended-cache-design" repository="argimenes/mutable-os" revision="a3a2f6c935e5a162b9c242d6070523d6b12a5a8c"/>
+  <semanticate:acknowledgement id="RepresentationFlowI-ApprovedAssessment" inResponseTo="SEMANTICA-REPRESENTATION-FLOW-I-001">
+    <semanticate:authority>The Human Architect authorised the provisional documentation extension, whole authored Chrysalis representation-flow mapping and evidence-based review. Formal Semantica, executable behaviour and remediation retain separate approval gates.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="RepresentationFlowI-ConsumerContract" inResponseTo="InformationCirculation">
+    <semanticate:meaning>Describe the consumer's need, what form and admission evidence meets it, and the operation's effects and actual coherence point. Track qualified identity, representation, generation, authority, fidelity, and eligible lifetime through existing producer and consumer sites. Compare economic alternatives only after proving sufficient authority and preservation.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:assessment id="RepresentationFlowI-WorkedExamples" disposition="already-satisfied" inResponseTo="WorkedExamples">
+    <semanticate:obligation>Use proven native loading and Save-to-CARDex journeys to discriminate representation and authority obligations.</semanticate:obligation>
+    <semanticate:basis>Explorer's temporary verification produces evidence but passes only a filename to native acquisition. The stock baseline still does redundant work before a resident join. Accepted native publication reuses the exact acknowledged capture with separate predecessor checks and targeted recovery. These distinguish actual reuse, independent proofs and the effects Save supplies.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/atlas/representation-flow/examples.md"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="RepresentationFlowI-Map" inResponseTo="WholeChrysalisMap" state="delivered">
+    <semanticate:outcome>The Atlas accounts for 886 tracked Chrysalis paths by stock source family, alternate composition, generated representation, configuration, fixture or witness. Significant flows follow real producer and consumer sites. Direct SQLite and source helper edges have the scope called for by their real consumers.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/atlas/representation-flow/README.md"/>
+    <semanticate:artifact path="metamorphosis/ontology/representation-flow.md"/>
+    <semanticate:artifact path="metamorphosis/constitution/human-legibility.md"/>
+  </semanticate:fulfilment>
+  <semanticate:assessment id="RepresentationFlowI-RepairDisposition" disposition="investigate" inResponseTo="EconomicReviewAndNextDecision">
+    <semanticate:obligation>Prioritise consequential repeat work and distinguish a justified second proof.</semanticate:obligation>
+    <semanticate:basis>Duplicate Explorer admission is the leading existing repair decision. Historical bulk LER layout, sequential Graph retrieval, related Save As/Adoption and reselection repeats, and sparse index preparation have different evidence and reconsideration triggers. Preserve existing resolver/reference joins, indexed saved lookup, exact Save evidence and scoped frame reuse.</semanticate:basis>
+    <semanticate:limitation>This assessment reuses existing baseline and experimental measurements. It does not establish exhaustive executed coverage, fresh timing, current contention, physical I/O, or general heap/latency guarantees.</semanticate:limitation>
+    <semanticate:artifact path="metamorphosis/atlas/representation-flow/review.md"/>
+  </semanticate:assessment>
+  <semanticate:proposal id="RepresentationFlowI-NextDecision" inResponseTo="EconomicReviewAndNextDecision">
+    <semanticate:meaning>Use the existing Atlas contracts with scoped site links. Hold any typed representation-reference extension until an actual review needs a machine-checked question that prose and the existing registers fail to answer. An optional producer/consumer claim tied to existing sites and versioned evidence would be the smallest candidate for a separately authorised design.</semanticate:meaning>
+  </semanticate:proposal>
+  <semanticate:evidence id="RepresentationFlowI-DocumentationChecks" inResponseTo="RepresentationFlowI-Map" state="observed" locator="../../atlas/representation-flow/README.md#checked-revisions-and-inventories">
+    <semanticate:record>Checked new and changed local document links and source anchors, the pinned imports and exchange XML. Existing Semantica generation and structural validation passed with 3,100 typed references checked. The 24 existing Semantica tests passed.</semanticate:record>
+    <semanticate:limitation>These are documentation and register checks. Behaviour and timing claims retain the scope of each cited witness.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="RepresentationFlowI-IndependentReview" inResponseTo="SEMANTICA-REPRESENTATION-FLOW-I-001">
+    <semanticate:scope>Review the provisional convention, worked examples, coverage and limits, and the proposed documentary maintenance. Preserve Native Document Loading I as a separate design and qualification decision. Return a future language or repair commission for explicit Human Approval II if the evidence warrants it.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

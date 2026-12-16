@@ -60,6 +60,10 @@ These are conceptual ownership and lifetime contracts. “Owner” identifies wh
 
 [Identity across operations](identity-lifecycle.md) · [Cell and coordinate detail](../specifications/text-materialisation.md) · [All Atlas entities](../atlas/INDEX.md)
 
+### Representation Contract
+
+**Experimental extension · 16 December 2026.** A passport describes the resource or representation family. A Representation Contract states the guarantee a particular form supplies to a consumer. Describe its qualified referent and form, generation or observation version, authority and environment, fidelity and completeness, actual admission evidence, and the lifetime and eligibility for reuse. Use the fields that affect the decision. A checked browser State I image, resident State II writer, mounted State III occurrence, and acknowledged file receipt can share a referent and still answer different needs. The [identity matrix](identity-lifecycle.md) explains which names survive. The [representation-flow convention](representation-flow.md) explains which operation can use a resulting representation. [Human-approved assessment](../verification/semantica-representation-flow-i/commission.smp#InformationCirculation)
+
 ## Glossary
 
 - [Placement / occurrence](glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.

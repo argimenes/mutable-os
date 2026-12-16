@@ -2,6 +2,8 @@
 
 **I5-C to I6 · proposed for review.** Follow a late Minimap, an inspector and two independent registries through shared frame scheduling, component release and geometry validity. [Computational coherence](computational-coherence.md) · [Investigation and evidence](../verification/computational-coherence/report.md).
 
+**Chrysalis representation flow · AS-IS assessment.** Follow a native representation from its producer through admission, reuse, delivery or retirement. Includes codebase coverage, Explorer and Save-to-CARDex worked examples, and the economic review. [Chrysalis representation-flow map](representation-flow/README.md)
+
 **Chrysalis capability planning.** Follow a qualified or proposed public boundary to its owner, first consumer and tests. The recovery register explains which historical Blocks and concept-film scenarios merit a new increment. [Capability Ledger](capability-ledger.md) · [Block Repertoire Recovery Register](block-recovery.md) · [Authoritative roadmap](../specifications/chrysalis-i/roadmap.md).
 
 **Chrysalis I · refined vertical slice.** [Try the existing text prototypes](../../atlas-viewer/prototypes/chrysalis.html) · [Approved dispositions and refinement matrix](../specifications/chrysalis-i/refinement.md). Inspect how SHELL, WIN, APP, DOC, TEXT and the three SDKs cooperate in the first proposed incarnation. [Review package and Atlas amendments](../specifications/chrysalis-i/README.md) · [Thirty interaction sequences](../specifications/chrysalis-i/sequences.md).
