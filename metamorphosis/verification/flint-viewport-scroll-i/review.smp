@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Viewport: ../../ontology/glossary.md#term-viewport.
+     Occurrence: ../../ontology/glossary.md#term-occurrence. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="FlintViewportScrollI-DesignReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="FLINT-VIEWPORT-SCROLL-I-001" phase="review">
+  <semanticate:baseline role="accepted-investigation-runtime" repository="argimenes/mutable-os"
+      revision="c1576a2236c59b7c0bbffbe689cb1f878e885b3a"/>
+  <semanticate:assessment id="FlintViewportScrollI-ReproducedMechanism"
+      inResponseTo="ObserveBeforeChanging" disposition="change-needed">
+    <semanticate:obligation>Viewport demand should preserve the retained focused Text occurrence and its native caret.</semanticate:obligation>
+    <semanticate:basis>Both synthetic wheel and last-visible-line Arrow Down reproduced on a disposable copy of the bundled Michelangelo letter. The reused trailing spacer became the leading gap, so Layout called moveBefore on the retained focused paragraph. Scroll position and caret reset across that operation in both cases. Suppression of the corrective scrollTop write left the reversal unchanged. Preserving the trailing spacer removed the focused move and the reversal in this specimen. Arrow Down stayed in the same TextBlock.</semanticate:basis>
+    <semanticate:bind ref="assertion:ViewportWholeBlockPresentation"/>
+    <semanticate:witness revision="c1576a2236c59b7c0bbffbe689cb1f878e885b3a" locator="trace.json"/>
+    <semanticate:artifact path="metamorphosis/verification/flint-viewport-scroll-i/investigation.md"/>
+    <semanticate:limitation>The wheel sequence is synthetic. Native two-finger and momentum behavior were not independently captured. The browser’s internal caret and scroll handling was not instrumented. The trailing spacer control covers this observed gap transition.</semanticate:limitation>
+  </semanticate:assessment>
+  <semanticate:proposal id="FlintViewportScrollI-StableRetainedRows"
+      inResponseTo="SubmitRepairDesignForHumanApprovalII">
+    <semanticate:meaning>Place gaps and newly demanded rows around the connected retained wrappers while the authored order holds. Keep idle compensation when it preserves a current visible anchor. If the observation expires, drop the correction and derive demand from the actual viewport. Use the existing viewport and frame boundaries without a gesture or momentum latch.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/flint-viewport-scroll-i/design.md"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="FlintViewportScrollI-HumanApprovalII"
+      inResponseTo="FLINT-VIEWPORT-SCROLL-I-001">
+    <semanticate:scope>Review the retained-row placement algorithm, the conditions for idle compensation, and the three proposed qualification scenarios. A physical two-finger witness is requested under the supplied disposable procedure. Human Approval II is pending.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
