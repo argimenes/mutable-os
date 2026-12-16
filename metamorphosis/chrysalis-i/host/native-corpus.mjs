@@ -17,6 +17,7 @@ import { projectNativePropertyHeader } from './native-index-projection.mjs';
 import { createNativeIndexIntents } from './native-index-intents.mjs';
 
 const pendingLimit = 32;
+/** Milliseconds after a failed attempt or refused offer before a background retry. */
 const retryDelayMs = 1000;
 const candidate = /\.(ink|json)$/i;
 
@@ -57,7 +58,9 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
   let intentUnavailable = false;
   let closed = false;
   let entryLimitReached = false;
-  let scan, retry, backfill;
+  let scan, backfill;
+  /** The Cabinet's one outstanding wake for pending publication or private intent recovery. */
+  let retry;
   const cancelled = new AbortController();
 
   function verifyActive() {
@@ -74,12 +77,13 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
     else untracked++;
     return false;
   }
-  function deferRetry() {
+  /** Keep one wake for this Cabinet. New work joins an already scheduled wake. */
+  function scheduleNativeRetryWake() {
     if (closed || retry) return;
     retry = setTimeout(() => {
       retry = undefined;
       if (moreRecords || intentUnavailable) void discoverOutstanding();
-      pump();
+      offerPendingNativePublication();
     }, retryDelayMs);
     retry.unref();
   }
@@ -97,8 +101,8 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
       } catch { intentUnavailable = true; }
     })().finally(() => {
       scan = undefined;
-      pump();
-      if (intentUnavailable) deferRetry();
+      offerPendingNativePublication();
+      if (intentUnavailable) scheduleNativeRetryWake();
     });
   }
 
@@ -147,12 +151,12 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
             attempt.recover = true;
             remember(attempt);
           }
-          deferRetry();
+          scheduleNativeRetryWake();
         }
         throw error;
       } finally {
         if (installing.get(key) === attempt) installing.delete(key);
-        if (acknowledged) pump(attempt, { image, encodedBytes });
+        if (acknowledged) offerPendingNativePublication(attempt, { image, encodedBytes });
       }
     });
   }
@@ -230,24 +234,44 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
     if (moreRecords) void discoverOutstanding();
   }
 
-  /** Prefer the just acknowledged snapshot if the common waiting slot is free.
-   * Older persisted obligations remain eligible without retaining a Document image. */
-  function pump(preferred, snapshot) {
+  /** Offer one native publication to the shared scheduler.
+   * Prefer a supplied eligible image, otherwise scan only the bounded metadata
+   * for the first eligible unqueued attempt whose deadline has passed.
+   * When all such attempts are deferred, keep the shared wake on its ordinary
+   * cadence. For example, settling A before B's deadline leaves B for the next
+   * wake. A full scheduler also leaves the metadata for the next wake. */
+  /* <site id="native-index.wake-deferred-publication" contributes="assertion:KnownNativePendingRetry"/> */
+  function offerPendingNativePublication(preferred, snapshot) {
     if (closed) return;
-    const attempt = preferred && eligible(preferred) && !preferred.queued ? preferred
-      : [...pending.values()].find(work => eligible(work) && !work.queued && !(work.retryAt > Date.now()));
-    if (!attempt) return;
+    let attempt = preferred && eligible(preferred) && !preferred.queued ? preferred : undefined;
+    if (!attempt) {
+      const now = Date.now();
+      let hasDeferredWork = false;
+      for (const work of pending.values()) {
+        if (!eligible(work) || work.queued) continue;
+        if (work.retryAt > now) {
+          hasDeferredWork = true;
+          continue;
+        }
+        attempt = work;
+        break;
+      }
+      if (!attempt) {
+        if (hasDeferredWork) scheduleNativeRetryWake();
+        return;
+      }
+    }
     attempt.queued = scheduler.offer(workerKey, prepare =>
       publish(attempt, attempt === preferred ? snapshot : undefined, prepare), error => {
       attempt.queued = false;
       if (error && eligible(attempt)) {
         attempt.retryAt = Date.now() + retryDelayMs;
         observe?.({ stage: 'deferred', key: attempt.key, message: error.message });
-        deferRetry();
+        scheduleNativeRetryWake();
       }
-      pump();
+      offerPendingNativePublication();
     });
-    if (!attempt.queued) deferRetry();
+    if (!attempt.queued) scheduleNativeRetryWake();
   }
 
   /** Consult the derived head for an admitted native operation. Only a successful
@@ -283,7 +307,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
     if (installing.has(key)) return;
     const existing = pending.get(key);
     if (existing?.owner === image.owner && existing.token === token) {
-      pump(existing, { image, encodedBytes: bytes });
+      offerPendingNativePublication(existing, { image, encodedBytes: bytes });
       return;
     }
     const observation = consultIndexedNativeBinding(store, image.owner);
@@ -291,7 +315,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
     if (observation.status === 'consulted' && indexed?.path === key && indexed.generation === token &&
         indexed.profile === nativeProjectionProfile && !existing) return;
     const attempt = { key, owner: image.owner, id: randomUUID(), token, expected: token, durable: false };
-    if (remember(attempt)) pump(attempt, { image, encodedBytes: bytes });
+    if (remember(attempt)) offerPendingNativePublication(attempt, { image, encodedBytes: bytes });
   }
 
   function isKnownGap(document, path) {

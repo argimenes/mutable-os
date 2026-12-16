@@ -555,36 +555,77 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
     blockCommit = undefined;
   }
 
-  // Exercise both native file routes with an already-open store whose pinned
-  // current database is temporarily unavailable. The native source and destination
-  // remain eligible. Restore the very same database before retrying publication.
+  // Step the Cabinet's retry clock while retaining real file, SQLite and worker
+  // work. The source's first wake settles before the derivative can retry.
+  await observeEventually(() => fs.readdir(intentDir), entries => !entries.length);
   const sourceBeforeOutage = await fs.readFile(path.join(folder, key), 'utf8');
   const from = current.captureForDerivation();
   const derivativeKey = 'During index outage.ink';
   const parkedDatabase = dbPath + '-witness';
-  await fs.rename(dbPath, parkedDatabase);
-  let loadResult, derivationResult, unavailable;
+  const outageEvents = events.length;
+  const pathsAtStage = stage => events.slice(outageEvents).filter(event => event.stage === stage).map(event => event.key);
+  const retryCadenceMs = 1000;
+  const staggerMs = 250;
+  const clockStart = Date.now();
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: clockStart });
+  let loadResult, derivationResult;
   try {
-    unavailable = await call('knowledge-status', { root: editingRoot });
-    [loadResult, derivationResult] = await Promise.allSettled([
-      call('read', { root: editingRoot, key }),
-      call('save-as', { root: editingRoot, key: derivativeKey, from }),
-    ]);
-    await assert.rejects(discover(sharedEntity), error => error.code === 'ENOENT');
-    await assert.rejects(call('save-as', { root: editingRoot, key: 'Stale source copy.ink',
-      from: { ...from, token: '0'.repeat(64) } }), /opened Document differs from the saved source/);
-    await assert.rejects(fs.stat(path.join(folder, 'Stale source copy.ink')), { code: 'ENOENT' });
-  } finally { await fs.rename(parkedDatabase, dbPath); }
-  console.log(JSON.stringify({
-    scenario: 'established-index-unavailable', knowledge: unavailable.status,
-    nativeLoad: loadResult.status, nativeLoadError: loadResult.reason?.code,
-    saveAs: derivationResult.status, saveAsError: derivationResult.reason?.code,
-  }));
-  assert.equal(unavailable.status, 'unavailable');
-  assert.equal(loadResult.status, 'fulfilled', 'an admitted native load survives index lookup failure');
-  assert.equal(derivationResult.status, 'fulfilled', 'an admitted Save As survives index lookup failure');
-  assert.deepEqual(loadResult.value, { bytes: sourceBeforeOutage, token: from.token });
-  const derivativeReceipt = derivationResult.value;
+    await fs.rename(dbPath, parkedDatabase);
+    try {
+      const unavailable = await call('knowledge-status', { root: editingRoot });
+      loadResult = await call('read', { root: editingRoot, key });
+      await observeEventually(() => pathsAtStage('deferred'), keys => keys.includes(key));
+      assert.equal(Date.now() - clockStart, 0);
+      t.mock.timers.tick(staggerMs);
+      derivationResult = await call('save-as', { root: editingRoot, key: derivativeKey, from });
+      await observeEventually(() => pathsAtStage('deferred'), keys => keys.includes(derivativeKey));
+      assert.equal(Date.now() - clockStart, staggerMs);
+      const refusals = events.slice(outageEvents).filter(event => event.stage === 'deferred');
+      assert.deepEqual(refusals.map(event => event.key), [key, derivativeKey]);
+      assert.ok(refusals.every(event => event.message.includes('ENOENT')));
+      assert.equal(unavailable.status, 'unavailable');
+      await assert.rejects(discover(sharedEntity), error => error.code === 'ENOENT');
+      await assert.rejects(call('save-as', { root: editingRoot, key: 'Stale source copy.ink',
+        from: { ...from, token: '0'.repeat(64) } }), /opened Document differs from the saved source/);
+      await assert.rejects(fs.stat(path.join(folder, 'Stale source copy.ink')), { code: 'ENOENT' });
+      console.log(JSON.stringify({ scenario: 'staggered-retry-outage', refusedAtMs: [0, staggerMs],
+        refused: refusals, knowledge: unavailable.status, nativeLoad: 'fulfilled', saveAs: 'fulfilled' }));
+    } finally { await fs.rename(parkedDatabase, dbPath); }
+
+    const readDerivative = () => call('saved-block', { root: editingRoot,
+      ref: { owner: derivationResult.owner, id: block }, expectedToken: derivationResult.token });
+    const partialDiscovery = () => discover(unmentionedEntity);
+    assert.deepEqual((await partialDiscovery()).savedSources, { rows: [], next: null, coverage: 'partial' });
+    t.mock.timers.tick(retryCadenceMs - staggerMs);
+    const recoveredSource = await indexReady(editingRoot, from.owner, from.token);
+    assert.equal(recoveredSource.edition.token, from.token);
+    const beforeDerivativeDeadline = await readDerivative();
+    assert.equal(beforeDerivativeDeadline.edition.status, 'unavailable');
+    assert.equal(beforeDerivativeDeadline.block, undefined);
+    assert.deepEqual(pathsAtStage('file-recovery'), [key]);
+    assert.equal((await partialDiscovery()).savedSources.coverage, 'partial');
+    console.log(JSON.stringify({ scenario: 'first-retry-wake', atMs: Date.now() - clockStart,
+      source: recoveredSource.edition.status, derivative: beforeDerivativeDeadline.edition.status,
+      recoveredFiles: pathsAtStage('file-recovery') }));
+
+    t.mock.timers.tick(retryCadenceMs);
+    let recoveredDerivative;
+    try {
+      recoveredDerivative = await observeEventually(readDerivative, result => result.edition.status === 'current');
+    } finally {
+      console.log(JSON.stringify({ scenario: 'second-retry-wake', atMs: Date.now() - clockStart,
+        derivativeEligibleAtMs: retryCadenceMs + staggerMs,
+        derivative: recoveredDerivative?.edition.status ?? 'not published', recoveredFiles: pathsAtStage('file-recovery') }));
+    }
+    assert.equal(recoveredDerivative.edition.token, derivationResult.token);
+    assert.deepEqual(pathsAtStage('file-recovery'), [key, derivativeKey]);
+    assert.equal(events.slice(outageEvents).filter(event => event.stage === 'preparation').length, 1);
+    assert.equal(events.slice(outageEvents).filter(event => event.stage === 'publication').length, 1);
+    assert.equal((await partialDiscovery()).savedSources.coverage, 'current');
+  } finally { t.mock.timers.reset(); }
+
+  assert.deepEqual(loadResult, { bytes: sourceBeforeOutage, token: from.token });
+  const derivativeReceipt = derivationResult;
   assert.equal(derivativeReceipt.durability, 'file-and-directory-sync');
   assert.equal(derivativeReceipt.standoffIndex.status, 'pending');
   assert.equal(derivativeReceipt.edition.status, 'unavailable');
@@ -600,15 +641,12 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   assert.equal(await fs.readFile(path.join(folder, key), 'utf8'), sourceBeforeOutage);
   assert.equal(current.captureForDerivation().token, from.token);
   assert.equal(current.dirty, true, 'Save As cannot advance the source checkpoint');
-  // Use the ordinary targeted retry after restoring the same store. An outage
-  // need not settle in the original background attempt.
+  // The explicit route still accepts the same exact owner and receipt after
+  // automatic publication. None of the readiness checks above called it.
   const retry = await call('retry-saved-edition', {
     root: editingRoot, key: derivativeKey, owner: derivative.owner, token: derivativeReceipt.token,
   });
-  assert.equal(retry.token, derivativeReceipt.token);
-  await indexReady(editingRoot, derivative.owner, derivativeReceipt.token);
-  const recoveredSource = await indexReady(editingRoot, from.owner, from.token);
-  assert.equal(recoveredSource.edition.token, from.token);
+  assert.deepEqual(retry, { status: 'current', token: derivativeReceipt.token, indexedToken: derivativeReceipt.token });
   assert.deepEqual((await call('knowledge-standoff-read', {
     root: editingRoot, ticket: editingTicket, cabinet, query: { kind: 'record', id: enrolled.id },
   })).associations.map(row => row.id), [association.id]);

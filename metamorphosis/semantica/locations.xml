@@ -158,12 +158,13 @@
     <locator ref="anchor:identity.select-participation" annotationLine="87" followingLine="88" />
     <locator ref="anchor:identity.capture-origin" annotationLine="142" followingLine="143" />
   </file>
-  <file path="chrysalis-i/host/native-corpus.mjs" realisationBlob="9bc85567b562994aa34764e44372cfa1943f09c8" executableSourceSha256="fd822145af4ac3d1f5b55988fc52bdc0915e9904a41f94bcf4ba6dd107aa5b06">
-    <locator ref="anchor:native-index.install-and-account" annotationLine="105" followingLine="106" />
-    <locator ref="anchor:native-index.observe-native-load" annotationLine="281" followingLine="282" />
-    <locator ref="anchor:native-index.read-entity-coverage" annotationLine="419" followingLine="420" />
-    <locator ref="anchor:native-index.read-pinned-block" annotationLine="435" followingLine="436" />
-    <locator ref="anchor:native-index.read-originator" annotationLine="445" followingLine="446" />
+  <file path="chrysalis-i/host/native-corpus.mjs" realisationBlob="2c74b07c6225d6383f68e8d9d9af91ed347ee1eb" executableSourceSha256="136a92c5f1c0a3fd053ecf88b5406b6d4cdd115791c55932cadd0f8d1fc9fdde">
+    <locator ref="anchor:native-index.install-and-account" annotationLine="109" followingLine="110" />
+    <locator ref="anchor:native-index.wake-deferred-publication" annotationLine="243" followingLine="244" />
+    <locator ref="anchor:native-index.observe-native-load" annotationLine="305" followingLine="306" />
+    <locator ref="anchor:native-index.read-entity-coverage" annotationLine="443" followingLine="444" />
+    <locator ref="anchor:native-index.read-pinned-block" annotationLine="459" followingLine="460" />
+    <locator ref="anchor:native-index.read-originator" annotationLine="469" followingLine="470" />
   </file>
   <file path="chrysalis-i/host/saved-editions.mts" realisationBlob="a197422ea81efcd84ce37e96cdce510194e8fe6b" executableSourceSha256="b7cb786d6de439ad2e63d1342d4861151356923b62f6e33e9d3dba4c4082a0ae">
     <locator ref="anchor:identity.publish-verified-edition" annotationLine="107" followingLine="108" />

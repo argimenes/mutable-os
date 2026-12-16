@@ -1592,9 +1592,9 @@
     <when>Change one TextBlock and insert an earlier mark in the saved Property array.</when>
     <ensures>Mutate just the changed Block, applicable pages, mark and search entries. Keep equal rows and scope foreground acknowledgement separately from publication.</ensures>
   </scenario>
-  <scenario id="NativeIndexPersistenceI.Interruption" exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation assertion:NativeFileOperationsIndependentOfIndex" boundary="persistence" origin="revisions/native-index-persistence-i.xml#NativeIndexPersistenceI.Interruption">
+  <scenario id="NativeIndexPersistenceI.Interruption" exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation assertion:NativeFileOperationsIndependentOfIndex assertion:KnownNativePendingRetry" boundary="persistence" origin="revisions/native-index-persistence-i.xml#NativeIndexPersistenceI.Interruption">
     <given>A writable managed native binding and an unavailable secondary intent store.</given>
-    <when>Save, observe the pending generation, interrupt recoverable publication, then exercise load and Save As during an established index outage.</when>
-    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation. Native load and eligible Save As complete during the index outage. A verified competing source still refuses derivation.</ensures>
+    <when>Save, observe the pending generation, interrupt recoverable publication, and exercise load and Save As during an established index outage with staggered retry deadlines.</when>
+    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Native load and eligible Save As complete during the outage. After restoration both known eligible bindings become exact automatically, even when the earlier attempt settles before the later deadline. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation. A verified competing source still refuses derivation.</ensures>
   </scenario>
 </scenarios>
