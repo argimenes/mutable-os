@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SEMANTICA-FLOW-CONSOLIDATION-I-001" protocol="Semanticate-IV-draft"
+    from="HumanArchitect" to="CodexAgent" phase="consolidation-and-design-review">
+  <semanticate:title>Consolidate Representation Flow I, Native Document Loading I and Temporal Flow I; resume Document Caching and Semantic Prefetch I</semanticate:title>
+  <semanticate:acknowledgement>
+    Independent architectural review of Temporal Flow I at
+    51085fb6114261e429f20ec3831bd6ef15f7c920 is complete. The Human Architect
+    accepts the proposed ontology, Temporal Contract, Principle of Temporal
+    Economy, reliability rules and standing guidance, subject to the minor
+    Save timeline correction below. The Human Architect also accepts the
+    outstanding Representation Flow I and Native Document Loading I reviews
+    with their recorded limitations, and approves resuming the suspended
+    caching and prefetch design.
+  </semanticate:acknowledgement>
+  <semanticate:interpretation>
+    The architecture should conserve both representation work and time to
+    user-relevant outcomes. A prerequisite must have a justified semantic,
+    implementation or resource dependency; incidental implementation order
+    is not a sufficient long-term architectural justification.
+    When restoring a Workspace, the previously active saved Document becoming
+    usable for authoring matters more to the reader than completing the
+    restoration of every other tab. Acknowledgement of a successful native
+    Document Save must not depend on subsequent Workspace or Desktop
+    persistence. These are approved requirements for future corrective design,
+    not permission to make unreviewed scheduling or UI changes during
+    consolidation. Preserve the local file as the authority for its authored
+    contents, and preserve independent Graph knowledge.
+  </semanticate:interpretation>
+  <semanticate:authority>
+    Human Approval III is granted for consolidation of the reviewed Native
+    Document Loading I executable and evidence, and for documentary adoption
+    of Representation Flow I and Temporal Flow I with the specified correction
+    and integration. Human Approval I authorizes refreshing the previously
+    suspended Document Caching and Semantic Prefetch I design on the consolidated
+    baseline. Its previous construction and three-family qualification gates
+    remain ungranted; request Human Approval II for its revised plan and
+    qualification scope. No new product behavior, schema, profiler, worker,
+    observer or performance-repair construction is authorized by this
+    commission. Keep the future restore and Save corrections separately
+    reviewable; do not enlarge the caching implementation by quietly bundling
+    those repairs into it.
+  </semanticate:authority>
+
+  <semanticate:baseline>
+    Verify local and remote refs, merge ancestry, candidate/evidence identities,
+    and working-tree status before proceeding. The last reported accepted main
+    was 2f1a458cdfa19d577324365b9f96beb16e81399d. Reviewed lineage:
+    <semanticate:revision role="representation-flow-review"
+        branch="review/semantica-representation-flow-i"
+        sha="9321121cd5df5b89f0ad06164734792308bd2aae"/>
+    <semanticate:revision role="native-loading-tested-executable"
+        branch="review/native-document-loading-i-design"
+        sha="48f82f27c5016e001f9880a93f71d0c71907b907"/>
+    <semanticate:revision role="native-loading-review-with-restore-recheck"
+        branch="review/native-document-loading-i-design"
+        sha="69b1f19f0fccaf4b5c6743d9817ea45d5e09f00a"/>
+    <semanticate:revision role="temporal-flow-review"
+        branch="review/semantica-temporal-flow-i"
+        sha="51085fb6114261e429f20ec3831bd6ef15f7c920"/>
+    <semanticate:revision role="suspended-prefetch-design"
+        branch="review/document-caching-semantic-prefetch-i-design"
+        sha="a3a2f6c935e5a162b9c242d6070523d6b12a5a8c"/>
+    Do not overwrite, rewrite or force-push unrelated work. If refs differ,
+    reconcile already accepted lineage where unambiguous and report the
+    result. Stop for review if divergence would require unapproved runtime
+    changes, new acceptance decisions or loss of review evidence.
+  </semanticate:baseline>
+
+  <semanticate:obligation id="SaveTimelinePrecision">
+    Correct the Temporal Flow Save-to-CARDex walkthrough at
+    metamorphosis/verification/semantica-temporal-flow-i/save-to-cardex.md.
+    In the ordinary replacement adapter at the pinned accepted source,
+    metamorphosis/chrysalis-i/host/folder.mjs (replace, around line 68),
+    the private temporary file is opened, written, synced and closed BEFORE
+    obtaining the binding reservation, reading/comparing the predecessor,
+    computing the token and awaiting the optional intent preparation callback.
+    Final admission, guarded install, directory sync, cleanup and receipt
+    follow according to the actual control flow. Distinguish provider
+    acknowledgement, synchronous corpus hand-off, browser checkpoint and
+    visible Save notice. Correct the graph or prose where it implies staging
+    follows intent recording. Recheck the relevant source anchors.
+    This is a documentation correction only. Keep the recovery and
+    non-vetoing intent policy unchanged.
+  </semanticate:obligation>
+
+  <semanticate:obligation id="AdoptFlowGuidance">
+    Adopt the approved Representation Flow and Temporal Flow documentary
+    models through the existing constitutional and Semantica guidance, without
+    inventing a new formal language, typed relation registry, tracing runtime
+    or validator. Integrate the approved insertions in Temporal Flow I's
+    integration.md with Human Legibility, Representation Flow and Coherence
+    Cadences. Move proposed adoption text to accepted standing guidance
+    appropriately while preserving provenance. Require concise semantic
+    input/output, representation and temporal dependency explanations where
+    they materially affect architecture, economics, responsiveness, scheduling,
+    persistence or authority. Use existing walkthroughs; no per-function
+    universal annotation or second exhaustive corpus audit.
+
+    Preserve the Principle of Temporal Economy: keep work off an outcome's
+    critical path when the outcome requires neither its result nor completion
+    and the work can safely be placed elsewhere. Distinguish a semantically
+    required edge, implemented control/data dependency, observed event ordering,
+    enforced resource constraint and proposed scheduling alternative.
+    Preserve evidence classes (source-established, observed, inferred,
+    proposed, unresolved) and the difference between source-established
+    dependency paths, measured critical paths and hypothetical paths.
+    Neither worked example established a complete measured critical path or
+    numerical slack. Do not elevate these findings during acceptance.
+    Record that first visible content, usable editing, active Instrument
+    readiness, durable receipt, discovery and complete Workspace restoration
+    may have different outcome-relative paths. Do not claim that counts of
+    avoided operations alone prove latency improvements.
+  </semanticate:obligation>
+
+  <semanticate:obligation id="ConsolidateReviewedMilestones">
+    Consolidate the three reviewed milestones onto main in a safe order
+    retaining each review lineage and immutable evidence. Suggested order:
+    Representation Flow I documentation, Native Document Loading I runtime
+    and evidence, then corrected Temporal Flow I and guidance integration.
+    Adapt only where ancestry warrants, disclose the order used, and keep
+    the source-traced Atlas reconciled with the accepted loading delta.
+    Use local overlays and link corrections rather than rewriting the
+    historical Atlas or re-auditing all 886 paths.
+    Preserve review branches; use the established milestone acceptance
+    records, annotated tags and roadmap conventions. Verify remote main,
+    tag targets and evidence ancestry. Record Human Approval III and any
+    documentary qualifications explicitly.
+    <semanticate:qualification>
+      Verify that the consolidated runtime matches the reviewed Loading
+      executable (accounting for documentary-only additions). Reuse the
+      reviewed cold/resident and 82 focused regression results. The six
+      matched Workspace restores reduced browser parses from four to two
+      with medians of 444 and 445 ms; small samples and inconsistent paired
+      differences establish no repeatable latency trend or general equivalence.
+      Preserve exact-generation and dirty-work protections. Reuse the Atlas
+      and Temporal Flow witnesses as documentation evidence, not a causal
+      experiment or new physical-paint measurement. Run the existing stock
+      build, TypeScript, Semantica validation, generated-register, relevant
+      link/anchor and Git integrity checks as appropriate to the integration.
+      If runtime is identical, no new broad behavioural or benchmark campaign
+      is needed. Disclose which evidence was reused and which was rerun.
+      If runtime differs materially from the qualified executable, obtain
+      explicit approval before resolving or qualifying new behavior.
+    </semanticate:qualification>
+  </semanticate:obligation>
+
+  <semanticate:obligation id="RecordApprovedFutureRequirements">
+    Record the following separately identifiable future work candidates and
+    their approved intended outcomes in the existing deferred-work register
+    and roadmap, with links to Temporal Flow I's evidence. Reuse existing
+    entries where appropriate; no new tracking subsystem.
+    <semanticate:item id="RestoreExplorerIndependence">
+      A saved Document's acquisition should not await Explorer enumeration
+      merely because the UI currently does so. Saved route identity and
+      eligibility come from admitted Workspace routes, not list results.
+      Current control dependency is established; proposed independent
+      Explorer population must preserve coherent listing availability,
+      error handling, scope, lifetime and cancellation. Investigate and
+      submit an explicit small design before changing it. No blanket
+      parallelization or Cabinet enumeration is implied.
+    </semanticate:item>
+    <semanticate:item id="RestoreActiveDocumentFirst">
+      Prioritize the saved active Document becoming usable for authoring
+      before devoting significant resources to restoring other tabs.
+      Preserve tab identity, saved ordering and scroll/focus arrangement,
+      source/route grants, user-driven selection, and dirty-work protection.
+      Readiness means the intended eligible live source can accept user input,
+      not merely that markup exists. Treat active saved-route usability,
+      first visible Document and complete Workspace restoration as distinct
+      outcomes. Specify an ordinary fallback if the saved active Document
+      cannot be restored. Prefer the smallest suitable ordering/deferment
+      adjustment over a new scheduler or universal lazy-tab framework.
+      Any overlapping acquisition is conditional on actual constraints and
+      must not race selection or degrade foreground work.
+    </semanticate:item>
+    <semanticate:item id="IndependentDocumentSaveAcknowledgement">
+      Flint must acknowledge the successful authorized native Document Save
+      on its own actual file receipt and captured checkpoint, independently
+      of subsequent Workspace or Desktop persistence and derived indexing.
+      Currently flint-files.mts awaits resources.save then shell.saveLayout
+      before issuing its Saved notice. The arrangement can have its own
+      outcome and meaningful failure/retry feedback. An arrangement failure
+      must not make a saved Document appear unsaved or undo the acknowledged
+      checkpoint. Conversely never report native success before its actual
+      verified receipt, nor make an unproved Save appear durable. Preserve
+      the canonical Workspace-before-Desktop ordering, route admission
+      requirements and independent Graph authority. Distinguish whether
+      merely moving the notification suffices or whether subsequent busy/
+      command gating also needs a narrow correction. Do not blindly detach
+      required arrangement work or weaken first-Save/Adoption guarantees.
+    </semanticate:item>
+    The awaited indexing-intent sync is a known economic cost of the approved
+    recovery policy. Retain it. Record the existing measurement boundaries
+    and only revisit the policy if a concrete recurrent user-facing problem
+    and a separate approved design warrant it. Do not commission another
+    trace campaign now.
+  </semanticate:obligation>
+
+  <semanticate:obligation id="ResumeCachingDesign">
+    After consolidation, refresh the suspended Document Caching and Semantic
+    Prefetch I proposal from a3a2f6c935e5a162b9c242d6070523d6b12a5a8c on the
+    accepted trunk. Preserve the historic design commit and original
+    observations; distinguish newly accepted behavior from remaining
+    construction. Use the Representation Flow Atlas and Temporal Flow
+    prospectively in a small revised implementation design.
+    <semanticate:requirement>
+      Reconcile the now-delivered one-read/one-transfer/one-browser-admission/
+      one-runtime cold path and Resolver-first resident paths. Do not
+      reimplement already satisfied loading repair. Distinguish resident
+      writer reuse, closed clean saved-wire reuse, newly admitted State I
+      and fresh live writer creation. Retain the approved resident binding
+      check and exact fallback. The closed-cache verification policy is a
+      design decision, not implicitly approved by the resident-open repair.
+      Explain proposed residency, bounds, identity, invalidation, actual
+      saved-generation reuse, remaining reads/parses and why any admission
+      is repeated. Never retain a Cabinet-wide memory inventory or dormant
+      runtimes by default.
+    </semanticate:requirement>
+    <semanticate:requirement>
+      Keep one bounded shared Graph Gateway Entity metadata map using
+      qualified identities and existing read/commit authority; reuse eligible
+      entity fields across Documents, Claims, Traits and other consumers
+      without inventing incidence, completeness or provenance. Document
+      association is addressed by qualified Document GUID and distinguishes
+      live and saved generation, membership versus entity metadata, and
+      actual shared cache hits. No redundant representation harvest or
+      full corpus scan. Assess the narrow Core semantic-header observer
+      separately from the simple load-time/demand path, preserving a
+      viable SDK-only option. Explicitly ask for a decision on the observer,
+      consistency/freshness, budgets and partial-field merge rules.
+    </semanticate:requirement>
+    <semanticate:requirement>
+      Explain how optional semantic prefetch and Workspace cache rehydration
+      stay outside the critical path of first usable active Document, Save
+      receipt and interactive Graph demand. An asynchronous Promise or
+      dispatch to Node does not by itself establish resource independence.
+      Identify the browser main thread, Node event loop, SQLite read/writer
+      roles and existing Worker capacity. Describe when work becomes eligible,
+      how it yields, when it is skipped or cancelled, and when a real
+      Instrument can join a useful in-flight request. Use existing bounded
+      retrieval before proposing new Worker infrastructure. Respect the
+      approved target of active-document-first restoration when describing
+      future scheduling; do not implement restore changes to support cache
+      design.
+    </semanticate:requirement>
+    <semanticate:requirement>
+      Reconsider the bounded Workspace-scoped cache-ID hint manifest only
+      as a later optional slice, keyed to the actual acknowledged Workspace
+      identity/generation and independently persisted. It must not gate
+      Document or Workspace file acknowledgement, arrangement restoration or
+      essential UI readiness. Skip obsolete, unsafe, unavailable or
+      unauthorized hints; no whole-Cabinet walk or new writer leases merely
+      for warming. Explicitly justify the existing SQLite facility or any
+      proposed private row before asking for schema approval. Preserve the
+      user's ability to save despite optional index/cache failure.
+    </semanticate:requirement>
+    <semanticate:requirement>
+      Include a concise prospective algorithm, residency and outcome-relative
+      timeline for cold acquisition, resident acquisition, closed warm reopen,
+      shared Entity demand, background prefetch and Workspace rehydration.
+      Name actual semantic dependencies, resource constraints and any
+      unmeasured or merely assumed critical paths. Keep the existing design's
+      separate slice decisions and revise the bounded three-family
+      qualification proposal to reflect already satisfied Loading work.
+      Prefer economical, representative checks: operation counts, meaningful
+      latency/retained-cost observations, correctness and no optional work
+      blocking foreground outcomes. Request approval of the exact scope
+      before running new probes or constructing features.
+    </semanticate:requirement>
+    Preserve Pivot Recovery Assessment I as the later assessment waypoint;
+    it is not commissioned here. White-paper revision is also separate.
+  </semanticate:obligation>
+
+  <semanticate:review-request authority="HumanArchitect">
+    Commit and push all authorized consolidation, acceptance and guidance
+    changes, and the refreshed caching design on an appropriate review branch
+    descended from the newly accepted main. Preserve original design evidence
+    and review lineage without force-pushing. Report exact remote main and
+    annotated tags, preserved tested executable/evidence identities,
+    qualification commands and outcomes, corrected Save timeline, future
+    candidate register entries, and the revised design/qualification links.
+    Confirm a clean working tree. Return a Semanticate response separating
+    completed approved consolidations from proposed new construction.
+    Stop at Human Approval II for Document Caching and Semantic Prefetch I.
+    The three future behavioral corrections require separate bounded design
+    and approval; only recording their approved intended outcomes is
+    authorized here.
+  </semanticate:review-request>
+</semanticate:commission>

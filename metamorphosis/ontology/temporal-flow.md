@@ -1,8 +1,8 @@
 # Temporal Flow and Critical Path Semantics
 
-**Proposed · 16 December 2026.** Temporal Flow describes when an outcome becomes possible and which dependencies or shared resources determine its completion. It adds a timing view to the experimental Representation Contract's account of what an eligible consumer receives. A Coherence Cadence supplies occasions and guarantees for coordinated work. Frame phase order, authority and lifetime retain their existing force. [Commission](../verification/semantica-temporal-flow-i/commission.smp) · [Pinned Representation Contract](https://github.com/argimenes/mutable-os/blob/9321121cd5df5b89f0ad06164734792308bd2aae/metamorphosis/ontology/resource-model.md#representation-contract) · [Coherence Cadences](../constitution/coherence-cadences.md)
+**Accepted documentary ontology · 16 December 2026.** [Acceptance](../verification/semantica-temporal-flow-i/acceptance.md). Temporal Flow describes when an outcome becomes possible and which dependencies or shared resources determine its completion. It adds a timing view to the Representation Contract's account of what an eligible consumer receives. A Coherence Cadence supplies occasions and guarantees for coordinated work. Frame phase order, authority and lifetime retain their existing force. [Commission](../verification/semantica-temporal-flow-i/commission.smp) · [Pinned Representation Contract](https://github.com/argimenes/mutable-os/blob/9321121cd5df5b89f0ad06164734792308bd2aae/metamorphosis/ontology/resource-model.md#representation-contract) · [Coherence Cadences](../constitution/coherence-cadences.md)
 
-## Proposed Principle of Temporal Economy
+## Principle of Temporal Economy
 
 > Keep work off the critical path to an outcome when that outcome needs neither its result nor its completion and the work can safely be placed elsewhere.
 

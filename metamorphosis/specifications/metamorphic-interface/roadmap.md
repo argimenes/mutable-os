@@ -26,9 +26,17 @@ Create a compact reusable contextual Instrument using registered contributions, 
 
 **Palette I accepted · 16 December 2026.** The stock Flint Context Menu Palette is available for practical authoring at the annotated `palette-i` milestone. The accepted independent presentation is a disposable qualification witness. Ovid I remains an open design waypoint. Experience with the stock Palette will inform later production detachment, arrangement and motion design. [Palette I acceptance](../../verification/palette-i/acceptance.md)
 
-### Native loading before cache work
+### Flow consolidation and cache design
 
-**Assessment approved · 16 December 2026.** Native Document Loading I first addresses repeated file retrieval, browser admission and temporary runtime construction, using existing qualified residency where eligible. Its reparative design and three proposed qualification families await Human Approval II and explicit qualification authorization. Document Caching and Semantic Prefetch I and its design approval are suspended until the loading repair has been approved, qualified, accepted and consolidated. Its four requirements and prior evidence are preserved at the pinned review. Then reconcile that proposal against the repaired baseline and return its outstanding decisions for approval. Pivot Recovery Assessment I follows as the next independent roadmap assessment. [Loading commission](../../verification/native-document-loading-i/commission.smp) · [Review and decision](../../verification/native-document-loading-i/review.smp) · [Suspended cache design](https://github.com/argimenes/mutable-os/blob/a3a2f6c935e5a162b9c242d6070523d6b12a5a8c/metamorphosis/verification/document-caching-semantic-prefetch-i/design.md)
+**Accepted · 16 December 2026.** Representation Flow I, Native Document Loading I and Temporal Flow I are consolidated. The accepted loading path addresses checked-file reuse and eligible Resolver residency. The Workspace timing recheck preserves the matched observations and their limits. Document Caching and Semantic Prefetch I resumes at Human Approval I for revised design. Construction needs Human Approval II and qualification needs explicit authorization. Pivot Recovery Assessment I follows as a separate assessment. [Consolidation](../../verification/semantica-flow-consolidation-i/acceptance.md) · [Historical cache review](https://github.com/argimenes/mutable-os/blob/a3a2f6c935e5a162b9c242d6070523d6b12a5a8c/metamorphosis/verification/document-caching-semantic-prefetch-i/design.md)
+
+### Separately approved future outcomes
+
+- **Explorer independence.** Saved Document acquisition uses the admitted Workspace route and can have its own eligibility and failure boundary. Explorer availability and cancellation have separate obligations. [DW-048](../../semantica/deferred.md#dw-048-restore-explorer-independence)
+- **Saved active Document first.** Make the intended saved active Document usable for authoring before significant work on other tabs. Preserve saved arrangement, user selection and dirty-work protection, with a defined fallback on refusal. [DW-049](../../semantica/deferred.md#dw-049-restore-active-document-first)
+- **Independent native Save acknowledgement.** Acknowledge the actual file receipt and captured checkpoint. Report separate arrangement persistence and retry, maintaining Workspace-before-Desktop order and route authority. [DW-050](../../semantica/deferred.md#dw-050-independent-native-save-acknowledgement)
+
+Each outcome needs a separately reviewable design. The existing awaited index-intent attempt remains part of the approved recovery policy and is revisited only for demonstrated recurrent user impact under separate authority. [Corrected Save timeline and measurement limits](../../verification/semantica-temporal-flow-i/save-to-cardex.md)
 
 ## III. Ovid I — The language of change
 

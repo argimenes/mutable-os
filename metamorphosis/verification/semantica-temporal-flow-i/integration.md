@@ -1,6 +1,6 @@
 # Temporal Flow I · proposed review guidance
 
-**Proposed adoption text.** These three insertions use the same short contract in existing walkthroughs. Review the [ontology](../../ontology/temporal-flow.md), both worked examples and the qualification limits before adopting them. This overlay can be reviewed against accepted standing guidance and the independent Representation Flow text at its pinned revision.
+**Historical proposal and adopted crosswalk.** The Human Architect approved these documentary insertions. The live guidance is in [Human Legibility](../../constitution/human-legibility.md#architectural-timelines), [Representation Flow](../../ontology/representation-flow.md#cost-order-and-review-prompts) and [Coherence Cadences](../../constitution/coherence-cadences.md#coherence-cadences-and-complexity-compaction). The proposed wording below remains traceable to the [review revision](https://github.com/argimenes/mutable-os/blob/51085fb6114261e429f20ec3831bd6ef15f7c920/metamorphosis/verification/semantica-temporal-flow-i/integration.md). [Acceptance](acceptance.md)
 
 | Existing home | Proposed insertion |
 | --- | --- |

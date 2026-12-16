@@ -1,6 +1,6 @@
 # Native Document Loading I · implemented caller walkthrough
 
-The [prospective flow](prospective-flow.md) preceded the executable change. The [AS-IS assessment](as-is.md) and [earlier measurements](evidence.md) retain the original caller journey. The tested revision and observations are recorded in [qualification](qualification.md). This walkthrough supplies the narrowly scoped reconciliation for the separate [Representation Flow Atlas review at the pinned revision](https://github.com/argimenes/mutable-os/blob/9321121cd5df5b89f0ad06164734792308bd2aae/metamorphosis/atlas/representation-flow/README.md).
+The [prospective flow](prospective-flow.md) preceded the executable change. The [AS-IS assessment](as-is.md) and [earlier measurements](evidence.md) retain the original caller journey. The tested revision and observations are recorded in [qualification](qualification.md). The [accepted Atlas overlay](../../atlas/representation-flow/examples.md#accepted-native-loading-overlay) integrates the narrowly scoped reconciliation for the separate [Representation Flow Atlas review at the pinned revision](https://github.com/argimenes/mutable-os/blob/9321121cd5df5b89f0ad06164734792308bd2aae/metamorphosis/atlas/representation-flow/README.md).
 
 ## Explorer or saved route to first visible Content
 

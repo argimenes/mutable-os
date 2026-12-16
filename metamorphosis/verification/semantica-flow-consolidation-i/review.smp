@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Witness: ../../ontology/glossary.md#term-witness.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SemanticaFlowConsolidationI-Record" protocol="Semanticate-IV-draft" phase="consolidation"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SEMANTICA-FLOW-CONSOLIDATION-I-001">
+  <semanticate:fulfilment id="FlowMilestonesIntegrated" inResponseTo="ConsolidateReviewedMilestones" state="delivered">
+    <semanticate:outcome>Representation Flow I, Native Document Loading I and Temporal Flow I are integrated in that order with the review parents preserved and annotated milestones at the accepted checkpoint. The runtime matches Native Document Loading I's tested executable.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/semantica-flow-consolidation-i/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="FlowGuidanceAndFutureOutcomes" inResponseTo="AdoptFlowGuidance" state="delivered">
+    <semanticate:outcome>Standing guidance integrates concise representation and temporal contracts. The Save graph places private file staging before reservation and the awaited intent attempt. DW-048, DW-049 and DW-050 record the three separately reviewable future outcomes.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/semantica-temporal-flow-i/save-to-cardex.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="ResumedPrefetchDesignReview" inResponseTo="ResumeCachingDesign" authority="HumanArchitect">
+    <semanticate:scope>The refreshed proposal and qualification scope require Human Approval II and explicit qualification authorization on the separate prefetch review branch.</semanticate:scope>
+  </semanticate:review-request>
+</semanticate:response>

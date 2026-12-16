@@ -13,6 +13,10 @@
 | [Alternate compositions and generated presentation](alternates.md) | I1/I2 and labs, detached SDK paths, fixture-provider scope, experimental Semantex, and stock generated Drawer. |
 | [Economic review and next decisions](review.md) | Ranked findings, justified work and when a formal language proposal would earn its cost. |
 
+## Accepted overlays
+
+The inventory and maps below retain their inspected baseline. [Native Loading overlay](examples.md#accepted-native-loading-overlay) follows the accepted checked-source and resident paths. The [Temporal Flow convention](../../ontology/temporal-flow.md) adds outcome-relative dependencies, with linked [Workspace restore](../../verification/semantica-temporal-flow-i/workspace-restore.md) and [Save-to-CARDex](../../verification/semantica-temporal-flow-i/save-to-cardex.md) walkthroughs.
+
 ## Checked revisions and inventories
 
 Checked local `main`, tracking `origin/main` and remote `main` at the accepted executable above. The remote [Native Document Loading I review](https://github.com/argimenes/mutable-os/tree/cb52809fcd979e640c04ca72634d0cd3148d7f5a) was `cb52809fcd979e640c04ca72634d0cd3148d7f5a`. The [suspended cache review](https://github.com/argimenes/mutable-os/tree/a3a2f6c935e5a162b9c242d6070523d6b12a5a8c) was `a3a2f6c935e5a162b9c242d6070523d6b12a5a8c`. Both are documentation candidates. The experimental Semantex review refs were `14835abe5c067633d3a5f1df9430ca47e6a899df` (II-C) and `f698da86d981ab13443b1f9669a622ade1ce7504` (Convergence I). Their Gate A and B integration status is recorded separately in [Alternates](alternates.md). This branch starts from accepted main. The linked candidate design remains TO-BE.

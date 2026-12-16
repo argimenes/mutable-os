@@ -6,6 +6,8 @@ author: Human architect
 
 ## Coherence Cadences and Complexity Compaction
 
+For a batch, Frame, recovery or publication whose scheduling materially affects a named outcome, record its prerequisite, shared resource, permitted deferral or overlap, and retirement or late-delivery rule. Preserve the coherence guarantee and earliest eligible reader. Link the existing cadence passport where it carries the same evidence. [Temporal Economy and Temporal Contract](../ontology/temporal-flow.md)
+
 The human architect introduces the concept of Coherence Cadences as a temporal counterpart to the Nexus Point Principle.
 
 ### The Principle of Temporal Leverage
