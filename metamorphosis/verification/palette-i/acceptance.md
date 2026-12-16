@@ -1,0 +1,16 @@
+# Palette I · Acceptance and consolidation
+
+On 16 December 2026 the Human Architect granted Human Approval III for the qualified Palette I scope. Merge `dac0bf0e1f988f7008a190fd0061983b5133c0d8` preserves prior trunk `25a2292debb4552f42603e040c2991d48c290c84` and review evidence `23f2b9fa1d51d1cf4d03ae3df7c7bb0bb53a6599` as parents. Its tree matches the review head. The runtime and witness source match tested executable `8f7883df84e29c2f02d4be6401a08ffe52b8c53f`. The annotated `palette-i` milestone identifies the accepted consolidated baseline with this record. [Human approval](consolidation.smp) · [Construction review](construction-review.smp)
+
+Stock Flint's selected-text Context Menu opens a Palette with Bold, Italic, Underline and left, center and right alignment. The direct formatting toolbar and other contextual controls retain their roles. The disposable inline witness mounts the same six bound actions. Formatting acts on the captured range and alignment on its TextBlock. Focus changes leave the original target intact while it remains eligible. Revised, hidden and retired sources refuse, and the existing Document writer, history and manual Save govern the outcomes. The walkthrough traces the binding, activation and retirement boundaries. [Stock Flint capture](palette-stock.png) · [Independent host capture](palette-inline.png) · [Implementation walkthrough](implementation.md)
+
+Integration passed the stock Mutable build, Chrysalis and repository TypeScript, Semantica register agreement and structural validation, and Git tree, integrity, diff and link checks. The two Chrome journeys, their work observations and the 21 passing preservation checks retain their exact tested revision and were reused during consolidation. Bold and Center were the representative mutations. One Palette preparation was observed on reveal and zero Palette preparations, mounts or menu discoveries during the closed-menu typing interval. General typing latency and production detachment UX remain outside the qualification. [Qualification](qualification.md) · [Work observations](work.json) · [Preservation results](preservation.tap)
+
+Ovid I remains open for design informed by practical use of the stock controls. Production detachment and reattachment, floating, docking, pinning, juxtaposition, Palette composition, snapping, target following, layout persistence, the Mustering Point and Ovid motion retain their deferred dispositions. [Metamorphic Interface roadmap](../../specifications/metamorphic-interface/roadmap.md#transition-from-persistence)
+
+To try the accepted stock Palette, update your checkout to `palette-i` and launch Mutable from the repository root with `npm --prefix metamorphosis/chrysalis-i run start:mutable`. Open the local URL printed by the launcher, select text in Flint, and right-click inside the selection or press Shift+F10. Choose **Palette**. [Existing launch script](../../chrysalis-i/package.json#L55)
+
+## Glossary
+
+- [Captured invocation](../../ontology/glossary.md#term-captured-invocation) — The original Text occurrence, target, selection and eligible owner version.
+- [Qualification](../../ontology/glossary.md#term-qualification) — Evidence scoped to an exact executable and the exercised workload.
