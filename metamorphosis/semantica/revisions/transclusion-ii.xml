@@ -16,7 +16,7 @@
       bearer="concept:CabinetPersistence" modality="requirement">
     <scope>Saved receiving observations and exact saved Text Originator reads within one Cabinet activation.</scope>
     <when>A verified native installation changes a binding, or a consumer asks for a saved relationship or source.</when>
-    <ensures>The current relation and source data agree with the qualified observed file generations. A newer verified installation supersedes old contributions. Changed files, competing owners and incomplete coverage withhold current data. Saved information describes a verified saved edition independently of unsaved writer state, live offers, leases and permission.</ensures>
+    <ensures>The current relation and exact source data agree with a pinned managed indexed generation and known pending coverage. Pending work may be retried. A newer verified installation supersedes old contributions. Observed changes, competing owners and incomplete coverage withhold current data. Saved information describes a verified saved edition independently of unsaved writer state, live offers, leases and permission.</ensures>
   </assertion>
   <scenario id="TransclusionII.ReferenceReconstitution"
       exercises="assertion:EchoPersistenceByReference assertion:ResidentEchoWriterAuthority" boundary="persistence">
@@ -28,12 +28,12 @@
       exercises="assertion:CabinetSavedTransclusionDiscovery assertion:CurrentSavedTransclusionEdition" boundary="persistence">
     <given>Several previously unloaded saved Documents, equal local Text IDs under different owners and a typed receiving relationship.</given>
     <when>Rebuild explicitly, discover exact inbound and outgoing bindings, read saved annotated Text and repeat after Cabinet reactivation.</when>
-    <ensures>Matches are owner-qualified and equivalent after reconstruction. Incomplete traversal is declared. The source edition is built only when requested, with neither side acquired as a live Document.</ensures>
+    <ensures>Matches are owner-qualified and equivalent after reconstruction. Incomplete traversal is declared. The source edition is retrieved by qualified persistent address without acquiring either side as a live Document.</ensures>
   </scenario>
   <scenario id="TransclusionII.EditionCoherence"
       exercises="assertion:CabinetSavedTransclusionDiscovery assertion:CurrentSavedTransclusionEdition assertion:VerifiedNativeSavedEdition" boundary="coherence">
     <given>Known saved receiving bindings and supported Text Originators in one Cabinet.</given>
-    <when>A stock Save replaces a binding, an external replacement changes the receiver and reconstruction finds a competing source owner.</when>
+    <when>A stock Save replaces a binding, a targeted observation detects a changed receiver and explicit reconstruction finds a competing source owner.</when>
     <ensures>Old inverse matches cease to be current. A stale observed relationship and an ambiguous source are distinguishable from verified current data and a complete empty observation.</ensures>
   </scenario>
 </revision>

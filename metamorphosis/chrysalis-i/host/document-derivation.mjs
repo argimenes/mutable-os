@@ -94,6 +94,7 @@ export async function prepareDocumentDerivation({ folder, registry, cabinet, fro
   const requireCurrentAssets = await verifyRelativeDerivationAssets(folder, saved.key, key, derivative);
   return {
     owner: derivative.owner,
+    image: derivative,
     bytes,
     /** Refuse source or relative binding changes before target installation. */
     admitInstallation() {

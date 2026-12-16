@@ -1,5 +1,7 @@
 # Save a mention and find it in CARDex
 
+This walkthrough records the Standoff Persistence I candidate and correction at their own revisions. The [Native Index Persistence I implementation walkthrough](../native-index-persistence-i/implementation.md) follows the later persistent Block edition and deferred Save journey.
+
 **Observed baseline.** At `bb33423d543a42e639413a019b880c6b75a5cf70`, Flint saved a native letter with two Entity annotations and acknowledged the file. A separately indexed Codex specimen had a Florence occurrence. After closing the native source and opening a new Cabinet activation, CARDex resolved Florence without any saved membership. The retained projector refused the native envelope, and the saved Block edition served exact Block reads through a separate path. [Baseline](baseline.tap) · [Prior observation](../identity-realignment-i/observation.md) · [Saved Block design](../identity-realignment-ii/design.md)
 
 **Approved result.** A scholar who saves a marked letter can find it alongside the historical witness from the Entity's CARDex record, without reopening the letter or enrolling the mark in the Graph. The saved file keeps authority over the authored mark. [Commission](commission.smp#ConfirmedRequirements) · [Standoff Index Principle](../../constitution/principles.md#standoff-index-principle)

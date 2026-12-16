@@ -13,6 +13,8 @@ import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { createServer } from 'node:http';
+import { setTimeout as wait } from 'node:timers/promises';
 import { createInterface } from 'node:readline';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +24,7 @@ import { createApplicationHost } from '../desktop/host.mts';
 import { createDesktopFileService } from '../mutable/cabinet-service.mjs';
 import { createResourceService } from '../mutable/resources.mts';
 import { createFlintFileCommands } from '../mutable/providers/flint-files.mts';
+import { newDocument, makeBlock, relation } from '../application/public.mts';
 import { mediaServices } from '../media/convert.mjs';
 import { cabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 import { createLocalIdentity } from '../host/local-identity.mjs';
@@ -40,11 +43,91 @@ function compareSourceMarks(dbPath, saved) {
   const db = new Database(dbPath, { readonly: true });
   try {
     const rows = db.prepare(`SELECT property,actorGuid,original FROM NativeStandoffProperty
-      WHERE document=? ORDER BY sourceOrder`).all(saved.owner);
-    assert.deepEqual(rows.map(row => row.property), saved.standoff.map(property => property.id));
-    assert.deepEqual(rows.map(row => JSON.parse(row.original)), saved.standoff);
-    return rows;
+      WHERE document=? ORDER BY property COLLATE BINARY`).all(saved.owner);
+    const indexed = new Map(rows.map(row => [row.property, row]));
+    assert.equal(indexed.size, saved.standoff.length);
+    for (const mark of saved.standoff) assert.deepEqual(JSON.parse(indexed.get(mark.id).original), mark);
+    return saved.standoff.map(mark => indexed.get(mark.id));
   } finally { db.close(); }
+}
+
+/** Wait for ordinary background readiness without issuing an explicit retry. */
+async function observeEventually(read, accept) {
+  let result;
+  const until = performance.now() + 10000;
+  do {
+    result = await read();
+    if (accept(result)) return result;
+    await wait(20);
+  } while (performance.now() < until);
+  assert.fail('Background readiness was not established: ' + JSON.stringify(result).slice(0, 800));
+}
+
+/** Sample local HTTP response time for the same read-only Graph dispatch while
+ * the sparse witness runs. The listener and its samples die with the fixture. */
+async function sampleGraphWhileWorking(read, work) {
+  const listener = createServer(async (_, response) => {
+    try { await read(); response.end('read'); }
+    catch { response.statusCode = 500; response.end(); }
+  });
+  listener.listen(0, '127.0.0.1');
+  await once(listener, 'listening');
+  const url = 'http://127.0.0.1:' + listener.address().port;
+  const samples = [];
+  let active = true;
+  const probe = (async () => {
+    do {
+      const started = performance.now();
+      const response = await fetch(url);
+      assert.equal(await response.text(), 'read');
+      samples.push(performance.now() - started);
+      if (active) await wait(5);
+    } while (active);
+  })();
+  try {
+    const value = await work();
+    active = false;
+    await probe;
+    return { ...value, httpSamples: samples.length, httpMaxMs: Math.max(...samples) };
+  } finally {
+    active = false;
+    await probe.catch(() => {});
+    listener.close();
+  }
+}
+
+/** Run just the existing Cabinet dispatch in a disposable process. Once its file
+ * receipt crosses the pipe, kill the process with native publication held. */
+async function interruptAcknowledgedSave(folder, key, expected, image) {
+  const entry = new URL('../mutable/cabinet-service.mjs', import.meta.url).href;
+  const script = `
+    import { createDesktopFileService } from ${JSON.stringify(entry)};
+    const chunks = [];
+    for await (const bytes of process.stdin) chunks.push(bytes);
+    const request = JSON.parse(Buffer.concat(chunks));
+    const files = createDesktopFileService([{ kind: 'cabinet', location: request.folder }], undefined, {
+      beforeNativeCommit: () => new Promise(() => {}),
+    });
+    const [choice] = await files({ op: 'choices' });
+    const { id: root } = await files({ op: 'activate', choice: choice.id, mode: 'open' });
+    const receipt = await files({ op: 'replace', root, key: request.key, expected: request.expected, bytes: request.bytes });
+    console.log(JSON.stringify(receipt));
+    process.stdin.pause();
+    setInterval(() => {}, 1000);
+  `;
+  const child = spawn(process.execPath, ['--experimental-strip-types', '--input-type=module', '--eval', script],
+    { stdio: ['pipe', 'pipe', 'inherit'] });
+  const closed = once(child, 'exit');
+  const output = createInterface({ input: child.stdout });
+  child.stdin.end(JSON.stringify({ folder, key, expected, bytes: JSON.stringify(image) }));
+  try {
+    const [line] = await Promise.race([once(output, 'line'), closed.then(() => { throw Error('Save child exited early'); })]);
+    return JSON.parse(line);
+  } finally {
+    output.close();
+    child.kill('SIGKILL');
+    await closed;
+  }
 }
 
 /** In the same disposable Cabinet, use the production browser to inspect an
@@ -112,6 +195,7 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   const actor = identity.captureWrite(participation, participation).actor;
   const cabinet = randomUUID();
   const otherEntity = randomUUID();
+  const unmentionedEntity = randomUUID();
   const dbPath = path.join(folder, '.mutable', 'mutable.db');
   const externalPath = path.join(scratch, 'External.ink');
   const oldStore = new Database(dbPath);
@@ -122,7 +206,7 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   } finally { auditStore.close(); oldStore.close(); }
   const graph = openFoundation({ vault: folder });
   try {
-    for (const [id, name] of [[sharedEntity, 'Florence'], [otherEntity, 'Michelangelo']]) {
+    for (const [id, name] of [[sharedEntity, 'Florence'], [otherEntity, 'Michelangelo'], [unmentionedEntity, 'No occurrences']]) {
       graph.entities({ op: 'create', id, operationId: randomUUID(), actorGuid: actor.id,
         name, typename: 'Concept' }, () => {}, actor);
     }
@@ -147,15 +231,21 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   } finally { db.close(); }
 
   let failBuild = false, builds = 0;
+  const events = [];
+  let blockCommit, fileStage, deferIntentCleanup;
   function newFileService() {
     const service = createDesktopFileService([
       { kind: 'cabinet', location: folder }, { kind: 'external', location: externalPath },
     ], undefined, {
-      async buildSavedStandoff(bytes, authority) {
-        builds++;
-        if (failBuild) throw Error('Witness could not publish the saved Standoff');
-        const { buildSavedStandoff } = await import('../host/saved-standoff.mjs');
-        return buildSavedStandoff(bytes, authority);
+      observeNativeIndex(event) {
+        events.push(event);
+        if (event.stage === 'preparation') builds++;
+      },
+      nativeFileStage: (stage, key) => fileStage?.(stage, key),
+      beforeNativeCleanup: attempt => deferIntentCleanup?.(attempt),
+      async beforeNativeCommit(attempt) {
+        if (attempt.key === 'Native.ink' && failBuild) throw Error('Witness withheld index publication');
+        if (blockCommit && attempt.key === 'Native.ink') await blockCommit(attempt);
       },
     });
     stores.push(service);
@@ -183,6 +273,10 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   let flint;
   host.register({ key: 'test/flint@1', title: 'Flint witness', start(context) { flint = context; return {}; } });
   await host.launch('test/flint@1');
+  const indexReady = (root, owner, token) => observeEventually(
+    () => call('saved-block', { root, ref: { owner, id: 'text' }, expectedToken: token }),
+    result => result.edition.status === 'current',
+  );
   const key = 'Native.ink';
   const acquire = (filename, create = false) => resources.acquire({
     grant: flint.grant, request: { key: filename, create }, present() {},
@@ -202,10 +296,16 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
     currentFile: () => tab, hasSelection: () => true, async openTab() {},
   }, resources.participants, { async saveLayout() {}, notice() {} }, new AbortController().signal, async () => 'Copy.ink');
   assert.equal(builds, 0, 'ordinary editing and annotation authoring did no saved index work');
+  const smallStart = performance.now();
   await commands.save();
+  const smallReceiptMs = performance.now() - smallStart;
   assert.equal(lease.dirty, false);
   const native = JSON.parse(await fs.readFile(path.join(folder, key), 'utf8'));
   assert.equal(native.standoff.length, 2);
+  await indexReady(activeRoot, native.owner);
+  await observeEventually(() => fs.readdir(path.join(folder, '.mutable/native-index-pending')), entries => !entries.length);
+  console.log(JSON.stringify({ scenario: 'small', receiptMs: smallReceiptMs,
+    readyMs: performance.now() - smallStart, stages: events.slice() }));
   await client.release(true);
   await resources.release(activation);
   files.releaseSession();
@@ -216,7 +316,15 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   const inspectEntity = recordId => call('knowledge-inspect', {
     root, ticket, cabinet, kind: 'entities', recordId, savedSources: true,
   });
+  const coldStart = events.length;
   const result = await inspectEntity(sharedEntity);
+  const descriptor = await call('saved-block', { root, ref: { owner: native.owner, id: native.root } });
+  const fragment = await call('saved-block', { root, ref: { owner: native.owner, id: native.standoff[0].segments[0].block },
+    annotated: true, interval: { start: 2, end: 10 } });
+  assert.equal(descriptor.block.type, 'core/document@1');
+  assert.equal('text' in descriptor.block, false);
+  assert.equal(fragment.block.text, 'Florence');
+  assert.equal(events.length, coldStart, 'ordinary reopened queries did no preparation, recovery or enumeration');
   assert.equal(result.status, 'resolved');
   assert.deepEqual(await fs.readFile(path.join(folder, historicalName)), historical);
   const expected = native.standoff.find(property => property.value.id === sharedEntity).id;
@@ -270,6 +378,7 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   assert.notEqual(copy.owner, native.owner);
   assert.deepEqual(copy.standoff.map(mark => [mark.id, mark.segments[0].block]),
     native.standoff.map(mark => [mark.id, mark.segments[0].block]));
+  await indexReady(editingRoot, copy.owner);
   assert.equal(compareSourceMarks(dbPath, copy).length, 2);
 
   // Adopt a verified external native image under its own owner. An extension
@@ -283,6 +392,7 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   const externalChoice = (await call('choices')).find(entry => entry.kind === 'external');
   const selection = await call('external', { choice: externalChoice.id });
   await call('adopt', { root: editingRoot, source: selection.source, key: 'Adopted.ink', bytes: selection.text });
+  await indexReady(editingRoot, external.owner);
   assert.equal(compareSourceMarks(dbPath, external).length, 1);
   assert.equal(await fs.readFile(externalPath, 'utf8'), selection.text);
 
@@ -306,7 +416,7 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   assert.equal(incomplete.rows.some(row => row.document === native.owner), false);
   assert.equal(incomplete.rows.some(row => row.document === copy.owner), true);
   failBuild = false;
-  const recovered = (await discover(otherEntity)).savedSources;
+  const recovered = (await observeEventually(() => discover(otherEntity), result => result.savedSources.coverage === 'current')).savedSources;
   assert.equal(recovered.coverage, 'current');
   assert.equal(recovered.rows.find(row => row.document === native.owner).startGap, 16);
   assert.equal(compareSourceMarks(dbPath, updated).length, 1);
@@ -327,6 +437,7 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   await commands.save();
   const multiple = JSON.parse(await fs.readFile(path.join(folder, key), 'utf8'));
   assert.equal(multiple.standoff[0].segments.length, 2);
+  await indexReady(editingRoot, native.owner);
   const rangeCoverage = await call('knowledge-standoff-read', {
     root: editingRoot, ticket: editingTicket, cabinet,
     query: { kind: 'saved-native-range', document: native.owner, block, start: 0, end: 27 },
@@ -337,15 +448,175 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   assert.equal(multipleRef.property, second.id);
   assert.equal(multipleRef.coordinate, null);
 
+  // The same disposable Cabinet supplies the anthology-scale sparse-edit witness.
+  const large = newDocument('native-index-anthology', '');
+  large.blocks.push(...Array.from({ length: 1198 }, (_, index) =>
+    makeBlock(`chapter-${index}`, 'core/text@1', {
+      text: `Chapter ${index} · Firenze and the Archivio. ` +
+        'A letter recorded in Florence, with the original emphases retained. '.repeat(37 + index % 5),
+    })));
+  large.relations.push(...large.blocks.slice(2).map((block, index) =>
+    relation(`rel-${block.id}`, 'owned', 'content', large.root, large.owner, block.id, index + 1)));
+  large.standoff.push({ id: 'unchanged-mark', type: 'mutable/entity-reference@1', meta: {},
+    value: cabinetKnowledgeTarget(cabinet, 'entities', sharedEntity),
+    segments: [{ id: 'range-B', block: 'chapter-1100', anchor: { kind: 'range', start: 0, end: 7 } }] });
+  const largeBytes = JSON.stringify(large);
+  const largeStart = performance.now();
+  const largeReceipt = await call('replace', { root: editingRoot, key: 'Anthology.ink', bytes: largeBytes, expected: null });
+  const largeAckMs = performance.now() - largeStart;
+  await indexReady(editingRoot, large.owner, largeReceipt.token);
+  const largeReadyMs = performance.now() - largeStart;
+  const comparison = new Database(dbPath);
+  const unaffected = () => ({
+    block: comparison.prepare("SELECT * FROM NativeBlock WHERE document=? AND block='chapter-1100'").get(large.owner),
+    mark: comparison.prepare("SELECT * FROM NativeStandoffProperty WHERE document=? AND property='unchanged-mark'").get(large.owner),
+  });
+  try {
+    const before = unaffected();
+    large.rev++;
+    large.blocks.find(block => block.id === 'chapter-0').data.text += ' Final note.';
+    large.standoff.unshift({ id: 'new-mark-A', type: 'mutable/entity-reference@1', meta: {},
+      value: cabinetKnowledgeTarget(cabinet, 'entities', otherEntity),
+      segments: [{ id: 'range-A', block: 'chapter-0', anchor: { kind: 'range', start: 0, end: 7 } }] });
+    const start = performance.now();
+    const eventStart = events.length;
+    const response = await sampleGraphWhileWorking(async () =>
+      assert.equal((await discover(sharedEntity)).status, 'resolved'), async () => {
+      const sparse = await call('replace', { root: editingRoot, key: 'Anthology.ink',
+        bytes: JSON.stringify(large), expected: largeReceipt.token });
+      const sparseAckMs = performance.now() - start;
+      await indexReady(editingRoot, large.owner, sparse.token);
+      return { sparseAckMs, sparseReadyMs: performance.now() - start };
+    });
+    assert.deepEqual(unaffected(), before);
+    const stages = events.slice(eventStart);
+    const delta = stages.find(event => event.stage === 'publication');
+    assert.deepEqual(delta.changedBlocks, ['chapter-0']);
+    assert.equal(delta.markWrites, 1);
+    assert.equal(delta.ftsWrites, 2);
+    assert.equal(stages.some(event => event.stage === 'file-recovery'), false);
+    const hit = comparison.prepare(`SELECT b.block FROM NativeBlockSearch s JOIN NativeBlock b ON b.id=s.rowid
+      WHERE NativeBlockSearch MATCH 'Archivio' AND b.document=? AND b.block='chapter-1100'`).get(large.owner);
+    assert.equal(hit.block, 'chapter-1100');
+    console.log(JSON.stringify({ scenario: 'sparse', blocks: large.blocks.length, wireBytes: Buffer.byteLength(largeBytes),
+      largeAckMs, largeReadyMs, ...response,
+      heapBytes: process.memoryUsage().heapUsed, delta, stages }));
+  } finally { comparison.close(); }
+
+  // A valid native destination remains writable when its private intent area is
+  // unavailable. Hold publication until the real Flint checkpoint has advanced.
+  const intentDir = path.join(folder, '.mutable/native-index-pending');
+  await observeEventually(() => fs.readdir(intentDir), entries => !entries.length);
+  const intentBackup = intentDir + '-witness';
+  await fs.rename(intentDir, intentBackup);
+  await fs.writeFile(intentDir, 'This is deliberately not a directory.');
+  let entered, release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const staged = new Promise(resolve => { entered = resolve; });
+  blockCommit = async attempt => { entered(attempt); await gate; };
+  const priorToken = current.captureForDerivation().token;
+  const live = current.editor(current.first);
+  live.dispatch({ kind: 'replace', start: live.length, end: live.length, text: ' intact.' }, live.revision);
+  const failedIntentStart = performance.now();
+  let enteredAck, releaseAck;
+  const atAck = new Promise(resolve => { enteredAck = resolve; });
+  const heldAck = new Promise(resolve => { releaseAck = resolve; });
+  fileStage = async (stage, filename) => {
+    if (stage === 'ack' && filename === key) { enteredAck(); await heldAck; }
+  };
+  try {
+    const saving = commands.save();
+    await atAck;
+    live.dispatch({ kind: 'replace', start: live.length, end: live.length, text: ' later edit.' }, live.revision);
+    releaseAck();
+    await saving;
+    const actual = await fs.readFile(path.join(folder, key), 'utf8');
+    const checkpoint = current.captureForDerivation().token;
+    assert.notEqual(checkpoint, priorToken);
+    assert.equal((await import('node:crypto')).createHash('sha256').update(actual).digest('hex'), checkpoint);
+    assert.equal(current.dirty, true);
+    assert.match(actual, /intact\./);
+    assert.equal(actual.includes('later edit'), false);
+    assert.equal((await staged).durable, false);
+    const empty = (await discover(unmentionedEntity)).savedSources;
+    assert.deepEqual([empty.coverage, empty.rows.length], ['partial', 0]);
+    assert.equal((await call('saved-block', { root: editingRoot, ref: { owner: native.owner, id: block },
+      expectedToken: checkpoint })).block, undefined);
+    await fs.unlink(intentDir);
+    await fs.rename(intentBackup, intentDir);
+    release();
+    await indexReady(editingRoot, native.owner, checkpoint);
+    console.log(JSON.stringify({ scenario: 'failed-intent', token: checkpoint, readyMs: performance.now() - failedIntentStart,
+      emptyCoverage: empty.coverage, authoredBytes: Buffer.byteLength(actual) }));
+  } finally {
+    release();
+    releaseAck();
+    fileStage = undefined;
+    blockCommit = undefined;
+  }
+
+  // Publish the later edit but interrupt cleanup: a new host must settle a
+  // surviving exact intent from the committed head, without a second SQL delta.
+  let cleanupReached;
+  const cleanup = new Promise(resolve => { cleanupReached = resolve; });
+  deferIntentCleanup = attempt => {
+    if (attempt.key !== key) return;
+    cleanupReached(attempt);
+    throw Error('Witness withheld durable intent cleanup');
+  };
+  await commands.save();
+  const completed = await cleanup;
+  const writesBeforeRecovery = events.filter(event => event.stage === 'publication').length;
+
   await reopened.release(true);
   await resources.release(resumed);
   files.releaseSession();
-  // Simulate an older saved file with no native index row on the disposable copy.
-  const withoutCopy = new Database(dbPath);
-  try {
-    withoutCopy.pragma('foreign_keys = ON');
-    assert.equal(withoutCopy.prepare('DELETE FROM NativeStandoffSource WHERE document = ?').run(copy.owner).changes, 1);
-  } finally { withoutCopy.close(); }
+  deferIntentCleanup = undefined;
+  files = newFileService();
+  const { id: recoveryRoot } = await call('activate', { choice: choice.id, mode: 'open' });
+  await indexReady(recoveryRoot, native.owner, completed.token);
+  await observeEventually(() => fs.readdir(intentDir), entries => !entries.length);
+  assert.equal(events.filter(event => event.stage === 'publication').length, writesBeforeRecovery,
+    'reopening a committed intent must not rewrite its rows');
+  await call('release-root', { root: recoveryRoot });
+
+  // Interrupt before publishing a subsequent saved image. Its durable intent
+  // identifies the one binding a new host must recover after activation.
+  const pendingImage = JSON.parse(await fs.readFile(path.join(folder, key), 'utf8'));
+  pendingImage.rev++;
+  pendingImage.blocks.find(row => row.id === block).data.text += ' after restart.';
+  const interruptedReceipt = await interruptAcknowledgedSave(folder, key, completed.token, pendingImage);
+  assert.equal(interruptedReceipt.durability, 'file-and-directory-sync');
+  assert.equal((await fs.readdir(intentDir)).filter(name => name.endsWith('.json')).length, 1);
+  const eventCount = events.length;
+  files = newFileService();
+  const { id: restarted } = await call('activate', { choice: choice.id, mode: 'open' });
+  await indexReady(restarted, native.owner, interruptedReceipt.token);
+  await observeEventually(() => fs.readdir(intentDir), entries => !entries.length);
+  assert.deepEqual(events.slice(eventCount).filter(event => event.stage === 'file-recovery').map(event => event.key), [key]);
+  await call('release-root', { root: restarted });
+
+  // An acknowledged file can also survive without a durable trace of its gap.
+  // After a real termination, reopen directly and recover only on targeted load.
+  pendingImage.rev++;
+  pendingImage.blocks.find(row => row.id === block).data.text += ' unrecorded.';
+  await fs.rename(intentDir, intentBackup);
+  await fs.writeFile(intentDir, 'Intent directory intentionally unavailable.');
+  const unrecorded = await interruptAcknowledgedSave(folder, key, interruptedReceipt.token, pendingImage);
+  await fs.unlink(intentDir);
+  await fs.rename(intentBackup, intentDir);
+  files = newFileService();
+  const { id: afterLoss } = await call('activate', { choice: choice.id, mode: 'open' });
+  const exactAfterLoss = await call('saved-block', { root: afterLoss, ref: { owner: native.owner, id: block },
+    expectedToken: unrecorded.token, annotated: true });
+  assert.equal(exactAfterLoss.edition.indexedToken, interruptedReceipt.token);
+  assert.equal(exactAfterLoss.block, undefined);
+  assert.equal((await call('read', { root: afterLoss, key })).token, unrecorded.token);
+  await indexReady(afterLoss, native.owner, unrecorded.token);
+  await observeEventually(() => fs.readdir(intentDir), entries => !entries.length);
+  await call('release-root', { root: afterLoss });
+  console.log(JSON.stringify({ scenario: 'interruption', killedAfterReceipt: true,
+    survivingIntent: interruptedReceipt.token, unrecordedTargetedRecovery: unrecorded.token }));
   if (process.env.SPI_BROWSER === '1') {
     await openStockCardexAfterRestart(folder, path.join(scratch, 'Browser Settings'));
   } else {

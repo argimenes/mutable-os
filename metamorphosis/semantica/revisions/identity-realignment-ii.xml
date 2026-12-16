@@ -15,7 +15,7 @@
       bearer="concept:CabinetPersistence" modality="requirement">
     <scope>Stock Cabinet publication and exact reading of derived saved Block editions.</scope>
     <when>A native save or explicit verified retry offers a file generation for indexing.</when>
-    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads remain independent of residency and mutation grants.</ensures>
+    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads pin the persistent head and addressed rows in one transaction, independently of residency and mutation grants. Known pending newer generations withhold older exact results and can be retried.</ensures>
   </assertion>
   <scenario id="IdentityRealignmentII.LegacyAndCanonicalRoot"
       exercises="assertion:NativeCanonicalRootCompatibility" boundary="identity">

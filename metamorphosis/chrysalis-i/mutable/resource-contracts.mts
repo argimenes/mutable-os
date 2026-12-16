@@ -72,7 +72,7 @@ interface CabinetReplies {
     /** Current, stale or unavailable coverage. */ edition: SavedEditionCoverage;
     /** Exact requested data when present in the current edition. */ block?: RetrievedBlock | RetrievedBlockDescriptor;
   };
-  /** Coverage after an explicit build from a verified stored generation. */ 'retry-saved-edition': SavedEditionCoverage;
+  /** Coverage after offering a verified generation to background publication. */ 'retry-saved-edition': SavedEditionCoverage;
   /** Coverage of an explicit inventory of saved native Transclusion. */ 'rebuild-transclusion-index': SavedTransclusionCoverage;
   /** Observed receiving relationships with source and generation status. */ 'saved-transclusions': SavedTransclusionDiscovery;
   /** Exact supported saved Text from the verified source edition. */ 'saved-originator': SavedOriginatorRead;
@@ -105,6 +105,15 @@ interface SavedTransclusionScope {
   /** Cabinet namespace against which owner identities are interpreted. */ scope: string;
 }
 interface SavedTransclusionRequests {
+  /** Read one descriptor or an annotated interval within the qualified saved TextBlock. */
+  'saved-block': {
+    root: string;
+    ref: Ref;
+    annotated?: boolean;
+    expectedToken?: string;
+    /** Half-open gaps in Unicode scalars from the named Block's start. */
+    interval?: { start: number; end: number };
+  };
   /** Capture coverage by explicit traversal of the selected Cabinet. */
   'rebuild-transclusion-index': SavedTransclusionScope & {
     /** Maximum entries to classify in this request. An omitted value uses the host default. */

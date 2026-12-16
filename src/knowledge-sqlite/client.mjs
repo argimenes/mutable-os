@@ -11,12 +11,18 @@ export async function openSqliteFoundation(options) {
   // Selector readers open an existing DB only. They neither establish a Vault
   // nor acquire a writer/indexing lease, so they must not scan its documents.
   if(configuration.entityReader && (!configuration.readOnly || configuration.initialize))throw Error('Entity readers must be read-only');
+  const nativePreparation = configuration.nativePreparation === true;
+  if (nativePreparation && (!configuration.readOnly || configuration.initialize || configuration.restoreFrom))
+    throw Error('Native preparation borrows an existing read-only Cabinet');
   let releaseScope;
-  if(!configuration.entityReader){
+  if(!configuration.entityReader && !nativePreparation){
    for(let attempt=0;;attempt++){try{releaseScope=lockVaultEstablishment();break;}catch(e){if(!['EAGAIN','EWOULDBLOCK'].includes(e.code)||attempt>=100)throw e;await new Promise(resolve=>setTimeout(resolve,20));}}
    try{inspectVaultScope(configuration.vault);}catch(e){releaseScope();throw e;}
   }
-  let worker;try{worker = new Worker(path.join(path.dirname(fileURLToPath(import.meta.url)), 'worker.mjs'), { workerData: {...configuration,scopeValidated:true} });}catch(e){releaseScope?.();throw e;}
+  let worker;try{worker = new Worker(nativePreparation ? new URL('../../metamorphosis/chrysalis-i/host/native-index-worker.mjs', import.meta.url) : path.join(path.dirname(fileURLToPath(import.meta.url)), 'worker.mjs'), {
+    workerData: {...configuration,scopeValidated:true},
+    ...(nativePreparation && { execArgv: process.execArgv.filter(arg => !arg.startsWith('--input-type')) }),
+  });}catch(e){releaseScope?.();throw e;}
   const pending = new Map(); let next = 0, pendingBytes = 0, dead = false, closing = false, startup, unlock;
   let readyResolve, readyReject;
   const ready = new Promise((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
@@ -40,17 +46,23 @@ export async function openSqliteFoundation(options) {
     if (message.startupError) { fail(Error(message.startupError)); return; }
     const task = pending.get(message.id); if (!task) return;
     pending.delete(message.id); pendingBytes -= task.byteSize; clearTimeout(task.timer);
+    if (nativePreparation && !pending.size && !closing) worker.unref();
     if (message.error) task.reject(Error(message.error)); else task.resolve(message.value);
   });
   try { await ready; } catch (e) { await worker.terminate(); throw e; } finally { releaseScope?.(); }
+  if (nativePreparation) worker.unref();
   const request = (operation, directory, payload) => {
     if (dead || closing) return Promise.reject(Error('SQLite worker is closed'));
     if (pending.size >= 32) return Promise.reject(Error('SQLite worker queue is full'));
-    const byteSize=payload?.bytes?.byteLength??0;
-    if(byteSize>20*1024*1024||pendingBytes+byteSize>40*1024*1024)return Promise.reject(Error('Saved indexing byte budget exceeded'));
+    const byteSize = nativePreparation ? payload?.encodedBytes ?? 0 : payload?.bytes?.byteLength ?? 0;
+    if (nativePreparation && (!Number.isSafeInteger(byteSize) || byteSize < 0 ||
+        pending.size || byteSize > 64 * 1024 * 1024))
+      return Promise.reject(Error('Native preparation exceeds the single stock-request budget'));
+    if(!nativePreparation && (byteSize>20*1024*1024||pendingBytes+byteSize>40*1024*1024))return Promise.reject(Error('Saved indexing byte budget exceeded'));
     return new Promise((resolve, reject) => {
       const id = ++next, timer = setTimeout(() => { fail(Error('SQLite operation timed out; outcome may be unknown, inspect before retrying')); void worker.terminate(); }, timeoutMs);
       pendingBytes+=byteSize;pending.set(id, { resolve, reject, timer, byteSize });
+      if (nativePreparation) worker.ref();
       try {worker.postMessage({ id, operation, directory, payload });}
       catch(e){pending.delete(id);pendingBytes-=byteSize;clearTimeout(timer);reject(e);}
     });
@@ -64,6 +76,7 @@ export async function openSqliteFoundation(options) {
   };
   return {
     // Internal host capabilities; not exposed through a browser/request route.
+    prepareNativeDelta: (payload, signal) => cancellable('prepare-native-delta', payload, signal),
     inventory:()=>request('inventory'),resourceProjection:resourceId=>request('resource-projection',undefined,{resourceId}),
     cache:(payload,signal)=>cancellable('cache',payload,signal),
     cardex:(payload,signal)=>cancellable('cardex',payload,signal),

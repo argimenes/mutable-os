@@ -9,8 +9,9 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { setTimeout as wait } from 'node:timers/promises';
 import { createDesktopFileService } from '../mutable/cabinet-service.mjs';
-import { createLoom, createResolver, indexSavedBlocks, makeBlock, newDocument, relation } from '../application/public.mts';
+import { createLoom, createResolver, makeBlock, newDocument, relation } from '../application/public.mts';
 import { mediaServices, editionProperties } from '../media/convert.mjs';
 import { blockBindingType } from '../extensions/block-binding.mts';
 import { cabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
@@ -44,6 +45,18 @@ async function openFixture(t, options) {
   };
   const services = mediaServices();
   return { cabinet, call, directory, files, choice, storage, resolver: createResolver({ storage, ...services }), ...services };
+}
+
+/** A file receipt no longer includes index readiness. Wait on the normal exact
+ * read as a separate observation in these compatibility witnesses. */
+async function readCurrentBlock(read, token) {
+  const until = performance.now() + 8000;
+  do {
+    const result = await read();
+    if (result.block && (!token || result.edition.token === token)) return result;
+    await wait(20);
+  } while (performance.now() < until);
+  assert.fail('The exact persistent Block did not become available');
 }
 
 /** Reuse the stock resource service and Application grant for the command witness.
@@ -127,12 +140,12 @@ test('native Save As captures a dirty revision and installs an independent deriv
   }, new AbortController().signal, async () => 'copy.ink');
   await flint.saveAs();
   assert.deepEqual(opened, [{ key: 'copy.ink' }]);
-  assert.deepEqual(notices, ['Saved copy.ink']);
+  assert.deepEqual(notices, ['Saved copy.ink · saved search not current']);
   const installed = await storage.read('copy.ink');
   const wire = JSON.parse(installed.bytes);
-  const saved = await resources.transport.call('saved-block', {
+  const saved = await readCurrentBlock(() => resources.transport.call('saved-block', {
     root: active.id, ref: { owner: wire.owner, id: 'text' }, annotated: true,
-  });
+  }), installed.token);
   assert.equal(saved.edition.status, 'current');
   assert.equal(saved.block.text, 'Edited Saved source');
   assert.equal(wire.root, wire.owner);
@@ -163,27 +176,27 @@ test('native Save As captures a dirty revision and installs an independent deriv
 test('verified stock saves isolate qualified editions and allow a failed or superseded build to recover', async t => {
   let fail = false, hold, started;
   const { call, storage } = await openFixture(t, {
-    async buildSavedEdition(bytes, registry, writer) {
+    async beforeNativeCommit(attempt) {
       if (fail) throw Error('Fixture publication refusal');
-      if (bytes.includes('delayed A')) {
+      if (hold && attempt.key === 'a.ink') {
         started();
         await hold;
       }
-      return indexSavedBlocks(bytes, registry, writer);
     },
   });
   const a = await storage.replace('a.ink', null, JSON.stringify(legacyDocument('A', 'A text')));
   const b = await storage.replace('b.ink', null, JSON.stringify(legacyDocument('B', 'B text')));
   const read = owner => call('saved-block', { ref: { owner, id: 'text' }, annotated: true });
-  assert.equal((await read('A')).block.text, 'A text');
-  assert.equal((await read('B')).block.text, 'B text');
+  assert.equal((await readCurrentBlock(() => read('A'), a.token)).block.text, 'A text');
+  assert.equal((await readCurrentBlock(() => read('B'), b.token)).block.text, 'B text');
   fail = true;
   const changed = await storage.replace('a.ink', a.token, JSON.stringify(legacyDocument('A', 'A updated')));
   assert.equal((await storage.read('a.ink')).token, changed.token);
-  assert.equal(changed.edition.status, 'stale');
+  assert.equal(changed.edition.status, 'unavailable');
   assert.equal((await read('A')).block, undefined);
   fail = false;
-  assert.equal((await call('retry-saved-edition', { key: 'a.ink', owner: 'A', token: changed.token })).status, 'current');
+  await call('retry-saved-edition', { key: 'a.ink', owner: 'A', token: changed.token });
+  await readCurrentBlock(() => read('A'), changed.token);
   let release;
   hold = new Promise(resolve => { release = resolve; });
   const building = new Promise(resolve => { started = resolve; });
@@ -193,7 +206,7 @@ test('verified stock saves isolate qualified editions and allow a failed or supe
   const final = await storage.replace('a.ink', superseding.token, JSON.stringify(legacyDocument('A', 'Latest A')));
   release();
   assert.notEqual((await delayed).edition.status, 'current');
-  assert.equal((await read('A')).block.text, 'Latest A');
+  assert.equal((await readCurrentBlock(() => read('A'), final.token)).block.text, 'Latest A');
   assert.equal((await read('A')).edition.token, final.token);
   assert.equal((await read('B')).edition.token, b.token);
 });

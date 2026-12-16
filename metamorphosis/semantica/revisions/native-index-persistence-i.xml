@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Block: ../../ontology/glossary.md#concept-block.
+     Bounded work: ../../ontology/glossary.md#term-bounded-work. -->
+<revision id="NativeIndexPersistenceI" language="Semantica" version="0.3.1-experimental"
+    baseline="bd95cc2b571f4392802e30bbf235470b303ed093">
+  <assertion id="ManagedNativeIndexEconomy"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence"
+      bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Persistent derived native Documents, Blocks, Text pages and Standoff in one managed Cabinet.</scope>
+    <when>A managed native file has acknowledged, a reader opens an indexed Cabinet, or a consumer reads an addressed saved Block or fragment.</when>
+    <ensures>Reuse admitted content for background preparation. Compare the affected owner's persisted inputs and mutate only changed derived records plus the complete Document head. Read persisted heads, requested pages and eligible postings without routine Cabinet traversal, corpus validation or Document reconstruction. Preserve unmarked Block addressability, exact recorded generations and independent canonical Graph and Audit.</ensures>
+  </assertion>
+  <scenario id="NativeIndexPersistenceI.Reopen"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:SavedEntityCorpusDiscovery assertion:VerifiedNativeSavedEdition" boundary="persistence">
+    <given>A small native Save and retained historical mention in one disposable Cabinet.</given>
+    <when>Reopen the managed Cabinet and request membership, a descriptor and a qualified fragment.</when>
+    <ensures>Return native and historical identities, an unmarked descriptor and the exact scalar fragment without ordinary recursive enumeration or Document rebuilding.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Sparse"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource" boundary="persistence">
+    <given>A multi-Block anthology with an unaffected mark whose file ordinal can shift.</given>
+    <when>Change one TextBlock and insert an earlier mark in the saved Property array.</when>
+    <ensures>Mutate just the changed Block, applicable pages, mark and search entries. Keep equal rows and scope foreground acknowledgement separately from publication.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Interruption"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation" boundary="persistence">
+    <given>A writable managed native binding and an unavailable secondary intent store.</given>
+    <when>Save, observe the pending generation, and interrupt recoverable publication boundaries.</when>
+    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation.</ensures>
+  </scenario>
+</revision>

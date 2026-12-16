@@ -69,7 +69,7 @@ export async function localFolder(directory, atStage = async () => {}) {
      * token, then link for exclusive creation or rename for replacement. A caller's
      * optional admission check runs synchronously at installation, after preparation.
      * Once admitted, sync and acknowledge according to the existing storage contract. */
-    replace(key, expected, bytes, admitInstallation) {
+    replace(key, expected, bytes, admitInstallation, prepareInstallation) {
       return queue(key, async () => {
         const target = await resolveRegularFile(key);
         const directory = path.dirname(target);
@@ -90,6 +90,10 @@ export async function localFolder(directory, atStage = async () => {}) {
           if ((existing?.token ?? null) !== expected) {
             throw storageError('conflict', 'Destination changed on disk');
           }
+          const token = hashFileContents(bytes);
+          // Hold the actual binding reservation across optional projection accounting.
+          // Its caller handles secondary failures independently of native admission.
+          if (prepareInstallation) await prepareInstallation({ expected, token, previous: existing });
           await atStage('replace', key);
           admitInstallation?.();
           if (expected === null) {
@@ -114,7 +118,7 @@ export async function localFolder(directory, atStage = async () => {}) {
           } finally {
             await directoryHandle.close();
           }
-          return { token: hashFileContents(bytes), durability: 'file-and-directory-sync' };
+          return { token, durability: 'file-and-directory-sync' };
         } catch (error) {
           if (installed) {
             throw storageError(

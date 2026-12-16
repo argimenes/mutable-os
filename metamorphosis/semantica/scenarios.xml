@@ -1500,11 +1500,11 @@
   <scenario id="TransclusionII.CabinetReconstruction" exercises="assertion:CabinetSavedTransclusionDiscovery assertion:CurrentSavedTransclusionEdition" boundary="persistence" origin="revisions/transclusion-ii.xml#TransclusionII.CabinetReconstruction">
     <given>Several previously unloaded saved Documents, equal local Text IDs under different owners and a typed receiving relationship.</given>
     <when>Rebuild explicitly, discover exact inbound and outgoing bindings, read saved annotated Text and repeat after Cabinet reactivation.</when>
-    <ensures>Matches are owner-qualified and equivalent after reconstruction. Incomplete traversal is declared. The source edition is built only when requested, with neither side acquired as a live Document.</ensures>
+    <ensures>Matches are owner-qualified and equivalent after reconstruction. Incomplete traversal is declared. The source edition is retrieved by qualified persistent address without acquiring either side as a live Document.</ensures>
   </scenario>
   <scenario id="TransclusionII.EditionCoherence" exercises="assertion:CabinetSavedTransclusionDiscovery assertion:CurrentSavedTransclusionEdition assertion:VerifiedNativeSavedEdition" boundary="coherence" origin="revisions/transclusion-ii.xml#TransclusionII.EditionCoherence">
     <given>Known saved receiving bindings and supported Text Originators in one Cabinet.</given>
-    <when>A stock Save replaces a binding, an external replacement changes the receiver and reconstruction finds a competing source owner.</when>
+    <when>A stock Save replaces a binding, a targeted observation detects a changed receiver and explicit reconstruction finds a competing source owner.</when>
     <ensures>Old inverse matches cease to be current. A stale observed relationship and an ambiguous source are distinguishable from verified current data and a complete empty observation.</ensures>
   </scenario>
   <scenario id="TransclusionIII.MountedSourceDelivery" exercises="assertion:MountedResidentTextEcho assertion:ResidentEchoConnection" boundary="coherence" origin="revisions/transclusion-iii.xml#TransclusionIII.MountedSourceDelivery">
@@ -1581,5 +1581,20 @@
     <given>Initial discovery is complete. The target Entity may have no matching indexed source at the saved filename.</given>
     <when>A file Save is acknowledged while binding verification or derived publication is unavailable.</when>
     <ensures>The file acknowledgement stands. Discovery withholds stale native rows and discloses incomplete coverage even on an empty page. Subsequent demand can verify and publish the exact acknowledged generation.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Reopen" exercises="assertion:ManagedNativeIndexEconomy assertion:SavedEntityCorpusDiscovery assertion:VerifiedNativeSavedEdition" boundary="persistence" origin="revisions/native-index-persistence-i.xml#NativeIndexPersistenceI.Reopen">
+    <given>A small native Save and retained historical mention in one disposable Cabinet.</given>
+    <when>Reopen the managed Cabinet and request membership, a descriptor and a qualified fragment.</when>
+    <ensures>Return native and historical identities, an unmarked descriptor and the exact scalar fragment without ordinary recursive enumeration or Document rebuilding.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Sparse" exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource" boundary="persistence" origin="revisions/native-index-persistence-i.xml#NativeIndexPersistenceI.Sparse">
+    <given>A multi-Block anthology with an unaffected mark whose file ordinal can shift.</given>
+    <when>Change one TextBlock and insert an earlier mark in the saved Property array.</when>
+    <ensures>Mutate just the changed Block, applicable pages, mark and search entries. Keep equal rows and scope foreground acknowledgement separately from publication.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Interruption" exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation" boundary="persistence" origin="revisions/native-index-persistence-i.xml#NativeIndexPersistenceI.Interruption">
+    <given>A writable managed native binding and an unavailable secondary intent store.</given>
+    <when>Save, observe the pending generation, and interrupt recoverable publication boundaries.</when>
+    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation.</ensures>
   </scenario>
 </scenarios>

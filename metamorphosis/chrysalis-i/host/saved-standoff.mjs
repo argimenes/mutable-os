@@ -24,8 +24,12 @@ const entityTypes = new Set(readableTypes(editionProperties.entityReference));
  * Blocks still supplies one Property identity and both extents in its JSON.
  */
 export function buildSavedStandoff(bytes, cabinet) {
-  const file = parseFile(bytes, 'document');
-  const textLengths = new Map();
+  return projectAdmittedStandoff(parseFile(bytes, 'document'), cabinet);
+}
+
+/** Project the admitted wire image without rereading or parsing its bytes. The native
+ * worker already knows each TextBlock's scalar length and does not encode array ordinal. */
+export function projectAdmittedStandoff(file, cabinet, textLengths = new Map(), persisted = false) {
   const blocks = new Map(file.blocks.map(block => [block.id, block]));
   const sourceIds = new Set();
   let rangeOmissions = 0;
@@ -54,7 +58,7 @@ export function buildSavedStandoff(bytes, cabinet) {
     if (isEntityReference && !extent) rangeOmissions++;
     const authoredActor = property.createdByActorGuid ?? property.meta?.createdByActorGuid;
     return {
-      property: property.id, typename: property.type, sourceOrder: order,
+      property: property.id, typename: property.type, sourceOrder: persisted ? 0 : order,
       isEntityReference: Number(isEntityReference),
       targetEntityGuid, actorGuid: isLocalEntityGuid(authoredActor) ? authoredActor : null,
       block: extent?.block ?? null,
