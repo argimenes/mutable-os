@@ -4,8 +4,11 @@
 
 ## Human approval gates
 
-1. **Requirements.** The assistant states its understanding of the architect's requirements in plain English, including any material uncertainty. Architectural design starts after the Human Architect explicitly confirms that understanding. Use the existing interpretation and acknowledgement acts to record the exchange and cite the human decision.
-2. **Qualification.** Before commissioning qualification work, present the proposed methods, extent, deliverables and exclusions. Record the Human Architect's explicit approval of that plan using `qualification-authorisation`. Carry out the approved work. Return material scope changes for human approval before either party proceeds with them.
+1. **Human Approval I — Requirements.** The Architectural Assistant states its understanding in plain English and surfaces material uncertainty. The Human Architect confirms the interpretation and requirements before design. Codex Agent acknowledges the confirmed meaning in Semanticate, cites the decision and investigates actual behaviour.
+2. **Human Approval II — Implementation design.** Codex Agent submits the proposed boundaries and contracts, algorithms, timelines, data residency, economic obligations and qualification plan. Use a proposal and review-request. Stop before construction until the Human Architect explicitly approves the design and the decision is conveyed in Semanticate. Ordinary local implementation choices remain with Codex Agent. Material changes to approved algorithms, data structures or residency, public contracts, identity, authority, scope or qualification require a fresh decision before proceeding.
+3. **Human Approval III — Acceptance.** Review actual code independently against the approved meaning, engineering strategy and qualification evidence. Record material deviations and limitations. The Human Architect accepts the reviewed result before any authorised consolidation.
+
+**Explicit qualification authorisation** remains required. Present the methods, extent, deliverables and exclusions before commissioning qualification. Record the decision using `qualification-authorisation`. The Human Architect may approve qualification alongside the design and must state that approval explicitly. Return changes to its approved scope for decision. [Design disclosure](../constitution/human-legibility.md#pre-implementation-algorithm-disclosure)
 
 Assess whether a requirement is already met before proposing changes. Return material ambiguity or scope conflicts to the architect and continue independently authorised work. Consider existing evidence before proposing new tests. A coverage gap outside the approved plan stays a coverage gap until separately commissioned.
 

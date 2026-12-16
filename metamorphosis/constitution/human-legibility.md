@@ -12,7 +12,7 @@ Qualify nine dimensions together. Lexical and terminological review covers names
 
 ### State topology and coherence
 
-For each foundational component, keep a concise table or diagram in its Architectural Atlas passport. Identify authoritative and derived values, borrowed and cached references, history and preparation-only data. Trace the readers, writers, invalidation and release of each group. At the declaration or maintenance site describe which invariants hold continuously and which hold at a named coherence cadence. Show permitted intermediate states and the boundary that hides them. Explain why an inverse index, cached total or duplicate address earns its maintenance cost. Include a small example when index origin, identity or replay direction changes.
+For each foundational component, keep a concise table or diagram in its Architectural Atlas passport. Identify authoritative and derived values, borrowed and cached references, history and preparation-only data. Trace the readers, writers, invalidation and release of each group. At the declaration or maintenance site describe which invariants hold continuously and which hold at a named coherence cadence. Show permitted intermediate states and the boundary that hides them. Explain why an inverse index, cached total or duplicate address earns its maintenance cost. Include a small example when index origin, identity or replay direction changes. For each substantial collection, cache, index or projection, disclose its truth source, resident environment, construction trigger, growth or bound, eviction or release, restart behaviour and existing storage alternatives. [Persistent Corpus Index Principle](principles.md#persistent-corpus-index-principle)
 
 ### Dependency and parameter review
 
@@ -55,6 +55,16 @@ Write or update a concise, purpose-first walkthrough when an operation crosses a
 Identify what was observed in the baseline, what the architect approved, what the candidate implements, and what the focused witness demonstrated. Use the walkthrough to check whether the journey is coherent across layers. Keep procedure-level pseudocode alongside the implementation it explains.
 
 Use the Standoff Persistence I Save-to-CARDex walkthrough as the reference exemplar. Match its clarity about the observed baseline, approved outcome, responsibilities along the caller's journey, and failure and recovery. Link the implementation and evidence directly, and choose a form suited to the operation. [Save-to-CARDex walkthrough](../verification/standoff-persistence-i/walkthrough.md)
+
+### Architectural timelines
+
+Show when each stage of a significant process becomes eligible and what the caller can observe. For Save, load, discovery, transclusion, Undo/Redo, adoption, activation, viewport and agent actions as applicable, identify intention, caller, runtime, authority and boundary. State representations, reads and writes, blocking or deferred work, freshness, failure and outcome. Trace a Gateway’s semantic contract through the actual browser, transport, host and storage entry points. Attribute measured durations to their stage and environment. Keep an unmeasured stage explicitly unmeasured. The [Save-to-CARDex exemplar](../verification/standoff-persistence-i/walkthrough.md) illustrates reader legibility. The [retrospective timelines](../verification/native-index-persistence-i/as-is.md) examine the economic behaviour of that executable.
+
+## Pre-implementation algorithm disclosure
+
+A walkthrough follows the caller. A timeline orders observable moments. An architectural algorithm states the selection, comparison, invalidation and mutation strategy. Local pseudocode explains the implementation in its source. A Semantica obligation states what a caller or owner can rely on.
+
+Submit purpose-first pseudocode for significant operations before construction. Name inputs, outputs, boundaries, principal steps, unit of work, reads, writes and deletions, data residency, scaling dependencies and failure. Identify existing mechanisms considered, explain necessary broad work and state economic obligations with a discriminating witness. After construction link the approved design to the actual source and disclose deviations. Scale detail to the decision. [Human Approval II](../semanticate/README.md#human-approval-gates)
 
 ## Source and acceptance requirements
 

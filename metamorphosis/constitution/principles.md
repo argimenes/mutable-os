@@ -161,6 +161,22 @@ The architect adopted the conservation and independence corollaries, Temporal Op
 
 Apply the [Time Travelling Feature principle](conservation-and-temporal-opportunity.md#b21-time-travelling-feature) to preserve inexpensive, verified paths from a simple feature to a more expressive one.
 
+### Economic correctness and locality of change
+
+Semantic correctness preserves intended meaning. Architectural correctness places decisions with their authorities and respects caller contracts and boundaries. Economic correctness makes the work commensurate with the operation. State the useful outcome, expected unit of work and consequential work to avoid. A functional witness establishes what happened. A bounded-work witness also shows how much the operation touched.
+
+Keep processing, transfer and writes as local as practicable to the actual change. Preserve the nearest sensible abstraction and account for real dependencies. Examples of scope amplification include a Block lookup rebuilding a Document, one mark edit replacing all its Document’s marks and an Entity inspection traversing the Cabinet. Explain when dependency propagation, establishment or recovery warrants broader work.
+
+### Persistent Corpus Index Principle
+
+Keep corpus-wide discovery and addressed retrieval in a persistent queryable index. Native files govern authored Blocks and marks. SQLite owns the persistent index and independently authored Graph knowledge. Backend memory holds active work and bounded demand-driven caches. Frontend memory holds residents, and the DOM holds presentations. Account for the truth source, environment, trigger, bound, release and restart behaviour of substantial collections. Ordinary startup, Save and discovery must avoid work that grows silently with Cabinet size. Disclose cadence, failure and coverage for establishment, external reconciliation and explicit recovery.
+
+### Reuse Before Reinvention
+
+Inspect existing stores, reconciliation, scheduling, identity and revision machinery, Registries and capability contracts first. Explain the relevant alternatives and any deliberate departure. A shared purpose can warrant different implementations in different environments. Preserve contractual distinctions when reusing an old representation.
+
+Surface consequential scope amplification, unbounded memory, redundant stored or transmitted data, rereading available material, wholesale replacement, synchronously blocking on deferrable work and duplicate infrastructure as soon as they are found. Before adopting an exception, obtain a human decision grounded in the caller need, alternatives and cost. [Design disclosure and timeline](human-legibility.md#pre-implementation-algorithm-disclosure)
+
 ### Standoff Index Principle
 
 The author’s Document governs its saved Standoff Properties. The purpose of the SQLite Standoff index is to connect Entities to Text Blocks and through them to Documents. Publish searchable membership from verified saved generations, preserving source identity and authored data. Native file acknowledgement and the currency of corpus discovery have separate owners and outcomes.
