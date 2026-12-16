@@ -1,0 +1,123 @@
+(node:37431) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:37435) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: non-text Document survives first and last text, structural replay, manual save and cold load
+ok 1 - non-text Document survives first and last text, structural replay, manual save and cold load
+  ---
+  duration_ms: 59.603166
+  ...
+# Subtest: a future own Editor member stays behind the restricted lease port
+ok 2 - a future own Editor member stays behind the restricted lease port
+  ---
+  duration_ms: 6.710208
+  ...
+# Subtest: lease closure ends dependent readers once and leaves a sibling editor active
+ok 3 - lease closure ends dependent readers once and leaves a sibling editor active
+  ---
+  duration_ms: 6.368208
+  ...
+# Subtest: source checks, origin accessors and expected version cannot reauthorize withdrawn work
+ok 4 - source checks, origin accessors and expected version cannot reauthorize withdrawn work
+  ---
+  duration_ms: 12.490458
+  ...
+# Subtest: cold admission rejects a Block revision beyond its owner before publishing a filename
+ok 5 - cold admission rejects a Block revision beyond its owner before publishing a filename
+  ---
+  duration_ms: 9.929625
+  ...
+# Subtest: retiring the initial editor removes its discovery hint until structural undo
+ok 6 - retiring the initial editor removes its discovery hint until structural undo
+  ---
+  duration_ms: 7.908542
+  ...
+# Subtest: permanent editor retirement ends its owner listener while the lease keeps observing
+ok 7 - permanent editor retirement ends its owner listener while the lease keeps observing
+  ---
+  duration_ms: 8.866
+  ...
+# Subtest: a misregistered primitive cannot use a restricted Editor method to save
+ok 8 - a misregistered primitive cannot use a restricted Editor method to save
+  ---
+  duration_ms: 2.011666
+  ...
+# Subtest: an installation fault preserves the stored image and explicitly discarding the final lease permits recovery
+ok 9 - an installation fault preserves the stored image and explicitly discarding the final lease permits recovery
+  ---
+  duration_ms: 8.416542
+  ...
+# Subtest: reference accessors can revoke an actor before graph reads or observer registration
+ok 10 - reference accessors can revoke an actor before graph reads or observer registration
+  ---
+  duration_ms: 9.155541
+  ...
+# Subtest: temporary registration handles are withdrawn once on synchronous close, failure or lease withdrawal
+ok 11 - temporary registration handles are withdrawn once on synchronous close, failure or lease withdrawal
+  ---
+  duration_ms: 23.426542
+  ...
+# (node:37470) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a discovery-bound request cannot invoke a same-key replacement
+ok 12 - a discovery-bound request cannot invoke a same-key replacement
+  ---
+  duration_ms: 120.015291
+  ...
+# Subtest: custom Ink Grid and labelled Tab Row each install as one native history entry
+ok 13 - custom Ink Grid and labelled Tab Row each install as one native history entry
+  ---
+  duration_ms: 50.109708
+  ...
+# Subtest: hybrid composition keeps an explicit grouped identity and distinct choices with equal labels
+ok 14 - hybrid composition keeps an explicit grouped identity and distinct choices with equal labels
+  ---
+  duration_ms: 0.560458
+  ...
+# (node:37472) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a third-party presentation registers through the exported host SDK and loses its lease at unmount
+ok 15 - a third-party presentation registers through the exported host SDK and loses its lease at unmount
+  ---
+  duration_ms: 14.940917
+  ...
+# Subtest: the semantic entry point exposes factories, character addressing, Cell projection and pure Block Property operations
+ok 16 - the semantic entry point exposes factories, character addressing, Cell projection and pure Block Property operations
+  ---
+  duration_ms: 0.545875
+  ...
+# Subtest: a bounded-read consumer can construct independent lazy projections through public contracts
+ok 17 - a bounded-read consumer can construct independent lazy projections through public contracts
+  ---
+  duration_ms: 10.45425
+  ...
+# Subtest: atomic registration reserves the exact detached provider keys after all callbacks return
+ok 18 - atomic registration reserves the exact detached provider keys after all callbacks return
+  ---
+  duration_ms: 0.990333
+  ...
+# Subtest: independent extension typologies are discoverable before Block admission
+ok 19 - independent extension typologies are discoverable before Block admission
+  ---
+  duration_ms: 2.770709
+  ...
+# Subtest: a projection releases even a source that ends inside subscription registration
+ok 20 - a projection releases even a source that ends inside subscription registration
+  ---
+  duration_ms: 0.4605
+  ...
+# Subtest: JavaScript providers cannot retain mutable values through installed string declarations
+ok 21 - JavaScript providers cannot retain mutable values through installed string declarations
+  ---
+  duration_ms: 0.632875
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2736.374666

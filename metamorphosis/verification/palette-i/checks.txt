@@ -1,0 +1,25 @@
+Tested executable 8f7883df84e29c2f02d4be6401a08ffe52b8c53f
+Approved design 2b1ec7e9722fafa2fa658f090402d84d249b2525
+Node 22.12.0, macOS 27.2.1, Chrome 159.0.8154.59
+
+PASS npm --prefix metamorphosis/chrysalis-i run build:mutable
+PASS npx tsc -p metamorphosis/chrysalis-i/tsconfig.json
+PASS npm run typecheck
+PASS python3 metamorphosis/semantica/generate_pilot.py --check
+PASS python3 metamorphosis/semantica/validate_pilot.py
+
+PASS CMI_ARTIFACTS=<disposable-output> node --experimental-strip-types metamorphosis/chrysalis-i/qualification/context-menu-i/browser.mjs
+Both functional journeys and legacy browser preservation checks. See mounted.json.
+
+PASS CMI_DISCOVERY_PROBE=1 node --experimental-strip-types metamorphosis/chrysalis-i/qualification/context-menu-i/browser.mjs
+The same journeys with two extra counters in the test browser response. See work.json.
+
+PASS node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/{context-menu-i,application-authority,external}.test.mjs
+21 passed. See preservation.tap.
+
+The initial browser overlay failed at the missing opener on the approved design runtime.
+See missing-opener.txt and the previously archived baseline-context-menu.png.
+
+Glossary
+Qualification means evidence from the stated workload and exact executable.
+../../ontology/glossary.md#term-qualification

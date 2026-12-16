@@ -1,0 +1,173 @@
+{
+  "browser": "159.0.8154.59",
+  "explicitCardex": true,
+  "hybridFlint": true,
+  "nativeIme": true,
+  "exactBoldAndUrl": true,
+  "staleCaptureRefused": true,
+  "sourceRetirement": true,
+  "existingNoteAffinity": true,
+  "gridAndTabsHistory": true,
+  "manualSaveAndReopen": true,
+  "paletteBackFocus": true,
+  "palettePreparationsOnReveal": 1,
+  "paletteMountsOnReveal": 1,
+  "stockControls": [
+    {
+      "id": "ink/text-formatting",
+      "label": "Formatting",
+      "actions": [
+        {
+          "id": "ink/format-bold",
+          "label": "Bold",
+          "checked": "false"
+        },
+        {
+          "id": "ink/format-italic",
+          "label": "Italic",
+          "checked": "false"
+        },
+        {
+          "id": "ink/format-underline",
+          "label": "Underline",
+          "checked": "false"
+        }
+      ]
+    },
+    {
+      "id": "ink/alignment",
+      "label": "Alignment",
+      "actions": [
+        {
+          "id": "ink/align-left",
+          "label": "Align left",
+          "checked": "true"
+        },
+        {
+          "id": "ink/align-center",
+          "label": "Align center",
+          "checked": "false"
+        },
+        {
+          "id": "ink/align-right",
+          "label": "Align right",
+          "checked": "false"
+        }
+      ]
+    }
+  ],
+  "savedPaletteMark": {
+    "id": "p2",
+    "type": "mutable/bold@1",
+    "value": true,
+    "meta": {},
+    "owner": {
+      "kind": "block",
+      "block": "text"
+    },
+    "order": 1,
+    "segments": [
+      {
+        "id": "s2",
+        "block": "text",
+        "order": 0,
+        "anchor": {
+          "kind": "range",
+          "start": 0,
+          "end": 13
+        }
+      }
+    ]
+  },
+  "independent": {
+    "inlineControls": [
+      {
+        "id": "ink/text-formatting",
+        "label": "Formatting",
+        "actions": [
+          {
+            "id": "ink/format-bold",
+            "label": "Bold",
+            "checked": "false"
+          },
+          {
+            "id": "ink/format-italic",
+            "label": "Italic",
+            "checked": "false"
+          },
+          {
+            "id": "ink/format-underline",
+            "label": "Underline",
+            "checked": "false"
+          }
+        ]
+      },
+      {
+        "id": "ink/alignment",
+        "label": "Alignment",
+        "actions": [
+          {
+            "id": "ink/align-left",
+            "label": "Align left",
+            "checked": "true"
+          },
+          {
+            "id": "ink/align-center",
+            "label": "Align center",
+            "checked": "false"
+          },
+          {
+            "id": "ink/align-right",
+            "label": "Align right",
+            "checked": "false"
+          }
+        ]
+      }
+    ],
+    "before": {
+      "revision": 7,
+      "oldestUndoableRevision": null,
+      "dirty": false,
+      "owner": "5aa7fd3c-51e5-47d1-9fa2-dd4684924304",
+      "sourceBlock": "text",
+      "peerBlock": "9a19f1f9-9a70-428f-aed8-8ff1ceaeb2fe",
+      "sourceAlignment": "left",
+      "peerAlignment": "left"
+    },
+    "after": {
+      "revision": 8,
+      "oldestUndoableRevision": 8,
+      "dirty": true,
+      "owner": "5aa7fd3c-51e5-47d1-9fa2-dd4684924304",
+      "sourceBlock": "text",
+      "peerBlock": "9a19f1f9-9a70-428f-aed8-8ff1ceaeb2fe",
+      "sourceAlignment": "center",
+      "peerAlignment": "left"
+    },
+    "undone": {
+      "revision": 9,
+      "oldestUndoableRevision": null,
+      "dirty": false,
+      "owner": "5aa7fd3c-51e5-47d1-9fa2-dd4684924304",
+      "sourceBlock": "text",
+      "peerBlock": "9a19f1f9-9a70-428f-aed8-8ff1ceaeb2fe",
+      "sourceAlignment": "left",
+      "peerAlignment": "left"
+    },
+    "staleRefused": true,
+    "hiddenRefused": true,
+    "retiredRefused": true,
+    "outsideFocusPreserved": true
+  },
+  "typingWork": {
+    "rowMutations": 0,
+    "mounts": 0,
+    "measures": 0,
+    "registrations": 0,
+    "paletteMounts": 0,
+    "discoveries": 0,
+    "palettePreparations": 0,
+    "fileRequests": 0
+  },
+  "errors": []
+}

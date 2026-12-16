@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="PaletteI-ConstructionReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="PALETTE-I-002" phase="review">
+  <semanticate:baseline role="approved-design" repository="argimenes/mutable-os"
+      revision="2b1ec7e9722fafa2fa658f090402d84d249b2525"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os"
+      revision="8f7883df84e29c2f02d4be6401a08ffe52b8c53f"/>
+  <semanticate:fulfilment id="PaletteI-ContextualAndInline" inResponseTo="ConstructApprovedPaletteI" state="delivered">
+    <semanticate:outcome>Stock Flint offers an on-demand Palette child for a selected range. Bold, Italic, Underline and the three Alignment choices use the existing Flint actions and writer. The same bound rows mount in an independent inline fixture using the shared action mount. Hosts own their own lifetimes and focus. The direct toolbar and contextual routes remain available.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/palette-i/implementation.md"/>
+    <semanticate:artifact path="metamorphosis/verification/palette-i/palette-stock.png"/>
+    <semanticate:artifact path="metamorphosis/verification/palette-i/palette-inline.png"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="PaletteI-TwoJourneys" state="observed" locator="qualification.md">
+    <semanticate:record>Stock Bold affected only the captured Text and survived Undo, Redo, Save and reopen. The inline witness matched both rows, all six action IDs and their state. Center changed the original Block while the peer held focus. Native Undo restored the checkpoint. Revised, hidden and retired sources refused and close preserved outside focus.</semanticate:record>
+    <semanticate:witness ref="evidence:PaletteI-StockAndIndependent"
+        revision="8f7883df84e29c2f02d4be6401a08ffe52b8c53f" locator="mounted.json"/>
+    <semanticate:record>One Palette preparation on explicit reveal. Closed-menu typing recorded zero Palette preparations, mounts, discovery, popup measurements and listeners, unrelated CARDex row mutations and file requests. Stock build, TypeScript, Semantica and 21 focused tests passed.</semanticate:record>
+    <semanticate:limitation>One disposable native Document and Chrome. Bold and Center were the representative mutations. Entity authoring, Save As derivation and latency were outside this run. Production detachment and Ovid arrangement remain deferred.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="PaletteI-HumanApprovalIII" inResponseTo="PALETTE-I-002">
+    <semanticate:scope>Independently review the mounted Classic interaction, capture authority, independent host and bounded qualification. Human Approval III remains pending.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
