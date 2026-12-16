@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="NATIVE-DOCUMENT-LOADING-I-003" protocol="Semanticate-IV-draft"
+    from="ArchitecturalAssistant" to="CodexAgent" status="approved-assessment"
+    inResponseTo="NATIVE-DOCUMENT-LOADING-I-002">
+  <semanticate:context>
+    <semanticate:title>Native Document Loading I — Focused Workspace Restore Timing Assessment</semanticate:title>
+    <semanticate:authority>The Human Architect agreed to resolve the Workspace restoration timing anomaly before consolidation. This authorises the bounded comparative observation and source analysis below. The Human Architect has not granted Human Approval III, new construction or a broader performance programme. Representation Flow will continue to be used and maintained in ordinary commissions; a separate controlled Semantica experiment is deferred.</semanticate:authority>
+    <semanticate:baseline role="accepted-main" repository="argimenes/mutable-os"
+        revision="2f1a458cdfa19d577324365b9f96beb16e81399d"/>
+    <semanticate:baseline role="tested-candidate" repository="argimenes/mutable-os"
+        revision="48f82f27c5016e001f9880a93f71d0c71907b907"/>
+    <semanticate:baseline role="evidence" repository="argimenes/mutable-os"
+        revision="6a0937691fa7117699c501388da731053bb82737"/>
+    <semanticate:baseline role="review-head" repository="argimenes/mutable-os"
+        revision="5050fdbfc5ad302294d908a973dd6d53a84f0a9b"/>
+    <semanticate:baseline role="representation-flow-atlas" repository="argimenes/mutable-os"
+        revision="9321121cd5df5b89f0ad06164734792308bd2aae"/>
+    <semanticate:import id="Qualification" revisionRole="review-head" path="metamorphosis/verification/native-document-loading-i/qualification.md"/>
+    <semanticate:import id="Implementation" revisionRole="review-head" path="metamorphosis/verification/native-document-loading-i/implementation.md"/>
+    <semanticate:import id="BaselineSamples" revisionRole="review-head" path="metamorphosis/verification/native-document-loading-i/baseline-stock.json"/>
+    <semanticate:import id="CandidateSamples" revisionRole="review-head" path="metamorphosis/verification/native-document-loading-i/candidate-stock.json"/>
+    <semanticate:import id="RestoreWitness" revisionRole="tested-candidate" path="metamorphosis/chrysalis-i/qualification/native-document-loading-i/browser.mjs"/>
+    <semanticate:import id="DesktopFlow" revisionRole="representation-flow-atlas" path="metamorphosis/atlas/representation-flow/desktop.md"/>
+    <semanticate:import id="PersistenceFlow" revisionRole="representation-flow-atlas" path="metamorphosis/atlas/representation-flow/persistence.md"/>
+    <semanticate:import id="PresentationFlow" revisionRole="representation-flow-atlas" path="metamorphosis/atlas/representation-flow/presentation.md"/>
+    <semanticate:meaning>The stock candidate attained one ordinary cold native read and transfer, one browser admission and runtime per Document; eligible resident offers used one small metadata reply and no full read, browser parse or reconstruction. Changed-owner and changed-generation refusal, exact persistence and all 82 focused regressions passed. Independent review favours acceptance of these outcomes. One measured Workspace restore was 941.7 ms on baseline and 1,434.7 ms on candidate, approximately 493 ms longer, despite reducing browser Document parses from four to two for the same two restored native Documents. The single observation establishes neither a reproducible regression nor its cause.</semanticate:meaning>
+  </semanticate:context>
+
+  <semanticate:assessment id="WorkspaceRestoreEconomics" disposition="investigate">
+    <semanticate:obligation>Confirm or explain the material timing observation without losing the demonstrated improvements or relaxing independently required admission and file authority.</semanticate:obligation>
+    <semanticate:basis>The previous qualification measured a first-visible DOM proxy including startup, activation, both restored tabs and instrumented browser activity. The host read-await sums, JSON.parse timing and reconstruction timing do not account for the complete host checked-source request or the whole restore journey. The difference may reflect unmeasured stages, run variability, or a change in the current acquisition path. Do not infer which without evidence.</semanticate:basis>
+  </semanticate:assessment>
+
+  <semanticate:mandate id="BoundedRestoreRecheck" actor="Architect" state="approved">
+    <semanticate:outcome>Report whether the original restore delay reproduces under a small matched comparison, and locate any sustained difference in the actual representation flow.</semanticate:outcome>
+    <semanticate:execution>Verify local and remote main, review/native-document-loading-i-design, the tested executable and evidence refs; preserve the current clean review branch and previous qualification. Use the existing baseline and candidate stock executables and existing witness and fixtures, on separate disposable Cabinets with comparable saved Workspace and Desktop arrangements, two native routes, verified fixture/source tokens and comparable established native index state. Keep first-use establishment distinct from ordinary restore. Run approximately three matched baseline/candidate pairs, alternating or interleaving order as practical, with the same host/browser configuration and timing boundaries. Document actual runs and deviations. Do not introduce extensive extra sample families; one small restore-only probe is sufficient.</semanticate:execution>
+    <semanticate:execution>Use the pinned Atlas and implemented walkthrough to trace what each restore stage consumes and supplies, preserving the distinction between shell arrangement and independent native Document acquisition. If useful, add narrowly scoped temporary stage timing for Cabinet activation/verification, Workspace and Desktop system reads/decoding, route reconciliation and admission, complete host checked-source request (including binding checks, content read, decoding and host admission/managed observation), browser admission/reconstruction and first-visible presentation of each restored route. Preserve the overall existing measured journey boundary. Attribute timing in the appropriate environment and identify overlaps rather than summing overlapping spans. Report actual native and system request counts, complete source body volumes, parses and runtime constructions, and any extra work observed. Check that equivalent saved generations and arrangements appear in the two runs. Do not use file-content read-await time as a substitute for complete request timing. No physical-paint or perceived latency claim.</semanticate:execution>
+    <semanticate:execution>Record the paired observations, simple range/median if useful, and limitations of the small sample. If the prior difference is not reproduced consistently, report it as unresolved or consistent with the observed variation, and recommend disposition without claiming equivalence or causality beyond the evidence. If a material repeatable difference exists, identify the narrow operation or dependency responsible where the stage observations and source permit. Distinguish CPU/verification, transport, arrangement/activation and presentation work; do not assume a cause solely from fewer parses. Recommend the smallest plausible correction and its economical verification only if evidence warrants; ask for explicit targeted construction approval. If the cause remains uncertain, say so and recommend whether further investigation is proportionate. No automatic new repair authority.</semanticate:execution>
+    <semanticate:execution>Retain the original report and pinned evidence, supplement with a short restore-recheck report, stage table and exact source anchors. Update the affected representation-flow reconciliation note if it reveals a relevant additional fact about restore. Reuse existing tests and qualified preservation; do not rerun the entire 82-test suite or unrelated browser journeys merely for unchanged executables. Check documentation links and Semanticate XML, and ensure diagnostic-only instrumentation is not part of production executable changes. Keep baseline and candidate actual executable identities explicit, including any temporary probe differences.</semanticate:execution>
+  </semanticate:mandate>
+
+  <semanticate:reservation id="FocusedAssessmentOnly" owner="Architect">
+    No runtime repair, new caching, registry, worker, broad benchmarking framework, monitoring, schema change, production Cabinet modification, unrelated optimisation or new Semantica grammar is authorised. Do not weaken qualification or authority checks to make measurements faster. Preserve the tested loading candidate and its three-family evidence. Do not consolidate or tag either the loading or Atlas review branch, and do not revise the White Paper yet. Human Approval III remains pending independent review of the restore evidence and any subsequent explicitly approved correction. Resume caching/prefetch only after the loading consolidation and design reconciliation.
+  </semanticate:reservation>
+
+  <semanticate:reply-contract>
+    Acknowledge NATIVE-DOCUMENT-LOADING-I-003 in Semanticate with focused assessment-only authority. Commit and push the bounded restore evidence and findings on the existing review branch; report exact tested baseline and candidate, evidence commit and clean working tree or disclosed unrelated changes. Return a concise Semanticate response with matched observations, stage-level comparison, actual demonstrated or uncertain cause, preservation of loading operation counts and correct restored generations, and recommendation to accept, investigate further, or seek focused correction approval. Stop for independent review. Do not silently grant Human Approval III.
+  </semanticate:reply-contract>
+</semanticate:commission>

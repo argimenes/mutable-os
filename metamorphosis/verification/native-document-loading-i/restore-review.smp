@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Qualification: ../../ontology/glossary.md#term-qualification.
+     Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="NativeDocumentLoadingI-RestoreTimingReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="NATIVE-DOCUMENT-LOADING-I-003" phase="review">
+  <semanticate:acknowledgement id="NativeDocumentLoadingI-RestoreAcknowledgement"
+      inResponseTo="NATIVE-DOCUMENT-LOADING-I-003">
+    <semanticate:authority>Focused comparative assessment on disposable Cabinets only. Human Approval III remains pending.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:baseline role="accepted-main" repository="argimenes/mutable-os"
+      revision="2f1a458cdfa19d577324365b9f96beb16e81399d"/>
+  <semanticate:baseline role="tested-candidate" repository="argimenes/mutable-os"
+      revision="48f82f27c5016e001f9880a93f71d0c71907b907"/>
+  <semanticate:baseline role="earlier-evidence" repository="argimenes/mutable-os"
+      revision="6a0937691fa7117699c501388da731053bb82737"/>
+  <semanticate:baseline role="prior-review-head" repository="argimenes/mutable-os"
+      revision="5050fdbfc5ad302294d908a973dd6d53a84f0a9b"/>
+  <semanticate:fulfilment id="NativeDocumentLoadingI-RestoreComparison" inResponseTo="BoundedRestoreRecheck"
+      state="delivered">
+    <semanticate:outcome>Three matched baseline/candidate restore pairs produced 579.6/443.1, 444.0/445.0 and 433.6/653.8 ms. Both executables restored the same two native generations and exact saved arrangement. Each restore used two full native reads, two full transfers, two browser native admissions and two reconstructions. Candidate browser Document-producing parses fell from four to two.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/restore-recheck.md"/>
+    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/restore-recheck.json"/>
+    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/implementation.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="NativeDocumentLoadingI-RestoreTimingStages" state="observed" locator="restore-recheck.md#stage-evidence-and-representation-flow">
+    <semanticate:record>The slow candidate was already 132.5 ms behind at the first native route reservation. Cabinet activation, the interval between the Workspace reply and Desktop request, Explorer list and both complete native requests were longer in that run. The paired comparison did not establish a sustained restore penalty or the cause of the earlier 493 ms observation.</semanticate:record>
+    <semanticate:limitation>The probe adds loopback, browser instrumentation and automated DOM observation costs. Three pairs establish neither equivalence nor a physical-paint or user-perceived latency result.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="NativeDocumentLoadingI-RestoreIndependentReview"
+      inResponseTo="NATIVE-DOCUMENT-LOADING-I-003" authority="HumanArchitect">
+    <semanticate:status>Recommend independent acceptance review on the existing candidate and qualification. A focused correction is not warranted by this sample. Human Approval III remains pending.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

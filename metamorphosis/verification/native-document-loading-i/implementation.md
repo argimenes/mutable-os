@@ -31,6 +31,10 @@ Using the Atlas prospectively exposed where the old selection's successful resul
 
 The implementation uses descriptive contracts at the checked source, Resolver slot and pending route. A breakpoint at host delivery distinguishes metadata agreement from native and portable evidence. The Resolver's post-await check and sole browser reconstruction mark the boundaries before a client holds a lease. Final unpublication, Save acknowledgement and exact saved read remain separate decision sites. The changed code enters from acquisition and explicit Save. Editor input, its transaction path and geometry were verified by caller inspection to be outside this change. [Source anchors](../../semantica/locations.xml) · [Qualification and limits](qualification.md)
 
+### Workspace restore timing reconciliation
+
+The matched restore trace adds an ordering detail to the Atlas Desktop, Persistence and Presentation rows above. Cabinet preparation admits the Workspace graph and projects its routes before it requests the separate Desktop arrangement. Desktop reconciliation uses both inputs. In the observed stock journey Flint finishes its initial Explorer enumeration before reserving the first route, then awaits each saved tab in order. Only the latter span enters the native source and reconstruction flow. A restore timing should therefore distinguish navigation and shell preparation, each checked source request, and each occurrence. In the slowest candidate restore, 132.5 ms of the paired difference accrued before the first route was reserved. The six observations support no single cause for the earlier delay. [Workspace preparation](../../chrysalis-i/mutable/cabinet-persistence.mts#L51) · [Sequential restore](../../chrysalis-i/mutable/providers/flint-tabs.mts#L329) · [Measured stage trace](restore-recheck.md#stage-evidence-and-representation-flow)
+
 ## Glossary
 
 - [Binding](../../ontology/glossary.md#term-binding) — A verified filename association and its acknowledged comparison token.
