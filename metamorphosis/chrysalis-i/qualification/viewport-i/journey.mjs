@@ -64,16 +64,20 @@ export async function setup() {
   workspace = services.current.workspace;
 }
 
-/** Generate one native Document with short ordinary Blocks, one pre-authored
- * range and an optional receiver binding to an existing source in this Cabinet. */
-export async function openFixture(key, count, echo = false) {
+/** Open a disposable native Document through stock Flint. The fixture can
+ * include an Echo with a pre-authored range, or heterogeneous heights with
+ * one tall native Text for wheel and same-Block caret qualification. */
+export async function openFixture(key, count, echo = false, varied = false) {
   const owner = key + '-owner';
   const file = newDocument(owner, 'Paragraph 0 sample');
   file.blocks[1].id = 'p0';
   file.relations[0].object.id = 'p0';
   for (let i = 1; i < count; i++) {
     const id = 'p' + i;
-    const text = i !== 22 ? 'Paragraph ' + i + ' sample' : 'Paragraph 22 sample\nMeasured second line';
+    const label = 'Paragraph ' + i + ' sample';
+    const text = varied && i === 4 ? Array(46).fill('Repeated native line for caret and viewport continuity.').join('\n')
+      : varied && i % 4 === 2 ? label + '\nSecond line\nThird line'
+      : i === 22 ? label + '\nMeasured second line' : label;
     file.blocks.push(makeBlock(id, echo && i === 23 ? blockBindingType : 'core/text@1',
       echo && i === 23 ? { scope, owner: 'source.ink-owner', block: 'p0', hint: 'source.ink' } : { text }));
     file.relations.push(relation(id + '-placement', 'owned', 'content', owner, owner, id, i));

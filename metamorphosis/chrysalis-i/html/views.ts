@@ -408,12 +408,13 @@ export function createViews(
           requireMounted();
           return runtime.targets(ref, role);
         };
-        /** Mount one child in a labelled wrapper. The parent scope owns occurrence cleanup.
-         * The requesting role or individual presenter controls placement and detachment. */
-        function mountChildInNewWrapper(child: Ref, element: HTMLElement) {
+        /** Mount one child at the caller's sibling boundary, or append by default.
+         * Insert the wrapper before mounting the child so its live DOM ranges
+         * start in their final position. The parent scope owns occurrence cleanup. */
+        function mountChildInNewWrapper(child: Ref, element: HTMLElement, before: HTMLElement | null = null) {
           const wrapper = host.ownerDocument.createElement('div');
           wrapper.dataset.block = child.id;
-          element.append(wrapper);
+          element.insertBefore(wrapper, before);
           return {
             element: wrapper,
             releaseOccurrence: mount(

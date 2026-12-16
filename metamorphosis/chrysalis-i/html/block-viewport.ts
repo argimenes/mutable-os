@@ -33,6 +33,48 @@ const estimatedHeight = 44;
 // CSS pixels above and below the visible content. Wheel and scrollbar movement
 // share this policy. Focus and interaction pins can add disjoint rows.
 const overscan = 180;
+// Ignore subpixel changes when comparing the same measured visual edge.
+const edgeTolerance = 0.5;
+
+interface RowGeometry {
+  /** Owner-qualified logical key and exact mounted wrapper at this sibling index. */
+  readonly key: string;
+  readonly element: HTMLElement;
+  readonly index: number;
+  /** Row top relative to the scrollport's inner top, in CSS pixels. */
+  readonly edge: number;
+  /** Live border-box height, in CSS pixels. */
+  readonly height: number;
+}
+
+interface GapSpacer {
+  /** Element at the boundary of an absent run of rows. */
+  readonly element: HTMLElement;
+  /** Last requested height in CSS pixels. CSSOM may round its serialization. */
+  height: number;
+}
+
+interface ViewportReading {
+  /** Native scroll position and scrollport size sampled together, in CSS pixels. */
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+  /** Role top relative to the scrollport's inner top, in CSS pixels. */
+  readonly origin: number;
+  /** Geometry of the mounted occurrences captured by one bounded read. */
+  readonly rows: ReadonlyMap<string, RowGeometry>;
+  /** First visible mounted row in authored order, when the viewport reaches one. */
+  readonly anchor?: RowGeometry;
+}
+
+function sameViewportPosition(previous: ViewportReading, current: ViewportReading) {
+  return previous.top === current.top && previous.width === current.width && previous.height === current.height &&
+    Math.abs(previous.origin - current.origin) <= edgeTolerance;
+}
+
+function intersectsViewport(row: RowGeometry, viewportHeight: number) {
+  return row.edge < viewportHeight && row.edge + row.height > 0;
+}
 
 /** Keep an extent directory indexed by the current authored sibling order.
  * Prefix sums and inverse lookup are logarithmic. Only topology changes rebuild
@@ -85,8 +127,8 @@ export function mountBlockViewport(options: {
   /** Parent of only this role's child wrappers. */ host: HTMLElement;
   /** The owning presentation's native scrollport. */ scroll: HTMLElement;
   /** Same Window cadence used by the mounted Text geometry. */ frame: FrameScope;
-  /** Existing registered child mount and its independent cleanup. */
-  mountChild(ref: Ref, parent: HTMLElement): MountedRow;
+  /** Insert a wrapper at its final boundary before mounting its registered view. */
+  mountChild(ref: Ref, parent: HTMLElement, before: HTMLElement | null): MountedRow;
 }): BlockViewport {
   const { host, scroll, frame, mountChild } = options;
   const doc = host.ownerDocument;
@@ -107,11 +149,17 @@ export function mountBlockViewport(options: {
   const mounted = new Map<string, MountedRow>();
   /** Current ResizeObserver samples waiting for the shared measure phase. */
   const measurements = new Map<string, number>();
-  /** Reusable gap elements for the current role window. The pool follows demand. */
-  const spacers: HTMLElement[] = [];
+  /** Gap elements keyed by the following row's identity, or null at the role end. */
+  const spacers = new Map<string | null, GapSpacer>();
   const demandKey = {}, reconcileKey = {}, revealKey = {};
   /** Half-open, zero-based sibling window last requested by viewport demand. */
   let windowStart = 0, windowEnd = 0;
+  /** Measured visible rows kept alongside provisional window demand. */
+  let visibleKeys: readonly string[] = [];
+  /** Invalidates a Measure offer if native order or ResizeObserver changes before Layout. */
+  let geometryRevision = 0;
+  /** Last observed viewport edge and whether Layout changed its physical footprint since that observation. */
+  let reading: { view: ViewportReading; footprintChanged: boolean } | undefined;
   let requested: string | undefined;
   /** Exact identity of the pane's retained input row, if any. */
   let readingPosition: string | undefined;
@@ -140,61 +188,93 @@ export function mountBlockViewport(options: {
     scheduleDemand();
   }
 
-  /** Keep still-wanted DOM attached and move existing wrappers where supported.
-   * All gaps are ordinary aria-hidden spacers with role-local CSS-pixel heights. */
-  function reconcileWindow() {
-    if (!active) return;
+  /** Place entering rows and gaps around still-wanted wrappers.
+   * Reserve growing footprints before releasing old ones, then shrink or remove
+   * spare footprints. A new leading gap never borrows the terminal spacer or
+   * moves the focused row. Only an authored reorder may move a retained wrapper. */
+  function reconcileWindow(authoredOrderChanged = false) {
+    if (!active) return false;
     const wanted = new Set<number>();
     for (let i = windowStart; i < Math.min(windowEnd, children.length); i++) wanted.add(i);
-    for (const key of [...inputPins, requested, readingPosition]) {
+    for (const key of [...visibleKeys, ...inputPins, requested, readingPosition]) {
       const index = key === undefined ? undefined : ordinals.get(key);
       if (index !== undefined) wanted.add(index);
     }
-    for (const [key] of mounted) {
-      const index = ordinals.get(key);
-      if (index === undefined || !wanted.has(index)) retireRow(key);
-    }
-
-    const nodes: HTMLElement[] = [];
-    let preceding = 0, gapCount = 0;
-    function appendGap(end: number) {
-      if (preceding === end) return;
-      const spacer = spacers[gapCount] ?? doc.createElement('div');
-      if (!spacers[gapCount]) {
-        spacer.setAttribute('aria-hidden', 'true');
-        spacers.push(spacer);
+    const ordered = [...wanted].sort((a, b) => a - b);
+    let changed = false;
+    if (authoredOrderChanged) {
+      let following: HTMLElement | undefined;
+      for (let i = ordered.length - 1; i >= 0; i--) {
+        const row = mounted.get(keyOf(children[ordered[i]]))?.element;
+        if (!row) continue;
+        if (following && !(row.compareDocumentPosition(following) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+          if (row.isConnected && flow.isConnected && 'moveBefore' in flow && typeof flow.moveBefore === 'function')
+            flow.moveBefore(row, following);
+          else flow.insertBefore(row, following);
+          changed = true;
+        }
+        following = row;
       }
-      gapCount++;
-      const height = (extents.offset(end) - extents.offset(preceding)) + 'px';
-      if (spacer.style.height !== height) spacer.style.height = height;
-      nodes.push(spacer);
     }
-    for (const index of [...wanted].sort((a, b) => a - b)) {
-      appendGap(index);
+    const used = new Set<string | null>();
+    const shrink = new Map<HTMLElement, string>();
+    function placeGap(start: number, end: number, boundary: string | null, before: HTMLElement | null) {
+      if (start === end) return undefined;
+      used.add(boundary);
+      let spacer = spacers.get(boundary);
+      if (!spacer) {
+        const element = doc.createElement('div');
+        element.setAttribute('aria-hidden', 'true');
+        spacer = { element, height: 0 };
+        spacers.set(boundary, spacer);
+      }
+      const height = extents.offset(end) - extents.offset(start);
+      const { element } = spacer;
+      if (height !== spacer.height) {
+        if (height < spacer.height) shrink.set(element, height + 'px');
+        else element.style.height = height + 'px';
+        spacer.height = height;
+        changed = true;
+      }
+      // Outgoing rows or unused gaps can still sit between this spacer and its
+      // boundary until release. The spacer itself is safe to move.
+      if (element.parentNode !== flow || element.nextSibling !== before) {
+        flow.insertBefore(element, before);
+        changed = true;
+      }
+      return element;
+    }
+    const last = ordered.at(-1);
+    let before = placeGap(last === undefined ? 0 : last + 1, children.length, null, null) ?? null;
+    for (let i = ordered.length - 1; i >= 0; i--) {
+      const index = ordered[i];
       const ref = children[index], key = keyOf(ref);
       let row = mounted.get(key);
       if (!row) {
-        row = mountChild(ref, flow);
+        row = mountChild(ref, flow, before);
         row.element.dataset.viewportRow = key;
         row.element.style.display = 'flow-root';
         mounted.set(key, row);
         resize.observe(row.element);
+        changed = true;
       }
-      nodes.push(row.element);
-      preceding = index + 1;
+      before = placeGap(i ? ordered[i - 1] + 1 : 0, index, key, row.element) ?? row.element;
     }
-    appendGap(children.length);
-    for (const spare of spacers.splice(gapCount)) spare.remove();
-    let before: Node | null = null;
-    for (let i = nodes.length - 1; i >= 0; i--) {
-      const node = nodes[i];
-      if (node.parentNode !== flow || node.nextSibling !== before) {
-        if (node.isConnected && flow.isConnected && 'moveBefore' in flow && typeof flow.moveBefore === 'function')
-          flow.moveBefore(node, before);
-        else flow.insertBefore(node, before);
+    for (const [key] of mounted) {
+      const index = ordinals.get(key);
+      if (index === undefined || !wanted.has(index)) {
+        retireRow(key);
+        changed = true;
       }
-      before = node;
     }
+    for (const [boundary, spacer] of spacers) {
+      if (used.has(boundary)) continue;
+      spacer.element.remove();
+      spacers.delete(boundary);
+      changed = true;
+    }
+    for (const [spacer, height] of shrink) spacer.style.height = height;
+    return changed;
   }
 
   /** Retire only this row's DOM, observer and original view cleanup. Its stable
@@ -209,15 +289,59 @@ export function mountBlockViewport(options: {
     finally { row.element.remove(); }
   }
 
-  /** Read one scrollport and the role origin for this frame. Only ResizeObserver
-   * samples from currently owned wrappers update the prefix directory. */
+  /** Read visible owned occurrences and the role origin in the native scrollport.
+   * Work follows the mounted window and input pins, including disjoint demand. */
+  function readViewport(): ViewportReading {
+    const top = scroll.scrollTop, width = scroll.clientWidth, height = scroll.clientHeight;
+    const viewportTop = scroll.getBoundingClientRect().top + scroll.clientTop;
+    const origin = flow.getBoundingClientRect().top - viewportTop;
+    const rows = new Map<string, RowGeometry>();
+    let anchor: RowGeometry | undefined;
+    for (const [key, { element }] of mounted) {
+      const index = ordinals.get(key);
+      if (index === undefined) continue;
+      const rect = element.getBoundingClientRect();
+      const row = { key, element, index, edge: rect.top - viewportTop, height: rect.height };
+      rows.set(key, row);
+      if (intersectsViewport(row, height) && (!anchor || index < anchor.index)) anchor = row;
+    }
+    return { top, width, height, origin, rows, anchor };
+  }
+
+  /** Return the live displacement of the prior reading edge if the same view
+   * is still current. A preceding box can change before ResizeObserver delivers
+   * its sample. Correct the observed edge once, never a prefix estimate. */
+  function readingDisplacement(current: ViewportReading) {
+    if (!reading || !sameViewportPosition(reading.view, current)) return 0;
+    const anchor = reading.view.anchor;
+    if (!anchor) return 0;
+    const row = current.rows.get(anchor.key);
+    if (!row || row.element !== anchor.element || !intersectsViewport(row, current.height)) return 0;
+    const displacement = row.edge - anchor.edge;
+    if (Math.abs(displacement) <= edgeTolerance) return 0;
+    if (reading.footprintChanged) return displacement;
+    for (const candidate of current.rows.values()) {
+      if (candidate.index >= row.index) continue;
+      const previous = reading.view.rows.get(candidate.key);
+      if (previous?.element === candidate.element && Math.abs(candidate.height - previous.height) > edgeTolerance)
+        return displacement;
+    }
+    return 0;
+  }
+
+  /** Measure actual demand and offer one observed reading-edge correction to Layout.
+   * Resize samples update estimates. The live edge accounts for changes the DOM
+   * and browser scrolling have already absorbed. */
+  /* <site id="viewport.measure-reading-edge" contributes="assertion:ViewportWholeBlockPresentation"/> */
   function measureDemand() {
-    if (!active || !scroll.clientHeight) return;
-    const scrollTop = scroll.scrollTop;
-    const visibleStart = scroll.getBoundingClientRect().top + scroll.clientTop -
-      flow.getBoundingClientRect().top;
-    const anchor = extents.rowAt(Math.max(0, visibleStart));
-    const before = extents.offset(anchor);
+    if (!active) return;
+    if (!scroll.clientHeight) {
+      reading = undefined;
+      return;
+    }
+    const measured = readViewport();
+    const sampledOrder = children;
+    const sampledRevision = geometryRevision;
     for (const [key, height] of measurements) {
       const index = ordinals.get(key);
       if (index === undefined || !mounted.has(key)) continue;
@@ -225,13 +349,36 @@ export function mountBlockViewport(options: {
       extents.measure(index, height);
     }
     measurements.clear();
-    const correction = visibleStart > 0 ? extents.offset(anchor) - before : 0;
-    const start = visibleStart + correction;
-    windowStart = extents.rowAt(Math.max(0, start - overscan));
-    windowEnd = children.length === 0 ? 0 : extents.rowAt(Math.max(0, start + scroll.clientHeight + overscan)) + 1;
+    const measuredDisplacement = readingDisplacement(measured);
     frame.enqueue('layout', reconcileKey, () => {
-      reconcileWindow();
-      if (correction && Math.abs(scroll.scrollTop - scrollTop) < 1) scroll.scrollTop = scrollTop + correction;
+      if (!active) return;
+      if (children !== sampledOrder) {
+        scheduleDemand();
+        return;
+      }
+      const invalidated = geometryRevision !== sampledRevision || scroll.scrollTop !== measured.top ||
+        scroll.clientWidth !== measured.width || scroll.clientHeight !== measured.height;
+      const current = invalidated || measuredDisplacement ? readViewport() : measured;
+      if (!current.height) {
+        reading = undefined;
+        return;
+      }
+      const displacement = current === measured ? 0 : readingDisplacement(current);
+      if (displacement) {
+        scroll.scrollTop = current.top + displacement;
+        if (scroll.scrollTop !== current.top) {
+          reading = undefined;
+          scheduleDemand();
+          return;
+        }
+      }
+      const start = current.anchor ? extents.offset(current.anchor.index) - current.anchor.edge : -current.origin;
+      windowStart = extents.rowAt(Math.max(0, start - overscan));
+      windowEnd = children.length === 0 ? 0 : extents.rowAt(Math.max(0, start + current.height + overscan)) + 1;
+      visibleKeys = [...current.rows.values()].filter(row => intersectsViewport(row, current.height)).map(row => row.key);
+      const footprintChanged = reconcileWindow();
+      reading = { view: current, footprintChanged };
+      if (footprintChanged) scheduleDemand();
     });
   }
   function scheduleDemand() {
@@ -239,6 +386,7 @@ export function mountBlockViewport(options: {
   }
 
   const resize = new ResizeObserver(entries => {
+    geometryRevision++;
     for (const entry of entries) {
       const key = (entry.target as HTMLElement).dataset.viewportRow;
       if (key === undefined || mounted.get(key)?.element !== entry.target) continue;
@@ -269,6 +417,8 @@ export function mountBlockViewport(options: {
 
   return {
     setChildren(next, releaseOnly = false) {
+      reading = undefined;
+      geometryRevision++;
       children = next;
       ordinals = new Map(next.map((ref, index) => [keyOf(ref), index]));
       for (const key of heights.keys()) if (!ordinals.has(key)) heights.delete(key);
@@ -276,13 +426,14 @@ export function mountBlockViewport(options: {
       for (const key of mounted.keys()) if (!ordinals.has(key)) retireRow(key);
       if (!releaseOnly) {
         if (!windowEnd && next.length) windowEnd = 1;
-        reconcileWindow();
+        reconcileWindow(true);
         scheduleDemand();
       }
     },
     reveal(ref) {
       const key = keyOf(ref);
       if (!active || !ordinals.has(key)) return false;
+      reading = undefined;
       if (mounted.has(key)) return true;
       requested = key;
       reconcileWindow();
@@ -304,6 +455,9 @@ export function mountBlockViewport(options: {
       events.abort();
       resize.disconnect();
       for (const key of mounted.keys()) retireRow(key);
+      reading = undefined;
+      visibleKeys = [];
+      spacers.clear();
       flow.remove();
     },
   };

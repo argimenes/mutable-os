@@ -25,7 +25,8 @@ const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.jso
 const scratch = await mkdtemp(path.join(tmpdir(), 'flint-scroll-investigation-'));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const modes = process.argv.slice(2);
-const runs = modes.length ? modes : ['stock', 'observed', 'no-write', 'preserve-tail'];
+const qualify = modes.length === 1 && modes[0] === '--qualify';
+const runs = qualify ? ['stock'] : modes.length ? modes : ['stock', 'observed', 'no-write', 'preserve-tail'];
 assert.ok(runs.every(mode => ['stock', 'observed', 'no-write', 'preserve-tail'].includes(mode)));
 
 /** Run the existing stock build with its output redirected outside the checkout. */
@@ -288,6 +289,32 @@ async function runBrowser(browser, assets, stock, mode, input, ids, paragraph) {
   }
 }
 
+/** Check paint observations from the unchanged stock executable. Adjacent
+ * samples compare only shared visible rows in pane-relative CSS pixels. */
+function qualifyStockReading(result) {
+  assert.deepEqual(result.pageErrors, []);
+  const frames = result.events.filter(event => event.kind === 'paint-sample').map(event => event.snapshot);
+  const first = frames[0], last = frames.at(-1);
+  assert.ok(first && last && last.top > first.top + 150, 'the reported input must advance the reading edge');
+  assert.ok(frames.every(frame => frame.caret?.[0] === 4 && frame.caret[3] === 4));
+  let backwardsEdge = 0;
+  for (let i = 1; i < frames.length; i++) {
+    const previous = frames[i - 1], current = frames[i];
+    assert.ok(current.caret[1] >= previous.caret[1], 'native caret must never reverse within Block 4');
+    const visible = new Map(previous.rows.filter(([, y, height]) => y < previous.client && y + height > 0));
+    for (const [ordinal, y, height] of current.rows) {
+      if (visible.has(ordinal) && y < current.client && y + height > 0)
+        backwardsEdge = Math.max(backwardsEdge, y - visible.get(ordinal));
+    }
+  }
+  assert.ok(backwardsEdge <= 2);
+  if (result.input === 'wheel') assert.ok(frames.every(frame => frame.caret[1] === first.caret[1]));
+  else assert.ok(last.caret[1] > first.caret[1] && last.caret[2] < last.client);
+  for (const sample of frames.slice(-6)) assert.deepEqual(sample, last, 'the reading edge and caret must settle');
+  return { firstTop: first.top, lastTop: last.top, firstCaret: first.caret[1], lastCaret: last.caret[1],
+    backwardsEdge, peakRows: Math.max(...frames.map(frame => frame.rows.length)) };
+}
+
 let browser;
 try {
   const assets = await buildStockAssets();
@@ -301,6 +328,7 @@ try {
   const results = [];
   for (const mode of runs) for (const input of ['wheel', 'arrow'])
     results.push(await runBrowser(browser, assets, stock, mode, input, ids, paragraph));
+  if (qualify) for (const result of results) result.qualification = qualifyStockReading(result);
   console.log(JSON.stringify({ browser: browser.version(), node: process.version, device: 'synthetic Chromium input',
     viewport: { width: 1350, height: 690 }, assetSha256: digest(stock), specimenSha256: digest(bytes),
     paragraphOrdinal: 4, results }, null, 2));

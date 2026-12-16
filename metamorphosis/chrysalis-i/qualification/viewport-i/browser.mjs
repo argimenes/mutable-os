@@ -84,6 +84,7 @@ try {
   assert.equal(samples[0].hoisted, samples[1].hoisted);
   assert.equal(samples[0].unhoisted, samples[1].unhoisted);
   assert.deepEqual(samples[0].observed, samples[1].observed);
+  assert.ok(samples.every(row => row.observed.transientOrMoved === 0));
 
   // Start at a hoisted forward edge without letting focus scroll ahead.
   // Chrome's ordinary ArrowRight must resolve and raise the logical successor.
@@ -161,6 +162,157 @@ try {
   assert.deepEqual(faults, []);
   console.log(JSON.stringify({ lifetime: { markRetired: true, sourceEditFollowed: true,
     freshEcho: true, receiverRevision: binding.revision, receiverDirty: binding.dirty, faults } }, null, 2));
+
+  // Keep one exact native input row while repeated wheel events open and close
+  // an interior gap. Observe removal/addition of the wrapper, even in one task.
+  await page.evaluate(() => window.fixture.openFixture('varied.ink', 52, false, true));
+  await settle();
+  const varied = pane();
+  const tall = varied.locator('[data-viewport-row][data-block="p4"] .flow');
+  await tall.waitFor();
+  const retained = await tall.evaluateHandle(flow => {
+    const row = flow.closest('[data-viewport-row]');
+    const role = row.parentElement;
+    const scroll = flow.closest('.folio');
+    flow.focus({ preventScroll: true });
+    const first = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT).nextNode();
+    document.getSelection().collapse(first, 1);
+    scroll.scrollTop += row.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 75;
+    let moves = 0, peak = 0, reversal = 0, sawInterior = false, closedInterior = false;
+    let minimumHeight = Infinity;
+    let previous;
+    const observer = new MutationObserver(readMutations);
+    observer.observe(role, { childList: true });
+    function readMutations(records) {
+      for (const change of records)
+        if ([...change.addedNodes, ...change.removedNodes].includes(row)) moves++;
+    }
+    function sample(checkDirection = true) {
+      const top = scroll.getBoundingClientRect().top + scroll.clientTop;
+      const rows = Array.from(role.querySelectorAll(':scope > [data-viewport-row]'));
+      peak = Math.max(peak, rows.length);
+      const visible = new Map();
+      for (const child of rows) {
+        const rect = child.getBoundingClientRect();
+        minimumHeight = Math.min(minimumHeight, rect.height);
+        if (rect.bottom > top && rect.top < top + scroll.clientHeight) visible.set(child, rect.top - top);
+      }
+      if (previous && checkDirection) for (const [child, edge] of visible)
+        if (previous.has(child)) reversal = Math.max(reversal, edge - previous.get(child));
+      previous = visible;
+      const gap = row.nextElementSibling;
+      const interior = gap?.getAttribute('aria-hidden') === 'true' &&
+        !!gap.nextElementSibling?.hasAttribute('data-viewport-row');
+      if (interior) sawInterior = true;
+      else if (sawInterior) closedInterior = true;
+    }
+    function caret() {
+      const selection = document.getSelection();
+      const gap = selection.getRangeAt(0).cloneRange();
+      const line = gap.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+      gap.setStart(flow, 0);
+      return { offset: gap.toString().length, top: scroll.scrollTop, line,
+        content: line + scroll.scrollTop, sameNode: selection.focusNode === first,
+        focused: document.activeElement === flow };
+    }
+    return { sample, caret, placeAtLastVisibleLine() {
+      const range = document.createRange();
+      range.selectNodeContents(flow);
+      const bounds = scroll.getBoundingClientRect();
+      const bottom = bounds.top + scroll.clientTop + scroll.clientHeight;
+      const lines = Array.from(range.getClientRects()).filter(rect => rect.width > 10);
+      const line = lines.filter(rect => rect.top >= bounds.top && rect.bottom <= bottom + 0.25).at(-1);
+      if (!line || !lines.some(rect => rect.top >= line.bottom)) throw Error('Need a next line inside the same Block');
+      const point = document.caretRangeFromPoint(line.left + 10, (line.top + line.bottom) / 2);
+      if (!point || point.startContainer !== first) throw Error('Keyboard seed missed the native Text');
+      document.getSelection().collapse(point.startContainer, point.startOffset);
+      return caret();
+    }, witnessWheel() {
+      const selection = document.getSelection();
+      // The fixture's shortest sampled row is positive. Allow two partial
+      // boundary rows plus the one disjoint input pin outside 180px overscan.
+      const bound = Math.ceil((scroll.clientHeight + 360) / minimumHeight) + 3;
+      return { peak, bound, reversal, sawInterior, closedInterior, sameCaret: selection.focusNode === first &&
+        selection.focusOffset === 1 };
+    }, finish() {
+      readMutations(observer.takeRecords());
+      observer.disconnect();
+      return { moves, attached: row.isConnected, sameFocus: document.activeElement === flow };
+    } };
+  });
+  await settle();
+  await retained.evaluate(probe => probe.sample());
+  const variedBox = await varied.boundingBox();
+  await page.mouse.move(variedBox.x + variedBox.width / 2, variedBox.y + variedBox.height / 2);
+  for (let turn = 0; turn < 15; turn++) {
+    await page.mouse.wheel(0, 164);
+    await settle();
+    await retained.evaluate(probe => probe.sample());
+  }
+  await settle();
+  await retained.evaluate(probe => probe.sample());
+  for (let turn = 0; turn < 15; turn++) {
+    await page.mouse.wheel(0, -164);
+    await settle();
+    await retained.evaluate(probe => probe.sample(false));
+  }
+  const wheel = await retained.evaluate(probe => probe.witnessWheel());
+  const keys = [await retained.evaluate(probe => probe.placeAtLastVisibleLine())];
+  for (let turn = 0; turn < 10; turn++) {
+    await page.keyboard.press('ArrowDown');
+    await settle();
+    keys.push(await retained.evaluate(probe => probe.caret()));
+  }
+  await settle();
+  const settledKey = await retained.evaluate(probe => probe.caret());
+  const occurrence = { ...wheel, ...await retained.evaluate(probe => probe.finish()) };
+  await retained.dispose();
+  console.log(JSON.stringify({ retainedOccurrence: occurrence, nativeArrowDown: { keys, settledKey } }, null, 2));
+  assert.equal(occurrence.moves, 0, 'viewport demand must not physically move a retained source row');
+  assert.ok(occurrence.sawInterior && occurrence.closedInterior && occurrence.attached &&
+    occurrence.sameFocus && occurrence.sameCaret);
+  assert.ok(occurrence.reversal <= 2 && occurrence.peak <= occurrence.bound);
+  assert.ok(keys.every(key => key.sameNode && key.focused));
+  assert.ok(keys.slice(1).every((key, index) => key.offset > keys[index].offset &&
+    key.content > keys[index].content && key.line < variedBox.height));
+  assert.ok(keys.at(-1).top > keys[0].top);
+  assert.deepEqual(settledKey, keys.at(-1));
+
+  // Idle geometry already includes the actual growth by the time it is
+  // measured. The visible row must be put back once, with no delayed replay.
+  await tall.evaluate(flow => {
+    const row = flow.closest('[data-viewport-row]');
+    const scroll = flow.closest('.folio');
+    scroll.scrollTop += row.getBoundingClientRect().top - scroll.getBoundingClientRect().top + 18;
+  });
+  await settle();
+  const idle = await tall.evaluateHandle(flow => {
+    const row = flow.closest('[data-viewport-row]');
+    const pane = flow.closest('.folio');
+    const previous = pane.querySelector('[data-viewport-row][data-block="p3"]');
+    if (!previous) throw Error('Need a mounted preceding row for the idle witness');
+    return { sample() {
+      return { edge: row.getBoundingClientRect().top - pane.getBoundingClientRect().top,
+        top: pane.scrollTop, precedingHeight: previous.getBoundingClientRect().height,
+        sameAnchor: pane.querySelector('[data-viewport-row][data-block="p4"]') === row };
+    } };
+  });
+  const beforeIdle = await idle.evaluate(probe => probe.sample());
+  const liveIdle = await idle.evaluate(probe => {
+    window.fixture.nativeEdit('varied.ink', 'p3', 'Added line one\nAdded line two\nAdded line three\n');
+    return probe.sample();
+  });
+  await settle();
+  await settle();
+  const afterIdle = await idle.evaluate(probe => probe.sample());
+  await settle();
+  const settledIdle = await idle.evaluate(probe => probe.sample());
+  await idle.dispose();
+  console.log(JSON.stringify({ idleAnchor: { beforeIdle, liveIdle, afterIdle, settledIdle } }, null, 2));
+  assert.ok(liveIdle.precedingHeight - beforeIdle.precedingHeight > 20);
+  assert.ok(afterIdle.sameAnchor && Math.abs(afterIdle.edge - beforeIdle.edge) <= 2);
+  assert.ok(Math.abs(afterIdle.top - liveIdle.top - (liveIdle.edge - beforeIdle.edge)) <= 2);
+  assert.deepEqual(settledIdle, afterIdle);
 } finally {
   await browser.close();
 }
