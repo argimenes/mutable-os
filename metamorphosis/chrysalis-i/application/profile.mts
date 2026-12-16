@@ -97,7 +97,27 @@ export function requireLosslessJson(bytes: string, rejectSignedZero = false) {
 export function parseFile(bytes: string, kind: 'document', options?: { rejectSignedZero?: boolean }): DocumentFile;
 export function parseFile(bytes: string, kind: 'workspace'): WorkspaceFile;
 export function parseFile(bytes: string, kind: 'document' | 'workspace', options?: { rejectSignedZero?: boolean }) {
-  const fileRecord: unknown = JSON.parse(bytes);
+  return admitDecodedFile(bytes, JSON.parse(bytes), kind, options);
+}
+
+/** Classify one checked media image for the Cabinet host. Other JSON formats
+ * can enter selection. Once the native format is recognized, lexical and
+ * profile failures refuse it. The admitted records reuse that single decode. */
+export function parseNativeDocumentCandidate(bytes: string): DocumentFile | undefined {
+  const decoded: unknown = JSON.parse(bytes);
+  if (!decoded || typeof decoded !== 'object' || !('format' in decoded) ||
+      decoded.format !== 'mutable.chrysalis') return;
+  return admitDecodedFile(bytes, decoded, 'document', { rejectSignedZero: true }) as DocumentFile;
+}
+
+/** Admit the decoded records against their original wire spelling and exact
+ * requested profile. Returns the supplied records after checking topology. */
+function admitDecodedFile(
+  bytes: string,
+  fileRecord: unknown,
+  kind: 'document' | 'workspace',
+  options?: { rejectSignedZero?: boolean },
+) {
   requireLosslessJson(bytes, options?.rejectSignedZero);
   requireValue(
     fileRecord &&

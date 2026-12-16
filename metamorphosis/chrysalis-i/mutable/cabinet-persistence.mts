@@ -8,7 +8,9 @@
  * [Lease](../../ontology/glossary.md#term-lease) — one client's revocable access to a resident writer.
  */
 import { bindConditionalFileWriter, createResolver, openWorkspace } from '@metamorphosis/chrysalis-i1/application';
-import type { StorageProvider } from '@metamorphosis/chrysalis-i1/application';
+import { requireMediaProviders } from '@metamorphosis/chrysalis-i1/media';
+import type { DocumentFile } from '../application/wire.mts';
+import type { ReadCheckedDocumentSource } from '../application/resolver.mts';
 import type { ResourceService, CabinetTransport, PreparedCabinet } from './resource-contracts.mts';
 import { fidelityForImage } from './working-images.mts';
 /** Keep the accepted root distinct from a provisional selection. Publish the canonical
@@ -39,6 +41,12 @@ export function createCabinetPersistence(
     if (!selection.cabinet) throw Error('Open a Cabinet first');
     return selection.cabinet;
   }
+  /** Check installed browser media providers and derive the open-time notice
+   * from the same admitted image used to build the live runtime. */
+  function describeFidelity(file: DocumentFile) {
+    if (transport.supportsCheckedDocumentSources) requireMediaProviders(file, media.registry);
+    return fidelityForImage(file);
+  }
   /** Verify a new root and read both system generations before closing the previous one. */
   async function prepare(
     choice: string,
@@ -52,25 +60,20 @@ export function createCabinetPersistence(
       consent: mode === 'initialise',
     });
     try {
-      const system = transport.storage(chosen.id, true),
-        raw = transport.storage(chosen.id),
-        fidelity = new Map<string, string>();
-      const storage: StorageProvider = {
-        ...raw,
-        read: async (key) => {
-          const r = await raw.read(key);
-          if (r) fidelity.set(key, fidelityForImage(JSON.parse(r.bytes)));
-          return r;
-        },
-      };
+      const system = transport.storage(chosen.id, true);
+      const storage = transport.storage(chosen.id);
+      // Strict native callers cannot receive a media selection grant. Addressed
+      // file verification is pinned to this prepared root at dispatch.
+      const readDocumentSource: ReadCheckedDocumentSource | undefined =
+        transport.supportsCheckedDocumentSources ? (key, { observation, signal }) =>
+          transport.call('read-document-source', { root: chosen.id, key, observation }, signal) : undefined;
       const workspace = await openWorkspace(system, 'workspace.json', { registry: media.registry });
       const layout = await system.read('desktop.json');
       return {
         ...chosen,
         workspace,
         system,
-        resolver: createResolver({ ...media, storage }),
-        fidelity,
+        resolver: createResolver({ ...media, storage, readDocumentSource, describeFidelity }),
         layout: layout ? JSON.parse(layout.bytes) : undefined,
         saveLayoutImage: bindConditionalFileWriter(system, 'desktop.json', layout?.token ?? null),
         queue: Promise.resolve(),
