@@ -39,6 +39,8 @@ Every prompt prepared for Codex Agent in VS Code Chat and every Codex Agent resp
 
 An assessment records the assistant's judgement. Authority to act comes from the approved commission and human decisions.
 
+The Flint Viewport Scroll I investigation is a green-flag exemplar of `investigate`. Both reversals persisted with corrective writes suppressed. Stable terminal spacer placement eliminated both, pointing to retained-wrapper placement as the repair boundary. [Causal investigation](../verification/flint-viewport-scroll-i/investigation.md) · [Accepted scope](../verification/flint-viewport-scroll-i/acceptance.md)
+
 ## Qualification authorisation
 
 `semanticate:qualification-authorisation` uses an `id`, an `inResponseTo` reference to the approved plan or commission, and `approvedBy="HumanArchitect"`. Record the actual human decision and its locator in `authority`, then state the approved `methods`, `scope`, `deliverables` and `exclusions`. The sender of the containing exchange identifies who recorded the decision. A proposal awaiting approval stays in the existing proposal or review-request act. Record authorisation only when the human decision can be cited.

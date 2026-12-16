@@ -2329,4 +2329,13 @@
     <observed>The stock sequences advanced without backwards visible movement and kept the specimen bytes. The heterogeneous witness opened and closed an interior gap with zero retained-row moves and a peak of 14 against a bound of 17. It also preserved same-Text native Arrow Down. After 81 CSS pixels of growth above the idle anchor, the original visible edge was restored exactly and remained stable.</observed>
     <limitations>Synthetic Chrome input. Physical two-finger momentum and settling await a manual witness before Human Approval III.</limitations>
   </record>
+  <record id="FlintViewportScrollI-PracticalAcceptance" kind="reported-execution"
+      revision="4d437f707a867576494dd815cfb1177c1c779965" producer="HumanArchitect"
+      locator="verification/flint-viewport-scroll-i/acceptance.md" result="observed">
+    <supports ref="assertion:ViewportWholeBlockPresentation" />
+    <procedure>Request human practical acceptance of the physical two-finger trackpad and last-visible-line Arrow Down journeys on the candidate, using the disposable demo procedure.</procedure>
+    <expected>Confirm the practical result of the two reported scroll paths.</expected>
+    <observed>The Human Architect replied “I've tested it and it looks great!” Human Approval III is recorded in the consolidation commission.</observed>
+    <limitations>Human practical confirmation only. Exact procedure, hardware and physical timing were unreported. Broader devices, browser versions, OS-level IME and perceived latency remain unmeasured.</limitations>
+  </record>
 </evidence>
