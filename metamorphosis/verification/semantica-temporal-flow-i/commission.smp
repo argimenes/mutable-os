@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SEMANTICA-TEMPORAL-FLOW-I-001" protocol="Semanticate-IV-draft"
+    from="HumanArchitect" to="CodexAgent" phase="assessment-and-design">
+  <semanticate:title>Semantica Temporal Flow I — Outcome-sensitive Critical Path Analysis</semanticate:title>
+  <semanticate:authority>
+    Human Approval I is granted for the documentary ontology extension, bounded
+    retrospective analysis and worked examples described below. This is not
+    authority to alter production behaviour, consolidate other milestones or
+    introduce an execution or instrumentation framework. Return for independent
+    review and explicit approval before any such construction.
+  </semanticate:authority>
+  <semanticate:interpretation>
+    Representation Flow explains which representations an operation consumes,
+    produces, trusts and reuses. Temporal Flow should explain the dependencies,
+    execution resources and scheduling conditions governing when outcomes become
+    possible. It must help an architect identify avoidable work on the critical
+    path to a particular outcome, not merely count operations or rank their durations.
+    This is a companion to, not a replacement for, Representation Flow, existing
+    Temporal Cadences, Frames, authority contracts and Human Legibility.
+    The Human Architect requires reliability: if a critical path cannot be
+    established from available evidence, say so explicitly.
+  </semanticate:interpretation>
+  <semanticate:baseline>
+    Accepted main at commissioning was 2f1a458cdfa19d577324365b9f96beb16e81399d.
+    Verify refs and report any divergence before proceeding. Work on a dedicated
+    review/semantica-temporal-flow-i branch from the verified accepted baseline.
+    Read the Representation Flow I documentary assessment at
+    9321121cd5df5b89f0ad06164734792308bd2aae, including its Representation
+    Contract and Atlas. Native Document Loading I remains separately under review:
+    executable 48f82f27c5016e001f9880a93f71d0c71907b907 and latest supplied
+    restore-recheck evidence 69b1f19f0fccaf4b5c6743d9817ea45d5e09f00a,
+    on review/native-document-loading-i-design. Treat these as pinned comparative
+    evidence, not accepted main. Do not merge either unaccepted review branch.
+    Reuse accepted Native Index Persistence I and Standoff Persistence I evidence.
+  </semanticate:baseline>
+
+  <semanticate:obligation id="TemporalEconomy">
+    Formulate a Principle of Temporal Economy: no operation should unnecessarily
+    occupy the critical path of an outcome that neither consumes its result nor
+    depends upon its completion. An apparent opportunity to defer or overlap
+    work is only a hypothesis until existing integrity, authority, ordering,
+    cancellation, responsiveness and resource constraints have been considered.
+    Do not manufacture speculative concurrency merely to satisfy this principle.
+  </semanticate:obligation>
+
+  <semanticate:obligation id="OutcomeRelativeTime">
+    Define an explicit user-relevant or system-relevant outcome, its trigger,
+    beginning and completion condition. Distinguish first visible content,
+    editing readiness, active instrument readiness, durable file acknowledgement,
+    discovery readiness and complete Workspace restoration. One journey can
+    have multiple critical paths for different outcomes. A proxy for rendering
+    must be described as a proxy; it is not a physical paint or human perception
+    measurement. Distinguish elapsed end-to-end time from service time and work.
+  </semanticate:obligation>
+
+  <semanticate:obligation id="TemporalContract">
+    Propose a concise human-readable Temporal Contract for architecturally
+    significant operations, joined to existing operation/source anchors and
+    Representation Contracts. Record as applicable: trigger; required semantic
+    inputs/results; ordering and completion dependencies; outcome(s) blocked;
+    execution environment and shared resource; cadence; eligibility to overlap
+    or defer; priority and cancellation/lifetime; measured time or unknown;
+    evidence and confidence. Avoid duplicate documentation and mandatory
+    enumeration of trivial functions. Prefer prose, dependency diagrams and
+    small tables within existing walkthroughs rather than a new formal grammar.
+  </semanticate:obligation>
+
+  <semanticate:proposal id="Vocabulary">
+    Evaluate and clarify the following provisional temporal vocabulary, adapting
+    it to terminology already in Semantica rather than creating competing terms.
+    <semanticate:term name="requiresCompletionOf">An operation cannot validly proceed before the other completes.</semanticate:term>
+    <semanticate:term name="requiresResultOf">An operation requires a specified result of the other, not necessarily its entire completion.</semanticate:term>
+    <semanticate:term name="mustPrecede">A justified ordering constraint, with its reason and applicable milestones stated.</semanticate:term>
+    <semanticate:term name="mayOverlapWith">Overlap is semantically admissible under the stated conditions; not a promise of physical parallelism or economic benefit.</semanticate:term>
+    <semanticate:term name="mayDeferUntil">An operation can be deferred relative to a specified outcome or milestone under the stated obligations.</semanticate:term>
+    <semanticate:term name="blocksOutcome">The named outcome cannot occur until the specified condition or result holds.</semanticate:term>
+    <semanticate:term name="sharesExecutionResource">Operations contend for, or serialize on, a specified execution resource under the observed or declared conditions.</semanticate:term>
+    Distinguish semantic necessity, current implementation dependency, observed
+    happened-before, resource-induced serialization, and proposed permissible
+    alternatives. These are not interchangeable. A Promise or asynchronous
+    boundary alone is not proof of concurrent execution. Reconcile cadence,
+    frames, queues, cancellation and resource constraints with existing ontology.
+  </semanticate:proposal>
+
+  <semanticate:obligation id="CriticalPathReliability">
+    A critical path is an outcome-relative chain of dependent work and waits
+    determining completion under specified execution conditions. Do not label the
+    longest function, the largest measured span or an observed serial timeline
+    a critical path without dependency evidence.
+    <semanticate:requirement>Construct a bounded causal/dependency model for the selected execution, separating semantic constraints, actual implementation control/data dependencies, and observed enforced resource ordering. Cite source anchors and evidence for each consequential edge. Include queueing, synchronization, transport and scheduler waits when they are outcome-blocking. Identify unexplained time rather than assigning it speculatively.</semanticate:requirement>
+    <semanticate:requirement>Distinguish an architectural dependency path, a measured critical path for a specific run, and a hypothesized path under changed scheduling. Only assert a measured critical path when the interval and dependency evidence are sufficient to establish it and compare competing paths. A happens-before observation by itself does not demonstrate necessity or causation.</semanticate:requirement>
+    <semanticate:requirement>Use consistent time origins and units. Correlate cross-environment events using suitable request/operation identifiers and demonstrably valid timing relationships. Do not subtract unrelated monotonic clock readings or add overlapping nested spans. Identify inclusive versus exclusive spans, overlapping intervals, unattributed gaps, instrumentation limitations and measurement proxies.</semanticate:requirement>
+    <semanticate:requirement>Where the model warrants it, explain the longest dependency-constrained path, competing paths, and slack relative to the named outcome. State any assumptions. Represent resource constraints explicitly where evidenced; do not presume unlimited processors. Unroll bounded retries or repeated events in the observed execution as needed. Do not calculate exact critical-path lengths or slack from missing or ambiguous timings.</semanticate:requirement>
+    <semanticate:requirement>If complete causal reconstruction is unavailable, return supported partial chains, candidate constraints, bottleneck hypotheses and the specific evidence that would resolve them. Mark each substantive conclusion as observed, source-established, inferred, proposed or unresolved as appropriate. Identify what evidence would falsify a proposed attribution. Confidence must not be substituted for proof.</semanticate:requirement>
+    <semanticate:requirement>Where a comparison is made, preserve outcome equivalence, exact saved generations and relevant fixture conditions. Fewer operations or a faster isolated operation establish neither end-to-end speedup nor causation. Small samples warrant descriptive findings, not general equivalence or causal claims.</semanticate:requirement>
+    Provide one tiny illustrative dependency graph showing sequential work
+    versus overlapping work, and how an evidenced shared-resource constraint
+    can change the critical path. This is an explanatory example, not a new
+    runtime or test system.
+  </semanticate:obligation>
+
+  <semanticate:assessment id="WorkedExampleWorkspaceRestore" disposition="investigate">
+    Analyze the existing Workspace restore comparison:
+    metamorphosis/verification/native-document-loading-i/restore-recheck.md,
+    restore-recheck.json, associated probes and implementation walkthrough,
+    at the pinned evidence revision. Baseline and candidate each restored
+    two exact saved generations and arrangement, with two full reads,
+    transfers, admissions and runtimes. Candidate browser parses fell
+    from four to two. Three matched pairs gave candidate-minus-baseline
+    differences of -136.5, +0.9 and +220.2 ms; medians were 444.0 and
+    445.0 ms. In the slow candidate run 132.5 ms of the difference accrued
+    before first native route reservation. Both native requests were slower.
+    These observations did not establish a repeatable cause.
+    <semanticate:requirement>Document actual dependencies and observed stage ordering from activation and Workspace/arrangement acquisition through route reservation, native reads, admission, runtime and visible/editable restoration. Use distinct outcomes for first usable Document and full Workspace restoration wherever supported. Mark any missing milestone evidence.</semanticate:requirement>
+    <semanticate:requirement>Ask which waits are required by semantic inputs or authority, which are implementation-imposed, and which may be resource-induced. Investigate, without implementing, whether Explorer listing and per-tab sequential restoration are genuine prerequisites to the pertinent outcome. Do not presume that any observed sequence is avoidable.</semanticate:requirement>
+    <semanticate:requirement>Reconcile the known reduction in representation work with the end-to-end evidence and its uncertainty. Determine whether a critical path actually can be identified for any observed outcome; identify the earliest missing causal or timing evidence where it cannot. Do not claim that the pre-reservation gap explains the entire slowdown or that a particular stage caused it.</semanticate:requirement>
+  </semanticate:assessment>
+
+  <semanticate:assessment id="WorkedExampleSaveToCARDex" disposition="investigate">
+    Reuse the accepted Save-to-CARDex architectural walkthrough at
+    metamorphosis/verification/standoff-persistence-i/walkthrough.md and
+    Native Index Persistence I implementation, qualification and acceptance
+    records. Trace durable native Save acknowledgement separately from saved
+    Standoff discovery and exact indexed Block readiness.
+    <semanticate:requirement>Identify the admitted captured generation, intent-recording attempt, durable file installation, Save receipt, background preparation, writer/delta transaction including commit, publication/coverage, and relevant recovery paths. Check what actually awaits what in accepted source, rather than idealizing the design. Carry the Representation Flow identities and authorities across environments.</semanticate:requirement>
+    <semanticate:requirement>Explain which operations are required for each outcome, including why file authority and non-vetoing derived index failure remain intact. Show which work is outside the Save acknowledgement path, where contention could still affect that path, and what measurements support or do not support those conclusions. Distinguish scheduling eligibility from measured overlap.</semanticate:requirement>
+    <semanticate:requirement>Preserve the local persistence principle, independent Graph enrichments and honest partial coverage. This worked example is not authority to redesign recovery, worker scheduling, SQLite or Save semantics.</semanticate:requirement>
+  </semanticate:assessment>
+
+  <semanticate:scope>
+    Documentation and analysis only. Reuse the Atlas, existing traces,
+    source anchors, accepted walkthroughs, Semantica conventions and
+    validation. Two worked examples are sufficient for this first revision.
+    Prefer existing evidence. If it cannot answer a consequential question,
+    identify the smallest targeted diagnostic needed and request separate
+    approval before acquiring new traces. No broad profiling campaign,
+    repeat of the 886-path Atlas audit, production tracing subsystem,
+    automated critical-path extractor, scheduler, grammar/schema extension,
+    automatic enforcement or performance optimizer.
+    Do not resume the suspended caching/prefetch work, repair Workspace
+    restoration, consolidate Native Document Loading I or Representation Flow I,
+    or revise the white paper under this commission.
+  </semanticate:scope>
+
+  <semanticate:deliverables>
+    <semanticate:document>Concise Temporal Flow and Critical Path Semantics ontology proposal, including the Principle of Temporal Economy, vocabulary, Temporal Contract, evidence classifications and reliability rules.</semanticate:document>
+    <semanticate:document>Two worked, source-anchored architectural walkthroughs, timelines and dependency models; observed paths where demonstrable, explicitly incomplete or hypothetical paths otherwise; resource and timing limitations.</semanticate:document>
+    <semanticate:document>Small proposed integration into existing Human Legibility, Representation Flow and temporal-cadence guidance for future design reviews. Explain where this analysis should be required and when it would be excessive. Keep proposed changes distinguishable from accepted standing guidance.</semanticate:document>
+    <semanticate:document>Review record summarizing concrete insights, limitations, any actionable candidate repairs requiring a separate commission, and what a human architect should inspect to confirm the analysis. Include the small explanatory graph.</semanticate:document>
+  </semanticate:deliverables>
+
+  <semanticate:qualification>
+    Use the existing Semantica validation, generated-register and affected
+    documentation/source-link checks as applicable; record exact commands and
+    outcomes. Independently cross-check consequential dependency edges against
+    cited implementation and existing evidence; manually reconcile any
+    reported path-length calculation against the disclosed graph and timing
+    model. Demonstrate the difference between actual causal limits and
+    incidental ordering, including a case where evidence is insufficient.
+    Do not rerun broad behavioural suites for documentation-only work.
+  </semanticate:qualification>
+  <semanticate:review-request>
+    Commit and push the documentation and evidence on the dedicated review
+    branch, with a clean working tree. Identify inspected source revisions and
+    the review commit, link the artifacts and return a Semanticate response
+    for independent architectural review. Report whether reliable critical
+    paths were established for the particular outcomes in the two examples,
+    with qualifications. Request approval of the ontology and standing
+    guidance before consolidation or expansion. Any runtime construction,
+    formal tooling or new measurement campaign has its own approval gate.
+    Native Document Loading I Human Approval III remains separate.
+  </semanticate:review-request>
+</semanticate:commission>
