@@ -1378,20 +1378,24 @@
     <when>Persist a derivative of one with unsaved changes and refresh its searchable copies.</when>
     <ensures>Canonical Document IDs and qualified rows remain distinct, typed internal references are requalified, and original bytes and external references remain intact.</ensures>
   </scenario>
-  <scenario id="ContextMenu.Composition" exercises="assertion:ContextMenuComposition assertion:InstrumentPresentationIndependence" boundary="authority" origin="revisions/context-menu-i.xml#ContextMenu.Composition">
+  <scenario id="ContextMenu.Composition" exercises="assertion:ContextMenuComposition assertion:InstrumentPresentationIndependence assertion:ContextMenuInvocationIdentity assertion:ContextMenuScopedLifetime" boundary="authority" origin="revisions/context-menu-i.xml#ContextMenu.Composition">
     <given>
       An extension-defined annotation segment,
       ordinary caller-defined commands and
       independently available structural controls.
+      Flint supplies two TextBlocks and a Palette with its existing Formatting and Alignment rows.
     </given>
     <when>
       Compose a contextual menu and present
       the annotation segment in an embedded
       Application surface.
+      Reveal the Flint Palette in a child menu and bind the same actions in an independent presentation.
     </when>
     <ensures>
       Reuse control semantics and command identity
       without menu-specific domain implementations.
+      Preserve both Palette rows, their state and the exact captured source across hosts.
+      Retire a presentation's own work and refuse retained actions on revised, hidden or retired sources.
     </ensures>
   </scenario>
   <scenario id="ContextMenu.ExactTarget" exercises="assertion:ContextMenuInvocationIdentity" boundary="identity" origin="revisions/context-menu-i.xml#ContextMenu.ExactTarget">

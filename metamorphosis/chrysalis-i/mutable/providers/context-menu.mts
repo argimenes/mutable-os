@@ -26,6 +26,23 @@ export type ContextControl = ControlLabel & (
   | { readonly kind: 'group' | 'segment'; readonly direction?: 'row' | 'column'; readonly items: readonly ContextControl[] }
   | { readonly kind: 'info' | 'separator' }
 );
+type ContextAction = Extract<ContextControl, { kind: 'action' }>;
+type ContextGroup = Extract<ContextControl, { kind: 'group' | 'segment' }>;
+
+/** The presentation owns this scope and the result handling for one mounted action. */
+interface ContextActionPresentation {
+  /** Ends the button's listeners and prevents delivery after the host retires. */
+  readonly signal: AbortSignal;
+  /** Menu roles belong only to the popup. Inline hosts use native buttons. */
+  readonly menu?: boolean;
+  /** Allow a menu to retire a deeper child before an action on the parent. */
+  beforeRun?(): void;
+  /** Report completion to this presentation, which may dismiss itself. */
+  complete(): void;
+  /** Show the refusal in this presentation while it is still live. */
+  refuse(error: unknown): void;
+}
+
 export interface ContextMenuRequest {
   /** Menu anchor in viewport CSS pixels, for the captured gesture. */
   readonly point: { readonly x: number; readonly y: number };
@@ -89,6 +106,60 @@ export function paintContextControl(button: HTMLButtonElement, item: ControlLabe
   }
 }
 
+/** Create a labelled group whose host will mount its children. The group ID
+ * travels with the definition while the returned element belongs to this mount. */
+export function createContextControlGroup(document: Document, item: ContextGroup) {
+  const group = document.createElement('div');
+  group.className = `context-menu-${item.kind}`;
+  group.dataset.contextControl = item.id;
+  group.dataset.direction = item.direction ?? 'column';
+  group.setAttribute('role', 'group');
+  if (item.label) {
+    group.setAttribute('aria-label', item.label);
+    const caption = document.createElement('small');
+    caption.textContent = item.label;
+    group.append(caption);
+  }
+  return group;
+}
+
+/** Present an already bound action as a button for this host.
+ * Paint the supplied state, then on activation combine the host and provider
+ * lifetimes and run the bound operation. Deliver the result only to a live host.
+ * For example, an inline Palette can apply a captured alignment without taking
+ * over menu navigation, and a withdrawn registration disables either button. */
+/* <site id="context-menu.mount-bound-action" contributes="assertion:InstrumentPresentationIndependence assertion:ContextMenuScopedLifetime"/> */
+export function mountContextAction(host: Element, item: ContextAction, presentation: ContextActionPresentation) {
+  const button = host.ownerDocument.createElement('button');
+  const { signal, menu } = presentation;
+  paintContextControl(button, item, item.iconOnly);
+  button.dataset.contextControl = item.id;
+  button.disabled = !!item.unavailable || !!item.lifetime?.aborted;
+  if (item.unavailable) button.setAttribute('aria-description', item.unavailable);
+  if (menu) {
+    const role = item.state?.kind === 'toggle' ? 'menuitemcheckbox' : item.state ? 'menuitemradio' : 'menuitem';
+    button.setAttribute('role', role);
+  }
+  if (item.state) button.setAttribute(menu ? 'aria-checked' : 'aria-pressed', String(item.state.checked));
+  item.lifetime?.addEventListener('abort', () => { button.disabled = true; }, { once: true, signal });
+  const refuse = (error: unknown) => {
+    if (!signal.aborted) presentation.refuse(error);
+  };
+  button.addEventListener('click', () => {
+    if (signal.aborted || item.lifetime?.aborted || button.disabled) return;
+    try {
+      presentation.beforeRun?.();
+      const scope = item.lifetime ? AbortSignal.any([signal, item.lifetime]) : signal;
+      scope.throwIfAborted();
+      void Promise.resolve(item.run(scope)).then(() => {
+        if (!signal.aborted) presentation.complete();
+      }, refuse);
+    } catch (error) { refuse(error); }
+  }, { signal });
+  host.append(button);
+  return button;
+}
+
 /** Compose one surface in authorial order. Grouping keeps layout but does not
  * hide duplicate control IDs in the same surface. Children define their own
  * composition when the user opens them. */
@@ -139,6 +210,8 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
     interface Surface {
       readonly node: HTMLElement;
       readonly events: AbortController;
+      /** This frame's scope, including owner, menu and its source. */
+      readonly lifetime: AbortSignal;
       readonly opener?: HTMLButtonElement;
       readonly close: (reason?: string) => void;
     }
@@ -209,16 +282,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
     function renderControl(host: Element, item: ContextControl, surface: Surface) {
       if (item.lifetime?.aborted) return;
       if (item.kind === 'group' || item.kind === 'segment') {
-        const group = document.createElement('div');
-        group.className = `context-menu-${item.kind}`;
-        group.dataset.direction = item.direction ?? 'column';
-        group.setAttribute('role', 'group');
-        if (item.label) {
-          group.setAttribute('aria-label', item.label);
-          const caption = document.createElement('small');
-          caption.textContent = item.label;
-          group.append(caption);
-        }
+        const group = createContextControlGroup(document, item);
         for (const child of item.items) renderControl(group, child, surface);
         host.append(group);
         return;
@@ -229,18 +293,26 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
         host.append(node);
         return;
       }
+      function closeChild() {
+        layers[layers.indexOf(surface) + 1]?.close('superseded');
+      }
+      if (item.kind === 'action') {
+        mountContextAction(host, item, {
+          menu: true, signal: surface.lifetime, beforeRun: closeChild,
+          complete: () => closeMenu(true),
+          refuse: error => publishFailure(surface.node, error),
+        });
+        return;
+      }
       const button = document.createElement('button');
-      paintContextControl(button, item, item.kind === 'action' && item.iconOnly);
+      paintContextControl(button, item);
+      button.dataset.contextControl = item.id;
       button.disabled = !!item.unavailable;
       if (item.unavailable) button.setAttribute('aria-description', item.unavailable);
-      button.setAttribute('role', item.kind === 'action' && item.state
-        ? item.state.kind === 'toggle' ? 'menuitemcheckbox' : 'menuitemradio' : 'menuitem');
-      if (item.kind === 'action' && item.state) button.setAttribute('aria-checked', String(item.state.checked));
-      if (item.kind !== 'action') {
-        button.setAttribute('aria-haspopup', item.kind === 'children' ? 'menu' : 'dialog');
-        button.setAttribute('aria-expanded', 'false');
-        button.append(createControlIcon('chevron-right'));
-      }
+      button.setAttribute('role', 'menuitem');
+      button.setAttribute('aria-haspopup', item.kind === 'children' ? 'menu' : 'dialog');
+      button.setAttribute('aria-expanded', 'false');
+      button.append(createControlIcon('chevron-right'));
       item.lifetime?.addEventListener('abort', () => {
         button.disabled = true;
         layers.find(layer => layer.opener === button)?.close('withdrawn');
@@ -248,15 +320,9 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       button.addEventListener('click', () => {
         if (signal.aborted || item.lifetime?.aborted) return;
         try {
-          const child = layers[layers.indexOf(surface) + 1];
-          if (child) child.close('superseded');
+          closeChild();
           if (item.kind === 'children') appendSurface(composeContextControls(item.items(), []), button, item.label);
           else if (item.kind === 'panel') appendSurface([], button, item.label, item);
-          else if (item.kind === 'action') {
-            const scope = AbortSignal.any([signal, surface.events.signal, ...(item.lifetime ? [item.lifetime] : [])]);
-            const result = item.run(scope);
-            void Promise.resolve(result).then(() => closeMenu(true), error => publishFailure(surface.node, error));
-          }
         } catch (error) { publishFailure(surface.node, error); }
       }, { signal: surface.events.signal });
       host.append(button);
@@ -270,6 +336,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       node.setAttribute('role', draft ? 'dialog' : 'menu');
       node.setAttribute('aria-label', label);
       const events = new AbortController();
+      const lifetime = AbortSignal.any([signal, events.signal]);
       const close = gateway.enter(inputScope, 'context menu surface', (packet: Input) => routeSurface(surface, packet), reason => {
         const held = node.contains(document.activeElement);
         const index = layers.indexOf(surface);
@@ -283,7 +350,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
           opener.focus({ preventScroll: true });
         else if (reason === 'withdrawn' && held) front?.node.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
       });
-      const surface = { node, events, opener, close } satisfies Surface;
+      const surface = { node, events, lifetime, opener, close } satisfies Surface;
       layers.push(surface);
       if (opener) opener.setAttribute('aria-expanded', 'true');
       if (!draft && opener) {
