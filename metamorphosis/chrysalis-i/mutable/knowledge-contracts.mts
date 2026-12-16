@@ -14,12 +14,33 @@ export interface KnowledgeTarget {
   /** Original canonical record identifier. */ id: string;
 }
 export type KnowledgeResolutionStatus = 'resolved' | 'missing' | 'retired' | 'unavailable' | 'ambiguous' | 'unqualified';
+/** Saved Entity witness in the reader's pinned Cabinet. */
+export interface SavedEntitySource {
+  /** Format boundary that owns this index row. */ readonly kind: 'native' | 'historical';
+  /** Source Document identity. */ readonly document: string;
+  /** Native wire Property ID or retained historical logical identity. */ readonly property: string;
+  /** Cabinet-relative binding observed by the index. */ readonly path: string;
+  /** Saved title, when available. */ readonly title: string | null;
+  /** Local Block IDs within document. Multiple Blocks can belong to one Property. */ readonly blocks: readonly string[];
+  /** Present only for exact native single-extent coverage. */ readonly coordinate?: 'scalar-half-open' | null;
+  /** Inclusive starting scalar gap measured from the native Text Block's start. */ readonly startGap?: number | null;
+  /** Exclusive ending scalar gap measured from the same origin. */ readonly endGap?: number | null;
+}
+/** One bounded page per source format. Historical rows follow retained
+ * indexed coverage. Native rows must still match their verified saved binding. */
+export interface SavedEntitySources {
+  /** Current status of the observed native search coverage within this activation. */
+  readonly coverage: 'current' | 'partial' | 'unavailable';
+  /** Historical rows and independently verified native rows. */ readonly rows: readonly SavedEntitySource[];
+  /** Zero-based continuation page, or null when both source queries end. */ readonly next: number | null;
+}
 /** Bounded read result detached from the provider. */
 export interface KnowledgeInspection {
   /** Outcome for this exact request. */ status: KnowledgeResolutionStatus;
   /** Reader revision for the SQLite transaction that observed the record and joined dependencies. */ consistency?: string;
   /** False when one or more joined collections exceed the response window. */ complete?: boolean;
   /** Requested record, including its source data when available. */ record?: KnowledgeRecord & { readonly qualifiers?: readonly KnowledgeParticipant[] };
+  /** Present when Entity inspection explicitly requested saved source membership. */ savedSources?: SavedEntitySources;
 }
 /** Canonical Entity participation, including unresolved and retired references. */
 export interface KnowledgeParticipant {
@@ -93,8 +114,12 @@ export interface HistoricalReferenceView {
 }
 export interface KnowledgeReader {
   /** Explicit enrolled mark inspection or bounded inverse discovery. */
-  standoff?(query: import('./standoff-contracts.mts').StandoffRead, signal?: AbortSignal):
-    Promise<import('./standoff-contracts.mts').EnrolledStandoff | import('./standoff-contracts.mts').StandoffPage | null>;
+  standoff?: {
+    (query: import('./standoff-contracts.mts').StandoffRead, signal?: AbortSignal):
+      Promise<import('./standoff-contracts.mts').EnrolledStandoff | import('./standoff-contracts.mts').StandoffPage | null>;
+    (query: import('./standoff-contracts.mts').SavedStandoffRangeQuery, signal?: AbortSignal):
+      Promise<import('./standoff-contracts.mts').SavedStandoffRangePage>;
+  };
   /** Optional explicit Claim query. All predicates use exact Cabinet Entity targets. */
   inquireClaims?(query: ClaimInquiry, signal?: AbortSignal): Promise<ClaimInquiryPage>;
   /** Retirement of the pinned acquisition, if the provider has a continuous scope. */
@@ -114,9 +139,11 @@ export interface KnowledgeReader {
   /** Inspect saved historical Properties and their interpretations for a single
    * published source. This read does not establish an individual association. */
   historicalReferences?(binding: SavedReferenceBinding, lexical: string, signal?: AbortSignal): Promise<readonly HistoricalReferenceView[]>;
-  /** Exact inspection under a durable target or an explicitly bound historical convention. */
+  /** Exact inspection under a durable target or an explicitly bound historical
+   * convention. An explicit zero-based Entity source page requests saved membership. */
   inspect?(kind: RecordFamily, target: string | KnowledgeTarget, signal?: AbortSignal,
-    source?: 'codex/claim-reference' | 'codex/trait-reference' | 'codex/meta-relation-reference'): Promise<KnowledgeInspection>;
+    source?: 'codex/claim-reference' | 'codex/trait-reference' | 'codex/meta-relation-reference',
+    savedSourcePage?: number): Promise<KnowledgeInspection>;
   /** Resolve authored Entity references with this provider's scope and qualification policy. */
   resolveReferences?(targets: Iterable<string | KnowledgeTarget>, signal?: AbortSignal): Promise<readonly KnowledgeInspection[]>;
   /** Return detached entity snapshots by identifier. Unresolved IDs have undefined values. */

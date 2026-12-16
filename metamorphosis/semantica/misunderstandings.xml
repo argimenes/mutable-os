@@ -73,4 +73,30 @@
     <correction authority="../ontology/domain-foundations.md#owner-qualified-identity--15-december-2026"
                 decision="../verification/context-menu-i-construction/commission.smp#DW015SaveAs">Use the canonical root DocumentBlock GUID and a new root with derivedFrom for Save As. Filename, title, ownership and representation keep their independent meanings. Preserve local constituent GUIDs under the new owner and establish compatibility through actual reference and persistence contracts.</correction>
   </entry>
+  <entry xml:id="MI-006" recorded="2026-12-16" tags="descriptive-normative-confusion false-entailment"
+         concept="../ontology/glossary.md#concept-standoff-property">
+    <provenance originator="Codex Agent" recorder="Codex Agent" correctingAuthority="Human Architect"
+                source="../verification/native-index-persistence-i/design-refinement.smp#OrderingMisunderstanding" />
+    <belief>The Native Index Persistence I design treated Property array fallback positions and rank ties as general authored semantics warranting a durable Document-wide order projection.</belief>
+    <commentary>The earlier live and detached implementations deliberately preserved rank and array-order ties, and the mixed-ID regression established that behaviour after reconstruction. Codex Agent treated that observed compatibility rule as evidence of inherent authorial order. Coextensive bold and italic retain their meaning when created in the opposite order. An unrelated insertion in Block A can shift the serial position of a mark in Block B without changing that mark.
+      <source locator="../verification/i5-consolidation/authored-order.md" />
+      <source locator="https://github.com/argimenes/mutable-os/blob/94b6ce522e73425d113c9189db3b05d885ce5044/metamorphosis/verification/native-index-persistence-i/design.md#publication-algorithms" />
+    </commentary>
+    <correction authority="../constitution/principles.md#standoff-index-principle"
+                decision="../verification/native-index-persistence-i/design-refinement.smp#ConfirmedDesignRefinements">
+      Creation sequence and Property-array position carry no inherent Standoff meaning. An installed renderer may define local precedence. Preserve historical wire data, genuine extent and structural meaning, and existing compatibility obligations until a scoped transition is approved.
+    </correction>
+  </entry>
+  <entry xml:id="MI-007" recorded="2026-12-16" tags="false-entailment semantic-inflation"
+         concept="../ontology/glossary.md#principle-primacy-of-local-persistence">
+    <belief>Native Save may refuse an otherwise safe file installation when its secondary indexing intent cannot be durably recorded.</belief>
+    <commentary>The refined design proposed the refusal to preserve recoverability across interruption. The amendment records its initial approval under NATIVE-INDEX-PERSISTENCE-I-003 and the subsequent overriding authority decision. A writable native destination with an unavailable private index-intent directory distinguishes preservation of authored bytes from recoverable index bookkeeping. The approved design at the earlier revision remains as historical evidence of the trade-off.
+      <source locator="https://github.com/argimenes/mutable-os/blob/aae701e77ab8ba5d47e166377b560fbfd6c08b51/metamorphosis/verification/native-index-persistence-i/design.md#managed-save-and-interruption-recovery" />
+      <source locator="../verification/native-index-persistence-i/local-persistence-amendment.smp#PreinstallRefusalSuperseded" />
+    </commentary>
+    <correction authority="../constitution/principles.md#primacy-of-local-persistence"
+                decision="../verification/native-index-persistence-i/local-persistence-amendment.smp#PrimacyOfLocalPersistence">
+      Retain economical intent accounting when possible. Its failure leaves a separate index gap while the eligible conditional file installation proceeds. Acknowledge only the actual file outcome and preserve writer and binding authority.
+    </correction>
+  </entry>
 </misunderstandings>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Standoff Property: ../../ontology/glossary.md#concept-standoff-property.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="StandoffPersistenceI-Review" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="STANDOFF-PERSISTENCE-I-001" phase="review">
+  <semanticate:baseline role="inspected-and-tested-trunk" repository="argimenes/mutable-os" revision="bb33423d543a42e639413a019b880c6b75a5cf70"/>
+  <semanticate:baseline role="accepted-loom-baseline" repository="argimenes/mutable-os" revision="a0b3ec136c8098334150af2d0e4d5f1f05acf98a" tag="agent-access-i"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="e6963bb5ea38c642dc444f20f31c40b6f523f68f"/>
+  <semanticate:acknowledgement id="StandoffPersistenceI-Authority" inResponseTo="STANDOFF-PERSISTENCE-I-001">
+    <semanticate:authority>The architect approved the reading, focused witnesses, and bounded reparative commission in the attached record on 16 December 2026.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="StandoffPersistenceI-ConfirmedReading" inResponseTo="ConfirmedRequirements">
+    <semanticate:meaning>After native Save, CARDex can find the authored Entity mention alongside historical saved sources without opening the Document or enrolling the mark. The Document keeps authority over its authored Standoff. The SQLite projection preserves its identity and payload. Independent Graph enrichment keeps its own identity. A failed index build cannot cancel the file Save and discovery identifies incomplete coverage.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:assessment id="StandoffPersistenceI-FileAndGraph" inResponseTo="RestoreStandoffDiscovery" disposition="already-satisfied">
+    <semanticate:obligation>Conditional file acknowledgement, saved Block exact reading and independent explicit enrichment.</semanticate:obligation>
+    <semanticate:basis>The existing file adapter, saved editions builder and CARDex Graph tables meet their scoped duties. The new projection borrows their boundaries.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="StandoffPersistenceI-SavedDiscovery" inResponseTo="RestoreStandoffDiscovery" state="delivered">
+    <semanticate:outcome>SQLite migration 17 adds two derived tables within the existing Cabinet store. Qualified native rows avoid the legacy Block GUID and coordinate constraints. Save, Save As and Adoption follow verified tokens. Ordinary discovery recovers previously saved files, reports incomplete coverage, and uses the same CARDex exact inspection. On the disposable migration fixture the Codex bytes and independent Graph association survived.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/standoff-persistence-i/walkthrough.md"/>
+    <semanticate:artifact path="metamorphosis/verification/standoff-persistence-i/review.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/standoff-persistence-i.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="StandoffPersistenceI-StandingGuidance" inResponseTo="StandingLegibilityAndTemporalOpportunity" state="delivered">
+    <semanticate:outcome>The standing instructions require architectural walkthroughs. The constitutional guidance records the Standoff Index and strengthened Time Travelling Feature principles. The verified opportunity is complete Property JSON with stable identities, sufficient to populate an additive extent relation when cross-Block queries are commissioned. DW-030 records that trigger.</semanticate:outcome>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="StandoffPersistenceI-FocusedChecks" inResponseTo="FocusedRepairWitnesses" state="observed" locator="review.md#qualification">
+    <semanticate:record>One stock Chrome witness exercised discovery, exact ID and range reconciliation, migration from schema 16, Save As, Adoption, the failed build and recovery. The fixture verified both indexes through EXPLAIN QUERY PLAN. Strict type checking, the stock build, 77 selected regressions and structural Semantica validation passed.</semanticate:record>
+    <semanticate:witness ref="evidence:StandoffPersistenceIBaselineGap" revision="bb33423d543a42e639413a019b880c6b75a5cf70" locator="baseline.tap"/>
+    <semanticate:witness ref="evidence:StandoffPersistenceISavedCorpusWitness" revision="e6963bb5ea38c642dc444f20f31c40b6f523f68f" locator="candidate.tap"/>
+    <semanticate:record>SHA-256. Fixture da075e44c39e8d5c652f0ed775c2c421b5221019d2f22c6503b4802e466aa0f2. Baseline 5e142b139cc61801a791094e07a7960ab065ffe21a724d38b8a0e6cf44133ca1. Candidate 8a41625ef65583ad9905a79f2b288629263cf7e68e23d6da1d4d78c7f7aac1c0. Regressions 850d7485c657794465e6c1bea965ad72a5255509f5f01e8b2127044168e7538c.</semanticate:record>
+    <semanticate:limitation>Qualification covers one disposable Cabinet and one unchanged historical specimen. Multi-extent exact range, production migration and presentational search remain outside the demonstrated scope. Accepted Loom and the Core pseudocode checkpoint remain reachable.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="StandoffPersistenceI-IndependentReview" inResponseTo="STANDOFF-PERSISTENCE-I-001" authority="Architect">
+    <semanticate:status>Submitted on review/standoff-persistence-i for independent architectural review. No acceptance or deployment is asserted.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

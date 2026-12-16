@@ -1928,7 +1928,7 @@
   <assertion id="VerifiedNativeSavedEdition" concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/identity-realignment-ii.xml#VerifiedNativeSavedEdition">
     <scope>Stock Cabinet publication and exact reading of derived saved Block editions.</scope>
     <when>A native save or explicit verified retry offers a file generation for indexing.</when>
-    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads remain independent of residency and mutation grants.</ensures>
+    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads pin the persistent head and addressed rows in one transaction, independently of residency and mutation grants. Known pending newer generations withhold older exact results and can be retried.</ensures>
   </assertion>
   <assertion id="EchoPersistenceByReference" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ResourceOwnership concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-i.xml#EchoPersistenceByReference">
     <scope>Intentional Echo bindings in a receiving BlockGraph and authoritative authored state of their Originators, including unavailable Originators.</scope>
@@ -1956,7 +1956,7 @@
   <assertion id="CurrentSavedTransclusionEdition" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-ii.xml#CurrentSavedTransclusionEdition">
     <scope>Saved receiving observations and exact saved Text Originator reads within one Cabinet activation.</scope>
     <when>A verified native installation changes a binding, or a consumer asks for a saved relationship or source.</when>
-    <ensures>The current relation and source data agree with the qualified observed file generations. A newer verified installation supersedes old contributions. Changed files, competing owners and incomplete coverage withhold current data. Saved information describes a verified saved edition independently of unsaved writer state, live offers, leases and permission.</ensures>
+    <ensures>The current relation and exact source data agree with a pinned managed indexed generation and known pending coverage. Pending work may be retried. A newer verified installation supersedes old contributions. Observed changes, competing owners and incomplete coverage withhold current data. Saved information describes a verified saved edition independently of unsaved writer state, live offers, leases and permission.</ensures>
   </assertion>
   <assertion id="MountedResidentTextEcho" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/transclusion-iii.xml#MountedResidentTextEcho">
     <scope>Ordinary resident Text Echoes in mounted native Document presentations under an eligible Workspace.</scope>
@@ -1979,5 +1979,30 @@
     <scope>Read-side discovery of bound native Document routes for a local Application participant in the active Cabinet.</scope>
     <when>A caller holding the Document Gateway's current borrow requests its eligible route descriptions.</when>
     <ensures>Project only bound routes the existing Application grant and Workspace membership admit. Return detached canonical identity and an observation of a live client in the current Cabinet activation, or report availability as unknown. Discovery grants no access, opens no resource or presentation, and publishes no authored or Workspace change.</ensures>
+  </assertion>
+  <assertion id="VerifiedNativeStandoffSource" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/standoff-persistence-i.xml#VerifiedNativeStandoffSource">
+    <scope>Derived SQLite membership for eligible saved native Standoff in a Cabinet.</scope>
+    <when>A verified native generation is saved, reconciled or read for source discovery.</when>
+    <ensures>Preserve one owner-qualified identity and the complete wire property. Index eligible Entity identity and exact single-extent scalar ranges. Publish a complete source generation coherently. Account for an acknowledged generation while its binding verification or index publication remains unavailable, including when no matching indexed rows exist. File acknowledgement and the captured checkpoint stand independently of index-intent recording and SQLite publication. Durable intent or a known live gap supports targeted recovery, without claiming a path can be recovered after all tracking is lost.</ensures>
+  </assertion>
+  <assertion id="SavedEntityCorpusDiscovery" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/standoff-persistence-i.xml#SavedEntityCorpusDiscovery">
+    <scope>CARDex exact Entity inspection over native and retained historical saved sources.</scope>
+    <when>A reader asks which saved sources contain references to the Entity.</when>
+    <ensures>Discover verifiable native source membership alongside indexed historical membership without source residency or explicit Graph enrolment. Use the persistent managed index for ordinary discovery and report known incomplete publication even on empty pages. Keep independent Graph enrichments under their existing authority.</ensures>
+  </assertion>
+  <assertion id="ManagedNativeIndexEconomy" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/native-index-persistence-i.xml#ManagedNativeIndexEconomy">
+    <scope>Persistent derived native Documents, Blocks, Text pages and Standoff in one managed Cabinet.</scope>
+    <when>A managed native file has acknowledged, a reader opens an indexed Cabinet, or a consumer reads an addressed saved Block or fragment.</when>
+    <ensures>Reuse admitted content for background preparation. Compare the affected owner's persisted inputs and mutate only changed derived records plus the complete Document head. Read persisted heads, requested pages and eligible postings without routine Cabinet traversal, corpus validation or Document reconstruction. Preserve unmarked Block addressability, exact recorded generations and independent canonical Graph and Audit.</ensures>
+  </assertion>
+  <assertion id="NativeFileOperationsIndependentOfIndex" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/native-index-persistence-i.xml#NativeFileOperationsIndependentOfIndex">
+    <scope>Actual native file load and Save As within a verified Cabinet.</scope>
+    <when>The derived native index is absent or throws during a binding lookup.</when>
+    <ensures>Return the admitted native bytes or install the eligible derivative under the existing native authority. A failed lookup establishes neither a competing binding nor its absence. Existing verified competing bindings still refuse derivation, and unavailable index coverage remains visible and eligible for targeted recovery.</ensures>
+  </assertion>
+  <assertion id="KnownNativePendingRetry" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/native-index-persistence-i.xml#KnownNativePendingRetry">
+    <scope>Known native index work retained by an active managed Cabinet.</scope>
+    <when>An eligible unqueued binding remains deferred after an earlier retry wake or another attempt settles.</when>
+    <ensures>Keep a future shared retry wake on the ordinary cadence. After transient unavailability clears, offer the still-eligible binding automatically once its deadline has passed. Preserve coverage, actual native and Graph authority, cancellation, supersession and the existing queue bounds. Work whose tracking evidence was lost can still require targeted re-observation.</ensures>
   </assertion>
 </assertions>

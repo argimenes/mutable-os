@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Standoff Property: ../../ontology/glossary.md#concept-standoff-property.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<revision id="StandoffPersistenceI" language="Semantica" version="0.3.1-experimental"
+    baseline="bb33423d543a42e639413a019b880c6b75a5cf70">
+  <assertion id="VerifiedNativeStandoffSource"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence"
+      bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Derived SQLite membership for eligible saved native Standoff in a Cabinet.</scope>
+    <when>A verified native generation is saved, reconciled or read for source discovery.</when>
+    <ensures>Preserve one owner-qualified identity and the complete wire property. Index eligible Entity identity and exact single-extent scalar ranges. Publish a complete source generation coherently. Account for an acknowledged generation while its binding verification or index publication remains unavailable, including when no matching indexed rows exist. File acknowledgement and the captured checkpoint stand independently of index-intent recording and SQLite publication. Durable intent or a known live gap supports targeted recovery, without claiming a path can be recovered after all tracking is lost.</ensures>
+  </assertion>
+  <assertion id="SavedEntityCorpusDiscovery"
+      concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection"
+      bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>CARDex exact Entity inspection over native and retained historical saved sources.</scope>
+    <when>A reader asks which saved sources contain references to the Entity.</when>
+    <ensures>Discover verifiable native source membership alongside indexed historical membership without source residency or explicit Graph enrolment. Use the persistent managed index for ordinary discovery and report known incomplete publication even on empty pages. Keep independent Graph enrichments under their existing authority.</ensures>
+  </assertion>
+  <scenario id="StandoffPersistenceI.Discovery"
+      exercises="assertion:VerifiedNativeStandoffSource assertion:SavedEntityCorpusDiscovery" boundary="persistence">
+    <given>A saved native letter and an indexed historical Codex specimen name the same Entity.</given>
+    <when>Close the native Document, restart the Cabinet host and inspect the Entity.</when>
+    <ensures>Both source memberships appear. The native identities match their saved wire records and qualified single-extent range lookup.</ensures>
+  </scenario>
+  <scenario id="StandoffPersistenceI.Reconciliation"
+      exercises="assertion:VerifiedNativeStandoffSource assertion:RealignmentProjectionEnrichmentConservation" boundary="identity">
+    <given>Two independent Documents have equal local property and Block IDs and one source has a separately authored enrichment.</given>
+    <when>Save an extent change and source withdrawal, then reconcile.</when>
+    <ensures>The changed Document supplies its exact new source membership. The equal local IDs remain distinct. The independent enrichment keeps its identity.</ensures>
+  </scenario>
+  <scenario id="StandoffPersistenceI.Retry"
+      exercises="assertion:VerifiedNativeStandoffSource" boundary="persistence">
+    <given>Initial discovery is complete. The target Entity may have no matching indexed source at the saved filename.</given>
+    <when>A file Save is acknowledged while binding verification or derived publication is unavailable.</when>
+    <ensures>The file acknowledgement stands. Discovery withholds stale native rows and discloses incomplete coverage even on an empty page. Subsequent demand can verify and publish the exact acknowledged generation.</ensures>
+  </scenario>
+</revision>

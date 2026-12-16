@@ -1,0 +1,47 @@
+(node:32936) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:32937) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:32937) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"scenario":"small","receiptMs":34.17383399999994,"readyMs":364.056959,"stages":[{"stage":"enumeration","path":"","entries":1},{"stage":"admission","bytes":2201,"milliseconds":1.2786660000001575},{"stage":"predecessor","reads":0,"bytes":0},{"stage":"intent","milliseconds":16.554417000000058},{"stage":"file-receipt","milliseconds":29.38645899999983},{"stage":"preparation","milliseconds":322.562541,"workerMs":1.6022080000000187,"comparisonRows":0,"resolvedContexts":2,"snapshotBytes":2201,"workerHeapBytes":20636168},{"stage":"publication","writes":8,"ftsWrites":1,"blockWrites":2,"changedBlocks":["025081d6-404d-4771-a2c6-ef21ea80cb7d","text"],"markWrites":2,"milliseconds":0.815708000000086}]}
+# {"nativeProperties":2,"expected":"p1","cardexSavedSources":{"rows":[{"document":"2f006e9a-7fce-4b67-8771-3a0ba9d26d4e","property":"e852f4aa-ab2f-54f1-b129-cd5bf97e4e87","title":null,"path":"Historical Codex.json","blocks":["7ee88989-ffc4-4c5e-ba36-daf488e82585"],"kind":"historical"},{"document":"025081d6-404d-4771-a2c6-ef21ea80cb7d","property":"p1","typename":"mutable/entity-reference@1","block":"text","startGap":2,"endGap":17,"path":"Native.ink","title":null,"generation":"9fed723f87672822e7eb9ac12dda91f76e64f702f6878e6dfaff4e226c78002b","kind":"native","blocks":["text"],"coordinate":"scalar-half-open"}],"next":null,"coverage":"current"}}
+# {"entityPlan":["SEARCH p USING INDEX IX_NativeStandoff_Entity (targetEntityGuid=?)","SEARCH s USING INDEX sqlite_autoindex_NativeStandoffSource_1 (document=?)"],"rangePlan":["SEARCH NativeStandoffProperty USING INDEX IX_NativeStandoff_Block_Range (document=? AND block=? AND startGap<?)"],"schema":18}
+# (node:32937) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"scenario":"sparse","blocks":1200,"wireBytes":3537563,"largeAckMs":65.59812499999998,"largeReadyMs":441.2803749999998,"sparseAckMs":158.5562500000001,"sparseReadyMs":203.33474999999999,"httpSamples":12,"httpMaxMs":40.55845899999986,"heapBytes":54168848,"delta":{"stage":"publication","writes":6,"ftsWrites":2,"blockWrites":1,"changedBlocks":["chapter-0"],"markWrites":1,"milliseconds":0.6720830000003843},"stages":[{"stage":"admission","bytes":3537900,"milliseconds":34.95554099999981},{"stage":"predecessor","reads":1,"bytes":3537563},{"stage":"intent","milliseconds":11.222291999999925},{"stage":"file-receipt","milliseconds":91.8491670000003},{"stage":"preparation","milliseconds":21.36508399999957,"workerMs":15.86541699999998,"comparisonRows":2406,"resolvedContexts":0,"snapshotBytes":3537900,"workerHeapBytes":39314816},{"stage":"publication","writes":6,"ftsWrites":2,"blockWrites":1,"changedBlocks":["chapter-0"],"markWrites":1,"milliseconds":0.6720830000003843}]}
+# {"scenario":"failed-intent","token":"028f89bb1bc06bd995174710a15a673db3556888f317c9262b1986b848b027d8","readyMs":38.107124999999996,"emptyCoverage":"partial","authoredBytes":1676}
+# {"scenario":"established-index-unavailable","knowledge":"unavailable","nativeLoad":"rejected","nativeLoadError":"ENOENT","saveAs":"rejected","saveAsError":"ENOENT"}
+# Subtest: a verified Flint Save adds the native source to CARDex after restart
+not ok 1 - a verified Flint Save adds the native source to CARDex after restart
+  ---
+  duration_ms: 2199.76525
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/standoff-corpus.test.mjs:182:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    an admitted native load survives index lookup failure
+    + actual - expected
+
+    + 'rejected'
+    - 'fulfilled'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'fulfilled'
+  actual: 'rejected'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/standoff-corpus.test.mjs:581:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2855.894833

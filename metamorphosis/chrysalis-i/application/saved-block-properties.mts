@@ -13,7 +13,7 @@ import {
   selectInheritableBlockProperties,
 } from '../index.ts';
 import type { BlockPropertyDescriptor, Registry, ResolvedBlockProperty } from '../sdk.ts';
-import type { DocumentFile } from './wire.mts';
+import type { DocumentFile, WireBlock } from './wire.mts';
 import { registeredWireBlockProperties } from './block-property-codec.mts';
 
 /** Two distinct inputs to the ordinary resolver for one saved Block. Both come from the
@@ -50,23 +50,37 @@ export function deriveSavedBlockPropertyContexts(registry: Registry, file: Docum
   for (let index = 0; index < queue.length; index++) {
     const { id, inherited } = queue[index];
     const block = byId.get(id)!;
-    const blockProperties = admitBlockProperties(
-      registry,
-      registry.block(block.type).capabilities,
-      'entity',
-      registeredWireBlockProperties(registry, block.properties),
-    );
-    contexts.set(id, { blockProperties, inheritedBlockProperties: inherited });
     const descendants = children.get(id);
-    if (!descendants) continue;
-    const resolved = resolveBlockProperties(registry, {
-      target: { owner: file.owner, id },
-      blockType: block.type,
-      entity: blockProperties,
-      inherited,
+    const { context, outgoing } = resolveSavedBlockPropertyContext(registry, {
+      owner: file.owner, block, inherited, hasChildren: !!descendants,
     });
-    const inheritable = selectInheritableBlockProperties(registry, resolved);
-    for (const child of descendants) queue.push({ id: child, inherited: inheritable });
+    contexts.set(id, context);
+    for (const child of descendants ?? []) queue.push({ id: child, inherited: outgoing });
   }
   return contexts;
+}
+
+/** Resolve one admitted Block's direct descriptors and its authored contribution to
+ * eligible children. This operation has no resource lifetime or ambient defaults
+ * from a mounted occurrence. The persistent builder can compare its input first. */
+export function resolveSavedBlockPropertyContext(registry: Registry, input: {
+  /** File owner qualifying any provenance produced by this Block. */
+  owner: string;
+  /** Complete saved wire record for the Block being evaluated. */
+  block: WireBlock;
+  /** Authored winners that its parent may contribute. */
+  inherited: readonly ResolvedBlockProperty[];
+  /** Whether a caller requires outgoing applied contributions. */
+  hasChildren: boolean;
+}) {
+  const { owner, block, inherited, hasChildren } = input;
+  const blockProperties = admitBlockProperties(
+    registry, registry.block(block.type).capabilities, 'entity',
+    registeredWireBlockProperties(registry, block.properties),
+  );
+  const context = { blockProperties, inheritedBlockProperties: inherited };
+  const outgoing = hasChildren ? selectInheritableBlockProperties(registry, resolveBlockProperties(registry, {
+    target: { owner, id: block.id }, blockType: block.type, entity: blockProperties, inherited,
+  })) : [];
+  return { context, outgoing };
 }

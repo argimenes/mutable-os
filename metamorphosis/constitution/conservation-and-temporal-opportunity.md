@@ -94,6 +94,14 @@ This is complementary to Earned Generality: a concrete extension or experimental
 
 **Qualification:** Measure time to first representative use, observed task utility, changed requirements, defects, maintenance cost, optional dependency removal and rework avoided or incurred. A mock can support workflow discovery only within the behaviour it faithfully represents; it cannot establish the actual usefulness, correctness or performance of the simulated underlying capability. Provisional Realisation requires the explicit authorisation described in B.5. An early feature used only by its constructor is weaker evidence than representative use by its intended consumers. Record negative as well as positive learning; do not count predicted benefits as measured outcomes.
 
+#### B.2.1 Time Travelling Feature
+
+**Anticipate the ideal by extrapolating from the present. Where inexpensive design choices enable a lossless transition to that ideal, adopt them now while deferring unnecessary implementation complexity.**
+
+During ordinary design review, ask what a more expressive version of the simple feature would need to know. Identify which information, identities and distinctions a small present choice could preserve, and whether the transition would be additive or losslessly migratable. Green-flag a concrete opportunity when those properties can be checked. Record the present choice, what it preserves, the future use and the implementation costs that can wait.
+
+A saved Standoff index can support ordinary single-extent range searches while storing the complete authored property, including all extent identities. If cross-Block demand arrives, a supplementary extent relation can be populated from the retained properties or the source files. Its maintenance, query and qualification costs can wait until that demand exists.
+
 ### B.3 Principle of Contingent Debt
 
 **Do not treat a hypothetical future requirement as an unconditional obligation to refactor today.**

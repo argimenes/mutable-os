@@ -56,7 +56,7 @@ function normaliseDecimalForComparison(text: string) {
 }
 /** Reject lexical information the parsed object can no longer reveal: repeated keys
  * and numeric spellings that would change value on a round trip through a JS number. */
-export function requireLosslessJson(bytes: string) {
+export function requireLosslessJson(bytes: string, rejectSignedZero = false) {
   const objectKeyStack: Set<string>[] = [];
   visit(bytes, {
     onObjectBegin() {
@@ -76,6 +76,8 @@ export function requireLosslessJson(bytes: string) {
       if (typeof literalValue !== 'number') {
         return;
       }
+      if (rejectSignedZero)
+        requireValue(!Object.is(literalValue, -0), 'Signed zero requires a qualified authored-value encoding');
       const literal = bytes.slice(offset, offset + length);
       requireValue(
         Number.isFinite(literalValue) &&
@@ -92,11 +94,11 @@ export function requireLosslessJson(bytes: string) {
 /** Parse and verify a complete Document or Workspace at cold admission. Return its original
  * payload records on success. Invalid schema, duplicate fields or identities, lossy
  * numbers and broken ownership throw. */
-export function parseFile(bytes: string, kind: 'document'): DocumentFile;
+export function parseFile(bytes: string, kind: 'document', options?: { rejectSignedZero?: boolean }): DocumentFile;
 export function parseFile(bytes: string, kind: 'workspace'): WorkspaceFile;
-export function parseFile(bytes: string, kind: 'document' | 'workspace') {
+export function parseFile(bytes: string, kind: 'document' | 'workspace', options?: { rejectSignedZero?: boolean }) {
   const fileRecord: unknown = JSON.parse(bytes);
-  requireLosslessJson(bytes);
+  requireLosslessJson(bytes, options?.rejectSignedZero);
   requireValue(
     fileRecord &&
       typeof fileRecord === 'object' &&

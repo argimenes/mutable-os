@@ -4,14 +4,23 @@
 
 ## Human approval gates
 
-1. **Requirements.** The assistant states its understanding of the architect's requirements in plain English, including any material uncertainty. Architectural design starts after the Human Architect explicitly confirms that understanding. Use the existing interpretation and acknowledgement acts to record the exchange and cite the human decision.
-2. **Qualification.** Before commissioning qualification work, present the proposed methods, extent, deliverables and exclusions. Record the Human Architect's explicit approval of that plan using `qualification-authorisation`. Carry out the approved work. Return material scope changes for human approval before either party proceeds with them.
+1. **Human Approval I — Requirements.** The Architectural Assistant states its understanding in plain English and surfaces material uncertainty. The Human Architect confirms the interpretation and requirements before design. Codex Agent acknowledges the confirmed meaning in Semanticate, cites the decision and investigates actual behaviour.
+2. **Human Approval II — Implementation design.** Codex Agent submits the proposed boundaries and contracts, algorithms, timelines, data residency, economic obligations and qualification plan. Use a proposal and review-request. Stop before construction until the Human Architect explicitly approves the design and the decision is conveyed in Semanticate. Ordinary local implementation choices remain with Codex Agent. Material changes to approved algorithms, data structures or residency, public contracts, identity, authority, scope or qualification require a fresh decision before proceeding.
+3. **Human Approval III — Acceptance.** Review actual code independently against the approved meaning, engineering strategy and qualification evidence. Record material deviations and limitations. The Human Architect accepts the reviewed result before any authorised consolidation.
+
+**Explicit qualification authorisation** remains required. Present the methods, extent, deliverables and exclusions before commissioning qualification. Record the decision using `qualification-authorisation`. The Human Architect may approve qualification alongside the design and must state that approval explicitly. Return changes to its approved scope for decision. [Design disclosure](../constitution/human-legibility.md#pre-implementation-algorithm-disclosure)
+
+When a new confirmed requirement supersedes part of an approved design, record the semantic delta and the affected construction and qualification. Pause that portion for focused Human Approval II. Prior approval still governs independent work that can proceed safely without assuming the changed decision. Keep prior evidence at its actual scope. [Semantic Delta Review](../constitution/semantica.md#semantic-delta-review)
 
 Assess whether a requirement is already met before proposing changes. Return material ambiguity or scope conflicts to the architect and continue independently authorised work. Consider existing evidence before proposing new tests. A coverage gap outside the approved plan stays a coverage gap until separately commissioned.
 
 At the requirements gate, distinguish an **established fact** supported by evidence, an **authorised requirement** backed by a human decision or adopted contract, an **inference** drawn from premises and a **proposal** for evaluation. For an inference that would affect domain meaning, scope, public contracts, ownership, lifetime, Core or substantial complexity, cite the premises, test a plausible counterexample and identify material alternatives. Obtain human disposition when the inference needs authority. Record it using existing observations, assessments, proposals and authority elements. Ordinary local judgement remains within the approved scope. [Semantic Non-Entailment](../constitution/principles.md#semantic-non-entailment)
 
 When a recommendation, limit or investigation is consciously postponed, reconcile it in the [Deferred Work Register](../semantica/deferred.md). Reuse existing stable IDs where they fit, record the originating evidence and reconsideration trigger, and cite the relevant IDs in commissions and reviews. The register records a handover. Execution requires its own authority.
+
+## Review delivery
+
+Codex Agent owns its review commits. Before submitting for Human Approval II, commit and push the authorised design and documentation to the designated review branch. Cite the exact pushed commit and accessible source-linked artifacts. After explicitly approved construction and qualification, commit and push the authorised executable and evidence before requesting Human Approval III. Cite the exact tested executable, evidence and review revisions as applicable. Keep unrelated working-tree changes outside the review commit. Merge, tag, consolidate or deploy only with the applicable authorisation. A review commit supplies material for a decision. The decision itself still needs explicit human approval.
 
 ## Chat exchanges
 

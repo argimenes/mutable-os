@@ -70,6 +70,33 @@ export interface StandoffPage {
   readonly next?: string;
 }
 
+/** Ask the pinned Cabinet for exact saved single-extent Entity-reference
+ * membership within one native Text Block. */
+export interface SavedStandoffRangeQuery {
+  /** Select saved native projection rather than Graph enrolment. */ readonly kind: 'saved-native-range';
+  /** Durable owner identity of the Text Block. */ readonly document: string;
+  /** Owner-local Text Block identifier in that saved generation. */ readonly block: string;
+  /** First scalar gap, counted from the saved Block's start. */ readonly start: number;
+  /** Exclusive last scalar gap in the same Block. */ readonly end: number;
+  /** Zero-based continuation page, defaulting to zero. */ readonly page?: number;
+}
+
+/** Exact overlapping native Entity-reference extents, in scalar-gap order. */
+export interface SavedStandoffRangePage {
+  /** Partial means some Entity marks in the Document have no exact range coverage. */
+  readonly status: 'current' | 'partial' | 'unavailable';
+  /** One result per eligible single-extent mark in the requested saved Block. */
+  readonly rows: readonly {
+    /** Durable Property identity within the requested Document. */ readonly property: string;
+    /** Saved registered type key. */ readonly typename: string;
+    /** Local Text Block ID within that Document. */ readonly block: string;
+    /** Inclusive scalar gap from the start of that Block. */ readonly startGap: number;
+    /** Exclusive scalar gap from the same origin. Equal gaps identify a point. */ readonly endGap: number;
+  }[];
+  /** Document-wide count of Entity marks with deferred exact range coverage. */ readonly rangeOmissions?: number;
+  /** Zero-based continuation page, or null when the overlap query ends. */ readonly next: number | null;
+}
+
 export type StandoffWrite =
   | { readonly kind: 'enrol'; readonly operationId: string; readonly binding: SavedReferenceBinding; readonly property: string }
   | { readonly kind: 'associate'; readonly operationId: string; readonly markId: string; readonly associationId?: string;

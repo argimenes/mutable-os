@@ -63,18 +63,25 @@ export async function selectLocalFile(filename) {
 }
 /** Open, explicitly initialise, or exclusively create an ordinary directory. The
  * marker starts empty. Failure to acquire a valid marker never grants media authority. */
-export async function openCabinetDirectory(directory, mode = 'open') {
+export async function openCabinetDirectory(directory, mode = 'open', reserveNewScope) {
   if (!['open', 'create', 'initialise'].includes(mode)) throw Error('Unknown Cabinet operation');
   const requested = path.resolve(directory);
   if (mode === 'create') await fs.mkdir(requested);
   const root = await fs.realpath(requested),
     marker = path.join(root, '.mutable');
+  let inspectedNewScope = false;
   if (mode !== 'open') {
+    let release;
     try {
+      const existing = await fs.lstat(marker).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+      });
+      if (!existing && reserveNewScope) release = reserveNewScope(root, mode === 'create');
       await fs.mkdir(marker, { mode: 0o700 });
+      inspectedNewScope = !!release;
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-    }
+    } finally { release?.(); }
   }
   const identity = await fs.stat(root),
     system = await fs.lstat(marker);
@@ -146,6 +153,7 @@ export async function openCabinetDirectory(directory, mode = 'open') {
   return {
     root,
     marker,
+    inspectedNewScope,
     identity: identity.dev + ':' + identity.ino,
     markerIdentity: system.dev + ':' + system.ino,
     // Local binding provenance adds the captured creation times to distinguish

@@ -9,8 +9,9 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { setTimeout as wait } from 'node:timers/promises';
 import { createDesktopFileService } from '../mutable/cabinet-service.mjs';
-import { createResolver, indexSavedBlocks, makeBlock, memoryStorage, newDocument, openWorkspace, relation } from '../application/public.mts';
+import { createResolver, makeBlock, memoryStorage, newDocument, openWorkspace, relation } from '../application/public.mts';
 import { mediaServices } from '../media/convert.mjs';
 import { types } from '@metamorphosis/chrysalis-i1/foundation';
 import { blockBindingType, insertBlockBinding } from '../extensions/block-binding.mts';
@@ -53,6 +54,17 @@ const inbound = (call, source) => call('saved-transclusions', { query: { kind: '
 const outgoing = (call, owner) => call('saved-transclusions', { query: { kind: 'outgoing', owner } });
 const readOriginator = (call, source, annotated = true) => call('saved-originator', { source, annotated });
 
+/** Allow ordinary publication to settle before testing exact detached data. */
+async function currentObservation(read, accept) {
+  const until = performance.now() + 8000;
+  do {
+    const result = await read();
+    if (accept(result)) return result;
+    await wait(20);
+  } while (performance.now() < until);
+  assert.fail('Saved Cabinet observation did not become eligible');
+}
+
 test('stock native reconstitution retains an unavailable Originator reference and expires live authority', async t => {
   const { call, directory, root } = await openCabinet(t);
   const storage = {
@@ -94,6 +106,7 @@ test('stock native reconstitution retains an unavailable Originator reference an
   receiver.close();
   assert.equal(echo.signal.aborted, true);
   const sourceKey = path.join(directory, 'source.ink');
+  await currentObservation(() => readOriginator(call, address), result => result.status === 'current');
   const savedSource = await fs.readFile(sourceKey);
   await fs.unlink(sourceKey);
 
@@ -106,13 +119,15 @@ test('stock native reconstitution retains an unavailable Originator reference an
   assert.deepEqual(reopened.targets(reopened.root, 'content')[1], binding);
   assert.equal(reopened.dirty, false);
   await call('rebuild-transclusion-index');
-  const unresolved = await call('saved-transclusions', { query: { kind: 'unresolved' } });
+  const unresolved = await currentObservation(
+    () => call('saved-transclusions', { query: { kind: 'unresolved' } }), result => result.matches.length === 1);
+
   assert.deepEqual(unresolved.matches.map(match => match.binding), [binding]);
   assert.equal(unresolved.matches[0].originator.status, 'unobserved');
 
   await fs.writeFile(sourceKey, savedSource);
   await call('rebuild-transclusion-index');
-  const saved = await readOriginator(call, address);
+  const saved = await currentObservation(() => readOriginator(call, address), result => result.status === 'current');
   assert.equal(saved.block.text, 'Unique Originator payload');
   assert.equal(saved.block.segments[0].header.type, types.bold);
   assert.throws(() => gateway.connectEcho(issuing.offer, {
@@ -130,12 +145,10 @@ test('stock native reconstitution retains an unavailable Originator reference an
 test('explicit Cabinet reconstruction discovers qualified saved relationships and reads unloaded annotated Text', async t => {
   let builds = 0;
   const { activate, address, call, directory, write } = await openCabinet(t, {
-    buildSavedEdition(bytes, registry, writer) {
-      builds++;
-      return indexSavedBlocks(bytes, registry, writer);
-    },
+    observeNativeIndex(event) { if (event.stage === 'publication') builds++; },
   });
   const a = address('owner-A'), b = address('owner-B');
+  await currentObservation(() => inbound(call, a), result => result.coverage.state === 'complete');
   const source = savedText(a.owner, 'Saved A', 1);
   source.standoff.push({ id: 'mark', type: types.bold, value: true, meta: {},
     segments: [{ id: 'part', block: a.block, anchor: { kind: 'range', start: 0, end: 5 } }] });
@@ -145,14 +158,15 @@ test('explicit Cabinet reconstruction discovers qualified saved relationships an
   await write('receivers/one.json', withBinding(withBinding(savedText('one', ''), a), a, 'another'));
   await write('receivers/two.ink', withBinding(savedText('two', ''), b));
   await write('other.json', { ordinaryJson: true });
-  assert.equal((await inbound(call, a)).coverage.state, 'unavailable');
+  assert.deepEqual((await inbound(call, a)).matches, []);
 
   /* <site id="transclusion-ii.rebuild-witness" checks="assertion:CabinetSavedTransclusionDiscovery"/> */
   const limited = await call('rebuild-transclusion-index', { maxEntries: 1 });
   assert.equal(limited.state, 'partial');
   assert.equal(limited.entryLimitReached, true);
   await call('rebuild-transclusion-index');
-  const result = await inbound(call, { ...a, hint: 'b.ink' });
+  const result = await currentObservation(() => inbound(call, { ...a, hint: 'b.ink' }),
+    result => result.coverage.state === 'complete' && result.matches.length === 2);
   assert.equal(result.coverage.state, 'complete');
   assert.equal(result.coverage.nativeFiles, 4);
   assert.equal(result.matches.length, 2);
@@ -160,7 +174,8 @@ test('explicit Cabinet reconstruction discovers qualified saved relationships an
   assert.ok(result.matches.every(row => row.binding.owner === 'one' && row.receiving.status === 'current'));
   assert.deepEqual((await outgoing(call, 'two')).matches.map(row => row.source), [b]);
   assert.deepEqual((await inbound(call, b)).matches.map(row => row.binding.owner), ['two']);
-  assert.equal(builds, 0);
+  const completedBuilds = builds;
+  assert.equal(completedBuilds, 4);
   const saved = await readOriginator(call, a);
   assert.equal(saved.status, 'current');
   assert.equal(saved.block.text, 'Saved A');
@@ -168,40 +183,50 @@ test('explicit Cabinet reconstruction discovers qualified saved relationships an
   assert.equal((await readOriginator(call, b, false)).block.ref.owner, 'owner-B');
   assert.equal((await readOriginator(call, { ...a, block: 'missing' })).status, 'missing');
   assert.equal((await readOriginator(call, { ...a, scope: 'other-cabinet' })).status, 'foreign-scope');
-  assert.equal(builds, 2);
+  assert.equal(builds, completedBuilds);
 
   await call('release-root');
   const next = await activate('open');
   assert.deepEqual(next.address(a.owner), a);
-  assert.equal((await inbound(next.call, a)).coverage.state, 'unavailable');
-  await next.call('rebuild-transclusion-index');
+  assert.equal((await inbound(next.call, a)).coverage.state, 'complete');
   assert.deepEqual((await inbound(next.call, a)).matches, result.matches);
   assert.equal((await readOriginator(next.call, a)).block.text, 'Saved A');
-  assert.equal(builds, 3);
+  assert.equal(builds, completedBuilds);
 });
 
 test('stock publication removes obsolete inverse references and reports stale and ambiguous evidence', async t => {
-  const { call, address, write } = await openCabinet(t);
+  let holdReceiving;
+  const { call, address, write } = await openCabinet(t, {
+    async beforeNativeCommit(attempt) { if (attempt.key === 'receiver.ink') await holdReceiving; },
+  });
   const a = address('A'), b = address('B');
   await write('a.ink', savedText(a.owner, 'A'));
   await write('b.ink', savedText(b.owner, 'B'));
   const receiving = source => withBinding(savedText('receiver', 'Receiving'), source);
   await write('receiver.ink', receiving(a));
   await call('rebuild-transclusion-index');
+  await currentObservation(() => inbound(call, a), result => result.coverage.state === 'complete' && result.matches.length === 1);
   const old = await call('read', { key: 'receiver.ink' });
 
   /* <site id="transclusion-ii.publication-witness" checks="assertion:CurrentSavedTransclusionEdition"/> */
   const saved = await call('replace', { key: 'receiver.ink', expected: old.token, bytes: JSON.stringify(receiving(b)) });
-  assert.equal(saved.edition.status, 'current');
+  assert.equal(saved.edition.status, 'unavailable');
+  await currentObservation(() => inbound(call, b), result => result.coverage.state === 'complete' && result.matches.length === 1);
   const before = await inbound(call, a);
   assert.equal(before.coverage.state, 'complete');
   assert.deepEqual(before.matches, []);
   assert.equal((await inbound(call, b)).matches[0].source.owner, 'B');
 
   await write('receiver.ink', receiving(a));
+  let resumeReceiving;
+  holdReceiving = new Promise(resolve => { resumeReceiving = resolve; });
+  t.after(resumeReceiving);
+  await call('read', { key: 'receiver.ink' }); // A targeted read observes the changed binding.
   const stale = await inbound(call, b);
   assert.equal(stale.coverage.state, 'partial');
   assert.equal(stale.matches[0].receiving.status, 'stale');
+  resumeReceiving();
+  await currentObservation(() => inbound(call, a), value => value.matches[0]?.receiving.status === 'current');
   await write('b-duplicate.ink', savedText(b.owner, 'Ambiguous B'));
   await call('rebuild-transclusion-index');
   assert.equal((await inbound(call, a)).matches[0].receiving.status, 'current');

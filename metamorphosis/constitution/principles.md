@@ -159,6 +159,48 @@ An authoritative entity exists independently of its runtime and visual represent
 
 The architect adopted the conservation and independence corollaries, Temporal Opportunity, Contingent Debt and the restriction on Provisional Realisation on 12 December 2026. They clarify the existing principles and cadence doctrine. [Adopted supplement](conservation-and-temporal-opportunity.md)
 
+Apply the [Time Travelling Feature principle](conservation-and-temporal-opportunity.md#b21-time-travelling-feature) to preserve inexpensive, verified paths from a simple feature to a more expressive one.
+
+### Economic correctness and locality of change
+
+Semantic correctness preserves intended meaning. Architectural correctness places decisions with their authorities and respects caller contracts and boundaries. Economic correctness makes the work commensurate with the operation. State the useful outcome, expected unit of work and consequential work to avoid. A functional witness establishes what happened. A bounded-work witness also shows how much the operation touched.
+
+Keep processing, transfer and writes as local as practicable to the actual change. Preserve the nearest sensible abstraction and account for real dependencies. Examples of scope amplification include a Block lookup rebuilding a Document, one mark edit replacing all its Document’s marks and an Entity inspection traversing the Cabinet. Explain when dependency propagation, establishment or recovery warrants broader work.
+
+### Cabinet Sovereignty
+
+Mutable manages the consistency of native Documents, Graph data and derived indexes within its Cabinet. Bringing data in from another application and supplying data to another application use explicit import and export boundaries. Managed Save, import, Adoption and authorised lifecycle operations establish the generations that persistent discovery may use. Direct external authoring of native files or Graph stores, filesystem surveillance for such editing and automatic repair of its annotation effects are outside the ordinary managed contract. Any future shared authoring or interoperability design needs its own commission.
+
+Preserve targeted file, path, identity and writer admission, conditional replacement, accidental damage handling and recovery of interrupted managed operations. Validate descendant Cabinet markers when establishing a Cabinet in an unmanaged location or deliberately investigating a topology problem. An established Cabinet reopens using its directly admitted root and stores. Ordinary indexed reads depend on managed publication and known gaps, with targeted validation when a file is actually opened. [Confirmed Cabinet policy](../verification/native-index-persistence-i/design-refinement.smp#ConfirmedDesignRefinements) · [Cabinet Sovereignty glossary](../ontology/glossary.md#principle-cabinet-sovereignty)
+
+### Primacy of Local Persistence
+
+An authorised native Save preserves recoverable authored work. Full validation, rendering, secondary representation and discoverability have their own outcomes. A diagnostic or failed index publication, including failure to record outstanding indexing work, cannot veto an otherwise safe file installation. Preserve the exact durable receipt and captured checkpoint. If the file cannot safely be installed because of writer authority, a binding conflict, storage failure or irrecoverable serialisation, retain live edits and the applicable refusal or uncertainty. Recovery and alternate destinations remain subject to the existing file authority.
+
+Preserve recoverable authored data losslessly and keep findings actionable. A validation finding concerns authored data. An index outage concerns a secondary service. Neither warrants silently dropping content or rewriting an authored file to record an indexing fault. Wider admission of recoverable invalid content and durable diagnostic records need scoped designs. The derived Document index is reconstructable from its native source scope. Independently authored Claims, Traits, Relationships, qualifiers, provenance and Audit remain persistent in their own authority. [Confirmed amendment](../verification/native-index-persistence-i/local-persistence-amendment.smp#PrimacyOfLocalPersistence) · [Deferred diagnostics and admission](../semantica/deferred.md#dw-032-technical-record-block)
+
+### Block Universality
+
+Represent each independently meaningful constituent of a Document as a registered Block, whether authored, structural, presentational, computational, semantic or technical. Use existing composition, identity and relationships. Fields, Cells, Value payloads and Standoff Properties retain their meanings and suitable containment. Ownership, membership, residency and a reference each leave access subject to the appropriate capability. Technical constituents can have a distinct role with separately authorised discovery, access, mutation and export. [Confirmed amendment](../verification/native-index-persistence-i/local-persistence-amendment.smp#PrimacyOfLocalPersistence)
+
+### Persistent Corpus Index Principle
+
+Keep corpus-wide discovery and addressed retrieval in a persistent queryable index. Native files govern authored Blocks and marks. SQLite owns the persistent index and independently authored Graph knowledge. Backend memory holds active work and bounded demand-driven caches. Frontend memory holds residents, and the DOM holds presentations. Account for the truth source, environment, trigger, bound, release and restart behaviour of substantial collections. Ordinary startup, Save and discovery must avoid work that grows silently with Cabinet size. Disclose cadence, failure and coverage for establishment, interrupted managed publication and explicit recovery.
+
+### Reuse Before Reinvention
+
+Inspect existing stores, reconciliation, scheduling, identity and revision machinery, Registries and capability contracts first. Explain the relevant alternatives and any deliberate departure. A shared purpose can warrant different implementations in different environments. Preserve contractual distinctions when reusing an old representation.
+
+Surface consequential scope amplification, unbounded memory, redundant stored or transmitted data, rereading available material, wholesale replacement, synchronously blocking on deferrable work and duplicate infrastructure as soon as they are found. Before adopting an exception, obtain a human decision grounded in the caller need, alternatives and cost. [Design disclosure and timeline](human-legibility.md#pre-implementation-algorithm-disclosure)
+
+### Standoff Index Principle
+
+The author’s Document governs its saved Standoff Properties. The purpose of the SQLite Standoff index is to connect Entities to Text Blocks and through them to Documents. Publish searchable membership from verified saved generations, preserving source identity and authored data. Native file acknowledgement and the currency of corpus discovery have separate owners and outcomes.
+
+Creation sequence and serialised Property-array position carry no inherent Standoff meaning. Preserve saved wire fields and genuinely authored extents, structure and type-specific values. Presentation providers own their explicitly scoped precedence rules. [Confirmed ordering decision](../verification/native-index-persistence-i/design-refinement.smp#ConfirmedDesignRefinements)
+
+Index maintenance preserves independently authored Knowledge, including relationships attached to an enriched representation of a mark. Withdrawing a saved source occurrence changes the source index. Withdrawing a Graph association requires its own authority. [Sovereign domains](../ontology/domain-foundations.md#3-two-sovereign-domains) · [Standoff Persistence I commission](../verification/standoff-persistence-i/commission.smp)
+
 ## Glossary
 
 - [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.

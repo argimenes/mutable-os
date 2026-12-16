@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Binding: ../../ontology/glossary.md#term-binding.
+     Publication: ../../ontology/glossary.md#term-publication. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="StandoffPersistenceI-CorrectionReview" protocol="Semanticate-IV-draft" from="CodexAgent"
+    to="Architect" inResponseTo="STANDOFF-PERSISTENCE-I-002" phase="review">
+  <semanticate:baseline role="submitted-review-evidence" repository="argimenes/mutable-os" revision="3f2bc802f8d4ecc0d9523d6a4f9222408a9f26a0"/>
+  <semanticate:baseline role="witness-only-control" repository="argimenes/mutable-os" revision="0ee39a889af7b39efdbdf31e09c2eb98cedfc102"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os" revision="3ceb2c3e6b2f0e41272a2f1a1de5e7807d972c97"/>
+  <semanticate:acknowledgement id="StandoffCoverageAuthority" inResponseTo="STANDOFF-PERSISTENCE-I-002">
+    <semanticate:authority>The Architect's approval of the focused correction, witness and reference exemplar is recorded in correction-commission.smp.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="StandoffCoverageMeaning" inResponseTo="ConfirmedCorrection">
+    <semanticate:meaning>A durable file acknowledgement stands on its own. An acknowledged generation with unavailable inventory verification may still contribute a saved Entity reference. Discovery must report partial coverage even on an empty page until exact publication or authoritative supersession.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:assessment id="StandoffCoverageBefore" inResponseTo="CoverageFalseCurrent" disposition="change-needed">
+    <semanticate:obligation>Account for acknowledged native contributions before inventory verification can refuse them.</semanticate:obligation>
+    <semanticate:basis>The reviewed publish path checked the inventory before recording a pending attempt. With real disk acknowledgement, native inventory and SQLite, withholding the new file's inventory read produced an empty page marked current. Restoring access yielded the same result and zero builds.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="StandoffCoverageAfter" inResponseTo="CorrectCoverage" state="delivered">
+    <semanticate:outcome>Cabinet installNativeSource records the filename, owner and token at acknowledgement before inventory observation. The shared Standoff publisher owns the outstanding receipt and its in-flight retry. On later discovery, reverifyNativeSourceBinding reuses the inventory's one-file verification and checks the exact owner and token. The current receipt, a verified binding and the active Cabinet are still required at publication. Entity coverage combines the live inventory, outstanding receipts and returned-row verification.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/cabinet-service.mjs#L150"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/host/saved-standoff.mjs#L98"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/host/saved-transclusions.mts#L478"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/standoff-persistence-i.xml#StandoffPersistenceI.Retry"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="StandoffWalkthroughAdoption" inResponseTo="AdoptWalkthroughExemplar" state="delivered">
+    <semanticate:outcome>The project instructions and Human Legibility standard link the Save-to-CARDex exemplar. Its failure path now connects the acknowledged receipt, partial discovery and single-binding recovery.</semanticate:outcome>
+    <semanticate:artifact path="AGENTS.md#L19"/>
+    <semanticate:artifact path="metamorphosis/constitution/human-legibility.md#architectural-walkthroughs"/>
+    <semanticate:artifact path="metamorphosis/verification/standoff-persistence-i/walkthrough.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="StandoffCoverageQualification" inResponseTo="OneFocusedCorrectionWitness" state="observed" locator="correction-candidate.tap">
+    <semanticate:record>The corrected disposable witness returned empty partial coverage to two concurrent readers while the inventory read was withheld. Ordinary discovery later returned the exact saved Property and token with current coverage. The receipt and saved bytes matched. The readers shared the unavailable lookup and the run counted three inventory reads, one initial traversal and one build.</semanticate:record>
+    <semanticate:record>The existing later-stage build-failure and enrichment-conservation witness passed among 15 selected checks. TypeScript, the stock Mutable build, generated Semantica registers and structural validation passed.</semanticate:record>
+    <semanticate:witness ref="evidence:StandoffPersistenceIEarlyCoverageControl" revision="3f2bc802f8d4ecc0d9523d6a4f9222408a9f26a0" locator="correction-baseline.tap"/>
+    <semanticate:witness ref="evidence:StandoffPersistenceIEarlyCoverageRecovery" revision="3ceb2c3e6b2f0e41272a2f1a1de5e7807d972c97" locator="correction-candidate.tap"/>
+    <semanticate:record>SHA-256 for the whitespace-normalised TAP transcripts. Control f99bceafad5330480ccd370b41f0f86cdf90ed500114b635cd948ab3484d83ef. Candidate 1e5de64f07f2d8ab9925498a45ab551d9b618f4df2111450045df2b1fbde63bc.</semanticate:record>
+    <semanticate:limitation>The binding failure was injected at the actual headless Cabinet inventory. Each later discovery may retry an outstanding unreadable binding while its receipt remains eligible. The earlier stock Chrome observation remains at its prior executable. No blocking red flag was observed in the corrected boundary.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="StandoffCoverageIndependentReview" inResponseTo="STANDOFF-PERSISTENCE-I-002" authority="Architect">
+    <semanticate:status>Submitted on review/standoff-persistence-i for independent architectural review.</semanticate:status>
+  </semanticate:review-request>
+</semanticate:response>

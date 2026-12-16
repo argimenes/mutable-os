@@ -26,8 +26,11 @@ import {
 } from '../host/cabinet-adoption.mjs';
 import { parseFile } from '../application/profile.mts';
 import { admitDocumentImage } from '../application/document.mts';
-import { createSavedEditions } from '../host/saved-editions.mts';
-import { createSavedTransclusions, defaultSavedTransclusionEntryBudget } from '../host/saved-transclusions.mts';
+import { defaultSavedTransclusionEntryBudget } from '../host/saved-transclusions.mts';
+import { inspectVaultScope, lockManagedCabinet } from '../../../src/knowledge-sqlite/vault-scope.mjs';
+import { admitManagedCabinet, reserveManagedScope } from '../host/managed-cabinet-admission.mjs';
+import { createNativeIndexScheduler } from '../host/native-index-scheduler.mjs';
+import { createNativeCorpus } from '../host/native-corpus.mjs';
 import { isBlockBindingAddress } from '../extensions/block-binding.mts';
 import { prepareDocumentDerivation } from '../host/document-derivation.mjs';
 import { parseMediaJson, mediaServices, requireMediaProviders, interpretDocument } from '../media/convert.mjs';
@@ -35,6 +38,13 @@ import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 const execute = promisify(execFile);
 const systemKeys = new Set(['workspace.json', 'desktop.json']);
 const referenceTypes = new Set(readableTypes(editionProperties.entityReference));
+
+/** Check a page before either source query computes its SQLite offset. */
+function standoffSourcePage(page = 0) {
+  if (!Number.isSafeInteger(page) || page < 0 || page > 33333)
+    throw Error('Invalid saved Standoff page');
+  return page;
+}
 
 /** Check the native wire profile and installed types without constructing a
  * Document. Keep a plausible owner from unsupported native data so a competing
@@ -85,11 +95,13 @@ async function interpretReferenceDocument(bytes) {
   return { owner: file.owner, references };
 }
 /** Hold only selected paths and pinned file adapters. No editable Document exists here. */
-export function createDesktopFileService(choices = [], publishKnowledge = () => {}, { buildSavedEdition } = {}) {
+export function createDesktopFileService(choices = [], publishKnowledge = () => {}, { beforeNativeCommit, beforeNativeCleanup, observeNativeIndex, nativeFileStage } = {}) {
   const { registry } = mediaServices();
   const grants = new Map(),
     roots = new Map(),
-    sources = new Map();
+    sources = new Map(),
+    managedCabinets = new Map();
+  const scheduler = createNativeIndexScheduler();
   function addChoice(kind, location) {
     // A stable label lets this browser remember which re-granted choice it used.
     // Only entries in this host's explicit grants map can be selected.
@@ -115,13 +127,48 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     const result = await execute('/usr/bin/osascript', ['-e', script]);
     return addChoice(kind, result.stdout.trimEnd());
   }
-  /** Retire the activation before closing its database. In-flight requests
-   * recheck membership after I/O and at the ledger's commitment boundary. */
+  /** Release the shared file and Knowledge authorities only after the last route
+   * and any admitted file installations finish. Durable pending records survive. */
+  function releaseManagedCabinet(managed) {
+    if (managed.routes || managed.installations) return;
+    managedCabinets.delete(managed.folder.bindingIdentity);
+    managed.corpus?.close();
+    try { managed.knowledge?.close(); }
+    finally { managed.unlock(); }
+  }
+
   function releaseRoot(id) {
     const root = roots.get(id);
+    if (!root) return false;
     roots.delete(id);
-    root?.knowledge?.close();
-    return !!root;
+    root.managed.routes--;
+    releaseManagedCabinet(root.managed);
+    return true;
+  }
+
+  /** Borrow a single Cabinet store across native publishing and canonical Graph. */
+  async function acquireManagedKnowledge(managed, requireActive) {
+    const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+    requireActive();
+    managed.folder.verifyRootAtCommit();
+    const store = managed.knowledge ??= openCabinetKnowledge(managed.folder.root, { managed: true });
+    managed.corpus.establish(store);
+    return store;
+  }
+  function acquireCabinetKnowledge(root, requireActive) {
+    return acquireManagedKnowledge(root.managed, requireActive);
+  }
+
+  /** Preserve an admitted conditional Save through session retirement, including
+   * its file checkpoint. Secondary publication receives only the parsed snapshot. */
+  async function installNativeSource(root, key, image, bytes, install) {
+    const managed = root.managed;
+    managed.installations++;
+    try { return await managed.corpus.install(key, image, Buffer.byteLength(bytes), install); }
+    finally {
+      managed.installations--;
+      releaseManagedCabinet(managed);
+    }
   }
   /** Dispatch the limited Knowledge protocol. Each ticket is tied to an
    * authenticated Desktop Application grant by the composition's SDK adapter. */
@@ -142,21 +189,14 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         'mutable.db-shm', 'audit.db-shm', 'mutable.db-journal', 'audit.db-journal']
         .some(file => existsSync(path.join(home, file)))) return { status: 'not-established' };
       try {
-        if (!root.knowledge) {
-          const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
-          eligible();
-          root.knowledge ??= openCabinetKnowledge(root.folder.root);
-        }
+        if (!root.knowledge) await acquireCabinetKnowledge(root, eligible);
         return root.knowledge.availability();
       } catch (error) { return { status: 'unavailable', message: error.message }; }
     }
     if (op === 'knowledge-acquire') {
       if (!['writer', 'reader', 'reconciler', 'claim-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
-      const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+      if (!root.knowledge) await acquireCabinetKnowledge(root, eligible);
       eligible();
-      if (!root.knowledge) {
-        root.knowledge = openCabinetKnowledge(root.folder.root);
-      }
       if (!root.knowledgeReplayAttempted) {
         root.knowledgeReplayAttempted = true;
         recoverKnowledgeAudit(root.knowledge);
@@ -192,11 +232,29 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     if (op === 'knowledge-inquire-claims') return root.knowledge.inquireClaims(query);
     if (op === 'knowledge-inspect') {
       if (cabinet !== undefined && cabinet !== root.knowledge.cabinet) return { status: 'unavailable' };
-      return root.knowledge.inspect(kind, recordId, source);
+      const result = root.knowledge.inspect(kind, recordId, source);
+      if (request.savedSources !== true || kind !== 'entities' || !result.record) return result;
+      const page = standoffSourcePage(request.savedSourcePage);
+      let savedSources;
+      try { savedSources = await root.managed.corpus.readEntity(root.knowledge, recordId, page); }
+      catch { savedSources = { coverage: 'unavailable', rows: [], next: null }; }
+      eligible();
+      return { ...result, savedSources };
     }
     if (op === 'knowledge-standoff-read' || op === 'knowledge-standoff-write' || op === 'knowledge-standoff-refresh') {
       if (cabinet !== root.knowledge.cabinet) throw Error('Choose the active Cabinet');
-      if (op === 'knowledge-standoff-read') return root.knowledge.readStandoff(query);
+      if (op === 'knowledge-standoff-read') {
+        if (query?.kind !== 'saved-native-range') return root.knowledge.readStandoff(query);
+        const { document, block, start, end } = query;
+        if (typeof document !== 'string' || !document || typeof block !== 'string' || !block ||
+          !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end <= start)
+          throw Error('Expected a qualified native scalar range');
+        const result = await root.managed.corpus.readRange(root.knowledge, {
+          document, block, start, end, page: standoffSourcePage(query.page),
+        });
+        eligible();
+        return result;
+      }
       if (root.knowledgeTickets.get(ticket) !== 'standoff-writer') throw Error('Standoff writer capability required');
       const { observeCardexSavedMark } = await import('../host/cardex-standoff.mjs');
       const inputs = { folder: root.folder, activation: id, cabinet };
@@ -350,47 +408,66 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         if (body.name.includes('/')) throw Error('Choose one directory name');
         dir = path.join(dir, body.name);
       }
-      const folder = await openCabinetDirectory(dir, mode);
-      // Every activation owns a fresh, revocable route, even when the directory
-      // aliases the previous Cabinet. The folder adapter checks the pinned inodes.
-      const id = randomUUID();
-      const disk = await localFolder(folder.root, (_, k) => folder.resolve(k, true));
-      const system = await localFolder(folder.marker, () => folder.verifyRoot());
-      const blockBindingScope = createHash('sha256').update('mutable/block-binding@1:' + folder.bindingIdentity).digest('hex');
-      function requireActive() {
-        if (!roots.has(id)) throw Error('Saved edition Cabinet retired');
-        folder.verifyRootAtCommit();
+      if (mode === 'create') {
+        const parent = await fs.realpath(path.dirname(dir));
+        if (inspectVaultScope(parent, { allowUninitialisedCabinet: true, inspectDescendants: false }).existing)
+          throw Error('Choose a location outside the existing Cabinet');
       }
-      const editions = createSavedEditions({
-        registry,
-        build: buildSavedEdition,
-        async read(key) {
-          await folder.resolve(key, true);
-          return disk.read(key);
-        },
-        requireActive,
-      });
-      const transclusions = createSavedTransclusions({
-        scope: blockBindingScope,
-        editions,
-        requireActive,
-        inspect: bytes => inspectSavedNativeDocument(bytes, registry),
-        files: {
-          enumerate: folder.enumerate,
-          async read(key) {
-            await requireVerifiedBinding(folder, key);
-            await folder.resolve(key, true);
-            return disk.read(key);
-          },
-        },
-      });
+      const folder = await openCabinetDirectory(dir, mode, reserveManagedScope);
+      const id = randomUUID();
+      const blockBindingScope = createHash('sha256').update('mutable/block-binding@1:' + folder.bindingIdentity).digest('hex');
+      const system = await localFolder(folder.marker, () => folder.verifyRoot());
       checkSession();
+      let managed = managedCabinets.get(folder.bindingIdentity);
+      if (!managed) {
+        admitManagedCabinet(folder, folder.inspectedNewScope);
+        const unlock = lockManagedCabinet(folder.markerIdentity);
+        try {
+          // Register the shared activation before async setup can yield again.
+          managed = { folder, unlock, routes: 1, installations: 0 };
+          managedCabinets.set(folder.bindingIdentity, managed);
+          managed.opening = (async () => {
+            managed.disk = await localFolder(folder.root, async (stage, key) => {
+              await folder.resolve(key, true);
+              await nativeFileStage?.(stage, key);
+            });
+            managed.corpus = createNativeCorpus({
+              folder, scope: blockBindingScope, scheduler,
+              beforeCommit: beforeNativeCommit, beforeCleanup: beforeNativeCleanup, observe: observeNativeIndex,
+              inspect: bytes => inspectSavedNativeDocument(bytes, registry),
+              async read(key) {
+                await requireVerifiedBinding(folder, key);
+                await folder.resolve(key, true);
+                return managed.disk.read(key);
+              },
+              acquireStore: () => acquireManagedKnowledge(managed, () => {
+                if (!managed.routes && !managed.installations) throw Error('Managed Cabinet retired');
+              }),
+            });
+            await managed.corpus.start();
+          })();
+          // Concurrent aliases borrow the identical setup promise and writer lock.
+        } catch (error) {
+          managedCabinets.delete(folder.bindingIdentity);
+          unlock();
+          throw error;
+        }
+      } else {
+        if (managed.folder.root !== folder.root) throw Error('Use the admitted Cabinet location');
+        managed.routes++;
+      }
+      try {
+        await managed.opening;
+        checkSession();
+      } catch (error) {
+        managed.routes--;
+        releaseManagedCabinet(managed);
+        throw error;
+      }
       roots.set(id, {
-        folder, disk, system, blockBindingScope, editions, transclusions,
-        // The role lives only for this server route or until explicit release.
+        folder, disk: managed.disk, system, blockBindingScope, managed,
+        get knowledge() { return managed.knowledge; },
         knowledgeTickets: new Map(),
-        // Counts newly committed Knowledge notices on this route, excluding
-        // equivalent retries. A grant captures the last sequence at admission.
         knowledgeNoticeSequence: 0,
       });
       let restoreChoice = choice;
@@ -419,30 +496,43 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     const { folder, disk, system } = root;
     await folder.verifyRoot();
     if (op.startsWith('knowledge-')) return dispatchKnowledgeRequest(root, body, checkSession, identity);
+    const corpus = root.managed.corpus;
+    const requireRoute = () => {
+      checkSession();
+      if (roots.get(body.root) !== root) throw Error('Saved Cabinet retired');
+      folder.verifyRootAtCommit();
+    };
     if (op === 'rebuild-transclusion-index' || op === 'saved-transclusions' || op === 'saved-originator') {
       if (body.scope !== root.blockBindingScope) throw Error('Expected the active Cabinet scope');
-      checkSession();
+      requireRoute();
+      const store = await acquireCabinetKnowledge(root, requireRoute);
       if (op === 'rebuild-transclusion-index') {
         const { maxEntries = defaultSavedTransclusionEntryBudget } = body;
         if (!Number.isSafeInteger(maxEntries) || maxEntries <= 0)
           throw Error('Expected a positive Cabinet rebuild entry budget');
-        return root.transclusions.rebuild(maxEntries, checkSession);
+        await corpus.rebuild(store, maxEntries, requireRoute);
+        return corpus.describeCoverage(store);
       }
       if (op === 'saved-originator')
-        return root.transclusions.readOriginator(requireSavedAddress(body.source), body.annotated === true);
+        return corpus.readOriginator(store, requireSavedAddress(body.source), body.annotated === true);
       const { query } = body;
       if (query?.kind === 'inbound')
-        return root.transclusions.discover({ kind: 'inbound', source: requireSavedAddress(query.source) });
+        return corpus.discover(store, { kind: 'inbound', source: requireSavedAddress(query.source) });
       if (query?.kind === 'outgoing' && typeof query.owner === 'string' && query.owner.length)
-        return root.transclusions.discover({ kind: 'outgoing', owner: query.owner });
-      if (query?.kind === 'unresolved') return root.transclusions.discover({ kind: 'unresolved' });
+        return corpus.discover(store, { kind: 'outgoing', owner: query.owner });
+      if (query?.kind === 'unresolved') return corpus.discover(store, { kind: 'unresolved' });
       throw Error('Expected a saved Transclusion query');
     }
     if (op === 'saved-block') {
-      const { ref } = body;
+      const { ref, expectedToken, interval } = body;
       if (!ref || typeof ref.owner !== 'string' || typeof ref.id !== 'string')
         throw Error('Expected an owner-qualified saved Block');
-      return root.editions.readSavedBlock(ref, body.annotated === true);
+      if (expectedToken !== undefined && typeof expectedToken !== 'string')
+        throw Error('Expected a saved generation token');
+      let store;
+      try { store = await acquireCabinetKnowledge(root, requireRoute); }
+      catch { return { edition: { status: 'unavailable' } }; }
+      return corpus.readBlock(store, ref, body.annotated === true, { expectedToken, interval });
     }
     if (op === 'list') return folder.enumerate(key ?? '');
     if (op === 'reveal') {
@@ -461,10 +551,9 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     if (op === 'read') {
       const image = await disk.read(key);
       if (image) {
-        parseMediaJson(image.bytes);
-        const native = parseFile(image.bytes, 'document');
+        const native = parseFile(image.bytes, 'document', { rejectSignedZero: true });
         requireMediaProviders(native, registry);
-        root.editions.observeBinding(native.owner, key);
+        corpus.observeLoaded(root.knowledge, key, native, image.token, Buffer.byteLength(image.bytes));
       }
       return image ?? null;
     }
@@ -473,14 +562,16 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         throw Error('Expected the verified saved Document generation');
       const stored = await disk.read(key);
       if (!stored || stored.token !== body.token) return { status: 'unavailable' };
-      parseMediaJson(stored.bytes);
-      const document = parseFile(stored.bytes, 'document');
+      const document = parseFile(stored.bytes, 'document', { rejectSignedZero: true });
       if (document.owner !== body.owner) return { status: 'unavailable' };
       requireMediaProviders(document, registry);
       // Explicit retry may start in a new activation with only file bytes. Native
       // admission checks the image once. The saved reader itself opens no writer.
       admitDocumentImage(registry, document, false).runtime.dispose();
-      return root.editions.publishSavedEdition(key, body.owner, body.token);
+      corpus.observeLoaded(root.knowledge, key, document, stored.token, Buffer.byteLength(stored.bytes));
+      const store = await acquireCabinetKnowledge(root, requireRoute).catch(() => undefined);
+      return store ? corpus.readBlock(store, { owner: body.owner, id: document.root }, false,
+        { expectedToken: stored.token }).edition : { status: 'unavailable', token: stored.token };
     }
     if (op === 'save-as') {
       const { from } = body;
@@ -488,16 +579,16 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       const derivative = await prepareDocumentDerivation({
         folder, registry, cabinet: root.blockBindingScope, from, key,
       });
-      await root.editions.requireUnambiguousBinding(from.owner, from.key);
-      const installed = await root.transclusions.followInstallation(key, () =>
+      /* <site id="native-index.admit-derivative-binding" contributes="assertion:NativeFileOperationsIndependentOfIndex assertion:DerivedDocumentIdentity"/> */
+      corpus.refuseKnownDerivationBindingConflict(root.knowledge, from);
+      const installed = await installNativeSource(root, key, derivative.image, derivative.bytes, prepare =>
         disk.replace(key, null, derivative.bytes, () => {
           checkSession();
           if (roots.get(body.root) !== root) throw Error('Save As Cabinet retired');
           derivative.admitInstallation();
-        }),
+        }, prepare),
       );
-      const edition = await root.editions.publishSavedEdition(key, derivative.owner, installed.token);
-      return { ...installed, key, owner: derivative.owner, edition };
+      return { ...installed, key, owner: derivative.owner };
     }
     if (op === 'inspect') {
       const file = await selectLocalFile(location),
@@ -511,21 +602,28 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       };
     }
     if (!['replace', 'adopt'].includes(op)) throw Error('Unknown file operation');
-    parseMediaJson(bytes);
-    const native = parseFile(bytes, 'document');
+    const admissionStart = performance.now();
+    const native = parseFile(bytes, 'document', { rejectSignedZero: true });
     requireMediaProviders(native, registry);
+    observeNativeIndex?.({ stage: 'admission', bytes: Buffer.byteLength(bytes), milliseconds: performance.now() - admissionStart });
     if (op === 'replace') {
-      // A generation from a historical file cannot authorise native overwrite.
-      const current = await disk.read(key);
-      if (current) {
-        parseMediaJson(current.bytes);
-        const original = parseFile(current.bytes, 'document');
-        requireMediaProviders(original, registry);
-        if (original.owner !== native.owner) throw Error('Destination Document identity changed');
-      }
-      const installed = await root.transclusions.followInstallation(key, () => disk.replace(key, expected, bytes));
-      const edition = await root.editions.publishSavedEdition(key, native.owner, installed.token);
-      return { ...installed, edition };
+      const installStart = performance.now();
+      const receipt = await installNativeSource(root, key, native, bytes, prepare =>
+        disk.replace(key, expected, bytes, () => folder.verifyRootAtCommit(), async evidence => {
+          const { previous } = evidence;
+          // The storage adapter already read the predecessor under its binding
+          // reservation. Reuse it to refuse historical or competing owners.
+          if (previous) {
+            const original = parseFile(previous.bytes, 'document', { rejectSignedZero: true });
+            requireMediaProviders(original, registry);
+            if (original.owner !== native.owner) throw Error('Destination Document identity changed');
+          }
+          observeNativeIndex?.({ stage: 'predecessor', reads: Number(!!previous),
+            bytes: previous ? Buffer.byteLength(previous.bytes) : 0 });
+          await prepare(evidence);
+        }));
+      observeNativeIndex?.({ stage: 'file-receipt', milliseconds: performance.now() - installStart });
+      return receipt;
     }
     const selected = sources.get(body.source);
     if (!selected) throw Error('Source selection expired');
@@ -547,9 +645,9 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     admitAdoptionInstallation();
     /* <site id="service.admit-adoption-installation" contributes="assertion:DocumentNegotiationAndLeaseIndependence"/> */
-    await root.transclusions.followInstallation(key, async () => {
+    await installNativeSource(root, key, native, bytes, async prepare => {
       await publishAdoptedImage(folder, key, bytes, dependencies, () =>
-        disk.replace(key, null, bytes, admitAdoptionInstallation),
+        disk.replace(key, null, bytes, admitAdoptionInstallation, prepare),
       );
       return { token: digest(bytes) };
     });
@@ -560,7 +658,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       for (const root of roots.values()) {
         root.knowledgeTickets.clear();
         root.knowledge?.close();
-        root.knowledge = undefined;
+        root.managed.knowledge = undefined;
         root.knowledgeReplayAttempted = false;
       }
     },

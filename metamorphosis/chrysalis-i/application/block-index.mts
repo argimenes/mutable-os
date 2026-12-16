@@ -58,7 +58,7 @@ interface IndexedBlockPresentation extends SavedBlockPropertyContext {
   blockPropertiesEnabled: boolean;
   /** Identifies the source-position tie rule. Earlier derived rows used runtime handles
    * and need rebuilding from their authored edition before serving ordered results. */
-  orderFormat: 2;
+  orderFormat: 2 | 3;
   /** First source-only context profile. Prior rows could promote defaults and lacked
    * the originating authored type on inherited intrinsic contributions. */
   inheritanceFormat: 1;
@@ -292,7 +292,8 @@ function admitIndexedBlockDescriptor(
   expectedRevision?: number,
 ) {
   const descriptor = record as unknown as BlockDescriptor;
-  requireValue(descriptor.orderFormat === 2, 'Rebuild the saved Block index for authored order');
+  requireValue(descriptor.orderFormat === 2 || descriptor.orderFormat === 3,
+    'Rebuild the saved Block index for authored order');
   requireValue(descriptor.inheritanceFormat === 1, 'Rebuild the saved Block index for inherited context');
   requireValue(
     typeof descriptor.type === 'string' &&
@@ -403,24 +404,64 @@ export async function retrieveAnnotatedBlock(
     readonly signal?: AbortSignal;
   } = {},
 ): Promise<RetrievedBlock | undefined> {
-  // Capture caller-owned arguments before asynchronous storage can yield.
+  const signal = request.signal;
+  const rows = requestAnnotatedBlockRows(ref, request);
+  let next = rows.next();
+  while (!next.done) {
+    signal?.throwIfAborted();
+    const bytes = await source.read(next.value, signal);
+    signal?.throwIfAborted();
+    next = rows.next(bytes);
+  }
+  return next.value;
+}
+
+/** Assemble through a synchronous keyed reader inside one SQLite read transaction.
+ * The caller pins the complete native head for the lifetime of all yielded addresses. */
+export function retrievePinnedNativeBlock(
+  read: (key: string) => string | undefined,
+  ref: Ref,
+  annotated: boolean,
+  interval?: SourceInterval,
+): RetrievedBlock | RetrievedBlockDescriptor | undefined {
+  if (!annotated) {
+    const key = rowKey(ref.owner, 'block', ref.id);
+    const bytes = read(key);
+    return bytes === undefined ? undefined : freezeSnapshot(projectSavedBlockDescriptor(
+      ref, admitIndexedBlockDescriptor(decodeIndexRow(bytes, key).data, ref),
+    ));
+  }
+  const rows = requestAnnotatedBlockRows(ref, { interval });
+  let next = rows.next();
+  while (!next.done) next = rows.next(read(next.value));
+  return next.value;
+}
+
+/** Compare opaque wire keys independently of machine locale and insertion order. */
+function comparePersistentKey(left: string, right: string) {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+/** Yield only the qualified descriptor, pages, occupied buckets and mark headers
+ * that serve the requested Block-local scalar interval. Both transports use this
+ * assembly, including EOF and missing/corrupt row checks. */
+function* requestAnnotatedBlockRows(
+  ref: Ref,
+  request: { interval?: SourceInterval; expectedRevision?: number },
+): Generator<string, RetrievedBlock | undefined, string | undefined> {
   const target = { owner: ref.owner, id: ref.id };
   const requested = request.interval && { ...request.interval };
   const expectedRevision = request.expectedRevision;
-  const signal = request.signal;
   let edition: string | undefined;
-  /** Recheck after I/O even when the storage provider cannot cancel an in-flight read. */
-  async function readRow(kind: RowKind, id: string, page?: PageAddress) {
-    signal?.throwIfAborted();
+  function* readRow(kind: RowKind, id: string, page?: PageAddress) {
     const key = rowKey(target.owner, kind, id, page);
-    const bytes = await source.read(key, signal);
-    signal?.throwIfAborted();
+    const bytes: string | undefined = yield key;
     if (bytes === undefined) return;
     const row = decodeIndexRow(bytes, key, edition);
     edition = row.edition;
     return row.data;
   }
-  const record = await readRow('block', target.id);
+  const record = yield* readRow('block', target.id);
   if (!record) return undefined;
   const descriptor = admitIndexedBlockDescriptor(record, target, expectedRevision);
   if (descriptor.kind === 'structural') return;
@@ -479,7 +520,7 @@ export async function retrieveAnnotatedBlock(
     }
   }
   for (let number = firstPage; number <= lastPage; number++) {
-    const data = await readRow('page', target.id, number);
+    const data = yield* readRow('page', target.id, number);
     if (data === undefined) throw Error('Missing indexed text page');
     const page = data as unknown as IndexPage;
     const origin = number * PAGE_SCALARS;
@@ -504,7 +545,7 @@ export async function retrieveAnnotatedBlock(
       );
       for (const key of page.buckets) {
         if (!bucketIntersectsFragment(key, origin, interval, includesEndPoint)) continue;
-        const bucket = await readRow('bucket', target.id, [number, key]);
+        const bucket = yield* readRow('bucket', target.id, [number, key]);
         requireValue(bucket && Array.isArray(bucket.postings), 'Missing posting bucket');
         collectMatchingPostings(bucket.postings);
       }
@@ -513,16 +554,16 @@ export async function retrieveAnnotatedBlock(
   const sorted = [...hits.values()].sort(
     (a, b) =>
       a.order[0] - b.order[0] ||
-      a.order[1] - b.order[1] ||
+      (descriptor.orderFormat === 3 ? comparePersistentKey(a.property, b.property) : a.order[1] - b.order[1]) ||
       a.order[2] - b.order[2] ||
-      a.order[3] - b.order[3],
+      a.order[3] - b.order[3] || (descriptor.orderFormat === 3 ? comparePersistentKey(a.id, b.id) : 0),
   );
   const headers = new Map<string, StandoffHeader<string>>();
   const segments: SegmentHit<string>[] = [];
   for (const posting of sorted) {
     let property = headers.get(posting.property);
     if (!property) {
-      const data = await readRow('property', posting.property);
+      const data = yield* readRow('property', posting.property);
       if (data === undefined) throw Error('Missing indexed Property header');
       property = data as unknown as StandoffHeader<string>;
       requireValue(

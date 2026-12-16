@@ -42,11 +42,11 @@ function recordFromEntity(row, cabinet) {
  * identity independently of the database files. A marker without its current
  * database requires recovery, including after an interrupted establishment. */
 /* <site id="persistence.open-cabinet-knowledge" implements="concept:CabinetKnowledgeAuthority" contributes="assertion:CabinetStorageAdmission assertion:DurableKnowledgeIdentity"/> */
-export function openCabinetKnowledge(root) {
+export function openCabinetKnowledge(root, { managed = false } = {}) {
   let unlockEstablishment, foundation, unlockIdentity;
   try {
     unlockEstablishment = lockVaultEstablishment();
-    const { home } = inspectVaultScope(root, { allowUninitialisedCabinet: true });
+    const { home } = inspectVaultScope(root, { allowUninitialisedCabinet: true, inspectDescendants: !managed });
     const marker = path.join(home, 'knowledge-id');
     const current = path.join(home, 'mutable.db');
     const marked = regularFile(marker, true);
@@ -69,7 +69,7 @@ export function openCabinetKnowledge(root) {
     }
 
     foundation = openCabinetFoundation(root, {
-      id,
+      id, managed,
       establish() {
         // Sidecars or an orphan audit indicate an existing store, even when
         // the current database and its establishment marker are missing.
@@ -250,6 +250,47 @@ export function openCabinetKnowledge(root) {
       readStandoff(request) {
         verifyCurrentStore();
         return foundation.readStandoff(qualifyStandoffRead(request, cabinet, isCabinetKnowledgeTarget));
+      },
+      /** Private host projection ports. The caller owns file-generation
+       * admission. Reuse the same Cabinet store without issuing a Graph write. */
+      readNativeCorpus(read) {
+        verifyCurrentStore();
+        return foundation.readKnowledge(db => db.transaction(() => read(db))());
+      },
+      nativePreparationBinding() {
+        verifyCurrentStore();
+        return { file: current, identity: { dev: currentNode.dev, ino: currentNode.ino }, cabinet };
+      },
+      commitNativeDocumentDelta(plan, check) {
+        verifyCurrentStore();
+        return foundation.commitNativeDocumentDelta(plan, () => {
+          verifyCurrentStore();
+          check();
+        });
+      },
+      removeMissingNativeSource(head, check) {
+        verifyCurrentStore();
+        return foundation.removeMissingNativeSource(head, check);
+      },
+      setNativeCorpusEstablished(established) {
+        verifyCurrentStore();
+        foundation.setNativeCorpusEstablished(established);
+      },
+      nativeStandoffSource(document) {
+        verifyCurrentStore();
+        return foundation.nativeStandoffSource(document);
+      },
+      publishNativeStandoff(source, rows, check) {
+        verifyCurrentStore();
+        return foundation.publishNativeStandoff(source, rows, check);
+      },
+      readEntityStandoffSources(entity, page) {
+        verifyCurrentStore();
+        return foundation.readEntityStandoffSources(entity, page);
+      },
+      readNativeStandoffRange(query) {
+        verifyCurrentStore();
+        return foundation.readNativeStandoffRange(query);
       },
       /** Reuse the canonical ledger and declared participation. A retry checks
        * the original request and does not require the earlier file to survive. */

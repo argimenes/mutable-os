@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Block: ../../ontology/glossary.md#concept-block.
+     Bounded work: ../../ontology/glossary.md#term-bounded-work. -->
+<revision id="NativeIndexPersistenceI" language="Semantica" version="0.3.1-experimental"
+    baseline="bd95cc2b571f4392802e30bbf235470b303ed093">
+  <assertion id="ManagedNativeIndexEconomy"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence"
+      bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Persistent derived native Documents, Blocks, Text pages and Standoff in one managed Cabinet.</scope>
+    <when>A managed native file has acknowledged, a reader opens an indexed Cabinet, or a consumer reads an addressed saved Block or fragment.</when>
+    <ensures>Reuse admitted content for background preparation. Compare the affected owner's persisted inputs and mutate only changed derived records plus the complete Document head. Read persisted heads, requested pages and eligible postings without routine Cabinet traversal, corpus validation or Document reconstruction. Preserve unmarked Block addressability, exact recorded generations and independent canonical Graph and Audit.</ensures>
+  </assertion>
+  <assertion id="NativeFileOperationsIndependentOfIndex"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:SemanticNonEntailment"
+      bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Actual native file load and Save As within a verified Cabinet.</scope>
+    <when>The derived native index is absent or throws during a binding lookup.</when>
+    <ensures>Return the admitted native bytes or install the eligible derivative under the existing native authority. A failed lookup establishes neither a competing binding nor its absence. Existing verified competing bindings still refuse derivation, and unavailable index coverage remains visible and eligible for targeted recovery.</ensures>
+  </assertion>
+  <assertion id="KnownNativePendingRetry"
+      concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence"
+      bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Known native index work retained by an active managed Cabinet.</scope>
+    <when>An eligible unqueued binding remains deferred after an earlier retry wake or another attempt settles.</when>
+    <ensures>Keep a future shared retry wake on the ordinary cadence. After transient unavailability clears, offer the still-eligible binding automatically once its deadline has passed. Preserve coverage, actual native and Graph authority, cancellation, supersession and the existing queue bounds. Work whose tracking evidence was lost can still require targeted re-observation.</ensures>
+  </assertion>
+  <scenario id="NativeIndexPersistenceI.Reopen"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:SavedEntityCorpusDiscovery assertion:VerifiedNativeSavedEdition" boundary="persistence">
+    <given>A small native Save and retained historical mention in one disposable Cabinet.</given>
+    <when>Reopen the managed Cabinet and request membership, a descriptor and a qualified fragment.</when>
+    <ensures>Return native and historical identities, an unmarked descriptor and the exact scalar fragment without ordinary recursive enumeration or Document rebuilding.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Sparse"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource" boundary="persistence">
+    <given>A multi-Block anthology with an unaffected mark whose file ordinal can shift.</given>
+    <when>Change one TextBlock and insert an earlier mark in the saved Property array.</when>
+    <ensures>Mutate just the changed Block, applicable pages, mark and search entries. Keep equal rows and scope foreground acknowledgement separately from publication.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Interruption"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation assertion:NativeFileOperationsIndependentOfIndex assertion:KnownNativePendingRetry" boundary="persistence">
+    <given>A writable managed native binding and an unavailable secondary intent store.</given>
+    <when>Save, observe the pending generation, interrupt recoverable publication, and exercise load and Save As during an established index outage with staggered retry deadlines.</when>
+    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Native load and eligible Save As complete during the outage. After restoration both known eligible bindings become exact automatically, even when the earlier attempt settles before the later deadline. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation. A verified competing source still refuses derivation.</ensures>
+  </scenario>
+</revision>

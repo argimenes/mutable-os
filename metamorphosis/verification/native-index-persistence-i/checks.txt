@@ -1,0 +1,21 @@
+Tested executable: 6927b84e640fdda85b552cc69d80c427fef8f096
+Host: Apple M1 arm64, macOS 27.2.1, Node 22.12.0
+
+PASS npm --prefix metamorphosis/chrysalis-i run build:mutable
+PASS npx tsc -p metamorphosis/chrysalis-i/tsconfig.json
+PASS npm run typecheck
+PASS python3 metamorphosis/semantica/generate_pilot.py --check
+PASS python3 metamorphosis/semantica/validate_pilot.py
+     145 concepts, 202 assertions, 291 anchors, 241 scenarios, 244 canonical edges,
+     243 evidence records at the executable, 3056 references checked.
+
+SPI_BROWSER=1 node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/{standoff-corpus,standoff-coverage,identity-realignment,saved-transclusion,independent-block-retrieval,cascade-editions,mutable-replacement,standoff-persistence,semantic-realignment,cardex-standoff}.test.mjs
+     50 passed and one failed. See qualification.tap.
+
+The isolated named Claim-detail check failed identically at the candidate and
+the approved design baseline bd95cc2b571f4392802e30bbf235470b303ed093:
+node --experimental-strip-types --test --test-name-pattern='a late Claim commit notice' metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs
+
+Glossary
+Qualification: scoped evidence at a tested executable.
+../../ontology/glossary.md#term-qualification

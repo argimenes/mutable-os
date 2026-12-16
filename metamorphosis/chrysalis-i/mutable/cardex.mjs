@@ -249,7 +249,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     detail.replaceChildren();
     return lookupDetail(async scope => {
       try {
-        const result = reader.inspect ? await reader.inspect(family, key, scope)
+        const result = reader.inspect ? await reader.inspect(family, key, scope, undefined,
+          family === 'entities' ? 0 : undefined)
           : { record: (await reader.resolve([key], scope)).get(key) };
         return result;
       } catch (error) {
@@ -273,6 +274,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.id);
       if (editable) renderForm(record);
       else renderInspection(family, result);
+      if (result.savedSources) mountSavedSources(key, result.savedSources);
       if (inquiryReader && family === 'entities' && isCabinetKnowledgeTarget(record.target, 'entities')) {
         membershipScope = new AbortController();
         mountQueryMembership(detail, { reader: inquiryReader, lifetime: inquiryLifetime(membershipScope),
@@ -294,6 +296,42 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         }));
       }
     });
+  }
+
+  /** Show the Entity's saved witnesses alongside its record. The existing
+   * detail request owns paging, so choosing another Entity retires late replies.
+   *
+   * Pseudocode
+   * Display each source filename and its Text Block. A native range can show
+   * its exact gaps, while an older Codex row keeps its historical identity.
+   * If a saved projection is incomplete, say so even when the page is empty.
+   */
+  function mountSavedSources(target, firstPage) {
+    const sources = el('section');
+    sources.setAttribute('aria-label', 'Saved mentions');
+    detail.append(sources);
+    function renderPage({ rows, coverage, next }) {
+      sources.replaceChildren(el('h4', '', 'Saved mentions'));
+      if (coverage === 'current' && !rows.length) sources.append(el('p', '', 'No indexed saved mentions.'));
+      if (coverage !== 'current') sources.append(el('p', '', 'Saved mention coverage is ' + coverage + '.'));
+      const list = el('ul');
+      for (const row of rows) {
+        const sourceName = row.title && row.title !== row.path ? row.title + ' (' + row.path + ')' : row.path;
+        const location = row.blocks.join(', ');
+        const range = row.coordinate ? ' [' + row.startGap + ', ' + row.endGap + ')' :
+          row.kind === 'native' ? ' · exact range coverage unavailable' : '';
+        list.append(el('li', '', [sourceName, location + range, row.kind === 'historical' ? 'Codex' : 'Native']
+          .filter(Boolean).join(' · ')));
+      }
+      if (rows.length) sources.append(list);
+      if (next !== null) sources.append(action('More saved mentions', () => {
+        if (!sources.isConnected) return;
+        return lookupDetail(scope => reader.inspect('entities', target, scope, undefined, next), result => {
+          if (sources.isConnected && result.savedSources) renderPage(result.savedSources);
+        });
+      }));
+    }
+    renderPage(firstPage);
   }
 
   /** Render detached record data. A resolved endpoint opens the Entity through

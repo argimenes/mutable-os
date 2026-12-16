@@ -146,12 +146,13 @@ export function createCabinetKnowledgeAccess(
         });
       },
       /** Read one canonical target or resolve one historical convention. */
-      async inspect(kind, target, signal, source) {
+      async inspect(kind, target, signal, source, savedSourcePage) {
         if (!families.includes(kind)) throw Error('Unsupported Knowledge family');
+        const saved = savedSourcePage === undefined ? {} : { savedSources: true, savedSourcePage };
         if (typeof target === 'string')
-          return invoke('knowledge-inspect', { kind, recordId: target, source }, signal);
+          return invoke('knowledge-inspect', { kind, recordId: target, source, ...saved }, signal);
         if (!isCabinetKnowledgeTarget(target, kind)) return { status: 'unqualified' };
-        return invoke('knowledge-inspect', { kind, recordId: target.id, cabinet: target.cabinet, source }, signal);
+        return invoke('knowledge-inspect', { kind, recordId: target.id, cabinet: target.cabinet, source, ...saved }, signal);
       },
       async resolve(ids, signal) {
         const result = new Map([...ids].map(id => [id, undefined]));

@@ -2207,4 +2207,93 @@
     <observed>All three witnesses passed. The guarded route reader isolated siblings and refused retired and foreign grants. A restored dormant route reported unknown. Native authored state, runtime work counters and file and Workspace storage operations were unchanged during discovery.</observed>
     <limitations>A trusted local composition, a root-bound native command reader and two small in-memory Documents. Setup performed authorised reads. The observation establishes no external disclosure or general readiness guarantee.</limitations>
   </record>
+  <record id="StandoffPersistenceIBaselineGap" kind="reported-execution" revision="bb33423d543a42e639413a019b880c6b75a5cf70" producer="CodexAgent" locator="verification/standoff-persistence-i/baseline.tap" result="fail">
+    <contradicts ref="scenario:StandoffPersistenceI.Discovery" />
+    <procedure>Overlay the candidate witness on the inspected trunk. Save two native Entity references through the Flint file command, close the source and request exact Entity inspection through a new Cabinet activation.</procedure>
+    <expected>Inspect the Entity with the native and historical saved witnesses visible together.</expected>
+    <observed>The saved file contained both native Property identities and Flint acknowledged the Save. The historical specimen answered the retained SQL query. The stock exact inspection returned no saved-source membership.</observed>
+    <limitations>Disposable Cabinet and stock headless command and request. Failure identifies the corpus discovery gap, while native file acknowledgement passed.</limitations>
+  </record>
+  <record id="StandoffPersistenceISavedCorpusWitness" kind="reported-execution" revision="e6963bb5ea38c642dc444f20f31c40b6f523f68f" producer="CodexAgent" locator="verification/standoff-persistence-i/candidate.tap" result="pass">
+    <supports ref="scenario:StandoffPersistenceI.Discovery" />
+    <supports ref="scenario:StandoffPersistenceI.Reconciliation" />
+    <supports ref="scenario:StandoffPersistenceI.Retry" />
+    <procedure>Run Flint Save, exact queries, Save As, Adoption, an injected build failure and ordinary retry. Restart the production Desktop with one missing derived source and inspect Florence in stock Chrome.</procedure>
+    <expected>Match saved native Property identities and original payloads, return indexed single extents, and preserve historical bytes, file acknowledgement and enrolled Graph enrichment.</expected>
+    <observed>The SQL keys matched the saved images. Entity and range plans used the intended indexes. An old generation was withheld after the injected failure and discovery recovered the exact saved generation. Chrome showed the recovered native Copy and historical Codex result without opening the source or enrolling it.</observed>
+    <limitations>One disposable schema-16 migration and one genuine historical specimen. Full-corpus migration, real Cabinet deployment and multi-extent range discovery remain outside qualification.</limitations>
+  </record>
+  <record id="StandoffPersistenceIEarlyCoverageControl" kind="reported-execution" revision="3f2bc802f8d4ecc0d9523d6a4f9222408a9f26a0" producer="CodexAgent" locator="verification/standoff-persistence-i/correction-baseline.tap" result="fail">
+    <contradicts ref="scenario:StandoffPersistenceI.Retry" />
+    <procedure>Overlay the witness preserved at 0ee39a889af7b39efdbdf31e09c2eb98cedfc102. Use real file acknowledgement, Cabinet inventory and SQLite with a controlled failure in the new file's inventory read.</procedure>
+    <expected>Discovery reports partial coverage on an empty page and indexes the acknowledged generation once the read is available.</expected>
+    <observed>The file and directory acknowledged the Save. The page stayed empty and current even after verification was made available. One traversal and zero builds were observed.</observed>
+    <limitations>Headless host boundary with an injected inventory read failure and a disposable Cabinet.</limitations>
+  </record>
+  <record id="StandoffPersistenceIEarlyCoverageRecovery" kind="reported-execution" revision="3ceb2c3e6b2f0e41272a2f1a1de5e7807d972c97" producer="CodexAgent" locator="verification/standoff-persistence-i/correction-candidate.tap" result="pass">
+    <supports ref="scenario:StandoffPersistenceI.Retry" />
+    <procedure>Repeat acknowledged Save with the inventory read withheld. Query concurrently during the refusal, restore the read and request ordinary discovery. Run the existing post-registration build-failure witness.</procedure>
+    <expected>Keep the receipt and report empty partial coverage. Verify and publish the exact saved source once available. Keep the established build-failure recovery.</expected>
+    <observed>Both readers returned empty partial coverage with a shared retry. The next eligible discovery returned the saved Property and token with current coverage. The focused fixture counted three inventory reads, one initial traversal and one index build. The existing corpus witness recovered its failed build and conserved independent enrichment.</observed>
+    <limitations>The new failure is injected at the real host inventory boundary. The earlier Chrome and preservation records remain evidence at their own executable revisions.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-Candidate" kind="reported-execution"
+      revision="6927b84e640fdda85b552cc69d80c427fef8f096" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/qualification.tap" result="pass">
+    <supports ref="scenario:NativeIndexPersistenceI.Reopen" />
+    <supports ref="scenario:NativeIndexPersistenceI.Sparse" />
+    <supports ref="scenario:NativeIndexPersistenceI.Interruption" />
+    <procedure>Exercise the three authorised families through the existing disposable Cabinet witness, native Flint commands, Cabinet dispatch, real SQLite and stock Chrome CARDex. Terminate two child Save processes after actual file acknowledgement.</procedure>
+    <expected>Indexed native and historical identities persist. Sparse projection writes follow changed Blocks. Private intent failure preserves the actual file receipt, known coverage and recoverable targets.</expected>
+    <observed>Stock Chrome returned historical and native memberships. The 1,200-Block edit changed one Block and one mark. Failed intent recording still acknowledged native bytes and left later edits dirty and empty coverage partial. Interruption with a surviving marker and targeted recovery without a marker both resolved the exact generation. Independent enrichment survived.</observed>
+    <limitations>One disposable Cabinet and fixture family, no worst-case latency or heap ceiling measured. The broader regression selection reproduced an independent late Claim detail fixture failure on both candidate and baseline.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-ClaimBaselineControl" kind="reported-execution"
+      revision="bd95cc2b571f4392802e30bbf235470b303ed093" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/baseline-claim.tap" result="fail">
+    <procedure>Run the isolated late CARDex Claim-notice regression at the unmodified design baseline, using the installed dependencies.</procedure>
+    <expected>The existing test selects a Claim detail before delivering its late notice.</expected>
+    <observed>The preceding button lookup was undefined at the same source line as on the candidate.</observed>
+    <limitations>Establishes a reproducible pre-existing fixture failure, with its root cause outside this native-index qualification.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-EstablishedIndexOutageControl" kind="reported-execution"
+      revision="6927b84e640fdda85b552cc69d80c427fef8f096" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/focused-baseline.tap" result="fail">
+    <contradicts ref="assertion:NativeFileOperationsIndependentOfIndex" />
+    <procedure>Extend the existing interruption witness at the reviewed executable. Temporarily move the established SQLite file in the disposable Cabinet and call the native load and eligible Save As routes.</procedure>
+    <expected>Load returns the admitted source and Save As acknowledges the eligible derivative while the derived lookup is unavailable.</expected>
+    <observed>Both routes rejected with ENOENT. A canonical Graph read also rejected during the outage.</observed>
+    <limitations>The test overlay changes only the witness. The controlled outage uses a temporarily missing database file in an established store.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-FocusedCorrectionWitness" kind="reported-execution"
+      revision="f2df9cea9d3c212ba804c9936b578235f85e00d4" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/focused-qualification.tap" result="pass">
+    <supports ref="assertion:NativeFileOperationsIndependentOfIndex" />
+    <supports ref="scenario:NativeIndexPersistenceI.Reopen" />
+    <supports ref="scenario:NativeIndexPersistenceI.Sparse" />
+    <supports ref="scenario:NativeIndexPersistenceI.Interruption" />
+    <procedure>Repeat the outage control and existing conflict checks, restore the original database and request ordinary targeted retry. Repeat the small and sparse measurements with the timer outside the synchronous transaction. Run stock Chrome CARDex discovery and the selected regressions.</procedure>
+    <expected>Native load and eligible Save As complete, preserve their file identities and report the pending index gap. Known conflicts still refuse, canonical Graph access keeps its failure contract and retry restores the exact saved generation. Transaction timing includes successful return from commit.</expected>
+    <observed>Load returned the original bytes and token. Save As acknowledged a durable derivative with a distinct owner and verified provenance. Conflict refusals and independent Graph enrichment held. Targeted retry recovered exact discovery. Full synchronous transaction samples were 1.47 ms for the small Save and 1.03 ms for the sparse edit of a 1,200-Block file.</observed>
+    <limitations>Disposable Cabinet and local headless timing samples. Automatic recovery across outage interleavings remains unverified. The selected regression run passed 50 of 51 checks and repeated the separate baseline Claim-detail failure.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-StaggeredRetryControl" kind="reported-execution"
+      revision="f2df9cea9d3c212ba804c9936b578235f85e00d4" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/retry-baseline.tap" result="fail">
+    <contradicts ref="assertion:KnownNativePendingRetry" />
+    <procedure>Overlay the interruption witness from 0951b19be55ee14a484f8ed2b6402c9b40837203. Hide and restore the established SQLite file in the same disposable Cabinet. Step the host retry clock across the two deadlines and observe exact saved reads.</procedure>
+    <expected>Automatically offer both known eligible bindings after store restoration and maintain partial coverage until both settle.</expected>
+    <observed>The source and derivative deferred 250 ms apart. At the first wake the source recovered and the derivative remained pending. The derivative was past its deadline by the next cadence and still had no recovery read. The existing selection returned when no binding was immediately ready and left no wake for that pending work.</observed>
+    <limitations>Deterministic host retry clock with actual file and SQLite operations. The control confirms the defect and reproduces the stalled outcome without identifying the exact interleaving in the earlier uncontrolled run.</limitations>
+  </record>
+  <record id="NativeIndexPersistenceI-StaggeredRetryWitness" kind="reported-execution"
+      revision="0951b19be55ee14a484f8ed2b6402c9b40837203" producer="CodexAgent"
+      locator="verification/native-index-persistence-i/retry-qualification.tap" result="pass">
+    <supports ref="assertion:KnownNativePendingRetry" />
+    <supports ref="scenario:NativeIndexPersistenceI.Interruption" />
+    <procedure>Repeat the staggered control at the corrected executable. Observe the exact source and derivative and empty discovery using saved reads. Verify resulting native bytes and provenance and retain the interruption, named recovery and independent Graph controls.</procedure>
+    <expected>Recover each eligible binding using the shared automatic retry. Leave a later binding pending before its deadline, then publish it after the next ordinary wake.</expected>
+    <observed>The first wake settled the source while discovery remained partial. The second wake recovered the derivative at its exact receipt with one worker preparation and one SQLite publication in the outage segment. Discovery returned to current, and both actual file outcomes and independent Graph enrichment were preserved.</observed>
+    <limitations>Two tracked bindings and one controlled transient outage using a simulated retry clock. Continuing failure, supersession, retirement and lost tracking evidence retain their own boundaries. Production retry latency and all interleavings remain unmeasured.</limitations>
+  </record>
 </evidence>

@@ -17,8 +17,10 @@ import { canonicalLedger } from './canonical-ledger.mjs';
 import { canonicalSemantics, semanticMutation } from './semantics.mjs';
 import { confirmReferenceInterpretation, prepareReferenceInterpretationLookup } from './reference-reconciliation.mjs';
 import * as indexing from './reconcile.mjs';
+import { commitNativeDocumentDelta } from './native-block-index.mjs';
 import { readPersistentInquiry, commitPersistentInquiry, qualifyInquiryCommand } from './persistent-inquiry.mjs';
 import { readCardexStandoff, commitCardexStandoff, refreshCardexStandoff } from './cardex-standoff.mjs';
+import { publishNativeStandoff, readEntityStandoffSources, readNativeStandoffRange } from './native-standoff.mjs';
 function checkFiles(home, kind = 'mutable') {
   for (const suffix of ['', '-wal', '-shm', '-journal']) regularFile(path.join(home, `${kind}.db${suffix}`), true);
 }
@@ -75,7 +77,7 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
     mutable = new Database(currentFile, { readonly: readOnly, fileMustExist: true, timeout: 1000 });
     const currentNode = fs.lstatSync(currentFile);
     const identity = validateSchema(mutable, 'mutable', cabinet?.id);
-    if (cabinet) {
+    if (cabinet && (!cabinet.managed || identity.version < 18)) {
       const validation = new Database(currentFile, { readonly: true, fileMustExist: true });
       try {
         if (!verifyDatabase(validation, 'mutable').ok) throw Error('Cabinet current store failed integrity checks');
@@ -91,8 +93,8 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
           if (!verifyDatabase(existing, 'audit').ok) throw Error('Cabinet audit store failed integrity checks');
         } finally { existing.close(); }
       }
-      cabinet.accept(identity.vaultGuid);
     }
+    cabinet?.accept(identity.vaultGuid);
     if (create) migrate(mutable, 'mutable');
     configure(mutable, readOnly);
     if(!entityReader)try {
@@ -158,6 +160,43 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
         return commitPersistentInquiry(mutable, ledger, { ...request, actorGuid: admission.actorGuid }, admission);
       },
       readStandoff(request) { active(); return readCardexStandoff(mutable, request); },
+      /** Read one derived generation header for incremental publication. */
+      nativeStandoffSource(document) {
+        active();
+        return mutable.prepare('SELECT * FROM NativeStandoffSource WHERE document = ?').get(document);
+      },
+      /** Keep the saved index write under the foundation's store reservation. */
+      publishNativeStandoff(source, rows, check) {
+        active(); writable();
+        return publishNativeStandoff(mutable, source, rows, check);
+      },
+      /** Publish one prepared derived delta under the same writer and backup guard. */
+      commitNativeDocumentDelta(plan, check) {
+        active(); writable();
+        return commitNativeDocumentDelta(mutable, plan, check);
+      },
+      /** Explicit reconciliation can retire a still-current derived head after the
+       * Cabinet verifies its file is gone. Graph and Audit tables are independent. */
+      removeMissingNativeSource(head, check) {
+        active(); writable();
+        return mutable.transaction(() => {
+          check();
+          return mutable.prepare('DELETE FROM NativeStandoffSource WHERE document=? AND path=? AND generation=?')
+            .run(head.document, head.path, head.generation).changes;
+        }).immediate();
+      },
+      setNativeCorpusEstablished(established) {
+        active(); writable();
+        mutable.prepare('UPDATE NativeCorpusCoverage SET established=? WHERE singleton=1').run(Number(established));
+      },
+      readEntityStandoffSources(entity, page) {
+        active();
+        return mutable.transaction(() => readEntityStandoffSources(mutable, entity, page))();
+      },
+      readNativeStandoffRange(query) {
+        active();
+        return mutable.transaction(() => readNativeStandoffRange(mutable, query))();
+      },
       commitStandoff(request, admission) { active(); writable(); return commitCardexStandoff(mutable, ledger, request, admission); },
       refreshStandoff(id, source, check) { active(); writable(); return refreshCardexStandoff(mutable, id, source, check); },
       auditStatus() { active(); return ledger.status(); },

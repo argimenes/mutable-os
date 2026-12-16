@@ -206,6 +206,9 @@ export function createSavedTransclusions({
   // Count in-flight stock installations, including preparation and directory
   // acknowledgement. A query cannot claim complete coverage during that gap.
   let installing = 0;
+  /** Count installations in flight at each filename, including the gap between
+   * disk acknowledgement and inventory observation. */
+  const installingPaths = new Map<string, number>();
 
   /** Describe the observed inventory without walking files or relationship rows. */
   function describeCoverage(changedDuringRequest = false): SavedTransclusionCoverage {
@@ -236,7 +239,7 @@ export function createSavedTransclusions({
    * An overlapping installation may replace this attempt. A failed verification
    * preserves older evidence only as unverified and leaves Save acknowledgement intact. */
   /* <site id="transclusion-ii.follow-native-installation" contributes="assertion:CurrentSavedTransclusionEdition"/> */
-  async function observeInstallation(key: string, token: string) {
+  async function observeInstallation(key: string, token: string, expectedOwner?: string) {
     const attempt = {};
     pending.set(key, attempt);
     publication++;
@@ -247,6 +250,8 @@ export function createSavedTransclusions({
       if (!image || image.token !== token) throw Error('Saved file changed');
       const observation = inspectObservation(image, key);
       if (!observation) throw Error('Missing native file');
+      if (expectedOwner !== undefined && observation.owner !== expectedOwner)
+        throw Error('Saved Document owner changed');
       replaceDocumentObservation(inventory, observation);
     } catch {
       if (pending.get(key) === attempt) inventory.unverified.add(key);
@@ -266,6 +271,7 @@ export function createSavedTransclusions({
     install: () => Promise<Receipt>,
   ): Promise<Receipt> {
     installing++;
+    installingPaths.set(key, (installingPaths.get(key) ?? 0) + 1);
     publication++;
     try {
       const receipt = await install();
@@ -277,6 +283,9 @@ export function createSavedTransclusions({
       throw error;
     } finally {
       installing--;
+      const remaining = installingPaths.get(key)! - 1;
+      if (remaining) installingPaths.set(key, remaining);
+      else installingPaths.delete(key);
       publication++;
     }
   }
@@ -442,5 +451,41 @@ export function createSavedTransclusions({
     return { coverage: describeCoverage(), status: checked === 'current' ? 'unavailable' : checked };
   }
 
-  return { rebuild, discover, readOriginator, followInstallation };
+  /** Let the Cabinet's saved mark index reuse the verified traversal. A second
+   * plausible path for an owner makes even an otherwise supported file ineligible. */
+  function nativeSourceBindings() {
+    return Array.from(inventory.files.values(), observed => ({
+      key: observed.key, owner: observed.owner, token: observed.token,
+      eligible: !!observed.document && inventory.owners.get(observed.owner)?.size === 1,
+    }));
+  }
+
+  /** Check one binding without enumerating the Cabinet on Save or Entity lookup. */
+  function hasNativeSourceBinding(owner: string, key: string, token: string) {
+    const observed = inventory.files.get(key);
+    return observed?.owner === owner && observed.token === token && !!observed.document &&
+      !installingPaths.has(key) &&
+      !inventory.unverified.has(key) && !pending.has(key) && inventory.owners.get(owner)?.size === 1;
+  }
+
+  /** Retry the inventory observation of one acknowledged file.
+   *
+   * Pseudocode
+   * Reuse an eligible observation. If a Save is handling the path, let it
+   * finish. An observed alias or a different verified generation may already
+   * explain the refusal. Otherwise read that one file through Cabinet authority
+   * and verify the acknowledged token and owner before using the observation. */
+  async function reverifyNativeSourceBinding(owner: string, key: string, token: string) {
+    if (hasNativeSourceBinding(owner, key, token)) return true;
+    if (installingPaths.has(key) || pending.has(key)) return false;
+    const observed = inventory.files.get(key);
+    if (observed && !inventory.unverified.has(key)) return false;
+    await observeInstallation(key, token, owner);
+    return hasNativeSourceBinding(owner, key, token);
+  }
+
+  return {
+    rebuild, discover, readOriginator, followInstallation, nativeSourceBindings, hasNativeSourceBinding,
+    reverifyNativeSourceBinding, hasCompleteNativeInventory: () => describeCoverage().state === 'complete',
+  };
 }
