@@ -1,53 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Glossary. Qualification: ../../ontology/glossary.md#term-qualification.
-     Representation Reuse: ../../ontology/glossary.md#principle-representation-reuse.
-     Residency Before Reconstruction: ../../ontology/glossary.md#principle-residency-before-reconstruction. -->
+     Binding: ../../ontology/glossary.md#term-binding.
+     Witness: ../../ontology/glossary.md#term-witness. -->
 <semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
-    id="NativeDocumentLoadingI-DesignReview" protocol="Semanticate-IV-draft"
-    from="CodexAgent" to="HumanArchitect" inResponseTo="NATIVE-DOCUMENT-LOADING-I-001"
-    phase="review">
-  <semanticate:baseline role="accepted-investigation-runtime" repository="argimenes/mutable-os"
+    id="NativeDocumentLoadingI-ConstructionReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="NATIVE-DOCUMENT-LOADING-I-002" phase="review">
+  <semanticate:baseline role="accepted-main" repository="argimenes/mutable-os"
       revision="2f1a458cdfa19d577324365b9f96beb16e81399d"/>
-  <semanticate:baseline role="prior-design-evidence" repository="argimenes/mutable-os"
-      revision="a3a2f6c935e5a162b9c242d6070523d6b12a5a8c"/>
-  <semanticate:acknowledgement id="NativeDocumentLoadingI-Acknowledgement"
-      inResponseTo="NATIVE-DOCUMENT-LOADING-I-001">
-    <semanticate:authority>The Human Architect confirmed the requirements and authorized source assessment, evidence reuse, limited baseline observations and a committed design. The prior cache review is suspended. The DesignOnlyGate reserves construction and qualification.</semanticate:authority>
-  </semanticate:acknowledgement>
-  <semanticate:interpretation id="NativeDocumentLoadingI-ApprovedMeaning"
-      inResponseTo="RepresentationReuse">
-    <semanticate:meaning>Before retrieving or reconstructing, ask the applicable authority for eligible resident or in-flight representations. Reuse exact admitted data where its fidelity, scope, generation and lifetime suffice. Continue necessary cross-environment checks and independent native persistence, live editing, saved coverage and occurrence control.</semanticate:meaning>
-  </semanticate:interpretation>
-  <semanticate:assessment id="NativeDocumentLoadingI-MissedReuse"
-      inResponseTo="FocusedAssessment" disposition="change-needed">
-    <semanticate:obligation>Remove repeat native work before the first useful acquisition or resident join.</semanticate:obligation>
-    <semanticate:basis>Cold Explorer opens retrieve and transfer the complete native source twice, produce five browser Document parses, and construct and discard a verification runtime before the final writer. A resident second Explorer tab still performs one full retrieval, three Document parses and the temporary verification before it joins the existing writer.</semanticate:basis>
-    <semanticate:witness revision="2f1a458cdfa19d577324365b9f96beb16e81399d" locator="resident-open.json"/>
-    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/as-is.md"/>
-    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/evidence.md"/>
-  </semanticate:assessment>
-  <semanticate:assessment id="NativeDocumentLoadingI-ExistingResidency"
-      inResponseTo="ExistingResidencyMechanisms" disposition="already-satisfied">
-    <semanticate:obligation>Locate eligible live Document/Block resources and exact saved Blocks within the correct authority and presentation lifetime.</semanticate:obligation>
-    <semanticate:basis>The active Resolver already shares one pending or resident slot and writer. Its scoped owner lookup and the runtime's active captured Block identities support the existing live borrower. SQLite resolves eligible exact saved Blocks through indexed generations. Loom exercises a distinct local construction authority. Existing mechanisms satisfy the assessed occupants without a supplementary registry.</semanticate:basis>
-    <semanticate:bind ref="assertion:DocumentGatewaySharedAcquisition"/>
-    <semanticate:bind ref="assertion:VerifiedNativeSavedEdition"/>
-  </semanticate:assessment>
-  <semanticate:assessment id="NativeDocumentLoadingI-SeparateWork"
-      inResponseTo="DesignOnlyGate" disposition="deferred">
-    <semanticate:obligation>Preserve adjacent and later work under its own authority.</semanticate:obligation>
-    <semanticate:basis>Keep exact native Save and existing index reuse. Record Save As and Adoption capture reuse and active Cabinet reselection for later decisions. Hold the committed cache design against its own review revision until the accepted loading repair supplies a new baseline. Pivot Recovery Assessment I follows that work.</semanticate:basis>
-    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
-  </semanticate:assessment>
-  <semanticate:proposal id="NativeDocumentLoadingI-ReparativeDesign"
-      inResponseTo="SubmitReparativeDesign">
-    <semanticate:meaning>Enter the existing native Resolver before full source selection. On a cold request use one native checked handle and transfer one exact wire image to one final browser admission and runtime. An eligible known-source join keeps the existing slot. A fresh filename offer retains targeted metadata checks and invokes exact selection when the observed binding changes or cannot be compared. Compatible portable selection, independent exact saved access, Save and Workspace restoration retain their authority.</semanticate:meaning>
-    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/design.md"/>
-    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/qualification-plan.md"/>
-  </semanticate:proposal>
-  <semanticate:review-request id="NativeDocumentLoadingI-HumanApprovalII"
-      inResponseTo="NATIVE-DOCUMENT-LOADING-I-001">
-    <semanticate:scope>Approve the Resolver-first acquisition, one checked wire transfer, compatibility branches and existing qualified residency. Decide whether fresh filename-only resident offers can use the proposed metadata eligibility with exact fallback on changed or unknown observations, or require an exact content check for every such offer. Authorize the specified three qualification families and their limits explicitly.</semanticate:scope>
-    <semanticate:owner>HumanArchitect</semanticate:owner>
+  <semanticate:baseline role="prospective-record" repository="argimenes/mutable-os"
+      revision="525a836b9b567ddbf070922ebd8f205ee112cc81"/>
+  <semanticate:baseline role="tested-executable" repository="argimenes/mutable-os"
+      revision="48f82f27c5016e001f9880a93f71d0c71907b907"/>
+  <semanticate:fulfilment id="NativeLoadingAtlasReconciliation" inResponseTo="ProspectiveAtlasUse" state="delivered">
+    <semanticate:outcome>The prospective flow preceded code. The actual walkthrough supplies the five affected contract changes against the independent Atlas revision, preserving its historical evidence and identifying the integration order.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/prospective-flow.md"/>
+    <semanticate:artifact path="metamorphosis/verification/native-document-loading-i/implementation.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="NativeLoadingConstruction" inResponseTo="ConstructResolverFirst" state="delivered">
+    <semanticate:outcome>Stock cold Explorer and admitted restore consume one checked source and one browser admission and reconstruction per Document. An eligible settled offer uses an addressed metadata proof. Exact fallback renews a matching binding or refuses a changed owner, root or token while preserving current authorship and acknowledgement.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/application/resolver.mts"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/cabinet-service.mjs"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/native-document-loading-i.xml"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="NativeDocumentLoadingI-ConstructionWitnesses" state="observed" locator="qualification.md">
+    <semanticate:record>Both Explorer specimens went from two full reads and transfers to one, five browser Document-producing parses to one, and two runtimes to one. A settled hit returned 20 bytes of binding proof and performed zero full reads, browser parses or constructions. Concurrent leases, changed-binding refusal, exact saved access, protected and portable behavior, exact Save and independent Graph publication passed the authorised qualification.</semanticate:record>
+    <semanticate:limitation>Single-run timings include instrumented browser work. Workspace restore's first-visible proxy was longer in this sample. The timings establish no physical I/O, heap or user latency bounds.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="NativeDocumentLoadingI-IndependentReview"
+      inResponseTo="NATIVE-DOCUMENT-LOADING-I-002" authority="HumanArchitect">
+    <semanticate:status>Submitted for independent architectural review on review/native-document-loading-i-design. Human Approval III is pending.</semanticate:status>
   </semanticate:review-request>
 </semanticate:response>

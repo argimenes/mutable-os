@@ -1,0 +1,33 @@
+Native Document Loading I checks
+Tested executable 48f82f27c5016e001f9880a93f71d0c71907b907
+Baseline 2f1a458cdfa19d577324365b9f96beb16e81399d
+
+PASS  Stock Mutable build
+npm --prefix metamorphosis/chrysalis-i run build:mutable
+
+PASS  Same stock browser witness on separate disposable Cabinets
+LOADING_WITNESS_REVISION=$(git rev-parse HEAD) node --experimental-strip-types metamorphosis/chrysalis-i/qualification/native-document-loading-i/browser.mjs
+Run with --baseline from the separate baseline worktree after copying the two witness files and building the stock bundle.
+
+PASS  82 focused tests
+node --experimental-strip-types --test --test-concurrency=1 metamorphosis/chrysalis-i/test/{application-authority,identity-realignment,independent-block-retrieval,saved-transclusion,standoff-corpus,standoff-coverage,loom,mutable-replacement,route-admission-observation,emergence-media,tei-date-fidelity,mounted-transclusion,block-property-authority}.test.mjs metamorphosis/chrysalis-i/qualification/{resident-services/gateways,native-document-loading-i/residency}.test.mjs
+
+PASS  TypeScript in Chrysalis and the repository
+npm --prefix metamorphosis/chrysalis-i run check
+npm run typecheck
+
+PASS  Generated Semantica sources and executable site anchors
+PYTHONDONTWRITEBYTECODE=1 python3 metamorphosis/semantica/generate_pilot.py --check
+PYTHONDONTWRITEBYTECODE=1 python3 metamorphosis/semantica/validate_pilot.py
+145 concepts, 206 assertions, 300 anchors, 245 scenarios, 244 canonical edges, 253 evidence records and 3,124 references checked.
+
+PASS  Stock CARDex browser preservation witness
+node --experimental-strip-types metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs
+See cardex-stock.json for the independent Graph, exact source and refresh observations.
+
+PASS  88 links and artifact paths, pinned Git references, Semanticate XML and both stock JSON records.
+PASS  git diff --check
+
+Glossary
+Qualification [../../ontology/glossary.md#term-qualification] — Scoped evidence at a particular executable.
+Witness [../../ontology/glossary.md#term-witness] — Recorded observation supporting a check.
