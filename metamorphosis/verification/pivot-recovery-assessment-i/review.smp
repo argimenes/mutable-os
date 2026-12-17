@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Invocation: ../../ontology/glossary.md#term-invocation.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Qualified Knowledge identity: ../../ontology/glossary.md#term-qualified-identity.
+     Qualification: ../../ontology/glossary.md#term-qualification.
+     AS-IS traces the pinned source. TO-BE is a proposal. Scalar gaps are half-open from
+     the TextBlock start at one source revision. Geometry is occurrence CSS pixels,
+     projected to viewport CSS pixels only in the current measurement frame. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="PRAI-Response" protocol="Semanticate-IV-draft" from="CodexAgent" to="HumanArchitect"
+    inResponseTo="PIVOT-RECOVERY-ASSESSMENT-I-001" phase="assessment-review">
+  <semanticate:baseline role="accepted-main-and-source-inspection" revision="9dc62678013375718004359e53fdf1c5afefc480"/>
+  <semanticate:baseline role="accepted-caching-executable" revision="fb54c3cadd11c0e8561a6ed4f398fcf551d97221"/>
+  <semanticate:baseline role="accepted-caching-evidence" revision="bba498dd1b08b49f3e79faf73358e2f9aec00779"/>
+  <semanticate:acknowledgement id="PRAI-Receipt" inResponseTo="PIVOT-RECOVERY-ASSESSMENT-I-001">
+    <semanticate:authority>The submitted attachment records the Human Architect's 17 December Approval I of assessment, interpretation, reuse dispositions, Algorithmica walkthrough and future qualification proposal.</semanticate:authority>
+    <semanticate:record>Local main, origin/main and the live remote main matched the source pin. Local and remote annotated tag object 3a32c17780844adec701da10f42484af0b52c803 dereference to the same main. Recover the historical meaning, distinguish current satisfaction from possible composition and preserve the assessment-only gate.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="PRAI-Reading" inResponseTo="PIVOT-RECOVERY-ASSESSMENT-I-001">
+    <semanticate:meaning>Start from the exact mention that the person actually invoked. Keep its native text visible and editable. Present compact, independently unfolding scholarly views around it, with explicit lifetime and presentation choices. A changed viewport moves or hides a manifestation. A changed mark, source grant, Graph authority or source edition has a different consequence. Each retains its existing owner.</semanticate:meaning>
+    <semanticate:meaning>Live Mentions, indexed saved sources and Graph incidence answer separate questions. Claims preserve expression, roles, qualifiers and evidence. Relations preserve the direction and exact association identity. Document Provenance asks which sources contain marks. Claim evidence attaches to a specific statement. Historical Traits are identifiable Claims with a characteristic and optional scholarly context. First-perspective depth, Traits presentation and direct authoring need human choice.</semanticate:meaning>
+  </semanticate:interpretation>
+
+  <semanticate:assessment id="PRAI-StockOwners" inResponseTo="PRAI-Reading" disposition="already-satisfied">
+    <semanticate:obligation>Native Standoff edits, manual Save, scoped presentation and authority-specific Graph reads and writes.</semanticate:obligation>
+    <semanticate:basis>Annotation Drawer, Palette, LER, CARDex, Flint and the Gateways supply the owner boundaries at the scopes traced in the matrix. Independent presentation and staged draft editing preserve admission through the invoking owner.</semanticate:basis>
+    <semanticate:witness ref="assertion:AnnotationDrawerExactEdit" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" locator="../annotation-editing-i/acceptance.md"/>
+    <semanticate:witness ref="assertion:KnownSupersessionAtAdmissionAndDelivery" revision="fb54c3cadd11c0e8561a6ed4f398fcf551d97221" locator="../document-caching-semantic-prefetch-i/delivery-qualification.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="PRAI-Perspectives" inResponseTo="PRAI-Reading" disposition="investigate">
+    <semanticate:obligation>Compose an exact contextual harness and bounded, independently unfolding views through the admitted SDK.</semanticate:obligation>
+    <semanticate:basis>The four-disposition inventory is in assessment.md. The first candidate joins source-local geometry with live and saved Mentions plus role-aware Claims. The combined lifecycle and collision policy are unqualified. Proposed further obligations cover inverse Relations and, if required, exact numeric synopses and distinct Document paging.</semanticate:basis>
+  </semanticate:assessment>
+
+  <algorithmica:expression id="PRAI-StockCapture" phase="AS-IS" role="source-trace">
+    <algorithmica:notation><![CDATA[
+procedure StockFlintAndDrawer(surface, lease, gesture) -> ExactEdit | CurrentPlacement | Refusal:
+  [A1] on Flint contextual gesture:
+         input = capture originating native selection before secondary-pointer focus transfer
+         invocation = captureInvocation(lease, surface.editor.target, input, surface.signal)
+         capture lazy Palette row preparation through bindFlintTextPalette
+         when Palette specifically revealed: prepare those bound rows
+         on bound action: require captured epoch/revision, exact live surface and eligible mount
+         return existing Document formatting or alignment operation
+  [A2] on separate Drawer gesture:
+         hits = lease.semantics.query(exact Block and current invocation region)
+         retain chosen current header and Segment; require original occurrence
+         demand = inspection.requestFragments(drawerFrame, caret scalar gaps)
+         on measured placement: read exact snapshot; project into current viewport
+         return placed or docked Drawer
+         on exact edit: lease.semantics.dispatch(command, revision, drawerSignal)
+         on close: release frame, preview and borrowed input; restore eligible originating focus
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="A1" status="source-established" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L140" meaning="Stock Palette receives a captured source, and the independent inline witness carries the same six rows. A Pivot-specific mark capture has not been implemented."/>
+    <algorithmica:annotation scope="A2" status="source-established" ref="../../chrysalis-i/mutable/annotation-drawer/controller.mts#L235" meaning="The Drawer narrows interaction to one occurrence and its invocation region. Its layout and native edit contracts are separate."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="PRAI-StockReads" phase="AS-IS" role="source-trace">
+    <algorithmica:notation><![CDATA[
+procedure StockKnowledgeRequests(context, target: QualifiedEntity, scope) -> ScopedResult:
+  [B1] reader = context.service(graphRead, scope)         // ordinary reader role
+       fields = await reader.resolveReferences([target], scope, {evidence: 'observed'})
+       // Gateway admits role and ticket, fences authoritative comparable revisions and notices.
+       // Current canonical fields use the default/current authority path.
+  [B2] on CARDex saved page demand:
+       return await reader.inspect('entities', target, scope, undefined, requestedPage)
+       // managed corpus reads two source-format windows and reports coverage
+  [B3] on CARDex explicit role inquiry:
+       return await reader.inquireClaims(qualifiedRolePredicatesAndRevisionCursor, scope)
+  [B4] on separate C1 addressed route demand (caching witness):
+       page = await readAssociatedEntities(context, addressedDocumentRequest, scope)
+       // one live writer revision or saved index token; check membership again after Graph fields
+       return page                                    // direction: Document to Entity
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="B1 B3" status="source-established" ref="../../chrysalis-i/mutable/graph-gateway.mjs#L218" meaning="Eligible physical work can be shared within one pinned activation and role. Request and observer lifetimes stay independent."/>
+    <algorithmica:annotation scope="B2 B4" status="source-established" ref="../../chrysalis-i/host/native-corpus.mjs#L443" meaning="Inverse corpus pages and addressed token-pinned membership have different query and coverage semantics. Only the latter establishes a pinned addressed page."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="PRAI-Invoke" phase="TO-BE" role="candidate-composition">
+    <algorithmica:notation><![CDATA[
+procedure InvokePivot(gesture, exactFlintOccurrence, host, application)
+    -> Presented | NeedsExplicitMark | Unavailable | Withdrawn:
+  [I1] capture = capture current eligible native invocation in exactFlintOccurrence
+       candidates = query matching admitted Entity Segments at the actual gesture
+       if composition active or capture expired: return Unavailable
+       if multiple competing marks: return NeedsExplicitMark(candidates)
+       if no eligible mark: return Unavailable
+       anchor = {qualified owning Document/Block, authored Property, Segment,
+                 lease epoch and current authored revision, exact qualified referent}
+       mount = {invoking pane/surface signal, invoked fragment cue}
+       if lexical reference requires Cabinet qualification:
+           use eligible source's Cabinet proof; refuse ambiguous qualification
+  [I2] host mounts eligible local Harness with native Text exposed
+       place from current exact occurrence slice or acquire one bounded fragment demand
+       if no eligible geometry: use approved local fallback or suspend
+       show compact perspective headings and known scope; keep source evidence visible
+  [I3] if visible label calls for Graph fields:
+           reader = application.service(graphRead, eligiblePresentationInterest)
+           result = await ordinary observed-eligible Entity field read for anchor.referent
+           if obsolete invocation, reader or presentation: return Withdrawn
+           display only the eligible result with its actual status
+       return Presented(anchor, mount)
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="I1" status="proposed" ref="../../semantica/revisions/context-menu-i.xml#ContextMenuInvocationIdentity" meaning="Missing Flint composition: capture an exact Segment in the invoked mount. Menu revision is a capture guard. Later explicit source revalidation can preserve the identity after ordinary text rebasing while separately admitting a fresh authority request."/>
+    <algorithmica:annotation scope="I2" status="proposed" ref="../../chrysalis-i/html/text-view.ts#L34" meaning="Missing Harness and placement rules belong to the presenting extension. Prefer the renderer's valid fragment slice. If a real independent host needs a new publication seam, review a narrow read-only occurrence binding first."/>
+    <algorithmica:annotation scope="I3" status="proposed-with-qualified-reference-precedent" ref="../../semantica/revisions/known-supersession-coherence.xml#KnownSupersessionAtAdmissionAndDelivery" meaning="Use the existing Entity delivery fence. Display data has independent evidence from source membership and Graph incidence. An unavailable Graph reader can leave eligible native context usable."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="PRAI-Unfold" phase="TO-BE" role="candidate-composition">
+    <algorithmica:notation><![CDATA[
+procedure UnfoldPerspective(anchor, perspective, explicitIntent, priorCursor, recipient)
+    -> Ready(page, coverage, next) | Changed | Unavailable | Withdrawn:
+  [P1] require exact eligible binding and visible perspective
+       interest = borrow the perspective's existing lifecycle and needed owner scope
+       capture this demand, exact query, source basis and recipients
+       show only this perspective's local body
+  [P2] match explicitIntent:
+         LiveInvokedMark: result = reread exact current source hit and extent
+         LiveEditionRows:
+           borrow eligible Edition mentions capability only if the design includes a live list
+           result = read bounded supplied Segment handles from the existing projection
+         SavedMentions(pageNo):
+           result = await graphReader.inspect('entities', anchor.referent, interest, undefined, pageNo)
+         Claims(exactRole, incidenceFamily):
+           query = qualified anchor predicate, explicit role/family, small limit, eligible revision cursor
+           result = await graphReader.inquireClaims(query, interest)
+           on deliberate record inspection: inspect the exact Claim; show joined completeness/evidence
+         DocumentProvenance:
+           if reviewed page-local grouping: consume the eligible saved source page with scope label
+           else: return Unavailable    // missing bounded distinct-document browse
+         Relations:
+           return Unavailable         // missing admitted directional Entity-relative page
+  [P3] if demand was folded/replaced or any required lifetime expired: return Withdrawn
+       if relevant source basis or eligible cursor changed: return Changed
+       if required provider refused: return Unavailable with the owner's reason
+       return Ready(result, provider's actual coverage, eligible continuation)
+  [P4] on fold or replacement:
+       release its own effect registrations, geometry or pending reads as applicable
+       keep plain draft/filter/scroll cue if permitted; recheck cursor basis before resuming
+       preserve independently eligible peers and their demands
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1 P3 P4" status="proposed" ref="../../semantica/revisions/emergence-iii-b.xml#GraphGenerationScopedReadCoherence" meaning="Separate provider validity from this recipient's delivery validity. Same Cabinet reactivation starts a new lifetime. No global cancellation. A known stale Graph result is changed under its read contract; saved coverage and native revision each need their own proof."/>
+    <algorithmica:annotation scope="P2" status="source-anchored-proposal" ref="assessment.md#capability-and-evidence-matrix" meaning="Ordinary role-aware Claims are already paged and revision-bound. Numeric saved corpus page indices are not edition tokens. Present the current page and disclosed coverage, with no promise of a stable multi-page snapshot; use C1 only for a separately requested addressed Document membership."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="PRAI-Effects" phase="TO-BE" role="candidate-composition">
+    <algorithmica:notation><![CDATA[
+on SourceOrLayoutChange(anchor, mount, visibleOwner):
+  [L1] if layout only: enqueue local measure/paint using current occurrence geometry; return
+       if same authored Segment and qualified target under live source:
+           adopt new current extent for presentation; preserve independent eligible Graph demand
+       else:
+           withdraw obsolete source-bound interests and exact writer affordances
+           apply approved suspension or retire; keep a detached read context only if separately approved
+on ReanchorOrDismiss(current, nextGesture, explicitDisposition):
+  [L2] if draft needs a decision and none is supplied: return AwaitExplicitDisposition
+       retire only obsolete presentation, input and read interests
+       if nextGesture: return InvokePivot using the actual new source
+       if this Instrument owns focus and original target is eligible: restore exact native focus
+       return Dismissed
+procedure SubmitIfIncluded(intent, owner, capturedSource, draft)
+    -> Refused | NativeEdit | CanonicalReceipt | Uncertain:
+  [L3] require explicit intention and the independently admitted command owner
+       Document relink: revalidate the exact Property and actual mutation unit at dispatch
+                        return native writer outcome; manual Save remains separate
+       Graph Claim: use CARDex-owned role, origin, expected revisions and operation ID
+                    return await admitted canonical writer submission
+       otherwise: return Refused
+       // When UI retires, suppress its late delivery. A committed result belongs
+       // to the existing writer receipt/recovery contract.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="L1 L2" status="proposed" ref="../../semantica/entities.xml#LifetimeScopedObservation" meaning="Bind geometry and notices independently to their provider, actual lifetime, replay and delivery. Release old interests by their captured identity; preserve live successors."/>
+    <algorithmica:annotation scope="L3" status="conditional-proposal" ref="../../semantica/revisions/semantic-realignment-i.xml#RealignmentDraftCommandBoundary" meaning="The current stock grant allows CARDex Claim writes and LER reconciliation. Use explicit owner handoff or return for a separate role decision. Native history and Graph receipts remain independent."/>
+  </algorithmica:expression>
+
+  <semanticate:record>Algorithmica exposed where a real await needs a second check and clarified the mismatched query directions of C1 and inverse saved Mentions. PostIORevalidation binds directly to the existing route/grant admit-after-I/O path. The analogous check at a Pivot recipient has its own presentation inputs. GenerationSensitiveRelease describes existing route-token cleanup; preserve exact owner and generation when applying the principle to a replacement view, with no new reservation service. GraphGenerationScopedReadCoherence binds eligible Graph reads and notices, while KnownSupersessionCoherence compares applicable evidence only within the appropriate domain. LifetimeScopedObservation applies independently to frames, notices and Edition demand. Prose carries historical visual language, costs, evidence limits and unresolved policy more clearly than pseudocode.</semanticate:record>
+  <semanticate:proposal id="PRAI-NextDesign" inResponseTo="PRAI-Reading">
+    <semanticate:outcome>Review Ovid I first using the real Palette and occurrence-local Drawer seam. Then design an exact first mounted Pivot with two meaningful perspectives, a protected native opening, bounded visible reads and explicit retirement.</semanticate:outcome>
+    <semanticate:record>Mentions plus role-scoped Claims is the recommended witness. The assessment compares two alternatives, source-loss and draft modes and one conditional write. Families A and B are proposed with one optional authorial family C. Qualification needs its own explicit authorisation after the design and limits are known.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:fulfilment id="PRAI-Delivery" inResponseTo="PIVOT-RECOVERY-ASSESSMENT-I-001" state="delivered">
+    <semanticate:outcome>Historical recovery, current source and evidence comparison, the four proposed dispositions, economic and lifecycle analysis and the scoped next decision are delivered for independent review.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/pivot-recovery-assessment-i/assessment.md"/>
+    <semanticate:artifact path="metamorphosis/verification/pivot-recovery-assessment-i/review.smp"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="PRAI-Bounds" inResponseTo="PRAI-Delivery" state="observed" locator="assessment.md#authority-and-evidence">
+    <semanticate:record>The assessment branch starts at accepted main. Runtime and witness sources correspond to the pinned baseline. The previous evidence retains its own executable revisions. Verification of this package is documentary.</semanticate:record>
+    <semanticate:limitation>No new mounted Pivot evidence. CARDex inverse saved pages disclose their coverage. C1 separately pins addressed saved editions. Production detachment, a combined harness and exact anchor capture, and the broader historical repertoire await their own decisions.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="PRAI-IndependentReview" inResponseTo="PIVOT-RECOVERY-ASSESSMENT-I-001" authority="HumanArchitect">
+    <semanticate:record>Please independently review the assessment on review/pivot-recovery-assessment-i. Decide the material requirements questions on exact pin/source loss, initial perspective and Provenance scope, drafts, Traits and the first write, and Ovid production detachment. Approve only the scope of the next design if it reflects your intended order. Construction and qualification remain at their approval gates.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>
