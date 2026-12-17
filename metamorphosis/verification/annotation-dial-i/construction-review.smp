@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Text gap: ../../ontology/glossary.md#term-text-gap.
+     Geometry demand: ../../ontology/glossary.md#term-geometry-demand.
+     Preview: ../../ontology/glossary.md#term-preview.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="AnnotationDialI-ConstructionResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="OVID-I-003" phase="construction-review">
+  <semanticate:baseline role="accepted-runtime-and-browser-control" revision="d6343d78a57d83f366b990159323784869fd06ba"/>
+  <semanticate:baseline role="approved-design-as-clarified" revision="ff198e351ee79683c430f17cb91651fa80a626f7"/>
+  <semanticate:baseline role="preserved-ovid-design" revision="833e92b0d063b1d653ae139336cfdf1e45dded35"/>
+  <semanticate:baseline role="accepted-palette-executable" revision="8f7883df84e29c2f02d4be6401a08ffe52b8c53f"/>
+  <semanticate:baseline role="accepted-drawer-executable" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae"/>
+  <semanticate:acknowledgement id="AnnotationDialI-ConstructionReceipt" inResponseTo="OVID-I-003">
+    <semanticate:authority>OVID-I-003 grants Human Approval II at the named design revision. The approved amendments restrict the first ring to Bold, Italic and Underline and require restoration of authored spacing and lanes after any preview effect. Structural commands retain their existing rectangular menu.</semanticate:authority>
+    <semanticate:record>The approved design descends from the accepted runtime with only documentary changes. The original proposals and specimen remain accessible at their reviewed revisions.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="AnnotationDialI-BoundedQualification" inResponseTo="OVID-I-003" approvedBy="HumanArchitect">
+    <semanticate:authority>OVID-I-003, ApprovedQualificationBudget. The submitted commission has SHA-256 04783420389625d2fb6f6d53c6d79404dc49d7871b3aea362b872346180b4a27.</semanticate:authority>
+    <semanticate:methods>Use the stock Mutable desktop, disposable Cabinet, exact pinned sources and existing browser observations. Run focused regressions, build, type and semantic checks.</semanticate:methods>
+    <semanticate:scope>Family A contextual authoring and Family B coherence and economy, including reversible native reflow and stroke gutter with neighbouring authorship.</semanticate:scope>
+    <semanticate:deliverables>Tested executable, source-traced Algorithmica, measured observations, stock screenshots and independent review request.</semanticate:deliverables>
+    <semanticate:exclusions>Additional witness families or product probes, structural composition, outer rings, Palette transfer, general history services and integration.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <algorithmica:expression id="AnnotationDialI-InstalledEntry" phase="AS-BUILT" role="caller-walkthrough">
+    <algorithmica:notation><![CDATA[
+on native selected-text context gesture followed by Annotation Dial…:
+  [I1] capture exact live Text, directed gaps and owner epoch/revision
+       keep the Palette and structural commands in the existing menu
+       borrow the inspection handed down from this actual Flint mount
+       bind three read-only exact-format decisions and their original actions
+  [I2] request a fragment at the original directed head
+       in Measure project its one exact box into viewport CSS pixels
+       require the whole ring inside pane, Window and viewport
+       if unsafe: leave the ordinary menu and report the refusal
+  [I3] in Paint recheck source, borrow the occurrence contribution and
+       open-lifetime observers, then present one scoped Context Menu child
+       focus Bold with no installed formatting preview
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="I1" status="source-established" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L141" meaning="ContextMenuInvocationIdentity. A real selection admits the Dial opener. Its directed head survives normalising the separate authoring interval."/>
+    <algorithmica:annotation scope="I2" status="observed" ref="../../chrysalis-i/mutable/providers/annotation-dial.mts#L146" meaning="The mounted inspection supplies the actual head. The rectangle is centred or the rectangular menu remains."/>
+    <algorithmica:annotation scope="I3" status="source-established" ref="../../chrysalis-i/mutable/providers/context-menu.mts#L300" meaning="ContextMenuScopedLifetime. The existing gateway lends one child input surface, with the parent invocation still the owner."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="AnnotationDialI-InstalledEffects" phase="AS-BUILT" role="renderer-walkthrough">
+    <algorithmica:notation><![CDATA[
+on deliberate pointer / keyboard exploration:
+  [E1] retain one choice and one latest add / omit intent
+       on neutral movement clear that intent and keep held hit regions
+       Left / Right wrap; Up / Down keep the current choice
+  [E2] in Layout discard previous private effect and check source version
+       locally mask only the exact omitted Segment binding
+       or add one keyed native declaration / one private blue SVG demand
+       reconcile existing native runs and install effective gutter
+  [E3] in Measure revisit invalidated demands in the invoking occurrence
+       assign lanes, retaining prior lane numbers only for displaced authored demands
+       grow temporary gutter independently of the authored high-water
+       keep the Dial centre through effective reflow
+       in Paint publish installed geometry and use the registered SVG provider
+  [E4] on clear remove the contribution, restore the authored gutter floor
+       and prefer retained authored lanes on freshly measured compatible boxes
+       release those preferences after authored settlement
+       on eligible pointer departure request one settled reposition
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="E1" status="observed" ref="../../chrysalis-i/mutable/providers/annotation-dial.mts#L201" meaning="ModeScopedInputEligibility. Trusted coordinate changes can take over from arrows. A stationary cursor cannot select after reflow."/>
+    <algorithmica:annotation scope="E2" status="observed" ref="../../chrysalis-i/html/segment-presentation.ts#L187" meaning="EffectivePresentationEconomy. Authored declarations remain available. The installed effect can change actual weight, font shape or ink."/>
+    <algorithmica:annotation scope="E3 E4" status="observed-and-source-established" ref="../../chrysalis-i/html/occurrence-geometry.ts#L282" meaning="CollectivePresentationCoherence. Temporary gutter and lane retention are scoped to the effective layout. The shared allocator recomputes from current fragments rather than restoring saved boxes."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="AnnotationDialI-InstalledRelease" phase="AS-BUILT" role="authority-walkthrough">
+    <algorithmica:notation><![CDATA[
+on Enter or click:
+  [C1] require original source; claim this interaction's single dispatch
+       clear preview intent; run existing toggle with its normal admission
+       on success close the scoped mode and let ordinary owner history apply
+on independent revision, metrics, scroll, resize, focus or lifetime change:
+  [C2] retire exact child interests; withdraw contribution at current source
+       cancel callbacks and let existing frame reconcile eligible declarations
+       release when competing Drawer opens or invoking tab/occurrence retires
+  [C3] restore focus only when closing requests it and the menu held focus
+       only restore original directed offsets on the same eligible version
+       preserve the independent destination otherwise
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="C1" status="observed-and-source-established" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L46" meaning="Preview uses the same exact match as the existing native toggle. The native writer alone publishes an edit and authorial history."/>
+    <algorithmica:annotation scope="C2" status="observed-and-source-established" ref="../../chrysalis-i/mutable/providers/annotation-dial.mts#L100" meaning="LifetimeScopedObservation. Independent invalidation wins over the pending or installed preview."/>
+    <algorithmica:annotation scope="C3" status="observed-and-source-established" ref="../../chrysalis-i/mutable/providers/context-menu.mts#L235" meaning="ContextMenuScopedLifetime. Closing returns eligible source input only when the interaction owned it."/>
+  </algorithmica:expression>
+  <semanticate:record>The approved design’s held centre and native effect are implemented through existing frame and projection ownership. The concrete return mechanism stores lane numbers and an authored gutter floor. The historical optional structural and outer-ring proposals were superseded. History Modality is a useful candidate clarification of authority and retention under existing PresentationEffect and authorial history. Source correspondence supports reuse of keyed native declarations and the read-only match. Owner journal replay retains authorial consequences and supplies no preview primitive.</semanticate:record>
+  <semanticate:fulfilment id="AnnotationDialI-ConstructionDelivery" inResponseTo="OVID-I-003" state="delivered">
+    <semanticate:outcome>Stock implementation tested at 32932e8afb17c3dc59860bbf389d9511102915b9. The review branch carries the separate evidence revision for this executable.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/construction.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/evidence/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/evidence/stock-preview.png"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/evidence/stock-constrained.png"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="AnnotationDialI-StockWitnesses" inResponseTo="AnnotationDialI-ConstructionDelivery" state="observed" locator="evidence/stock.json">
+    <semanticate:record>Both authorised Chrome witness families passed on the pinned executable. The paired accepted runtime retained its stock Palette and had no Dial opener. The executable and evidence bundle checks and work observations are in the evidence index.</semanticate:record>
+    <semanticate:limitation>Local rendered consequences were observed. Exact production renderer counters, per-keystroke latency, other engines and coverage beyond the authorised fixtures remain unmeasured.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:review-request id="AnnotationDialI-HumanApprovalIII" inResponseTo="OVID-I-003" authority="HumanArchitect">
+    <semanticate:record>Review the pinned executable and evidence independently against the amended design. Decide Human Approval III after independent review. Acceptance and any later consolidation require explicit decisions.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>

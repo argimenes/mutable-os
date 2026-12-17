@@ -16,6 +16,10 @@ A presentational change has its own owner and consequences, for example the Work
 
 In Layout, replace the one requested run/stroke effect and keep the authored bindings available. Geometry retains its normal authored gutter floor independently of any temporary effective spacing. During the preview remember only previous lane numbers of actual authored demands whose measured fragments must be reassigned. On clear, restore the gutter floor before Measure and offer those lane numbers to the existing allocator as preferences for freshly measured eligible boxes. If an independent edit changes the layout, compatibility and measurement still use the current occurrence. No saved box or old source data is restored. Temporary final-stroke omission can reach zero effective gutter. Work follows affected native runs and existing local geometry demands, and the sparse preference records retire after the first authored settle.
 
+## Construction review
+
+The reciprocal response records the actual caller, phases, scope and authority as AS-BUILT Algorithmica. The reviewed executable is tied to the stock fixture, two browser witnesses, scoped regression transcript and browser asset fingerprints. The earlier design and specimen remain identified by their original revision. [Construction response](construction-review.smp) · [Qualification evidence](evidence/README.md)
+
 ## Glossary
 
 - [Presentation effect](../../ontology/glossary.md#term-occurrence) is an occurrence-local rendering change independent of authored storage.

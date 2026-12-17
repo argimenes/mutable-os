@@ -1,0 +1,12 @@
+{
+  "browser": "159.0.8154.59",
+  "stockPalette": true,
+  "dialOpener": false,
+  "closed": {
+    "inputCharacters": 3,
+    "dialMounts": 0,
+    "nonGetRequests": 0,
+    "pageLayouts": 3,
+    "pageStyleRecalculations": 1
+  }
+}

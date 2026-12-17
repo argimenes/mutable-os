@@ -1,0 +1,200 @@
+TAP version 13
+# (node:87324) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the original region is local, inclusive at its outer gaps, and never grows transitively
+ok 1 - the original region is local, inclusive at its outer gaps, and never grows transitively
+  ---
+  duration_ms: 2.395916
+  ...
+# Subtest: ordinary movement preserves logical character length and affinity and independently adjusts either boundary
+ok 2 - ordinary movement preserves logical character length and affinity and independently adjusts either boundary
+  ---
+  duration_ms: 66.287791
+  ...
+# (node:87325) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a discovery-bound request cannot invoke a same-key replacement
+ok 3 - a discovery-bound request cannot invoke a same-key replacement
+  ---
+  duration_ms: 66.641
+  ...
+# Subtest: custom Ink Grid and labelled Tab Row each install as one native history entry
+ok 4 - custom Ink Grid and labelled Tab Row each install as one native history entry
+  ---
+  duration_ms: 30.406708
+  ...
+# Subtest: hybrid composition keeps an explicit grouped identity and distinct choices with equal labels
+ok 5 - hybrid composition keeps an explicit grouped identity and distinct choices with equal labels
+  ---
+  duration_ms: 0.598125
+  ...
+# (node:87326) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent registries share one host phase order and retain private provider, scope and cancellation
+ok 6 - independent registries share one host phase order and retain private provider, scope and cancellation
+  ---
+  duration_ms: 156.894083
+  ...
+# Subtest: revocation precedes callbacks across the entire subtree, including cleanup and diagnostics
+ok 7 - revocation precedes callbacks across the entire subtree, including cleanup and diagnostics
+  ---
+  duration_ms: 13.005208
+  ...
+# Subtest: async, foreign and hostile thenables fail once in scheduled and reconciled Layout
+ok 8 - async, foreign and hostile thenables fail once in scheduled and reconciled Layout
+  ---
+  duration_ms: 18.424083
+  ...
+# Subtest: late Minimap initializes without a new measurement and failed Paint retires its subscription
+ok 9 - late Minimap initializes without a new measurement and failed Paint retires its subscription
+  ---
+  duration_ms: 43.560875
+  ...
+# Subtest: snapshot cursor, withdrawal and bounded reset survive nested mutations during initialization and delivery
+ok 10 - snapshot cursor, withdrawal and bounded reset survive nested mutations during initialization and delivery
+  ---
+  duration_ms: 10.809292
+  ...
+# Subtest: coincident raw leases share stroke measurements, rebind independently and expire with either owner
+ok 11 - coincident raw leases share stroke measurements, rebind independently and expire with either owner
+  ---
+  duration_ms: 23.526417
+  ...
+# Subtest: writer fences, batched retirement and selected-passage readout use current semantic and physical dependencies
+ok 12 - writer fences, batched retirement and selected-passage readout use current semantic and physical dependencies
+  ---
+  duration_ms: 99.323583
+  ...
+# Subtest: a thenable drawing loses its capability and leaves another mount eligible
+ok 13 - a thenable drawing loses its capability and leaves another mount eligible
+  ---
+  duration_ms: 46.391791
+  ...
+# Subtest: equal remeasurement with 1 or 64 observed rows performs one cache miss and zero unnecessary paints
+ok 14 - equal remeasurement with 1 or 64 observed rows performs one cache miss and zero unnecessary paints
+  ---
+  duration_ms: 85.22775
+  ...
+# Subtest: releasing one raw reader during a native range read cancels its image and installation callback
+ok 15 - releasing one raw reader during a native range read cancels its image and installation callback
+  ---
+  duration_ms: 22.273416
+  ...
+# Subtest: a lazily mounted second registry defers its metric effect during the first registry’s Measure
+ok 16 - a lazily mounted second registry defers its metric effect during the first registry’s Measure
+  ---
+  duration_ms: 15.321667
+  ...
+# Subtest: the final stroke releases its measured gutter while a coincident raw consumer stays mounted
+ok 17 - the final stroke releases its measured gutter while a coincident raw consumer stays mounted
+  ---
+  duration_ms: 26.290541
+  ...
+# Subtest: independently registered ink renderer retires before pending paint and remounts on the same Segment
+ok 18 - independently registered ink renderer retires before pending paint and remounts on the same Segment
+  ---
+  duration_ms: 21.338875
+  ...
+# Subtest: throwing independent ink withdrawal leaves no SVG and permits sibling cleanup
+ok 19 - throwing independent ink withdrawal leaves no SVG and permits sibling cleanup
+  ---
+  duration_ms: 14.654709
+  ...
+# (node:87327) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: coalesced frame shares coincident ranges, stable lanes and paint-only snapshots
+ok 20 - coalesced frame shares coincident ranges, stable lanes and paint-only snapshots
+  ---
+  duration_ms: 139.380541
+  ...
+# Subtest: damaged suffix visits the same demanded intervals as the unrelated measured prefix grows
+ok 21 - damaged suffix visits the same demanded intervals as the unrelated measured prefix grows
+  ---
+  duration_ms: 64.097667
+  ...
+# Subtest: damage during publication schedules a fresh generation and disposal cancels queued work
+ok 22 - damage during publication schedules a fresh generation and disposal cancels queued work
+  ---
+  duration_ms: 16.265083
+  ...
+# Subtest: overflow retains actual assignments and lane growth converges in two frames
+ok 23 - overflow retains actual assignments and lane growth converges in two frames
+  ---
+  duration_ms: 25.664166
+  ...
+# Subtest: scalar-only rebasing advances the published generation while equal rectangles retain their lane
+ok 24 - scalar-only rebasing advances the published generation while equal rectangles retain their lane
+  ---
+  duration_ms: 15.409333
+  ...
+# Subtest: withdrawing an earlier measured demand inside a later read never publishes its retired snapshot
+ok 25 - withdrawing an earlier measured demand inside a later read never publishes its retired snapshot
+  ---
+  duration_ms: 29.1695
+  ...
+# Subtest: two occurrences perform all layout before native measure and paint, with targeted synchronous reconciliation
+ok 26 - two occurrences perform all layout before native measure and paint, with targeted synchronous reconciliation
+  ---
+  duration_ms: 59.754875
+  ...
+# Subtest: a failed preparation or measurement invalidates dependent geometry and leaves a peer paintable
+ok 27 - a failed preparation or measurement invalidates dependent geometry and leaves a peer paintable
+  ---
+  duration_ms: 42.588625
+  ...
+# Subtest: coincident demands added in a later cadence still reserve their new lane depth on a full geometry cache hit
+ok 28 - coincident demands added in a later cadence still reserve their new lane depth on a full geometry cache hit
+  ---
+  duration_ms: 19.295959
+  ...
+# Subtest: a peer measure invalidating an installed span withholds stale paint and publishes the next coherent generation
+ok 29 - a peer measure invalidating an installed span withholds stale paint and publishes the next coherent generation
+  ---
+  duration_ms: 43.735709
+  ...
+# Subtest: a deferred paint key republishes exact coverage when its remeasurement compares equal
+ok 30 - a deferred paint key republishes exact coverage when its remeasurement compares equal
+  ---
+  duration_ms: 24.998375
+  ...
+# (node:87328) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent crossing and coincident styles preserve directed selections and repair legacy Range endpoints
+ok 31 - independent crossing and coincident styles preserve directed selections and repair legacy Range endpoints
+  ---
+  duration_ms: 92.35725
+  ...
+# Subtest: style repair never restores an inactive Text selection over a focused control
+ok 32 - style repair never restores an inactive Text selection over a focused control
+  ---
+  duration_ms: 12.466375
+  ...
+# Subtest: replacements agree with canonical edge policy across random overlapping styles
+ok 33 - replacements agree with canonical edge policy across random overlapping styles
+  ---
+  duration_ms: 65.127042
+  ...
+# Subtest: interior edits preserve native nodes and avoid touching remote styled runs
+ok 34 - interior edits preserve native nodes and avoid touching remote styled runs
+  ---
+  duration_ms: 66.929125
+  ...
+# Subtest: native composition suspends committed geometry through cancellation, a refused commit and disposal
+ok 35 - native composition suspends committed geometry through cancellation, a refused commit and disposal
+  ---
+  duration_ms: 213.888417
+  ...
+# Subtest: moving a short style between distant runs excludes the untouched middle from range repair
+ok 36 - moving a short style between distant runs excludes the untouched middle from range repair
+  ---
+  duration_ms: 11.907625
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1891.688917
