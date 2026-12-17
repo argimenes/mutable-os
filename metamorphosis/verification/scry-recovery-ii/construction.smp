@@ -11,9 +11,11 @@
   <semanticate:baseline role="accepted-phase-i-main" revision="2013275cc0e94341afde1b88a68fdd438d7d6dde"/>
   <semanticate:baseline role="approved-requirements" revision="0b6ca561293ace6683e577d035f7dbedfb4fbb25"/>
   <semanticate:baseline role="approved-design" revision="fce191b552d50a11b4745bbb9b7209e7dcdf2328"/>
+  <semanticate:baseline role="tested-phase-ii-executable" revision="80118e385f1b6c60910b98d90cf36a4933db4c3f"/>
   <semanticate:acknowledgement id="ScryRecoveryII-ConstructionAuthority" inResponseTo="SCRY-RECOVERY-II-003">
     <semanticate:authority>Local and remote main, the pinned documentary design and the annotated Phase I tag were verified before construction. The commission grants Human Approval II, the stated owner-side changes and two stock Chrome journeys with focused owner controls. The shared provider clarification applies at the installed Gateway lifetime. Commission SHA-256 06cc5fadbbb460bd8ecaed259b2c843790411321261dc88e8de2ab0c2bb3bf96.</semanticate:authority>
     <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/construction.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/qualification.md"/>
   </semanticate:acknowledgement>
 
   <algorithmica:expression id="ScryII-ResidentNativeAuthoring" phase="AS-BUILT" role="native-admission-and-publication">

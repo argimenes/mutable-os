@@ -1,0 +1,31 @@
+{
+  "executable": "80118e385f1b6c60910b98d90cf36a4933db4c3f",
+  "browser": "159.0.8154.59",
+  "interaction": {
+    "hosted": true,
+    "moved": {
+      "x": 313.6875,
+      "y": 58.53125,
+      "width": 850,
+      "height": 447
+    },
+    "resized": {
+      "x": 313.6875,
+      "y": 58.53125,
+      "width": 828,
+      "height": 421
+    },
+    "nativeIme": true,
+    "inactiveKeyboardClaim": true,
+    "eligiblePointer": true,
+    "repeatedEnterRefused": true,
+    "focusRestored": true,
+    "compact": true,
+    "receiptSurvivedSourceChange": true,
+    "freshLink": true,
+    "rejectedUnsafeMove": true,
+    "measuredSourceLines": 2,
+    "extraGeometryKnowledgeRequests": 0
+  },
+  "pageErrors": []
+}

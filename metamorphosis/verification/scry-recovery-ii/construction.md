@@ -28,6 +28,8 @@ Inspect the first native observer for both text and typed extent, the combined-e
 
 The runtime uses the documentary Semantex correspondence through native DOM composition and the existing host. A selected row exposes the separate named Details action. The command surface uses an explicit action picker and a focus target. The approved Window and native writer remain reusable through their owner functions. The future inline presentation stays documentary. [Workstation correspondence](workstation.stx) · [Visual specimen](specimen.html)
 
+Both stock Chrome journeys and 44 focused tests passed on `80118e385f1b6c60910b98d90cf36a4933db4c3f`. The separate evidence commit records exact results and the stock screenshots. [Qualification](qualification.md)
+
 Phase III retains Inline Scry and the two bracket cadences. Phase IV retains reviewed independent Mentions and other separately admitted repertoire. `DW-057` and `DW-058` remain staged. Pivot is shelved. Morphogenesis and the wider Document Editor and Flint alignment retain their gates. [Deferred work](../../semantica/deferred.md#dw-057-scry-source-and-reviewed-mentions)
 
 ## Glossary
