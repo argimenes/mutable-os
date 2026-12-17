@@ -1621,4 +1621,9 @@
     <when>An eligible restored route requests the native Document and the Graph or derived index is independently unavailable.</when>
     <ensures>Open the installed generation through the existing binding and Workspace authority. Preserve exact saved content and independent Knowledge, and report derived coverage separately.</ensures>
   </scenario>
+  <scenario id="Graph.CrossCohortSupersededDelivery" exercises="assertion:KnownSupersessionAtAdmissionAndDelivery assertion:GatewayKnowledgeCacheCoherence assertion:GraphGenerationScopedReadCoherence" boundary="coherence" origin="revisions/known-supersession-coherence.xml#Graph.CrossCohortSupersededDelivery">
+    <given>Two independently ticket-admitted, still-eligible role cohorts in one uninterrupted Graph activation can read the same canonical Entity and comparable observed display fields. An unrelated observation remains eligible.</given>
+    <when>Hold cohort A's genuine revision N response beyond SQLite. Hold the relevant host notice before Gateway admission. Commit the change and let cohort B complete and establish a retained observation at N+1. While the notice is still held, release A's response.</when>
+    <ensures>Observe A's actual outward result and subsequently reuse the retained observation. A cannot succeed with eligible revision N. The retained N+1 observation survives. Neither role, unrelated evidence nor an independently eligible interest is withdrawn without grounds.</ensures>
+  </scenario>
 </scenarios>

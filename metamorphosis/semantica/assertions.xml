@@ -2017,4 +2017,11 @@
     <ensures>Check applicable existing qualified residency before retrieving or constructing another representation. Reuse only within the applicable identity, Cabinet activation, binding, generation and grant. Preserve independent lease, route, occurrence and saved coverage authority.</ensures>
     <ensures>Retirement releases the applicable resources when existing pins permit. A successful lookup adds no persistence authority, authorship, or obligation to retain closed documents. Preserve exact addressed saved Block reads independently of whole-Document reconstruction.</ensures>
   </assertion>
+  <assertion id="KnownSupersessionAtAdmissionAndDelivery" concerns="concept:KnownSupersessionCoherence concept:ComputationalCoherence concept:CommittedOutcomeIntegrity" bearer="concept:GraphGateway concept:CoalescedKnowledgeRead concept:KnowledgeReadCache" modality="requirement" origin="revisions/known-supersession-coherence.xml#KnownSupersessionAtAdmissionAndDelivery">
+    <scope>One asynchronously produced observation under the recipient's exact qualified identity, governing authority and continuity, relevant field and evidence-order domain, and requested evidence policy. This Graph instantiation concerns comparable canonical Entity observations and independently admitted role cohorts.</scope>
+    <when>At admission or delivery after a wait, applicable authoritative evidence has already established supersession of an observation whose requested use requires non-superseded evidence.</when>
+    <ensures>Check the affected observation at both boundaries. Suppress obsolete evidence as an eligible current or non-superseded outcome. Use an existing changed or retry outcome, or deliver independently eligible newer evidence where the recipient's contract permits substitution.</ensures>
+    <ensures>A newer comparable accepted authoritative observation can establish supersession before a relevant notice arrives. Completion order, wall-clock passage, role or name similarity, and revision numbers from incomparable authorities supply no such proof.</ensures>
+    <exception>Intentionally historical or pinned evidence and established authoritative receipts retain their original attribution and eligibility rules. Preserve independent peers and unrelated observations.</exception>
+  </assertion>
 </assertions>

@@ -2338,4 +2338,13 @@
     <observed>The Human Architect replied “I've tested it and it looks great!” Human Approval III is recorded in the consolidation commission.</observed>
     <limitations>Human practical confirmation only. Exact procedure, hardware and physical timing were unreported. Broader devices, browser versions, OS-level IME and perceived latency remain unmeasured.</limitations>
   </record>
+  <evidence id="CachingCrossCohortPinned" kind="reported-execution"
+      revision="8761ec44c55d7053db98a4259bf0ff1aaa835384" producer="CodexAgent" result="fail"
+      locator="verification/document-caching-semantic-prefetch-i/qualification/graph-membership.json">
+    <procedure>Use two authentic independently admitted Graph role cohorts on one disposable Cabinet. Delay the earlier host response and the relevant notice, commit the change and observe the newer value before releasing the earlier response.</procedure>
+    <expected>The earlier cohort does not deliver revision 0 as eligible evidence once the comparable revision 1 observation has been accepted. Retained revision 1 and unrelated observations survive.</expected>
+    <observed>The earlier recipient received resolved revision 0 after the other cohort accepted revision 1 and before notice 3 was admitted. Both recipients remained eligible and the retained result remained revision 1. The reversed equal-revision control delivered to both readers.</observed>
+    <limitations>Evidence applies to the pinned candidate and observed-field policy in this interleaving. It does not establish external currency or qualify any correction.</limitations>
+    <contradicts ref="scenario:Graph.CrossCohortSupersededDelivery"/>
+  </evidence>
 </evidence>

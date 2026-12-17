@@ -1,0 +1,92 @@
+{
+  "chrome": "159.0.8154.59",
+  "cold": {
+    "tabCount": 1,
+    "requests": [
+      {
+        "kind": "native",
+        "token": "ae2f262c29117d1973329a9ae4a792a0e7e90ee3c5c2875e85b9aaa8083cb4ef",
+        "residentObservation": false,
+        "bodyBytes": 7223,
+        "envelopeBytes": 8348
+      }
+    ],
+    "checkedReads": 1,
+    "hostAdmissions": 1,
+    "parses": 1,
+    "admissions": 1,
+    "reconstructions": 1
+  },
+  "resident": {
+    "tabCount": 2,
+    "requests": [
+      {
+        "kind": "unchanged",
+        "residentObservation": true,
+        "bodyBytes": 0,
+        "envelopeBytes": 20
+      }
+    ],
+    "checkedReads": 0,
+    "hostAdmissions": 0,
+    "parses": 0,
+    "admissions": 0,
+    "reconstructions": 0
+  },
+  "save": {
+    "token": "3ace33df55255edc82906ffa0520801c85e9cd608f7d2cad849fb194645b4e9c",
+    "bytes": 11173,
+    "operations": [
+      "replace",
+      "system-write",
+      "system-write"
+    ],
+    "reads": [
+      {
+        "kind": "read",
+        "key": "Small.ink",
+        "caller": "bound-file",
+        "bytes": 7223,
+        "ms": 0.38166700000056153
+      }
+    ],
+    "dirtyBVisibleBeforeReceiptDelivery": true,
+    "estimatedCaptureCharge": 33775
+  },
+  "warm": {
+    "tabCount": 1,
+    "requests": [
+      {
+        "kind": "exact-wire",
+        "token": "3ace33df55255edc82906ffa0520801c85e9cd608f7d2cad849fb194645b4e9c",
+        "offered": "3ace33df55255edc82906ffa0520801c85e9cd608f7d2cad849fb194645b4e9c",
+        "residentObservation": false,
+        "bodyBytes": 0,
+        "envelopeBytes": 270
+      }
+    ],
+    "checkedReads": 1,
+    "hostAdmissions": 1,
+    "parses": 1,
+    "admissions": 1,
+    "reconstructions": 1
+  },
+  "mismatch": {
+    "tabCount": 1,
+    "requests": [
+      {
+        "kind": "native",
+        "token": "9ca625df4d860fbe0c31cdcea021a9d721d26e0917733ed76ae59f928efce147",
+        "offered": "3ace33df55255edc82906ffa0520801c85e9cd608f7d2cad849fb194645b4e9c",
+        "residentObservation": false,
+        "bodyBytes": 11174,
+        "envelopeBytes": 12719
+      }
+    ],
+    "checkedReads": 1,
+    "hostAdmissions": 1,
+    "parses": 1,
+    "admissions": 1,
+    "reconstructions": 1
+  }
+}
