@@ -2347,4 +2347,13 @@
     <limitations>Evidence applies to the pinned candidate and observed-field policy in this interleaving. It does not establish external currency or qualify any correction.</limitations>
     <contradicts ref="scenario:Graph.CrossCohortSupersededDelivery"/>
   </evidence>
+  <evidence id="CachingCrossCohortCorrected" kind="reported-execution"
+      revision="fb54c3cadd11c0e8561a6ed4f398fcf551d97221" producer="CodexAgent" result="pass"
+      locator="verification/document-caching-semantic-prefetch-i/qualification/delivery-corrected.json">
+    <procedure>Repeat the authentic distinct-ticket no-notice interleaving and equal-revision control. In the eviction variant apply ordinary byte pressure and hold the authentic observed miss until after final delivery.</procedure>
+    <expected>A returns changed even after eviction. Equal-revision readers remain eligible and admitted notices still fence affected assemblies.</expected>
+    <observed>A returned changed with revision 1 retained and after its proven eviction. Both same-revision replies resolved at revision 0. An admitted notice during a hit-and-gap assembly still returned changed. Delivery added zero physical reads.</observed>
+    <limitations>These cases test the scoped Graph reference path. They establish neither global latest-durable state nor heap or latency benefit.</limitations>
+    <supports ref="scenario:Graph.CrossCohortSupersededDelivery"/>
+  </evidence>
 </evidence>

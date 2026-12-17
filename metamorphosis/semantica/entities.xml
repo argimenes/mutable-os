@@ -51,6 +51,7 @@
   <invariant id="KnownSupersessionCoherence" definition="Exclude an asynchronous observation from admission and delivery as eligible non-superseded evidence once applicable authoritative observations establish its supersession.">
     <parameters>observation recipient authorityAndQualifiedIdentityScope continuity comparableEvidenceDomain requestedEvidencePolicy</parameters>
     <requires>Compare applicable authoritative evidence under exact identity, authority, continuity, field coverage and trustworthy observation ordering at the relevant post-wait boundary. Use existing refusal or retry, or substitute newer evidence only when the recipient's contract independently permits it.</requires>
+    <requires>Resource eviction does not revoke supersession evidence still needed by an eligible active operation. Release the necessary comparison evidence when the last applicable operation settles or withdraws. Authority or continuity loss retains its own semantics.</requires>
     <requires>Preserve historical or pinned observations, authoritative receipts and independent peer interests under their own scopes. This obligation neither asserts unknown external changes nor mandates a common implementation, permanent revision ledger or additional read.</requires>
   </invariant>
   <invariant id="PostIORevalidation" definition="After asynchronous resolution, revalidate grant, current Cabinet and, on a restored route, captured token, record fields and resolved Document before admission." />

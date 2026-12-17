@@ -13,6 +13,7 @@
     <when>At admission or delivery after a wait, applicable authoritative evidence has already established supersession of an observation whose requested use requires non-superseded evidence.</when>
     <ensures>Check the affected observation at both boundaries. Suppress obsolete evidence as an eligible current or non-superseded outcome. Use an existing changed or retry outcome, or deliver independently eligible newer evidence where the recipient's contract permits substitution.</ensures>
     <ensures>A newer comparable accepted authoritative observation can establish supersession before a relevant notice arrives. Completion order, wall-clock passage, role or name similarity, and revision numbers from incomparable authorities supply no such proof.</ensures>
+    <ensures>Under the 17 December 2026 DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-004 injunction, ordinary retention pressure does not erase known supersession evidence still needed by an applicable active assembly. Release it on settlement or withdrawal.</ensures>
     <exception>Intentionally historical or pinned evidence and established authoritative receipts retain their original attribution and eligibility rules. Preserve independent peers and unrelated observations.</exception>
   </assertion>
   <scenario id="Graph.CrossCohortSupersededDelivery"

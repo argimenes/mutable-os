@@ -1,0 +1,820 @@
+{
+  "crossCohort": {
+    "entity": {
+      "cabinet": "8ec72478-a255-47f2-96b8-bbeaa187832c",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+    },
+    "earlier": 0,
+    "committed": 1,
+    "acceptedB": 1,
+    "outwardA": {
+      "status": "resolved",
+      "revision": 0
+    },
+    "retained": 1,
+    "unrelated": "resolved",
+    "noticeSequence": 3,
+    "deliveredBeforeNotice": true,
+    "bothReadersEligible": true,
+    "sameActivation": true,
+    "physicalReads": [
+      {
+        "ids": [
+          "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+        ],
+        "ticket": "reader-2",
+        "rows": [
+          {
+            "id": "3f5669bc-8ac1-477f-9087-eb239eeec87d",
+            "revision": 0
+          }
+        ]
+      },
+      {
+        "ids": [
+          "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+        ],
+        "ticket": "reconciler-3",
+        "rows": [
+          {
+            "id": "3f5669bc-8ac1-477f-9087-eb239eeec87d",
+            "revision": 1
+          }
+        ]
+      }
+    ],
+    "disposition": "confirmed defect"
+  },
+  "sameRevisionControl": {
+    "physicalReads": 2,
+    "reversedCompletion": true,
+    "revisions": [
+      0,
+      0,
+      0
+    ],
+    "outward": [
+      "resolved",
+      "resolved"
+    ]
+  },
+  "overlap": {
+    "documents": [
+      {
+        "key": "first.ink",
+        "owner": "441c2226-f4c6-4cd6-803d-3ae751ab0673",
+        "token": "32fcb4fd0ab280ee2b02540f3aca24aa049b703b5e23bbbd0fbb710e3b2434c0"
+      },
+      {
+        "key": "second.ink",
+        "owner": "4ca61ab1-d71b-4058-b9e2-80865b18650a",
+        "token": "5a856d1436cff085c31771ea24b67e694950102aa2375676ec4dc9e10350ff68"
+      }
+    ],
+    "sharedTarget": "4566416f-05d6-48a6-bb23-b612d0a2798d",
+    "sharedColdJoinAndSettledPhysicalReads": 1,
+    "sharedLogicalDemands": 4,
+    "withdrawnInterest": "AbortError",
+    "canonicalBypassPhysicalReads": 1,
+    "missing": [
+      "missing",
+      "missing"
+    ],
+    "earlyHitAndAwaitedGap": "changed",
+    "retryRevision": 1,
+    "savedPages": [
+      {
+        "coverage": "complete",
+        "properties": 99,
+        "targets": 1,
+        "continuation": true
+      },
+      {
+        "coverage": "complete",
+        "properties": 2,
+        "targets": 1,
+        "continuation": false
+      }
+    ],
+    "livePage": {
+      "properties": 100,
+      "targets": 1,
+      "continuation": true
+    },
+    "pendingLiveResult": "stale",
+    "physicalReadsAfterStartingLivePages": 1,
+    "liveAfterRelink": [
+      "4566416f-05d6-48a6-bb23-b612d0a2798d"
+    ],
+    "pinnedBeforeSave": [
+      "4566416f-05d6-48a6-bb23-b612d0a2798d",
+      "e8aade99-cbcb-4c70-a2d0-f2583652add2"
+    ],
+    "liveAndPinnedCoverage": [
+      "partial",
+      "partial"
+    ],
+    "pendingSavedResult": "stale",
+    "newSavedGeneration": {
+      "kind": "saved",
+      "token": "601040628e14273f5aa17b7947ec9fa6d760161f8bad7e13c2c61ee05859ec34"
+    },
+    "foregroundAcquirePhysicalReads": 0,
+    "neutralTypingPhysicalReads": 0,
+    "savePhysicalReads": 0,
+    "estimatedObservedSharedCharge": 2047
+  },
+  "publicNativeLeases": {
+    "independentLease": true,
+    "sharedEpoch": true,
+    "releasingOnePreservedPeer": true,
+    "originalEpoch": "0c11041c-734c-4b6c-9a09-dc15cf63c3f5",
+    "reopenedEpoch": "7adb4ec9-d92a-475e-8c6e-434984413dbe",
+    "proof": {
+      "key": "first.ink",
+      "kind": "exact-wire",
+      "token": "32fcb4fd0ab280ee2b02540f3aca24aa049b703b5e23bbbd0fbb710e3b2434c0",
+      "previousToken": "32fcb4fd0ab280ee2b02540f3aca24aa049b703b5e23bbbd0fbb710e3b2434c0",
+      "bodyBytes": 0
+    }
+  },
+  "eviction": {
+    "originalRevision": 0,
+    "newerRevision": 1,
+    "outward": {
+      "status": "resolved",
+      "revision": 0
+    },
+    "pressureRows": 24,
+    "estimatedCharge": 2210178,
+    "evictionProvedByPhysicalMiss": true,
+    "physicalReads": [
+      {
+        "ids": [
+          "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+        ],
+        "ticket": "reader-2",
+        "rows": [
+          {
+            "id": "b48edcd6-b98b-4b1f-92dc-1e6c7415607e",
+            "revision": 0
+          }
+        ]
+      },
+      {
+        "ids": [
+          "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+        ],
+        "ticket": "reconciler-3",
+        "rows": [
+          {
+            "id": "b48edcd6-b98b-4b1f-92dc-1e6c7415607e",
+            "revision": 1
+          }
+        ]
+      },
+      {
+        "ids": [
+          "ea6d3625-2594-4ee2-82ea-f2a88457048f",
+          "6b584a03-e207-43bc-9337-b9cd33550427",
+          "1d22ef94-09e1-4e19-ab63-8bde7018c743",
+          "48862115-e95f-48c1-ba6b-194e820686b8",
+          "e80830ac-ab04-4a2c-a92a-7b39cecfec1d",
+          "d345766c-cb32-4068-9c0d-0c1a15185972",
+          "a8ac1dd4-2b3a-4f44-9bdc-9b2812f277ed",
+          "c9114972-73c0-4478-98ea-066a4464219e",
+          "af76a8e8-e3b0-45b6-b921-6338a47de301",
+          "b4674803-f2dc-41e0-aaca-406daa4d17a5",
+          "cd72f34b-64dd-4387-8c2f-2c72774140f0",
+          "2d555df3-a070-416b-b03b-a914efdbb17b",
+          "0f261f5e-c576-4c4f-b707-9519b37363a7",
+          "4a997246-1a66-4cf3-92c2-4a1a833d745b",
+          "96627ae0-c86d-47a7-914b-be22affd050e",
+          "b6e60dd4-7e43-404e-90a5-9b67783218bf",
+          "5763ab70-1295-49e5-8297-a36b1fa134cc",
+          "ee45d2ba-a2e7-4af0-a954-354d518a3e15",
+          "83439544-d30f-45ac-9f82-7d6fe17ad293",
+          "e1a46781-d3b6-4947-a319-68762c319c02",
+          "361798b9-a7cf-408b-b2c5-7ab4785038d2",
+          "0b32f6aa-de99-45a9-ab21-41b3eded0fa8",
+          "c6aafdb7-2981-4daf-90c8-0d8165927747",
+          "67cbb411-d757-4cdc-98b5-9c73944709d7"
+        ],
+        "ticket": "reconciler-3",
+        "rows": [
+          {
+            "id": "ea6d3625-2594-4ee2-82ea-f2a88457048f",
+            "revision": 0
+          },
+          {
+            "id": "6b584a03-e207-43bc-9337-b9cd33550427",
+            "revision": 0
+          },
+          {
+            "id": "1d22ef94-09e1-4e19-ab63-8bde7018c743",
+            "revision": 0
+          },
+          {
+            "id": "48862115-e95f-48c1-ba6b-194e820686b8",
+            "revision": 0
+          },
+          {
+            "id": "e80830ac-ab04-4a2c-a92a-7b39cecfec1d",
+            "revision": 0
+          },
+          {
+            "id": "d345766c-cb32-4068-9c0d-0c1a15185972",
+            "revision": 0
+          },
+          {
+            "id": "a8ac1dd4-2b3a-4f44-9bdc-9b2812f277ed",
+            "revision": 0
+          },
+          {
+            "id": "c9114972-73c0-4478-98ea-066a4464219e",
+            "revision": 0
+          },
+          {
+            "id": "af76a8e8-e3b0-45b6-b921-6338a47de301",
+            "revision": 0
+          },
+          {
+            "id": "b4674803-f2dc-41e0-aaca-406daa4d17a5",
+            "revision": 0
+          },
+          {
+            "id": "cd72f34b-64dd-4387-8c2f-2c72774140f0",
+            "revision": 0
+          },
+          {
+            "id": "2d555df3-a070-416b-b03b-a914efdbb17b",
+            "revision": 0
+          },
+          {
+            "id": "0f261f5e-c576-4c4f-b707-9519b37363a7",
+            "revision": 0
+          },
+          {
+            "id": "4a997246-1a66-4cf3-92c2-4a1a833d745b",
+            "revision": 0
+          },
+          {
+            "id": "96627ae0-c86d-47a7-914b-be22affd050e",
+            "revision": 0
+          },
+          {
+            "id": "b6e60dd4-7e43-404e-90a5-9b67783218bf",
+            "revision": 0
+          },
+          {
+            "id": "5763ab70-1295-49e5-8297-a36b1fa134cc",
+            "revision": 0
+          },
+          {
+            "id": "ee45d2ba-a2e7-4af0-a954-354d518a3e15",
+            "revision": 0
+          },
+          {
+            "id": "83439544-d30f-45ac-9f82-7d6fe17ad293",
+            "revision": 0
+          },
+          {
+            "id": "e1a46781-d3b6-4947-a319-68762c319c02",
+            "revision": 0
+          },
+          {
+            "id": "361798b9-a7cf-408b-b2c5-7ab4785038d2",
+            "revision": 0
+          },
+          {
+            "id": "0b32f6aa-de99-45a9-ab21-41b3eded0fa8",
+            "revision": 0
+          },
+          {
+            "id": "c6aafdb7-2981-4daf-90c8-0d8165927747",
+            "revision": 0
+          },
+          {
+            "id": "67cbb411-d757-4cdc-98b5-9c73944709d7",
+            "revision": 0
+          }
+        ]
+      },
+      {
+        "ids": [
+          "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+        ],
+        "ticket": "reconciler-3",
+        "rows": [
+          {
+            "id": "b48edcd6-b98b-4b1f-92dc-1e6c7415607e",
+            "revision": 1
+          }
+        ]
+      }
+    ],
+    "additionalReadsAtDelivery": 0,
+    "relevantNoticeHeld": true,
+    "sameActivation": true,
+    "bothReadersEligible": true
+  },
+  "logicalControls": [
+    {
+      "label": "admit A",
+      "targets": [
+        "a567ad78-fdd2-4671-b121-1ca5e8390e3c"
+      ],
+      "policy": "current"
+    },
+    {
+      "label": "admit B",
+      "targets": [
+        "a567ad78-fdd2-4671-b121-1ca5e8390e3c"
+      ],
+      "policy": "current"
+    },
+    {
+      "label": "W2 earlier A",
+      "targets": [
+        "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W3 newer B",
+      "targets": [
+        "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W3 verify newer retained",
+      "targets": [
+        "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W4 verify newest after A",
+      "targets": [
+        "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W4 unrelated peer",
+      "targets": [
+        "a567ad78-fdd2-4671-b121-1ca5e8390e3c"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "same revision A",
+      "targets": [
+        "e96a1dca-6a17-416b-867e-d3ef9689400a"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "same revision B",
+      "targets": [
+        "e96a1dca-6a17-416b-867e-d3ef9689400a"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "shared miss",
+      "targets": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "compatible join then withdraw",
+      "targets": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "compatible join survives",
+      "targets": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "settled shared hit",
+      "targets": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "current bypass",
+      "targets": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "policy": "current"
+    },
+    {
+      "label": "early hit plus awaited gap",
+      "targets": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d",
+        "b7899936-5183-4430-b6d8-d99b7becc224"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "ordinary retry",
+      "targets": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "eviction older A",
+      "targets": [
+        "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "eviction newer B",
+      "targets": [
+        "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "eviction verify initially retained",
+      "targets": [
+        "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "eviction ordinary byte pressure",
+      "targets": [
+        "ea6d3625-2594-4ee2-82ea-f2a88457048f",
+        "6b584a03-e207-43bc-9337-b9cd33550427",
+        "1d22ef94-09e1-4e19-ab63-8bde7018c743",
+        "48862115-e95f-48c1-ba6b-194e820686b8",
+        "e80830ac-ab04-4a2c-a92a-7b39cecfec1d",
+        "d345766c-cb32-4068-9c0d-0c1a15185972",
+        "a8ac1dd4-2b3a-4f44-9bdc-9b2812f277ed",
+        "c9114972-73c0-4478-98ea-066a4464219e",
+        "af76a8e8-e3b0-45b6-b921-6338a47de301",
+        "b4674803-f2dc-41e0-aaca-406daa4d17a5",
+        "cd72f34b-64dd-4387-8c2f-2c72774140f0",
+        "2d555df3-a070-416b-b03b-a914efdbb17b",
+        "0f261f5e-c576-4c4f-b707-9519b37363a7",
+        "4a997246-1a66-4cf3-92c2-4a1a833d745b",
+        "96627ae0-c86d-47a7-914b-be22affd050e",
+        "b6e60dd4-7e43-404e-90a5-9b67783218bf",
+        "5763ab70-1295-49e5-8297-a36b1fa134cc",
+        "ee45d2ba-a2e7-4af0-a954-354d518a3e15",
+        "83439544-d30f-45ac-9f82-7d6fe17ad293",
+        "e1a46781-d3b6-4947-a319-68762c319c02",
+        "361798b9-a7cf-408b-b2c5-7ab4785038d2",
+        "0b32f6aa-de99-45a9-ab21-41b3eded0fa8",
+        "c6aafdb7-2981-4daf-90c8-0d8165927747",
+        "67cbb411-d757-4cdc-98b5-9c73944709d7"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "eviction observed lookup must miss",
+      "targets": [
+        "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+      ],
+      "policy": "observed"
+    }
+  ],
+  "physical": [
+    {
+      "ids": [
+        "a567ad78-fdd2-4671-b121-1ca5e8390e3c"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "a567ad78-fdd2-4671-b121-1ca5e8390e3c",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "a567ad78-fdd2-4671-b121-1ca5e8390e3c"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "a567ad78-fdd2-4671-b121-1ca5e8390e3c",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "3f5669bc-8ac1-477f-9087-eb239eeec87d",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "3f5669bc-8ac1-477f-9087-eb239eeec87d"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "3f5669bc-8ac1-477f-9087-eb239eeec87d",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "ids": [
+        "e96a1dca-6a17-416b-867e-d3ef9689400a"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "e96a1dca-6a17-416b-867e-d3ef9689400a",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "e96a1dca-6a17-416b-867e-d3ef9689400a"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "e96a1dca-6a17-416b-867e-d3ef9689400a",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "4566416f-05d6-48a6-bb23-b612d0a2798d",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "4566416f-05d6-48a6-bb23-b612d0a2798d",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "b7f8f16e-7e90-4b5f-aff2-0db82bb9a8d6"
+      ],
+      "ticket": "reader-2",
+      "rows": []
+    },
+    {
+      "ids": [
+        "b7f8f16e-7e90-4b5f-aff2-0db82bb9a8d6"
+      ],
+      "ticket": "reader-2",
+      "rows": []
+    },
+    {
+      "ids": [
+        "b7899936-5183-4430-b6d8-d99b7becc224"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "b7899936-5183-4430-b6d8-d99b7becc224",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "4566416f-05d6-48a6-bb23-b612d0a2798d"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "4566416f-05d6-48a6-bb23-b612d0a2798d",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "ids": [
+        "e8aade99-cbcb-4c70-a2d0-f2583652add2"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "e8aade99-cbcb-4c70-a2d0-f2583652add2",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "b48edcd6-b98b-4b1f-92dc-1e6c7415607e",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "b48edcd6-b98b-4b1f-92dc-1e6c7415607e",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "ids": [
+        "ea6d3625-2594-4ee2-82ea-f2a88457048f",
+        "6b584a03-e207-43bc-9337-b9cd33550427",
+        "1d22ef94-09e1-4e19-ab63-8bde7018c743",
+        "48862115-e95f-48c1-ba6b-194e820686b8",
+        "e80830ac-ab04-4a2c-a92a-7b39cecfec1d",
+        "d345766c-cb32-4068-9c0d-0c1a15185972",
+        "a8ac1dd4-2b3a-4f44-9bdc-9b2812f277ed",
+        "c9114972-73c0-4478-98ea-066a4464219e",
+        "af76a8e8-e3b0-45b6-b921-6338a47de301",
+        "b4674803-f2dc-41e0-aaca-406daa4d17a5",
+        "cd72f34b-64dd-4387-8c2f-2c72774140f0",
+        "2d555df3-a070-416b-b03b-a914efdbb17b",
+        "0f261f5e-c576-4c4f-b707-9519b37363a7",
+        "4a997246-1a66-4cf3-92c2-4a1a833d745b",
+        "96627ae0-c86d-47a7-914b-be22affd050e",
+        "b6e60dd4-7e43-404e-90a5-9b67783218bf",
+        "5763ab70-1295-49e5-8297-a36b1fa134cc",
+        "ee45d2ba-a2e7-4af0-a954-354d518a3e15",
+        "83439544-d30f-45ac-9f82-7d6fe17ad293",
+        "e1a46781-d3b6-4947-a319-68762c319c02",
+        "361798b9-a7cf-408b-b2c5-7ab4785038d2",
+        "0b32f6aa-de99-45a9-ab21-41b3eded0fa8",
+        "c6aafdb7-2981-4daf-90c8-0d8165927747",
+        "67cbb411-d757-4cdc-98b5-9c73944709d7"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "ea6d3625-2594-4ee2-82ea-f2a88457048f",
+          "revision": 0
+        },
+        {
+          "id": "6b584a03-e207-43bc-9337-b9cd33550427",
+          "revision": 0
+        },
+        {
+          "id": "1d22ef94-09e1-4e19-ab63-8bde7018c743",
+          "revision": 0
+        },
+        {
+          "id": "48862115-e95f-48c1-ba6b-194e820686b8",
+          "revision": 0
+        },
+        {
+          "id": "e80830ac-ab04-4a2c-a92a-7b39cecfec1d",
+          "revision": 0
+        },
+        {
+          "id": "d345766c-cb32-4068-9c0d-0c1a15185972",
+          "revision": 0
+        },
+        {
+          "id": "a8ac1dd4-2b3a-4f44-9bdc-9b2812f277ed",
+          "revision": 0
+        },
+        {
+          "id": "c9114972-73c0-4478-98ea-066a4464219e",
+          "revision": 0
+        },
+        {
+          "id": "af76a8e8-e3b0-45b6-b921-6338a47de301",
+          "revision": 0
+        },
+        {
+          "id": "b4674803-f2dc-41e0-aaca-406daa4d17a5",
+          "revision": 0
+        },
+        {
+          "id": "cd72f34b-64dd-4387-8c2f-2c72774140f0",
+          "revision": 0
+        },
+        {
+          "id": "2d555df3-a070-416b-b03b-a914efdbb17b",
+          "revision": 0
+        },
+        {
+          "id": "0f261f5e-c576-4c4f-b707-9519b37363a7",
+          "revision": 0
+        },
+        {
+          "id": "4a997246-1a66-4cf3-92c2-4a1a833d745b",
+          "revision": 0
+        },
+        {
+          "id": "96627ae0-c86d-47a7-914b-be22affd050e",
+          "revision": 0
+        },
+        {
+          "id": "b6e60dd4-7e43-404e-90a5-9b67783218bf",
+          "revision": 0
+        },
+        {
+          "id": "5763ab70-1295-49e5-8297-a36b1fa134cc",
+          "revision": 0
+        },
+        {
+          "id": "ee45d2ba-a2e7-4af0-a954-354d518a3e15",
+          "revision": 0
+        },
+        {
+          "id": "83439544-d30f-45ac-9f82-7d6fe17ad293",
+          "revision": 0
+        },
+        {
+          "id": "e1a46781-d3b6-4947-a319-68762c319c02",
+          "revision": 0
+        },
+        {
+          "id": "361798b9-a7cf-408b-b2c5-7ab4785038d2",
+          "revision": 0
+        },
+        {
+          "id": "0b32f6aa-de99-45a9-ab21-41b3eded0fa8",
+          "revision": 0
+        },
+        {
+          "id": "c6aafdb7-2981-4daf-90c8-0d8165927747",
+          "revision": 0
+        },
+        {
+          "id": "67cbb411-d757-4cdc-98b5-9c73944709d7",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "b48edcd6-b98b-4b1f-92dc-1e6c7415607e"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "b48edcd6-b98b-4b1f-92dc-1e6c7415607e",
+          "revision": 1
+        }
+      ]
+    }
+  ],
+  "ticketRoles": [
+    "writer",
+    "reader",
+    "reconciler",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader"
+  ]
+}
