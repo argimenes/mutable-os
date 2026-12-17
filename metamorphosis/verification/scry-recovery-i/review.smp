@@ -1,18 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Functional Repertoire Continuity: ../../semantica/entities.xml#FunctionalRepertoireContinuity.
      Occurrence: ../../ontology/glossary.md#term-occurrence.
      Uncertain write: ../../ontology/glossary.md#term-uncertain-write. -->
 <semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
     xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
     id="ScryRecoveryI-DesignResponse" protocol="Semanticate-IV-draft"
-    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-I-002" phase="design-review">
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-I-002-A" phase="design-review">
   <semanticate:baseline role="verified-local-and-remote-main" revision="97412337ba7eff5f71f131a5291962d7f09f150a"/>
   <semanticate:baseline role="prior-native-link-and-supersession-evidence" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b"/>
-  <semanticate:baseline role="role-admission-and-equivalent-receipt-evidence" revision="29b1f66f8be007a3678bf683844f81f10887b61b"/>
+  <semanticate:baseline role="role-admission-and-equivalent-receipt-tested-executable" revision="29b1f66f8be007a3678bf683844f81f10887b61b"/>
+  <semanticate:baseline role="role-admission-and-equivalent-receipt-evidence" revision="ab95b63f8deed89e65f9e98e2b8e74b2f9f90865"/>
+  <semanticate:baseline role="prior-documentary-review" revision="2447ce472e0d8cdfaede2cf2830a765081e0332b"/>
+  <semanticate:baseline role="mature-pre-Chrysalis-source" revision="677d4d997c6aa7f5475cb304f74ad6bc2532e642"/>
   <semanticate:acknowledgement id="ScryRecoveryI-DesignAuthority" inResponseTo="HumanApprovalI">
     <semanticate:authority>SCRY-RECOVERY-I-002 approves the reported interpretation with Create and Link in the first slice and canonical creation independent of CARDex. Commission SHA-256 9200469888ad29548fc1c76a501fe38813ce799db4c42c06a2fe90da634b4ded.</semanticate:authority>
     <semanticate:record>The original local interpretation is ScryRecoveryI-RequirementsResponse, inResponseTo SCRY-RECOVERY-I-001, inspected at 97412337ba7eff5f71f131a5291962d7f09f150a. Its local export was unavailable to the independent reviewer. The package now carries that exact export, SHA-256 d40a92567387d944d5aa5660fc5a106b48a6415d8258c514e575534c02e41ebb. The later commission supplies the amended scope.</semanticate:record>
     <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/requirements-response.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:acknowledgement id="ScryRecoveryI-RepertoireAuthority" inResponseTo="SCRY-RECOVERY-I-002-A">
+    <semanticate:authority>The Human Architect approved Functional Repertoire Continuity and commissioned documentary reconciliation. Human Approval I remains in force. Human Approval II and separate qualification authorisation are outstanding. Commission SHA-256 8325d5b2bcb8528084e92c3a8ecdd21889c41380d91bc21b0ad9503df6859798.</semanticate:authority>
+    <semanticate:record>The approved generic is registered at ../../semantica/entities.xml#FunctionalRepertoireContinuity. Its adopted review obligation relates conservation of meaningful identity across the lineage, temporal opportunity for early partial recovery and Semantic Non-Entailment.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml"/>
   </semanticate:acknowledgement>
   <algorithmica:expression id="ScryRecoveryI-PinnedSources" phase="AS-IS" role="caller-and-authority">
     <algorithmica:notation><![CDATA[
@@ -100,18 +109,39 @@ controls:
     <algorithmica:annotation scope="T1 T2" status="proposed" ref="../../semantica/revisions/persistence-iia.xml#UncertainMutationContinuity" meaning="Reuse the exact EntityWriter contract and immutable equivalent retry. Application presentation may retire before settlement."/>
     <algorithmica:annotation scope="T3" status="proposed" ref="../../semantica/revisions/emergence-iib-final.xml#DocumentReferentialIndependence" meaning="The Document writer admits the exact native reference. A Graph outcome, native Save and index publication each have independent evidence."/>
   </algorithmica:expression>
+  <algorithmica:expression id="ScryRecoveryI-RepertoireCorrespondence" phase="PROPOSED" role="relational-and-non-entailment">
+    <algorithmica:notation><![CDATA[
+HistoricalCapability(Scry, capability, pinnedWitness)
+    → compare CurrentCapability(Scry or LER, capability, currentWitness)
+    → RecoveryDisposition(capability, disposition, rationale, authority)
+
+ExplicitlyDeferred(capability) → ProposedRoadmapDestination(capability)
+AcceptSupersessionOrRetirement(capability) → HumanArchitectApproval(capability)
+
+SameEntitySearchComponent(Scry, LER)
+    ⇏ SameMountedInstanceOrWriterAuthority(Scry, LER)
+
+SameVisibleExtents(repeatedMentions, discontinuousMention)
+    ⇏ SameMentionIdentity(repeatedMentions, discontinuousMention)
+
+HistoricalQualification(capability, oldRevision)
+    ⇏ QualifiedCurrentExecutable(capability)
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="historical-to-current correspondence" status="approved-meaning" ref="../../semantica/revisions/functional-repertoire-continuity.xml#AccountForHistoricalInstrumentRepertoire" meaning="A limited increment carries an explicit repertoire disposition. The design correspondence records each Scry capability and preserves the decision boundary."/>
+  </algorithmica:expression>
   <semanticate:proposal id="ScryRecoveryI-ProposedDesign" inResponseTo="DesignReviewScope">
     <semanticate:outcome>Use the existing Flint contextual child with a bounded launch of the Scry authoring registration. Expose an explicit creation-only projection of the existing Cabinet writer to that authenticated definition. Keep one pending or incomplete detached creation outcome per Cabinet during the Desktop session. The stock side-by-side specimen shows visible source wording, independent editable search, candidate identity, explicit Link and the canonical creation draft.</semanticate:outcome>
-    <semanticate:record>The design includes a timeline and ordinary integration sites, describes per-stage work and retirement, and proposes only documentary Roadmap wording. Near-term follow-on stages are range adjustment, atomic Replace and Link, secondary round and square bracket gestures, then reviewed independent Mentions.</semanticate:record>
+    <semanticate:record>The historical correspondence and proposed Roadmap group the directed follow-ons as range adjustment, atomic Replace and Link, both bracket gestures, then reviewed independent Mentions. Wider increments cover scoped lookup and usage, Input Modes and placement, command and retrieval paths, and separately authorised canonical and external operations. The timeline, first-slice specimens and proposed budget retain their prior scope.</semanticate:record>
     <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/design.md"/>
+    <semanticate:record>Standalone Scry, contextual Scry and LER can each use detached lookup and nomination through owner contracts. An explicit contextual creation request has a separate grant. The captured Flint writer, Graph receipt, query result and mounted presentations each retain their own lifetime and authority.</semanticate:record>
     <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/existing-link.png"/>
     <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/create-and-link.png"/>
   </semanticate:proposal>
   <semanticate:proposal id="ScryRecoveryI-ProposedBudget" inResponseTo="QualificationBudgetProposal">
-    <semanticate:outcome>One stock disposable-Cabinet journey for existing Link, Create and Link and confirmed creation with stale-source refusal. Use focused controls for superseded confirmation and narrow role admission. Reuse existing equivalent-retry and origin-retirement evidence, with a single bounded Scry handoff control only if separately authorised and needed after design. No new witness is claimed.</semanticate:outcome>
-    <semanticate:witness ref="evidence:EmergenceIIICCardexChrome" revision="29b1f66f8be007a3678bf683844f81f10887b61b" locator="../emergence-iii-c/report.md#qualification"/>
+    <semanticate:outcome>One stock disposable-Cabinet journey for existing Link, Create and Link and confirmed creation with stale-source refusal. Use focused controls for superseded confirmation and narrow role admission. Reuse existing equivalent-retry and origin-retirement evidence, with a single bounded Scry handoff control only if separately authorised and needed after design. The wider repertoire adds zero checks to this budget. The historical witnesses retain their own scope.</semanticate:outcome>
+    <semanticate:witness ref="evidence:EmergenceIIICCardexChrome" revision="ab95b63f8deed89e65f9e98e2b8e74b2f9f90865" locator="../emergence-iii-c/evidence/profiles.json"/>
   </semanticate:proposal>
-  <semanticate:review-request id="ScryRecoveryI-HumanApprovalII" inResponseTo="SCRY-RECOVERY-I-002" authority="HumanArchitect">
-    <semanticate:record>Decide the contextual launch and placement, explicit create-only Graph permission, receipt recovery for the current Desktop session and the first-slice interaction. Consider the submitted qualification budget separately. Construction and qualification follow their explicit approvals.</semanticate:record>
+  <semanticate:review-request id="ScryRecoveryI-HumanApprovalII" inResponseTo="SCRY-RECOVERY-I-002-A" authority="HumanArchitect">
+    <semanticate:record>Decide Human Approval II for the first-slice interaction, contextual launch and placement, creation-only permission and Desktop-session receipt recovery. Review the proposed repertoire destinations and unresolved follow-on design choices. Decide authorisation of the carried-forward qualification budget separately. Construction and qualification follow their explicit approvals.</semanticate:record>
   </semanticate:review-request>
 </semanticate:response>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Application: ../../ontology/glossary.md#concept-application.
+     Semantic Non-Entailment: ../../ontology/glossary.md#principle-semantic-non-entailment.
+     Human Architect authority: SCRY-RECOVERY-I-002-A, FunctionalRepertoireContinuity.
+     Provenance and first application: ../../verification/scry-recovery-i/review.smp#ScryRecoveryI-RepertoireAuthority. -->
+<revision id="FunctionalRepertoireContinuityAdoption" language="Semantica"
+          version="0.3.1-experimental" baseline="97412337ba7eff5f71f131a5291962d7f09f150a">
+  <assertion id="AccountForHistoricalInstrumentRepertoire"
+      concerns="concept:FunctionalRepertoireContinuity concept:SemanticNonEntailment concept:ConservationOfIdentity concept:TemporalOpportunity"
+      bearer="concept:FunctionalRepertoireContinuity"
+      modality="requirement">
+    <scope>Review of an existing Instrument’s recovery, at the boundary between historical use, current implementation and intended functional scope.</scope>
+    <when>An Instrument is recovered through a new architecture, changed technology or a limited increment.</when>
+    <ensures>Use revision-pinned historical evidence to account for material capabilities and compare their observed current support. Record each as Preserved, SelectedForRecovery, ExplicitlyDeferred, ProposedSupersession, ProposedRetirement or Unresolved, with rationale and decision authority. Give explicitly deferred capabilities a visible destination. Require Human Architect approval of a proposed supersession or retirement before treating it as decided.</ensures>
+    <ensures>Retain meaningful identities and independent authority when mapping a capability across forms. A current omission or an earlier qualification supplies no evidence of retirement or current qualification. Historical behaviour informs the requirements gate. Technical representation, presentation and limitations need independent justification before they constrain a new design.</ensures>
+    <exception>Recovery review can authorise a bounded first slice and stage the remainder. This obligation applies when recovering an Instrument.</exception>
+  </assertion>
+</revision>
