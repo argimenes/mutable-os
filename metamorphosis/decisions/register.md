@@ -227,6 +227,10 @@ OVID-I-001 records acceptance of the reviewed documentary assessment at `383df38
 
 In OVID-I-001, the Human Architect confirmed “where possible we should work with dehydrated data (JSON)” and “we must not subject JSON-compatible data to constant passes of de/serialisation.” The applicable owner or existing Gateway supplies the live capability where needed. Local projections can express the consumer's need economically. Existing boundary validation, exact image proof, transport and persistence encoding retain their authority. The represented observation and later authorial authority require their own admission. [Representation Flow guidance](../ontology/representation-flow.md#detached-values-and-live-capabilities) · [Recorded commission authority](../verification/pivot-recovery-assessment-i/acceptance.md)
 
+### Annotation Dial I · accepted 17 December 2026
+
+OVID-I-004 grants Human Approval III to the reviewed stock slice and conditionally accepts the fitted visual refinement. The 288 CSS px preferred ring and the 144 CSS px compact fallback both centre on the eligible native selection head. The stock rectangular Context Menu retains Palette and structural commands. The approved scope delivers Mustering, Unfurling Ink and scoped contextual interaction. Reversibility and History Modality remain candidate semantics under PresentationEffect and owner authority. [Acceptance and provenance](../verification/annotation-dial-i/acceptance.md) · [AS-BUILT consolidation response](../verification/annotation-dial-i/consolidation.smp)
+
 ## Glossary
 
 - [Application](../ontology/glossary.md#concept-application) — A registered participant whose running instance owns its lifetime, operations and private state.

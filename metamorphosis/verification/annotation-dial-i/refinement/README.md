@@ -16,6 +16,6 @@ The stock build, Chrysalis type check, 36 focused tests, generated-register comp
 
 ## Glossary
 
-- [Mustering Point](../../../ontology/glossary.md#term-mustering-point) is the exact eligible directed selection head in this interaction. The point is projected to viewport CSS pixels from the viewport origin.
+- The Mustering Point is the exact eligible directed selection head from the [captured invocation](../../../ontology/glossary.md#term-captured-invocation). The point is projected to viewport CSS pixels from the viewport origin.
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) is the single live Text mount that supplies the placement demand.
 - [Qualification](../../../ontology/glossary.md#term-qualification) is bounded evidence at the recorded executable.

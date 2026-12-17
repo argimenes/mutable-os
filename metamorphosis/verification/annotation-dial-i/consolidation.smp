@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Preview: ../../ontology/glossary.md#term-preview.
+     Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="AnnotationDialI-ConsolidationResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="OVID-I-004" phase="consolidation">
+  <semanticate:baseline role="accepted-main" revision="d6343d78a57d83f366b990159323784869fd06ba"/>
+  <semanticate:baseline role="reviewed-design-as-amended" revision="ff198e351ee79683c430f17cb91651fa80a626f7"/>
+  <semanticate:baseline role="original-accepted-executable" revision="32932e8afb17c3dc59860bbf389d9511102915b9"/>
+  <semanticate:baseline role="original-accepted-review-and-evidence" revision="72298d01b5bfd9f1fe2d31c52ecb64e4380b7906"/>
+  <semanticate:baseline role="refined-tested-executable" revision="3f3e2d1e2868e608244bb1d47785b0f534f4d4d1"/>
+  <semanticate:baseline role="refined-evidence" revision="64edd8702a897e5d64968ac860367fe9d570ec6b"/>
+  <semanticate:baseline role="integration-merge" revision="c0bff3f394bbc1a81d13af0d2e729f36c6f4146e"/>
+  <semanticate:acknowledgement id="AnnotationDialI-ConsolidationAuthority" inResponseTo="OVID-I-004">
+    <semanticate:authority>The Human Architect granted Human Approval III for the original stock slice, both approved witness families and the History Modality disposition. OVID-I-004 conditionally accepts the fitted visual refinement, consolidation and annotated milestone when the focused qualification and integration checks are satisfied.</semanticate:authority>
+    <semanticate:record>Commission SHA-256 b32aea3f7a5761e339fb5b2f011e8542707d2210a902cb9a34301179ec4f7e8a. Original and refined evidence retain their respective executable pins.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="AnnotationDialI-RefinedQualification" inResponseTo="OVID-I-004" approvedBy="HumanArchitect">
+    <semanticate:authority>OVID-I-004, FocusedConditionalQualification.</semanticate:authority>
+    <semanticate:methods>Reuse the stock browser driver and its scoped controls. Compare observed native head, rendered bounds, CSS aperture and real hit targets.</semanticate:methods>
+    <semanticate:scope>Preferred and compact Dial, rectangular fallback, stable exploration, cancellation and original confirmation. Existing relevant preservation checks.</semanticate:scope>
+    <semanticate:deliverables>Exact executable and evidence revisions, stock views, integration correspondence and annotated milestone.</semanticate:deliverables>
+    <semanticate:exclusions>New qualification families, product probes, outer rings and changes to the writer, renderer or history.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <algorithmica:expression id="AnnotationDialI-InstalledConcentricFit" phase="AS-BUILT" role="fitted-presentation">
+    <algorithmica:notation><![CDATA[
+on existing selected-text Dial placement:
+  [P1] read the captured head through the exact mounted inspection
+       in Measure intersect the invoking pane, Flint Window and viewport bounds
+       choose radius 144 with aperture radius 104 when the full footprint fits
+       otherwise try radius 72 with aperture radius 30 at the same head
+       if neither fits or the head is unavailable: use the rectangular fallback
+  [P2] in Paint publish the chosen diameter and aperture CSS values
+       orbit = midpoint of radial band
+       for each supplied action: place the existing 38 px button at an equal angle
+       store the size with the invocation, and centre the surface on the exact head
+  [P3] use that radius for pointer membership and subsequent fit
+       across preview: keep size, centre and targets while real Text reflows
+       on eligible pointer departure: settle with the same size, or retire
+       on independent invalidation: retire through the already scoped owner
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="observed" ref="../../chrysalis-i/mutable/providers/annotation-dial.mts#L160" meaning="ContextMenuInvocationIdentity. Both sizes use the same exact native head and live inspection."/>
+    <algorithmica:annotation scope="P2" status="observed" ref="../../chrysalis-i/mutable/providers/annotation-dial.mts#L214" meaning="The selected dimensions determine box, aperture and data-driven slot geometry in viewport CSS pixels."/>
+    <algorithmica:annotation scope="P3" status="observed-and-source-established" ref="../../chrysalis-i/mutable/providers/annotation-dial.mts#L301" meaning="ContextMenuScopedLifetime and CollectivePresentationCoherence. Placement size adds no source authority or preview observer."/>
+  </algorithmica:expression>
+  <semanticate:evidence id="AnnotationDialI-RefinedStockWitness" inResponseTo="AnnotationDialI-RefinedQualification" state="observed" locator="refinement/stock.json">
+    <semanticate:record>The preferred annulus measured 288 CSS px with a nominal 208 px aperture. At 81.86 px of minimum clearance the compact annulus measured 144 px. A tighter placement retained the rectangular menu with Palette. Both sizes measured 38 px targets and neutral apertures. Bold reflow left the preferred Dial and its controls in place. The stock build on the integration merge matches the refined browser assets byte for byte.</semanticate:record>
+    <semanticate:limitation>The approved observations cover the stock Chrome fixtures and focused preservation checks. Latency, heap cost and exhaustive platform behaviour remain unmeasured.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:fulfilment id="AnnotationDialI-Milestone" inResponseTo="OVID-I-004" state="delivered">
+    <semanticate:outcome>Human Approval III and the successful focused refinement checks place the three-action Dial in the accepted Ovid scope. The integration merge retains the reviewed lineage. The annotated annotation-dial-i milestone identifies the main revision carrying the acceptance record.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/refinement/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/construction-review.smp"/>
+    <semanticate:record>History Modality remains candidate semantics under PresentationEffect and owner authority. The approved Dial reuses the read-only formatting decision and keyed renderer reconciliation, retains the authored gutter floor and compatible lane preferences, and preserves Redo and independent peer scope. The separate Palette transfer, wider Coalescence, future non-structural rings and shelved Pivot retain their gates. Morphogenesis is the next unshelved numbered waypoint available for a separate requirements decision.</semanticate:record>
+  </semanticate:fulfilment>
+</semanticate:response>
