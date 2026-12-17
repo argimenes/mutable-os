@@ -1,0 +1,1199 @@
+{
+  "browser": "159.0.8154.59",
+  "reducedMotion": true,
+  "placement": {
+    "preferredInputs": {
+      "head": {
+        "x": 493.3125,
+        "y": 468.140625
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      }
+    },
+    "preferred": {
+      "ring": {
+        "x": 349.328125,
+        "y": 324.140625,
+        "width": 288,
+        "height": 288
+      },
+      "apertureRadius": 104,
+      "surfacePaint": "radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 103px, rgb(197, 194, 187) 104px, rgb(255, 255, 255) 105px, rgb(255, 255, 255) calc(100% - 2px), rgb(197, 194, 187) calc(100% - 1px), rgb(197, 194, 187) 100%)",
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "label": "Bold",
+          "x": 493.328125,
+          "y": 344.140625,
+          "width": 38,
+          "height": 38,
+          "centreHitsButton": true
+        },
+        {
+          "label": "Italic",
+          "x": 600.703125,
+          "y": 530.140625,
+          "width": 38,
+          "height": 38,
+          "centreHitsButton": true
+        },
+        {
+          "label": "Underline",
+          "x": 385.9375,
+          "y": 530.140625,
+          "width": 38,
+          "height": 38,
+          "centreHitsButton": true
+        }
+      ]
+    },
+    "compactInputs": {
+      "head": {
+        "x": 400.296875,
+        "y": 414.34375
+      },
+      "bounds": {
+        "left": 277,
+        "top": 332.484375,
+        "right": 740.5,
+        "bottom": 946
+      }
+    },
+    "compact": {
+      "ring": {
+        "x": 328.296875,
+        "y": 342.34375,
+        "width": 144,
+        "height": 144
+      },
+      "apertureRadius": 30,
+      "surfacePaint": "radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 29px, rgb(197, 194, 187) 30px, rgb(255, 255, 255) 31px, rgb(255, 255, 255) calc(100% - 2px), rgb(197, 194, 187) calc(100% - 1px), rgb(197, 194, 187) 100%)",
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "label": "Bold",
+          "x": 400.296875,
+          "y": 363.34375,
+          "width": 38,
+          "height": 38,
+          "centreHitsButton": true
+        },
+        {
+          "label": "Italic",
+          "x": 444.453125,
+          "y": 439.84375,
+          "width": 38,
+          "height": 38,
+          "centreHitsButton": true
+        },
+        {
+          "label": "Underline",
+          "x": 356.125,
+          "y": 439.84375,
+          "width": 38,
+          "height": 38,
+          "centreHitsButton": true
+        }
+      ]
+    },
+    "clearance": 81.859375,
+    "tightInputs": {
+      "head": {
+        "x": 335,
+        "y": 381.046875
+      },
+      "bounds": {
+        "left": 277,
+        "top": 332.484375,
+        "right": 740.5,
+        "bottom": 946
+      }
+    },
+    "fallback": {
+      "x": 335,
+      "y": 745.8125,
+      "width": 366.21875,
+      "height": 248.1875
+    }
+  },
+  "familyA": {
+    "held": {
+      "x": 349.328125,
+      "y": 324.140625,
+      "width": 288,
+      "height": 288
+    },
+    "capturedHead": {
+      "x": 493.3125,
+      "y": 468.140625
+    },
+    "authored": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          119.890625,
+          287.609375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "blue",
+          "M 158.328125 141.890625 h 48.671875"
+        ],
+        [
+          "blue",
+          "M 207 141.890625 h 59.890625"
+        ],
+        [
+          "blue",
+          "M 266.890625 141.890625 h 287.609375"
+        ],
+        [
+          "red",
+          "M 207 143.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 145.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 147.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 143.890625 h 52.09375"
+        ],
+        [
+          "red",
+          "M 266.890625 145.890625 h 69.828125"
+        ],
+        [
+          "red",
+          "M 266.890625 147.890625 h 89.015625"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "omittedItalic": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          48.796875,
+          21
+        ],
+        [
+          207.109375,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          207.109375,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          267,
+          119.890625,
+          280.21875,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "blue",
+          "M 158.3125 141.890625 h 48.796875"
+        ],
+        [
+          "blue",
+          "M 207.109375 141.890625 h 59.890625"
+        ],
+        [
+          "blue",
+          "M 267 141.890625 h 280.21875"
+        ],
+        [
+          "red",
+          "M 207.109375 143.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.609375 145.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 258.015625 147.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 267 143.890625 h 51.09375"
+        ],
+        [
+          "red",
+          "M 267 145.890625 h 68.0625"
+        ],
+        [
+          "red",
+          "M 267 147.890625 h 86.6875"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "normal"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "bold": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          56.359375,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          56.359375,
+          21
+        ],
+        [
+          214.6875,
+          119.890625,
+          68.984375,
+          21
+        ],
+        [
+          214.6875,
+          119.890625,
+          68.984375,
+          21
+        ],
+        [
+          283.671875,
+          119.890625,
+          205.9375,
+          21
+        ],
+        [
+          489.609375,
+          119.890625,
+          4.828125,
+          21
+        ],
+        [
+          0,
+          157.1875,
+          125.140625,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "blue",
+          "M 0 179.1875 h 125.140625"
+        ],
+        [
+          "blue",
+          "M 158.328125 141.890625 h 56.359375"
+        ],
+        [
+          "blue",
+          "M 214.6875 141.890625 h 68.984375"
+        ],
+        [
+          "blue",
+          "M 283.671875 141.890625 h 205.9375"
+        ],
+        [
+          "blue",
+          "M 489.609375 141.890625 h 4.828125"
+        ],
+        [
+          "red",
+          "M 214.6875 143.890625 h 68.984375"
+        ],
+        [
+          "red",
+          "M 246.859375 145.890625 h 36.8125"
+        ],
+        [
+          "red",
+          "M 273.078125 147.890625 h 10.59375"
+        ],
+        [
+          "red",
+          "M 283.671875 143.890625 h 60.609375"
+        ],
+        [
+          "red",
+          "M 283.671875 145.890625 h 81.328125"
+        ],
+        [
+          "red",
+          "M 283.671875 147.890625 h 103.546875"
+        ]
+      ],
+      "startStyle": [
+        "700",
+        "italic"
+      ],
+      "overlapStyle": [
+        "700",
+        "italic"
+      ]
+    },
+    "omittedBold": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          119.890625,
+          287.609375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "blue",
+          "M 158.328125 141.890625 h 48.671875"
+        ],
+        [
+          "blue",
+          "M 207 141.890625 h 59.890625"
+        ],
+        [
+          "blue",
+          "M 266.890625 141.890625 h 287.609375"
+        ],
+        [
+          "red",
+          "M 207 143.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 145.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 147.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 143.890625 h 52.09375"
+        ],
+        [
+          "red",
+          "M 266.890625 145.890625 h 69.828125"
+        ],
+        [
+          "red",
+          "M 266.890625 147.890625 h 89.015625"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "omittedUnderline": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          119.890625,
+          287.609375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "red",
+          "M 207 143.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 145.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 147.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 143.890625 h 52.09375"
+        ],
+        [
+          "red",
+          "M 266.890625 145.890625 h 69.828125"
+        ],
+        [
+          "red",
+          "M 266.890625 147.890625 h 89.015625"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "redOnly": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          119.890625,
+          287.609375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "red",
+          "M 207 143.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 145.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 147.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 143.890625 h 52.09375"
+        ],
+        [
+          "red",
+          "M 266.890625 145.890625 h 69.828125"
+        ],
+        [
+          "red",
+          "M 266.890625 147.890625 h 89.015625"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "previewAdded": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          119.890625,
+          287.609375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "blue",
+          "M 158.328125 141.890625 h 48.671875"
+        ],
+        [
+          "blue",
+          "M 207 141.890625 h 59.890625"
+        ],
+        [
+          "blue",
+          "M 266.890625 141.890625 h 287.609375"
+        ],
+        [
+          "red",
+          "M 207 143.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 145.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 147.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 143.890625 h 52.09375"
+        ],
+        [
+          "red",
+          "M 266.890625 145.890625 h 69.828125"
+        ],
+        [
+          "red",
+          "M 266.890625 147.890625 h 89.015625"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "pointerAndKeyboardEntry": true,
+    "cancelledWithoutRequests": true,
+    "redoSurvivedCancellation": true,
+    "manualSaveAndReopen": true,
+    "freshRedOnly": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 5px)",
+      "spacing": "37.3px",
+      "rects": [
+        [
+          158.3125,
+          119.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          119.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          119.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          119.890625,
+          287.609375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "blue",
+          "M 158.328125 141.890625 h 48.671875"
+        ],
+        [
+          "blue",
+          "M 207 147.890625 h 59.890625"
+        ],
+        [
+          "blue",
+          "M 266.890625 147.890625 h 287.609375"
+        ],
+        [
+          "red",
+          "M 207 141.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 143.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 145.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 141.890625 h 52.09375"
+        ],
+        [
+          "red",
+          "M 266.890625 143.890625 h 69.828125"
+        ],
+        [
+          "red",
+          "M 266.890625 145.890625 h 89.015625"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "freshClear": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 1px)",
+      "spacing": "33.3px",
+      "rects": [
+        [
+          158.3125,
+          105.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          105.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          105.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          105.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          105.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          105.890625,
+          287.609375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "red",
+          "M 207 127.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 129.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 131.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 127.890625 h 52.09375"
+        ],
+        [
+          "red",
+          "M 266.890625 129.890625 h 69.828125"
+        ],
+        [
+          "red",
+          "M 266.890625 131.890625 h 89.015625"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    }
+  },
+  "familyB": {
+    "firstBefore": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 1px)",
+      "spacing": "33.3px",
+      "rects": [
+        [
+          158.3125,
+          105.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          105.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          105.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          105.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          105.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          105.890625,
+          47.515625,
+          21
+        ],
+        [
+          314.40625,
+          105.890625,
+          4.59375,
+          21
+        ],
+        [
+          0,
+          139.1875,
+          235.515625,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "red",
+          "M 0 161.1875 h 17.734375"
+        ],
+        [
+          "red",
+          "M 0 163.1875 h 36.921875"
+        ],
+        [
+          "red",
+          "M 207 127.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 129.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 131.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 127.890625 h 47.515625"
+        ],
+        [
+          "red",
+          "M 266.890625 129.890625 h 47.515625"
+        ],
+        [
+          "red",
+          "M 266.890625 131.890625 h 47.515625"
+        ],
+        [
+          "red",
+          "M 314.40625 127.890625 h 4.59375"
+        ],
+        [
+          "red",
+          "M 314.40625 129.890625 h 4.59375"
+        ],
+        [
+          "red",
+          "M 314.40625 131.890625 h 4.59375"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "peerBefore": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.7em + 1px)",
+      "spacing": "33.3px",
+      "rects": [
+        [
+          158.3125,
+          105.890625,
+          0,
+          21
+        ],
+        [
+          158.328125,
+          105.890625,
+          48.671875,
+          21
+        ],
+        [
+          158.328125,
+          105.890625,
+          48.671875,
+          21
+        ],
+        [
+          207,
+          105.890625,
+          59.890625,
+          21
+        ],
+        [
+          207,
+          105.890625,
+          59.890625,
+          21
+        ],
+        [
+          266.890625,
+          105.890625,
+          47.515625,
+          21
+        ],
+        [
+          314.40625,
+          105.890625,
+          4.59375,
+          21
+        ],
+        [
+          0,
+          139.1875,
+          235.515625,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "red",
+          "M 0 161.1875 h 17.734375"
+        ],
+        [
+          "red",
+          "M 0 163.1875 h 36.921875"
+        ],
+        [
+          "red",
+          "M 207 127.890625 h 59.890625"
+        ],
+        [
+          "red",
+          "M 235.5 129.890625 h 31.390625"
+        ],
+        [
+          "red",
+          "M 257.90625 131.890625 h 8.984375"
+        ],
+        [
+          "red",
+          "M 266.890625 127.890625 h 47.515625"
+        ],
+        [
+          "red",
+          "M 266.890625 129.890625 h 47.515625"
+        ],
+        [
+          "red",
+          "M 266.890625 131.890625 h 47.515625"
+        ],
+        [
+          "red",
+          "M 314.40625 127.890625 h 4.59375"
+        ],
+        [
+          "red",
+          "M 314.40625 129.890625 h 4.59375"
+        ],
+        [
+          "red",
+          "M 314.40625 131.890625 h 4.59375"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "italic"
+      ],
+      "overlapStyle": [
+        "400",
+        "italic"
+      ]
+    },
+    "peerIsolation": true,
+    "resizeWithdrawal": true,
+    "nativeCompositionAndTyping": true,
+    "closed": {
+      "inputCharacters": 3,
+      "dialMounts": 0,
+      "nonGetRequests": 0,
+      "pageLayouts": 3,
+      "pageStyleRecalculations": 1
+    },
+    "sourceHandoff": true,
+    "competingDrawerWithdrawal": true,
+    "narrowFallback": true,
+    "scrollWithdrawal": true,
+    "independentUndo": true,
+    "retiredTab": true,
+    "interruptedPreview": true,
+    "loneBefore": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "calc(1.15em + 8px)",
+      "spacing": "29.85px",
+      "rects": [
+        [
+          158.3125,
+          93.53125,
+          387.84375,
+          21
+        ]
+      ],
+      "paths": [
+        [
+          "blue",
+          "M 158.3125 115.53125 h 387.84375"
+        ]
+      ],
+      "startStyle": [
+        "400",
+        "normal"
+      ],
+      "overlapStyle": [
+        "400",
+        "normal"
+      ]
+    },
+    "loneOmission": {
+      "text": "Correspondence\nA note for the cabinet\nWritten in winter\nThe author writes, Wide Mannerisms reveal musical manuscripts during the winter when seven letters reached the archivist.\nArchive note 1.\nArchive note 2.\nArchive note 3.\nArchive note 4.\nArchive note 5.\nArchive note 6.\nArchive note 7.\nArchive note 8.\nArchive note 9.\nArchive note 10.\nArchive note 11.\nArchive note 12.\nArchive note 13.\nArchive note 14.\nArchive note 15.\nArchive note 16.\nArchive note 17.\nArchive note 18.",
+      "installedGutter": "1.15",
+      "spacing": "21.85px",
+      "rects": [
+        [
+          158.3125,
+          65.53125,
+          387.84375,
+          21
+        ]
+      ],
+      "paths": [],
+      "startStyle": [
+        "400",
+        "normal"
+      ],
+      "overlapStyle": [
+        "400",
+        "normal"
+      ]
+    }
+  },
+  "pagesWithoutErrors": true
+}

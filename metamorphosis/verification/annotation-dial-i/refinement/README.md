@@ -1,0 +1,21 @@
+# Annotation Dial I · Visual refinement qualification
+
+OVID-I-004 grants Human Approval III for the construction at `32932e8afb17c3dc59860bbf389d9511102915b9` and accepts its two witness families and History Modality disposition at `72298d01b5bfd9f1fe2d31c52ecb64e4380b7906`. It separately authorises a focused visual refinement and its associated verification. The refined tested executable is `3f3e2d1e2868e608244bb1d47785b0f534f4d4d1`. The evidence here was gathered from its stock build on Node 22.12.0 and headless Chrome 159.0.8154.59 in a disposable Cabinet. [Original accepted evidence](../evidence/README.md) · [Refined stock observations](stock.json) · [Asset and evidence fingerprints](provenance.json)
+
+| Native invocation | Observed result |
+| --- | --- |
+| Safe backward selection | A 288 px white ring with a 40 px band and nominal 208 px clear aperture centred on the measured head to within 1 px. Both dimensions and the three control boxes held through actual Bold reflow. [Preferred stock view](stock-preferred.png) |
+| Constrained selection in the invoking split pane | At 81.86 px of minimum clearance, the 144 px compact ring centred on the exact head. The three 38 px target centres hit their own buttons, the aperture centre was neutral, and the Underline preview cleared there without moving any control. [Compact stock view](stock-compact.png) |
+| Tighter head in the same pane | At 48.56 px of minimum clearance, the stock rectangular menu stayed in view with Palette and the placement reason. [Rectangular fallback](stock-constrained.png) |
+
+Both ring footprints fit the intersected pane, Window and viewport bounds. The browser checked stable control centres, CSS gradient aperture stops and actual pointer hits in both sizes. Existing journey steps preserved keyboard wrapping, pointer handover, cancellation, directed selection and ordinary confirmation. The same driver also retained the approved focused preservation controls, including Undo/Redo, manual Save and reopen, preview gutter and lane restoration, peer isolation, independent withdrawal, IME and closed-Dial typing. The refined preferred-size assertion failed as expected against the previously tested stock build, which measured 144 px at the safe head. [Stock fixture and assertions](../../../chrysalis-i/qualification/annotation-dial-i/browser.mjs) · [Control result and provenance](provenance.json)
+
+The three changed files are the Dial presenter, its stock CSS and the existing browser driver. The fitted dimensions are chosen at first publication and stored for that invocation. The same record sets the gradient and box and computes the button orbit and fit envelope. A later settled centre is checked with the existing size. The compact orbit is 51 px, 1 px larger than the earlier orbit, since both options use the band midpoint. No new reads of the Document or renderer were added. Placement still measures one existing native head and the existing clip bounds. Initial placement now tests at most two footprints and positions the supplied buttons once. Proposal and rendering work is confined to the existing interaction and frame. [Installed dimensions](../../../chrysalis-i/mutable/providers/annotation-dial.mts#L214) · [Placement](../../../chrysalis-i/mutable/providers/annotation-dial.mts#L160) · [Stock CSS](../../../chrysalis-i/mutable/style.css#L756)
+
+The stock build, Chrysalis type check, 36 focused tests, generated-register comparison and 3,144 Semantica reference checks passed. The construction evidence retains its original scope and provenance for the underlying renderer, writer, history and lifetime. These observations do not establish latency, heap cost or behaviour on every platform. [Focused transcript](focused.tap) · [Original AS-BUILT walkthrough](../construction-review.smp)
+
+## Glossary
+
+- [Mustering Point](../../../ontology/glossary.md#term-mustering-point) is the exact eligible directed selection head in this interaction. The point is projected to viewport CSS pixels from the viewport origin.
+- [Occurrence](../../../ontology/glossary.md#term-occurrence) is the single live Text mount that supplies the placement demand.
+- [Qualification](../../../ontology/glossary.md#term-qualification) is bounded evidence at the recorded executable.
