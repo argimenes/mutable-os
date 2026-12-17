@@ -752,3 +752,66 @@ footer {
 .context-grid-choices button[aria-pressed="true"] { border: 2px solid var(--focus); }
 .context-grid-fields { display: flex; gap: 8px; }
 .context-grid-fields label { max-width: 92px; }
+
+/* Annotation Dial. One source-bound contextual surface in viewport CSS pixels.
+ * The fitted radius owns the DOM footprint, aperture and button orbit.
+ * Geometry, focus and writer eligibility do not depend on the opacity transition. */
+.annotation-dial {
+  position: fixed;
+  width: var(--dial-diameter);
+  height: var(--dial-diameter);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: auto;
+  isolation: isolate;
+  color: var(--ink);
+  animation: annotation-dial-reveal 120ms ease-out;
+}
+.annotation-dial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side,
+    transparent 0 calc(var(--dial-aperture-radius) - 1px),
+    var(--line) var(--dial-aperture-radius),
+    #fff calc(var(--dial-aperture-radius) + 1px) calc(100% - 2px),
+    var(--line) calc(100% - 1px) 100%);
+  filter: drop-shadow(0 3px 5px #302c2426);
+  pointer-events: none;
+}
+.annotation-dial button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  color: #383a36;
+  background: transparent;
+}
+.annotation-dial button .control-icon { width: 17px; height: 17px; }
+.annotation-dial button:hover,
+.annotation-dial button:focus-visible {
+  background: #e5ede8;
+  border-color: var(--focus);
+}
+.annotation-dial button[aria-checked='true'] { color: #426c5d; }
+.annotation-dial-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+@keyframes annotation-dial-reveal {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .annotation-dial { animation: none; }
+}

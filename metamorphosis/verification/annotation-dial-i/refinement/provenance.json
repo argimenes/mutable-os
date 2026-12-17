@@ -1,0 +1,27 @@
+{
+  "testedExecutable": "3f3e2d1e2868e608244bb1d47785b0f534f4d4d1",
+  "node": "22.12.0",
+  "focusedCases": 36,
+  "priorStockControl": {
+    "executable": "32932e8afb17c3dc59860bbf389d9511102915b9",
+    "expectedRefinedDiameterPx": 288,
+    "observedDiameterPx": 144,
+    "distinctionDetected": true
+  },
+  "stockBrowserAssetsSha256": {
+    "app.js": "a96d60da62cd12fe13490a3d309b0ac30d8c6d07463e619ec59f939e52ffc4ba",
+    "browse.png": "53917e82f03cf0730f2191cad0445753caca3059d65d0e977e02c03e0e5a529b",
+    "cardex.png": "9d4377fab4ceba9835055a5ed9a7f8674d9ba458d5a45d2e08544422edfe63af",
+    "flint.png": "c3a9f116efafc1a6fe9ed32527acfc00ab167c0eacfadc368636a029eedcb96a",
+    "index.html": "55ccfe9f92bba562900f780070f5f8e2be3617417aeec848c1bfab4d16cfc4fe",
+    "search.png": "eede72e23c7493aec0154c7e9fcfb9f7bc3c3ea8260877449d1dffae18a25a5e",
+    "style.css": "a512f2b09a7754a1ca88cd2209d92275942e515dcf9fbbf88ab5531c4ccfeca1"
+  },
+  "evidenceSha256": {
+    "focused.tap": "4bd3c48cc67fb94847d140c10d07b04415d468b12921bc05abb44fb32e2e3467",
+    "stock.json": "fd73215e591046331e73a37b0b42a1e139ccea6fca18a96495d2258ed20963c9",
+    "stock-preferred.png": "d8e6794add96713ab6e9bc5583921259b4503476275b75166902c65810a782bd",
+    "stock-compact.png": "2f5503d3a680dd32e9b569c5ce20aedb29b0816f8a0318a53a5b6009b7240948",
+    "stock-constrained.png": "b1edbf1cbdb04074a5fe87db870e4678a69c145b69a9a2192d5a9ed8955a96a3"
+  }
+}

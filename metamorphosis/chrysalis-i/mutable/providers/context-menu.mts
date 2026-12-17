@@ -21,6 +21,8 @@ export type ContextControl = ControlLabel & (
       /** Toggle or mutually exclusive state is supplied by the domain owner. */ readonly state?: { readonly kind: 'toggle' | 'choice'; readonly checked: boolean };
       run(scope: AbortSignal): unknown }
   | { readonly kind: 'children'; items(): readonly ContextControl[] }
+  | { readonly kind: 'instrument'; /** Prepare a source-bound child without displacing the menu on refusal. */
+      open(host: ContextInstrumentHost): void }
   | { readonly kind: 'panel'; /** Mount native draft controls; return the explicit submit action. */
       prepare(host: HTMLFormElement, scope: AbortSignal): { apply(): unknown; label: string } }
   | { readonly kind: 'group' | 'segment'; readonly direction?: 'row' | 'column'; readonly items: readonly ContextControl[] }
@@ -41,6 +43,19 @@ interface ContextActionPresentation {
   complete(): void;
   /** Show the refusal in this presentation while it is still live. */
   refuse(error: unknown): void;
+}
+
+/** Borrow the active menu as the owner of a contextual child. The child may
+ * publish only while the originating menu and preparation live. */
+export interface ContextInstrumentHost {
+  readonly signal: AbortSignal;
+  readonly document: Document;
+  /** Publish an eligible child and its scoped key route in one turn. */
+  present(node: HTMLElement, route: (event: KeyboardEvent) => boolean, focus: () => void): void;
+  /** Keep the originating menu usable when a child never obtained valid placement. */
+  refuse(reason: string): void;
+  /** Retire the entire contextual interaction, optionally returning eligible native focus. */
+  close(restoreFocus: boolean): void;
 }
 
 export interface ContextMenuRequest {
@@ -189,11 +204,13 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
   const inputScope = Symbol('context menu');
   const releaseMode = gateway.register<(packet: Input) => 'native' | 'consume'>('context menu surface', (packet, route) => route(packet));
   let retire: (() => void) | undefined;
+  /** The current root's optional child expiry, used by Flint's tab and Drawer commands. */
+  let retireInstrument: (() => void) | undefined;
   owner.addEventListener('abort', releaseMode, { once: true });
 
   /** Capture explicit and discovered controls by qualified ID, then mount the
    * popup for this invocation. A retired or empty request leaves native input. */
-  return function showContextMenu(request: ContextMenuRequest, source: AbortSignal) {
+  function showContextMenu(request: ContextMenuRequest, source: AbortSignal) {
     if (source.aborted || owner.aborted) return false;
     const composed = composeContextControls(request.items ?? [], request.discover?.() ?? []);
     if (!composed.length || source.aborted || owner.aborted) return false;
@@ -222,6 +239,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       root.remove();
       active.abort();
       retire = undefined;
+      retireInstrument = undefined;
       if (restore && held && !source.aborted && !owner.aborted) request.restoreFocus();
     }
     /** Reveal a retained refusal without editing or changing the target. */
@@ -277,6 +295,55 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       return 'consume';
     }
 
+    /** Lend the current menu frame to one optional contextual child. Failure
+     * before publication preserves the ordinary menu, including its Palette. */
+    function openContextInstrument(
+      item: Extract<ContextControl, { kind: 'instrument' }>,
+      parent: Surface,
+      opener: HTMLButtonElement,
+    ) {
+      const events = new AbortController();
+      const lifetime = AbortSignal.any([parent.lifetime, events.signal]);
+      let presented = false;
+      retireInstrument = () => presented ? closeMenu(false) : events.abort();
+      lifetime.addEventListener('abort', () => {
+        if (!presented) retireInstrument = undefined;
+      }, { once: true });
+      const host: ContextInstrumentHost = {
+        signal: lifetime,
+        document,
+        close: closeMenu,
+        refuse(reason) {
+          if (lifetime.aborted || presented) return;
+          publishFailure(parent.node, Error(reason));
+          // A refusal fills the status row in the ordinary menu and can make
+          // the menu taller. Fit its new bounds through the stock placement.
+          placeSurface(parent);
+          events.abort();
+        },
+        present(node, route, focus) {
+          if (lifetime.aborted || presented) return;
+          presented = true;
+          const close = gateway.enter(inputScope, 'context menu surface',
+            ({ event }: Input) => route(event) ? 'consume' : 'native', () => {
+              events.abort();
+              node.remove();
+            });
+          layers.push({ node, events, lifetime, opener, close });
+          opener.setAttribute('aria-expanded', 'true');
+          root.append(node);
+          parent.node.hidden = true;
+          focus();
+        },
+      };
+      try {
+        item.open(host);
+      } catch (error) {
+        events.abort();
+        throw error;
+      }
+    }
+
     /** Append a leaf or a layout group. Provider withdrawal disables retained
      * controls and retires any child draft borrowing that generation. */
     function renderControl(host: Element, item: ContextControl, surface: Surface) {
@@ -294,6 +361,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
         return;
       }
       function closeChild() {
+        retireInstrument?.();
         layers[layers.indexOf(surface) + 1]?.close('superseded');
       }
       if (item.kind === 'action') {
@@ -310,7 +378,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       button.disabled = !!item.unavailable;
       if (item.unavailable) button.setAttribute('aria-description', item.unavailable);
       button.setAttribute('role', 'menuitem');
-      button.setAttribute('aria-haspopup', item.kind === 'children' ? 'menu' : 'dialog');
+      button.setAttribute('aria-haspopup', item.kind === 'children' || item.kind === 'instrument' ? 'menu' : 'dialog');
       button.setAttribute('aria-expanded', 'false');
       button.append(createControlIcon('chevron-right'));
       item.lifetime?.addEventListener('abort', () => {
@@ -323,6 +391,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
           closeChild();
           if (item.kind === 'children') appendSurface(composeContextControls(item.items(), []), button, item.label);
           else if (item.kind === 'panel') appendSurface([], button, item.label, item);
+          else if (item.kind === 'instrument') openContextInstrument(item, surface, button);
         } catch (error) { publishFailure(surface.node, error); }
       }, { signal: surface.events.signal });
       host.append(button);
@@ -400,5 +469,6 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
     try { root.showPopover(); appendSurface(composed); }
     catch (error) { closeMenu(false); throw error; }
     return true;
-  };
+  }
+  return Object.assign(showContextMenu, { closeInstrument: () => retireInstrument?.() });
 }

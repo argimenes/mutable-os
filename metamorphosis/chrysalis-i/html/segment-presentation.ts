@@ -17,8 +17,12 @@ import type { RenderRegistration, RenderSlice } from './standoff-rendering.ts';
 import { createOwnedDrawing, svgNamespace, type DrawingWork } from './owned-drawing.ts';
 import { createOccurrenceGeometry } from './occurrence-geometry.ts';
 import type { RunStyle } from './run-directory.ts';
+import type { FormattingPreview } from './text-view.ts';
 import type { StyleRequest, TextProjection } from './text-projection.ts';
 
+const previewRunKey = 'formatting-preview';
+const previewStrokeKey = Symbol('formatting preview stroke');
+const previewPaintKey = {};
 type Hit = SegmentHit<string | number>;
 interface Binding {
   /** Semantic ID used to read the current anchor after a splice or header change. */
@@ -145,6 +149,115 @@ export function mountSegmentPresentation(source: TextOccurrence) {
   // their final declarations with the installed runs. Resolve extents at that
   // boundary so an intervening text splice cannot obsolete a numeric interval.
   const pendingNative = new Set<string>();
+  /** The live caller can replace one request until either lifetime or its revision ends. */
+  let previewOwner: {
+    revision: number;
+    requested?: FormattingPreview;
+    signal: AbortSignal;
+  } | undefined;
+  /** Effective declaration already installed by this bridge. Omit leaves the source binding intact. */
+  let installedPreview: FormattingPreview | undefined;
+  /** Latest native addition resolved against the borrowed renderer registration. */
+  let previewRun: StyleRequest | undefined;
+  /** Private drawing in the existing SVG. It is never published as authored Segment geometry. */
+  let previewDrawing: ReturnType<typeof createOwnedDrawing> | undefined;
+  function borrowFormattingPreview(revision: number, signal: AbortSignal) {
+    signal.throwIfAborted();
+    if (closed || !editor || saved || previewOwner || revision !== sourceRevision())
+      throw Error('Formatting preview source is unavailable.');
+    const owner = { revision, signal, requested: undefined as FormattingPreview | undefined };
+    previewOwner = owner;
+    signal.addEventListener('abort', () => {
+      if (previewOwner === owner) {
+        previewOwner = undefined;
+        geometry.requestFrame();
+      }
+    }, { once: true });
+    return {
+      replace(effect?: FormattingPreview) {
+        if (closed || signal.aborted || previewOwner !== owner || sourceRevision() !== revision) return;
+        owner.requested = effect;
+        geometry.requestFrame();
+      },
+    };
+  }
+
+  /** Withdraw or install only this interaction's effective run/stroke contribution in Layout.
+   * The provider continues to own authored declarations and the native renderer still owns wrapping. */
+  function reconcileFormattingPreview() {
+    const next = previewOwner && !previewOwner.signal.aborted &&
+      previewOwner.revision === sourceRevision() && !source.provisional?.()
+      ? previewOwner.requested : undefined;
+    if (next === installedPreview) return;
+    const previous = installedPreview;
+    installedPreview = next;
+    if (previous?.kind === 'omit') updatePreviewOmission(previous.segment);
+    if (previewDrawing) {
+      frame.cancel('paint', previewPaintKey);
+      geometry.remove(previewStrokeKey);
+      previewDrawing.dispose();
+      previewDrawing = undefined;
+    }
+    if (previewRun) {
+      previewRun = undefined;
+      pendingNative.add(previewRunKey);
+    }
+    const omitted = next?.kind === 'omit' && bindings.get(String(next.segment));
+    geometry.setPreviewLayout(!!next, !!omitted && 'render' in omitted.registration.provider);
+    if (next?.kind === 'omit') updatePreviewOmission(next.segment);
+    if (next?.kind !== 'add') return;
+    const provider = rendererPort.lookup(next.type)?.provider;
+    if (!provider) return;
+    const span = { start: source.unitAt(next.range.start), end: source.unitAt(next.range.end),
+      sourceStart: next.range.start, sourceEnd: next.range.end };
+    if ('run' in provider) {
+      previewRun = { ...span, style: provider.run };
+      pendingNative.add(previewRunKey);
+    } else if ('render' in provider) {
+      stagePreviewStroke(next, span, provider.render);
+    }
+  }
+
+  /** Reconsider the effective contribution of one still-authored Segment. */
+  function updatePreviewOmission(segment: number) {
+    const key = String(segment);
+    const binding = bindings.get(key);
+    if (!binding) return;
+    if ('render' in binding.registration.provider) {
+      geometry.stage(key, () => currentSpan(binding), binding.registration.provider.placement !== 'none');
+    } else {
+      pendingNative.add(key);
+    }
+  }
+
+  /** Use the registered stroke provider on a private render image. Unlike a
+   * source hit, this image never enters the binding catalogue or geometry feed. */
+  function stagePreviewStroke(
+    effect: Extract<FormattingPreview, { kind: 'add' }>,
+    span: NonNullable<ReturnType<typeof currentSpan>>,
+    render: (slice: RenderSlice, drawing: import('./standoff-rendering.ts').OwnedDrawing) => void,
+  ) {
+    const revision = sourceRevision();
+    const drawingImage = {
+      header: {
+        id: previewRunKey, type: effect.type, document: port.ref.owner ?? '',
+        owner: { kind: 'block' as const, block: port.ref.id }, value: true, meta: {}, order: 0,
+      },
+      segment: { id: previewRunKey, block: port.ref.id, order: 0, anchor: { kind: 'range' as const, ...effect.range } },
+    };
+    const drawing = createOwnedDrawing(overlay, drawingImage, work);
+    previewDrawing = drawing;
+    geometry.stage(previewStrokeKey, () => span, true, () => {
+      frame.enqueue('paint', previewPaintKey, () => {
+        if (closed || installedPreview !== effect || previewDrawing !== drawing || sourceRevision() !== revision)
+          return;
+        const image = geometry.read(previewStrokeKey);
+        if (image.status !== 'pending')
+          drawing.render({ ...drawingImage, ...image, source: origin, revision, coverage: effect.range }, render);
+      });
+    });
+  }
+
   let awaitingNativeMembership = false;
   let installingNative = false;
   function reconcileNativeDeclarations() {
@@ -154,12 +267,16 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     try {
       const changes = new Map<string, StyleRequest | null>();
       for (const key of pendingNative) {
+        if (key === previewRunKey) {
+          changes.set(key, previewRun ?? null);
+          continue;
+        }
         const binding = bindings.get(key);
         const span = binding?.style && currentSpan(binding);
         changes.set(key, span && binding?.style ? { ...span, style: binding.style } : null);
       }
       pendingNative.clear();
-      if (projection.reconcileRunStyles(changes)) geometry.invalidateLayout();
+      if (projection.reconcileRunStyles(changes)) geometry.invalidateLayout(false);
     } finally {
       installingNative = false;
     }
@@ -191,6 +308,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       pendingEffects = undefined;
       apply?.();
       source.prepare();
+      reconcileFormattingPreview();
       reconcileNativeDeclarations();
     },
     failed: port.invalidate,
@@ -222,6 +340,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
   }
 
   function currentSpan(binding: Binding) {
+    if (installedPreview?.kind === 'omit' && installedPreview.segment === binding.id) return;
     const hit = currentHit(binding);
     const coverage = hit && visibleCoverage(hit);
     return (
@@ -454,6 +573,8 @@ export function mountSegmentPresentation(source: TextOccurrence) {
   }
   port.onClose(() => {
     closed = true;
+    previewOwner = undefined;
+    previewDrawing?.dispose();
     pendingNative.clear();
     feed.dispose();
     publications.withdrawAndCloseListeners(() => {});
@@ -551,6 +672,8 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     geometry,
     inspection: {
       surface,
+      ...(!saved && editor && { borrowFormattingPreview }),
+      observeIndependentLayout: geometry.observeIndependentLayout,
       frame: frame.reactions(),
       slice: readCurrentSlice,
       observeCurrent(owner: FrameScope, receive: Parameters<typeof feed.observe>[1]) {

@@ -116,6 +116,7 @@ export function createFlintTabs(
   /** Move selection within this instance and revoke the old occurrence generation. */
   function select(tab: FlintTab) {
     if (active && active !== tab) {
+      showMenu.closeInstrument();
       active.view.annotationDrawer?.close();
       active.layout.hidden = true;
     }
@@ -163,7 +164,7 @@ export function createFlintTabs(
             virtualizeDocument: true,
             retainPanePosition: true,
             annotationDrawer,
-            bindTextSurface: surface => bindFlintContextMenu(ctx, lease, surface, element, showMenu),
+            bindTextSurface: (surface, inspection) => bindFlintContextMenu(ctx, lease, surface, element, showMenu, inspection),
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
@@ -465,6 +466,7 @@ export function createFlintTabs(
   };
 
   return {
+    closeContextInstrument: showMenu.closeInstrument,
     instance,
     bindingControls,
     restoreTabs,

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Preview: ../../ontology/glossary.md#term-preview.
+     Geometry demand: ../../ontology/glossary.md#term-geometry-demand.
+     Scalar gaps are zero-based in the source Block at its eligible revision.
+     Physical boxes are occurrence pixels projected to viewport CSS pixels in Measure. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="AnnotationDialI-DesignResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="OVID-I-002" phase="design-review">
+  <semanticate:baseline role="accepted-main-and-source" revision="d6343d78a57d83f366b990159323784869fd06ba"/>
+  <semanticate:baseline role="reviewed-ovid-design-and-documentary-parent" revision="833e92b0d063b1d653ae139336cfdf1e45dded35"/>
+  <semanticate:baseline role="accepted-pivot-assessment" revision="383df38a7888ad04d9831fa0d845e44f40099636"/>
+  <semanticate:baseline role="accepted-palette-executable" revision="8f7883df84e29c2f02d4be6401a08ffe52b8c53f"/>
+  <semanticate:baseline role="accepted-drawer-executable" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae"/>
+  <semanticate:baseline role="accepted-caching-executable" revision="fb54c3cadd11c0e8561a6ed4f398fcf551d97221"/>
+  <semanticate:acknowledgement id="AnnotationDialI-Receipt" inResponseTo="OVID-I-002">
+    <semanticate:authority>OVID-I-002 accepts the architectural findings of the reviewed Ovid design and realigns the first practical scope to Annotation Dial I. It authorises design and documentary work.</semanticate:authority>
+    <semanticate:record>Local and remote main and reviewed branches matched the pins. The original Ovid review differs from accepted main only by its three documentary artifacts. Its qualification proposal stays historical. The new review preserves those files as its parent and does not integrate proposed work.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="AnnotationDialI-Reading" inResponseTo="OVID-I-002">
+    <semanticate:meaning>The Dial expresses eligible author actions through a neutral-centred annulus, tied to the exact selected Text occurrence. During exploration the native Text really reflows and the Dial holds its hit positions. A preview may show either adding or withdrawing the exact admitted format. Hover, navigation and disclosure are presentation effects. Only a deliberate confirmation reaches the existing command owner.</semanticate:meaning>
+    <semanticate:meaning>Stock invocation, formatting, input ownership, history and manual Save remain established. Radial presentation, authentic temporary formatting and the placement/withdrawal handshake require design. Caret-only scope, the first ring inventory, constrained fallback and renderer additions await disposition. The stock Annotations… Drawer is the competing Annotation Manager. Pivot scope is preserved while its construction is shelved.</semanticate:meaning>
+  </semanticate:interpretation>
+
+  <algorithmica:expression id="AnnotationDialI-Stock" phase="AS-IS" role="source-trace">
+    <algorithmica:notation><![CDATA[
+on StockContextGesture(event, surface: TextSurface, lease: Resource):
+  [S1] bindFlintContextMenu captures native selection or exact pointer hit
+       captureInvocation(lease, surface.editor.target, input, surface.signal)
+       offer current stock Palette if actual selection admitted
+       if eligible parent: bind current Grid/Tabs registration to separate container capture
+  [S2] on Palette action: require visible exact source and captured lease epoch/revision
+       toggleInkFormatting -> exactFormattingMark -> canonical add/remove (Property or Segment)
+  [S3] on older preview request via TextSurface.preview:
+       lease CSS Highlight DOM Ranges for the caller's scalar intervals
+       release only those Ranges on explicit clear or occurrence withdrawal
+  [S4] on canonical format change:
+       stageHit / reconcileNativeDeclarations -> reconcileRunStyles in Layout
+       invalidate affected native metric geometry when outcomes change
+       measure shared fragments -> presentChangedSegments for registered SVG strokes
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="S1 S2" status="source-established-and-palette-qualified" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L140" meaning="The stock selection and its eligible structural parent are independently captured. Qualified existing action behaviour does not imply a radial presenter."/>
+    <algorithmica:annotation scope="S3" status="source-established" ref="../../chrysalis-i/html/text-view.ts#L473" meaning="Highlight ranges own their lifetime but carry no native weight/face or exact stroke removal."/>
+    <algorithmica:annotation scope="S4" status="source-established" ref="../../chrysalis-i/html/segment-presentation.ts#L150" meaning="The single occurrence owns the real runs, geometry and SVG. Existing publication consumes authored bindings; the preview integration is proposed."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="AnnotationDialI-Admit" phase="TO-BE" role="candidate-design">
+    <algorithmica:notation><![CDATA[
+procedure OfferDial(menu, capturedInvocation, exactSurface, activeDocument)
+    -> Presented | OrdinaryMenu(reason) | Withdrawn:
+  [I1] require explicit Dial selection and eligible nonempty native interval
+       require exact owning Document, occurrence, epoch/revision and non-IME input
+       options = three shared format actions and optional admitted Grid composer
+       bind the registered composer to its exact eligible parent capture
+  [I2] raw = requestFragments(existingFrame, equal gaps at captured directed head)
+       image = await current eligible placement Measure
+       if source or menu generation withdrawn: release raw; return Withdrawn
+       if exact unambiguous head, viewport clipping and fit cannot be proved:
+           release raw; retain stock menu and report reason
+           return OrdinaryMenu(reason)
+  [I3] present the stock contextual radial child centred on the exact head
+       enter one local menu input mode; focus first eligible action; preview = absent
+       return Presented
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="I1" status="source-anchored-proposal" ref="../../semantica/revisions/context-menu-i.xml#ContextMenuInvocationIdentity" meaning="Capture actual selected-text source, and independently qualify structural composer target. A caret-only invitation is a separate proposed scope."/>
+    <algorithmica:annotation scope="I2 I3" status="proposed" ref="../../chrysalis-i/html/text-view.ts#L34" meaning="Borrow exact inspection from its mounted owner. Fit is a presentation prerequisite. Unknown, clipped or ambiguous geometry yields the real rectangular fallback while source remains eligible."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="AnnotationDialI-Preview" phase="TO-BE" role="candidate-design">
+    <algorithmica:notation><![CDATA[
+procedure Explore(activeDial, offeredOption, deliberateInput)
+    -> Held | PreviewPending | Withdrawn:
+  [E1] require exact current mode, capture and eligible visible option
+       begin or continue hold of current centre and visible hit regions
+       if active option and eligible effect unchanged: return Held
+  [E2] plan = shared read-only toggle intent(exact type, original scalar range, source version)
+       // Existing exact match gives an omit-Segment plan.
+       // Existing admitted character placement on add gives a typed range.
+       composer or neutral choice has no format plan
+       replace latest owner-local request with plan or clear
+  [E3] in existing Layout, if exact owner, preview turn and source still eligible:
+       reconcile effective Bold/Italic declarations in existing native runs
+       for blue Underline reconcile one temporary effective SVG demand or omission
+       keep existing authored binding and independently restore authored gutter basis on clear
+       fence unresolved native damage; Measure and Paint through the same occurrence
+  [E4] on coherent geometry for expected preview turn: keep held Dial centre
+       on passage through neutral region: clear owned effect; keep hold
+       on actual end of exploration: clear, then await one eligible settled image
+       if independently invalidated, or current safe fit cannot be established: close and release
+       else: reproject from current exact image and release hold
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="E1 E2" status="proposed" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L43" meaning="Use the same exact-match rule as authoritative toggles. An omit can remain visibly masked by a distinct authored effect."/>
+    <algorithmica:annotation scope="E3" status="requires-narrow-renderer-change" ref="../../semantica/revisions/emergence-ic2-final.xml#CollectivePresentationCoherence" meaning="One effective contribution in existing native runs or SVG. Ordinary stroke high-water gutter persistence needs a reversible preview component; current raw fragment demand supplies no such operation."/>
+    <algorithmica:annotation scope="E4" status="proposed-with-source-discriminator" ref="../../chrysalis-i/html/occurrence-geometry.ts#L204" meaning="A geometry generation does not identify its cause. Pair the installed preview turn with explicit current source and placement checks. Independent layout invalidation wins over a pending preview. Unknown unsafe placement withdraws."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="AnnotationDialI-InputAndDispatch" phase="TO-BE" role="candidate-design">
+    <algorithmica:notation><![CDATA[
+on trusted deliberate pointer movement in current Dial:
+  [N1] enter pointer mode; explore the eligible hit in held geometry
+       neutral motion clears only the preview
+on Arrow while Dial owns input and IME is inactive:
+  [N2] enter keyboard mode; Left/Right wraps eligible slots in the active ring
+       Up/Down enters/leaves eligible outer ring only if approved and placed
+       stationary pointer does not replace keyboard active option
+on Enter or explicit button activation:
+  [C1] resolve one eligible action in the exact current Dial capture
+       claim one dispatch; block native duplicate activation and stale callback
+       withdraw preview request; revalidate source and exact bound action
+       if registered composer: return to existing composer with its own scoped Apply
+       else: dispatch existing native action; on success close Dial
+       on refusal use current eligible status or close if source withdrawn
+on Escape, Tab departure, outside intent, competing Drawer, Document/source retirement:
+  [C2] withdraw local effects, candidate and held geometry, frame and input mode
+       preserve independently chosen focus destination
+       restore native input only when Dial held it and exact source still eligible
+       restore captured offsets only at the same eligible revision
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="N1 N2 C2" status="proposed" ref="../../semantica/revisions/emergence-iia.xml#ModeScopedInputEligibility" meaning="One local mode and one shared active option; scoped disposal preserves native typing and IME. Tab exits to the eligible original input if the Dial owned focus."/>
+    <algorithmica:annotation scope="C1 C2" status="source-anchored-proposal" ref="../../semantica/revisions/context-menu-i.xml#ContextMenuScopedLifetime" meaning="Release presentation effects and command interests by exact owner. Native writer and its receipt retain their own boundary. Delayed animation cannot admit a command."/>
+  </algorithmica:expression>
+
+  <semanticate:record>Algorithmica makes three independent comparisons visible: original invocation versus current native authority, expected preview turn versus independent placement invalidation, and preview owner versus writer. The qualified Palette witness establishes existing action binding and native admission. It does not establish the proposed Dial, reversible preview gutter or scope arbitration. The visual specimen, evidence matrix and work accounts carry the rationale and open implementation constraints.</semanticate:record>
+  <semanticate:proposal id="AnnotationDialI-FirstSlice" inResponseTo="AnnotationDialI-Reading">
+    <semanticate:outcome>Review a selected-range, stock one-ring Dial with authentic preview of Bold, Italic and Underline and an eligible Grid composer choice. Use the native selection head, no-offset fallback, local frame and scoped focus. Preserve the option to review a minimal outer ring separately.</semanticate:outcome>
+    <semanticate:record>Admit only the narrow renderer changes necessary for truthful occurrence-local formatting, including the reversible effective gutter. Use two stock witness families, contextual authoring and coherence/economy, under their own explicit qualification authority.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:fulfilment id="AnnotationDialI-Delivery" inResponseTo="OVID-I-002" state="delivered">
+    <semanticate:outcome>Design, in-situ specimen, Algorithmica, proposed roadmap and register realignment and two-family qualification proposal are submitted on review/annotation-dial-i-design.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/specimen.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/specimen.svg"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/review.smp"/>
+    <semanticate:artifact path="metamorphosis/specifications/metamorphic-interface/roadmap.md"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+    <semanticate:artifact path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="AnnotationDialI-DocumentaryScope" inResponseTo="AnnotationDialI-Delivery" state="observed" locator="design.md#source-correspondence-and-proposed-capabilities">
+    <semanticate:record>Source correspondence, visual artefact and document structure were checked. Mounting, timing, work and live preview results remain unqualified. Prior Ovid evidence and proposal remain reachable at 833e92b0d063b1d653ae139336cfdf1e45dded35.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:review-request id="AnnotationDialI-HumanApprovalII" inResponseTo="OVID-I-002" authority="HumanArchitect">
+    <semanticate:record>Decide the initial ring and registered composer choice, whether caret-only belongs later, and whether the proposed head-centred placement and stock fallback are acceptable. Review the scoped add/omit mechanism, reversible underline spacing and close-on-external-change policy. Grant Human Approval II only for the agreed design. Authorise the two exact qualification families explicitly and separately.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>
