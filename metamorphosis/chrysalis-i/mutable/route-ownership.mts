@@ -56,6 +56,13 @@ export function createRouteOwnership() {
       (owner.routes.has(route.id) || membership?.has(route.id) === true);
   }
 
+  /** Read one exact bound route under the current grant, without reserving it. */
+  function readAdmittedBoundRoute(grant: ApplicationGrant, cabinet: PreparedCabinet, id: string) {
+    const owner = authenticate(grant);
+    const route = cabinet.workspace.getResourceRoute(id);
+    if (isBoundRouteAdmittedToGrant(route, owner, admitted.get(grant))) return route;
+  }
+
   /** Read detached bound routes the exact live grant can address in the
    * selected Cabinet. Resolves only assigned or admitted IDs and makes no
    * reservations, file reads or changes to Workspace membership. */
@@ -223,5 +230,5 @@ export function createRouteOwnership() {
       cabinet.workspace.removeResourceRoute(id, owner);
     }
   }
-  return { bindHost, reserve, readAdmittedBoundRoutes, abandonRoute, abandonRoutes };
+  return { bindHost, reserve, readAdmittedBoundRoute, readAdmittedBoundRoutes, abandonRoute, abandonRoutes };
 }

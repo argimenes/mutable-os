@@ -16,7 +16,7 @@ export const knowledgeReferenceBatchLimit = 100;
  * participation sources. Entity writes and historical confirmation capture participation. */
 export function createCabinetKnowledgeAccess(
   transport, current, readParticipation = () => undefined,
-  { lifetime = transport.signal, beforeNotice } = {},
+  { lifetime = transport.signal, beforeNotice, readEntityObservations, onReadUnavailable } = {},
 ) {
   const notices = createKnowledgeObservation();
   // The high-water sequence describes the accepted notice stream in this
@@ -28,7 +28,7 @@ export function createCabinetKnowledgeAccess(
     if (!activation || activation.root !== event.root || activation.signal.aborted ||
         !Number.isSafeInteger(event.sequence) || event.sequence <= (observedSequence.get(activation.signal) ?? 0)) return;
     observedSequence.set(activation.signal, event.sequence);
-    beforeNotice?.(event);
+    beforeNotice?.(event, activation);
     notices.publish(event);
   });
   if (lifetime.aborted) stop();
@@ -52,6 +52,7 @@ export function createCabinetKnowledgeAccess(
       check();
       signal?.throwIfAborted();
       acquisition ??= transport.call('knowledge-acquire', { root: activation.root, role }).catch(error => {
+        if (eligible()) onReadUnavailable?.(activation);
         acquisition = undefined;
         throw error;
       });
@@ -68,7 +69,14 @@ export function createCabinetKnowledgeAccess(
       const writes = ['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim',
         'knowledge-standoff-write', 'knowledge-standoff-refresh', 'knowledge-inquiry-write'].includes(op);
       const readScope = signal ? AbortSignal.any([owner, signal]) : owner;
-      const result = await transport.call(op, { root: activation.root, ticket, ...request }, writes ? undefined : readScope);
+      let result;
+      try {
+        result = await transport.call(op, { root: activation.root, ticket, ...request }, writes ? undefined : readScope);
+      } catch (error) {
+        if (!readScope.aborted && (!writes || error?.code === 'unavailable'))
+          onReadUnavailable?.(activation);
+        throw error;
+      }
       // A committed operation can acknowledge after acquisition retirement.
       // Only the outgoing owner receives the receipt, and it cannot republish.
       if (!writes) check();
@@ -114,9 +122,11 @@ export function createCabinetKnowledgeAccess(
           const diagnostic = await transport.call('knowledge-status', { root: activation.root });
           check();
           signal?.throwIfAborted();
+          if (diagnostic.status === 'unavailable') onReadUnavailable?.(activation);
           return diagnostic;
         } catch (error) {
           signal?.throwIfAborted();
+          if (eligible()) onReadUnavailable?.(activation);
           return { status: 'unavailable', message: error.message };
         }
       },
@@ -124,20 +134,25 @@ export function createCabinetKnowledgeAccess(
        * names a local Entity. A qualified target keeps its own Cabinet. Physical
        * requests contain at most 100 distinct local identities. */
       /* <site id="knowledge.resolve-authored-entity-reference" contributes="assertion:SemanticReferentIdentity assertion:DerivedReferenceDiagnostics"/> */
-      async resolveReferences(targets, signal) {
+      async resolveReferences(targets, signal, { evidence = 'current' } = {}) {
         // Keep each qualified identity stable while admission or a shared
         // worker awaits transport. The caller still owns its input objects.
         const requested = Array.from(targets, target =>
           isCabinetKnowledgeTarget(target, 'entities') ? { ...target } :
             typeof target === 'string' ? target : undefined);
         const needsCabinet = requested.some(target => isLocalEntityGuid(target) || isCabinetKnowledgeTarget(target, 'entities'));
-        const { cabinet } = needsCabinet ? await acquireTicket(signal) : {};
+        const grant = needsCabinet ? await acquireTicket(signal) : undefined;
+        const cabinet = grant?.cabinet;
         const qualified = requested.map(target => qualifyEntityReference(target, cabinet));
         const ids = [...new Set(qualified.filter(target => target && target.cabinet === cabinet).map(target => target.id))];
         const retrieve = (keys, scope) => retrieveEntityReferences(cabinet, keys, scope);
-        const records = ids.length && shareEntityReferences
-          ? await shareEntityReferences(ids, signal ?? owner, retrieve)
-          : await retrieve(ids, signal);
+        const interest = signal ? AbortSignal.any([signal, owner]) : owner;
+        const readGaps = (keys, scope) => shareEntityReferences
+          ? shareEntityReferences(keys, scope, retrieve) : retrieve(keys, scope);
+        const records = !ids.length ? new Map() : readEntityObservations && shareEntityReferences
+          ? await readEntityObservations({ activation, grant, ids, interest, evidence, readGaps })
+          : await readGaps(ids, interest);
+        interest.throwIfAborted();
         return qualified.map(target => {
           if (!target) return { status: 'unqualified' };
           if (target.cabinet !== cabinet) return { status: 'unavailable' };

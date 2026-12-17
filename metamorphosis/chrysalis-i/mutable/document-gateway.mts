@@ -5,7 +5,11 @@
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — active scope of relative filenames.
  */
 import type { ApplicationContext, ApplicationDefinition, AuthorityManagedService, ServiceBorrow } from '@metamorphosis/chrysalis-i1/desktop';
-import type { ParticipantResources, ResourceClient, ResourceAcquisition } from './resource-contracts.mts';
+import type { ParticipantResources, ResourceClient, ResourceAcquisition, DocumentMembershipRequest, DocumentMembershipCursor, DocumentMembershipPage } from './resource-contracts.mts';
+
+import type { KnowledgeInspection, KnowledgeReader, KnowledgeTarget } from './knowledge-contracts.mts';
+import { graphRead } from './graph-gateway.mjs';
+import { entityReferenceKey, qualifyEntityReference } from '../media/knowledge-reference.mjs';
 
 export const documentAccess = 'mutable/document-access@1';
 
@@ -57,6 +61,13 @@ export function createDocumentGateway(resources: ParticipantResources):
           const descriptions = describeDocumentRoutes(grant);
           signal.throwIfAborted();
           return descriptions;
+        },
+      }),
+      ...(resources.readDocumentMembership && {
+        readDocumentMembership(requester, request, lifetime, check) {
+          signal.throwIfAborted();
+          if (requester !== grant) throw Error('Document association belongs to another Application');
+          return deliver(resources.readDocumentMembership!(grant, request, AbortSignal.any([signal, lifetime]), check));
         },
       }),
       async borrowBlockSource(receiver, source, lifetime) {
@@ -137,4 +148,69 @@ export function requireDocumentGateway(context: ApplicationContext): Participant
   const resources = context.service(documentAccess) as ParticipantResources | undefined;
   if (!resources) throw Error('Document Gateway unavailable');
   return resources;
+}
+
+export type DocumentAssociationPage =
+  | Exclude<DocumentMembershipPage, { status: 'current' }>
+  | (Omit<Extract<DocumentMembershipPage, { status: 'current' }>, 'next'> & {
+      /** Current source cursor qualified by the caller's exact route and Document. */
+      next?: { route: string; document: DocumentMembershipRequest['document']; position: DocumentMembershipCursor };
+      /** Distinct qualified Graph targets in page order. */ targets: readonly KnowledgeTarget[];
+      /** Independently observed Graph outcomes at the corresponding target positions. */
+      fields: readonly KnowledgeInspection[];
+    });
+
+/** Read Entity metadata for one eligible Document membership page. The calling
+ * Instrument separately borrows its Graph ticket and Document route. Returned
+ * membership is fenced again after Graph work, even if every field resolved. */
+export async function readAssociatedEntities(
+  context: ApplicationContext, request: DocumentMembershipRequest, lifetime: AbortSignal = context.signal,
+): Promise<DocumentAssociationPage> {
+  const scope = new AbortController();
+  const signal = AbortSignal.any([context.signal, lifetime, scope.signal]);
+  signal.throwIfAborted();
+  try {
+    const reader = context.service(graphRead, signal) as KnowledgeReader | undefined;
+    const documents = requireDocumentGateway(context);
+    if (!reader?.referenceCabinet || !reader.resolveReferences || !documents.readDocumentMembership)
+      return { status: 'unavailable' as const };
+    // Capture the request before ticket admission can yield to mutable caller state.
+    const captured = structuredClone(request);
+    let cabinet;
+    try { cabinet = await reader.referenceCabinet(signal); }
+    catch (error) {
+      signal.throwIfAborted();
+      if (!error || typeof error !== 'object' || !('code' in error) || error.code !== 'unavailable') throw error;
+      return { status: 'unavailable' };
+    }
+    const page = await documents.readDocumentMembership(context.grant, captured, signal);
+    if (page.status !== 'current') return page;
+    const distinct = new Map<string, KnowledgeTarget>();
+    let coverage = page.coverage;
+    for (const { value } of page.references) {
+      const target = qualifyEntityReference(value, cabinet);
+      if (!target) { coverage = 'partial'; continue; }
+      const key = entityReferenceKey(target, cabinet);
+      if (key !== undefined) distinct.set(key, target);
+    }
+    const targets = [...distinct.values()];
+    let fields: readonly KnowledgeInspection[] = [];
+    if (targets.length) {
+      try { fields = await reader.resolveReferences(targets, signal, { evidence: 'observed' }); }
+      catch (error) {
+        signal.throwIfAborted();
+        if (!error || typeof error !== 'object' || !('code' in error) ||
+            (error.code !== 'unavailable' && error.code !== 'changed')) throw error;
+        fields = targets.map(() => ({ status: 'unavailable' }));
+      }
+      const checked = await documents.readDocumentMembership(context.grant, captured, signal, page.observation);
+      if (checked.status !== 'current') return checked;
+    }
+    signal.throwIfAborted();
+    const next: { route: string; document: typeof captured.document; position: DocumentMembershipCursor } | undefined =
+      page.next && { route: captured.route, document: captured.document, position: page.next };
+    return { ...page, coverage, next, targets, fields };
+  } finally {
+    scope.abort();
+  }
 }

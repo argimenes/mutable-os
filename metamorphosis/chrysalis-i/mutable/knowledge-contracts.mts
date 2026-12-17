@@ -144,8 +144,11 @@ export interface KnowledgeReader {
   inspect?(kind: RecordFamily, target: string | KnowledgeTarget, signal?: AbortSignal,
     source?: 'codex/claim-reference' | 'codex/trait-reference' | 'codex/meta-relation-reference',
     savedSourcePage?: number): Promise<KnowledgeInspection>;
-  /** Resolve authored Entity references with this provider's scope and qualification policy. */
-  resolveReferences?(targets: Iterable<string | KnowledgeTarget>, signal?: AbortSignal): Promise<readonly KnowledgeInspection[]>;
+  /** Resolve authored Entity references under this provider's scope. Explicit
+   * observed evidence permits eligible settled display metadata. Current
+   * evidence (the default) goes through the ordinary authoritative read. */
+  resolveReferences?(targets: Iterable<string | KnowledgeTarget>, signal?: AbortSignal,
+    options?: { evidence?: 'observed' | 'current' }): Promise<readonly KnowledgeInspection[]>;
   /** Return detached entity snapshots by identifier. Unresolved IDs have undefined values. */
   resolve(
     ids: Iterable<string>,
