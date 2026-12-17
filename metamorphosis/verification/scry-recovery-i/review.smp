@@ -6,7 +6,7 @@
 <semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
     xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
     id="ScryRecoveryI-DesignResponse" protocol="Semanticate-IV-draft"
-    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-I-002-A" phase="design-review">
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-I-003" phase="construction-review">
   <semanticate:baseline role="verified-local-and-remote-main" revision="97412337ba7eff5f71f131a5291962d7f09f150a"/>
   <semanticate:baseline role="prior-native-link-and-supersession-evidence" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b"/>
   <semanticate:baseline role="role-admission-and-equivalent-receipt-tested-executable" revision="29b1f66f8be007a3678bf683844f81f10887b61b"/>
@@ -142,6 +142,49 @@ HistoricalQualification(capability, oldRevision)
     <semanticate:witness ref="evidence:EmergenceIIICCardexChrome" revision="ab95b63f8deed89e65f9e98e2b8e74b2f9f90865" locator="../emergence-iii-c/evidence/profiles.json"/>
   </semanticate:proposal>
   <semanticate:review-request id="ScryRecoveryI-HumanApprovalII" inResponseTo="SCRY-RECOVERY-I-002-A" authority="HumanArchitect">
+    <semanticate:record>The preceding design request retains its original review provenance. See ScryRecoveryI-ConstructionAuthority below for the Human Architect’s decision.</semanticate:record>
     <semanticate:record>Decide Human Approval II for the first-slice interaction, contextual launch and placement, creation-only permission and Desktop-session receipt recovery. Review the proposed repertoire destinations and unresolved follow-on design choices. Decide authorisation of the carried-forward qualification budget separately. Construction and qualification follow their explicit approvals.</semanticate:record>
+  </semanticate:review-request>
+  <semanticate:baseline role="approved-amended-design" revision="ded59f3c044dfce24cd0febc45c7d2be59adf798"/>
+  <semanticate:baseline role="tested-executable" revision="c2e5633b4f254d53fe0edf6e802dd166160c5ca8"/>
+  <semanticate:acknowledgement id="ScryRecoveryI-ConstructionAuthority" inResponseTo="SCRY-RECOVERY-I-003">
+    <semanticate:authority>Human Approval II approved the amended design with explicit abandonment of a settled unconfirmed operation. The Human Architect separately authorised the bounded stock journey, focused controls and one lost-acknowledgement control. Commission SHA-256 857b090899efb4a2d7d7eee0624abd068c6c56657b0e3331e5b9dc65192452c4.</semanticate:authority>
+    <semanticate:record>The original design response, repertoire correspondence and specimen stay traceable through the approved design revision. The first production candidate is the tested executable above. Independent review and Human Approval III are pending.</semanticate:record>
+  </semanticate:acknowledgement>
+  <algorithmica:expression id="ScryRecoveryI-InstalledCadence" phase="AS-BUILT" role="caller-authority-and-settlement">
+    <algorithmica:notation><![CDATA[
+[S1] Flint capture(owner, Block, mount, directedGaps, epoch, revision)
+       → launch hidden contextual Scry pinned to Flint
+       → checked Measure(head) → borrowed Context Menu child in Paint.
+
+[S2] Cabinet reader → bounded detached page → nominate(qualifiedKey, intent).
+     Explicit Link → exact current Entity under read authority
+       → confirm same intent and exact Flint capture → one native Mention receipt.
+
+[S3] Confirm creation → freeze(request, EntityID, operationID, origin, expectedAbsence)
+       → authenticated creation-only Gateway acquisition → existing EntityWriter
+       → host participation and ledger → authoritative receipt or uncertain outcome.
+
+[S4] Retire source → release child, focus scope, preview, geometry and read interest.
+     Pending Graph outcome → live authenticated receiver → detached recovery slot.
+     Confirmed + same original intent/source → ordinary Link.
+     Confirmed + retired source → recover with fresh nomination and explicit Link.
+     Unconfirmed → explicit equivalent retry with original request and origin.
+     Settled unconfirmed + informed Abandon → remove matching client slot.
+
+[S5] Native Mention receipt, manual Save and indexed discovery each retain their own authority.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="S1" status="source-established" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L226" meaning="ContextMenuInvocationIdentity and ContextMenuScopedLifetime govern the originating offer."/>
+    <algorithmica:annotation scope="S2 S5" status="observed-and-source-established" ref="../../chrysalis-i/mutable/providers/scry-operations.mts#L43" meaning="FaithfulReferenceAuthorship and DocumentReferentialIndependence keep the qualified referent and native writer distinct."/>
+    <algorithmica:annotation scope="S3" status="observed-and-source-established" ref="../../chrysalis-i/mutable/graph-gateway.mjs#L198" meaning="GatewayParticipationAuthority preserves exact unforgeable Application admission and reuses the existing host and server-side receipt."/>
+    <algorithmica:annotation scope="S4" status="observed-and-source-established" ref="../../chrysalis-i/mutable/providers/scry-context.mts#L64" meaning="The universal service lifetime delivers through the still-live authenticated receiver. UncertainMutationContinuity informs the detached operation slot and immutable retry. Local abandonment leaves the independent Graph outcome eligible for inspection."/>
+  </algorithmica:expression>
+  <semanticate:review-request id="ScryRecoveryI-HumanApprovalIII" inResponseTo="SCRY-RECOVERY-I-003" authority="HumanArchitect">
+    <semanticate:record>The qualification evidence covers the bounded stock journey and distinct lost-acknowledgement recovery control. Human Approval III requires independent review of the tested executable, evidence and the scoped receipt receiver described in the walkthrough.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/construction.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/evidence/browser.json"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/evidence/focused.tap"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/evidence/existing-link.png"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/evidence/create-and-link.png"/>
   </semanticate:review-request>
 </semanticate:response>

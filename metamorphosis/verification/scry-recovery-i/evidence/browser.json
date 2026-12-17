@@ -1,0 +1,80 @@
+{
+  "closedTyping": {
+    "insertedScalars": 1,
+    "knowledgeRequests": 0,
+    "contextualPanels": 0
+  },
+  "existingLink": {
+    "detachedHomonyms": 2,
+    "search": "Leonardo",
+    "source": "he waited",
+    "chosen": {
+      "cabinet": "454e378e-0de1-4183-a882-0cbafc434e7d",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "b2e12f9f-00a5-4cf9-a29d-62f6b2b633aa"
+    },
+    "directedCancellation": true,
+    "explicitConfirmation": true
+  },
+  "createAndLink": {
+    "confirmed": "ad81295f-8b12-4cf1-85bf-29bfcc32014e",
+    "nativeReferences": [
+      {
+        "id": "p1",
+        "target": {
+          "cabinet": "454e378e-0de1-4183-a882-0cbafc434e7d",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "b2e12f9f-00a5-4cf9-a29d-62f6b2b633aa"
+        },
+        "phrase": "he waited"
+      },
+      {
+        "id": "p2",
+        "target": {
+          "cabinet": "454e378e-0de1-4183-a882-0cbafc434e7d",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ad81295f-8b12-4cf1-85bf-29bfcc32014e"
+        },
+        "phrase": "the painter"
+      }
+    ],
+    "preservedWording": true,
+    "undoKeptCanonicalEntity": true,
+    "redoRetainedMentionIdentity": true,
+    "manualSaveAndReopen": true
+  },
+  "sourceWithdrawal": {
+    "heldConfirmed": "8c1fd785-838a-4f6d-9dec-a18318f26e98",
+    "stalePassage": "the collector",
+    "staleMentions": 0,
+    "freshPassage": "the donor",
+    "submissions": 1
+  },
+  "lostAcknowledgement": {
+    "operationId": "9ce39f2d-267f-4090-a6e6-555d52c96bcf",
+    "sameOriginalParticipation": true,
+    "canonicalEntity": "d1690b95-2066-45e8-a11f-664d09179184",
+    "equivalentSubmissions": 2,
+    "canonicalRecords": 1,
+    "freshExplicitLink": true
+  },
+  "observed": {
+    "executable": "c2e5633b4f254d53fe0edf6e802dd166160c5ca8",
+    "browser": "159.0.8154.59",
+    "viewportCssPixels": [
+      1440,
+      950
+    ],
+    "entityWrites": 4,
+    "entityWriteResponses": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "pageErrors": []
+  }
+}
