@@ -32,6 +32,7 @@ const report = {};
 let holdNoticeFor, holdPublication, resources, prepared, host, service, identity, index;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const evidence = { evidence: 'observed' };
+const qualifyCorrection = process.argv.includes('--delivery-correction');
 const markType = 'legacy/entity-reference@1';
 
 /** Keep an authentic completed reply blocked on its original transport interest. */
@@ -145,8 +146,9 @@ try {
   const readerA = left.service(graphRead), peer = right.service(graphRead);
   const readerB = reconciler.service(graphReconcile);
   const writer = author.service(graphWrite).entityWriter;
-  const commit = (id, name, expected = null) =>
-    writer.write('entities', { id, name }, { operationId: randomUUID(), expected, origin: writer.captureOrigin() });
+  const commit = (id, name, expected = null, description) =>
+    writer.write('entities', description === undefined ? { id, name } : { id, name, description },
+      { operationId: randomUUID(), expected, origin: writer.captureOrigin() });
   const read = (label, reader, targets, signal, policy = evidence) => {
     logical.push({ label, targets: targets.map(target => target.id), policy: policy.evidence });
     return reader.resolveReferences(targets, signal, policy);
@@ -347,10 +349,71 @@ try {
   reopened.release(true);
   rightClient.release(true);
 
+  if (qualifyCorrection) {
+    // Prepare ordinary byte pressure before holding any notice. No mutation
+    // during pressure can create a notice gap or invalidate the target.
+    const padding = [];
+    for (let i = 0; i < 24; i++)
+      padding.push((await commit(randomUUID(), 'Pressure ' + i, null, 'x'.repeat(30000))).target);
+    const subject = await commit(randomUUID(), 'Eviction subject');
+    const baseReads = physical.length;
+    const baseNotices = admittedNotices.length;
+    const missA = holdResponse(subject.target.id);
+    const oldPending = read('eviction older A', readerA, [subject.target]).then(
+      rows => ({ status: rows[0].status, revision: rows[0].record?.revision }),
+      error => ({ status: error.code ?? error.name }));
+    const [original] = await missA.entered.promise;
+    holdNoticeFor = subject.target.id;
+    const next = await commit(subject.target.id, 'Eviction newer observation', original.revision);
+    const [newer] = await read('eviction newer B', readerB, [subject.target]);
+    assert.equal(newer.record.revision, original.revision + 1);
+    assert.equal(newer.record.revision, next.revision);
+    const [cached] = await read('eviction verify initially retained', readerB, [subject.target]);
+    assert.equal(cached.record.revision, next.revision);
+    assert.equal(physical.length - baseReads, 2);
+
+    const admitted = await read('eviction ordinary byte pressure', readerB, padding);
+    assert.ok(admitted.every(row => row.status === 'resolved'));
+    const estimatedCharge = admitted.reduce((sum, row) => sum + 3 * JSON.stringify(row.record).length + 256, 0);
+    assert.ok(estimatedCharge > 2 * 1024 * 1024);
+    assert.equal(physical.length - baseReads, 3);
+    const evictionProof = holdResponse(subject.target.id);
+    const probeInterest = new AbortController();
+    const probe = read('eviction observed lookup must miss', readerB, [subject.target], probeInterest.signal)
+      .then(rows => ({ status: rows[0].status }), error => ({ status: error.name === 'AbortError' ? error.name : error.code ?? error.name }));
+    const [readAfterPressure] = await Promise.race([evictionProof.entered.promise,
+      probe.then(outcome => assert.fail('Lookup settled before authentic eviction proof: ' + outcome.status))]);
+    assert.equal(readAfterPressure.revision, next.revision);
+    assert.equal(physical.length - baseReads, 4);
+
+    missA.release.resolve();
+    const outward = await oldPending;
+    assert.equal(physical.length - baseReads, 4);
+    assert.equal(admittedNotices.length, baseNotices);
+    assert.equal(heldNotices.length, 1);
+    assert.equal(resources.knowledgeActivation.signal, activation);
+    assert.ok(!readerA.lifetime.aborted && !readerB.lifetime.aborted);
+    probeInterest.abort();
+    assert.equal((await probe).status, 'AbortError');
+    evictionProof.release.resolve();
+    report.eviction = {
+      originalRevision: original.revision, newerRevision: next.revision, outward,
+      pressureRows: admitted.length, estimatedCharge, evictionProvedByPhysicalMiss: true,
+      physicalReads: physical.slice(baseReads), additionalReadsAtDelivery: 0,
+      relevantNoticeHeld: true, sameActivation: true, bothReadersEligible: true,
+    };
+    holdNoticeFor = undefined;
+    for (const event of heldNotices.splice(0)) publishNotice(event);
+  }
+
   report.logicalControls = logical;
   report.physical = physical;
   report.ticketRoles = calls.filter(call => call.op === 'knowledge-acquire').map(call => call.role);
   console.log(JSON.stringify(report, null, 2));
+  if (qualifyCorrection) {
+    assert.deepEqual(report.crossCohort.outwardA, { status: 'changed' }, 'Retained N+1 must fence A');
+    assert.deepEqual(report.eviction.outward, { status: 'changed' }, 'Evicted N+1 must still fence A');
+  }
 } finally {
   for (const gate of responseGates) gate.release.resolve();
   holdPublication?.release.resolve();
