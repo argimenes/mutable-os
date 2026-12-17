@@ -821,7 +821,8 @@ footer {
   position: fixed;
   pointer-events: auto;
   box-sizing: border-box;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 7px;
   padding: 12px;
   overflow: auto;
@@ -833,6 +834,9 @@ footer {
   color: var(--ink);
   font: 13px/1.38 system-ui, sans-serif;
 }
+/* Preserve action and field sizes. Give the candidates the remaining height
+   inside the measured fit, with panel overflow for unusually tight states. */
+.scry-passage > :not(.scry-candidates) { flex-shrink: 0; }
 .scry-passage [hidden] { display: none; }
 .scry-passage p { margin: 0; }
 .scry-passage p:empty { display: none; }
@@ -841,7 +845,7 @@ footer {
 .scry-passage .scry-source { background: var(--paper, var(--surface)); border-inline-start: 2px solid var(--line);
   padding: 4px 8px; max-height: 4.2em; overflow: auto; overflow-wrap: anywhere; }
 .scry-passage input, .scry-passage textarea { box-sizing: border-box; width: 100%; min-width: 0; }
-.scry-candidates { display: grid; gap: 4px; max-height: 150px; overflow: auto; }
+.scry-candidates { display: grid; gap: 4px; min-height: 0; max-height: 150px; overflow: auto; }
 .scry-passage .scry-candidate {
   display: grid;
   gap: 2px;

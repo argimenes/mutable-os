@@ -24,6 +24,7 @@ const cabinet = join(scratch, 'Cabinet');
 const filename = 'Correspondence.ink';
 const file = join(cabinet, filename);
 const artifacts = process.env.SCRY_ARTIFACTS;
+const confirmationFitOnly = process.argv.includes('--confirmation-fit');
 const text = 'Correspondence\nA note for the Cabinet\n\nThe archivist writes that he waited through the storm.\n' +
   'A later letter mentions the painter.\nThe third letter identifies the collector.\n' +
   'A fresh note credits the donor.\nThe final leaf describes the reader.\nThe index names the witness.';
@@ -83,7 +84,7 @@ function references(image) {
   });
 }
 
-try {
+stockJourney: try {
   const fixture = await writeFixture();
   if (artifacts) await mkdir(artifacts, { recursive: true });
   database = new Database(join(cabinet, '.mutable', 'mutable.db'), { readonly: true });
@@ -170,6 +171,44 @@ try {
     await scry.getByLabel('Description (optional)').fill(description);
     assert.equal(await scry.locator('.scry-source').textContent(), phrase);
   }
+  /** Measure visible button geometry before any activation can scroll the child.
+   * Bounds and scroll offsets are viewport CSS pixels in the disposable fixture. */
+  async function observeConfirmationFit(label, artifact) {
+    const controls = await scry.evaluate(async (panel, label) => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const target = [...panel.querySelectorAll('button')].find(node => node.textContent === label);
+      const visible = [...target.parentElement.querySelectorAll('button')];
+      const cancel = [...panel.querySelectorAll('button')].find(node => node.textContent === 'Cancel');
+      if (!visible.includes(cancel)) visible.push(cancel);
+      const pane = panel.getBoundingClientRect();
+      const x = pane.left + panel.clientLeft;
+      const y = pane.top + panel.clientTop;
+      const list = panel.querySelector('.scry-candidates');
+      return {
+        panel: { top: y, bottom: y + panel.clientHeight, scrollTop: panel.scrollTop,
+          scrollHeight: panel.scrollHeight, clientHeight: panel.clientHeight },
+        candidateList: { scrollHeight: list.scrollHeight, clientHeight: list.clientHeight },
+        controls: visible.map(node => {
+          const rect = node.getBoundingClientRect();
+          return { name: node.textContent, top: rect.top, bottom: rect.bottom,
+            fullyVisible: rect.width > 0 && rect.height > 0 &&
+              rect.top >= Math.max(0, y) && rect.bottom <= Math.min(innerHeight, y + panel.clientHeight) &&
+              rect.left >= Math.max(0, x) && rect.right <= Math.min(innerWidth, x + panel.clientWidth) };
+        }),
+      };
+    }, label);
+    results.confirmationFit ??= {};
+    results.confirmationFit[label] = controls;
+    if (artifacts) {
+      await page.screenshot({ path: join(artifacts, artifact) });
+      await writeFile(join(artifacts, 'confirmation-fit.json'), JSON.stringify({
+        executable: process.env.SCRY_EXECUTABLE, browser: await browser.version(),
+        viewportCssPixels: [1440, 950], ...results,
+      }, null, 2) + '\n');
+    }
+    assert.ok(controls.controls.every(control => control.fullyVisible), JSON.stringify(controls));
+  }
+
   async function save() {
     const before = await page.evaluate(() => window.saveNotices);
     const response = page.waitForResponse(value => new URL(value.url()).pathname === '/file' &&
@@ -210,7 +249,8 @@ try {
   assert.equal(await painter.getAttribute('aria-pressed'), 'true');
   assert.equal(writes.length, 0);
   assert.equal(references(JSON.parse(await readFile(file))).length, 0);
-  if (artifacts) await page.screenshot({ path: join(artifacts, 'existing-link.png') });
+  if (confirmationFitOnly) await observeConfirmationFit('Link', 'existing-link.png');
+  else if (artifacts) await page.screenshot({ path: join(artifacts, 'existing-link.png') });
   await button('Link').click();
   await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
   await equalText(text);
@@ -218,12 +258,31 @@ try {
     chosen: fixture.entity.target, directedCancellation: true, explicitConfirmation: true };
 
   await beginCreation('the painter', 'Isabella of Mantua', 'Patron and correspondent');
-  if (artifacts) await page.screenshot({ path: join(artifacts, 'create-and-link.png') });
+  if (confirmationFitOnly) await observeConfirmationFit('Create and Link', 'create-and-link.png');
+  else if (artifacts) await page.screenshot({ path: join(artifacts, 'create-and-link.png') });
   await button('Create and Link').click();
   await notice.getByText('Entity created and passage linked', { exact: true }).waitFor();
   const created = writes.at(-1).change.id;
   assert.equal(entity(created).description, 'Patron and correspondent');
   assert.equal(writes.at(-1).change.expected, null);
+  if (confirmationFitOnly) {
+    await equalText(text);
+    const selection = await flow.evaluate(node => ({
+      focused: document.activeElement === node, wording: getSelection().toString(),
+      direction: getSelection().direction,
+    }));
+    assert.deepEqual(selection, { focused: true, wording: 'the painter', direction: 'backward' });
+    assert.equal(writes.length, 1);
+    assert.deepEqual(errors, []);
+    results.affectedConfirmation = { explicitLink: true, explicitCreateAndLink: true,
+      wordingPreserved: true, directedFocusRestored: true, entityWrites: writes.length, pageErrors: errors };
+    if (artifacts) await writeFile(join(artifacts, 'confirmation-fit.json'), JSON.stringify({
+      executable: process.env.SCRY_EXECUTABLE, browser: await browser.version(),
+      viewportCssPixels: [1440, 950], ...results,
+    }, null, 2) + '\n');
+    console.log(JSON.stringify(results));
+    break stockJourney;
+  }
   const linked = references(await save());
   assert.deepEqual(linked.map(value => [value.phrase, value.target.id]), [
     ['he waited', fixture.entity.id], ['the painter', created],
