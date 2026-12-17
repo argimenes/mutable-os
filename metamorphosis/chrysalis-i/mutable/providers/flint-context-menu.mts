@@ -12,8 +12,6 @@ import { inkBlocks, inkMarks, isInkWebLocator } from '../../extensions/ink-reper
 import { inkChildrenAllowed, inkComposeGrid, inkComposeTabs } from '../../extensions/ink-repertoire-commands.mts';
 import { types } from '../../extensions/foundation.ts';
 import { editionProperties } from '../../media/vocabulary.mjs';
-import { isCabinetKnowledgeTarget } from '../../media/knowledge-reference.mjs';
-import type { KnowledgeRecord } from '../knowledge-contracts.mts';
 import { createInkDrawerProviders, mayAssociateInkNote } from '../annotation-drawer/providers.mts';
 import {
   contextMenuPoint, discoverContextControls, isContextMenuKey,
@@ -21,6 +19,9 @@ import {
 } from './context-menu.mts';
 import { prepareGridDraft, prepareTabsDraft, draftInput } from './ink-context-drafts.mts';
 import { report } from '../ui.mjs';
+import { isCabinetKnowledgeTarget } from '../../media/knowledge-reference.mjs';
+import type { KnowledgeRecord } from '../knowledge-contracts.mts';
+import { contextualScryKey, openSelectedPassageScry } from './scry-context.mts';
 import { mountAnnotationDial } from './annotation-dial.mts';
 
 /** Identity-bearing definitions used in both the local toolbar and the menu.
@@ -165,6 +166,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     try {
       const capture = captureInvocation(lease, source, input, signal);
       const revision = capture.expected.revision;
+      let restorableRevision = revision;
       const items: ContextControl[] = [];
       if (inSelection) {
         const range = { start, end };
@@ -220,16 +222,53 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
               writeInkRange(lease, source, range, { type: inkMarks.url, value: address.value.trim() }, revision, scope);
             } };
           } },
-          { id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'action', run() {
-            // An explicit handoff gives Scry its own lifetime. It remains tied
-            // to the accepted source occurrence and captured Document revision.
-            void ctx.open({ kind: 'mutable/entity-candidate@1', value: {
+          ...(inspection && ctx.discover().some(definition => definition.key === contextualScryKey)
+            ? [{ id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'instrument' as const,
+            open(host: import('./context-menu.mts').ContextInstrumentHost) {
+              /** Only Flint holds the native lease. Capture stays exact while search owns focus.
+               * A successful synchronous admission advances only the focus bookmark. */
+              let admittingMention = false;
+              const requireSource = () => {
+                host.signal.throwIfAborted();
+                if (signal.aborted || lease.closed || !isFlintTextVisible(element) || surface.composing() ||
+                    lease.epoch !== capture.expected.epoch || lease.revision !== revision ||
+                    surface.editor.target.id !== source.id || surface.editor.target.owner !== source.owner)
+                  throw Error('The source selection changed. Select the passage again.');
+              };
+              requireSource();
+              openSelectedPassageScry(ctx, {
+                host, pane, inspection, head: input.head, excerpt: surface.editor.readRange(start, end),
+                requireSource,
+                preview: () => surface.preview([range]),
+                observeWithdrawal(withdraw) {
+                  return lease.subscribeOwner('revision', () => { if (!admittingMention) withdraw(); });
+                },
+                write(target) {
+                  requireSource();
+                  admittingMention = true;
+                  try {
+                    const receipt = writeInkRange(lease, source, range, {
+                      type: editionProperties.entityReference, value: { ...target },
+                    }, revision, AbortSignal.any([signal, host.signal]));
+                    if (!receipt.changed) throw Error('The native writer did not install a Mention.');
+                    restorableRevision = receipt.revision;
+                  } finally {
+                    admittingMention = false;
+                  }
+                },
+              });
+            },
+          }] : [{ id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'action' as const, run() {
+            // Independent Flint compositions can omit contextual authoring and
+            // continue using the already supported candidate-only handoff.
+            return ctx.open({ kind: 'mutable/entity-candidate@1', value: {
               signal, label: surface.editor.readRange(start, end), choose(record: KnowledgeRecord) {
-                if (record.deleted || !isCabinetKnowledgeTarget(record.target, 'entities')) throw Error('Choose an available Cabinet Entity');
+                if (record.deleted || !isCabinetKnowledgeTarget(record.target, 'entities'))
+                  throw Error('Choose an available Cabinet Entity');
                 writeInkRange(lease, source, range, { type: editionProperties.entityReference, value: { ...record.target } }, revision, signal);
               },
-            } }).catch(report);
-          } },
+            } });
+          } }]),
         ] });
       } else {
         const notes = createInkDrawerProviders(ctx).anchors(lease, source);
@@ -278,7 +317,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
       if (!show({ point: contextMenuPoint(event, element), items, discover: () => discoverContextControls(capture),
         restoreFocus() {
           if (signal.aborted || lease.closed || pane.hidden || !isFlintTextVisible(element)) return;
-          if (lease.revision === revision) surface.restore(input.anchor, input.head);
+          if (lease.revision === restorableRevision) surface.restore(input.anchor, input.head, true);
           else element.focus({ preventScroll: true });
         }, reportFailure: report }, signal)) return;
       event.preventDefault(); event.stopPropagation();

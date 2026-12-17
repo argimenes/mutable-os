@@ -39,7 +39,7 @@ export function compileNativeEntitySearch({ term, deleted }) {
  const pattern=like(term);
  return {where:where+" AND ("+match.where+
    " OR lower(e.typename) LIKE ? ESCAPE '\\' OR lower(e.guid) LIKE ? ESCAPE '\\')",
-   args:[...args,...match.args,pattern,pattern]};
+   args:[...args,...match.args,pattern,pattern],aliasPattern:pattern};
 }
 export function pageOffset(request,configuration){
  if(!request.after)return 0;let cursor;try{cursor=JSON.parse(Buffer.from(request.after,'base64url').toString());}catch{throw Error('Invalid page');}

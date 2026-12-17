@@ -815,3 +815,49 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .annotation-dial { animation: none; }
 }
+
+/* Contextual Scry borrows the menu's top layer and the measured viewport box. */
+.scry-passage {
+  position: fixed;
+  pointer-events: auto;
+  box-sizing: border-box;
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--instrument-shadow);
+  color: var(--ink);
+  font: 13px/1.38 system-ui, sans-serif;
+}
+.scry-passage [hidden] { display: none; }
+.scry-passage p { margin: 0; }
+.scry-passage p:empty { display: none; }
+.scry-passage .scry-heading { font-size: 15px; }
+.scry-passage .scry-field { display: grid; gap: 3px; }
+.scry-passage .scry-source { background: var(--paper, var(--surface)); border-inline-start: 2px solid var(--line);
+  padding: 4px 8px; max-height: 4.2em; overflow: auto; overflow-wrap: anywhere; }
+.scry-passage input, .scry-passage textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+.scry-candidates { display: grid; gap: 4px; max-height: 150px; overflow: auto; }
+.scry-passage .scry-candidate {
+  display: grid;
+  gap: 2px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 7px;
+}
+.scry-passage .scry-candidate[aria-pressed="true"] { color: var(--ink); background: #dce6d5; border-color: #768970; }
+.scry-passage .scry-candidate-kind, .scry-passage .scry-coverage { font-size: 11px; }
+.scry-passage .scry-description { font-size: 12px; }
+.scry-passage :focus-visible { outline: 2px solid #7961a8; outline-offset: 1px; }
+.scry-passage .scry-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.scry-passage .scry-create, .scry-passage .scry-recovery:not(:empty) { display: grid; gap: 6px; }
+.scry-passage[data-drafting="true"] :is(.scry-candidates, .scry-paging, .scry-coverage) { display: none; }
+.scry-passage button:disabled { opacity: .55; cursor: default; }
+.scry-passage .scry-confirm:not(:disabled) { background: #e9e1f4; border: 1px solid #9a83ba; border-radius: 6px; }

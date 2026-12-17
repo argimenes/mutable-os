@@ -15,6 +15,7 @@ export const graphGatewayKey = 'mutable/graph-gateway@1';
 export const graphRead = 'mutable/knowledge-reader@1';
 export const graphReconcile = 'mutable/reference-reconciler@1';
 export const graphWrite = 'mutable/entity-writer@1';
+export const graphCreateEntity = 'mutable/entity-creator@1';
 export const graphClaimWrite = 'mutable/claim-writer@1';
 export const graphInquiryRead = 'mutable/inquiry-reader@1';
 export const graphInquiryWrite = 'mutable/inquiry-writer@1';
@@ -27,6 +28,7 @@ const graphReconciler = defineServiceCapability(graphReconcile, value =>
   acceptsReader(value) && typeof value?.confirmReference === 'function');
 const graphWriter = defineServiceCapability(graphWrite, value =>
   acceptsReader(value?.reader) && typeof value.entityWriter?.write === 'function');
+const entityCreator = defineServiceCapability(graphCreateEntity, value => typeof value?.create === 'function');
 const claimWriter = defineServiceCapability(graphClaimWrite, value => typeof value?.commitClaim === 'function');
 const standoffWriter = defineServiceCapability(graphStandoffWrite, value =>
   typeof value?.write === 'function' && typeof value?.refresh === 'function');
@@ -37,7 +39,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
   return {
     key: graphGatewayKey,
     title: 'Graph Gateway',
-    resident: { provides: [graphRead, graphReconcile, graphWrite, graphClaimWrite, graphStandoffWrite, graphInquiryRead, graphInquiryWrite] },
+    resident: { provides: [graphRead, graphReconcile, graphWrite, graphCreateEntity, graphClaimWrite, graphStandoffWrite, graphInquiryRead, graphInquiryWrite] },
     start(context) {
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
       const shared = createSharedKnowledgeReads(lifetime);
@@ -191,6 +193,28 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         if (role !== 'reader' && role !== 'inquiry-reader' && !allowMutation(grant, role)) throw Error('Knowledge mutation role refused');
         const activation = current();
         const scope = activation ? AbortSignal.any([signal, activation.signal]) : signal;
+        // The producing bridge keeps its existing writer ticket and ledger. The
+        // authenticated creator never receives that writer or any of its aliases.
+        if (role === 'entity-creator') {
+          const { entityWriter } = acquire(scope, 'writer');
+          return Object.freeze({
+            identify: entityWriter.identify,
+            captureOrigin: entityWriter.captureOrigin,
+            /** Require absence and the same durable Cabinet before dispatching one
+             * immutable operation through the existing participation checks. */
+            async create({ cabinet, id, expected, operationId, origin, name, description }, admission) {
+              if (expected !== null) throw Error('Entity creation requires expected absence');
+              if (!origin) throw Error('Originating writer participation unavailable');
+              if (cabinet !== await entityWriter.identify()) throw Error('Creation belongs to a different Cabinet');
+              // The source's admission still applies before handing the operation
+              // to EntityWriter. Result delivery belongs to the acquiring Application.
+              admission?.throwIfAborted();
+              scope.throwIfAborted();
+              return entityWriter.write('entities', { id, name, ...(description !== undefined && { description }) },
+                { expected: null, operationId, origin });
+            },
+          });
+        }
         const direct = acquire(scope, role);
         if (['claim-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) return Object.freeze(direct);
         if (!activation) return direct.reader
@@ -307,6 +331,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         graphReader.provide(borrow => borrowGraph(borrow, 'reader'), scope),
         graphReconciler.provide(borrow => borrowGraph(borrow, 'reconciler'), scope),
         graphWriter.provide(borrow => borrowGraph(borrow, 'writer'), scope),
+        entityCreator.provide(borrow => borrowGraph(borrow, 'entity-creator'), scope),
         claimWriter.provide(borrow => borrowGraph(borrow, 'claim-writer'), scope),
         standoffWriter.provide(borrow => borrowGraph(borrow, 'standoff-writer'), scope),
         inquiryReader.provide(borrow => borrowGraph(borrow, 'inquiry-reader'), scope),

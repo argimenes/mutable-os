@@ -13,11 +13,12 @@ import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
 import { connectDesktop } from './transport.mjs';
-import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite, graphClaimWrite, graphStandoffWrite, graphInquiryRead, graphInquiryWrite } from './graph-gateway.mjs';
+import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite, graphCreateEntity, graphClaimWrite, graphStandoffWrite, graphInquiryRead, graphInquiryWrite } from './graph-gateway.mjs';
 import { relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createDocumentGateway, requireDocumentGateway } from './document-gateway.mts';
 import { createIdentificationGateway, localIdentification, writeParticipation } from './identification-gateway.mjs';
 import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition, createRelationshipCitationDefinition } from './providers/instruments.mts';
+import { createContextualScryDefinition, contextualScryKey } from './providers/scry-context.mts';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
@@ -87,6 +88,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
         }, (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
           if (role === 'reconciler') return consumer === 'mutable/ler@1';
+          if (role === 'entity-creator') return consumer === contextualScryKey;
           return ['writer', 'claim-writer', 'standoff-writer', 'inquiry-writer'].includes(role) && consumer === 'mutable/cardex@1';
         }),
         flintDefinition(requireDocumentGateway, environment, {
@@ -143,6 +145,10 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           authoringLifetime: context => context.service(localIdentification)?.participationSignal() ?? AbortSignal.abort(),
         }),
         createScryDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
+        createContextualScryDefinition(
+          (context, signal) => requireKnowledge(context, graphRead, signal),
+          (context, signal) => requireKnowledge(context, graphCreateEntity, signal),
+        ),
         createRelationshipCitationDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
         createMinimapDefinition(),
         researchAgentDefinition(

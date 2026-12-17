@@ -82,6 +82,8 @@ export interface KnowledgeQuery {
   /** Stable ordering within the selected family. */ sort?: 'name' | 'type' | 'id';
   /** Number of matching rows preceding the requested page. */ offset?: number;
   /** Maximum number of detached records in this page. */ limit?: number;
+  /** Include a bounded plain description and one matching alias per returned Entity where available. */
+  candidateDetails?: boolean;
 }
 export interface SavedReferenceBinding {
   /** Direct Cabinet-relative media binding. */ key: string;

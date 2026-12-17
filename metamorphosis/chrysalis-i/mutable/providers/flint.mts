@@ -262,7 +262,7 @@ export function flintDefinition(
       splitControls.addEventListener('toggle', refreshPaneControls, { signal: ctx.signal });
       splitControls.addEventListener('focusin', refreshPaneControls, { signal: ctx.signal });
       toolbar.append(splitControls);
-      for (const d of ctx.discover().filter((d) => d.requires?.length)) {
+      for (const d of ctx.discover().filter((d) => d.requires?.length && d.launcher !== false)) {
         const button = action(d.title, () => ctx.launch(d.key));
         button.onpointerdown = (e: PointerEvent) => e.preventDefault();
         toolbar.append(button);

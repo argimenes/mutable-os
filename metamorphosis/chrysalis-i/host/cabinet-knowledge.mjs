@@ -123,20 +123,33 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
         return foundation.readKnowledge(db => inspectSemanticRecord(foundation, db, kind, id, source));
       },
       /** Return at most 100 literal matches per page. SQL only projects Entity
-       * summaries. It never consults passages, FTS, mention or relationship indexes. */
-      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false } = {}, kind = 'entities') {
+       * summaries and optional contextual candidate details. It never consults passages, FTS, mention or relationship indexes. */
+      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false, candidateDetails = false } = {}, kind = 'entities') {
         verifyCurrentStore();
         if (kind !== 'entities') return foundation.readKnowledge(db => discoverSemanticRecords(db, cabinet, kind, { term, limit, offset }));
         const order = { name: 'e.nameKey', id: 'e.guid', type: 'e.typename' };
         if (!Object.hasOwn(order, sort) || !Number.isInteger(limit) || limit < 1 || limit > 100 ||
-          !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean')
+          !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean' || typeof candidateDetails !== 'boolean')
           throw Error('Invalid Knowledge page');
-        const { where: filter, args } = compileNativeEntitySearch({ term, deleted });
-        return foundation.readKnowledge(db => db.transaction(() => ({
-          total: db.prepare('SELECT count(*) AS n FROM Entity e WHERE ' + filter).get(...args).n,
-          rows: db.prepare('SELECT guid AS id,name,typename,revision,deletedUtc FROM Entity e WHERE ' +
-            filter + ' ORDER BY ' + order[sort] + ',e.guid LIMIT ? OFFSET ?').all(...args, limit, offset).map(asRecord),
-        }))());
+        const { where: filter, args, aliasPattern } = compileNativeEntitySearch({ term, deleted });
+        const page = 'SELECT guid AS id,name,typename,revision,deletedUtc' +
+          (candidateDetails ? ',substr(description,1,220) AS description' : '') +
+          ' FROM Entity e WHERE ' + filter + ' ORDER BY ' + order[sort] + ',e.guid LIMIT ? OFFSET ?';
+        return foundation.readKnowledge(db => db.transaction(() => {
+          const total = db.prepare('SELECT count(*) AS n FROM Entity e WHERE ' + filter).get(...args).n;
+          const rows = db.prepare(page).all(...args, limit, offset);
+          // A contextual page adds one bounded matching alias and a plain excerpt.
+          // Probe only returned Entity IDs using the existing EntityAlias index.
+          const findAlias = candidateDetails && aliasPattern ? db.prepare(
+            "SELECT substr(alias,1,140) AS alias FROM EntityAlias WHERE entityGuid=? " +
+            "AND origin IN ('curated','imported') AND aliasKey LIKE ? ESCAPE '\\' ORDER BY aliasKey,id LIMIT 1"
+          ) : undefined;
+          return { total, rows: rows.map(row => {
+            const alias = findAlias?.get(row.id, aliasPattern)?.alias;
+            if (alias) row.aliases = [{ name: alias }];
+            return asRecord(row);
+          }) };
+        })());
       },
       /** Read a bounded semantic page in this Cabinet. The lexical reader stays independent. */
       inquireClaims(query) {
