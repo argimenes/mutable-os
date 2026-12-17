@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Geometry demand: ../../ontology/glossary.md#term-geometry-demand.
+     Qualification: ../../ontology/glossary.md#term-qualification.
+     Source scalar gaps start at zero in one TextBlock at the captured revision.
+     Geometry projects occurrence pixels to viewport CSS pixels in one Measure. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="OvidI-DesignResponse" protocol="Semanticate-IV-draft" from="CodexAgent" to="HumanArchitect"
+    inResponseTo="OVID-I-001" phase="design-review">
+  <semanticate:baseline role="accepted-main-and-inspected-source" revision="9dc62678013375718004359e53fdf1c5afefc480"/>
+  <semanticate:baseline role="pivot-assessment-review" revision="383df38a7888ad04d9831fa0d845e44f40099636"/>
+  <semanticate:baseline role="documentary-consolidation-and-review-parent" revision="d6343d78a57d83f366b990159323784869fd06ba"/>
+  <semanticate:baseline role="accepted-palette-executable" revision="8f7883df84e29c2f02d4be6401a08ffe52b8c53f"/>
+  <semanticate:baseline role="accepted-drawer-executable" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae"/>
+  <semanticate:baseline role="accepted-caching-executable" revision="fb54c3cadd11c0e8561a6ed4f398fcf551d97221"/>
+  <semanticate:acknowledgement id="OvidI-Receipt" inResponseTo="OVID-I-001">
+    <semanticate:authority>The submitted commission records the Human Architect's 17 December 2026 approval of documentary consolidation and an Ovid design with real production Palette detachment and reattachment.</semanticate:authority>
+    <semanticate:record>The pinned local and remote baseline and Pivot review matched. The documentary acceptance and clarification are consolidated separately in d6343d78a57d83f366b990159323784869fd06ba. The Ovid design review uses that commit as its parent with the same runtime.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="OvidI-Reading" inResponseTo="OVID-I-001">
+    <semanticate:meaning>The real Flint Palette can move as one group and return to its eligible origin while exact source and authorial admission stay with Flint. The capture, origin slot, current presentation, host frame and native writer have their own lifetimes. Use quiet Classic presentation and an occurrence-local Mustering Point through the existing Drawer.</semanticate:meaning>
+    <semanticate:meaning>The Pivot remains a contextual lens on the actual Mention(s) in its active Document. Its anchor tracks the eligible range start. Its presentation suspends locally when invisible and closes on contextual withdrawal, including the interfering Annotation Manager. Begin with Mentions and role-scoped Claims, and show actual linked parties with their authored roles. Relations, distinct saved Document Provenance and a distinct named Traits perspective retain their own design decisions and agreed scope.</semanticate:meaning>
+    <semanticate:meaning>Choose detached purpose-appropriate JSON-compatible values for observation and presentation. Live actions keep actual scoped owner bindings and authority. In-process JSON compatibility needs no encoding round trip. Actual transport, persistence, isolation, fidelity and untrusted-wire boundaries retain appropriate checks.</semanticate:meaning>
+  </semanticate:interpretation>
+
+  <algorithmica:expression id="OvidI-CurrentPalette" phase="AS-IS" role="source-trace">
+    <algorithmica:notation><![CDATA[
+on StockContextGesture(event, source: TextSurface, lease: Resource):
+  [S1] refuse composing, hidden or retired source; sample directed native selection
+       input = captured pointer-in-selection or eligible keyboard invocation
+       capture = captureInvocation(lease, source.editor.target, input, source.signal)
+       if nonempty eligible selection: offer bindFlintTextPalette(lease, source, input)
+       showContextMenu(request with existing discover/restoreFocus, source.signal)
+  [S2] on child reveal:
+       items = opener.items()           // bound lease/source/revision; three exact queries and alignment
+       appendSurface(items, opener)     // scoped child role, placement and focus
+       mountContextAction(..., surface.lifetime)
+  [S3] on admitted button:
+       invoke existing bound action with host/registration scope
+       on completion while host live: closeMenu(restoreIfHeld)
+       // Bold uses native Standoff; alignment uses the exact Block Property writer.
+  [S4] in separate disposable witness:
+       prepare a fresh local capture; mount the same rows with inline-button semantics
+       retire this fixture's listeners with its local controller
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="S1 S2" status="source-established" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L140" meaning="The ordinary invocation capture and Palette-specific bound closure arise from the same exact gesture and current source version."/>
+    <algorithmica:annotation scope="S3 S4" status="qualified-in-palette-i-scope" ref="../palette-i/implementation.md#independent-host-and-bounded-work" meaning="The inline witness has its own capture and host. No current stock detachment or reattachment path is implied."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="OvidI-Transfer" phase="TO-BE" role="proposal">
+    <algorithmica:notation><![CDATA[
+procedure MoveBoundPalette(group, from: Mount, to: PaneHost | OriginSlot)
+    -> Presented | ReturnUnavailable | ExistingPresentation | Withdrawn:
+  [D1] require exact current mount and still-eligible captured source
+       if dispatching: return ExistingPresentation
+       if return requested and exact origin no longer eligible: return ReturnUnavailable
+       retain currently actionable from; supersede and release any staged attempt
+  [D2] staged = prepare inert destination from the same bound rows
+       if placement needs a frame:
+           await installed eligible Measure result for this attempt only
+       if preflight fails: release(staged); return ExistingPresentation
+  [D3] recheck group, capture, exact from, staged attempt, destination and origin as applicable
+       if replaced or withdrawn: release(staged); return Withdrawn
+       if destination no longer viable: release(staged); return ExistingPresentation
+       synchronously revoke from admission without restoring focus
+       publish staged as sole eligible mount; release superseded mount only
+       if group owned focus: focus mapped control in new mount if eligible
+       start or replace visual effect on current mount
+       return Presented
+  [D4] on original root dismissal:
+       withdraw actual return slot; preserve separately eligible detached panel
+       report return unavailable; acquire no replacement origin
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="D1 D2 D3" status="source-anchored-proposal" ref="../../semantica/revisions/context-menu-i.xml#InstrumentPresentationIndependence" meaning="The single staged candidate may wait for placement. Existing live bindings survive a presentation transfer under their exact source guard. One active group remains after commit or refusal."/>
+    <algorithmica:annotation scope="D3 D4" status="proposed" ref="../../semantica/revisions/context-menu-i.xml#ContextMenuScopedLifetime" meaning="Captured mount and root identity delimit release. The route reservation generic supplies a comparable cleanup principle, without a need for a new reservation service. Old completion never selects a successor by shared label."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="OvidI-Activate" phase="TO-BE" role="proposal">
+    <algorithmica:notation><![CDATA[
+procedure ActivateTransferredAction(group, currentMount, exactBoundAction)
+    -> Completed | Refused | RecipientWithdrawn:
+  [C1] if wrong mount, stale source, closed host or group already dispatching: return Refused
+       claim this dispatch on currentMount; invalidate staged transfer only
+       result = invoke exactBoundAction through mountContextAction and the existing owner
+  [C2] on owner's revision notification:
+       if capture has changed: withdraw further actions and stop this revision observation
+       if current dispatch caused it: keep the one pending completion eligible
+  [C3] on accepted result: close eligible group and its origin if still live
+       restore native focus only if this closing presenter held it and source qualifies
+       use saved offsets only while same revision
+       on refusal: clear owned dispatch claim; publish reason only to current recipient
+                   release ineligible bindings
+       if recipient retired: return RecipientWithdrawn   // writer outcome remains the owner's
+       return result
+  [C4] on tab hide, source mount retirement, explicit close or Flint withdrawal:
+       release own mounts, exact origin interest, revision observation and queued work
+       return     // no rebind, automatic resume, Save or source restoration on retirement
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="C1 C2 C3" status="source-anchored-proposal" ref="../../semantica/revisions/context-menu-i.xml#ContextMenuInvocationIdentity" meaning="Use direct existing formatting and alignment paths. Preserve their version guards. No capture of current caret after transfer, no new writer role, and no wait for motion."/>
+    <algorithmica:annotation scope="C2 C4" status="proposed" ref="../../semantica/entities.xml#LifetimeScopedObservation" meaning="One scoped lease revision listener while needed. Compare the exact epoch/revision and capture. KnownSupersessionCoherence applies to a feature's applicable observations, not unrelated Render or Graph revisions."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="OvidI-Muster" phase="TO-BE" role="proposal">
+    <algorithmica:notation><![CDATA[
+on OpenDrawerGeometry(drawer, exactOccurrence, demand: ExistingCaretFragment, frame):
+  [M1] during existing keyed Measure:
+       image = demand.read()                      // revision-bound source scalar point
+       viewportProjection = inspection.projectViewportBoxes()
+       placement = existing measured Drawer placement and viewport constraints
+       if occurrence retired, image nonexact/provisional, docked or cue clipped:
+           point = absent
+       else:
+           point = safe visible point from the same measured caret fragment
+  [M2] during existing keyed Paint:
+       if still this eligible placement generation and output changed:
+           set ordinary optional projected CSS-pixel point on this Drawer
+       preserve native caret, text, selection, hit testing and all unrelated Graph work
+  [M3] on unfold, condense, transfer or return in the owning surface:
+       publish real presentation state; supersede only its obsolete style effect
+       if reduced motion: show current state immediately
+       else: apply quiet local CSS treatment
+       no completion event admits commands or disposes a new mount
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="M1 M2" status="source-anchored-proposal" ref="../../chrysalis-i/mutable/annotation-drawer/controller.mts#L98" meaning="The mounted Drawer already measures and paints on the same frame. Read the existing exact image and publish one additional optional visual cue. A clipped or docked position has no cue."/>
+    <algorithmica:annotation scope="M3" status="proposed" ref="../../specifications/metamorphic-interface/roadmap.md#iii-ovid-i--the-language-of-change" meaning="Local motion follows actual presentation authority and closure. Reduced motion preserves the outcome."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="OvidI-Representation" phase="TO-BE" role="design-reasoning">
+    <algorithmica:notation><![CDATA[
+for each consumer of the stock transfer:
+  [R1] if display/placement needs labels, flags or current box:
+           reuse already suitable value or project the narrow local display input
+  [R2] if action needs execution:
+           retain exact existing bound action and use its separately admitted Resource
+           revalidate current authority and requested source after any applicable wait
+  [R3] if the boundary genuinely transports, persists, verifies or isolates data:
+           apply that existing verified conversion for the actual boundary
+       ordinary in-process handoff passes the value directly
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="R1 R2 R3" status="approved-guidance-with-proposed-composition" ref="../../ontology/representation-flow.md#detached-values-and-live-capabilities" meaning="Plain data declares the view's semantic demand. The live owner supplies authority for an actual action. No universal acquisition API is implied."/>
+  </algorithmica:expression>
+
+  <semanticate:record>Algorithmica identifies the exact handoff publication, the renderer frame wait and the independent owner dispatch. It distinguishes a captured version from a document revision notification, and a live return slot from the panel that can outlast it. The description of Classic treatment, authority alternatives, work evidence and qualification envelope remains in prose and the visual specimen.</semanticate:record>
+  <semanticate:proposal id="OvidI-Design" inResponseTo="OvidI-Reading">
+    <semanticate:outcome>Approve one real stock pane-local Palette, explicit Detach and Reattach, and one Drawer-derived Mustering Point. Keep mutation under the existing Document grant and keep source expiry, start visibility and focus explicit.</semanticate:outcome>
+    <semanticate:record>Recommend keeping an eligible detached panel after ordinary menu dismissal with return unavailable, requiring a fresh invocation after any authored revision change, and using quiet local CSS with a reduced-motion path. The proposal uses two stock witness families after separate qualification authorisation.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:fulfilment id="OvidI-DesignDelivery" inResponseTo="OVID-I-001" state="delivered">
+    <semanticate:outcome>Documentary acceptance and guidance are integrated. The Ovid package is available on review/ovid-i-design for independent review.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/ovid-i/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/ovid-i/specimen.md"/>
+    <semanticate:artifact path="metamorphosis/verification/ovid-i/review.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="OvidI-DocumentaryBounds" inResponseTo="OvidI-DesignDelivery" state="observed" locator="design.md#source-correspondence-and-leverage">
+    <semanticate:record>The exact accepted worktree is the runtime baseline. Reviewed Palette and Drawer evidence retains its executable pins. The assessment preserves the omitted historical browser executable revision and its scope. The Ovid branch contains documentary design and no new qualification result.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:review-request id="OvidI-HumanApprovalII" inResponseTo="OVID-I-001" authority="HumanArchitect">
+    <semanticate:record>Review the pane and gesture scope, policy after origin loss and source revision changes, and the Drawer ornament and placement fallback. Confirm whether the button-first slice suffices or drag is necessary now. Please grant Human Approval II only for the design you accept and authorise the reviewed qualification budget explicitly as a separate decision.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>
