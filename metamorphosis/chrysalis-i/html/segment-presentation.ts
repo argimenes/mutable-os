@@ -19,6 +19,7 @@ import { createOccurrenceGeometry } from './occurrence-geometry.ts';
 import type { RunStyle } from './run-directory.ts';
 import type { FormattingPreview } from './text-view.ts';
 import type { StyleRequest, TextProjection } from './text-projection.ts';
+import { readMeasuredCellRuns, type CellRunRead, type CellRunRequest } from './cell-runs.ts';
 
 const previewRunKey = 'formatting-preview';
 const previewStrokeKey = Symbol('formatting preview stroke');
@@ -668,6 +669,15 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       },
     };
   }
+  /** Deliver one detached linguistic image of this exact live mount in Measure.
+   * Source reads and native rectangles are admitted together at the supplied
+   * revision. An expired mount, provisional DOM or unsettled Layout declines. */
+  function readCellRuns(request: CellRunRequest, revision: number): CellRunRead {
+    const unavailable = { kind: 'unavailable', reason: 'occurrence' } as const;
+    if (closed || !editor || saved || revision !== editor.revision) return unavailable;
+    const read = geometry.measureCellRun(rectangle => readMeasuredCellRuns(editor, request, revision, rectangle));
+    return revision === editor.revision && read ? read : unavailable;
+  }
   return {
     geometry,
     inspection: {
@@ -704,6 +714,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       },
       snapshot: feed.snapshot,
       requestFragments,
+      readCellRuns,
       projectViewportBoxes: geometry.projectViewportBoxes,
       observeGeometry,
       overflowSegments: () => Object.freeze([...overflow]),

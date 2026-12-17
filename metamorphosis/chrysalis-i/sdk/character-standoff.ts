@@ -70,17 +70,23 @@ const graphemeTables = new WeakMap<CharacterSource, GraphemeTable>();
 /** Created on explicit character demand, independently of ordinary typing. */
 let graphemeSegmenter: Intl.Segmenter | undefined;
 
-/** Build a monotonic character-to-scalar table across the complete text. Segmenting
- * each TextBuffer leaf independently would split characters with cross-leaf context.
- * No Cells are materialised. The source string is preserved verbatim. */
-function segmentBlockCharacters(text: string): GraphemeTable {
+/** Segment a supplied exact text context using the established default
+ * logical character policy. The caller chooses the scope and retains no Cell. */
+export function segmentLogicalCharacters(text: string): Intl.Segments {
   if (!graphemeSegmenter) {
     if (typeof Intl.Segmenter !== 'function') throw Error('Character addressing requires Intl.Segmenter.');
     graphemeSegmenter = new Intl.Segmenter('und', { granularity: 'grapheme' });
   }
+  return graphemeSegmenter.segment(text);
+}
+
+/** Build a monotonic character-to-scalar table across the complete text. Segmenting
+ * each TextBuffer leaf independently would split characters with cross-leaf context.
+ * No Cells are materialised. The source string is preserved verbatim. */
+function segmentBlockCharacters(text: string): GraphemeTable {
   const scalarGaps: BlockScalarGap[] = [0];
   let scalarGap = 0;
-  for (const { segment } of graphemeSegmenter.segment(text)) {
+  for (const { segment } of segmentLogicalCharacters(text)) {
     for (const _ of segment) scalarGap++;
     scalarGaps.push(scalarGap);
   }

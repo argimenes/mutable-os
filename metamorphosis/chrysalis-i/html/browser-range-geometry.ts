@@ -78,6 +78,8 @@ export function openBrowserGeometryRead(
   }
   const ranges = new Map<string, readonly MeasuredBox[]>();
   const styles = new Map<Element, CSSStyleDeclaration>();
+  /** Scratch native Range reused until the current read phase ends. */
+  let nativeRange: Range | undefined;
   function readStyle(element: Element) {
     let style = styles.get(element);
     if (!style) {
@@ -100,7 +102,7 @@ export function openBrowserGeometryRead(
   /** Read the native shaped range once per pair of projected gaps in this phase.
    * Browser rectangles may repeat for fully covered inline elements; only text rectangles
    * participate. Projection providers may split the source into several mounted Text runs. */
-  function readNativeBoxes(start: number, end: number): readonly MeasuredBox[] {
+  function readNativeBoxes(start: number, end: number, retain = true): readonly MeasuredBox[] {
     const key = start + ':' + end;
     const cached = ranges.get(key);
     if (cached) return cached;
@@ -120,7 +122,7 @@ export function openBrowserGeometryRead(
     )
       return [];
     const collected: MeasuredBox[] = [];
-    const range = surface.ownerDocument.createRange();
+    const range = (nativeRange ??= surface.ownerDocument.createRange());
     if (typeof range.getClientRects !== 'function') return [];
     function readTextRun(node: Text, from: number, to: number) {
       if (node.parentElement) readStyle(node.parentElement);
@@ -186,7 +188,7 @@ export function openBrowserGeometryRead(
           parseFloat(style.borderBottomWidth || '0');
       if (height > 0) collected.push({ x, y, width: 0, height });
     }
-    ranges.set(key, collected);
+    if (retain) ranges.set(key, collected);
     return collected;
   }
   /** Find the physical edge nearest the logical gap on its actual first/last text run.
@@ -302,6 +304,31 @@ export function openBrowserGeometryRead(
     if (ix >= 0) boxes[ix][first ? 'startX' : 'endX'] = x;
   }
   return {
+    /** Even an empty inventory belongs to a realised surface. Distinguish a
+     * disconnected or hidden mount from a legitimate zero-width Cell. */
+    hasCellRunLayout() {
+      if (readStyle(surface).visibility === 'hidden') return false;
+      countRead();
+      return surface.getClientRects().length > 0;
+    },
+    /** Measure a covered logical character as an enclosing local rectangle.
+     * Ordinary Cell reads need physical extents only, so skip the extra
+     * logical-edge and caret samples used by annotation ranges. */
+    readCellRectangle(start: number, end: number): LocalRangeBox | undefined {
+      // A linguistic pass visits each admitted Cell once. Its output already
+      // retains the enclosing rectangle, so skip another map of Cell fragments.
+      const boxes = readNativeBoxes(start, end, false);
+      const first = boxes[0];
+      if (!first) return;
+      let left = first.x, top = first.y, right = first.x + first.width, bottom = first.y + first.height;
+      for (const box of boxes) {
+        left = Math.min(left, box.x);
+        top = Math.min(top, box.y);
+        right = Math.max(right, box.x + box.width);
+        bottom = Math.max(bottom, box.y + box.height);
+      }
+      return { x: left, y: top, width: right - left, height: bottom - top };
+    },
     readSpan(start: number, end: number): readonly LocalRangeBox[] {
       const boxes = readNativeBoxes(start, end).map((box) => ({ ...box }));
       if (!boxes.length) return boxes;

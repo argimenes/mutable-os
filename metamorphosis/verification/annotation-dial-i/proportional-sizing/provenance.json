@@ -1,0 +1,29 @@
+{
+  "testedExecutable": "14906fb9383938df6c6bc134c512ef78a61f6c44",
+  "node": "22.12.0",
+  "focusedCases": 40,
+  "fixedSizeControl": {
+    "integratedBaseline": "be2403b5f44435b9122eaee9c4b61ab02d14d3b8",
+    "acceptedTestedExecutable": "3f3e2d1e2868e608244bb1d47785b0f534f4d4d1",
+    "stockRadiusPx": 144.0,
+    "wordResponsiveOracleRadiusPx": 93.32668958861325,
+    "distinctionDetected": true
+  },
+  "stockBrowserAssetsSha256": {
+    "app.js": "3037e8b49cc5a67bccfbb4a1f7ebbb2d3c4017d1221940f9ba3d95394fc8cdec",
+    "browse.png": "53917e82f03cf0730f2191cad0445753caca3059d65d0e977e02c03e0e5a529b",
+    "cardex.png": "9d4377fab4ceba9835055a5ed9a7f8674d9ba458d5a45d2e08544422edfe63af",
+    "flint.png": "c3a9f116efafc1a6fe9ed32527acfc00ab167c0eacfadc368636a029eedcb96a",
+    "index.html": "55ccfe9f92bba562900f780070f5f8e2be3617417aeec848c1bfab4d16cfc4fe",
+    "search.png": "eede72e23c7493aec0154c7e9fcfb9f7bc3c3ea8260877449d1dffae18a25a5e",
+    "style.css": "a512f2b09a7754a1ca88cd2209d92275942e515dcf9fbbf88ab5531c4ccfeca1"
+  },
+  "evidenceSha256": {
+    "proportional.json": "8678bca853637ccf93203608dd17c0e1de282c23ef443f8561f1e010c197d08e",
+    "short-word-preview.png": "22021455b8cf6fc65c47bd877b27e3e9c10eb041b38942296197e68a8c8abc18",
+    "wide-word.png": "d3034564413f04e22ce9ed7f088c3d5485a84f05c7c6c4c39f83bd1d239e0ba4",
+    "clamped-word.png": "3ea6df39698478d61748e4ca70f379156feb35b217dbe503c37070f9396d5399",
+    "rectangular-fallback.png": "2282c1a21c6bdd42a639f4adb836d3fbf122cb8077a4d5e9f2c488644dfac1e6",
+    "focused.tap": "6732547c7872cdbc05548556cb7211a828e9581d0d9bf24ab47008a73cebaf07"
+  }
+}

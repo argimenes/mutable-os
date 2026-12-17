@@ -209,8 +209,8 @@
   <file path="chrysalis-i/html/presentation-styles.ts" realisationBlob="1f0bfb27bd5a9ea2522a79ec21689786b80923b9" executableSourceSha256="dd1945595de23dfba9d7b0b80eb4510cb6e19d7877c871039e6f7669da7362f8">
     <locator ref="anchor:typography.acquire-sheet" annotationLine="32" followingLine="33" />
   </file>
-  <file path="chrysalis-i/html/segment-presentation.ts" baselineBlob="50069d8b21a209227ffd11f49537dc7e7039ad94" realisationBlob="ee429e5045a46dfffb0be388dbd6d0e809d2e146" executableSourceSha256="916c23fce4d0184bc98d9aacb44084e2f41eadbdd7a6a5adbba5dce7c5467b22">
-    <locator ref="anchor:typography.bind-header" annotationLine="421" followingLine="422" />
+  <file path="chrysalis-i/html/segment-presentation.ts" baselineBlob="50069d8b21a209227ffd11f49537dc7e7039ad94" realisationBlob="f39c050d61005ca3eaeeec411972618fb7f6f571" executableSourceSha256="8e0047406d96eef6abd95d3d2f05f5ed897070069308d928156f2bfcb86f4d32">
+    <locator ref="anchor:typography.bind-header" annotationLine="422" followingLine="423" />
   </file>
   <file path="chrysalis-i/html/standoff-rendering.ts" baselineBlob="5a84941a34cba18ff307caf001bd7124dac67d15" realisationBlob="e5d31238306c4b142dec1328c7323c77158045d2" executableSourceSha256="e88b627306e4243e34dd83172d64af5e1687e6bd88390b62681181883bf0ca03">
     <locator ref="anchor:typography.renderer" annotationLine="88" followingLine="89" />
@@ -335,7 +335,7 @@
   <file path="chrysalis-i/mutable/providers/flint-block-bindings.mts" realisationBlob="65c5c07b42beaf2647ea3e2ccb0c8c07fbbf580d" executableSourceSha256="06cfb0ef8ca837df40c7c1a0a29539a2ffbd5b599010d0d340e458e5ad7c0490">
     <locator ref="anchor:realignment.borrow-live-source-block" annotationLine="59" followingLine="60" />
   </file>
-  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="a8a8118d12e9a67356e92a0ec323d899b0c6bb9a" executableSourceSha256="0af9b6b4addfe19728050cd297851863e6a49e4e71fa87369239f65d15310ac7">
+  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="25d90be49ec238489ff1686390b9f555de0c1134" executableSourceSha256="ae22aceb6e551ca94255941ae4d38e78c76a812263de396d60d9ac14e02a8116">
     <locator ref="anchor:flint.prepare-text-palette" annotationLine="83" followingLine="84" />
     <locator ref="anchor:flint.capture-context-invocation" annotationLine="140" followingLine="141" />
   </file>
@@ -456,8 +456,8 @@
     <locator ref="anchor:transport.send-cancellable-knowledge-read" annotationLine="57" followingLine="58" />
     <locator ref="anchor:transport.verify-replacement-receipt" annotationLine="107" followingLine="108" />
   </file>
-  <file path="chrysalis-i/sdk/character-standoff.ts" realisationBlob="a732301c25a495ac754ca2c406037bd50277938d" executableSourceSha256="ef8c1c72f674423491c54f057dc5f232ac9e312df84e30b3c6cf3f6fae811f26">
-    <locator ref="anchor:standoff.read-character-boundaries" annotationLine="94" followingLine="95" />
+  <file path="chrysalis-i/sdk/character-standoff.ts" realisationBlob="e174aeb1d0e1fdd2a28babd3430cb52c53a996bd" executableSourceSha256="7b00cf70e6e258b82ba406e32ffc9b06df0ad7242d6a1c9932e0068666cd998a">
+    <locator ref="anchor:standoff.read-character-boundaries" annotationLine="100" followingLine="101" />
   </file>
   <file path="chrysalis-i/test/mounted-transclusion.test.mjs" realisationBlob="725b5985eebacb010ac8a9df030f19fcb1da78c1" executableSourceSha256="3afa6d70495afefd41013bfce45ba4edfcc711157fdf3626ac550161032c30c8">
     <locator ref="anchor:transclusion-iii.mounted-delivery-witness" annotationLine="161" followingLine="162" />

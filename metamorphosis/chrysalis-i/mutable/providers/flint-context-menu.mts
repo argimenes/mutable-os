@@ -206,6 +206,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                 };
               });
               mountAnnotationDial(host, { surface, inspection, pane, head: input.head,
+                wordSide: input.head < input.anchor ? 'after' : 'before',
                 lease, revision, requireSource, actions });
             },
           });
