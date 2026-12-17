@@ -1,0 +1,48 @@
+{
+  "executable": "c2e5633b4f254d53fe0edf6e802dd166160c5ca8",
+  "browser": "159.0.8154.59",
+  "viewportCssPixels": [
+    1440,
+    950
+  ],
+  "closedTyping": {
+    "insertedScalars": 1,
+    "knowledgeRequests": 0,
+    "contextualPanels": 0
+  },
+  "confirmationFit": {
+    "Link": {
+      "panel": {
+        "top": 439.640625,
+        "bottom": 827.640625,
+        "scrollTop": 0,
+        "scrollHeight": 404,
+        "clientHeight": 388
+      },
+      "candidateList": {
+        "scrollHeight": 135,
+        "clientHeight": 135
+      },
+      "controls": [
+        {
+          "name": "Cancel",
+          "top": 801.5,
+          "bottom": 831.4375,
+          "fullyVisible": false
+        },
+        {
+          "name": "Create Entity…",
+          "top": 801.5,
+          "bottom": 831.4375,
+          "fullyVisible": false
+        },
+        {
+          "name": "Link",
+          "top": 801.5,
+          "bottom": 831.4375,
+          "fullyVisible": false
+        }
+      ]
+    }
+  }
+}

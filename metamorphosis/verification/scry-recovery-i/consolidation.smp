@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Uncertain write: ../../ontology/glossary.md#term-uncertain-write. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ScryRecoveryI-Consolidation" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-I-004" phase="consolidation">
+  <semanticate:baseline role="prior-accepted-main" revision="97412337ba7eff5f71f131a5291962d7f09f150a"/>
+  <semanticate:baseline role="approved-amended-design" revision="ded59f3c044dfce24cd0febc45c7d2be59adf798"/>
+  <semanticate:baseline role="original-tested-executable" revision="c2e5633b4f254d53fe0edf6e802dd166160c5ca8"/>
+  <semanticate:baseline role="original-reviewed-evidence" revision="42381f530a30bf52b1ab3a0bce5a2e753903059d"/>
+  <semanticate:baseline role="tested-confirmation-fit-executable" revision="970b288fcb1ccde7cf8921447f3fcd4cc7e035db"/>
+  <semanticate:acknowledgement id="ScryRecoveryI-HumanApprovalIII" inResponseTo="SCRY-RECOVERY-I-004">
+    <semanticate:authority>Human Approval III accepts Phase I within the reviewed scope and authorises integration and the annotated milestone after correction of the confirmation fit. Commission SHA-256 af87899f2179b671773db51558211b2960d36c49dc4fc62e77b26dc0fa593761.</semanticate:authority>
+    <semanticate:record>The narrow stock fixture reproduced clipping on the original executable and verified both confirmation states under the corrected layout. The annotation, Graph, Document and admission boundaries retain the original tested implementation. The annotated tag scry-recovery-i identifies the acceptance and its affected evidence.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/consolidation-evidence/confirmation-fit.json"/>
+  </semanticate:acknowledgement>
+  <semanticate:record id="AcceptedLifetime">
+    <semanticate:meaning>Source capabilities retire immediately. An already submitted operation can retain its authenticated receipt receiver until detached settlement. A matching request or confirmed key can stay in bounded Desktop-session recovery; fresh authoring requires a fresh eligible source and deliberate confirmation.</semanticate:meaning>
+    <semanticate:record>The linked construction evidence remains at its true tested revision. Its scope does not establish closure residency, restart recovery or broader compatibility or performance.</semanticate:record>
+  </semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/acceptance.md"/>
+</semanticate:response>

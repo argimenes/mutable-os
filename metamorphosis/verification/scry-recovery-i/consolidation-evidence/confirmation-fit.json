@@ -1,0 +1,102 @@
+{
+  "executable": "970b288fcb1ccde7cf8921447f3fcd4cc7e035db",
+  "browser": "159.0.8154.59",
+  "viewportCssPixels": [
+    1440,
+    950
+  ],
+  "closedTyping": {
+    "insertedScalars": 1,
+    "knowledgeRequests": 0,
+    "contextualPanels": 0
+  },
+  "confirmationFit": {
+    "Link": {
+      "panel": {
+        "top": 439.640625,
+        "bottom": 827.640625,
+        "scrollTop": 0,
+        "scrollHeight": 388,
+        "clientHeight": 388
+      },
+      "candidateList": {
+        "scrollHeight": 135,
+        "clientHeight": 120
+      },
+      "controls": [
+        {
+          "name": "Cancel",
+          "top": 785.703125,
+          "bottom": 815.640625,
+          "fullyVisible": true
+        },
+        {
+          "name": "Create Entity…",
+          "top": 785.703125,
+          "bottom": 815.640625,
+          "fullyVisible": true
+        },
+        {
+          "name": "Link",
+          "top": 785.703125,
+          "bottom": 815.640625,
+          "fullyVisible": true
+        }
+      ]
+    },
+    "Create and Link": {
+      "panel": {
+        "top": 471.9375,
+        "bottom": 854.9375,
+        "scrollTop": 0,
+        "scrollHeight": 383,
+        "clientHeight": 383
+      },
+      "candidateList": {
+        "scrollHeight": 0,
+        "clientHeight": 0
+      },
+      "controls": [
+        {
+          "name": "Back to Entity search",
+          "top": 778.125,
+          "bottom": 808.0625,
+          "fullyVisible": true
+        },
+        {
+          "name": "Create and Link",
+          "top": 778.125,
+          "bottom": 808.0625,
+          "fullyVisible": true
+        },
+        {
+          "name": "Cancel",
+          "top": 815.0625,
+          "bottom": 843,
+          "fullyVisible": true
+        }
+      ]
+    }
+  },
+  "existingLink": {
+    "detachedHomonyms": 2,
+    "search": "Leonardo",
+    "source": "he waited",
+    "chosen": {
+      "cabinet": "e4491c5a-b126-4164-8d53-8e1036ae3236",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "2fe4909a-2490-458a-9bef-6408b67409d6"
+    },
+    "directedCancellation": true,
+    "explicitConfirmation": true
+  },
+  "affectedConfirmation": {
+    "explicitLink": true,
+    "explicitCreateAndLink": true,
+    "wordingPreserved": true,
+    "directedFocusRestored": true,
+    "entityWrites": 1,
+    "pageErrors": []
+  }
+}
