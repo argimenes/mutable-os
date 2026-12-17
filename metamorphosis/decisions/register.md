@@ -219,6 +219,14 @@ The human architect adopted the supplement and the scoped Semantica revision on 
 
 In DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-004 the Human Architect approved the focused DW-051 correction, bounded qualification and consolidation conditional on demonstrated outcomes. Corrected executable `fb54c3cadd11c0e8561a6ed4f398fcf551d97221` satisfied the no-notice discriminator, equal-revision, admitted-notice and ordinary eviction witnesses. Review evidence `bba498dd1b08b49f3e79faf73358e2f9aec00779` was integrated with equivalent runtime in merge `809750b0f15983f8cd8035a336976074fafbf88f`. The accepted scope is A exact closed wire, B eligible observed Entity metadata with a delivery fence, and C1 demand-only Document association. C2 and D retain their deferred dispositions. [Acceptance and authority provenance](../verification/document-caching-semantic-prefetch-i/acceptance.md) · [Delivery qualification](../verification/document-caching-semantic-prefetch-i/delivery-qualification.md)
 
+### Pivot Recovery Assessment I · documentary acceptance 17 December 2026
+
+OVID-I-001 records acceptance of the reviewed documentary assessment at `383df38a7888ad04d9831fa0d845e44f40099636`. The Pivot is a lens subordinated to the active Document. Its placement tracks the actual eligible Mention start. The first two perspectives are Mentions and role-scoped Claims. Distinct saved Document Provenance and Relations follow, and Traits are a distinct named perspective. The acceptance record preserves the superseded alternatives, discriminators, limits and deferred decisions. Ovid I has a separate design commission for stock Palette detachment, reattachment and a contextual Mustering Point. [Acceptance and clarified requirements](../verification/pivot-recovery-assessment-i/acceptance.md)
+
+### Detached values and live capabilities · clarified 17 December 2026
+
+In OVID-I-001, the Human Architect confirmed “where possible we should work with dehydrated data (JSON)” and “we must not subject JSON-compatible data to constant passes of de/serialisation.” The applicable owner or existing Gateway supplies the live capability where needed. Local projections can express the consumer's need economically. Existing boundary validation, exact image proof, transport and persistence encoding retain their authority. The represented observation and later authorial authority require their own admission. [Representation Flow guidance](../ontology/representation-flow.md#detached-values-and-live-capabilities) · [Recorded commission authority](../verification/pivot-recovery-assessment-i/acceptance.md)
+
 ## Glossary
 
 - [Application](../ontology/glossary.md#concept-application) — A registered participant whose running instance owns its lifetime, operations and private state.
