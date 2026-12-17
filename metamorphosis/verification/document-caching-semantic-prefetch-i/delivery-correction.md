@@ -29,6 +29,30 @@ The observation owner can share one small revision and interest count per qualif
 
 The existing SQLite/transport witness will hold authentic N, accept N+1 through another eligible role, and first require outward changed while N+1 is retained. In a separate run, it will use ordinary canonical observations of pre-seeded Entities to exceed the unchanged byte ceiling, then prove an observed lookup misses while A remains delayed. Its proof lookup stays held until after A's outcome and cannot refill the cache. The equal-revision reverse-completion and admitted-notice controls discriminate legitimate success and the established notice fence.
 
+## AS-BUILT · revision evidence through final delivery
+
+```text
+procedure ResolveReferences(qualified canonical targets, caller, evidencePolicy):
+  [F1] Admit the role ticket; bind exact Cabinet and activation.
+       Attach demanded IDs to current Entity observation state.
+  [F2] Select ordinary display hits or canonical retrieval gaps.
+       Await existing role-cohort join or retrieval for the gaps.
+  [F3] Check state, interest and settled-hit eligibility.
+       For each hit and retrieved row, compare its authoritative row revision
+       with the live demand entry. A known older row returns changed.
+       Admit remaining eligible observations and map ordered typed outcomes.
+  [F4] After the persistent reader's await, repeat the revision comparison
+       at outward delivery. Return changed on supersession.
+  [F5] Release comparison interest on withdrawal or settlement.
+
+on accepted comparable row:
+  [E1] Advance the scalar revision for an already demanded exact identity.
+  [E2] Apply existing field retention. Recency eviction removes only reusable fields.
+       Removing the final comparison interest deletes its scalar record.
+```
+
+The comparison lives in the existing Entity observation owner. One scalar revision and interest count serve each exact key while it has eligible reference assemblies. A private callback passes the fence from the ticket-qualified read through the typed result projection to the outer Gateway await. The existing notice guard and changed error remain the refusal mechanism. The new comparison visits only demanded or returned keys and adds no field serialization, Graph retrieval, persistence or per-editor work. The existing equality check for same-revision fields and its authority remain in place. Source inspection establishes both release paths and unchanged byte/value limits. [Inner fence](../../chrysalis-i/mutable/graph-gateway.mjs#L72) · [Outward fence](../../chrysalis-i/mutable/graph-gateway.mjs#L238) · [Revision evidence and release](../../chrysalis-i/mutable/entity-observations.mjs#L50) · [Typed outcomes](../../chrysalis-i/mutable/persistent-knowledge.mjs#L139) · [Accepted generic](../../semantica/entities.xml#KnownSupersessionCoherence)
+
 ## Glossary
 
 - [Qualified Knowledge identity](../../ontology/glossary.md#term-qualified-identity) — exact Cabinet, Entity family and GUID.

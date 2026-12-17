@@ -132,9 +132,11 @@ export function createCabinetKnowledgeAccess(
       },
       /** Resolve authored Entity references in the pinned graph. A Codex UUID
        * names a local Entity. A qualified target keeps its own Cabinet. Physical
-       * requests contain at most 100 distinct local identities. */
+       * requests contain at most 100 distinct local identities. The private
+       * Gateway callback hands admitted comparison interest to the outward
+       * recipient before the mapped typed outcomes cross another await. */
       /* <site id="knowledge.resolve-authored-entity-reference" contributes="assertion:SemanticReferentIdentity assertion:DerivedReferenceDiagnostics"/> */
-      async resolveReferences(targets, signal, { evidence = 'current' } = {}) {
+      async resolveReferences(targets, signal, { evidence = 'current' } = {}, keepDeliveryFence) {
         // Keep each qualified identity stable while admission or a shared
         // worker awaits transport. The caller still owns its input objects.
         const requested = Array.from(targets, target =>
@@ -150,7 +152,7 @@ export function createCabinetKnowledgeAccess(
         const readGaps = (keys, scope) => shareEntityReferences
           ? shareEntityReferences(keys, scope, retrieve) : retrieve(keys, scope);
         const records = !ids.length ? new Map() : readEntityObservations && shareEntityReferences
-          ? await readEntityObservations({ activation, grant, ids, interest, evidence, readGaps })
+          ? await readEntityObservations({ activation, grant, ids, interest, evidence, readGaps, keepDeliveryFence })
           : await readGaps(ids, interest);
         interest.throwIfAborted();
         return qualified.map(target => {

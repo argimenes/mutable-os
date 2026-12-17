@@ -65,9 +65,11 @@ export function createGraphGateway(transport, current, participationFrom, allowM
 
       /** Use actual ticket admission before consulting observations. The
        * canonical reference endpoint offers equivalent field coverage to the
-       * admitted standard reader, reconciler and writer cohorts. */
-      /* <site id="graph.read-eligible-entity-observations" contributes="assertion:GatewayKnowledgeCacheCoherence assertion:GraphGenerationScopedReadCoherence"/> */
-      async function readEligibleEntityFields({ activation, grant, ids, interest, evidence, readGaps }) {
+       * admitted standard reader, reconciler and writer cohorts. Hold the
+       * demanded revisions through the caller's outer delivery, even if the
+       * reusable field entry is evicted while an authority response waits. */
+      /* <site id="graph.read-eligible-entity-observations" contributes="assertion:GatewayKnowledgeCacheCoherence assertion:GraphGenerationScopedReadCoherence assertion:KnownSupersessionAtAdmissionAndDelivery"/> */
+      async function readEligibleEntityFields({ activation, grant, ids, interest, evidence, readGaps, keepDeliveryFence }) {
         interest.throwIfAborted();
         let state = observations.get(activation.signal);
         if (!state || state.fields.cabinet !== grant.cabinet) {
@@ -87,6 +89,24 @@ export function createGraphGateway(transport, current, participationFrom, allowM
           shared.invalidate(read => read.root === activation.root, changedDuringRead());
         }
 
+        interest.throwIfAborted();
+        const demanded = state.fields.holdDemandedRevisions(ids);
+        const releaseDemand = () => {
+          interest.removeEventListener('abort', releaseDemand);
+          demanded.release();
+        };
+        interest.addEventListener('abort', releaseDemand, { once: true });
+        keepDeliveryFence?.({
+          /** The qualified outcomes have crossed the persistent reader's await
+           * and mapping. Check again immediately before outward delivery. */
+          check(outcomes) {
+            interest.throwIfAborted();
+            if (observations.get(activation.signal) !== state ||
+                outcomes.some(({ record }) => record && demanded.supersedes(record.id, record)))
+              throw changedDuringRead();
+          },
+          release: releaseDemand,
+        });
         const request = new AbortController();
         const scope = AbortSignal.any([interest, request.signal]);
         const release = shared.guardAssembly({ root: activation.root, family: 'entities', ids: new Set(ids.map(id => id.toLowerCase())) },
@@ -103,11 +123,16 @@ export function createGraphGateway(transport, current, participationFrom, allowM
           scope.throwIfAborted();
           if (observations.get(activation.signal) !== state || [...hits].some(([id, hit]) => !state.fields.stillObserved(id, hit)))
             throw changedDuringRead();
+          for (const [id, record] of hits)
+            if (demanded.supersedes(id, record.record)) throw changedDuringRead();
+          for (const [id, record] of rows)
+            if (demanded.supersedes(id, record)) throw changedDuringRead();
           for (const [id, record] of rows) state.fields.admit(id, record);
           return new Map(ids.map(id => [id, hits.has(id) ? structuredClone(hits.get(id).record) : rows.get(id)]));
         } finally {
           release();
           request.abort();
+          if (!keepDeliveryFence) releaseDemand();
         }
       }
 
@@ -221,11 +246,16 @@ export function createGraphGateway(transport, current, participationFrom, allowM
               isLocalEntityGuid(target) || isCabinetKnowledgeTarget(target, 'entities')));
             const release = shared.guardAssembly({ root: activation.root, family: 'entities', ids },
               reason => controller.abort(reason));
+            /** Comparison interest installed after ticket admission and exact qualification. */
+            let deliveryFence;
             try {
-              const records = await cohortReader().resolveReferences(requested, interest, options);
+              const records = await cohortReader().resolveReferences(requested, interest, options,
+                fence => { deliveryFence = fence; });
               interest.throwIfAborted();
+              deliveryFence?.check(records);
               return records;
             } finally {
+              deliveryFence?.release();
               release();
               controller.abort();
             }

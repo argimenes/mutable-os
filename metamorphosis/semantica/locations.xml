@@ -285,11 +285,11 @@
     <locator ref="anchor:service.negotiate-document-lease" annotationLine="20" followingLine="21" />
     <locator ref="anchor:service.describe-admitted-document-routes" annotationLine="57" followingLine="58" />
   </file>
-  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="0b645094083c04bc7ebbfd8be715ced7eca3ed9c" executableSourceSha256="ca50945f0c3420d8f174ca50de37a91123861b9b3e2b3f04789c383c6fd22254">
-    <locator ref="anchor:graph.read-eligible-entity-observations" annotationLine="69" followingLine="70" />
-    <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="142" followingLine="143" />
-    <locator ref="anchor:graph.admit-mutation-role" annotationLine="164" followingLine="165" />
-    <locator ref="anchor:service.share-eligible-knowledge-read" annotationLine="186" followingLine="187" />
+  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="bff86564a79af489d477160fac38577613e62f78" executableSourceSha256="24f1013a83e8cb8e1bfc075f5448de9d46d0437c5b39178cb4e7f103e92b906a">
+    <locator ref="anchor:graph.read-eligible-entity-observations" annotationLine="71" followingLine="72" />
+    <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="167" followingLine="168" />
+    <locator ref="anchor:graph.admit-mutation-role" annotationLine="189" followingLine="190" />
+    <locator ref="anchor:service.share-eligible-knowledge-read" annotationLine="211" followingLine="212" />
   </file>
   <file path="chrysalis-i/mutable/icons.mjs" realisationBlob="fecfb9be05da646722d871dcafb4c49db610523f" executableSourceSha256="6fb8e2b76b104026b74cd0a0821a789f4ee62c52e9cce320bdcf569f5bbb3753">
     <locator ref="anchor:classic.decorate-control" annotationLine="42" followingLine="43" />
@@ -317,13 +317,13 @@
     <locator ref="anchor:ler.apply-reference-diagnostics" annotationLine="256" followingLine="257" />
     <locator ref="anchor:ler.observe-entity" annotationLine="367" followingLine="368" />
   </file>
-  <file path="chrysalis-i/mutable/persistent-knowledge.mjs" realisationBlob="7427664133d70d21761b33fef571ff9c10d6df8b" executableSourceSha256="094df2b58d2ae1577a0f182a6f185c2f5e91e0cd38d23afd937407439bb840ea">
+  <file path="chrysalis-i/mutable/persistent-knowledge.mjs" realisationBlob="ab6d3f94ebda73238c4af1bbdd179cbe656de822" executableSourceSha256="fa70173fabba938a361500ad141de6e71883a383540d612c4cd70ee7a3e82b6f">
     <locator ref="anchor:knowledge.admit-ordered-commit-notice" annotationLine="25" followingLine="26" />
     <locator ref="anchor:persistence.acquire-knowledge" annotationLine="40" followingLine="41" />
     <locator ref="anchor:persistence.pin-knowledge-interval" annotationLine="42" followingLine="43" />
     <locator ref="anchor:knowledge.dispatch-pinned-mutation" annotationLine="68" followingLine="69" />
     <locator ref="anchor:knowledge.discover-capabilities" annotationLine="104" followingLine="105" />
-    <locator ref="anchor:knowledge.resolve-authored-entity-reference" annotationLine="136" followingLine="137" />
+    <locator ref="anchor:knowledge.resolve-authored-entity-reference" annotationLine="138" followingLine="139" />
   </file>
   <file path="chrysalis-i/mutable/profile-controls.mjs" realisationBlob="d3ad2bbd5157d05d15f0179089f2105f5fa973b7" executableSourceSha256="7922043b79a11773a1b9d8c6707c619ad6b0bc501de8bfe689210138825d9018">
     <locator ref="anchor:identity.reconcile-selection-acknowledgement" annotationLine="81" followingLine="82" />
