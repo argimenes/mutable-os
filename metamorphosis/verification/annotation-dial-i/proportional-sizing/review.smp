@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../../ontology/glossary.md#term-occurrence.
+     Text gap: ../../../ontology/glossary.md#term-text-gap.
+     Coherence cadence: ../../../ontology/glossary.md#term-coherence. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="AnnotationDialI-ProportionalSizingReview" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="OVID-I-004-A-R1" phase="construction-review">
+  <semanticate:baseline role="accepted-main-and-milestone" revision="be2403b5f44435b9122eaee9c4b61ab02d14d3b8"/>
+  <semanticate:baseline role="accepted-annotated-tag-object" revision="3b804a1838ed06b9292c4a8d8c9f315d75b0ccdd"/>
+  <semanticate:baseline role="accepted-tested-executable" revision="3f3e2d1e2868e608244bb1d47785b0f534f4d4d1"/>
+  <semanticate:baseline role="accepted-evidence" revision="64edd8702a897e5d64968ac860367fe9d570ec6b"/>
+  <semanticate:baseline role="new-tested-executable" revision="14906fb9383938df6c6bc134c512ef78a61f6c44"/>
+  <semanticate:acknowledgement id="AnnotationDialI-ProportionalSizingReceipt" inResponseTo="OVID-I-004-A-R1">
+    <semanticate:authority>OVID-I-004-A-R1 authorises follow-on construction and one focused stock browser witness. The approved Cell Run is detached data. The new result goes to independent review.</semanticate:authority>
+    <semanticate:record>Commission SHA-256 f71cbf81d6815f5e15c417d4615e2cc525493fe1680c9d65ec7ebc3dad820bde. The published annotation-dial-i milestone retains its original runtime and evidence.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="AnnotationDialI-ProportionalSizingWitness" inResponseTo="OVID-I-004-A-R1" approvedBy="HumanArchitect">
+    <semanticate:authority>OVID-I-004-A-R1, FocusedQualificationAndReview.</semanticate:authority>
+    <semanticate:methods>Use the existing disposable Cabinet and stock Flint journey. Include the public inspection consumer and a native Range oracle in that browser witness. Run relevant ordinary focused checks.</semanticate:methods>
+    <semanticate:scope>Detached word and sentence images, logical multi-unit characters, eligible geometry, actual word sizes and fallback, native preview hold, cancellation and ordinary confirmation.</semanticate:scope>
+    <semanticate:deliverables>Refined executable pin, captured measurements and stock images, contract and AS-BUILT account on the pushed review branch.</semanticate:deliverables>
+    <semanticate:exclusions>New qualification families, general services, independent acceptance or integration under this construction commission.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <algorithmica:expression id="AnnotationDialI-InstalledCellRun" phase="AS-BUILT" role="consumer-and-coherence">
+    <algorithmica:notation><![CDATA[
+ReadCellRuns(request, capturedRevision) on the live mounted inspection in Measure:
+  [C1] require current eligible editor, revision, native projection and layout
+       for word-at: read a bounded scalar slice around the gap
+           convert gap and slice origin into UTF-16 units
+           take the word on the captured side and require proven local context
+       for words or sentences: segment the explicitly requested live TextBlock
+  [C2] walk the same-context stream of logical characters in source order
+       for each admitted character: read existing native range rectangles
+           return exact character value, its UTF-16 length and enclosing local box
+       share native transform, style reads and scratch Range for this call
+  [C3] require unchanged revision and eligible layout at delivery
+       return detached runs, or typed unavailable if scope or image failed
+       release scratch input and measurement state with the synchronous reaction
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="C1" status="observed-and-source-established" ref="../../../chrysalis-i/html/segment-presentation.ts#L675" meaning="The live renderer checks the original version and owns the read boundary. The caller schedules on the same Measure authority."/>
+    <algorithmica:annotation scope="C1 C2" status="observed" ref="../../../chrysalis-i/html/cell-runs.ts#L87" meaning="CellCharacterAbstraction and CharacterBoundaryCoherence. Source order and exact grapheme values survive conversion to native UTF-16 intervals."/>
+    <algorithmica:annotation scope="C2 C3" status="observed-and-source-established" ref="../../../chrysalis-i/html/occurrence-geometry.ts#L607" meaning="CollectivePresentationCoherence and EffectivePresentationEconomy. One synchronous read yields one scope, with actual browser work per covered Text run."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="AnnotationDialI-InstalledWordResponsiveFit" phase="AS-BUILT" role="stock-dial">
+    <algorithmica:notation><![CDATA[
+on stock Dial reveal:
+  [W1] measure the original directed head and safe concentric clearance
+       if the minimum radius is unsafe: keep the rectangular menu and Palette
+       while first placing: ask the live inspection for the word on the selected side
+  [W2] if exact word: project each Cell rectangle like the measured head
+       extent = greatest Euclidean distance from head to any rectangle corner
+       radius = min(safe whole-pixel clearance, clamp(extent + 8 + 40, 72, 144))
+       else: choose first safe option from the accepted 144/72 radii
+  [W3] in Paint: revalidate the source and install one size and the exact centre
+       derive CSS footprint, aperture, data-driven slots and pointer envelope
+       while explored and on eligible settle, hold the size and skip cell reads
+       route withdrawal and deliberate confirmation through their existing owners
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="W1" status="observed" ref="../../../chrysalis-i/mutable/providers/annotation-dial.mts#L189" meaning="ContextMenuInvocationIdentity. Boundary side comes from the captured selection. The full selection remains the action target."/>
+    <algorithmica:annotation scope="W2" status="observed" ref="../../../chrysalis-i/mutable/providers/annotation-dial.mts#L60" meaning="The measured physical extent drives the aperture and same-centre fit."/>
+    <algorithmica:annotation scope="W3" status="observed-and-source-established" ref="../../../chrysalis-i/mutable/providers/annotation-dial.mts#L249" meaning="ContextMenuScopedLifetime. Preview and independent invalidation keep the established occurrence and dispatch scope."/>
+  </algorithmica:expression>
+  <semanticate:evidence id="AnnotationDialI-ProportionalSizingObservations" inResponseTo="AnnotationDialI-ProportionalSizingWitness" state="observed" locator="proportional.json">
+    <semanticate:record>The stock fixture measured 186.6 px at Wide and 288 px at the start of Mannerisms. An interior head in Mannerisms measured 217.6 px, and pane clearance clamped a different word to 174 px. The rectangular fallback remained available. The SDK consumer measured and reconstructed ordered Cell Runs, checked hidden and stale outcomes and observed one Measure read phase with seven adapter reads for four graphemes.</semanticate:record>
+    <semanticate:limitation>The bounded source context may decline script-dependent or unbroken word boundaries. Whole-Block inventories perform proportional work on explicit demand. Browser engine coverage, latency and heap usage remain unmeasured.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:fulfilment id="AnnotationDialI-ProportionalSizingDelivery" inResponseTo="OVID-I-004-A-R1" state="delivered">
+    <semanticate:outcome>The tested executable and focused evidence are submitted on review/annotation-dial-i-proportional-sizing. The established Roadmap and accepted milestone retain their scope. Metamorphic Proportionality remains exploratory.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/proportional-sizing/contract.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/proportional-sizing/README.md"/>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="AnnotationDialI-ProportionalSizingApprovalIII" inResponseTo="OVID-I-004-A-R1" authority="HumanArchitect">
+    <semanticate:record>Review the exact mounted read contract, bounded geometry work, fitted size and preservation evidence independently before acceptance and separately authorised integration.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>

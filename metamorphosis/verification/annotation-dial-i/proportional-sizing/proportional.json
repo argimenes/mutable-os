@@ -1,0 +1,813 @@
+{
+  "browser": "159.0.8154.59",
+  "short": {
+    "geometry": {
+      "x": 400.0234375,
+      "y": 374.8359375,
+      "width": 186.609375,
+      "height": 186.609375,
+      "apertureRadius": 53.31148975166923,
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "x": 474.3203125,
+          "y": 375.8359375,
+          "width": 38,
+          "height": 38,
+          "name": "Bold",
+          "hit": true
+        },
+        {
+          "x": 537.8203125,
+          "y": 485.7890625,
+          "width": 38,
+          "height": 38,
+          "name": "Italic",
+          "hit": true
+        },
+        {
+          "x": 410.8359375,
+          "y": 485.7890625,
+          "width": 38,
+          "height": 38,
+          "name": "Underline",
+          "hit": true
+        }
+      ]
+    },
+    "native": {
+      "head": {
+        "x": 493.3125,
+        "y": 468.140625
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      },
+      "extent": 45.32668958861324,
+      "clearance": 162.453125
+    },
+    "expected": 93.32668958861325
+  },
+  "broad": {
+    "geometry": {
+      "x": 398,
+      "y": 324.140625,
+      "width": 288,
+      "height": 288,
+      "apertureRadius": 104,
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "x": 523,
+          "y": 325.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Bold",
+          "hit": true
+        },
+        {
+          "x": 630.375,
+          "y": 511.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Italic",
+          "hit": true
+        },
+        {
+          "x": 415.609375,
+          "y": 511.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Underline",
+          "hit": true
+        }
+      ]
+    },
+    "native": {
+      "head": {
+        "x": 541.984375,
+        "y": 468.140625
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      },
+      "extent": 107.93381874331894,
+      "clearance": 162.453125
+    },
+    "expected": 144
+  },
+  "interior": {
+    "geometry": {
+      "x": 493.09375,
+      "y": 359.34375,
+      "width": 217.59375,
+      "height": 217.59375,
+      "apertureRadius": 68.80408672853022,
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "x": 582.890625,
+          "y": 360.34375,
+          "width": 38,
+          "height": 38,
+          "name": "Bold",
+          "hit": true
+        },
+        {
+          "x": 659.796875,
+          "y": 493.546875,
+          "width": 38,
+          "height": 38,
+          "name": "Italic",
+          "hit": true
+        },
+        {
+          "x": 505.984375,
+          "y": 493.546875,
+          "width": 38,
+          "height": 38,
+          "name": "Underline",
+          "hit": true
+        }
+      ]
+    },
+    "native": {
+      "head": {
+        "x": 601.875,
+        "y": 468.140625
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      },
+      "extent": 60.804086728530216,
+      "clearance": 162.453125
+    },
+    "expected": 108.80408672853022
+  },
+  "backwardSide": {
+    "geometry": {
+      "x": 505.390625,
+      "y": 324.140625,
+      "width": 288,
+      "height": 288,
+      "apertureRadius": 104,
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "x": 630.390625,
+          "y": 325.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Bold",
+          "hit": true
+        },
+        {
+          "x": 737.765625,
+          "y": 511.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Italic",
+          "hit": true
+        },
+        {
+          "x": 523,
+          "y": 511.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Underline",
+          "hit": true
+        }
+      ]
+    },
+    "native": {
+      "head": {
+        "x": 649.390625,
+        "y": 468.140625
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      },
+      "extent": 107.91826786537348,
+      "clearance": 162.453125
+    },
+    "expected": 144
+  },
+  "clamped": {
+    "geometry": {
+      "x": 367.296875,
+      "y": 306.546875,
+      "width": 174,
+      "height": 174,
+      "apertureRadius": 47,
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "x": 435.296875,
+          "y": 307.546875,
+          "width": 38,
+          "height": 38,
+          "name": "Bold",
+          "hit": true
+        },
+        {
+          "x": 493.3125,
+          "y": 408.046875,
+          "width": 38,
+          "height": 38,
+          "name": "Italic",
+          "hit": true
+        },
+        {
+          "x": 377.265625,
+          "y": 408.046875,
+          "width": 38,
+          "height": 38,
+          "name": "Underline",
+          "hit": true
+        }
+      ]
+    },
+    "native": {
+      "head": {
+        "x": 454.296875,
+        "y": 393.546875
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      },
+      "extent": 62.28209082786661,
+      "clearance": 87.859375
+    },
+    "expected": 87
+  },
+  "tight": {
+    "head": {
+      "x": 335,
+      "y": 356.25
+    },
+    "bounds": {
+      "left": 277,
+      "top": 305.6875,
+      "right": 979,
+      "bottom": 946
+    },
+    "extent": 0,
+    "clearance": 50.5625
+  },
+  "compactFallback": {
+    "geometry": {
+      "x": 377.703125,
+      "y": 321.546875,
+      "width": 144,
+      "height": 144,
+      "apertureRadius": 30,
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "x": 430.703125,
+          "y": 323.546875,
+          "width": 38,
+          "height": 38,
+          "name": "Bold",
+          "hit": true
+        },
+        {
+          "x": 474.859375,
+          "y": 400.046875,
+          "width": 38,
+          "height": 38,
+          "name": "Italic",
+          "hit": true
+        },
+        {
+          "x": 386.53125,
+          "y": 400.046875,
+          "width": 38,
+          "height": 38,
+          "name": "Underline",
+          "hit": true
+        }
+      ]
+    },
+    "native": {
+      "head": {
+        "x": 449.703125,
+        "y": 393.546875
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      },
+      "extent": 0,
+      "clearance": 87.859375
+    },
+    "expected": 72
+  },
+  "whitespace": {
+    "geometry": {
+      "x": 344.734375,
+      "y": 324.140625,
+      "width": 288,
+      "height": 288,
+      "apertureRadius": 104,
+      "centreIsNeutral": true,
+      "buttons": [
+        {
+          "x": 469.734375,
+          "y": 325.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Bold",
+          "hit": true
+        },
+        {
+          "x": 577.109375,
+          "y": 511.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Italic",
+          "hit": true
+        },
+        {
+          "x": 362.34375,
+          "y": 511.140625,
+          "width": 38,
+          "height": 38,
+          "name": "Underline",
+          "hit": true
+        }
+      ]
+    },
+    "native": {
+      "head": {
+        "x": 488.734375,
+        "y": 468.140625
+      },
+      "bounds": {
+        "left": 277,
+        "top": 305.6875,
+        "right": 979,
+        "bottom": 946
+      },
+      "extent": 0,
+      "clearance": 162.453125
+    },
+    "expected": 144
+  },
+  "nativeReflow": true,
+  "directedSelectionRestored": true,
+  "nativeConfirmationAndUndo": true,
+  "consumer": {
+    "word": {
+      "kind": "exact",
+      "revision": 0,
+      "runs": [
+        {
+          "text": "Café",
+          "cells": [
+            {
+              "value": "C",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 0,
+                "y": 3,
+                "width": 11.5625,
+                "height": 21
+              }
+            },
+            {
+              "value": "a",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 11.546875,
+                "y": 3,
+                "width": 9.09375,
+                "height": 21
+              }
+            },
+            {
+              "value": "f",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 20.625,
+                "y": 3,
+                "width": 5.859375,
+                "height": 21
+              }
+            },
+            {
+              "value": "é",
+              "utf16Length": 2,
+              "geometry": {
+                "x": 26.46875,
+                "y": 3,
+                "width": 8.71875,
+                "height": 21
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "words": {
+      "kind": "exact",
+      "revision": 0,
+      "runs": [
+        {
+          "text": "Café",
+          "cells": [
+            {
+              "value": "C",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 0,
+                "y": 3,
+                "width": 11.5625,
+                "height": 21
+              }
+            },
+            {
+              "value": "a",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 11.546875,
+                "y": 3,
+                "width": 9.09375,
+                "height": 21
+              }
+            },
+            {
+              "value": "f",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 20.625,
+                "y": 3,
+                "width": 5.859375,
+                "height": 21
+              }
+            },
+            {
+              "value": "é",
+              "utf16Length": 2,
+              "geometry": {
+                "x": 26.46875,
+                "y": 3,
+                "width": 8.71875,
+                "height": 21
+              }
+            }
+          ]
+        },
+        {
+          "text": "Wide",
+          "cells": [
+            {
+              "value": "W",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 69.703125,
+                "y": 3,
+                "width": 17.578125,
+                "height": 21
+              }
+            },
+            {
+              "value": "i",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 87.265625,
+                "y": 3,
+                "width": 5.296875,
+                "height": 21
+              }
+            },
+            {
+              "value": "d",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 92.546875,
+                "y": 3,
+                "width": 10.34375,
+                "height": 21
+              }
+            },
+            {
+              "value": "e",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 102.875,
+                "y": 3,
+                "width": 8.71875,
+                "height": 21
+              }
+            }
+          ]
+        },
+        {
+          "text": "words",
+          "cells": [
+            {
+              "value": "w",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 115.921875,
+                "y": 3,
+                "width": 13.28125,
+                "height": 21
+              }
+            },
+            {
+              "value": "o",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 129.1875,
+                "y": 3,
+                "width": 9.71875,
+                "height": 21
+              }
+            },
+            {
+              "value": "r",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 138.890625,
+                "y": 3,
+                "width": 7.390625,
+                "height": 21
+              }
+            },
+            {
+              "value": "d",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 146.265625,
+                "y": 3,
+                "width": 10.359375,
+                "height": 21
+              }
+            },
+            {
+              "value": "s",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 156.609375,
+                "y": 3,
+                "width": 7.796875,
+                "height": 21
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "sentences": {
+      "kind": "exact",
+      "revision": 0,
+      "runs": [
+        {
+          "text": "Café 🌿. ",
+          "cells": [
+            {
+              "value": "C",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 0,
+                "y": 3,
+                "width": 11.5625,
+                "height": 21
+              }
+            },
+            {
+              "value": "a",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 11.546875,
+                "y": 3,
+                "width": 9.09375,
+                "height": 21
+              }
+            },
+            {
+              "value": "f",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 20.625,
+                "y": 3,
+                "width": 5.859375,
+                "height": 21
+              }
+            },
+            {
+              "value": "é",
+              "utf16Length": 2,
+              "geometry": {
+                "x": 26.46875,
+                "y": 3,
+                "width": 8.71875,
+                "height": 21
+              }
+            },
+            {
+              "value": " ",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 35.171875,
+                "y": 3,
+                "width": 4.359375,
+                "height": 21
+              }
+            },
+            {
+              "value": "🌿",
+              "utf16Length": 2,
+              "geometry": {
+                "x": 39.515625,
+                "y": 3,
+                "width": 21.015625,
+                "height": 21
+              }
+            },
+            {
+              "value": ".",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 60.515625,
+                "y": 3,
+                "width": 4.875,
+                "height": 21
+              }
+            },
+            {
+              "value": " ",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 65.375,
+                "y": 3,
+                "width": 4.34375,
+                "height": 21
+              }
+            }
+          ]
+        },
+        {
+          "text": "Wide words!",
+          "cells": [
+            {
+              "value": "W",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 69.703125,
+                "y": 3,
+                "width": 17.578125,
+                "height": 21
+              }
+            },
+            {
+              "value": "i",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 87.265625,
+                "y": 3,
+                "width": 5.296875,
+                "height": 21
+              }
+            },
+            {
+              "value": "d",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 92.546875,
+                "y": 3,
+                "width": 10.34375,
+                "height": 21
+              }
+            },
+            {
+              "value": "e",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 102.875,
+                "y": 3,
+                "width": 8.71875,
+                "height": 21
+              }
+            },
+            {
+              "value": " ",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 111.578125,
+                "y": 3,
+                "width": 4.359375,
+                "height": 21
+              }
+            },
+            {
+              "value": "w",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 115.921875,
+                "y": 3,
+                "width": 13.28125,
+                "height": 21
+              }
+            },
+            {
+              "value": "o",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 129.1875,
+                "y": 3,
+                "width": 9.71875,
+                "height": 21
+              }
+            },
+            {
+              "value": "r",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 138.890625,
+                "y": 3,
+                "width": 7.390625,
+                "height": 21
+              }
+            },
+            {
+              "value": "d",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 146.265625,
+                "y": 3,
+                "width": 10.359375,
+                "height": 21
+              }
+            },
+            {
+              "value": "s",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 156.609375,
+                "y": 3,
+                "width": 7.796875,
+                "height": 21
+              }
+            },
+            {
+              "value": "!",
+              "utf16Length": 1,
+              "geometry": {
+                "x": 164.390625,
+                "y": 3,
+                "width": 5.96875,
+                "height": 21
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "idle": {
+      "kind": "unavailable",
+      "reason": "occurrence"
+    },
+    "stale": {
+      "kind": "unavailable",
+      "reason": "occurrence"
+    },
+    "punctuation": {
+      "kind": "unavailable",
+      "reason": "linguistic-boundary"
+    },
+    "work": {
+      "wordReads": 7,
+      "wordMeasurePasses": 1,
+      "wordsReads": 16,
+      "sentencesReads": 22
+    },
+    "hidden": {
+      "kind": "unavailable",
+      "reason": "occurrence"
+    },
+    "retired": {
+      "kind": "unavailable",
+      "reason": "occurrence"
+    }
+  }
+}
