@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documentary correspondence. Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence
+     scopes this consumer. Captured invocation: ../../ontology/glossary.md#term-captured-invocation
+     refers to one source and revision. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="InlineScry"
+    controller="InlineScryController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
+  <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
+  <stx:realises assertion="assertion:ModeScopedInputEligibility"/>
+  <stx:realises assertion="assertion:ScryProviderAndActivationIndependence"/>
+  <stx:realises assertion="assertion:UncertainMutationContinuity"/>
+
+  <stx:declarations>
+    <!-- Proposed documentary adapter for one latest eligible Cabinet page.
+         Existing owner port is KnowledgeReader.search, independently of the Workstation. -->
+    <stx:resource name="page" reader="ports.knowledgeReader" adapter="InlineCandidateRead"
+        intent="controller.inlineIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
+    <stx:observe name="entityChanges" source="ports.knowledgeReader" adapter="KnowledgeCommitObservation"
+        onDelta="controller.receiveCanonicalChange" scope="InstrumentInstance" policy="IndependentConsumerLifetime"/>
+  </stx:declarations>
+
+  <stx:presentation>
+    <InstrumentPanel title="Link Entity" stx:bind-status="controller.inlineStatus">
+      <InlineSource stx:bind-capture="controller.capture" stx:bind-markerState="controller.markers"/>
+      <stx:when test="controller.editingIndependentQuery">
+        <InstrumentToolbar>
+          <FilterInput label="Search Entities" stx:bind-value="controller.query"
+              stx:bind-onInput="controller.editQuery"/>
+        </InstrumentToolbar>
+      </stx:when>
+      <InlineCandidates stx:bind-state="local.page" stx:bind-onNext="controller.nextPage">
+        <stx:each source="controller.rows" as="row" key="identity">
+          <InlineCandidate stx:bind-identity="row.identity" stx:bind-summary="row.summary"
+              stx:bind-highlighted="row.highlighted" stx:bind-onNominate="row.nominate"/>
+        </stx:each>
+      </InlineCandidates>
+      <StatusRegion stx:bind-status="controller.coverageAndAdmissionStatus"/>
+      <stx:when test="controller.showCreation">
+        <InlineCreation stx:bind-draft="controller.creationDraft" stx:bind-onEdit="controller.editCreation"/>
+        <CommandButton label="Create and Link" stx:bind-enabled="controller.canConfirmCreation"
+            stx:bind-onRun="controller.confirmCreation"/>
+      </stx:when>
+      <stx:when test="controller.showReceipt">
+        <InlineReceipt stx:bind-state="controller.receipt" stx:bind-onUseEntity="controller.nominateCreated"/>
+      </stx:when>
+      <CommandButton label="Edit search" stx:bind-enabled="controller.canEditQuery"
+          stx:bind-onRun="controller.enterIndependentQuery"/>
+      <CommandButton label="Follow source" stx:bind-enabled="controller.canResumeFollowing"
+          stx:bind-onRun="controller.resumeFollowing"/>
+      <CommandButton label="Link this Entity" stx:bind-enabled="controller.canComplete"
+          stx:bind-onRun="controller.confirmNomination"/>
+      <CommandButton label="Create Entity…" stx:bind-enabled="controller.canOpenCreation"
+          stx:bind-onRun="controller.openCreation"/>
+      <CommandButton label="Keep punctuation" stx:bind-enabled="controller.canKeepPunctuation"
+          stx:bind-onRun="controller.keepPunctuation"/>
+      <CommandButton label="Cancel" stx:bind-enabled="controller.canCancel"
+          stx:bind-onRun="controller.cancel"/>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

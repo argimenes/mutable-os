@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline Scry · requirements specimen</title>
+<!-- Glossary. An occurrence is one mounted editor, ../../ontology/glossary.md#term-occurrence.
+     A captured invocation binds the exact directed source and its owner revision,
+     ../../ontology/glossary.md#term-captured-invocation. -->
+<style>
+:root { color-scheme: light; background: #eae8e1; color: #272b24; font: 15px/1.45 system-ui, sans-serif }
+* { box-sizing: border-box }
+body { margin: 0 }
+main { max-width: 860px; margin: auto; padding: 32px 22px 48px }
+h1, .passage { font-family: Georgia, serif }
+h1 { margin: 0 0 8px; font-size: 32px; font-weight: 550 }
+h2 { font-size: 15px; margin: 0 0 10px }
+article { margin-block: 20px; padding: 18px clamp(12px,4vw,32px) 20px; border: 1px solid #b3b6aa; border-radius: 9px; background: #f9f7f0 }
+.passage { margin: 0; color: #292b22; font-size: clamp(17px,3.2vw,22px); line-height: 1.55 }
+.popup { margin: 9px 0 14px clamp(10px,12vw,154px); width: min(100% - 24px, 410px); border: 1px solid #969d8e;
+  border-radius: 8px; padding: 8px; background: #fffefa; box-shadow: 0 4px 13px #29332620; font-size: 13px }
+.popup p { margin: 5px 2px }
+.popup header, .row, .actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap }
+.popup header { padding: 3px 5px 6px }
+.row { padding: 6px 8px; border-top: 1px solid #deded2 }
+.row div { display: grid; gap: 1px }
+.row small, .muted, .scope { color: #4b564d }
+.chosen { background: #e7eddf; border-radius: 4px }
+mark { background: #ede1b1; color: inherit }
+.marker { color: #566e55; font-weight: 600 }
+.actions { padding-top: 7px; justify-content: flex-start }
+.control { display: inline-block; padding: 4px 7px; border: 1px solid #a8ad9e; border-radius: 4px; background: #f7f7f0 }
+.primary { color: #fff; border-color: #475f4e; background: #475f4e }
+.query { display: block; padding: 5px 7px; border: 1px solid #a8ad9e; border-radius: 4px; margin: 1px 0 5px }
+@media (max-width: 520px) { main { padding-inline: 12px } .popup { margin-left: 6px; width: calc(100% - 12px) } }
+</style>
+</head>
+<body>
+<main>
+<h1>Inline Scry</h1>
+<p class="muted">Requirements specimen in an Ink Document. The delimiter glyphs show the proposed temporary interaction.</p>
+
+<article aria-labelledby="square">
+  <h2 id="square">Replace with the preferred name</h2>
+  <p class="passage">A later copy credits <span class="marker">[[</span><mark>Leonardo</mark><span class="marker">]]</span> for the drawing.</p>
+  <section class="popup" aria-label="Square bracket Entity candidates">
+    <header><strong>Replace and Link</strong><span class="scope">Cabinet · 2 matches</span></header>
+    <div class="row chosen"><div><strong>Leonardo da Vinci</strong><small>Person · Alias “Leonardo” · painter and inventor</small></div><small>Selected candidate</small></div>
+    <div class="row"><div><strong>Leonardo Bruni</strong><small>Person · Name contains “Leonardo” · historian</small></div></div>
+    <p>Resulting wording <strong>Leonardo da Vinci</strong></p>
+    <div class="actions"><span class="control primary">Replace and Link</span><span class="control">Edit search</span><span class="control">Cancel</span></div>
+  </section>
+  <p class="passage">The remaining pages describe the drawing in different hands.</p>
+</article>
+
+<article aria-labelledby="round">
+  <h2 id="round">Keep the phrase and search independently</h2>
+  <p class="passage">The narrator calls <span class="marker">((</span><mark>the painter</mark><span class="marker">))</span> to the studio.</p>
+  <section class="popup" aria-label="Round bracket independent search">
+    <header><strong>Link “the painter”</strong><span class="scope">Independent search</span></header>
+    <span class="query"><span class="muted">Search Entities </span><strong>Leonardo da Vinci</strong></span>
+    <div class="row chosen"><div><strong>Leonardo da Vinci</strong><small>Person · Preferred name · painter and inventor</small></div></div>
+    <div class="actions"><span class="control primary">Link this Entity</span><span class="control">Follow source</span><span class="control">Cancel</span></div>
+  </section>
+  <p class="passage">A witness notes the meeting in the margin.</p>
+</article>
+
+<article aria-labelledby="missing">
+  <h2 id="missing">Keep writing or create an Entity</h2>
+  <p class="passage">The letter is signed by <span class="marker">((</span><mark>the unnamed patron</mark><span class="marker">))</span>.</p>
+  <section class="popup" aria-label="Unresolved Entity and creation entry">
+    <header><strong>Link “the unnamed patron”</strong><span class="scope">Cabinet</span></header>
+    <p>No match for this wording.</p>
+    <div class="actions"><span class="control">Edit search</span><span class="control">Create Entity…</span><span class="control">Keep punctuation</span><span class="control">Cancel</span></div>
+  </section>
+</article>
+</main>
+</body>
+</html>

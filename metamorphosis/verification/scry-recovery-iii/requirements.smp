@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Native scalar gaps count Unicode scalars from the source Block's start until
+     the owning revision retires. Text gap: ../../ontology/glossary.md#term-text-gap. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="ScryRecoveryIII-RequirementsResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-II-004"
+    phase="requirements-interpretation">
+  <semanticate:interpretation id="ScryRecoveryIII-AuthorialExperience" inResponseTo="PhaseIIIProductIntent">
+    <semanticate:meaning>While writing an Ink Document, the author can open a small completion list next to the passage. Square brackets can replace “Leonardo” with “Leonardo da Vinci” and link it. Round brackets can keep “the painter” in the text while a separate search finds that same Entity. Deliberate completion links the chosen referent. Literal punctuation remains available, and cancelling keeps the wording the author meant to write.</semanticate:meaning>
+    <semanticate:meaning>A compact explicit create action can create a canonical Entity and link it when the source is still eligible. A creation can settle after the interaction closes and can be linked later by a fresh explicit action.</semanticate:meaning>
+    <semanticate:record>The mature executable presents generated closing markers and uses candidate confirmation. A typed closing gesture, the exact literal/cancel policy and the Undo cadence remain requirements decisions.</semanticate:record>
+  </semanticate:interpretation>
+  <semanticate:baseline role="accepted-phase-ii-main-and-peeled-tag" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="phase-ii-tested-executable" revision="80118e385f1b6c60910b98d90cf36a4933db4c3f"/>
+  <semanticate:baseline role="phase-ii-original-evidence" revision="fec831326c5ee02201aede3a02b193d5656deefb"/>
+  <semanticate:baseline role="mature-historical-source" revision="677d4d997c6aa7f5475cb304f74ad6bc2532e642"/>
+  <semanticate:acknowledgement id="ScryRecoveryIII-ConsolidationAndReviewAuthority" inResponseTo="ReturnAtHumanApprovalI">
+    <semanticate:authority>Phase II consolidation and annotated milestone were separately authorised. Remote main and the peeled scry-recovery-ii tag identify the accepted integration. The Phase II annotated tag object is 33c29c4408b7842c1ca6fc5400ad7328eb9c6736. Phase III authority ends at Human Approval I.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-iii/requirements.md"/>
+  </semanticate:acknowledgement>
+
+  <semanticate:assessment id="ScryRecoveryIII-OwnedCapabilities" disposition="already-satisfied" inResponseTo="DocumentEditorAndSharedCapabilities">
+    <semanticate:obligation>Reuse eligible exact Entity inspection, one native Link or nonempty ReplaceAndAnnotate, canonical pages, and independent creation and manual Save outcomes.</semanticate:obligation>
+    <semanticate:basis>Phase II already qualifies these owner operations. The two presentations retain independent lifetimes and scope. Authored live membership and externally projected saved membership carry distinct evidence.</semanticate:basis>
+    <semanticate:bind ref="assertion:FaithfulReferenceAuthorship"/>
+    <semanticate:bind ref="assertion:DocumentReferentialIndependence"/>
+    <semanticate:bind ref="assertion:ScryProviderAndActivationIndependence"/>
+    <semanticate:bind ref="assertion:UncertainMutationContinuity"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ScryRecoveryIII-LocalIngressAndAdmission" disposition="investigate" inResponseTo="ProvisionalInputAndAuthorship">
+    <semanticate:obligation>Establish the narrow existing occurrence ingress and committed local-edit provenance that can prove a phrase renewal. Resolve the empty-point transaction and creation-role boundary if required by the accepted first slice.</semanticate:obligation>
+    <semanticate:basis>The physical key route does not by itself report native committed text, IME or its authorising origin. The accepted combined command requires a nonempty native source. Stock creation grants authorise one specific contextual definition. Neither shared operations nor mounted similarity conveys new caller authority.</semanticate:basis>
+    <semanticate:bind ref="assertion:ModeScopedInputEligibility"/>
+    <semanticate:bind ref="assertion:GatewayParticipationAuthority"/>
+  </semanticate:assessment>
+
+  <algorithmica:expression id="ScryRecoveryIII-OwnerRelations" phase="PROPOSED" role="relational">
+    <algorithmica:notation><![CDATA[
+owns(DocumentOccurrence, eligible source, directed selection)
+owns(DocumentWriter, typed range edit, History, native bytes)
+owns(Cabinet, exact Entity, canonical page, creation receipt)
+consumes(Workstation, admitted owner capabilities)
+consumes(Inline, admitted owner capabilities)
+
+sharedOwnerOperations(Inline, Workstation) ⇏ sharedMountedInstance
+sameText(OccurrenceA, OccurrenceB) ⇏ sharedCaptureOrInputAuthority
+match(name, phrase) ⇏ confirmedQualifiedEntity
+nativeLiveReference ⇏ savedDerivedReference
+createdExactEntity ⇏ authoredMention
+nativeUndo(Mention) ⇏ retireCanonicalEntity
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="existing authority correspondence" status="established-and-proposed-consumer"
+        ref="requirements.md#current-owner-capabilities-and-concrete-gaps"
+        meaning="The current Write and read owners are established. Inline admission and the caller grant are proposed decisions."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="ScryRecoveryIII-GesturesAndHistory" phase="PROPOSED" role="temporal-and-native-transition">
+    <algorithmica:notation><![CDATA[
+Neutral + eligible fresh ordinary input → local pending first symbol
+    mismatch or ordinary literal intent → native literal punctuation
+    matched opener + same live capture → one Inline scope and transient delimiters
+    selected phrase | legal word-start | empty point → source capture
+    saved text, paste, replay, composition punctuation and escaped syntax → ordinary input
+
+Inline:
+    own accepted within-phrase edit → new proven source generation
+       Follow → renew equivalent query only as needed
+       Independent → keep separate query
+    independent query edit → read intent renews, authored source stays
+    query or page → bounded eligible Cabinet read → detached qualified candidates
+    highlight ⇏ nomination; exact match ⇏ confirmation
+    explicit candidate action or admissible closer + deliberate live nomination → Confirm
+    unresolved closer → keep pending literal evidence; Choose Entity or Keep punctuation
+
+Confirm(phrase, qualified target, mode):
+    re-read exact eligible Entity, check source/intent/focus authority after waits
+    square, changed name material to preview → new preview; wait for fresh action
+    square, changed text → native ReplaceAndAnnotate once
+    round or equal square wording + native text ready → native Link once
+    refuse ineligible, empty or illegal extent before native mutation
+    manual Save → native receipt → independently observed derived index
+
+Cancel or scope withdrawal:
+    retire markers and obsolete intents; keep native phrase edits and eligible prior focus
+    unresolved pending literal → admit at its exact source or give explicit copy/retry
+    leave independently admitted Graph creation receiver until detached settlement
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="trigger, authorial representation and cancellation" status="approval-requested"
+        ref="requirements.md#decisions-for-human-approval-i"
+        meaning="Preferred proposal gives phrase edits ordinary native History. Historical draft grouping and an empty-point insertion-plus-Mention are separate product dispositions."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="ScryRecoveryIII-InputAndSupersession" phase="PROPOSED" role="declarative-and-discriminating-trace">
+    <algorithmica:notation><![CDATA[
+installation(owner gateway) → register eligible Inline handling once
+source/editor frame → optional native independent Query refinement
+    local matching fresh gesture + actual focus + live source → route
+    IME and neutral input → ordinary native recipient
+    pointer action → actual target and current local interaction
+    Escape/withdrawal → retire only this frame and restore only eligible prior context
+
+A1: square source "Leonardo", exact candidate request pending
+B2: author changes phrase or selects another candidate → retire prior authorial intention
+A3: wording and display return to "Leonardo" → new eligible capture and intent
+late A1 closes or resolves → discard A1; no native write on A3
+fresh A3 deliberate confirmation → exact recheck then at most one owner mutation
+
+eligible create gesture → narrow Cabinet route → frozen independent receipt
+source retires before acknowledgement → no native write against old source
+confirmed receipt + fresh admitted source + explicit Link → one native Mention
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="Input Gateway and pending read/receipt separation" status="requirements-proposal"
+        ref="requirements.md#economy-and-proposed-qualification"
+        meaning="The owner decides each claim and mutation. Keep neutral editing free of lookup and placement. The two focused Chrome journeys are proposed for later authority."/>
+  </algorithmica:expression>
+
+  <semanticate:proposal id="ScryRecoveryIII-FirstSlice" inResponseTo="SemantexInlineSpecimen">
+    <semanticate:outcome>Review bounded compact Inline Scry for both bracket cadences, with canonical Cabinet search, an independent query, explicit authoring and creation recovery, and the ordinary native read, edit and persistence boundaries.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-iii/requirements.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-iii/inline.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-iii/specimen.html"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="ScryRecoveryIII-HumanApprovalI" inResponseTo="ReturnAtHumanApprovalI" authority="HumanArchitect">
+    <semanticate:scope>Decide the fresh opener and closer/literal policy, when candidate selection is deliberate, native phrase edits versus historical draft grouping and cancellation, empty-point insertion, the compact lookup and creation scope, and the proposed keyboard and pointer cadence. Design and qualification retain their own later approvals.</semanticate:scope>
+  </semanticate:review-request>
+</semanticate:response>
