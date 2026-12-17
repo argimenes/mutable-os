@@ -214,6 +214,11 @@ The human architect adopted the supplement and the scoped Semantica revision on 
 
 **Provisional Realisation authorisation ledger.** The mandate grants no general permission to substitute incomplete or simulated functionality. There is no new scoped authorisation in this decision. Deterministic qualification providers may exercise their genuine native contracts in the separate qualification composition.
 
+<a id="document-caching-semantic-prefetch-i-acceptance"></a>
+### Document Caching and Semantic Prefetch I · accepted 17 December 2026
+
+In DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-004 the Human Architect approved the focused DW-051 correction, bounded qualification and consolidation conditional on demonstrated outcomes. Corrected executable `fb54c3cadd11c0e8561a6ed4f398fcf551d97221` satisfied the no-notice discriminator, equal-revision, admitted-notice and ordinary eviction witnesses. Review evidence `bba498dd1b08b49f3e79faf73358e2f9aec00779` was integrated with equivalent runtime in merge `809750b0f15983f8cd8035a336976074fafbf88f`. The accepted scope is A exact closed wire, B eligible observed Entity metadata with a delivery fence, and C1 demand-only Document association. C2 and D retain their deferred dispositions. [Acceptance and authority provenance](../verification/document-caching-semantic-prefetch-i/acceptance.md) · [Delivery qualification](../verification/document-caching-semantic-prefetch-i/delivery-qualification.md)
+
 ## Glossary
 
 - [Application](../ontology/glossary.md#concept-application) — A registered participant whose running instance owns its lifetime, operations and private state.
