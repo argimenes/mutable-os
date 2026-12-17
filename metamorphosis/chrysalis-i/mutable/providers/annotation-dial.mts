@@ -30,18 +30,33 @@ interface DialSource {
   actions: readonly DialAction[];
 }
 
-// CSS pixels. Leave room for the three 38-pixel buttons, a neutral central
-// aperture, and a border. A clipped footprint falls back to the normal menu.
-const radius = 72;
-const orbit = 50;
+interface DialDimensions {
+  /** Radius of the complete ring and its interaction envelope in CSS pixels. */
+  readonly radius: number;
+  /** Radius of the clear central aperture in CSS pixels. */
+  readonly aperture: number;
+}
+
+interface ViewportPoint {
+  readonly x: number;
+  readonly y: number;
+}
+
+// OVID-I-004 prefers the 40-pixel band around a 208-pixel aperture. The
+// reviewed compact ring is the fallback. Each band accommodates the existing
+// 38-pixel buttons on its midpoint orbit without extending beyond its radius.
+const preferredDimensions: DialDimensions = { radius: 144, aperture: 104 };
+const compactDimensions: DialDimensions = { radius: 72, aperture: 30 };
 
 /** Place the contextual child around the current measured selection head. During
  * exploration only text is allowed to reflow. Reposition once on a settled
  * pointer departure, or close when the original placement can no longer serve.
  *
  * Pseudocode
- * Request the original head and install the ring only if the entire circle fits.
+ * Request the original head and try the preferred, then compact, footprint.
+ * Publish the admitted dimensions and slot positions once, at that exact centre.
  * Deliberate navigation replaces one effect; neutral space clears it without moving the ring.
+ * On settled reposition check the same footprint at the next exact head.
  * Preserve the writer's exact admission on one confirmation. Withdraw the renderer and mode
  * when the menu, invoking Text or independent layout retires.
  */
@@ -67,7 +82,9 @@ export function mountAnnotationDial(host: ContextInstrumentHost, source: DialSou
   let keyboardOwnsChoice = false;
   let lastPointer: { x: number; y: number } | undefined;
   /** Fixed viewport-pixel centre during the current interaction. */
-  let centre: { x: number; y: number } | undefined;
+  let centre: ViewportPoint | undefined;
+  /** The fitted size is chosen at first publication and held for this invocation. */
+  let dimensions: DialDimensions | undefined;
   let settleRequested = false;
   let dispatching = false;
   let preview: ReturnType<NonNullable<PresentationInspection['borrowFormattingPreview']>> | undefined;
@@ -88,9 +105,6 @@ export function mountAnnotationDial(host: ContextInstrumentHost, source: DialSou
         status.textContent = reason instanceof Error ? reason.message : String(reason);
       },
     });
-    const angle = index * 2 * Math.PI / actions.length;
-    button.style.left = `${radius + orbit * Math.sin(angle)}px`;
-    button.style.top = `${radius - orbit * Math.cos(angle)}px`;
     button.tabIndex = index === 0 ? 0 : -1;
     return button;
   });
@@ -163,9 +177,13 @@ export function mountAnnotationDial(host: ContextInstrumentHost, source: DialSou
         const right = Math.min(box.right, windowBox.right, document.documentElement.clientWidth);
         const bottom = Math.min(box.bottom, windowBox.bottom, document.documentElement.clientHeight);
         const next = !centre || settleRequested ? { x, y } : centre;
-        if (!(x >= left && x <= right && y >= top && y <= bottom &&
-              next.x - radius >= left && next.x + radius <= right &&
-              next.y - radius >= top && next.y + radius <= bottom))
+        const fits = ({ radius }: DialDimensions) => next.x - radius >= left && next.x + radius <= right &&
+          next.y - radius >= top && next.y + radius <= bottom;
+        // Test only the original size after publication. Preview reflow can
+        // move the head, but it must not cause a new size under the pointer.
+        const fitted = dimensions ??
+          (fits(preferredDimensions) ? preferredDimensions : compactDimensions);
+        if (!(x >= left && x <= right && y >= top && y <= bottom && fits(fitted)))
           throw Error('More room is needed around the selection for the Dial.');
         frame.enqueue('paint', placementKey, () => {
           if (signal.aborted) return;
@@ -174,11 +192,12 @@ export function mountAnnotationDial(host: ContextInstrumentHost, source: DialSou
             if (!centre) {
               preview = inspection.borrowFormattingPreview!(source.revision, signal);
               observePlacementWithdrawal();
-              place(next);
+              installDialDimensions(fitted);
+              placeDialCentre(next);
               host.present(node, routeDialKey, () => buttons[0]?.focus({ preventScroll: true }));
             } else if (settleRequested) {
               settleRequested = false;
-              place(next);
+              placeDialCentre(next);
             }
           } catch (reason) { refusePlacement(reason); }
         });
@@ -190,7 +209,23 @@ export function mountAnnotationDial(host: ContextInstrumentHost, source: DialSou
     });
   }
 
-  function place(point: { x: number; y: number }) {
+  /** Install the fitted CSS-pixel footprint and distribute the supplied actions
+   * around the centre of its band. Later placement only translates this surface. */
+  function installDialDimensions(fitted: DialDimensions) {
+    dimensions = fitted;
+    const { radius, aperture } = fitted;
+    const orbit = (radius + aperture) / 2;
+    node.style.setProperty('--dial-diameter', `${2 * radius}px`);
+    node.style.setProperty('--dial-aperture-radius', `${aperture}px`);
+    for (const [index, button] of buttons.entries()) {
+      const angle = index * 2 * Math.PI / buttons.length;
+      button.style.left = `${radius + orbit * Math.sin(angle)}px`;
+      button.style.top = `${radius - orbit * Math.cos(angle)}px`;
+    }
+  }
+
+  /** Set the admitted exact head in viewport CSS pixels. */
+  function placeDialCentre(point: ViewportPoint) {
     centre = point;
     node.style.left = point.x + 'px';
     node.style.top = point.y + 'px';
@@ -256,26 +291,26 @@ export function mountAnnotationDial(host: ContextInstrumentHost, source: DialSou
   }
 
   document.addEventListener('pointermove', event => {
-    if (!centre || dispatching || !event.isTrusted ||
+    if (!centre || !dimensions || dispatching || !event.isTrusted ||
         (lastPointer?.x === event.clientX && lastPointer.y === event.clientY)) return;
     // A newly mounted button can produce boundary events under a motionless
     // mouse. Only physical coordinate changes can take over from keys.
     if (keyboardOwnsChoice && !event.movementX && !event.movementY) return;
     lastPointer = { x: event.clientX, y: event.clientY };
     keyboardOwnsChoice = false;
+    const insideRing = Math.hypot(event.clientX - centre.x, event.clientY - centre.y) <= dimensions.radius;
     const index = buttons.findIndex(button => button.contains(event.target as Node));
     if (index !== -1) {
       explore(index);
     } else {
       const wasExploring = exploredOption !== undefined;
       clearExploration();
-      if (!settleRequested && (wasExploring || previousInside) &&
-          Math.hypot(event.clientX - centre.x, event.clientY - centre.y) > radius) {
+      if (!settleRequested && (wasExploring || previousInside) && !insideRing) {
         settleRequested = true;
         demand.update({ start: source.head, end: source.head });
       }
     }
-    previousInside = Math.hypot(event.clientX - centre.x, event.clientY - centre.y) <= radius;
+    previousInside = insideRing;
   }, { signal, passive: true });
   /** Physical membership in the ring at the last deliberate pointer sample. */
   let previousInside = false;

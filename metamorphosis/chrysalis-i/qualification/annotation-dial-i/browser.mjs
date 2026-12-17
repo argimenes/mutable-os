@@ -233,6 +233,67 @@ try {
       await settle(page);
       return box;
     }
+    /** Read the independently rendered native selection head and the actual clip
+     * shared by the invoking Text scrollport, Flint Window and viewport. */
+    async function readDialPlacementInputs(source) {
+      return source.evaluate(element => {
+        const selection = getSelection();
+        const caret = document.createRange();
+        caret.setStart(selection.focusNode, selection.focusOffset);
+        caret.collapse(true);
+        const box = caret.getBoundingClientRect();
+        const pane = element.closest('.folio').getBoundingClientRect();
+        const win = element.closest('.pane').getBoundingClientRect();
+        return {
+          head: { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+          bounds: { left: Math.max(0, pane.left, win.left), top: Math.max(0, pane.top, win.top),
+            right: Math.min(pane.right, win.right, document.documentElement.clientWidth),
+            bottom: Math.min(pane.bottom, win.bottom, document.documentElement.clientHeight) },
+        };
+      });
+    }
+    /** Observe the actual ring, buttons and hit map. Distances use viewport CSS pixels. */
+    async function readDialGeometry() {
+      return dial.evaluate(node => {
+        const ring = node.getBoundingClientRect();
+        const x = ring.x + ring.width / 2;
+        const y = ring.y + ring.height / 2;
+        const aperture = Number.parseFloat(getComputedStyle(node).getPropertyValue('--dial-aperture-radius'));
+        const surfacePaint = getComputedStyle(node, '::before').backgroundImage;
+        return { ring: { x: ring.x, y: ring.y, width: ring.width, height: ring.height },
+          apertureRadius: Number.isFinite(aperture) ? aperture : null, surfacePaint,
+          centreIsNeutral: document.elementFromPoint(x, y) === node,
+          buttons: [...node.querySelectorAll('button')].map(button => {
+            const box = button.getBoundingClientRect();
+            const buttonX = box.x + box.width / 2;
+            const buttonY = box.y + box.height / 2;
+            const hit = document.elementFromPoint(buttonX, buttonY);
+            return { label: button.getAttribute('aria-label'), x: buttonX, y: buttonY,
+              width: box.width, height: box.height, centreHitsButton: button.contains(hit) };
+          }) };
+      });
+    }
+    function assertDialFit(geometry, inputs, diameter, aperture) {
+      const { ring, buttons } = geometry;
+      const { head, bounds } = inputs;
+      const radius = diameter / 2;
+      assert.equal(ring.width, diameter, 'chosen diameter at the exact native head');
+      assert.equal(ring.height, diameter);
+      assert.ok(Math.abs(ring.x + radius - head.x) <= 1);
+      assert.ok(Math.abs(ring.y + radius - head.y) <= 1);
+      assert.ok(ring.x >= bounds.left && ring.x + ring.width <= bounds.right);
+      assert.ok(ring.y >= bounds.top && ring.y + ring.height <= bounds.bottom);
+      assert.equal(geometry.apertureRadius, aperture / 2);
+      const clearStop = new RegExp(`(?:transparent|rgba\\(0, 0, 0, 0\\)) ${aperture / 2 - 1}px`);
+      assert.match(geometry.surfacePaint, clearStop);
+      assert.equal(geometry.centreIsNeutral, true);
+      for (const button of buttons) {
+        assert.equal(button.width, 38);
+        assert.equal(button.height, 38);
+        assert.equal(button.centreHitsButton, true);
+        assert.ok(Math.hypot(button.x - head.x, button.y - head.y) + 19 <= radius + 0.1);
+      }
+    }
     const tab = flint.locator('.tabbar .current');
     const disk = path.join(cabinet, filename);
     const originalWire = await readFile(disk, 'utf8');
@@ -241,18 +302,12 @@ try {
     const authored = await renderedText(flow);
     assert.equal(authored.overlapStyle[1], 'italic');
     assert.equal(authored.paths.some(([stroke]) => stroke === 'blue'), true);
-    const capturedHead = await flow.evaluate(() => {
-      const selection = getSelection();
-      const caret = document.createRange();
-      caret.setStart(selection.focusNode, selection.focusOffset);
-      caret.collapse(true);
-      const box = caret.getBoundingClientRect();
-      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-    });
+    const preferredInputs = await readDialPlacementInputs(flow);
     await reveal();
-    const held = await dial.boundingBox();
-    assert.ok(Math.abs(held.x + held.width / 2 - capturedHead.x) <= 1);
-    assert.ok(Math.abs(held.y + held.height / 2 - capturedHead.y) <= 1);
+    const preferred = await readDialGeometry();
+    const held = preferred.ring;
+    const capturedHead = preferredInputs.head;
+    assertDialFit(preferred, preferredInputs, 288, 208);
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowUp');
     assert.equal(await action('Bold').evaluate(element => element === document.activeElement), true);
@@ -271,8 +326,8 @@ try {
     assert.notDeepEqual([...new Set(bold.rects.map(rect => rect[1]))],
       [...new Set(authored.rects.map(rect => rect[1]))], 'Bold genuinely wraps the selected interval');
     assert.notDeepEqual(bold.paths, authored.paths);
-    assert.deepEqual(await dial.boundingBox(), held);
-    if (artifacts) await page.screenshot({ path: path.join(artifacts, 'stock-preview.png') });
+    assert.deepEqual(await readDialGeometry(), preferred);
+    if (artifacts) await page.screenshot({ path: path.join(artifacts, 'stock-preferred.png') });
     await pointerAt('Underline');
     const omittedUnderline = await renderedText(flow);
     await page.keyboard.press('ArrowRight');
@@ -408,13 +463,37 @@ try {
     await settle(page);
     assert.deepEqual(await renderedText(flow), firstBefore);
 
+    await selectText(flow, { anchor: 34, head: 23 });
+    const compactInputs = await readDialPlacementInputs(flow);
+    const { head, bounds } = compactInputs;
+    const clearance = Math.min(head.x - bounds.left, bounds.right - head.x,
+      head.y - bounds.top, bounds.bottom - head.y);
+    assert.ok(clearance >= 72 && clearance < 144, 'fixture head admits only the compact ring');
+    await page.keyboard.press('Shift+F10');
+    await reveal();
+    const compact = await readDialGeometry();
+    assertDialFit(compact, compactInputs, 144, 60);
+    await pointerAt('Underline');
+    assert.equal((await renderedText(flow)).paths.some(([stroke]) => stroke === 'blue'), true);
+    assert.deepEqual(await readDialGeometry(), compact);
+    if (artifacts) await page.screenshot({ path: path.join(artifacts, 'stock-compact.png') });
+    await page.mouse.move(head.x, head.y);
+    await settle(page);
+    assert.deepEqual(await readDialGeometry(), compact);
+    assert.deepEqual(await renderedText(flow), firstBefore);
+    await page.keyboard.press('Escape');
+    await dial.waitFor({ state: 'hidden' });
+
     await selectText(flow, { anchor: 13, head: 0 });
+    const tightInputs = await readDialPlacementInputs(flow);
     await page.keyboard.press('Shift+F10');
     await option('Annotation Dial…').click();
     await menu.getByText(/More room is needed|selection head is unavailable/).waitFor();
     await option('Palette').waitFor();
     assert.equal(await dial.count(), 0);
     const fallback = await menu.boundingBox();
+    assert.ok(Math.min(tightInputs.head.x - tightInputs.bounds.left,
+      tightInputs.head.y - tightInputs.bounds.top) < 72);
     assert.ok(fallback.y >= 0 && fallback.y + fallback.height <= page.viewportSize().height);
     if (artifacts) await page.screenshot({ path: path.join(artifacts, 'stock-constrained.png') });
     await page.keyboard.press('Escape');
@@ -487,6 +566,7 @@ try {
     assert.deepEqual(errors, []);
     await saveEvidence('stock.json', {
       browser: browser.version(), reducedMotion: true,
+      placement: { preferredInputs, preferred, compactInputs, compact, clearance, tightInputs, fallback },
       familyA: { held, capturedHead, authored, omittedItalic, bold, omittedBold, omittedUnderline, redOnly, previewAdded,
         pointerAndKeyboardEntry: true, cancelledWithoutRequests: true, redoSurvivedCancellation: true, manualSaveAndReopen: true, freshRedOnly, freshClear },
       familyB: { firstBefore, peerBefore, peerIsolation: true, resizeWithdrawal: true,

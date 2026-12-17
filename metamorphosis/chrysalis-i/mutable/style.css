@@ -754,11 +754,12 @@ footer {
 .context-grid-fields label { max-width: 92px; }
 
 /* Annotation Dial. One source-bound contextual surface in viewport CSS pixels.
+ * The fitted radius owns the DOM footprint, aperture and button orbit.
  * Geometry, focus and writer eligibility do not depend on the opacity transition. */
 .annotation-dial {
   position: fixed;
-  width: 144px;
-  height: 144px;
+  width: var(--dial-diameter);
+  height: var(--dial-diameter);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: auto;
@@ -771,7 +772,11 @@ footer {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, transparent 0 29px, var(--line) 30px, #fff 31px 70px, var(--line) 71px 72px);
+  background: radial-gradient(circle closest-side,
+    transparent 0 calc(var(--dial-aperture-radius) - 1px),
+    var(--line) var(--dial-aperture-radius),
+    #fff calc(var(--dial-aperture-radius) + 1px) calc(100% - 2px),
+    var(--line) calc(100% - 1px) 100%);
   filter: drop-shadow(0 3px 5px #302c2426);
   pointer-events: none;
 }
