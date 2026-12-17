@@ -98,7 +98,7 @@ export interface EditionPresentationServices extends ScholarlyReaders {
 export interface EditionOptions extends EditionPresentationServices {
   /** Optional publisher-supplied Drawer. Registration adds no closed-drawer observations. */
   /** Bind optional publisher gestures as each eligible native Text occurrence mounts. */
-  bindTextSurface?: (surface: TextSurface) => void;
+  bindTextSurface?: (surface: TextSurface, inspection?: PresentationInspection) => void;
   annotationDrawer?: (source: DrawerEditionSource) => { toggle(): boolean; close(): void };
   /** Optional subtree root for a separately mounted source occurrence. */
   root?: Ref;
@@ -399,7 +399,7 @@ export function mountEditionOccurrence(
         typographicOccurrences.delete(inspection);
       });
     },
-    surface(s) {
+    surface(s, inspection) {
       const id = s.editor.target.id;
       const peers = surfacePeers.get(id) ?? new Set<TextSurface>();
       peers.add(s);
@@ -421,7 +421,7 @@ export function mountEditionOccurrence(
           viewport.keepReadingPosition(findViewportChild(s.editor.target));
       });
       s.element.setAttribute('aria-keyshortcuts', 'Alt+Enter');
-      if (!context.readOnly && !context.nativeReadOnly) context.bindTextSurface?.(s);
+      if (!context.readOnly && !context.nativeReadOnly) context.bindTextSurface?.(s, inspection);
       on('click', (e) => {
         if (e.altKey && !e.defaultPrevented && !s.composing())
           inspectAt(s, s.hit(e.clientX, e.clientY));

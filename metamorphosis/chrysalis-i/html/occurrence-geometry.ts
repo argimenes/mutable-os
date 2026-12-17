@@ -111,6 +111,8 @@ export function createOccurrenceGeometry(host: GeometryHost) {
   const lanes = new FragmentLanes();
   // Current stroke demands, including pending/unavailable ones. Raw readers never retain a gutter.
   let strokeUsers = 0;
+  /** Count registered authored stroke demands separately from private preview strokes. */
+  let authoredStrokeUsers = 0;
   const families = new Set<string>();
   const carets = new Map<number, LocalRangeBox>();
   let pending = new Set<DemandKey>(),
@@ -124,6 +126,17 @@ export function createOccurrenceGeometry(host: GeometryHost) {
   let resize: ResizeObserver | undefined,
     observing = false,
     width: number | undefined;
+  // Authored high-water survives temporary metric and stroke effects. Only an
+  // authored measurement can raise it, and final authored stroke withdrawal resets it.
+  let authoredGutter = 0;
+  /** Previous authored lane preferences, captured only for demands displaced by this preview.
+   * Store no geometry images. Release the preferences after one coherent authored measure. */
+  let previewLanes: Map<DemandKey, number[]> | undefined;
+  let restoringLanes: Map<DemandKey, number[]> | undefined;
+  /** True for the first Measure of a replacement effect. Prefer the authored lanes. */
+  let startingReplacement = false;
+  /** Present only while the visible consumer needs independent metric withdrawal. */
+  let independentLayout: (() => void) | undefined;
   let gutter = 0,
     nextGutter = 0,
     lineHeightRatio = 0,
@@ -190,8 +203,10 @@ export function createOccurrenceGeometry(host: GeometryHost) {
     counts.framesFlushed++;
     phase = 'prepare';
     try {
-      applyGutter();
+      // Reconcile the latest effect before writing the effective gutter. A
+      // superseded measurement must not install its transient spacing first.
       host.prepare?.();
+      applyGutter();
       failed = false;
       if (!closed) frame.enqueue('measure', reactionKey, measureOccurrenceDemands);
     } catch (reason) {
@@ -210,7 +225,8 @@ export function createOccurrenceGeometry(host: GeometryHost) {
     damagedFrom = Math.min(damagedFrom, Number.isFinite(from) ? Math.max(0, from) : 0);
     requestFrame();
   }
-  function invalidateLayout() {
+  function invalidateLayout(independent = true) {
+    if (independent) independentLayout?.();
     preservesBreaks = false;
     families.clear();
     invalidateText(0);
@@ -248,10 +264,14 @@ export function createOccurrenceGeometry(host: GeometryHost) {
     if (ownedLineHeight === undefined || host.surface.style.lineHeight !== ownedLineHeight)
       originalLineHeight = host.surface.style.lineHeight;
     gutter = nextGutter;
-    ownedLineHeight = gutter ? 'calc(' + lineHeightRatio + 'em + ' + gutter + 'px)' : undefined;
-    host.surface.style.lineHeight = ownedLineHeight ?? originalLineHeight;
+    host.surface.style.lineHeight = gutter
+      ? 'calc(' + lineHeightRatio + 'em + ' + gutter + 'px)'
+      : originalLineHeight;
+    // CSSOM rounds coefficients when serialising declarations. Remember the
+    // installed spelling so that rounding is not mistaken for a host override.
+    ownedLineHeight = gutter ? host.surface.style.lineHeight : undefined;
     counts.gutterWrites++;
-    invalidateLayout();
+    invalidateLayout(false);
   }
   function pendingSnapshot(status: GeometrySnapshot['status']): GeometrySnapshot {
     return { status, generation, fragments: emptyBoxes };
@@ -279,6 +299,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       const serial = damageSerial;
       let browser: ReturnType<typeof openRead>,
         opened = false;
+      const authoredPreferences = restoringLanes ?? (startingReplacement ? previewLanes : undefined);
       const replacements = new Map<DemandKey, readonly LocalRangeBox[]>();
       const previousLanes = new Map<DemandKey, number[]>();
       const rebased = new Set<DemandKey>();
@@ -330,14 +351,16 @@ export function createOccurrenceGeometry(host: GeometryHost) {
           }
         }
         if (
+          authoredPreferences?.has(key) ||
           !sameBoxes(demand.raw, boxes) ||
           demand.snapshot.status !== (boxes.length ? 'exact' : 'unavailable')
         ) {
           replacements.set(key, boxes);
-          previousLanes.set(
-            key,
-            demand.claims.map((claim) => claim.lane),
-          );
+          const installedLanes = demand.claims.map((claim) => claim.lane);
+          // Private stroke and raw requests have no authored lanes to restore.
+          if (previewLanes && demand.stroke && typeof key === 'string' && !previewLanes.has(key))
+            previewLanes.set(key, installedLanes);
+          previousLanes.set(key, authoredPreferences?.get(key) ?? installedLanes);
         }
       }
       if (closed) return;
@@ -398,6 +421,8 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         counts.geometryDeltas++;
         changed.add(key);
       }
+      restoringLanes = undefined;
+      startingReplacement = false;
       // A measured high-water gutter grows at most four pitches in one mount. Apply it in
       // next frame's write phase. Later removals retain spacing until the last demand leaves.
       if (targetLaneDepth && ordinaryLineHeight > 0) {
@@ -413,6 +438,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         requiredGutter = Math.max(requiredGutter, extra);
         if (requiredGutter > gutter && Number.isFinite(lineHeightRatio) && lineHeightRatio > 0) {
           nextGutter = requiredGutter;
+          if (!previewLanes) authoredGutter = requiredGutter;
           requestFrame();
         }
       }
@@ -478,6 +504,29 @@ export function createOccurrenceGeometry(host: GeometryHost) {
     requestFrame,
     invalidateText,
     invalidateLayout,
+    /** Borrow independent metric withdrawal for one contextual presenter. Preview
+     * reconciliation changes true geometry without triggering this callback. */
+    observeIndependentLayout(withdraw: () => void) {
+      independentLayout = withdraw;
+      return () => { if (independentLayout === withdraw) independentLayout = undefined; };
+    },
+    /** Prepare the effective gutter in Layout for a replaced or withdrawn Dial effect.
+     * The caller has already withdrawn its prior private stroke. An omitted final
+     * authored stroke uses the normal line height for the duration of the effect. */
+    setPreviewLayout(active: boolean, omitStroke = false) {
+      if (active) {
+        previewLanes ??= restoringLanes ?? new Map();
+        restoringLanes = undefined;
+        startingReplacement = previewLanes.size > 0;
+        for (const key of previewLanes.keys()) if (demands.has(key)) pending.add(key);
+        nextGutter = omitStroke && strokeUsers === 1 ? 0 : authoredGutter;
+      } else if (previewLanes) {
+        restoringLanes = previewLanes;
+        previewLanes = undefined;
+        for (const key of restoringLanes.keys()) if (demands.has(key)) pending.add(key);
+        nextGutter = authoredGutter;
+      }
+    },
     hasDemand: () => demands.size > 0,
     /** True only after checking this occurrence's current CSS white-space setting during
      * measurement. A pending global layout change conservatively disables the LF shortcut. */
@@ -490,7 +539,10 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       const existing = demands.get(key);
       if (existing) existing.readSpan = readSpan;
       else {
-        if (stroke) strokeUsers++;
+        if (stroke) {
+          strokeUsers++;
+          if (typeof key === 'string') authoredStrokeUsers++;
+        }
         demands.set(key, {
           stroke,
           installed,
@@ -517,7 +569,11 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         readyToPaint.delete(key);
         recoveryNotices.delete(key);
       }
+      previewLanes?.delete(key);
+      restoringLanes?.delete(key);
       if (demand.stroke) strokeUsers--;
+      if (demand.stroke && typeof key === 'string' && --authoredStrokeUsers === 0)
+        authoredGutter = 0;
       if (!strokeUsers && nextGutter) {
         nextGutter = 0;
         requestFrame();

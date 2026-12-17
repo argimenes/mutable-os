@@ -31,7 +31,21 @@ import type { RenderSlice } from './standoff-rendering.ts';
 
 /** Inspection of one mounted occurrence. Reading the latest published slice or
  * counters does not measure layout. Hosts can report layout changes they own. */
+/** One display-only outcome of an exact native formatting toggle. Ranges are
+ * half-open Block-local scalar gaps. Omitting a Segment does not retire its authored identity. */
+export type FormattingPreview =
+  | { readonly kind: 'add'; readonly type: string; readonly range: SourceInterval }
+  | { readonly kind: 'omit'; readonly segment: number };
+
 export interface PresentationInspection {
+  /** Borrow one transient formatting contribution for this exact live mount and source revision.
+   * Replace or clear it without writing the Document. Either lifetime retires the offer. */
+  borrowFormattingPreview?(revision: number, lifetime: AbortSignal): {
+    replace(effect?: FormattingPreview): void;
+  };
+  /** Release contextual placement on independent metric changes, rather than on its own preview. */
+  observeIndependentLayout?(withdraw: () => void): () => void;
+
   /** Receive the mounted inventory and ordered immutable changes until release. Rows capture
    * the image at publication. Deferred consumers recheck slice(id) for present eligibility. */
   observeCurrent(
@@ -158,7 +172,7 @@ export interface TextViewOptions {
   /** Restore a structural bookmark through this occurrence’s host after history replay. */
   restoreFocus?(occurrence: HTMLElement, bookmark: import('../sdk.ts').FocusBookmark): void;
   /** Receive the mounted input adapter so the host can register scoped gestures and menus. */
-  surface?(surface: TextSurface): void;
+  surface?(surface: TextSurface, inspection?: PresentationInspection): void;
   /** Owner dirty/history indicators are displayed unless this option is false. */
   showOwnerStatus?: boolean;
   /** Optional plain-text clipboard adapter for asynchronous native clipboard operations. */
@@ -502,7 +516,7 @@ export function mountText(
       events.signal.addEventListener('abort', clear, { once: true });
       return clear;
     },
-  });
+  }, bridge?.inspection);
   /** Keep focus in the passage during toolbar presses so the action reads its selection.
    * Report command refusals in the occurrence output. */
   function appendToolbarButton(label: string, action: () => void) {

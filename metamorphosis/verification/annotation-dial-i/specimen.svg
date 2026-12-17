@@ -3,7 +3,7 @@
      All coordinates here are pixels in this static design illustration. -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1320" height="1040" viewBox="0 0 1320 1040" role="img" aria-labelledby="title description">
   <title id="title">Annotation Dial I in-situ design specimen</title>
-  <desc id="description">Four Flint design states: an annulus centred on a selection head, a held Dial while native Bold wraps text, an optional outer ring, and a narrow view using the ordinary Context Menu.</desc>
+  <desc id="description">Four Flint design states: an annulus centred on a selection head, a held Dial while native Bold wraps text, the neutral region, and a narrow view using the ordinary Context Menu.</desc>
   <defs>
     <style>
       text { font-family: Arial, sans-serif; fill: #383a36 }
@@ -31,9 +31,9 @@
     <g id="annulus">
       <path d="M80 0a80 80 0 1 0 -160 0a80 80 0 1 0 160 0ZM37 0a37 37 0 1 0 -74 0a37 37 0 1 0 74 0Z" fill="#3d3b33" opacity=".08" transform="translate(0 3)" fill-rule="evenodd"/>
       <path d="M80 0a80 80 0 1 0 -160 0a80 80 0 1 0 160 0ZM37 0a37 37 0 1 0 -74 0a37 37 0 1 0 74 0Z" fill="#fff" fill-rule="evenodd" stroke="#c5c2bb"/>
-      <text x="58" y="8" class="glyph" font-style="italic">I</text>
-      <text x="0" y="65" class="glyph">U</text>
-      <path d="M-6 67h12" stroke="#383a36" stroke-width="1.4"/>
+      <text x="50" y="37" class="glyph" font-style="italic">I</text>
+      <text x="-50" y="37" class="glyph">U</text>
+      <path d="M-56 39h12" stroke="#383a36" stroke-width="1.4"/>
     </g>
     <g id="selected-bold">
       <circle cx="0" cy="-58" r="19" fill="#e0ebe5" stroke="#43705e" stroke-width="2"/>
@@ -42,7 +42,6 @@
     <g id="stock-ring">
       <use xlink:href="#annulus"/>
       <use xlink:href="#selected-bold"/>
-      <text x="-57" y="5" class="option green">Grid</text>
     </g>
   </defs>
   <rect width="1320" height="1040" fill="#f1eeeb"/>
@@ -90,28 +89,16 @@
 
   <g transform="translate(46 528)">
     <use xlink:href="#panel"/>
-    <text x="26" y="39" class="panel-title">Optional outward disclosure</text>
-    <text x="26" y="63" class="small muted">A later choice: explicitly reveal an eligible outer ring.</text>
-    <g transform="translate(0 31)">
-    <text x="45" y="150" class="reading">The correspondence reached her desk before dawn.</text>
-    <text x="45" y="185" class="reading">She marked </text>
-    <rect x="167" y="165" width="184" height="27" rx="3" class="selection"/>
-    <text x="167" y="185" class="reading" textLength="183" lengthAdjust="spacing">the margins of the</text>
-    <text x="45" y="220" class="reading">letter before it travelled on.</text>
-    <g transform="translate(351 177)">
-      <path d="M94 0a94 94 0 1 0 -188 0a94 94 0 1 0 188 0ZM83 0a83 83 0 1 0 -166 0a83 83 0 1 0 166 0Z" fill="#f6f8f5" fill-rule="evenodd" stroke="#c5c2bb"/>
-      <use xlink:href="#annulus"/>
-      <text x="0" y="-50" class="glyph bold">B</text>
-      <text x="-57" y="5" class="option green">More</text>
-      <circle cx="69" cy="-63" r="15" fill="#e0ebe5" stroke="#43705e" stroke-width="2"/>
-      <text x="69" y="-59" class="option green">Grid</text>
-      <text x="65" y="72" class="option green">Tabs</text>
-      <path d="M0 -11v22" class="caret"/>
-    </g>
-    <path d="M455 177h20v66h41" class="leader"/>
-    <text x="516" y="248" class="small green">Outer ring</text>
-    </g>
-    <text x="26" y="353" class="small muted">Up reveals eligible choices. Down returns inward. Inner targets stay put.</text>
+    <text x="26" y="39" class="panel-title">Cross the neutral aperture</text>
+    <text x="26" y="63" class="small muted">The temporary effect clears. The three positions stay held.</text>
+    <text x="45" y="174" class="reading">The correspondence reached her desk before dawn.</text>
+    <text x="45" y="209" class="reading">She marked </text>
+    <rect x="167" y="189" width="229" height="27" rx="3" class="selection"/>
+    <text x="167" y="209" class="reading" textLength="227" lengthAdjust="spacing">the margins of the letter</text>
+    <text x="45" y="244" class="reading">before it travelled on.</text>
+    <use xlink:href="#stock-ring" transform="translate(396 201)"/>
+    <path d="M396 190v22" class="caret"/>
+    <text x="26" y="353" class="small muted">Left/Right traverses the first ring. Up/Down leaves it unchanged.</text>
   </g>
 
   <g transform="translate(678 528)">

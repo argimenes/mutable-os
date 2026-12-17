@@ -16,6 +16,7 @@ export type {
   TextViewOptions,
   TextSurface,
   PresentationInspection,
+  FormattingPreview,
 } from './html/text-view.ts';
 
 export type {
