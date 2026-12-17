@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Documentary requirements candidate. All new bindings and parent/child rules are
-     proposed in requirements.md. Existing profile, no generated or compiled output.
+<!-- Documentary design. Stock catalogue components keep their declared prop types.
+     Scry components and adapters are proposed in design.md. Existing profile,
+     without generated output. Typed input correspondence lives alongside this file.
      Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) owns the live
      presentation. [Captured invocation](../../ontology/glossary.md#term-captured-invocation)
      supplies checked source state, never a raw writer to markup. -->
@@ -11,10 +12,13 @@
   <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
   <stx:realises assertion="assertion:DocumentReferentialIndependence"/>
   <stx:realises assertion="assertion:ModeScopedInputEligibility"/>
+  <stx:realises assertion="assertion:ReconcileEligibleRegisteredClaims"/>
   <stx:realises assertion="assertion:GatewayParticipationAuthority"/>
   <stx:realises assertion="assertion:UncertainMutationContinuity"/>
 
   <stx:declarations>
+    <!-- ScryCandidateRead borrows Live membership through this controller intent when requested.
+         Exact details use the structured SDK helper through the proposed detail adapter. -->
     <stx:resource name="page" reader="ports.candidateReader" adapter="ScryCandidateRead"
         intent="controller.searchIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
     <stx:resource name="detail" reader="ports.knowledgeReader" adapter="ScryEntityDetailRead"
@@ -25,9 +29,9 @@
 
   <stx:presentation>
     <InstrumentPanel title="Scry" stx:bind-status="controller.panelStatus">
-      <ScryFrame stx:bind-placement="controller.placement" stx:bind-onMove="controller.move"
-          stx:bind-onResize="controller.resize" stx:bind-onClose="controller.cancel">
-        <ScrySource stx:bind-source="controller.source" stx:bind-onAdjust="controller.adjust"
+      <ScryFrame stx:bind-placement="controller.placement" stx:bind-onClose="controller.cancel">
+        <ScrySource stx:bind-source="controller.source" stx:bind-following="controller.followingSource"
+            stx:bind-onAdjust="controller.adjust"
             stx:bind-onResumeFollow="controller.resumeFollow"/>
         <stx:when test="controller.showSearch">
           <InstrumentToolbar>
@@ -43,13 +47,17 @@
             <ToggleControl label="Command mode" stx:bind-checked="controller.commandMode"
                 stx:bind-onChange="controller.changeMode"/>
           </InstrumentToolbar>
+          <StatusRegion stx:bind-status="controller.coverageStatus"/>
           <ScryResults stx:bind-state="local.page" stx:bind-onPrevious="controller.previousPage"
               stx:bind-onNext="controller.nextPage" stx:bind-onRetry="controller.retryPage">
             <stx:each source="controller.rows" as="row" key="identity">
               <ScryRow stx:bind-identity="row.identity" stx:bind-summary="row.summary" stx:bind-selected="row.selected"
-                  stx:bind-onNominate="row.nominate" stx:bind-onDetails="row.details" stx:bind-onPrepare="row.prepare"/>
+                  stx:bind-onNominate="row.nominate" stx:bind-onDetails="row.details"/>
             </stx:each>
           </ScryResults>
+          <stx:when test="controller.showReplacementPreview">
+            <ScryReplacementPreview stx:bind-preview="controller.replacementPreview"/>
+          </stx:when>
           <stx:when test="controller.showDetail">
             <ScryDetail stx:bind-state="local.detail" stx:bind-onClose="controller.closeDetail"/>
           </stx:when>
@@ -62,9 +70,12 @@
             stx:bind-onAbandon="controller.abandonRetry" stx:bind-onUseEntity="controller.nominateCreated"
             stx:bind-onDismiss="controller.dismissReceipt"/>
         <StatusRegion stx:bind-status="controller.operationStatus"/>
-        <ScryActions>
+        <ScryActions stx:bind-designatedAction="controller.designatedAction"
+            stx:bind-onDesignate="controller.designateCommand">
           <stx:when test="controller.showSearch">
             <CommandButton label="Link" stx:bind-enabled="controller.canLink" stx:bind-onRun="controller.confirmLink"/>
+            <CommandButton label="Review Replacement…" stx:bind-enabled="controller.canReviewReplacement"
+                stx:bind-onRun="controller.reviewReplacement"/>
             <CommandButton label="Replace and Link" stx:bind-enabled="controller.canReplace"
                 stx:bind-onRun="controller.confirmReplacement"/>
             <CommandButton label="Create Entity…" stx:bind-enabled="controller.canOpenDraft"

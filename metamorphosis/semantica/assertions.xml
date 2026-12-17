@@ -2032,4 +2032,11 @@
     <ensures>Retain meaningful identities and independent authority when mapping a capability across forms. A current omission or an earlier qualification supplies no evidence of retirement or current qualification. Historical behaviour informs the requirements gate. Technical representation, presentation and limitations need independent justification before they constrain a new design.</ensures>
     <exception>Recovery review can authorise a bounded first slice and stage the remainder. This obligation applies when recovering an Instrument.</exception>
   </assertion>
+  <assertion id="ReconcileEligibleRegisteredClaims" concerns="concept:ContextualClaimArbitration concept:InteractionModeAuthority concept:ApplicationSovereignty concept:SemanticNonEntailment concept:ApplicationGrant concept:ParticipationSession" bearer="concept:ContextualClaimArbitration" modality="requirement" origin="revisions/contextual-claim-arbitration.xml#ReconcileEligibleRegisteredClaims">
+    <scope>Where a governing scope adopts orchestration of separately registered participant capabilities or interests.</scope>
+    <when>A registered capability may apply under the currently active context.</when>
+    <ensures>The admitted orchestrator determines which registered claims are applicable, reconciles eligible claims under the applicable authority contract, and controls admitted dispatch. Participants can declare capabilities or interests without knowledge of competing participants.</ensures>
+    <ensures>Registration confers no authority and eligibility does not itself establish admission. A context change can alter eligibility independently of registration or mounted lifetime. Withdrawal of authority can leave the underlying capability available for later eligible use.</ensures>
+    <ensures>Preserve governing participation and Application authority and the domain-specific dispatch contract. Input modes and scoped publishers are one application under InteractionModeAuthority. Other domains require evidence and authority for their own application of the generic.</ensures>
+  </assertion>
 </assertions>

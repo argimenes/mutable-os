@@ -57,7 +57,7 @@ p.note { color: #535a4f; font-size: 13px; margin: 8px 0 0 }
 <body>
 <main>
 <h1>Scry · Semantic Authoring Workstation</h1>
-<p class="intro">Classic wireframe for requirements review. These three states show the proposed authoring choices.</p>
+<p class="intro">Design review specimen showing Cabinet search, Live Document references, replacement and creation.</p>
 
 <article aria-labelledby="link">
   <h2 id="link">Link the wording already on the page</h2>
@@ -66,7 +66,7 @@ p.note { color: #535a4f; font-size: 13px; margin: 8px 0 0 }
     <header><strong>Scry</strong><span class="aux">Query Mode · source visible</span><span class="aux">Move Window · Resize</span></header>
     <div class="source">
       <span><span class="aux">Selected passage · backward </span><strong class="quoted">he waited</strong></span>
-      <span class="fields"><span class="chip">Adjust start</span><span class="chip">Adjust end</span><span class="chip">Grapheme / Word</span><span class="control">Follow source</span></span>
+      <span class="fields"><span class="chip">Adjust start</span><span class="chip">Adjust end</span><span class="chip">Grapheme / Word</span><span class="control">Resume Follow</span></span>
     </div>
     <div class="search">
       <div class="field query"><span class="aux">Find Entity · independent </span><strong>Leonardo</strong></div>
@@ -78,16 +78,35 @@ p.note { color: #535a4f; font-size: 13px; margin: 8px 0 0 }
         <tbody>
           <tr class="chosen"><td>Leonardo</td><td>Person</td><td>Name · Florentine painter and inventor</td><td>6749aa4e</td></tr>
           <tr><td>Leonardo</td><td>Person</td><td>Name · Milanese archivist and witness</td><td>0f437b22</td></tr>
-          <tr><td>Fibonacci</td><td>Person</td><td>Alias “Leonardo Pisano” · mathematician</td><td>c2964ab2</td></tr>
+          <tr><td>Fibonacci</td><td>Person</td><td>Imported alias “Leonardo Pisano” · mathematician</td><td>c2964ab2</td></tr>
           <tr><td>Leonardo Bruni</td><td>Person</td><td>Name · Florentine humanist and historian</td><td>1c99ea55</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="cover"><span>1–4 of 4 Cabinet matches</span><span class="fields"><span class="control">Details</span><span class="control">Prepare Leonardo</span></span></div>
+    <div class="cover"><span>1–4 of 4 Cabinet matches</span><span class="fields"><span class="control">Details</span><span class="control">Review Replacement…</span></span></div>
     <footer>
       <span class="aux">Selected record 6749aa4e · preserve “he waited”</span>
-      <span class="actions"><span class="control">Cancel</span><span class="control">Create Entity…</span><span class="control">Replace and Link</span><span class="control confirm">Link</span></span>
+      <span class="actions"><span class="control">Cancel</span><span class="control">Create Entity…</span><span class="control confirm">Link</span></span>
     </footer>
+  </section>
+</article>
+
+<article aria-labelledby="live">
+  <h2 id="live">Find a referenced Entity in this Document</h2>
+  <p class="leaf">The letter attributes the work to <mark>Isabella</mark>.</p>
+  <section class="window" aria-label="Live Document candidates">
+    <header><strong>Scry</strong><span class="aux">Query Mode · Follow Source</span><span class="aux">Move Window · Resize</span></header>
+    <div class="source"><span><span class="aux">Selected passage </span><strong class="quoted">Isabella</strong></span>
+      <span class="fields"><span class="chip">Adjust start</span><span class="chip">Adjust end</span></span></div>
+    <div class="search"><div class="field query"><span class="aux">Find Entity </span><strong>Isabella</strong></div>
+      <span class="fields"><span class="chip">Live Document</span><span class="chip">Alias</span><span class="chip">Exact</span><span class="chip">Kind order</span></span></div>
+    <div class="results">
+      <table><thead><tr><th>Preferred name</th><th>Kind</th><th>Matching form</th><th>Record ID suffix</th></tr></thead>
+      <tbody><tr class="chosen"><td>Isabella d’Este</td><td>Person</td><td>Curated alias “Isabella”</td><td>cc8bc146</td></tr></tbody></table>
+    </div>
+    <div class="cover"><span>1 of 1 · Live references include unsaved edits</span><span class="control">Details</span></div>
+    <footer><span class="aux">Selected record cc8bc146 · preserve “Isabella”</span>
+      <span class="actions"><span class="control">Cancel</span><span class="control confirm">Link</span></span></footer>
   </section>
 </article>
 
@@ -95,7 +114,7 @@ p.note { color: #535a4f; font-size: 13px; margin: 8px 0 0 }
   <h2 id="replace">Review a deliberate replacement</h2>
   <p class="leaf">A later letter credits <mark>the painter</mark> for the drawing.</p>
   <section class="window" aria-label="Scry replacement confirmation">
-    <header><strong>Scry</strong><span class="aux">Command Mode · one native history action</span><span class="aux">Move Window · Resize</span></header>
+    <header><strong>Scry</strong><span class="aux">Command Mode · Enter confirms Replace and Link</span><span class="aux">Move Window · Resize</span></header>
     <div class="source"><span><span class="aux">Selected passage </span><strong class="quoted">the painter</strong></span><span class="aux">Eligible single-Block source</span></div>
     <div class="search"><div class="field query"><span class="aux">Find Entity · independent </span><strong>da Vinci</strong></div><span class="chip">Cabinet · Name · Contains</span></div>
     <div class="detail">

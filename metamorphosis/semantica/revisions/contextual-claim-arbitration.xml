@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Application: ../../ontology/glossary.md#concept-application.
+     Semantic Non-Entailment: ../../ontology/glossary.md#principle-semantic-non-entailment.
+     Human Architect authority: SCRY-RECOVERY-II-002, ContextualClaimArbitration.
+     First design application: ../../verification/scry-recovery-ii/input-correspondence.md.
+     Related canonical assertions: emergence-iia.xml#ModeScopedInputEligibility
+     and resident-gateways-symbiosis-i.xml#GatewayParticipationAuthority. -->
+<revision id="ContextualClaimArbitrationAdoption" language="Semantica"
+          version="0.3.1-experimental" baseline="0b6ca561293ace6683e577d035f7dbedfb4fbb25">
+  <assertion id="ReconcileEligibleRegisteredClaims"
+      concerns="concept:ContextualClaimArbitration concept:InteractionModeAuthority concept:ApplicationSovereignty concept:SemanticNonEntailment concept:ApplicationGrant concept:ParticipationSession"
+      bearer="concept:ContextualClaimArbitration"
+      modality="requirement">
+    <scope>Where a governing scope adopts orchestration of separately registered participant capabilities or interests.</scope>
+    <when>A registered capability may apply under the currently active context.</when>
+    <ensures>The admitted orchestrator determines which registered claims are applicable, reconciles eligible claims under the applicable authority contract, and controls admitted dispatch. Participants can declare capabilities or interests without knowledge of competing participants.</ensures>
+    <ensures>Registration confers no authority and eligibility does not itself establish admission. A context change can alter eligibility independently of registration or mounted lifetime. Withdrawal of authority can leave the underlying capability available for later eligible use.</ensures>
+    <ensures>Preserve governing participation and Application authority and the domain-specific dispatch contract. Input modes and scoped publishers are one application under InteractionModeAuthority. Other domains require evidence and authority for their own application of the generic.</ensures>
+  </assertion>
+</revision>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Text gap: ../../ontology/glossary.md#term-text-gap. Native gaps below count Unicode
+     scalars from the start of the captured Block until the captured revision retires.
+     Occurrence: ../../ontology/glossary.md#term-occurrence. Geometry is translated
+     into host CSS pixels before Window placement. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="ScryRecoveryII-DesignResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-II-002"
+    phase="design-review">
+  <semanticate:baseline role="human-approval-i-requirements" revision="0b6ca561293ace6683e577d035f7dbedfb4fbb25"/>
+  <semanticate:baseline role="phase-i-accepted-main" revision="2013275cc0e94341afde1b88a68fdd438d7d6dde"/>
+  <semanticate:baseline role="phase-i-original-executable" revision="c2e5633b4f254d53fe0edf6e802dd166160c5ca8"/>
+  <semanticate:baseline role="phase-i-original-evidence" revision="42381f530a30bf52b1ab3a0bce5a2e753903059d"/>
+  <semanticate:baseline role="phase-i-confirmation-fit-executable" revision="970b288fcb1ccde7cf8921447f3fcd4cc7e035db"/>
+  <semanticate:baseline role="mature-historical-source" revision="677d4d997c6aa7f5475cb304f74ad6bc2532e642"/>
+  <semanticate:baseline role="accepted-live-membership-cache-executable" revision="fb54c3cadd11c0e8561a6ed4f398fcf551d97221"/>
+  <semanticate:baseline role="accepted-live-membership-cache-evidence" revision="bba498dd1b08b49f3e79faf73358e2f9aec00779"/>
+
+  <semanticate:acknowledgement id="ScryRecoveryII-DesignCommission" inResponseTo="SCRY-RECOVERY-II-002">
+    <semanticate:authority>The commission conveys Human Approval I of the approved requirements and dispositions, including Cabinet and Live Document candidate scopes. It authorises documentary design and delivery on the review branch. Construction, the proposed owner additions and qualification still require explicit authority. Commission SHA-256 e999587431cf3c7173b0c8ea1059b127bdd7df8ae081ab1e971f5d42c78b3bf9.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/input-correspondence.md"/>
+  </semanticate:acknowledgement>
+
+  <algorithmica:expression id="ScryRecoveryII-AdmitAndPlace" phase="PROPOSED" role="temporal-and-residency">
+    <algorithmica:notation><![CDATA[
+OpenFromSelection(publication, directed scalar gaps, revision):
+    Flint occurrence → host offer pinned to source epoch, revision and invocation
+    host consumes offer once → same contextual Scry role and eligible source borrow
+    presentation inspects all visible fragments of the captured range
+        → host CSS-pixel linear fit beside source within clip
+        → constrained landscape or ordinary compact or typed unavailable
+    ready → release temporary menu scope, admit eligible focus and Query frame
+    failure or cancelled offer → release partial presentation and pending borrow
+
+MoveOrResize(existing hosted control, proposed host CSS-pixel bounds):
+    host checks current clip and protected fragments; apply only a safe placement
+    layout invalidation → coalesced one-range inspection; preserve safe manual bounds
+    layout or placement change ⇏ change source capture, nomination or search request
+
+Close or publication withdrawal:
+    retire source, claims, reads and pending native authorial intent
+    restore prior focus/direction only while still eligible
+    unresolved creation → release presentation; keep independent receiver until settled
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="occurrence, borrow and Window fit" status="proposed" ref="design.md#present-a-window-beside-its-source"
+        meaning="The menu owns its pending offer. The admitted source publication and distinct host presentation own later eligibility. The geometry work is bounded by the one source range and existing host bounds."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="ScryRecoveryII-SourceAndCandidateRead" phase="PROPOSED" role="purpose-first-read-timeline">
+    <algorithmica:notation><![CDATA[
+Author requests candidates for current wording or independent terms:
+    Capture = (occurrence, owner epoch, revision, directed Block-local scalar gaps)
+    Open → Query, FollowSource, terms = Capture.wording
+    EditQuery(accepted native text) → Independent; new search generation
+    MoveEdge(edge, direction, Grapheme | Word) → current checked Capture
+        → adjacent legal boundary, same nonempty Block extent and original direction
+        → renew authorial intent; if FollowSource and terms changed renew search
+    ResumeFollow → retain equivalent page intent only when all read inputs still match
+
+    Cabinet → existing admitted canonical reader
+    LiveDocument:
+        current occurrence + revision → editor resident typed reference headers
+        collect owner-qualified local keys and coverage in one pass on demand
+        retain one detached observation until revision/scope/consumer ends
+        reuse same observation for eligible new query, filter and page
+        if complete empty → local empty page without candidate read
+        otherwise bind keys as a constraint in the same Cabinet reader
+
+    Cabinet host → SQLite on existing bridge
+        require same Cabinet; bind canonical field, match and literal terms
+        compare NFKC + lowercase keys; order Name or Kind/Name then qualified identity
+        one coherent read yields coverage, count, actual matching forms/origins,
+            bounded rows and optional continuation tied to the Graph generation
+    release obsolete output; deliver to current search generation only
+    on Graph generation change clear obsolete continuation and restart visibly
+    Nominate → current qualifying row identity only
+    ExactDetails or ReplacementPreview → independent latest eligible exact read
+
+Live authored membership ⇏ saved membership
+Observed source phrase ⇏ canonical form
+Page coverage ⇏ existence outside admitted search scope
+Search A1 → B2 → A3 rejects late completion from A1
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="source, native read and Graph transfer" status="proposed" ref="design.md#owner-contracts-for-reading"
+        meaning="An unsaved removal can withdraw a Live candidate while the Cabinet still has the canonical record and a saved reader still indexes its old reference."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="ScryRecoveryII-InputClaimAdmission" phase="PROPOSED" role="declarative-and-temporal">
+    <algorithmica:notation><![CDATA[
+registration = (participant, declared input channel, gesture, handler, bounded owner scope)
+eligibility = matches(registration, active mode, focus/target, live occurrence)
+dispatch = existing scoped gateway(eligible keyboard claims, native/suppress/consume/fallback)
+         | existing host pointer capture / hit-target control
+registration ⇏ eligibility; eligibility ⇏ admission
+Keyboard eligibility ⇏ Mouse eligibility
+Mounted surface ⇏ current input authority
+
+Enter Query → native text and IME; fresh focused Enter with row → nominate only
+Enter Command → scoped navigation; explicit action designation
+    Fresh Enter + one eligible designated action + owned focus → request once
+    Native button activation → same checked action once via its native path
+Escape → native composition or current refinement/eligible parent → eligible prior focus
+Withdraw source → release applicable bindings; retire generations
+Independent neutral focus → still-mounted claims remain inactive
+Pointer in live control → eligible on its own channel
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="existing gateway and local declarations" status="proposed" ref="input-correspondence.md#typed-correspondence-beside-semantex"
+        meaning="The window is a participant, while its channel owners arbitrate a specific gesture. No new arbitration substrate is part of this design."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="ScryRecoveryII-NativeAuthoring" phase="PROPOSED" role="transaction-and-owner-timeline">
+    <algorithmica:notation><![CDATA[
+Confirm(named action, source, nomination, displayed material preview):
+    Scry → admitted exact Graph reader → detached qualified identity and canonical fields
+    after await, require current action, source, occurrence and writer eligibility
+    if Replace and preferred name differs from displayed preview:
+        renew preview and designate no current write; wait for new confirmation
+    if Link or confirmed replacement equals captured native wording:
+        invoke the accepted native Link using current qualified key
+    otherwise one checked SDK/lease dispatch of ReplaceAndAnnotate
+
+ReplaceAndAnnotate(source, plain nonempty replacement, range Property specification):
+    Document checks exact epoch/revision, target, actor/lease and Property grant
+    plan one existing native splice and affected Standoff anchor effects
+    refuse retirement, disallowed foreign/protected extent or illegal output extent
+    validate new typed Property across inserted range on prospective one-Block text
+    prepare combined Edit, required catalogue effects and native inverse
+    owner install together → new text, rebased live Standoff and authored Property
+        → one committed revision, one History unit and checked receipt
+    ordinary pre-install refusal → preserve previous native state
+    Undo and Redo replay the same admitted native unit
+    manual Save → native file acknowledgement → separate derived indexing
+
+CreateAndLink:
+    accepted narrow Graph command → independent receipt or protected pending outcome
+    confirmed plus current original intent → accepted Link
+    confirmed after withdrawal → receipt and fresh explicit Link using an eligible capture
+Native Undo ⇏ delete canonical Entity
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="preparation, publication, persistence and independent receipt" status="proposed" ref="design.md#owner-contract-for-replaceandannotate"
+        meaning="The affected Property decisions and new typed Property must join before the single native publication. Graph inspection and creation never acquire native mutation authority."/>
+  </algorithmica:expression>
+
+  <semanticate:proposal id="ScryRecoveryII-Design" inResponseTo="HumanApprovalIIDesign">
+    <semanticate:outcome>Construct the bounded Window workstation with Cabinet and Live Document canonical candidate scopes, source adjustment and following, scoped Input Modes, and the general native ReplaceAndAnnotate operation. Preserve independent Graph creation recovery and manual persistence.</semanticate:outcome>
+    <semanticate:record>The existing requirement's conditional Live Document interpretation is superseded by the express approval. Historic Query Enter behavior is superseded by read-only nomination. The generic Contextual Claim Arbitration relates registered interest and adjudicated dispatch while preserving participation, application and input-specific authority.</semanticate:record>
+    <semanticate:bind ref="assertion:ReconcileEligibleRegisteredClaims"/>
+    <semanticate:bind ref="assertion:ModeScopedInputEligibility"/>
+    <semanticate:bind ref="assertion:GatewayParticipationAuthority"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/workstation.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/specimen.html"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/contextual-claim-arbitration.xml"/>
+  </semanticate:proposal>
+
+  <semanticate:review-request id="ScryRecoveryII-HumanApprovalII" inResponseTo="HumanApprovalIIDesign" authority="HumanArchitect">
+    <semanticate:scope>Decide Human Approval II for construction. Documentary review at review/scry-recovery-ii-design awaits that disposition.</semanticate:scope>
+  </semanticate:review-request>
+  <semanticate:review-request id="ScryRecoveryII-OwnerBoundaryAuthority" inResponseTo="HumanApprovalIIDesign" authority="HumanArchitect">
+    <semanticate:scope>Explicitly decide the narrow SDK, checked lease and Core ReplaceAndAnnotate addition, the read-only occurrence membership and canonical Graph search additions, and the optional source-pinned host Window handoff and gesture bounds constraint.</semanticate:scope>
+  </semanticate:review-request>
+  <semanticate:review-request id="ScryRecoveryII-QualificationBudget" inResponseTo="HumanApprovalIIDesign" authority="HumanArchitect">
+    <semanticate:scope>Separately decide the proposed qualification ceiling of two stock Chrome journeys and focused owner regression controls using existing seams.</semanticate:scope>
+  </semanticate:review-request>
+</semanticate:response>
