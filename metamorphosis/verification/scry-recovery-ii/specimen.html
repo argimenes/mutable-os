@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scry Recovery II — workstation wireframe</title>
+<!-- Glossary. A captured invocation is one checked occurrence and selection:
+     ../../ontology/glossary.md#term-captured-invocation. A Cabinet qualifies
+     the canonical Entity identity: ../../ontology/glossary.md#concept-cabinet. -->
+<style>
+:root { color-scheme: light; background: #eae8e1; color: #242920; font: 15px/1.43 system-ui, sans-serif }
+* { box-sizing: border-box }
+body { margin: 0 }
+main { max-width: 1130px; margin: auto; padding: 30px 24px 60px }
+h1, .leaf { font-family: Georgia, serif }
+h1 { margin: 0 0 7px; font-size: 32px; font-weight: 600 }
+.intro { color: #53564e; margin: 0 0 26px }
+article { margin: 0 0 30px; padding: 16px 20px 20px; border: 1px solid #a1a497; background: #f7f5ef; border-radius: 11px }
+article h2 { font-size: 16px; font-weight: 650; margin: 0 0 8px }
+.leaf { font-size: 22px; padding: 9px 14px 14px; margin: 0; color: #282c25 }
+.leaf mark { background: #eadcae; color: inherit; border-bottom: 1px solid #a48748 }
+.window { border: 1px solid #858c7d; border-radius: 8px; overflow: hidden; background: #fffefa; box-shadow: 0 5px 14px #2933261c }
+header, footer, .source, .search, .cover { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px }
+header { background: #e9ece2; border-bottom: 1px solid #b6bcad; padding: 8px 13px }
+header strong { font-size: 17px; letter-spacing: .015em }
+.source, .search, .cover { padding: 9px 12px; }
+.source { border-bottom: 1px solid #e3e2d9 }
+.quoted { font-family: Georgia, serif; font-size: 18px; color: #2a3427 }
+.aux { color: #535a4f; font-size: 12px }
+.fields, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px }
+.chip, .control { display: inline-block; padding: 5px 9px; border: 1px solid #b8bdb0; border-radius: 5px; color: #27382c; background: #f6f7f1 }
+.field { padding: 6px 10px; background: #fff; border: 1px solid #9da694; border-radius: 5px }
+.query { flex: 1; min-width: 170px }
+.search { border-bottom: 1px solid #e3e2d9 }
+.results { max-height: 185px; overflow: auto; inset: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; background: #f4f3ec; color: #4c5549; font-weight: 600 }
+th, td { padding: 7px 12px; border-bottom: 1px solid #e4e6dd; }
+td:first-child { font-weight: 640; white-space: nowrap }
+tr.chosen { background: #e1e9da }
+.cover { font-size: 12px; color: #535a4f }
+footer { border-top: 1px solid #cbd0c4; background: #f1f2e9; padding: 9px 12px; min-height: 50px }
+.confirm { background: #446654; color: #fff; border-color: #446654 }
+.detail, .draft { padding: 12px; border-block: 1px solid #e4e6dd }
+.detail { background:#fbfaf2 }
+.detail strong { display: block; margin: 0 0 6px }
+.diagram { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center }
+.diagram .field { font-family: Georgia, serif; font-size: 17px }
+.draft { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px }
+.draft label { display: grid; gap: 5px; font-weight: 630 }
+.draft .field { font-weight: 400; min-height: 36px }
+p.note { color: #535a4f; font-size: 13px; margin: 8px 0 0 }
+@media (max-width: 660px) { main { padding-inline: 12px } article { padding-inline: 10px }
+  .draft { grid-template-columns: 1fr } th, td { padding-inline: 6px } }
+</style>
+</head>
+<body>
+<main>
+<h1>Scry · Semantic Authoring Workstation</h1>
+<p class="intro">Classic wireframe for requirements review. These three states show the proposed authoring choices.</p>
+
+<article aria-labelledby="link">
+  <h2 id="link">Link the wording already on the page</h2>
+  <p class="leaf">The archivist writes that <mark>he waited</mark> through the storm.</p>
+  <section class="window" aria-label="Scry search and candidate">
+    <header><strong>Scry</strong><span class="aux">Query Mode · source visible</span><span class="aux">Move Window · Resize</span></header>
+    <div class="source">
+      <span><span class="aux">Selected passage · backward </span><strong class="quoted">he waited</strong></span>
+      <span class="fields"><span class="chip">Adjust start</span><span class="chip">Adjust end</span><span class="chip">Grapheme / Word</span><span class="control">Follow source</span></span>
+    </div>
+    <div class="search">
+      <div class="field query"><span class="aux">Find Entity · independent </span><strong>Leonardo</strong></div>
+      <span class="fields"><span class="chip">Cabinet</span><span class="chip">Name or alias</span><span class="chip">Contains</span><span class="chip">Name order</span></span>
+    </div>
+    <div class="results">
+      <table>
+        <thead><tr><th>Preferred name</th><th>Kind</th><th>Matching form and details</th><th>Record ID suffix</th></tr></thead>
+        <tbody>
+          <tr class="chosen"><td>Leonardo</td><td>Person</td><td>Name · Florentine painter and inventor</td><td>6749aa4e</td></tr>
+          <tr><td>Leonardo</td><td>Person</td><td>Name · Milanese archivist and witness</td><td>0f437b22</td></tr>
+          <tr><td>Fibonacci</td><td>Person</td><td>Alias “Leonardo Pisano” · mathematician</td><td>c2964ab2</td></tr>
+          <tr><td>Leonardo Bruni</td><td>Person</td><td>Name · Florentine humanist and historian</td><td>1c99ea55</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cover"><span>1–4 of 4 Cabinet matches</span><span class="fields"><span class="control">Details</span><span class="control">Prepare Leonardo</span></span></div>
+    <footer>
+      <span class="aux">Selected record 6749aa4e · preserve “he waited”</span>
+      <span class="actions"><span class="control">Cancel</span><span class="control">Create Entity…</span><span class="control">Replace and Link</span><span class="control confirm">Link</span></span>
+    </footer>
+  </section>
+</article>
+
+<article aria-labelledby="replace">
+  <h2 id="replace">Review a deliberate replacement</h2>
+  <p class="leaf">A later letter credits <mark>the painter</mark> for the drawing.</p>
+  <section class="window" aria-label="Scry replacement confirmation">
+    <header><strong>Scry</strong><span class="aux">Command Mode · one native history action</span><span class="aux">Move Window · Resize</span></header>
+    <div class="source"><span><span class="aux">Selected passage </span><strong class="quoted">the painter</strong></span><span class="aux">Eligible single-Block source</span></div>
+    <div class="search"><div class="field query"><span class="aux">Find Entity · independent </span><strong>da Vinci</strong></div><span class="chip">Cabinet · Name · Contains</span></div>
+    <div class="detail">
+      <strong>Leonardo da Vinci <span class="aux"> · Person · verified detail for selected record</span></strong>
+      <div class="diagram">
+        <span class="field">the painter</span><span aria-label="becomes">→</span><span class="field">Leonardo da Vinci</span>
+      </div>
+      <p class="note">The replacement and Mention are admitted together. Confirmation rechecks the current name and source.</p>
+    </div>
+    <footer><span class="aux">The Entity itself remains independently owned by the Cabinet.</span>
+      <span class="actions"><span class="control">Cancel</span><span class="control">Link</span><span class="control confirm">Replace and Link</span></span>
+    </footer>
+  </section>
+</article>
+
+<article aria-labelledby="create">
+  <h2 id="create">Create a canonical Entity and link the passage</h2>
+  <p class="leaf">A fresh note credits <mark>the patron</mark> with funding the work.</p>
+  <section class="window" aria-label="Scry create and link draft">
+    <header><strong>Scry</strong><span class="aux">New Entity · draft</span><span class="aux">Move Window · Resize</span></header>
+    <div class="source"><span><span class="aux">Selected passage </span><strong class="quoted">the patron</strong></span><span class="aux">Cabinet confirmed</span></div>
+    <div class="search"><div class="field query"><span class="aux">Find Entity · independent </span><strong>Isabella</strong></div></div>
+    <div class="draft">
+      <label>Preferred name <span class="field">Isabella of Mantua</span></label>
+      <label>Description (optional) <span class="field">Patron and correspondent</span></label>
+    </div>
+    <footer><span class="aux">Create the Entity and preserve “the patron” in the Document.</span>
+      <span class="actions"><span class="control">Cancel</span><span class="control">Back to Entity search</span><span class="control confirm">Create and Link</span></span>
+    </footer>
+  </section>
+  <p class="note">Example recovery state after source withdrawal. “Entity created · passage not linked.” Use the created Entity with a fresh eligible selection, then confirm Link.</p>
+</article>
+</main>
+</body>
+</html>

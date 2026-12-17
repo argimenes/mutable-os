@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documentary requirements candidate. All new bindings and parent/child rules are
+     proposed in requirements.md. Existing profile, no generated or compiled output.
+     Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) owns the live
+     presentation. [Captured invocation](../../ontology/glossary.md#term-captured-invocation)
+     supplies checked source state, never a raw writer to markup. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="ScryWorkstation"
+    controller="ScryWorkstationController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:AccountForHistoricalInstrumentRepertoire"/>
+  <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
+  <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
+  <stx:realises assertion="assertion:DocumentReferentialIndependence"/>
+  <stx:realises assertion="assertion:ModeScopedInputEligibility"/>
+  <stx:realises assertion="assertion:GatewayParticipationAuthority"/>
+  <stx:realises assertion="assertion:UncertainMutationContinuity"/>
+
+  <stx:declarations>
+    <stx:resource name="page" reader="ports.candidateReader" adapter="ScryCandidateRead"
+        intent="controller.searchIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
+    <stx:resource name="detail" reader="ports.knowledgeReader" adapter="ScryEntityDetailRead"
+        intent="controller.detailIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
+    <stx:observe name="entityChanges" source="ports.knowledgeReader" adapter="KnowledgeCommitObservation"
+        onDelta="controller.knowledgeChanged" scope="InstrumentInstance" policy="IndependentConsumerLifetime"/>
+  </stx:declarations>
+
+  <stx:presentation>
+    <InstrumentPanel title="Scry" stx:bind-status="controller.panelStatus">
+      <ScryFrame stx:bind-placement="controller.placement" stx:bind-onMove="controller.move"
+          stx:bind-onResize="controller.resize" stx:bind-onClose="controller.cancel">
+        <ScrySource stx:bind-source="controller.source" stx:bind-onAdjust="controller.adjust"
+            stx:bind-onResumeFollow="controller.resumeFollow"/>
+        <stx:when test="controller.showSearch">
+          <InstrumentToolbar>
+            <FilterInput label="Find Entity" stx:bind-value="controller.query" stx:bind-onInput="controller.editQuery"/>
+            <SortPicker label="Scope" stx:bind-value="controller.scope" stx:bind-options="controller.scopeChoices"
+                stx:bind-onSelect="controller.chooseScope"/>
+            <SortPicker label="Field" stx:bind-value="controller.field" stx:bind-options="controller.fieldChoices"
+                stx:bind-onSelect="controller.chooseField"/>
+            <SortPicker label="Match" stx:bind-value="controller.match" stx:bind-options="controller.matchChoices"
+                stx:bind-onSelect="controller.chooseMatch"/>
+            <SortPicker label="Order" stx:bind-value="controller.order" stx:bind-options="controller.orderChoices"
+                stx:bind-onSelect="controller.chooseOrder"/>
+            <ToggleControl label="Command mode" stx:bind-checked="controller.commandMode"
+                stx:bind-onChange="controller.changeMode"/>
+          </InstrumentToolbar>
+          <ScryResults stx:bind-state="local.page" stx:bind-onPrevious="controller.previousPage"
+              stx:bind-onNext="controller.nextPage" stx:bind-onRetry="controller.retryPage">
+            <stx:each source="controller.rows" as="row" key="identity">
+              <ScryRow stx:bind-identity="row.identity" stx:bind-summary="row.summary" stx:bind-selected="row.selected"
+                  stx:bind-onNominate="row.nominate" stx:bind-onDetails="row.details" stx:bind-onPrepare="row.prepare"/>
+            </stx:each>
+          </ScryResults>
+          <stx:when test="controller.showDetail">
+            <ScryDetail stx:bind-state="local.detail" stx:bind-onClose="controller.closeDetail"/>
+          </stx:when>
+        </stx:when>
+        <stx:when test="controller.showDraft">
+          <ScryDraft stx:bind-draft="controller.draft" stx:bind-onChange="controller.editDraft"
+              stx:bind-onClose="controller.closeDraft"/>
+        </stx:when>
+        <ScryRecovery stx:bind-state="controller.recovery" stx:bind-onRetry="controller.retryCreation"
+            stx:bind-onAbandon="controller.abandonRetry" stx:bind-onUseEntity="controller.nominateCreated"
+            stx:bind-onDismiss="controller.dismissReceipt"/>
+        <StatusRegion stx:bind-status="controller.operationStatus"/>
+        <ScryActions>
+          <stx:when test="controller.showSearch">
+            <CommandButton label="Link" stx:bind-enabled="controller.canLink" stx:bind-onRun="controller.confirmLink"/>
+            <CommandButton label="Replace and Link" stx:bind-enabled="controller.canReplace"
+                stx:bind-onRun="controller.confirmReplacement"/>
+            <CommandButton label="Create Entity…" stx:bind-enabled="controller.canOpenDraft"
+                stx:bind-onRun="controller.openDraft"/>
+          </stx:when>
+          <stx:when test="controller.showDraft">
+            <CommandButton label="Create and Link" stx:bind-enabled="controller.canSubmit"
+                stx:bind-onRun="controller.confirmCreation"/>
+          </stx:when>
+          <CommandButton label="Cancel" stx:bind-enabled="controller.canCancel" stx:bind-onRun="controller.cancel"/>
+        </ScryActions>
+      </ScryFrame>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>
