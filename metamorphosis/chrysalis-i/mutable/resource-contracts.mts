@@ -71,6 +71,8 @@ interface CabinetReplies {
   /** Result of a native reveal request. */ reveal: unknown;
   /** Successful exclusive publication. */ adopt: unknown;
   /** Independently acknowledged native derivative and its saved coverage. */ 'save-as': DerivedSaveReceipt;
+  /** Addressed native property page under the admitted route. */
+  'saved-entity-membership': DocumentMembershipPage;
   /** Exact saved Block lookup in the verified Cabinet, independent of residency. */ 'saved-block': {
     /** Current, stale or unavailable coverage. */ edition: SavedEditionCoverage;
     /** Exact requested data when present in the current edition. */ block?: RetrievedBlock | RetrievedBlockDescriptor;
@@ -200,6 +202,7 @@ export interface ResourceRequest {
   /** Open a previously saved Workspace route. */ route?: string;
   /** Create this relative binding if it does not exist. */ create?: boolean;
   /** Cabinet-relative filename. */ key?: string;
+  /** Explicit cold acquisition requests the full checked native body. */ fresh?: boolean;
 }
 export type GrantVerifier = ReturnType<typeof createApplicationHost>['authenticate'];
 export interface ResourceAcquisition {
@@ -230,11 +233,51 @@ export interface DocumentRouteDescription {
 }
 /** Public ports for normal Applications. The frozen runtime object omits every root administration,
  * persistence and authenticator-installation operation. Interactive picker grants require user input. */
+export type DocumentMembershipObservation =
+  /** Live writer epoch and owner revision from which headers were read. */
+  | { kind: 'live'; epoch: string; revision: number }
+  /** Exact native indexed generation token. */
+  | { kind: 'saved'; token: string };
+
+export type DocumentMembershipCursor =
+  /** Zero-based offset in typed live headers at the named observation. */
+  | { kind: 'live'; epoch: string; revision: number; offset: number }
+  /** Exclusive persistent property key within one indexed generation. */
+  | { kind: 'saved'; token: string; after: string };
+
+export interface DocumentMembershipRequest {
+  /** Canonical route admitted to this caller. */ route: string;
+  /** Native Document identity under the Cabinet and admitted route. */ document: Ref;
+  /** Source choice and, for saved reads, the exact intended generation. */
+  source: { kind: 'live' } | { kind: 'saved'; token?: string };
+  /** Continuation belonging to this route and Document. */
+  cursor?: { route: string; document: Ref; position: DocumentMembershipCursor };
+}
+
+export type DocumentMembershipPage =
+  /** No eligible membership from the requested observation. */
+  | { status: 'stale' | 'unavailable' }
+  | {
+      status: 'current';
+      /** Producer identity/version carried through every asynchronous consumer. */
+      observation: DocumentMembershipObservation;
+      /** Complete interpretation of this page, or partial when references are uninterpretable. */
+      coverage: 'complete' | 'partial';
+      /** Authored values and identities of Entity properties in this page. */
+      references: readonly { property: string; value: unknown }[];
+      /** Next address, independent of this page's coverage and distinct targets. */
+      next?: DocumentMembershipCursor;
+    };
+
 export interface ParticipantResources
   extends Pick<
     ResourceService,
     'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'saveAs' | 'adopt' | 'list'
   > {
+  /** Inspect one admitted Document route. The optional observation asks for a
+   * version gate instead of materializing another page after a Graph wait. */
+  readDocumentMembership?(grant: ApplicationGrant, request: DocumentMembershipRequest,
+    lifetime: AbortSignal, check?: DocumentMembershipObservation): Promise<DocumentMembershipPage>;
   /** Describe the caller's admitted bound native routes without acquiring a
    * client. The Gateway binds this optional owner read to its original borrower. */
   describeDocumentRoutes?(grant: ApplicationGrant): readonly DocumentRouteDescription[];

@@ -35,6 +35,7 @@ export function createCabinetPersistence(
     const prior = selection;
     selection = { cabinet: next, controller: new AbortController() };
     prior.controller.abort();
+    next?.resolver.selectClosedWireActivation(selection.controller.signal);
     withdrawObservations();
   }
   function root() {
@@ -65,8 +66,8 @@ export function createCabinetPersistence(
       // Strict native callers cannot receive a media selection grant. Addressed
       // file verification is pinned to this prepared root at dispatch.
       const readDocumentSource: ReadCheckedDocumentSource | undefined =
-        transport.supportsCheckedDocumentSources ? (key, { observation, signal }) =>
-          transport.call('read-document-source', { root: chosen.id, key, observation }, signal) : undefined;
+        transport.supportsCheckedDocumentSources ? (key, { observation, previousToken, signal }) =>
+          transport.call('read-document-source', { root: chosen.id, key, observation, previousToken }, signal) : undefined;
       const workspace = await openWorkspace(system, 'workspace.json', { registry: media.registry });
       const layout = await system.read('desktop.json');
       return {

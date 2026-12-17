@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Qualification: ../../ontology/glossary.md#term-qualification.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="DocumentCachingPrefetchI-ResumedDesign" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SEMANTICA-FLOW-CONSOLIDATION-I-001" phase="design-review">
+  <semanticate:baseline role="accepted-consolidated-main" repository="argimenes/mutable-os"
+      revision="bfcbe46672d630c101e170a28563511725c6e689"/>
+  <semanticate:baseline role="historic-prefetch-design" repository="argimenes/mutable-os"
+      revision="a3a2f6c935e5a162b9c242d6070523d6b12a5a8c"/>
+  <semanticate:baseline role="approved-native-loading-executable" repository="argimenes/mutable-os"
+      revision="48f82f27c5016e001f9880a93f71d0c71907b907"/>
+  <semanticate:fulfilment id="PrefetchDesignReconciled" inResponseTo="ResumeCachingDesign" state="delivered">
+    <semanticate:outcome>The closed-wire proposal keeps exact checked content verification and fresh browser admission. The accepted single cold admission and resident proof remain prerequisites of the baseline. One scoped Entity map, explicit live and saved membership, an SDK-only delivery, an independent Core observer decision and a later hint manifest are submitted for prospective review with separate temporal contracts.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/document-caching-semantic-prefetch-i/resumed-design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/document-caching-semantic-prefetch-i/resumed-qualification.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="ResumedPrefetchDocumentationChecks" state="observed" locator="resumed-design.md">
+    <semanticate:record>The historical design and observations match their original review blobs. The resumed review checked 149 affected links, three Semanticate XML records and 3,124 existing typed references. It contains only documentation, with qualification proposed before new observations.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:review-request id="DocumentCachingPrefetchI-HumanApprovalII" inResponseTo="SEMANTICA-FLOW-CONSOLIDATION-I-001" authority="HumanArchitect">
+    <semanticate:scope>Decide slice A closed-cache proof and budget, B freshness, roles and partial-field merge, C1 SDK-only association and guarded scheduling, and C2 Core observer separately. Reconsider D only after preceding evidence and an explicit storage decision. Authorize the three bounded qualification families by slice before any probe. Explorer independence, active Document first and native Save acknowledgement remain separate designs.</semanticate:scope>
+  </semanticate:review-request>
+</semanticate:response>

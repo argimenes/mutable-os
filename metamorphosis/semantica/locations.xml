@@ -9,12 +9,12 @@
   <file path="chrysalis-i/application/profile.mts" baselineBlob="4d0d0a7cf10f75acda1585bc9e0938149aa6edb1" realisationBlob="9d6866b32ed632ed593dcea231317d1f46824809" executableSourceSha256="137d44dbfe7722d00b87b511897af2db526e07b302c23e0f0113898683a99107">
     <locator ref="anchor:identity.seed-canonical-document-root" annotationLine="209" followingLine="210" />
   </file>
-  <file path="chrysalis-i/application/resolver.mts" baselineBlob="b2e1e2bd51b5285db1f1b74372377a73a8ddde85" realisationBlob="d9e23f956677b82aa5ead6d638d6548c3ff19214" executableSourceSha256="83a4e7e0eec2be539d889006c998f4a356ef8c5a839181d469b441e776945f60">
-    <locator ref="anchor:resolver.admit-checked-source" annotationLine="222" followingLine="223" />
-    <locator ref="anchor:resolver.verify-live-filename-offer" annotationLine="332" followingLine="333" />
+  <file path="chrysalis-i/application/resolver.mts" baselineBlob="b2e1e2bd51b5285db1f1b74372377a73a8ddde85" realisationBlob="4361df663c1580bc2f43164ebbd4cf23d70b46e0" executableSourceSha256="b676c7bbc8f2c6a5da847403919feac5c62eff26c2498f7fd093e95ae3159ea3">
+    <locator ref="anchor:resolver.admit-checked-source" annotationLine="259" followingLine="260" />
+    <locator ref="anchor:resolver.verify-live-filename-offer" annotationLine="399" followingLine="400" />
   </file>
-  <file path="chrysalis-i/application/resource-contracts.mts" baselineBlob="943bdebb87a27030a42cf5ffa63813a44d955959" realisationBlob="300d6fb72e08e975b7391aa6dcc4d4a545a4d2c6" executableSourceSha256="6a202acff820b2558cb060f31bdb1219b669bce05ef13c81ea587a9654d6820d">
-    <locator ref="anchor:sdk.workspace-remove" annotationLine="307" followingLine="308" />
+  <file path="chrysalis-i/application/resource-contracts.mts" baselineBlob="943bdebb87a27030a42cf5ffa63813a44d955959" realisationBlob="3417854b0ddf2486f81efc4d15c49457f07e2585" executableSourceSha256="0e096e3956ff7f10c3fc14346bbed1d29d830a5ff6f48b1996393df69e273cb2">
+    <locator ref="anchor:sdk.workspace-remove" annotationLine="309" followingLine="310" />
   </file>
   <file path="chrysalis-i/application/storage.mjs" baselineBlob="6115c10bec01c105f2ad859662336b0ad6540719" realisationBlob="f98e990080ef3bb8e86a2bd478b3bd4530828ace" executableSourceSha256="4d96c353ac402457f26d4f4ab6605ce38a463c0aa0cdbfdfcb70ac3197b8aabe">
     <locator ref="anchor:storage.reconcile-captured-bytes" annotationLine="71" followingLine="72" />
@@ -162,13 +162,14 @@
     <locator ref="anchor:identity.select-participation" annotationLine="87" followingLine="88" />
     <locator ref="anchor:identity.capture-origin" annotationLine="142" followingLine="143" />
   </file>
-  <file path="chrysalis-i/host/native-corpus.mjs" realisationBlob="2c74b07c6225d6383f68e8d9d9af91ed347ee1eb" executableSourceSha256="136a92c5f1c0a3fd053ecf88b5406b6d4cdd115791c55932cadd0f8d1fc9fdde">
+  <file path="chrysalis-i/host/native-corpus.mjs" realisationBlob="52acff244aa34c14735b597e62c9f69df19f2ae3" executableSourceSha256="82f7cde6a6727c1e153b47d2f39b2fea4275f0073e34dbe4179853cde2ce786c">
     <locator ref="anchor:native-index.install-and-account" annotationLine="109" followingLine="110" />
     <locator ref="anchor:native-index.wake-deferred-publication" annotationLine="243" followingLine="244" />
     <locator ref="anchor:native-index.observe-native-load" annotationLine="305" followingLine="306" />
     <locator ref="anchor:native-index.read-entity-coverage" annotationLine="443" followingLine="444" />
-    <locator ref="anchor:native-index.read-pinned-block" annotationLine="459" followingLine="460" />
-    <locator ref="anchor:native-index.read-originator" annotationLine="469" followingLine="470" />
+    <locator ref="anchor:native-index.read-addressed-entity-membership" annotationLine="463" followingLine="464" />
+    <locator ref="anchor:native-index.read-pinned-block" annotationLine="489" followingLine="490" />
+    <locator ref="anchor:native-index.read-originator" annotationLine="499" followingLine="500" />
   </file>
   <file path="chrysalis-i/host/saved-editions.mts" realisationBlob="a197422ea81efcd84ce37e96cdce510194e8fe6b" executableSourceSha256="b7cb786d6de439ad2e63d1342d4861151356923b62f6e33e9d3dba4c4082a0ae">
     <locator ref="anchor:identity.publish-verified-edition" annotationLine="107" followingLine="108" />
@@ -257,21 +258,21 @@
     <locator ref="anchor:classic.resolve-stock-appearance" annotationLine="53" followingLine="54" />
     <locator ref="anchor:classic.resolve-stock-reading" annotationLine="119" followingLine="120" />
   </file>
-  <file path="chrysalis-i/mutable/cabinet-persistence.mts" baselineBlob="a81f30e0f28cab61ecc006ddd26c655dbb971608" realisationBlob="527a12d7bfc03724eb07ee8ce899cffe9f2d2198" executableSourceSha256="e7e37c033e9956ce08f81b00859bb0e259f09849d96046070a7e25f5a0f76779">
+  <file path="chrysalis-i/mutable/cabinet-persistence.mts" baselineBlob="a81f30e0f28cab61ecc006ddd26c655dbb971608" realisationBlob="b861e0340de5d366af5d29656cf95522e515c823" executableSourceSha256="f5232eb24514a7c33dc32d1ef23ea0a966697922c8c305a9cef8aca5921f4da6">
     <locator ref="anchor:persistence.select-cabinet" annotationLine="32" followingLine="33" />
-    <locator ref="anchor:persistence.publish" annotationLine="93" followingLine="94" />
-    <locator ref="anchor:persistence.admit-stored" annotationLine="100" followingLine="101" />
-    <locator ref="anchor:persistence.workspace-ack" annotationLine="104" followingLine="105" />
-    <locator ref="anchor:persistence.desktop-write" annotationLine="106" followingLine="107" />
+    <locator ref="anchor:persistence.publish" annotationLine="94" followingLine="95" />
+    <locator ref="anchor:persistence.admit-stored" annotationLine="101" followingLine="102" />
+    <locator ref="anchor:persistence.workspace-ack" annotationLine="105" followingLine="106" />
+    <locator ref="anchor:persistence.desktop-write" annotationLine="107" followingLine="108" />
   </file>
-  <file path="chrysalis-i/mutable/cabinet-service.mjs" baselineBlob="f06752c7325975b7d0531a93ec6d85c643e78695" realisationBlob="ae4ea636b3e12e7beaf7b5f6a3400109b865a86e" executableSourceSha256="c32e95d12bdaf40bb52d66dd91d3edfeb7fc20f253f79f74c4656a6f405dde5e">
+  <file path="chrysalis-i/mutable/cabinet-service.mjs" baselineBlob="f06752c7325975b7d0531a93ec6d85c643e78695" realisationBlob="2bbe7f94e1cc9077c8337db777fefe88e513e102" executableSourceSha256="7cb571b76476e23c8d82641e6ae71bcd146c42a1dd169c73dc1ccfcabb1a7fbc">
     <locator ref="anchor:native-index.share-checked-acquisition-source" annotationLine="111" followingLine="112" />
-    <locator ref="anchor:persistence.knowledge-grants" annotationLine="223" followingLine="224" />
-    <locator ref="anchor:service.authorize-reference-interpretation" annotationLine="351" followingLine="352" />
-    <locator ref="anchor:service.authorize-knowledge-write" annotationLine="390" followingLine="391" />
-    <locator ref="anchor:service.publish-established-knowledge-commit" annotationLine="420" followingLine="421" />
-    <locator ref="anchor:native-index.admit-derivative-binding" annotationLine="632" followingLine="633" />
-    <locator ref="anchor:service.admit-adoption-installation" annotationLine="697" followingLine="698" />
+    <locator ref="anchor:persistence.knowledge-grants" annotationLine="229" followingLine="230" />
+    <locator ref="anchor:service.authorize-reference-interpretation" annotationLine="357" followingLine="358" />
+    <locator ref="anchor:service.authorize-knowledge-write" annotationLine="396" followingLine="397" />
+    <locator ref="anchor:service.publish-established-knowledge-commit" annotationLine="426" followingLine="427" />
+    <locator ref="anchor:native-index.admit-derivative-binding" annotationLine="653" followingLine="654" />
+    <locator ref="anchor:service.admit-adoption-installation" annotationLine="718" followingLine="719" />
   </file>
   <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="7c22fede6aa7f0559d2380d14546f051eebcb88b" executableSourceSha256="217ec280a5c2166eaf0acdb754070143e9f6183a495c07ee07b75da9e13a158c">
     <locator ref="anchor:inquiry.submit-explicit-entity-search" annotationLine="106" followingLine="107" />
@@ -280,14 +281,15 @@
     <locator ref="anchor:cardex.offer-row-context" annotationLine="486" followingLine="487" />
     <locator ref="anchor:cardex.observe-record" annotationLine="598" followingLine="599" />
   </file>
-  <file path="chrysalis-i/mutable/document-gateway.mts" realisationBlob="403cb81844a0500772c45e0c6b7d7ba91bd29db0" executableSourceSha256="fa97d5d25c7e061bde9e31079a4f1d6430e3e8c4285c7b6b2965e1c8cb398d15">
-    <locator ref="anchor:service.negotiate-document-lease" annotationLine="16" followingLine="17" />
-    <locator ref="anchor:service.describe-admitted-document-routes" annotationLine="53" followingLine="54" />
+  <file path="chrysalis-i/mutable/document-gateway.mts" realisationBlob="bfb3ce30ea9440b72d8eebd2fac2c102506970da" executableSourceSha256="d852f7830af393ea65e163e9e74540639898668f2943bd25d197746d4f44a769">
+    <locator ref="anchor:service.negotiate-document-lease" annotationLine="20" followingLine="21" />
+    <locator ref="anchor:service.describe-admitted-document-routes" annotationLine="57" followingLine="58" />
   </file>
-  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="5d112e8fa6eea2136ad7cbffe5a35372b5454ba8" executableSourceSha256="c9a0ef6fcb9442bba382b6a015db9212ab5a311744965118d098bf3e82d8ecd2">
-    <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="77" followingLine="78" />
-    <locator ref="anchor:graph.admit-mutation-role" annotationLine="90" followingLine="91" />
-    <locator ref="anchor:service.share-eligible-knowledge-read" annotationLine="112" followingLine="113" />
+  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="bff86564a79af489d477160fac38577613e62f78" executableSourceSha256="24f1013a83e8cb8e1bfc075f5448de9d46d0437c5b39178cb4e7f103e92b906a">
+    <locator ref="anchor:graph.read-eligible-entity-observations" annotationLine="71" followingLine="72" />
+    <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="167" followingLine="168" />
+    <locator ref="anchor:graph.admit-mutation-role" annotationLine="189" followingLine="190" />
+    <locator ref="anchor:service.share-eligible-knowledge-read" annotationLine="211" followingLine="212" />
   </file>
   <file path="chrysalis-i/mutable/icons.mjs" realisationBlob="fecfb9be05da646722d871dcafb4c49db610523f" executableSourceSha256="6fb8e2b76b104026b74cd0a0821a789f4ee62c52e9cce320bdcf569f5bbb3753">
     <locator ref="anchor:classic.decorate-control" annotationLine="42" followingLine="43" />
@@ -301,27 +303,27 @@
     <locator ref="anchor:scry.confirm-selected-entity" annotationLine="134" followingLine="135" />
     <locator ref="anchor:scry.observe-record" annotationLine="205" followingLine="206" />
   </file>
-  <file path="chrysalis-i/mutable/knowledge-contracts.mts" baselineBlob="f3c5284718defa56e20bd20e04ad69a29493e206" realisationBlob="3fbe2acffde2ec1df5c9679df8d1f08ebe76dedb" executableSourceSha256="77ca4e8f3070952d427592406b679174927fb06376ed92080c793751ba85cf64">
-    <locator ref="anchor:knowledge.reader-observe" annotationLine="174" followingLine="175" />
-    <locator ref="anchor:knowledge.writer-contract" annotationLine="192" followingLine="193" />
+  <file path="chrysalis-i/mutable/knowledge-contracts.mts" baselineBlob="f3c5284718defa56e20bd20e04ad69a29493e206" realisationBlob="cad154908ec721dea4547897295670eb0d11c249" executableSourceSha256="e8ed69904c7fcdf36de74e1addd81f19689772b213e84793501d8f06ef53e371">
+    <locator ref="anchor:knowledge.reader-observe" annotationLine="177" followingLine="178" />
+    <locator ref="anchor:knowledge.writer-contract" annotationLine="195" followingLine="196" />
   </file>
   <file path="chrysalis-i/mutable/knowledge.mjs" baselineBlob="ed97cfefe0add57c300eea286fc235a4c0a87934" realisationBlob="cc78cd60c7ff905f7ae3d711378b77aee7b75231" executableSourceSha256="e55751a79ec2fb36ad182bbbaccd2301c73b46db739f28951e9eb56da2e3ccbb">
     <locator ref="anchor:knowledge.observe-commit" annotationLine="59" followingLine="60" />
     <locator ref="anchor:knowledge.install-record" annotationLine="86" followingLine="87" />
     <locator ref="anchor:knowledge.publish-commit" annotationLine="88" followingLine="89" />
   </file>
-  <file path="chrysalis-i/mutable/ler.mjs" realisationBlob="e67c7851987706962293505576cb4236e133fb6b" executableSourceSha256="74305427ac6a7d3057500795d4175a87d07cd944938ede9eaef224289e994e51">
+  <file path="chrysalis-i/mutable/ler.mjs" realisationBlob="51d86863a87f9683d23716f40ef6c40b9a7e1432" executableSourceSha256="5cf1ebb28402ecde0ad0f00ce4e992d4ebfb0db9289aa1d7db8e7a965fb170ea">
     <locator ref="anchor:ler.resolve-local-membership" annotationLine="90" followingLine="91" />
     <locator ref="anchor:ler.apply-reference-diagnostics" annotationLine="256" followingLine="257" />
     <locator ref="anchor:ler.observe-entity" annotationLine="367" followingLine="368" />
   </file>
-  <file path="chrysalis-i/mutable/persistent-knowledge.mjs" realisationBlob="d6d532a7eaf7923858441fad468e73e20279f905" executableSourceSha256="ab4c412663d1d5e8030adb3089cb4993c5d64d35137a41cb508a33fbb9fbec17">
+  <file path="chrysalis-i/mutable/persistent-knowledge.mjs" realisationBlob="ab6d3f94ebda73238c4af1bbdd179cbe656de822" executableSourceSha256="fa70173fabba938a361500ad141de6e71883a383540d612c4cd70ee7a3e82b6f">
     <locator ref="anchor:knowledge.admit-ordered-commit-notice" annotationLine="25" followingLine="26" />
     <locator ref="anchor:persistence.acquire-knowledge" annotationLine="40" followingLine="41" />
     <locator ref="anchor:persistence.pin-knowledge-interval" annotationLine="42" followingLine="43" />
-    <locator ref="anchor:knowledge.dispatch-pinned-mutation" annotationLine="67" followingLine="68" />
-    <locator ref="anchor:knowledge.discover-capabilities" annotationLine="96" followingLine="97" />
-    <locator ref="anchor:knowledge.resolve-authored-entity-reference" annotationLine="126" followingLine="127" />
+    <locator ref="anchor:knowledge.dispatch-pinned-mutation" annotationLine="68" followingLine="69" />
+    <locator ref="anchor:knowledge.discover-capabilities" annotationLine="104" followingLine="105" />
+    <locator ref="anchor:knowledge.resolve-authored-entity-reference" annotationLine="138" followingLine="139" />
   </file>
   <file path="chrysalis-i/mutable/profile-controls.mjs" realisationBlob="d3ad2bbd5157d05d15f0179089f2105f5fa973b7" executableSourceSha256="7922043b79a11773a1b9d8c6707c619ad6b0bc501de8bfe689210138825d9018">
     <locator ref="anchor:identity.reconcile-selection-acknowledgement" annotationLine="81" followingLine="82" />
@@ -365,44 +367,44 @@
   <file path="chrysalis-i/mutable/reference-interpretation-ui.mjs" realisationBlob="97d5c7aca823616e1b3390ac6d7a59f2ff9fd3d8" executableSourceSha256="8805579fcb9b1d823b756f8087f101dc3987931a1778dc65a805d7fb97f5f779">
     <locator ref="anchor:ler.propose-reference-interpretation" annotationLine="89" followingLine="90" />
   </file>
-  <file path="chrysalis-i/mutable/resource-contracts.mts" baselineBlob="6bb8628f2cf897a59ccde472afed2b75f11cedec" realisationBlob="1d59accc281b2c6e2d1988f33a7213dff7961ac4" executableSourceSha256="0842bd787b420180405111f1795107b6bdc772dc1744efd359c3dd6c5a08f62d">
-    <locator ref="anchor:sdk.client" annotationLine="162" followingLine="163" />
-    <locator ref="anchor:sdk.observe-admission" annotationLine="170" followingLine="171" />
-    <locator ref="anchor:sdk.optional-route" annotationLine="178" followingLine="179" />
-    <locator ref="anchor:sdk.release" annotationLine="191" followingLine="192" />
-    <locator ref="anchor:sdk.abandon-one" annotationLine="259" followingLine="260" />
-    <locator ref="anchor:sdk.abandon-host" annotationLine="275" followingLine="276" />
-    <locator ref="anchor:sdk.acquire" annotationLine="293" followingLine="294" />
+  <file path="chrysalis-i/mutable/resource-contracts.mts" baselineBlob="6bb8628f2cf897a59ccde472afed2b75f11cedec" realisationBlob="aec0fe8d9d0df7e7aa782228baa6afc8f89aef44" executableSourceSha256="e75dd19ffabc19b61aed272e099431ec4efe658584fed3724ec85a83322e93b1">
+    <locator ref="anchor:sdk.client" annotationLine="164" followingLine="165" />
+    <locator ref="anchor:sdk.observe-admission" annotationLine="172" followingLine="173" />
+    <locator ref="anchor:sdk.optional-route" annotationLine="180" followingLine="181" />
+    <locator ref="anchor:sdk.release" annotationLine="193" followingLine="194" />
+    <locator ref="anchor:sdk.abandon-one" annotationLine="302" followingLine="303" />
+    <locator ref="anchor:sdk.abandon-host" annotationLine="318" followingLine="319" />
+    <locator ref="anchor:sdk.acquire" annotationLine="336" followingLine="337" />
   </file>
-  <file path="chrysalis-i/mutable/resources.mts" baselineBlob="acfc76464f07f743bdab8268014a211368c18668" realisationBlob="d29f206b72f4dc1f9006e68f91dfcc64e074a345" executableSourceSha256="f040a58007682d58c7b18ca178d64a8e8fc15a577da365fbae1af65c1a0acf52">
-    <locator ref="anchor:resources.admit-pending" annotationLine="53" followingLine="54" />
-    <locator ref="anchor:resources.connect-mounted-text-echo" annotationLine="63" followingLine="64" />
-    <locator ref="anchor:realignment.borrow-qualified-document-source" annotationLine="92" followingLine="93" />
-    <locator ref="anchor:resources.acquire" annotationLine="209" followingLine="210" />
-    <locator ref="anchor:resources.reserve-before-open" annotationLine="216" followingLine="217" />
-    <locator ref="anchor:resources.resolve-model" annotationLine="228" followingLine="229" />
-    <locator ref="anchor:resources.after-model-io" annotationLine="241" followingLine="242" />
-    <locator ref="anchor:resources.open-session" annotationLine="255" followingLine="256" />
-    <locator ref="anchor:resources.after-session-io" annotationLine="262" followingLine="263" />
-    <locator ref="anchor:resources.admit-stored" annotationLine="265" followingLine="266" />
-    <locator ref="anchor:resources.retire-live" annotationLine="267" followingLine="268" />
-    <locator ref="anchor:resources.pending-first-save" annotationLine="283" followingLine="284" />
-    <locator ref="anchor:resources.release-client" annotationLine="316" followingLine="317" />
-    <locator ref="anchor:resources.release-polarity" annotationLine="324" followingLine="325" />
-    <locator ref="anchor:resources.close-session" annotationLine="327" followingLine="328" />
-    <locator ref="anchor:resources.register-client" annotationLine="339" followingLine="340" />
-    <locator ref="anchor:resources.install-live-abort" annotationLine="342" followingLine="343" />
-    <locator ref="anchor:resources.install-lease-close" annotationLine="344" followingLine="345" />
-    <locator ref="anchor:resources.deliver-client" annotationLine="347" followingLine="348" />
-    <locator ref="anchor:resources.failed-acquire" annotationLine="350" followingLine="351" />
-    <locator ref="anchor:resources.save-lease" annotationLine="380" followingLine="381" />
-    <locator ref="anchor:resources.save-admit" annotationLine="382" followingLine="383" />
-    <locator ref="anchor:resources.relay-adoption-negotiation" annotationLine="440" followingLine="441" />
-    <locator ref="anchor:resources.describe-document-routes" annotationLine="456" followingLine="457" />
-    <locator ref="anchor:resources.abandon-one" annotationLine="482" followingLine="483" />
-    <locator ref="anchor:resources.abandon-host" annotationLine="516" followingLine="517" />
+  <file path="chrysalis-i/mutable/resources.mts" baselineBlob="acfc76464f07f743bdab8268014a211368c18668" realisationBlob="98acc4b04c1f9e0c10950156ca2353082fe84c1e" executableSourceSha256="7139f26199edb0eddaab76397901631354dbedd3bfd688cab2cd4c342aea34d7">
+    <locator ref="anchor:resources.admit-pending" annotationLine="55" followingLine="56" />
+    <locator ref="anchor:resources.connect-mounted-text-echo" annotationLine="65" followingLine="66" />
+    <locator ref="anchor:realignment.borrow-qualified-document-source" annotationLine="94" followingLine="95" />
+    <locator ref="anchor:resources.acquire" annotationLine="212" followingLine="213" />
+    <locator ref="anchor:resources.reserve-before-open" annotationLine="219" followingLine="220" />
+    <locator ref="anchor:resources.resolve-model" annotationLine="231" followingLine="232" />
+    <locator ref="anchor:resources.after-model-io" annotationLine="244" followingLine="245" />
+    <locator ref="anchor:resources.open-session" annotationLine="258" followingLine="259" />
+    <locator ref="anchor:resources.after-session-io" annotationLine="265" followingLine="266" />
+    <locator ref="anchor:resources.admit-stored" annotationLine="268" followingLine="269" />
+    <locator ref="anchor:resources.retire-live" annotationLine="270" followingLine="271" />
+    <locator ref="anchor:resources.pending-first-save" annotationLine="286" followingLine="287" />
+    <locator ref="anchor:resources.release-client" annotationLine="319" followingLine="320" />
+    <locator ref="anchor:resources.release-polarity" annotationLine="327" followingLine="328" />
+    <locator ref="anchor:resources.close-session" annotationLine="330" followingLine="331" />
+    <locator ref="anchor:resources.register-client" annotationLine="342" followingLine="343" />
+    <locator ref="anchor:resources.install-live-abort" annotationLine="345" followingLine="346" />
+    <locator ref="anchor:resources.install-lease-close" annotationLine="347" followingLine="348" />
+    <locator ref="anchor:resources.deliver-client" annotationLine="350" followingLine="351" />
+    <locator ref="anchor:resources.failed-acquire" annotationLine="353" followingLine="354" />
+    <locator ref="anchor:resources.save-lease" annotationLine="383" followingLine="384" />
+    <locator ref="anchor:resources.save-admit" annotationLine="385" followingLine="386" />
+    <locator ref="anchor:resources.relay-adoption-negotiation" annotationLine="443" followingLine="444" />
+    <locator ref="anchor:resources.describe-document-routes" annotationLine="459" followingLine="460" />
+    <locator ref="anchor:resources.abandon-one" annotationLine="555" followingLine="556" />
+    <locator ref="anchor:resources.abandon-host" annotationLine="590" followingLine="591" />
   </file>
-  <file path="chrysalis-i/mutable/route-ownership.mts" baselineBlob="0286e82ae5616af7b66210180ba1b9ecead32766" realisationBlob="a022ce89168eea48b0435a482e219c4d3035e1b0" executableSourceSha256="9a9f54639c3a8f46b2b557d27e1d2014e6d2b3c2cc8f916e5dd5e9955b87e86b">
+  <file path="chrysalis-i/mutable/route-ownership.mts" baselineBlob="0286e82ae5616af7b66210180ba1b9ecead32766" realisationBlob="0b3ac2e04915ce592ec103ef15a2a3e9eff4c41a" executableSourceSha256="3b63b36705bd292c6d5ace7bea3ba101044594565dd427eb958fc05f76f903f7">
     <locator ref="anchor:route.retirement-disposition" annotationLine="17" followingLine="18" />
     <locator ref="anchor:route.ownership" annotationLine="22" followingLine="23" />
     <locator ref="anchor:route.verifier" annotationLine="24" followingLine="25" />
@@ -410,28 +412,28 @@
     <locator ref="anchor:route.admitted" annotationLine="30" followingLine="31" />
     <locator ref="anchor:route.bind-host" annotationLine="32" followingLine="33" />
     <locator ref="anchor:route.authenticate" annotationLine="38" followingLine="39" />
-    <locator ref="anchor:route.read-admitted-bound-routes" annotationLine="62" followingLine="63" />
-    <locator ref="anchor:route.reserve" annotationLine="78" followingLine="79" />
-    <locator ref="anchor:route.install-occupation-map" annotationLine="89" followingLine="90" />
-    <locator ref="anchor:route.token" annotationLine="91" followingLine="92" />
-    <locator ref="anchor:route.restore-admission" annotationLine="97" followingLine="98" />
-    <locator ref="anchor:route.reserve-existing" annotationLine="100" followingLine="101" />
-    <locator ref="anchor:route.pending-abort" annotationLine="104" followingLine="105" />
-    <locator ref="anchor:route.commit" annotationLine="108" followingLine="109" />
-    <locator ref="anchor:route.commit-restored" annotationLine="115" followingLine="116" />
-    <locator ref="anchor:route.document-identity" annotationLine="126" followingLine="127" />
-    <locator ref="anchor:route.claim-legacy" annotationLine="129" followingLine="130" />
-    <locator ref="anchor:route.commit-new" annotationLine="133" followingLine="134" />
-    <locator ref="anchor:route.remember-admission" annotationLine="137" followingLine="138" />
-    <locator ref="anchor:route.release" annotationLine="145" followingLine="146" />
-    <locator ref="anchor:route.release-generation-guard" annotationLine="148" followingLine="149" />
-    <locator ref="anchor:route.remove-membership" annotationLine="151" followingLine="152" />
-    <locator ref="anchor:route.relinquish-token" annotationLine="157" followingLine="158" />
-    <locator ref="anchor:route.mark-live" annotationLine="171" followingLine="172" />
-    <locator ref="anchor:route.abandon-one" annotationLine="180" followingLine="181" />
-    <locator ref="anchor:route.abandon-vacancy" annotationLine="191" followingLine="192" />
-    <locator ref="anchor:route.abandon-forget" annotationLine="195" followingLine="196" />
-    <locator ref="anchor:route.abandon-host" annotationLine="201" followingLine="202" />
+    <locator ref="anchor:route.read-admitted-bound-routes" annotationLine="69" followingLine="70" />
+    <locator ref="anchor:route.reserve" annotationLine="85" followingLine="86" />
+    <locator ref="anchor:route.install-occupation-map" annotationLine="96" followingLine="97" />
+    <locator ref="anchor:route.token" annotationLine="98" followingLine="99" />
+    <locator ref="anchor:route.restore-admission" annotationLine="104" followingLine="105" />
+    <locator ref="anchor:route.reserve-existing" annotationLine="107" followingLine="108" />
+    <locator ref="anchor:route.pending-abort" annotationLine="111" followingLine="112" />
+    <locator ref="anchor:route.commit" annotationLine="115" followingLine="116" />
+    <locator ref="anchor:route.commit-restored" annotationLine="122" followingLine="123" />
+    <locator ref="anchor:route.document-identity" annotationLine="133" followingLine="134" />
+    <locator ref="anchor:route.claim-legacy" annotationLine="136" followingLine="137" />
+    <locator ref="anchor:route.commit-new" annotationLine="140" followingLine="141" />
+    <locator ref="anchor:route.remember-admission" annotationLine="144" followingLine="145" />
+    <locator ref="anchor:route.release" annotationLine="152" followingLine="153" />
+    <locator ref="anchor:route.release-generation-guard" annotationLine="155" followingLine="156" />
+    <locator ref="anchor:route.remove-membership" annotationLine="158" followingLine="159" />
+    <locator ref="anchor:route.relinquish-token" annotationLine="164" followingLine="165" />
+    <locator ref="anchor:route.mark-live" annotationLine="178" followingLine="179" />
+    <locator ref="anchor:route.abandon-one" annotationLine="187" followingLine="188" />
+    <locator ref="anchor:route.abandon-vacancy" annotationLine="198" followingLine="199" />
+    <locator ref="anchor:route.abandon-forget" annotationLine="202" followingLine="203" />
+    <locator ref="anchor:route.abandon-host" annotationLine="208" followingLine="209" />
   </file>
   <file path="chrysalis-i/mutable/semantic-authoring.mjs" realisationBlob="09c6867e4c6e58646c7bd5db4d1a825df8966f8d" executableSourceSha256="37879001b9b8d9f40d042ce0f7c49a829b61b2b34d8dcc89ec3ffeb29a945728">
     <locator ref="anchor:instruments.commit-confirmed-selection" annotationLine="38" followingLine="39" />

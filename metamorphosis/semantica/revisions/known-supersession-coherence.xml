@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Architectural scenario: ../../ontology/glossary.md#term-architectural-scenario.
+     Approved generic and discriminator: DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-003,
+     RegisterKnownSupersessionCoherence, Human Architect, 17 December 2026.
+     Decision provenance is recorded with the qualification review. -->
+<revision id="KnownSupersessionCoherenceQualification" language="Semantica"
+          version="0.3.1-experimental" baseline="8761ec44c55d7053db98a4259bf0ff1aaa835384">
+  <assertion id="KnownSupersessionAtAdmissionAndDelivery"
+      concerns="concept:KnownSupersessionCoherence concept:ComputationalCoherence concept:CommittedOutcomeIntegrity"
+      bearer="concept:GraphGateway concept:CoalescedKnowledgeRead concept:KnowledgeReadCache"
+      modality="requirement">
+    <scope>One asynchronously produced observation under the recipient's exact qualified identity, governing authority and continuity, relevant field and evidence-order domain, and requested evidence policy. This Graph instantiation concerns comparable canonical Entity observations and independently admitted role cohorts.</scope>
+    <when>At admission or delivery after a wait, applicable authoritative evidence has already established supersession of an observation whose requested use requires non-superseded evidence.</when>
+    <ensures>Check the affected observation at both boundaries. Suppress obsolete evidence as an eligible current or non-superseded outcome. Use an existing changed or retry outcome, or deliver independently eligible newer evidence where the recipient's contract permits substitution.</ensures>
+    <ensures>A newer comparable accepted authoritative observation can establish supersession before a relevant notice arrives. Completion order, wall-clock passage, role or name similarity, and revision numbers from incomparable authorities supply no such proof.</ensures>
+    <ensures>Under the 17 December 2026 DOCUMENT-CACHING-SEMANTIC-PREFETCH-I-004 injunction, ordinary retention pressure does not erase known supersession evidence still needed by an applicable active assembly. Release it on settlement or withdrawal.</ensures>
+    <exception>Intentionally historical or pinned evidence and established authoritative receipts retain their original attribution and eligibility rules. Preserve independent peers and unrelated observations.</exception>
+  </assertion>
+  <scenario id="Graph.CrossCohortSupersededDelivery"
+      exercises="assertion:KnownSupersessionAtAdmissionAndDelivery assertion:GatewayKnowledgeCacheCoherence assertion:GraphGenerationScopedReadCoherence"
+      boundary="coherence">
+    <given>Two independently ticket-admitted, still-eligible role cohorts in one uninterrupted Graph activation can read the same canonical Entity and comparable observed display fields. An unrelated observation remains eligible.</given>
+    <when>Hold cohort A's genuine revision N response beyond SQLite. Hold the relevant host notice before Gateway admission. Commit the change and let cohort B complete and establish a retained observation at N+1. While the notice is still held, release A's response.</when>
+    <ensures>Observe A's actual outward result and subsequently reuse the retained observation. A cannot succeed with eligible revision N. The retained N+1 observation survives. Neither role, unrelated evidence nor an independently eligible interest is withdrawn without grounds.</ensures>
+  </scenario>
+</revision>

@@ -110,7 +110,10 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
    * session after I/O before offering any result or recording index work. */
   /* <site id="native-index.share-checked-acquisition-source" contributes="assertion:NativeAcquisitionRepresentationReuse assertion:NativeFileOperationsIndependentOfIndex"/> */
   async function readCabinetDocumentSource(root, request, location, requireRoute) {
-    const { key, observation, select } = request;
+    const { key, observation, previousToken, select } = request;
+    if (previousToken !== undefined && (observation !== undefined ||
+        typeof previousToken !== 'string' || !/^[a-f0-9]{64}$/.test(previousToken)))
+      throw Error('Invalid closed native generation offer');
     if (observation !== undefined && (typeof observation !== 'string' || !/^[a-f0-9]{64}$/.test(observation)))
       throw Error('Invalid resident binding observation');
     let source;
@@ -145,6 +148,9 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     // Pseudocode: offer the host-admitted object to the managed index, then
     // lend the browser the same exact wire generation for its own admission.
     root.managed.corpus.observeLoaded(root.knowledge, key, native, source.token, source.bytes.length);
+    if (previousToken === source.token)
+      return { kind: 'exact-wire', token: source.token, observation: source.observation,
+        owner: native.owner, root: native.root };
     return {
       kind: 'native', bytes, token: source.token, observation: source.observation,
       owner: native.owner, root: native.root,
@@ -570,6 +576,21 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         return corpus.discover(store, { kind: 'outgoing', owner: query.owner });
       if (query?.kind === 'unresolved') return corpus.discover(store, { kind: 'unresolved' });
       throw Error('Expected a saved Transclusion query');
+    }
+    if (op === 'saved-entity-membership') {
+      const { scope, owner, documentRoot, token, after, check } = body;
+      if (!scope || scope !== root.blockBindingScope ||
+          ![key, owner, documentRoot].every(value => typeof value === 'string' && value.length) ||
+          (token !== undefined && (typeof token !== 'string' || !token.length)) ||
+          ((after !== undefined || check === true) && !token) ||
+          (after !== undefined && (typeof after !== 'string' || !after.length)))
+        throw Error('Expected a qualified saved Document membership request');
+      relativeMediaName(key);
+      requireRoute();
+      // The ordinary reader owns admission to Knowledge. This narrow page
+      // uses only an already available store and cannot establish an index.
+      if (!root.knowledge) return { status: 'unavailable' };
+      return corpus.readEntityMembership(root.knowledge, { owner, documentRoot, key, token, after, check: check === true });
     }
     if (op === 'saved-block') {
       const { ref, expectedToken, interval } = body;

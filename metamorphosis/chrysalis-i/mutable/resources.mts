@@ -18,6 +18,7 @@ import type {
   ResourceAcquisition,
   ResourceRequest,
   DocumentRouteDescription,
+  DocumentMembershipPage,
   ResolvedModel,
   Draft,
   ResourceService,
@@ -29,6 +30,7 @@ import { createRouteOwnership } from './route-ownership.mts';
 import { createWorkingImages } from './working-images.mts';
 import { createCabinetPersistence } from './cabinet-persistence.mts';
 import type { BlockBindingAddress } from '@metamorphosis/chrysalis-i1/edition';
+import { entityTypes } from '../extensions/edition-mentions.mjs';
 import { createAdmissionObservations } from './admission-observation.mts';
 export type * from './resource-contracts.mts';
 /** Return Cabinet, publication and resource-session capabilities for any registered participant. */
@@ -163,19 +165,20 @@ export function createResourceService(
     cabinet: PreparedCabinet,
     key: string,
     lifetime: AbortSignal,
+    fresh: boolean,
   ): Promise<ResolvedModel & { lease?: Resource }> {
     /** Selection captured for this single caller, until handed to conversion. */
     let selected: SelectedFile | undefined;
     try {
       // Pseudocode: enter the slot first. Route a separate media grant only
       // to its initiator. Other callers can share the verified native result.
-      const lease = await cabinet.resolver.openOfferedResource(key, async (fileKey, { observation, signal }) => {
+      const lease = await cabinet.resolver.openOfferedResource(key, async (fileKey, { observation, previousToken, signal }) => {
         signal.throwIfAborted();
         // Receive a possible selection grant even after local withdrawal so
         // the same caller can release it. Native slot delivery still checks
         // cancellation and can serve another eligible waiter.
         const reply = await transport.call('read-document-source', {
-          root: cabinet.id, key: fileKey, observation, select: true,
+          root: cabinet.id, key: fileKey, observation, previousToken, select: true,
         });
         if (reply.kind === 'selection' && 'selection' in reply) {
           if (lifetime.aborted || signal.aborted) {
@@ -186,7 +189,7 @@ export function createResourceService(
         }
         signal.throwIfAborted();
         return reply;
-      }, lifetime);
+      }, lifetime, fresh);
       return { key, lease };
     } catch (error) {
       lifetime.throwIfAborted();
@@ -231,7 +234,7 @@ export function createResourceService(
         : await resolveModel(request, cabinet);
       if (model.offeredNative && cabinet && model.key) {
         if (activation) pending = AbortSignal.any([claim.pending, activation.signal]);
-        const offered = await acquireFilenameOffer(cabinet, model.key, pending);
+        const offered = await acquireFilenameOffer(cabinet, model.key, pending, request.fresh === true);
         model = offered;
         offeredLease = offered.lease;
       }
@@ -249,7 +252,7 @@ export function createResourceService(
       sessions.register(definition, async () => ({
         resource: offeredLease ?? await (model.create
           ? resolver.create(key, { text: model.text, signal: pending })
-          : resolver.open(key, { signal: pending })),
+          : resolver.open(key, { signal: pending, fresh: request.fresh })),
         present,
       }));
       /* <site id="resources.open-session" contributes="concept:ResourceAcquisition"/> */
@@ -471,6 +474,76 @@ export function createResourceService(
     });
   }
 
+  /** Return an addressed membership page or recheck its observation after a
+   * Graph wait. Authority stays with the exact Workspace route. A live miss
+   * never starts a load. Saved reads never acquire a writer or serialize it. */
+  const readDocumentMembership: NonNullable<ParticipantResources['readDocumentMembership']> =
+    async (grant, request, lifetime, check): Promise<DocumentMembershipPage> => {
+      const cabinet = cabinets.current, activation = cabinets.knowledgeActivation;
+      if (!cabinet || !activation || !cabinet.blockBindingScope) return { status: 'unavailable' };
+      const signal = AbortSignal.any([lifetime, activation.signal]);
+      const { route: routeId, document, source, cursor } = request;
+      const owner = document.owner, root = document.id;
+      const admitted = () => {
+        signal.throwIfAborted();
+        const route = ownership.readAdmittedBoundRoute(grant, cabinet, routeId);
+        if (route && route.document.owner === owner && route.document.id === root) return route;
+      };
+      const route = admitted();
+      if (!route) return { status: 'unavailable' };
+      const position = cursor?.position;
+      if ((cursor && (cursor.route !== routeId || cursor.document.owner !== owner || cursor.document.id !== root)) ||
+          (position && position.kind !== source.kind) || (check && check.kind !== source.kind)) return { status: 'stale' };
+      if (source.kind === 'saved') {
+        if (!transport.supportsCheckedDocumentSources) return { status: 'unavailable' };
+        const cursorToken = position?.kind === 'saved' ? position.token : undefined;
+        const checkToken = check?.kind === 'saved' ? check.token : undefined;
+        const token = checkToken ?? cursorToken ?? source.token;
+        if ((source.token !== undefined && source.token !== token) || (cursorToken && cursorToken !== token))
+          return { status: 'stale' };
+        const page = await transport.call('saved-entity-membership', {
+          root: activation.root, scope: cabinet.blockBindingScope, key: route.key,
+          owner, documentRoot: root, token,
+          after: position?.kind === 'saved' ? position.after : undefined, check: !!check,
+        }, signal);
+        return admitted()?.key === route.key ? page : { status: 'stale' };
+      }
+
+      const live = cabinet.resolver.observeResidentRevision(route.key, { owner, id: root });
+      if (!live) return { status: 'unavailable' };
+      const observation = { kind: 'live' as const, ...live };
+      const prior = check ?? position;
+      if (prior?.kind === 'live' && (prior.epoch !== live.epoch || prior.revision !== live.revision))
+        return { status: 'stale' };
+      if (check) return { status: 'current', observation, coverage: 'complete', references: [] };
+
+      // SDK enumeration is demand-only. A cursor is an offset in the concatenated
+      // registered Entity types in their SDK order, at this exact owner revision.
+      const offset = position?.kind === 'live' ? position.offset : 0;
+      if (!Number.isSafeInteger(offset) || offset < 0) return { status: 'stale' };
+      const lease = await cabinet.resolver.openReadOnlyResource(route.key, document, signal);
+      try {
+        if (admitted()?.key !== route.key || lease.epoch !== live.epoch || lease.revision !== live.revision)
+          return { status: 'stale' };
+        const references: { property: string; value: unknown }[] = [];
+        let skip = offset, more = false;
+        for (const type of entityTypes) {
+          const headers = lease.semantics.headers(type);
+          for (const header of headers.slice(skip, skip + 101 - references.length)) {
+            if (references.length === 100) { more = true; break; }
+            const property = lease.semantics.authoredId(header.id);
+            if (property !== undefined) references.push({ property, value: structuredClone(header.value) });
+          }
+          if (more) break;
+          skip = Math.max(0, skip - headers.length);
+        }
+        const next = more ? { ...observation, offset: offset + references.length } : undefined;
+        return { status: 'current', observation, coverage: 'complete', references, next };
+      } finally {
+        lease.close();
+      }
+    };
+
   const list = (key = '') => transport.call('list', { root: cabinets.root().id, key });
   // Applications receive a separate object. A narrowed TypeScript type alone would
   // still expose every administrative method to JavaScript consumers.
@@ -485,6 +558,7 @@ export function createResourceService(
     },
     acquire,
     describeDocumentRoutes,
+    readDocumentMembership,
     borrowBlockSource,
     connectBlockEcho,
     isClient,

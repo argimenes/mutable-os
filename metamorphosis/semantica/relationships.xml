@@ -6,6 +6,8 @@
   <relation subject="concept:ApplicationSovereignty" predicate="governs" object="concept:PresentationIndependentAcquisition" />
   <relation subject="concept:NexusOrientedEngineering" predicate="governs" object="concept:RouteOwnership" />
   <relation subject="concept:NexusOrientedEngineering" predicate="governs" object="concept:FrameCoordinator" />
+  <relation subject="concept:KnownSupersessionCoherence" predicate="partOf" object="concept:ComputationalCoherence" />
+  <relation subject="concept:KnownSupersessionCoherence" predicate="governs" object="concept:GraphGateway" />
   <relation subject="concept:ComputationalCoherence" predicate="governs" object="concept:FrameCoordinator" />
   <relation subject="concept:ComputationalCoherence" predicate="governs" object="concept:AnimationFrameCadence" />
   <relation subject="concept:ApplicationHost" predicate="provides" object="concept:GrantVerifier" />

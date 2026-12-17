@@ -195,6 +195,8 @@ export interface Resource extends Topology, BlockPropertyReader {
   }): void;
 }
 export interface OpenOptions {
+  /** Require current native wire on a cold slot, bypassing a retained closed image. */
+  fresh?: boolean;
   /** New Document wire template supplied for creation. An existing file or occupied binding conflicts. */
   seed?: object;
   /** Optional target to verify within the resident Document. Omit to open its root. */

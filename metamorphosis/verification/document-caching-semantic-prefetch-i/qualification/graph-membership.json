@@ -1,0 +1,419 @@
+{
+  "crossCohort": {
+    "entity": {
+      "cabinet": "b078fc1e-56c3-467a-aa29-7eec84ab9ea0",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+    },
+    "earlier": 0,
+    "committed": 1,
+    "acceptedB": 1,
+    "outwardA": {
+      "status": "resolved",
+      "revision": 0
+    },
+    "retained": 1,
+    "unrelated": "resolved",
+    "noticeSequence": 3,
+    "deliveredBeforeNotice": true,
+    "bothReadersEligible": true,
+    "sameActivation": true,
+    "physicalReads": [
+      {
+        "ids": [
+          "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+        ],
+        "ticket": "reader-2",
+        "rows": [
+          {
+            "id": "4bdd39c2-412e-4e09-a3cb-f631892e9768",
+            "revision": 0
+          }
+        ]
+      },
+      {
+        "ids": [
+          "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+        ],
+        "ticket": "reconciler-3",
+        "rows": [
+          {
+            "id": "4bdd39c2-412e-4e09-a3cb-f631892e9768",
+            "revision": 1
+          }
+        ]
+      }
+    ],
+    "disposition": "confirmed defect"
+  },
+  "sameRevisionControl": {
+    "physicalReads": 2,
+    "reversedCompletion": true,
+    "revisions": [
+      0,
+      0,
+      0
+    ],
+    "outward": [
+      "resolved",
+      "resolved"
+    ]
+  },
+  "overlap": {
+    "documents": [
+      {
+        "key": "first.ink",
+        "owner": "aabbbede-46ba-4cfc-8d35-9ed9164b9333",
+        "token": "dd4bbd6f9f14aee3041c49ebb92641218b51c241e09bbcfc229098add3eca52d"
+      },
+      {
+        "key": "second.ink",
+        "owner": "f3986e82-82d5-40f0-8c50-7d30bf077a7a",
+        "token": "bfb01d0d3fc216fb4661235f7cddb52a30998a1fd8776cb4c2f19449ba1b4baa"
+      }
+    ],
+    "sharedTarget": "9290581f-d886-421c-81a3-7189a7387017",
+    "sharedColdJoinAndSettledPhysicalReads": 1,
+    "sharedLogicalDemands": 4,
+    "withdrawnInterest": "AbortError",
+    "canonicalBypassPhysicalReads": 1,
+    "missing": [
+      "missing",
+      "missing"
+    ],
+    "earlyHitAndAwaitedGap": "changed",
+    "retryRevision": 1,
+    "savedPages": [
+      {
+        "coverage": "complete",
+        "properties": 99,
+        "targets": 1,
+        "continuation": true
+      },
+      {
+        "coverage": "complete",
+        "properties": 2,
+        "targets": 1,
+        "continuation": false
+      }
+    ],
+    "livePage": {
+      "properties": 100,
+      "targets": 1,
+      "continuation": true
+    },
+    "pendingLiveResult": "stale",
+    "physicalReadsAfterStartingLivePages": 1,
+    "liveAfterRelink": [
+      "9290581f-d886-421c-81a3-7189a7387017"
+    ],
+    "pinnedBeforeSave": [
+      "9290581f-d886-421c-81a3-7189a7387017",
+      "59a5a540-6aaf-419f-8685-7a2cb278cd70"
+    ],
+    "liveAndPinnedCoverage": [
+      "partial",
+      "partial"
+    ],
+    "pendingSavedResult": "stale",
+    "newSavedGeneration": {
+      "kind": "saved",
+      "token": "17c20f1ab1b80fb939e684c171ddd0ba53835f302d994b86c327cf1a01f34199"
+    },
+    "foregroundAcquirePhysicalReads": 0,
+    "neutralTypingPhysicalReads": 0,
+    "savePhysicalReads": 0,
+    "estimatedObservedSharedCharge": 2047
+  },
+  "publicNativeLeases": {
+    "independentLease": true,
+    "sharedEpoch": true,
+    "releasingOnePreservedPeer": true,
+    "originalEpoch": "79536a28-2a4f-45d1-95bc-092fcbd45561",
+    "reopenedEpoch": "b9b7cd50-cd66-4236-9882-42d9db56058e",
+    "proof": {
+      "key": "first.ink",
+      "kind": "exact-wire",
+      "token": "dd4bbd6f9f14aee3041c49ebb92641218b51c241e09bbcfc229098add3eca52d",
+      "previousToken": "dd4bbd6f9f14aee3041c49ebb92641218b51c241e09bbcfc229098add3eca52d",
+      "bodyBytes": 0
+    }
+  },
+  "logicalControls": [
+    {
+      "label": "admit A",
+      "targets": [
+        "8a96d742-f8d9-4303-85ce-ab0d376e14fe"
+      ],
+      "policy": "current"
+    },
+    {
+      "label": "admit B",
+      "targets": [
+        "8a96d742-f8d9-4303-85ce-ab0d376e14fe"
+      ],
+      "policy": "current"
+    },
+    {
+      "label": "W2 earlier A",
+      "targets": [
+        "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W3 newer B",
+      "targets": [
+        "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W3 verify newer retained",
+      "targets": [
+        "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W4 verify newest after A",
+      "targets": [
+        "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "W4 unrelated peer",
+      "targets": [
+        "8a96d742-f8d9-4303-85ce-ab0d376e14fe"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "same revision A",
+      "targets": [
+        "e20d2c75-e1d8-4b5f-86bc-6fc34badaf6f"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "same revision B",
+      "targets": [
+        "e20d2c75-e1d8-4b5f-86bc-6fc34badaf6f"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "shared miss",
+      "targets": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "compatible join then withdraw",
+      "targets": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "compatible join survives",
+      "targets": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "settled shared hit",
+      "targets": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "current bypass",
+      "targets": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "policy": "current"
+    },
+    {
+      "label": "early hit plus awaited gap",
+      "targets": [
+        "9290581f-d886-421c-81a3-7189a7387017",
+        "0f35b139-a427-4a83-942a-ba0f46d0badc"
+      ],
+      "policy": "observed"
+    },
+    {
+      "label": "ordinary retry",
+      "targets": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "policy": "observed"
+    }
+  ],
+  "physical": [
+    {
+      "ids": [
+        "8a96d742-f8d9-4303-85ce-ab0d376e14fe"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "8a96d742-f8d9-4303-85ce-ab0d376e14fe",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "8a96d742-f8d9-4303-85ce-ab0d376e14fe"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "8a96d742-f8d9-4303-85ce-ab0d376e14fe",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "4bdd39c2-412e-4e09-a3cb-f631892e9768",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "4bdd39c2-412e-4e09-a3cb-f631892e9768"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "4bdd39c2-412e-4e09-a3cb-f631892e9768",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "ids": [
+        "e20d2c75-e1d8-4b5f-86bc-6fc34badaf6f"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "e20d2c75-e1d8-4b5f-86bc-6fc34badaf6f",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "e20d2c75-e1d8-4b5f-86bc-6fc34badaf6f"
+      ],
+      "ticket": "reconciler-3",
+      "rows": [
+        {
+          "id": "e20d2c75-e1d8-4b5f-86bc-6fc34badaf6f",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "9290581f-d886-421c-81a3-7189a7387017",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "9290581f-d886-421c-81a3-7189a7387017",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "211e7032-3b94-46f5-bbd9-2d440167d778"
+      ],
+      "ticket": "reader-2",
+      "rows": []
+    },
+    {
+      "ids": [
+        "211e7032-3b94-46f5-bbd9-2d440167d778"
+      ],
+      "ticket": "reader-2",
+      "rows": []
+    },
+    {
+      "ids": [
+        "0f35b139-a427-4a83-942a-ba0f46d0badc"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "0f35b139-a427-4a83-942a-ba0f46d0badc",
+          "revision": 0
+        }
+      ]
+    },
+    {
+      "ids": [
+        "9290581f-d886-421c-81a3-7189a7387017"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "9290581f-d886-421c-81a3-7189a7387017",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "ids": [
+        "59a5a540-6aaf-419f-8685-7a2cb278cd70"
+      ],
+      "ticket": "reader-2",
+      "rows": [
+        {
+          "id": "59a5a540-6aaf-419f-8685-7a2cb278cd70",
+          "revision": 0
+        }
+      ]
+    }
+  ],
+  "ticketRoles": [
+    "writer",
+    "reader",
+    "reconciler",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader",
+    "reader"
+  ]
+}

@@ -24,6 +24,7 @@ import type { Ref, Registry } from '../sdk.ts';
 import { commandAdmission } from './commands.mts';
 import type { ResidentDocument } from './document.mts';
 import { refusal } from './commands.mts';
+import { createClosedDocumentWire, type ClosedWireBorrow } from './closed-document-wire.mts';
 import { createResidentLease, type LeasedTextOriginator } from './lease.mts';
 
 /** The Workspace uses this private association to recognise the native resolver
@@ -84,6 +85,8 @@ export type CheckedDocumentSource =
       /** Opaque current file metadata. It permits reuse of an already admitted binding. */
       observation: string;
     })
+  /** Exact content and host admission matched the offered closed candidate. */
+  | { kind: 'exact-wire'; owner: string; root: string; token: string; observation: string }
   /** Metadata matched the live recipient's supplied observation. */
   | { kind: 'unchanged' }
   /** The binding is absent under the admitted root. */
@@ -94,6 +97,8 @@ export type CheckedDocumentSource =
 export type ReadCheckedDocumentSource = (key: string, request: {
   /** Offer a resident metadata comparison before reading the whole image. */
   observation?: string;
+  /** Exact digest offered for a closed native image. Independent of metadata. */
+  previousToken?: string;
   /** Lifetime of this slot's load or the independent offered-binding check. */
   signal: AbortSignal;
 }) => Promise<CheckedDocumentSource>;
@@ -101,6 +106,10 @@ export type ReadCheckedDocumentSource = (key: string, request: {
 interface ResidentSlot {
   /** Filename reserved before I/O. */
   key: string;
+  /** Cabinet selection captured when this slot was reserved. */
+  activation?: AbortSignal;
+  /** Most recently queued Save attempt, used to fence optional wire offers. */
+  saveOffer?: object;
   /** Count pending acquisitions, active leases and asynchronous saves. */
   pins: number;
   /** Count live leases only, excluding acquisitions and saves. */
@@ -172,7 +181,11 @@ export function createResolver({
   /** Join the same resident by exact reference without granting any mutation or Save. */
   openReadOnlyResource(key: string, ref: Ref, signal?: AbortSignal): Promise<Resource>;
   /** Resolve a fresh filename offer, checking the resident binding if it already exists. */
-  openOfferedResource(key: string, readSource: ReadCheckedDocumentSource, signal: AbortSignal): Promise<Resource>;
+  openOfferedResource(key: string, readSource: ReadCheckedDocumentSource, signal: AbortSignal, fresh?: boolean): Promise<Resource>;
+  /** Scope discardable native wire to the live selection without changing lease authority. */
+  selectClosedWireActivation(signal: AbortSignal): void;
+  /** Check the current exact resident without a lease, reconstruction or traversal. */
+  observeResidentRevision(key: string, document: Ref): { epoch: string; revision: number } | undefined;
   /** Read the small fidelity diagnostic belonging to this exact live epoch. */
   readFidelity(key: string, epoch: string): string | undefined;
   /** Read the last acknowledged file token for the given live resident epoch.
@@ -183,6 +196,9 @@ export function createResolver({
   // ownership only after admission. They are removed together on the final pin release.
   const slotsByFile = new Map<string, ResidentSlot>();
   const slotByOwner = new Map<string, ResidentSlot>();
+  const closedWire = createClosedDocumentWire();
+  /** Current Cabinet activation for optional wire only. Standalone resolvers leave it absent. */
+  let wireActivation: AbortSignal | undefined;
   // The lease object is the key, independent of actor text or a reused epoch name.
   const issuedEchoLeases = new WeakMap<Resource, {
     /** Original resident slot, kept only while the lease is reachable. */ slot: ResidentSlot;
@@ -204,6 +220,7 @@ export function createResolver({
     }
     const resident = slot.resident;
     if (resident) {
+      closedWire.retireWriter(slot.key, resident.epoch);
       if (slotByOwner.get(resident.owner) === slot) slotByOwner.delete(resident.owner);
       queueMicrotask(() => {
         try {
@@ -215,6 +232,26 @@ export function createResolver({
     }
     slot.loading.abort();
   }
+  /** Supply an ordinary native source, recovering an exact string only after
+   * this pending slot and the borrowed capture survive the host proof. */
+  async function readSourceForPendingSlot(
+    slot: ResidentSlot, readSource: ReadCheckedDocumentSource, borrow: ClosedWireBorrow | undefined,
+  ) {
+    const signal = slot.loading.signal;
+    if (!borrow) return readSource(slot.key, { signal });
+    const proof = await readSource(slot.key, { signal, previousToken: borrow.image.token });
+    signal.throwIfAborted();
+    slot.activation?.throwIfAborted();
+    if (proof.kind === 'exact-wire') {
+      const { image } = borrow;
+      if (borrow.current() && proof.token === image.token && proof.owner === image.owner && proof.root === image.root)
+        return { ...proof, kind: 'native' as const, bytes: image.bytes };
+    }
+    if (borrow.current()) closedWire.removeBinding(slot.key);
+    borrow.release();
+    return proof.kind === 'exact-wire' ? readSource(slot.key, { signal }) : proof;
+  }
+
   /** Supply the resident and its conditional writer to all eligible waiters.
    * Read one stored generation or verify that the seed's name is vacant.
    * Admit the wire, reject competing ownership, and reconstruct once. Keep
@@ -224,15 +261,32 @@ export function createResolver({
     slot: ResidentSlot,
     seed?: object,
     readSource = readDocumentSource,
+    fresh = false,
   ) {
-    const source = !seed && readSource ? await readSource(slot.key, { signal: slot.loading.signal }) : undefined;
+    const borrow = !fresh && !seed && readSource && slot.activation
+      ? closedWire.borrowClosedWire(slot.key, slot.activation) : undefined;
+    try {
+      const source = !seed && readSource ? await readSourceForPendingSlot(slot, readSource, borrow) : undefined;
+      return await registerAdmittedResident(slot, seed, source, borrow);
+    } finally {
+      borrow?.release();
+    }
+  }
+
+  /** Admit one checked source or seed, reserve its semantic owner, and publish a
+   * fresh runtime. Browser admission charges the borrowed wire through settlement. */
+  async function registerAdmittedResident(
+    slot: ResidentSlot, seed: object | undefined, source: CheckedDocumentSource | undefined,
+    borrow: ClosedWireBorrow | undefined,
+  ) {
     const record = source === undefined ? await storage.read(slot.key)
       : source.kind === 'native' ? source : null;
     if (slotsByFile.get(slot.key) !== slot || !slot.pins) {
       throw refusal('disposed', 'All acquisitions were cancelled');
     }
+    slot.activation?.throwIfAborted();
     if (source?.kind === 'selection') throw refusal('selection-required', 'Expected a native Document');
-    if (source?.kind === 'unchanged') throw Error('A cold acquisition requires exact Document bytes');
+    if (source?.kind === 'unchanged' || source?.kind === 'exact-wire') throw Error('A cold acquisition requires exact Document bytes');
     if (seed && record) {
       throw refusal('conflict', 'Document filename already exists');
     }
@@ -267,6 +321,9 @@ export function createResolver({
     /** Compare-and-replace token and save queue attached to this filename. */
     const binding = bindFileForConditionalSave(storage, slot.key, record?.token ?? null);
     slot.acknowledgedToken = () => binding.acknowledgedToken;
+    borrow?.release();
+    if (source?.kind === 'native' && slot.activation)
+      closedWire.stageSavedWire(slot.key, resident.epoch, slot.activation, source);
     /** Reconstructed graph, epoch and captured wire state shared by this slot’s leases. */
     slot.resident = resident;
     // Shared by all leases of this load. Keep the filename and owner maps private.
@@ -284,11 +341,21 @@ export function createResolver({
         // The storage receipt proves content, but carries no observation of
         // the installed file's metadata. Renew only on a later exact match.
         slot.observation = undefined;
+        const offer = {};
+        slot.saveOffer = offer;
+        closedWire.removeBinding(slot.key);
         slot.pins++;
         return binding
           .write(bytes, () => {
             slot.observation = undefined;
             acknowledge();
+            const token = binding.acknowledgedToken;
+            if (token && slot.saveOffer === offer && slot.activation && slotsByFile.get(slot.key) === slot) {
+              try {
+                closedWire.stageSavedWire(slot.key, resident.epoch, slot.activation,
+                  { token, bytes, owner: resident.owner, root: resident.root });
+              } catch { /* The conditional write has already acknowledged the capture. */ }
+            }
           })
           .then(({ durability }) => ({ revision, changed: false, durability }))
           .finally(() => releaseResidentPin(slot));
@@ -346,6 +413,7 @@ export function createResolver({
         throw refusal('conflict', 'The native binding changed during verification. Open it again.');
       return currentToken;
     }
+    if (checked.kind === 'exact-wire') throw Error('Unexpected closed-wire proof for resident offer');
     if (checked.kind === 'missing') throw refusal('missing', 'Document file is missing');
     if (checked.kind === 'selection') throw refusal('selection-required', 'Expected a native Document');
     if (checked.owner !== slot.resident?.owner || checked.root !== slot.resident.root)
@@ -359,7 +427,7 @@ export function createResolver({
    * releases only its pin. On success the new lease inherits that pin. */
   async function acquireLease(
     key: string,
-    { seed, ref, signal, actor }: OpenOptions = {},
+    { seed, ref, signal, actor, fresh = false }: OpenOptions = {},
     readOnly = false,
     offeredSource?: ReadCheckedDocumentSource,
   ) {
@@ -374,6 +442,7 @@ export function createResolver({
       slot = {
         /** Validated relative filename reserved for this load. */
         key,
+        activation: wireActivation,
         /** Outstanding acquisitions, live leases and in-flight saves. Zero permits eviction. */
         pins: 1,
         /** Number of live caller leases, excluding loads and save pins. */
@@ -386,7 +455,7 @@ export function createResolver({
       };
       slotsByFile.set(key, slot);
       /** Shared load promise joined by concurrent opens of this filename. */
-      slot.ready = loadAndRegisterResident(slot, seed, offeredSource ?? readDocumentSource);
+      slot.ready = loadAndRegisterResident(slot, seed, offeredSource ?? readDocumentSource, fresh);
     } else {
       slot.pins++;
     }
@@ -455,8 +524,20 @@ export function createResolver({
     currentResidentLocation: (owner: string) => slotByOwner.get(owner)?.key,
     openReadOnlyResource: (key: string, ref: Ref, signal?: AbortSignal) =>
       acquireLease(key, { ref, signal }, true),
-    openOfferedResource: (key: string, readSource: ReadCheckedDocumentSource, signal: AbortSignal) =>
-      acquireLease(key, { signal }, false, readSource),
+    openOfferedResource: (key: string, readSource: ReadCheckedDocumentSource, signal: AbortSignal, fresh = false) =>
+      acquireLease(key, { signal, fresh }, false, readSource),
+    selectClosedWireActivation(signal: AbortSignal) {
+      if (wireActivation === signal) return;
+      wireActivation = signal;
+      signal.addEventListener('abort', closedWire.withdraw, { once: true });
+    },
+    observeResidentRevision(key: string, document: Ref) {
+      const slot = slotsByFile.get(key);
+      const resident = slot?.resident;
+      if (!resident || resident.owner !== document.owner || resident.root !== document.id ||
+          slot.discarded || slotByOwner.get(document.owner) !== slot) return;
+      return { epoch: resident.epoch, revision: resident.authority.revision };
+    },
     readFidelity(key: string, epoch: string) {
       const slot = slotsByFile.get(key);
       return slot?.resident?.epoch === epoch ? slot.fidelity : undefined;

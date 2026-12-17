@@ -7,7 +7,8 @@
  */
 import { defineServiceCapability } from '@metamorphosis/chrysalis-i1/desktop';
 import { createCabinetKnowledgeAccess, knowledgeReferenceBatchLimit } from './persistent-knowledge.mjs';
-import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { createEntityObservations } from './entity-observations.mjs';
+import { isCabinetKnowledgeTarget, isLocalEntityGuid } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createSharedEntityReferences, createSharedKnowledgeReads } from './shared-knowledge-reads.mjs';
 
 export const graphGatewayKey = 'mutable/graph-gateway@1';
@@ -41,7 +42,8 @@ export function createGraphGateway(transport, current, participationFrom, allowM
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
       const shared = createSharedKnowledgeReads(lifetime);
       const acquire = createCabinetKnowledgeAccess(transport, current, () => participationFrom(context), {
-        lifetime, beforeNotice: invalidateAffectedReads,
+        lifetime, beforeNotice: invalidateAffectedReads, readEntityObservations: readEligibleEntityFields,
+        onReadUnavailable: activation => withdrawEntityObservations(activation.signal),
       });
       // Each exact interval gets a key independent of its reusable server root.
       const activations = new WeakMap();
@@ -49,6 +51,94 @@ export function createGraphGateway(transport, current, participationFrom, allowM
       // Tickets are lazy and shared only by live borrowers of one role within
       // one Cabinet activation. No isolated request can revoke a peer's ticket.
       const cohorts = new WeakMap();
+      /** Activation-keyed retained observations and the last known commit sequence.
+       * Sequence is a notice boundary, independent of row revisions or age. */
+      const observations = new WeakMap();
+      const observedActivations = new WeakSet();
+
+      /** Retire this generation. An outstanding read can detect that it
+       * started against different continuity even if it held no settled hits. */
+      function withdrawEntityObservations(signal) {
+        observations.get(signal)?.fields.clear();
+        observations.delete(signal);
+      }
+
+      /** Use actual ticket admission before consulting observations. The
+       * canonical reference endpoint offers equivalent field coverage to the
+       * admitted standard reader, reconciler and writer cohorts. Hold the
+       * demanded revisions through the caller's outer delivery, even if the
+       * reusable field entry is evicted while an authority response waits. */
+      /* <site id="graph.read-eligible-entity-observations" contributes="assertion:GatewayKnowledgeCacheCoherence assertion:GraphGenerationScopedReadCoherence assertion:KnownSupersessionAtAdmissionAndDelivery"/> */
+      async function readEligibleEntityFields({ activation, grant, ids, interest, evidence, readGaps, keepDeliveryFence }) {
+        interest.throwIfAborted();
+        let state = observations.get(activation.signal);
+        if (!state || state.fields.cabinet !== grant.cabinet) {
+          state?.fields.clear();
+          const fields = createEntityObservations(grant.cabinet);
+          if (!observedActivations.has(activation.signal)) {
+            const scope = AbortSignal.any([activation.signal, lifetime]);
+            scope.addEventListener('abort', () => withdrawEntityObservations(activation.signal), { once: true });
+            observedActivations.add(activation.signal);
+          }
+          state = { fields, sequence: grant.noticeSequence };
+          observations.set(activation.signal, state);
+        } else if (grant.noticeSequence > state.sequence) {
+          // This newly admitted ticket saw commits beyond our observation boundary.
+          state.fields.clear();
+          state.sequence = grant.noticeSequence;
+          shared.invalidate(read => read.root === activation.root, changedDuringRead());
+        }
+
+        interest.throwIfAborted();
+        const demanded = state.fields.holdDemandedRevisions(ids);
+        const releaseDemand = () => {
+          interest.removeEventListener('abort', releaseDemand);
+          demanded.release();
+        };
+        interest.addEventListener('abort', releaseDemand, { once: true });
+        keepDeliveryFence?.({
+          /** The qualified outcomes have crossed the persistent reader's await
+           * and mapping. Check again immediately before outward delivery. */
+          check(outcomes) {
+            interest.throwIfAborted();
+            if (observations.get(activation.signal) !== state ||
+                outcomes.some(({ record }) => record && demanded.supersedes(record.id, record)))
+              throw changedDuringRead();
+          },
+          release: releaseDemand,
+        });
+        const request = new AbortController();
+        const scope = AbortSignal.any([interest, request.signal]);
+        const release = shared.guardAssembly({ root: activation.root, family: 'entities', ids: new Set(ids.map(id => id.toLowerCase())) },
+          reason => request.abort(reason));
+        try {
+          const hits = new Map();
+          const gaps = [];
+          for (const id of ids) {
+            const hit = evidence === 'observed' ? state.fields.use(id) : undefined;
+            if (hit) hits.set(id, hit);
+            else gaps.push(id);
+          }
+          const rows = gaps.length ? await readGaps(gaps, scope) : new Map();
+          scope.throwIfAborted();
+          if (observations.get(activation.signal) !== state || [...hits].some(([id, hit]) => !state.fields.stillObserved(id, hit)))
+            throw changedDuringRead();
+          for (const [id, record] of hits)
+            if (demanded.supersedes(id, record.record)) throw changedDuringRead();
+          for (const [id, record] of rows)
+            if (demanded.supersedes(id, record)) throw changedDuringRead();
+          for (const [id, record] of rows) state.fields.admit(id, record);
+          return new Map(ids.map(id => [id, hits.has(id) ? structuredClone(hits.get(id).record) : rows.get(id)]));
+        } finally {
+          release();
+          request.abort();
+          if (!keepDeliveryFence) releaseDemand();
+        }
+      }
+
+      function changedDuringRead() {
+        return Object.assign(Error('Knowledge changed during retrieval. Retry the request.'), { code: 'changed' });
+      }
 
       function joinReadCohort(activation, interval, role, scope) {
         let roles = cohorts.get(activation.signal);
@@ -75,14 +165,23 @@ export function createGraphGateway(transport, current, participationFrom, allowM
 
       /** Refuse stale results before readers react to the accepted notice. */
       /* <site id="service.invalidate-knowledge-reads" contributes="assertion:GraphGenerationScopedReadCoherence assertion:GatewayKnowledgeCacheCoherence assertion:SemanticEventOutcomeCoherence"/> */
-      function invalidateAffectedReads(event) {
+      function invalidateAffectedReads(event, activation) {
         const id = String(event.id).toLowerCase();
+        const state = observations.get(activation.signal);
+        if (state) {
+          if (event.sequence > state.sequence + 1) {
+            state.fields.clear();
+            shared.invalidate(read => read.root === event.root, changedDuringRead());
+          }
+          state.sequence = Math.max(state.sequence, event.sequence);
+          if (event.kind === 'entities') state.fields.invalidate(id);
+        }
         shared.invalidate(read => read.root === event.root &&
           (
             (read.family === event.kind && (!read.ids || read.ids.has(id))) ||
             (event.kind === 'entities' && read.includesEntityEndpoints)
           ),
-        Object.assign(Error('Knowledge changed during retrieval. Retry the request.'), { code: 'changed' }));
+        changedDuringRead());
       }
 
       /** Build a guarded role. The calling Application's acquisition stays
@@ -135,12 +234,31 @@ export function createGraphGateway(transport, current, participationFrom, allowM
               args: worker => [keys, worker], keyArgs: keys,
             }, request);
           },
-          async resolveReferences(targets, request) {
-            const interest = request ? AbortSignal.any([scope, request]) : scope;
+          /** Fence the caller's whole result, including ticket and result assembly. */
+          async resolveReferences(targets, request, options) {
+            const controller = new AbortController();
+            const interest = AbortSignal.any(request ? [scope, request, controller.signal] : [scope, controller.signal]);
             interest.throwIfAborted();
-            const records = await cohortReader().resolveReferences(targets, interest);
-            interest.throwIfAborted();
-            return records;
+            const requested = Array.from(targets, target =>
+              isCabinetKnowledgeTarget(target, 'entities') ? { ...target } :
+                typeof target === 'string' ? target : undefined);
+            const ids = affectedIds(requested.filter(target =>
+              isLocalEntityGuid(target) || isCabinetKnowledgeTarget(target, 'entities')));
+            const release = shared.guardAssembly({ root: activation.root, family: 'entities', ids },
+              reason => controller.abort(reason));
+            /** Comparison interest installed after ticket admission and exact qualification. */
+            let deliveryFence;
+            try {
+              const records = await cohortReader().resolveReferences(requested, interest, options,
+                fence => { deliveryFence = fence; });
+              interest.throwIfAborted();
+              deliveryFence?.check(records);
+              return records;
+            } finally {
+              deliveryFence?.release();
+              release();
+              controller.abort();
+            }
           },
           /** Deliver a current page for the requested family. A mutation can
            * change search membership or order even when its ID was absent from

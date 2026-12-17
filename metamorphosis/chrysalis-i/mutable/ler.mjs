@@ -129,7 +129,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     let results;
     try {
       if (scopeUnavailable || knowledgeLifetime?.aborted) throw Error('Knowledge unavailable');
-      if (knowledge.resolveReferences) results = await knowledge.resolveReferences(targets, signal);
+      if (knowledge.resolveReferences) results = await knowledge.resolveReferences(targets, signal, { evidence: 'observed' });
       else {
         const legacy = await knowledge.resolve(targets.filter(target => typeof target === 'string'), signal);
         results = targets.map(target => {

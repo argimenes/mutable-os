@@ -456,6 +456,36 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
       return { status: found.source.rangeOmissions ? 'partial' : 'current', rows: found.rows, rangeOmissions: found.source.rangeOmissions,
         token: found.source.generation, next: found.more ? query.page + 1 : null };
     },
+    /** Read one indexed owner/property page, with no writer or native file read.
+     * Match the already admitted binding, root and exact generation inside the
+     * same SQLite observation. A continuation reads at most 100 property records
+     * including one lookahead; filter Entity types after that bounded scan. */
+    /* <site id="native-index.read-addressed-entity-membership" contributes="assertion:VerifiedNativeSavedEdition assertion:ManagedNativeIndexEconomy"/> */
+    readEntityMembership(store, { owner, documentRoot, key, token, after, check }) {
+      if (closed) return { status: 'unavailable' };
+      return store.readNativeCorpus(db => {
+        const head = db.prepare('SELECT path,root,generation,profile FROM NativeStandoffSource WHERE document=?').get(owner);
+        if (head?.profile !== nativeProjectionProfile || head.path !== key || head.root !== documentRoot)
+          return { status: 'unavailable' };
+        if ((token !== undefined && head.generation !== token) || untracked || moreRecords || intentUnavailable || isKnownGap(owner, key))
+          return { status: 'stale' };
+        const observation = { kind: 'saved', token: head.generation };
+        if (check) return { status: 'current', observation, coverage: 'complete', references: [] };
+        const rows = db.prepare(`SELECT property,isEntityReference, CASE WHEN isEntityReference=1
+            THEN original -> '$.value' END AS value
+          FROM NativeStandoffProperty WHERE document=? AND property>?
+          ORDER BY property LIMIT 100`).all(owner, after ?? '');
+        const more = rows.length === 100;
+        if (more) rows.pop();
+        const references = rows.filter(row => row.isEntityReference).map(row => ({
+          property: row.property, value: row.value === null ? undefined : JSON.parse(row.value),
+        }));
+        const next = more ? { ...observation, after: rows.at(-1).property } : undefined;
+        return { status: 'current', observation,
+          coverage: references.some(reference => reference.value === undefined) ? 'partial' : 'complete',
+          references, next };
+      });
+    },
     /* <site id="native-index.read-pinned-block" contributes="assertion:VerifiedNativeSavedEdition assertion:ManagedNativeIndexEconomy"/> */
     readBlock(store, ref, annotated, { expectedToken, interval } = {}) {
       const live = [...pending.values()].find(attempt => attempt.owner === ref.owner);
