@@ -1,0 +1,135 @@
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Geometry demand: ../../ontology/glossary.md#term-geometry-demand.
+     All coordinates here are pixels in this static design illustration. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1320" height="1040" viewBox="0 0 1320 1040" role="img" aria-labelledby="title description">
+  <title id="title">Annotation Dial I in-situ design specimen</title>
+  <desc id="description">Four Flint design states: an annulus centred on a selection head, a held Dial while native Bold wraps text, an optional outer ring, and a narrow view using the ordinary Context Menu.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #383a36 }
+      .serif { font-family: Georgia, serif }
+      .headline { font-size: 44px }
+      .panel-title { font-size: 22px; font-weight: bold }
+      .reading { font-family: Georgia, serif; font-size: 22px }
+      .small { font-size: 14px }
+      .caption { font-size: 16px }
+      .muted { fill: #526059 }
+      .green { fill: #376957 }
+      .glyph { font-family: Georgia, serif; font-size: 22px; text-anchor: middle }
+      .option { font-size: 13px; font-weight: bold; text-anchor: middle }
+      .bold { font-weight: bold }
+      .selection { fill: #dce8df }
+      .caret { stroke: #578370; stroke-width: 2; fill: none }
+      .leader { stroke: #6c8379; stroke-width: 1.4; fill: none }
+    </style>
+    <g id="panel">
+      <rect width="596" height="372" rx="16" fill="#f8f6f5" stroke="#c5c2bb"/>
+      <rect x="26" y="82" width="544" height="232" rx="9" fill="#fdfbf9" stroke="#ded8d3"/>
+      <rect x="26" y="82" width="544" height="33" rx="9" fill="#f1efeb"/>
+      <text x="42" y="104" class="small muted">Flint / Letters.ink</text>
+    </g>
+    <g id="annulus">
+      <path d="M80 0a80 80 0 1 0 -160 0a80 80 0 1 0 160 0ZM37 0a37 37 0 1 0 -74 0a37 37 0 1 0 74 0Z" fill="#3d3b33" opacity=".08" transform="translate(0 3)" fill-rule="evenodd"/>
+      <path d="M80 0a80 80 0 1 0 -160 0a80 80 0 1 0 160 0ZM37 0a37 37 0 1 0 -74 0a37 37 0 1 0 74 0Z" fill="#fff" fill-rule="evenodd" stroke="#c5c2bb"/>
+      <text x="58" y="8" class="glyph" font-style="italic">I</text>
+      <text x="0" y="65" class="glyph">U</text>
+      <path d="M-6 67h12" stroke="#383a36" stroke-width="1.4"/>
+    </g>
+    <g id="selected-bold">
+      <circle cx="0" cy="-58" r="19" fill="#e0ebe5" stroke="#43705e" stroke-width="2"/>
+      <text x="0" y="-50" class="glyph bold green">B</text>
+    </g>
+    <g id="stock-ring">
+      <use xlink:href="#annulus"/>
+      <use xlink:href="#selected-bold"/>
+      <text x="-57" y="5" class="option green">Grid</text>
+    </g>
+  </defs>
+  <rect width="1320" height="1040" fill="#f1eeeb"/>
+  <text x="46" y="61" class="serif headline">Annotation Dial I</text>
+  <text x="46" y="92" class="caption muted">Ovid I / Proposed states in stock Flint</text>
+  <text x="1274" y="92" class="small muted" text-anchor="end">Design illustration</text>
+
+  <g transform="translate(46 123)">
+    <use xlink:href="#panel"/>
+    <text x="26" y="39" class="panel-title">Invoke on the selected range</text>
+    <text x="26" y="63" class="small muted">The neutral aperture is centred on the selected range's head.</text>
+    <g transform="translate(0 18)">
+    <text x="45" y="156" class="reading">The correspondence reached her desk before dawn.</text>
+    <text x="45" y="191" class="reading">She marked </text>
+    <rect x="167" y="171" width="229" height="27" rx="3" class="selection"/>
+    <text x="167" y="191" class="reading" textLength="227" lengthAdjust="spacing">the margins of the letter</text>
+    <text x="45" y="226" class="reading">before it travelled on.</text>
+    <use xlink:href="#stock-ring" transform="translate(396 183)"/>
+    <path d="M396 172v22" class="caret"/>
+    <path d="M396 183l42 86h43" class="leader"/>
+    <text x="487" y="274" class="small green">Mustering Point</text>
+    </g>
+    <text x="26" y="353" class="small muted">Initial focus: Bold. Navigation explores. Enter or click confirms.</text>
+  </g>
+
+  <g transform="translate(678 123)">
+    <use xlink:href="#panel"/>
+    <text x="26" y="39" class="panel-title">Explore Bold</text>
+    <text x="26" y="63" class="small muted">Text reflows. Interactive positions hold their pre-preview centre.</text>
+    <g transform="translate(0 18)">
+    <text x="45" y="156" class="reading">The correspondence reached her desk before dawn.</text>
+    <text x="45" y="191" class="reading">She marked </text>
+    <rect x="167" y="171" width="207" height="27" rx="3" class="selection"/>
+    <text x="167" y="191" class="reading bold" textLength="203" lengthAdjust="spacing">the margins of the</text>
+    <rect x="45" y="206" width="53" height="27" rx="3" class="selection"/>
+    <text x="45" y="226" class="reading bold">letter</text>
+    <text x="112" y="226" class="reading">before it travelled on.</text>
+    <path d="M98 207v22" class="caret"/>
+    <use xlink:href="#stock-ring" transform="translate(396 183)"/>
+    <path d="M98 231l44 33h51" class="leader"/>
+    <text x="199" y="269" class="small green">Measured selection head after reflow</text>
+    </g>
+    <text x="26" y="353" class="small muted">Moving into a neutral area clears the effect and keeps the hold.</text>
+  </g>
+
+  <g transform="translate(46 528)">
+    <use xlink:href="#panel"/>
+    <text x="26" y="39" class="panel-title">Optional outward disclosure</text>
+    <text x="26" y="63" class="small muted">A later choice: explicitly reveal an eligible outer ring.</text>
+    <g transform="translate(0 31)">
+    <text x="45" y="150" class="reading">The correspondence reached her desk before dawn.</text>
+    <text x="45" y="185" class="reading">She marked </text>
+    <rect x="167" y="165" width="184" height="27" rx="3" class="selection"/>
+    <text x="167" y="185" class="reading" textLength="183" lengthAdjust="spacing">the margins of the</text>
+    <text x="45" y="220" class="reading">letter before it travelled on.</text>
+    <g transform="translate(351 177)">
+      <path d="M94 0a94 94 0 1 0 -188 0a94 94 0 1 0 188 0ZM83 0a83 83 0 1 0 -166 0a83 83 0 1 0 166 0Z" fill="#f6f8f5" fill-rule="evenodd" stroke="#c5c2bb"/>
+      <use xlink:href="#annulus"/>
+      <text x="0" y="-50" class="glyph bold">B</text>
+      <text x="-57" y="5" class="option green">More</text>
+      <circle cx="69" cy="-63" r="15" fill="#e0ebe5" stroke="#43705e" stroke-width="2"/>
+      <text x="69" y="-59" class="option green">Grid</text>
+      <text x="65" y="72" class="option green">Tabs</text>
+      <path d="M0 -11v22" class="caret"/>
+    </g>
+    <path d="M455 177h20v66h41" class="leader"/>
+    <text x="516" y="248" class="small green">Outer ring</text>
+    </g>
+    <text x="26" y="353" class="small muted">Up reveals eligible choices. Down returns inward. Inner targets stay put.</text>
+  </g>
+
+  <g transform="translate(678 528)">
+    <use xlink:href="#panel"/>
+    <text x="26" y="39" class="panel-title">Constrained or clipped</text>
+    <text x="26" y="63" class="small muted">Keep the original Context Menu and offer the stock Palette.</text>
+    <rect x="44" y="126" width="241" height="168" rx="6" fill="#f8f6f5" stroke="#c5c2bb"/>
+    <rect x="191" y="145" width="73" height="27" rx="3" class="selection"/>
+    <text x="56" y="165" class="reading">She marked the letter</text>
+    <path d="M264 147v22" class="caret"/>
+    <circle cx="264" cy="158" r="62" fill="none" stroke="#78968b" stroke-width="1.3" stroke-dasharray="5 5"/>
+    <rect x="304" y="132" width="242" height="128" rx="10" fill="#fff" stroke="#c5c2bb"/>
+    <text x="321" y="159" class="caption">Palette  ›</text>
+    <text x="321" y="190" class="caption muted">Annotation Dial…</text>
+    <text x="321" y="218" class="small muted">More room needed around the selection.</text>
+    <text x="26" y="353" class="small muted">Dashes show the requested footprint. No shifted or partial ring mounts.</text>
+  </g>
+  <path d="M46 931h1228" stroke="#c5c2bb"/>
+  <text x="46" y="965" class="caption muted">Material / Warm paper, white annulus, fine border, sage focus and quiet depth.</text>
+  <text x="46" y="995" class="small muted">Georgia normal and bold are drawn here. The wrap and positions illustrate the design. Runtime evidence remains a separate gate.</text>
+</svg>
