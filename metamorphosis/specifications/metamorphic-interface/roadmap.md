@@ -50,7 +50,11 @@ Each outcome needs a separately reviewable design. The existing awaited index-in
 
 Articulation stays with Pivot. The reviewed production Palette detachment and real rejoin design is retained as deferred Coalescence, including its exact capture, sole actionable mount, inert staging and origin withdrawal reasoning. Button-first transfer, action after root dismissal, and drag remain choices for that later scope. The wider vocabulary and independent feature gates remain, including broader Coalescence, more rings, floating/docking and ongoing arrangement work. Each follow-on retains its own approval and qualification scope. [Reviewed transfer design at 833e92b0](https://github.com/argimenes/mutable-os/tree/833e92b0d063b1d653ae139336cfdf1e45dded35/metamorphosis/verification/ovid-i) · [DW-055](../../semantica/deferred.md#dw-055-ovid-follow-on-witnesses)
 
-**Scry Recovery I accepted · 17 December 2026.** Stock Flint supports exact selected-passage Link and Create and Link, with a creation-only Graph grant and independent native and Graph outcomes. The next active Scry review is Phase II, the Semantic Authoring Workstation. Phase III separately explores Inline Scry and bracket gestures. Phase IV returns to reviewed independent Mentions and the remaining repertoire. Each phase has its own gates. Pivot construction remains shelved and Morphogenesis stays the next independently gated numbered waypoint. [Scry acceptance](../../verification/scry-recovery-i/acceptance.md) · [Functional repertoire](../../verification/scry-recovery-i/design.md#historical-repertoire-and-current-disposition)
+**Scry Recovery I accepted · 17 December 2026.** Stock Flint supports exact selected-passage Link and Create and Link, with a creation-only Graph grant and independent native and Graph outcomes. [Phase I acceptance](../../verification/scry-recovery-i/acceptance.md)
+
+**Scry Recovery II accepted · 18 December 2026.** SCRY-RECOVERY-II-004 accepts the bounded Semantic Authoring Workstation. Stock Scry supports source adjustment, Cabinet and Live Document canonical search, explicit input modes, hosted and compact presentation, atomic Replace and Link, and independent creation receipt recovery. [Phase II acceptance](../../verification/scry-recovery-ii/acceptance.md)
+
+**Next Scry gate · Phase III requirements interpretation.** Inline Semantic Authoring recovers compact in-Document autocomplete, `[[ … ]]` canonical replacement and `(( … ))` preserved wording. Phase IV retains reviewed independent Mentions and the remaining repertoire. Pivot construction remains shelved. Morphogenesis stays the next independently gated numbered waypoint, and Document Editor/Flint realignment retains its separate gate. [Functional Repertoire Continuity](../../semantica/revisions/functional-repertoire-continuity.xml#AccountForHistoricalInstrumentRepertoire)
 
 ## IV. The Pivot I — The articulation of meaning
 
@@ -89,4 +93,4 @@ Contextual Proximity; Presentation Independence of Instruments; Metamorphic Cont
 
 - [Morphogenesis](../../ontology/glossary.md#principle-morphogenesis) — Deliberate authoring of Forms and their trail.
 - [Document](../../ontology/glossary.md#concept-document) — The authored fragment. A Form’s remembered authored state is independent of runtime history.
-- [Conservation of Identity](../../ontology/glossary.md#principle-conservation-of-identity) — The governing distinction between continuity and a deliberately new authored identity.
+- [Conservation of Identity](../../constitution/conservation-and-temporal-opportunity.md#a4-conservation-of-identity-corollary-of-mutability-and-representational-independence) — The governing distinction between continuity and a deliberately new authored identity.

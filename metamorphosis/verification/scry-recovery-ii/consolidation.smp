@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ScryRecoveryII-Consolidation" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-II-004" phase="consolidation">
+  <semanticate:baseline role="prior-accepted-main" revision="2013275cc0e94341afde1b88a68fdd438d7d6dde"/>
+  <semanticate:baseline role="approved-requirements" revision="0b6ca561293ace6683e577d035f7dbedfb4fbb25"/>
+  <semanticate:baseline role="approved-design" revision="fce191b552d50a11b4745bbb9b7209e7dcdf2328"/>
+  <semanticate:baseline role="tested-phase-ii-executable" revision="80118e385f1b6c60910b98d90cf36a4933db4c3f"/>
+  <semanticate:baseline role="original-phase-ii-evidence" revision="fec831326c5ee02201aede3a02b193d5656deefb"/>
+  <semanticate:acknowledgement id="ScryRecoveryII-HumanApprovalIII" inResponseTo="PhaseIIAcceptanceAndConsolidation">
+    <semanticate:authority>Human Approval III accepts the independently reviewed Workstation and its bounded evidence, and separately authorises consolidation and the annotated scry-recovery-ii milestone. Commission SHA-256 ec53c0fc290b7d2c04ba46e2c4b45cb16a2656dc1fa8a49006ef79215718ec9f.</semanticate:authority>
+    <semanticate:record>The accepted construction and evidence fast-forward from the Phase I target. Identical runtime trees and matching build artifacts retain the original qualification provenance. The annotated Phase II milestone identifies the accepted integration containing this record.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/qualification.md"/>
+  </semanticate:acknowledgement>
+  <semanticate:record id="ScryRecoveryII-DeferredPresentation">
+    <semanticate:meaning>The accepted compact confirmation, candidate read, exact inspection and command states provide the observed repertoire. Candidate density, mode switch labelling and revised-name visual correspondence remain proportionate future UX notes under DW-058.</semanticate:meaning>
+  </semanticate:record>
+</semanticate:response>
