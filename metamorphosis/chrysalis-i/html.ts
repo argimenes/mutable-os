@@ -19,6 +19,8 @@ export type {
   FormattingPreview,
 } from './html/text-view.ts';
 
+export type { CellRun, CellRunCell, CellRunGeometry, CellRunRead, CellRunRequest } from './html/cell-runs.ts';
+
 export type {
   BlockPresentationContext,
   BlockEffectSurface,

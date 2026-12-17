@@ -28,6 +28,7 @@ import { createTextProjection } from './text-projection.ts';
 import { mountSegmentPresentation } from './segment-presentation.ts';
 import type { FrameScope } from './frame-coordinator.ts';
 import type { RenderSlice } from './standoff-rendering.ts';
+import type { CellRunRead, CellRunRequest } from './cell-runs.ts';
 
 /** Inspection of one mounted occurrence. Reading the latest published slice or
  * counters does not measure layout. Hosts can report layout changes they own. */
@@ -72,6 +73,11 @@ export interface PresentationInspection {
     /** Passive latest measurement, absent after expiry or source revision change. */
     read(): import('./occurrence-geometry.ts').GeometrySnapshot | undefined;
   };
+  /** Read detached linguistic runs at the supplied live source revision. Invoke
+   * in an eligible Measure reaction on this inspection's frame. A targeted word
+   * has bounded source context. An explicit inventory can read this whole Block.
+   * Returned rectangles describe this occurrence at that reaction only. */
+  readCellRuns(request: CellRunRequest, revision: number): CellRunRead;
   /** Map already measured occurrence-local CSS boxes to viewport coordinates
    * using the installed presentation transform within one measure reaction. */
   projectViewportBoxes(): ((box: { x: number; y: number; width: number; height: number }) => DOMRect) | undefined;

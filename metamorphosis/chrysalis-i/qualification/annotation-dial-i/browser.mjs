@@ -17,6 +17,7 @@ import { localFolder } from '../../host/folder.mjs';
 import { mediaServices } from '../../media/convert.mjs';
 import { editionProperties } from '../../media/vocabulary.mjs';
 import { types } from '../../extensions/foundation.ts';
+import { qualifyWordResponsiveDial } from './word-responsive.mjs';
 
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))('playwright-core');
 const root = await mkdtemp(path.join(tmpdir(), 'mutable-annotation-dial-'));
@@ -170,7 +171,10 @@ try {
   const output = createInterface({ input: server.stdout });
   const [line] = await once(output, 'line');
   output.close();
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = await chromium.launch({
+    channel: 'chrome', headless: true,
+    args: ['--disk-cache-size=1048576', '--media-cache-size=1048576', '--disable-component-update'],
+  });
   const page = await browser.newPage({ viewport: { width: 1550, height: 1000 } });
   page.setDefaultTimeout(6000);
   const errors = [];
@@ -212,6 +216,20 @@ try {
     const closed = await closedTyping(page, flow, requests);
     await saveEvidence('baseline.json', { browser: browser.version(), stockPalette: true, dialOpener: false, closed });
     console.log('Baseline: selected-text menu and formatting Palette available, Dial opener absent.');
+  } else if (!process.argv.includes('--fixed')) {
+    await page.keyboard.press('Escape');
+    const { screenshots, ...result } = await qualifyWordResponsiveDial({
+      page, flint, flow, menu, initialRange: { anchor: right, head: left },
+      artifacts, selectText, renderedText, settle,
+    });
+    assert.deepEqual(errors, []);
+    const version = browser.version();
+    await browser.close();
+    browser = undefined;
+    await saveEvidence('proportional.json', { browser: version, ...result });
+    for (const { name, bytes } of screenshots)
+      await writeFile(path.join(artifacts, name), bytes);
+    console.log('Stock word-responsive Dial and detached Cell Run contract passed.');
   } else {
     const dial = page.getByRole('menu', { name: 'Annotation Dial', exact: true });
     const action = name => dial.getByRole('menuitemcheckbox', { name, exact: true });

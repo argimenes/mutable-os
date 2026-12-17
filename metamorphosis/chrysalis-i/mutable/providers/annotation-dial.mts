@@ -6,7 +6,7 @@
  * [Text gap](../../../ontology/glossary.md#term-text-gap) — source scalar boundary.
  */
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
-import type { FormattingPreview, PresentationInspection, TextSurface } from '@metamorphosis/chrysalis-i1/html';
+import type { CellRun, CellRunGeometry, FormattingPreview, PresentationInspection, TextSurface } from '@metamorphosis/chrysalis-i1/html';
 import { mountContextAction, type ContextControl, type ContextInstrumentHost } from './context-menu.mts';
 
 interface DialAction extends Extract<ContextControl, { kind: 'action' }> {
@@ -21,6 +21,8 @@ interface DialSource {
   pane: HTMLElement;
   /** Directed head at capture, in Block-local scalar gaps. */
   head: number;
+  /** Side of that gap occupied by the captured directed selection. */
+  wordSide: 'before' | 'after';
   /** Existing native grant and the captured owner version. */
   lease: Resource;
   revision: number;
@@ -42,18 +44,45 @@ interface ViewportPoint {
   readonly y: number;
 }
 
-// OVID-I-004 prefers the 40-pixel band around a 208-pixel aperture. The
-// reviewed compact ring is the fallback. Each band accommodates the existing
-// 38-pixel buttons on its midpoint orbit without extending beyond its radius.
-const preferredDimensions: DialDimensions = { radius: 144, aperture: 104 };
-const compactDimensions: DialDimensions = { radius: 72, aperture: 30 };
+// CSS pixels. The accepted sizes apply if the exact word image is unavailable.
+// The band accommodates the existing 38-pixel buttons on its midpoint orbit.
+const bandThickness = 40;
+const wordMargin = 8;
+const maximumRadius = 144;
+const minimumRadius = 72;
+const preferredDimensions: DialDimensions = { radius: maximumRadius, aperture: 104 };
+const compactDimensions: DialDimensions = { radius: minimumRadius, aperture: 30 };
+
+/** Fit one word's actual physical extent around the measured head. Project the
+ * detached occurrence boxes through the same viewport mapping as the head.
+ * The farthest horizontal and vertical edges meet at the farthest corner.
+ * Reserve clear margin and the existing control band, then cap to safe fit. */
+function fitDialToWord(
+  word: CellRun,
+  project: (box: CellRunGeometry) => DOMRect,
+  head: ViewportPoint,
+  clearance: number,
+): DialDimensions {
+  let extent = 0;
+  for (const cell of word.cells) {
+    const box = project(cell.geometry);
+    const dx = Math.max(Math.abs(box.left - head.x), Math.abs(box.right - head.x));
+    const dy = Math.max(Math.abs(box.top - head.y), Math.abs(box.bottom - head.y));
+    extent = Math.max(extent, Math.hypot(dx, dy));
+  }
+  // Round the safe clearance inward to tolerate browser subpixel rounding.
+  const radius = Math.min(Math.floor(clearance), maximumRadius, Math.max(minimumRadius, extent + wordMargin + bandThickness));
+  return { radius, aperture: radius - bandThickness };
+}
 
 /** Place the contextual child around the current measured selection head. During
  * exploration only text is allowed to reflow. Reposition once on a settled
  * pointer departure, or close when the original placement can no longer serve.
  *
  * Pseudocode
- * Request the original head and try the preferred, then compact, footprint.
+ * Request the original head. If the minimum footprint fits, borrow one exact
+ * word run in the same Measure reaction and fit its physical extent. If it
+ * is unavailable, use the accepted preferred, then compact, footprint.
  * Publish the admitted dimensions and slot positions once, at that exact centre.
  * Deliberate navigation replaces one effect; neutral space clears it without moving the ring.
  * On settled reposition check the same footprint at the next exact head.
@@ -177,14 +206,20 @@ export function mountAnnotationDial(host: ContextInstrumentHost, source: DialSou
         const right = Math.min(box.right, windowBox.right, document.documentElement.clientWidth);
         const bottom = Math.min(box.bottom, windowBox.bottom, document.documentElement.clientHeight);
         const next = !centre || settleRequested ? { x, y } : centre;
-        const fits = ({ radius }: DialDimensions) => next.x - radius >= left && next.x + radius <= right &&
-          next.y - radius >= top && next.y + radius <= bottom;
-        // Test only the original size after publication. Preview reflow can
-        // move the head, but it must not cause a new size under the pointer.
-        const fitted = dimensions ??
-          (fits(preferredDimensions) ? preferredDimensions : compactDimensions);
-        if (!(x >= left && x <= right && y >= top && y <= bottom && fits(fitted)))
+        const clearance = Math.min(next.x - left, right - next.x, next.y - top, bottom - next.y);
+        if (!(x >= left && x <= right && y >= top && y <= bottom &&
+              clearance >= (dimensions?.radius ?? minimumRadius)))
           throw Error('More room is needed around the selection for the Dial.');
+        // Test only the installed size after publication. Never re-read the word
+        // on preview-induced geometry notifications or a settled pointer departure.
+        let fitted = dimensions;
+        if (!fitted) {
+          const read = inspection.readCellRuns({ kind: 'word-at', gap: source.head, side: source.wordSide },
+            source.revision);
+          const word = read.kind === 'exact' ? read.runs[0] : undefined;
+          fitted = word ? fitDialToWord(word, projected, next, clearance)
+            : clearance >= maximumRadius ? preferredDimensions : compactDimensions;
+        }
         frame.enqueue('paint', placementKey, () => {
           if (signal.aborted) return;
           try {

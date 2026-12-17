@@ -151,7 +151,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
     framesScheduled: 0,
     /** Cumulative local layout reactions entered while live, including targeted synchronous reconciliation. */
     framesFlushed: 0,
-    /** Cumulative read phases opened for uncached demanded ranges or exact navigation. */
+    /** Cumulative browser read phases for geometry demands, navigation, projection or explicit Cell Runs. */
     measurementPasses: 0,
     /** Cumulative native geometry/style reads charged by the adapter. */
     layoutReads: 0,
@@ -159,7 +159,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
     cacheHits: 0,
     /** Cumulative distinct range-image misses offered to the browser adapter. */
     cacheMisses: 0,
-    /** Cumulative native text rectangles returned for previously uncached ranges. */
+    /** Cumulative native text rectangles returned on shared demand-cache misses. Excludes one-shot reads. */
     fragmentsMeasured: 0,
     /** Cumulative changed demand images published, including unavailable transitions. */
     geometryDeltas: 0,
@@ -599,6 +599,20 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       if (host.presentationPending?.() || inFlight?.has(key) || pending.has(key) || (demand.span && demand.span.end >= damagedFrom))
         return pendingSnapshot('pending');
       return demand.snapshot;
+    },
+    /** Lend one current native read phase for an explicit Cell Run. Unit gaps are
+     * UTF-16 from the occurrence start. The callback runs synchronously in Measure
+     * and receives only enclosing local rectangles. Pending source/layout or
+     * structural damage during the operation makes the entire image unavailable. */
+    measureCellRun<T>(read: (rectangle: (start: number, end: number) => LocalRangeBox | undefined) => T): T | undefined {
+      if (closed || failed || needsLayout || phase !== 'idle' || frame.phase() !== 'measure' ||
+          host.presentationPending?.()) return;
+      const serial = damageSerial;
+      const browser = openRead();
+      if (!browser?.hasCellRunLayout()) return;
+      const result = read(browser.readCellRectangle);
+      if (!closed && serial === damageSerial && !needsLayout && !host.presentationPending?.())
+        return result;
     },
     /** Project measured local boxes using the current occurrence transform.
      * Use the returned mapper only within this measure reaction. */
