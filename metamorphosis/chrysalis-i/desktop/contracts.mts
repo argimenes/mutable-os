@@ -22,11 +22,16 @@ export interface CommandTarget {
   readonly [commandTargetIdentity]: true;
 }
 export type EndReason = 'close' | 'shutdown' | 'withdraw' | 'source' | 'failed';
+/** Optional constraint for a source-aware Window. The presenter keeps its
+ * ordinary pointer capture and consults this policy for tentative bounds. */
+export type WindowBoundsAdmission = (bounds: Readonly<Bounds>) => boolean;
 export interface HostedWindow {
   /** Container for this provider's internal components. */
   body: HTMLElement;
   /** Current bounds in Desktop CSS pixels, including stacking depth. */
   bounds(): Bounds;
+  /** Apply a provider's current fit through the same constraint, keeping stacking depth. */
+  refit?(bounds: Bounds): void;
   /** Bring this surface to the front. */
   activate(): void;
   /** Remember the provider-selected component for the next explicit physical focus request. */
@@ -51,6 +56,8 @@ export interface PresentationRequest {
   icon?: string;
   /** Preferred or restored Desktop-local bounds. */
   bounds?: Bounds;
+  /** Approve or refuse a move, resize or explicit refit for this presentation. */
+  admitBounds?: WindowBoundsAdmission;
   /** Report actual keyboard focus entering this surface. */
   focus(): void;
   /** Report physical focus leaving this surface. */
@@ -138,7 +145,7 @@ export interface ApplicationContext {
   /** Borrowed operations must honour this signal at admission and publication. Source replacement expires it before instance cleanup. */
   readonly sourceSignal: AbortSignal;
   /** Allocate or raise this instance's optional primary surface. */
-  window(bounds?: Bounds): HostedWindow;
+  window(bounds?: Bounds, admitBounds?: WindowBoundsAdmission): HostedWindow;
   /** Take ownership of synchronous cleanup immediately, including during startup. */
   own(release: () => void): void;
   /** Register an action for this instance's command scope. */

@@ -119,7 +119,8 @@ const server = http.createServer(async (req, res) => {
     let size = 0;
     for await (const b of req) {
       size += b.length;
-      if (size > 64 * 1024 * 1024) throw Error('Local request exceeds 64 MiB');
+      if (size > 64 * 1024 * 1024)
+        throw Object.assign(Error('Local request exceeds 64 MiB'), { code: 'request-too-large' });
       chunks.push(b);
     }
     if (req.headers['x-session'] !== session) return json(403, 'Expired session');

@@ -164,7 +164,10 @@ export function createFlintTabs(
             virtualizeDocument: true,
             retainPanePosition: true,
             annotationDrawer,
-            bindTextSurface: (surface, inspection) => bindFlintContextMenu(ctx, lease, surface, element, showMenu, inspection),
+            bindTextSurface: (surface, inspection) => bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
+              inspection,
+              legacyCabinetBound: () => !!client?.blockBindingScope,
+            }),
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,

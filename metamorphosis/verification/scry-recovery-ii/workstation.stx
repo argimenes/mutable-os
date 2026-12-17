@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Documentary design. Stock catalogue components keep their declared prop types.
+<!-- Documentary as-built correspondence. Stock catalogue components keep their declared prop types.
      Scry components and adapters are proposed in design.md. Existing profile,
      without generated output. Typed input correspondence lives alongside this file.
      Glossary. [Occurrence](../../ontology/glossary.md#term-occurrence) owns the live
@@ -13,12 +13,14 @@
   <stx:realises assertion="assertion:DocumentReferentialIndependence"/>
   <stx:realises assertion="assertion:ModeScopedInputEligibility"/>
   <stx:realises assertion="assertion:ReconcileEligibleRegisteredClaims"/>
+  <stx:realises assertion="assertion:ScryProviderAndActivationIndependence"/>
   <stx:realises assertion="assertion:GatewayParticipationAuthority"/>
   <stx:realises assertion="assertion:UncertainMutationContinuity"/>
 
   <stx:declarations>
-    <!-- ScryCandidateRead borrows Live membership through this controller intent when requested.
-         Exact details use the structured SDK helper through the proposed detail adapter. -->
+    <!-- The runtime ScryCandidateRead correspondence uses the pinned Graph search port
+         and one occurrence membership observation. Exact details use the admitted
+         resolveAuthoringEntity helper. These adapter names are documentary. -->
     <stx:resource name="page" reader="ports.candidateReader" adapter="ScryCandidateRead"
         intent="controller.searchIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
     <stx:resource name="detail" reader="ports.knowledgeReader" adapter="ScryEntityDetailRead"
@@ -52,7 +54,7 @@
               stx:bind-onNext="controller.nextPage" stx:bind-onRetry="controller.retryPage">
             <stx:each source="controller.rows" as="row" key="identity">
               <ScryRow stx:bind-identity="row.identity" stx:bind-summary="row.summary" stx:bind-selected="row.selected"
-                  stx:bind-onNominate="row.nominate" stx:bind-onDetails="row.details"/>
+                  stx:bind-highlighted="row.highlighted" stx:bind-onNominate="row.nominate"/>
             </stx:each>
           </ScryResults>
           <stx:when test="controller.showReplacementPreview">
@@ -73,6 +75,7 @@
         <ScryActions stx:bind-designatedAction="controller.designatedAction"
             stx:bind-onDesignate="controller.designateCommand">
           <stx:when test="controller.showSearch">
+            <CommandButton label="Details" stx:bind-enabled="controller.canInspect" stx:bind-onRun="controller.inspect"/>
             <CommandButton label="Link" stx:bind-enabled="controller.canLink" stx:bind-onRun="controller.confirmLink"/>
             <CommandButton label="Review Replacement…" stx:bind-enabled="controller.canReviewReplacement"
                 stx:bind-onRun="controller.reviewReplacement"/>

@@ -67,9 +67,11 @@ export function styleBounds(pane, bounds) {
     zIndex: bounds.z,
   });
 }
-/** Bind a primary pointer gesture. Hold capture and temporary listeners for one attempt,
- * including the optional host Escape-mode registration. */
-export function gesture(handle, pane, readBounds, commit, resize, captureEscape) {
+/** Bind a primary pointer gesture. Hold capture and temporary listeners for one attempt.
+ * The optional host policy can supply Escape handling and admit both preview and final
+ * placement. A rejected pointer position leaves the most recent eligible bounds visible. */
+export function gesture(handle, pane, readBounds, commit, resize, policy = {}) {
+  const { captureEscape, admitBounds } = policy;
   handle.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || !event.isPrimary) {
       return;
@@ -91,7 +93,7 @@ export function gesture(handle, pane, readBounds, commit, resize, captureEscape)
       }
       const dx = event.clientX - startX;
       const dy = event.clientY - startY;
-      preview = resize
+      const proposed = resize
         ? {
             ...initialBounds,
             width: Math.max(260, initialBounds.width + dx),
@@ -102,7 +104,9 @@ export function gesture(handle, pane, readBounds, commit, resize, captureEscape)
             x: Math.max(0, initialBounds.x + dx),
             y: Math.max(0, initialBounds.y + dy),
           };
-      styleBounds(pane, preview);
+      if (admitBounds && !admitBounds(proposed)) return;
+      preview = proposed;
+      styleBounds(pane, proposed);
     }
     /** Abort gesture listeners before releasing pointer capture, which can itself fire a
      * cancellation event. Commit the preview only on acceptance. */
@@ -111,10 +115,10 @@ export function gesture(handle, pane, readBounds, commit, resize, captureEscape)
       if (handle.hasPointerCapture(pointerId)) {
         handle.releasePointerCapture(pointerId);
       }
-      if (accept) {
+      if (accept && (!admitBounds || admitBounds(preview))) {
         commit(preview);
       } else {
-        styleBounds(pane, initialBounds);
+        styleBounds(pane, readBounds());
       }
     }
     handle.addEventListener('pointermove', previewWindowBoundsAtPointer, options);

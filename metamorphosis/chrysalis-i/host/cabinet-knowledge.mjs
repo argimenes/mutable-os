@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.mjs';
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
-import { compileNativeEntitySearch } from '../../../src/knowledge-sqlite/cardex-query.mjs';
+import { canonicalEntityPage, compileNativeEntitySearch } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { qualifyStandoffRead } from './cardex-standoff.mjs';
@@ -82,6 +82,9 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
       accept: bindIdentity,
     });
     const cabinet = foundation.vaultGuid;
+    // Continuation counters are local to this store opener and cannot be
+    // replayed after a new SQLite connection happens to report the same values.
+    const connection = randomUUID();
     const currentNode = fs.lstatSync(current);
     const asRecord = row => recordFromEntity(row, cabinet);
 
@@ -124,13 +127,28 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
       },
       /** Return at most 100 literal matches per page. SQL only projects Entity
        * summaries and optional contextual candidate details. It never consults passages, FTS, mention or relationship indexes. */
-      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false, candidateDetails = false } = {}, kind = 'entities') {
+      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false, candidateDetails = false, canonical } = {}, kind = 'entities') {
         verifyCurrentStore();
         if (kind !== 'entities') return foundation.readKnowledge(db => discoverSemanticRecords(db, cabinet, kind, { term, limit, offset }));
         const order = { name: 'e.nameKey', id: 'e.guid', type: 'e.typename' };
         if (!Object.hasOwn(order, sort) || !Number.isInteger(limit) || limit < 1 || limit > 100 ||
           !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean' || typeof candidateDetails !== 'boolean')
           throw Error('Invalid Knowledge page');
+        if (canonical !== undefined) {
+          if (!canonical || deleted || offset) throw Error('Invalid canonical Entity page');
+          const { field, match, after } = canonical;
+          const constraint = canonical.members;
+          if (constraint !== undefined && !Array.isArray(constraint)) throw Error('Expected local member keys');
+          const members = constraint && [...new Set(constraint.map(target => {
+            if (!isCabinetKnowledgeTarget(target, 'entities') || target.cabinet !== cabinet)
+              throw Error('Expected an Entity qualified to this Cabinet');
+            return historicalGuid(target.id);
+          }))].sort();
+          const result = foundation.readKnowledge(db => canonicalEntityPage(db, {
+            term, field, match, sort, limit, members, after, connection,
+          }));
+          return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })) };
+        }
         const { where: filter, args, aliasPattern } = compileNativeEntitySearch({ term, deleted });
         const page = 'SELECT guid AS id,name,typename,revision,deletedUtc' +
           (candidateDetails ? ',substr(description,1,220) AS description' : '') +

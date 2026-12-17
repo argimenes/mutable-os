@@ -23,6 +23,8 @@ import { isCabinetKnowledgeTarget } from '../../media/knowledge-reference.mjs';
 import type { KnowledgeRecord } from '../knowledge-contracts.mts';
 import { contextualScryKey, openSelectedPassageScry } from './scry-context.mts';
 import { mountAnnotationDial } from './annotation-dial.mts';
+import { adjustScryPassage, readScryPassage } from './scry-source.mts';
+import { observeLiveEntityMembership } from '../document-gateway.mts';
 
 /** Identity-bearing definitions used in both the local toolbar and the menu.
  * Each mount supplies its own capture and state. */
@@ -140,9 +142,15 @@ type ShowMenu = (request: ContextMenuRequest, source: AbortSignal) => boolean;
  * reads menu selections, providers, geometry or the Document here. */
 /* <site id="flint.capture-context-invocation" contributes="assertion:ContextMenuInvocationIdentity assertion:ContextMenuScopedLifetime"/> */
 export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, surface: TextSurface,
-  pane: HTMLElement, show: ShowMenu, inspection?: PresentationInspection,
+  pane: HTMLElement, show: ShowMenu, presentation: {
+    /** Geometry and formatting preview from this mounted occurrence. */
+    inspection?: PresentationInspection;
+    /** Legacy lexical references inherit a Cabinet only from a verified bound client. */
+    legacyCabinetBound(): boolean;
+  },
 ) {
   const { element, signal } = surface;
+  const { inspection, legacyCabinetBound } = presentation;
   let bookmark: { revision: number; pointer: number; selection: ReturnType<TextSurface['selection']> } | undefined;
   element.addEventListener('pointerdown', event => {
     if (event.button === 2 && !surface.composing()) bookmark = { revision: lease.revision, pointer: event.pointerId, selection: surface.selection() };
@@ -167,6 +175,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
       const capture = captureInvocation(lease, source, input, signal);
       const revision = capture.expected.revision;
       let restorableRevision = revision;
+      let restorableSelection = input;
       const items: ContextControl[] = [];
       if (inSelection) {
         const range = { start, end };
@@ -229,7 +238,6 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                * A successful synchronous admission advances only the focus bookmark. */
               let admittingMention = false;
               const requireSource = () => {
-                host.signal.throwIfAborted();
                 if (signal.aborted || lease.closed || !isFlintTextVisible(element) || surface.composing() ||
                     lease.epoch !== capture.expected.epoch || lease.revision !== revision ||
                     surface.editor.target.id !== source.id || surface.editor.target.owner !== source.owner)
@@ -237,21 +245,49 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
               };
               requireSource();
               openSelectedPassageScry(ctx, {
-                host, pane, inspection, head: input.head, excerpt: surface.editor.readRange(start, end),
+                host, pane, inspection, lifetime: signal,
+                passage: readScryPassage(surface.editor, input.anchor, input.head),
                 requireSource,
-                preview: () => surface.preview([range]),
+                preview: passage => { requireSource(); return surface.preview([passage]); },
+                adjust(passage, motion) {
+                  requireSource();
+                  const moved = adjustScryPassage(surface.editor, passage, motion);
+                  if (moved) restorableSelection = { ...input, anchor: moved.anchor, head: moved.head };
+                  return moved;
+                },
+                liveMembership(cabinet) {
+                  requireSource();
+                  const observation = observeLiveEntityMembership(lease, cabinet, legacyCabinetBound());
+                  requireSource();
+                  return observation;
+                },
                 observeWithdrawal(withdraw) {
                   return lease.subscribeOwner('revision', () => { if (!admittingMention) withdraw(); });
                 },
-                write(target) {
+                restore() {
+                  if (signal.aborted || lease.closed || !isFlintTextVisible(element) ||
+                      lease.epoch !== capture.expected.epoch || lease.revision !== restorableRevision)
+                    return;
+                  surface.restore(restorableSelection.anchor, restorableSelection.head, true);
+                },
+                write(target, passage, lifetime, replacement) {
                   requireSource();
                   admittingMention = true;
                   try {
-                    const receipt = writeInkRange(lease, source, range, {
-                      type: editionProperties.entityReference, value: { ...target },
-                    }, revision, AbortSignal.any([signal, host.signal]));
+                    const property = { type: editionProperties.entityReference, value: { ...target } };
+                    const scope = AbortSignal.any([signal, lifetime]);
+                    const receipt = replacement === undefined
+                      ? writeInkRange(lease, source, passage, property, revision, scope)
+                      : lease.semantics.replaceAndAnnotate({ target: source, epoch: capture.expected.epoch,
+                        revision, anchor: passage.anchor, head: passage.head, lifetime: scope }, replacement, property);
                     if (!receipt.changed) throw Error('The native writer did not install a Mention.');
                     restorableRevision = receipt.revision;
+                    if (replacement !== undefined) {
+                      const end = passage.start + [...replacement].length;
+                      const reverse = passage.anchor > passage.head;
+                      restorableSelection = { ...input, anchor: reverse ? end : passage.start,
+                        head: reverse ? passage.start : end };
+                    }
                   } finally {
                     admittingMention = false;
                   }
@@ -317,7 +353,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
       if (!show({ point: contextMenuPoint(event, element), items, discover: () => discoverContextControls(capture),
         restoreFocus() {
           if (signal.aborted || lease.closed || pane.hidden || !isFlintTextVisible(element)) return;
-          if (lease.revision === restorableRevision) surface.restore(input.anchor, input.head, true);
+          if (lease.revision === restorableRevision) surface.restore(restorableSelection.anchor, restorableSelection.head, true);
           else element.focus({ preventScroll: true });
         }, reportFailure: report }, signal)) return;
       event.preventDefault(); event.stopPropagation();

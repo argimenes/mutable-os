@@ -366,7 +366,7 @@ export function createApplicationHost(options: HostOptions = {}) {
         return followed ? AbortSignal.any([row.life.signal, followed]) : row.borrowing.signal;
       },
       discover,
-      window(bounds) {
+      window(bounds, admitBounds) {
         requireLive(row);
         if (definition.presentation === 'headless') throw Error('Application is headless');
         if (!options.present) throw Error('No presentation host');
@@ -380,6 +380,7 @@ export function createApplicationHost(options: HostOptions = {}) {
             title: definition.title,
             icon: definition.icon,
             bounds: input.bounds ?? bounds,
+            admitBounds,
             focus: () => {
               if (isMounted() && row.instance) activation.physical(row);
             },
@@ -413,6 +414,11 @@ export function createApplicationHost(options: HostOptions = {}) {
             surface.preferFocus?.(target);
           },
           bounds: () => surface.bounds(),
+          refit: surface.refit && ((next) => {
+            requireLive(row);
+            if (row.window !== mount) throw Error('Expired Window');
+            surface.refit?.(next);
+          }),
           activate() {
             requireLive(row);
             if (row.instance && row.window === mount) activate(id);

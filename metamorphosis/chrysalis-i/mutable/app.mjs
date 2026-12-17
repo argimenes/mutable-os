@@ -148,6 +148,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
         createContextualScryDefinition(
           (context, signal) => requireKnowledge(context, graphRead, signal),
           (context, signal) => requireKnowledge(context, graphCreateEntity, signal),
+          shell.lifetime,
         ),
         createRelationshipCitationDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
         createMinimapDefinition(),

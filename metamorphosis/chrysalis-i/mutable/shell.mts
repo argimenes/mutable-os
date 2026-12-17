@@ -12,6 +12,8 @@ import { action, el, report } from './ui.mjs';
 import type { ApplicationDefinition, HostOptions, Arrangement } from '@metamorphosis/chrysalis-i1/desktop';
 import type { ResourceService, CabinetMode, PreparedCabinet } from './resource-contracts.mts';
 export interface DesktopShell {
+  /** Ends installations owned by this Desktop after a successful shutdown. */
+  readonly lifetime: AbortSignal;
   /** Registered Applications and the instances owned by this Desktop. */ host: ReturnType<
     typeof createApplicationHost
   >;
@@ -166,7 +168,7 @@ export async function startDesktop({
       switching = false;
     }
   }
-  const shell = { host, activate, saveLayout, notice };
+  const shell = { host, activate, saveLayout, notice, lifetime: events.signal };
   for (const definition of typeof definitions === 'function' ? definitions(shell) : definitions)
     host.register(definition);
   await host.startServices();

@@ -423,7 +423,7 @@ async function mountDesktop(config) {
           refreshShellIndicators();
         },
         resize,
-        interactions && ((cancel) => interactions.gateway.enter(null, 'window-gesture', cancel)),
+        interactions && { captureEscape: (cancel) => interactions.gateway.enter(null, 'window-gesture', cancel) },
       );
     }
     if (session) {

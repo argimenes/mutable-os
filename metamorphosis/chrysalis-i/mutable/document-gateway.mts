@@ -9,9 +9,34 @@ import type { ParticipantResources, ResourceClient, ResourceAcquisition, Documen
 
 import type { KnowledgeInspection, KnowledgeReader, KnowledgeTarget } from './knowledge-contracts.mts';
 import { graphRead } from './graph-gateway.mjs';
-import { entityReferenceKey, qualifyEntityReference } from '../media/knowledge-reference.mjs';
+import { entityReferenceKey, isLocalEntityGuid, qualifyEntityReference } from '../media/knowledge-reference.mjs';
+import type { Resource } from '@metamorphosis/chrysalis-i1/application';
+import { entityTypes } from '../extensions/edition-mentions.mjs';
 
 export const documentAccess = 'mutable/document-access@1';
+
+/** Project the authored Entity membership of an already-admitted occurrence.
+ * The caller checks its publication before and after this synchronous demand.
+ * Visit each registered reference header once, deduplicate exact local IDs and
+ * return detached evidence. The originating lease owns the native read. */
+/* <site id="scry.observe-live-membership" contributes="assertion:QualifiedKnowledgeReferenceContinuity assertion:DocumentReferentialIndependence"/> */
+export function observeLiveEntityMembership(lease: Resource, cabinet: string, legacyBound = false) {
+  const targets = new Map<string, KnowledgeTarget>();
+  let inspected = 0;
+  let unsupported = 0;
+  for (const type of entityTypes) {
+    for (const header of lease.semantics.headers(type)) {
+      inspected++;
+      const qualified = qualifyEntityReference(header.value, legacyBound ? cabinet : undefined);
+      if (!qualified || qualified.cabinet !== cabinet || !isLocalEntityGuid(qualified.id)) {
+        unsupported++;
+        continue;
+      }
+      targets.set(entityReferenceKey(qualified)!, { ...qualified });
+    }
+  }
+  return { targets: [...targets.values()], inspected, unsupported };
+}
 
 /** Expose the independently replaceable participant contract under the host's
  * original grant. Explicitly delivered clients retain their established lease. */

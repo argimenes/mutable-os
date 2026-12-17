@@ -23,6 +23,8 @@ import type {
   Editor,
   Receipt,
   Ref,
+  ReplacementProperty,
+  ReplacementSource,
   RelationshipChange,
   SemanticCommand,
   StandoffAuthority,
@@ -85,6 +87,13 @@ export interface LeasedStandoff
     command: SemanticCommand,
     revision: number,
     lifetime?: AbortSignal,
+  ): ReturnType<StandoffAuthority['dispatch']>;
+  /** Install one revision containing a replacement and its typed range. The lease
+   * checks owner, residency and target grant; ordinary refusal leaves both effects absent. */
+  replaceAndAnnotate(
+    source: ReplacementSource,
+    replacement: string,
+    spec: ReplacementProperty,
   ): ReturnType<StandoffAuthority['dispatch']>;
 }
 /** One client lease on a resident Document. Sibling leases share writer and

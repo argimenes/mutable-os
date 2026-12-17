@@ -8,6 +8,7 @@
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Unicode scalar boundary measured from the start of one Block.
  */
 import type { Receipt } from './editing.ts';
+import type { Ref } from './records.ts';
 import type { BlockScalarGap } from './text-coordinates.ts';
 
 export type JsonValue =
@@ -69,6 +70,26 @@ export interface StandoffProperty<Scope extends string | null = string> extends 
   readonly segments: readonly StandoffSegment[];
 }
 export type SegmentPlacement = Pick<StandoffSegment, 'block' | 'anchor'>;
+/** One directed source extent in its admitted resident owner. */
+export interface ReplacementSource {
+  /** Owner-qualified Text Block. Both endpoints are relative to this Block's start. */
+  readonly target: Ref;
+  /** Resident load identity. */
+  readonly epoch: string;
+  /** Owner revision at capture, including any unrelated edit in this Document. */
+  readonly revision: number;
+  /** Directed start of the selection in native scalar gaps. */
+  readonly anchor: BlockScalarGap;
+  /** Directed moving end in native scalar gaps. */
+  readonly head: BlockScalarGap;
+  /** Optional invoking occurrence lifetime. Its expiry refuses the request before install. */
+  readonly lifetime?: AbortSignal;
+}
+/** One Block-owned typed Property. Its only range covers the entire inserted wording. */
+export type ReplacementProperty = Pick<StandoffHeader, 'type' | 'value'> & {
+  /** Optional authored metadata, admitted under the ordinary semantic policy. */
+  readonly meta?: StandoffHeader['meta'];
+};
 /** New IDs and authored order are assigned by the writer. Restoration has its own admission record. */
 export type SemanticCommand =
   | (Pick<StandoffHeader, 'owner' | 'type' | 'value'> & {
@@ -96,6 +117,20 @@ export type SemanticCommand =
       SegmentPlacement & {
         /** Rebind the extent, possibly to another eligible Block. */ kind: 'setAnchor';
       });
+/** Owner command reached through the explicitly captured replacement SDK path. */
+export interface ReplacementAnnotationCommand {
+  /** Commit the splice and its new range Property together. */
+  readonly kind: 'replaceAndAnnotate';
+  /** Local Text Block ID in this Document writer. */
+  readonly block: string;
+  /** Directed source endpoints in pre-edit Block scalar gaps. */
+  readonly anchor: BlockScalarGap;
+  readonly head: BlockScalarGap;
+  /** Nonempty well-formed plain text. Equal wording is a Property-only operation. */
+  readonly replacement: string;
+  /** Typed Property to install over the resulting range. */
+  readonly spec: ReplacementProperty;
+}
 interface PropertyTarget {
   /** Live Property handle in this Document's session. */
   property: number;
@@ -141,7 +176,7 @@ export interface StandoffAuthority<Scope extends string | null = string> {
    * participant list under the writer guard as its final admission step. Throwing refuses
    * the entire change. The receipt identifies the affected Property. */
   dispatch(
-    command: SemanticCommand,
+    command: SemanticCommand | ReplacementAnnotationCommand,
     revision: number,
     admitTargets?: (blocks: readonly string[]) => void,
   ): Receipt & {

@@ -78,11 +78,110 @@ function makeEdition() {
 }
 
 /** Decode bytes through lexical, schema and semantic admission, establishing a fresh writer. */
-function reopenFile(file) {
+function reopenFile(file, configure = () => {}) {
   const registry = createRegistry();
   installFoundation(registry);
+  configure(registry);
   return reconstruct(registry, parseFile(JSON.stringify(file), 'document'), false);
 }
+
+test('replace and annotate publishes the new text and its typed extent as one history unit', () => {
+  const file = newDocument('atomic', 'a moss z');
+  const resident = reopenFile(file);
+  try {
+    const editor = resident.runtime.editor(resident.first);
+    const { semantics } = resident.authority;
+    const replacement = { kind: 'replaceAndAnnotate', block: resident.first.id,
+      anchor: 6, head: 2, replacement: 'linden', spec: { type: types.red, value: { label: 'tree' } } };
+    const containing = semantics.dispatch({ kind: 'createProperty', type: types.blue, value: true,
+      owner: { kind: 'block', block: resident.first.id },
+      segments: [{ block: resident.first.id, anchor: { kind: 'range', start: 0, end: 8 } }] }, 0);
+    const observations = [];
+    editor.subscribe(delta => observations.push({
+      revision: delta.revision, text: editor.read(), properties: semantics.headers(types.red).length,
+    }));
+    const receipt = semantics.dispatch(replacement, containing.revision);
+    assert.deepEqual(observations, [{ revision: 2, text: 'a linden z', properties: 1 }]);
+    assert.deepEqual(semantics.property(receipt.property).segments[0].anchor, { kind: 'range', start: 2, end: 8 });
+    assert.deepEqual(semantics.property(containing.property).segments[0].anchor, { kind: 'range', start: 0, end: 10 });
+    editor.dispatch({ kind: 'undo' }, receipt.revision);
+    assert.equal(editor.read(), 'a moss z');
+    assert.equal(semantics.property(receipt.property), undefined);
+    editor.dispatch({ kind: 'redo' }, editor.revision);
+    assert.equal(editor.read(), 'a linden z');
+    assert.equal(semantics.property(receipt.property).value.label, 'tree');
+    const revision = editor.revision;
+    assert.throws(() => semantics.dispatch({ ...replacement, anchor: 8, replacement: '\u0301' }, revision), /grapheme/);
+    assert.equal(editor.revision, revision);
+    assert.equal(editor.read(), 'a linden z');
+  } finally {
+    resident.runtime.dispose();
+  }
+});
+
+test('would-retire replacement refuses both effects and equal wording only installs the typed Property', () => {
+  const file = newDocument('atomic-refusal', 'a moss z');
+  const type = 'test/retained-clause@1';
+  const resident = reopenFile(file, registry => registry.install({
+    annotations: [{ key: type, label: 'Protected clause', includeStart: false, includeEnd: false,
+      replaced: 'retireSegment', finalSegment: 'refuseRemoval' }],
+  }));
+  try {
+    const { semantics } = resident.authority;
+    const editor = resident.runtime.editor(resident.first);
+    const block = resident.first.id;
+    const protectedMark = semantics.dispatch({ kind: 'createProperty', type, value: true,
+      owner: { kind: 'block', block },
+      segments: [{ block, anchor: { kind: 'range', start: 2, end: 6 } }] }, 0);
+    const command = { kind: 'replaceAndAnnotate', block, anchor: 2, head: 6,
+      replacement: 'linden', spec: { type: types.red, value: 'plant' } };
+    assert.throws(() => semantics.dispatch(command, protectedMark.revision), /retire/);
+    assert.equal(resident.authority.revision, 1);
+    assert.equal(editor.read(), 'a moss z');
+    assert.equal(semantics.headers(types.red).length, 0);
+    assert.equal(semantics.property(protectedMark.property).value, true);
+    const changes = [];
+    editor.subscribe(delta => changes.push(delta));
+    const equal = semantics.dispatch({ ...command, replacement: 'moss' }, 1);
+    assert.equal(editor.read(), 'a moss z');
+    assert.equal(changes.length, 1);
+    assert.equal(changes[0].splice, undefined);
+    assert.equal(semantics.property(equal.property).value, 'plant');
+  } finally {
+    resident.runtime.dispose();
+  }
+});
+
+test('atomic replacement rechecks the capture epoch and occurrence after the target grant', async () => {
+  const registry = createRegistry();
+  installFoundation(registry);
+  const storage = memoryStorage();
+  const file = newDocument('leased-replacement', 'ABC');
+  await storage.replace('atomic.ink', null, JSON.stringify(file));
+  let admit;
+  const resolver = createResolver({ registry, commands: commandRegistry(), storage, authorize({ action }) {
+    if (action === 'edit') admit?.();
+    return true;
+  } });
+  const lease = await resolver.open('atomic.ink');
+  try {
+    const lifetime = new AbortController();
+    const source = { target: lease.first, epoch: lease.epoch, revision: lease.revision, anchor: 0, head: 1 };
+    const property = { type: types.red, value: 'letter' };
+    assert.throws(() => lease.semantics.replaceAndAnnotate({ ...source, epoch: 'old' }, 'DE', property), { code: 'stale' });
+    admit = () => lifetime.abort();
+    assert.throws(() => lease.semantics.replaceAndAnnotate({ ...source, lifetime: lifetime.signal }, 'DE', property), { name: 'AbortError' });
+    assert.equal(lease.revision, 0);
+    assert.equal(lease.editor(lease.first).read(), 'ABC');
+    assert.equal(lease.semantics.headers(types.red).length, 0);
+    const receipt = lease.semantics.replaceAndAnnotate(source, 'DE', property);
+    assert.equal(lease.revision, 1);
+    assert.equal(lease.editor(lease.first).read(), 'DEBC');
+    assert.equal(lease.semantics.property(receipt.property).value, 'letter');
+  } finally {
+    lease.close({ discard: true });
+  }
+});
 
 test('save records the current target, semantic header, opaque IDs and authored ranks after replay', async () => {
   const file = makeEdition();
@@ -303,6 +402,7 @@ test('lease grants cover every header target and both sides of reassignment befo
     'properties',
     'property',
     'query',
+    'replaceAndAnnotate',
     'segment',
   ]);
   assert.equal(semantics.handleForAuthoredId(semantics.authoredId(52)), 52);

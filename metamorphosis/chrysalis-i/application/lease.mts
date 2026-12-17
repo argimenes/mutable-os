@@ -10,7 +10,7 @@
  * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
  * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
  */
-import type { BlockPropertyCommand, Editor, Ref, Receipt, SegmentHit, SegmentQuery, SemanticCommand } from '../sdk.ts';
+import type { BlockPropertyCommand, Editor, Ref, Receipt, ReplacementAnnotationCommand, SegmentHit, SegmentQuery, SemanticCommand } from '../sdk.ts';
 import type { ResidentDocument } from './document.mts';
 import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
 import type { SavedReceipt } from './command-contracts.mts';
@@ -167,7 +167,7 @@ export function createResidentLease(
    * new target. Header changes check every active target sharing the meaning. An external
    * authorizer can expire the lease or a captured tool even on the last successful grant. */
   function dispatchLeasedStandoff(
-    command: SemanticCommand,
+    command: SemanticCommand | ReplacementAnnotationCommand,
     revision: number,
     revalidate?: () => void,
   ) {
@@ -220,9 +220,20 @@ export function createResidentLease(
     dispatch(command, revision, lifetime) {
       requireLiveLease();
       lifetime?.throwIfAborted();
-      const detached = structuredClone(command);
+      const detached: SemanticCommand | ReplacementAnnotationCommand = structuredClone(command);
       requireLiveLease();
+      if ((detached as SemanticCommand | ReplacementAnnotationCommand).kind === 'replaceAndAnnotate')
+        throw refusal('invalid', 'Atomic replacement needs an owner-qualified source capture');
       return dispatchLeasedStandoff(detached, revision, () => lifetime?.throwIfAborted());
+    },
+    replaceAndAnnotate(source, replacement, spec) {
+      requireLiveLease();
+      const { target, anchor, head, epoch, revision, lifetime } = source;
+      const { id: block } = captureLiveReference(target);
+      if (epoch !== resident.epoch) throw refusal('stale', 'Replacement source load changed');
+      lifetime?.throwIfAborted();
+      const command = structuredClone({ kind: 'replaceAndAnnotate' as const, block, anchor, head, replacement, spec });
+      return dispatchLeasedStandoff(command, revision, () => lifetime?.throwIfAborted());
     },
   });
 

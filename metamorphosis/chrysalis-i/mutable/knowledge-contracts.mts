@@ -69,6 +69,9 @@ export interface KnowledgeRecord {
   /** Name shown by record search and the local mention catalogue. */ name: string;
   /** Optional kind as reported by the source graph. */ type?: string;
   /** Alternative names for entity search. */ aliases?: readonly string[];
+  /** Actual canonical fields matching the page predicate. Alias evidence retains its stored origin. */
+  matchingForms?: readonly ({ kind: 'name'; wording: string } |
+    { kind: 'alias'; wording: string; origin: 'curated' | 'imported' })[];
   /** Human description, when available in the source. */ description?: string;
   /** Session-only records may be referenced only by an unpersistable demonstration. */ temporary?: boolean;
   /** Soft-deleted records keep their stable identities. */ deleted?: boolean;
@@ -84,6 +87,17 @@ export interface KnowledgeQuery {
   /** Maximum number of detached records in this page. */ limit?: number;
   /** Include a bounded plain description and one matching alias per returned Entity where available. */
   candidateDetails?: boolean;
+  /** Explicit canonical field search for Entity pages. Default family search is independent. */
+  canonical?: {
+    /** Canonical preferred name, authored aliases, or the union of both. */
+    field: 'name' | 'alias' | 'name-or-alias';
+    /** Match the complete normalized key or a literal normalized substring. */
+    match: 'exact' | 'contains';
+    /** Optional complete set of admitted local canonical member keys, before count and pagination. */
+    members?: readonly KnowledgeTarget[];
+    /** Host-issued cursor bound to this query, Graph connection and data revision. */
+    after?: string;
+  };
 }
 export interface SavedReferenceBinding {
   /** Direct Cabinet-relative media binding. */ key: string;
@@ -166,6 +180,11 @@ export interface KnowledgeReader {
     total?: number;
     /** Another page exists when the provider supplies bounded discovery. */
     hasMore?: boolean;
+    /** Forward and backward cursors for the exact canonical query. */
+    next?: string;
+    previous?: string;
+    /** Number of constrained member identities without a current canonical Entity. */
+    unresolved?: number;
     /** Detached records included in this requested page. */
     rows: readonly KnowledgeRecord[];
   }>;

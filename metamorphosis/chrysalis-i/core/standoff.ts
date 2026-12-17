@@ -14,6 +14,7 @@ import type {
   AnnotationType,
   Mark,
   PropertyChange,
+  ReplacementProperty,
   SegmentHit as SDKSegmentHit,
   SegmentPlacement,
   SegmentQuery,
@@ -131,7 +132,7 @@ function prepareLocalMark(
   header: StandoffHeader,
   binding: SegmentBinding,
   anchor: StandoffAnchor,
-  state: TextState,
+  requireScalarGap: (gap: number) => void,
   policy: AnnotationType,
 ): Mark {
   if (header.owner.kind === 'block' && header.owner.block !== binding.block)
@@ -142,13 +143,13 @@ function prepareLocalMark(
   if (kind === 'point') {
     const { at, affinity } = anchor;
     if (affinity !== 'before' && affinity !== 'after') throw Error('Invalid point affinity');
-    state.buffer.blockScalarGapToUtf16Gap(at);
+    requireScalarGap(at);
     return Object.freeze({ ...common, start: at, end: at, pointAffinity: affinity });
   }
   if (kind !== 'range') throw Error('Invalid anchor kind');
   const { start, end } = anchor;
-  state.buffer.blockScalarGapToUtf16Gap(start);
-  state.buffer.blockScalarGapToUtf16Gap(end);
+  requireScalarGap(start);
+  requireScalarGap(end);
   if (start >= end) throw Error('Expected nonempty scalar range');
   return Object.freeze({ ...common, start, end });
 }
@@ -504,6 +505,24 @@ export class StandoffCatalogue {
     this.#stagePropertyCreation(plan, record, source, this.#host.requireActiveTextBlock);
     return plan.prepareOwnerEdit();
   }
+  /** Stage one Block-local Property for a planned replacement. Only its declared
+   * participant sees the prospective scalar length. No text or mark is installed here. */
+  prepareReplacementProperty(
+    state: TextState,
+    spec: ReplacementProperty,
+    range: { start: number; end: number; scalarLength: number },
+  ) {
+    const property = this.#host.allocateSemanticId();
+    const block = state.ref.id;
+    const plan = new SemanticPlan();
+    this.#stagePropertyCreation(plan, {
+      ...spec, id: property, document: this.document, owner: { kind: 'block', block },
+      order: this.#nextOrder, meta: spec.meta === undefined ? {} : spec.meta,
+      segments: [{ id: property, block, order: 0,
+        anchor: { kind: 'range', start: range.start, end: range.end } }],
+    }, 'authoring', this.#host.requireActiveTextBlock, { block, scalarLength: range.scalarLength });
+    return { property, edit: plan.prepareOwnerEdit(), changed: true };
+  }
   /** Prepare one patch for an authored structural assembly. Only the provided
    * staged Block resolver may supply text. Header identities and ranks advance
    * in the receiving owner and segment ranks stay relative to their header. A transfer
@@ -534,6 +553,7 @@ export class StandoffCatalogue {
     record: StandoffProperty,
     source: 'authoring' | 'restoration',
     requireTextBlock: CatalogueHost['requireActiveTextBlock'],
+    prospective?: { readonly block: string; readonly scalarLength: number },
   ) {
     const { id, type, order, document } = record;
     if (document !== this.document || !Number.isSafeInteger(id) || id < 1 || this.#headers.has(id))
@@ -576,7 +596,7 @@ export class StandoffCatalogue {
       // Property and Segment IDs stay positive, including at the maximum safe wire handle.
       const key = localMarkKey(id, seen.size ? undefined : header.id);
       const binding = { id, property: header.id, key, order, block, sourceIndex: seen.size };
-      this.#prepareSegmentCreation(plan, header, binding, anchor, policy, requireTextBlock);
+      this.#prepareSegmentCreation(plan, header, binding, anchor, policy, { requireTextBlock, prospective });
       seen.add(id);
     }
   }
@@ -587,10 +607,18 @@ export class StandoffCatalogue {
     binding: SegmentBinding,
     anchor: StandoffAnchor,
     policy = this.#host.resolveAnnotationPolicy(header.type),
-    requireTextBlock = this.#host.requireActiveTextBlock,
+    resolution?: { requireTextBlock: CatalogueHost['requireActiveTextBlock'];
+      prospective?: { readonly block: string; readonly scalarLength: number } },
   ) {
-    const state = requireTextBlock(binding.block);
-    const after = prepareLocalMark(header, binding, anchor, state, policy);
+    const state = (resolution?.requireTextBlock ?? this.#host.requireActiveTextBlock)(binding.block);
+    const prospective = resolution?.prospective;
+    const after = prepareLocalMark(header, binding, anchor, gap => {
+      if (prospective?.block !== binding.block) {
+        state.buffer.blockScalarGapToUtf16Gap(gap);
+      } else if (!Number.isSafeInteger(gap) || gap < 0 || gap > prospective.scalarLength) {
+        throw Error('Invalid prospective scalar gap');
+      }
+    }, policy);
     plan.patch.bindings.push({ after: binding });
     plan.getOrAddBlockParticipant(state).properties.push({ kind: 'created', after });
   }
@@ -701,7 +729,8 @@ export class StandoffCatalogue {
     const next = { ...binding, block: placement.block };
     const state = this.#host.requireActiveTextBlock(next.block);
     const policy = this.#host.resolveAnnotationPolicy(header.type);
-    const after = prepareLocalMark(header, next, placement.anchor, state, policy);
+    const after = prepareLocalMark(header, next, placement.anchor,
+      gap => state.buffer.blockScalarGapToUtf16Gap(gap), policy);
     if (next.block === binding.block) {
       const before = state.properties.snapshotPropertyById(binding.key)!;
       const participant = plan.getOrAddBlockParticipant(state);

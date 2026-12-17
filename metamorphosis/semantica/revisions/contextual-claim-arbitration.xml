@@ -17,4 +17,13 @@
     <ensures>Registration confers no authority and eligibility does not itself establish admission. A context change can alter eligibility independently of registration or mounted lifetime. Withdrawal of authority can leave the underlying capability available for later eligible use.</ensures>
     <ensures>Preserve governing participation and Application authority and the domain-specific dispatch contract. Input modes and scoped publishers are one application under InteractionModeAuthority. Other domains require evidence and authority for their own application of the generic.</ensures>
   </assertion>
+  <assertion id="ScryProviderAndActivationIndependence"
+      concerns="concept:ContextualClaimArbitration concept:InteractionModeAuthority concept:ApplicationSovereignty concept:SemanticNonEntailment"
+      bearer="concept:InteractionModeAuthority"
+      modality="requirement">
+    <scope>Scry installations with a shared provider and independently admitted occurrence sessions. Authority is SCRY-RECOVERY-II-003, InputProviderRegistrationLifetime.</scope>
+    <when>Successive or concurrent Scry interactions enter an eligible mode in one owning Input Gateway.</when>
+    <ensures>Install the provider once for the owning Gateway. Each admitted session owns its own context and entered activation. Focus and the actual channel target establish applicability independently of mounted lifetime. Session retirement releases its frames. Provider withdrawal releases all of its own frames under the existing Gateway contract.</ensures>
+    <ensures>Retiring one session leaves independent eligible sessions and their shared registration available. Inactive keyboard claims leave neutral input eligible, even while an independent pointer target can operate.</ensures>
+  </assertion>
 </revision>

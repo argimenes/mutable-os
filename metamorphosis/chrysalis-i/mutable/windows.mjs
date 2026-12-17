@@ -28,6 +28,10 @@ export function createWindowManager(desk) {
         onClose: /** @type {(() => void) | undefined} */ (undefined),
         body,
         bounds: () => ({ ...bounds }),
+        /** Reapply the instrument's measured fit without changing activation. */
+        refit(next) {
+          setBounds({ ...next, z: bounds.z });
+        },
         label,
         setDepth(z) {
           front = Math.max(front, z);
@@ -77,11 +81,13 @@ export function createWindowManager(desk) {
     desk.append(element);
     windows.add(w);
     function setBounds(next) {
+      if (input.admitBounds && !input.admitBounds(next)) return;
       bounds = next;
       styleBounds(element, bounds);
     }
-    gesture(bar, element, () => bounds, setBounds, false);
-    gesture(resize, element, () => bounds, setBounds, true);
+    const placement = { admitBounds: input.admitBounds };
+    gesture(bar, element, () => bounds, setBounds, false, placement);
+    gesture(resize, element, () => bounds, setBounds, true, placement);
     element.addEventListener('pointerdown', () => input.activate?.(), true);
     element.addEventListener('focusin', (event) => {
       if (!event.isTrusted || !element.contains(element.ownerDocument.activeElement)) return;

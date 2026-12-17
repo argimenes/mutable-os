@@ -28,6 +28,7 @@ import type {
   PropertyChange,
   Registry,
   RuntimeAdmissionBaseline,
+  ReplacementAnnotationCommand,
   Splice,
   Work,
 } from '../sdk.ts';
@@ -39,6 +40,7 @@ import type { StandoffProperty } from '../sdk.ts';
 import { Properties } from './properties.ts';
 import { requireAdmittedAnchorKind, requireAdmittedPropertyValue } from './registry.ts';
 import { prepareSplitSegmentEdits } from './semantic-split.ts';
+import { segmentLogicalCharacters } from '../sdk/character-standoff.ts';
 
 import type { DocumentAuthority, Receipt } from '../sdk.ts';
 import { HistoryJournal } from './history-journal.ts';
@@ -306,7 +308,10 @@ export class DocumentWriter<Scope extends string | null = string> {
         dispatch: (command, revision, admitTargets) =>
           this.#atRevision(revision, () => {
             if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');
-            const { edit, property, changed } = this.#catalogue.prepareSemanticCommand(command);
+            const candidate = command.kind === 'replaceAndAnnotate'
+              ? this.#prepareReplacementWithAnnotation(command)
+              : { ...this.#catalogue.prepareSemanticCommand(command), prepared: undefined };
+            const { edit, property, changed, prepared } = candidate;
             if (admitTargets) {
               const blocks = [
                 edit.text!.state.ref.id,
@@ -314,7 +319,7 @@ export class DocumentWriter<Scope extends string | null = string> {
               ];
               admitTargets(Object.freeze(blocks));
             }
-            if (changed) this.#installAndPublishEdit(edit, 'semantic');
+            if (changed) this.#installAndPublishEdit(edit, 'semantic', prepared);
             return { revision: this.#revision, changed, property };
           }),
       }),
@@ -853,6 +858,72 @@ export class DocumentWriter<Scope extends string | null = string> {
         },
         prepared,
       };
+    }
+  }
+  /** Prepare one actor-admitted splice and its typed inserted extent as one Edit.
+   * Validate the source and both new seams using the one affected Block's text,
+   * then stage the ordinary splice, reject destructive effects, and add the
+   * Property's membership patch. For example, replacing a word inside a larger
+   * local formatting mark keeps that mark and installs the new Property before
+   * any listener can read the new wording. Admission failures precede installation. */
+  /* <site id="scry.prepare-native-replacement" contributes="assertion:FaithfulReferenceAuthorship assertion:DocumentReferentialIndependence"/> */
+  #prepareReplacementWithAnnotation(
+    command: ReplacementAnnotationCommand,
+  ) {
+    const state = this.#statesById.get(command.block);
+    if (!state) throw Error('Expected a local Text Block');
+    requireActiveTextState(state);
+    const { anchor, head, replacement, spec } = command;
+    const start = Math.min(anchor, head);
+    const end = Math.max(anchor, head);
+    if (!Number.isSafeInteger(anchor) || !Number.isSafeInteger(head) || start === end ||
+        typeof replacement !== 'string' || !replacement.length || !replacement.isWellFormed())
+      throw Error('Expected nonempty directed source and well-formed replacement');
+    this.#requireOrderedScalarRange(state, start, end);
+    const text = state.buffer.readWholeText();
+    const from = state.buffer.blockScalarGapToUtf16Gap(start);
+    const to = state.buffer.blockScalarGapToUtf16Gap(end);
+    this.#requireReplacementGraphemeBoundaries(text, from, to);
+    const splice = this.#planTextReplacement(state, { kind: 'replace', start, end, text: replacement });
+    if (!splice) {
+      return { ...this.#catalogue.prepareReplacementProperty(state, spec, {
+        start, end, scalarLength: state.buffer.scalarLength,
+      }), prepared: undefined };
+    }
+
+    const resultingText = text.slice(0, from) + replacement + text.slice(to);
+    this.#requireReplacementGraphemeBoundaries(resultingText, from, from + replacement.length);
+    for (const change of splice.edit.properties) {
+      if (change.kind === 'retired') throw Error('Replacement would retire an existing Property extent');
+    }
+    for (const hit of this.#catalogue.query(state.ref.id, { kind: 'intersect', start, end })) {
+      if (hit.header.owner.kind !== 'block' || hit.header.owner.block !== state.ref.id)
+        throw Error('Replacement would alter an extent owned outside this Block');
+    }
+    const inserted = splice.edit.splice.insertedScalars;
+    const annotation = this.#catalogue.prepareReplacementProperty(state, spec, {
+      start, end: start + inserted, scalarLength: state.buffer.scalarLength - (end - start) + inserted,
+    });
+    // Reanchoring surviving extents has no catalogue effects. Retirements have
+    // been refused above. Install the new typed membership exactly once instead
+    // of using the legacy fallback that gives new marks a boolean true value.
+    return {
+      property: annotation.property,
+      changed: true,
+      prepared: splice.prepared,
+      edit: { ...annotation.edit, text: {
+        ...splice.edit,
+        properties: [...splice.edit.properties, ...annotation.edit.text.properties],
+      } },
+    };
+  }
+  /** Refuse either UTF-16 seam when it falls inside a logical grapheme in this
+   * exact text image. The ordinary SDK's character segmentation owns the policy. */
+  #requireReplacementGraphemeBoundaries(text: string, from: number, to: number) {
+    const graphemes = segmentLogicalCharacters(text);
+    for (const unit of [from, to]) {
+      if (unit !== text.length && graphemes.containing(unit)?.index !== unit)
+        throw Error('Replacement range must meet legal grapheme boundaries');
     }
   }
   /** Install admitted text, relationships and Properties before advancing history.

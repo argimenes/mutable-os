@@ -816,7 +816,8 @@ footer {
   .annotation-dial { animation: none; }
 }
 
-/* Contextual Scry borrows the menu's top layer and the measured viewport box. */
+/* The same Scry controls can use compact contextual placement or a titled Window.
+   Keep confirmation visible while the candidate region absorbs available space. */
 .scry-passage {
   position: fixed;
   pointer-events: auto;
@@ -837,6 +838,32 @@ footer {
 /* Preserve action and field sizes. Give the candidates the remaining height
    inside the measured fit, with panel overflow for unusually tight states. */
 .scry-passage > :not(.scry-candidates) { flex-shrink: 0; }
+.scry-passage[data-hosted="true"] {
+  position: static;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.scry-passage[data-hosted="true"] .scry-candidates { flex: 1 1 86px; max-height: none; align-content: start; }
+.scry-passage[data-hosted="true"] .scry-heading { display: none; }
+.scry-passage[data-compact="true"] .scry-candidates { min-height: 36px; }
+.scry-passage .scry-toolbar select { min-width: 0; max-width: 100%; }
+.scry-passage .scry-commandbar { align-items: center; }
+.scry-passage .scry-commandbar .scry-field { display: flex; align-items: center; gap: 7px; }
+.scry-passage[data-compact="true"] > .scry-actions:last-child {
+  position: sticky;
+  bottom: -12px;
+  padding-block: 5px;
+  background: var(--surface);
+}
+.scry-passage .scry-detail, .scry-passage .scry-replacement {
+  max-height: 5em;
+  overflow: auto;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
 .scry-passage [hidden] { display: none; }
 .scry-passage p { margin: 0; }
 .scry-passage p:empty { display: none; }
@@ -857,6 +884,7 @@ footer {
   padding: 5px 7px;
 }
 .scry-passage .scry-candidate[aria-pressed="true"] { color: var(--ink); background: #dce6d5; border-color: #768970; }
+.scry-passage .scry-candidate[data-highlighted="true"] { border-color: #768970; }
 .scry-passage .scry-candidate-kind, .scry-passage .scry-coverage { font-size: 11px; }
 .scry-passage .scry-description { font-size: 12px; }
 .scry-passage :focus-visible { outline: 2px solid #7961a8; outline-offset: 1px; }

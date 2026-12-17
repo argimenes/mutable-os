@@ -3,10 +3,14 @@
  * [Captured invocation](../../ontology/glossary.md#term-captured-invocation) supplies the original source and authority. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import Database from 'better-sqlite3';
 import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
 import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createGraphGateway, graphCreateEntity, graphWrite } from '../mutable/graph-gateway.mjs';
 import { createScryRecovery, confirmScryMention } from '../mutable/providers/scry-operations.mts';
+import { installScryInputProvider } from '../mutable/providers/scry-input.mts';
+import { observeLiveEntityMembership } from '../mutable/document-gateway.mts';
+import { canonicalEntityPage } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 
 const cabinet = 'b6850bc3-715c-4317-a0be-3da0cd37c024';
 const id = '95d85643-549a-4bf1-999d-6dd217dc3872';
@@ -90,4 +94,69 @@ test('settled unconfirmed abandonment releases only matching local recovery', as
   await recovery.submit(successor, async () => record);
   assert.equal(recovery.abandon(unconfirmed), false);
   assert.equal(recovery.read(cabinet).request, successor);
+});
+
+test('one Scry installation routes two eligible sessions and releases only the closing session', () => {
+  const desktop = new AbortController(), first = new AbortController(), second = new AbortController();
+  const provider = installScryInputProvider(desktop.signal);
+  const observed = [];
+  const left = provider.open(first.signal, mode => { observed.push(['left', mode]); return 'consume'; });
+  const right = provider.open(second.signal, mode => { observed.push(['right', mode]); return 'consume'; });
+  const enter = { key: 'Enter' };
+  left.enter('query');
+  right.enter('command');
+  assert.equal(left.route(enter), true);
+  assert.equal(right.route(enter), true);
+  left.enter('command');
+  first.abort();
+  assert.equal(left.route(enter), false);
+  assert.equal(right.route(enter), true);
+  desktop.abort();
+  assert.equal(right.route(enter), false);
+  assert.deepEqual(observed, [['left', 'query'], ['right', 'command'], ['right', 'command']]);
+});
+
+test('live membership projects each admitted header once and retains qualified coverage', () => {
+  let headers = 0;
+  const distinct = observeLiveEntityMembership({ semantics: { headers() {
+    headers++;
+    return [{ value: target }, { value: id }, { value: null }, { value: { ...target, cabinet: id } }];
+  } } }, cabinet, true);
+  assert.ok(headers >= 1);
+  assert.deepEqual(distinct.targets, [target]);
+  assert.equal(distinct.inspected, 4 * headers);
+  assert.equal(distinct.unsupported, 2 * headers);
+});
+
+test('canonical scope filters before pagination and binds continuation to the SQL observation', () => {
+  const db = new Database(':memory:');
+  try {
+    db.exec(`
+      CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,revision INTEGER,description TEXT,deletedUtc TEXT);
+      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
+      INSERT INTO Entity VALUES
+        ('a','Ángel','ángel','Person',0,'Named',null),
+        ('b','Beatriz','beatriz','Person',0,'Aliased',null),
+        ('c','Catarina','catarina','Person',0,'Unmatched',null),
+        ('d','Ángel','ángel','Person',0,'Outside the member set',null);
+      INSERT INTO EntityAlias VALUES ('x','b','Ángel','ángel','imported'),('y','c','Ángel','ángel','observed');
+    `);
+    const request = { connection: 'cabinet-reader-1', term: 'A\u0301NGEL', field: 'name-or-alias',
+      match: 'exact', sort: 'name', members: ['a','b','c','missing'], limit: 1 };
+    const first = canonicalEntityPage(db, request);
+    assert.equal(first.total, 2);
+    assert.equal(first.unresolved, 1);
+    assert.equal(first.rows[0].id, 'b');
+    assert.deepEqual(first.rows[0].forms, [{ kind: 'alias', wording: 'Ángel', origin: 'imported' }]);
+    const second = canonicalEntityPage(db, { ...request, after: first.next });
+    assert.equal(second.rows[0].id, 'a');
+    assert.deepEqual(second.rows[0].forms, [{ kind: 'name', wording: 'Ángel' }]);
+    assert.throws(() => canonicalEntityPage(db, { ...request, connection: 'cabinet-reader-2', after: first.next }), { code: 'changed' });
+    assert.throws(() => canonicalEntityPage(db, { ...request, members: ['a','b'], after: first.next }), { code: 'changed' });
+    db.prepare('UPDATE Entity SET revision=1 WHERE guid=?').run('b');
+    assert.throws(() => canonicalEntityPage(db, { ...request, after: first.next }), { code: 'changed' });
+    assert.equal(canonicalEntityPage(db, { ...request, term: '%', match: 'contains' }).total, 0);
+  } finally {
+    db.close();
+  }
 });

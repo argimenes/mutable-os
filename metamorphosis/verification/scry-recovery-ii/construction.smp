@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Native gaps count Unicode scalars from the start of one Text Block at capture.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Host Window bounds count CSS pixels from the Desktop origin. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="ScryRecoveryII-ConstructionResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-II-003"
+    phase="construction-and-qualification-review">
+  <semanticate:baseline role="accepted-phase-i-main" revision="2013275cc0e94341afde1b88a68fdd438d7d6dde"/>
+  <semanticate:baseline role="approved-requirements" revision="0b6ca561293ace6683e577d035f7dbedfb4fbb25"/>
+  <semanticate:baseline role="approved-design" revision="fce191b552d50a11b4745bbb9b7209e7dcdf2328"/>
+  <semanticate:acknowledgement id="ScryRecoveryII-ConstructionAuthority" inResponseTo="SCRY-RECOVERY-II-003">
+    <semanticate:authority>Local and remote main, the pinned documentary design and the annotated Phase I tag were verified before construction. The commission grants Human Approval II, the stated owner-side changes and two stock Chrome journeys with focused owner controls. The shared provider clarification applies at the installed Gateway lifetime. Commission SHA-256 06cc5fadbbb460bd8ecaed259b2c843790411321261dc88e8de2ab0c2bb3bf96.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/construction.md"/>
+  </semanticate:acknowledgement>
+
+  <algorithmica:expression id="ScryII-ResidentNativeAuthoring" phase="AS-BUILT" role="native-admission-and-publication">
+    <algorithmica:notation><![CDATA[
+Workstation ConfirmReplacement(source, nomination, preview, authorialGeneration):
+    obtain detached exact Cabinet Entity; check identity, generation, occurrence and source
+    different plain name → refresh preview, clear designated action, await fresh confirmation
+    equal source wording → admitted annotation-only Link
+    changed wording → Flint occurrence borrows one native lease, sends source + spec
+
+Lease.replaceAndAnnotate(source, text, propertySpec):
+    require source owner, exact epoch, revision and live interaction
+    clone plain command; native owner stages authorized one-Block transaction
+    verify target edit grant and interaction again immediately before installation
+
+Document.prepareReplacementWithAnnotation:
+    read one prospective Block image; require source and inserted grapheme seams
+    prepare ordinary text splice and exceptional surviving anchors
+    refuse a planned retirement or a changed Document-owned extent in the cut
+    stage typed Property identity and binding at prospective scalar length
+    combine local text/anchor effects and the new membership patch
+    install through existing Edit and History journal, then publish once
+    undo/redo → same history unit, independent Cabinet acknowledgement
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="checked lease and staged native writer" status="as-built" ref="construction.md#native-replacement-and-link"
+        meaning="A pre-install rejection leaves both effects absent. The owner handles fatal installation faults under the existing sealed-owner policy."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="ScryII-CandidateResidency" phase="AS-BUILT" role="read-timeline">
+    <algorithmica:notation><![CDATA[
+search intent → new detachable generation + abort old
+    Cabinet → admitted pinned KnowledgeReader
+    Live → if observation absent, check captured source and demand typed headers once
+        → qualify references, keep distinct detached local targets and partial coverage
+        → reuse set across term, field, sort and page
+        → zero eligible targets returns empty with independent coverage
+
+candidate query → Graph ticket → Cabinet host → local checked target IDs
+    lock read snapshot; bind optional JSON membership predicate
+    one SQLite read observes total, unresolved independent of term, ordered page and forms
+    issue continuation bound to Graph connection, SQL change stamp, member set and predicates
+    → shared Graph delivery fence → exact occurrence and active request checks
+    → one detached visible page
+obsolete cursor → restart visibly; withdrawn source → cancel reads and release observation
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="Document and Graph owners" status="as-built" ref="construction.md#candidate-read-and-live-membership"
+        meaning="Live set follows unsaved native authored references. Canonical Graph matches and pinned saved references remain independent evidence."/>
+  </algorithmica:expression>
+
+  <algorithmica:expression id="ScryII-PhysicalInputAndHandoff" phase="AS-BUILT" role="scope-and-lifetime">
+    <algorithmica:notation><![CDATA[
+Desktop install → one Scry provider in the existing InputGateway primitive
+    → session A and session B get distinct addressed scopes
+session enter Query or Command → active frame carries one session
+    route local keyboard packet through active frame; actual focus and IME gate disposition
+    Query Enter with highlighted row → nomination
+    Command Enter from command target with designation → one named action
+    eligible native button → one native activation path
+    source or session retirement → leave this frame
+    Desktop disposal → withdraw provider and all its remaining entries
+
+context command → one checked source offer from Flint publication
+    → request physically visible exact source fragments
+    → mounted hosted Window before retiring temporary menu, or compact menu presenter
+    → host pointer capture independently admits safe move/resize previews and commits
+source retire → release preview, frames, candidate interests and presentation
+    → keep already submitted Graph receiver until receipt is detached
+    → fresh eligible source and explicit Link to reuse confirmed Entity
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="shared provider, occurrence, input route and optional Window" status="as-built" ref="construction.md#window-and-input-ownership"
+        meaning="The same installed provider handles independently eligible sessions. Logical source and authorial state survive safe cosmetic placement changes."/>
+  </algorithmica:expression>
+
+  <semanticate:proposal id="ScryRecoveryII-ConstructionReview" inResponseTo="RoadmapAndAcceptanceBoundary">
+    <semanticate:outcome>Review the implemented and qualified Workstation at the executable and evidence pins of the pushed construction review. Preserve the separately accepted Phase I checkpoint and later repertoire gates.</semanticate:outcome>
+    <semanticate:bind ref="assertion:ReconcileEligibleRegisteredClaims"/>
+    <semanticate:bind ref="assertion:ScryProviderAndActivationIndependence"/>
+    <semanticate:bind ref="assertion:UncertainMutationContinuity"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/construction.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/workstation.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/input-correspondence.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-ii/specimen.html"/>
+  </semanticate:proposal>
+
+  <semanticate:review-request id="ScryRecoveryII-HumanApprovalIII" inResponseTo="RoadmapAndAcceptanceBoundary" authority="HumanArchitect">
+    <semanticate:scope>Decide acceptance of this Phase II executable and its qualified scope, and separately authorise any consolidation of that accepted result. Phase III and other separately gated work retain their own authority.</semanticate:scope>
+  </semanticate:review-request>
+</semanticate:response>

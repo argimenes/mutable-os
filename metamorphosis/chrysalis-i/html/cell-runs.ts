@@ -75,6 +75,12 @@ const wordContextScalars = 128;
 let words: Intl.Segmenter | undefined;
 let sentences: Intl.Segmenter | undefined;
 
+/** Share the word-like segmentation policy with logical native motion. No
+ * Cells or geometry are read until a Measure consumer asks for them. */
+export function segmentLogicalWords(text: string): Intl.Segments {
+  return (words ??= new Intl.Segmenter('und', { granularity: 'word' })).segment(text);
+}
+
 /** Read only the requested source and produce a list of runs, or refuse the entire
  * image if a Cell is unmeasurable. The supplied reader owns this Measure turn.
  *
@@ -99,10 +105,9 @@ export function readMeasuredCellRuns(
   const to = targeted ? Math.min(editor.length, request.gap + wordContextScalars) : editor.length;
   const text = targeted ? editor.readRange(from, to) : editor.read();
   const originUnit = from ? editor.unitAt(from) : 0;
-  const segmenter = request.kind === 'sentences'
-    ? (sentences ??= new Intl.Segmenter('und', { granularity: 'sentence' }))
-    : (words ??= new Intl.Segmenter('und', { granularity: 'word' }));
-  const segments = segmenter.segment(text);
+  const segments = request.kind === 'sentences'
+    ? (sentences ??= new Intl.Segmenter('und', { granularity: 'sentence' })).segment(text)
+    : segmentLogicalWords(text);
   let selected: Iterable<Intl.SegmentData> = segments;
   if (targeted) {
     const unit = editor.unitAt(request.gap) - originUnit;
