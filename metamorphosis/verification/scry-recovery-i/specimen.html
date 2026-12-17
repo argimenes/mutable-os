@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scry Recovery I · Mutable Classic specimen</title>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Instrument: the Scry panel scoped to the underlying Flint occurrence.
+     Absolute mock-up positions are CSS pixels measured from the stock desktop origin. -->
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #383a36; background: #ebe9e4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .desktop {
+    position: relative; width: 1250px; height: 925px; overflow: hidden;
+    background: url('../mutable-classic-i/classic-native-selection.png') no-repeat 0 0 / 1500px 960px;
+  }
+  .page {
+    position: absolute; inset: 212px 22px 40px 278px; background: #f8f6f5;
+    padding: 15px 21px;
+  }
+  .page h1 { margin: 0 0 47px; font: 25px Georgia, serif; }
+  .passage { margin: 0 36px; font: 20px/1.63 Georgia, serif; max-width: 700px; }
+  .passage p { margin: 0 0 13px; }
+  .captured { padding: 1px 2px; background: #dce8e0; border-bottom: 2px solid #688b7f; color: inherit; }
+  .filename { position: absolute; top: 109px; left: 108px; background: #f5f4f1; font-size: 12px; padding: 2px 4px; }
+  .tree-file { position: absolute; top: 254px; left: 122px; background: #f5f4f1; font: 12px system-ui, sans-serif; }
+  .panel {
+    position: absolute; left: 485px; top: 373px; width: 390px; background: #fdfcf9;
+    border: 1px solid #c5c2bb; border-radius: 9px; box-shadow: 0 10px 24px #34393418;
+    padding: 16px; font-size: 13px;
+  }
+  .panel h2 { font: 600 18px Georgia, serif; margin: 0 0 12px; }
+  .source { margin: 0 0 14px; display: flex; align-items: baseline; gap: 10px; }
+  .source strong, .field, .result-name { font-weight: 600; }
+  .source q { font: 17px Georgia, serif; }
+  .field { display: block; margin: 0 0 5px; }
+  .search, .text, textarea {
+    width: 100%; background: #fffefa; color: #383a36; font: 14px system-ui, sans-serif;
+    border: 1px solid #c5c2bb; border-radius: 5px; padding: 8px 10px;
+  }
+  .search:focus, .text:focus { border-color: #55766a; outline: 2px solid #55766a55; outline-offset: 1px; }
+  .summary { font-size: 12px; color: #52635a; margin: 11px 0 7px; }
+  .candidate { display: flex; gap: 8px; align-items: start; padding: 8px; border: 1px solid #ccc9c2; border-radius: 6px; line-height: 1.42; }
+  .candidate + .candidate { margin-top: 6px; }
+  .candidate.selected { background: #e6eee9; border-color: #769589; }
+  .candidate input { margin: 3px 0 0; accent-color: #46685b; }
+  .candidate small { display: block; color: #4e5f56; }
+  .actions { display: flex; gap: 8px; align-items: center; justify-content: end; margin-top: 14px; }
+  .actions button, .actions a { font: 600 13px system-ui, sans-serif; border-radius: 5px; padding: 7px 10px; }
+  .actions button { border: 1px solid #bfcbc3; background: #f6f4f0; color: #383a36; }
+  .actions .primary { background: #43695c; border-color: #43695c; color: #fff; }
+  .actions a { margin-right: auto; color: #3f6356; padding-left: 0; }
+  .draft-field { display: block; margin-top: 10px; }
+  textarea { height: 56px; resize: none; }
+  .notice { margin: 11px 0 0; font-size: 12px; color: #52635a; }
+  #create { display: none; }
+  #create:target { display: block; }
+  #create:target ~ #link { display: none; }
+</style>
+</head>
+<body>
+<main class="desktop" aria-label="Proposed contextual Scry presented over the stock Mutable Classic Flint desktop">
+  <div class="page">
+    <h1>Correspondence.ink</h1>
+    <div class="passage">
+      <p>At dusk <mark class="captured">he</mark> set the letter beside the ledger.</p>
+      <p>The steward placed the seal and the account book together.</p>
+      <p>In the morning, the courier took the packet to Florence.</p>
+    </div>
+  </div>
+  <span class="filename">Correspondence.ink <small>Route assigned</small></span>
+  <span class="tree-file">Correspondence.ink</span>
+  <section class="panel" id="create" aria-labelledby="create-title">
+    <h2 id="create-title">Create Entity</h2>
+    <p class="source"><strong>Selected passage</strong> <q>he</q></p>
+    <p class="summary">Search “Leonardo” · Studio Cabinet</p>
+    <label class="draft-field"><span class="field">Preferred name</span><input class="text" value="Leonardo Morelli"></label>
+    <label class="draft-field"><span class="field">Description <small>(optional)</small></span><textarea>Courier mentioned in the workshop accounts.</textarea></label>
+    <p class="notice">Creates an Entity in Studio Cabinet and links the selected wording.</p>
+    <div class="actions"><a href="#link">Back to results</a><button type="button">Cancel</button><button type="button" class="primary">Create and Link</button></div>
+  </section>
+  <section class="panel" id="link" aria-labelledby="link-title">
+    <h2 id="link-title">Scry</h2>
+    <p class="source"><strong>Selected passage</strong> <q>he</q></p>
+    <label><span class="field">Search Entities</span><input class="search" value="Leonardo"></label>
+    <p class="summary">2 matches in Studio Cabinet</p>
+    <label class="candidate selected"><input type="radio" name="entity" checked><span><span class="result-name">Leonardo</span><small>Person · Painter and workshop master</small><small>Alias Leonardo da Vinci · ID …8f14</small></span></label>
+    <label class="candidate"><input type="radio" name="entity"><span><span class="result-name">Leonardo</span><small>Person · Merchant in the Florentine ledger</small><small>ID …6b32</small></span></label>
+    <div class="actions"><a href="#create">Create Entity…</a><button type="button">Cancel</button><button type="button" class="primary">Link</button></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: ../../ontology/glossary.md#term-captured-invocation.
+     Occurrence: ../../ontology/glossary.md#term-occurrence.
+     Uncertain write: ../../ontology/glossary.md#term-uncertain-write. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="ScryRecoveryI-DesignResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-I-002" phase="design-review">
+  <semanticate:baseline role="verified-local-and-remote-main" revision="97412337ba7eff5f71f131a5291962d7f09f150a"/>
+  <semanticate:baseline role="prior-native-link-and-supersession-evidence" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b"/>
+  <semanticate:baseline role="role-admission-and-equivalent-receipt-evidence" revision="29b1f66f8be007a3678bf683844f81f10887b61b"/>
+  <semanticate:acknowledgement id="ScryRecoveryI-DesignAuthority" inResponseTo="HumanApprovalI">
+    <semanticate:authority>SCRY-RECOVERY-I-002 approves the reported interpretation with Create and Link in the first slice and canonical creation independent of CARDex. Commission SHA-256 9200469888ad29548fc1c76a501fe38813ce799db4c42c06a2fe90da634b4ded.</semanticate:authority>
+    <semanticate:record>The original local interpretation is ScryRecoveryI-RequirementsResponse, inResponseTo SCRY-RECOVERY-I-001, inspected at 97412337ba7eff5f71f131a5291962d7f09f150a. Its local export was unavailable to the independent reviewer. The package now carries that exact export, SHA-256 d40a92567387d944d5aa5660fc5a106b48a6415d8258c514e575534c02e41ebb. The later commission supplies the amended scope.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/requirements-response.smp"/>
+  </semanticate:acknowledgement>
+  <algorithmica:expression id="ScryRecoveryI-PinnedSources" phase="AS-IS" role="caller-and-authority">
+    <algorithmica:notation><![CDATA[
+Flint Link Entity… → captured callback → Scry candidate offer
+    choose available qualified row → Flint.writeInkRange → Document dispatch.
+
+Scry standalone Link:
+    captured passages + target + choice generation
+      → resolveAuthoringEntity
+      → recheck candidate generation and selected passage set
+      → passageSource.link → one Property across the chosen extents.
+
+Scry stock acquisition → graphRead.
+CARDex stock acquisition → authenticated graphWrite → EntityWriter.
+EntityWriter.write('entities', immutable request, condition):
+    pin role and Cabinet activation
+      → acquire host ticket and carry original participation interval
+      → host checks ticket and participation
+      → canonical writer admits new operation or returns equivalent original receipt.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="Flint and Scry" status="source-verified" ref="../../chrysalis-i/mutable/providers/flint-context-menu.mts#L223" meaning="The candidate callback currently crosses the write boundary. Standalone Scry already owns a deliberate existing-Entity confirmation."/>
+    <algorithmica:annotation scope="Graph roles" status="source-verified" ref="../../chrysalis-i/mutable/app.mjs#L83" meaning="GatewayParticipationAuthority. CARDex is an authorised caller. The existing composition denies Scry the writer role."/>
+    <algorithmica:annotation scope="host and receipt" status="source-and-prior-evidence" ref="../../chrysalis-i/host/cabinet-knowledge.mjs#L346" meaning="VerticalAttributedCommitmentContinuity and UncertainMutationContinuity keep the pinned role, origin and operation receipt distinct from a current form."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ScryRecoveryI-RelationalDesign" phase="TO-BE" role="eligibility-and-evidence">
+    <algorithmica:notation><![CDATA[
+nominated(i, key, g) :-
+    explicit_row_choice(i, key, g),
+    eligible_offer(i, key, g, admitted_reader_scope).
+
+link_admissible(i, capture, key, intent) :-
+    explicit_link_intent(i, capture, key, intent),
+    current_occurrence_revision_and_authority(capture),
+    same_live_authorial_intent_after_wait(i, intent),
+    verified_current_exact_key(key).
+
+mention_authored(m, span, key) :-
+    acknowledged_document_commit(m, span, key).
+
+created_entity(key, receipt) :-
+    confirmed_canonical_graph_outcome(key, receipt).
+
+nominated(i, key, g)          ⇏ mention_authored(_, _, key)
+created_entity(key, receipt)  ⇏ mention_authored(_, _, key)
+equal_name(a, b)              ⇏ equal_qualified_identity(a, b)
+empty_observed_page(query)    ⇏ no_existing_entity(query)
+saved_native_mention(m)       ⇏ currently_indexed_coverage(m)
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="nomination and admission" status="proposed" ref="../../semantica/revisions/emergence-iib-final.xml#FaithfulReferenceAuthorship" meaning="These are evidence conditions. They make authorial commitment separate from search, nomination and Graph creation."/>
+    <algorithmica:annotation scope="non-entailments" status="proposed" ref="../../semantica/entities.xml#SemanticNonEntailment" meaning="A detached reference, a visible label, and the index each have their own identity or coverage proof."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ScryRecoveryI-ScopedCreationCadence" phase="TO-BE" role="pipeline-and-temporal">
+    <algorithmica:notation><![CDATA[
+T0 explicit authoring invocation:
+    original Flint capture + borrowing scope
+      → launch scoped Scry authoring on original publication
+      → one eligible contextual surface and one bounded reader interest.
+
+T1 explicit Create and Link:
+    freeze Cabinet + Entity ID + operation ID + origin + draft fields + expected absence
+      → admit creation-only projection of existing writer
+      → submit once and await independent Graph outcome.
+
+T2 settle Graph:
+    confirmed(key, receipt):
+      retain detached receipt before checking the old source or intent
+      if that offer is live: ordinary Link(capture, key, intent)
+      else: expose created Entity for a fresh explicit Link
+    refused: report no creation and reason
+    unconfirmed: recover by exact equivalent retry; offer Link deliberately on recovery
+
+T3 ordinary Link:
+    verify current qualified key → revalidate capture, intent and writer grant
+      → admit one native Mention → report actual result and return eligible focus;
+    refused native link after confirmed creation preserves the Graph receipt.
+
+controls:
+    query or row changes expire superseded offers
+    A→B→A never restores the earlier confirmation generation
+    dismissal clears source capabilities, preview and presentation
+    an already submitted Graph operation can still settle into detached recovery
+    ordinary Save and saved index publication have their own cadence
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="T0" status="proposed" ref="../../chrysalis-i/mutable/providers/context-menu.mts#L300" meaning="ContextMenuInvocationIdentity and ContextMenuScopedLifetime preserve exact authority and the existing single contextual child."/>
+    <algorithmica:annotation scope="T1 T2" status="proposed" ref="../../semantica/revisions/persistence-iia.xml#UncertainMutationContinuity" meaning="Reuse the exact EntityWriter contract and immutable equivalent retry. Application presentation may retire before settlement."/>
+    <algorithmica:annotation scope="T3" status="proposed" ref="../../semantica/revisions/emergence-iib-final.xml#DocumentReferentialIndependence" meaning="The Document writer admits the exact native reference. A Graph outcome, native Save and index publication each have independent evidence."/>
+  </algorithmica:expression>
+  <semanticate:proposal id="ScryRecoveryI-ProposedDesign" inResponseTo="DesignReviewScope">
+    <semanticate:outcome>Use the existing Flint contextual child with a bounded launch of the Scry authoring registration. Expose an explicit creation-only projection of the existing Cabinet writer to that authenticated definition. Keep one pending or incomplete detached creation outcome per Cabinet during the Desktop session. The stock side-by-side specimen shows visible source wording, independent editable search, candidate identity, explicit Link and the canonical creation draft.</semanticate:outcome>
+    <semanticate:record>The design includes a timeline and ordinary integration sites, describes per-stage work and retirement, and proposes only documentary Roadmap wording. Near-term follow-on stages are range adjustment, atomic Replace and Link, secondary round and square bracket gestures, then reviewed independent Mentions.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/existing-link.png"/>
+    <semanticate:artifact path="metamorphosis/verification/scry-recovery-i/create-and-link.png"/>
+  </semanticate:proposal>
+  <semanticate:proposal id="ScryRecoveryI-ProposedBudget" inResponseTo="QualificationBudgetProposal">
+    <semanticate:outcome>One stock disposable-Cabinet journey for existing Link, Create and Link and confirmed creation with stale-source refusal. Use focused controls for superseded confirmation and narrow role admission. Reuse existing equivalent-retry and origin-retirement evidence, with a single bounded Scry handoff control only if separately authorised and needed after design. No new witness is claimed.</semanticate:outcome>
+    <semanticate:witness ref="evidence:EmergenceIIICCardexChrome" revision="29b1f66f8be007a3678bf683844f81f10887b61b" locator="../emergence-iii-c/report.md#qualification"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="ScryRecoveryI-HumanApprovalII" inResponseTo="SCRY-RECOVERY-I-002" authority="HumanArchitect">
+    <semanticate:record>Decide the contextual launch and placement, explicit create-only Graph permission, receipt recovery for the current Desktop session and the first-slice interaction. Consider the submitted qualification budget separately. Construction and qualification follow their explicit approvals.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>

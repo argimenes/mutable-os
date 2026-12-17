@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Captured invocation: metamorphosis/ontology/glossary.md#term-captured-invocation.
+     Occurrence: metamorphosis/ontology/glossary.md#term-occurrence.
+     Cell Run: metamorphosis/ontology/glossary.md#term-cell-run. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    xmlns:algorithmica="urn:mutable:algorithmica:experimental:1"
+    id="ScryRecoveryI-RequirementsResponse" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="HumanArchitect" inResponseTo="SCRY-RECOVERY-I-001"
+    phase="requirements-interpretation">
+  <semanticate:baseline role="verified-local-and-remote-main" revision="97412337ba7eff5f71f131a5291962d7f09f150a"/>
+  <semanticate:baseline role="accepted-cell-run-executable" revision="14906fb9383938df6c6bc134c512ef78a61f6c44"/>
+  <semanticate:acknowledgement id="ScryRecoveryI-Receipt" inResponseTo="SCRY-RECOVERY-I-001">
+    <semanticate:authority>The commission authorises a source-led requirements interpretation and a proposed qualification budget. Commission SHA-256 8c5091fd219da556de0cc5f4bfa7e6a7c193679701d1978b5647c609a8498d47.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="ScryRecoveryI-Reading" inResponseTo="SCRY-RECOVERY-I-001">
+    <semanticate:meaning>Select an exact passage in Flint and invoke Link Entity. A quiet contextual Scry keeps the passage visible while the author edits a separate search query, compares candidates and explicitly links the chosen Entity. Selecting “he”, searching “Leonardo” and linking the intended person leaves “he” in the native Document. A successful link is an undoable Document edit. Its durable checkpoint is the author's normal Save, and saved discovery follows independent indexing.</semanticate:meaning>
+    <semanticate:meaning>The commissioned obligations are faithful identity, separate wording and query, deliberate authoring, honest coverage and preservation of source, focus, IME and history. The initial recommendations below are product choices for approval. Historically useful gestures, authoring modes and reviewed batches provide independent evidence of user intent.</semanticate:meaning>
+    <semanticate:record>Scry authors semantic connections. Linked Entity References shows and navigates existing local references and already offers explicit Link and Brush actions. CARDex inspects and administers canonical Entities independently of a passage. The shelved Pivot would explore an established Mention in its active Document.</semanticate:record>
+  </semanticate:interpretation>
+  <semanticate:assessment id="ScryRecoveryI-Reuse" inResponseTo="RecoverNotReinvent" disposition="already-satisfied">
+    <semanticate:obligation>Reuse existing lookup, passage capture, occurrence preview and native authoring for the single-range journey.</semanticate:obligation>
+    <semanticate:basis>Stock Scry offers literal, Entity and action lookup, cancellable requests, selected passage preview, exact candidate recheck on its own Link path and guarded authoring. Flint already hands Link Entity to the detached candidate offer. Ordinary scalar GUIDs resolve in their admitted Cabinet. Structured qualified targets retain their explicit scope. The existing writer installs the reference.</semanticate:basis>
+    <semanticate:bind ref="assertion:ScryQuerySelectionIndependence"/>
+    <semanticate:bind ref="assertion:FaithfulReferenceAuthorship"/>
+    <semanticate:bind ref="assertion:SemanticReferentIdentity"/>
+    <semanticate:bind ref="assertion:DocumentReferentialIndependence"/>
+    <semanticate:witness ref="evidence:EmergenceIIBFinalProduction" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b" locator="metamorphosis/verification/emergence-iib-final/report.md#qualification"/>
+    <semanticate:witness ref="evidence:EmergenceIIBFinalFocused" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b" locator="metamorphosis/semantica/evidence.xml#EmergenceIIBFinalFocused"/>
+    <semanticate:record>Source at the verified baseline: metamorphosis/chrysalis-i/mutable/instruments.mjs#L19, metamorphosis/chrysalis-i/mutable/semantic-authoring.mjs#L12, metamorphosis/chrysalis-i/extensions/edition-context.mts#L282, metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts#L223. The older evidence establishes linking, native history, Save, reopen, identity and A-to-B-to-A protection at its own pin.</semanticate:record>
+  </semanticate:assessment>
+  <semanticate:assessment id="ScryRecoveryI-Change" inResponseTo="AuthoringExperienceForInterpretation" disposition="change-needed">
+    <semanticate:obligation>Make the ordinary contextual Link journey deliberate, disambiguating and locally scoped.</semanticate:obligation>
+    <semanticate:basis>The stock candidate rows show only a name and choosing a row on Flint's handoff invokes its writer callback. The separate Scry Link action already verifies the live referent after a wait and checks choice generation and passage set. Reuse that commitment behaviour in the contextual journey. The reader already exposes detached kind, aliases, description, qualified identity and page coverage. Present the useful returned fields and distinguish no results in this scope, further pages and unavailable acquisition. Opening the ordinary Scry panel starts literal mode, whose search reads the logical Text Blocks of the Document. An Entity-linking journey can start on Entity search and leave passage search to explicit demand.</semanticate:basis>
+    <semanticate:bind ref="assertion:ContextMenuInvocationIdentity"/>
+    <semanticate:bind ref="assertion:ContextMenuScopedLifetime"/>
+    <semanticate:bind ref="assertion:SavedEntityCorpusDiscovery"/>
+    <semanticate:record>See metamorphosis/chrysalis-i/mutable/instruments.mjs#L66, #L135 and #L168, metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts#L223, metamorphosis/chrysalis-i/mutable/knowledge-contracts.mts#L54 and #L157, and metamorphosis/chrysalis-i/extensions/edition-context.mts#L389. Source at this baseline uses the latest literal term in both expansion actions, refining the earlier reference-reconciliation description.</semanticate:record>
+  </semanticate:assessment>
+  <semanticate:assessment id="ScryRecoveryI-CreateAndReplace" inResponseTo="SeparateCommitments" disposition="investigate">
+    <semanticate:obligation>Set the first release boundary for Entity creation, canonical-name replacement and range adjustment.</semanticate:obligation>
+    <semanticate:basis>Recommend existing-Entity Link as the smallest first release. Prefer Create then Link as the next explicit workflow, or stage it within the same release if essential. Use the existing canonical EntityWriter contract and preserve the confirmed creation receipt if the passage changes. After uncertain delivery, recovery belongs to the same operation ID and exact request. CARDex already shows that mechanism. A single combined user gesture is possible in principle and would still have two independently reported outcomes. The reviewed Scry/Flint path only links existing Entities. Before Replace and Link, establish a single Document action for text and reference, its range and overlap rules, and its one-step Undo. Use native reselection first. Investigate later bounded grapheme or word-boundary adjustment without physical reads for linguistic work. Use Cell Run only when a requested measured preview needs that detached image.</semanticate:basis>
+    <semanticate:bind ref="assertion:UncertainMutationContinuity"/>
+    <semanticate:bind ref="assertion:CharacterBoundaryCoherence"/>
+    <semanticate:bind ref="assertion:EffectivePresentationEconomy"/>
+    <semanticate:record>See metamorphosis/chrysalis-i/mutable/knowledge-contracts.mts#L199, metamorphosis/chrysalis-i/mutable/cardex.mjs#L195, metamorphosis/chrysalis-i/sdk/standoff.ts#L73, metamorphosis/chrysalis-i/sdk/character-standoff.ts#L101 and metamorphosis/verification/annotation-dial-i/proportional-sizing/acceptance.md#accepted-capability. The historical create-and-link guide records the partial outcomes in docs/development/ler-window/LINK_ENTITY_REFERENCE.md#context-lifecycle-and-recovery-requirements. Register entries MI-001 and MI-002 preserve the character and reference corrections. DW-012 remains relevant if repeated character-view acquisition is later proposed.</semanticate:record>
+  </semanticate:assessment>
+  <semanticate:assessment id="ScryRecoveryI-MentionIdentity" inResponseTo="UnresolvedAuthoringChoices" disposition="investigate">
+    <semanticate:obligation>Choose user-facing meaning before changing collective linking.</semanticate:obligation>
+    <semanticate:basis>The existing collective dispatch creates one Property with a segment per selected hit. The historical reviewed matching repertoire proposed separate properties for distinct occurrences. Two occurrences of “Florence” can refer to the same Entity while remaining independently authored Mentions. Conversely, a deliberately discontinuous quotation can be a single Mention. Recommend later batch confirmation of individually reviewed unique targets with independent Property identities. Reserve a shared multi-segment Property for explicit discontinuous authorship. An exact same-target duplicate can be reported as already linked. Show a different-target overlap as a conflict requiring a separate decision. Keep multi-occurrence authoring out of the single-range slice.</semanticate:basis>
+    <semanticate:bind ref="principle:SemanticNonEntailment"/>
+    <semanticate:record>See metamorphosis/chrysalis-i/extensions/edition-context.mts#L454 and docs/development/ENTITY_MATCH_CANDIDATES_PLAN.md#atomic-document-operation. Decide duplicate, overlap, partial coverage and Undo grouping before a batch scope. Repeated presentation of one authored range supplies one write target.</semanticate:record>
+  </semanticate:assessment>
+  <algorithmica:expression id="ScryRecoveryI-RelationalCommitment" phase="PROPOSED" role="requirements-meaning">
+    <algorithmica:notation><![CDATA[
+candidate(i, qg, key, page) :-
+    delivered_page(i, qg, graph_scope, page),
+    live_query(i, qg), contains_qualified_key(page, graph_scope, key).
+
+link_eligible(capture, key, attempt) :-
+    explicit_link(attempt, capture, key),
+    current_capture(capture), document_grant(capture),
+    same_live_attempt_after_resolve(attempt),
+    resolved_current_key(key, admitted_graph_scope).
+
+authored_mention(mention, range, key) :-
+    successful_document_receipt(mention, range, key).
+
+created_entity_ready_for_link(creation_receipt, capture, key) :-
+    confirmed_graph_creation(creation_receipt, key),
+    link_eligible(capture, key, current_explicit_link_attempt).
+
+non_entailments:
+    equal_name(A,B) ⇏ equal_qualified_key(A,B)
+    candidate(i,qg,key,page) ⇏ authored_mention(_,_,key)
+    empty_page(q,page) ⇏ entity_absent(q)
+    confirmed_graph_creation(receipt,key) ⇏ authored_mention(_,_,key)
+    authored_mention(m,p,key) ⇏ alias_created(key,wording(p))
+    same_entity(m1,m2) ⇏ shared_mention_identity(m1,m2)
+
+A → confirm(A,g1) → B → A(g3) → resolve(A,g1):
+    same_key(A,A) holds. same_live_attempt_after_resolve(g1) fails.
+    A confirmed independent Graph receipt survives retirement of the Document offer.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="candidate link_eligible authored_mention" status="requirements-proposal" ref="metamorphosis/semantica/revisions/emergence-iib-final.xml#FaithfulReferenceAuthorship" meaning="A positive writer receipt witnesses an authored reference. The predicates describe eligible evidence and choices. They supply no runtime inference or write mechanism."/>
+    <algorithmica:annotation scope="non_entailments" status="source-grounded" ref="metamorphosis/semantica/entities.xml#SemanticNonEntailment" meaning="The discriminators separate qualifying a referent, observing it, establishing a Mention and independent Graph and saved-index effects."/>
+  </algorithmica:expression>
+  <semanticate:proposal id="ScryRecoveryI-FirstSlice" inResponseTo="ScryRecoveryI-Reading">
+    <semanticate:outcome>Use selected-text Link Entity as the primary entry. Present the exact source excerpt separately from editable Entity search. Candidate choice nominates the referent. An explicit Link keeps the wording. Offer distinguishing returned fields and provider coverage with ordinary keyboard navigation. Keep the contextual surface subordinate to the invoking Document and occurrence. Use existing occurrence placement and safe stock popup fallback. Dismiss on withdrawal, tab or Document change, unsafe source visibility or stale capture. Escape restores focus and the directed selection when the original source remains eligible and the interaction held focus. Let focus move normally within Scry and preserve native IME.</semanticate:outcome>
+    <semanticate:record>Recommend deferring typed ((phrase)) and [[phrase]] as secondary conveniences. Historical round brackets preserve wording and square brackets replace it with the chosen canonical name. The later provisional-cell qualification supersedes older delimiter cleanup. Literal punctuation and native input remain primary. New Entity creation, canonical replacement, in-panel range adjustment and reviewed multi-occurrence binding each carry the explicit decisions above.</semanticate:record>
+    <semanticate:record>Smallest Roadmap wording for approval: “Scry Recovery I is the immediate requirements priority before any resumed Pivot construction. Morphogenesis remains the next unshelved numbered waypoint.” Insert near Ovid/Pivot without renumbering or changing Pivot, Morphogenesis, Semantic Lens I or Reference Reconciliation I gates.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:proposal id="ScryRecoveryI-ProposedQualification" inResponseTo="ScryRecoveryI-FirstSlice">
+    <semanticate:outcome>After design and separate qualification approval, use one stock Flint journey in a disposable Cabinet with two same-name Entities and a backward selected phrase. Observe the distinction between passage and query, selected candidate and explicit authoring, exact identity, cancelled preview and restored selection, native Undo and manual Save/reopen. Reuse one focused controlled check for stale A-to-B-to-A and unavailable search/target outcomes, plus ordinary source and type checks. Compare against the current handoff; cite earlier evidence at its actual pin.</semanticate:outcome>
+    <semanticate:record>Qualification budget covers existing-Entity Link. Include creation partial outcomes, replacement or batches only if the approved slice includes them and the Human Architect authorises the added cases. This proposal carries no qualification result.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:review-request id="ScryRecoveryI-HumanApprovalI" inResponseTo="RequirementsInterpretationGate" authority="HumanArchitect">
+    <semanticate:record>Decide whether the first release is existing-Entity Link or also requires Create then Link. Approve or revise the selected-text primary entry, deferred bracket conveniences, native reselection as initial range adjustment, and separate identities for later independently reviewed Mentions. Confirm the proposed contextual scope and priority wording before design.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>
