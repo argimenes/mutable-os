@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Cell Run: ../../../ontology/glossary.md#term-cell-run.
+     Occurrence: ../../../ontology/glossary.md#term-occurrence.
+     Coherence Cadence: ../../../ontology/glossary.md#term-coherence. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="AnnotationDialI-ProportionalSizingConsolidation"
+    protocol="Semanticate-IV-draft" from="CodexAgent" to="HumanArchitect"
+    inResponseTo="OVID-I-004-A-R2" phase="consolidation">
+  <semanticate:baseline role="prior-main-and-original-tag-target" revision="be2403b5f44435b9122eaee9c4b61ab02d14d3b8"/>
+  <semanticate:baseline role="original-annotated-tag-object" revision="3b804a1838ed06b9292c4a8d8c9f315d75b0ccdd"/>
+  <semanticate:baseline role="original-tested-executable" revision="3f3e2d1e2868e608244bb1d47785b0f534f4d4d1"/>
+  <semanticate:baseline role="original-evidence" revision="64edd8702a897e5d64968ac860367fe9d570ec6b"/>
+  <semanticate:baseline role="accepted-refinement-executable" revision="14906fb9383938df6c6bc134c512ef78a61f6c44"/>
+  <semanticate:baseline role="accepted-refinement-evidence-and-review-branch" revision="ebacefee7888761bc7a1c6e283eceb6d3e901eb0"/>
+  <semanticate:baseline role="integrated-runtime-merge" revision="67b5eddf433b715f4d466c03aec420e00d6d9edf"/>
+  <semanticate:acknowledgement id="AnnotationDialI-ProportionalAcceptance" inResponseTo="HumanAcceptanceOfRefinement">
+    <semanticate:authority>OVID-I-004-A-R2 grants Human Approval III at the pinned executable and approves main integration and the reusable mounted Cell Run contract. Commission SHA-256 3d8f50289a7db06c26d42d1ef36e469ff92fbf4e9b3cd251f1c28dce0c237bd4.</semanticate:authority>
+    <semanticate:meaning>The measured word establishes the initial fitted aperture. The full captured selection remains the action's target. The interaction holds its hit geometry through native preview reflow. Metamorphic Proportionality remains exploratory.</semanticate:meaning>
+  </semanticate:acknowledgement>
+  <semanticate:evidence id="AnnotationDialI-ProportionalIntegratedChecks"
+      revision="67b5eddf433b715f4d466c03aec420e00d6d9edf" state="observed"
+      locator="acceptance.md#evidence-and-integration-checks">
+    <semanticate:record>The two-parent merge reproduces the reviewed runtime and witness tree. The stock build matches the reviewed browser assets byte for byte. The Chrysalis type check, 40 ordinary focused tests, generated registers, Semantica, affected links, evidence fingerprints and Git checks passed.</semanticate:record>
+    <semanticate:limitation>Browser evidence is the accepted single Chrome witness at 14906fb9383938df6c6bc134c512ef78a61f6c44. The integration checks supply runtime correspondence. The known root TS2742 dependency-symlink diagnostic reproduced. Both root checks passed with --preserveSymlinks. Fixture counts establish observed work, with latency, heap and broader engine coverage unmeasured.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:fulfilment id="AnnotationDialI-ProportionalMainDelivery" inResponseTo="ConsolidationReceipt" state="delivered">
+    <semanticate:outcome>The main lineage carries the integrated runtime and its acceptance record. The original annotated tag and the reviewed branch retain their pinned revisions.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/proportional-sizing/acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/proportional-sizing/contract.md"/>
+    <semanticate:artifact path="metamorphosis/verification/annotation-dial-i/proportional-sizing/review.smp"/>
+    <semanticate:artifact path="metamorphosis/specifications/metamorphic-interface/roadmap.md"/>
+    <semanticate:record>The broader programme retains its independent gates. Morphogenesis is the next unshelved numbered requirements waypoint for the Human Architect's separate decision.</semanticate:record>
+  </semanticate:fulfilment>
+</semanticate:response>

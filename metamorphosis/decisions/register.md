@@ -231,6 +231,10 @@ In OVID-I-001, the Human Architect confirmed “where possible we should work wi
 
 OVID-I-004 grants Human Approval III to the reviewed stock slice and conditionally accepts the fitted visual refinement. The 288 CSS px preferred ring and the 144 CSS px compact fallback both centre on the eligible native selection head. The stock rectangular Context Menu retains Palette and structural commands. The approved scope delivers Mustering, Unfurling Ink and scoped contextual interaction. Reversibility and History Modality remain candidate semantics under PresentationEffect and owner authority. [Acceptance and provenance](../verification/annotation-dial-i/acceptance.md) · [AS-BUILT consolidation response](../verification/annotation-dial-i/consolidation.smp)
 
+### Annotation Dial I proportional sizing · accepted 17 December 2026
+
+OVID-I-004-A-R2 grants Human Approval III to the reviewed follow-on and approves its consolidation. The accepted scope adds measured word-responsive Dial sizing and the reusable mounted Cell Run read. Metamorphic Proportionality remains an exploratory architectural concept. [Acceptance, integration and check results](../verification/annotation-dial-i/proportional-sizing/acceptance.md) · [Cell Run contract](../verification/annotation-dial-i/proportional-sizing/contract.md)
+
 ## Glossary
 
 - [Application](../ontology/glossary.md#concept-application) — A registered participant whose running instance owns its lifetime, operations and private state.

@@ -189,11 +189,17 @@ One bounded string in the TextBuffer directory, with its own index of supplement
 
 The current Chrysalis Cell projection gives a reader a stable way to refer to one occurrence of a Unicode scalar as surrounding text changes. For example, the two equal letters in “aa” have separate identities. A projection represents each requested identity with a frozen object. Reading a missing slot creates the remaining missing objects in its bounded page. After an edit the same page can contain old identities and unmaterialised slots. A surviving scalar keeps its Cell across edits in that projection. Separate projections may give it different objects. The domain Cell abstracts a logical character occurrence and has ephemeral identity. [Cell and character positions](domain-foundations.md#cell-and-character-positions) · [Register of Misunderstandings](../semantica/misunderstandings.xml)
 
+<a id="term-cell-run"></a>
+
+### Cell Run
+
+A detached observation of an ordered linguistic span and its measured [logical characters](domain-foundations.md#cell-and-character-positions). The live presentation inspection returns word, sentence or targeted word-at images on explicit demand in one eligible Measure reaction. Each image contains the run text and each character's exact value, UTF-16 code-unit length and rectangle in unscaled CSS pixels from the [occurrence's](#term-occurrence) SVG origin. The enclosing result carries the admitted source revision or a typed unavailable outcome. A retained observation describes the original Measure reaction. [Accepted contract](../verification/annotation-dial-i/proportional-sizing/contract.md) · [Qualification and provenance](../verification/annotation-dial-i/proportional-sizing/acceptance.md)
+
 <a id="term-page"></a>
 
 ### Directory page
 
-A grouping used to bound local work. In CellDirectory a page covers consecutive scalar slots. Earlier code called this same partition a Cell run. A PDF source run instead identifies reconstructed text from an extraction item. In Anchors it groups ordered endpoint handles with a shared base. Their capacity policies and units differ.
+A grouping used to bound local work. In CellDirectory a page covers consecutive scalar slots. Earlier code called this same partition a Cell run. The accepted presentation [Cell Run](#term-cell-run) describes linguistic and measured content. A PDF source run instead identifies reconstructed text from an extraction item. In Anchors it groups ordered endpoint handles with a shared base. Their capacity policies and units differ.
 
 <a id="term-directory"></a>
 
