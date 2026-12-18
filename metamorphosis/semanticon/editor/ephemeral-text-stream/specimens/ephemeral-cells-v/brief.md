@@ -178,3 +178,89 @@ mirror without broadening native History? Which source and actual
 receipt evidence remains applicable after the opposite adjustment?
 Confirm the final keymap and Nomination/Selection split in the playable
 specimen; report exact limitations without silently designing beyond V.
+
+## ANSWER(Astra) [ETS-SPEC-5] · exploratory return
+
+ET-20's independent boundary correspondence resolved both the original IV
+later-seam counterexample and its mirror in the actual native-backed fixture.
+The bounded map still uses the actual native History content identity.
+Each image now qualifies the identity and current placement intent of its
+own surviving run. Deliberately moving either delimiter increments its own
+placement intent and the overall source intent. This disqualifies that
+delimiter's earlier image while retaining applicable counterpart evidence.
+At exact admitted replay, an applicable image supplies that run's gap;
+an exact splice outside the current gap or at its surviving cut edge
+translates the other. The pair is jointly checked for ordered legal native
+gaps in the installed revision before coherent projection placement. The
+native gateway receipt confirms the observation. The original native
+owner, Standoff, journal, RunDirectory and SDK remain unchanged.
+
+Actual opening example: [[Leonardo]] → Delete L → Shift+Right gave
+[[eonardo da]] [13,23). Native Undo restored [[Leonardo da]] [13,24)
+through retained opening / translated closing. Redo gave [[eonardo da]]
+through two applicable current-intent images. The round mirrored example,
+Backspace at inner closing and Command+Shift+Left, gave ((of Leonard)),
+Undo ((of Leonardo)), Redo ((of Leonard)). A deliberate opening move away
+and back to the same gap invalidated its own prior image; a later Undo
+then restored the native letter and retired the ineligible pair with
+unresolved opening-affiliation diagnostic. Consequently neither a missing
+image nor same-gap return establishes proof. Genuine pre-capture replay
+retains the separate ET-16 exterior disposition. No second native History
+or production receipt extension was introduced.
+
+The playable fixture uses the final V physical chord allocation and both
+word starts and ends, Character, empty clamping and consumed DN. Fresh
+eligible pages auto-nominate first, with no Selection event or writer
+receipt. Explicit Enter or pointer Selection emits the current qualified
+fixture identity, page generation, source coordinates/revision/intent and
+variant; no authorial write. Current-page nomination survives unrelated
+rendering/eligible exterior editing, and a controlled stale held page is
+refused. Aa and the delivered physical Ctrl+Shift+Digit8 use the same case
+action. All old special plus/equals/minus chords tried in Chrome delegated.
+
+### Exact return pins and play
+
+- Accepted main `2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85`,
+  architectural review IV `83c551558f6cdf9d36dfa5bd10687330af50ad41`,
+  IV tested source `c98d7a7a802ffed9434826c282aa163cdfa47dcf`, and IV
+  artifact/evidence `998b5dfd3a94d0947cab5fc0e66ebf8592acaff9`
+  verified at their actual pins.
+- Exact import `82170fbba2dcfe8e1500968b7cf715d84669433d`: all ten
+  incoming/prior digests and new-path absence matched. Reconciled
+  architecture `845fe50f5d774603d89589ddd6c2635d5980ccde`; architecture
+  pinned inside the experiment at `41dec4ece3213ff58a8d84e99d3e682774a293b3`.
+- [Tested source](https://github.com/argimenes/mutable-os/commit/6d9600013c78103413de2a379f4b6525057586ed)
+  `6d9600013c78103413de2a379f4b6525057586ed`, branch
+  `experiment/semanticon-ii-ephemeral-cells-v`.
+- [Portable HTML](https://github.com/argimenes/mutable-os/blob/ad76d57233cad568d4d65599dc9f881356775dae/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/Ephemeral-Cells-V.html),
+  SHA-256 `2a6b1209e79911b90681472bc01f50ecd521ea9c6fafbb7edc1cc18a1dc6284d`.
+  Download/open directly in Chrome.
+- [Actual observations and source correspondence](https://github.com/argimenes/mutable-os/blob/ad76d57233cad568d4d65599dc9f881356775dae/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/observations.md),
+  [browser snapshots](https://github.com/argimenes/mutable-os/blob/ad76d57233cad568d4d65599dc9f881356775dae/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/walkthrough.json),
+  [preview](https://github.com/argimenes/mutable-os/blob/ad76d57233cad568d4d65599dc9f881356775dae/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/preview.png),
+  all at `ad76d57233cad568d4d65599dc9f881356775dae`.
+
+45 matching E5-1–6 observations, all native projection snapshots equal to
+native Text, zero page or owner errors. Headless Chrome 159.0.8154.112
+on macOS delivered trusted CDP keys with distinct Ctrl and Meta+Shift
+modifiers and browser pointer gestures. Controlled setup provided exact
+native seam/range positions and one held fixture delivery. Physical macOS
+shortcut routing/browser chrome interception, OS IME and system clipboard
+remain unobserved; pointer equivalents were exercised. The fixed local
+reader and non-writing Selection sink provide no production qualification.
+General workload, actual owner lease/peer admission, complete overlap,
+coalescing/retention provenance and real Entity Link/Replace-and-Link
+remain at their separate gates. DW-057 retains its production disposition.
+
+[Semanticate return](response.smp). Stop for Iian's authorial play and
+architectural review. Human Approval II, qualification, production merge
+and tags remain pending.
+
+## Glossary
+
+- [Text gap](../../../../../ontology/glossary.md#term-text-gap) — zero-based boundary in native text; fixture projection offsets are UTF-16, native owner supports scalar gaps.
+- [Content token](../../../../../ontology/glossary.md#term-content-token) — History identity restored by native replay.
+- [Occurrence](../../../../../ontology/glossary.md#term-occurrence) — independently mounted presentation lifetime.
+- ACMS — autocomplete source extent; ACMSU — logical adjustment unit.
+- Nomination — highlighted eligible result; Selection — explicit authorial intent to act on nominee.
+- DN — consumed no-operation.

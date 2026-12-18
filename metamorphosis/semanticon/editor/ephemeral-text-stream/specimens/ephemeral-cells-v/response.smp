@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../../../../ontology/glossary.md#term-content-token (native
+     content identity); #term-revision (pinned source or publication);
+     #term-witness (observed execution). Nomination is the current highlighted
+     row; Selection is explicit authorial intent; DN is consumed no-operation. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SEMANTICON-II-005-Return" protocol="Semanticate-IV-draft"
+    from="CodexAstra" to="HumanArchitectAndSophia" inResponseTo="SEMANTICON-II-005"
+    phase="architectural-authoring-and-exploration">
+  <semanticate:baseline role="accepted-main" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="architectural-review-iv" revision="83c551558f6cdf9d36dfa5bd10687330af50ad41"/>
+  <semanticate:baseline role="ephemeral-cells-iv-source" revision="c98d7a7a802ffed9434826c282aa163cdfa47dcf"/>
+  <semanticate:baseline role="ephemeral-cells-iv-evidence" revision="998b5dfd3a94d0947cab5fc0e66ebf8592acaff9"/>
+  <semanticate:baseline role="intact-import" revision="82170fbba2dcfe8e1500968b7cf715d84669433d"/>
+  <semanticate:baseline role="reconciled-architecture" revision="845fe50f5d774603d89589ddd6c2635d5980ccde"/>
+  <semanticate:baseline role="experiment-architecture-pin" revision="41dec4ece3213ff58a8d84e99d3e682774a293b3"/>
+  <semanticate:baseline role="tested-exploratory-source" revision="6d9600013c78103413de2a379f4b6525057586ed"/>
+  <semanticate:baseline role="artifact-and-evidence" revision="ad76d57233cad568d4d65599dc9f881356775dae"/>
+  <semanticate:acknowledgement id="SEMANTICON-V-Receive" inResponseTo="SEMANTICON-II-005">
+    <semanticate:authority>Iian's submitted commission and execute instruction authorise the intact import, reconciliation and bounded exploratory V realisation with browser walkthrough. Formal production design and qualification retain their human gates.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SEMANTICON-V-Reading" inResponseTo="SEMANTICON-II-005">
+    <semanticate:meaning>Either owned delimiter moves independently while native caret, directed selection, text, typed Property, revision and History stay independent. Shift-horizontal moves RECB, Meta+Shift-horizontal moves LECB, Ctrl-horizontal pages; all old special plus/equals/minus claims are withdrawn. Current eligible page automatically nominates first; only explicit Selection expresses the authorial action, with no real write in V. Case policy is shared by the compact Aa toggle and Ctrl+Shift+Digit8. Actual native replay remains authoritative; test applicability per surviving run and current boundary intent rather than whole-range content images.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="SEMANTICON-V-Import" inResponseTo="ImportAndReconcile" state="delivered">
+    <semanticate:outcome>Verified exact remote positions and IV tested source ancestry. All ten prior and supplied digests and add-path absence matched. Exact import and reconciliation are separate commits on review/semanticon-ii-iteration-5. E5-1/3/4 discriminate gesture allocation and automatic Nomination versus explicit Selection; E5-6 discriminates per-run image applicability. Historical IV evidence retains its actual pin and meaning. ET-20 remains proposed correspondence; no canonical register expansion.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/brief.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SEMANTICON-V-Specimen" inResponseTo="RealiseEphemeralCellsV" state="delivered">
+    <semanticate:outcome>The isolated experiment reuses unchanged IV Chrysalis source, existing segmentation, projection and registered input mode. One generic boundary operation preserves native selection and run identity. The current source and page generation fence explicit fixture Selection, with a fixed local reader and no real Entity writes. Independently qualified content images retained the unmoved opening or closing while unambiguous native splice translated the deliberately adjusted counterpart in both exercised seam cases.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/Ephemeral-Cells-V.html"/>
+    <semanticate:artifact path="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/observations.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SEMANTICON-V-Observed" inResponseTo="SEMANTICON-V-Specimen" state="observed" locator="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-v/walkthrough.json">
+    <semanticate:record>45 matching E5 exploratory browser observations in actual Chrome 159.0.8154.112 on macOS, headless with trusted CDP keyboard and browser pointer gestures. All 45 projection snapshots equal native Text, no owner or page errors. Artifact SHA-256 2a6b1209e79911b90681472bc01f50ecd521ea9c6fafbb7edc1cc18a1dc6284d; snapshots SHA-256 3fc8164fe01cc33c04d8af69f0a93e887577784a3a6c4684d83ffe980c0c9bd7. Opening-seam deletion and opposite extension: [[eonardo da]] Undo [[Leonardo da]] Redo [[eonardo da]]. Mirror: ((of Leonard)) Undo ((of Leonardo)) Redo ((of Leonard)). A changed opening intent returning to the same gap left later seam insertion unresolved; native Undo succeeded and capture retired. The proved pre-capture rule remained effective.</semanticate:record>
+    <semanticate:limitation>CDP proves delivered Chrome keys, distinct physical modifiers, and actual native browser projection/selection. Physical macOS shortcuts and browser chrome interception remain unobserved. Pointer equivalents were exercised. Controlled held fixture page demonstrates local generation fencing only. Actual OS IME/clipboard, complete overlap, stock authority and real Entity linking remain pending; no formal qualification.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:assessment id="SEMANTICON-V-Correspondence" inResponseTo="RealiseEphemeralCellsV" disposition="investigate">
+    <semanticate:obligation>Establish the production boundary and retention contract for independently applicable replay correspondence under actual owner and occurrence authority.</semanticate:obligation>
+    <semanticate:basis>ET-20 resolves the exact demonstrated cases using native content identity and per-run intent within a bounded fixture map. No Core addition occurred. Own-run movement, ambiguous overlap, stale/evicted correspondence and unproven transitions still require exact authority or explicit withdrawal. Actual owner receipt and grouping/retention policy need architectural review. DW-057 remains at its production disposition.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="SEMANTICON-V-Play" inResponseTo="ReturnForHumanPlay" state="delivered">
+    <semanticate:outcome>Portable artifact, actual observations and exact revision pins returned in brief.md. Stop for Iian's authorial play. The next separately scoped Entity linking increment, Human Approval II, formal qualification, production merge and tags remain pending.</semanticate:outcome>
+  </semanticate:fulfilment>
+</semanticate:response>

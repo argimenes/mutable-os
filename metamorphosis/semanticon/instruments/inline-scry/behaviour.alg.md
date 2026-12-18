@@ -357,8 +357,8 @@ procedure SELECT_NOMINATED_ENTITY():
   if repeat or !EligibleNomination(currentPage, ACMS): return DN
   action = SELECT(nomination, exact current source, page, variant, preferredName)
   // explicit authorial intent, not a settled success
-  return ObserveFixtureSelection(action) // V only, non-writing
-  // production path later calls exact existing confirmation and writer
+  return DispatchSelection(action) // V: non-writing sink; Inline Scry I: admitted completion below
+  // exact existing reader and native writer remain authoritative
 ~~~
 
 Word boundaries are strict previous/next within the governing Text Block:
@@ -390,6 +390,156 @@ pointer actions and eligible keyboard actions share the operations; the Aa
 toggle shows current case policy. V uses only disposable local candidates
 and an observable non-writing Selection intent; real Graph search and
 native Entity annotation/replace remain deferred.
+
+## Inline Scry I · real existing-Entity Selection
+
+IS-21–23 are a scoped exploratory application of already adopted Scry II
+owner operations, not a second authoring system. Keep native projection
+and input mechanics from V. The reader must be an independently admitted
+current qualified KnowledgeReader, not a fixture array replacing Cabinet
+authority. Use the same Name/Alias literal Contains clause and host-issued
+continuations as accepted Scry II, with page size ten. The actual accepted
+`KnowledgeQuery.canonical` has field, match, members, after, but no casePolicy;
+show folded-only in this specimen unless an already supported owner contract
+can be demonstrated. Never filter only the returned page for case-sensitive
+matching. IS-D4 and V's fixture sensitivity witness remain intact; neither is
+an adopted real Cabinet predicate. Use existing bounded query and exact
+reader identity/continuity, not direct SQLite from the component.
+
+~~~algorithmica
+on CurrentFollowSourceIntent(query, cursor, frame):
+  if blank or ineligible: WithdrawPageAndNomination(); return
+  withdraw obsolete request/page/nomination
+  page = await admittedReader.search("entities", {
+    term: query, limit: 10, candidateDetails: true,
+    canonical: {field: NameOrAlias, match: Contains, after: cursor}
+  }, cancellableInterest)
+  if current query/page generation AND current reader/occurrence:
+    AdmitDetachedPage(page)
+    NominateFirst() // only if eligible nonempty current page
+  // no Graph mutation, no native authoring; use real owner coverage/cursors
+
+on SELECT_NOMINATED_ENTITY():
+  if repeat or selectionPending or !EligibleNomination(currentPage, ACMS)
+     or ACMS.empty: return DN  // I only, collapsed authoring deferred
+  action = CaptureExactSelection(
+     lifetime, owner, lease, epoch, occurrence,
+     ACMS.nativeScalarGaps, current bounded native wording, revision, sourceIntent,
+     currentPage.generation, nomination.identity, nominationGeneration,
+     displayedPreferredName, variant)
+  reserve one pending action; preserve editor input
+  // explicit Selection is not an outcome
+  return CompleteExistingEntity(action)
+
+async procedure CompleteExistingEntity(action):
+  require stillCurrent(action) and admitted reader, live source
+  record = await ResolveAuthoringEntity(
+      admittedReader, action.qualifiedEntity, action.signal)
+  require exact current qualified target and stillCurrent(action)
+  if action.variant == ReplaceAndLink:
+    require valid nonempty plain record.name
+    if record.name != action.displayedPreferredName:
+      update eligible displayed option; withdraw old action
+      report "Preferred name changed. Select again."
+      return
+  require actual exact checked owner source
+  // gap conversion comes from the SDK/native source; never DOM text or EC index
+  spec = { type: editionProperties.entityReference, value: qualifiedTarget(record) }
+  if action.variant == PreserveAndLink or action.wording == record.name:
+    receipt = NativeWriteInkRange(action.source, spec) // annotation-only
+  else:
+    receipt = NativeReplaceAndAnnotate(action.source, record.name, spec)
+  require accepted changed installation receipt for this action
+  settle actual accepted outcome, even if presentation subsequently withdrew
+  retire only action's still-live owned effect and input/presentation interests
+  report actual native outcome; focus/selection follows ordinary accepted receipt policy
+  // no auto-save, no Graph writer, no new History entry outside native owner
+~~~
+
+The operation names in this expression are correspondences, not new API
+commands. In accepted source
+[confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts)
+wraps a current exact referent read and checks current intent before its
+write callback. It does not itself return a native installation receipt.
+The publisher's receipt establishes authorial success. For replacement,
+[Workstation commitReplacement](../../../chrysalis-i/mutable/providers/scry-workstation.mts)
+calls the shared [resolveAuthoringEntity](../../../chrysalis-i/mutable/semantic-authoring.mjs)
+once and compares the current name to the approved preview before write.
+Do not call both exact-read paths redundantly. For annotation-only,
+[writeInkRange](../../../chrysalis-i/mutable/providers/flint-context-menu.mts)
+prepares a checked native range and returns the actual
+`lease.semantics.dispatch(createProperty,...)` receipt. The same publisher
+already uses [lease.semantics.replaceAndAnnotate](../../../chrysalis-i/application/lease.mts)
+for one source-qualified replacement + property write. It requires owner
+source, epoch, revision, directed scalar gaps and lifetime, and the actual
+grant. Keep the exact native source lease/publisher as sole writer. A
+qualified reference value is the detached target (Cabinet, family, id),
+not a display name, bare GUID, Graph edge or fixture identity.
+
+ACMS is a separately admitted ordered range even when native directed
+selection is elsewhere. Capture actual source gaps at the Selection
+gesture, not a later caret, not authorial marker text. Keep one exact
+source/choice generation through asynchronous current read. Local edit,
+actual ACMS relocation, new nomination/page/query, Escape, focus/source
+retirement or authority withdrawal invalidates the affected pending action;
+an eligible native change may still rebase the effect under IS-11/12.
+An A→B→A transition does not restore action authority. Preserve ordinary
+typing and native Undo/Redo while eligible. Use scope-specific actual
+input/activation policy (eligible same Block/owned Drawer), not an
+unrelated focus assumption. No second input consumer or second writer.
+
+PROPOSE [IS-D7] An actual authorial completion publication differs from an
+ordinary native splice rebase of a live effect. Pin the one selected
+action and accepted local authoring dispatch; keep its completion
+settlement distinct from ordinary projection/rebase and unrelated
+publications. A matching accepted changed native receipt retires that
+same interaction, generated runs, input claims and query interests;
+never treat a Graph read, partial effect or unrelated owner revision as
+success. A same-wording reference-only Property publication is still
+one native authorial completion. Record actual receipt and public owner
+effects; do not silently suppress ordinary eligibility withdrawal or
+invent scope to accommodate the adapted V projection. If a checked
+pre-install refusal leaves the exact source eligible, show refusal,
+release pending action and retain effect for correction. Where
+source is withdrawn or an installation/acknowledgement is uncertain,
+use existing authority/refusal diagnostics, do not repeat a possible
+successful command. No new general receipt ledger in this slice.
+The native owner dictates annotation endpoint affinities and native
+selection/focus outcome at successful authorial completion; the author
+has not specified a new post-link caret policy. Preserve independent
+effects. After retirement, ordinary History Undo removes the reference
+and (square) reverses only its replacement; Redo replays native effects
+without restoring ACM. Earlier native typed phrase History remains
+ordinary. Test real explicit Save/reopen through existing file owner,
+not a fixture serializer or an implicit save at Link. Actual source
+mapping and production adoption of IS-D7 are open to Astra's review.
+
+Source-led composition uses the existing [application host](../../../chrysalis-i/desktop/host.mts)
+with [Document Gateway](../../../chrysalis-i/mutable/document-gateway.mts),
+[resource service](../../../chrysalis-i/mutable/resources.mts) and
+[Graph Gateway](../../../chrysalis-i/mutable/graph-gateway.mjs). The host
+authenticates this independent experimental participant; the Document
+Gateway delivers its stored native lease and the Graph Gateway admits its
+reader role. The existing `Resource` lease preserves native edit and
+Standoff checks and saves through its actual bound resource client.
+The V local receipt observer already borrows the native journal's
+experimental content token; the lease requires a narrow experimental
+read-only forwarding view of that existing observation for this
+composition. No new native writer or production SDK adoption follows.
+An exact reference read uses `resolveAuthoringEntity` once for both
+variants. Actual native publication is attributed to the selected dispatch
+and receipt before owned effect retirement.
+
+The small experiment should use the real disposable native/Graph owners or
+a stock-backed disposable worktree with V's local interaction composed into
+a minimal admitted edition. The V standalone file's embedded local arrays
+and non-writing intent list are historical evidence, not real authority.
+A simple local launch recipe is acceptable; do not insist on standalone
+HTML if it prevents actual Cabinet and file authorities. Existing stock
+[Scry II browser fixture](../../../chrysalis-i/qualification/scry-recovery-ii/browser.mjs)
+already seeds disposable Cabinet/Entity/alias data, native files and
+actual host routes, including Save and reopen. Reuse the minimum relevant
+seams; no requalification of the entire stock application.
 
 ## Canonical case policy and query cadence
 

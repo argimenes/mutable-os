@@ -112,6 +112,20 @@ interactive discriminators, not additional stock qualification authority.
 is the scoped interactive vehicle; the following separate production budget
 remains unauthorised.
 
+## Inline Scry I · exploratory existing-Entity linking (not production qualification)
+
+| ID | Exercise | Intended observation |
+| --- | --- | --- |
+| L1-1 | Actual admitted disposable Cabinet supplies two same-name Entities with distinct descriptions and an alias with another preferred name. Invoke current folded follow-source query, page/navigate if eligible; inspect nomination then select exact row. | Real qualified target with Cabinet, family, id; owner current page/coverage, first row nominated without a native authorial operation. No Graph mutation at lookup, nomination or linking. |
+| L1-2 | Square over nonempty alias (e.g. Florentine painter) with typed formatting outside/containing it. Enter explicitly on nominated existing Leonardo da Vinci. | Exact admitted source replaced with observed canonical name and one qualified Entity-reference Property over that exact installed wording. One native receipt/History entry; ordinary prior marks follow existing endpoint affinity, unaffected content remains unchanged. Only owned pair retires on success; no generated delimiters in native Text. Undo/Redo replay replacement+reference together and never resurrect ACM. |
+| L1-3 | Round over same alias in a different passage (or same disposable Document after reset); nominate same exact Entity, native caret elsewhere in originating Block. Also square with exact unchanged preferred name if cheap. | Round writes one actual qualified reference over preserved wording, not the native caret selection. Equal wording square uses annotation-only. Native History undoes/redoes reference; no authoring replacement text for either. Preserve independent label. |
+| L1-4 | Hold one genuine current Entity read at an existing test seam; while pending adjust boundary or change nominee (prefer A→B→A) then release. Contrast deliberate cancellation/ineligible Enter and fresh eligible Selection. If cheap change preferred name in isolated seed using actual owner. | Stale action cannot write, even if still-alive rebased query/ACMS; ordinary native edits not blocked. New explicit Selection after current eligibility can succeed. For square name drift require new displayed preview and Selection, no silent insertion. No duplicate pending writes; clear diagnostics. Record exact control, don't claim unexercised variants. |
+| L1-5 | Explicitly save linked native Document using actual existing file owner after successful real linking; close/reopen using ordinary binding, inspect serialized text and typed reference identity. | Durable native Text/qualified reference matches actual owner receipt. No generated marker characters, fixture identity or implicit Save. Reopen does not invoke ACM. No new index correctness claim. |
+
+[Inline Scry I](specimens/inline-scry-i/brief.md) scopes these observations
+through an actual disposable owner. No additional production qualification
+authority. Earlier fixture results remain historical at their exact pins.
+
 ## Proposed qualification budget
 
 Authorisation requested together with Human Approval II, as a separately stated decision. Methods and deliverables below apply after approved construction. Candidate design links to paired [native owner algorithms](../../editor/ephemeral-text-stream/behaviour.alg.md#native-literalisation), [input and lifecycle](behaviour.alg.md#occurrence-admission-pending-input-and-freshness), [canonical policy](behaviour.alg.md#canonical-case-policy-and-query-cadence) and [timeline](behaviour.alg.md#architectural-walkthrough-and-timelines).
