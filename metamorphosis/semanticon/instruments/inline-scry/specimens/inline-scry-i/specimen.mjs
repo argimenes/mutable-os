@@ -1,12 +1,21 @@
-/** Ephemeral Cells V: one disposable actual Chrysalis Text owner and one HTML
+/** Inline Scry I: one disposable actual Chrysalis Text owner and one HTML
  * occurrence. Scoped adapter holds only effect/capture state; all committed
  * text, Standoff and History flow through the real native writer.
  * Glossary: ../../../../../ontology/glossary.md#term-text-gap (native scalar
  * boundary; projection offsets are UTF-16); #term-occurrence (mounted view);
  * #term-publication (coherent owner revision); #term-input-frame (mode lifetime).
  */
-import {createRegistry,createRuntime,materialiseCells} from '../../../../../chrysalis-i/index.ts';
-import {installFoundation,trialGraph,refs,types} from '../../../../../chrysalis-i/extensions/foundation.ts';
+import {materialiseCells} from '../../../../../chrysalis-i/index.ts';
+import {createApplicationHost} from '../../../../../chrysalis-i/desktop/host.mts';
+import {mediaServices} from '../../../../../chrysalis-i/media/convert.mjs';
+import {editionProperties} from '../../../../../chrysalis-i/media/vocabulary.mjs';
+import {connectDesktop} from '../../../../../chrysalis-i/mutable/transport.mjs';
+import {createResourceService} from '../../../../../chrysalis-i/mutable/resources.mts';
+import {createDocumentGateway,requireDocumentGateway} from '../../../../../chrysalis-i/mutable/document-gateway.mts';
+import {createGraphGateway,graphRead} from '../../../../../chrysalis-i/mutable/graph-gateway.mjs';
+import {resolveAuthoringEntity} from '../../../../../chrysalis-i/mutable/semantic-authoring.mjs';
+import {writeInkRange} from '../../../../../chrysalis-i/mutable/providers/flint-context-menu.mts';
+import {isCabinetKnowledgeTarget,entityReferenceKey} from '../../../../../chrysalis-i/media/knowledge-reference.mjs';
 import {createTextProjection} from '../../../../../chrysalis-i/html/text-projection.ts';
 import {bindNativeEditingGateway} from '../../../../../chrysalis-i/html/gateway.ts';
 import {segmentLogicalWords} from '../../../../../chrysalis-i/html/cell-runs.ts';
@@ -14,12 +23,18 @@ import {inputGateway} from '../../../../../chrysalis-i/application/input.ts';
 
 const byId=id=>document.getElementById(id);
 const surface=byId('editor'),stage=byId('stage');
-const initial='The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ';
+const filename='Inline-Scry.ink';
 const graphemes=new Intl.Segmenter('und',{granularity:'grapheme'});
-let runtime,owner,editor,cells,projection,gateway,unsubscribe,unregister,router,scope;
+// One registered experimental participant and its actual delivered native lease.
+let host,resources,documents,context,client,owner,editor,cells,projection,gateway,unsubscribe,unregister,router,scope;
+let occurrenceController,occurrenceSignal,completionInstall,opening=false,saving=false;
+let saveCount=0,completionReceipts=[],graphRequests={};
+// Physical reader requests recorded by the actual Desktop transport, independent
+// of the browser's local page interests and explicit native writer receipts.
+let transport;
 // One eligible two-region interaction and its optional independent label.
 // Pending physical input pins the exact owner revision and native UTF-16 range;
-// withdrawn input survives as a detached one-symbol recovery choice.
+// withdrawn input survives as a detached physical-symbol recovery choice.
 let active,label,pending,recovery,retiredIds=[],nextId=0;
 let lastEvent='—',lastGeometry='—',status='Ready',selectedMarker,frame=0,lastDelta;
 let reportedErrors=[];
@@ -31,106 +46,110 @@ let provenance='No live effect';
 const markerCells=new Map();
 const markerRegions=new Map();
 const highlightName='native-authored';
-// Disposable detached records, qualified by this fixture alone. No Graph reader.
-const fixtureEntities = [
-  ['Leonardo da Vinci','Leonardo; da Vinci; painter'],
-  ['Leonardo Bruni','Leonardo; humanist'],
-  ['Leonardo Pisano','Leonardo; Fibonacci'],
-  ['Leonardo Boff','Leonardo'],
-  ['Leonardo da Pistoia','Leonardo'],
-  ['Leonardo da Besozzo','Leonardo'],
-  ['Leonardo Dati','Leonardo'],
-  ['Leonardo Loredan','Leonardo'],
-  ['Leonardo Sciascia','Leonardo'],
-  ['Leonardo Torriani','Leonardo'],
-  ['Leonardo Vinci','Leonardo; composer'],
-  ['Leonardo Fioravanti','Leonardo'],
-  ['Café','Café; coffee'],
-  ['Florence','Firenze'],
-  // Discriminates folded and case-sensitive matching for Leonardo.
-  ['leonardo study','leonardo'],
-].map(([name,aliases],index)=>({identity:'fixture:entity/'+(index+1),name,aliases}));
 const pageSize=10;
-// Cumulative observations since fixture reset; no actual Entity writes.
+// Explicit Selection observations, including stale/refused actions, are
+// diagnostic. Success exists only in completionReceipts from the native lease.
 let selectionIntents=[],lastClaim='—',lastPhysicalKey='—',lastKeyDisposition='—';
-// Accepted changed native gateway receipts since reset, including replay.
-// Fixture Selection and presentation changes do not contribute.
 let nativeWriterCount=0;
-// Controlled walkthrough setup: retain one page delivery until explicitly
-// released. Normal play publishes synchronous local fixture results.
-let holdNextFixturePage=false,heldFixturePage;
 
-function normaliseQuery(text,sensitive) {
-  const normalised=text.normalize('NFKC');
-  return sensitive?normalised:normalised.toLowerCase();
+function normaliseQuery(text) {return text.normalize('NFKC').toLowerCase();}
+/** Pin the live effect's actual independently admitted reader. Qualification
+ * and page authority are supplied by the real Cabinet owner, with scope tied
+ * to the effect and the originating occurrence. */
+function eligibleRecord(session,record) {
+  return !!record&&!record.deleted&&isCabinetKnowledgeTarget(record.target,'entities')&&
+    record.target.cabinet===session.cabinet&&record.target.id===record.id;
 }
-/** Request a detached page within this effect. In the synchronous fixture,
- * delivery normally occurs in this call. Generation and session identity fence
- * the optional held-delivery experiment; no old page may nominate a row. */
-function requestFixturePage(session) {
-  session.pagePending=true;
+function currentPage(session) {return session.pagePending?[]:session.matches;}
+function nominatedRecord(session) {
+  return currentPage(session).find(row=>row.id===session.nomination&&eligibleRecord(session,row));
+}
+/** Withdraw an outstanding explicit action before a changed source, page or
+ * choice can acquire its authority. Clear only the exact pending action.
+ * The live effect may still rebase and accept a new deliberate Selection. */
+function invalidateSelection(session,reason) {
+  const action=session.pendingSelection;
+  if(!action)return;
+  session.pendingSelection=undefined;
+  action.controller.abort(reason);
+  action.observation.outcome='withdrawn: '+reason;
+  note('Selection withdrawn · '+reason);
+}
+function withdrawPage(session,reason) {
+  invalidateSelection(session,reason);
+  session.pageController?.abort();
+  session.pageController=undefined;
+  session.pageGeneration++;
+  session.nominationGeneration++;
   session.nomination=undefined;
-  const generation=++session.pageGeneration;
-  if(holdNextFixturePage){
-    holdNextFixturePage=false;
-    heldFixturePage={session,generation};
+  session.matches=[];
+  session.pagePending=false;
+  session.nextCursor=session.previousCursor=undefined;
+  session.total=0;
+}
+/** Request exactly one page from the admitted real canonical reader. The
+ * owner chooses matches, total and continuations. No local corpus, mock
+ * predicate, case filtering or duplicated search service. A changed query
+ * or page expires the previous request and nominee immediately. */
+function requestCabinetPage(session,index,cursor) {
+  withdrawPage(session,'candidate page changed');
+  session.page=index;
+  if(!session.query.trim()||session.query.length>1000){
+    session.coverage=session.query.trim()?'Query exceeds owner bound':'Empty query';
     return;
   }
-  admitFixturePage(session,generation);
-}
-function admitFixturePage(session,generation) {
-  if(session!==active||generation!==session.pageGeneration||!session.pagePending)return false;
-  session.pagePending=false;
-  session.nomination=currentPage(session)[0]?.identity;
-  return true;
-}
-/** Deliver the controlled held page, or discard it if the live query/page
- * generation has since changed. Only the browser walkthrough invokes this. */
-function releaseHeldFixturePage() {
-  const held=heldFixturePage;
-  heldFixturePage=undefined;
-  if(!held)return false;
-  const admitted=admitFixturePage(held.session,held.generation);
-  if(admitted)renderCandidates();
-  observeSoon();
-  return admitted;
-}
-/** Refresh detached results only on a changed effective query or case policy.
- * Blank queries never search. Pages borrow slices of 15 fixed resident fixture
- * records. A changed query resets the page and withdraws its old nomination. */
-function refreshFixtureQuery(session) {
-  const query=normaliseQuery(session.phrase,session.sensitive);
-  const key=JSON.stringify([query,session.sensitive]);
-  if(key===session.queryKey)return false;
-  session.queryKey=key;
-  session.query=query;
-  session.page=0;
-  session.queryRefreshes++;
-  session.matches=[];
-  if(query.trim()){
+  session.pagePending=true;
+  session.coverage='Searching Cabinet…';
+  const controller=new AbortController();
+  session.pageController=controller;
+  const generation=session.pageGeneration;
+  const signal=AbortSignal.any([session.lifetime,controller.signal]);
+  const term=session.query;
+  void (async()=>{
+    session.cabinet??=await session.reader.referenceCabinet(signal);
+    signal.throwIfAborted();
+    if(!session.cabinet)throw Error('Cabinet unavailable');
     session.searchReads++;
-    session.matches=fixtureEntities.filter(entity=>
-      [entity.name,...entity.aliases.split('; ')].some(value=>normaliseQuery(value,session.sensitive).includes(query)));
-  }
-  requestFixturePage(session);
-  return true;
+    const page=await session.reader.search('entities',{term,limit:pageSize,candidateDetails:true,
+      canonical:{field:'name-or-alias',match:'contains',...(cursor&&{after:cursor})}},signal);
+    signal.throwIfAborted();
+    if(session!==active||session.pageGeneration!==generation||!session.proven)return;
+    session.matches=page.rows;
+    session.total=page.total;
+    session.nextCursor=page.next;
+    session.previousCursor=page.previous;
+    session.pagePending=false;
+    session.nomination=page.rows.find(row=>eligibleRecord(session,row))?.id;
+    session.nominationGeneration++;
+    session.coverage=page.total===undefined?'Coverage unavailable':page.total+' Cabinet matches';
+    renderCandidates();observeSoon();
+  })().catch(error=>{
+    if(signal.aborted||session!==active||session.pageGeneration!==generation)return;
+    session.pagePending=false;
+    session.coverage='Cabinet read unavailable: '+String(error.message??error);
+    renderCandidates();observeSoon();
+  });
 }
-function currentPage(session) {
-  return session.pagePending?[]:session.matches.slice(session.page*pageSize,(session.page+1)*pageSize);
+/** Compare the actual follow-source intent, not every native revision.
+ * Outside edits and unit toggles preserve the current eligible page. */
+function refreshCabinetQuery(session) {
+  const key=normaliseQuery(session.phrase);
+  if(key===session.query)return false;
+  session.query=key;
+  session.queryRefreshes++;
+  requestCabinetPage(session,0,undefined);
+  return true;
 }
 function readCurrentPhrase(session) {
   const phrase=editor.readRange(editor.scalarAt(session.open.unit),editor.scalarAt(session.close.unit));
   session.phraseReads++;
   const changed=phrase!==session.phrase;
   if(changed){session.phrase=phrase;session.phraseChanges++;}
-  const queryChanged=refreshFixtureQuery(session);
+  const queryChanged=refreshCabinetQuery(session);
   return changed||queryChanged;
 }
-/** Resolve a strict logical boundary for the selected delimiter in the current
- * native Block. Opening takes word starts, closing word ends. Character uses
- * III's grapheme oracle. Contract clamps to the opposite run even when that
- * run is inside a word. An outward unavailable boundary returns the same gap.
- * Explicit gestures alone segment this bounded fixture, without Cell geometry. */
+/** Resolve a strict native logical boundary. Opening uses word starts,
+ * closing word ends; Character uses the existing grapheme oracle. */
 function nextCaptureBoundary(session,run,direction) {
   const opening=run===session.open;
   const opposite=opening?session.close.unit:session.open.unit;
@@ -180,10 +199,11 @@ function adjustCapture(session,boundary,direction) {
   if(open<0||open>close||close>projection.length())return false;
   try{editor.scalarAt(destination);}catch{return false;}
   const prior=selectionHints();
+  invalidateSelection(session,'source extent changed');
   run.unit=destination;
   session.rangeIntent++;
   session.boundaryIntent[boundary]++;
-  rememberCurrentAnchorImage(session,owner.history.experimentalContentIdentity);
+  rememberCurrentAnchorImage(session,owner.experimentalHistory.experimentalContentIdentity);
   syncRegions();
   restoreRelativeSelection(prior,false);
   readCurrentPhrase(session);
@@ -216,19 +236,115 @@ function completionGesture(event) {
   }
   return {Tab:'unit',Enter:'select',ArrowUp:'previous-row',ArrowDown:'next-row',Escape:'dismiss'}[key];
 }
-/** Explicit Selection of the current eligible nominee emits a detached,
- * non-writing observation. The page generation, authorial revision and
- * current range intent bind this particular action; delivery or nomination
- * alone never calls this sink. */
-function selectFixtureNomination(session) {
-  const entity=currentPage(session).find(item=>item.identity===session.nomination);
-  if(!entity||!session.phrase.trim())return false;
-  selectionIntents.push({entity:entity.identity,name:entity.name,
-    variant:session.kind==='square'?'ReplaceAndLink':'PreserveAndLink',
-    page:{index:session.page,generation:session.pageGeneration,query:session.query,sensitive:session.sensitive},
-    source:{owner:'document',block:'text',unit:'UTF-16 gaps',start:session.open.unit,end:session.close.unit,revision:editor.revision,rangeIntent:session.rangeIntent},
-    phrase:session.phrase});
+/** Check exact captured action and native occurrence eligibility. The
+ * current caret is intentionally independent of the ACMS; source identity,
+ * lease epoch, revision, extent and nomination/page generations must agree. */
+function currentSelectionAction(action) {
+  const session=action.session;
+  const nominee=nominatedRecord(session);
+  return active===session&&session.pendingSelection===action&&session.proven&&
+    !action.signal.aborted&&!session.reader.lifetime?.aborted&&
+    (document.activeElement===surface||byId('candidates').contains(document.activeElement))&&
+    owner===action.lease&&!owner.closed&&
+    owner.epoch===action.epoch&&editor.target.owner===action.target.owner&&editor.target.id===action.target.id&&
+    owner.revision===action.revision&&session.revision===action.revision&&
+    session.rangeIntent===action.rangeIntent&&session.pageGeneration===action.pageGeneration&&
+    session.nominationGeneration===action.nominationGeneration&&
+    nominee&&entityReferenceKey(nominee.target)===entityReferenceKey(action.entity);
+}
+/** Admit one explicit authorial intent. Capture native scalar/UTF-16 source
+ * gaps independently of DOM selection and current page's qualified record.
+ * Pending actions expire on source/page/choice change or lease withdrawal. */
+function selectCabinetNomination(session) {
+  const entity=nominatedRecord(session);
+  if(!entity||session.pendingSelection||session.open.unit===session.close.unit||!session.phrase.trim())return false;
+  const controller=new AbortController();
+  const signal=AbortSignal.any([controller.signal,session.lifetime]);
+  const observation={entity:{...entity.target},name:entity.name,variant:session.kind==='square'?'ReplaceAndLink':'PreserveAndLink',
+    pageGeneration:session.pageGeneration,nominationGeneration:session.nominationGeneration,
+    source:{...editor.target,epoch:owner.epoch,revision:editor.revision,start:session.open.unit,end:session.close.unit,rangeIntent:session.rangeIntent},
+    wording:session.phrase,outcome:'pending'};
+  const action={session,controller,signal,observation,lease:owner,target:{...editor.target},epoch:owner.epoch,
+    revision:editor.revision,rangeIntent:session.rangeIntent,pageGeneration:session.pageGeneration,
+    nominationGeneration:session.nominationGeneration,entity:{...entity.target},name:entity.name,variant:observation.variant,
+    start:editor.scalarAt(session.open.unit),end:editor.scalarAt(session.close.unit),
+    startUnit:session.open.unit,endUnit:session.close.unit,wording:session.phrase};
+  session.pendingSelection=action;
+  selectionIntents.push(observation);
+  note('Selection pending · checking current qualified Entity');
+  void completeCabinetSelection(action);
   return true;
+}
+/** Resolve the exact current qualified Entity once and commit the captured
+ * native range through the existing checked lease. This is a separate
+ * synchronous completion admission from ordinary native splice rebase.
+ * Only a matching changed receipt plus actual typed Property establishes
+ * the outcome. Never retry a potentially successful native dispatch. */
+async function completeCabinetSelection(action) {
+  const session=action.session;
+  try {
+    if(!currentSelectionAction(action))throw Error('Selection changed');
+    const record=await resolveAuthoringEntity(session.reader,
+      {id:action.entity.id,cabinet:action.entity.cabinet,target:action.entity},action.signal);
+    if(!currentSelectionAction(action))throw Error('Selection changed. Select current choice.');
+    if(action.variant==='ReplaceAndLink'&&record.name!==action.name){
+      session.matches=session.matches.map(row=>row.id===record.id?{...row,name:record.name}:row);
+      // The visible page now has a new observation of this row.
+      session.nominationGeneration++;
+      session.presentationGeneration++;
+      action.observation.outcome='preferred name changed; select again';
+      session.pendingSelection=undefined;
+      note('Preferred name changed. Select the displayed name again.');
+      renderCandidates();
+      return;
+    }
+    if(!currentSelectionAction(action))throw Error('Selection changed before native admission');
+    const replacement=action.variant==='ReplaceAndLink'&&action.wording!==record.name?record.name:undefined;
+    if(replacement!==undefined&&(typeof replacement!=='string'||!replacement.trim()))throw Error('Invalid preferred name');
+    const property={type:editionProperties.entityReference,value:{...record.target}};
+    const installation={action,replacement,delta:undefined};
+    completionInstall=installation;
+    let receipt;
+    try {
+      receipt=replacement===undefined?
+        writeInkRange(action.lease,action.target,{start:action.start,end:action.end},property,action.revision,action.signal):
+        action.lease.semantics.replaceAndAnnotate({target:action.target,epoch:action.epoch,revision:action.revision,
+          anchor:action.start,head:action.end,lifetime:action.signal},replacement,property);
+    }finally{completionInstall=undefined;}
+    if(receipt?.changed)nativeWriterCount++;
+    const installed=receipt?.changed&&action.lease.semantics.property(receipt.property);
+    const expectedEnd=action.start+[...(replacement??action.wording)].length;
+    const exactProperty=installed&&installed.type===property.type&&
+      entityReferenceKey(installed.value)===entityReferenceKey(property.value)&&installed.segments.length===1&&
+      installed.segments[0].block===action.target.id&&installed.segments[0].anchor.start===action.start&&
+      installed.segments[0].anchor.end===expectedEnd;
+    const delta=installation.delta;
+    if(!receipt?.changed||!delta||receipt.revision!==delta.revision||receipt.revision!==owner.revision||!exactProperty){
+      action.observation.outcome='native receipt/Property correspondence unresolved';
+      if(active===session&&receipt?.changed){session.pendingSelection=undefined;retirePair('Native installation observed; completion correspondence unresolved');}
+      throw Error('Native completion receipt or Property correspondence unresolved. Inspect native state.');
+    }
+    const result={receipt:{...receipt},property:installed,source:action.observation.source,
+      replacement:replacement??null,variant:action.variant,entity:{...record.target},publication:{revision:delta.revision,splice:delta.splice,properties:delta.properties},
+      selection:currentPosition()};
+    completionReceipts.push(result);
+    action.observation.outcome='confirmed native installation';
+    session.pendingSelection=undefined;
+    if(active===session)retirePair('Confirmed native '+action.variant);
+    note('Confirmed native '+action.variant+' · revision '+receipt.revision+' · Property '+receipt.property);
+  }catch(error){
+    if(action.signal.aborted||session.pendingSelection!==action)return;
+    let stillAtSource=false;
+    try{stillAtSource=!action.lease.closed&&action.lease.revision===action.revision;}catch{}
+    action.observation.outcome=(stillAtSource?'refused: ':'native outcome requires inspection: ')+String(error.message??error);
+    session.pendingSelection=undefined;
+    if(active===session&&!stillAtSource)retirePair(action.observation.outcome,false);
+    else if(active===session)note(action.observation.outcome);
+  }finally{
+    if(session.pendingSelection===action)session.pendingSelection=undefined;
+    if(active===session)renderCandidates();
+    observeSoon();
+  }
 }
 /** Dispatch a single scoped action. DN is still consumed and produces no
  * source/search/selection change. The diagnostic is the only DN observation. */
@@ -241,21 +357,25 @@ function handleCompletionGesture(packet,session) {
     changed=adjustCapture(session,boundary,motion==='forward'?1:-1);
   }
   else if(action==='unit'&&!packet.repeat){session.unit=session.unit==='Word'?'Character':'Word';changed=true;}
-  else if(action==='select'&&!packet.repeat)changed=selectFixtureNomination(session);
-  else if(action==='case'&&!packet.repeat){session.sensitive=!session.sensitive;refreshFixtureQuery(session);changed=true;}
+  else if(action==='select'&&!packet.repeat)changed=selectCabinetNomination(session);
+  else if(action==='case'&&!packet.repeat)note('Sensitive canonical search unavailable in Inline Scry I');
   else if(action==='next-page'||action==='previous-page'){
-    const next=session.page+(action==='next-page'?1:-1);
-    if(next>=0&&next*pageSize<session.matches.length){session.page=next;requestFixturePage(session);changed=true;}
+    const forward=action==='next-page';
+    const cursor=forward?session.nextCursor:session.previousCursor;
+    if(!session.pagePending&&cursor){requestCabinetPage(session,session.page+(forward?1:-1),cursor);changed=true;}
   }else if(action.startsWith('row-')||action==='next-row'||action==='previous-row'){
     const page=currentPage(session);
-    const prior=page.findIndex(item=>item.identity===session.nomination);
+    const prior=page.findIndex(item=>item.id===session.nomination);
     const index=action.startsWith('row-')?(Number(action.slice(4))||10)-1:
       prior<0?0:Math.max(0,Math.min(page.length-1,prior+(action==='next-row'?1:-1)));
-    if(page[index]&&page[index].identity!==session.nomination){session.nomination=page[index].identity;changed=true;}
+    if(eligibleRecord(session,page[index])&&page[index].id!==session.nomination){
+      invalidateSelection(session,'nomination changed');
+      session.nomination=page[index].id;session.nominationGeneration++;changed=true;
+    }
   }else if(!['unit','select','case'].includes(action))return 'delegate';
   lastClaim=action+(changed?' · handled':' · DN')+' · '+packet.origin;
   if(changed&&action==='unit')byId('unit').textContent=session.unit;
-  else if(changed&&action!=='select'&&action!=='dismiss')renderCandidates();
+  else if(changed&&action!=='dismiss')renderCandidates();
   observeSoon();
   return 'consume';
 }
@@ -267,12 +387,14 @@ function renderCandidates() {
   if(!active)return;
   byId('query').textContent=active.phrase||'(empty)';
   byId('unit').textContent=active.unit;
-  byId('page').textContent='Page '+(active.page+1)+' / '+Math.max(1,Math.ceil(active.matches.length/pageSize))+
-    (active.pagePending?' · pending':'');
-  byId('case-toggle').setAttribute('aria-pressed',String(active.sensitive));
-  byId('case-toggle').title=active.sensitive?'Case sensitive · toggle to folded':'Case folded · toggle to sensitive';
+  byId('page').textContent='Page '+(active.page+1)+(active.total===undefined?'':' / '+Math.max(1,Math.ceil(active.total/pageSize)))+
+    ' · '+active.coverage;
+  byId('selection-status').textContent=active.pendingSelection?'Checking current Entity…':'';
+  byId('select-entity').disabled=!!active.pendingSelection||!nominatedRecord(active)||active.open.unit===active.close.unit;
+  byId('case-toggle').setAttribute('aria-pressed','false');
+  byId('case-toggle').title='Sensitive search unavailable in accepted Cabinet reader';
   const rows=byId('candidate-rows');
-  const deliveryKey=active.open.id+':'+active.pageGeneration+':'+active.pagePending;
+  const deliveryKey=active.open.id+':'+active.pageGeneration+':'+active.pagePending+':'+active.presentationGeneration;
   // Nomination changes on the same delivered page update existing row
   // identity and pressed state. A new eligible delivery owns new rows.
   if(rows.dataset.deliveryKey!==deliveryKey){
@@ -281,13 +403,16 @@ function renderCandidates() {
     currentPage(active).forEach((entity,index)=>{
       const row=document.createElement('button');
       row.type='button';row.className='candidate';
-      row.dataset.identity=entity.identity;
-      row.textContent=((index+1)%10)+'. '+entity.name;
+      row.dataset.identity=entity.id;
+      row.disabled=!eligibleRecord(active,entity);
+      row.textContent=((index+1)%10)+'. '+entity.name+(entity.type?' · '+entity.type:'')+
+        (entity.description?' · '+entity.description:'');
+      row.title=entity.id;
       row.addEventListener('pointerdown',event=>event.preventDefault());
       row.addEventListener('click',()=>offerPointerClaim('row-'+((index+1)%10)));
       rows.append(row);
     });
-    if(!rows.childElementCount)rows.textContent=active.pagePending?'Pending fixture delivery':'No matches';
+    if(!rows.childElementCount)rows.textContent=active.pagePending?'Searching Cabinet…':'No matches';
   }
   for(const row of rows.children){
     const nominated=active.nomination===row.dataset.identity;
@@ -300,7 +425,7 @@ function offerPointerClaim(gesture) {
   router.route({gesture,origin:'pointer control',repeat:false},scope);
 }
 
-function report(message) {status=String(message);reportedErrors.push(status);observeSoon();}
+function report(message) {status=String(message);reportedErrors.push(status);byId('status').textContent=status;observeSoon();}
 function note(message) {status=message;observeSoon();}
 function currentPosition() {
   const selection=document.getSelection();
@@ -382,14 +507,16 @@ function retirePair(reason,keepFocus=true) {
   const position=selectionHints();
   const session=active;active=undefined;
   session.correspondence.clear();
-  if(heldFixturePage?.session===session)heldFixturePage=undefined;
+  invalidateSelection(session,reason);
+  session.pageController?.abort();
+  session.controller.abort();
   provenance='Effect retired';
   renderCandidates();
   session.closeFrame(reason);
   releaseRegion(session.open);releaseRegion(session.close);
   syncRegions();
   if(keepFocus&&position&&document.activeElement===surface)restoreRelativeSelection(position);
-  note(reason+' · effects retired; no native edit.');
+  note(reason+' · owned effects retired.');
 }
 function startPair(key,start,end) {
   if(active)retirePair('Previous mode retired');
@@ -411,21 +538,36 @@ function startPair(key,start,end) {
     rangeIntent:0,
     boundaryIntent:{open:0,close:0},
     unit:'Word', // logical end policy for this activation
-    sensitive:false,
-    queryKey:undefined, // comparison key pairs normalised source and case policy
-    query:'',
+    // Real reader borrow and its lifetime are independent of native write authority.
+    controller:new AbortController(),
+    query:undefined,
+    cabinet:undefined,
+    coverage:'Empty query',
+    total:0,
+    nextCursor:undefined,previousCursor:undefined,
+    nominationGeneration:0,presentationGeneration:0,
+    pendingSelection:undefined,
     queryRefreshes:0, // cumulative effective query intents, including blank
-    searchReads:0, // cumulative nonblank local fixture scans, excluding pages
+    searchReads:0, // cumulative actual reader search invocations, including pages
     page:0, // zero-based index into detached matches
     pageGeneration:0, // increments for each requested page, including empty
-    pagePending:false, // only the controlled fixture may hold delivery
+    pagePending:false, // true until current admitted Cabinet delivery
     matches:[],
-    nomination:undefined // current-page highlighted fixture identity
+    nomination:undefined // current-page highlighted qualified Entity ID
   };
-  rememberCurrentAnchorImage(session,owner.history.experimentalContentIdentity);
-  provenance='Initial owner content identity '+owner.history.experimentalContentIdentity;
+  session.lifetime=AbortSignal.any([session.controller.signal,occurrenceSignal]);
+  try{session.reader=context.service(graphRead,session.lifetime);}catch{}
+  if(!session.reader){
+    releaseRegion(open);releaseRegion(close);session.controller.abort();
+    recovery={key:key.repeat(2)};
+    byId('recover').hidden=false;
+    note('Admitted Cabinet reader unavailable · physical opener retained for recovery');
+    return;
+  }
+  rememberCurrentAnchorImage(session,owner.experimentalHistory.experimentalContentIdentity);
+  provenance='Initial owner content identity '+owner.experimentalHistory.experimentalContentIdentity;
   session.closeFrame=router.enter(scope,'completion',session);
-  active=session;syncRegions();refreshFixtureQuery(session);renderCandidates();
+  active=session;syncRegions();refreshCabinetQuery(session);renderCandidates();
   // Closing inner seam is always the slot immediately before the closing region.
   setPosition(end,projection.experimentalRegionsAt(end).indexOf(close));
   note(session.kind+' presentation opened; native Text and History unchanged.');
@@ -518,6 +660,9 @@ function offerKeyboardClaim(event,eligible) {
 }
 function onKey(event) {
   if(event.defaultPrevented||event.isComposing||gateway.composing)return;
+  if((event.metaKey||event.ctrlKey)&&!event.altKey&&!event.shiftKey&&event.key.toLowerCase()==='s'){
+    event.preventDefault();void saveStoredDocument();return;
+  }
   if(offerKeyboardClaim(event,Boolean(active&&currentPosition())))return;
   if(pending&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Backspace','Delete','Escape','Tab'].includes(event.key))flushPending();
   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='z'){
@@ -586,7 +731,7 @@ function onBeforeInput(event) {
  * and optional side hints. The native owner remains the sole History store. */
 function beginLocalAdmission(intent) {
   const session=active;
-  const admission={intent,session,oldToken:owner.history.experimentalContentIdentity,
+  const admission={intent,session,oldToken:owner.experimentalHistory.experimentalContentIdentity,
     before:selectionHints(),oldStart:session?.open.unit,oldEnd:session?.close.unit};
   localAdmission=admission;
   return receipt=>{
@@ -594,12 +739,13 @@ function beginLocalAdmission(intent) {
     if(receipt?.changed)nativeWriterCount++;
     if(!session||session!==active||!receipt?.changed)return;
     if(!admission.delta||receipt.revision!==admission.delta.revision||
-        receipt.revision!==editor.revision||admission.newToken!==owner.history.experimentalContentIdentity){
+        receipt.revision!==editor.revision||admission.newToken!==owner.experimentalHistory.experimentalContentIdentity){
       session.proven=false;retirePair('Unconfirmed local publication: capture authority withdrawn');return;
     }
     if(admission.invalid){
       session.proven=false;retirePair(admission.invalid);provenance=admission.invalid;return;
     }
+    invalidateSelection(session,'native source revision changed');
     session.revision=receipt.revision;
     const map=session.correspondence;
     if(intent.kind==='replace'){
@@ -691,11 +837,17 @@ function legalReplayPair(open,close) {
 function prepareRegionRenewal(delta) {
   const session=active,admission=localAdmission,splice=delta.splice;
   if(!session)return;
-  if(!admission||admission.session!==session||admission.intent.base!==delta.baseRevision||!splice){
+  if(!admission||admission.session!==session||admission.intent.base!==delta.baseRevision){
     retirePair('Unproven local publication withdrew captured authority',false);return;
   }
-  admission.delta=delta;admission.newToken=owner.history.experimentalContentIdentity;
+  admission.delta=delta;admission.newToken=owner.experimentalHistory.experimentalContentIdentity;
   const {intent,oldStart,oldEnd}=admission;
+  if(!splice){
+    if(intent.kind==='undo'||intent.kind==='redo'){
+      admission.replayProof='exact property-only native replay; current anchors unchanged';return;
+    }
+    admission.invalid='Native replacement had no attributable text splice';return;
+  }
   if(intent.kind==='replace'&&(splice.unit!==intent.startUnit||
     splice.removed.length!==intent.endUnit-intent.startUnit||splice.inserted!==intent.text)){
     admission.invalid='Unmatched native splice; capture correspondence unresolved';return;
@@ -748,8 +900,11 @@ function prepareRegionRenewal(delta) {
 function drawAuthoredProperty() {
   const marks=editor.marks();
   if(!globalThis.CSS?.highlights)return;
-  const ranges=marks.flatMap(mark=>projection.nativeRangeParts(editor.unitAt(mark.start),editor.unitAt(mark.end)));
+  const parts=mark=>projection.nativeRangeParts(editor.unitAt(mark.start),editor.unitAt(mark.end));
+  const ranges=marks.filter(mark=>mark.type!==editionProperties.entityReference).flatMap(parts);
+  const references=marks.filter(mark=>mark.type===editionProperties.entityReference).flatMap(parts);
   CSS.highlights.set(highlightName,new Highlight(...ranges));
+  CSS.highlights.set('native-reference',new Highlight(...references));
 }
 function observeSoon(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;observe();});}
 /** The inspector intentionally reads the complete single small fixture on a
@@ -757,7 +912,7 @@ function observeSoon(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;observ
  * per-keystroke cost claim. Geometry reads precede SVG/inspector writes.
  */
 function observe(){
-  if(!editor)return;
+  if(!editor||owner?.closed||opening)return;
   const p=currentPosition(),mark=editor.marks()[0],property=mark&&owner.semantics.property(mark.id);
   const marker=selectedMarker&&markerCells.has(selectedMarker.node)?selectedMarker:active?.open.cells[0]??label?.cells[0];
   const origin=stage.getBoundingClientRect(),box=marker?.node.getBoundingClientRect();
@@ -785,20 +940,24 @@ function observe(){
   byId('selection').textContent=p?editor.scalarAt(p.anchor.unit)+' → '+editor.scalarAt(p.head.unit)+' · UTF-16 '+p.head.unit+' / visual side '+p.head.side+(p.head.interior?' (transient interior)':''):'outside editor';
   byId('active').textContent=(active?active.kind+' ['+active.open.unit+', '+active.close.unit+') · '+(active.proven?JSON.stringify(active.phrase):'unresolved capture; last observed phrase '+JSON.stringify(active.phrase)):'none')+(label?' · '+label.id:'')+(pending?' · pending '+pending.key:'')+(recovery?' · recovery '+recovery.key:'');
   byId('phrase').textContent=active?'Reads '+active.phraseReads+' · changed '+active.phraseChanges+' · '+provenance:'—';
-  byId('query-stats').textContent=active?'Search reads '+active.searchReads+' · query refreshes '+active.queryRefreshes+' · Graph requests 0':'—';
+  byId('query-stats').textContent=(active?'Current query reads '+active.searchReads+' · query refreshes '+active.queryRefreshes+' · ':'')+
+    'Actual Graph reads '+(graphRequests['knowledge-search']??0)+' search / '+(graphRequests['knowledge-references']??0)+' reference';
   byId('claim').textContent=lastClaim+' · last key '+lastKeyDisposition;
   byId('nomination').textContent=active?
     (active.pagePending?'pending':active.nomination??'none')+' · page generation '+active.pageGeneration:'—';
-  byId('confirmation').textContent=selectionIntents.length+' · '+(selectionIntents.at(-1)?JSON.stringify(selectionIntents.at(-1)):'none');
+  byId('confirmation').textContent=selectionIntents.length+' Selection · '+completionReceipts.length+' changed completion · '+(selectionIntents.at(-1)?selectionIntents.at(-1).outcome:'none');
+  byId('references').textContent=JSON.stringify(editor.marks().filter(mark=>mark.type===editionProperties.entityReference)
+    .map(mark=>({range:[mark.start,mark.end],value:owner.semantics.property(mark.id)?.value})));
+  byId('saved').textContent=saveCount+' acknowledged Save · '+owner.key;
   byId('event').textContent=lastEvent+' · '+lastPhysicalKey;byId('geometry').textContent=lastGeometry;
   byId('filtered').textContent=projection.substringData(0,projection.length())===canonical?'Matches native Text':'MISMATCH';
-  byId('edits').textContent='Writer receipts '+nativeWriterCount+' · revision '+editor.revision+' · undo '+owner.history.canUndo+' · redo '+owner.history.canRedo+' · '+(owner.dirty?'dirty':'clean');
+  byId('edits').textContent='Writer receipts '+nativeWriterCount+' · revision '+editor.revision+' · undo '+owner.experimentalHistory.canUndo+' · redo '+owner.experimentalHistory.canRedo+' · '+(owner.dirty?'dirty':'clean');
   byId('property').textContent=property?'#'+property.id+' '+property.type+' = '+JSON.stringify(property.value)+' · ['+mark.start+', '+mark.end+')':'none';
   const scalar=p?editor.scalarAt(p.head.unit):undefined;
   const cell=scalar!==undefined&&scalar<cells.length?cells.at(scalar):undefined;
   byId('native-cell').textContent=cell?JSON.stringify(cell.scalar)+' · index '+scalar+' · default false':'none at caret';
   byId('status').textContent=status;
-  byId('undo').disabled=!owner.history.canUndo;byId('redo').disabled=!owner.history.canRedo;
+  byId('undo').disabled=!owner.experimentalHistory.canUndo;byId('redo').disabled=!owner.experimentalHistory.canRedo;
   const body=byId('runs').tBodies[0];body.replaceChildren();
   let unit=0;
   for(const child of surface.childNodes){
@@ -830,44 +989,112 @@ function onSelectionChanged(){
   }
   observeSoon();
 }
-function fixture(){
-  if(runtime){
-    if(active)retirePair('Reset',false);
-    unregister?.();unsubscribe?.();gateway.dispose();cells.dispose();projection.dispose();runtime.dispose();
-  }
-  markerCells.clear();markerRegions.clear();surface.replaceChildren();pending=recovery=label=active=selectedMarker=undefined;
-  retiredIds=[];reportedErrors=[];selectionIntents=[];nativeWriterCount=0;holdNextFixturePage=false;heldFixturePage=undefined;lastClaim=lastPhysicalKey=lastKeyDisposition='—';lastDelta=undefined;lastEvent='—';localAdmission=drag=undefined;provenance='No live effect';
-  byId('recover').hidden=true;
-  const registry=createRegistry();installFoundation(registry);
-  const graph=trialGraph(initial);
-  graph.blocks.find(block=>block.id===refs.text.id&&block.owner===refs.text.owner).marks=[
-    {id:1,segment:1,type:types.bold,start:4,end:29}
-  ];
-  runtime=createRuntime(registry,graph);owner=runtime.documentAuthority(refs.document);
-  editor=runtime.editor(refs.text);cells=materialiseCells(editor);
-  projection=createTextProjection(surface,editor.read());
-  const initialMark=editor.marks()[0];
-  projection.setRunStyle('authored-bold',editor.unitAt(initialMark.start),editor.unitAt(initialMark.end),{fontWeight:'bold'});
-  gateway=bindNativeEditingGateway(surface,projection,editor,report,observeSoon,{experimentalAdmission:beginLocalAdmission});
-  router=inputGateway();scope={};
-  unregister=router.register('completion',(packet,session)=>{
-    if(session!==active||!session.proven||session.revision!==editor.revision)return 'delegate';
-    if(packet.gesture==='boundary-delete'&&((packet.target===session.open&&packet.direction<0)||
-       (packet.target===session.close&&packet.direction>0))){
-      retirePair('Admitted outward deletion dismissed '+session.kind);
-      return 'consume';
-    }
-    if(packet.gesture==='boundary-delete')return 'delegate';
-    return handleCompletionGesture(packet,session);
-  });
-  unsubscribe=editor.subscribe(delta=>{
-    prepareRegionRenewal(delta);
+/** Attribute only the selected synchronous checked authorial dispatch to its
+ * exact native publication. Ordinary local typing/replay takes V's receipt
+ * observer. Any unrelated publication still withdraws the live effect. */
+function receiveNativeDelta(delta) {
+  const installation=completionInstall;
+  if(installation&&active===installation.action.session&&delta.baseRevision===installation.action.revision&&
+      delta.target.owner===installation.action.target.owner&&delta.target.id===installation.action.target.id){
+    const expected=installation.replacement;
+    const matchingSplice=expected===undefined?!delta.splice:
+      delta.splice?.unit===installation.action.startUnit&&delta.splice.removed===installation.action.wording&&delta.splice.inserted===expected;
+    const created=delta.properties.some(change=>change.kind==='created'&&change.after.type===editionProperties.entityReference);
+    if(matchingSplice&&created)installation.delta=delta;
+    // The actual projection always receives the installed native splice.
+    // Do not treat the owned completion as an ordinary capture rebase.
     gateway.apply(delta);
     lastDelta={revision:delta.revision,splice:delta.splice,properties:delta.properties};
-    note(delta.splice?'Native writer revision '+delta.revision+' published.':'Native Property revision '+delta.revision+' published.');
-  },undefined,report);
-  if(byId('label').checked)label=createRegion('label','¹',11,2,'after',undefined);
-  syncRegions();renderCandidates();setPosition(editor.unitAt(editor.length));note('Actual native fixture · styled authored Property #1 · History empty.');
+    observeSoon();
+    return;
+  }
+  prepareRegionRenewal(delta);
+  gateway.apply(delta);
+  lastDelta={revision:delta.revision,splice:delta.splice,properties:delta.properties};
+  note(delta.splice?'Native writer revision '+delta.revision+' published.':'Native Property revision '+delta.revision+' published.');
+}
+/** Release only the current mounted occurrence and its delivered client.
+ * No automatic Save or destructive reset. A clean close/reopen is explicitly
+ * requested by the author through the stored file's existing binding. */
+async function openStoredDocument() {
+  if(opening||saving)return;
+  if(client?.lease.dirty){note('Save the current Document before reopening its stored binding.');return;}
+  opening=true;
+  try {
+    if(client){
+      if(active)retirePair('Occurrence reopened',false);
+      occurrenceController.abort();
+      unregister?.();unsubscribe?.();gateway.dispose();cells.dispose();projection.dispose();
+      client.release(false);client=undefined;
+    }
+    markerCells.clear();markerRegions.clear();surface.replaceChildren();
+    pending=recovery=label=active=selectedMarker=undefined;
+    lastDelta=undefined;lastEvent='—';localAdmission=drag=undefined;provenance='No live effect';
+    byId('recover').hidden=true;
+    client=await documents.acquire({grant:context.grant,request:{key:filename,fresh:true},
+      present(){throw Error('This experimental participant mounts its own single Text occurrence');}});
+    owner=client.lease;
+    const mountedController=new AbortController();
+    occurrenceController=mountedController;
+    owner.onClose(()=>mountedController.abort());
+    occurrenceSignal=AbortSignal.any([occurrenceController.signal,context.signal,resources.knowledgeActivation.signal,transport.signal]);
+    editor=owner.editor(owner.first);cells=materialiseCells(editor);
+    projection=createTextProjection(surface,editor.read());
+    const initialMark=editor.marks().find(mark=>mark.type===editionProperties.bold);
+    if(initialMark)projection.setRunStyle('authored-bold',editor.unitAt(initialMark.start),editor.unitAt(initialMark.end),{fontWeight:'bold'});
+    gateway=bindNativeEditingGateway(surface,projection,editor,report,observeSoon,{experimentalAdmission:beginLocalAdmission});
+    router=inputGateway();scope={};
+    unregister=router.register('completion',(packet,session)=>{
+      if(session!==active||!session.proven||session.revision!==editor.revision||session.lifetime.aborted)return 'delegate';
+      if(packet.gesture==='boundary-delete'&&((packet.target===session.open&&packet.direction<0)||
+         (packet.target===session.close&&packet.direction>0))){
+        retirePair('Admitted outward deletion dismissed '+session.kind);
+        return 'consume';
+      }
+      if(packet.gesture==='boundary-delete')return 'delegate';
+      return handleCompletionGesture(packet,session);
+    });
+    unsubscribe=editor.subscribe(receiveNativeDelta,()=>mountedController.abort(),report);
+    occurrenceSignal.addEventListener('abort',()=>{if(active)retirePair('Source occurrence withdrawn',false);},{once:true});
+    if(byId('label').checked)label=createRegion('label','¹',Math.min(11,projection.length()),2,'after',undefined);
+    syncRegions();renderCandidates();setPosition(editor.unitAt(editor.length));
+    note('Opened actual stored native Document · '+owner.key+' · lease '+owner.epoch);
+  }catch(error){report(error.message??error);}
+  finally{opening=false;observeSoon();}
+}
+/** Invoke the actual resource client's explicit native Save. Acknowledgement
+ * records the captured binding; no authorial completion calls this function. */
+async function saveStoredDocument() {
+  if(!client||opening||saving)return;
+  if(pending&&!flushPending())return;
+  saving=true;
+  try{await documents.save(client);saveCount++;note('Acknowledged Save · '+owner.key);}
+  catch(error){note('Save refused · '+String(error.message??error));}
+  finally{saving=false;observeSoon();}
+}
+/** Compose only the experimental participant in the existing local host.
+ * Authentication, Cabinet activation, Graph Reader role, native lease
+ * acquisition and file persistence retain the normal service boundaries. */
+async function startInlineEnvironment() {
+  const desktopTransport=await connectDesktop();
+  transport={...desktopTransport,call(op,body,signal){
+    if(op.startsWith('knowledge-'))graphRequests[op]=(graphRequests[op]??0)+1;
+    return desktopTransport.call(op,body,signal);
+  }};
+  resources=createResourceService(transport,mediaServices());
+  const gatewayDefinition=createDocumentGateway(resources.participants);
+  host=createApplicationHost({authorityManagedServices:[gatewayDefinition.authorityAdapter]});
+  resources.bindHost(host.authenticate);
+  const choices=await transport.call('choices');
+  if(choices.length!==1||choices[0].kind!=='cabinet')throw Error('Expected one disposable Cabinet');
+  resources.use(await resources.prepare(choices[0].id,'open'));
+  host.register(gatewayDefinition);
+  // The independent real Graph Gateway admits reads; no mutation role allowed.
+  host.register(createGraphGateway(transport,()=>resources.knowledgeActivation,()=>undefined));
+  host.register({key:'experiment/inline-scry-i',title:'Inline Scry I',start(ctx){context=ctx;return {};}});
+  await host.startServices();await host.launch('experiment/inline-scry-i');
+  documents=requireDocumentGateway(context);
+  await openStoredDocument();
 }
 surface.addEventListener('keydown',onKey,true);
 surface.addEventListener('beforeinput',onBeforeInput,true);
@@ -886,6 +1113,10 @@ for(const type of ['copy','cut','paste'])surface.addEventListener(type,event=>{
   }
 },true);
 surface.addEventListener('blur',()=>{if(pending)flushPending(false);});
+document.addEventListener('focusin',event=>{
+  if(active?.pendingSelection&&event.target!==surface&&!byId('candidates').contains(event.target))
+    invalidateSelection(active,'input context changed');
+});
 /** Resolve actual mouse coordinates with browser caret hit testing. A marker
  * hit chooses the near outside side of the entire region, never a glyph gap.
  * This LTR fixture uses one fixed pointer anchor and the same directed installer
@@ -933,8 +1164,9 @@ for(const type of ['pointerover','click'])surface.addEventListener(type,event=>{
 document.addEventListener('selectionchange',onSelectionChanged);
 window.addEventListener('resize',observeSoon);
 new ResizeObserver(observeSoon).observe(stage);
-for(const id of ['end','start','undo','redo','retire','reset','recover'])byId(id).addEventListener('pointerdown',event=>event.preventDefault());
-byId('reset').onclick=fixture;
+for(const id of ['end','start','undo','redo','retire','reset','recover','save'])byId(id).addEventListener('pointerdown',event=>event.preventDefault());
+byId('reset').onclick=()=>void openStoredDocument();
+byId('save').onclick=()=>void saveStoredDocument();
 byId('start').onclick=()=>{if(pending)flushPending();setPosition(0);};
 byId('end').onclick=()=>{if(pending)flushPending();setPosition(editor.unitAt(editor.length));};
 byId('retire').onclick=()=>{if(pending)flushPending();retirePair('Explicit dismissal');};
@@ -952,23 +1184,21 @@ for(const button of document.querySelectorAll('[data-claim]')){
   button.addEventListener('pointerdown',event=>event.preventDefault());
   button.addEventListener('click',()=>offerPointerClaim(button.dataset.claim));
 }
-window.ephemeralCellsV={
-  fixture,setPosition,setSelection,
-  // Controlled browser setup only: a pending and obsolete fixture delivery.
-  holdNextDelivery(){holdNextFixturePage=true;},
-  releaseHeldDelivery:releaseHeldFixturePage,
+window.inlineScryI={
+  get ready(){return !!editor&&!opening&&!owner.closed;},
+  setPosition,setSelection,
   snapshot(){
     const p=currentPosition(),mark=editor.marks()[0];
-    return {text:editor.read(),projected:projection.substringData(0,projection.length()),
-      revision:editor.revision,dirty:owner.dirty,undo:owner.history.canUndo,redo:owner.history.canRedo,
+    return {owner:owner.owner,epoch:owner.epoch,block:editor.target.id,stored:owner.stored,saveCount,graphRequests:{...graphRequests},completionReceipts:[...completionReceipts],properties:editor.marks().map(mark=>({mark,property:owner.semantics.property(mark.id)})),text:editor.read(),projected:projection.substringData(0,projection.length()),
+      revision:editor.revision,dirty:owner.dirty,undo:owner.experimentalHistory.canUndo,redo:owner.experimentalHistory.canRedo,
       property:mark&&owner.semantics.property(mark.id),selection:p,
       rawSelection:{node:document.getSelection()?.focusNode?.nodeName,offset:document.getSelection()?.focusOffset},
       active:active?{kind:active.kind,start:active.open.unit,end:active.close.unit,phrase:active.phrase,phraseReads:active.phraseReads,phraseChanges:active.phraseChanges,proven:active.proven,correspondence:active.correspondence.size,unit:active.unit,rangeIntent:active.rangeIntent,boundaryIntent:{...active.boundaryIntent},
         activationRevision:active.activationRevision,query:active.query,searchReads:active.searchReads,
-        queryRefreshes:active.queryRefreshes,page:active.page,pageGeneration:active.pageGeneration,pagePending:active.pagePending,nomination:active.nomination,sensitive:active.sensitive,
-        matches:active.matches.length}:null,
+        queryRefreshes:active.queryRefreshes,page:active.page,pageGeneration:active.pageGeneration,pagePending:active.pagePending,nomination:active.nomination,nominationGeneration:active.nominationGeneration,pendingSelection:!!active.pendingSelection,
+        matches:active.matches.map(row=>({id:row.id,name:row.name,description:row.description,target:row.target,type:row.type})),total:active.total,cabinet:active.cabinet}:null,
       lastClaim,lastPhysicalKey,lastKeyDisposition,selectionIntents:[...selectionIntents],nativeWriterCount,
-      contentIdentity:owner.history.experimentalContentIdentity,provenance,
+      contentIdentity:owner.experimentalHistory.experimentalContentIdentity,provenance,
       regions:mountedRegions().map(region=>({id:region.id,unit:region.unit,kind:region.kind,selected:region.node.classList.contains('whole-selected'),cells:region.cells.map(c=>({id:c.id,ephemeral:c.isEphemeral,canonicalIndex:Object.hasOwn(c,'canonicalIndex'),connected:c.node.isConnected}))})),
       label:label?.id,retiredIds:[...retiredIds],pending:pending?.key,recovery:recovery?.key,
       lastDelta,status,lastEvent,lastGeometry,errors:[...reportedErrors],
@@ -976,4 +1206,4 @@ window.ephemeralCellsV={
       cursor:markerCells.size?getComputedStyle(markerCells.values().next().value.node).cursor:null};
   }
 };
-fixture();
+void startInlineEnvironment().catch(error=>report(error.message??error));

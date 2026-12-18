@@ -625,6 +625,18 @@ export function createResidentLease(
     targets(ref, role) {
       return runtime.targets(captureLiveReference(ref), role);
     },
+    /** Forward the existing III experimental History observation to the
+     * admitted Inline Scry I lease. Read the owner only after the live-lease
+     * guard; no History object, commands, checkpoint or entries escape. */
+    get experimentalHistory() {
+      requireLiveLease();
+      const history = resident.authority.history;
+      return Object.freeze({
+        experimentalContentIdentity: history.experimentalContentIdentity,
+        canUndo: history.canUndo,
+        canRedo: history.canRedo,
+      });
+    },
     get oldestUndoableRevision() {
       requireLiveLease();
       return resident.authority.history.oldestUndoableRevision;

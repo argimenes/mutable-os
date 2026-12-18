@@ -21,6 +21,7 @@ import type {
   BlockPropertyCommand,
   EditOrigin,
   Editor,
+  History,
   Receipt,
   Ref,
   ReplacementProperty,
@@ -139,6 +140,10 @@ export interface Resource extends Topology, BlockPropertyReader {
   readonly dirty: boolean;
   /** Whether the filename binding has an acknowledged existing version. */
   readonly stored: boolean;
+  /** Inline Scry I experiment only. Borrow a detached, read-only observation
+   * of the resident's existing History token and replay availability. The
+   * token applies only to this epoch and conveys no replay/write capability. */
+  readonly experimentalHistory?: Readonly<Pick<History, 'experimentalContentIdentity' | 'canUndo' | 'canRedo'>>;
   /** Owner revision of the oldest retained undo entry, or undefined for an empty undo stack. */
   readonly oldestUndoableRevision: number | undefined;
   /** Acquire the lease-checked text port for an active text Block. Repeated calls may reuse its restricted wrapper. */
