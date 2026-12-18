@@ -186,3 +186,12 @@ PROPOSE [ETS-SPEC-D2] A bounded mounted region cluster with visual side ordinals
 - [Text gap](../../../../../ontology/glossary.md#term-text-gap) — Block-local scalar boundary; the experimental region directory stores corresponding UTF-16 gaps.
 - [Input frame](../../../../../ontology/glossary.md#term-input-frame) — one entered scoped mode with synchronous retirement.
 - [Witness](../../../../../ontology/glossary.md#term-witness) — scoped actual execution with pinned artifact identity.
+
+## Subsequent hands-on disposition · III
+
+Iian's later play rejects both A/B exit policies and confirms free same-Block
+navigation and edits, modality-independent legal selection (including mouse
+drag), and live effect survival through eligible native authorial replay.
+This supersedes the earlier experimental UX options, not their observations or
+artifact provenance. See [Ephemeral Cells III](../ephemeral-cells-iii/brief.md),
+ET-12–15 and IS-Q6/11–13. No retrospective production qualification is implied.

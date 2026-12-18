@@ -31,7 +31,8 @@ Eligible(inputClaim, event) iff
     Registered(inputClaim, owning Gateway)
   ∧ Active(session.frame, actual channel context)
   ∧ Current(session.capture)
-  ∧ Applies(inputClaim, event)
+  ∧ Applies(inputClaim, event, current presentation selection)
+  // a live session is not a blanket input claim; see IS-13
 
 Up / Down        → navigate and nominate the reached eligible candidate
 Ctrl+1 .. Ctrl+9 → nominate corresponding current row
@@ -128,7 +129,7 @@ PROPOSE [IS-D1] Deploy one Inline provider through the existing edition installa
 
 The publisher owns an inline session per admitted editing edition, pinned to one mount. At most one active session per edition; separate Documents and editions remain independent. No mode claims keyboard input for a different focus. A source-qualified offer contains the owner reference, load epoch, exact mount lifetime, capture generation, source extent and expected revision, with read/complete capabilities mediated by the publisher lease. Mutable session state contains only the current scalar endpoints, original directed selection for optional focus restoration, effect handle, phase, current query mode and generation, and native receipt identity. It does not retain an Editor port in a detached Graph receiver. Capture source at opener admission, not at delayed helper startup. On explicit opener, collapse caret at the captured ordered right boundary (the empty pair uses the between-markers slot); preserve selected words and retain initial direction as evidence. For an eligible collapsed caret, reuse `segmentLogicalWords` from [cell-runs](../../../chrysalis-i/html/cell-runs.ts) with existing bounded-context policy. If a word boundary cannot be proven from local context, read/segment that one affected Block at explicit invocation, never during ordinary typing. A punctuation or non-word gap wraps an empty source. A position within a word captures from the exact legal caret gap to the word end. No destructive replacement for recognition.
 
-The first matching symbol is physically typed but held as a one-symbol pending intent before native admission, with visible presentation-local evidence at the captured target. This is the only suspended physical packet. A second identical opener at the same live capture consumes it into a generated opener run. A first closer is eligible only with a collapsed caret at the current right boundary, matching the active kind; it is likewise pending. A second matching closer at that boundary is the independent literal commit, even if a nomination exists.
+The first matching symbol is physically typed but held as a one-symbol pending intent before native admission, with visible presentation-local evidence at the captured target. This is the only suspended physical packet. A second identical opener at the same live capture consumes it into a generated opener run. A first closer is eligible only with a collapsed caret at the current inner closing seam, matching the active kind; it is likewise pending. A second matching closer at that boundary is the independent literal commit, even if a nomination exists.
 
 ~~~algorithmica
 PendingSymbol = {
@@ -167,26 +168,63 @@ PROPOSE [IS-D2] Use a small Desktop-session recovery owner for physical input wi
 ## Exact source renewal and native confirmation
 
 ~~~algorithmica
-on BeforeNativeEdit(session, nativeIntent)
-  if current source revision and target interval contained in source:
-    record unique dispatch token, baseRevision and expected old coordinates
-    delegate native input
+on BeforeNativeEdit(session, nativeIntent):
+  if exact live occurrence, same native Text Block and eligible origin:
+    record unique dispatch token, baseRevision, expected target and effect-side intent
+    delegate native input // inside or outside captured phrase
   else:
-    resolve pending packet, withdraw interaction, delegate native input
+    resolve pending packet; withdraw if actual source eligibility is lost
+    delegate ordinary eligible native input
 
-on SynchronousAcceptedPublication(session, delta)
-  if same local dispatch token, baseRevision, occurrence and eligible input:
-    hold candidate renewal; patch native projection and marker anchors
-  else: retire source, cancel page and pending completion, preserve recovery
+on BeforeNativeHistoryReplay(session, replayIntent):
+  resolve separately pending physical packet under IS-P1
+  pin actual admitted native History dispatch context, not current caret as old side
+  delegate native Undo/Redo // never retire solely because command is replay
+
+on SynchronousAcceptedPublication(session, delta):
+  if attributable to that exact local admitted edit/replay and matching baseRevision:
+    hold candidate renewal; adapt affected native projection/marker anchors
+  else:
+    withdraw if source continuity cannot be proven; preserve recovery
 
 on NativeReceipt(session, token, receipt):
-  require matching accepted publication, receipt revision and actual restored selection
-  translate source start left-sticky and end right-sticky through actual splice
-  renew owner revision, increment capture generation, withdraw nomination and old query intent
-  update effect and follow-source query; independent query text stays independent
+  require exact matching accepted publication, receipt revision, live scope
+  if no native change: preserve effect and selection normally; return
+  anchors = rebase using actual splice(s) and admitted side/replay correspondence
+  if !anchors.valid: retire ineligible capture; return
+  renew exact owner revision and capture generation
+  invalidate previous authorial confirmation authority
+  if captured wording changed:
+    renew phrase observation
+    if follow-source query changed: schedule current query using ordinary policy
+    else: preserve independent query; withdraw obsolete source confirmation
+  else:
+    keep eligible query/page observations; issue no search just for position/revision
+  update affected effect geometry
 ~~~
 
-The local token exists only on the gateway's synchronous dispatch stack (the current `dispatchingHere` boundary), not in persistence or a globally trusted Delta field. Buffer the candidate local delta and owner notification until the returned receipt proves the exact target, base and installed revision. A second or mismatched owner publication before return invalidates the candidate. A receipt with changed=false and unchanged live revision has no delta or edit to rebase; keep canonical coordinates, update only actual eligible selection and relevant local intent. Refusal settles no pending packet as authored. Never renew across a peer owner edit, Undo/Redo, tab rebind or A→B→A publication, even when wording matches. Property-only or unrelated owner revisions retire the old capture (conservative reuse of exact current revision fencing). An ordinary edit outside the source first retires the interaction and remains native. Caret/selection movement strictly outside the phrase retires; internal native selections remain legal. Focus in the owned Drawer preserves the source only while edition/lease and exact source remain current; close on outside focus. Link/replace commands use the edition publisher's narrow captured writer, not DOM or helper-owned writes. The exact source is the current admitted phrase, independent of the query and its local editing focus. Maintain one source generation and separate page/nomination/confirmation generation. Changed source, query, case, page, choice, Graph revision or session invalidates any outstanding confirmation, even if the same key reappears.
+The local token exists only within the actual native dispatch/replay boundary
+(the current `dispatchingHere` route); it is not a globally trusted Delta field
+or new persistence. The ordinary user caret, including a selection elsewhere in
+the same Text Block, is neither the captured source nor proof of its eligibility.
+An accepted unchanged/no-op receipt preserves a valid capture. Withholding or
+refusal does not create authorial permission. Establish the exact local History
+replay provenance through the actual owner or disclose the gap; not every
+received owner revision is an eligible renewal. Do not renew across an unrelated
+peer edit, unproven property-only publication, load/mount rebind or A→B→A merely
+because wording/gaps match. Independent Graph eligibility and source generations
+remain separate. A matching query and still-eligible detached page can survive
+a positional rebase, but an old exact authorial command cannot gain new capture
+authority; require deliberate fresh confirmation if an outstanding action was
+invalidated. Unchanged separate query stays independent of phrase editing and
+does not cause redundant search. IS-Q6, IS-11 and IS-12 supersede the prior
+caret-bound retirement and Undo/Redo withdrawal draft.
+
+Preserve the existing owned Drawer and occurrence focus/lease boundary; this
+decision is for free navigation and editing in the originating Block, not a
+blanket claim over other editing surfaces. Link/replace commands remain the
+publisher's narrowly checked native writer. See [ET-15](../../editor/ephemeral-text-stream/intent.md)
+for the replay/affinity question.
 
 Use [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L43) and [exact semantic admission](../../../chrysalis-i/mutable/semantic-authoring.mjs) for the qualified Entity read; compare current preferred name with the explicitly displayed replacement name as in Phase II. Capture an immutable action containing source generation, nominated Entity identity, observed preferred name and confirmation token before awaiting. If a name changes, show the new value and require new confirmation. Square nonempty calls the existing native combined replacement/annotation, identical wording uses typed annotation-only, empty square calls ET-D3, round nonempty calls the typed Link. Round empty disables confirm. At final admission recheck mount, epoch, revision, source generation, reader lifetime and declared grants after external validators. Use the real native Receipt as the success boundary, then retire effects, query interests and frame. On refusal retain eligible correction; on revoked source or installation fault report meaningful refusal, never claim success. Undo/Redo and manual Save/reopen use existing native History/persistence. Receipt settlement never makes Save implicit.
 
@@ -219,20 +257,19 @@ No native delete is dispatched for the same handled gesture; normal native
 phrase deletion and unclaimed outside gestures still use the existing
 canonical owner. One traversal skips a full delimiter, not its glyphs.
 
-QUESTION(Iian) [IS-Q6] For pure horizontal navigation to the exterior side at
-the *same* canonical gap, explore two policies (not a production disposition):
-A — dismiss immediately on crossing the delimiter; B — keep the mode at that
-legal exterior seam until the next movement strictly outside the range or other
-ordinary withdrawal. Definitive movement outside the canonical source retains
-the existing retirement rule. Both policies preserve native wording, and neither
-adds intermediate caret stops. Test A/B only if an economical switch is feasible;
-otherwise annotate the chosen provisional behaviour for authorial review.
-Do not conflate moving out with authorial deletion or silently revive a retired
-mode.
+DECISION(Iian) [IS-Q6] supersedes A and B: ordinary navigation and selection
+can move freely in the originating Native Text Block. Retain the independently
+anchored mode, and offer contextual gestures only when their target and input
+scope are eligible. In particular outside native typing, Delete, Arrow and
+selection actions remain ordinary native operations unless a specifically
+eligible effect policy claims them. Escape and actual inner-seam outward
+deletion retain explicit dismissal semantics. No automatic dismissal on
+same-gap or strictly-outside movement. See IS-11–13 and the
+[Ephemeral Cells III specimen](../../editor/ephemeral-text-stream/specimens/ephemeral-cells-iii/brief.md).
 
 ## Scoped physical input
 
-PROPOSE [IS-D3] Extend [OccurrenceKey](../../../chrysalis-i/extensions/edition-ports.mts#L108) with an opt-in narrow physical chord packet (key, code, Ctrl, Shift, repeat), only when the registered Inline frame advertises the specified gestures. Keep other borrowers' existing unmodified packet and filter. At [edition route](../../../chrysalis-i/extensions/occurrence-input.mts), verify current surface or the owned Drawer focus, exact frame eligibility, no defaultPrevented, no composing/229/AltGraph/dead-key, no Alt or Meta. Use actual Control, not the shell's combined Mod. Recognise Ctrl+digit with no Shift (row identity 1–9,0; keypad digits when NumLock yields a digit), Ctrl+plus by key `+` (Shift allowed, includes keypad Add), Ctrl+minus by key `-` (including keypad Subtract), and Ctrl+Shift with physical Digit8 on the main row (regardless of the emitted asterisk). Do not reinterpret Cmd or ambiguous dead keys; consume only admitted gestures and only the active frame. Repeated navigation/page may proceed at bounded latest-intent cadence; nomination, toggle, completion and creation are non-repeating. Deliberate Up/Down moves highlight and nominates the reached eligible qualified row; click or Ctrl+number also nominates. Automatic initial highlight or result arrival does not nominate. Enter confirms only current deliberate nomination, else leaves native behaviour unless the focused Drawer command has ordinary Enter activation. Escape cancels from source/Drawer, with pending retention. Bare numbers and punctuation delegate. Browser/OS reserved keys that never reach the application cannot be claimed; pointer page/toggle/nomination/confirm affordances remain equivalent. Verify physical host routing and conflict with shell zoom on the production host. No borrowed listener on inactive modes.
+PROPOSE [IS-D3] Extend [OccurrenceKey](../../../chrysalis-i/extensions/edition-ports.mts#L108) with an opt-in narrow physical chord packet (key, code, Ctrl, Shift, repeat), only when the registered Inline frame advertises the specified gestures. Keep other borrowers' existing unmodified packet and filter. At [edition route](../../../chrysalis-i/extensions/occurrence-input.mts), verify current surface or the owned Drawer focus, exact frame eligibility, no defaultPrevented, no composing/229/AltGraph/dead-key, no Alt or Meta. Use actual Control, not the shell's combined Mod. Recognise Ctrl+digit with no Shift (row identity 1–9,0; keypad digits when NumLock yields a digit), Ctrl+plus by key `+` (Shift allowed, includes keypad Add), Ctrl+minus by key `-` (including keypad Subtract), and Ctrl+Shift with physical Digit8 on the main row (regardless of the emitted asterisk). Do not reinterpret Cmd or ambiguous dead keys; consume only admitted gestures and only the active frame. Repeated navigation/page may proceed at bounded latest-intent cadence; nomination, toggle, completion and creation are non-repeating. Deliberate Up/Down moves highlight and nominates the reached eligible qualified row; click or Ctrl+number also nominates. Automatic initial highlight or result arrival does not nominate. Enter confirms only current deliberate nomination, else leaves native behaviour unless the focused Drawer command has ordinary Enter activation. For Iteration III, positional claims must distinguish eligible source interior/owned Drawer from ordinary editing outside the capture (IS-13); do not claim outside editing keys solely because the mode is alive. Escape explicitly cancels in the eligible Block/Drawer, with pending retention. Bare numbers and punctuation delegate. Browser/OS reserved keys that never reach the application cannot be claimed; pointer page/toggle/nomination/confirm affordances remain equivalent. Verify physical host routing and conflict with shell zoom on the production host. No borrowed listener on inactive modes.
 
 ## Canonical case policy and query cadence
 
