@@ -4,7 +4,7 @@
 
 This directory is the initial authoring surface, not a replacement for the existing canonical Semantica ontology, standoff mappings, constitution or Semanticate protocol. Those established sources are already part of Mutable's Semanticon in the broader sense.
 
-Status: **foundation and reconciliation accepted; Scry IV intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
+Status: **foundation and reconciliation accepted; Scry V intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
 
 ## Start here
 
@@ -52,6 +52,21 @@ E4-6 distinguishes those two identities. Earlier observations retain their
 actual revision and meaning. DW-057 remains relevant to production work;
 this commission permits only fixture exploration and leaves its existing
 disposition intact.
+
+## Iteration V reconciliation
+
+SEMANTICON-II-005 supersedes the IV gesture allocation and default-highlight
+rule. E5-1 distinguishes independent LECB/RECB movement from native directed
+selection; E5-3 distinguishes physical Ctrl paging from Meta+Shift movement
+and withdraws all special plus/equals/minus mappings. E5-4 distinguishes
+automatic first-row Nomination from explicit authorial Selection: an eligible
+page can nominate without writing, then Enter expresses the author's intent.
+ET-19 preserves the ordered native extent and identities at either boundary.
+ET-20 remains proposed correspondence: E5-6 checks whether unmoved-run
+evidence remains applicable across opposite-boundary movement, while overall
+range intent still fences earlier authorial commands. The historical IV DN
+and replay retirement remain evidence at their own revision. No production
+adoption or register expansion follows; DW-057 retains its disposition.
 
 ## Glossary
 

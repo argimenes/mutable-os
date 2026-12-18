@@ -227,8 +227,8 @@ caret-bound retirement and Undo/Redo withdrawal draft.
 Preserve the existing owned Drawer and occurrence focus/lease boundary; this
 decision is for free navigation and editing in the originating Block, not a
 blanket claim over other editing surfaces. Link/replace commands remain the
-publisher's narrowly checked native writer. See [ET-15–18](../../editor/ephemeral-text-stream/intent.md#iteration-iv--explicit-range-adjustment-and-historical-affinity)
-for replay/affinity, including proven pre-capture exterior placement and current range intent.
+publisher's narrowly checked native writer. See [ET-15–18](../../editor/ephemeral-text-stream/intent.md#iteration-iv--explicit-range-adjustment-and-historical-affinity) and [ET-19/20](../../editor/ephemeral-text-stream/intent.md#iteration-v--independently-adjustable-boundaries)
+for replay/affinity, including proven pre-capture exterior placement, overall source intent and applicable per-run evidence.
 
 Use [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L43) and [exact semantic admission](../../../chrysalis-i/mutable/semantic-authoring.mjs) for the qualified Entity read; compare current preferred name with the explicitly displayed replacement name as in Phase II. Capture an immutable action containing source generation, nominated Entity identity, observed preferred name and confirmation token before awaiting. If a name changes, show the new value and require new confirmation. Square nonempty calls the existing native combined replacement/annotation, identical wording uses typed annotation-only, empty square calls ET-D3, round nonempty calls the typed Link. Round empty disables confirm. At final admission recheck mount, epoch, revision, source generation, reader lifetime and declared grants after external validators. Use the real native Receipt as the success boundary, then retire effects, query interests and frame. On refusal retain eligible correction; on revoked source or installation fault report meaningful refusal, never claim success. Undo/Redo and manual Save/reopen use existing native History/persistence. Receipt settlement never makes Save implicit.
 
