@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { seedDisposableCabinet } from './seed.mjs';
 await import('./build.mjs');
-const scratch=await mkdtemp(join(tmpdir(),'inline-scry-i-'));
+const scratch=await mkdtemp(join(tmpdir(),'inline-scry-ii-'));
 const fixture=await seedDisposableCabinet(scratch);
 console.log('Disposable fixture:',scratch);
 const entry=fileURLToPath(new URL('../../../../../chrysalis-i/mutable/server.mjs',import.meta.url));

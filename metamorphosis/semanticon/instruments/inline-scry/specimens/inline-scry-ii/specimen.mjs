@@ -1,4 +1,4 @@
-/** Inline Scry I: one disposable actual Chrysalis Text owner and one HTML
+/** Inline Scry II: one disposable actual Chrysalis Text owner and one HTML
  * occurrence. Scoped adapter holds only effect/capture state; all committed
  * text, Standoff and History flow through the real native writer.
  * Glossary: ../../../../../ontology/glossary.md#term-text-gap (native scalar
@@ -12,8 +12,8 @@ import {editionProperties} from '../../../../../chrysalis-i/media/vocabulary.mjs
 import {connectDesktop} from '../../../../../chrysalis-i/mutable/transport.mjs';
 import {createResourceService} from '../../../../../chrysalis-i/mutable/resources.mts';
 import {createDocumentGateway,requireDocumentGateway} from '../../../../../chrysalis-i/mutable/document-gateway.mts';
-import {createGraphGateway,graphRead} from '../../../../../chrysalis-i/mutable/graph-gateway.mjs';
-import {resolveAuthoringEntity} from '../../../../../chrysalis-i/mutable/semantic-authoring.mjs';
+import {createGraphGateway,graphRead,graphCreateEntity} from '../../../../../chrysalis-i/mutable/graph-gateway.mjs';
+import {createScryRecovery} from '../../../../../chrysalis-i/mutable/providers/scry-operations.mts';
 import {writeInkRange} from '../../../../../chrysalis-i/mutable/providers/flint-context-menu.mts';
 import {isCabinetKnowledgeTarget,entityReferenceKey} from '../../../../../chrysalis-i/media/knowledge-reference.mjs';
 import {createTextProjection} from '../../../../../chrysalis-i/html/text-projection.ts';
@@ -32,6 +32,47 @@ let saveCount=0,completionReceipts=[],graphRequests={};
 // Physical reader requests recorded by the actual Desktop transport, independent
 // of the browser's local page interests and explicit native writer receipts.
 let transport;
+// Existing definition-level recovery owner, independent of all editor
+// occurrences. The one disposable Cabinet's identity is learned from an
+// admitted reader or creator; a single cached creator owns receipt delivery.
+const creationRecovery=createScryRecovery();
+let receiptCabinet,creator;
+function receiptState(){return receiptCabinet?creationRecovery.read(receiptCabinet):undefined;}
+/** Link receipt observation only to the actual single admitted Cabinet.
+ * The existing owner retains immutable operation and receipt state; this
+ * composition owns only its presentation and the creator borrow. */
+function bindReceiptCabinet(cabinet) {
+  if(receiptCabinet===cabinet)return;
+  if(receiptCabinet)throw Error('Unexpected Cabinet identity change');
+  receiptCabinet=cabinet;
+  creationRecovery.observe(cabinet,observeCreationReceipt,context.signal);
+}
+/** A confirmed creation is positive owner evidence that a prior matching
+ * page may be obsolete. Withdraw that page without searching merely to
+ * Link the confirmed receipt. Explicit dismissal can request a fresh page. */
+function observeCreationReceipt() {
+  const state=receiptState();
+  if(state?.phase==='confirmed'&&active?.query?.trim()&&
+      normaliseQuery(state.request.name).includes(active.query)&&
+      !active.matches.some(row=>row.id===state.target.id)){
+    withdrawPage(active,'known Entity creation changed candidate page');
+    active.pageStatus='obsolete';
+    active.coverage='Page superseded by acknowledged creation';
+  }
+  renderCandidates();observeSoon();
+}
+function borrowCreator() {
+  if(!creator)creator=context.service(graphCreateEntity,context.signal);
+  if(!creator)throw Error('Cabinet creation-only role unavailable');
+  return creator;
+}
+/** Detached diagnostic view of the existing recovery slot; the original
+ * participation credential remains private to the immutable owner request. */
+function receiptObservation(state) {
+  if(!state)return null;
+  const {cabinet,id,operationId,expected,name}=state.request;
+  return {phase:state.phase,request:{cabinet,id,operationId,expected,name},target:state.target};
+}
 // One eligible two-region interaction and its optional independent label.
 // Pending physical input pins the exact owner revision and native UTF-16 range;
 // withdrawn input survives as a detached physical-symbol recovery choice.
@@ -60,7 +101,7 @@ function eligibleRecord(session,record) {
   return !!record&&!record.deleted&&isCabinetKnowledgeTarget(record.target,'entities')&&
     record.target.cabinet===session.cabinet&&record.target.id===record.id;
 }
-function currentPage(session) {return session.pagePending?[]:session.matches;}
+function currentPage(session) {return session.pageStatus==='settled'?session.matches:[];}
 function nominatedRecord(session) {
   return currentPage(session).find(row=>row.id===session.nomination&&eligibleRecord(session,row));
 }
@@ -76,7 +117,7 @@ function invalidateSelection(session,reason) {
   note('Selection withdrawn · '+reason);
 }
 function withdrawPage(session,reason) {
-  invalidateSelection(session,reason);
+  if(session.pendingSelection?.kind==='existing')invalidateSelection(session,reason);
   session.pageController?.abort();
   session.pageController=undefined;
   session.pageGeneration++;
@@ -84,6 +125,7 @@ function withdrawPage(session,reason) {
   session.nomination=undefined;
   session.matches=[];
   session.pagePending=false;
+  session.pageStatus='unavailable';
   session.nextCursor=session.previousCursor=undefined;
   session.total=0;
 }
@@ -94,21 +136,24 @@ function withdrawPage(session,reason) {
 function requestCabinetPage(session,index,cursor) {
   withdrawPage(session,'candidate page changed');
   session.page=index;
-  if(!session.query.trim()||session.query.length>1000){
-    session.coverage=session.query.trim()?'Query exceeds owner bound':'Empty query';
+  if(!session.queryTerm.trim()||session.queryTerm.length>1000){
+    session.pageStatus=session.queryTerm.trim()?'unavailable':'blank';
+    session.coverage=session.queryTerm.trim()?'Query exceeds owner bound':'Empty query';
     return;
   }
   session.pagePending=true;
+  session.pageStatus='pending';
   session.coverage='Searching Cabinet…';
   const controller=new AbortController();
   session.pageController=controller;
   const generation=session.pageGeneration;
   const signal=AbortSignal.any([session.lifetime,controller.signal]);
-  const term=session.query;
+  const term=session.queryTerm;
   void (async()=>{
     session.cabinet??=await session.reader.referenceCabinet(signal);
     signal.throwIfAborted();
     if(!session.cabinet)throw Error('Cabinet unavailable');
+    bindReceiptCabinet(session.cabinet);
     session.searchReads++;
     const page=await session.reader.search('entities',{term,limit:pageSize,candidateDetails:true,
       canonical:{field:'name-or-alias',match:'contains',...(cursor&&{after:cursor})}},signal);
@@ -119,6 +164,7 @@ function requestCabinetPage(session,index,cursor) {
     session.nextCursor=page.next;
     session.previousCursor=page.previous;
     session.pagePending=false;
+    session.pageStatus='settled';
     session.nomination=page.rows.find(row=>eligibleRecord(session,row))?.id;
     session.nominationGeneration++;
     session.coverage=page.total===undefined?'Coverage unavailable':page.total+' Cabinet matches';
@@ -126,6 +172,7 @@ function requestCabinetPage(session,index,cursor) {
   })().catch(error=>{
     if(signal.aborted||session!==active||session.pageGeneration!==generation)return;
     session.pagePending=false;
+    session.pageStatus='failed';
     session.coverage='Cabinet read unavailable: '+String(error.message??error);
     renderCandidates();observeSoon();
   });
@@ -133,7 +180,11 @@ function requestCabinetPage(session,index,cursor) {
 /** Compare the actual follow-source intent, not every native revision.
  * Outside edits and unit toggles preserve the current eligible page. */
 function refreshCabinetQuery(session) {
-  const key=normaliseQuery(session.phrase);
+  // The owner performs folded matching. Preserve the native query wording,
+  // including spaces; explicit creation trims its Name as the existing
+  // Workstation creation policy does.
+  session.queryTerm=session.phrase;
+  const key=normaliseQuery(session.queryTerm);
   if(key===session.query)return false;
   session.query=key;
   session.queryRefreshes++;
@@ -218,6 +269,7 @@ function completionGesture(event) {
      (event.ctrlKey&&event.metaKey))return;
   const key=event.key;
   if(event.metaKey){
+    if(!event.shiftKey&&key==='Enter')return 'create';
     if(event.shiftKey&&key==='ArrowRight')return 'open-forward';
     if(event.shiftKey&&key==='ArrowLeft')return 'open-backward';
     return;
@@ -236,115 +288,202 @@ function completionGesture(event) {
   }
   return {Tab:'unit',Enter:'select',ArrowUp:'previous-row',ArrowDown:'next-row',Escape:'dismiss'}[key];
 }
-/** Check exact captured action and native occurrence eligibility. The
- * current caret is intentionally independent of the ACMS; source identity,
- * lease epoch, revision, extent and nomination/page generations must agree. */
-function currentSelectionAction(action) {
+/** Check the current native source and original explicit action. Native
+ * caret is independent from ACMS. Creation is independent of query delivery
+ * and nomination, but never acquires new source authority on later receipt. */
+function currentSourceAction(action) {
   const session=action.session;
-  const nominee=nominatedRecord(session);
   return active===session&&session.pendingSelection===action&&session.proven&&
     !action.signal.aborted&&!session.reader.lifetime?.aborted&&
-    (document.activeElement===surface||byId('candidates').contains(document.activeElement))&&
-    owner===action.lease&&!owner.closed&&
-    owner.epoch===action.epoch&&editor.target.owner===action.target.owner&&editor.target.id===action.target.id&&
-    owner.revision===action.revision&&session.revision===action.revision&&
-    session.rangeIntent===action.rangeIntent&&session.pageGeneration===action.pageGeneration&&
-    session.nominationGeneration===action.nominationGeneration&&
-    nominee&&entityReferenceKey(nominee.target)===entityReferenceKey(action.entity);
+    (document.activeElement===surface||byId('candidates').contains(document.activeElement)||
+      byId('creation-recovery').contains(document.activeElement))&&
+    owner===action.lease&&!owner.closed&&owner.epoch===action.epoch&&
+    editor.target.owner===action.target.owner&&editor.target.id===action.target.id&&
+    owner.revision===action.revision&&session.revision===action.revision&&session.rangeIntent===action.rangeIntent;
 }
-/** Admit one explicit authorial intent. Capture native scalar/UTF-16 source
- * gaps independently of DOM selection and current page's qualified record.
- * Pending actions expire on source/page/choice change or lease withdrawal. */
-function selectCabinetNomination(session) {
-  const entity=nominatedRecord(session);
-  if(!entity||session.pendingSelection||session.open.unit===session.close.unit||!session.phrase.trim())return false;
+function currentExistingNomination(action) {
+  const session=action.session;
+  const nominee=nominatedRecord(session);
+  return session.pageGeneration===action.pageGeneration&&
+    session.nominationGeneration===action.nominationGeneration&&nominee&&
+    entityReferenceKey(nominee.target)===entityReferenceKey(action.entity);
+}
+/** Capture the source synchronously from the exact native owner. No DOM
+ * text or later caret supplies the range. The existing path settles in this
+ * turn; a creator may genuinely await, with one reserved source action.
+ * Observation fields are diagnostics only, never a recovery ledger. */
+function captureLinkAction(session,kind,details) {
+  if(session.pendingSelection||session.open.unit===session.close.unit||!session.phrase.trim())return;
   const controller=new AbortController();
   const signal=AbortSignal.any([controller.signal,session.lifetime]);
-  const observation={entity:{...entity.target},name:entity.name,variant:session.kind==='square'?'ReplaceAndLink':'PreserveAndLink',
-    pageGeneration:session.pageGeneration,nominationGeneration:session.nominationGeneration,
-    source:{...editor.target,epoch:owner.epoch,revision:editor.revision,start:session.open.unit,end:session.close.unit,rangeIntent:session.rangeIntent},
+  const observation={kind,name:details.name,entity:details.entity&&{...details.entity},variant:details.variant,
+    delimiter:session.kind,pageGeneration:session.pageGeneration,nominationGeneration:session.nominationGeneration,
+    source:{...editor.target,epoch:owner.epoch,revision:editor.revision,start:editor.scalarAt(session.open.unit),
+      end:editor.scalarAt(session.close.unit),rangeIntent:session.rangeIntent},
     wording:session.phrase,outcome:'pending'};
-  const action={session,controller,signal,observation,lease:owner,target:{...editor.target},epoch:owner.epoch,
+  const action={session,kind,controller,signal,observation,lease:owner,target:{...editor.target},epoch:owner.epoch,
     revision:editor.revision,rangeIntent:session.rangeIntent,pageGeneration:session.pageGeneration,
-    nominationGeneration:session.nominationGeneration,entity:{...entity.target},name:entity.name,variant:observation.variant,
-    start:editor.scalarAt(session.open.unit),end:editor.scalarAt(session.close.unit),
-    startUnit:session.open.unit,endUnit:session.close.unit,wording:session.phrase};
+    nominationGeneration:session.nominationGeneration,...details,
+    start:observation.source.start,end:observation.source.end,startUnit:session.open.unit,endUnit:session.close.unit,wording:session.phrase};
   session.pendingSelection=action;
   selectionIntents.push(observation);
-  note('Selection pending · checking current qualified Entity');
-  void completeCabinetSelection(action);
+  return action;
+}
+/** Direct use of the currently admitted detached nominee and observed
+ * displayed name under IS-25. It does not imply current durable referent
+ * existence. All native source, checked lease and receipt checks remain. */
+function selectCabinetNomination(session) {
+  const entity=nominatedRecord(session);
+  if(!entity)return false;
+  const action=captureLinkAction(session,'existing',{entity:{...entity.target},name:entity.name,
+    variant:session.kind==='square'?'ReplaceAndLink':'PreserveAndLink'});
+  if(!action)return false;
+  try{
+    if(!currentExistingNomination(action))throw Error('Selection changed');
+    const replacement=action.variant==='ReplaceAndLink'&&action.wording!==action.name?action.name:undefined;
+    installNativeLink(action,action.entity,replacement);
+  }catch(error){recordActionRefusal(action,error);}
+  finally{releaseAction(action);}
   return true;
 }
-/** Resolve the exact current qualified Entity once and commit the captured
- * native range through the existing checked lease. This is a separate
- * synchronous completion admission from ordinary native splice rebase.
- * Only a matching changed receipt plus actual typed Property establishes
- * the outcome. Never retry a potentially successful native dispatch. */
-async function completeCabinetSelection(action) {
+/** A genuine settled successful zero-total page is distinct from a missing,
+ * failed, pending or obsolete result. Forced creation can proceed before
+ * search delivery. Capture the current native wording and effective term,
+ * then reserve the explicit action before borrowing the creator. */
+function createAndLink(session,force) {
+  if(!force&&!(session.pageStatus==='settled'&&session.page===0&&session.total===0&&session.matches.length===0))return false;
+  if(receiptState()){note('A creation is awaiting recovery · use its receipt first');return false;}
+  const name=session.queryTerm?.trim();
+  if(!name?.trim())return false;
+  const action=captureLinkAction(session,'creation',{name,variant:'CreateAndLink'});
+  if(!action)return false;
+  note('Creating Entity…');
+  void submitCreation(action);
+  return true;
+}
+/** Capture the original participation and immutable new operation identity
+ * before possible asynchronous creator acquisition. Use the existing
+ * creation-only role and once-per-Cabinet receipt owner. The action's abort
+ * signal is only pre-install admission; actual outcome delivery belongs
+ * to the Desktop-scoped creator, surviving source retirement. */
+async function submitCreation(action) {
+  try{
+    if(!currentSourceAction(action))throw Error('Original source changed');
+    const port=borrowCreator();
+    const origin=port.captureOrigin();
+    if(!origin)throw Error('Originating writer participation unavailable');
+    const id=crypto.randomUUID(),operationId=crypto.randomUUID();
+    const cabinet=await port.identify();
+    if(!currentSourceAction(action))return;
+    if(action.session.cabinet&&action.session.cabinet!==cabinet)throw Error('Creation belongs to a different Cabinet');
+    bindReceiptCabinet(cabinet);
+    if(receiptState())throw Error('A creation is awaiting recovery');
+    const request=Object.freeze({cabinet,id,operationId,expected:null,origin,name:action.name});
+    action.observation.creationRequest={cabinet,id,operationId,expected:null,name:action.name};
+    const state=await creationRecovery.submit(request,request=>port.create(request,action.signal));
+    action.observation.creationOutcome=receiptObservation(state);
+    if(state.phase==='confirmed'){
+      action.observation.entity={...state.target};
+      if(currentSourceAction(action)){
+        installNativeLink(action,state.target,undefined);
+        creationRecovery.dismissReceipt(state);
+      }else{
+        action.observation.outcome='Entity created · original source withdrawn';
+        note('Entity created · fresh explicit Link available');
+      }
+    }else{
+      action.observation.outcome='Creation unconfirmed · retry same operation';
+      note(action.observation.outcome);
+    }
+  }catch(error){recordActionRefusal(action,error);}
+  finally{releaseAction(action);renderCandidates();}
+}
+/** Accept a matching independently confirmed target only when the author
+ * deliberately requests Link on the currently eligible fresh source. Both
+ * creation and recovery preserve native wording, irrespective of delimiter. */
+function linkRecoveredEntity(session) {
+  const state=receiptState();
+  if(state?.phase!=='confirmed'||(session.cabinet&&session.cabinet!==state.target.cabinet))return false;
+  const action=captureLinkAction(session,'recovered',{entity:{...state.target},name:state.request.name,variant:'RecoveredLink'});
+  if(!action)return false;
+  try{
+    if(receiptState()!==state)throw Error('Recovered receipt changed');
+    installNativeLink(action,state.target,undefined);
+    creationRecovery.dismissReceipt(state);
+  }catch(error){recordActionRefusal(action,error);}
+  finally{releaseAction(action);}
+  return true;
+}
+/** Explicitly retry only the original matching uncertain request. The
+ * shared owner confirms or retains that operation; retry never Links a
+ * different current capture implicitly. */
+async function retryCreation() {
+  const state=receiptState();
+  if(state?.phase!=='unconfirmed')return;
+  try{
+    const port=borrowCreator();
+    const outcome=await creationRecovery.submit(state.request,port.create,state);
+    note(outcome.phase==='confirmed'?'Entity created · fresh explicit Link available':'Creation still unconfirmed');
+  }catch(error){note('Creation recovery: '+String(error.message??error));}
+  finally{renderCandidates();observeSoon();}
+}
+/** Respect a successful or uncertain native installation, even when the
+ * presentation must retire. An ordinary pre-install refusal retains the
+ * still eligible source for correction; no automatic resubmission. */
+function recordActionRefusal(action,error) {
+  if(action.signal.aborted||action.session.pendingSelection!==action)return;
+  let stillAtSource=false;
+  try{stillAtSource=!action.lease.closed&&action.lease.revision===action.revision;}catch{}
+  action.observation.outcome=(stillAtSource?'refused: ':'native outcome requires inspection: ')+String(error.message??error);
+  action.session.pendingSelection=undefined;
+  if(active===action.session&&!stillAtSource)retirePair(action.observation.outcome,false);
+  else if(active===action.session)note(action.observation.outcome);
+}
+function releaseAction(action) {
+  if(action.session.pendingSelection===action)action.session.pendingSelection=undefined;
+  if(active===action.session)renderCandidates();
+  observeSoon();
+}
+/** Shared existing checked publisher: annotate the captured range, or
+ * atomically replace and annotate using the displayed existing name. The
+ * actual changed native receipt and typed Property establish one authorial
+ * completion. This exact publication is separate from ordinary V rebase. */
+function installNativeLink(action,target,replacement) {
   const session=action.session;
+  if(!currentSourceAction(action))throw Error('Original native source changed');
+  if(!isCabinetKnowledgeTarget(target,'entities')||target.cabinet!==(session.cabinet??receiptCabinet))
+    throw Error('Qualified Cabinet target unavailable');
+  if(replacement!==undefined&&(typeof replacement!=='string'||!replacement.trim()))throw Error('Invalid displayed name');
+  const property={type:editionProperties.entityReference,value:{...target}};
+  const installation={action,replacement,delta:undefined};
+  completionInstall=installation;
+  let receipt;
   try {
-    if(!currentSelectionAction(action))throw Error('Selection changed');
-    const record=await resolveAuthoringEntity(session.reader,
-      {id:action.entity.id,cabinet:action.entity.cabinet,target:action.entity},action.signal);
-    if(!currentSelectionAction(action))throw Error('Selection changed. Select current choice.');
-    if(action.variant==='ReplaceAndLink'&&record.name!==action.name){
-      session.matches=session.matches.map(row=>row.id===record.id?{...row,name:record.name}:row);
-      // The visible page now has a new observation of this row.
-      session.nominationGeneration++;
-      session.presentationGeneration++;
-      action.observation.outcome='preferred name changed; select again';
-      session.pendingSelection=undefined;
-      note('Preferred name changed. Select the displayed name again.');
-      renderCandidates();
-      return;
-    }
-    if(!currentSelectionAction(action))throw Error('Selection changed before native admission');
-    const replacement=action.variant==='ReplaceAndLink'&&action.wording!==record.name?record.name:undefined;
-    if(replacement!==undefined&&(typeof replacement!=='string'||!replacement.trim()))throw Error('Invalid preferred name');
-    const property={type:editionProperties.entityReference,value:{...record.target}};
-    const installation={action,replacement,delta:undefined};
-    completionInstall=installation;
-    let receipt;
-    try {
-      receipt=replacement===undefined?
-        writeInkRange(action.lease,action.target,{start:action.start,end:action.end},property,action.revision,action.signal):
-        action.lease.semantics.replaceAndAnnotate({target:action.target,epoch:action.epoch,revision:action.revision,
-          anchor:action.start,head:action.end,lifetime:action.signal},replacement,property);
-    }finally{completionInstall=undefined;}
-    if(receipt?.changed)nativeWriterCount++;
-    const installed=receipt?.changed&&action.lease.semantics.property(receipt.property);
-    const expectedEnd=action.start+[...(replacement??action.wording)].length;
-    const exactProperty=installed&&installed.type===property.type&&
-      entityReferenceKey(installed.value)===entityReferenceKey(property.value)&&installed.segments.length===1&&
-      installed.segments[0].block===action.target.id&&installed.segments[0].anchor.start===action.start&&
-      installed.segments[0].anchor.end===expectedEnd;
-    const delta=installation.delta;
-    if(!receipt?.changed||!delta||receipt.revision!==delta.revision||receipt.revision!==owner.revision||!exactProperty){
-      action.observation.outcome='native receipt/Property correspondence unresolved';
-      if(active===session&&receipt?.changed){session.pendingSelection=undefined;retirePair('Native installation observed; completion correspondence unresolved');}
-      throw Error('Native completion receipt or Property correspondence unresolved. Inspect native state.');
-    }
-    const result={receipt:{...receipt},property:installed,source:action.observation.source,
-      replacement:replacement??null,variant:action.variant,entity:{...record.target},publication:{revision:delta.revision,splice:delta.splice,properties:delta.properties},
-      selection:currentPosition()};
-    completionReceipts.push(result);
-    action.observation.outcome='confirmed native installation';
-    session.pendingSelection=undefined;
-    if(active===session)retirePair('Confirmed native '+action.variant);
-    note('Confirmed native '+action.variant+' · revision '+receipt.revision+' · Property '+receipt.property);
-  }catch(error){
-    if(action.signal.aborted||session.pendingSelection!==action)return;
-    let stillAtSource=false;
-    try{stillAtSource=!action.lease.closed&&action.lease.revision===action.revision;}catch{}
-    action.observation.outcome=(stillAtSource?'refused: ':'native outcome requires inspection: ')+String(error.message??error);
-    session.pendingSelection=undefined;
-    if(active===session&&!stillAtSource)retirePair(action.observation.outcome,false);
-    else if(active===session)note(action.observation.outcome);
-  }finally{
-    if(session.pendingSelection===action)session.pendingSelection=undefined;
-    if(active===session)renderCandidates();
-    observeSoon();
+    receipt=replacement===undefined?
+      writeInkRange(action.lease,action.target,{start:action.start,end:action.end},property,action.revision,action.signal):
+      action.lease.semantics.replaceAndAnnotate({target:action.target,epoch:action.epoch,revision:action.revision,
+        anchor:action.start,head:action.end,lifetime:action.signal},replacement,property);
+  }finally{completionInstall=undefined;}
+  if(receipt?.changed)nativeWriterCount++;
+  const installed=receipt?.changed&&action.lease.semantics.property(receipt.property);
+  const expectedEnd=action.start+[...(replacement??action.wording)].length;
+  const exactProperty=installed&&installed.type===property.type&&
+    entityReferenceKey(installed.value)===entityReferenceKey(property.value)&&installed.segments.length===1&&
+    installed.segments[0].block===action.target.id&&installed.segments[0].anchor.start===action.start&&
+    installed.segments[0].anchor.end===expectedEnd;
+  const delta=installation.delta;
+  if(!receipt?.changed||!delta||receipt.revision!==delta.revision||receipt.revision!==owner.revision||!exactProperty){
+    action.observation.outcome='native receipt/Property correspondence unresolved';
+    if(active===session&&receipt?.changed){session.pendingSelection=undefined;retirePair('Native installation observed; completion correspondence unresolved');}
+    throw Error('Native completion receipt or Property correspondence unresolved. Inspect native state.');
   }
+  completionReceipts.push({receipt:{...receipt},property:installed,source:action.observation.source,
+    replacement:replacement??null,variant:action.variant,entity:{...target},publication:{revision:delta.revision,splice:delta.splice,properties:delta.properties},
+    selection:currentPosition()});
+  action.observation.outcome='confirmed native installation';
+  session.pendingSelection=undefined;
+  if(active===session)retirePair('Confirmed native '+action.variant);
+  note('Confirmed native '+action.variant+' · revision '+receipt.revision+' · Property '+receipt.property);
 }
 /** Dispatch a single scoped action. DN is still consumed and produces no
  * source/search/selection change. The diagnostic is the only DN observation. */
@@ -357,8 +496,10 @@ function handleCompletionGesture(packet,session) {
     changed=adjustCapture(session,boundary,motion==='forward'?1:-1);
   }
   else if(action==='unit'&&!packet.repeat){session.unit=session.unit==='Word'?'Character':'Word';changed=true;}
-  else if(action==='select'&&!packet.repeat)changed=selectCabinetNomination(session);
-  else if(action==='case'&&!packet.repeat)note('Sensitive canonical search unavailable in Inline Scry I');
+  else if(action==='select'&&!packet.repeat)changed=selectCabinetNomination(session)||createAndLink(session,false);
+  else if(action==='create'&&!packet.repeat)changed=createAndLink(session,true);
+  else if(action==='recover-link'&&!packet.repeat)changed=linkRecoveredEntity(session);
+  else if(action==='case'&&!packet.repeat)note('Sensitive canonical search unavailable in Inline Scry II');
   else if(action==='next-page'||action==='previous-page'){
     const forward=action==='next-page';
     const cursor=forward?session.nextCursor:session.previousCursor;
@@ -369,10 +510,10 @@ function handleCompletionGesture(packet,session) {
     const index=action.startsWith('row-')?(Number(action.slice(4))||10)-1:
       prior<0?0:Math.max(0,Math.min(page.length-1,prior+(action==='next-row'?1:-1)));
     if(eligibleRecord(session,page[index])&&page[index].id!==session.nomination){
-      invalidateSelection(session,'nomination changed');
+      if(session.pendingSelection?.kind==='existing')invalidateSelection(session,'nomination changed');
       session.nomination=page[index].id;session.nominationGeneration++;changed=true;
     }
-  }else if(!['unit','select','case'].includes(action))return 'delegate';
+  }else if(!['unit','select','create','recover-link','case'].includes(action))return 'delegate';
   lastClaim=action+(changed?' · handled':' · DN')+' · '+packet.origin;
   if(changed&&action==='unit')byId('unit').textContent=session.unit;
   else if(changed&&action!=='dismiss')renderCandidates();
@@ -384,13 +525,15 @@ function handleCompletionGesture(packet,session) {
 function renderCandidates() {
   const panel=byId('candidates');
   panel.hidden=!active;
+  renderRecovery();
   if(!active)return;
   byId('query').textContent=active.phrase||'(empty)';
   byId('unit').textContent=active.unit;
   byId('page').textContent='Page '+(active.page+1)+(active.total===undefined?'':' / '+Math.max(1,Math.ceil(active.total/pageSize)))+
     ' · '+active.coverage;
-  byId('selection-status').textContent=active.pendingSelection?'Checking current Entity…':'';
+  byId('selection-status').textContent=active.pendingSelection?'Creation / Link pending…':'';
   byId('select-entity').disabled=!!active.pendingSelection||!nominatedRecord(active)||active.open.unit===active.close.unit;
+  byId('create-entity').disabled=!!active.pendingSelection||!!receiptState()||!active.queryTerm?.trim()||active.open.unit===active.close.unit;
   byId('case-toggle').setAttribute('aria-pressed','false');
   byId('case-toggle').title='Sensitive search unavailable in accepted Cabinet reader';
   const rows=byId('candidate-rows');
@@ -419,6 +562,24 @@ function renderCandidates() {
     row.classList.toggle('nominated',nominated);
     row.setAttribute('aria-pressed',String(nominated));
   }
+}
+/** The existing shared receipt slot is rendered outside the ephemeral
+ * Drawer. It survives Escape/ordinary edits/reopening; only fresh deliberate
+ * Link, same-operation retry, or explicit abandon/dismiss acts on it. */
+function renderRecovery() {
+  const state=receiptState();
+  const panel=byId('creation-recovery');
+  panel.hidden=!state;
+  if(!state)return;
+  byId('recovery-status').textContent=(state.phase==='confirmed'?'Entity created · passage not linked: ':
+    state.phase==='pending'?'Creation submitted · awaiting acknowledgement: ':'Creation unconfirmed: ')+state.request.name;
+  byId('retry-creation').hidden=state.phase!=='unconfirmed';
+  byId('abandon-creation').hidden=state.phase!=='unconfirmed';
+  byId('recover-link').hidden=state.phase!=='confirmed';
+  byId('recover-link').disabled=!active||!!active.pendingSelection||!active.phrase.trim()||active.open.unit===active.close.unit;
+  byId('dismiss-creation').hidden=state.phase!=='confirmed';
+  byId('recovery-hint').textContent=state.phase==='confirmed'?(active?'Link recovered Entity to the current captured wording.':'Capture wording to Link the recovered Entity.'):
+    state.phase==='unconfirmed'?'Retry the same submitted operation.':'';
 }
 function offerPointerClaim(gesture) {
   if(!active||gateway.composing||!currentPosition())return;
@@ -541,6 +702,8 @@ function startPair(key,start,end) {
     // Real reader borrow and its lifetime are independent of native write authority.
     controller:new AbortController(),
     query:undefined,
+    queryTerm:undefined,
+    pageStatus:'unavailable',
     cabinet:undefined,
     coverage:'Empty query',
     total:0,
@@ -941,11 +1104,11 @@ function observe(){
   byId('active').textContent=(active?active.kind+' ['+active.open.unit+', '+active.close.unit+') · '+(active.proven?JSON.stringify(active.phrase):'unresolved capture; last observed phrase '+JSON.stringify(active.phrase)):'none')+(label?' · '+label.id:'')+(pending?' · pending '+pending.key:'')+(recovery?' · recovery '+recovery.key:'');
   byId('phrase').textContent=active?'Reads '+active.phraseReads+' · changed '+active.phraseChanges+' · '+provenance:'—';
   byId('query-stats').textContent=(active?'Current query reads '+active.searchReads+' · query refreshes '+active.queryRefreshes+' · ':'')+
-    'Actual Graph reads '+(graphRequests['knowledge-search']??0)+' search / '+(graphRequests['knowledge-references']??0)+' reference';
+    'Actual Graph reads '+(graphRequests['knowledge-search']??0)+' search / '+(graphRequests['knowledge-references']??0)+' reference · '+(graphRequests['knowledge-write']??0)+' create/retry';
   byId('claim').textContent=lastClaim+' · last key '+lastKeyDisposition;
   byId('nomination').textContent=active?
     (active.pagePending?'pending':active.nomination??'none')+' · page generation '+active.pageGeneration:'—';
-  byId('confirmation').textContent=selectionIntents.length+' Selection · '+completionReceipts.length+' changed completion · '+(selectionIntents.at(-1)?selectionIntents.at(-1).outcome:'none');
+  byId('confirmation').textContent=selectionIntents.length+' authorial intents · '+completionReceipts.length+' changed completion · '+(selectionIntents.at(-1)?selectionIntents.at(-1).outcome:'none');
   byId('references').textContent=JSON.stringify(editor.marks().filter(mark=>mark.type===editionProperties.entityReference)
     .map(mark=>({range:[mark.start,mark.end],value:owner.semantics.property(mark.id)?.value})));
   byId('saved').textContent=saveCount+' acknowledged Save · '+owner.key;
@@ -1089,10 +1252,20 @@ async function startInlineEnvironment() {
   if(choices.length!==1||choices[0].kind!=='cabinet')throw Error('Expected one disposable Cabinet');
   resources.use(await resources.prepare(choices[0].id,'open'));
   host.register(gatewayDefinition);
-  // The independent real Graph Gateway admits reads; no mutation role allowed.
-  host.register(createGraphGateway(transport,()=>resources.knowledgeActivation,()=>undefined));
-  host.register({key:'experiment/inline-scry-i',title:'Inline Scry I',start(ctx){context=ctx;return {};}});
-  await host.startServices();await host.launch('experiment/inline-scry-i');
+  // Read the actual host-issued participation from the seeded disposable
+  // Profile. The Graph Gateway alone borrows this token. No Actor value
+  // in a browser patch, no broad writer grant, no user Cabinet.
+  const identity=await transport.call('identity-read');
+  if(!identity.profileId||!identity.participation)throw Error('Disposable declared Profile unavailable');
+  const activation=resources.knowledgeActivation;
+  const definition='experiment/inline-scry-ii';
+  const sameCabinet=()=>resources.knowledgeActivation?.signal===activation.signal&&!activation.signal.aborted;
+  host.register(createGraphGateway(transport,()=>resources.knowledgeActivation,()=>{
+    if(!sameCabinet())throw Error('Disposable Cabinet activation retired');
+    return identity.participation;
+  },(grant,role)=>sameCabinet()&&role==='entity-creator'&&host.authenticate(grant)?.definition===definition));
+  host.register({key:definition,title:'Inline Scry II',start(ctx){context=ctx;return {};}});
+  await host.startServices();await host.launch(definition);
   documents=requireDocumentGateway(context);
   await openStoredDocument();
 }
@@ -1114,7 +1287,7 @@ for(const type of ['copy','cut','paste'])surface.addEventListener(type,event=>{
 },true);
 surface.addEventListener('blur',()=>{if(pending)flushPending(false);});
 document.addEventListener('focusin',event=>{
-  if(active?.pendingSelection&&event.target!==surface&&!byId('candidates').contains(event.target))
+  if(active?.pendingSelection&&event.target!==surface&&!byId('candidates').contains(event.target)&&!byId('creation-recovery').contains(event.target))
     invalidateSelection(active,'input context changed');
 });
 /** Resolve actual mouse coordinates with browser caret hit testing. A marker
@@ -1184,17 +1357,32 @@ for(const button of document.querySelectorAll('[data-claim]')){
   button.addEventListener('pointerdown',event=>event.preventDefault());
   button.addEventListener('click',()=>offerPointerClaim(button.dataset.claim));
 }
-window.inlineScryI={
+for(const id of ['retry-creation','abandon-creation','dismiss-creation'])
+  byId(id).addEventListener('pointerdown',event=>event.preventDefault());
+byId('retry-creation').onclick=()=>void retryCreation();
+byId('abandon-creation').onclick=()=>{
+  const state=receiptState();
+  if(state?.phase==='unconfirmed'&&confirm('Abandon retry? The original operation may already have committed.'))
+    creationRecovery.abandon(state);
+};
+byId('dismiss-creation').onclick=()=>{
+  const state=receiptState();
+  if(state?.phase==='confirmed'){
+    creationRecovery.dismissReceipt(state);
+    if(active?.pageStatus==='obsolete'){requestCabinetPage(active,0,undefined);renderCandidates();}
+  }
+};
+window.inlineScryII={
   get ready(){return !!editor&&!opening&&!owner.closed;},
   setPosition,setSelection,
   snapshot(){
     const p=currentPosition(),mark=editor.marks()[0];
-    return {owner:owner.owner,epoch:owner.epoch,block:editor.target.id,stored:owner.stored,saveCount,graphRequests:{...graphRequests},completionReceipts:[...completionReceipts],properties:editor.marks().map(mark=>({mark,property:owner.semantics.property(mark.id)})),text:editor.read(),projected:projection.substringData(0,projection.length()),
+    return {owner:owner.owner,epoch:owner.epoch,block:editor.target.id,stored:owner.stored,saveCount,graphRequests:{...graphRequests},creationRecovery:receiptObservation(receiptState()),completionReceipts:[...completionReceipts],properties:editor.marks().map(mark=>({mark,property:owner.semantics.property(mark.id)})),text:editor.read(),projected:projection.substringData(0,projection.length()),
       revision:editor.revision,dirty:owner.dirty,undo:owner.experimentalHistory.canUndo,redo:owner.experimentalHistory.canRedo,
       property:mark&&owner.semantics.property(mark.id),selection:p,
       rawSelection:{node:document.getSelection()?.focusNode?.nodeName,offset:document.getSelection()?.focusOffset},
       active:active?{kind:active.kind,start:active.open.unit,end:active.close.unit,phrase:active.phrase,phraseReads:active.phraseReads,phraseChanges:active.phraseChanges,proven:active.proven,correspondence:active.correspondence.size,unit:active.unit,rangeIntent:active.rangeIntent,boundaryIntent:{...active.boundaryIntent},
-        activationRevision:active.activationRevision,query:active.query,searchReads:active.searchReads,
+        activationRevision:active.activationRevision,query:active.query,queryTerm:active.queryTerm,pageStatus:active.pageStatus,searchReads:active.searchReads,
         queryRefreshes:active.queryRefreshes,page:active.page,pageGeneration:active.pageGeneration,pagePending:active.pagePending,nomination:active.nomination,nominationGeneration:active.nominationGeneration,pendingSelection:!!active.pendingSelection,
         matches:active.matches.map(row=>({id:row.id,name:row.name,description:row.description,target:row.target,type:row.type})),total:active.total,cabinet:active.cabinet}:null,
       lastClaim,lastPhysicalKey,lastKeyDisposition,selectionIntents:[...selectionIntents],nativeWriterCount,

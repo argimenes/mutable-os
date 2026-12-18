@@ -1,9 +1,7 @@
-/** L1-1–5 exploratory actual browser/owner journey. The actual Scry II
- * fixture seed and existing host supply independent read and writer ports.
- * Controlled source positioning and one held real HTTP reader response
- * are distinguished from actual browser input and native installations.
- * Glossary: ../../../../../ontology/glossary.md#term-revision (owner publication);
- * #term-witness (observed execution); #concept-cabinet (disposable store).
+/** One real browser journey for L2-1–5. Use the I host/seed/actual publisher
+ * and control only exact native range setup and real HTTP response delivery.
+ * Glossary: ../../../../../ontology/glossary.md#term-witness;
+ * #concept-cabinet; #term-revision; #term-uncertain-write.
  */
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -20,7 +18,7 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.INLINE_PLAYWRIGHT||'playwright-core');
 const out=resolve(process.argv[2]??'.');
 await import('./build.mjs');
-const scratch=await mkdtemp(join(tmpdir(),'inline-scry-i-observe-'));
+const scratch=await mkdtemp(join(tmpdir(),'inline-scry-ii-observe-'));
 const fixture=await seedDisposableCabinet(scratch);
 const file=join(fixture.cabinet,fixture.filename);
 const seedBytes=await readFile(file);
@@ -29,8 +27,17 @@ const entry=fileURLToPath(new URL('../../../../../chrysalis-i/mutable/server.mjs
 const server=spawn(process.execPath,['--experimental-strip-types',entry,'--cabinet',fixture.cabinet],
   {env:{...process.env,MUTABLE_PORT:'0',MUTABLE_SETTINGS_DIR:join(scratch,'settings')},stdio:['ignore','pipe','inherit']});
 let browser;
-const rows=[],requests=[],pageErrors=[],heldObservation=[];
-let holdNext=false,held,releaseHold;
+const rows=[],requests=[],pageErrors=[],heldResponses=[];
+const holds=new Map(),openHolds=new Set(),origins=new Map();
+/** Set a controlled observation seam for one real owner response. No mock
+ * data, no raw Graph access from the editor. An uncertain simulation drops
+ * the genuine committed response rather than manufacturing a success. */
+function holdResponse(op,delivery='release'){
+  const entered=Promise.withResolvers(),release=Promise.withResolvers();
+  const hold={entered,release,delivery};
+  holds.set(op,hold);openHolds.add(hold);
+  return hold;
+}
 try{
   const output=createInterface({input:server.stdout});
   const [line]=await once(output,'line');
@@ -41,147 +48,187 @@ try{
   page.on('request',request=>{
     if(request.method()==='POST'&&new URL(request.url()).pathname==='/file'){
       const body=request.postDataJSON();
-      requests.push({op:body.op,...(body.op==='knowledge-search'?{query:body.query}:{})});
+      let change;
+      if(body.op==='knowledge-write'){
+        const {id,operationId,expected,fields}=body.change;
+        const seen=origins.has(operationId);
+        const sameOrigin=seen?origins.get(operationId)===body.origin:undefined;
+        if(!seen)origins.set(operationId,body.origin);
+        change={id,operationId,expected,fields,retry:seen,sameOrigin};
+      }
+      // Never retain the opaque participation/launch/ticket credential.
+      requests.push({op:body.op,...(change&&{change})});
     }
   });
-  // Fetch the actual current reference response from the native host and
-  // delay only its delivery to the browser. No substitute Entity data.
   await page.route('**/file',async route=>{
     const req=route.request();
-    if(req.method()==='POST'&&req.postDataJSON().op==='knowledge-references'&&holdNext){
-      holdNext=false;
-      const response=await route.fetch();
-      const observed={op:'knowledge-references',status:response.status(),body:await response.json()};
-      heldObservation.push(observed);
-      held.resolve();
-      await new Promise(resolve=>{releaseHold=resolve;});
-      try{await route.fulfill({response});}catch(error){observed.delivery=String(error.message??error);}
-      return;
-    }
-    await route.continue();
+    if(req.method()!=='POST')return route.continue();
+    const body=req.postDataJSON(),hold=holds.get(body.op);
+    if(!hold)return route.continue();
+    holds.delete(body.op);
+    const response=await route.fetch();
+    const result=await response.json();
+    const observed={op:body.op,status:response.status(),delivery:hold.delivery,
+      outcome:body.op==='knowledge-write'?{id:result.id,name:result.name,target:result.target}:{
+        total:result.total,rows:result.rows?.length}};
+    heldResponses.push(observed);
+    hold.entered.resolve(observed);
+    await hold.release.promise;
+    openHolds.delete(hold);
+    try {
+      if(hold.delivery==='drop')await route.abort('failed');
+      else await route.fulfill({response});
+    }catch(error){observed.deliveryError=String(error.message??error);}
   });
   await page.goto(url);
-  await page.waitForFunction(()=>window.inlineScryI?.ready);
-  const state=()=>page.evaluate(()=>window.inlineScryI.snapshot());
-  const select=async(start,end=start)=>{await page.evaluate(([a,b])=>window.inlineScryI.setSelection(a,b),[start,end]);await page.waitForTimeout(35);};
+  await page.waitForFunction(()=>window.inlineScryII?.ready);
+  const state=()=>page.evaluate(()=>window.inlineScryII.snapshot());
+  const select=async(start,end=start)=>{await page.evaluate(([a,b])=>window.inlineScryII.setSelection(a,b),[start,end]);await page.waitForTimeout(35);};
   const press=key=>page.keyboard.press(key);
   const refMarks=v=>v.properties.filter(p=>p.property.type===editionProperties.entityReference);
-  const formatMarks=v=>v.properties.filter(p=>p.property.type!==editionProperties.entityReference);
-  const pageReady=()=>page.waitForFunction(()=>{const a=window.inlineScryI.snapshot().active;return a&&!a.pagePending;});
-  // The exact range setter is setup; pair admission and every action are actual keys.
-  const wrap=async(word,opener='[',last=false)=>{
+  const pageReady=()=>page.waitForFunction(()=>{const a=window.inlineScryII.snapshot().active;return a&&!a.pagePending;});
+  const waitCompletion=count=>page.waitForFunction(n=>window.inlineScryII.snapshot().completionReceipts.length>=n,count);
+  const waitRecovery=phase=>page.waitForFunction(p=>window.inlineScryII.snapshot().creationRecovery?.phase===p,phase);
+  /** Controlled initial range; actual delivered pair keys admit the source. */
+  const wrap=async(word,opener='[',last=false,wait=true)=>{
     const v=await state(),i=last?v.text.lastIndexOf(word):v.text.indexOf(word);
     if(i<0)throw Error('Missing fixture phrase '+word);
     await select(i,i+word.length);await page.keyboard.type(opener.repeat(2),{delay:35});
-    await pageReady();
+    if(wait)await pageReady();
     return await state();
   };
-  const waitCompletion=count=>page.waitForFunction(n=>window.inlineScryI.snapshot().completionReceipts.length>=n,count);
   const sample=async(label,check)=>{
     await page.waitForTimeout(65);const v=await state();
     let ok;try{ok=Boolean(check(v))&&v.text===v.projected&&!v.errors.length;}catch{ok=false;}
     rows.push({label,ok,observation:v});
     console.log(ok?'PASS':'FAIL',label,v.revision,v.active?.phrase,v.status);
-    if(!ok)throw Error('Observation failed: '+label);
+    if(!ok){console.log(JSON.stringify({active:v.active,recovery:v.creationRecovery,revision:v.revision,nativeWriterCount:v.nativeWriterCount,errors:v.errors,projected:v.text===v.projected,status:v.status,writeCount:writes().length}));throw Error('Observation failed: '+label);}
     return v;
   };
-  const sameNative=(a,b)=>a.text===b.text&&a.revision===b.revision&&a.dirty===b.dirty&&
-    JSON.stringify(a.properties)===JSON.stringify(b.properties)&&a.nativeWriterCount===b.nativeWriterCount;
+  const writes=()=>requests.filter(r=>r.op==='knowledge-write');
+  const exactReads=()=>requests.filter(r=>r.op==='knowledge-references').length;
+  const sameNative=(a,b)=>a.text===b.text&&a.revision===b.revision&&a.nativeWriterCount===b.nativeWriterCount&&
+    JSON.stringify(a.properties)===JSON.stringify(b.properties);
   const initial=await state();
-  let before=await wrap('Leonardo');
-  await sample('L1-1 actual page and distinct same-name qualified records',v=>sameNative(v,initial)&&v.active.total===12&&
-    v.active.matches.length===10&&v.active.matches.filter(r=>r.name==='Leonardo da Vinci').length===2&&
-    v.active.matches.some(r=>r.id===fixture.painter.id)&&v.active.matches.some(r=>r.id===fixture.archivist.id)&&
-    v.active.nomination===v.active.matches[0].id&&v.selectionIntents.length===0);
-  await press('Control+ArrowRight');await pageReady();
-  await sample('L1-1 owner continuation second page',v=>sameNative(v,initial)&&v.active.page===1&&v.active.matches.length===2);
-  await press('Control+ArrowLeft');await pageReady();
-  await press('Control+Shift+8');
-  await sample('L1-1 folded-only case gesture unavailable',v=>sameNative(v,initial)&&v.active.page===0&&v.lastClaim.includes('DN')&&v.status.includes('unavailable'));
-  await press('Escape');
-  before=await wrap('Florentine painter');
-  await sample('L1-1 actual alias lookup nominates qualified painter',v=>sameNative(v,initial)&&v.active.total===1&&
-    v.active.nomination===fixture.painter.id&&v.active.matches[0].target.cabinet===fixture.painter.target.cabinet&&v.selectionIntents.length===0);
-  await page.screenshot({path:join(out,'preview.png'),fullPage:true});
+  let before=await wrap('Florentine painter');
   await press('Enter');await waitCompletion(1);
-  const square=await sample('L1-2 square atomic replacement and exact qualified Property',v=>
-    !v.active&&v.label===before.label&&v.revision===before.revision+1&&v.nativeWriterCount===1&&
+  const square=await sample('L2-1 direct existing square uses admitted qualified candidate',v=>!v.active&&v.revision===initial.revision+1&&
     v.text===prose.replace('Florentine painter','Leonardo da Vinci')&&refMarks(v).length===1&&
-    refMarks(v)[0].property.value.id===fixture.painter.id&&refMarks(v)[0].mark.start===before.active.start&&
-    refMarks(v)[0].mark.end===before.active.start+'Leonardo da Vinci'.length&&
-    v.completionReceipts[0].receipt.changed&&v.completionReceipts[0].publication.splice.inserted==='Leonardo da Vinci'&&
-    formatMarks(v).every((p,i)=>p.property.id===formatMarks(before)[i].property.id)&&
-    formatMarks(v)[0].mark.end===formatMarks(before)[0].mark.end-1&&formatMarks(v)[1].mark.start===formatMarks(before)[1].mark.start-1);
-  await press('Meta+z');await sample('L1-2 one native Undo restores source and removes reference',v=>
-    v.text===before.text&&refMarks(v).length===0&&v.revision===square.revision+1&&v.nativeWriterCount===2&&!v.active&&
-    JSON.stringify(v.properties)===JSON.stringify(before.properties));
-  await press('Meta+Shift+z');await sample('L1-2 native Redo restores same Property and wording',v=>
-    v.text===square.text&&JSON.stringify(v.properties)===JSON.stringify(square.properties)&&v.nativeWriterCount===3&&!v.active);
-  before=await wrap('Florentine painter','(');
-  await select(0);
-  await press('Enter');await waitCompletion(2);
-  const round=await sample('L1-3 round links ACMS with caret elsewhere and unchanged text',v=>
-    v.text===before.text&&v.revision===before.revision+1&&v.nativeWriterCount===4&&!v.active&&v.label===before.label&&
-    refMarks(v).length===2&&refMarks(v).some(p=>p.mark.start===before.active.start&&p.mark.end===before.active.end&&p.property.value.id===fixture.painter.id)&&
-    !v.completionReceipts[1].publication.splice&&v.selection.head.unit===0);
-  await press('Meta+z');await sample('L1-3 native Undo reference-only',v=>v.text===round.text&&refMarks(v).length===1&&!v.active&&v.nativeWriterCount===5);
-  await press('Meta+Shift+z');await sample('L1-3 native Redo reference-only',v=>v.text===round.text&&JSON.stringify(v.properties)===JSON.stringify(round.properties)&&v.nativeWriterCount===6);
-  before=await wrap('Leonardo da Vinci','[',true);
-  await page.locator('.candidate').filter({hasText:'Florentine painter and inventor'}).click();
-  // Hold the actual exact reference read after its response. A changed range
-  // must withdraw its original Selection; current query may recover.
-  const promise=Promise.withResolvers();held=promise;holdNext=true;
-  await press('Enter');await Promise.race([promise.promise,new Promise((_,reject)=>setTimeout(()=>reject(Error('Actual reference response not held')),12000))]);
-  await press('Enter');
-  const pending=await sample('L1-4 actual reference response held, duplicate Enter DN',v=>sameNative(v,before)&&
-    v.active.pendingSelection&&v.selectionIntents.length===3&&v.lastClaim.includes('DN'));
-  await press('Shift+ArrowRight');await pageReady();await press('Shift+ArrowLeft');await pageReady();
-  releaseHold?.();
-  await sample('L1-4 A-to-B-to-A source extent withdraws old Selection, no writer',v=>
-    sameNative(v,pending)&&v.active.phrase==='Leonardo da Vinci'&&v.active.rangeIntent===2&&
-    !v.active.pendingSelection&&v.completionReceipts.length===2&&v.selectionIntents[2].outcome.includes('withdrawn'));
-  await page.locator('.candidate').filter({hasText:'Florentine painter and inventor'}).click();
-  await press('Enter');await waitCompletion(3);
-  const equal=await sample('L1-4 fresh Selection succeeds; equal square annotation-only',v=>
-    v.text===before.text&&v.nativeWriterCount===7&&v.completionReceipts.length===3&&refMarks(v).length===3&&
-    v.completionReceipts[2].replacement===null&&!v.completionReceipts[2].publication.splice&&!v.active);
-  await wrap('remarkable');await press('Enter');await sample('L1 control no-match Enter DN',v=>sameNative(v,equal)&&v.active.total===0&&v.lastClaim.includes('DN'));
-  const outsideBefore=await state();
-  await select(0);await page.keyboard.type('X');
-  await sample('L1 control ordinary outside edit keeps actual reader query',v=>v.text==='X'+outsideBefore.text&&
-    v.active.phrase===outsideBefore.active.phrase&&v.active.pageGeneration===outsideBefore.active.pageGeneration&&
-    v.graphRequests['knowledge-search']===outsideBefore.graphRequests['knowledge-search']);
-  await press('Meta+z');
-  await sample('L1 control native replay rebases live effect through leased History observation',v=>v.text===outsideBefore.text&&
-    v.active?.phrase===outsideBefore.active.phrase&&v.active.pageGeneration===outsideBefore.active.pageGeneration&&
-    v.graphRequests['knowledge-search']===outsideBefore.graphRequests['knowledge-search']&&v.provenance.includes('retained'));
+    v.completionReceipts[0].entity.id===fixture.painter.id&&v.completionReceipts[0].replacement==='Leonardo da Vinci'&&
+    exactReads()===0&&writes().length===0&&v.label===before.label);
+  before=await wrap('Florentine painter','(');await select(0);await press('Enter');await waitCompletion(2);
+  const round=await sample('L2-1 direct existing round links ACMS with caret elsewhere',v=>v.text===square.text&&v.revision===square.revision+1&&
+    v.selection.head.unit===0&&refMarks(v).length===2&&v.completionReceipts[1].entity.id===fixture.painter.id&&
+    !v.completionReceipts[1].publication.splice&&exactReads()===0&&writes().length===0);
+  // Blank/empty source never creates, even with deliberate force gesture.
+  await select(round.text.length);await page.keyboard.type('[[',{delay:35});await press('Enter');await press('Meta+Enter');
+  await sample('L2-2 empty source both Enter gestures DN',v=>sameNative(v,round)&&v.active?.phrase===''&&
+    v.active.pageStatus==='blank'&&writes().length===0&&v.lastClaim.includes('DN'));
   await press('Escape');
+  // Real successful search held at delivery, not fabricated zero-result.
+  const searchHold=holdResponse('knowledge-search');
+  before=await wrap('Amber Lantern','[',false,false);
+  await searchHold.entered.promise;
+  await press('Enter');
+  await sample('L2-2 pending plain Enter DN before actual page arrival',v=>sameNative(v,round)&&v.active.pageStatus==='pending'&&writes().length===0&&v.lastClaim.includes('DN'));
+  searchHold.release.resolve();await pageReady();
+  before=await sample('L2-2 actual settled successful total zero',v=>sameNative(v,round)&&v.active.pageStatus==='settled'&&v.active.total===0&&!v.active.nomination&&writes().length===0);
+  await page.screenshot({path:join(out,'preview.png'),fullPage:true});
+  await press('Enter');await waitCompletion(3);
+  const amber=await sample('L2-2 square zero-result Create and Link preserves wording',v=>v.text===round.text&&v.revision===round.revision+1&&
+    writes().length===1&&writes()[0].change.fields.name==='Amber Lantern'&&writes()[0].change.expected===null&&
+    v.completionReceipts[2].entity.id===writes()[0].change.id&&!v.completionReceipts[2].publication.splice&&
+    v.completionReceipts[2].property.segments[0].anchor.start===before.active.start&&v.completionReceipts[2].property.segments[0].anchor.end===before.active.end&&
+    v.creationRecovery===null&&!v.active&&exactReads()===0);
+  // Existing same-name page, deliberate force creation in the other variant.
+  before=await wrap('Leonardo da Vinci','(',true);
+  const forceHold=holdResponse('knowledge-write');
+  await press('Meta+Enter');await forceHold.entered.promise;
+  await press('Meta+Enter');await press('Enter');
+  await sample('L2-3 actual same-name creation pending; repeats DN',v=>sameNative(v,amber)&&v.active.pendingSelection&&
+    v.creationRecovery?.phase==='pending'&&writes().length===2&&v.active.total===2&&v.lastClaim.includes('DN'));
+  forceHold.release.resolve();await waitCompletion(4);
+  const forced=await sample('L2-3 Command+Enter creates distinct same-name Entity and round Link',v=>v.text===amber.text&&v.revision===amber.revision+1&&
+    writes().length===2&&writes()[1].change.fields.name==='Leonardo da Vinci'&&
+    ![fixture.painter.id,fixture.archivist.id].includes(writes()[1].change.id)&&
+    v.completionReceipts[3].entity.id===writes()[1].change.id&&v.completionReceipts[3].replacement===null&&
+    v.selectionIntents.at(-1).delimiter==='round'&&!v.active&&exactReads()===0);
+  // Force creation while a genuine search is still pending. Its actual
+  // accepted receipt is then held while the original source is withdrawn.
+  const violetSearch=holdResponse('knowledge-search');
+  before=await wrap('Violet Compass','[',false,false);
+  await violetSearch.entered.promise;
+  const pendingForce=await state();
+  const violetWrite=holdResponse('knowledge-write');
+  await press('Meta+Enter');await violetWrite.entered.promise;
+  await sample('L2-4 force creation during pending real search',v=>sameNative(v,forced)&&
+    pendingForce.active.pageStatus==='pending'&&v.active.pendingSelection&&v.creationRecovery?.phase==='pending'&&writes().length===3);
+  await press('Escape');violetSearch.release.resolve();
+  await sample('L2-4 Escape withdraws source without closing editor or cancelling receipt',v=>sameNative(v,forced)&&
+    !v.active&&v.creationRecovery?.phase==='pending'&&v.selectionIntents.at(-1).outcome.includes('withdrawn'));
+  violetWrite.release.resolve();await waitRecovery('confirmed');
+  const recovered=await sample('L2-4 confirmed receipt survives source withdrawal, no stale Link',v=>sameNative(v,forced)&&
+    v.creationRecovery.target.id===writes()[2].change.id&&v.completionReceipts.length===4&&!v.active);
+  before=await wrap('Violet Compass','(',true);
+  await page.getByRole('button',{name:'Link recovered Entity',exact:true}).click();await waitCompletion(5);
+  const violet=await sample('L2-4 fresh explicit recovered Link annotates new captured source',v=>v.text===recovered.text&&
+    v.revision===recovered.revision+1&&v.completionReceipts[4].entity.id===writes()[2].change.id&&
+    v.completionReceipts[4].property.segments[0].anchor.start===before.active.start&&
+    v.completionReceipts[4].replacement===null&&!v.creationRecovery&&writes().length===3&&exactReads()===0);
+  // Actual host commit; drop its response so the ordinary uncertain path
+  // retains the immutable request. Explicit retry must recover that same ID.
+  before=await wrap('Silver Sextant','[');
+  const uncertain=holdResponse('knowledge-write','drop');await press('Enter');await uncertain.entered.promise;uncertain.release.resolve();
+  await waitRecovery('unconfirmed');
+  const held=await sample('L2-4 committed host response lost; exact uncertain request retained',v=>sameNative(v,violet)&&
+    writes().length===4&&v.creationRecovery.request.id===writes()[3].change.id&&v.creationRecovery.request.operationId===writes()[3].change.operationId&&
+    v.completionReceipts.length===5);
+  await page.getByRole('button',{name:'Retry submitted creation',exact:true}).click();await waitRecovery('confirmed');
+  await sample('L2-4 explicit retry same immutable operation and origin; no automatic Link',v=>sameNative(v,held)&&
+    writes().length===5&&writes()[4].change.retry&&writes()[4].change.sameOrigin&&
+    writes()[4].change.id===writes()[3].change.id&&writes()[4].change.operationId===writes()[3].change.operationId&&
+    v.creationRecovery.target.id===writes()[3].change.id&&v.completionReceipts.length===5&&v.active.pageStatus==='obsolete');
+  await page.screenshot({path:join(out,'recovery-preview.png'),fullPage:true});
+  await page.getByRole('button',{name:'Link recovered Entity',exact:true}).click();await waitCompletion(6);
+  const silver=await sample('L2-4 fresh recovered Link after uncertain retry',v=>v.text===held.text&&v.revision===held.revision+1&&
+    v.completionReceipts[5].entity.id===writes()[3].change.id&&!v.creationRecovery&&writes().length===5&&exactReads()===0);
+  await press('Meta+z');
+  const undone=await sample('L2-5 native Undo only removes newly authored reference',v=>v.text===silver.text&&refMarks(v).length===5&&
+    v.revision===silver.revision+1&&!v.active&&writes().length===5);
+  await wrap('Silver Sextant');
+  await sample('L2-5 explicit actual search after native Undo finds created Entity',v=>sameNative(v,undone)&&
+    v.active.total===1&&v.active.nomination===writes()[3].change.id);
+  await press('Escape');await press('Meta+Shift+z');
+  const redone=await sample('L2-5 native Redo restores same reference, no ACM or Graph write',v=>v.text===silver.text&&
+    JSON.stringify(v.properties)===JSON.stringify(silver.properties)&&!v.active&&writes().length===5&&exactReads()===0);
   const unchangedBytes=await readFile(file);
-  await sample('L1-5 linked native work remains dirty until explicit Save',v=>hash(unchangedBytes)===hash(seedBytes)&&v.dirty&&v.saveCount===0);
+  const searchesBeforeSave=requests.filter(r=>r.op==='knowledge-search').length;
+  await sample('L2-5 native work dirty; no implicit Save before explicit file action',v=>hash(unchangedBytes)===hash(seedBytes)&&v.dirty&&v.saveCount===0);
   await page.getByRole('button',{name:'Save .ink',exact:true}).click();
-  await page.waitForFunction(()=>window.inlineScryI.snapshot().saveCount===1&&!window.inlineScryI.snapshot().dirty);
+  await page.waitForFunction(()=>window.inlineScryII.snapshot().saveCount===1&&!window.inlineScryII.snapshot().dirty);
   const savedBytes=await readFile(file),saved=JSON.parse(savedBytes);
   const storedReferences=saved.standoff.filter(p=>p.type===editionProperties.entityReference);
   const savedText=saved.blocks.find(b=>b.id===fixture.block).data.text;
-  const savedState=await sample('L1-5 acknowledged actual native file Save',v=>saved.owner===v.owner&&savedText===v.text&&
-    storedReferences.length===3&&storedReferences.every(p=>p.value.id===fixture.painter.id&&p.value.cabinet===fixture.painter.target.cabinet)&&
-    !v.dirty&&v.saveCount===1&&!savedText.includes('[[')&&!savedText.includes('(('));
+  const savedState=await sample('L2-5 actual file Save stores all six qualified references and unchanged create wording',v=>
+    saved.owner===v.owner&&savedText===v.text&&storedReferences.length===6&&!v.dirty&&v.saveCount===1&&
+    storedReferences.every(p=>p.value.cabinet===fixture.painter.target.cabinet)&&
+    !savedText.includes('[[')&&!savedText.includes('((')&&requests.filter(r=>r.op==='knowledge-search').length===searchesBeforeSave&&exactReads()===0);
   await page.getByRole('button',{name:'Reopen saved',exact:true}).click();
-  await page.waitForFunction(epoch=>window.inlineScryI.ready&&window.inlineScryI.snapshot().epoch!==epoch,savedState.epoch);
-  await sample('L1-5 cold reopen exact stored owner text and ranges',v=>v.owner===savedState.owner&&v.epoch!==savedState.epoch&&v.text===savedState.text&&
-    !v.dirty&&!v.active&&refMarks(v).length===3&&
+  await page.waitForFunction(epoch=>window.inlineScryII.ready&&window.inlineScryII.snapshot().epoch!==epoch,savedState.epoch);
+  await sample('L2-5 cold reopen exact native file text and qualified ranges',v=>v.owner===savedState.owner&&
+    v.epoch!==savedState.epoch&&v.text===savedState.text&&!v.dirty&&!v.active&&refMarks(v).length===6&&
     JSON.stringify(refMarks(v).map(p=>[p.mark.start,p.mark.end,p.property.value]))===JSON.stringify(refMarks(savedState).map(p=>[p.mark.start,p.mark.end,p.property.value])));
-  const mutations=requests.filter(r=>/^knowledge-(write|confirm-reference|commit-claim|standoff-write|inquiry-write)$/.test(r.op));
-  if(mutations.length)throw Error('Unexpected Graph mutation');
-  if(pageErrors.length)throw Error('Browser page errors: '+pageErrors.join(', '));
+  const otherMutations=requests.filter(r=>/^knowledge-(confirm-reference|commit-claim|standoff-write|inquiry-write)$/.test(r.op));
+  if(otherMutations.length||exactReads()||pageErrors.length)throw Error('Unexpected Graph mutation/read or page error');
   await page.screenshot({path:join(out,'linked-preview.png'),fullPage:true});
   await writeFile(join(out,'saved.ink'),savedBytes);
   await writeFile(join(out,'walkthrough.json'),JSON.stringify({browser:await browser.version(),platform:process.platform,headless:true,
-    setup:'Actual disposable Cabinet and registered Graph/Document Gateways. Controlled range setup and one held real response; main gestures trusted Chrome keyboard/pointer.',
-    fixture:{owner:fixture.owner,block:fixture.block,seedEntityWrites:fixture.seedEntityWrites,painter:fixture.painter,archivist:fixture.archivist},
-    seedHash:hash(seedBytes),savedHash:hash(savedBytes),heldObservation,requests,graphMutations:mutations,pageErrors,rows},null,2));
-  console.log('RESULT',rows.length,'/',rows.length,'Graph mutations 0; native owner errors 0; page errors 0');
+    setup:'Actual disposable Cabinet and existing authenticated creator/reader and native lease; controlled range setup and actual HTTP response delay/drop; trusted Chrome gestures.',
+    fixture:{owner:fixture.owner,block:fixture.block,seedEntityWrites:fixture.seedEntityWrites,declaredActor:fixture.declaredActor,painter:fixture.painter,archivist:fixture.archivist},
+    seedHash:hash(seedBytes),savedHash:hash(savedBytes),heldResponses,requests,otherMutations,pageErrors,rows},null,2));
+  console.log('RESULT',rows.length,'/',rows.length,'exact reads',exactReads(),'create/retry writes',writes().length,'other Graph mutations',otherMutations.length,'page errors',pageErrors.length);
 }finally{
-  releaseHold?.();await browser?.close();
+  for(const hold of openHolds)hold.release.resolve();
+  await browser?.close();
   server.kill();
 }

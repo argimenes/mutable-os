@@ -10,11 +10,12 @@ import Database from 'better-sqlite3';
 import { createResolver } from '../../../../../chrysalis-i/application/index.mjs';
 import { mediaServices } from '../../../../../chrysalis-i/media/convert.mjs';
 import { localFolder } from '../../../../../chrysalis-i/host/folder.mjs';
+import { createLocalIdentity } from '../../../../../chrysalis-i/host/local-identity.mjs';
 import { openCabinetKnowledge } from '../../../../../chrysalis-i/host/cabinet-knowledge.mjs';
 import { editionProperties } from '../../../../../chrysalis-i/media/vocabulary.mjs';
 
 export const filename='Inline-Scry.ink';
-export const prose='The works of Florentine painter are remarkable. The second Florentine painter is recorded. Leonardo da Vinci visited Florence. A letter mentions the archivist. Café and Zoë. End  ';
+export const prose='The works of Florentine painter are remarkable. The second Florentine painter is recorded. Leonardo da Vinci visited Florence. A note credits the Amber Lantern. A leaf names the Violet Compass. The later note recalls Violet Compass. A margin mentions Silver Sextant. A letter mentions the archivist. Café and Zoë. End  ';
 
 /** Create real qualified records and the native stored Document. The direct
  * alias insertion is confined to pre-browser fixture establishment, as in
@@ -22,8 +23,15 @@ export const prose='The works of Florentine painter are remarkable. The second F
 export async function seedDisposableCabinet(scratch) {
   const cabinet=join(scratch,'Cabinet');
   await mkdir(join(cabinet,'.mutable'),{recursive:true});
+  // Seed a declared Profile using the real local identity owner in this
+  // disposable settings directory. The browser's fresh connection will
+  // receive its own actual host-issued participation on identity-read.
+  const identity=await createLocalIdentity(await localFolder(join(scratch,'settings')));
+  const profile=await identity.request({op:'identity-create',name:'Inline Scry II disposable',actorName:'Disposable specimen author'});
+  const selected=await identity.request({op:'identity-select',profileId:profile.profiles[0].id});
+  const actor=selected.profiles.find(row=>row.id===selected.profileId).actor;
+  identity.close();
   const graph=openCabinetKnowledge(cabinet);
-  const actor={id:randomUUID(),name:'Disposable fixture author',createdUtc:new Date().toISOString()};
   const grant={actor,check(){},checkOrigin(){}};
   const make=(name,type,description)=>graph.write({
     id:randomUUID(),operationId:randomUUID(),expected:null,fields:{name,type,description}
@@ -55,7 +63,7 @@ export async function seedDisposableCabinet(scratch) {
     type:editionProperties.italics,value:true,segments:[{block:first.id,anchor:{kind:'range',start:target.scalarAt(last),end:target.scalarAt(last+9)}}]},edition.revision);
   await edition.save();
   const fixture={cabinet,filename,owner:edition.owner,block:first.id,painter,archivist,
-    seedEntityWrites:12,seedNativeProperties:[format.property,unrelated.property]};
+    seedEntityWrites:12,declaredActor:actor,seedNativeProperties:[format.property,unrelated.property]};
   edition.close();
   await writeFile(join(scratch,'fixture.json'),JSON.stringify(fixture,null,2));
   return fixture;
