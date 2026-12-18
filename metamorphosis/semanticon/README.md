@@ -4,13 +4,15 @@
 
 This directory is the initial authoring surface, not a replacement for the existing canonical Semantica ontology, standoff mappings, constitution or Semanticate protocol. Those established sources are already part of Mutable's Semanticon in the broader sense.
 
-Status: **foundation and reconciliation accepted; Inline Scry I exploratory intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
+Status: **foundation and reconciliation accepted; Inline Scry II exploratory intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
 
 ## Start here
 
 - [System architecture](architecture/overview.md) — proposed system-wide navigation over the existing ontology and accepted source.
 - [Coverage and correspondence](architecture/coverage.md) — pinned source entrances and later overlays.
 - [Architectural Code and provisional realisation](workflow/realisation.md) — our approved authoring and exploratory method.
+- [Inline Scry II](instruments/inline-scry/specimens/inline-scry-ii/brief.md) — direct existing linking and immediate keyboard Create and Link.
+- [Contextual Defensive Proportionality](architecture/contextual-defensive-proportionality.md) — candidate architectural generic.
 - [Inline Scry I](instruments/inline-scry/specimens/inline-scry-i/brief.md) — actual qualified existing-Entity search, atomic native completion and explicit Save/reopen in a disposable Cabinet.
 - [Ephemeral Cells V](editor/ephemeral-text-stream/specimens/ephemeral-cells-v/brief.md) — two independently adjustable boundaries, nominated results and explicit Selection.
 - [Ephemeral Cells IV](editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/brief.md) — independent completion range adjustment, contextual shortcuts and a compact candidate exercise.
@@ -85,6 +87,37 @@ IS-D7 remain proposed correspondence. L1-4 distinguishes a stale action
 from the live rebased effect; L1-5 distinguishes the native installation
 receipt from acknowledged manual Save. DW-057 retains its production
 disposition, and earlier observations retain their actual revisions.
+
+## Inline Scry II direction
+
+SEMANTICON-II-007 records IS-24–26 and candidate Contextual Defensive
+Proportionality. Reconcile the first real inline experiment's established
+source/receipt authority with direct Selection from admitted detached
+candidates and the existing narrow creator/independent receipt owner.
+No-result Enter and Command+Enter explicitly Create and Link; retain normal
+native text and range interactions. L2-1–5 distinguish real authorial effects,
+creation survival and reduced referent reads. Prior evidence remains fixed.
+Formal production and canonical register gates remain separate.
+
+## Inline Scry II reconciliation
+
+The existing accepted Graph Gateway creation-only role wraps expected-absence
+Entity creation with actual Cabinet and participation admission. The
+definition-level createScryRecovery owns matching immutable operations,
+confirmed targets, uncertainty and retry. In the disposable II composition,
+the one experimental authenticated participant may borrow that precise role
+in the one disposable root; the host-issued declared Profile supplies
+participation. Keep the creator and receipt owner independent of the mounted
+editor lifetime. Use the same checked native publisher for direct existing
+Selection and confirmed creation Link. For the latter, a changed native
+source invalidates the original action without cancelling an already submitted
+Graph outcome. L2-1 discriminates the absence of a mandatory repeat referent
+read; L2-2/3 distinguish successful zero-result admission from force creation
+and no-op pending/blank input. L2-4 distinguishes original source authority
+from an independently recoverable receipt. L2-5 preserves native persistence
+and separate Graph existence. The historical I witness remains exact;
+accepted Workstation contracts, DW-057 and canonical principle adoption
+remain at their own gates.
 
 ## Glossary
 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../../../../ontology/glossary.md#concept-cabinet (durable
+     qualified authority); #term-lease (revocable resource access);
+     #term-witness (observed execution). Selection is explicit authorial intent. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SEMANTICON-II-006-Return" protocol="Semanticate-IV-draft"
+    from="CodexAstra" to="HumanArchitectAndSophia" inResponseTo="SEMANTICON-II-006"
+    phase="architectural-authoring-and-exploration">
+  <semanticate:baseline role="accepted-main" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="architectural-review-v" revision="458884d6ae76ab476d12545fb5526087758d1d42"/>
+  <semanticate:baseline role="ephemeral-cells-v-source" revision="6d9600013c78103413de2a379f4b6525057586ed"/>
+  <semanticate:baseline role="ephemeral-cells-v-evidence" revision="ad76d57233cad568d4d65599dc9f881356775dae"/>
+  <semanticate:baseline role="intact-import" revision="bd4187a83f2109f7d4a7434c27ccb9b740e9ad81"/>
+  <semanticate:baseline role="reconciled-architecture" revision="ddd172f6f1729060c0bacc0b9068ee03206f4684"/>
+  <semanticate:baseline role="experiment-architecture-pin" revision="d7781063f45991e3489f00a05a695c7ac87d1c4d"/>
+  <semanticate:baseline role="tested-exploratory-source" revision="f9b19fc7b8b23d7025f9170e085779340aac96ca"/>
+  <semanticate:baseline role="browser-and-native-file-evidence" revision="1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d"/>
+  <semanticate:acknowledgement id="InlineScryI-Receive" inResponseTo="SEMANTICON-II-006">
+    <semanticate:authority>Iian's submitted commission and instruction Execute authorise the intact import, reconciliation and bounded exploratory actual existing-Entity authoring specimen and browser walkthrough. Formal production design and qualification retain their human gates.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="InlineScryI-Reading" inResponseTo="SEMANTICON-II-006">
+    <semanticate:meaning>Actual Cabinet read authority and native document writer authority remain independent. Select one current qualified Entity on the independently anchored nonempty ACMS. Square atomically replaces with displayed currently confirmed preferred name and authors its reference, equal square and round author the exact typed reference without replacement. Only actual changed native installation receipt settles the owned effect. Native replay and explicit stored-file Save remain ordinary. A stale exact action must withdraw even when the live effect returns to the same-looking extent.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="InlineScryI-Import" inResponseTo="ImportAndReconcile" state="delivered">
+    <semanticate:outcome>Verified all exact remote pins and V tested source ancestry. All seven prior and incoming digests and add-path absence matched. Exact import and source reconciliation are separate revisions on review/semanticon-ii-inline-scry-i. The existing Graph Reader, exact Entity recheck, checked native publisher and file owner supply the intended independent authorities. The accepted query remains folded-only. IS-22/23 and IS-D7 remain candidate correspondence, V evidence remains historical at its exact revision, and DW-057 retains its production disposition.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/brief.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="InlineScryI-Specimen" inResponseTo="RealiseInlineScryI" state="delivered">
+    <semanticate:outcome>The independent experimental application borrows the actual Document Gateway's stored Resource and actual Graph Gateway reader. Narrow experiment-only read-only lease forwarding of III's existing content token preserves V replay correspondence, with no new authoring grant, native writer or native History entry mechanism. The checked admitted publisher uses writeInkRange or lease.semantics.replaceAndAnnotate after one real resolveAuthoringEntity call. The exact synchronous completion publication and changed receipt plus typed Property establish its success. Explicit native file Save and cold reopen use the actual existing file owner.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/launch.mjs"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/observations.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="InlineScryI-Observed" inResponseTo="InlineScryI-Specimen" state="observed" locator="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/walkthrough.json">
+    <semanticate:record>19 matching L1 exploratory observations in Chrome 159.0.8154.112 on macOS using trusted CDP keyboard and real pointer clicks, 19 native Text/projection matches, zero page or native owner errors. One actual native replacement and qualified reference, two annotation-only authorial completions, ordinary native Undo/Redo, held real HTTP 200 reference response and stale source A-to-B-to-A refusal. Actual interaction requests nine searches, four exact Entity reads, zero Graph mutations, one explicit acknowledged file replace. All three qualified references and native wording were present on cold reopen. Browser snapshots SHA-256 03376866b3649487e4a2b219107d3aa6eb34312bd1abd0f077bd70903b47829c; stored native bytes SHA-256 0ddcf7572570cc0fff980768f0d70db51d2eb360f4b5fe61c5a41633581b3d0e. Chrysalis strict typecheck passed including independent declaration consumers.</semanticate:record>
+    <semanticate:limitation>Folded-only canonical search; true sensitive predicate and broader production owner/lease/receipt design remain separate. Physical macOS shortcuts, browser chrome interception, OS IME/system clipboard, changed preferred-name and nomination-specific races, peer/stock integration, complete overlap and general workload/retention bounds remain unobserved. No creation, collapsed typed write, compound literalisation, saved-index correctness claim or formal qualification.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:assessment id="InlineScryI-Correspondence" inResponseTo="RealiseInlineScryI" disposition="investigate">
+    <semanticate:obligation>Review the minimal real occurrence-publisher admission and exact completion publication/receipt correspondence for production.</semanticate:obligation>
+    <semanticate:basis>Actual accepted application, Graph and Document Gateway authority, checked lease writer and file owner's existing semantics were sufficient for the bounded experiment, with a narrow read-only experimental History forwarding view. Review stock occurrence lifetime, exact owner token/receipt availability, freshness, retention and production integration under the later design gate. No new authoring capability or canonical register adoption follows from this result.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="InlineScryI-Play" inResponseTo="ReturnForHumanPlay" state="delivered">
+    <semanticate:outcome>Real-host launch recipe, exact source and evidence pins, native stored file and observed correspondence returned in brief.md. Stop for Iian's authorial play and review; Human Approval II, formal qualification, canonical adoption, production merge and tags remain pending.</semanticate:outcome>
+  </semanticate:fulfilment>
+</semanticate:response>

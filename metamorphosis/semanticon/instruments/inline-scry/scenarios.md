@@ -126,6 +126,27 @@ remains unauthorised.
 through an actual disposable owner. No additional production qualification
 authority. Earlier fixture results remain historical at their exact pins.
 
+## Inline Scry II · exploratory real Create and Link and direct Selection
+
+Earlier E4/E5/L1 and S24 exact-read/zero-result witnesses retain their
+historical scope; new II behaviour supersedes only those specific
+obligations. One concise disposable browser journey:
+
+| ID | Authorial play | Discriminator |
+| --- | --- | --- |
+| L2-1 | Existing candidate square and round (or equal-name) Selection, with caret elsewhere if convenient. | Actual checked native replacement/reference or annotation-only, no additional exact Entity retrieval after eligible page. One receipt, native source checks, no Graph mutation. |
+| L2-2 | Novel nonblank phrase, real successful zero-result search, plain Enter. Try pending/no current result and blank source controls. | Exact one new Entity from captured search term, qualified native reference on original wording, no unnecessary dialog or post-create read, retire own ACM/IM on changed receipt. Pending or blank Enter DN. |
+| L2-3 | Existing same name has results, Command+Enter; exercise other delimiter variant. | Deliberate distinct new Entity, selected wording intact, exact new qualified target not nominee, no duplicate created on held/repeated Enter or Command+Enter while pending. Repeat actual gesture and optional pointer equivalent; physical Mac routing reported honestly. |
+| L2-4 | Hold actual creation acknowledgement via an existing real seam, change source intent or Escape, release; inspect recovered confirmed target. | No stale Link, no duplicate creation, no editor closure; existing receipt independently survives and explicit fresh Link recovers. If cheap use existing uncertain-retry path; no new witness framework. |
+| L2-5 | Undo/Redo a new link, explicitly Save/reopen. | Entity survives Undo, only Document annotation replays, exact qualified reference and authored wording stored, no generated delimiter; no implicit Save or Graph lookup on Save for reference validity. |
+
+Count actual search/creation/exact reference requests separately from seed
+and explicit recovery. Do not reproduce I's artificially held existing-Entity
+read when it is removed: exercise genuine creation wait, native authority
+and actual receipt. Record observed result/coverage and limitations; no
+general latency, failure probability, physical shortcut or production
+qualification claim.
+
 ## Proposed qualification budget
 
 Authorisation requested together with Human Approval II, as a separately stated decision. Methods and deliverables below apply after approved construction. Candidate design links to paired [native owner algorithms](../../editor/ephemeral-text-stream/behaviour.alg.md#native-literalisation), [input and lifecycle](behaviour.alg.md#occurrence-admission-pending-input-and-freshness), [canonical policy](behaviour.alg.md#canonical-case-policy-and-query-cadence) and [timeline](behaviour.alg.md#architectural-walkthrough-and-timelines).
