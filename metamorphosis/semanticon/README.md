@@ -4,13 +4,15 @@
 
 This directory is the initial authoring surface, not a replacement for the existing canonical Semantica ontology, standoff mappings, constitution or Semanticate protocol. Those established sources are already part of Mutable's Semanticon in the broader sense.
 
-Status: **foundation and reconciliation accepted; Inline Scry I exploratory intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
+Status: **foundation and reconciliation accepted; Inline Scry II exploratory intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
 
 ## Start here
 
 - [System architecture](architecture/overview.md) — proposed system-wide navigation over the existing ontology and accepted source.
 - [Coverage and correspondence](architecture/coverage.md) — pinned source entrances and later overlays.
 - [Architectural Code and provisional realisation](workflow/realisation.md) — our approved authoring and exploratory method.
+- [Inline Scry II](instruments/inline-scry/specimens/inline-scry-ii/brief.md) — direct existing linking and immediate keyboard Create and Link.
+- [Contextual Defensive Proportionality](architecture/contextual-defensive-proportionality.md) — candidate architectural generic.
 - [Inline Scry I](instruments/inline-scry/specimens/inline-scry-i/brief.md) — actual qualified existing-Entity search, atomic native completion and explicit Save/reopen in a disposable Cabinet.
 - [Ephemeral Cells V](editor/ephemeral-text-stream/specimens/ephemeral-cells-v/brief.md) — two independently adjustable boundaries, nominated results and explicit Selection.
 - [Ephemeral Cells IV](editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/brief.md) — independent completion range adjustment, contextual shortcuts and a compact candidate exercise.
@@ -85,6 +87,17 @@ IS-D7 remain proposed correspondence. L1-4 distinguishes a stale action
 from the live rebased effect; L1-5 distinguishes the native installation
 receipt from acknowledged manual Save. DW-057 retains its production
 disposition, and earlier observations retain their actual revisions.
+
+## Inline Scry II direction
+
+SEMANTICON-II-007 records IS-24–26 and candidate Contextual Defensive
+Proportionality. Reconcile the first real inline experiment's established
+source/receipt authority with direct Selection from admitted detached
+candidates and the existing narrow creator/independent receipt owner.
+No-result Enter and Command+Enter explicitly Create and Link; retain normal
+native text and range interactions. L2-1–5 distinguish real authorial effects,
+creation survival and reduced referent reads. Prior evidence remains fixed.
+Formal production and canonical register gates remain separate.
 
 ## Glossary
 

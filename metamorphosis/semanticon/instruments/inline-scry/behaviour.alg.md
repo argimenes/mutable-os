@@ -40,7 +40,8 @@ Ctrl+1 .. Ctrl+9 → nominate corresponding current row
 Ctrl+0           → nominate tenth row
 Ctrl+Left / Right → previous / next eligible page
 Ctrl+Shift+8     → toggle case-sensitive lookup; reset page
-Enter            → SELECT_NOMINATED_ENTITY, otherwise DN; consumed when claimed
+Enter            → COMPLETE_OR_CREATE (II; I/V historical selection-only)
+Command+Enter    → CREATE_AND_LINK(query) (II; explicit even with matches)
 Shift+Left / Right         → MOVE_RECB(Backward / Forward)
 Command+Shift+Left / Right → MOVE_LECB(Backward / Forward)
 Tab              → TOGGLE_ACMSU
@@ -62,8 +63,8 @@ Reconciliation: the present edition adapter refuses modified keys before scoped 
 ~~~algorithmica
 procedure INJECT-ENTITY-REFERENCE(e: EntityJson, session)
   require explicit authorial Selection of current eligible nomination (IS-19)
-  entity = await ResolveAuthoringEntity(e.qualifiedIdentity)
-  require exact entity eligibility and current admitted source
+  entity = admitted detached nominee e // II: IS-25; I historical exact-read path below
+  require current eligible Selection, qualified identity and admitted native source
 
   if session.kind == ReplaceAndLink and session.source.empty:
     result = NativeOwner.AtomicInsertAndAnnotate(
@@ -84,7 +85,7 @@ procedure INJECT-ENTITY-REFERENCE(e: EntityJson, session)
     retain eligible correction/recovery; never write a partial effect
 ~~~
 
-The qualified Entity identity includes the governing Cabinet, not just an unscoped GUID. If preferred name equals source text, preserve existing Cells and ranges where the ordinary annotation-only path suffices. Revalidate name where changed after a material preview. Empty square insertion uses the separately admitted insert-and-annotate variant in [ET-D3](../../editor/ephemeral-text-stream/behaviour.alg.md#consumer-migration-and-empty-point-completion).
+The qualified Entity identity includes the governing Cabinet, not just an unscoped GUID. If preferred name equals source text, preserve existing Cells and ranges where the ordinary annotation-only path suffices. Use the displayed name Selected by the author (IS-25); no unconditional fresh referent retrieval in II. Empty square insertion uses the separately admitted insert-and-annotate variant in [ET-D3](../../editor/ephemeral-text-stream/behaviour.alg.md#consumer-migration-and-empty-point-completion).
 
 ~~~algorithmica
 on TypedMatchingCloserAtBoundary(session, complete physical pair):
@@ -116,7 +117,7 @@ The proposed name stands for the owner gap identified in ET-Q3. At coincident na
 ~~~algorithmica
 CreateRequested → AwaitGraphReceipt → ConfirmedEntity
 ConfirmedEntity ∧ EligibleOriginalSource ∧ ExplicitLinkAuthority
-  → INJECT-ENTITY-REFERENCE(entity, session)
+  → ANNOTATE_ORIGINAL_SOURCE(receipt.qualifiedTarget) // II preserves wording; no reread
 ConfirmedEntity ∧ SourceWithdrawn
   → independent receipt, fresh explicit Link only
 
@@ -393,6 +394,10 @@ native Entity annotation/replace remain deferred.
 
 ## Inline Scry I · real existing-Entity Selection
 
+Historical I correspondence, proved at its pinned source; the extra exact
+Entity read and no-result DN are superseded for II by IS-24/25. Preserve
+source admission, native writer and receipt correspondence.
+
 IS-21–23 are a scoped exploratory application of already adopted Scry II
 owner operations, not a second authoring system. Keep native projection
 and input mechanics from V. The reader must be an independently admitted
@@ -541,6 +546,83 @@ already seeds disposable Cabinet/Entity/alias data, native files and
 actual host routes, including Save and reopen. Reuse the minimum relevant
 seams; no requalification of the entire stock application.
 
+## Inline Scry II · Create and Link with proportionate admission
+
+~~~algorithmica
+on ACM.Input(Enter):
+  if !eligibleMode or repeat or actionPending or !nonblank(ACMS): return DN
+  match currentSearch:
+    settled eligible nonempty page with eligible nominee:
+        SELECT_EXISTING(nomination)
+    settled eligible successful zero total:
+        CREATE_AND_LINK(effectiveQuery)
+    otherwise: DN
+
+on ACM.Input(Command+Enter):
+  if !eligibleMode or repeat or actionPending or !nonblank(ACMS): return DN
+  CREATE_AND_LINK(currentEffectiveQuery(ACMS)) // explicit; does not wait for search
+
+procedure SELECT_EXISTING(e: EntityJson):
+  action = CaptureExactSelection(e.qualifiedIdentity, e.displayedName,
+                                 currentPageIntent, currentNativeSource, variant)
+  require current(action), known eligible admitted nominee, exact native source
+  // no extra Graph read: IS-25, not an assertion of latest durable Entity state
+  if Square and action.wording != action.displayedName:
+    receipt = NativeReplaceAndAnnotate(action.source, action.displayedName,
+                                        EntityReference(action.qualifiedIdentity))
+  else:
+    receipt = NativeAnnotate(action.source, EntityReference(action.qualifiedIdentity))
+  SETTLE_LINK(action, receipt)
+
+async procedure CREATE_AND_LINK(name):
+  require eligibleMode, nonblank native source and valid captured name
+  action = ReserveExplicitCreation(currentNativeSource, extentIntent, name)
+  creator = admitted creation-only capability for same durable Cabinet
+  require current(action), creator admitted, no unresolved shared Cabinet attempt
+  request = CaptureImmutableCreationRequest(creator, name, expected: absent)
+  state = await ExistingRecoveryOwner.Submit(request, creator)
+  match state:
+    Confirmed(target):
+      if current(action) and exact native source eligible:
+        receipt = NativeAnnotate(action.source, EntityReference(target))
+        SETTLE_LINK(action, receipt)
+        if confirmed changed link: ExistingRecoveryOwner.DismissReceipt(state)
+      else: retain confirmed receipt for fresh explicit Link
+    Unconfirmed: retain exact operation for existing retry/abandon
+    Refused: show brief refusal; retain eligible interaction
+  release reserved action when settled; no duplicate logical creation
+
+procedure SETTLE_LINK(action, receipt):
+  attribute actual accepted changed native installation to action (IS-D7)
+  if confirmed changed:
+    retire only action's owned pair, ACM frame and interests
+  else:
+    preserve recoverable status/source if eligible; never imply link succeeded
+~~~
+
+Commands denote semantic effects, not newly mandated API signatures.
+Authorities remain separate: ordinary search, creation-only
+writer, native authorial lease, independent recovered receipt. Reuse
+Scry II's [creation request and recovery](../../../chrysalis-i/mutable/providers/scry-operations.mts),
+[creator lifetime](../../../chrysalis-i/mutable/providers/scry-context.mts),
+[workstation submission](../../../chrysalis-i/mutable/providers/scry-workstation.mts)
+and [Graph creation-only role](../../../chrysalis-i/mutable/graph-gateway.mjs).
+No extra read after either an eligible page Selection or confirmed create.
+Existing creation owner may require cabinet/participation admission; this
+is not referent revalidation. Capture immutable request before possible
+submission; if creator acquisition awaits, recheck original action before
+dispatch. Once a request is submitted, record its outcome independently
+of session withdrawal. Same-operation retry is explicit; no silent retry
+or auto-link to a later source. No need to hold a new pending lifecycle
+on the ordinary synchronous existing-Entity path solely for a deleted read.
+Preserve actual native source and installation checks, and report any genuine
+asynchronous admission that remains. No synthetic race framework.
+Search coverage/settlement is distinct from proving global absence.
+Neither creation nor Link saves automatically. Known target unavailability
+may be reported through existing resolution; missing target does not
+invalidate native persistence. No general owner policy change based on II
+exploration alone.
+
 ## Canonical case policy and query cadence
 
 PROPOSE [IS-D4] Add optional `casePolicy: 'folded' | 'sensitive'` to the existing `KnowledgeQuery.canonical` clause. Omission preserves Phase II's folded default. Validate enum and pass it through [Cabinet host](../../../chrysalis-i/host/cabinet-knowledge.mjs#L130) to [canonicalEntityPage](../../../../src/knowledge-sqlite/cardex-query.mjs#L49). For sensitive mode, use a connection-local deterministic scalar NFKC function (case preserving) applied to the original Name and curated/imported Alias values, with bound NFKC-normalised query. For exact use binary equality, for Contains use SQLite `instr(normalizedValue, boundPhrase) > 0` (literal, no LIKE wildcard/case folding). Register the function once on the existing opened Knowledge connection, or first sensitive read if the foundation wrapper owns the registration; no database schema change. Do not modify authored values or folded keys. The same predicate must determine matchingName, returned matching Alias, WHERE, count and later pages in the existing read snapshot. Preserve stable order by folded name key and GUID, which is independent of case eligibility. Include the case policy in cursor signature with the existing connection/revision, field/match/sort/page limit/constraint and phrase. Changing case resets offset/cursor and nomination. Existing folded SQL remains unchanged.
@@ -568,7 +650,7 @@ The proposed Semantex correspondence is intentionally local and documentary. The
 
 The proposed `InlineCandidateRead` adapter projects the existing canonical search into the latest-eligible page resource. The existing `KnowledgeCommitObservation` is reused. No unqualified catalogue role is described as already compiled or adopted.
 
-Both contextual variants share one `createScryRecovery()` owner at the existing definition installation, as already provided in [scry-context](../../../chrysalis-i/mutable/providers/scry-context.mts). Both may observe the same Cabinet slot; one immutable creation attempt per Cabinet. Create and Link opens compact Name (initially query) and optional Description inputs; submitted Name must be valid and nonblank. Explicit Create and Link captures source/choice token, allocated Entity UUID, operation ID, admitted original participation and qualified Cabinet using the existing creator. Disable duplicate in-flight submission; call the same [recovery submit and receipt matcher](../../../chrysalis-i/mutable/providers/scry-operations.mts) with creator scoped to the helper context, and admission signal scoped to the interaction. Accepted creation settles independently. If the original explicit Create and Link intent still holds after exact acknowledgement, invoke the ordinary exact recheck and native square/round completion. If source, query or action changed, offer the confirmed Entity through receipt UI with fresh deliberate nomination and Link; no automatic renewed authority. Uncertain result retains immutable request and retry/abandon path with existing confirmation, and no native Link. Definitive refusal leaves no canonical effect. Existing one-slot ledger contention disables Create and offers recovery; do not start a competing operation, even across the two presentations. Undo Document link never deletes created Entity.
+Both contextual variants share one `createScryRecovery()` owner at the existing definition installation, as already provided in [scry-context](../../../chrysalis-i/mutable/providers/scry-context.mts). Both may observe the same Cabinet slot; one immutable creation attempt per Cabinet. Historically proposed richer creation affordance (not required for II, whose keyboard command creates immediately) opens compact Name (initially query) and optional Description inputs; submitted Name must be valid and nonblank. Explicit Create and Link captures source/choice token, allocated Entity UUID, operation ID, admitted original participation and qualified Cabinet using the existing creator. Disable duplicate in-flight submission; call the same [recovery submit and receipt matcher](../../../chrysalis-i/mutable/providers/scry-operations.mts) with creator scoped to the helper context, and admission signal scoped to the interaction. Accepted creation settles independently. If the original explicit Create and Link intent still holds after exact acknowledgement, the II inline action annotates the original wording directly from the confirmed qualified receipt (IS-26); the historical richer Workstation path remains independently governed. If source, query or action changed, offer the confirmed Entity through receipt UI with fresh deliberate nomination and Link; no automatic renewed authority. Uncertain result retains immutable request and retry/abandon path with existing confirmation, and no native Link. Definitive refusal leaves no canonical effect. Existing one-slot ledger contention disables Create and offers recovery; do not start a competing operation, even across the two presentations. Undo Document link never deletes created Entity.
 
 On withdrawal abort query, source borrow, frame and overlay; independently keep accepted receiver alive until it records the outcome or ordinary uncertain recovery. Then the helper may close, including on later recovery from another presentation, without closing the Document or a peer. The [Graph Gateway](../../../chrysalis-i/mutable/graph-gateway.mjs#L287) still authenticates only the existing narrow role. No new privileged authority. Time-travelling extension: the source-qualified offer, query/confirmation fences and effect borrow can serve another Document Application or future inline instrument without special Flint or menu identity; future capabilities remain subject to admission.
 

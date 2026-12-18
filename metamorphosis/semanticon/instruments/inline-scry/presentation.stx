@@ -26,7 +26,12 @@
      onToggleCase bindings; no new toolbar or layout grammar.
      Optional specimen-only range controls invoke the same semantic commands as
      claimed chords. Avoid adding a production toolbar on assumption.
-     Enter with no eligible nomination is consumed DN by the mode, not by layout.
+     Historical I: Enter without eligible nomination is DN. II: settled zero
+     results offers immediate Create and Link; pending/failed search is DN.
+     Command+Enter deliberately creates irrespective of count. Both use
+     exact nonempty captured source and existing creation-only authority.
+     No modal draft or mandatory confirmation; show compact busy/recovery.
+     Current admitted nominee supplies displayed name/identity without reread.
      Inline Scry I: reuse current qualified reader and explicit variant action
      through admitted native source; render pending/failed status without
      authorial success until the true changed receipt. Keep ordinary editor
@@ -81,8 +86,8 @@
           <CommandButton label="Link" stx:bind-enabled="controller.canComplete"
               stx:bind-onRun="controller.confirmNomination"/>
         </stx:when>
-        <CommandButton label="Create Entity…" stx:bind-enabled="controller.canOpenCreation"
-            stx:bind-onRun="controller.openCreation"/>
+        <CommandButton label="Create and Link" stx:bind-enabled="controller.canCreateFromQuery"
+            stx:bind-onRun="controller.createFromQuery"/>
         <CommandButton label="Edit search" stx:bind-enabled="controller.canEditQuery"
             stx:bind-onRun="controller.enterIndependentQuery"/>
         <CommandButton label="Cancel" stx:bind-enabled="controller.canCancel"
@@ -92,6 +97,7 @@
               stx:bind-onRun="controller.resumeFollowing"/>
         </stx:when>
       </InlineActions>
+      <!-- Richer optional future draft, not required or mounted in II. -->
       <stx:when test="controller.showCreation">
         <InlineCreation stx:bind-draft="controller.creationDraft" stx:bind-onEdit="controller.editCreation"
             stx:bind-busy="controller.creationBusy"/>

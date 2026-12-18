@@ -50,7 +50,7 @@ DECISION(Iian) [IS-14] ACMS is the independently anchored canonical extent [LECB
 
 DECISION(Iian) [IS-15] ACMSU is a per-activation unit initially Word; Tab toggles Word | Character. Shift+Left/Right moves RECB backward/forward; Command+Shift+Left/Right moves LECB backward/forward. Word uses successive native word-end gaps for RECB, word-start gaps for LECB (strictly previous/next from that boundary). Character uses legal native logical-character gaps, not raw UTF-16 code units or generated glyphs. Contract to at most the opposite boundary: LECB forward clamps to RECB, RECB backward clamps to LECB. At coincidence further contraction is DN; either applicable outward extension may revive the range. Extension with no further applicable unit boundary is DN (leading/trailing whitespace may have no further word boundary; Character can traverse it). Tab changes only the unit; no focus movement, boundary movement or new search. Reuse existing logical Cell Run/segmentation capabilities, no geometry needed to seek a logical boundary. The IV Command+Equals/Minus aliases are withdrawn.
 
-DECISION(Iian) [IS-16] Enter is an exclusively claimed ACM Entity Selection gesture while eligible ACM owns it. A current eligible nomination, including automatic first-result nomination, may be Selected by explicit Enter (IS-19). With no current eligible Entity nomination (no results, pending/stale page, or ineligible source/variant), Enter is consumed DN, not newline, Block split, native edit or implicit nomination. DN leaves caret/selection, query, page, nomination, text, native History and ACM unchanged. Selection expresses the author's intent to apply the action, not proof of its successful settlement. Actual completion retains the checked owner-authorised qualified Link/Replace-and-Link contract. V observes only a non-writing fixture Selection intent; actual Entity linking is the following separately scoped increment.
+DECISION(Iian) [IS-16] (Historical scope; IS-24 supersedes only the zero-result dispatch and adds Command+Enter.) Enter is an exclusively claimed ACM Entity Selection gesture while eligible ACM owns it. A current eligible nomination, including automatic first-result nomination, may be Selected by explicit Enter (IS-19). For the historical IV/V/I scope, with no current eligible Entity nomination (no results, pending/stale page, or ineligible source/variant), Enter is consumed DN, not newline, Block split, native edit or implicit nomination. DN leaves caret/selection, query, page, nomination, text, native History and ACM unchanged. Selection expresses the author's intent to apply the action, not proof of its successful settlement. Actual completion retains the checked owner-authorised qualified Link/Replace-and-Link contract. V observes only a non-writing fixture Selection intent; actual Entity linking is the following separately scoped increment.
 
 DECISION(Iian) [IS-17] Final V keymap: Ctrl+Left/Right previous/next results page (not range adjustment); Ctrl+Shift+8 toggles case sensitivity, initially off; an unobtrusive clickable Aa indicator shows the current policy and invokes the same operation. Ctrl+row-number nominates rows 1–9 or 0, Up/Down nominates previous/next, Shift+Left/Right and Command+Shift+Left/Right act as IS-15, unmodified Tab toggles ACMSU, Enter Selects, Escape cancels. Withdraw ALL special plus/equals/minus claims with Control or Command, including shifted/keypad aliases; bare digits/plus/minus remain native. Physical Control and Command are distinct. Actual registered mode admits claims only in eligible context, preserving unrelated/overriding focus, composition and native History. On user's actual Mac Chrome Cmd+= was claimed by Chrome; Ctrl+Arrow produced no visible response when tried, encouraging but not proof of delivered active-mode events. Verify actual delivery and preserve pointer equivalents. No global key capture or duplicate provider registration.
 
@@ -72,11 +72,80 @@ See [Ephemeral Cells V](../../editor/ephemeral-text-stream/specimens/ephemeral-c
 
 DECISION(Iian) [IS-21] Proceed from the V interaction specimen to actual existing-Entity linking. Reuse the admitted Cabinet reader and exact qualified Entity identity, and the existing checked native Standoff/editing owner. For nonempty ACMS, square variant replaces the captured native wording with the selected Entity's canonical preferred name and creates its typed Entity-reference Property; if wording already agrees, do not replace it gratuitously. Round variant preserves captured native wording and creates the same typed reference. These are alternative single authorial operations (one native History entry), not independent text and annotation writes. The actual native receipt, not Selection or a Graph read, establishes completion. Retire only that effect's runs and activation after confirmed native installation. Continue ordinary native Undo/Redo and explicit Save; authorial replay never resurrects the prior Inline interaction. Preserve user-approved V range, input, nomination and selection behaviour. Entity creation and materialising physical literal pairs remain deferred.
 
-PROPOSE [IS-22] Reuse the actual accepted Scry II exact-selection admission: capture one immutable Selection (qualified Entity including Cabinet and family, displayed preferred name, variant, current page/choice generation, current occurrence and owner/lease/epoch, exact native source gaps and revision, ACMS intent); no dependency on the current native selection matching ACMS. Before and after the real current Entity read, recheck that exact action and current source/reader eligibility. No implicit reuse if source, nominated Entity, page, name preview or authority changed, even if a previous-looking value returns. A square preferred name changed since the displayed observation requires fresh Selection against updated displayed wording; do not silently insert a string the author did not see. For round, current exact referent eligibility determines the reference; native wording is unchanged. Capture one pending Selection per active session; suppress equivalent repeats while pending, allow native ordinary editing/cancellation, and withdraw an uninstalled action on eligibility loss. Same-Block local edits may rebase the live effect under its existing rule, but cannot renew the outstanding action. Resolve physical pending input by established IS-P1, not as generated markers. Actual checked admission and receipt govern success/refusal; no premature dismissal or retry of a successful write. On refused pre-install with still-eligible source, retain correction and show status; if eligibility has genuinely withdrawn retire the affected interaction without implying a write. Do not invent an authorial write for a missing/uncertain receipt. Keep native writer and Graph read roles independent. This is candidate source correspondence, not a production API approval.
+PROPOSE [IS-22] Historical Inline Scry I source correspondence; IS-25 supersedes the exact-Entity reread requirement for II, retaining native-source and intent admission. Reuse the actual accepted Scry II exact-selection admission: capture one immutable Selection (qualified Entity including Cabinet and family, displayed preferred name, variant, current page/choice generation, current occurrence and owner/lease/epoch, exact native source gaps and revision, ACMS intent); no dependency on the current native selection matching ACMS. Before and after the real current Entity read, recheck that exact action and current source/reader eligibility. No implicit reuse if source, nominated Entity, page, name preview or authority changed, even if a previous-looking value returns. A square preferred name changed since the displayed observation requires fresh Selection against updated displayed wording; do not silently insert a string the author did not see. For round, current exact referent eligibility determines the reference; native wording is unchanged. Capture one pending Selection per active session; suppress equivalent repeats while pending, allow native ordinary editing/cancellation, and withdraw an uninstalled action on eligibility loss. Same-Block local edits may rebase the live effect under its existing rule, but cannot renew the outstanding action. Resolve physical pending input by established IS-P1, not as generated markers. Actual checked admission and receipt govern success/refusal; no premature dismissal or retry of a successful write. On refused pre-install with still-eligible source, retain correction and show status; if eligibility has genuinely withdrawn retire the affected interaction without implying a write. Do not invent an authorial write for a missing/uncertain receipt. Keep native writer and Graph read roles independent. This is candidate source correspondence, not a production API approval.
 
-PROPOSE [IS-23] Exercise the existing accepted **folded** canonical Name-or-alias Contains page through KnowledgeReader/Graph Gateway in a disposable Cabinet. The accepted `KnowledgeQuery.canonical` currently has no casePolicy field, as IS-D4 already identifies. In Inline Scry I expose honest folded-only coverage, mark the Aa control/claim unavailable for sensitive canonical search unless a true existing owner capability can be verified; keep the full V fixture and IS-20 as the intended repertoire. No page-local or mock case filter, full-Cabinet copy or new index/predicate in this bounded linking increment. Respect reader's actual cursor/coverage; preserve current page/generation and automatic nomination, no stale deliveries, no lookup on unit/geometry changes or exterior edit with unchanged effective query. Blank follow-source query performs no Cabinet read. Independent query, empty-point square insertion, Create and Link, literal closer completion and production stock admission remain separate. The experiment uses nonempty captures only for actual writes; empty ACMS remains a valid live interaction with no confirmation absent an eligible row/source. Manual Save and reopen one disposable native Document to observe durable reference/wording; do not conflate a successful Save with index/search qualification or introduce autosave. No new Graph mutation capability for the inline reader. This proposed bounded staging does not reduce the approved eventual repertoire.
+PROPOSE [IS-23] Historical I scope (IS-24/26 now admit creation in II; folded-only remains). Exercise the existing accepted **folded** canonical Name-or-alias Contains page through KnowledgeReader/Graph Gateway in a disposable Cabinet. The accepted `KnowledgeQuery.canonical` currently has no casePolicy field, as IS-D4 already identifies. In Inline Scry I expose honest folded-only coverage, mark the Aa control/claim unavailable for sensitive canonical search unless a true existing owner capability can be verified; keep the full V fixture and IS-20 as the intended repertoire. No page-local or mock case filter, full-Cabinet copy or new index/predicate in this bounded linking increment. Respect reader's actual cursor/coverage; preserve current page/generation and automatic nomination, no stale deliveries, no lookup on unit/geometry changes or exterior edit with unchanged effective query. Blank follow-source query performs no Cabinet read. Independent query, empty-point square insertion, Create and Link, literal closer completion and production stock admission remain separate. The experiment uses nonempty captures only for actual writes; empty ACMS remains a valid live interaction with no confirmation absent an eligible row/source. Manual Save and reopen one disposable native Document to observe durable reference/wording; do not conflate a successful Save with index/search qualification or introduce autosave. No new Graph mutation capability for the inline reader. This proposed bounded staging does not reduce the approved eventual repertoire.
 
 [Inline Scry I brief](specimens/inline-scry-i/brief.md) and [Algorithmica](behaviour.alg.md#inline-scry-i--real-existing-entity-selection) describe the experiment. The source facts at the accepted V architecture's underlying Scry II main are grounded in [shared authoring admission](../../../chrysalis-i/mutable/semantic-authoring.mjs), [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts), [Workstation](../../../chrysalis-i/mutable/providers/scry-workstation.mts), [writeInkRange and publisher](../../../chrysalis-i/mutable/providers/flint-context-menu.mts), [checked lease](../../../chrysalis-i/application/lease.mts) and [KnowledgeReader/Query](../../../chrysalis-i/mutable/knowledge-contracts.mts).
+
+## Inline Scry II · instantaneous Create and Link
+
+DECISION(Iian) [IS-24] For a nonempty, nonblank ACMS and current eligible mode:
+plain Enter with a current settled successful nonempty result page Selects
+its eligible nominee as before. With an actual settled successful zero-result
+search (not pending, failed, withdrawn, unavailable, obsolete, or merely a
+page with no rows and nonzero total), Enter explicitly Create and Links using
+the captured search term as Entity.Name. Disclose actual search coverage;
+this gesture is not proof no matching Entity exists throughout the Cabinet.
+Command+Enter explicitly Create and Links irrespective of result count or
+pending search, including when a same-name Entity already exists. Both
+variants preserve the exact authored ACMS wording when creating; one
+native Entity-reference annotation, no replacement merely to normalise its
+name. Name is the effective search term captured at the gesture, nonblank
+and valid under the existing creation owner's name rules; use native text
+rather than a generated delimiter or stale query. No mandatory draft,
+dialogue or duplicate check. Plain Enter pending/failed/ineligible is DN.
+Empty or whitespace-only source cannot create. Repeated gestures while
+creation is pending are consumed DN. Native unclaimed input still operates.
+This supersedes the historical zero-result DN in IS-16 and the I-only
+creation deferral, not the previous evidence. Scope real creation only for
+nonempty follow-source ACMS, with ordinary Mac Command (Meta), not Control.
+
+DECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)
+to existing-Entity Selection. The usual local single-author operation
+may use the already admitted qualified detached nominee and its displayed
+name without a fresh exact Entity read or name drift confirmation.
+Retain current page/nomination/source intent, qualified Cabinet/family/id,
+actual reader/occurrence authority, native source owner/lease/epoch/revision,
+legal range, checked atomic native authoring and actual receipt. Do not use
+unqualified arbitrary JSON, substitute another target, bypass known refusal,
+or disregard a known withdrawal. Do not infer that the Entity now exists
+or its name has not changed merely because a search supplied it. Use the
+observed name the author actually Selected for square replacement; round
+preserves original wording. Avoid reflexive extra reads, notifications,
+locks or version checks of the referent solely to address speculative
+rare concurrent mutation. Where an exact qualified referent later cannot
+be resolved, retain the authored reference; ordinary resolution/indexing
+may report unresolved/unknown coverage distinctly from genuine absence.
+Manual Save preserves native authored bytes independently of Graph
+availability; no synchronous Entity check, Save refusal, forced unlink or
+persistent authored 'missing' flag. This is scoped review of IS-22 and
+IS-D7, not an unreviewed removal of checks across all owner operations.
+No weakened native authority or authorial range guarantees. Investigate
+nearest shared admissibility seam rather than duplicate a bypass in a UI.
+
+DECISION(Iian) [IS-26] Real Create and Link uses existing creation-only
+Graph role and shared once-per-Cabinet receipt owner, with the exact
+immutable expected-absence request and same-operation retry. Explicit
+gesture reserves one operation and captures exact ACMS native lease,
+source revision, extent intent and search term. A deliberate same-name
+creation is permitted. An acknowledged creation supplies the qualified
+target directly; do not retrieve it again merely to Link. If original
+source/action withdraws while creation settles, retain its confirmed
+receipt and make it available for fresh explicit Link, never silently
+bind to a new capture. Unconfirmed acknowledgement uses existing recovery
+instead of another logical create; native link failure preserves Entity
+and confirmed receipt. Retire only that session and its input mode after
+actual changed native Link receipt; ordinary Undo/Redo replays only
+Document annotation, never Graph creation, never ACM resurrection.
+Use separate narrow creation authority and independent receipt lifetime
+without broad Graph writer grant or second ledger. Creator unavailable
+or another unresolved creation: brief honest status, no false DN success,
+no substitute write. Native Save remains explicit. Prototype only;
+production gates and full Workstation repertoire remain unchanged.
+
+[Inline Scry II brief](specimens/inline-scry-ii/brief.md) ·
+[Algorithmica](behaviour.alg.md#inline-scry-ii--create-and-link-with-proportionate-admission).
 
 QUESTION(Astra) [IS-Q1] Establish the fresh committed-input hook and stable capture/renewal path. Recover historical wrap semantics but not the historical all-ephemeral query draft or suspended shared History. How are pending literal symbols safely retained on mismatch, close, Save, IME, withdrawal or outside movement?
 
