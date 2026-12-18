@@ -16,6 +16,12 @@
      focus. Pending physical input recovery uses the publisher/Desktop notice
      outside this instrument so a retired Drawer cannot abandon it.
      Default highlight does not nominate; deliberate eligible Up/Down navigation does. Nomination is not confirmation.
+     Iteration IV: native source/delimiters remain independent of native caret.
+     Existing status includes Word/Character and empty/no-results state.
+     Optional specimen-only range controls invoke the same semantic commands as
+     claimed chords. Avoid adding a production toolbar on assumption.
+     Enter with no eligible nomination is consumed DN by the mode, not by layout.
+     These bindings are proposed; not evidence of catalogue or runtime adoption.
      Glossary. Occurrence: ../../../ontology/glossary.md#term-occurrence. -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1" id="InlineScry"
     controller="InlineScryController" lifetime="InstrumentInstance">

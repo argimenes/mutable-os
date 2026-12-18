@@ -267,6 +267,53 @@ PROPOSE [ET-D1-visual-sides] The [native-backed Ephemeral Cells II observation](
 
 PROPOSE [ET-D1-independent-replay-correspondence] The [Ephemeral Cells III native observations](specimens/ephemeral-cells-iii/brief.md#actual-observations) demonstrate the unified directed selection installer, real pointer hit adaptation, independently anchored pair through seven seam affinities and actual native grouped History replay. To obtain proof beyond the existing Receipt revision/selection, the isolated experiment reads the existing journal content identity, binds an exact gateway admission/publication/receipt and retains bounded live-effect-local anchor and side images. The native History entries and writer remain authoritative and unchanged. A replay predating capture at an ambiguous seam has no original effect-relative side evidence; the real replay completes and the ineligible capture is explicitly retired. An actual owner/lease-scoped receipt and retention policy for this correspondence are still design questions. No production adoption follows from the fixture.
 
+## Deliberate anchor relocation and historical affinity · IV
+
+ET-16–18 refine the replay and placement law; consumer policy (such as word
+navigation) stays separate from Ephemeral Text. Candidate API names describe
+meaning, not established production methods.
+
+~~~algorithmica
+procedure RelocateRun(effect, run, destination, currentOccurrence):
+  require Current(effect, run, occurrence) and Owns(effect, run)
+  require destination is a legal native gap for that occurrence
+  if destination == run.gap: return DN
+  require destination preserves the consumer's valid range
+  selection = CurrentDirectedNativeSelection()
+  bind run to destination; preserve existing effect/run identity
+  renew presentation range intent and applicable replay correspondence
+  reproject affected seam clusters
+  preserve selection.anchor.nativeGap, selection.head.nativeGap, direction
+  retain eligible relative sides or resolve legal positions at those same gaps
+  // no writer dispatch, no native revision, no History entry, no Standoff edit
+  return Relocated
+
+procedure RebaseOnExactHistoryReceipt(effect, receipt):
+  require current effect and admitted exact native replay
+  if applicable correspondence proves current range affiliation:
+    use that correspondence // not merely equal content or old range image
+  else if unambiguous exact native splice:
+    rebase current anchors by that splice
+  else if proven operation predates effect and is seam insertion:
+    choose uniquely eligible exterior affiliation preserving captured wording
+    // nonempty [s,e): at s shift both; at e keep both
+  else:
+    report unresolved affiliation; apply ordinary eligibility/retirement
+  // the native replay itself has already remained authoritative
+~~~
+
+No need to expose the journal's private content tokens as a general writer
+authority. The III map's bounded live-effect images are experiment evidence,
+not a prescribed 128-entry production policy. Repositioning must not leave
+earlier same-content images silently eligible for a *different* current range;
+check adjustment and replay together. Where genuinely pre-capture origin is
+proven, the approved exterior rule applies whether redone or undone, but it is
+not a fallback for missing evidence of a subsequent interior/exterior gesture.
+A pair that has been contracted deliberately to an empty range remains live.
+
+The consumer decides what range and operation are valid. Neither the native
+owner nor the generic renderer needs a Scry query or a word-navigation mode.
+
 ## Native literalisation
 
 PROPOSE [ET-D2-generalisation] Preserve the checked, bounded two-gap outcome
