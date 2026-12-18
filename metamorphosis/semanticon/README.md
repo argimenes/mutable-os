@@ -1,0 +1,25 @@
+# Semanticon I
+
+**Semanticon** is the evolving architectural source of a system developed through Semantica-Driven Development. It describes the system we intend to make, in forms suitable for human authoring, agent interpretation, implementation and verification.
+
+This directory is the initial authoring surface, not a replacement for the existing canonical Semantica ontology, standoff mappings, constitution or Semanticate protocol. Those established sources are already part of Mutable's Semanticon in the broader sense.
+
+Status: **foundation approved by Iian; pilot formulations for joint review**. Sophia prepared the first source from the conversation with Iian. Nothing here by itself adopts a canonical register entry, approves Scry III's complete requirements, approves implementation or authorises runtime qualification.
+
+## Start here
+
+- [Authoring conventions](conventions.md) — how to think on the page, express obligations, ask questions and review.
+- [Ephemeral Text Stream](editor/ephemeral-text-stream/intent.md) — reusable editor concept, separate from Scry.
+- [Inline Scry](instruments/inline-scry/intent.md) — an initial consumer of that concept.
+
+The accepted baseline observed when preparing this package is [Scry Recovery II, 2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85](https://github.com/argimenes/mutable-os/commit/2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85). The separate [Scry Recovery III requirements review, c2b84499ef1790a992a568fbe98cab9f23383a49](https://github.com/argimenes/mutable-os/blob/c2b84499ef1790a992a568fbe98cab9f23383a49/metamorphosis/verification/scry-recovery-iii/requirements.md) is a source for reconciliation, not an accepted design.
+
+## Existing architectural authorities
+
+- [Constitution and development lifecycle](../constitution/semantica.md)
+- [Domain ontology](../ontology/glossary.md)
+- [Canonical semantic catalogue](../semantica/entities.xml), [assertions](../semantica/assertions.xml), [relationships](../semantica/relationships.xml), [locations](../semantica/locations.xml), [evidence](../semantica/evidence.xml)
+- [Adopted revision sources](../semantica/register-sources.xml)
+- [Semanticate approval protocol](../semanticate/README.md)
+
+No new catalogue, duplicate IDs, global source manifest, compiler or migration is required for this pilot. A proposed contract can become adopted architectural source through the existing revision/register mechanism; establish that binding during reconciliation rather than maintaining competing authoritative copies. Keep original authorial intent and historical evidence at their actual revisions.

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate Semantica source; no register adoption or construction authority.
+     ET-01 through ET-03 in intent.md express the intended meaning.
+     ET-04 and ET-Q1 through ET-Q3 remain design questions.
+     Reconcile candidate IDs and typed references before adoption. -->
+<revision id="EphemeralTextStreamCandidate" language="Semantica"
+          version="0.3.1-experimental" baseline="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85">
+  <assertion id="EphemeralTextCanonicalIndependence"
+      concerns="concept:OccurrencePresentation concept:DocumentSessionAuthority concept:SemanticNonEntailment"
+      bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Ephemeral Text Runs admitted into a mounted Text occurrence's Cell projection.</scope>
+    <when>A run is created, displayed, receives input, changes placement, or retires.</when>
+    <ensures>Its Cells are presentation-local and excluded from canonical text, authorial offsets, authored annotation extents, serialization and ordinary authorial History. They retain local Cell geometry and appropriate event participation.</ensures>
+    <ensures>Canonical mutations remain independently admitted by the DocumentSessionAuthority.</ensures>
+  </assertion>
+  <assertion id="EphemeralTextRunRetirement"
+      concerns="concept:OccurrencePresentation concept:DocumentSessionAuthority concept:SemanticNonEntailment"
+      bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Lifetime-scoped ephemeral text effects.</scope>
+    <when>An effect settles, is cancelled or loses its governing occurrence eligibility.</when>
+    <ensures>Remove its ephemeral Cells and release its bindings and interests without altering authored text or independent effects.</ensures>
+    <ensures>Only an explicitly admitted native authorial operation may materialise ephemeral wording as canonical text.</ensures>
+  </assertion>
+</revision>

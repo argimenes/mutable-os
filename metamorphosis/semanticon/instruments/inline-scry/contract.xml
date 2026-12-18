@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate obligations derived from intent.md IS-01..05.
+     Not adopted; reconcile with existing assertions rather than duplicate them.
+     IS-06..08 are proposals, not new requirements. -->
+<revision id="InlineScryCandidate" language="Semantica"
+          version="0.3.1-experimental" baseline="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85">
+  <assertion id="InlineScryIntentionalInvocation"
+      concerns="concept:InteractionModeAuthority concept:DocumentSessionAuthority concept:OccurrencePresentation"
+      bearer="concept:InteractionModeAuthority" modality="requirement">
+    <scope>One eligible Text occurrence in a Document editing session.</scope>
+    <when>Fresh admitted user input supplies a recognised opening pair.</when>
+    <ensures>Capture the selected source, historical word suffix or following word at its start, or an empty gap before whitespace or at block end. Place the ephemeral delimiter effects around it. Stored or replayed punctuation is not invocation authority.</ensures>
+    <ensures>Mode-scoped eligibility governs nomination and action; ordinary unclaimed text editing remains native. Registration and session activation remain independent.</ensures>
+  </assertion>
+  <assertion id="InlineScryLiteralCompletionIndependence"
+      concerns="concept:DocumentSessionAuthority concept:OccurrencePresentation concept:InteractionModeAuthority"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>A bracket-mediated Inline Scry session with authorial Main Stream text.</scope>
+    <when>The author explicitly types the matching closing pair at the applicable right boundary, confirms an eligible Entity, or cancels.</when>
+    <ensures>Literal completion admits the delimiters as punctuation, preserving the intervening wording and annotations without installing an Entity reference. Entity confirmation instead admits the required square replacement or round link, as one native authorial completion, to the exact qualified Entity. Cancellation retires the ephemeral effect without removing the already authored phrase.</ensures>
+    <ensures>Native source and Entity eligibility are rechecked where applicable; refusal does not install a partial effect. Save serialises only the canonical state and never implicitly confirms a nomination.</ensures>
+  </assertion>
+  <assertion id="InlineScryIndependentConsumer"
+      concerns="concept:ApplicationSovereignty concept:CabinetKnowledgeAuthority concept:DocumentSessionAuthority concept:InteractionModeAuthority concept:FunctionalRepertoireContinuity"
+      bearer="concept:InteractionModeAuthority" modality="requirement">
+    <scope>Inline Scry and full Scry presentations in admitted Document editing sessions.</scope>
+    <when>An interaction reads candidates, requests creation, links, or retires.</when>
+    <ensures>Use independently admitted owner capabilities; neither presentation owns canonical lookup, creation or native authoring. Do not infer an authority from component mounting or Application identity.</ensures>
+    <ensures>Retiring the interaction releases its own activation and presentation without retiring the receiving Application, unrelated occurrences or confirmed creation receipts.</ensures>
+  </assertion>
+</revision>

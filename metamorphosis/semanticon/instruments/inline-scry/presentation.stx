@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate Semantex, based on Astra's c2b84499 inline.stx and
+     IS-01..05 / proposed IS-07. Documentary declaration, not a compiled
+     or catalog-qualified instrument. Inline* roles and new bindings need
+     correspondence review. No new input-claim grammar is proposed.
+     In situ: native phrase and ephemeral delimiters remain outside the
+     compact candidate drawer. No duplicate source heading or toolbar.
+     Numbered rows expose 1..9,0; candidate order comes from the owner page. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="InlineScry"
+    controller="InlineScryController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
+  <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
+  <stx:realises assertion="assertion:ModeScopedInputEligibility"/>
+  <stx:realises assertion="assertion:ScryProviderAndActivationIndependence"/>
+  <stx:realises assertion="assertion:UncertainMutationContinuity"/>
+
+  <stx:declarations>
+    <stx:resource name="page" reader="ports.knowledgeReader" adapter="InlineCandidateRead"
+        intent="controller.inlineIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
+    <stx:observe name="entityChanges" source="ports.knowledgeReader" adapter="KnowledgeCommitObservation"
+        onDelta="controller.receiveCanonicalChange" scope="InstrumentInstance" policy="IndependentConsumerLifetime"/>
+  </stx:declarations>
+
+  <stx:presentation>
+    <InlineDrawer stx:bind-anchor="controller.sourceLocus"
+        stx:bind-status="controller.inlineStatus">
+      <stx:when test="controller.editingIndependentQuery">
+        <FilterInput label="Search Entities" stx:bind-value="controller.query"
+            stx:bind-onInput="controller.editQuery"/>
+      </stx:when>
+      <InlineCandidates stx:bind-state="local.page">
+        <stx:each source="controller.rows" as="row" key="identity">
+          <InlineCandidate stx:bind-number="row.shortcutNumber"
+              stx:bind-identity="row.identity" stx:bind-summary="row.summary"
+              stx:bind-highlighted="row.highlighted" stx:bind-onNominate="row.nominate"/>
+        </stx:each>
+      </InlineCandidates>
+      <InlinePageControls stx:bind-page="controller.pageInfo"
+          stx:bind-onPrevious="controller.previousPage" stx:bind-onNext="controller.nextPage"
+          stx:bind-caseSensitive="controller.caseSensitive" stx:bind-onToggleCase="controller.toggleCase"/>
+      <StatusRegion stx:bind-status="controller.coverageAndAdmissionStatus"/>
+      <InlineActions>
+        <CommandButton label="Link" stx:bind-enabled="controller.canComplete"
+            stx:bind-onRun="controller.confirmNomination"/>
+        <CommandButton label="Create Entity…" stx:bind-enabled="controller.canOpenCreation"
+            stx:bind-onRun="controller.openCreation"/>
+        <CommandButton label="Edit search" stx:bind-enabled="controller.canEditQuery"
+            stx:bind-onRun="controller.enterIndependentQuery"/>
+        <stx:when test="controller.editingIndependentQuery">
+          <CommandButton label="Follow source" stx:bind-enabled="controller.canResumeFollowing"
+              stx:bind-onRun="controller.resumeFollowing"/>
+        </stx:when>
+      </InlineActions>
+      <stx:when test="controller.showCreation">
+        <InlineCreation stx:bind-draft="controller.creationDraft" stx:bind-onEdit="controller.editCreation"/>
+        <CommandButton label="Create and Link" stx:bind-enabled="controller.canConfirmCreation"
+            stx:bind-onRun="controller.confirmCreation"/>
+      </stx:when>
+      <stx:when test="controller.showReceipt">
+        <InlineReceipt stx:bind-state="controller.receipt" stx:bind-onUseEntity="controller.nominateCreated"/>
+      </stx:when>
+    </InlineDrawer>
+  </stx:presentation>
+</stx:instrument>
