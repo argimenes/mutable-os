@@ -1,6 +1,6 @@
 # Algorithmica · Ephemeral Text Stream
 
-Status: candidate, not executable. ET-01–03 govern the outcome; ET-04 is a proposed logical model. Terminology denotes obligations, not a prescribed TypeScript class, renderer layout or stored array.
+Status: proposed implementation design for Human Approval II (SEMANTICON-I-002). ET-01–03 and the human dispositions govern the outcome. The contracts below are proposed amendments to the named existing owners.
 
 ## Relational expression — membership
 
@@ -49,9 +49,96 @@ QUESTION(Astra) [ET-Q4] Determine how the existing owner represents anchors, exa
 
 ANSWER(Astra) [ET-Q4] **Established owner boundary, proposed representation.** Native authored Text uses scalar gaps and Standoff endpoint affinities. `Receipt` reports the accepted owner revision and whether the edit changed content, with optional restored selection/focus. Typed authoring adds the Property identity. The private writer prepares and installs one admitted edit before publishing to Block/owner listeners, with fatal installation fault distinct from ordinary refusal. The occurrence may retire its independent preview and measured-fragment demand, and ordinary presentation cleanup leaves the native owner available. The mixed projection anchor and compound literal edit gaps identified in [ET-Q2/Q3](intent.md) still require design and owner authority. For a synchronous native confirmation, a successful receipt is the retire boundary. For future yielded work, recheck eligible owner, source and intent at admission and preserve any ordinary refusal/recovery. Scry's canonical read/create acknowledgement has its own lifetime, as inspected in [IS-Q5](../../instruments/inline-scry/intent.md). [Receipt](../../../chrysalis-i/sdk/editing.ts#L152) · [Native installation and notification](../../../chrysalis-i/core/document.ts#L929) · [Occurrence fragment demand](../../../chrysalis-i/html/text-view.ts#L61)
 
-## Locality
+## Mounted representation and ownership
 
-The work of installing two short delimiter runs should be local to their affected occurrence and necessary geometry. Avoid a Document-wide scan, eager mounting of unrelated Blocks or serialization/deserialization just to represent them. Actual bounds depend on real renderer operations and need source reconciliation before design approval.
+The [HTML projection](../../../chrysalis-i/html/text-projection.ts) and [weighted RunDirectory](../../../chrysalis-i/html/run-directory.ts) own the native UTF-16 sequence of one mounted Text surface. Keep its existing weighted native runs and sparse scalar Cell projection. Add a presentation-owned ordered directory of zero-native-width runs, keyed by effect and run identity, with individual marker Cell identities and direct noneditable, user-select-none inline DOM spans. Insertion splits native runs only at required seams. No layout read is required to install a marker. Preserve native style membership on both native pieces; use the directory's ordered successor/predecessor (add a narrow method) instead of assuming immediate DOM siblings are native. A native run cannot merge across an active marker barrier. A contiguous native span remains eligible for the existing fast path.
+
+The mounted mixed sequence has native width and presentation order. The native directory's count plus the registered marker-child count is the expected DOM child count. Resolve a direct child via the existing native node map or the effect node map; foreign nodes and unregistered changes still trigger the existing native recovery policy. Do not convert a marker's own Text node into a native UTF-16 offset. Boundary lookup distinguishes a marker Cell hit and a native gap with visual placement. For a coincident pair, a real browser selection at the surface child boundary after the opening run and before the closing run in reading order is the caret slot at the shared native gap. No invisible character is authored. The standard native restore API retains its default canonical gap behaviour; an opt-in precise visual position can restore the between-markers slot. Native typing there inserts at that gap and translates the right anchor after inserted content. If the browser cannot represent the slot faithfully with the chosen inline nodes, report the design departure for review before adopting a different editor or text model.
+
+Keep canonical selection, copy, cut, paste, deletion and IME through [native gateway](../../../chrysalis-i/html/gateway.ts). Marker pointer hits report effect/cell identity and the adjacent native position, with ordinary selection/clipboard semantics, no native editor dispatch from the marker. A click can restore the adjacent gap/side; selection crossing a marker maps to the native half-open range and clipboard reads only native run text. Left/right movement skips a marker or uses the between-pair caret slot; a marker cannot consume a native delete. For authored highlights/geometry crossing a marker, split the existing DOM Range into native subranges at active barriers; measure with the existing frame/Range mechanism and union only native fragments. Do not include marker boxes in a Standoff range. Update [mark-highlight](../../../chrysalis-i/html/mark-highlight.ts), [segment presentation](../../../chrysalis-i/html/segment-presentation.ts) and existing geometry consumers at this seam. The same marker boxes measured once per invalidated frame can anchor the Drawer and serve Cell events. No second annotation renderer or viewport-fixed highlighting is introduced.
+
+PROPOSE [ET-D1] A mounted TextSurface offers an effect borrow to its owning edition (through the publisher's checked lifetime, not to arbitrary graph or semantic borrowers):
+
+~~~algorithmica
+EffectRequest = {
+  mount, expectedRevision, lifetime,
+  runs: [{ id, nativeGap, placement, affinity, glyphs }]
+}
+EffectHandle = {
+  replaceRuns(nextRequest), readCurrentMarkerBoxes(), retire()
+}
+VisualPosition = Native(gap, side) | Marker(effectId, runId, cellId, adjacentGap)
+~~~
+
+Native gaps are Block-local scalars at the captured owner revision; projection converts to Block-local UTF-16 gaps using the existing Editor. Placement orders runs at coincident gaps and chooses a visual caret side; affinity controls translation under insertion. Marker IDs are unique within that handle's lifetime. Boxes are occurrence-relative CSS pixels under the installed geometry generation, converted to viewport coordinates through the existing inspection transform. Callers get detached positions and measurements; the projection owns DOM nodes and maps. A borrow validates the live exact mount/revision and compatible text range. Replacement is presentation-only and synchronous. Revocation removes only the requested effect and its frame interests, releases event routing and removes seam barriers; any resulting native run merge repairs affected existing ranges. No external caller holds mutable DOM or canonical editor authority through this API.
+
+~~~algorithmica
+procedure RenewEffectAfterLocalReceipt(effect, exactReceipt, orderedSplices)
+  require occurrence alive and receipt from original admitted input
+  require old revision == delta.baseRevision and receipt.revision == delta.revision
+  for run in effect.runs:
+    translate scalar gap across each splice according to its affinity
+  set effect revision and rebind changed seam positions
+  schedule affected geometry once through occurrence frame
+
+on AnyOtherOwnerRevision(effect): withdraw effect and its interests
+on OccurrenceWithdrawal(effect): retire(effect)
+~~~
+
+The active Scry source start uses left-sticking affinity, end right-sticking affinity. Edits contained in the phrase preserve/expand that range; other authorial input retires or resolves the interaction before native dispatch. An empty pair stays ordered on either side of the new input. Other effects are separately admitted/released; no effect may renew its capture using a sibling's unproven revision. Reflow, viewport scrolling, font/scale changes and resize change geometry generation, not source capture. Native draft composition suspends marker mutation and marker geometry; restore the canonical projection with surviving eligible effect membership before admitting the one committed IME replacement, using the exact composition origin and revision. Withdrawal while composing follows the existing composition cancellation boundary, preserving pending physical punctuation separately as specified by Inline Scry.
+
+## Native literalisation
+
+PROPOSE [ET-D2] Extend the native owner for one narrowly scoped two-gap operation, with the same check and installation boundary as the existing combined Standoff writer. The public facade is a source-qualified `insertLiteralDelimiters(capture, pair)` on the editing lease. The private command admits exactly square or round two-character opening and closing strings, one live Text Block, its captured epoch/revision and legal grapheme boundaries. This command carries no new Property or Graph authority. It requires the existing local text edit permission, including revalidation after any external grant callback. Expose no arbitrary batch, multiblock or semantic transaction. For coincident gaps use one ordinary splice with the concatenated opening/closing text and an explicit non-typing origin. For distinct gaps add the bounded pair, with reverse replay supported only as native History. Human Approval II explicitly covers this Core/SDK change.
+
+~~~algorithmica
+procedure PrepareLiteralDelimiters(capture, pair)
+  check current owner, target, epoch, revision, edit grant, scalar order
+  validate old and proposed new grapheme seams
+  if left == right:
+    return one insertion at left of opening + closing
+  forward = [ insert at right: closing, insert at left: opening ]
+  // order is right to left; each at/unit denotes its own immediate preimage
+  inverse = [ delete opening at left, delete closing at original right ]
+  prepare paired buffer edit and exact splice payloads; retain no interior copy
+  validate Property affinity translation and any required seam images
+  stage one checked Edit and explicit History origin
+  return prepared Edit
+
+procedure InstallPreparedLiteralDelimiters(prepared)
+  install admitted buffer leaf updates
+  translate surviving Property endpoints in splice order, then install any staged exceptions
+  stamp content revision, History and owner revision once
+  publish one Block Delta and owner revision after all are coherent
+  return normal Receipt; restore eligible visual/native selection
+~~~
+
+### State topology and replay
+
+Use `BlockEdit.splice` for the existing single-edit path, and a mutually exclusive fixed-length `pairedSplices` for the new two-patch path, mirrored in public `Delta`. A shared SDK read helper yields the ordered zero, one or two splices without allocating a list on the ordinary single-splice hot path (iteration is conditional). Each splice retains the immediate preimage scalar gap, UTF-16 gap, removed/inserted strings and exact scalar counts. The forward pair is descending, so both coordinates come from the original preimage. The inverse is the reversed, inverted sequence: removal of the left opening restores the earlier coordinate of the right closing. Every consumer must treat the pair as one installed revision, never as two notifications. Existing zero/single-splice SDK behaviour remains compatible; the new public variant and migration of consumers need review. Consumers outside this repository must be informed of the new variant at adoption.
+
+[TextBuffer](../../../chrysalis-i/core/text-buffer.ts) currently prepares a single leaf patch with an installer that captures the current directory; separately preparing two ordinary replacements could overwrite a shared leaf or invalidate positions. Add a private pair-specific preparation that queries the two touched leaf neighborhoods in the preimage. For nonoverlapping neighborhoods prepare independent new leaf spans (including any one eligible merge neighbour), preserve the untouched intervening leaves, and install spans in descending original directory index. For overlapping neighborhoods merge the preparation into a single affected leaf-group image, apply the two local patches in descending order, and index the changed leaves once. Use the existing packing and UTF-16/scalar coordinate construction. Do not replace the interior string. The cumulative end directory is repaired from the earliest changed leaf using the existing suffix cost. Reverse replay prepares the two known disjoint punctuation removals in the current buffer, mapping the second step back to the preimage before computing leaf neighborhoods. Validate exact retained payloads at both cuts before mutation. Two independent old-state installer closures cannot be used here. Whole-Block reads to establish legal grapheme seams are confined to explicit completion/replay if necessary for the existing grapheme oracle, with their cost disclosed below.
+
+[Properties](../../../chrysalis-i/core/properties.ts) already plans zero exceptional images for pure insertions. Apply its encoded-anchor suffix translation twice in order. Preserve existing endpoints, including points and includeStart/includeEnd types. Inverse translation of the stored insertion sequence restores previous positions on replay; qualification must compare all seam affinities, including point types, against sequential ordinary insertions and their inverse. Where an endpoint actually needs an explicit reversible image, prepare only those seam exceptions before installation. For synchronous `describePublishedMark`, recover a surviving endpoint by reversing both translations; compare membership against the removed and inserted intervals, projecting the individual intervals into common pre/post frames. Exceptional images describe whole-edit before/after. Never enumerate all marks or publish intermediate membership. A containing mark can include punctuation under the approved policy.
+
+[HistoryJournal](../../../chrysalis-i/core/history-journal.ts) records one explicit noncoalescible entry and charges sum of the two changed UTF-16 payloads, plus any exceptional images under its existing limits. Invert by reversing and inverting the pair in [invertEditForUndo](../../../chrysalis-i/core/document-edit.ts). Redo reuses that forward payload and admission invariants. Cell identifiers for the unaffected interior and suffix survive both edits; only newly inserted/deleted scalar slots change membership. The existing [installation fault boundary](../../../chrysalis-i/core/document.ts#L1010) seals the owner after an invariant failure during mutation and emits no retryable prefix. Ordinary refusal, invalid geometry or stale source leaves the native owner unchanged. Prepared edit, commit and receipt publication are synchronous.
+
+### Consumer migration and empty-point completion
+
+Audit and migrate text-damage readers in [block publication](../../../chrysalis-i/core/block-publication.ts), [Cells](../../../chrysalis-i/core/cells.ts), [edition capture](../../../chrysalis-i/extensions/edition-context.mts), [HTML gateway](../../../chrysalis-i/html/gateway.ts), [text view](../../../chrysalis-i/html/text-view.ts), [segment presentation](../../../chrysalis-i/html/segment-presentation.ts), [annotation drawer](../../../chrysalis-i/mutable/annotation-drawer/controller.mts) and [interaction lab](../../../chrysalis-i/host/interaction-lab.mjs), along with existing delta/semantic/qualification consumers. Native DOM applies both payloads in exact order under one selection/origin capture, without consulting final editor state for any intermediate step. Resolve mark IDs, boundary damage and current editor state only after both patches; project damage to final coordinates and publish range repairs once. Geometry begins at the earliest affected reflow dependency, shares the existing frame, and requests changed endpoints at both seams. Edition/Drawer invalidation classifies either splice as text damage, but membership updates remain driven by actual changed reference Properties. The Cell directory rebases both steps before answering lookups at the accepted revision, including eager synchronous publication reads. Admission and coherence cut across the owner and projection; a consumer handling only the first splice is a design failure.
+
+PROPOSE [ET-D3] Extend the existing checked `replaceAndAnnotate` lease and [native planner](../../../chrysalis-i/core/document.ts#L870) to permit a collapsed source specifically for an explicitly requested nonempty inserted typed range. Use a separate opt-in source/command variant (e.g. `insertAndAnnotate`) so existing callers still refuse their unintended collapsed replacements. Reuse the current typed Property type/value validator, target grant, `prepareReplacementProperty`, grapheme validation in old and new images, and one prepared native Edit with the new Property in final scalar coordinates. A legal empty point plus nonempty preferred name creates one range over the inserted name, never a point Mention. If any seam, qualified target, type or admission fails, neither effect is installed. Ordinary insertions preserve prior endpoint affinities. No second writer, generic batch or relaxation of Standoff permissions is needed.
+
+## Economic obligations and assurance
+
+| Operation | State, cost and release |
+| --- | --- |
+| Ordinary typing outside any effect | Existing single splice, same native leaf/run path, no marker lookup beyond an empty optional branch; no source reads, Graph requests, Document snapshots, inventory or vault scans. |
+| Effect install/renew/retire | O(affected marker/run seams and directory lookups + demanded reflow); marker storage proportional to displayed effect glyphs, not canonical text length. Inline Scry owns four marker Cells, plus at most one physically pending glyph. Native directory lookup is amortised; current reflow and geometry costs can grow with actually affected visible text. Release maps, subscriptions, ranges and demand on withdrawal. |
+| Explicit literalisation/replay | Two small native payloads, touched leaf groups and existing cumulative suffix-coordinate maintenance; constant number of anchor suffix translations plus affected seam exceptions. Whole-Block grapheme check may read/segment one explicit target Block on completion, as existing replacement does. No full Document or unrelated Block traversal, no interior Cell recreation. History charges only changed payload and exceptional records. No storage write until manual Save. |
+| Empty insertion and Mention | One explicit existing typed planning path plus one insertion, one new Property; affected Block grapheme validation and existing exact type admission. Save/index paths receive ordinary coherent native state. |
+
+The [Human Legibility standard](../../../constitution/human-legibility.md) requires the construction to document the pair and its inverse at their field declarations, selection/geometry coordinate provenance, installer fault breakpoint and each affected consumer. The qualification proposal includes a fresh source trace for the ordinary typing fast path, paired commit/replay and marker retirement, and compares counters with unrelated Blocks/marks increased. There is no new foundational store or resident Cell array. Label/footnote consumers can use the effect borrow in future without knowing Scry. No tuning threshold is specified for a general effect beyond its own caller-owned lifetime; future effect cardinality budgets need their own evidence.
 
 ## Glossary
 

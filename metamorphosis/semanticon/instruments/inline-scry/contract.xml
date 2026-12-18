@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Candidate obligations derived from intent.md IS-01..05.
+<!-- Candidate obligations derived from approved intent.md IS-01..08.
      Not adopted; reconcile with existing assertions rather than duplicate them.
-     IS-06..08 are proposals, not new requirements.
+     Human Approval I SEMANTICON-I-002 resolves IS-06..08 and IS-Q4.
+     IS-D1 through IS-D6 are proposed implementation design.
      Reconciled inherited assertions: ModeScopedInputEligibility,
      ScryProviderAndActivationIndependence, ScryQuerySelectionIndependence,
      FaithfulReferenceAuthorship, InstrumentPresentationIndependence,
@@ -18,7 +19,9 @@
     <when>Fresh admitted user input supplies a recognised opening pair.</when>
     <ensures>Capture the selected source, historical word suffix or following word at its start, or an empty gap before whitespace or at block end. Place the ephemeral delimiter effects around it. Stored or replayed punctuation is not invocation authority.</ensures>
     <ensures>Mode-scoped eligibility governs nomination and action; ordinary unclaimed text editing remains native. Registration and session activation remain independent.</ensures>
-    <ensures>Provide approximately ten rows per eligible page labelled 1–9 and 0. Up/Down navigate, Ctrl with a row number nominates, Ctrl++ and Ctrl+- page, Ctrl+Shift+8 toggles the case policy, Enter confirms an eligible nomination, and Escape cancels. Pointer nomination and explicit confirmation follow the same owner admission. Bare number input remains ordinary native text. Nomination and confirmation remain distinct. Actual platform mapping awaits review.</ensures>
+    <ensures>Provide approximately ten rows per eligible page labelled 1–9 and 0. Up/Down navigate, Ctrl with a row number nominates, Ctrl++ and Ctrl+- page, Ctrl+Shift+8 toggles the case policy, Enter confirms an eligible nomination, and Escape cancels. Pointer nomination and explicit confirmation follow the same owner admission. Bare number input remains ordinary native text. Nomination and confirmation remain distinct. Physical Control participates only through the eligible scope and preserves composition, native input and unclaimed gestures.</ensures>
+    <ensures>Only fresh input may reserve a physically typed delimiter. An incomplete physical symbol is admitted by ordinary eligible native editing on mismatch, cancellation, Save or composition/focus transition. If its exact source withdraws, retain the physical packet for explicit recovery without relying on stale insertion authority.</ensures>
+    <ensures>Independent query edits do not change the source wording. A case-preserving Unicode-normalised Name/Alias predicate governs coverage, actual matching forms and page selection at the canonical reader. A changed page or intent withdraws previous nomination; highlighting alone confers no authoring authority.</ensures>
   </assertion>
   <assertion id="InlineScryLiteralCompletionIndependence"
       concerns="concept:DocumentSessionAuthority concept:OccurrencePresentation concept:InteractionModeAuthority"
@@ -27,7 +30,8 @@
     <when>The author explicitly types the matching closing pair at the applicable right boundary, confirms an eligible Entity, or cancels.</when>
     <ensures>Literal completion admits the delimiters as punctuation, preserving the intervening wording and annotations without installing an Entity reference. Entity confirmation instead admits the required square replacement or round link, as one native authorial completion, to the exact qualified Entity. Cancellation retires the ephemeral effect without removing the already authored phrase.</ensures>
     <ensures>At the applicable right boundary a matching physical closer admits the literal outcome even when a live Entity nomination exists. The opening and closing punctuation are one coherent native action with the ordinary prior phrase History preserved. Confirming an Entity is independent of the literal gesture.</ensures>
-    <ensures>Native source and Entity eligibility are rechecked where applicable; refusal does not install a partial effect. Save serialises only the canonical state and never implicitly confirms a nomination.</ensures>
+    <ensures>Empty-point square confirmation inserts the nonempty preferred name and its exact typed range in one checked native completion. Empty-point round confirmation is ineligible.</ensures>
+    <ensures>Native source, exact confirmed Entity and preferred name eligibility are rechecked where applicable; refusal does not install a partial effect. Save serialises only canonical state including eligible physical input settled before capture, and never implicitly confirms a nomination or materialises generated punctuation.</ensures>
   </assertion>
   <assertion id="InlineScryIndependentConsumer"
       concerns="concept:ApplicationSovereignty concept:CabinetKnowledgeAuthority concept:DocumentSessionAuthority concept:InteractionModeAuthority concept:FunctionalRepertoireContinuity"
@@ -35,6 +39,7 @@
     <scope>Inline Scry and full Scry presentations in admitted Document editing sessions.</scope>
     <when>An interaction reads candidates, requests creation, links, or retires.</when>
     <ensures>Use independently admitted owner capabilities; neither presentation owns canonical lookup, creation or native authoring. Do not infer an authority from component mounting or Application identity.</ensures>
-    <ensures>Retiring the interaction releases its own activation and presentation without retiring the receiving Application, unrelated occurrences or confirmed creation receipts.</ensures>
+    <ensures>Compact Create and Link uses explicit action, immutable expected-absence request and the existing authenticated creation role and independent receipt owner. An acknowledged Entity may be linked only to the still-eligible explicitly captured source; after withdrawal, fresh deliberate admission is required. Uncertain receipt recovery retains the original operation identity.</ensures>
+    <ensures>Retiring the interaction releases its own activation and presentation without retiring the Document Editor, unrelated occurrences or outstanding receipt receiver. A helper may retire after settlement. Creation and native authorial History retain their separate authority.</ensures>
   </assertion>
 </revision>

@@ -4,7 +4,7 @@
 
 This directory is the initial authoring surface, not a replacement for the existing canonical Semantica ontology, standoff mappings, constitution or Semanticate protocol. Those established sources are already part of Mutable's Semanticon in the broader sense.
 
-Status: **foundation approved by Iian; pilot formulations for joint review**. Sophia prepared the first source from the conversation with Iian. Nothing here by itself adopts a canonical register entry, approves Scry III's complete requirements, approves implementation or authorises runtime qualification.
+Status: **foundation and reconciliation accepted; Scry III intent approved by Iian; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
 
 ## Start here
 
@@ -26,7 +26,7 @@ No new catalogue, duplicate IDs, global source manifest, compiler or migration i
 
 ## Pilot reconciliation
 
-The source findings and remaining human dispositions are recorded in the [Ephemeral Text Stream intent](editor/ephemeral-text-stream/intent.md), its [receipt and retirement behaviour](editor/ephemeral-text-stream/behaviour.alg.md), and the [Inline Scry intent](instruments/inline-scry/intent.md). All eight questions addressed to Astra have in-place answers. IS-Q4 and the consequential choices identified in those answers remain open for Sophia and Iian.
+The source findings and remaining human dispositions are recorded in the [Ephemeral Text Stream intent](editor/ephemeral-text-stream/intent.md), its [receipt and retirement behaviour](editor/ephemeral-text-stream/behaviour.alg.md), and the [Inline Scry intent](instruments/inline-scry/intent.md). All eight questions addressed to Astra have in-place answers. The accepted reconciliation is pinned at `a5f7ad9963f2e4c217ca6241f8161873289fe02c`. SEMANTICON-I-002 conveys the Human Architect's decisions at ET-Q1/Q3 and IS-Q3–Q5. The [editor design](editor/ephemeral-text-stream/behaviour.alg.md) and [Inline Scry design](instruments/inline-scry/behaviour.alg.md) refine the proposed owner contracts. The [scenarios and qualification proposal](instruments/inline-scry/scenarios.md) identify review scope and evidence.
 
 Documentary checks resolve source links, validate XML structure and contract identifiers, and compare the presentation specimen with the current catalogue. Proposed roles and adapters remain documentary candidates. Canonical adoption, executable correspondence and qualification remain subject to the existing approval lifecycle. The pilot has exposed no need for a new authoring convention.
 

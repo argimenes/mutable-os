@@ -1,6 +1,6 @@
 # Algorithmica · Inline Scry
 
-Status: candidate expression of IS-01–05; proposals/questions remain in [intent](intent.md). Symbols are semantic operations, not claims that equivalent public APIs already exist. ET-01–03 in the [Ephemeral Text Stream contract](../../editor/ephemeral-text-stream/contract.xml) govern marker effects.
+Status: proposed implementation design for Human Approval II (SEMANTICON-I-002), grounded in approved IS-01–08 and the decisions in [intent](intent.md). New symbol and signature names denote proposed contracts. ET-01–03 in the [Ephemeral Text Stream contract](../../editor/ephemeral-text-stream/contract.xml) govern marker effects.
 
 ## Entry and source nomination
 
@@ -48,7 +48,7 @@ Candidates(query, casePolicy, filters, cursor)
     // deliver only latest eligible intent; clear stale nomination
 ~~~
 
-A matching closer takes its own native text-intent route below. Any key not admitted by an active claim follows ordinary input, including bare numbers. Focus/IME/selection precedence and the single-provider registration contract remain applicable. Platform shortcut translation awaits IS-Q3. Existing [input arbitration](../../../semantica/revisions/contextual-claim-arbitration.xml) applies.
+A matching closer takes its own native text-intent route below. Any key not admitted by an active claim follows ordinary input, including bare numbers. Focus/IME/selection precedence and the single-provider registration contract remain applicable. Physical shortcut policy is specified below. Existing [input arbitration](../../../semantica/revisions/contextual-claim-arbitration.xml) applies.
 
 Reconciliation: the present edition adapter refuses modified keys before scoped dispatch. The requested chords therefore remain semantic input interests awaiting an admitted physical route. Its registered provider and scoped activation machinery can be reused. The documentary drawer uses distinct highlighted and nominated state. `InlineCandidateRead` is a proposed correspondence to the existing canonical reader, whose page limit already permits ten rows; case-sensitive matching changes its owner predicate. The current catalogue has no `InlineDrawer`, `InlineCandidate` or other `Inline*` roles, and no root permission for the proposed Drawer. Its registered `FilterInput`, `StatusRegion` and `CommandButton` signatures and `KnowledgeCommitObservation` adapter are reused in the specimen. [Catalogue](../../../chrysalis-i/experiments/semantex-i/catalogue.json#L7) · [Drawer correspondence](presentation.stx) · [Source findings](intent.md)
 
@@ -60,7 +60,10 @@ procedure INJECT-ENTITY-REFERENCE(e: EntityJson, session)
   entity = await ResolveAuthoringEntity(e.qualifiedIdentity)
   require exact entity eligibility and current admitted source
 
-  if session.kind == ReplaceAndLink:
+  if session.kind == ReplaceAndLink and session.source.empty:
+    result = NativeOwner.AtomicInsertAndAnnotate(
+        session.source, entity.Name, EntityReference(entity.qualifiedIdentity))
+  else if session.kind == ReplaceAndLink:
     result =
       NativeOwner.AtomicReplaceAndAnnotate(
         session.source, entity.Name, EntityReference(entity.qualifiedIdentity))
@@ -76,7 +79,7 @@ procedure INJECT-ENTITY-REFERENCE(e: EntityJson, session)
     retain eligible correction/recovery; never write a partial effect
 ~~~
 
-The qualified Entity identity includes the governing Cabinet, not just an unscoped GUID. If preferred name equals source text, preserve existing Cells and ranges where the ordinary annotation-only path suffices. Revalidate name where changed after a material preview. Empty square insertion (IS-08) is a proposed variant, not an existing operation.
+The qualified Entity identity includes the governing Cabinet, not just an unscoped GUID. If preferred name equals source text, preserve existing Cells and ranges where the ordinary annotation-only path suffices. Revalidate name where changed after a material preview. Empty square insertion uses the separately admitted insert-and-annotate variant in [ET-D3](../../editor/ephemeral-text-stream/behaviour.alg.md#consumer-migration-and-empty-point-completion).
 
 ~~~algorithmica
 on TypedMatchingCloserAtBoundary(session, complete physical pair):
@@ -89,19 +92,21 @@ on TypedMatchingCloserAtBoundary(session, complete physical pair):
     return literal text, no Mention
 
 on Escape(session):
+  resolve physically pending punctuation under the eligible source policy
   Retire(session.effect, session.frame, session.presentation)
-  return unchanged Main Stream
+  return preserved authored phrase
 
 on Save(Document):
+  resolve physically pending input for this Document before capture, or retain recovery
   persist canonical native state by existing Save contract
-  // no implicit link; markers are not serialized
+  // no implicit link; generated markers are not serialized
 ~~~
 
-AtomicInsertDelimiters denotes the desired native effect, **not** a known API. It must not replace the interior wording or incidentally discard annotations. Partial closer handling awaits IS-Q1. A refusal must not pretend to have committed.
+AtomicInsertDelimiters denotes the desired native effect, **not** a known API. It must not replace the interior wording or incidentally discard annotations. Partial closer handling follows the admitted pending-input algorithm below. A refusal must not pretend to have committed.
 
-The proposed name stands for the owner gap identified in ET-Q3. At coincident native gaps ordinary insertion suffices for literal punctuation. Distinct gaps require approval of a single native admission and History representation. Current `Edit` publishes one primary splice. Compare an existing mark with include-at-end affinity to agree the meaning of ordinary rebase before designing this path. [ET-Q3](../../editor/ephemeral-text-stream/intent.md)
+The proposed name stands for the owner gap identified in ET-Q3. At coincident native gaps ordinary insertion suffices for literal punctuation. Distinct gaps use the proposed paired native admission and History representation in ET-D2. Existing marks apply their accepted endpoint policies, including punctuation at an inclusion seam. [ET-Q3](../../editor/ephemeral-text-stream/intent.md)
 
-## Creation, temporal separation (proposed compact affordance, IS-07)
+## Creation, temporal separation (approved compact affordance, IS-07)
 
 ~~~algorithmica
 CreateRequested → AwaitGraphReceipt → ConfirmedEntity
@@ -110,13 +115,149 @@ ConfirmedEntity ∧ EligibleOriginalSource ∧ ExplicitLinkAuthority
 ConfirmedEntity ∧ SourceWithdrawn
   → independent receipt, fresh explicit Link only
 
-RetireInlineMode ⇏ RetireReceivingApplication
+RetireInlineMode ⇏ RetireDocumentEditor
+HelperMayRetire ⇔ InteractionRetired ∧ AcceptedReceiptSettled
 UndoDocumentLink ⇏ DeleteCreatedEntity
 ~~~
 
-Use the pre-existing uncertain-mutation continuity/receipt ledger and narrow admitted caller grant. Do not depend on the mounted Scry Window; exact publication decision awaits IS-Q5.
+Use the pre-existing uncertain-mutation continuity/receipt ledger and narrow admitted caller grant. The shared helper design below specifies the publication and lifetime.
+
+## Occurrence admission, pending input and freshness
+
+PROPOSE [IS-D1] Deploy one Inline provider through the existing edition installation. Stock Flint lends a checked source through its actual mounted authoring edition; other Document Applications may opt into the same publisher contract. The generic gateway admits a single optional registered text-intent participant per source edition scope, invoked only for eligible fresh text ingress or a live claimed mode. Its installation attaches no per-Block instrument controller or global input listener. Use [beforeinput](../../../chrysalis-i/html/gateway.ts#L257) after target-range/selection conversion and before constructing the native replacement. Only trusted fresh authorial insertText with exactly one matching punctuation scalar, outside provisional composition and from the actual editing surface, may start or continue a pair. Paste, drop, replacement suggestions, programmatic mutation, composition commits, Undo and Redo never start recognition. Existing IME commits can renew an already admitted phrase through their exact local receipt. The participant returns delegate, reserve one physical symbol, or accept an exact explicit input intent. It cannot publish native text. The gateway performs any required ordinary native dispatch and returns its actual receipt to the participant; preserve the current synchronous selection restoration and refusal handling.
+
+The publisher owns an inline session per admitted editing edition, pinned to one mount. At most one active session per edition; separate Documents and editions remain independent. No mode claims keyboard input for a different focus. A source-qualified offer contains the owner reference, load epoch, exact mount lifetime, capture generation, source extent and expected revision, with read/complete capabilities mediated by the publisher lease. Mutable session state contains only the current scalar endpoints, original directed selection for optional focus restoration, effect handle, phase, current query mode and generation, and native receipt identity. It does not retain an Editor port in a detached Graph receiver. Capture source at opener admission, not at delayed helper startup. On explicit opener, collapse caret at the captured ordered right boundary (the empty pair uses the between-markers slot); preserve selected words and retain initial direction as evidence. For an eligible collapsed caret, reuse `segmentLogicalWords` from [cell-runs](../../../chrysalis-i/html/cell-runs.ts) with existing bounded-context policy. If a word boundary cannot be proven from local context, read/segment that one affected Block at explicit invocation, never during ordinary typing. A punctuation or non-word gap wraps an empty source. A position within a word captures from the exact legal caret gap to the word end. No destructive replacement for recognition.
+
+The first matching symbol is physically typed but held as a one-symbol pending intent before native admission, with visible presentation-local evidence at the captured target. This is the only suspended physical packet. A second identical opener at the same live capture consumes it into a generated opener run. A first closer is eligible only with a collapsed caret at the current right boundary, matching the active kind; it is likewise pending. A second matching closer at that boundary is the independent literal commit, even if a nomination exists.
+
+~~~algorithmica
+PendingSymbol = {
+  glyph, kind: awaitingOpener | awaitingCloser,
+  exactMount, ownerEpoch, expectedRevision, directedTarget, generation
+}
+
+on FreshInput(packet):
+  if pending:
+    if exact same context and packet completes recognised pair:
+      if opener: admit source and effect; consume pending on success
+      if closer: submit checked literal completion; consume pending on receipt
+    else:
+      ResolvePhysicalPending(pending)
+      if confirmed: recompute the native target for the next ordinary packet
+      if refused: preserve pending recovery; delegate remaining eligible input
+  else if eligible fresh opener or eligible matching right-boundary closer:
+    if reserveRecoverySlot(): hold one glyph and display pending
+    else: delegate ordinary native packet
+  else: dispatch ordinary native input
+
+procedure ResolvePhysicalPending(pending)
+  if exact source is still eligible:
+    native receipt = dispatch ordinary replacement of saved directed target by glyph
+    consume evidence only on confirmed native receipt
+  else:
+    move glyph to detached recovery, retire stale edit capability
+~~~
+
+For the first opener, ordinary fallback replaces the actual originally selected source only if still eligible, exactly as the single physically typed symbol would have under native input. For an incomplete closer the target is the recorded collapsed right boundary. The next nonmatching native packet uses the resulting selection/receipt; do not replay a browser target captured before the fallback. If an ordinary mismatch is text, delegate its physical value exactly once. Escape resolves a pending glyph before retiring the complete effect. Backspace first resolves the glyph, then acts as ordinary eligible Backspace so that deletion is explicit. History may coalesce ordinary typing according to native policy; literal pair completion and Mention completion are explicit separate entries. Blur, pointer selection change, tab switch, explicit Save/copy/cut/paste, Undo and composition start resolve pending before the target or composition baseline changes where possible. If the browser has already moved focus, use the still-eligible captured source and revision without stealing focus; if withdrawn, retain the glyph in recovery instead. A failed pair admission preserves both physically typed glyphs (currently pending plus the incoming matching packet) as ordinary literal input if still eligible, or as the exact detached pending string. On admitted opener, if later helper launch fails, retire marker authority and offer recovery of its physically typed opening pair; native phrase edits remain. If literalisation fails after two physical closers, retain both closer glyphs for explicit correction/recovery and keep the eligible opener effect until the user chooses. No silent retransmission or automatic invented punctuation.
+
+Use a lightweight publisher-owned pre-capture hook for manual Save on the selected Document, with the stock [Flint file command](../../../chrysalis-i/mutable/providers/flint-files.mts) calling it before the existing resource save/adopt checkpoint. Other admitted editing Applications must invoke the same publisher hook at their explicit manual Save capture. Do not add a Core save callback or an asynchronous file-writing service. The hook resolves only already physically pending packets in that Document's active editing surfaces, indexed on reservation rather than enumerating Blocks or all tabs; if it cannot resolve a source, place the exact input in recovery and report that outcome. Actual file Save continues through the existing source authority. Full marker runs, candidate nominations and queries never cause Save to link or materialise generated punctuation. No automatic Save and no new durable format. Preserve explicit native Save of otherwise eligible bytes, even if recovery remains outstanding.
+
+PROPOSE [IS-D2] Use a small Desktop-session recovery owner for physical input withdrawal, distinct from the existing Graph receipt ledger. Reserve at most one slot per editing edition before intercepting any first glyph, at most 32 simultaneous reserved/withdrawn slots per Desktop (a proposed safety limit to bound abandoned sessions, not measured tuning). Each slot holds only the at-most-two physically typed glyphs, displayable source label and detached origin identity; it holds no mutable lease, editor, mount or DOM after withdrawal. Successful pair admission transfers its reservation to the live interaction until helper startup settles, or releases the slot immediately after the effect is established when no unresolved physical packet remains. Later closer can reserve another slot. On source retirement with a pending packet, display it in the Desktop notice/recovery affordance with explicit Copy and Discard; a fresh eligible target and deliberate native insertion can also recover it. No silent eviction. If capacity is exhausted, route new punctuation as ordinary native input without invoking. Recovery is memory-resident for the Desktop session, as is the existing Graph recovery ledger; no crash/restart persistence is proposed. Approval of the capacity and session lifetime is requested below. Release reservations when resolved/discarded, and on Desktop shutdown following its ordinary session lifetime.
+
+## Exact source renewal and native confirmation
+
+~~~algorithmica
+on BeforeNativeEdit(session, nativeIntent)
+  if current source revision and target interval contained in source:
+    record unique dispatch token, baseRevision and expected old coordinates
+    delegate native input
+  else:
+    resolve pending packet, withdraw interaction, delegate native input
+
+on SynchronousAcceptedPublication(session, delta)
+  if same local dispatch token, baseRevision, occurrence and eligible input:
+    hold candidate renewal; patch native projection and marker anchors
+  else: retire source, cancel page and pending completion, preserve recovery
+
+on NativeReceipt(session, token, receipt):
+  require matching accepted publication, receipt revision and actual restored selection
+  translate source start left-sticky and end right-sticky through actual splice
+  renew owner revision, increment capture generation, withdraw nomination and old query intent
+  update effect and follow-source query; independent query text stays independent
+~~~
+
+The local token exists only on the gateway's synchronous dispatch stack (the current `dispatchingHere` boundary), not in persistence or a globally trusted Delta field. Buffer the candidate local delta and owner notification until the returned receipt proves the exact target, base and installed revision. A second or mismatched owner publication before return invalidates the candidate. A receipt with changed=false and unchanged live revision has no delta or edit to rebase; keep canonical coordinates, update only actual eligible selection and relevant local intent. Refusal settles no pending packet as authored. Never renew across a peer owner edit, Undo/Redo, tab rebind or A→B→A publication, even when wording matches. Property-only or unrelated owner revisions retire the old capture (conservative reuse of exact current revision fencing). An ordinary edit outside the source first retires the interaction and remains native. Caret/selection movement strictly outside the phrase retires; internal native selections remain legal. Focus in the owned Drawer preserves the source only while edition/lease and exact source remain current; close on outside focus. Link/replace commands use the edition publisher's narrow captured writer, not DOM or helper-owned writes. The exact source is the current admitted phrase, independent of the query and its local editing focus. Maintain one source generation and separate page/nomination/confirmation generation. Changed source, query, case, page, choice, Graph revision or session invalidates any outstanding confirmation, even if the same key reappears.
+
+Use [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L43) and [exact semantic admission](../../../chrysalis-i/mutable/semantic-authoring.mjs) for the qualified Entity read; compare current preferred name with the explicitly displayed replacement name as in Phase II. Capture an immutable action containing source generation, nominated Entity identity, observed preferred name and confirmation token before awaiting. If a name changes, show the new value and require new confirmation. Square nonempty calls the existing native combined replacement/annotation, identical wording uses typed annotation-only, empty square calls ET-D3, round nonempty calls the typed Link. Round empty disables confirm. At final admission recheck mount, epoch, revision, source generation, reader lifetime and declared grants after external validators. Use the real native Receipt as the success boundary, then retire effects, query interests and frame. On refusal retain eligible correction; on revoked source or installation fault report meaningful refusal, never claim success. Undo/Redo and manual Save/reopen use existing native History/persistence. Receipt settlement never makes Save implicit.
+
+## Scoped physical input
+
+PROPOSE [IS-D3] Extend [OccurrenceKey](../../../chrysalis-i/extensions/edition-ports.mts#L108) with an opt-in narrow physical chord packet (key, code, Ctrl, Shift, repeat), only when the registered Inline frame advertises the specified gestures. Keep other borrowers' existing unmodified packet and filter. At [edition route](../../../chrysalis-i/extensions/occurrence-input.mts), verify current surface or the owned Drawer focus, exact frame eligibility, no defaultPrevented, no composing/229/AltGraph/dead-key, no Alt or Meta. Use actual Control, not the shell's combined Mod. Recognise Ctrl+digit with no Shift (row identity 1–9,0; keypad digits when NumLock yields a digit), Ctrl+plus by key `+` (Shift allowed, includes keypad Add), Ctrl+minus by key `-` (including keypad Subtract), and Ctrl+Shift with physical Digit8 on the main row (regardless of the emitted asterisk). Do not reinterpret Cmd or ambiguous dead keys; consume only admitted gestures and only the active frame. Repeated navigation/page may proceed at bounded latest-intent cadence; nomination, toggle, completion and creation are non-repeating. Up/Down move highlight without nomination; click or Ctrl+number nominates current qualified row. Enter confirms only current deliberate nomination, else leaves native behaviour unless the focused Drawer command has ordinary Enter activation. Escape cancels from source/Drawer, with pending retention. Bare numbers and punctuation delegate. Browser/OS reserved keys that never reach the application cannot be claimed; pointer page/toggle/nomination/confirm affordances remain equivalent. Verify physical host routing and conflict with shell zoom on the production host. No borrowed listener on inactive modes.
+
+## Canonical case policy and query cadence
+
+PROPOSE [IS-D4] Add optional `casePolicy: 'folded' | 'sensitive'` to the existing `KnowledgeQuery.canonical` clause. Omission preserves Phase II's folded default. Validate enum and pass it through [Cabinet host](../../../chrysalis-i/host/cabinet-knowledge.mjs#L130) to [canonicalEntityPage](../../../../src/knowledge-sqlite/cardex-query.mjs#L49). For sensitive mode, use a connection-local deterministic scalar NFKC function (case preserving) applied to the original Name and curated/imported Alias values, with bound NFKC-normalised query. For exact use binary equality, for Contains use SQLite `instr(normalizedValue, boundPhrase) > 0` (literal, no LIKE wildcard/case folding). Register the function once on the existing opened Knowledge connection, or first sensitive read if the foundation wrapper owns the registration; no database schema change. Do not modify authored values or folded keys. The same predicate must determine matchingName, returned matching Alias, WHERE, count and later pages in the existing read snapshot. Preserve stable order by folded name key and GUID, which is independent of case eligibility. Include the case policy in cursor signature with the existing connection/revision, field/match/sort/page limit/constraint and phrase. Changing case resets offset/cursor and nomination. Existing folded SQL remains unchanged.
+
+The read can scan candidate Name/Alias values in the Cabinet for case-sensitive Contains or Exact, because the folded index does not establish case-sensitive NFKC equivalence. This is a disclosed owner-side cost, not per-keystroke local work. No new sensitive index or copy of the corpus. Count/page and returned matching forms share the same predicate/snapshot; limit is 10, with existing 220-unit description and one matched Alias. Use existing bounded query validation (1000 UTF-16 units) and detached qualified record/continuation. An empty or blank source has no issued query (not an unfiltered Cabinet request). Following the source requires at most the bounded phrase read when query is eligible; if its UTF-16 extent exceeds the bound, show explicit independent-query entry, clear old results and avoid repeatedly reading a giant phrase. No substring truncation that changes search meaning. Explicit independent query remains editable and has equivalent limit. Native phrase editing while independent query is active invalidates nomination and source confirmation but does not send another search for unchanged query unless Graph or query intent actually changed.
+
+PROPOSE [IS-D5] The controller admits mode defaults Name-or-alias, Contains, folded, order by name, ten results. One latest-intent read per active session, using existing pinned Knowledge transport, cancellation and Graph commit observation. Coalesce bursts after the source revision receipt with a proposed 120 ms idle delay (unmeasured interaction choice); immediate page/toggle/explicit query confirmation clears pending delay. A new read aborts obsolete work where supported, older responses drop on generation mismatch, and data changes restart at first page. A slow synchronous SQL execution may not itself be interruptible, so defer any queued newest request until prior dispatch settles and keep at most one pending latest request, never a queue per character. Query work remains off the native event stack. Compare Cabinet growth and Graph read duration before/after; if sensitive-mode scan creates material contention, return evidence for an index or read-scheduling design decision rather than silently amplify work. Candidate rows and page tokens remain bounded; no resident corpus, new persistence, or unrelated editor snapshots.
+
+## Compact helper and creation caller
+
+PROPOSE [IS-D6] Extend the existing `contextualScryKey` definition's private one-use source offer with an inline variant, verified through the publishing Document Application, source publication and origin mount rather than through a context-menu host. Retain the existing definition key and stock Graph creator role admission in [app assembly](../../../chrysalis-i/mutable/app.mjs#L91). The inline source publisher uses the same `editionPorts.passages` capability boundary with a specific checked Inline source contract and exact current extent/receipt methods; no generic creator token is assigned to Flint. Initial marker/capture admission is synchronous in the publisher. Helper startup may be asynchronous; it receives a checked current source from the one-use offer and observes subsequent eligible renewals. Native typing continues immediately, including while the helper starts. Until the startup reservation is released, the same edition delegates a further potential pending symbol as ordinary input rather than accumulating a second unresolved packet. If startup becomes stale, fail it and withdraw/recover its input as above. The helper has no authority to renew native captures from phrase equality.
+
+The new helper branch is presentation-optional, using the publisher's occurrence-anchored compact overlay rather than a separate Workstation Window. The helper owns candidate/controller state, detached Graph read and creation interaction; publisher owns focused text input, geometry, native capture and completion. Place the Drawer beside the closing or current source locus using the existing [placement and frame machinery](../../../chrysalis-i/mutable/providers/scry-window.mts) adapted to this occurrence's clipping pane, viewport CSS pixels and latest measured generation. Reposition only on changed anchor/viewport/drawer dimensions; no independently measured scalar range. If no current geometry, hide or mark unavailable while retaining eligible source; virtualisation withdrawal retires. Use the small [presentation declaration](presentation.stx); no new global popup subsystem. On opening, show source-following candidates without moving caret; keyboard source and Drawer controls share scoped actions. Edit search moves focus into independent query, Follow source returns native focus if eligible. Pointer nomination and creation control do not silently alter native source selection. Escape restores only an eligible held source focus, without stealing outside focus. Use the existing lightweight presentation/control vocabulary and adapt it locally.
+
+The proposed Semantex correspondence is intentionally local and documentary. The stock Catalogue components retain their current props; no compiler change is requested. Construct the seven new role instances as local presentation elements following these typed binding contracts.
+
+| Role | Bound values and events |
+| --- | --- |
+| InlineDrawer | Current source locus (detached measured CSS-pixel box and generation, or unavailable), scoped status. Root lifetime and focus boundary belong to the inline interaction. |
+| InlineCandidates / InlineCandidate | Latest page state; each row has qualified identity, name/type/description summary, actual matching forms, number, highlighted and nominated booleans. Nominate emits that row identity plus its current page generation, no authorial write. |
+| InlinePageControls | Current page, continuation/previous availability, case flag; actions call the controller with current page eligibility. |
+| InlineActions | Layout-only container for existing command controls; enablement depends on explicit current intent. |
+| InlineCreation | One local Name/optional Description draft and busy status; edit event replaces only that draft. |
+| InlineReceipt | Detached pending/unconfirmed/confirmed state; explicit Use Entity, Retry, Abandon and Dismiss actions enabled only for the matching receipt phase and identity. |
+
+The proposed `InlineCandidateRead` adapter projects the existing canonical search into the latest-eligible page resource. The existing `KnowledgeCommitObservation` is reused. No unqualified catalogue role is described as already compiled or adopted.
+
+Both contextual variants share one `createScryRecovery()` owner at the existing definition installation, as already provided in [scry-context](../../../chrysalis-i/mutable/providers/scry-context.mts). Both may observe the same Cabinet slot; one immutable creation attempt per Cabinet. Create and Link opens compact Name (initially query) and optional Description inputs; submitted Name must be valid and nonblank. Explicit Create and Link captures source/choice token, allocated Entity UUID, operation ID, admitted original participation and qualified Cabinet using the existing creator. Disable duplicate in-flight submission; call the same [recovery submit and receipt matcher](../../../chrysalis-i/mutable/providers/scry-operations.mts) with creator scoped to the helper context, and admission signal scoped to the interaction. Accepted creation settles independently. If the original explicit Create and Link intent still holds after exact acknowledgement, invoke the ordinary exact recheck and native square/round completion. If source, query or action changed, offer the confirmed Entity through receipt UI with fresh deliberate nomination and Link; no automatic renewed authority. Uncertain result retains immutable request and retry/abandon path with existing confirmation, and no native Link. Definitive refusal leaves no canonical effect. Existing one-slot ledger contention disables Create and offers recovery; do not start a competing operation, even across the two presentations. Undo Document link never deletes created Entity.
+
+On withdrawal abort query, source borrow, frame and overlay; independently keep accepted receiver alive until it records the outcome or ordinary uncertain recovery. Then the helper may close, including on later recovery from another presentation, without closing the Document or a peer. The [Graph Gateway](../../../chrysalis-i/mutable/graph-gateway.mjs#L287) still authenticates only the existing narrow role. No new privileged authority. Time-travelling extension: the source-qualified offer, query/confirmation fences and effect borrow can serve another Document Application or future inline instrument without special Flint or menu identity; future capabilities remain subject to admission.
+
+## Architectural walkthrough and timelines
+
+Baseline source observations are linked above. The following table is the proposed caller journey. Times are logical boundaries, unmeasured elapsed durations. Work on the native input stack ends before Cabinet retrieval. Every queued operation is scoped to its actual source and borrower.
+
+| Milestone | Caller → owner, representation, observable result |
+| --- | --- |
+| T0 · Fresh key | Trusted browser `beforeinput` → HTML native gateway → installed edition provider, exact UTF-16 target converted to scalar gaps and revision. First reservation is local. No Document transaction, Graph request or file I/O. |
+| T1 · Pair | Next eligible packet → publisher capture, native selection, effect run identities, exact source/epoch. Mounted projection installs the four noncanonical glyphs and schedules demand in shared Measure/Paint. Caret is usable immediately. Helper offer pins publication and starts through existing Application launcher. |
+| T2 · Ordinary input | Gateway → native Editor dispatch using local token → Core prepares one splice and publishes installed owner revision → occurrence patches native runs and renews marker/capture only after exact receipt. Dirty and History update ordinarily. Following-source query reads bounded phrase and queues latest eligible intent. Independent query updates controller text only. |
+| T3 · Page | Helper → pinned KnowledgeReader → Graph Gateway transport → Cabinet host bound SQL read transaction → bounded detached page, coverage and qualified keys. Source/page generation fences delivery. Frame publishes compact anchored rows using measured geometry; result does not nominate. |
+| T4 · Nominate/confirm | Ctrl/pointer produces deliberate current qualified selection. Enter/action captures exact source, choice and preferred-name observation. Await exact Graph read; source remains editable. Upon matching receipt recheck publisher capture and native authoring grant, call existing or ET-D3 native writer. Both edits and failure are governed by the checked owner. |
+| T5 · Literal alternative | Matching physical closer → publisher → ET-D2 checked compound prepare/install/publish → exact Receipt, one History entry and both canonical delimiter pairs, no new Mention. No Graph read required. Native projection consumes a single coherent publication and retires marker effects. |
+| T6 · Create alternative | Explicit Create and Link → helper's authenticated creator → existing immutable Graph request/ledger → acknowledged qualified Entity or uncertain outcome → exact source-fenced T4 only when still eligible. Receipt survives withdrawal; helper retires after settlement. |
+| T7 · Save/reopen | Explicit Save first resolves already physically pending input through the publisher, then existing native checkpoint/file write/index route; ordinary authored text, typed references or literal punctuation persist. Generated markers, query, choice and pending recovery are transient. Undo/Redo use existing owner token; reopened canonical punctuation never triggers mode scan. |
+
+Failure paths: stale or unavailable source at T0–T2 retains physically pending input with recovery choices, aborts capture; stale page at T3 cannot update rows; revoked source or changed name at T4 refuses native admission and requires fresh confirmation; owner fault at T5 is fatal and cannot publish a prefix. Graph receipt at T6 survives the interaction and permits recovery using a fresh source only. Save at T7 proceeds under its existing authority despite pending diagnostic/recovery. Debugger breakpoints belong at gateway packet classification, local dispatch token/receipt, effect rebase, helper offer take, page delivery fence, exact confirmation, paired prepared install, and receipt settlement.
+
+## Data residency and economic obligations
+
+| Owner | Residency, work and release |
+| --- | --- |
+| Installed edition provider | One provider per edition, no per-Block idle subscriptions, no inactive Graph searches. One active interaction per edition. Unclaimed normal typing incurs constant eligibility check only; no full Document, snapshot, index, validation or Explorer scan. |
+| Mounted occurrence | ET-D1 marker identities and exact local source, native run seams, frame demand. Marker geometry is measured once per relevant invalidation; no per-character DOM reconstruction. Initial word capture may read affected Block only when boundary cannot be proven. Ordinary capture renewal follows the local delta and current query bound, not Cabinet size. |
+| Controller/helper | One page (10 detached summaries) and bounded query, selected key, one in-flight exact action/request plus latest queued intent, existing subscriptions; query text maximum 1000 UTF-16 units. Confirmation awaits reads outside native stack. Clean up on retirement. |
+| Cabinet | Existing stored Entities/Aliases and folded keys. Sensitive owner query may normalise/scan stored values; count and result selection within one snapshot, ten records transported. No new persisted copy/index. Creation only uses existing canonical ledger. |
+| Desktop | Existing one creation outcome per Cabinet; proposed reserved physical recovery slots, at most 32 exact strings of at most two glyphs plus detached source context. No per-retired-occurrence DOM, leases or mutable source retained. |
+| Native owner | ET-D2/3 local edit and History payload; canonical text plus Mention follows manual Save and index. No extra file write, sidecar or snapshot per keystroke. |
+
+Qualification is proposed in [scenarios](scenarios.md#proposed-qualification-budget), including before/after actual Flint typing, independent semantic oracles, stock IME and chord mapping, and the shared helper witness. No runtime evidence has been gathered under this design commission. Human Approval II is requested for ET-D1–3 and IS-D1–6, including the Core/SDK pair variant, source ingress, recovery retention budget, physical chord mapping, owner normalization implementation and helper branch. Confirm the implementation design and separately authorise the qualification methods and exclusions. The main remaining design choices are the 32-slot Desktop-session physical recovery boundary, the 120 ms coalescing policy, and the browser selection and IME feasibility of the in-flow zero-width-native marker representation. If browser validation under the future approved construction/qualification shows that its caret slot cannot be represented faithfully, the affected design requires a focused review before material changes.
 
 ## Glossary
 
+- [Receipt / publication](../../../ontology/glossary.md#term-publication) — accepted owner state at the coherent installed revision; local renewal requires the corresponding receipt.
+- [Text gap](../../../ontology/glossary.md#term-text-gap) — Block-local scalar boundary at the captured revision.
 - [Input frame](../../../ontology/glossary.md#term-input-frame) — scoped activation of an installed provider.
 - [Entity / Mention](../../../ontology/glossary.md#concept-entity) — independent referent and its native authored reference.

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Candidate Semantica source; no register adoption or construction authority.
      ET-01 through ET-03 in intent.md express the intended meaning.
-     ET-04 and ET-Q1 through ET-Q3 remain design questions.
+     Human Approval I SEMANTICON-I-002 resolves ET-Q1 and ET-Q3.
+     Proposed ET-D1 through ET-D3 are submitted for Human Approval II.
      Candidate correspondence following reconciliation: CellCharacterAbstraction,
      CellCoordinateContinuity, CharacterBoundaryCoherence and
      SurvivingIdentityIndependentLifetime are existing adopted obligations.
@@ -19,7 +20,8 @@
     <when>A run is created, displayed, receives input, changes placement, or retires.</when>
     <ensures>Its Cells are presentation-local and excluded from canonical text, authorial offsets, authored annotation extents, serialization and ordinary authorial History. They retain local Cell geometry and appropriate event participation.</ensures>
     <ensures>Local event and geometry participation does not itself confer a native edit address. Mapping to an admitted native gap preserves the governing occurrence, position units and selection/IME authority.</ensures>
-    <ensures>Canonical mutations remain independently admitted by the DocumentSessionAuthority.</ensures>
+    <ensures>Mounted membership preserves separately addressable presentation Cell identities and native Text runs. Native selection and annotation geometry exclude the ephemeral glyphs from native ranges; a common native gap may have distinct visual positions.</ensures>
+    <ensures>Canonical mutations remain independently admitted by the DocumentSessionAuthority. Exact locally accepted native receipts may renew occurrence anchors. Stale or withdrawn captures confer no edit authority.</ensures>
   </assertion>
   <assertion id="EphemeralTextRunRetirement"
       concerns="concept:OccurrencePresentation concept:DocumentSessionAuthority concept:SemanticNonEntailment"
@@ -28,5 +30,6 @@
     <when>An effect settles, is cancelled or loses its governing occurrence eligibility.</when>
     <ensures>Remove its ephemeral Cells and release its bindings and interests without altering authored text or independent effects.</ensures>
     <ensures>Only an explicitly admitted native authorial operation may materialise ephemeral wording as canonical text.</ensures>
+    <ensures>Literal materialisation at two distinct gaps preserves interior native Cell and existing Property identities and applies their ordinary endpoint affinities. One native History entry and coherent installed revision contain the complete pair, with reversible punctuation changes and no partial publication.</ensures>
   </assertion>
 </revision>

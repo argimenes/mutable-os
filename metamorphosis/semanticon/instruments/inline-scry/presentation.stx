@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Candidate Semantex, based on Astra's c2b84499 inline.stx and
-     IS-01..05 / proposed IS-07. Documentary declaration, not a compiled
+     IS-01..08 approved intent (SEMANTICON-I-002). Documentary declaration, not a compiled
      or catalog-qualified instrument. Inline* roles and new bindings need
      correspondence review. No new input-claim grammar is proposed.
      In situ: native phrase and ephemeral delimiters remain outside the
@@ -10,6 +10,11 @@
      catalogue InstrumentPanel root has title and status, not an Inline anchor.
      FilterInput, StatusRegion and CommandButton retain their catalogue types.
      InlineCandidateRead is a proposed adapter to the existing KnowledgeReader.
+     Its intent is a bounded canonical query including casePolicy and exact
+     page/connection generation. Empty/unavailable query does not issue a read.
+     The Drawer uses current occurrence measurement and scoped source/Drawer
+     focus. Pending physical input recovery uses the publisher/Desktop notice
+     outside this instrument so a retired Drawer cannot abandon it.
      Keep nomination distinct from the default or navigational highlight.
      Glossary. Occurrence: ../../../ontology/glossary.md#term-occurrence. -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1" id="InlineScry"
@@ -38,6 +43,7 @@
         <stx:each source="controller.rows" as="row" key="identity">
           <InlineCandidate stx:bind-number="row.shortcutNumber"
               stx:bind-identity="row.identity" stx:bind-summary="row.summary"
+              stx:bind-matchingForms="row.matchingForms"
               stx:bind-highlighted="row.highlighted" stx:bind-nominated="row.nominated"
               stx:bind-onNominate="row.nominate"/>
         </stx:each>
@@ -67,12 +73,17 @@
         </stx:when>
       </InlineActions>
       <stx:when test="controller.showCreation">
-        <InlineCreation stx:bind-draft="controller.creationDraft" stx:bind-onEdit="controller.editCreation"/>
+        <InlineCreation stx:bind-draft="controller.creationDraft" stx:bind-onEdit="controller.editCreation"
+            stx:bind-busy="controller.creationBusy"/>
+        <CommandButton label="Cancel creation" stx:bind-enabled="controller.canCancelCreation"
+            stx:bind-onRun="controller.cancelCreation"/>
         <CommandButton label="Create and Link" stx:bind-enabled="controller.canConfirmCreation"
             stx:bind-onRun="controller.confirmCreation"/>
       </stx:when>
       <stx:when test="controller.showReceipt">
-        <InlineReceipt stx:bind-state="controller.receipt" stx:bind-onUseEntity="controller.nominateCreated"/>
+        <InlineReceipt stx:bind-state="controller.receipt" stx:bind-onUseEntity="controller.nominateCreated"
+            stx:bind-onRetry="controller.retryCreation" stx:bind-onAbandon="controller.abandonCreation"
+            stx:bind-onDismiss="controller.dismissReceipt"/>
       </stx:when>
     </InlineDrawer>
   </stx:presentation>
