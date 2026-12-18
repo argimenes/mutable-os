@@ -1,0 +1,4558 @@
+{
+  "architecture_revision": "baef8707f7a109c3910c69b2d18b95aaeecab00e",
+  "source_revision": "0d190867ec20118468dbc1129e804710545a52e2",
+  "artifact_sha256": "8d6b6c1953be4da5e94275dc021222ef9e00c5861326315ad738f0fc8f0d197e",
+  "preview_sha256": "964431321b97bafa2939dbe37296920c4ec726e132c52eb9f1bab98a1dee5c94",
+  "build": "Existing esbuild 0.18.20, Node 22.12.0, browser/IIFE ES2022. Build script and exact source pinned. esbuild issued an ES2023 tsconfig target warning; explicit ES2022 target bundled and ran.",
+  "environment": "Google Chrome 159.0.8154.112 headless macOS disposable profile, 1280x950, file URL, keys/pointer via CDP, directed selections via actual DOM Selection, clipboard via controlled DataTransfer events, width via range control. No OS system clipboard, native IME, stock Flint, Graph or Cabinet.",
+  "local_date": "2026-12-18",
+  "native_snapshot_count": 44,
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "rows": [
+    {
+      "name": "initial",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 51
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "status": "Actual native fixture · styled authored Property #1 · History empty.",
+      "lastEvent": "—",
+      "lastGeometry": "label-1.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "empty square",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 1,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 1,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 80
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 80,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "status": "square presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "empty inner to exterior left policy B",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 80
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 80,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "status": "Crossed complete open-2 at the same native gap.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "empty exterior back inside",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 1,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 1,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 80
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 80,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "status": "Crossed complete open-2 at the same native gap.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "empty inside to exterior right",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 2,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 2,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 80
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 80,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "status": "Crossed complete close-3 at the same native gap.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "empty exterior to inside right",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 1,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 1,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 80
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 80,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "status": "Crossed complete close-3 at the same native gap.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "native insert in square",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "revision": 3,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 83,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 83,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 83
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 83,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 3,
+        "splice": {
+          "at": 82,
+          "unit": 82,
+          "removed": "",
+          "inserted": "c",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 3 published.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "native Backspace in phrase",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "revision": 4,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 1
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 82
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 82,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 4,
+        "splice": {
+          "at": 81,
+          "unit": 81,
+          "removed": "b",
+          "inserted": "",
+          "removedScalars": 1,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 4 published.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "right inner seam",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "revision": 4,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 82
+      },
+      "regions": [
+        {
+          "id": "open-2",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-2.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-2.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-3",
+          "unit": 82,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-3.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-3.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 4,
+        "splice": {
+          "at": 81,
+          "unit": 81,
+          "removed": "b",
+          "inserted": "",
+          "removedScalars": 1,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 4 published.",
+      "lastEvent": "—",
+      "lastGeometry": "open-2.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "first forward Delete dismisses",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "revision": 4,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 53
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [
+        "open-2.1",
+        "open-2.2",
+        "close-3.1",
+        "close-3.2"
+      ],
+      "lastDelta": {
+        "revision": 4,
+        "splice": {
+          "at": 81,
+          "unit": 81,
+          "removed": "b",
+          "inserted": "",
+          "removedScalars": 1,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Admitted outward deletion dismissed square · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-1.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "subsequent native Backspace",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.a",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.a",
+      "revision": 5,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 52
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [
+        "open-2.1",
+        "open-2.2",
+        "close-3.1",
+        "close-3.2"
+      ],
+      "lastDelta": {
+        "revision": 5,
+        "splice": {
+          "at": 81,
+          "unit": 81,
+          "removed": "c",
+          "inserted": "",
+          "removedScalars": 1,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 5 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-1.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "native undo",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.ac",
+      "revision": 6,
+      "dirty": true,
+      "undo": true,
+      "redo": true,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 53
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [
+        "open-2.1",
+        "open-2.2",
+        "close-3.1",
+        "close-3.2"
+      ],
+      "lastDelta": {
+        "revision": 6,
+        "splice": {
+          "at": 81,
+          "unit": 81,
+          "removed": "",
+          "inserted": "c",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 6 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-1.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "native redo",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.a",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.a",
+      "revision": 7,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 52
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-1",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-1.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-1",
+      "retiredIds": [
+        "open-2.1",
+        "open-2.2",
+        "close-3.1",
+        "close-3.2"
+      ],
+      "lastDelta": {
+        "revision": 7,
+        "splice": {
+          "at": 81,
+          "unit": 81,
+          "removed": "c",
+          "inserted": "",
+          "removedScalars": 1,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 7 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-1.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "empty square inner Backspace dismisses",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 51
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-4",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-4.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-4",
+      "retiredIds": [
+        "open-5.1",
+        "open-5.2",
+        "close-6.1",
+        "close-6.2"
+      ],
+      "status": "Admitted outward deletion dismissed square · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-4.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "empty round inner Delete dismisses",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 51
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-7",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-7.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-7",
+      "retiredIds": [
+        "open-8.1",
+        "open-8.2",
+        "close-9.1",
+        "close-9.2"
+      ],
+      "status": "Admitted outward deletion dismissed round · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-7.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "word square",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-11",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-11.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-11.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-12",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-12.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-12.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-10",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-10.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-10",
+      "retiredIds": [],
+      "status": "square presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-11.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "square opening inner seam",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 4,
+          "side": 1,
+          "interior": false
+        },
+        "head": {
+          "unit": 4,
+          "side": 1,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-11",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-11.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-11.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-12",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-12.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-12.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-10",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-10.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-10",
+      "retiredIds": [],
+      "status": "square presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-11.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "square inner opening Backspace",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 4,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 4,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-10",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-10.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-10",
+      "retiredIds": [
+        "open-11.1",
+        "open-11.2",
+        "close-12.1",
+        "close-12.2"
+      ],
+      "status": "Admitted outward deletion dismissed square · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-10.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "second ordinary Backspace",
+      "text": "Thepainter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "Thepainter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 1,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 3,
+              "end": 28
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 3,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 3,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-10",
+          "unit": 10,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-10.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-10",
+      "retiredIds": [
+        "open-11.1",
+        "open-11.2",
+        "close-12.1",
+        "close-12.2"
+      ],
+      "lastDelta": {
+        "revision": 1,
+        "splice": {
+          "at": 3,
+          "unit": 3,
+          "removed": " ",
+          "inserted": "",
+          "removedScalars": 1,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 1 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-10.1 · 141.4, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "round suffix",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "round",
+        "start": 7,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-14",
+          "unit": 7,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-14.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-14.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-15",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-15.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-15.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-13",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-13.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-13",
+      "retiredIds": [],
+      "status": "round presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-14.1 · 98.7, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 3,
+      "cursor": "default"
+    },
+    {
+      "name": "round inner Backspace dismiss",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 7,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 7,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 3
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-13",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-13.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-13",
+      "retiredIds": [
+        "open-14.1",
+        "open-14.2",
+        "close-15.1",
+        "close-15.2"
+      ],
+      "status": "Admitted outward deletion dismissed round · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-13.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "round word",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "round",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-17",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-17.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-17.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-18",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-18.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-18.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-16",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-16.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-16",
+      "retiredIds": [],
+      "status": "round presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-17.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "round inner closing Delete",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-16",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-16.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-16",
+      "retiredIds": [
+        "open-17.1",
+        "open-17.2",
+        "close-18.1",
+        "close-18.2"
+      ],
+      "status": "Admitted outward deletion dismissed round · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-16.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "round subsequent ordinary forward Delete",
+      "text": "The paintervisited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The paintervisited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 1,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 28
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-16",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-16.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-16",
+      "retiredIds": [
+        "open-17.1",
+        "open-17.2",
+        "close-18.1",
+        "close-18.2"
+      ],
+      "lastDelta": {
+        "revision": 1,
+        "splice": {
+          "at": 11,
+          "unit": 11,
+          "removed": " ",
+          "inserted": "",
+          "removedScalars": 1,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 1 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-16.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "independent label traversal",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 1,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 1,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-19",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-19.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-19",
+      "retiredIds": [],
+      "status": "Crossed complete label-19 at the same native gap.",
+      "lastEvent": "—",
+      "lastGeometry": "label-19.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "native insert inside authored Property",
+      "text": "The painterX visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painterX visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 1,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 30
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 12,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 12,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "round",
+        "start": 7,
+        "end": 12
+      },
+      "regions": [
+        {
+          "id": "open-21",
+          "unit": 7,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-21.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-21.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-22",
+          "unit": 12,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-22.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-22.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-20",
+          "unit": 12,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-20.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-20",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 1,
+        "splice": {
+          "at": 11,
+          "unit": 11,
+          "removed": "",
+          "inserted": "X",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 1 published.",
+      "lastEvent": "—",
+      "lastGeometry": "open-21.1 · 98.7, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 3,
+      "cursor": "default"
+    },
+    {
+      "name": "policy B exterior same gap",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 4,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 4,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-24",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-24.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-24.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-25",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-25.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-25.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-23",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-23.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-23",
+      "retiredIds": [],
+      "status": "Crossed complete open-24 at the same native gap.",
+      "lastEvent": "—",
+      "lastGeometry": "open-24.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "policy B strict outside retires",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 3,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 3,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 3
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-23",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-23.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-23",
+      "retiredIds": [
+        "open-24.1",
+        "open-24.2",
+        "close-25.1",
+        "close-25.2"
+      ],
+      "status": "Moved strictly outside source · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-23.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "exterior ordinary native edit retires",
+      "text": "The Zpainter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The Zpainter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 1,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 5,
+              "end": 30
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 5,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 5,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-26",
+          "unit": 12,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-26.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-26",
+      "retiredIds": [
+        "open-27.1",
+        "open-27.2",
+        "close-28.1",
+        "close-28.2"
+      ],
+      "lastDelta": {
+        "revision": 1,
+        "splice": {
+          "at": 4,
+          "unit": 4,
+          "removed": "",
+          "inserted": "Z",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 1 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-26.1 · 159.9, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "cross mark",
+      "text": "The Zpainter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The Zpainter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 1,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 5,
+              "end": 30
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 12,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 12,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 12
+      },
+      "regions": [
+        {
+          "id": "open-29",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-29.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-29.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-30",
+          "unit": 12,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-30.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-30.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-26",
+          "unit": 12,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-26.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-26",
+      "retiredIds": [
+        "open-27.1",
+        "open-27.2",
+        "close-28.1",
+        "close-28.2"
+      ],
+      "lastDelta": {
+        "revision": 1,
+        "splice": {
+          "at": 4,
+          "unit": 4,
+          "removed": "",
+          "inserted": "Z",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "square presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-29.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "marker click",
+      "text": "The Zpainter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The Zpainter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 1,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 5,
+              "end": 30
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 12,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 12,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 12
+      },
+      "regions": [
+        {
+          "id": "open-29",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-29.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-29.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-30",
+          "unit": 12,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-30.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-30.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-26",
+          "unit": 12,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-26.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-26",
+      "retiredIds": [
+        "open-27.1",
+        "open-27.2",
+        "close-28.1",
+        "close-28.2"
+      ],
+      "lastDelta": {
+        "revision": 1,
+        "splice": {
+          "at": 4,
+          "unit": 4,
+          "removed": "",
+          "inserted": "Z",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "square presentation opened; native Text and History unchanged.",
+      "lastEvent": "click · open-29.1",
+      "lastGeometry": "open-29.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "far marker before reflow",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.Florence",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.Florence",
+      "revision": 8,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 88,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 88,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 88
+      },
+      "regions": [
+        {
+          "id": "open-32",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-32.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-32.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-33",
+          "unit": 88,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-33.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-33.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-31",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-31.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-31",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 8,
+        "splice": {
+          "at": 87,
+          "unit": 87,
+          "removed": "",
+          "inserted": "e",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 8 published.",
+      "lastEvent": "pointerover · close-33.1",
+      "lastGeometry": "close-33.1 · 476.1, 62.3, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "marker reflow",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.Florence",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.Florence",
+      "revision": 8,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 88,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 88,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 80,
+        "end": 88
+      },
+      "regions": [
+        {
+          "id": "open-32",
+          "unit": 80,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-32.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-32.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-33",
+          "unit": 88,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-33.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-33.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-31",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-31.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-31",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 8,
+        "splice": {
+          "at": 87,
+          "unit": 87,
+          "removed": "",
+          "inserted": "e",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 8 published.",
+      "lastEvent": "pointerover · close-33.1",
+      "lastGeometry": "close-33.1 · 122.1, 207.5, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "controlled native gateway copy",
+      "copied": "e painter vi"
+    },
+    {
+      "name": "controlled marker-only copy",
+      "copied": "",
+      "collapsed": false,
+      "state": {
+        "anchor": {
+          "unit": 4,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 4,
+          "side": 1,
+          "interior": false
+        },
+        "collapsed": false
+      }
+    },
+    {
+      "name": "reverse directed native selection across markers",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 14,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 2,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": false
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 2
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-35",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-35.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-35.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-36",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-36.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-36.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-34",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-34.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-34",
+      "retiredIds": [],
+      "status": "Marker-only visual selection has no canonical clipboard extent.",
+      "lastEvent": "—",
+      "lastGeometry": "open-35.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "controlled transient marker interior before normalization",
+      "selection": {
+        "anchor": {
+          "unit": 4,
+          "side": 1,
+          "interior": true
+        },
+        "head": {
+          "unit": 4,
+          "side": 1,
+          "interior": true
+        },
+        "collapsed": true
+      }
+    },
+    {
+      "name": "transient marker normalized",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 4,
+          "side": 1,
+          "interior": false
+        },
+        "head": {
+          "unit": 4,
+          "side": 1,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-35",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-35.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-35.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-36",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-36.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-36.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-34",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-34.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-34",
+      "retiredIds": [],
+      "status": "Marker-only visual selection has no canonical clipboard extent.",
+      "lastEvent": "—",
+      "lastGeometry": "open-35.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "policy A exit dismiss",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 4,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 4,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-37",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-37.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-37",
+      "retiredIds": [
+        "open-38.1",
+        "open-38.2",
+        "close-39.1",
+        "close-39.2"
+      ],
+      "status": "Provisional A: exterior crossing · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-37.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "unmatched physical opener",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.[x",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.[x",
+      "revision": 2,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 82,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 53
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-40",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-40.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-40",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 2,
+        "splice": {
+          "at": 81,
+          "unit": 81,
+          "removed": "",
+          "inserted": "x",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 2 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-40.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "pending physical retained on focus withdrawal",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 51
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-41",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-41.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-41",
+      "retiredIds": [],
+      "recovery": "[",
+      "status": "Physical symbol retained for explicit recovery: [",
+      "lastEvent": "—",
+      "lastGeometry": "label-41.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "explicit physical recovery",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.[",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.[",
+      "revision": 1,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 81,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 52
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-41",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-41.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-41",
+      "retiredIds": [],
+      "lastDelta": {
+        "revision": 1,
+        "splice": {
+          "at": 80,
+          "unit": 80,
+          "removed": "",
+          "inserted": "[",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 1 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-41.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "typed then Escape",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "revision": 3,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 83,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 83,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 54
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-42",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-42.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-42",
+      "retiredIds": [
+        "open-43.1",
+        "open-43.2",
+        "close-44.1",
+        "close-44.2"
+      ],
+      "lastDelta": {
+        "revision": 3,
+        "splice": {
+          "at": 82,
+          "unit": 82,
+          "removed": "",
+          "inserted": "c",
+          "removedScalars": 0,
+          "insertedScalars": 1
+        },
+        "properties": []
+      },
+      "status": "Escape · effects retired; no native edit.",
+      "lastEvent": "—",
+      "lastGeometry": "label-42.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "undo typed phrase after dismissal",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 4,
+      "dirty": false,
+      "undo": false,
+      "redo": true,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 80,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 51
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-42",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-42.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-42",
+      "retiredIds": [
+        "open-43.1",
+        "open-43.2",
+        "close-44.1",
+        "close-44.2"
+      ],
+      "lastDelta": {
+        "revision": 4,
+        "splice": {
+          "at": 80,
+          "unit": 80,
+          "removed": "abc",
+          "inserted": "",
+          "removedScalars": 3,
+          "insertedScalars": 0
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 4 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-42.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "redo typed phrase after dismissal",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "revision": 5,
+      "dirty": true,
+      "undo": true,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 83,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 83,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 54
+      },
+      "active": null,
+      "regions": [
+        {
+          "id": "label-42",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-42.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-42",
+      "retiredIds": [
+        "open-43.1",
+        "open-43.2",
+        "close-44.1",
+        "close-44.2"
+      ],
+      "lastDelta": {
+        "revision": 5,
+        "splice": {
+          "at": 80,
+          "unit": 80,
+          "removed": "",
+          "inserted": "abc",
+          "removedScalars": 0,
+          "insertedScalars": 3
+        },
+        "properties": []
+      },
+      "status": "Native writer revision 5 published.",
+      "lastEvent": "—",
+      "lastGeometry": "label-42.1 · 146.7, 23.7, 4.0, 17.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "label independently retired",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-46",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-46.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-46.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-47",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-47.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-47.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "retiredIds": [
+        "label-45.1"
+      ],
+      "status": "square presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-46.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    },
+    {
+      "name": "label restored",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "projected": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "revision": 0,
+      "dirty": false,
+      "undo": false,
+      "redo": false,
+      "property": {
+        "id": 1,
+        "document": "document",
+        "owner": {
+          "kind": "block",
+          "block": "text"
+        },
+        "type": "core/bold@1",
+        "value": true,
+        "meta": {},
+        "order": 0,
+        "segments": [
+          {
+            "id": 1,
+            "block": "text",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 4,
+              "end": 29
+            }
+          }
+        ]
+      },
+      "selection": {
+        "anchor": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "head": {
+          "unit": 11,
+          "side": 0,
+          "interior": false
+        },
+        "collapsed": true
+      },
+      "rawSelection": {
+        "node": "#text",
+        "offset": 0
+      },
+      "active": {
+        "kind": "square",
+        "start": 4,
+        "end": 11
+      },
+      "regions": [
+        {
+          "id": "open-46",
+          "unit": 4,
+          "kind": "open",
+          "cells": [
+            {
+              "id": "open-46.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "open-46.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "close-47",
+          "unit": 11,
+          "kind": "close",
+          "cells": [
+            {
+              "id": "close-47.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            },
+            {
+              "id": "close-47.2",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        },
+        {
+          "id": "label-48",
+          "unit": 11,
+          "kind": "label",
+          "cells": [
+            {
+              "id": "label-48.1",
+              "ephemeral": true,
+              "canonicalIndex": false,
+              "connected": true
+            }
+          ]
+        }
+      ],
+      "label": "label-48",
+      "retiredIds": [
+        "label-45.1"
+      ],
+      "status": "square presentation opened; native Text and History unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "open-46.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "errors": [],
+      "highlightRanges": 2,
+      "cursor": "default"
+    }
+  ],
+  "errors": []
+}
