@@ -226,3 +226,106 @@ completion receipt distinct from ordinary V rebase and unrelated updates?
 Trace the complete path and report the real observed outcomes. If source
 or candidate authority needs new runtime contract beyond this scoped
 experiment, raise the specific decision.
+
+## ANSWER(Astra) [IS-SPEC-1] · exploratory return
+
+The smallest real admission seam is a registered experimental application
+participant in the existing application host, borrowing the Document
+Gateway's actual stored Resource client and the independently admitted
+Graph Gateway reader. The existing Cabinet resource service activates
+the single freshly seeded disposable Cabinet and verifies its actual
+native file binding. V's Text projection mounts the client lease, and its
+scoped frame captures the independently adjustable ACMS. The only
+framework-side adaptation is an experiment-only read-only lease forwarding
+view of III's existing native History content identity and replay
+availability. It uses the live-lease check and returns detached values;
+no native journal, checkpoint, writer grant or new replay command is
+conveyed. All other Chrysalis source retains the V working revision.
+
+Actual Enter captures the qualified current nominated Entity and displayed
+preferred name, page/nomination generations, originating lease/epoch,
+native scalar range/revision and extent intent. The current action
+calls existing resolveAuthoringEntity once through the real admitted
+reader. The exact action must still qualify after await. The checked
+publisher's writeInkRange uses the actual lease semantic dispatch for
+round or equal square; changed square uses the same publisher's existing
+lease.semantics.replaceAndAnnotate with captured source/revision/lifetime
+and typed qualified reference. The synchronous native publication is
+matched to the one selected dispatch and expected splice/created Property,
+then projected via the existing gateway. The changed receipt and actual
+Property range and target establish completion; owned pair alone retires.
+Ordinary V replay and unrelated publications retain their existing
+eligibility boundaries. Explicit Save uses the already delivered client
+and actual resource file owner; no fixture serializer.
+
+In the observed native Document, square over Florentine painter installed
+Leonardo da Vinci and qualified reference [13,30) in revision 3, Undo
+restored original wording and Properties, and Redo reinstalled the same
+reference. Round linked the second exact authored alias [58,76) with
+native caret elsewhere and no text splice; actual Undo/Redo removed and
+restored the reference. A third equal-name square wrote [90,107) as
+annotation-only. A genuine exact Entity HTTP response was held after
+the owner returned 200; while pending, duplicate Enter was DN and
+extent movement away/back withdrew that Selection without native
+mutation. Fresh explicit Selection against the delivered current source
+then succeeded. Ordinary outside editing/Undo preserved the unchanged
+query and current effect through actual leased native replay. One explicit
+acknowledged Save installed all three references in native JSON; cold
+reopen used the same owner and stored wording/ranges under a new lease
+epoch. No Graph mutation occurred during interaction.
+
+### Exact return pins and play
+
+- Verified accepted main `2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85`,
+  V review `458884d6ae76ab476d12545fb5526087758d1d42`, V tested source
+  `6d9600013c78103413de2a379f4b6525057586ed` and V artifact/evidence
+  `ad76d57233cad568d4d65599dc9f881356775dae`.
+- Exact import `bd4187a83f2109f7d4a7434c27ccb9b740e9ad81`, all seven
+  prior/supplied digests and add-path absence matched. Reconciled
+  architecture `ddd172f6f1729060c0bacc0b9068ee03206f4684`, pinned
+  in experiment `d7781063f45991e3489f00a05a695c7ac87d1c4d`.
+- [Tested source](https://github.com/argimenes/mutable-os/commit/f9b19fc7b8b23d7025f9170e085779340aac96ca)
+  `f9b19fc7b8b23d7025f9170e085779340aac96ca` on
+  `experiment/semanticon-ii-inline-scry-i`.
+- [Play launch recipe](https://github.com/argimenes/mutable-os/blob/f9b19fc7b8b23d7025f9170e085779340aac96ca/metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/launch.mjs).
+  From the specimen directory of the experiment run
+  `node --experimental-strip-types launch.mjs` and open its printed local
+  URL in Chrome. Each launch creates a fresh disposable Cabinet; Save .ink
+  and Reopen saved use its actual binding. Tested app.js SHA-256
+  `d8798df8f7d79d82fdbc005b0c0a28fc319e24668cb3ad16186a0fecb6ef6aca`;
+  index.html SHA-256
+  `8feab2159c748e73f9d2a06bdc5b4a9433e8bb8a3b14acc04db12933d9adc808`.
+- [Actual source correspondence and observations](https://github.com/argimenes/mutable-os/blob/1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d/metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/observations.md),
+  [browser snapshots](https://github.com/argimenes/mutable-os/blob/1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d/metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/walkthrough.json),
+  [acknowledged native file](https://github.com/argimenes/mutable-os/blob/1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d/metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/saved.ink)
+  and [play preview](https://github.com/argimenes/mutable-os/blob/1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d/metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-i/preview.png),
+  evidence revision `1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d`.
+
+19 matching observations, 19 native projection equals Text snapshots and
+zero native/page errors in headless Chrome 159.0.8154.112 on macOS. Real
+browser input with controlled initial range setup and one genuine held
+response, 9 actual Graph searches, 4 actual exact Entity reads, zero
+interactive Graph mutations and one explicit durable file replace. Initial
+12 Entity writes and two alias imports belonged exclusively to fixture
+establishment. The accepted reader is folded-only; Aa is unavailable.
+Physical OS shortcuts, OS IME/system clipboard, changed preferred-name
+race, nomination A→B→A race, broader live stock/peer authority, complete
+overlap and general work/retention bounds remain unobserved. Existing
+Chrysalis typecheck including independent declaration consumers passed.
+The true sensitive predicate, further actual production owner/lease
+design, Entity creation, literalisation, collapsed authoring and broader
+integration remain at their separate dispositions.
+
+[Semanticate return](response.smp). Stop for Iian's authorial play and
+architectural review. Human Approval II, production qualification,
+canonical adoption, merge and tags remain pending.
+
+## Glossary
+
+- [Cabinet](../../../../../ontology/glossary.md#concept-cabinet) — durable qualified native and Knowledge scope.
+- [Lease](../../../../../ontology/glossary.md#term-lease) — admitted revocable access to a native resource.
+- [Text gap](../../../../../ontology/glossary.md#term-text-gap) — Block-local native boundary, projected UTF-16 and authorial scalar units.
+- [Content token](../../../../../ontology/glossary.md#term-content-token) — restored native replay identity within a load.
+- ACMS — independently anchored autocomplete source extent.
+- Nomination — current eligible highlighted Entity; Selection — explicit authorial intent to act on it.
+- DN — consumed no-operation.
