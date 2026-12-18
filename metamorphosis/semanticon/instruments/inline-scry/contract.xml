@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Candidate obligations derived from intent.md IS-01..05.
      Not adopted; reconcile with existing assertions rather than duplicate them.
-     IS-06..08 are proposals, not new requirements. -->
+     IS-06..08 are proposals, not new requirements.
+     Reconciled inherited assertions: ModeScopedInputEligibility,
+     ScryProviderAndActivationIndependence, ScryQuerySelectionIndependence,
+     FaithfulReferenceAuthorship, InstrumentPresentationIndependence,
+     UncertainMutationContinuity and GraphGenerationScopedReadCoherence.
+     Residual candidate assertions are specific to the two Inline cadences.
+     Glossary. Captured invocation: ../../../ontology/glossary.md#term-captured-invocation.
+     Entity/Mention: ../../../ontology/glossary.md#concept-entity. -->
 <revision id="InlineScryCandidate" language="Semantica"
           version="0.3.1-experimental" baseline="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85">
   <assertion id="InlineScryIntentionalInvocation"
@@ -11,6 +18,7 @@
     <when>Fresh admitted user input supplies a recognised opening pair.</when>
     <ensures>Capture the selected source, historical word suffix or following word at its start, or an empty gap before whitespace or at block end. Place the ephemeral delimiter effects around it. Stored or replayed punctuation is not invocation authority.</ensures>
     <ensures>Mode-scoped eligibility governs nomination and action; ordinary unclaimed text editing remains native. Registration and session activation remain independent.</ensures>
+    <ensures>Provide approximately ten rows per eligible page labelled 1–9 and 0. Up/Down navigate, Ctrl with a row number nominates, Ctrl++ and Ctrl+- page, Ctrl+Shift+8 toggles the case policy, Enter confirms an eligible nomination, and Escape cancels. Pointer nomination and explicit confirmation follow the same owner admission. Bare number input remains ordinary native text. Nomination and confirmation remain distinct. Actual platform mapping awaits review.</ensures>
   </assertion>
   <assertion id="InlineScryLiteralCompletionIndependence"
       concerns="concept:DocumentSessionAuthority concept:OccurrencePresentation concept:InteractionModeAuthority"
@@ -18,6 +26,7 @@
     <scope>A bracket-mediated Inline Scry session with authorial Main Stream text.</scope>
     <when>The author explicitly types the matching closing pair at the applicable right boundary, confirms an eligible Entity, or cancels.</when>
     <ensures>Literal completion admits the delimiters as punctuation, preserving the intervening wording and annotations without installing an Entity reference. Entity confirmation instead admits the required square replacement or round link, as one native authorial completion, to the exact qualified Entity. Cancellation retires the ephemeral effect without removing the already authored phrase.</ensures>
+    <ensures>At the applicable right boundary a matching physical closer admits the literal outcome even when a live Entity nomination exists. The opening and closing punctuation are one coherent native action with the ordinary prior phrase History preserved. Confirming an Entity is independent of the literal gesture.</ensures>
     <ensures>Native source and Entity eligibility are rechecked where applicable; refusal does not install a partial effect. Save serialises only the canonical state and never implicitly confirms a nomination.</ensures>
   </assertion>
   <assertion id="InlineScryIndependentConsumer"

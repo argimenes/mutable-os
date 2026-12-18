@@ -2,7 +2,14 @@
 <!-- Candidate Semantica source; no register adoption or construction authority.
      ET-01 through ET-03 in intent.md express the intended meaning.
      ET-04 and ET-Q1 through ET-Q3 remain design questions.
-     Reconcile candidate IDs and typed references before adoption. -->
+     Candidate correspondence following reconciliation: CellCharacterAbstraction,
+     CellCoordinateContinuity, CharacterBoundaryCoherence and
+     SurvivingIdentityIndependentLifetime are existing adopted obligations.
+     The new requested effect membership and effect retirement are residual
+     candidate meaning. Review reuse of those existing assertions before
+     adoption; do not register equivalent duplicate obligations.
+     Glossary. Character/Cell/SPAN: ../../../ontology/glossary.md#concept-character.
+     Occurrence: ../../../ontology/glossary.md#term-occurrence. -->
 <revision id="EphemeralTextStreamCandidate" language="Semantica"
           version="0.3.1-experimental" baseline="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85">
   <assertion id="EphemeralTextCanonicalIndependence"
@@ -11,6 +18,7 @@
     <scope>Ephemeral Text Runs admitted into a mounted Text occurrence's Cell projection.</scope>
     <when>A run is created, displayed, receives input, changes placement, or retires.</when>
     <ensures>Its Cells are presentation-local and excluded from canonical text, authorial offsets, authored annotation extents, serialization and ordinary authorial History. They retain local Cell geometry and appropriate event participation.</ensures>
+    <ensures>Local event and geometry participation does not itself confer a native edit address. Mapping to an admitted native gap preserves the governing occurrence, position units and selection/IME authority.</ensures>
     <ensures>Canonical mutations remain independently admitted by the DocumentSessionAuthority.</ensures>
   </assertion>
   <assertion id="EphemeralTextRunRetirement"

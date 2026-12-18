@@ -23,3 +23,13 @@ The accepted baseline observed when preparing this package is [Scry Recovery II,
 - [Semanticate approval protocol](../semanticate/README.md)
 
 No new catalogue, duplicate IDs, global source manifest, compiler or migration is required for this pilot. A proposed contract can become adopted architectural source through the existing revision/register mechanism; establish that binding during reconciliation rather than maintaining competing authoritative copies. Keep original authorial intent and historical evidence at their actual revisions.
+
+## Pilot reconciliation
+
+The source findings and remaining human dispositions are recorded in the [Ephemeral Text Stream intent](editor/ephemeral-text-stream/intent.md), its [receipt and retirement behaviour](editor/ephemeral-text-stream/behaviour.alg.md), and the [Inline Scry intent](instruments/inline-scry/intent.md). All eight questions addressed to Astra have in-place answers. IS-Q4 and the consequential choices identified in those answers remain open for Sophia and Iian.
+
+Documentary checks resolve source links, validate XML structure and contract identifiers, and compare the presentation specimen with the current catalogue. Proposed roles and adapters remain documentary candidates. Canonical adoption, executable correspondence and qualification remain subject to the existing approval lifecycle. The pilot has exposed no need for a new authoring convention.
+
+## Glossary
+
+- [Revision](../ontology/glossary.md#term-revision) — identified state of an architectural or authored source, in this directory pinned to its Git commit.

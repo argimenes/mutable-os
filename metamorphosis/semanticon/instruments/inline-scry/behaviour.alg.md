@@ -50,6 +50,8 @@ Candidates(query, casePolicy, filters, cursor)
 
 A matching closer takes its own native text-intent route below. Any key not admitted by an active claim follows ordinary input, including bare numbers. Focus/IME/selection precedence and the single-provider registration contract remain applicable. Platform shortcut translation awaits IS-Q3. Existing [input arbitration](../../../semantica/revisions/contextual-claim-arbitration.xml) applies.
 
+Reconciliation: the present edition adapter refuses modified keys before scoped dispatch. The requested chords therefore remain semantic input interests awaiting an admitted physical route. Its registered provider and scoped activation machinery can be reused. The documentary drawer uses distinct highlighted and nominated state. `InlineCandidateRead` is a proposed correspondence to the existing canonical reader, whose page limit already permits ten rows; case-sensitive matching changes its owner predicate. The current catalogue has no `InlineDrawer`, `InlineCandidate` or other `Inline*` roles, and no root permission for the proposed Drawer. Its registered `FilterInput`, `StatusRegion` and `CommandButton` signatures and `KnowledgeCommitObservation` adapter are reused in the specimen. [Catalogue](../../../chrysalis-i/experiments/semantex-i/catalogue.json#L7) · [Drawer correspondence](presentation.stx) · [Source findings](intent.md)
+
 ## Completion — Iian's injection translated
 
 ~~~algorithmica
@@ -97,6 +99,8 @@ on Save(Document):
 
 AtomicInsertDelimiters denotes the desired native effect, **not** a known API. It must not replace the interior wording or incidentally discard annotations. Partial closer handling awaits IS-Q1. A refusal must not pretend to have committed.
 
+The proposed name stands for the owner gap identified in ET-Q3. At coincident native gaps ordinary insertion suffices for literal punctuation. Distinct gaps require approval of a single native admission and History representation. Current `Edit` publishes one primary splice. Compare an existing mark with include-at-end affinity to agree the meaning of ordinary rebase before designing this path. [ET-Q3](../../editor/ephemeral-text-stream/intent.md)
+
 ## Creation, temporal separation (proposed compact affordance, IS-07)
 
 ~~~algorithmica
@@ -111,3 +115,8 @@ UndoDocumentLink ⇏ DeleteCreatedEntity
 ~~~
 
 Use the pre-existing uncertain-mutation continuity/receipt ledger and narrow admitted caller grant. Do not depend on the mounted Scry Window; exact publication decision awaits IS-Q5.
+
+## Glossary
+
+- [Input frame](../../../ontology/glossary.md#term-input-frame) — scoped activation of an installed provider.
+- [Entity / Mention](../../../ontology/glossary.md#concept-entity) — independent referent and its native authored reference.

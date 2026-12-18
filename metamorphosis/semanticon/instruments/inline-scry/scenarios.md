@@ -21,3 +21,16 @@ These are expected behaviours and questions, not observed results or an authoris
 | S15 · Ephemeral group independence | Another presentation effect exists (e.g. a label); retire only Scry delimiters. | The other effect and all Main Stream Cells stay eligible. No requirement to construct labels in this slice. |
 
 Additional open discriminator: lone pending first opener or first closer followed by mismatch, IME, escape or source retirement. Specify the literal recovery policy after IS-Q1; don't silently drop physically entered text. Empty point immediate square completion without source text remains a proposed IS-08 scenario. Neither is treated as an already decided native API.
+
+Reconciliation extends the discriminators below. These are documentary scenarios for a later approved budget.
+
+| ID | Given / action | Expected |
+| --- | --- | --- |
+| S16 · Candidate identity across case/page | Ten folded matches precede a case-sensitive match on a later page. Nominate one of the initial results, toggle case. | The owner evaluates case before count and page, reports accurate coverage, invalidates the old cursor and nomination. Empty or unavailable coverage conveys no authority. |
+| S17 · Equal content and different authority | A peer edit changes the native source A→B→A while an exact read is outstanding. | Old capture and admission retire. Matching wording at the same gap still requires a fresh eligible capture and deliberate action. |
+| S18 · Two native punctuation gaps | Literal close a phrase containing an existing format mark, including a type with inclusion affinity at a seam. | One native edit preserves the interior identity, existing mark identity and approved endpoint policy. Undo removes only the inserted punctuation and replays that effect. Exact extent disposition at inclusion seams awaits the ET-Q3 decision. |
+
+## Glossary
+
+- [Witness](../../../ontology/glossary.md#term-witness) — an observed source/evidence record. These scenarios express proposed expectations.
+- [Text gap](../../../ontology/glossary.md#term-text-gap) — a native Block-local scalar boundary at the current eligible revision.

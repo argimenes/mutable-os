@@ -5,7 +5,13 @@
      correspondence review. No new input-claim grammar is proposed.
      In situ: native phrase and ephemeral delimiters remain outside the
      compact candidate drawer. No duplicate source heading or toolbar.
-     Numbered rows expose 1..9,0; candidate order comes from the owner page. -->
+     Numbered rows expose 1..9,0; candidate order comes from the owner page.
+     Reconciliation: InlineDrawer is a proposed root/child role. The registered
+     catalogue InstrumentPanel root has title and status, not an Inline anchor.
+     FilterInput, StatusRegion and CommandButton retain their catalogue types.
+     InlineCandidateRead is a proposed adapter to the existing KnowledgeReader.
+     Keep nomination distinct from the default or navigational highlight.
+     Glossary. Occurrence: ../../../ontology/glossary.md#term-occurrence. -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1" id="InlineScry"
     controller="InlineScryController" lifetime="InstrumentInstance">
   <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
@@ -32,7 +38,8 @@
         <stx:each source="controller.rows" as="row" key="identity">
           <InlineCandidate stx:bind-number="row.shortcutNumber"
               stx:bind-identity="row.identity" stx:bind-summary="row.summary"
-              stx:bind-highlighted="row.highlighted" stx:bind-onNominate="row.nominate"/>
+              stx:bind-highlighted="row.highlighted" stx:bind-nominated="row.nominated"
+              stx:bind-onNominate="row.nominate"/>
         </stx:each>
       </InlineCandidates>
       <InlinePageControls stx:bind-page="controller.pageInfo"
@@ -40,12 +47,20 @@
           stx:bind-caseSensitive="controller.caseSensitive" stx:bind-onToggleCase="controller.toggleCase"/>
       <StatusRegion stx:bind-status="controller.coverageAndAdmissionStatus"/>
       <InlineActions>
-        <CommandButton label="Link" stx:bind-enabled="controller.canComplete"
-            stx:bind-onRun="controller.confirmNomination"/>
+        <stx:when test="controller.isReplacement">
+          <CommandButton label="Replace and Link" stx:bind-enabled="controller.canComplete"
+              stx:bind-onRun="controller.confirmNomination"/>
+        </stx:when>
+        <stx:when test="controller.isPreserveWording">
+          <CommandButton label="Link" stx:bind-enabled="controller.canComplete"
+              stx:bind-onRun="controller.confirmNomination"/>
+        </stx:when>
         <CommandButton label="Create Entity…" stx:bind-enabled="controller.canOpenCreation"
             stx:bind-onRun="controller.openCreation"/>
         <CommandButton label="Edit search" stx:bind-enabled="controller.canEditQuery"
             stx:bind-onRun="controller.enterIndependentQuery"/>
+        <CommandButton label="Cancel" stx:bind-enabled="controller.canCancel"
+            stx:bind-onRun="controller.cancel"/>
         <stx:when test="controller.editingIndependentQuery">
           <CommandButton label="Follow source" stx:bind-enabled="controller.canResumeFollowing"
               stx:bind-onRun="controller.resumeFollowing"/>
