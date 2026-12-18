@@ -162,7 +162,7 @@ on DeleteIntent(direction, selection, inputContext):
 Distinguish physical direction from logical forwards/backwards under the actual
 editor's writing-direction policy; the initial specimen can use left-to-right
 text, with bidi behaviour untested. ET-12 applies the legal-position rule to
-Shift-extended selections, pointer drag and other selection modalities alike.
+Shift-extended selections when the gesture retains native selection authority, pointer drag and other selection modalities alike. Under IS-13–15, eligible ACM claims Shift+horizontal for ACMS instead.
 Do not turn a nonempty selection into an implicit mode-deletion gesture. Marker-only visual selection must not create a native
 range. No requirement to invent one DOM Text node per canonical scalar. The
 candidate empty Text slot is a possible admitted native run, not an authored
@@ -264,6 +264,55 @@ ambiguity and smallest gap. Unrelated/peer or stale publications are still not
 authority for arbitrary capture renewal.
 
 PROPOSE [ET-D1-visual-sides] The [native-backed Ephemeral Cells II observation](specimens/ephemeral-cells-ii/brief.md#native-backed-exploratory-observations) shows that an experimental cluster of indivisible region shells and mapped empty DOM Text slots external to RunDirectory can preserve native UTF-16 weights and expose real visual side ordinals at one gap in Chrome. The unchanged native owner and History accept ordinary edits; clustered child shape, marker-skipping native siblings, barrier-aware run merging, affected-anchor rebasing and split authored Range geometry were the adapted presentation seams. An actual registered input-mode offer consumed outward inner-seam deletion with zero native revision. This refines the proposed presentation correspondence, with current browser marker-interior normalization, native composition, bidi and stock edition/lease integration still requiring design/evidence. It grants no production construction or qualification. The A/B policies were historical experiments. Iteration III's explicit disposition supersedes both; never treat the old options as current intent.
+
+PROPOSE [ET-D1-independent-replay-correspondence] The [Ephemeral Cells III native observations](specimens/ephemeral-cells-iii/brief.md#actual-observations) demonstrate the unified directed selection installer, real pointer hit adaptation, independently anchored pair through seven seam affinities and actual native grouped History replay. To obtain proof beyond the existing Receipt revision/selection, the isolated experiment reads the existing journal content identity, binds an exact gateway admission/publication/receipt and retains bounded live-effect-local anchor and side images. The native History entries and writer remain authoritative and unchanged. In the III observation a replay predating capture at a seam had no original effect-relative side evidence; the real replay completed and the capture was retired. ET-16 now authorises exterior placement when genuine pre-effect origin and preservation of wording establish a unique affinity. An actual owner/lease-scoped receipt and retention policy for this correspondence are still design questions. No production adoption follows from the fixture.
+
+## Deliberate anchor relocation and historical affinity · IV
+
+ET-16–18 refine the replay and placement law; consumer policy (such as word
+navigation) stays separate from Ephemeral Text. Candidate API names describe
+meaning, not established production methods.
+
+~~~algorithmica
+procedure RelocateRun(effect, run, destination, currentOccurrence):
+  require Current(effect, run, occurrence) and Owns(effect, run)
+  require destination is a legal native gap for that occurrence
+  if destination == run.gap: return DN
+  require destination preserves the consumer's valid range
+  selection = CurrentDirectedNativeSelection()
+  bind run to destination; preserve existing effect/run identity
+  renew presentation range intent and applicable replay correspondence
+  reproject affected seam clusters
+  preserve selection.anchor.nativeGap, selection.head.nativeGap, direction
+  retain eligible relative sides or resolve legal positions at those same gaps
+  // no writer dispatch, no native revision, no History entry, no Standoff edit
+  return Relocated
+
+procedure RebaseOnExactHistoryReceipt(effect, receipt):
+  require current effect and admitted exact native replay
+  if applicable correspondence proves current range affiliation:
+    use that correspondence // not merely equal content or old range image
+  else if unambiguous exact native splice:
+    rebase current anchors by that splice
+  else if proven operation predates effect and is seam insertion:
+    choose uniquely eligible exterior affiliation preserving captured wording
+    // nonempty [s,e): at s shift both; at e keep both
+  else:
+    report unresolved affiliation; apply ordinary eligibility/retirement
+  // the native replay itself has already remained authoritative
+~~~
+
+No need to expose the journal's private content tokens as a general writer
+authority. The III map's bounded live-effect images are experiment evidence,
+not a prescribed 128-entry production policy. Repositioning must not leave
+earlier same-content images silently eligible for a *different* current range;
+check adjustment and replay together. Where genuinely pre-capture origin is
+proven, the approved exterior rule applies whether redone or undone, but it is
+not a fallback for missing evidence of a subsequent interior/exterior gesture.
+A pair that has been contracted deliberately to an empty range remains live.
+
+The consumer decides what range and operation are valid. Neither the native
+owner nor the generic renderer needs a Scry query or a word-navigation mode.
 
 ## Native literalisation
 

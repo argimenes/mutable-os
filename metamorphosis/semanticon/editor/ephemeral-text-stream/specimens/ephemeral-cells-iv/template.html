@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Glossary: ../../../../../ontology/glossary.md#term-occurrence (mounted view); #term-text-gap (canonical scalar boundary); #term-revision (native owner revision). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ephemeral Cells III</title>
+<style>
+:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color:#233b38; background:#f4f6f3; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1120px; margin:0 auto; padding:42px 26px; }
+header { margin-bottom:26px; }
+h1 { margin:0 0 6px; font: 600 32px/1.2 Georgia, serif; }
+h2 { font-size:15px; font-weight:650; margin:0 0 14px; }
+p { margin:7px 0; }
+.subtle { color:#536b64; font-size:14px; }
+.layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; align-items:start; }
+.card { background:#fff; border:1px solid #d6e1d9; border-radius:12px; padding:22px; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:20px; }
+button { border:1px solid #aec9be; border-radius:6px; padding:7px 12px; background:#f4f8f5; color:#254a41; font:inherit; font-size:13px; cursor:pointer; }
+button:hover { background:#e8f1eb; }
+button:focus-visible, input:focus-visible { outline:2px solid #006d62; outline-offset:3px; }
+label { display:inline-flex; align-items:center; gap:6px; font-size:13px; }
+input[type=range] { width:95px; accent-color:#20786c; }
+input[type=checkbox] { accent-color:#20786c; }
+.stage { position:relative; width:100%; max-width:100%; min-width:0; }
+#editor { min-height:152px; outline:none; border:1px solid #c6d5cc; border-radius:8px; padding:20px; font:22px/1.65 Georgia,serif; color:#263d37; background:#fbfcfa; white-space:pre-wrap; overflow-wrap:anywhere; caret-color:#006d62; }
+::highlight(native-authored) { background:#f0dda8; color:#283a35; }
+#editor:focus { border-color:#3c9380; box-shadow:0 0 0 2px #d8eee6; }
+.ephemeral-region { white-space:nowrap; }
+.marker { display:inline; color:#6c8580; background:#e9f2ef; border-radius:2px; user-select:none; cursor:default; }
+.marker.label { color:#805a35; background:#f6eada; font:600 .65em/1 system-ui,sans-serif; vertical-align:super; }
+.marker.pending { background:#fff0d0; color:#93671c; }
+.marker:hover { color:#256d61; background:#d2ebe3; }
+.ephemeral-region.whole-selected .marker { background:#b8d8ca; color:#275c50; }
+#overlay { position:absolute; inset:0; pointer-events:none; overflow:visible; }
+#status { min-height:44px; border-top:1px solid #e2eae4; margin-top:20px; padding-top:12px; font-size:13px; color:#3b5c51; }
+.panel dl { margin:0; display:grid; grid-template-columns:96px 1fr; gap:9px 12px; font-size:13px; }
+dt { color:#5d706a; } dd { margin:0; overflow-wrap:anywhere; }
+#canonical { white-space:pre-wrap; font:15px/1.5 ui-monospace,monospace; background:#f2f6f2; border-radius:6px; padding:10px; min-height:45px; margin:0 0 16px; }
+#runs { width:100%; font-size:12px; border-collapse:collapse; table-layout:fixed; margin-top:14px; }
+#runs th { text-align:left; font-weight:550; color:#577168; }
+#runs th,#runs td { border-bottom:1px solid #e7ede8; padding:6px 5px; overflow-wrap:anywhere; white-space:pre-wrap; }
+#runs th:first-child { width:42%; }
+#runs tr.ephemeral { background:#edf5f1; }
+details { color:#546a61; font-size:12px; margin-top:18px; }
+kbd { font:12px ui-monospace,monospace; background:#eaf0eb; border-radius:4px; padding:2px 4px; }
+.instructions { margin-top:18px; font-size:13px; color:#4a645b; }
+@media(max-width:760px) { main {padding:22px 12px} .layout {grid-template-columns:1fr} .card {padding:16px} }
+</style>
+</head>
+<body>
+<main>
+<header><h1>Ephemeral Cells III</h1><p class="subtle">Native Chrysalis editor · exploratory adaptation</p></header>
+<div class="layout">
+<section class="card">
+<h2>Editable text</h2>
+<div class="controls">
+<button id="end">Move to end</button>
+<button id="reset">Reset fixture</button>
+<button id="start">Move to start</button>
+<button id="undo">Undo</button><button id="redo">Redo</button>
+<button id="retire">Dismiss pair</button>
+<button id="recover" hidden>Recover physical symbol</button>
+<label><input id="label" type="checkbox" checked>Independent footnote</label>
+<label><input id="drawing" type="checkbox" checked>SVG marker outline</label>
+<label>Width <input id="width" type="range" min="40" max="100" value="100"></label>
+</div>
+<div id="stage" class="stage">
+<div id="editor" contenteditable="plaintext-only" role="textbox" aria-label="Editable text specimen" aria-multiline="true" spellcheck="false" autocorrect="off" autocapitalize="off"></div>
+<svg id="overlay" aria-hidden="true"><rect id="outline" fill="none" stroke="#247e6e" stroke-width="1.3" rx="2" visibility="hidden"/></svg>
+</div>
+<div id="status" role="status">Place the caret and type an opening pair.</div>
+<div class="instructions">
+<p>Type <kbd>[[</kbd> or <kbd>((</kbd> before a word, inside a word, or at the end. Type ordinary text. Arrow across a whole marker run. Hover or click a marker to inspect it.</p>
+<p>Use <kbd>Backspace</kbd> at the inner opening side or <kbd>Delete</kbd> at the inner closing side to dismiss. Try native Undo and Redo. Move, Shift-select or drag outside the captured native region; the pair stays anchored. Undo and Redo keep live effects.</p>
+<p>Text, authored Property and History use the real Chrysalis owner. Literal close and Entity completion are outside this specimen. OS IME and platform-specific navigation are unqualified.</p>
+</div>
+</section>
+<aside class="card panel">
+<h2>Canonical native Text</h2>
+<pre id="canonical"></pre>
+<dl>
+<dt>Selection</dt><dd id="selection">—</dd>
+<dt>Captured NR</dt><dd id="active">—</dd>
+<dt>Phrase changes</dt><dd id="phrase">—</dd>
+<dt>Last event</dt><dd id="event">—</dd>
+<dt>Geometry</dt><dd id="geometry">—</dd>
+<dt>Filtered text</dt><dd id="filtered">—</dd>
+<dt>History</dt><dd id="edits">—</dd>
+<dt>Property</dt><dd id="property">—</dd>
+<dt>Native Cell</dt><dd id="native-cell">—</dd>
+</dl>
+<h2 style="margin-top:22px;margin-bottom:0">Mounted runs and Cells</h2>
+<table id="runs"><thead><tr><th>Value / identity</th><th>isEphemeral</th><th>Canonical index</th></tr></thead><tbody></tbody></table>
+<details><summary>Experiment provenance and limits</summary>
+<p>Architectural source: <a href="https://github.com/argimenes/mutable-os/commit/23a0e3cdf496895d50157466a19041f23d6e2e9d">23a0e3cd</a>. This portable artifact bundles the real Chrysalis Text and Standoff writer, native History, weighted HTML projection and gateway with isolated experimental region, selection and replay correspondence adaptations. No Cabinet, Graph or user files are accessed.</p>
+<p>Canonical positions displayed are zero-based Unicode scalar indices. DOM and internal edit ranges use UTF-16 gaps. Geometry is CSS pixels relative to this specimen’s stage. Native runs are displayed as runs; one sparse Cell identity is inspected at the current scalar.</p>
+</details>
+</aside>
+</div>
+</main>
+<!-- SPECIMEN_BUNDLE -->
+</body>
+</html>

@@ -17,6 +17,7 @@ on FreshEligibleAuthorialOpener(pair, occurrence, directedSelection):
     session.effect = EphemeralEffect(
       opening run(pair) at source.start, before source,
       closing run(matching(pair)) at source.end, after source)
+    session.ACMSU = Word
     session.query = NativeText(source)
     set caret/selection within source under native selection contract
     show compact candidates as query becomes meaningful
@@ -32,14 +33,17 @@ Eligible(inputClaim, event) iff
   ∧ Active(session.frame, actual channel context)
   ∧ Current(session.capture)
   ∧ Applies(inputClaim, event, current presentation selection)
-  // a live session is not a blanket input claim; see IS-13
+  // declared ACM claims apply in eligible originating Block/main Drawer; see IS-13–18
 
 Up / Down        → navigate and nominate the reached eligible candidate
 Ctrl+1 .. Ctrl+9 → nominate corresponding current row
 Ctrl+0           → nominate tenth row
 Ctrl++ / Ctrl+-  → next / previous eligible page
 Ctrl+Shift+8     → toggle case-sensitive lookup; reset page
-Enter            → confirm eligible nomination
+Enter            → confirm eligible nomination, otherwise DN; always consumed when claimed
+Shift+Right / Command+Equals → EXTEND_ACMS
+Shift+Left  / Command+Minus  → RETRACT_ACMS
+Tab              → TOGGLE_ACMSU
 Escape           → retire interaction; preserve Main Stream
 Ongoing native typing → native edit; renew capture only on proven local receipt
 
@@ -223,8 +227,8 @@ caret-bound retirement and Undo/Redo withdrawal draft.
 Preserve the existing owned Drawer and occurrence focus/lease boundary; this
 decision is for free navigation and editing in the originating Block, not a
 blanket claim over other editing surfaces. Link/replace commands remain the
-publisher's narrowly checked native writer. See [ET-15](../../editor/ephemeral-text-stream/intent.md)
-for the replay/affinity question.
+publisher's narrowly checked native writer. See [ET-15–18](../../editor/ephemeral-text-stream/intent.md#iteration-iv--explicit-range-adjustment-and-historical-affinity)
+for replay/affinity, including proven pre-capture exterior placement and current range intent.
 
 Use [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L43) and [exact semantic admission](../../../chrysalis-i/mutable/semantic-authoring.mjs) for the qualified Entity read; compare current preferred name with the explicitly displayed replacement name as in Phase II. Capture an immutable action containing source generation, nominated Entity identity, observed preferred name and confirmation token before awaiting. If a name changes, show the new value and require new confirmation. Square nonempty calls the existing native combined replacement/annotation, identical wording uses typed annotation-only, empty square calls ET-D3, round nonempty calls the typed Link. Round empty disables confirm. At final admission recheck mount, epoch, revision, source generation, reader lifetime and declared grants after external validators. Use the real native Receipt as the success boundary, then retire effects, query interests and frame. On refusal retain eligible correction; on revoked source or installation fault report meaningful refusal, never claim success. Undo/Redo and manual Save/reopen use existing native History/persistence. Receipt settlement never makes Save implicit.
 
@@ -262,22 +266,95 @@ can move freely in the originating Native Text Block. Retain the independently
 anchored mode, and offer contextual gestures only when their target and input
 scope are eligible. In particular outside native typing, Delete, Arrow and
 selection actions remain ordinary native operations unless a specifically
-eligible effect policy claims them. Escape and actual inner-seam outward
+eligible effect policy claims them. IS-13–17 claim Enter and Shift+horizontal
+throughout the eligible originating Block or owned main Drawer, including outside ACMS. Escape and actual inner-seam outward
 deletion retain explicit dismissal semantics. No automatic dismissal on
 same-gap or strictly-outside movement. See IS-11–13 and the
 [Ephemeral Cells III specimen](../../editor/ephemeral-text-stream/specimens/ephemeral-cells-iii/brief.md).
 
 ## Scoped physical input
 
-PROPOSE [IS-D3] Extend [OccurrenceKey](../../../chrysalis-i/extensions/edition-ports.mts#L108) with an opt-in narrow physical chord packet (key, code, Ctrl, Shift, repeat), only when the registered Inline frame advertises the specified gestures. Keep other borrowers' existing unmodified packet and filter. At [edition route](../../../chrysalis-i/extensions/occurrence-input.mts), verify current surface or the owned Drawer focus, exact frame eligibility, no defaultPrevented, no composing/229/AltGraph/dead-key, no Alt or Meta. Use actual Control, not the shell's combined Mod. Recognise Ctrl+digit with no Shift (row identity 1–9,0; keypad digits when NumLock yields a digit), Ctrl+plus by key `+` (Shift allowed, includes keypad Add), Ctrl+minus by key `-` (including keypad Subtract), and Ctrl+Shift with physical Digit8 on the main row (regardless of the emitted asterisk). Do not reinterpret Cmd or ambiguous dead keys; consume only admitted gestures and only the active frame. Repeated navigation/page may proceed at bounded latest-intent cadence; nomination, toggle, completion and creation are non-repeating. Deliberate Up/Down moves highlight and nominates the reached eligible qualified row; click or Ctrl+number also nominates. Automatic initial highlight or result arrival does not nominate. Enter confirms only current deliberate nomination, else leaves native behaviour unless the focused Drawer command has ordinary Enter activation. For Iteration III, positional claims must distinguish eligible source interior/owned Drawer from ordinary editing outside the capture (IS-13); do not claim outside editing keys solely because the mode is alive. Escape explicitly cancels in the eligible Block/Drawer, with pending retention. Bare numbers and punctuation delegate. Browser/OS reserved keys that never reach the application cannot be claimed; pointer page/toggle/nomination/confirm affordances remain equivalent. Verify physical host routing and conflict with shell zoom on the production host. No borrowed listener on inactive modes.
+PROPOSE [IS-D3] Extend the existing scoped [OccurrenceKey](../../../chrysalis-i/extensions/edition-ports.mts#L108) with a narrow opt-in physical chord packet (key, code, Ctrl, Meta, Shift, repeat) for advertised Inline gestures; preserve other borrowers' existing dispatch and filters. Verify the actual active context, originating Text Block or owned eligible main Drawer, mode/occurrence/capture grant, no defaultPrevented, composing/229/AltGraph/dead key or conflicting Alt/Control/Meta modifiers. A nested input context may own its own gestures. Use physical Ctrl distinctly from Meta, not the shell's combined Mod. Recognise Ctrl+digit with no Shift (1–9,0; keypad when appropriate), Ctrl+plus (Shift allowed, keypad Add), Ctrl+equals, Ctrl+minus (incl. keypad Subtract) and Ctrl+Shift+Digit8 on the main row, as prior approved repertoire; Meta+= (Command+ in user terminology; test delivered + variant) and Meta+- invoke ACMS extension/retraction instead, as do Shift+Right/Left without other modifiers. Tab without modifiers toggles ACMSU, Up/Down navigate and deliberately nominate, Enter confirms current deliberate eligible nomination or DN, Escape dismisses. Consume handled and DN claimed gestures exactly once before competing native/shell behaviour. No automatic Enter pass-through or split within eligible ACM. Bare digits/punctuation, unclaimed navigation and ordinary native input delegate. Maintain deliberate nomination separate from default highlight. Navigation can repeat at bounded cadence; toggle and confirmation are non-repeating, with repeat consumed while their claim is active. Respect actual browser/OS precedence: a chord not delivered to the application cannot be claimed; report specific limitation and test explicit pointer equivalents. No global listener hijack, duplicate per-mount registration or claim across unrelated contexts. Preserve ordinary host shortcuts outside the ACM frame.
+
+## Independent ACMS operations · IV
+
+~~~algorithmica
+ACMS = [LECB, RECB) // exact admitted native gaps in originating Text Block
+ACMSU = Word | Character // initially Word per activation
+DN = HandledWithoutChange
+
+on eligible ACM.Input(chord):
+  match chord:
+    Shift+Right | Command+Equals: return EXTEND_ACMS()
+    Shift+Left  | Command+Minus:  return RETRACT_ACMS()
+    Tab:                          return TOGGLE_ACMSU()
+    Enter:
+      if repeat or !EligibleDeliberateNomination(currentPage, ACMS):
+        return DN
+      return ConfirmCurrentNomination() // exact checked source, existing command
+    otherwise:
+      use declared ACM claim or delegate ordinary input
+
+procedure EXTEND_ACMS():
+  b = NextBoundary(NativeBlock, RECB, ACMSU)
+  if b is absent: return DN
+  return SET_RECB(b)
+
+procedure RETRACT_ACMS():
+  if RECB == LECB: return DN
+  b = PreviousBoundary(NativeBlock, RECB, ACMSU)
+  return SET_RECB(max(LECB, b ?? LECB))
+
+procedure TOGGLE_ACMSU():
+  ACMSU = (ACMSU == Word ? Character : Word)
+  update unit indicator only; return Handled
+
+procedure SET_RECB(target):
+  if target == RECB or !EligibleNativeGap(target) or target < LECB: return DN
+  outcome = RelocateRun(effect, closingRun, target, occurrence)
+  if outcome != Relocated: return outcome // no native fallthrough
+  renew ACMS/source intent; invalidate outstanding exact confirmation
+  withdraw nomination if in independent-query mode // preserve existing source-change policy
+  if followsSource:
+    phrase = ReadNativeRange(LECB, target)
+    if EffectiveQueryIntent(phrase, filters, casePolicy) differs:
+      withdraw stale results/nomination; start first page of new query
+  else:
+    keep independently entered query (never overwrite its wording)
+  return Handled
+~~~
+
+Word is the strictly next/previous word-end, so from a boundary extension
+advances to the next word end, including intervening whitespace; from inside a
+word extension reaches its end. No further word end means DN, even with
+trailing whitespace. Retraction clamps to the left seam when no earlier end
+lies within ACMS. Character uses legal native logical-character positions
+(grapheme-aware as established by the editor), including whitespace. Native
+scalar and UTF-16 mapping stays with the actual native owner; no markers,
+geometry scans or per-glyph DOM walks are needed by logical segmentation itself.
+Verify and reuse the word/Cell Run facility recovered for the word-responsive
+Annotation Dial, in particular the existing [segmentLogicalWords](../../../chrysalis-i/html/cell-runs.ts)
+primitive if its logical result avoids unnecessary layout measurement. No new general segmenter or
+separate canonical Cell store is prescribed.
+
+Both variants use the same operations. ACMS differs from native directed
+selection, and may be empty or away from the caret. Preserve native selection
+endpoints through projection relocation under [ET-17](../../editor/ephemeral-text-stream/intent.md).
+The currently active range intent qualifies any native replay correspondence
+(ET-18); do not restore older range images merely because native History visits
+an old content state. IS-16's confirmation for empty square/round retains
+IS-08 variant eligibility. In IV a small disposable local reader and
+non-writing confirmation sink demonstrate input arbitration and nomination;
+actual Graph search and native Entity annotation/replace remain deferred.
+
 
 ## Canonical case policy and query cadence
 
 PROPOSE [IS-D4] Add optional `casePolicy: 'folded' | 'sensitive'` to the existing `KnowledgeQuery.canonical` clause. Omission preserves Phase II's folded default. Validate enum and pass it through [Cabinet host](../../../chrysalis-i/host/cabinet-knowledge.mjs#L130) to [canonicalEntityPage](../../../../src/knowledge-sqlite/cardex-query.mjs#L49). For sensitive mode, use a connection-local deterministic scalar NFKC function (case preserving) applied to the original Name and curated/imported Alias values, with bound NFKC-normalised query. For exact use binary equality, for Contains use SQLite `instr(normalizedValue, boundPhrase) > 0` (literal, no LIKE wildcard/case folding). Register the function once on the existing opened Knowledge connection, or first sensitive read if the foundation wrapper owns the registration; no database schema change. Do not modify authored values or folded keys. The same predicate must determine matchingName, returned matching Alias, WHERE, count and later pages in the existing read snapshot. Preserve stable order by folded name key and GUID, which is independent of case eligibility. Include the case policy in cursor signature with the existing connection/revision, field/match/sort/page limit/constraint and phrase. Changing case resets offset/cursor and nomination. Existing folded SQL remains unchanged.
 
-The read can scan candidate Name/Alias values in the Cabinet for case-sensitive Contains or Exact, because the folded index does not establish case-sensitive NFKC equivalence. This is a disclosed owner-side cost, not per-keystroke local work. No new sensitive index or copy of the corpus. Count/page and returned matching forms share the same predicate/snapshot; limit is 10, with existing 220-unit description and one matched Alias. Use existing bounded query validation (1000 UTF-16 units) and detached qualified record/continuation. An empty or blank source has no issued query (not an unfiltered Cabinet request). Following the source requires at most the bounded phrase read when query is eligible; if its UTF-16 extent exceeds the bound, show explicit independent-query entry, clear old results and avoid repeatedly reading a giant phrase. No substring truncation that changes search meaning. Explicit independent query remains editable and has equivalent limit. Native phrase editing while independent query is active invalidates nomination and source confirmation but does not send another search for unchanged query unless Graph or query intent actually changed.
+The read can scan candidate Name/Alias values in the Cabinet for case-sensitive Contains or Exact, because the folded index does not establish case-sensitive NFKC equivalence. This is a disclosed owner-side cost, not per-keystroke local work. No new sensitive index or copy of the corpus. Count/page and returned matching forms share the same predicate/snapshot; limit is 10, with existing 220-unit description and one matched Alias. Use existing bounded query validation (1000 UTF-16 units) and detached qualified record/continuation. An empty or blank source has no issued query (not an unfiltered Cabinet request). Following the source requires at most the bounded phrase read when query is eligible; if its UTF-16 extent exceeds the bound, show explicit independent-query entry, clear old results and avoid repeatedly reading a giant phrase. No substring truncation that changes search meaning. Explicit independent query remains editable and has equivalent limit. Native phrase editing or deliberate ACMS adjustment while independent query is active invalidates nomination and source confirmation but does not send another search for unchanged query unless Graph or query intent actually changed.
 
-PROPOSE [IS-D5] The controller admits mode defaults Name-or-alias, Contains, folded, order by name, ten results. One latest-intent read per active session, using existing pinned Knowledge transport, cancellation and Graph commit observation. Coalesce bursts after the source revision receipt with a proposed 120 ms idle delay (unmeasured interaction choice); immediate page/toggle/explicit query confirmation clears pending delay. A new read aborts obsolete work where supported, older responses drop on generation mismatch, and data changes restart at first page. A slow synchronous SQL execution may not itself be interruptible, so defer any queued newest request until prior dispatch settles and keep at most one pending latest request, never a queue per character. Query work remains off the native event stack. Compare Cabinet growth and Graph read duration before/after; if sensitive-mode scan creates material contention, return evidence for an index or read-scheduling design decision rather than silently amplify work. Candidate rows and page tokens remain bounded; no resident corpus, new persistence, or unrelated editor snapshots.
+PROPOSE [IS-D5] The controller admits mode defaults Name-or-alias, Contains, folded, order by name, ten results. One latest-intent read per active session, using existing pinned Knowledge transport, cancellation and Graph commit observation. Coalesce changes to eligible query intent following a confirmed local receipt with a proposed 120 ms idle delay (unmeasured interaction choice); immediate page/toggle/explicit query confirmation clears pending delay. A new read aborts obsolete work where supported, older responses drop on generation mismatch, and data changes restart at first page. A slow synchronous SQL execution may not itself be interruptible, so defer any queued newest request until prior dispatch settles and keep at most one pending latest request, never a queue per character. Query work remains off the native event stack. Compare Cabinet growth and Graph read duration before/after; if sensitive-mode scan creates material contention, return evidence for an index or read-scheduling design decision rather than silently amplify work. Candidate rows and page tokens remain bounded; no resident corpus, new persistence, or unrelated editor snapshots.
 
 ## Compact helper and creation caller
 
@@ -310,7 +387,7 @@ Baseline source observations are linked above. The following table is the propos
 | --- | --- |
 | T0 · Fresh key | Trusted browser `beforeinput` → HTML native gateway → installed edition provider, exact UTF-16 target converted to scalar gaps and revision. First reservation is local. No Document transaction, Graph request or file I/O. |
 | T1 · Pair | Next eligible packet → publisher capture, native selection, effect run identities, exact source/epoch. Mounted projection installs the four noncanonical glyphs and schedules demand in shared Measure/Paint. Caret is usable immediately. Helper offer pins publication and starts through existing Application launcher. |
-| T2 · Ordinary input | Gateway → native Editor dispatch using local token → Core prepares one splice and publishes installed owner revision → occurrence patches native runs and renews marker/capture only after exact receipt. Dirty and History update ordinarily. Following-source query reads bounded phrase and queues latest eligible intent. Independent query updates controller text only. |
+| T2 · Ordinary input | Gateway → native Editor dispatch using local token → Core prepares one splice and publishes installed owner revision → occurrence patches native runs and renews marker/capture only after exact receipt. Dirty and History update ordinarily. If the admitted native edit actually affects the captured wording, refresh the bounded phrase observation; queue a search only if the following query changes. Preserve eligible query/page observations through positional rebase or unchanged wording. Independent query updates controller text only. |
 | T3 · Page | Helper → pinned KnowledgeReader → Graph Gateway transport → Cabinet host bound SQL read transaction → bounded detached page, coverage and qualified keys. Source/page generation fences delivery. Frame publishes compact anchored rows using measured geometry; result does not nominate. |
 | T4 · Nominate/confirm | Up/Down, Ctrl+number or pointer produces deliberate current qualified selection. Enter/action captures exact source, choice and preferred-name observation. Await exact Graph read; source remains editable. Upon matching receipt recheck publisher capture and native authoring grant, call existing or ET-D3 native writer. Both edits and failure are governed by the checked owner. |
 | T5 · Literal alternative | Matching physical closer → publisher → ET-D2 checked compound prepare/install/publish → exact Receipt, one History entry and both canonical delimiter pairs, no new Mention. No Graph read required. Native projection consumes a single coherent publication and retires marker effects. |
