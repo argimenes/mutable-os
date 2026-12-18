@@ -1,22 +1,36 @@
 # Algorithmica · Ephemeral Text Stream
 
-Status: proposed implementation design for Human Approval II (SEMANTICON-I-002). ET-01–03 and the human dispositions govern the outcome. The contracts below are proposed amendments to the named existing owners.
+Status: proposed implementation design (SEMANTICON-I-002), paused before Human Approval II for Architectural Code refinement and the [Ephemeral Cells specimen](specimens/ephemeral-cells-i/brief.md). ET-01–03 and the human dispositions govern the outcome. The contracts below are proposed amendments to the named existing owners.
 
 ## Relational expression — membership
 
 ~~~algorithmica
+Cell.isEphemeral: Boolean = false
+MainCell(c)      ⇔ not c.isEphemeral
+EphemeralCell(c) ⇔ c.isEphemeral
 MainCell(c)      ⇒ belongsTo(c, native Text)
 EphemeralCell(c) ⇒ belongsTo(c, presentation Effect)
 EphemeralCell(c) ⇒ ¬MainCell(c)
 
 MountedCellSequence = interleave(MainCells within mounted scope,
                                  eligible Ephemeral Runs at their anchors)
-CanonicalText      = concatenate(values of native MainCells)
+PlainText(existingMaterialisedRun) =
+  concatenate(c.value for c in existingMaterialisedRun if !c.isEphemeral)
+CanonicalText      = nativeOwner.Text
+// the former reads an existing scoped run; it is not full Document serialization
 CanonicalOffset(c) defined only for MainCell(c)
 AuthoredExtent(r)  references native text boundaries, never EphemeralCell identity
 ~~~
 
 A projected Cell sequence is not an authority for serialization. The owner publishes native Text; the expression indicates semantic exclusion rather than requiring projection traversal at Save.
+
+ET-05/06 authorial amendment: keep the ordinary Cell abstraction with an explicit
+ephemeral discriminator and no canonical index on ephemeral members. The shape
+below is a proposed effect grouping and mounted implementation mechanism, not
+a second conceptual species of Cell or a replacement for sparse SDK projection.
+Share applicable local geometry/events. Presentation-owned CSS and SVG can style or
+draw effects without authored Properties. Test the actual representation before
+committing to ET-D1.
 
 ## Candidate shape and lifetime
 
@@ -89,7 +103,17 @@ The active Scry source start uses left-sticking affinity, end right-sticking aff
 
 ## Native literalisation
 
-PROPOSE [ET-D2] Extend the native owner for one narrowly scoped two-gap operation, with the same check and installation boundary as the existing combined Standoff writer. The public facade is a source-qualified `insertLiteralDelimiters(capture, pair)` on the editing lease. The private command admits exactly square or round two-character opening and closing strings, one live Text Block, its captured epoch/revision and legal grapheme boundaries. This command carries no new Property or Graph authority. It requires the existing local text edit permission, including revalidation after any external grant callback. Expose no arbitrary batch, multiblock or semantic transaction. For coincident gaps use one ordinary splice with the concatenated opening/closing text and an explicit non-typing origin. For distinct gaps add the bounded pair, with reverse replay supported only as native History. Human Approval II explicitly covers this Core/SDK change.
+PROPOSE [ET-D2-generalisation] Preserve the checked, bounded two-gap outcome
+rather than special-casing Scry in the native owner. Candidate facade:
+`surroundRange(capture, prefix, suffix)`. Caller declares and validates bracket
+pair intention; owner validates authority, legal seams, two bounded nonempty
+well-formed strings, ordinary affinity and one coherent reversible native edit.
+Do not broaden to arbitrary transactions; determine appropriate input bounds
+and whether this surface is justified after review. The detailed previous
+ET-D2 design below is retained as the working technical proposal with a superseded
+Scry-specific facade/name, not a construction instruction.
+
+PROPOSE [ET-D2] Extend the native owner for one narrowly scoped two-gap operation, with the same check and installation boundary as the existing combined Standoff writer. The public facade is a source-qualified `insertLiteralDelimiters(capture, pair)` on the editing lease. The private command admits exactly square or round two-character opening and closing strings, one live Text Block, its captured epoch/revision and legal grapheme boundaries. This command carries no new Property or Graph authority. It requires the existing local text edit permission, including revalidation after any external grant callback. Expose no arbitrary batch, multiblock or semantic transaction. For coincident gaps use one ordinary splice with the concatenated opening/closing text and an explicit non-typing origin. For distinct gaps add the bounded pair, with reverse replay supported only as native History. Human Approval II, if later granted, must explicitly cover any Core/SDK change.
 
 ~~~algorithmica
 procedure PrepareLiteralDelimiters(capture, pair)

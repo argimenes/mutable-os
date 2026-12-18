@@ -1,0 +1,242 @@
+{
+  "kind": "navigation-only",
+  "baseline": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+  "catalogue": "../../semantica/entities.xml",
+  "meaning": "Existing catalogue IDs only; primary browsing region is not ownership or a semantic relation.",
+  "regions": [
+    {
+      "id": "foundations",
+      "label": "Foundations",
+      "concepts": [
+        "ArchitecturalMandate",
+        "SemanticTriangulation",
+        "SemanticNonEntailment",
+        "FunctionalRepertoireContinuity",
+        "ConservationOfSemanticGranularity",
+        "NonRediscovery",
+        "DemandProportionalComputation",
+        "ConservationOfIdentity",
+        "EffectiveChange",
+        "IndependenceOfLifetimes",
+        "TemporalOpportunity",
+        "ProvisionalRealisation",
+        "ContingentDebt",
+        "ApplicationSovereignty",
+        "NexusOrientedEngineering",
+        "SemanticCohesion",
+        "JustifiedVariability",
+        "EarnedGenerality",
+        "ExtensionFirstConstruction",
+        "ExplicitInstrumentAwareness",
+        "MinimumNecessaryKnowledge",
+        "ChangeAuthor",
+        "ArchitecturalReviewer",
+        "ExtensionConstruction",
+        "FoundationalCapabilityAdmission"
+      ]
+    },
+    {
+      "id": "coherence",
+      "label": "Coherence",
+      "concepts": [
+        "ComputationalCoherence",
+        "KnownSupersessionCoherence",
+        "LifetimeScopedObservation",
+        "CommittedOutcomeIntegrity",
+        "SemanticEventExchange",
+        "ContextualClaimArbitration"
+      ]
+    },
+    {
+      "id": "documents",
+      "label": "Documents",
+      "concepts": [
+        "OwnerQualifiedIdentity",
+        "DocumentIdentity",
+        "DocumentSessionAuthority",
+        "SharedDocumentSession",
+        "DocumentSemanticAuthoring",
+        "DocumentMentionProjection"
+      ]
+    },
+    {
+      "id": "presentation",
+      "label": "Presentation",
+      "concepts": [
+        "FrameCoordinator",
+        "AnimationFrameCadence",
+        "FrameScopeContract",
+        "FrameSubmission",
+        "ExactLayoutReconciliation",
+        "ReactionKey",
+        "EditionInkEmphasis",
+        "EditionInkDrawing",
+        "EditionInkDrawingLifetime",
+        "PropertyEmphasisRefresh",
+        "ObserveEditionInkEmphasis",
+        "OccurrencePresentation",
+        "PresentationEffect",
+        "GeometryDependency",
+        "StylesheetEnvironment",
+        "ContextualPolicy"
+      ]
+    },
+    {
+      "id": "interaction",
+      "label": "Interaction",
+      "concepts": [
+        "InteractionModeAuthority"
+      ]
+    },
+    {
+      "id": "applications",
+      "label": "Applications",
+      "concepts": [
+        "Application",
+        "ApplicationHost",
+        "TrustedComposition",
+        "GrantVerifier",
+        "ApplicationGrantAbort",
+        "ApplicationGrant",
+        "LiveGrantAdmission",
+        "HostAbandonment",
+        "PresentationIndependentAcquisition",
+        "Flint",
+        "FlintApplication",
+        "ResidentService",
+        "ServiceResidency",
+        "ServiceCapabilityAcquisition"
+      ]
+    },
+    {
+      "id": "acquisition",
+      "label": "Acquisition",
+      "concepts": [
+        "ResourceOwnership",
+        "RouteOwnership",
+        "Workspace",
+        "ResourceService",
+        "GrantScopedMembership",
+        "AcquisitionGeneration",
+        "AcquisitionLifecycle",
+        "VerifierInstallation",
+        "ResourceAcquisition",
+        "ResourceAdmission",
+        "AcquisitionRetirement",
+        "RetirementDisposition",
+        "RetainMembership",
+        "RemoveMembership",
+        "DurableRouteCreation",
+        "ExplicitRouteRemoval",
+        "ReservationRelinquishment",
+        "AcquisitionLifecycleHandoff",
+        "LegacyRouteClaim",
+        "CanonicalRouteOwnership",
+        "ExclusiveRouteReservation",
+        "PostIORevalidation",
+        "DocumentIdentityContinuity",
+        "GenerationSensitiveRelease",
+        "CurrentReservationAssignment",
+        "CanonicalRoute",
+        "AcquireClient",
+        "ResourceClient",
+        "ClientRelease",
+        "ParticipantAbandonment",
+        "WorkspaceRouteRemoval",
+        "ResourceClientLifecycle",
+        "WorkspaceMembershipLifecycle",
+        "RouteAdmitted",
+        "ObserveRouteAdmission",
+        "RouteAdmissionDelivery",
+        "ResourceAcquisitionOrchestration",
+        "AdmissionObservationMechanics",
+        "AdmissionObserverRegistrations",
+        "DocumentGateway"
+      ]
+    },
+    {
+      "id": "persistence",
+      "label": "Persistence",
+      "concepts": [
+        "ConditionalFileBinding",
+        "CabinetActivation",
+        "ContinuousCabinetActivation",
+        "ArrangementPublication",
+        "CabinetPersistence",
+        "DocumentPersistenceAccess"
+      ]
+    },
+    {
+      "id": "identity",
+      "label": "Identity",
+      "concepts": [
+        "ActorIdentity",
+        "UserProfile",
+        "ParticipationSession",
+        "ContributionProvenance",
+        "IdentityAuthentication",
+        "LocalIdentityAuthority",
+        "IdentificationGateway",
+        "ParticipationAccess"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "label": "Knowledge",
+      "concepts": [
+        "SessionKnowledgeService",
+        "KnowledgeRecordWrite",
+        "KnowledgeRecordCommitted",
+        "KnowledgeReaderLifetime",
+        "ObserveKnowledgeCommit",
+        "CabinetKnowledgeAuthority",
+        "GraphGateway",
+        "ReadKnowledgeRecords",
+        "KnowledgeReadCache",
+        "CoalescedKnowledgeRead"
+      ]
+    },
+    {
+      "id": "scholarly",
+      "label": "Scholarly and media",
+      "concepts": [
+        "ScholarlyMediaExtension",
+        "ScholarlyDateAnnotation",
+        "HistoricalTraitReference",
+        "AttributedTraitClaim",
+        "ScholarlyInspection",
+        "ScholarlyConventionBinding"
+      ]
+    },
+    {
+      "id": "instruments",
+      "label": "Instruments",
+      "concepts": [
+        "Cardex",
+        "LocalEntityReferences",
+        "Scry"
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "Agents",
+      "concepts": [
+        "AgentsGateway",
+        "AgentProvider",
+        "AgentExecutionLifetime",
+        "AgentTaskInvocation",
+        "AgentCapabilityAdmission",
+        "AgentAnnotationProposal",
+        "AgentProposalAdmission",
+        "AgentProposalAvailable"
+      ]
+    },
+    {
+      "id": "forms",
+      "label": "Forms",
+      "concepts": [
+        "Morphogenesis"
+      ]
+    }
+  ]
+}

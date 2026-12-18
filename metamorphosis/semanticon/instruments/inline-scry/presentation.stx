@@ -15,7 +15,7 @@
      The Drawer uses current occurrence measurement and scoped source/Drawer
      focus. Pending physical input recovery uses the publisher/Desktop notice
      outside this instrument so a retired Drawer cannot abandon it.
-     Keep nomination distinct from the default or navigational highlight.
+     Default highlight does not nominate; deliberate eligible Up/Down navigation does. Nomination is not confirmation.
      Glossary. Occurrence: ../../../ontology/glossary.md#term-occurrence. -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1" id="InlineScry"
     controller="InlineScryController" lifetime="InstrumentInstance">

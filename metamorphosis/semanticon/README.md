@@ -1,4 +1,4 @@
-# Semanticon I
+# Semanticon · II
 
 **Semanticon** is the evolving architectural source of a system developed through Semantica-Driven Development. It describes the system we intend to make, in forms suitable for human authoring, agent interpretation, implementation and verification.
 
@@ -7,6 +7,11 @@ This directory is the initial authoring surface, not a replacement for the exist
 Status: **foundation and reconciliation accepted; Scry III intent approved by Iian; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
 
 ## Start here
+
+- [System architecture](architecture/overview.md) — proposed system-wide navigation over the existing ontology and accepted source.
+- [Coverage and correspondence](architecture/coverage.md) — pinned source entrances and later overlays.
+- [Architectural Code and provisional realisation](workflow/realisation.md) — our approved authoring and exploratory method.
+- [Ephemeral Cells I](editor/ephemeral-text-stream/specimens/ephemeral-cells-i/brief.md) — the first bounded exploratory specimen.
 
 - [Authoring conventions](conventions.md) — how to think on the page, express obligations, ask questions and review.
 - [Ephemeral Text Stream](editor/ephemeral-text-stream/intent.md) — reusable editor concept, separate from Scry.
@@ -28,7 +33,7 @@ No new catalogue, duplicate IDs, global source manifest, compiler or migration i
 
 The source findings and remaining human dispositions are recorded in the [Ephemeral Text Stream intent](editor/ephemeral-text-stream/intent.md), its [receipt and retirement behaviour](editor/ephemeral-text-stream/behaviour.alg.md), and the [Inline Scry intent](instruments/inline-scry/intent.md). All eight questions addressed to Astra have in-place answers. The accepted reconciliation is pinned at `a5f7ad9963f2e4c217ca6241f8161873289fe02c`. SEMANTICON-I-002 conveys the Human Architect's decisions at ET-Q1/Q3 and IS-Q3–Q5. The [editor design](editor/ephemeral-text-stream/behaviour.alg.md) and [Inline Scry design](instruments/inline-scry/behaviour.alg.md) refine the proposed owner contracts. The [scenarios and qualification proposal](instruments/inline-scry/scenarios.md) identify review scope and evidence.
 
-Documentary checks resolve source links, validate XML structure and contract identifiers, and compare the presentation specimen with the current catalogue. Proposed roles and adapters remain documentary candidates. Canonical adoption, executable correspondence and qualification remain subject to the existing approval lifecycle. The pilot has exposed no need for a new authoring convention.
+Documentary checks resolve source links, validate XML structure and contract identifiers, and compare the presentation specimen with the current catalogue. Proposed roles and adapters remain documentary candidates. Canonical adoption, executable correspondence and qualification remain subject to the existing approval lifecycle. The Semanticon II working method adds a lightweight provisional-realisation convention, preserving the existing adoption and qualification gates.
 
 ## Glossary
 

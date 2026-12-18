@@ -19,6 +19,8 @@
     <scope>Ephemeral Text Runs admitted into a mounted Text occurrence's Cell projection.</scope>
     <when>A run is created, displayed, receives input, changes placement, or retires.</when>
     <ensures>Its Cells are presentation-local and excluded from canonical text, authorial offsets, authored annotation extents, serialization and ordinary authorial History. They retain local Cell geometry and appropriate event participation.</ensures>
+    <ensures>An ordinary Cell is non-ephemeral by default. Ephemeral membership is explicitly discriminable and carries no canonical character index. Plain-text extraction from an already materialised mixed Cell Run excludes ephemeral values; native serialization retains its own authoritative source.</ensures>
+    <ensures>Ephemeral Cells are eligible for presentation-owned CSS or SVG styling, not authored Standoff Properties.</ensures>
     <ensures>Local event and geometry participation does not itself confer a native edit address. Mapping to an admitted native gap preserves the governing occurrence, position units and selection/IME authority.</ensures>
     <ensures>Mounted membership preserves separately addressable presentation Cell identities and native Text runs. Native selection and annotation geometry exclude the ephemeral glyphs from native ranges; a common native gap may have distinct visual positions.</ensures>
     <ensures>Canonical mutations remain independently admitted by the DocumentSessionAuthority. Exact locally accepted native receipts may renew occurrence anchors. Stale or withdrawn captures confer no edit authority.</ensures>

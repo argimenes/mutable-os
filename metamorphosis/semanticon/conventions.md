@@ -64,3 +64,7 @@ The formal XML in this pilot is candidate revision source. Its assertion modalit
 Where source is amenable, a selective check (including a framework such as AEL, subject to its actual capability and a later decision) may establish a particular structural or computational property. This is neither a requirement to mechanise every obligation nor a licence to confuse a checked property with full behavioural qualification. Do not start tooling work until a need justifies it.
 
 Prefer one durable source expression and short reference-bearing Semantications over repeating the architectural source in each exchange. Keep records proportionate; this convention itself is experimental and should get smaller where practice permits.
+
+## Architectural Code and specimens · II
+
+Use the [realisation convention](workflow/realisation.md) for architecture-first authoring, direct realisation and provisional browser specimens. Keep one semantic home per enduring capability. The [system overview](architecture/overview.md) connects those homes with existing adopted sources; navigation is not a new catalogue or ownership declaration.
