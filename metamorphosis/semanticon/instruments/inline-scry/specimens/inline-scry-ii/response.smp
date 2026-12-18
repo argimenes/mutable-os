@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../../../../ontology/glossary.md#concept-cabinet (qualified
+     owner), #term-witness (observed execution), #term-uncertain-write (outcome
+     may have committed before acknowledgement). -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SEMANTICON-II-007-Return" protocol="Semanticate-IV-draft"
+    from="CodexAstra" to="HumanArchitectAndSophia" inResponseTo="SEMANTICON-II-007"
+    phase="architectural-authoring-and-exploration">
+  <semanticate:baseline role="accepted-main" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="inline-scry-i-review" revision="17adf17930937199088f6a8eebf1ecd6fa9912d5"/>
+  <semanticate:baseline role="inline-scry-i-reconciled" revision="ddd172f6f1729060c0bacc0b9068ee03206f4684"/>
+  <semanticate:baseline role="inline-scry-i-tested-source" revision="f9b19fc7b8b23d7025f9170e085779340aac96ca"/>
+  <semanticate:baseline role="inline-scry-i-evidence" revision="1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d"/>
+  <semanticate:baseline role="intact-import" revision="256887ca1f95b3bd8357d017625df60fbefafb52"/>
+  <semanticate:baseline role="reconciled-architecture" revision="1d03967cfffffe42a3e239a09e279c08615eda1e"/>
+  <semanticate:baseline role="experiment-architecture-pin" revision="4ac946239c7012fe394cf7d38781ef0d2d4982d5"/>
+  <semanticate:baseline role="tested-exploratory-source" revision="09dbebf2f4002085f0626af4e29ea9e6825316a6"/>
+  <semanticate:baseline role="browser-and-native-file-evidence" revision="8acf042886e084da93187bf5b1dc76f4664b1813"/>
+  <semanticate:acknowledgement id="InlineScryII-Receive" inResponseTo="SEMANTICON-II-007">
+    <semanticate:authority>Iian's submitted commission and Execute instruction authorise intact import, source reconciliation and the bounded real existing Selection/Create and Link exploratory increment. Formal design, canonical adoption and qualification remain separately gated.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="InlineScryII-Reading" inResponseTo="SEMANTICON-II-007">
+    <semanticate:meaning>Direct existing Selection uses the current admitted qualified observed nominee and displayed name without a mandatory repeat referent retrieval, while native source, occurrence and lease admission and actual changed receipt remain authoritative. Plain Enter on settled successful zero and Meta+Enter irrespective of result count explicitly Create and Link exact captured nonblank wording. Both creation variants preserve wording. The shared creator receipt can settle independently after the source withdraws; confirmed identity needs fresh deliberate Link, uncertainty uses the same immutable request. Native Undo restores only Document authoring, and Save is explicit. Contextual Defensive Proportionality is a candidate generic, not automatic canonical adoption.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="InlineScryII-Import" inResponseTo="ImportAndReconcileII" state="delivered">
+    <semanticate:outcome>Verified all five exact prior pins/ancestry and all eight manifest digests and new path absences; intact import and reconciliation delivered in distinct revisions. Reconciled historical I mandatory reread and no-result DN with II's scoped decisions. Candidate generic correspondence relates Representation Reuse, Conservation of Work, Economic Correctness, Cabinet Sovereignty and Primacy of Local Persistence; separate canonical registration proposed for human disposition. DW-057, accepted Workstation and earlier evidence retain their actual authority and pins.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/brief.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="InlineScryII-Specimen" inResponseTo="RealiseInlineScryII" state="delivered">
+    <semanticate:outcome>Unchanged I Chrysalis source and actual independent Document/Graph owner composition. The authenticated experimental participant borrows the existing creation-only capability in the one disposable Cabinet using actual host participation of a disposable declared Profile. Reused createScryRecovery at the Desktop/application lifetime without another receipt ledger. Direct existing Selection and confirmed creation use the same checked native publisher; actual native changed receipt establishes Link. Source withdrawal preserves independently submitted receipt. Same-operation retry is explicit, and a confirmed recovered Link requires a fresh deliberate current source.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/launch.mjs"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="InlineScryII-Observed" inResponseTo="InlineScryII-Specimen" state="observed" locator="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/walkthrough.json">
+    <semanticate:record>21 matching exploratory L2 observations in Chrome 159.0.8154.112 on macOS, 21 projection equals native Text snapshots and zero native/page errors. Actual searches 8, exact reference rereads 0, four distinct creates and five write transport requests including one same immutable operation/origin retry, zero other Graph mutation requests, six actual native links and eight changed native receipts including Undo/Redo. Empty/pending plain Enter DN, settled zero Enter, deliberate same-name and pending-search Command+Enter, actual held creation acknowledgement surviving Escape, fresh recovered Link, and actual committed response drop with explicit same-operation recovery all observed. One explicit file replace and cold reopen preserved six typed qualified references and authored wording; actual Entity remained after native Undo. Browser evidence SHA-256 69f95d10c059f08dde62f5b90209c7554d8efc645cac1dbe99e4e7cce81cf204; actual stored native bytes SHA-256 80e646199f262f8c6462089fc5392be64ca9a70e4c8e3da62223a51488f71470.</semanticate:record>
+    <semanticate:limitation>Controlled native range setup and actual owner response hold/drop at HTTP delivery; trusted CDP gestures are actual delivered Chrome input, not physical macOS shortcut interception. Folded-only owner search, OS IME/clipboard, broader production stock/peer authority, complete overlap, general workload and retention qualification, compound literalisation and saved-index correctness remain unobserved. No formal qualification or adopted API change.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:assessment id="InlineScryII-Proportionality" inResponseTo="ImportAndReconcileII" disposition="investigate">
+    <semanticate:obligation>Review and adopt the candidate Contextual Defensive Proportionality correspondence through the proper canonical generic decision.</semanticate:obligation>
+    <semanticate:basis>II demonstrates direct admitted qualified observation and confirmed creator target with zero mandatory repeat exact Entity retrieval, preserving native/Graph role and changed receipt boundaries, real uncertain recovery and native persistence. Existing reuse/economic/persistence principles support the scoped decision; the generic adds explicitly contextual consideration of ordinary cost, consequence and recoverability. The accepted exact-read requirement in other Workstation contexts is not automatically withdrawn. Further canonical review and any production contract change need human disposition.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="InlineScryII-Play" inResponseTo="ReturnForPlayII" state="delivered">
+    <semanticate:outcome>Playable real-host launch and reset recipe, exact source/artifact/evidence pins, actual browser and stored-file evidence delivered in brief.md. Stop for Iian's authorial play and review. Human Approval II, formal qualification, canonical adoption, production merge and tags remain pending.</semanticate:outcome>
+  </semanticate:fulfilment>
+</semanticate:response>
