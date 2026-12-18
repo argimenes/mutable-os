@@ -1,0 +1,6046 @@
+{
+  "browser": "Chrome 159.0.8154.112 via Playwright CDP trusted keyboard events",
+  "headless": true,
+  "platform": "darwin",
+  "setup": "Programmatic selection/fixture reset; keyboard and pointer inputs through Chrome",
+  "errors": [],
+  "rows": [
+    {
+      "label": "E4-1 default highlight Enter DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 21,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 21,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "confirm · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Enter\",\"code\":\"Enter\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-1 exterior Enter DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "confirm · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Enter\",\"code\":\"Enter\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-1 nominated confirmation",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "nomination": "fixture:entity/1",
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "confirm · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Enter\",\"code\":\"Enter\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 Ctrl equals second page",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 1,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "next-page · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"=\",\"code\":\"Equal\",\"meta\":false,\"ctrl\":true,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 Ctrl minus first page",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "previous-page · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"-\",\"code\":\"Minus\",\"meta\":false,\"ctrl\":true,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 physical Ctrl zero tenth row",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "nomination": "fixture:entity/10",
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "row-0 · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"0\",\"code\":\"Digit0\",\"meta\":false,\"ctrl\":true,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 delivered Control plus",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 1,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "next-page · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"+\",\"code\":\"Equal\",\"meta\":false,\"ctrl\":true,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 pointer page equivalent",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "previous-page · handled · pointer control",
+        "lastPhysicalKey": "{\"key\":\"+\",\"code\":\"Equal\",\"meta\":false,\"ctrl\":true,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 Down nominates",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "nomination": "fixture:entity/1",
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "next-row · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowDown\",\"code\":\"ArrowDown\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-2 reverse mouse selection setup",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "nomination": "fixture:entity/1",
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "next-row · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowDown\",\"code\":\"ArrowDown\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-2 Shift Right to da",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 24,
+          "phrase": "Leonardo da",
+          "phraseReads": 2,
+          "phraseChanges": 1,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 1,
+          "activationRevision": 0,
+          "query": "leonardo da",
+          "searchReads": 2,
+          "queryRefreshes": 2,
+          "page": 0,
+          "sensitive": false,
+          "matches": 4
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 1; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 24,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-2 Shift Right to Vinci",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 18
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 30,
+          "phrase": "Leonardo da Vinci",
+          "phraseReads": 3,
+          "phraseChanges": 2,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 2,
+          "activationRevision": 0,
+          "query": "leonardo da vinci",
+          "searchReads": 3,
+          "queryRefreshes": 3,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 2; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 30,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 3,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-2 Shift Left to da",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 24,
+          "phrase": "Leonardo da",
+          "phraseReads": 4,
+          "phraseChanges": 3,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 3,
+          "activationRevision": 0,
+          "query": "leonardo da",
+          "searchReads": 4,
+          "queryRefreshes": 4,
+          "page": 0,
+          "sensitive": false,
+          "matches": 4
+        },
+        "lastClaim": "retract · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowLeft\",\"code\":\"ArrowLeft\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 3; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 24,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-2 Meta equals extends",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 18
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 30,
+          "phrase": "Leonardo da Vinci",
+          "phraseReads": 5,
+          "phraseChanges": 4,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 4,
+          "activationRevision": 0,
+          "query": "leonardo da vinci",
+          "searchReads": 5,
+          "queryRefreshes": 5,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"=\",\"code\":\"Equal\",\"meta\":true,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 4; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 30,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 3,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-2 Meta minus retracts",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 24,
+          "phrase": "Leonardo da",
+          "phraseReads": 6,
+          "phraseChanges": 5,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 5,
+          "activationRevision": 0,
+          "query": "leonardo da",
+          "searchReads": 6,
+          "queryRefreshes": 6,
+          "page": 0,
+          "sensitive": false,
+          "matches": 4
+        },
+        "lastClaim": "retract · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"-\",\"code\":\"Minus\",\"meta\":true,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 5; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 24,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 Tab toggles without search",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 24,
+          "phrase": "Leonardo da",
+          "phraseReads": 6,
+          "phraseChanges": 5,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Character",
+          "rangeIntent": 5,
+          "activationRevision": 0,
+          "query": "leonardo da",
+          "searchReads": 6,
+          "queryRefreshes": 6,
+          "page": 0,
+          "sensitive": false,
+          "matches": 4
+        },
+        "lastClaim": "unit · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Tab\",\"code\":\"Tab\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 5; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 24,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 Character extends whitespace",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 25,
+          "phrase": "Leonardo da ",
+          "phraseReads": 7,
+          "phraseChanges": 6,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Character",
+          "rangeIntent": 6,
+          "activationRevision": 0,
+          "query": "leonardo da ",
+          "searchReads": 7,
+          "queryRefreshes": 7,
+          "page": 0,
+          "sensitive": false,
+          "matches": 3
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 6; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 25,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 empty remains live",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 13,
+          "phrase": "",
+          "phraseReads": 10,
+          "phraseChanges": 9,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 9,
+          "activationRevision": 0,
+          "query": "",
+          "searchReads": 9,
+          "queryRefreshes": 10,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "retract · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowLeft\",\"code\":\"ArrowLeft\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 9; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 13,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 3,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 empty retract DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 13,
+          "phrase": "",
+          "phraseReads": 10,
+          "phraseChanges": 9,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 9,
+          "activationRevision": 0,
+          "query": "",
+          "searchReads": 9,
+          "queryRefreshes": 10,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "retract · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowLeft\",\"code\":\"ArrowLeft\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 9; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 13,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 3,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-1 empty Enter DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 13,
+          "phrase": "",
+          "phraseReads": 10,
+          "phraseChanges": 9,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 9,
+          "activationRevision": 0,
+          "query": "",
+          "searchReads": 9,
+          "queryRefreshes": 10,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "confirm · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Enter\",\"code\":\"Enter\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 9; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 13,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 3,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 extends empty",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 21,
+          "phrase": "Leonardo",
+          "phraseReads": 11,
+          "phraseChanges": 10,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 10,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 10,
+          "queryRefreshes": 11,
+          "page": 0,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 10; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-3",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-3.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-3.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-4",
+            "unit": 21,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-4.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-4.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-3.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 Escape leaves label",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 53,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 48,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 19
+        },
+        "active": null,
+        "lastClaim": "dismiss · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Escape\",\"code\":\"Escape\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [
+          {
+            "entity": "fixture:entity/1",
+            "name": "Leonardo da Vinci",
+            "variant": "ReplaceAndLink",
+            "source": {
+              "owner": "document",
+              "block": "text",
+              "unit": "UTF-16 gaps",
+              "start": 13,
+              "end": 21,
+              "revision": 0,
+              "rangeIntent": 0
+            },
+            "phrase": "Leonardo"
+          }
+        ],
+        "contentIdentity": 0,
+        "provenance": "Effect retired",
+        "regions": [
+          {
+            "id": "label-2",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-2.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-2",
+        "retiredIds": [
+          "open-3.1",
+          "open-3.2",
+          "close-4.1",
+          "close-4.2"
+        ],
+        "status": "Escape · effects retired; no native edit.",
+        "lastEvent": "—",
+        "lastGeometry": "label-2.1 · 152.5, 23.7, 4.0, 17.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 round grapheme retract",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 82,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 82,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 2
+        },
+        "active": {
+          "kind": "round",
+          "start": 77,
+          "end": 80,
+          "phrase": "Caf",
+          "phraseReads": 2,
+          "phraseChanges": 1,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Character",
+          "rangeIntent": 1,
+          "activationRevision": 0,
+          "query": "caf",
+          "searchReads": 2,
+          "queryRefreshes": 2,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "retract · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowLeft\",\"code\":\"ArrowLeft\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 1; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-6",
+            "unit": 77,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-6.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-6.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-7",
+            "unit": 80,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-7.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-7.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-5",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-5.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-5",
+        "retiredIds": [],
+        "status": "round presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-6.1 · 304.3, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 round grapheme extend",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 82,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 82,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "round",
+          "start": 77,
+          "end": 82,
+          "phrase": "Café",
+          "phraseReads": 3,
+          "phraseChanges": 2,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Character",
+          "rangeIntent": 2,
+          "activationRevision": 0,
+          "query": "café",
+          "searchReads": 3,
+          "queryRefreshes": 3,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 2; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-6",
+            "unit": 77,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-6.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-6.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-7",
+            "unit": 82,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-7.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-7.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-5",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-5.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-5",
+        "retiredIds": [],
+        "status": "round presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-6.1 · 304.3, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 trailing space Word DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 96,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 96,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 93,
+          "end": 96,
+          "phrase": "End",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "end",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "extend · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-9",
+            "unit": 93,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-9.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-9.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-10",
+            "unit": 96,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-10.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-10.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-8",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-8.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-8",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-9.1 · 441.6, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-3 end Character DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 96,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 96,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 3
+        },
+        "active": {
+          "kind": "square",
+          "start": 93,
+          "end": 98,
+          "phrase": "End  ",
+          "phraseReads": 3,
+          "phraseChanges": 2,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Character",
+          "rangeIntent": 2,
+          "activationRevision": 0,
+          "query": "end  ",
+          "searchReads": 3,
+          "queryRefreshes": 3,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "extend · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Deliberate range intent 2; earlier anchor images withdrawn",
+        "regions": [
+          {
+            "id": "open-9",
+            "unit": 93,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-9.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-9.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-10",
+            "unit": 98,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-10.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-10.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-8",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-8.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-8",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "—",
+        "lastGeometry": "open-9.1 · 441.6, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-1 no match inside DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 45,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 45,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 35,
+          "end": 45,
+          "phrase": "remarkable",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "remarkable",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "confirm · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Enter\",\"code\":\"Enter\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-12",
+            "unit": 35,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-12.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-12.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-13",
+            "unit": 45,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-13.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-13.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-11",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-11.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-11",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "pointerover · close-13.2",
+        "lastGeometry": "close-13.2 · 157.0, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-1 no match exterior DN",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 35,
+          "end": 45,
+          "phrase": "remarkable",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 1,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "remarkable",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "confirm · DN · keyboard",
+        "lastPhysicalKey": "{\"key\":\"Enter\",\"code\":\"Enter\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Initial owner content identity 0",
+        "regions": [
+          {
+            "id": "open-12",
+            "unit": 35,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-12.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-12.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-13",
+            "unit": 45,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-13.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-13.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-11",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-11.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-11",
+        "retiredIds": [],
+        "status": "square presentation opened; native Text and History unchanged.",
+        "lastEvent": "pointerover · close-13.2",
+        "lastGeometry": "close-13.2 · 157.0, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 bare digit native outside edit",
+      "ok": true,
+      "observation": {
+        "text": "1The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "1The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 1,
+        "dirty": true,
+        "undo": true,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 5,
+                "end": 30
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 1,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 1,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 1
+        },
+        "active": {
+          "kind": "square",
+          "start": 14,
+          "end": 22,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "leonardo",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 12
+        },
+        "lastClaim": "—",
+        "lastPhysicalKey": "{\"key\":\"1\",\"code\":\"Digit1\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 1,
+        "provenance": "Verified local receipt 1 / content 1",
+        "regions": [
+          {
+            "id": "open-15",
+            "unit": 14,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-15.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-15.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-16",
+            "unit": 22,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-16.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-16.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-14",
+            "unit": 12,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-14.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-14",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 1,
+          "splice": {
+            "at": 0,
+            "unit": 0,
+            "removed": "",
+            "inserted": "1",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 1 published.",
+        "lastEvent": "—",
+        "lastGeometry": "open-15.1 · 180.2, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 physical Ctrl Shift 8 case",
+      "ok": true,
+      "observation": {
+        "text": "1The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "1The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 1,
+        "dirty": true,
+        "undo": true,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 5,
+                "end": 30
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 1,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 1,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 1
+        },
+        "active": {
+          "kind": "square",
+          "start": 14,
+          "end": 22,
+          "phrase": "Leonardo",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 0,
+          "query": "Leonardo",
+          "searchReads": 2,
+          "queryRefreshes": 2,
+          "page": 0,
+          "sensitive": true,
+          "matches": 12
+        },
+        "lastClaim": "case · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"8\",\"code\":\"Digit8\",\"meta\":false,\"ctrl\":true,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 1,
+        "provenance": "Verified local receipt 1 / content 1",
+        "regions": [
+          {
+            "id": "open-15",
+            "unit": 14,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-15.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-15.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-16",
+            "unit": 22,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-16.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-16.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-14",
+            "unit": 12,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-14.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-14",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 1,
+          "splice": {
+            "at": 0,
+            "unit": 0,
+            "removed": "",
+            "inserted": "1",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 1 published.",
+        "lastEvent": "—",
+        "lastGeometry": "open-15.1 · 180.2, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-4 inactive Shift Right native selection",
+      "ok": true,
+      "observation": {
+        "text": "1The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "1The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 1,
+        "dirty": true,
+        "undo": true,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 5,
+                "end": 30
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 1,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": false
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 1
+        },
+        "active": null,
+        "lastClaim": "dismiss · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"ArrowRight\",\"code\":\"ArrowRight\",\"meta\":false,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 1,
+        "provenance": "Effect retired",
+        "regions": [
+          {
+            "id": "label-14",
+            "unit": 12,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-14.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-14",
+        "retiredIds": [
+          "open-15.1",
+          "open-15.2",
+          "close-16.1",
+          "close-16.2"
+        ],
+        "lastDelta": {
+          "revision": 1,
+          "splice": {
+            "at": 0,
+            "unit": 0,
+            "removed": "",
+            "inserted": "1",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Escape · effects retired; no native edit.",
+        "lastEvent": "—",
+        "lastGeometry": "label-14.1 · 162.0, 23.7, 4.0, 17.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-5 genuine pre-capture open seam undo",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 2,
+        "dirty": false,
+        "undo": false,
+        "redo": true,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 50,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 50,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 21
+        },
+        "active": {
+          "kind": "square",
+          "start": 51,
+          "end": 58,
+          "phrase": "painter",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 1,
+          "query": "painter",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "—",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Verified pre-capture exterior replay / content 0",
+        "regions": [
+          {
+            "id": "open-18",
+            "unit": 51,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-18.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-18.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-19",
+            "unit": 58,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-19.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-19.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-17",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-17.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-17",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 2,
+          "splice": {
+            "at": 50,
+            "unit": 50,
+            "removed": "",
+            "inserted": " ",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 2 published.",
+        "lastEvent": "pointerover · close-19.2",
+        "lastGeometry": "close-19.2 · 158.5, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-5 genuine pre-capture open seam redo",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. Thepainter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. Thepainter visited Florence. Café and Zoë. End  ",
+        "revision": 3,
+        "dirty": true,
+        "undo": true,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 50,
+            "side": 1,
+            "interior": false
+          },
+          "head": {
+            "unit": 50,
+            "side": 1,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 50,
+          "end": 57,
+          "phrase": "painter",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 1,
+          "query": "painter",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "—",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 1,
+        "provenance": "Verified redo / restored content 1",
+        "regions": [
+          {
+            "id": "open-18",
+            "unit": 50,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-18.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-18.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-19",
+            "unit": 57,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-19.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-19.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-17",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-17.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-17",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 3,
+          "splice": {
+            "at": 50,
+            "unit": 50,
+            "removed": " ",
+            "inserted": "",
+            "removedScalars": 1,
+            "insertedScalars": 0
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 3 published.",
+        "lastEvent": "pointerover · close-19.2",
+        "lastGeometry": "close-19.2 · 153.2, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-5 mirrored closing seam undo",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 2,
+        "dirty": false,
+        "undo": false,
+        "redo": true,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 58,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 58,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "round",
+          "start": 51,
+          "end": 58,
+          "phrase": "painter",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 1,
+          "query": "painter",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "—",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Verified pre-capture exterior replay / content 0",
+        "regions": [
+          {
+            "id": "open-21",
+            "unit": 51,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-21.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-21.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-22",
+            "unit": 58,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-22.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-22.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-20",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-20.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-20",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 2,
+          "splice": {
+            "at": 58,
+            "unit": 58,
+            "removed": "",
+            "inserted": " ",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 2 published.",
+        "lastEvent": "pointerover · close-22.2",
+        "lastGeometry": "close-22.2 · 158.5, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-5 mirrored closing seam redo",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The paintervisited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The paintervisited Florence. Café and Zoë. End  ",
+        "revision": 3,
+        "dirty": true,
+        "undo": true,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 58,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 58,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "round",
+          "start": 51,
+          "end": 58,
+          "phrase": "painter",
+          "phraseReads": 1,
+          "phraseChanges": 0,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 0,
+          "activationRevision": 1,
+          "query": "painter",
+          "searchReads": 1,
+          "queryRefreshes": 1,
+          "page": 0,
+          "sensitive": false,
+          "matches": 1
+        },
+        "lastClaim": "—",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 1,
+        "provenance": "Verified redo / restored content 1",
+        "regions": [
+          {
+            "id": "open-21",
+            "unit": 51,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-21.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-21.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-22",
+            "unit": 58,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-22.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-22.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-20",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-20.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-20",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 3,
+          "splice": {
+            "at": 58,
+            "unit": 58,
+            "removed": " ",
+            "inserted": "",
+            "removedScalars": 1,
+            "insertedScalars": 0
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 3 published.",
+        "lastEvent": "pointerover · close-22.2",
+        "lastGeometry": "close-22.2 · 158.5, 62.3, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-6 adjustment survives older content undo",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 2,
+        "dirty": false,
+        "undo": false,
+        "redo": true,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 0,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 24,
+          "phrase": "Leonardo da",
+          "phraseReads": 2,
+          "phraseChanges": 1,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 1,
+          "activationRevision": 0,
+          "query": "leonardo da",
+          "searchReads": 2,
+          "queryRefreshes": 2,
+          "page": 0,
+          "sensitive": false,
+          "matches": 4
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Verified unambiguous replay rebase / content 0",
+        "regions": [
+          {
+            "id": "open-24",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-24.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-24.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-25",
+            "unit": 24,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-25.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-25.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-23",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-23.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-23",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 2,
+          "splice": {
+            "at": 0,
+            "unit": 0,
+            "removed": "X",
+            "inserted": "",
+            "removedScalars": 1,
+            "insertedScalars": 0
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 2 published.",
+        "lastEvent": "—",
+        "lastGeometry": "open-24.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-6 adjustment survives redo",
+      "ok": true,
+      "observation": {
+        "text": "XThe works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "XThe works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 3,
+        "dirty": true,
+        "undo": true,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 5,
+                "end": 30
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 1,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 1,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 1
+        },
+        "active": {
+          "kind": "square",
+          "start": 14,
+          "end": 25,
+          "phrase": "Leonardo da",
+          "phraseReads": 2,
+          "phraseChanges": 1,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 1,
+          "activationRevision": 0,
+          "query": "leonardo da",
+          "searchReads": 2,
+          "queryRefreshes": 2,
+          "page": 0,
+          "sensitive": false,
+          "matches": 4
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 1,
+        "provenance": "Verified redo / restored content 1",
+        "regions": [
+          {
+            "id": "open-24",
+            "unit": 14,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-24.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-24.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-25",
+            "unit": 25,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-25.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-25.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-23",
+            "unit": 12,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-23.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-23",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 3,
+          "splice": {
+            "at": 0,
+            "unit": 0,
+            "removed": "",
+            "inserted": "X",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 3 published.",
+        "lastEvent": "—",
+        "lastGeometry": "open-24.1 · 186.4, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-6 later inner seam undo",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 2,
+        "dirty": false,
+        "undo": false,
+        "redo": true,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 13,
+            "side": 1,
+            "interior": false
+          },
+          "head": {
+            "unit": 13,
+            "side": 1,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 0
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 24,
+          "phrase": "Leonardo da",
+          "phraseReads": 4,
+          "phraseChanges": 3,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 1,
+          "activationRevision": 0,
+          "query": "leonardo da",
+          "searchReads": 4,
+          "queryRefreshes": 4,
+          "page": 0,
+          "sensitive": false,
+          "matches": 4
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Verified unambiguous replay rebase / content 0",
+        "regions": [
+          {
+            "id": "open-27",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-27.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-27.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-28",
+            "unit": 24,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-28.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-28.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-26",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-26.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-26",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 2,
+          "splice": {
+            "at": 13,
+            "unit": 13,
+            "removed": "X",
+            "inserted": "",
+            "removedScalars": 1,
+            "insertedScalars": 0
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 2 published.",
+        "lastEvent": "—",
+        "lastGeometry": "open-27.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-6 later inner seam redo current image",
+      "ok": true,
+      "observation": {
+        "text": "The works of XLeonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of XLeonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 3,
+        "dirty": true,
+        "undo": true,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 30
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 14,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 14,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 1
+        },
+        "active": {
+          "kind": "square",
+          "start": 13,
+          "end": 25,
+          "phrase": "XLeonardo da",
+          "phraseReads": 5,
+          "phraseChanges": 4,
+          "proven": true,
+          "correspondence": 2,
+          "unit": "Word",
+          "rangeIntent": 1,
+          "activationRevision": 0,
+          "query": "xleonardo da",
+          "searchReads": 5,
+          "queryRefreshes": 5,
+          "page": 0,
+          "sensitive": false,
+          "matches": 0
+        },
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":true,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 1,
+        "provenance": "Verified redo / restored content 1",
+        "regions": [
+          {
+            "id": "open-27",
+            "unit": 13,
+            "kind": "open",
+            "selected": false,
+            "cells": [
+              {
+                "id": "open-27.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "open-27.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "close-28",
+            "unit": 25,
+            "kind": "close",
+            "selected": false,
+            "cells": [
+              {
+                "id": "close-28.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              },
+              {
+                "id": "close-28.2",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          },
+          {
+            "id": "label-26",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-26.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-26",
+        "retiredIds": [],
+        "lastDelta": {
+          "revision": 3,
+          "splice": {
+            "at": 13,
+            "unit": 13,
+            "removed": "",
+            "inserted": "X",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Native writer revision 3 published.",
+        "lastEvent": "—",
+        "lastGeometry": "open-27.1 · 170.8, 26.0, 8.3, 25.0 CSS px",
+        "errors": [],
+        "highlightRanges": 4,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "E4-6 later ambiguous seam retires after native undo",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 2,
+        "dirty": false,
+        "undo": false,
+        "redo": true,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 13,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 13,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 2
+        },
+        "active": null,
+        "lastClaim": "extend · handled · keyboard",
+        "lastPhysicalKey": "{\"key\":\"z\",\"code\":\"KeyZ\",\"meta\":true,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Native undo accepted; current range seam affiliation unresolved",
+        "regions": [
+          {
+            "id": "label-29",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-29.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-29",
+        "retiredIds": [
+          "open-30.1",
+          "open-30.2",
+          "close-31.1",
+          "close-31.2"
+        ],
+        "lastDelta": {
+          "revision": 2,
+          "splice": {
+            "at": 13,
+            "unit": 13,
+            "removed": "",
+            "inserted": "L",
+            "removedScalars": 0,
+            "insertedScalars": 1
+          },
+          "properties": []
+        },
+        "status": "Native undo accepted; current range seam affiliation unresolved · effects retired; no native edit.",
+        "lastEvent": "—",
+        "lastGeometry": "label-29.1 · 152.5, 23.7, 4.0, 17.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    },
+    {
+      "label": "inner outward Delete dismisses round",
+      "ok": true,
+      "observation": {
+        "text": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "projected": "The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ",
+        "revision": 0,
+        "dirty": false,
+        "undo": false,
+        "redo": false,
+        "property": {
+          "id": 1,
+          "document": "document",
+          "owner": {
+            "kind": "block",
+            "block": "text"
+          },
+          "type": "core/bold@1",
+          "value": true,
+          "meta": {},
+          "order": 0,
+          "segments": [
+            {
+              "id": 1,
+              "block": "text",
+              "order": 0,
+              "anchor": {
+                "kind": "range",
+                "start": 4,
+                "end": 29
+              }
+            }
+          ]
+        },
+        "selection": {
+          "anchor": {
+            "unit": 21,
+            "side": 0,
+            "interior": false
+          },
+          "head": {
+            "unit": 21,
+            "side": 0,
+            "interior": false
+          },
+          "collapsed": true
+        },
+        "rawSelection": {
+          "node": "#text",
+          "offset": 10
+        },
+        "active": null,
+        "lastClaim": "—",
+        "lastPhysicalKey": "{\"key\":\"Delete\",\"code\":\"Delete\",\"meta\":false,\"ctrl\":false,\"shift\":false,\"trusted\":true}",
+        "confirmationIntents": [],
+        "contentIdentity": 0,
+        "provenance": "Effect retired",
+        "regions": [
+          {
+            "id": "label-32",
+            "unit": 11,
+            "kind": "label",
+            "selected": false,
+            "cells": [
+              {
+                "id": "label-32.1",
+                "ephemeral": true,
+                "canonicalIndex": false,
+                "connected": true
+              }
+            ]
+          }
+        ],
+        "label": "label-32",
+        "retiredIds": [
+          "open-33.1",
+          "open-33.2",
+          "close-34.1",
+          "close-34.2"
+        ],
+        "status": "Admitted outward deletion dismissed round · effects retired; no native edit.",
+        "lastEvent": "—",
+        "lastGeometry": "label-32.1 · 152.5, 23.7, 4.0, 17.0 CSS px",
+        "errors": [],
+        "highlightRanges": 2,
+        "cursor": "default"
+      }
+    }
+  ]
+}
