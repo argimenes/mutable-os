@@ -113,3 +113,16 @@ meaning is established. A failed cheap composition is an architectural finding,
 not permission to launch a broad refactor.
 
 The first application is the [Ephemeral Cells specimen](../editor/ephemeral-text-stream/specimens/ephemeral-cells-i/brief.md).
+
+## Redeploy real capabilities where earned · exemplar II
+
+Prefer a prototype as a different composition of real, reusable system
+capabilities rather than a miniature reimplementation. Where economical, assemble
+existing owner/SDK/renderer capabilities in a disposable context. A truthful
+surrogate is still useful for an isolated browser question; a failed cheap
+composition is a finding. Do not require independent packaging of every component
+or launch a speculative prototype framework. A future Semantex specimen declaration
+may become a useful composition surface through practice; no new dialect/compiler
+is commissioned. [Ephemeral Cells II](../editor/ephemeral-text-stream/specimens/ephemeral-cells-ii/brief.md)
+is the first effort to bring the exploratory mechanism into the actual editor's
+smallest meaningful environment.

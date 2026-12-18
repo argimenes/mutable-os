@@ -69,7 +69,7 @@ The [HTML projection](../../../chrysalis-i/html/text-projection.ts) and [weighte
 
 The mounted mixed sequence has native width and presentation order. The native directory's count plus the registered marker-child count is the expected DOM child count. Resolve a direct child via the existing native node map or the effect node map; foreign nodes and unregistered changes still trigger the existing native recovery policy. Do not convert a marker's own Text node into a native UTF-16 offset. Boundary lookup distinguishes a marker Cell hit and a native gap with visual placement. For a coincident pair, a real browser selection at the surface child boundary after the opening run and before the closing run in reading order is the caret slot at the shared native gap. No invisible character is authored. The standard native restore API retains its default canonical gap behaviour; an opt-in precise visual position can restore the between-markers slot. Native typing there inserts at that gap and translates the right anchor after inserted content. If the browser cannot represent the slot faithfully with the chosen inline nodes, report the design departure for review before adopting a different editor or text model.
 
-Keep canonical selection, copy, cut, paste, deletion and IME through [native gateway](../../../chrysalis-i/html/gateway.ts). Marker pointer hits report effect/cell identity and the adjacent native position, with ordinary selection/clipboard semantics, no native editor dispatch from the marker. A click can restore the adjacent gap/side; selection crossing a marker maps to the native half-open range and clipboard reads only native run text. Left/right movement skips a marker or uses the between-pair caret slot; a marker cannot consume a native delete. For authored highlights/geometry crossing a marker, split the existing DOM Range into native subranges at active barriers; measure with the existing frame/Range mechanism and union only native fragments. Do not include marker boxes in a Standoff range. Update [mark-highlight](../../../chrysalis-i/html/mark-highlight.ts), [segment presentation](../../../chrysalis-i/html/segment-presentation.ts) and existing geometry consumers at this seam. The same marker boxes measured once per invalidated frame can anchor the Drawer and serve Cell events. No second annotation renderer or viewport-fixed highlighting is introduced.
+Keep canonical selection, copy, cut, paste, deletion and IME through [native gateway](../../../chrysalis-i/html/gateway.ts). Marker pointer hits report effect/cell identity and the adjacent native position, with ordinary selection/clipboard semantics, no native editor dispatch from the marker. A click can restore the adjacent gap/side; selection crossing a marker maps to the native half-open range and clipboard reads only native run text. Left/right movement skips an entire Ephemeral Cell Run in a single eligible traversal (ET-08); it may enter or leave the between-pair caret slot. A marker has no native deletion address; offer a gesture targeting an effect boundary to its admitted contextual policy before deriving a native deletion range (ET-11). For authored highlights/geometry crossing a marker, split the existing DOM Range into native subranges at active barriers; measure with the existing frame/Range mechanism and union only native fragments. Do not include marker boxes in a Standoff range. Update [mark-highlight](../../../chrysalis-i/html/mark-highlight.ts), [segment presentation](../../../chrysalis-i/html/segment-presentation.ts) and existing geometry consumers at this seam. The same marker boxes measured once per invalidated frame can anchor the Drawer and serve Cell events. No second annotation renderer or viewport-fixed highlighting is introduced.
 
 PROPOSE [ET-D1] A mounted TextSurface offers an effect borrow to its owning edition (through the publisher's checked lifetime, not to arbitrary graph or semantic borrowers):
 
@@ -102,6 +102,79 @@ on OccurrenceWithdrawal(effect): retire(effect)
 The active Scry source start uses left-sticking affinity, end right-sticking affinity. Edits contained in the phrase preserve/expand that range; other authorial input retires or resolves the interaction before native dispatch. An empty pair stays ordered on either side of the new input. Other effects are separately admitted/released; no effect may renew its capture using a sibling's unproven revision. Reflow, viewport scrolling, font/scale changes and resize change geometry generation, not source capture. Native draft composition suspends marker mutation and marker geometry; restore the canonical projection with surviving eligible effect membership before admitting the one committed IME replacement, using the exact composition origin and revision. Withdrawal while composing follows the existing composition cancellation boundary, preserving pending physical punctuation separately as specified by Inline Scry.
 
 PROPOSE [ET-D1-caret-slot] Ephemeral Cells I observed a real empty native DOM Text node at the common gap, between two runs of noneditable marker Cells. Browser-default insertion populated that slot without repair in the standalone surrogate. See [ETS-SPEC-1 and its bounded observations](specimens/ephemeral-cells-i/brief.md#exploratory-observations). Explore using an admitted zero-width native Text run for the caret slot when refining the production weighted directory. A plain DOM child-boundary selection and behavior across marker seams remain separate questions. The surrogate did not exercise the production projection, History, clipboard owner or IME. This proposal supersedes no accepted native contract.
+
+## Interaction at the boundary · Algorithmica II
+
+ET-08–11 refine ET-D1, without changing its proposed ownership or introducing a second input system. The model below is semantic; actual types and names require source correspondence. Reuse the normal native ingress and registered mode authority. In particular, do not create a global DOM listener per effect or scan all runs on ordinary keystrokes.
+
+~~~algorithmica
+NativeTextWidth(ephemeralRun) = 0
+PhysicalGeometry(ephemeralRun) = measured occurrence geometry
+
+CanonicalGap -> zero or more eligible visual caret positions
+  // possibly distinct Before(run) and After(run) at one gap
+  // an empty capture admits the slot between its opening and closing runs
+
+LegalCaret(p) =
+  AdmittedNativePosition(p)
+  and not InteriorOfEphemeralRun(p)
+
+on HorizontalNavigation(direction, current, modifiers):
+  if !eligible effect-relevant native navigation:
+    delegate to native editor or active admitted mode
+  else if adjacent EphemeralCellRun in direction:
+    destination = first legal caret position beyond that entire run
+    preserve directed selection for admitted extension gestures
+    restore destination through native selection mapping
+    // one traversal, zero canonical units across that run
+    // no extra advance over neighbouring native character
+  else:
+    delegate ordinary grapheme navigation
+
+on MarkerPointer(marker, event):
+  publish eligible local Cell/effect observation
+  cursor = effect.declaredPointerAffordance ?? DefaultArrow
+  // no interior caret; preserve native selection by default
+  // optional intentional snap to legal boundary, never marker authorship
+
+on NativeTextIntent(input, reportedPosition):
+  position = checked legal native position + presentation side
+  if reportedPosition is ephemeral interior:
+    position = map to adjacent eligible native seam
+  if !position.eligible:
+    follow existing refusal/recovery
+  else:
+    dispatch once through original native owner
+
+on DeleteIntent(direction, selection, inputContext):
+  if selection.collapsed and target IsAdjacentEphemeralBoundary(direction):
+    outcome = admit registered eligible effect policy for target and context
+    if outcome == Handled:
+      consume gesture once
+      return // no canonical delete for this gesture
+    if outcome == Refused:
+      follow existing refusal; do not imply authorial permission
+  // NotClaimed, or ordinary selection/native deletion:
+  delegate normal native edit after checked canonical mapping
+~~~
+
+Distinguish physical direction from logical forwards/backwards under the actual
+editor's writing-direction policy; the initial specimen can use left-to-right
+text, with bidi behaviour untested. Shift-extended selections may cross complete
+runs via canonical mapping; do not turn a nonempty selection into an implicit
+mode-deletion gesture. Marker-only visual selection must not create a native
+range. No requirement to invent one DOM Text node per canonical scalar. The
+candidate empty Text slot is a possible admitted native run, not an authored
+sentinel; do not rely on ordinary weighted lookup distinguishing zero-width
+siblings without an explicit placement observation.
+
+An effect responding to a boundary-directed deletion cannot mutate canonical
+state merely because it possesses marker identity. It may settle/retire itself
+under its eligible scope; any real edit is a separate checked native action.
+The Inline Scry consumer's particular disposition resides in
+[its Algorithmica](../../instruments/inline-scry/behaviour.alg.md#ephemeral-boundary-interaction).
+The [next specimen](specimens/ephemeral-cells-ii/brief.md) explores this through
+actual Chrysalis-backed projection and native owner, with limitations recorded.
 
 ## Native literalisation
 

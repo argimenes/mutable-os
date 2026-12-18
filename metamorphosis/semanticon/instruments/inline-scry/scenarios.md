@@ -45,6 +45,21 @@ Reconciliation extends the discriminators below. These are documentary scenarios
 | S27 · Shared receipt | Begin Create and Link in Inline, hold host acknowledgement; close its source, inspect receipt from full Workstation, retry uncertain request, recover confirmed Entity using fresh source. Also attempt overlapping creation from both. | Both use same one-per-Cabinet recovery owner and immutable operation identity; no duplicate Entity or automatic stale Link. Native Undo never deletes the Entity. Helper can retire after settlement, unrelated editor remains live. Source-intent change after creation invokes fresh deliberate Link only. |
 | S28 · Normal typing and growth | Compare same trusted normal editor typing with no Inline session at small/large unrelated Document/Explorer/Property populations, then with Inline active and independent query held, follow-source typing burst, resize and retirement. | No unrelated scans, snapshots, requests, row refresh or per-scalar DOM materialisation. Local native work bounded by affected records, actual reflow and bounded query intent. Independent query produces no repeated request on unchanged source-following state; burst at most one in flight plus newest pending, no stale page visible. Measure local range/layout/DOM work and count active listeners/handles after retirement. |
 
+## Exploratory additions · II (not additional production qualification authority)
+
+| ID | Gesture or contrast | Intended observation |
+| --- | --- | --- |
+| E2-1 | Arrow across a multi-glyph ephemeral region in either direction, including inside ↔ outside of a generated pair. | One traversal, no interior caret, legal side positions at the same canonical gap; no extra neighbouring canonical character skipped. An independent label uses the same traversal machinery. |
+| E2-2 | Mouse hover/click individual markers; compare default marker, native text and optionally actionable label. | Ordinary arrow for non-interactive marker; geometry and local event identity still live. No deliberate interior native caret. For an intentional snap use a checked adjacent position. |
+| E2-3 | Backspace at inner opening seam; forward Delete at inner closing seam; repeat for both pairs. | First gesture dismisses mode and removes generated pair, without adjacent native character loss or new History entry. Then ordinary native deletion. Contrast deletion within the phrase and unclaimed outside input. |
+| E2-4 | Empty pair at a shared canonical gap, type; select across marker; inspect native Text and typed Standoff. | Real caret slot; typed text belongs to native source, marker not part of canonical text, authored extent or clipboard. Native owner and History retain authority. |
+| E2-5 | Traverse a delimiter to its exterior at the same gap. | Compare IS-Q6 provisional policies or declare which was tried; retain authorial question. Movement strictly outside the native range withdraws as before. |
+| E2-6 | Invoke square and round in equivalent fixture/position, style and retire a sibling label, undo/redo actual authored input. | Same effect machinery, independent membership; history deals with authorial operations only. No Graph, creation, literal-pair compound edit or Entity writes in specimen. |
+
+These questions belong to [Ephemeral Cells II](../../editor/ephemeral-text-stream/specimens/ephemeral-cells-ii/brief.md).
+The following previously proposed budget is still **not authorised**. No automatic
+expansion merely because a prototype raised these UX questions.
+
 ## Proposed qualification budget
 
 Authorisation requested together with Human Approval II, as a separately stated decision. Methods and deliverables below apply after approved construction. Candidate design links to paired [native owner algorithms](../../editor/ephemeral-text-stream/behaviour.alg.md#native-literalisation), [input and lifecycle](behaviour.alg.md#occurrence-admission-pending-input-and-freshness), [canonical policy](behaviour.alg.md#canonical-case-policy-and-query-cadence) and [timeline](behaviour.alg.md#architectural-walkthrough-and-timelines).

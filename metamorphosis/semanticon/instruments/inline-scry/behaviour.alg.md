@@ -190,6 +190,46 @@ The local token exists only on the gateway's synchronous dispatch stack (the cur
 
 Use [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L43) and [exact semantic admission](../../../chrysalis-i/mutable/semantic-authoring.mjs) for the qualified Entity read; compare current preferred name with the explicitly displayed replacement name as in Phase II. Capture an immutable action containing source generation, nominated Entity identity, observed preferred name and confirmation token before awaiting. If a name changes, show the new value and require new confirmation. Square nonempty calls the existing native combined replacement/annotation, identical wording uses typed annotation-only, empty square calls ET-D3, round nonempty calls the typed Link. Round empty disables confirm. At final admission recheck mount, epoch, revision, source generation, reader lifetime and declared grants after external validators. Use the real native Receipt as the success boundary, then retire effects, query interests and frame. On refusal retain eligible correction; on revoked source or installation fault report meaningful refusal, never claim success. Undo/Redo and manual Save/reopen use existing native History/persistence. Receipt settlement never makes Save implicit.
 
+## Ephemeral boundary interaction
+
+~~~algorithmica
+EntityCompletionVariant =
+  Square(open="[[", close="]]", confirmation=ReplaceAndLink)
+  | Round(open="((", close="))", confirmation=PreserveAndLink)
+
+// construction uses shared admitted source, effect, input and Entity capabilities
+// neither the ephemeral renderer nor native owner needs a Graph repertoire
+
+on EligibleBoundaryDelete(session, direction, caret, origin):
+  require session.active and session.owns(origin.ephemeralRun)
+  require current occurrence, mode and capture eligibility
+  require caret.collapsed
+  require (caret is inner opening side and direction == Backward)
+       or (caret is inner closing side and direction == Forward)
+  settle independently pending physical packet under IS-P1
+      // if ineligible, retain for explicit recovery, not a stale write
+  retire session.generatedRuns, query/mode/geometry interests
+  restore eligible native caret at mapped seam if focus still owned
+  return Handled // cancellation itself changes no authored text or History entry
+~~~
+
+The generic [Ephemeral Text Stream](../../editor/ephemeral-text-stream/behaviour.alg.md#interaction-at-the-boundary--algorithmica-ii)
+supplies ordered region hit/selection mapping and contextual gesture admission.
+No native delete is dispatched for the same handled gesture; normal native
+phrase deletion and unclaimed outside gestures still use the existing
+canonical owner. One traversal skips a full delimiter, not its glyphs.
+
+QUESTION(Iian) [IS-Q6] For pure horizontal navigation to the exterior side at
+the *same* canonical gap, explore two policies (not a production disposition):
+A — dismiss immediately on crossing the delimiter; B — keep the mode at that
+legal exterior seam until the next movement strictly outside the range or other
+ordinary withdrawal. Definitive movement outside the canonical source retains
+the existing retirement rule. Both policies preserve native wording, and neither
+adds intermediate caret stops. Test A/B only if an economical switch is feasible;
+otherwise annotate the chosen provisional behaviour for authorial review.
+Do not conflate moving out with authorial deletion or silently revive a retired
+mode.
+
 ## Scoped physical input
 
 PROPOSE [IS-D3] Extend [OccurrenceKey](../../../chrysalis-i/extensions/edition-ports.mts#L108) with an opt-in narrow physical chord packet (key, code, Ctrl, Shift, repeat), only when the registered Inline frame advertises the specified gestures. Keep other borrowers' existing unmodified packet and filter. At [edition route](../../../chrysalis-i/extensions/occurrence-input.mts), verify current surface or the owned Drawer focus, exact frame eligibility, no defaultPrevented, no composing/229/AltGraph/dead-key, no Alt or Meta. Use actual Control, not the shell's combined Mod. Recognise Ctrl+digit with no Shift (row identity 1–9,0; keypad digits when NumLock yields a digit), Ctrl+plus by key `+` (Shift allowed, includes keypad Add), Ctrl+minus by key `-` (including keypad Subtract), and Ctrl+Shift with physical Digit8 on the main row (regardless of the emitted asterisk). Do not reinterpret Cmd or ambiguous dead keys; consume only admitted gestures and only the active frame. Repeated navigation/page may proceed at bounded latest-intent cadence; nomination, toggle, completion and creation are non-repeating. Deliberate Up/Down moves highlight and nominates the reached eligible qualified row; click or Ctrl+number also nominates. Automatic initial highlight or result arrival does not nominate. Enter confirms only current deliberate nomination, else leaves native behaviour unless the focused Drawer command has ordinary Enter activation. Escape cancels from source/Drawer, with pending retention. Bare numbers and punctuation delegate. Browser/OS reserved keys that never reach the application cannot be claimed; pointer page/toggle/nomination/confirm affordances remain equivalent. Verify physical host routing and conflict with shell zoom on the production host. No borrowed listener on inactive modes.
