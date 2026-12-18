@@ -1,4 +1,4 @@
-/** Ephemeral Cells III: one disposable actual Chrysalis Text owner and one HTML
+/** Ephemeral Cells IV: one disposable actual Chrysalis Text owner and one HTML
  * occurrence. Scoped adapter holds only effect/capture state; all committed
  * text, Standoff and History flow through the real native writer.
  * Glossary: ../../../../../ontology/glossary.md#term-text-gap (native scalar
@@ -9,12 +9,12 @@ import {createRegistry,createRuntime,materialiseCells} from '../../../../../chry
 import {installFoundation,trialGraph,refs,types} from '../../../../../chrysalis-i/extensions/foundation.ts';
 import {createTextProjection} from '../../../../../chrysalis-i/html/text-projection.ts';
 import {bindNativeEditingGateway} from '../../../../../chrysalis-i/html/gateway.ts';
+import {segmentLogicalWords} from '../../../../../chrysalis-i/html/cell-runs.ts';
 import {inputGateway} from '../../../../../chrysalis-i/application/input.ts';
 
 const byId=id=>document.getElementById(id);
 const surface=byId('editor'),stage=byId('stage');
-const initial='The painter visited Florence. Extraordinary experiences inspire another journey.';
-const words=new Intl.Segmenter('und',{granularity:'word'});
+const initial='The works of Leonardo da Vinci are remarkable. The painter visited Florence. Café and Zoë. End  ';
 const graphemes=new Intl.Segmenter('und',{granularity:'grapheme'});
 let runtime,owner,editor,cells,projection,gateway,unsubscribe,unregister,router,scope;
 // One eligible two-region interaction and its optional independent label.
@@ -31,6 +31,188 @@ let provenance='No live effect';
 const markerCells=new Map();
 const markerRegions=new Map();
 const highlightName='native-authored';
+// Disposable detached records, qualified by this fixture alone. No Graph reader.
+const fixtureEntities = [
+  ['Leonardo da Vinci','Leonardo; da Vinci; painter'],
+  ['Leonardo Bruni','Leonardo; humanist'],
+  ['Leonardo Pisano','Leonardo; Fibonacci'],
+  ['Leonardo Boff','Leonardo'],
+  ['Leonardo da Pistoia','Leonardo'],
+  ['Leonardo da Besozzo','Leonardo'],
+  ['Leonardo Dati','Leonardo'],
+  ['Leonardo Loredan','Leonardo'],
+  ['Leonardo Sciascia','Leonardo'],
+  ['Leonardo Torriani','Leonardo'],
+  ['Leonardo Vinci','Leonardo; composer'],
+  ['Leonardo Fioravanti','Leonardo'],
+  ['Café','Café; coffee'],
+  ['Florence','Firenze'],
+].map(([name,aliases],index)=>({identity:'fixture:entity/'+(index+1),name,aliases}));
+const pageSize=10;
+// Cumulative observations since fixture reset; no actual Entity writes.
+let confirmationIntents=[],lastClaim='—',lastPhysicalKey='—';
+
+function normaliseQuery(text,sensitive) {
+  const normalised=text.normalize('NFKC');
+  return sensitive?normalised:normalised.toLowerCase();
+}
+/** Refresh detached results only on a changed effective query or case policy.
+ * The tiny fixture has fixed resident cardinality. Blank queries never search.
+ * Pages borrow slices of these detached matches; no physical request occurs. */
+function refreshFixtureQuery(session) {
+  const query=normaliseQuery(session.phrase,session.sensitive);
+  const key=JSON.stringify([query,session.sensitive]);
+  if(key===session.queryKey)return false;
+  session.queryKey=key;
+  session.query=query;
+  session.page=0;
+  session.nomination=undefined;
+  session.queryRefreshes++;
+  session.matches=[];
+  if(query.trim()){
+    session.searchReads++;
+    session.matches=fixtureEntities.filter(entity=>
+      [entity.name,...entity.aliases.split('; ')].some(value=>normaliseQuery(value,session.sensitive).includes(query)));
+  }
+  return true;
+}
+function currentPage(session) {
+  return session.matches.slice(session.page*pageSize,(session.page+1)*pageSize);
+}
+function readCurrentPhrase(session) {
+  const phrase=editor.readRange(editor.scalarAt(session.open.unit),editor.scalarAt(session.close.unit));
+  session.phraseReads++;
+  if(phrase!==session.phrase){session.phrase=phrase;session.phraseChanges++;}
+  return refreshFixtureQuery(session);
+}
+/** Resolve a strict logical end in the single fixture's current native text.
+ * Word skips non-word-like segments; Character uses existing grapheme oracle.
+ * Explicit gestures alone segment this bounded fixture, without Cell geometry. */
+function nextCaptureBoundary(session,direction) {
+  const end=session.close.unit,start=session.open.unit;
+  if(direction<0&&end===start)return end;
+  if(session.unit==='Character')return Math.max(start,adjacentUnit(end,direction));
+  const ends=Array.from(segmentLogicalWords(editor.read()))
+    .filter(word=>word.isWordLike).map(word=>word.index+word.segment.length);
+  return direction>0?(ends.find(gap=>gap>end)??end):
+    Math.max(start,ends.filter(gap=>gap<end).at(-1)??start);
+}
+/** Move just the live closing region, with current owner and legal UTF-16 gap
+ * checks. DOM remount may reflow, so retain canonical directed selection and
+ * restore relative visual sides at the original gaps. Retire all older range
+ * images on real adjustment: a subsequent ambiguous later seam will be
+ * disclosed, never guessed. No native dispatch or History mutation. */
+function adjustCapture(session,direction) {
+  if(session!==active||!session.proven||session.revision!==editor.revision)return false;
+  const destination=nextCaptureBoundary(session,direction);
+  if(destination===session.close.unit)return false;
+  if(destination<session.open.unit||destination>projection.length())return false;
+  try{editor.scalarAt(destination);}catch{return false;}
+  const prior=selectionHints();
+  session.close.unit=destination;
+  session.rangeIntent++;
+  session.correspondence.clear();
+  session.correspondence.set(owner.history.experimentalContentIdentity,
+    {open:session.open.unit,close:destination});
+  // The active nomination cannot own the old exact source intent.
+  session.nomination=undefined;
+  syncRegions();
+  restoreRelativeSelection(prior,false);
+  readCurrentPhrase(session);
+  provenance='Deliberate range intent '+session.rangeIntent+'; earlier anchor images withdrawn';
+  return true;
+}
+/** Offer exactly the advertised physical chords to the registered mode.
+ * A conflicting modifier or composition leaves ordinary native input alone. */
+function completionGesture(event) {
+  if(event.altKey||event.getModifierState('AltGraph')||event.key==='Dead'||event.keyCode===229||
+     (event.ctrlKey&&event.metaKey))return;
+  const key=event.key;
+  if(event.metaKey){
+    if((key==='='&&!event.shiftKey)||key==='+')return 'extend';
+    if(key==='-'&&!event.shiftKey)return 'retract';
+    return;
+  }
+  if(event.ctrlKey){
+    if(event.shiftKey&&event.code==='Digit8')return 'case';
+    if((key==='='&&!event.shiftKey)||key==='+'||event.code==='NumpadAdd')return 'next-page';
+    if(!event.shiftKey&&(key==='-'||event.code==='NumpadSubtract'))return 'previous-page';
+    if(!event.shiftKey&&/^[0-9]$/.test(key))return 'row-'+key;
+    return;
+  }
+  if(event.shiftKey){
+    if(key==='ArrowRight')return 'extend';
+    if(key==='ArrowLeft')return 'retract';
+    return;
+  }
+  return {Tab:'unit',Enter:'confirm',ArrowUp:'previous-row',ArrowDown:'next-row',Escape:'dismiss'}[key];
+}
+/** An eligible deliberate current nomination emits a detached observation.
+ * It contains exact current source coordinates and fixture identity only. */
+function confirmFixtureNomination(session) {
+  const entity=currentPage(session).find(item=>item.identity===session.nomination);
+  if(!entity||!session.phrase.trim())return false;
+  confirmationIntents.push({entity:entity.identity,name:entity.name,
+    variant:session.kind==='square'?'ReplaceAndLink':'PreserveAndLink',
+    source:{owner:'document',block:'text',unit:'UTF-16 gaps',start:session.open.unit,end:session.close.unit,revision:editor.revision,rangeIntent:session.rangeIntent},
+    phrase:session.phrase});
+  return true;
+}
+/** Dispatch a single scoped action. DN is still consumed and produces no
+ * source/search/selection change. The diagnostic is the only DN observation. */
+function handleCompletionGesture(packet,session) {
+  const action=packet.gesture;
+  let changed=false;
+  if(action==='dismiss'){retirePair('Escape');changed=true;}
+  else if(action==='extend'||action==='retract')changed=adjustCapture(session,action==='extend'?1:-1);
+  else if(action==='unit'&&!packet.repeat){session.unit=session.unit==='Word'?'Character':'Word';changed=true;}
+  else if(action==='confirm'&&!packet.repeat)changed=confirmFixtureNomination(session);
+  else if(action==='case'&&!packet.repeat){session.sensitive=!session.sensitive;refreshFixtureQuery(session);changed=true;}
+  else if(action==='next-page'||action==='previous-page'){
+    const next=session.page+(action==='next-page'?1:-1);
+    if(next>=0&&next*pageSize<session.matches.length){session.page=next;session.nomination=undefined;changed=true;}
+  }else if(action.startsWith('row-')||action==='next-row'||action==='previous-row'){
+    const page=currentPage(session);
+    const prior=page.findIndex(item=>item.identity===session.nomination);
+    const index=action.startsWith('row-')?(Number(action.slice(4))||10)-1:
+      prior<0?0:Math.max(0,Math.min(page.length-1,prior+(action==='next-row'?1:-1)));
+    if(page[index]&&page[index].identity!==session.nomination){session.nomination=page[index].identity;changed=true;}
+  }else if(!['unit','confirm','case'].includes(action))return 'delegate';
+  lastClaim=action+(changed?' · handled':' · DN')+' · '+packet.origin;
+  if(changed&&action==='unit')byId('unit').textContent=session.unit;
+  else if(changed&&action!=='confirm'&&action!=='dismiss')renderCandidates();
+  observeSoon();
+  return 'consume';
+}
+/** Render only the current small detached result page and unit indicator.
+ * Pointer controls offer the same registered claims while keeping editor focus. */
+function renderCandidates() {
+  const panel=byId('candidates');
+  panel.hidden=!active;
+  if(!active)return;
+  byId('query').textContent=active.phrase||'(empty)';
+  byId('unit').textContent=active.unit;
+  byId('page').textContent='Page '+(active.page+1)+' / '+Math.max(1,Math.ceil(active.matches.length/pageSize))+
+    ' · '+(active.sensitive?'case sensitive':'case folded');
+  const rows=byId('candidate-rows');
+  rows.replaceChildren();
+  currentPage(active).forEach((entity,index)=>{
+    const row=document.createElement('button');
+    row.type='button';row.className='candidate';
+    row.classList.toggle('nominated',active.nomination===entity.identity);
+    row.classList.toggle('default-highlight',index===0&&!active.nomination);
+    row.setAttribute('aria-pressed',String(active.nomination===entity.identity));
+    row.textContent=((index+1)%10)+'. '+entity.name;
+    row.addEventListener('pointerdown',event=>event.preventDefault());
+    row.addEventListener('click',()=>offerPointerClaim('row-'+((index+1)%10)));
+    rows.append(row);
+  });
+  if(!rows.childElementCount)rows.textContent='No matches';
+}
+function offerPointerClaim(gesture) {
+  if(!active||gateway.composing||!currentPosition())return;
+  router.route({gesture,origin:'pointer control',repeat:false},scope);
+}
 
 function report(message) {status=String(message);reportedErrors.push(status);observeSoon();}
 function note(message) {status=message;observeSoon();}
@@ -114,6 +296,7 @@ function retirePair(reason,keepFocus=true) {
   const position=selectionHints();
   const session=active;active=undefined;
   session.correspondence.clear();provenance='Effect retired';
+  renderCandidates();
   session.closeFrame(reason);
   releaseRegion(session.open);releaseRegion(session.close);
   syncRegions();
@@ -125,18 +308,32 @@ function startPair(key,start,end) {
   if(start===end){
     // Explicit opener can read the one fixture for the shared word segmentation
     // policy. Normal editing does not segment the entire source.
-    const word=words.segment(editor.read()).containing(start);
+    const word=segmentLogicalWords(editor.read()).containing(start);
     if(word?.isWordLike)end=word.index+word.segment.length;
   }
   const open=createRegion('open',key.repeat(2),start,0,'before','after');
   const close=createRegion('close',(key==='['?']':')').repeat(2),end,1,'after','before');
   const session={open,close,kind:key==='['?'square':'round',revision:editor.revision,
     phrase:editor.readRange(editor.scalarAt(start),editor.scalarAt(end)),phraseReads:1,phraseChanges:0,
-    proven:true,correspondence:new Map()};
+    proven:true,correspondence:new Map(),
+    // Revision at activation bounds the actual journal entry's final commit revision.
+    activationRevision:editor.revision,
+    // Session-local count of real RECB adjustments, never native revisions.
+    rangeIntent:0,
+    unit:'Word', // logical end policy for this activation
+    sensitive:false,
+    queryKey:undefined, // comparison key pairs normalised source and case policy
+    query:'',
+    queryRefreshes:0, // cumulative effective query intents, including blank
+    searchReads:0, // cumulative nonblank local fixture scans, excluding pages
+    page:0, // zero-based index into detached matches
+    matches:[],
+    nomination:undefined // deliberately nominated current-page fixture identity
+  };
   session.correspondence.set(owner.history.experimentalContentIdentity,{open:start,close:end});
   provenance='Initial owner content identity '+owner.history.experimentalContentIdentity;
   session.closeFrame=router.enter(scope,'completion',session);
-  active=session;syncRegions();
+  active=session;syncRegions();refreshFixtureQuery(session);renderCandidates();
   // Closing inner seam is always the slot immediately before the closing region.
   setPosition(end,projection.experimentalRegionsAt(end).indexOf(close));
   note(session.kind+' presentation opened; native Text and History unchanged.');
@@ -213,14 +410,27 @@ function horizontalMove(direction,position,extend) {
   const next=nextLegalPosition(direction,head);
   installDirected(extend?{unit:fixed.unit,side:resolveSide(fixed.unit,fixed)}:next,next);
 }
+/** Translate and offer one delivered key from the owning editor or candidate
+ * Drawer. Composition and unrelated/nested input retain their own authority.
+ * Consumed DN cancels the browser default just like an actual effect change. */
+function offerKeyboardClaim(event,eligible) {
+  if(event.defaultPrevented||event.isComposing||gateway.composing)return false;
+  lastPhysicalKey=JSON.stringify({key:event.key,code:event.code,meta:event.metaKey,ctrl:event.ctrlKey,shift:event.shiftKey,trusted:event.isTrusted});
+  const gesture=active&&eligible&&completionGesture(event);
+  if(!gesture||router.route({gesture,repeat:event.repeat,origin:'keyboard'},scope)!=='consume')return false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  return true;
+}
 function onKey(event) {
   if(event.defaultPrevented||event.isComposing||gateway.composing)return;
+  if(offerKeyboardClaim(event,Boolean(active&&currentPosition())))return;
   if(pending&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Backspace','Delete','Escape','Tab'].includes(event.key))flushPending();
   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='z'){
     if(pending)flushPending();
     return; // actual native replay; never pre-dismiss.
   }
-  if(event.key==='Escape'&&active){gateway.keydown(event);event.preventDefault();retirePair('Escape');return;}
+
   if(event.altKey||event.ctrlKey||event.metaKey)return;
   const position=currentPosition();
   if(!position)return;
@@ -328,11 +538,11 @@ function beginLocalAdmission(intent) {
         installDirected({unit:p.anchor.unit,side:resolveSide(p.anchor.unit,hint.anchor,p.anchor.side)},
           {unit:p.head.unit,side:resolveSide(p.head.unit,hint.head,p.head.side)},false);
       }
-      provenance=state?(admission.derivedReplay?'Verified unambiguous replay rebase / content ':'Verified '+intent.kind+' / restored content ')+admission.newToken:
+      provenance=state?(admission.preCaptureExterior?'Verified pre-capture exterior replay / content ':admission.derivedReplay?'Verified unambiguous replay rebase / content ':'Verified '+intent.kind+' / restored content ')+admission.newToken:
         'Local '+intent.kind+' without a retained exact anchor image · seam affiliation unresolved';
       session.proven=Boolean(state);
       if(!state){
-        const reason='Native '+intent.kind+' accepted; pre-capture seam affiliation unresolved';
+        const reason='Native '+intent.kind+' accepted; current range seam affiliation unresolved';
         retirePair(reason);provenance=reason;return;
       }
     }
@@ -341,9 +551,7 @@ function beginLocalAdmission(intent) {
     // previous or installed phrase. A positional rebase alone needs no read.
     if(splice&&((splice.removed.length>0&&splice.unit<admission.oldEnd&&splice.unit+splice.removed.length>admission.oldStart)||
       (splice.inserted.length>0&&splice.unit<session.close.unit&&splice.unit+splice.inserted.length>session.open.unit))){
-      const phrase=editor.readRange(editor.scalarAt(session.open.unit),editor.scalarAt(session.close.unit));
-      session.phraseReads++;
-      if(phrase!==session.phrase){session.phrase=phrase;session.phraseChanges++;}
+      if(readCurrentPhrase(session))renderCandidates();
     }
     observeSoon();
   };
@@ -378,12 +586,34 @@ function prepareRegionRenewal(delta) {
     if(state){open=state.open;close=state.close;}
     else {
       const cutEnd=splice.unit+splice.removed.length;
-      // A replay predating this live capture has no stored visual side.
-      // Strict before/after or strict interior splices have a unique relation;
-      // insertion at either seam or consuming a seam remains unresolved.
+      // HistoryJournal.recordCommit assigns entry.after the publication revision
+      // and returns that actual content token on redo, or leaves it on undo.
+      // Even a coalesced group updates entry.after. Thus the later endpoint
+      // of this exact synchronous replay proves the entire entry predates
+      // activation only when it is no newer than the activation revision.
+      const entryAfter= intent.kind==='undo'?admission.oldToken:admission.newToken;
+      const predates=Number.isSafeInteger(entryAfter)&&entryAfter<=session.activationRevision;
+      // A cut wholly on one side or strictly within the phrase has a unique
+      // relation. A pure partial deletion at the exact inside seam also has
+      // a unique surviving edge: e.g. removing X from [[XLeonardo da]].
+      // A replacement consuming the capture or inserting at a later seam
+      // without an applicable image still needs an authorial disposition.
+      const insidePartialDeletion=!splice.inserted.length&&
+        splice.unit>=oldStart&&cutEnd<=oldEnd&&
+        (splice.unit>oldStart||cutEnd<oldEnd);
       admission.derivedReplay=splice.removed.length?
-        cutEnd<=oldStart||splice.unit>=oldEnd||(splice.unit>oldStart&&cutEnd<oldEnd):
+        cutEnd<=oldStart||splice.unit>=oldEnd||(splice.unit>oldStart&&cutEnd<oldEnd)||insidePartialDeletion:
         splice.unit!==oldStart&&splice.unit!==oldEnd;
+      if(predates&&!splice.removed.length&&oldStart<oldEnd){
+        if(splice.unit===oldStart){
+          open=oldStart+splice.inserted.length;close=oldEnd+splice.inserted.length;
+          admission.preCaptureExterior=true;
+        }else if(splice.unit===oldEnd){
+          open=oldStart;close=oldEnd;
+          admission.preCaptureExterior=true;
+        }
+        if(admission.preCaptureExterior)admission.derivedReplay=true;
+      }
     }
   }
   if(open===undefined){
@@ -444,7 +674,10 @@ function observe(){
   byId('selection').textContent=p?editor.scalarAt(p.anchor.unit)+' → '+editor.scalarAt(p.head.unit)+' · UTF-16 '+p.head.unit+' / visual side '+p.head.side+(p.head.interior?' (transient interior)':''):'outside editor';
   byId('active').textContent=(active?active.kind+' ['+active.open.unit+', '+active.close.unit+') · '+(active.proven?JSON.stringify(active.phrase):'unresolved capture; last observed phrase '+JSON.stringify(active.phrase)):'none')+(label?' · '+label.id:'')+(pending?' · pending '+pending.key:'')+(recovery?' · recovery '+recovery.key:'');
   byId('phrase').textContent=active?'Reads '+active.phraseReads+' · changed '+active.phraseChanges+' · '+provenance:'—';
-  byId('event').textContent=lastEvent;byId('geometry').textContent=lastGeometry;
+  byId('query-stats').textContent=active?'Search reads '+active.searchReads+' · query refreshes '+active.queryRefreshes+' · Graph requests 0':'—';
+  byId('claim').textContent=lastClaim;
+  byId('confirmation').textContent=confirmationIntents.length+' · '+(confirmationIntents.at(-1)?JSON.stringify(confirmationIntents.at(-1)):'none');
+  byId('event').textContent=lastEvent+' · '+lastPhysicalKey;byId('geometry').textContent=lastGeometry;
   byId('filtered').textContent=projection.substringData(0,projection.length())===canonical?'Matches native Text':'MISMATCH';
   byId('edits').textContent='Revision '+editor.revision+' · undo '+owner.history.canUndo+' · redo '+owner.history.canRedo+' · '+(owner.dirty?'dirty':'clean');
   byId('property').textContent=property?'#'+property.id+' '+property.type+' = '+JSON.stringify(property.value)+' · ['+mark.start+', '+mark.end+')':'none';
@@ -490,7 +723,7 @@ function fixture(){
     unregister?.();unsubscribe?.();gateway.dispose();cells.dispose();projection.dispose();runtime.dispose();
   }
   markerCells.clear();markerRegions.clear();surface.replaceChildren();pending=recovery=label=active=selectedMarker=undefined;
-  retiredIds=[];reportedErrors=[];lastDelta=undefined;lastEvent='—';localAdmission=drag=undefined;provenance='No live effect';
+  retiredIds=[];reportedErrors=[];confirmationIntents=[];lastClaim=lastPhysicalKey='—';lastDelta=undefined;lastEvent='—';localAdmission=drag=undefined;provenance='No live effect';
   byId('recover').hidden=true;
   const registry=createRegistry();installFoundation(registry);
   const graph=trialGraph(initial);
@@ -511,7 +744,8 @@ function fixture(){
       retirePair('Admitted outward deletion dismissed '+session.kind);
       return 'consume';
     }
-    return 'delegate';
+    if(packet.gesture==='boundary-delete')return 'delegate';
+    return handleCompletionGesture(packet,session);
   });
   unsubscribe=editor.subscribe(delta=>{
     prepareRegionRenewal(delta);
@@ -520,7 +754,7 @@ function fixture(){
     note(delta.splice?'Native writer revision '+delta.revision+' published.':'Native Property revision '+delta.revision+' published.');
   },undefined,report);
   if(byId('label').checked)label=createRegion('label','¹',11,2,'after',undefined);
-  syncRegions();setPosition(editor.unitAt(editor.length));note('Actual native fixture · styled authored Property #1 · History empty.');
+  syncRegions();renderCandidates();setPosition(editor.unitAt(editor.length));note('Actual native fixture · styled authored Property #1 · History empty.');
 }
 surface.addEventListener('keydown',onKey,true);
 surface.addEventListener('beforeinput',onBeforeInput,true);
@@ -598,7 +832,14 @@ byId('label').onchange=()=>{const p=selectionHints();releaseRegion(label);label=
   syncRegions();if(p&&document.activeElement===surface)restoreRelativeSelection(p);};
 byId('width').oninput=event=>{stage.style.width=event.target.value+'%';observeSoon();};
 byId('drawing').onchange=observeSoon;
-window.ephemeralCellsIII={
+byId('candidates').addEventListener('keydown',event=>{
+  if(event.target instanceof HTMLButtonElement)offerKeyboardClaim(event,true);
+},true);
+for(const button of document.querySelectorAll('[data-claim]')){
+  button.addEventListener('pointerdown',event=>event.preventDefault());
+  button.addEventListener('click',()=>offerPointerClaim(button.dataset.claim));
+}
+window.ephemeralCellsIV={
   fixture,setPosition,setSelection,
   snapshot(){
     const p=currentPosition(),mark=editor.marks()[0];
@@ -606,7 +847,11 @@ window.ephemeralCellsIII={
       revision:editor.revision,dirty:owner.dirty,undo:owner.history.canUndo,redo:owner.history.canRedo,
       property:mark&&owner.semantics.property(mark.id),selection:p,
       rawSelection:{node:document.getSelection()?.focusNode?.nodeName,offset:document.getSelection()?.focusOffset},
-      active:active?{kind:active.kind,start:active.open.unit,end:active.close.unit,phrase:active.phrase,phraseReads:active.phraseReads,phraseChanges:active.phraseChanges,proven:active.proven,correspondence:active.correspondence.size}:null,
+      active:active?{kind:active.kind,start:active.open.unit,end:active.close.unit,phrase:active.phrase,phraseReads:active.phraseReads,phraseChanges:active.phraseChanges,proven:active.proven,correspondence:active.correspondence.size,unit:active.unit,rangeIntent:active.rangeIntent,
+        activationRevision:active.activationRevision,query:active.query,searchReads:active.searchReads,
+        queryRefreshes:active.queryRefreshes,page:active.page,nomination:active.nomination,sensitive:active.sensitive,
+        matches:active.matches.length}:null,
+      lastClaim,lastPhysicalKey,confirmationIntents:[...confirmationIntents],
       contentIdentity:owner.history.experimentalContentIdentity,provenance,
       regions:mountedRegions().map(region=>({id:region.id,unit:region.unit,kind:region.kind,selected:region.node.classList.contains('whole-selected'),cells:region.cells.map(c=>({id:c.id,ephemeral:c.isEphemeral,canonicalIndex:Object.hasOwn(c,'canonicalIndex'),connected:c.node.isConnected}))})),
       label:label?.id,retiredIds:[...retiredIds],pending:pending?.key,recovery:recovery?.key,
