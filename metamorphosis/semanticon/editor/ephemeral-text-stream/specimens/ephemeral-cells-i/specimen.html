@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ephemeral Cells I</title>
+<style>
+:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color:#233b38; background:#f4f6f3; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1120px; margin:0 auto; padding:42px 26px; }
+header { margin-bottom:26px; }
+h1 { margin:0 0 6px; font: 600 32px/1.2 Georgia, serif; }
+h2 { font-size:15px; font-weight:650; margin:0 0 14px; }
+p { margin:7px 0; }
+.subtle { color:#536b64; font-size:14px; }
+.layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; align-items:start; }
+.card { background:#fff; border:1px solid #d6e1d9; border-radius:12px; padding:22px; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:20px; }
+button { border:1px solid #aec9be; border-radius:6px; padding:7px 12px; background:#f4f8f5; color:#254a41; font:inherit; font-size:13px; cursor:pointer; }
+button:hover { background:#e8f1eb; }
+button:focus-visible, input:focus-visible { outline:2px solid #006d62; outline-offset:3px; }
+label { display:inline-flex; align-items:center; gap:6px; font-size:13px; }
+input[type=range] { width:95px; accent-color:#20786c; }
+input[type=checkbox] { accent-color:#20786c; }
+.stage { position:relative; width:100%; max-width:100%; min-width:0; }
+#editor { min-height:152px; outline:none; border:1px solid #c6d5cc; border-radius:8px; padding:20px; font:22px/1.65 Georgia,serif; color:#263d37; background:#fbfcfa; white-space:pre-wrap; overflow-wrap:anywhere; caret-color:#006d62; }
+#editor:focus { border-color:#3c9380; box-shadow:0 0 0 2px #d8eee6; }
+.marker { display:inline; color:#6c8580; background:#e9f2ef; border-radius:2px; user-select:none; cursor:help; }
+.marker.label { color:#805a35; background:#f6eada; font:600 .65em/1 system-ui,sans-serif; vertical-align:super; }
+.marker.pending { background:#fff0d0; color:#93671c; }
+.marker:hover { color:#256d61; background:#d2ebe3; }
+#overlay { position:absolute; inset:0; pointer-events:none; overflow:visible; }
+#status { min-height:44px; border-top:1px solid #e2eae4; margin-top:20px; padding-top:12px; font-size:13px; color:#3b5c51; }
+.panel dl { margin:0; display:grid; grid-template-columns:96px 1fr; gap:9px 12px; font-size:13px; }
+dt { color:#5d706a; } dd { margin:0; overflow-wrap:anywhere; }
+#canonical { white-space:pre-wrap; font:15px/1.5 ui-monospace,monospace; background:#f2f6f2; border-radius:6px; padding:10px; min-height:45px; margin:0 0 16px; }
+#runs { width:100%; font-size:12px; border-collapse:collapse; table-layout:fixed; margin-top:14px; }
+#runs th { text-align:left; font-weight:550; color:#577168; }
+#runs th,#runs td { border-bottom:1px solid #e7ede8; padding:6px 5px; overflow-wrap:anywhere; white-space:pre-wrap; }
+#runs th:first-child { width:42%; }
+#runs tr.ephemeral { background:#edf5f1; }
+details { color:#546a61; font-size:12px; margin-top:18px; }
+kbd { font:12px ui-monospace,monospace; background:#eaf0eb; border-radius:4px; padding:2px 4px; }
+.instructions { margin-top:18px; font-size:13px; color:#4a645b; }
+@media(max-width:760px) { main {padding:22px 12px} .layout {grid-template-columns:1fr} .card {padding:16px} }
+</style>
+</head>
+<body>
+<main>
+<header><h1>Ephemeral Cells I</h1><p class="subtle">A standalone editor experiment · Semanticon II</p></header>
+<div class="layout">
+<section class="card">
+<h2>Editable text</h2>
+<div class="controls">
+<button id="end">Move to end</button>
+<button id="reset">Reset text</button>
+<label><input id="label" type="checkbox" checked>Independent footnote</label>
+<label><input id="drawing" type="checkbox" checked>SVG marker outline</label>
+<label>Width <input id="width" type="range" min="40" max="100" value="100"></label>
+</div>
+<div id="stage" class="stage">
+<div id="editor" contenteditable="true" role="textbox" aria-label="Editable text specimen" aria-multiline="true" spellcheck="false" autocorrect="off" autocapitalize="off"></div>
+<svg id="overlay" aria-hidden="true"><rect id="outline" fill="none" stroke="#247e6e" stroke-width="1.3" rx="2" visibility="hidden"/></svg>
+</div>
+<div id="status" role="status">Place the caret and type an opening pair.</div>
+<div class="instructions">
+<p>Type <kbd>[[</kbd> or <kbd>((</kbd> before a word, inside a word, or at the end. Type ordinary text. Hover or click a marker to inspect it.</p>
+<p>Select across the brackets and copy or paste. Press <kbd>Esc</kbd> to retire the pair. Type the matching closing pair at its right boundary to simulate literal punctuation.</p>
+<p>Browser editing is observed where eligible. Marker-crossing edits and literal close use a local text surrogate. Native Mutable History and IME qualification are outside this experiment.</p>
+</div>
+</section>
+<aside class="card panel">
+<h2>Canonical surrogate text</h2>
+<pre id="canonical"></pre>
+<dl>
+<dt>Selection</dt><dd id="selection">—</dd>
+<dt>Active group</dt><dd id="active">—</dd>
+<dt>Last event</dt><dd id="event">—</dd>
+<dt>Geometry</dt><dd id="geometry">—</dd>
+<dt>Filtered text</dt><dd id="filtered">—</dd>
+<dt>Edits</dt><dd id="edits">—</dd>
+</dl>
+<h2 style="margin-top:22px;margin-bottom:0">Mounted runs and Cells</h2>
+<table id="runs"><thead><tr><th>Value / identity</th><th>isEphemeral</th><th>Canonical index</th></tr></thead><tbody></tbody></table>
+<details><summary>Experiment provenance and limits</summary>
+<p>Architectural source: <a href="https://github.com/argimenes/mutable-os/commit/9957140da5429449bd56e52c098819f0cc703ace">9957140d</a>. This file is the authored and executed artifact. It uses DOM Text runs, individual marker spans and browser Selection; the owner is an isolated string model. No Mutable data or service is accessed.</p>
+<p>Canonical positions displayed are zero-based Unicode scalar indices. DOM and internal edit ranges use UTF-16 gaps. Geometry is CSS pixels relative to this specimen’s stage. Native runs are displayed as runs, not one allocated Cell per character.</p>
+</details>
+</aside>
+</div>
+</main>
+<script>
+'use strict';
+/**
+ * Ephemeral Cells I is an isolated, disposable DOM experiment. The sole
+ * canonical surrogate is owner.text, updated by an observed browser edit or
+ * a deliberate surrogate edit. Projection owns its local DOM and Cell nodes.
+ * Glossary: https://github.com/argimenes/mutable-os/blob/9957140da5429449bd56e52c098819f0cc703ace/metamorphosis/ontology/glossary.md#term-projection
+ * (mounted working representation); #term-text-gap (Block-local gap);
+ * #term-occurrence (one mounted view); #term-utf16-unit (DOM string unit).
+ */
+const byId = id => document.getElementById(id);
+const editor = byId('editor'), stage = byId('stage');
+const initialText = 'The painter visited Florence. Extraordinary experiences inspire another journey.';
+const owner = { text: initialText, revision: 0 };
+// Only ephemeral Cell objects are materialised, with no canonical index. Map
+// membership is the event authority for the exact mounted Cell lifetime.
+const cellsByNode = new Map();
+let nextGroupId = 0;
+let active, pending, labelGroup;
+let selectedMarker, lastEvent = '—', lastGeometry = '—';
+let capturedNative, composing = false, compositionBase;
+let nativeCount = 0, surrogateCount = 0, repairCount = 0, frame = 0;
+let lastEdit = 'Initial fixture';
+const wordSegmenter = new Intl.Segmenter('und', {granularity:'word'});
+const graphemeSegmenter = new Intl.Segmenter('und', {granularity:'grapheme'});
+
+/** Create a presentation-local group; each glyph is one addressable DOM Cell. */
+function createGroup(kind, glyphs, start, end = start) {
+  const group = {id:kind + '-' + (++nextGroupId), kind, start, end, cells:[]};
+  for (const [index, value] of [...glyphs].entries()) {
+    const node = document.createElement('span');
+    node.className = 'marker' + (kind === 'label' ? ' label' : kind === 'pending' ? ' pending' : '');
+    node.contentEditable = 'false';
+    node.textContent = value;
+    const cell = {id:group.id + '.' + (index+1), value, isEphemeral:true, group, node};
+    node.dataset.cell = cell.id;
+    node.title = cell.id + ' · ephemeral';
+    group.cells.push(cell);
+    cellsByNode.set(node, cell);
+  }
+  return group;
+}
+/** Remove active membership, marker nodes and event/geometry authority for one group. */
+function releaseGroup(group) {
+  if (!group) return;
+  for (const cell of group.cells) {
+    if (selectedMarker === cell) { selectedMarker = undefined; lastGeometry = '—'; }
+    cellsByNode.delete(cell.node);
+    cell.node.remove();
+  }
+}
+/** Resolve currently admitted marker Cells into ordered UTF-16 anchor gaps. */
+function placements() {
+  const list = [];
+  if (active) active.cells.forEach((cell, index) => list.push({
+    cell, gap:index<2 ? active.start : active.end, order:index<2 ? 0 : 2
+  }));
+  if (pending) list.push({cell:pending.group.cells[0],gap:pending.start,order:1});
+  if (labelGroup) list.push({cell:labelGroup.cells[0],gap:labelGroup.start,order:3});
+  return list.sort((a,b) => a.gap-b.gap || a.order-b.order);
+}
+/** Read actual direct text runs and admitted marker identities from the mounted DOM.
+ * This small experiment scans the one surface on explicit observation, not a production directory.
+ */
+function inspectProjection() {
+  let text = '', valid = true;
+  const rows = [], gaps = new Map();
+  for (const node of editor.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      rows.push({node, value:node.data, unit:text.length, isEphemeral:false});
+      text += node.data;
+    } else if (cellsByNode.has(node)) {
+      const cell = cellsByNode.get(node);
+      gaps.set(cell.id,text.length);
+      rows.push(cell);
+    } else {
+      valid = false;
+      text += node.textContent;
+    }
+  }
+  return {text, valid, rows, gaps};
+}
+/** Map a real DOM point to a canonical UTF-16 gap. Marker hits map only to
+ * an adjacent gap; the marker Cell object itself has no canonical index.
+ */
+function unitAtPoint(node, offset) {
+  if (!node || (node !== editor && !editor.contains(node))) return undefined;
+  let unit = 0;
+  for (const [index, child] of [...editor.childNodes].entries()) {
+    if (node === editor && offset === index) return unit;
+    if (node === child || child.contains(node)) {
+      return child.nodeType === Node.TEXT_NODE ? unit + Math.min(offset, child.length) : unit;
+    }
+    if (child.nodeType === Node.TEXT_NODE) unit += child.length;
+    else if (!cellsByNode.has(child)) unit += child.textContent.length;
+  }
+  return node === editor ? unit : undefined;
+}
+function readSelection() {
+  const selection = window.getSelection();
+  const anchor = unitAtPoint(selection.anchorNode,selection.anchorOffset);
+  const head = unitAtPoint(selection.focusNode,selection.focusOffset);
+  return anchor === undefined || head === undefined ? undefined : {anchor,head,start:Math.min(anchor,head),end:Math.max(anchor,head)};
+}
+function targetFromInput(event, selection) {
+  const range = event.getTargetRanges?.()[0];
+  if (!range) return selection;
+  const start = unitAtPoint(range.startContainer,range.startOffset);
+  const end = unitAtPoint(range.endContainer,range.endOffset);
+  return start === undefined || end === undefined ? selection : {...selection,start,end};
+}
+/** Resolve a native gap to a browser point, preferring the actual text slot
+ * between an opener and closer. Empty text is a DOM node, never an authored sentinel.
+ */
+function pointAtUnit(unit, preferInside = true) {
+  const children = [...editor.childNodes];
+  const marker = preferInside && active && unit===active.end ? active.cells[2].node :
+    preferInside && pending && unit===pending.start ? pending.group.cells[0].node : undefined;
+  if (marker?.parentNode === editor) {
+    const index = children.indexOf(marker);
+    const previous = children[index-1];
+    if (active && previous?.nodeType===Node.TEXT_NODE) return {node:previous,offset:previous.length};
+    return {node:editor,offset:pending && marker===pending.group.cells[0].node ? index+1 : index};
+  }
+  if (preferInside && active && unit===active.start) {
+    const index = children.indexOf(active.cells[1].node);
+    const next = children[index+1];
+    if (next?.nodeType===Node.TEXT_NODE) return {node:next,offset:0};
+    if (index>=0) return {node:editor,offset:index+1};
+  }
+  let current = 0;
+  for (const child of children) {
+    if (child.nodeType !== Node.TEXT_NODE) continue;
+    if (unit<=current+child.length) return {node:child,offset:Math.max(0,unit-current)};
+    current += child.length;
+  }
+  return {node:editor,offset:children.length};
+}
+function restoreSelection(anchor, head = anchor, focus = false) {
+  if (focus) editor.focus({preventScroll:true});
+  const a = pointAtUnit(anchor), h = pointAtUnit(head);
+  window.getSelection().setBaseAndExtent(a.node,a.offset,h.node,h.offset);
+}
+/** Rebuild only this small specimen surface on structural/surrogate changes.
+ * Existing marker nodes keep their IDs; normal successful native typing stays in place.
+ */
+function renderProjection(selection, focus = false) {
+  const nodes = [];
+  let unit = 0;
+  for (const {cell,gap} of placements()) {
+    nodes.push(document.createTextNode(owner.text.slice(unit,gap)),cell.node);
+    unit = gap;
+  }
+  nodes.push(document.createTextNode(owner.text.slice(unit)));
+  editor.replaceChildren(...nodes);
+  if (selection) restoreSelection(selection.anchor,selection.head,focus);
+  else if (focus) restoreSelection(owner.text.length,owner.text.length,true);
+  requestObservation();
+}
+/** Translate a captured gap through one UTF-16 replacement with stated seam affinity. */
+function translateGap(gap,start,end,inserted,sticksRight) {
+  if (gap < start) return gap;
+  if (gap > end) return gap + inserted - (end-start);
+  return start + (sticksRight ? inserted : 0);
+}
+function renewGroups(start,end,value) {
+  if (active) {
+    active.start = translateGap(active.start,start,end,value.length,false);
+    active.end = translateGap(active.end,start,end,value.length,true);
+  }
+  if (labelGroup) labelGroup.start = translateGap(labelGroup.start,start,end,value.length,true);
+}
+/** Install one ordinary surrogate replacement and renew group anchor gaps.
+ * Browser native history is not maintained by this experimental owner.
+ */
+function installSurrogateEdit(start,end,value,message,focus = true) {
+  renewGroups(start,end,value);
+  owner.text = owner.text.slice(0,start)+value+owner.text.slice(end);
+  owner.revision++;
+  surrogateCount++;
+  lastEdit = message;
+  renderProjection(focus ? {anchor:start+value.length,head:start+value.length} : undefined,focus);
+}
+function resolvePending(focus = true) {
+  if (!pending) return;
+  const packet = pending;
+  pending = undefined;
+  releaseGroup(packet.group);
+  installSurrogateEdit(packet.start,packet.end,packet.key,'Preserved the physically typed single symbol.',focus);
+}
+function reserveSymbol(key,kind,selection) {
+  pending = {key,kind,start:selection.start,end:selection.end,group:createGroup('pending',key,selection.start)};
+  renderProjection({anchor:selection.anchor,head:selection.head},true);
+  lastEdit = 'Pending physical ' + key + ' · type its partner or continue editing.';
+  requestObservation();
+}
+function openPair(packet) {
+  let end = packet.end;
+  if (packet.start===packet.end) {
+    const word = wordSegmenter.segment(owner.text).containing(packet.start);
+    if (word?.isWordLike) end = word.index+word.segment.length;
+  }
+  releaseGroup(active);
+  active = createGroup('pair',packet.key.repeat(2)+(packet.key==='['?']':')').repeat(2),packet.start,end);
+  lastEdit = 'Opened a presentation pair; source text unchanged.';
+  renderProjection({anchor:end,head:end},true);
+}
+function retirePair() {
+  const selection = readSelection();
+  releaseGroup(active);
+  active = undefined;
+  lastEdit = 'Pair retired; canonical text and independent footnote preserved.';
+  renderProjection(selection,true);
+}
+/** Demonstrate only the two-gap outcome in the standalone string owner. */
+function simulateLiteralClose() {
+  const {start,end,cells} = active;
+  const opening = cells[0].value+cells[1].value;
+  const closing = cells[2].value+cells[3].value;
+  releaseGroup(active);
+  active = undefined;
+  if (labelGroup) {
+    labelGroup.start = translateGap(labelGroup.start,end,end,closing.length,true);
+    labelGroup.start = translateGap(labelGroup.start,start,start,opening.length,true);
+  }
+  owner.text = owner.text.slice(0,start)+opening+owner.text.slice(start,end)+closing+owner.text.slice(end);
+  owner.revision++;
+  surrogateCount++;
+  lastEdit = 'Simulated literal close: both pairs authored exactly once. Native History untested.';
+  renderProjection({anchor:end+opening.length+closing.length,head:end+opening.length+closing.length},true);
+}
+function deletionRange(selection,inputType) {
+  if (selection.start!==selection.end) return selection;
+  const position = selection.start;
+  if (inputType.endsWith('Backward') && position>0) {
+    const segment = graphemeSegmenter.segment(owner.text).containing(position-1);
+    return {...selection,start:segment?.index??position-1};
+  }
+  if (inputType.endsWith('Forward') && position<owner.text.length) {
+    const segment = graphemeSegmenter.segment(owner.text).containing(position);
+    return {...selection,end:segment ? segment.index+segment.segment.length : position+1};
+  }
+  return selection;
+}
+/** Check whether the browser can patch this native selection without removing
+ * marker nodes. Insertion at the real shared-gap caret is intentionally delegated
+ * even though the browser may normalise that point to a sibling.
+ */
+function canUseBrowser(selection,value) {
+  const point = window.getSelection();
+  const nativeOneNode = point.anchorNode===point.focusNode &&
+    point.anchorNode?.nodeType===Node.TEXT_NODE && point.anchorNode.parentNode===editor;
+  if (selection.start===selection.end && value) return true;
+  if (!nativeOneNode) return false;
+  return !placements().some(({gap})=>gap>=selection.start && gap<=selection.end);
+}
+/** Intercept only marker recognition and edits with a marker-crossing boundary.
+ * On ordinary eligible input, retain an expected edit and allow Chromium itself
+ * to produce its real DOM change. The input callback verifies the result.
+ */
+editor.addEventListener('beforeinput',event=>{
+  if (event.defaultPrevented || composing || event.isComposing) return;
+  if (event.inputType.startsWith('history')) {
+    event.preventDefault();
+    lastEdit = 'Native Undo/Redo is outside this isolated specimen.';
+    requestObservation(); return;
+  }
+  let selection = readSelection();
+  if (!selection) return;
+  const key = event.inputType==='insertText' && event.isTrusted ? event.data : undefined;
+  const type = event.inputType;
+  const insertion = type==='insertText' || type==='insertReplacementText' ? event.data??'' : type==='insertParagraph'||type==='insertLineBreak'?'\n':undefined;
+  const deletion = type.startsWith('delete');
+  if (pending) {
+    const packet = pending;
+    if (key===packet.key && selection.start===packet.start && selection.end===packet.end) {
+      event.preventDefault(); pending=undefined; releaseGroup(packet.group);
+      if (packet.kind==='open') openPair(packet);
+      else simulateLiteralClose();
+      return;
+    }
+    // The browser's old target is obsolete after flushing a physical packet.
+    event.preventDefault(); resolvePending();
+    selection = readSelection();
+    if (!selection) return;
+    if (insertion!==undefined) installSurrogateEdit(selection.start,selection.end,insertion,'Ordinary input after pending-symbol resolution.');
+    else if (deletion) {
+      const cut=deletionRange(selection,type);
+      installSurrogateEdit(cut.start,cut.end,'','Ordinary deletion after pending-symbol resolution.');
+    }
+    return;
+  }
+  if (!active && (key==='['||key==='(')) {
+    event.preventDefault(); reserveSymbol(key,'open',selection); return;
+  }
+  if (active && selection.start===selection.end && selection.end===active.end && key===active.cells[2].value) {
+    event.preventDefault(); reserveSymbol(key,'close',selection); return;
+  }
+  const target = targetFromInput(event,selection);
+  const edit = deletion ? (target.start===target.end ? deletionRange(target,type) : target) : target;
+  if (insertion===undefined && !deletion) return;
+  const value = deletion?'':insertion;
+  if (type==='insertParagraph'||type==='insertLineBreak'||!canUseBrowser(edit,value)) {
+    event.preventDefault(); installSurrogateEdit(edit.start,edit.end,value,'Surrogate native-range edit across marker boundary.'); return;
+  }
+  capturedNative = {start:edit.start,end:edit.end,value,previous:owner.text};
+});
+/** Adopt the browser's observed text only when it agrees with the captured native
+ * intent. Inspect actual marker placement before deciding whether DOM repair is needed.
+ */
+function acceptBrowserEdit(edit) {
+  const observation = inspectProjection();
+  const expected = edit.previous.slice(0,edit.start)+edit.value+edit.previous.slice(edit.end);
+  renewGroups(edit.start,edit.end,edit.value);
+  owner.text = expected;
+  owner.revision++;
+  const markerPlacementAgrees = placements().every(({cell,gap})=>observation.gaps.get(cell.id)===gap);
+  if (observation.valid && observation.text===expected && markerPlacementAgrees) {
+    nativeCount++;
+    lastEdit = 'Browser default edit accepted; marker placement agrees.';
+  } else {
+    repairCount++;
+    lastEdit = 'Browser shape/placement differed; surrogate repaired the expected edit. Observed: '+JSON.stringify(observation.text);
+    renderProjection({anchor:edit.start+edit.value.length,head:edit.start+edit.value.length},true);
+  }
+  requestObservation();
+}
+editor.addEventListener('input',event=>{
+  if (composing || event.isComposing) return;
+  if (capturedNative) { const edit=capturedNative;capturedNative=undefined;acceptBrowserEdit(edit); }
+  else {
+    const observed=inspectProjection();
+    if (observed.text!==owner.text || !observed.valid) {
+      repairCount++; lastEdit='Unexpected browser edit withheld; projection restored.';
+      renderProjection({anchor:owner.text.length,head:owner.text.length},true);
+    }
+  }
+});
+editor.addEventListener('compositionstart',()=>{
+  if (pending) resolvePending();
+  compositionBase=owner.text; composing=true;
+  lastEdit='Browser composition active; committed surrogate text held.';
+  requestObservation();
+});
+editor.addEventListener('compositionend',()=>{
+  composing=false;
+  const result=inspectProjection();
+  const before=compositionBase; compositionBase=undefined;
+  if (!result.valid || before===undefined) { repairCount++;renderProjection(readSelection(),true);return; }
+  // Compare complete Unicode scalars so a common surrogate half is never
+  // mistaken for an authored seam. Only this experimental commit reads the whole fixture.
+  const oldScalars=[...before], newScalars=[...result.text];
+  let left=0,right=0;
+  while(left<oldScalars.length&&left<newScalars.length&&oldScalars[left]===newScalars[left])left++;
+  while(right<oldScalars.length-left&&right<newScalars.length-left&&oldScalars[oldScalars.length-1-right]===newScalars[newScalars.length-1-right])right++;
+  if (before!==result.text) {
+    const start=oldScalars.slice(0,left).join('').length;
+    const end=before.length-oldScalars.slice(oldScalars.length-right).join('').length;
+    const value=newScalars.slice(left,newScalars.length-right).join('');
+    acceptBrowserEdit({previous:before,start,end,value});
+  }
+  lastEdit='Composition ended; this route is experimental and requires real IME observation.';
+  requestObservation();
+});
+editor.addEventListener('keydown',event=>{
+  if (event.isComposing || composing) return;
+  if (event.key==='Escape'&&(active||pending)) {
+    event.preventDefault(); resolvePending(); if(active)retirePair(); return;
+  }
+  if (pending && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Tab'].includes(event.key)) resolvePending();
+});
+function clipboardSelection(event,cut) {
+  if (pending) resolvePending();
+  const selection=readSelection();
+  if (!event.clipboardData||!selection||selection.start===selection.end) return;
+  event.preventDefault();
+  const value=owner.text.slice(selection.start,selection.end);
+  event.clipboardData.setData('text/plain',value);
+  lastEvent=(cut?'Cut ':'Copied ')+JSON.stringify(value);
+  if(cut)installSurrogateEdit(selection.start,selection.end,'','Canonical-only cut.');
+  requestObservation();
+}
+editor.addEventListener('copy',event=>clipboardSelection(event,false));
+editor.addEventListener('cut',event=>clipboardSelection(event,true));
+editor.addEventListener('paste',event=>{
+  if(!event.clipboardData)return;
+  event.preventDefault();if(pending)resolvePending();
+  const selection=readSelection();if(!selection)return;
+  installSurrogateEdit(selection.start,selection.end,event.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n'),'Canonical-only paste.');
+});
+function markerFromEvent(event) { return cellsByNode.get(event.target.closest?.('[data-cell]')); }
+editor.addEventListener('pointerdown',event=>{
+  if(markerFromEvent(event))event.preventDefault();
+  else if(pending)resolvePending();
+});
+function recordMarkerEvent(event) {
+  const marker=markerFromEvent(event);if(!marker)return;
+  selectedMarker=marker;lastEvent=event.type+' · '+marker.id+' '+marker.value;
+  requestObservation();
+}
+editor.addEventListener('pointerover',recordMarkerEvent);
+editor.addEventListener('click',recordMarkerEvent);
+editor.addEventListener('blur',()=>{if(pending)resolvePending(false);});
+/** Convert one canonical UTF-16 gap into scalar units for inspector display. */
+function scalarIndex(unit) { return [...owner.text.slice(0,unit)].length; }
+function requestObservation() {
+  if(frame)return;
+  frame=requestAnimationFrame(()=>{frame=0;observeMountedState();});
+}
+/** Frame-batched read of the selected marker rectangle, then paint the one
+ * presentation-only SVG outline and update the inspector. No authored geometry.
+ */
+function observeMountedState() {
+  const projection=inspectProjection();
+  const selection=readSelection();
+  const marker=selectedMarker && cellsByNode.has(selectedMarker.node) ? selectedMarker : active?.cells[0]??labelGroup?.cells[0];
+  const origin=stage.getBoundingClientRect();
+  const box=marker?.node.getBoundingClientRect();
+  const outline=byId('outline');
+  byId('overlay').setAttribute('width',origin.width);byId('overlay').setAttribute('height',origin.height);
+  if(box&&marker.node.isConnected) {
+    const x=box.x-origin.x,y=box.y-origin.y;
+    lastGeometry=marker.id+' · '+[x,y,box.width,box.height].map(v=>v.toFixed(1)).join(', ')+' CSS px';
+  }
+  if(box&&marker.node.isConnected&&byId('drawing').checked) {
+    const x=box.x-origin.x,y=box.y-origin.y;
+    for(const [name,value] of Object.entries({x,y,width:box.width,height:box.height}))outline.setAttribute(name,value);
+    outline.setAttribute('visibility','visible');
+  } else {outline.setAttribute('visibility','hidden');if(!box)lastGeometry='—';}
+  byId('canonical').textContent=owner.text;
+  byId('selection').textContent=selection?scalarIndex(selection.anchor)+' → '+scalarIndex(selection.head)+' (scalar gaps) · '+(window.getSelection().focusNode===editor?'DOM child boundary':'DOM text point'):'outside editor';
+  byId('active').textContent=(active?active.id+' ['+scalarIndex(active.start)+', '+scalarIndex(active.end)+')':'none')+(pending?' · pending '+pending.key:'')+(labelGroup?' · footnote active':'');
+  byId('event').textContent=lastEvent;byId('geometry').textContent=lastGeometry;
+  byId('filtered').textContent=projection.valid&&projection.rows.filter(row=>!row.isEphemeral).map(row=>row.value).join('')===owner.text?'Matches canonical surrogate':'Projection differs';
+  byId('edits').textContent='Browser '+nativeCount+' · surrogate '+surrogateCount+' · repairs '+repairCount;
+  byId('status').textContent=lastEdit;
+  const body=byId('runs').tBodies[0];body.replaceChildren();
+  for(const row of projection.rows) {
+    if(!row.isEphemeral&&!row.value)continue;
+    const tr=body.insertRow();
+    if(row.isEphemeral)tr.className='ephemeral';
+    const values=row.isEphemeral?[row.value+' · '+row.id,'true','absent']:[
+      row.value,'false',scalarIndex(row.unit)+'–'+scalarIndex(row.unit+row.value.length)+' (run gaps)'];
+    for(const value of values)tr.insertCell().textContent=value;
+  }
+}
+function reset() {
+  releaseGroup(active);releaseGroup(pending?.group);releaseGroup(labelGroup);
+  active=pending=labelGroup=selectedMarker=capturedNative=undefined;owner.text=initialText;owner.revision=0;
+  nativeCount=surrogateCount=repairCount=0;lastEvent=lastGeometry='—';lastEdit='Fixture reset; type an opener at the caret.';
+  if(byId('label').checked)labelGroup=createGroup('label','¹','The painter'.length);
+  renderProjection({anchor:owner.text.length,head:owner.text.length},true);
+}
+byId('reset').addEventListener('click',reset);
+byId('end').addEventListener('click',()=>{if(pending)resolvePending();restoreSelection(owner.text.length,owner.text.length,true);requestObservation();});
+byId('label').addEventListener('change',()=>{
+  if(labelGroup){releaseGroup(labelGroup);labelGroup=undefined;}
+  if(byId('label').checked)labelGroup=createGroup('label','¹',Math.min('The painter'.length,owner.text.length));
+  renderProjection(readSelection());
+});
+byId('width').addEventListener('input',event=>{stage.style.width=event.target.value+'%';requestObservation();});
+byId('drawing').addEventListener('change',requestObservation);
+document.addEventListener('selectionchange',requestObservation);
+window.addEventListener('resize',requestObservation);
+new ResizeObserver(requestObservation).observe(stage);
+reset();
+</script>
+</body>
+</html>
