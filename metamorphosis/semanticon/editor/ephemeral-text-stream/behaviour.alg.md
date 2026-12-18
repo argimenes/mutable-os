@@ -176,6 +176,8 @@ The Inline Scry consumer's particular disposition resides in
 The [next specimen](specimens/ephemeral-cells-ii/brief.md) explores this through
 actual Chrysalis-backed projection and native owner, with limitations recorded.
 
+PROPOSE [ET-D1-visual-sides] The [native-backed Ephemeral Cells II observation](specimens/ephemeral-cells-ii/brief.md#native-backed-exploratory-observations) shows that an experimental cluster of indivisible region shells and mapped empty DOM Text slots external to RunDirectory can preserve native UTF-16 weights and expose real visual side ordinals at one gap in Chrome. The unchanged native owner and History accept ordinary edits; clustered child shape, marker-skipping native siblings, barrier-aware run merging, affected-anchor rebasing and split authored Range geometry were the adapted presentation seams. An actual registered input-mode offer consumed outward inner-seam deletion with zero native revision. This refines the proposed presentation correspondence, with current browser marker-interior normalization, native composition, bidi and stock edition/lease integration still requiring design/evidence. It grants no production construction or qualification. IS-Q6's two experimental policies remain open.
+
 ## Native literalisation
 
 PROPOSE [ET-D2-generalisation] Preserve the checked, bounded two-gap outcome
