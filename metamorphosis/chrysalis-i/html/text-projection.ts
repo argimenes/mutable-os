@@ -98,6 +98,9 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   const extraNodes = new Map<Node, { cluster: ExperimentalCluster; side: number; marker: boolean }>();
   /** Hold local range repair until the native text patch and region mount agree. */
   let deferDamage = false;
+  /** One actual admitted native splice may carry pair-specific destinations
+   * from the scoped specimen's proven side/replay correspondence. Consume once. */
+  let nextRegionPositions: ReadonlyMap<ExperimentalRegion, number> | undefined;
   const length = () => runs.root.units;
   function nativeBoundaryAt(unit: number) {
     const { run, offset } = runs.locate(unit);
@@ -528,20 +531,26 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
    * strictly outside the cut keep their mounted nodes; touched clusters are
    * reattached at their rebased gaps after the actual weighted-run edit. */
   function replaceData(at: number, removed: number, inserted: string) {
+    const destinations = nextRegionPositions;
+    nextRegionPositions = undefined;
     if (!clusters.size) {replaceNativeData(at,removed,inserted);return;}
     const end=at+removed, touched:ExperimentalRegion[]=[], shifted:ExperimentalCluster[]=[];
     deferDamage=true;
     try {
       for (const cluster of [...clusters.values()]) {
-        if (cluster.unit>=at && cluster.unit<=end) {
+        const ordinaryGap = cluster.unit > end ? cluster.unit + inserted.length - removed : cluster.unit;
+        const entries = cluster.regions.map(region=>({
+          region,
+          unit: destinations?.get(region) ?? (
+            cluster.unit>=at && cluster.unit<=end ? at+(region.affinity==='after'?inserted.length:0) : ordinaryGap
+          ),
+        }));
+        if ((cluster.unit>=at && cluster.unit<=end) || entries.some(entry=>entry.unit!==ordinaryGap)) {
           detachCluster(cluster);
-          for (const region of cluster.regions) {
-            region.unit=at+(region.affinity==='after'?inserted.length:0);
-            touched.push(region);
-          }
+          for (const {region,unit} of entries) {region.unit=unit;touched.push(region);}
         } else if (cluster.unit>end) {
           clusters.delete(cluster.unit);
-          cluster.unit+=inserted.length-removed;
+          cluster.unit=ordinaryGap;
           for (const region of cluster.regions) region.unit=cluster.unit;
           shifted.push(cluster);
         }
@@ -552,7 +561,11 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       for (const region of touched) {
         const group=byGap.get(region.unit)??[];group.push(region);byGap.set(region.unit,group);
       }
-      for (const [unit,group] of byGap) mountCluster(unit,group);
+      for (const [unit,group] of byGap) {
+        const resident=clusters.get(unit);
+        if (resident) {detachCluster(resident);group.push(...resident.regions);}
+        mountCluster(unit,group);
+      }
     } finally {deferDamage=false;}
     publishDamage();
   }
@@ -602,6 +615,11 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     visualPositionAt,
     setExperimentalRegions,
     experimentalRegionsAt(unit:number) {return clusters.get(unit)?.regions ?? [];},
+    /** Accept one scoped splice's proven destination map, in post-edit UTF-16
+     * coordinates. Native patch consumes it once; no canonical mutation here. */
+    experimentalPlaceOnNextSplice(positions: ReadonlyMap<ExperimentalRegion,number>) {
+      nextRegionPositions = positions;
+    },
     nativeRangeParts,
     offsetAt,
     substringData,

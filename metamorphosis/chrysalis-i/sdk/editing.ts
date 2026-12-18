@@ -233,6 +233,10 @@ export interface Editor<Address extends BlockAddress = BlockReference> {
 /** Document-wide undo history. checkpoint captures the current content token.
  * Call the returned acknowledgement after the captured version is stored. */
 export interface History {
+  /** Ephemeral Cells III experiment only. Opaque identity of the currently
+   * installed authorial content state in this resident owner. Native replay
+   * restores this token; it is not a revision or durable identity. */
+  readonly experimentalContentIdentity?: number;
   /** Revision associated with the oldest retained undo entry. Undefined when no undo entry remains. */
   readonly oldestUndoableRevision: number | undefined;
   /** True when an inverse operation is available on the owner’s undo stack. */

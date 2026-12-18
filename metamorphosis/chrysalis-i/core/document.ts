@@ -218,6 +218,10 @@ export class DocumentWriter<Scope extends string | null = string> {
   #createHistoryPort(): History {
     const owner = this;
     return Object.freeze({
+      get experimentalContentIdentity() {
+        owner.assertReadable();
+        return owner.#journal.contentToken;
+      },
       get oldestUndoableRevision() {
         owner.assertReadable();
         return owner.#journal.oldestUndoableRevision;

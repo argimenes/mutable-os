@@ -20,6 +20,7 @@ import type {
   Direction,
   Editor,
   NavigationIntent,
+  Receipt,
 } from '../sdk.ts';
 
 const arrows: Readonly<Record<string, Direction | undefined>> = {
@@ -46,7 +47,14 @@ function rebaseSelectionGap(
 }
 /** Optional host integrations borrowed for the lifetime of a single native text surface.
  * A standalone view installs its own keyboard listener and can use event clipboard data. */
+export type ExperimentalNativeIntent =
+  | { kind: 'replace'; base: number; startUnit: number; endUnit: number; text: string }
+  | { kind: 'undo' | 'redo'; base: number };
 interface NativeInputHost {
+  /** Specimen-only synchronous observer of this gateway's actual dispatch.
+   * Commit publications occur before the returned native receipt; a refusal
+   * finishes without a receipt. No alternate writer is provided. */
+  experimentalAdmission?: (intent: ExperimentalNativeIntent) => (receipt?: Receipt) => void;
   /** Return a current viewport caret rectangle for this occurrence, in CSS pixels.
    * Undefined leaves native navigation in charge until a coherent measurement exists. */
   exactCaret?: (unit: number) => Pick<DOMRect, 'top' | 'bottom' | 'left'> | undefined;
@@ -101,6 +109,7 @@ export function bindNativeEditingGateway(
   refreshRanges: () => void,
   {
     clipboard,
+    experimentalAdmission,
     navigation,
     externalKeys = false,
     rememberSelectionOnBlur = false,
@@ -134,11 +143,14 @@ export function bindNativeEditingGateway(
    * origin-specific structural bookmark or native UTF-16 selection from the receipt. */
   function dispatchHistoryAndRestoreSelection(kind: 'undo' | 'redo') {
     breakTypingAndClipboardContinuity();
+    const finish = experimentalAdmission?.({kind,base:editor.revision});
+    let result: Receipt | undefined;
     try {
       const receipt = editor.dispatch({ kind }, editor.revision, {
         occurrence,
         scope: historyFocus?.scope,
       });
+      result = receipt;
       if (receipt.focus) {
         historyFocus?.restore(receipt.focus);
       } else if (receipt.selection) {
@@ -146,6 +158,8 @@ export function bindNativeEditingGateway(
       }
     } catch (error) {
       report(String(error));
+    } finally {
+      finish?.(result);
     }
   }
   /** Submit an ordered UTF-16 selection as a Block-local scalar replacement. The synchronous
@@ -164,8 +178,10 @@ export function bindNativeEditingGateway(
     const before = readDirectedUtf16Selection();
     const afterUnit = startUnit + text.length;
     dispatchingHere = true;
+    const finish = experimentalAdmission?.({kind:'replace',base,startUnit,endUnit,text});
+    let result: Receipt | undefined;
     try {
-      editor.dispatch(
+      result = editor.dispatch(
         { kind: 'replace', start: editor.scalarAt(startUnit), end: editor.scalarAt(endUnit), text },
         base,
         {
@@ -180,6 +196,7 @@ export function bindNativeEditingGateway(
       report(String(error));
     } finally {
       dispatchingHere = false;
+      finish?.(result);
     }
   }
   /** Sort the occurrence’s directed DOM endpoints in UTF-16 units for slicing. Preserve the
