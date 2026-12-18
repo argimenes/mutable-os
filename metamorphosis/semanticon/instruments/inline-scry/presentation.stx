@@ -35,7 +35,7 @@
      Inline Scry I: reuse current qualified reader and explicit variant action
      through admitted native source; render pending/failed status without
      authorial success until the true changed receipt. Keep ordinary editor
-     input available while exact read is pending; disable duplicate Selection.
+     input available while creation is pending; disable duplicate action. Historical I exact read remains a prior witness.
      In the folded-only I experiment show an honest unavailable sensitive
      capability (no page-local filter); do not expose active Create or
      independent query controls that cannot operate. These later controls
@@ -98,6 +98,7 @@
         </stx:when>
       </InlineActions>
       <!-- Richer optional future draft, not required or mounted in II. -->
+      <!-- Optional historical richer Workstation draft; II immediate Create and Link has no compulsory draft. -->
       <stx:when test="controller.showCreation">
         <InlineCreation stx:bind-draft="controller.creationDraft" stx:bind-onEdit="controller.editCreation"
             stx:bind-busy="controller.creationBusy"/>

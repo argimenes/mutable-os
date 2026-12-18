@@ -52,3 +52,39 @@ Save, or claim referent currency. Authorial persistence remains primary.
 The choice does not automatically alter accepted Workstation, Graph
 authorization, generation fences or all other contexts. Reconcile any
 contract changes at their rightful owners for later approval.
+
+
+## Candidate canonical correspondence
+
+The existing adopted [Representation Reuse](../../constitution/principles.md#representation-reuse)
+already requires a technical reason for repeated reads and checks.
+[Economic correctness and locality](../../constitution/principles.md#economic-correctness-and-locality-of-change)
+requires cost commensurate with useful work. [Cabinet Sovereignty](../../constitution/principles.md#cabinet-sovereignty)
+and [Primacy of Local Persistence](../../constitution/principles.md#primacy-of-local-persistence)
+preserve targeted admission, managed recovery and authored file independence.
+Structural Trust, Conservation of Work and Design Inspectability likewise
+cover the reasoning behind the selected coherence boundary. The new
+candidate makes the environmental likelihood, consequence, recovery and
+human Flow trade-off explicit when assessing additional defensive measures.
+Shared reuse alone does not entail that a particular freshness contract can
+be withdrawn. A plausible counterexample is a destructive or privileged
+mutation after revocation: the proposed proportionality still requires the
+actual owner grant, even if rechecking costs time. For an already admitted
+detached Entity observation in this disposable authoring context, stale
+referent existence or name may be discovered later and the exact authored
+qualified reference remains recoverable. IS-25 explicitly authorises that
+trade-off in II; the accepted Workstation exact-read contract and wider
+authorisation remain independent.
+
+PROPOSE(Astra) Candidate canonical registration: review
+`ContextualDefensiveProportionality` as a refinement relating those existing
+principles, with a stable glossary definition and a scoped assertion about
+justified defensive cost and residual risk. Use the I versus II witness and
+the actual native/grant refusal boundaries as evidence. No canonical
+register or adopted owner contract is amended by this proposal.
+
+## Glossary
+
+- [Representation reuse](../../ontology/glossary.md#principle-representation-reuse) — reuse an eligible, already obtained representation.
+- [Flow](../../ontology/glossary.md#term-flow) — the Human Architect's native editable text and authorial interaction.
+- [Cabinet](../../ontology/glossary.md#concept-cabinet) — governed local data ownership.

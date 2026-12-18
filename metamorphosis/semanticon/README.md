@@ -99,6 +99,26 @@ native text and range interactions. L2-1–5 distinguish real authorial effects,
 creation survival and reduced referent reads. Prior evidence remains fixed.
 Formal production and canonical register gates remain separate.
 
+## Inline Scry II reconciliation
+
+The existing accepted Graph Gateway creation-only role wraps expected-absence
+Entity creation with actual Cabinet and participation admission. The
+definition-level createScryRecovery owns matching immutable operations,
+confirmed targets, uncertainty and retry. In the disposable II composition,
+the one experimental authenticated participant may borrow that precise role
+in the one disposable root; the host-issued declared Profile supplies
+participation. Keep the creator and receipt owner independent of the mounted
+editor lifetime. Use the same checked native publisher for direct existing
+Selection and confirmed creation Link. For the latter, a changed native
+source invalidates the original action without cancelling an already submitted
+Graph outcome. L2-1 discriminates the absence of a mandatory repeat referent
+read; L2-2/3 distinguish successful zero-result admission from force creation
+and no-op pending/blank input. L2-4 distinguishes original source authority
+from an independently recoverable receipt. L2-5 preserves native persistence
+and separate Graph existence. The historical I witness remains exact;
+accepted Workstation contracts, DW-057 and canonical principle adoption
+remain at their own gates.
+
 ## Glossary
 
 - [Revision](../ontology/glossary.md#term-revision) — identified state of an architectural or authored source, in this directory pinned to its Git commit.
