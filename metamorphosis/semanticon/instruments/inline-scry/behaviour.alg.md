@@ -227,8 +227,8 @@ caret-bound retirement and Undo/Redo withdrawal draft.
 Preserve the existing owned Drawer and occurrence focus/lease boundary; this
 decision is for free navigation and editing in the originating Block, not a
 blanket claim over other editing surfaces. Link/replace commands remain the
-publisher's narrowly checked native writer. See [ET-15](../../editor/ephemeral-text-stream/intent.md)
-for the replay/affinity question.
+publisher's narrowly checked native writer. See [ET-15–18](../../editor/ephemeral-text-stream/intent.md#iteration-iv--explicit-range-adjustment-and-historical-affinity)
+for replay/affinity, including proven pre-capture exterior placement and current range intent.
 
 Use [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L43) and [exact semantic admission](../../../chrysalis-i/mutable/semantic-authoring.mjs) for the qualified Entity read; compare current preferred name with the explicitly displayed replacement name as in Phase II. Capture an immutable action containing source generation, nominated Entity identity, observed preferred name and confirmation token before awaiting. If a name changes, show the new value and require new confirmation. Square nonempty calls the existing native combined replacement/annotation, identical wording uses typed annotation-only, empty square calls ET-D3, round nonempty calls the typed Link. Round empty disables confirm. At final admission recheck mount, epoch, revision, source generation, reader lifetime and declared grants after external validators. Use the real native Receipt as the success boundary, then retire effects, query interests and frame. On refusal retain eligible correction; on revoked source or installation fault report meaningful refusal, never claim success. Undo/Redo and manual Save/reopen use existing native History/persistence. Receipt settlement never makes Save implicit.
 
@@ -266,7 +266,8 @@ can move freely in the originating Native Text Block. Retain the independently
 anchored mode, and offer contextual gestures only when their target and input
 scope are eligible. In particular outside native typing, Delete, Arrow and
 selection actions remain ordinary native operations unless a specifically
-eligible effect policy claims them. Escape and actual inner-seam outward
+eligible effect policy claims them. IS-13–17 claim Enter and Shift+horizontal
+throughout the eligible originating Block or owned main Drawer, including outside ACMS. Escape and actual inner-seam outward
 deletion retain explicit dismissal semantics. No automatic dismissal on
 same-gap or strictly-outside movement. See IS-11–13 and the
 [Ephemeral Cells III specimen](../../editor/ephemeral-text-stream/specimens/ephemeral-cells-iii/brief.md).
