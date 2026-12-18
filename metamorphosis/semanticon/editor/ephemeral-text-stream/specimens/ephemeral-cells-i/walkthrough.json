@@ -1,0 +1,911 @@
+{
+  "architectural_revision": "9957140da5429449bd56e52c098819f0cc703ace",
+  "source_revision": "78b6b9b12b7134d1169e77ad35c241b3947dc1ce",
+  "artifact_sha256": "63b3250594fe28487c52ae45c71e38283791a51a490a0f415c81a3b32e587a30",
+  "preview_sha256": "aa22278d4964670ea7c8d0699d1b56a315e5839fbea2889ca2b3a2c2a1a8d147",
+  "environment": "Disposable headless Google Chrome 159.0.8154.112 on macOS, file URL, 1280×950. Browser keys and pointer via CDP, selections via DOM Selection, copy/paste via controlled ClipboardEvent/DataTransfer, width via range control event. No OS IME or native Mutable owner.",
+  "local_date": "2026-12-18",
+  "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "rows": [
+    {
+      "name": "initial",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "selection": {
+        "anchor": 80,
+        "head": 80,
+        "start": 80,
+        "end": 80
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 69,
+        "previous": "¹"
+      },
+      "active": null,
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 0,
+      "surrogateCount": 0,
+      "repairCount": 0,
+      "lastEdit": "Fixture reset; type an opener at the caret.",
+      "lastEvent": "—",
+      "lastGeometry": "label-1.1 · 133.7, 23.7, 4.0, 17.0 CSS px",
+      "markerCount": 1,
+      "outline": "visible"
+    },
+    {
+      "name": "empty pair initial",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "selection": {
+        "anchor": 80,
+        "head": 80,
+        "start": 80,
+        "end": 80
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 0,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 80,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 0,
+      "surrogateCount": 0,
+      "repairCount": 0,
+      "lastEdit": "Opened a presentation pair; source text unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-3.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "ordinary letters at shared caret",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[abc]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.abc",
+      "selection": {
+        "anchor": 83,
+        "head": 83,
+        "start": 83,
+        "end": 83
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 3,
+        "previous": "",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 83,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 3,
+      "surrogateCount": 0,
+      "repairCount": 0,
+      "lastEdit": "Browser default edit accepted; marker placement agrees.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-3.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "backspace",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.ab",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[ab]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.ab",
+      "selection": {
+        "anchor": 82,
+        "head": 82,
+        "start": 82,
+        "end": 82
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 2,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 82,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 3,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Surrogate native-range edit across marker boundary.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-3.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "arrow left",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.ab",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[ab]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.ab",
+      "selection": {
+        "anchor": 81,
+        "head": 81,
+        "start": 81,
+        "end": 81
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 1,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 82,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 3,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Surrogate native-range edit across marker boundary.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-3.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "arrow right",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.ab",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[ab]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.ab",
+      "selection": {
+        "anchor": 82,
+        "head": 82,
+        "start": 82,
+        "end": 82
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 2,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 82,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 3,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Surrogate native-range edit across marker boundary.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-3.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "browser backspace inside phrase",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[abd]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "selection": {
+        "anchor": 82,
+        "head": 82,
+        "start": 82,
+        "end": 82
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 2,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 83,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 6,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Browser default edit accepted; marker placement agrees.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-3.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "marker clicked",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[abd]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "selection": {
+        "anchor": 82,
+        "head": 82,
+        "start": 82,
+        "end": 82
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 2,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 83,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 6,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Browser default edit accepted; marker placement agrees.",
+      "lastEvent": "click · pair-3.1 [",
+      "lastGeometry": "pair-3.1 · 375.0, 62.3, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "wrap width changed",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[abd]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "selection": {
+        "anchor": 82,
+        "head": 82,
+        "start": 82,
+        "end": 82
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 2,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 80,
+        "end": 83,
+        "cells": [
+          {
+            "id": "pair-3.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-3.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 6,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Browser default edit accepted; marker placement agrees.",
+      "lastEvent": "click · pair-3.1 [",
+      "lastGeometry": "pair-3.1 · 21.0, 207.5, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "pair retired",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.abd",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.abd",
+      "selection": {
+        "anchor": 82,
+        "head": 82,
+        "start": 82,
+        "end": 82
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 71,
+        "previous": "¹"
+      },
+      "active": null,
+      "pending": null,
+      "label": "label-1.1",
+      "nativeCount": 6,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Pair retired; canonical text and independent footnote preserved.",
+      "lastEvent": "click · pair-3.1 [",
+      "lastGeometry": "label-1.1 · 133.7, 23.7, 4.0, 17.0 CSS px",
+      "markerCount": 1,
+      "outline": "visible"
+    },
+    {
+      "name": "word capture",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "rendered": "The [[painter]]¹ visited Florence. Extraordinary experiences inspire another journey.",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "selection": {
+        "anchor": 11,
+        "head": 11,
+        "start": 11,
+        "end": 11
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 7,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 4,
+        "end": 11,
+        "cells": [
+          {
+            "id": "pair-6.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-6.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-6.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-6.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-4.1",
+      "nativeCount": 0,
+      "surrogateCount": 0,
+      "repairCount": 0,
+      "lastEdit": "Opened a presentation pair; source text unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-6.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "suffix capture",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "rendered": "The pai((nter))¹ visited Florence. Extraordinary experiences inspire another journey.",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "selection": {
+        "anchor": 11,
+        "head": 11,
+        "start": 11,
+        "end": 11
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 4,
+        "previous": "(",
+        "next": ")"
+      },
+      "active": {
+        "start": 7,
+        "end": 11,
+        "cells": [
+          {
+            "id": "pair-9.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-9.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-9.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-9.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-7.1",
+      "nativeCount": 0,
+      "surrogateCount": 0,
+      "repairCount": 0,
+      "lastEdit": "Opened a presentation pair; source text unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-9.1 · 93.5, 26.0, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "controlled copy across marker",
+      "clip": "ainter vi"
+    },
+    {
+      "name": "controlled paste across marker",
+      "text": "The partistsited Florence. Extraordinary experiences inspire another journey.",
+      "rendered": "The p((artist))¹sited Florence. Extraordinary experiences inspire another journey.",
+      "filtered": "The partistsited Florence. Extraordinary experiences inspire another journey.",
+      "selection": {
+        "anchor": 11,
+        "head": 11,
+        "start": 11,
+        "end": 11
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 6,
+        "previous": "(",
+        "next": ")"
+      },
+      "active": {
+        "start": 5,
+        "end": 11,
+        "cells": [
+          {
+            "id": "pair-9.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-9.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-9.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-9.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-7.1",
+      "nativeCount": 0,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Canonical-only paste.",
+      "lastEvent": "Copied \"ainter vi\"",
+      "lastGeometry": "pair-9.1 · 75.9, 26.0, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "literal close simulation",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.[[Leonardo]]",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[[Leonardo]]",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.[[Leonardo]]",
+      "selection": {
+        "anchor": 92,
+        "head": 92,
+        "start": 92,
+        "end": 92
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 81,
+        "previous": "¹"
+      },
+      "active": null,
+      "pending": null,
+      "label": "label-10.1",
+      "nativeCount": 8,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Simulated literal close: both pairs authored exactly once. Native History untested.",
+      "lastEvent": "—",
+      "lastGeometry": "label-10.1 · 133.7, 23.7, 4.0, 17.0 CSS px",
+      "markerCount": 1,
+      "outline": "visible"
+    },
+    {
+      "name": "unmatched pending opener",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.[x",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[x",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.[x",
+      "selection": {
+        "anchor": 82,
+        "head": 82,
+        "start": 82,
+        "end": 82
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 71,
+        "previous": "¹"
+      },
+      "active": null,
+      "pending": null,
+      "label": "label-14.1",
+      "nativeCount": 0,
+      "surrogateCount": 2,
+      "repairCount": 0,
+      "lastEdit": "Ordinary input after pending-symbol resolution.",
+      "lastEvent": "—",
+      "lastGeometry": "label-14.1 · 133.7, 23.7, 4.0, 17.0 CSS px",
+      "markerCount": 1,
+      "outline": "visible"
+    },
+    {
+      "name": "empty pair before whitespace",
+      "text": "The painterx visited Florence. Extraordinary experiences inspire another journey.",
+      "rendered": "The painter[[x]]¹ visited Florence. Extraordinary experiences inspire another journey.",
+      "filtered": "The painterx visited Florence. Extraordinary experiences inspire another journey.",
+      "selection": {
+        "anchor": 12,
+        "head": 12,
+        "start": 12,
+        "end": 12
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 1,
+        "previous": "",
+        "next": "]"
+      },
+      "active": {
+        "start": 11,
+        "end": 12,
+        "cells": [
+          {
+            "id": "pair-18.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-18.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-18.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-18.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-16.1",
+      "nativeCount": 1,
+      "surrogateCount": 0,
+      "repairCount": 0,
+      "lastEdit": "Browser default edit accepted; marker placement agrees.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-18.1 · 133.7, 26.0, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "reverse selection wrapped",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "rendered": "The [[painter]]¹ visited Florence. Extraordinary experiences inspire another journey.",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.",
+      "selection": {
+        "anchor": 11,
+        "head": 11,
+        "start": 11,
+        "end": 11
+      },
+      "domSelection": {
+        "node": "#text",
+        "offset": 7,
+        "previous": "[",
+        "next": "]"
+      },
+      "active": {
+        "start": 4,
+        "end": 11,
+        "cells": [
+          {
+            "id": "pair-21.1",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-21.2",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-21.3",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          },
+          {
+            "id": "pair-21.4",
+            "indexPresent": false,
+            "ephemeral": true,
+            "connected": true
+          }
+        ]
+      },
+      "pending": null,
+      "label": "label-19.1",
+      "nativeCount": 0,
+      "surrogateCount": 0,
+      "repairCount": 0,
+      "lastEdit": "Opened a presentation pair; source text unchanged.",
+      "lastEvent": "—",
+      "lastGeometry": "pair-21.1 · 63.4, 26.0, 8.3, 25.0 CSS px",
+      "markerCount": 5,
+      "outline": "visible"
+    },
+    {
+      "name": "pending on focus withdrawal",
+      "text": "The painter visited Florence. Extraordinary experiences inspire another journey.[",
+      "rendered": "The painter¹ visited Florence. Extraordinary experiences inspire another journey.[",
+      "filtered": "The painter visited Florence. Extraordinary experiences inspire another journey.[",
+      "selection": {
+        "anchor": 0,
+        "head": 0,
+        "start": 0,
+        "end": 0
+      },
+      "domSelection": {
+        "node": "DIV",
+        "offset": 0,
+        "previous": "\n",
+        "next": "\n"
+      },
+      "active": null,
+      "pending": null,
+      "label": "label-22.1",
+      "nativeCount": 0,
+      "surrogateCount": 1,
+      "repairCount": 0,
+      "lastEdit": "Preserved the physically typed single symbol.",
+      "lastEvent": "—",
+      "lastGeometry": "label-22.1 · 133.7, 23.7, 4.0, 17.0 CSS px",
+      "markerCount": 1,
+      "outline": "visible"
+    }
+  ],
+  "errors": []
+}
