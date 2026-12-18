@@ -9,11 +9,11 @@ same executable architecture.
 
 | Existing source | Observed entries |
 |---|---:|
-| [Entities](../../semantica/entities.xml) | 150 |
+| [Entities](../../semantica/entities.xml) | 150 catalogue IDs (148 top-level, 2 retirement alternatives) |
 | [Assertions](../../semantica/assertions.xml) | 210 |
-| [Relationships](../../semantica/relationships.xml) | 246 |
-| [Locations](../../semantica/locations.xml) | 306 |
-| [Evidence](../../semantica/evidence.xml) | 253 |
+| [Relationships](../../semantica/relationships.xml) | 246 canonical relations (plus coverage metadata) |
+| [Locations](../../semantica/locations.xml) | 306 locators in 104 files |
+| [Evidence](../../semantica/evidence.xml) | 255 records (253 record elements and 2 legacy evidence elements) |
 | [Register source adoption](../../semantica/register-sources.xml) | 41 adopt entries |
 
 These are XML-entry counts, **not** counts of distinct implemented features, passed
@@ -103,3 +103,10 @@ to traverse rather than asking an agent to re-read all historical files.
 The [representation flow ontology](../../ontology/representation-flow.md), [temporal flow](../../ontology/temporal-flow.md) and [runtime relationships](../../ontology/runtime-relationships.md) complement individual feature specifications.
 
 QUESTION(Astra) [SC-II-MAP-2] Check these entry points and the later overlays against the pinned sources, and point to any newer authoritative flow map that supersedes the cited one. Do not expand this into a new exhaustive cross-reference register. Preserve uncertainty where no standoff mapping has yet been established.
+
+ANSWER(Astra) [SC-II-MAP-2] The cited file entrances resolve at accepted main; the Core `graph.ts` header assigns it Document-local typed Block topology and relationships, with transaction authority in each DocumentWriter. Persistent Cabinet Knowledge belongs to the separate [Graph Gateway](../../chrysalis-i/mutable/graph-gateway.mjs). Git confirms 50 commits and 234 changed paths since the Atlas executable pin. The [Atlas map](../../atlas/representation-flow/README.md) still declares that historical pin, with its [loading overlay](../../atlas/representation-flow/examples.md#accepted-native-loading-overlay) and [Temporal Flow walkthroughs](../../verification/semantica-temporal-flow-i/save-to-cardex.md). The subsequent accepted waypoints listed above retain their own scopes and executable revisions. The accepted tree has no newer complete representation-flow map superseding it. The [Scry II acceptance](../../verification/scry-recovery-ii/acceptance.md) supplies the current Scry overlay, including explicit native combined replacement and scoped Workstation input. No comprehensive new locator census is justified. Corrected the evidence count to include the two legacy evidence elements `CachingCrossCohortPinned` and `CachingCrossCohortCorrected`; XML structure accounts for the distinction between 148 root entities and 150 mapped IDs.
+
+## Glossary
+
+- [Revision](../../ontology/glossary.md#term-revision) — Exact Git-pinned source state.
+- [Witness](../../ontology/glossary.md#term-witness) — Source or observation at its applicable revision and scope.

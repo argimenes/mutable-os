@@ -92,3 +92,11 @@ QUESTION(Astra) [SC-II-MAP-1] Does the partition make sense as navigation at the
 accepted baseline? Identify only substantial missing architectural homes or inaccurate
 boundary descriptions, especially around Document editing capabilities versus Flint.
 Resolve corrections in place; do not perform a new system-wide source audit.
+
+
+ANSWER(Astra) [SC-II-MAP-1] The fourteen-region partition is adequate as navigation at accepted main. The JSON assigns each of the 150 catalogue IDs once (148 top-level entities plus the two named retirement alternatives). No uncovered catalogue ID or material missing browsing home resulted from that comparison. Documents, Presentation, Interaction and Applications intersect through their existing assertion and owner relations. [Edition capabilities](../../chrysalis-i/extensions/edition-context.mts#L575) publish eligible Document presentation and authoring borrows; [passageSource](../../chrysalis-i/extensions/edition-context.mts#L219) and the [occurrence input gateway](../../chrysalis-i/extensions/occurrence-input.mts#L15) are closer to the editing-session concerns than Flint itself. [Composition](../../chrysalis-i/mutable/app.mjs#L94) supplies a stock Flint installation and authenticates contextual Scry separately. The distinction in the map is justified; actual redeployment into another Document Application is not established merely by the edition facade. The present navigation need is met without inventing a region or new owner.
+
+## Glossary
+
+- [Capability](../../ontology/glossary.md#term-capability) — Meaningful behaviour lent by its eligible owner.
+- [Application](../../ontology/glossary.md#concept-application) — A registered participant with its own instance operations and lifetime.
