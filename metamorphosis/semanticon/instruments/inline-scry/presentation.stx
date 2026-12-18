@@ -15,9 +15,15 @@
      The Drawer uses current occurrence measurement and scoped source/Drawer
      focus. Pending physical input recovery uses the publisher/Desktop notice
      outside this instrument so a retired Drawer cannot abandon it.
-     Default highlight does not nominate; deliberate eligible Up/Down navigation does. Nomination is not confirmation.
+     V: first row of each admitted nonempty page is nominated/highlighted.
+     Up/Down, row chords and pointer nominate another. Only deliberate
+     Enter or the explicit action Selects the nominee; page delivery and
+     nomination never Select or write. Pending/stale/empty page has none.
      Iteration IV: native source/delimiters remain independent of native caret.
      Existing status includes Word/Character and empty/no-results state.
+     InlinePageControls presents a compact clickable Aa case toggle with
+     visible/accessible pressed state, via its existing caseSensitive and
+     onToggleCase bindings; no new toolbar or layout grammar.
      Optional specimen-only range controls invoke the same semantic commands as
      claimed chords. Avoid adding a production toolbar on assumption.
      Enter with no eligible nomination is consumed DN by the mode, not by layout.

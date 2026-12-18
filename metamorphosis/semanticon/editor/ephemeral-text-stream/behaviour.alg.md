@@ -314,6 +314,51 @@ A pair that has been contracted deliberately to an empty range remains live.
 The consumer decides what range and operation are valid. Neither the native
 owner nor the generic renderer needs a Scry query or a word-navigation mode.
 
+## Independent boundary correspondence · V
+
+ET-19 applies the same RelocateRun operation to either admitted member of a
+pair. ET-20 proposes refining the IV content-keyed anchor image into independently
+qualifiable placement evidence. Per-run intent identities below are illustrative
+candidate correspondence. Reuse the smallest actual experiment seam; there is
+no requirement for a new History service, retention policy, or persistent schema.
+
+~~~algorithmica
+on Relocated(run, destination):
+  renew current source/range intent
+  renew placement intent of run
+  withdraw only images incompatible with that run's current intent
+  retain still-applicable other-run correspondence
+  // source generation changes; native revision does not
+
+procedure ResolveReplayPlacement(effect, receipt):
+  require exact eligible native admission, publication and receipt
+  for each live owned run in effect:
+    if ApplicableImage(run.identity, run.currentIntent, receipt.actualContent):
+      destination[run] = that proved placement
+    else if ExactSpliceUnambiguouslyTranslates(run.currentGap):
+      destination[run] = Translate(run.currentGap, receipt.actualSplice)
+    else if ProvedPreEffectInsertion(receipt) and unique approved ET-16 affiliation:
+      destination[run] = approved exterior placement
+    else:
+      return Unresolved(run, receipt) // native replay still completes
+  require all destinations legal and consumer extent ordered
+  install coherent current placements; retain only applicable live evidence
+~~~
+
+IV withdrew *all* earlier images at adjustment. In the known later-insertion
+counterexample, restoring the original L at the opening requires evidence
+of its prior inside affiliation. The opening did not move when the author
+expanded the closing; preserve its valid image if the exact replay proves it,
+and translate the current closing by that same native splice. Never restore
+the old combined extent [[Leonardo]] and thereby undo the expansion to
+[[Leonardo da]]. Check the mirrored closing-affiliation case after opening
+adjustment, including native Redo. For a different legitimate ambiguous later
+operation with no applicable evidence, retain the existing refusal diagnostic
+and independent successful native replay. The overall source intent and
+confirmation fence are distinct from individual presentation-anchor
+correspondence; changing either anchor still withdraws old authorial commands.
+Native History entries and existing Standoff endpoint policy remain unchanged.
+
 ## Native literalisation
 
 PROPOSE [ET-D2-generalisation] Preserve the checked, bounded two-gap outcome

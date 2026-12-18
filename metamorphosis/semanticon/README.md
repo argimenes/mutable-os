@@ -11,6 +11,7 @@ Status: **foundation and reconciliation accepted; Scry IV intent approved by Iia
 - [System architecture](architecture/overview.md) — proposed system-wide navigation over the existing ontology and accepted source.
 - [Coverage and correspondence](architecture/coverage.md) — pinned source entrances and later overlays.
 - [Architectural Code and provisional realisation](workflow/realisation.md) — our approved authoring and exploratory method.
+- [Ephemeral Cells V](editor/ephemeral-text-stream/specimens/ephemeral-cells-v/brief.md) — two independently adjustable boundaries, nominated results and explicit Selection.
 - [Ephemeral Cells IV](editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/brief.md) — independent completion range adjustment, contextual shortcuts and a compact candidate exercise.
 - [Ephemeral Cells III](editor/ephemeral-text-stream/specimens/ephemeral-cells-iii/brief.md) — native selection and independently anchored effect lifetime.
 - [Ephemeral Cells II](editor/ephemeral-text-stream/specimens/ephemeral-cells-ii/brief.md) — iterative native-owner specimen following Iian's hands-on discoveries.
