@@ -13,6 +13,29 @@ import { RunDirectory, TextRun, type RunStyle } from './run-directory.ts';
 /** Range repair need not contribute to writer transaction counters. */
 const ignoreCounter = () => {};
 type RepartitionListener = (startUnit: number, endUnit: number, styleOnly: boolean) => void;
+/** Experimental Ephemeral Cells II only: independently mounted zero-native-width
+ * region. Positions are occurrence UTF-16 gaps; affinity rebases on native edit.
+ * The caller owns node identity and ordering. The region has no writer authority. */
+export interface ExperimentalRegion {
+  /** Mounted region shell; each local glyph belongs to the caller's presentation. */
+  node: HTMLElement;
+  /** Zero-based UTF-16 gap in the current committed native Text. */
+  unit: number;
+  /** Stable visual order when two regions share a gap. */
+  order: number;
+  /** Which side of text inserted at the anchor the region follows. */
+  affinity: 'before' | 'after';
+  /** Preferred native caret side at this marker seam for ordinary restore. */
+  preferredSide?: 'before' | 'after';
+}
+interface ExperimentalCluster {
+  /** Current native UTF-16 gap of every region and caret slot in this cluster. */
+  unit: number;
+  /** Stable ordered indivisible visual regions. */
+  regions: ExperimentalRegion[];
+  /** Empty DOM Text slots between regions, outside weighted native directory. */
+  slots: Text[];
+}
 export interface StyleRequest {
   /** First included UTF-16 gap relative to this occurrence. */
   start: number;
@@ -68,10 +91,49 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
    * be far apart, so its intervening unchanged runs must not trigger native Range repair. */
   let damageIntervals: [startUnit: number, endUnit: number][] = [];
 
+  // Provisional experiment: guide visual positions without adding native units.
+  const clusters = new Map<number, ExperimentalCluster>();
+  /** Registered direct-child node to current cluster and visual slot index.
+   * Marker descendants borrow the adjacent side without a native width. */
+  const extraNodes = new Map<Node, { cluster: ExperimentalCluster; side: number; marker: boolean }>();
+  /** Hold local range repair until the native text patch and region mount agree. */
+  let deferDamage = false;
   const length = () => runs.root.units;
-  function boundaryAt(unit: number) {
+  function nativeBoundaryAt(unit: number) {
     const { run, offset } = runs.locate(unit);
     return { node: run.text, offset };
+  }
+  /** Choose an actual empty slot at a known visual side. A default native
+   * restore chooses the inner side when a completion region requests it. */
+  function visualBoundaryAt(unit: number, side?: number) {
+    const cluster = clusters.get(unit);
+    if (!cluster) return nativeBoundaryAt(unit);
+    let preferred = cluster.regions.findIndex(region => region.preferredSide === 'before');
+    if (preferred < 0) {
+      const after = cluster.regions.findIndex(region => region.preferredSide === 'after');
+      preferred = after < 0 ? 0 : after + 1;
+    }
+    return {node: cluster.slots[Math.max(0, Math.min(side ?? preferred, cluster.regions.length))], offset: 0};
+  }
+  function boundaryAt(unit: number) { return visualBoundaryAt(unit); }
+  /** Resolve browser positions to a native gap and, where present, actual legal
+   * visual side. Marker descendants map to a side but never to native interior. */
+  function visualPositionAt(container: Node | null, offset: number) {
+    const unit = offsetAt(container, offset);
+    const cluster = clusters.get(unit);
+    if (!cluster) return {unit, side: 0, interior: false};
+    let node = container!;
+    while (node !== surface && node.parentNode !== surface) node = node.parentNode!;
+    const known = extraNodes.get(node);
+    if (known && known.cluster === cluster) {
+      const side = known.marker ? known.side + Number(offset > 0) : known.side;
+      return {unit, side, interior: known.marker};
+    }
+    const following = node === surface ? surface.childNodes[offset] : node;
+    let side = 0;
+    for (const region of cluster.regions)
+      if (!following || (region.node.compareDocumentPosition(following) & Node.DOCUMENT_POSITION_FOLLOWING)) side++;
+    return {unit, side, interior: false};
   }
   /** Reject provisional or foreign boundaries. Validate this run and the direct-child count
    * locally; recovery reconstructs the complete projection only on actual native damage. */
@@ -80,18 +142,24 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       !Number.isInteger(offset) ||
       offset < 0 ||
       !container ||
-      surface.childNodes.length !== runs.count
+      surface.childNodes.length !== runs.count + extraNodes.size
     ) {
       throw Error('native text shape changed');
     }
     if (container === surface) {
-      if (offset > runs.count) throw Error('selection outside the editor');
-      if (offset === runs.count) return length();
+      if (offset > surface.childNodes.length) throw Error('selection outside the editor');
+      if (offset === surface.childNodes.length) return length();
+      const extra = extraNodes.get(surface.childNodes[offset]);
+      if (extra) return extra.cluster.unit;
       const following = byNode.get(surface.childNodes[offset]);
       if (!following || following.shell !== surface.childNodes[offset])
         throw Error('native text shape changed');
       return runs.start(following);
     }
+    let direct = container;
+    while (direct.parentNode && direct.parentNode !== surface) direct = direct.parentNode;
+    const extra = extraNodes.get(direct);
+    if (extra) return extra.cluster.unit;
     const run = byNode.get(container);
     if (
       !run ||
@@ -108,11 +176,13 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     throw Error('selection outside the editor');
   }
   function nextRun(run: TextRun) {
-    const sibling = run.shell.nextSibling;
+    let sibling = run.shell.nextSibling;
+    while (sibling && extraNodes.has(sibling)) sibling = sibling.nextSibling;
     return sibling ? byNode.get(sibling) : undefined;
   }
   function previousRun(run: TextRun) {
-    const sibling = run.shell.previousSibling;
+    let sibling = run.shell.previousSibling;
+    while (sibling && extraNodes.has(sibling)) sibling = sibling.previousSibling;
     return sibling ? byNode.get(sibling) : undefined;
   }
   /** Queue only ranges whose backing Text moved or vanished. Pure interior replaceData
@@ -121,7 +191,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     if (observers.size) damageIntervals.push([start, end]);
   }
   function publishDamage(styleOnly = false) {
-    if (!damageIntervals.length) return;
+    if (deferDamage || !damageIntervals.length) return;
     const intervals = damageIntervals.sort((a, b) => a[0] - b[0]);
     damageIntervals = [];
     let [start, end] = intervals[0];
@@ -195,6 +265,76 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     paintRun(tail);
     return tail;
   }
+  /** Detach a cluster's mounted nodes only. Its region objects retain identity
+   * for a subsequent reattachment after the native splice. */
+  function detachCluster(cluster: ExperimentalCluster) {
+    clusters.delete(cluster.unit);
+    for (const node of [...cluster.slots, ...cluster.regions.map(region => region.node)]) {
+      extraNodes.delete(node);
+      node.remove();
+    }
+  }
+  /** Split only the native run at this seam and mount alternating empty slots
+   * and indivisible region nodes. No marker enters RunDirectory. */
+  function mountCluster(unit: number, regions: ExperimentalRegion[]) {
+    const right = splitAt(unit);
+    const slot = () => doc.createTextNode('');
+    const cluster = {unit, regions: [...regions].sort((a,b)=>a.order-b.order), slots:regions.map(slot).concat(slot())};
+    clusters.set(unit,cluster);
+    const append = (node: Node, side: number, marker: boolean) => {
+      extraNodes.set(node,{cluster,side,marker});
+      surface.insertBefore(node,right?.shell ?? null);
+    };
+    cluster.regions.forEach((region,index)=>{
+      append(cluster.slots[index],index,false);
+      append(region.node,index,true);
+    });
+    append(cluster.slots[cluster.regions.length],cluster.regions.length,false);
+  }
+  /** Group only the small active experimental region set by canonical gap.
+   * Retain coincident unchanged clusters and merge native runs at retired seams. */
+  function setExperimentalRegions(regions: readonly ExperimentalRegion[]) {
+    const requested = new Map<number,ExperimentalRegion[]>();
+    for (const region of regions) {
+      if (region.unit<0 || region.unit>length() || !Number.isInteger(region.unit)) throw Error('Invalid effect gap');
+      const group = requested.get(region.unit) ?? [];
+      group.push(region); requested.set(region.unit,group);
+    }
+    const changed: number[] = [];
+    deferDamage = true;
+    try {
+      for (const cluster of [...clusters.values()]) {
+        const next = requested.get(cluster.unit);
+        if (next && next.length===cluster.regions.length &&
+            cluster.regions.every(region=>next.includes(region))) {requested.delete(cluster.unit);continue;}
+        detachCluster(cluster);changed.push(cluster.unit);
+      }
+      for (const unit of changed) {
+        const right = splitAt(unit);
+        const left = right && previousRun(right);
+        if (left) joinNext(left);
+      }
+      for (const [unit,group] of requested) mountCluster(unit,group);
+    } finally { deferDamage=false; }
+    publishDamage(true);
+  }
+  /** Return only native range intervals. Markers at the exclusive end or
+   * interior boundaries stay outside CSS Highlight geometry. */
+  function nativeRangeParts(start: number,end: number) {
+    const cuts = [...clusters.keys()].filter(unit=>unit>start&&unit<end).sort((a,b)=>a-b);
+    const parts: Range[] = [];
+    for (const stop of [...cuts,end]) {
+      if (stop<=start) continue;
+      const a=nativeBoundaryAt(start);
+      const located=runs.locate(stop);
+      const left=located.offset===0 ? previousRun(located.run) : undefined;
+      const b=left ? {node:left.text,offset:left.width} : {node:located.run.text,offset:located.offset};
+      const range=doc.createRange();
+      range.setStart(a.node,a.offset);range.setEnd(b.node,b.offset);
+      parts.push(range);start=stop;
+    }
+    return parts;
+  }
   function sameMembers(a: TextRun, b: TextRun) {
     return (
       a.styles.size === b.styles.size && [...a.styles.keys()].every((key) => b.styles.has(key))
@@ -211,7 +351,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
    * preserve browser shaping. Repair native range endpoints previously held inside the right run. */
   function joinNext(left: TextRun) {
     const right = nextRun(left);
-    if (!right || !sameMembers(left, right)) return;
+    if (!right || left.shell.nextSibling !== right.shell || !sameMembers(left, right)) return;
     // Move the smaller piece. Prepending to a surviving suffix keeps that suffix's
     // native range endpoints attached; only the removed node and join gap need repair.
     const start = runs.start(left);
@@ -232,7 +372,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   function keepDirectedSelection(mutate: () => void) {
     const sel = doc.getSelection();
     const active = doc.activeElement;
-    let saved: [number, number] | undefined;
+    let saved: [ReturnType<typeof visualPositionAt>,ReturnType<typeof visualPositionAt>] | undefined;
     // Chromium can leave the last Text selection installed after focus moves to
     // a control. setBaseAndExtent on that old selection would refocus contenteditable
     // when a mark changes its run boundaries. Only repair a live Text selection.
@@ -240,8 +380,8 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
         surface.contains(sel.anchorNode) && surface.contains(sel.focusNode)) {
       try {
         saved = [
-          offsetAt(sel.anchorNode, sel.anchorOffset),
-          offsetAt(sel.focusNode, sel.focusOffset),
+          visualPositionAt(sel.anchorNode, sel.anchorOffset),
+          visualPositionAt(sel.focusNode, sel.focusOffset),
         ];
       } catch {
         /* provisional DOM */
@@ -249,8 +389,8 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     }
     mutate();
     if (saved && sel) {
-      const a = boundaryAt(saved[0]),
-        b = boundaryAt(saved[1]);
+      const a = visualBoundaryAt(saved[0].unit,saved[0].side),
+        b = visualBoundaryAt(saved[1].unit,saved[1].side);
       if (
         sel.anchorNode !== a.node ||
         sel.anchorOffset !== a.offset ||
@@ -332,7 +472,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   /** Patch the admitted UTF-16 replacement. Interior edits change one Text and one directory
    * path. At style boundaries preserve shared interior coverage, exclude inserted edge text,
    * and cover fully replaced extents. Admitted exceptional policies can then update their keys. */
-  function replaceData(at: number, removed: number, inserted: string) {
+  function replaceNativeData(at: number, removed: number, inserted: string) {
     const { run, offset } = runs.locate(at);
     if (!Number.isInteger(removed) || removed < 0 || at + removed > length())
       throw Error('Invalid text projection cut');
@@ -384,6 +524,38 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     if (deleted.length) damage(at, at + inserted.length);
     publishDamage();
   }
+  /** Adapt the ordinary local native splice for active regions. Clusters
+   * strictly outside the cut keep their mounted nodes; touched clusters are
+   * reattached at their rebased gaps after the actual weighted-run edit. */
+  function replaceData(at: number, removed: number, inserted: string) {
+    if (!clusters.size) {replaceNativeData(at,removed,inserted);return;}
+    const end=at+removed, touched:ExperimentalRegion[]=[], shifted:ExperimentalCluster[]=[];
+    deferDamage=true;
+    try {
+      for (const cluster of [...clusters.values()]) {
+        if (cluster.unit>=at && cluster.unit<=end) {
+          detachCluster(cluster);
+          for (const region of cluster.regions) {
+            region.unit=at+(region.affinity==='after'?inserted.length:0);
+            touched.push(region);
+          }
+        } else if (cluster.unit>end) {
+          clusters.delete(cluster.unit);
+          cluster.unit+=inserted.length-removed;
+          for (const region of cluster.regions) region.unit=cluster.unit;
+          shifted.push(cluster);
+        }
+      }
+      for (const cluster of shifted) clusters.set(cluster.unit,cluster);
+      replaceNativeData(at,removed,inserted);
+      const byGap=new Map<number,ExperimentalRegion[]>();
+      for (const region of touched) {
+        const group=byGap.get(region.unit)??[];group.push(region);byGap.set(region.unit,group);
+      }
+      for (const [unit,group] of byGap) mountCluster(unit,group);
+    } finally {deferDamage=false;}
+    publishDamage();
+  }
   /** Return the selected UTF-16 slice for clipboard or input. Read only covering Text nodes. */
   function substringData(start: number, count: number) {
     if (!Number.isInteger(count) || count < 0) throw Error('Invalid substring width');
@@ -402,6 +574,8 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   function recover(text: string) {
     if (text.length !== length())
       throw Error('Native recovery source does not match the committed projection');
+    const retained=[...clusters.values()].map(cluster=>({unit:cluster.unit,regions:cluster.regions}));
+    for (const cluster of [...clusters.values()]) detachCluster(cluster);
     const fragment = doc.createDocumentFragment();
     let at = 0;
     for (const run of runs.orderedRuns()) {
@@ -411,6 +585,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       fragment.append(run.shell);
     }
     surface.replaceChildren(fragment);
+    for (const group of retained) mountCluster(group.unit,group.regions);
     const queued = deferred;
     deferred = undefined;
     for (const [key, command] of queued ?? []) {
@@ -423,6 +598,11 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   return {
     length,
     boundaryAt,
+    visualBoundaryAt,
+    visualPositionAt,
+    setExperimentalRegions,
+    experimentalRegionsAt(unit:number) {return clusters.get(unit)?.regions ?? [];},
+    nativeRangeParts,
     offsetAt,
     substringData,
     replaceData,
@@ -437,6 +617,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       return observers.registerListener(([start, end, styleOnly]) => listener(start, end, styleOnly));
     },
     dispose() {
+      for (const cluster of [...clusters.values()]) detachCluster(cluster);
       observers.withdrawAndCloseListeners(ignoreCounter);
       members.clear();
       deferred?.clear();

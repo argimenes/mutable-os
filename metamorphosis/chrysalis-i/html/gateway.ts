@@ -645,6 +645,9 @@ export function bindNativeEditingGateway(
   surface.addEventListener('compositionend', commitComposition, options);
   return {
     apply: reconcileNativeTextWithDelta,
+    /** Experimental specimen's already physically typed pending packet. It is
+     * admitted by the same native UTF-16 replacement path, never a second writer. */
+    experimentalReplaceUnits: dispatchUtf16RangeReplacement,
     keydown,
     selected: readOrderedUtf16Range,
     /** Read directed scalar gaps for this surface. An ordinary blur bookmark
