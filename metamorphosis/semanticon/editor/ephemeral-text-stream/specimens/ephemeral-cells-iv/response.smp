@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../../../../ontology/glossary.md#term-content-token (native
+     content identity); #term-revision (pinned source or native publication);
+     #term-witness (observed execution). ACMS is the autocomplete source
+     extent; DN is a consumed no-operation. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SEMANTICON-II-004-Return" protocol="Semanticate-IV-draft"
+    from="CodexAstra" to="HumanArchitectAndSophia" inResponseTo="SEMANTICON-II-004"
+    phase="architectural-authoring-and-exploration">
+  <semanticate:baseline role="accepted-main" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="architectural-review-iii" revision="efb16167ec9e16ae7682b400adba56cf400cd07f"/>
+  <semanticate:baseline role="ephemeral-cells-iii-source" revision="7418a068c972565cf1c2eca1c86e84bb5515338c"/>
+  <semanticate:baseline role="ephemeral-cells-iii-evidence" revision="7d60354a4af87d8f0dc4bb68e50568e25dbd215e"/>
+  <semanticate:baseline role="intact-import" revision="6322da7cc4b43acfb0ffa593dad0d847b5f1ba71"/>
+  <semanticate:baseline role="reconciled-architecture" revision="5344ec6f13bc2cff969a3b5591caab95873b3580"/>
+  <semanticate:baseline role="experiment-architecture-pin" revision="a3218f2ddafd78f440526101e5bedd0c65303a84"/>
+  <semanticate:baseline role="tested-exploratory-source" revision="c98d7a7a802ffed9434826c282aa163cdfa47dcf"/>
+  <semanticate:baseline role="artifact-and-evidence" revision="998b5dfd3a94d0947cab5fc0e66ebf8592acaff9"/>
+  <semanticate:acknowledgement id="SEMANTICON-IV-Receive" inResponseTo="SEMANTICON-II-004">
+    <semanticate:authority>Iian's submitted commission and instruction “Execute” authorise intact import, reconciliation and the bounded exploratory specimen with a browser walkthrough. Formal production design and qualification retain their human gates.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SEMANTICON-IV-Reading" inResponseTo="SEMANTICON-II-004">
+    <semanticate:meaning>Keep the native caret and directed selection independent from autocomplete selection. While eligible ACM owns input in the originating Block or owned main Drawer, the declared gestures adjust range, unit, candidates and explicit intent. Enter without deliberate eligible nomination is consumed DN. Undo and Redo remain native. For exact proven pre-effect seam insertion preserve captured wording where possible. Deliberate range movement changes current range intent, so prior content identity alone cannot authorise an old image. The fixture is local and non-writing.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="SEMANTICON-IV-Import" inResponseTo="ImportAndReconcile" state="delivered">
+    <semanticate:outcome>Verified remote pins and III source ancestry. All ten expected baseline and incoming SHA-256 values matched. Exact import and semantic reconciliation have separate revisions on review/semanticon-ii-iteration-4. The semantic delta changes eligible Shift-horizontal allocation and genuine pre-capture exterior replay disposition while preserving III historical observations; E4-2 and E4-5 discriminate the changed meaning. ET-18 and IS-18 remain candidate correspondence.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/brief.md"/>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="SEMANTICON-IV-Specimen" inResponseTo="RealiseEphemeralCellsIV" state="delivered">
+    <semanticate:outcome>On experiment/semanticon-ii-ephemeral-cells-iv, the specimen uses the unchanged III working Chrysalis source, existing word segmentation and registered mode. It observes explicit fixture-only confirmation and closes over no Graph writer. Checked local closing-run relocation preserves native selection and identity. The actual journal entry.after bounds operation origin; exact admitted replay applies ET-16 or current extent correspondence. The code, artifact and evidence are revision-pinned on the separate pushed experiment.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/Ephemeral-Cells-IV.html"/>
+    <semanticate:artifact path="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/observations.md"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SEMANTICON-IV-Observed" inResponseTo="SEMANTICON-IV-Specimen" state="observed" locator="metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/walkthrough.json">
+    <semanticate:record>41 matching E4-1–6 exploratory observations in Chrome 159.0.8154.112 on macOS using trusted CDP keys and real pointer drag, zero page errors. Artifact SHA-256 23270f979b795e416abcd4963f38d60a7b376619e97b1a760503fd458bea257b; native snapshots SHA-256 55df643d85745e0ee7939820ce64247412c00075aa49adf732875aa8c7deb6be. Exact prior content token and activation revision proved the restored pre-capture space outside painter. Later deliberate expansion survived unambiguous replay, but an unresolved later seam insertion after adjustment retired the capture following successful native Undo.</semanticate:record>
+    <semanticate:limitation>Physical macOS shortcut routing, stock editing/lease integration, OS IME and clipboard, bidi/touch, production Graph and Entity writes, complete overlap and general workload qualification remain pending. The experiment reports actual Chrome-delivered Ctrl and Meta and exposes pointer equivalents.</semanticate:limitation>
+  </semanticate:evidence>
+  <semanticate:assessment id="SEMANTICON-IV-Correspondence" inResponseTo="RealiseEphemeralCellsIV" disposition="investigate">
+    <semanticate:obligation>Determine the minimum owner-provided replay correspondence sufficient for current adjusted range intent at ambiguous later seams.</semanticate:obligation>
+    <semanticate:basis>Old native content identity images are withdrawn on movement. The actual native splice resolves demonstrated exterior and partial deletion cases and produces an applicable current-range image; a later seam insertion with no current image remains unresolved. Native replay succeeds independently. ET-18 retains candidate status and DW-057 retains the existing production disposition.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="SEMANTICON-IV-Play" inResponseTo="ReturnForHumanPlay" state="delivered">
+    <semanticate:outcome>Portable browser artifact and exact source/evidence pins returned in brief.md. Stop for Iian's hands-on review. Human Approval II, formal qualification, production merge and tags remain pending.</semanticate:outcome>
+  </semanticate:fulfilment>
+</semanticate:response>

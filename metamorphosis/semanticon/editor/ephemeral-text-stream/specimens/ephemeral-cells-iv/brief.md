@@ -151,3 +151,76 @@ boundary capability can it use? How does actual replay establish genuine
 pre-effect origin, and how do current extent adjustments constrain historical
 anchor images without changing native History? Answer with exercised source
 correspondence rather than treating the proposed API as a construction order.
+
+## ANSWER(Astra) [ETS-SPEC-4] · exploratory return
+
+The smallest admitted IV extension is confined to the specimen adapter.
+III's real Text owner, typed Standoff, HistoryJournal, sparse Cells, weighted
+RunDirectory, experimental regions and registered input gateway are reused
+unchanged. The consumer resolves strict logical word ends using existing
+`segmentLogicalWords` and Character using III's grapheme oracle. It checks
+source eligibility and the new boundary, preserves the directed native
+selection, moves the same closing run through the existing projection
+placement mechanism, and renews its bounded phrase/query observation.
+Physical Ctrl and Meta enter distinct registered claims, including consumed
+DN; confirmation is an independent, fixture-only observation.
+
+The exact synchronous gateway admission/publication/receipt observes the
+actual native History content identity. HistoryJournal assigns entry.after
+the final authorial revision (including a coalesced typing group). On Undo
+the pre-replay token is that identity, and on Redo the installed token is
+that identity. An entry.after at or before activation establishes genuine
+pre-effect origin for this fixture. The approved exterior affinity preserved
+painter at both observed pre-capture seam replays. A new range-intent identity
+withdraws earlier content-keyed anchor images on deliberate adjustment.
+A non-seam translation and a later partial inside deletion both preserved
+the adjusted range through actual replay. A subsequent ambiguous later seam
+insertion without current-range correspondence completed native Undo and
+explicitly retired the effect. This is the remaining design question for
+ET-18: prove the applicable current intent and later side affiliation
+through a narrowly scoped owner receipt, including eviction/grouping and
+withdrawal. Production API design awaits review.
+
+### Exact return pins and play
+
+- Verified remote accepted main `2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85`,
+  architectural review III `efb16167ec9e16ae7682b400adba56cf400cd07f`,
+  III source `7418a068c972565cf1c2eca1c86e84bb5515338c` and evidence
+  `7d60354a4af87d8f0dc4bb68e50568e25dbd215e`.
+- Intact exact import `6322da7cc4b43acfb0ffa593dad0d847b5f1ba71`.
+  All ten baseline/incoming digests matched. Reconciled architecture
+  `5344ec6f13bc2cff969a3b5591caab95873b3580`; experiment pins it at
+  `a3218f2ddafd78f440526101e5bedd0c65303a84`.
+- [Tested source](https://github.com/argimenes/mutable-os/commit/c98d7a7a802ffed9434826c282aa163cdfa47dcf)
+  `c98d7a7a802ffed9434826c282aa163cdfa47dcf` on the separate
+  `experiment/semanticon-ii-ephemeral-cells-iv` branch.
+- [Portable HTML](https://github.com/argimenes/mutable-os/blob/998b5dfd3a94d0947cab5fc0e66ebf8592acaff9/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/Ephemeral-Cells-IV.html)
+  SHA-256 `23270f979b795e416abcd4963f38d60a7b376619e97b1a760503fd458bea257b`.
+  Download/open directly in Chrome.
+- [Source correspondence and exploratory observations](https://github.com/argimenes/mutable-os/blob/998b5dfd3a94d0947cab5fc0e66ebf8592acaff9/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/observations.md),
+  [native snapshots](https://github.com/argimenes/mutable-os/blob/998b5dfd3a94d0947cab5fc0e66ebf8592acaff9/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/walkthrough.json),
+  and [preview](https://github.com/argimenes/mutable-os/blob/998b5dfd3a94d0947cab5fc0e66ebf8592acaff9/metamorphosis/semanticon/editor/ephemeral-text-stream/specimens/ephemeral-cells-iv/preview.png)
+  at evidence revision `998b5dfd3a94d0947cab5fc0e66ebf8592acaff9`.
+
+The E4-1–6 walkthrough retained 41 matching observations, zero page errors,
+using Chrome 159.0.8154.112 on macOS. Trusted CDP keyboard and real browser
+pointer input demonstrated the delivered Meta and Ctrl distinction, native
+selection and actual History. Physical macOS/browser chrome shortcut
+routing, system IME and clipboard remain unobserved. Pointer equivalents
+are available. The fixture reads only local detached candidates. Confirmation
+records qualified fixture identity and exact source/range intent; Graph
+requests and writes were zero. The inspector retains III's full single
+small-fixture diagnostic reads; general production workload bounds are
+pending. DW-057 retains the existing production disposition.
+
+[Semanticate return](response.smp). Stop for Iian's authorial play and
+architectural review. Human Approval II, qualification and consolidation
+remain pending.
+
+## Glossary
+
+- [Text gap](../../../../../ontology/glossary.md#term-text-gap) — zero-based boundary within authored text; the specimen's range offsets are UTF-16 and the native owner also exposes scalar gap conversion.
+- [Content token](../../../../../ontology/glossary.md#term-content-token) — native History identity returned on actual replay.
+- [Occurrence](../../../../../ontology/glossary.md#term-occurrence) — independent mounted presentation lifetime.
+- ACMS — autocomplete source extent; ACMSU — selected logical unit of adjustment.
+- DN — consumed no-operation.
