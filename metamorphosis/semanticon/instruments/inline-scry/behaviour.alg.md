@@ -514,6 +514,22 @@ ordinary. Test real explicit Save/reopen through existing file owner,
 not a fixture serializer or an implicit save at Link. Actual source
 mapping and production adoption of IS-D7 are open to Astra's review.
 
+Source-led composition uses the existing [application host](../../../chrysalis-i/desktop/host.mts)
+with [Document Gateway](../../../chrysalis-i/mutable/document-gateway.mts),
+[resource service](../../../chrysalis-i/mutable/resources.mts) and
+[Graph Gateway](../../../chrysalis-i/mutable/graph-gateway.mjs). The host
+authenticates this independent experimental participant; the Document
+Gateway delivers its stored native lease and the Graph Gateway admits its
+reader role. The existing `Resource` lease preserves native edit and
+Standoff checks and saves through its actual bound resource client.
+The V local receipt observer already borrows the native journal's
+experimental content token; the lease requires a narrow experimental
+read-only forwarding view of that existing observation for this
+composition. No new native writer or production SDK adoption follows.
+An exact reference read uses `resolveAuthoringEntity` once for both
+variants. Actual native publication is attributed to the selected dispatch
+and receipt before owned effect retirement.
+
 The small experiment should use the real disposable native/Graph owners or
 a stock-backed disposable worktree with V's local interaction composed into
 a minimal admitted edition. The V standalone file's embedded local arrays

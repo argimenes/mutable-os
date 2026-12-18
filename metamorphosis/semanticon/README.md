@@ -4,7 +4,7 @@
 
 This directory is the initial authoring surface, not a replacement for the existing canonical Semantica ontology, standoff mappings, constitution or Semanticate protocol. Those established sources are already part of Mutable's Semanticon in the broader sense.
 
-Status: **foundation and reconciliation accepted; Scry V intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
+Status: **foundation and reconciliation accepted; Inline Scry I exploratory intent approved by Iian; exploratory realisation authorised; design under review**. Sophia prepared the first source from the conversation with Iian. SEMANTICON-I-002 grants Human Approval I with the decisions recorded in the two intent files. The design, canonical adoption and runtime qualification retain their separate gates.
 
 ## Start here
 
@@ -68,6 +68,23 @@ evidence remains applicable across opposite-boundary movement, while overall
 range intent still fences earlier authorial commands. The historical IV DN
 and replay retirement remain evidence at their own revision. No production
 adoption or register expansion follows; DW-057 retains its disposition.
+
+## Inline Scry I reconciliation
+
+SEMANTICON-II-006 extends V's explicit Selection to a checked authorial
+operation. L1-2 distinguishes a genuine atomic square replacement and
+qualified Property from V's intent-only event; L1-3 distinguishes the
+annotation-only round and equal-name outcomes. The actual existing
+Graph Gateway read role and Document Gateway delivered lease supply
+independent authority. Current KnowledgeQuery has no sensitive canonical
+predicate; IS-23 stages folded-only real search and preserves IS-20 and the
+V fixture witness. The real local application's lease can lend the prior
+experiment's read-only History content observation for the same resident
+owner, without a new writer role or native replay entry. IS-22/23 and
+IS-D7 remain proposed correspondence. L1-4 distinguishes a stale action
+from the live rebased effect; L1-5 distinguishes the native installation
+receipt from acknowledged manual Save. DW-057 retains its production
+disposition, and earlier observations retain their actual revisions.
 
 ## Glossary
 
