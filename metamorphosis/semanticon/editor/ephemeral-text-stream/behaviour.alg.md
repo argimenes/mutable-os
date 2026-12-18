@@ -87,11 +87,12 @@ VisualPosition = Native(gap, side) | Marker(effectId, runId, cellId, adjacentGap
 Native gaps are Block-local scalars at the captured owner revision; projection converts to Block-local UTF-16 gaps using the existing Editor. Placement orders runs at coincident gaps and chooses a visual caret side; affinity controls translation under insertion. Marker IDs are unique within that handle's lifetime. Boxes are occurrence-relative CSS pixels under the installed geometry generation, converted to viewport coordinates through the existing inspection transform. Callers get detached positions and measurements; the projection owns DOM nodes and maps. A borrow validates the live exact mount/revision and compatible text range. Replacement is presentation-only and synchronous. Revocation removes only the requested effect and its frame interests, releases event routing and removes seam barriers; any resulting native run merge repairs affected existing ranges. No external caller holds mutable DOM or canonical editor authority through this API.
 
 ~~~algorithmica
-procedure RenewEffectAfterLocalReceipt(effect, exactReceipt, orderedSplices)
-  require occurrence alive and receipt from original admitted input
+procedure RenewEffectAfterLocalReceipt(effect, exactReceipt, orderedSplices, localIntent)
+  require occurrence alive and exact admitted local native edit or History replay receipt
   require old revision == delta.baseRevision and receipt.revision == delta.revision
   for run in effect.runs:
-    translate scalar gap across each splice according to its affinity
+    translate scalar gap across each splice using admitted placement/affinity
+    // see ET-15: inside/outside placement at a seam; replay provenance
   set effect revision and rebind changed seam positions
   schedule affected geometry once through occurrence frame
 
@@ -99,7 +100,7 @@ on AnyOtherOwnerRevision(effect): withdraw effect and its interests
 on OccurrenceWithdrawal(effect): retire(effect)
 ~~~
 
-The active Scry source start uses left-sticking affinity, end right-sticking affinity. Edits contained in the phrase preserve/expand that range; other authorial input retires or resolves the interaction before native dispatch. An empty pair stays ordered on either side of the new input. Other effects are separately admitted/released; no effect may renew its capture using a sibling's unproven revision. Reflow, viewport scrolling, font/scale changes and resize change geometry generation, not source capture. Native draft composition suspends marker mutation and marker geometry; restore the canonical projection with surviving eligible effect membership before admitting the one committed IME replacement, using the exact composition origin and revision. Withdrawal while composing follows the existing composition cancellation boundary, preserving pending physical punctuation separately as specified by Inline Scry.
+The active Scry range is independently anchored. Apply left-start/right-end inclusion for inside-seam insertions; exterior-seam insertions translate or preserve the boundary to leave the new surrounding text outside. Eligible edits elsewhere in the same Block and eligible native History replay rebase the effect; caret or selection movement does not determine effect lifetime. ET-15 expresses the visual-side distinction, including coincident anchors. Other effects are separately admitted/released; no effect may renew its capture using a sibling's unproven revision. Reflow, viewport scrolling, font/scale changes and resize change geometry generation, not source capture. Native draft composition suspends marker mutation and marker geometry; restore the canonical projection with surviving eligible effect membership before admitting the one committed IME replacement, using the exact composition origin and revision. Withdrawal while composing follows the existing composition cancellation boundary, preserving pending physical punctuation separately as specified by Inline Scry.
 
 PROPOSE [ET-D1-caret-slot] Ephemeral Cells I observed a real empty native DOM Text node at the common gap, between two runs of noneditable marker Cells. Browser-default insertion populated that slot without repair in the standalone surrogate. See [ETS-SPEC-1 and its bounded observations](specimens/ephemeral-cells-i/brief.md#exploratory-observations). Explore using an admitted zero-width native Text run for the caret slot when refining the production weighted directory. A plain DOM child-boundary selection and behavior across marker seams remain separate questions. The surrogate did not exercise the production projection, History, clipboard owner or IME. This proposal supersedes no accepted native contract.
 
@@ -160,9 +161,9 @@ on DeleteIntent(direction, selection, inputContext):
 
 Distinguish physical direction from logical forwards/backwards under the actual
 editor's writing-direction policy; the initial specimen can use left-to-right
-text, with bidi behaviour untested. Shift-extended selections may cross complete
-runs via canonical mapping; do not turn a nonempty selection into an implicit
-mode-deletion gesture. Marker-only visual selection must not create a native
+text, with bidi behaviour untested. ET-12 applies the legal-position rule to
+Shift-extended selections, pointer drag and other selection modalities alike.
+Do not turn a nonempty selection into an implicit mode-deletion gesture. Marker-only visual selection must not create a native
 range. No requirement to invent one DOM Text node per canonical scalar. The
 candidate empty Text slot is a possible admitted native run, not an authored
 sentinel; do not rely on ordinary weighted lookup distinguishing zero-width
@@ -175,6 +176,94 @@ The Inline Scry consumer's particular disposition resides in
 [its Algorithmica](../../instruments/inline-scry/behaviour.alg.md#ephemeral-boundary-interaction).
 The [next specimen](specimens/ephemeral-cells-ii/brief.md) explores this through
 actual Chrysalis-backed projection and native owner, with limitations recorded.
+
+## Independently living effects · Algorithmica III
+
+ET-12–15 and IS-Q6's decided disposition refine the experimental visual side
+proposal below. Scope this to one still-eligible mounted Text Block and its
+native owner. A valid observation is not durable permission to edit. Resolve
+cluster membership, canonical coordinates, occurrence and generation before
+dispatch; retain only needed detached evidence.
+
+~~~algorithmica
+// One selection law: neither endpoint is inside an ephemeral run.
+ResolveLegalPosition(raw, context):
+  require raw maps to current admitted occurrence
+  if raw lies inside EphemeralCellRun:
+    return legal side chosen by traversal/drag direction or pointer hit
+  return valid native position including applicable visual side
+
+Move(direction, extendSelection):
+  head = NextLegalPosition(direction) // entire run in one step
+  InstallDirectedSelection(extendSelection ? current.anchor : head, head)
+
+on PointerDrag(anchor, rawHead):
+  head = ResolveLegalPosition(rawHead, dragContext)
+  InstallDirectedSelection(ResolveLegalPosition(anchor, anchorContext), head)
+  // preserve direction and canonical span; no per-glyph stop
+
+CanonicalSelection(selection) =
+  range(CanonicalGap(selection.anchor), CanonicalGap(selection.head))
+// marker-only visual range may have equal native gaps
+
+on EligibleLocalNativeEdit(input, occurrence):
+  origin = resolve exact native write target + stable relation to live effect runs
+  receipt = NativeOwner.Dispatch(input) // original writer only
+  RenewFromExactReceipt(receipt, origin)
+
+on AuthorialUndoOrRedo:
+  receipt = NativeOwner.ReplayHistory() // do not dismiss before native replay
+  RenewFromExactReceipt(receipt, proven replay correspondence)
+
+procedure RenewFromExactReceipt(receipt, correspondence)
+  for each affected live effect:
+    if exact eligible receipt + anchor mapping preserves effect continuity:
+      rebase affected anchors, reproject only affected seams
+    else:
+      retire only affected ineligible effect
+  // no effect creation/retirement in native History; no resurrection
+~~~
+
+### Placement at one canonical gap
+
+For a nonempty captured range [s,e), ordinary insertion of k native scalar units
+with no deletion at its seams must distinguish inside and outside:
+
+| Presentation placement | Expected range after insertion |
+|---|---|
+| Strictly before opening | [s+k,e+k) |
+| Immediately before opening delimiter (exterior) | [s+k,e+k) |
+| Immediately after opening delimiter (interior) | [s,e+k) |
+| Strictly inside | [s,e+k) |
+| Immediately before closing delimiter (interior) | [s,e+k) |
+| Immediately after closing delimiter (exterior) or farther after | [s,e) |
+
+For empty [g,g), there are three relevant positions:
+exterior left yields [g+k,g+k), the between-delimiters slot yields
+[g,g+k), exterior right yields [g,g). With coincident independent labels,
+the relation is to the specific pair's admitted region identities, not a bare
+global ordinal. Native Standoff retains its existing affinity policy. Effect
+placement is an independent interpretation of the local authorial edit.
+
+Use the ordinary native delta to rebase splices strictly before/after the captured
+phrase; do not read its text simply to infer those relations. For overlapping
+deletion/replacement, propose applying existing checked endpoint translation
+with explicit effect-specific affinity and retain an empty capture if its
+validity is proven; whether/how to treat ambiguous complete-overlap replacement
+is a question for review, not authority to silently recreate the capture.
+
+Native replay can coalesce edits, and a redo inserted at a seam may not carry
+an originating live caret-side observation. Demonstrate how the exact original
+inside/outside affiliation is recovered for relevant replay when possible.
+Do not infer it from the current caret or from equal final wording.
+Investigate the smallest lifetime-scoped correspondence, if necessary,
+for still-live affected effects; no shadow native History or changes to
+durable authorial entries merely to make an experiment pass. If the existing
+receipt cannot prove a required replay mapping, report the specific case,
+ambiguity and smallest gap. Unrelated/peer or stale publications are still not
+authority for arbitrary capture renewal.
+
+PROPOSE [ET-D1-visual-sides] The [native-backed Ephemeral Cells II observation](specimens/ephemeral-cells-ii/brief.md#native-backed-exploratory-observations) shows that an experimental cluster of indivisible region shells and mapped empty DOM Text slots external to RunDirectory can preserve native UTF-16 weights and expose real visual side ordinals at one gap in Chrome. The unchanged native owner and History accept ordinary edits; clustered child shape, marker-skipping native siblings, barrier-aware run merging, affected-anchor rebasing and split authored Range geometry were the adapted presentation seams. An actual registered input-mode offer consumed outward inner-seam deletion with zero native revision. This refines the proposed presentation correspondence, with current browser marker-interior normalization, native composition, bidi and stock edition/lease integration still requiring design/evidence. It grants no production construction or qualification. The A/B policies were historical experiments. Iteration III's explicit disposition supersedes both; never treat the old options as current intent.
 
 ## Native literalisation
 

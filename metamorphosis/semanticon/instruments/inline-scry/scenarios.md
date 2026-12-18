@@ -53,12 +53,27 @@ Reconciliation extends the discriminators below. These are documentary scenarios
 | E2-2 | Mouse hover/click individual markers; compare default marker, native text and optionally actionable label. | Ordinary arrow for non-interactive marker; geometry and local event identity still live. No deliberate interior native caret. For an intentional snap use a checked adjacent position. |
 | E2-3 | Backspace at inner opening seam; forward Delete at inner closing seam; repeat for both pairs. | First gesture dismisses mode and removes generated pair, without adjacent native character loss or new History entry. Then ordinary native deletion. Contrast deletion within the phrase and unclaimed outside input. |
 | E2-4 | Empty pair at a shared canonical gap, type; select across marker; inspect native Text and typed Standoff. | Real caret slot; typed text belongs to native source, marker not part of canonical text, authored extent or clipboard. Native owner and History retain authority. |
-| E2-5 | Traverse a delimiter to its exterior at the same gap. | Compare IS-Q6 provisional policies or declare which was tried; retain authorial question. Movement strictly outside the native range withdraws as before. |
+| E2-5 (historical experiment) | Traverse a delimiter to its exterior at the same gap. | A/B observed in Ephemeral Cells II; superseded by the approved IS-Q6 disposition. E3-1 states current intent. |
 | E2-6 | Invoke square and round in equivalent fixture/position, style and retire a sibling label, undo/redo actual authored input. | Same effect machinery, independent membership; history deals with authorial operations only. No Graph, creation, literal-pair compound edit or Entity writes in specimen. |
 
 These questions belong to [Ephemeral Cells II](../../editor/ephemeral-text-stream/specimens/ephemeral-cells-ii/brief.md).
 The following previously proposed budget is still **not authorised**. No automatic
 expansion merely because a prototype raised these UX questions.
+
+## Exploratory additions · III (not production qualification)
+
+| ID | Exercise | Intended observation |
+| --- | --- | --- |
+| E3-1 | Open both pair types around a word and an empty range; Arrow beyond both seams then elsewhere in the same Block and back. | Pair survives. Selection has no interior marker stop; focus and native position move normally. Explicit Escape or eligible inner outward Delete still dismisses. |
+| E3-2 | Shift+Left/Right and actual mouse press-drag in each direction across either/both markers; reverse drag at a seam, and try a marker-only visual span. | Neither endpoint settles inside a run; traversal/snap treats the region as indivisible. Directed native extent and copied text exclude generated glyphs. No mode retirement merely because selection extends beyond phrase. |
+| E3-3 | Edit text before, after and within captured word; compare identical native insertion gaps on opposing visual sides at each seam; repeat three sides of empty pair. | Anchored region persists with correct inside/outside affiliation, native Text and Standoff rebase normally, unchanged phrase makes no new follow-source query intent. |
+| E3-4 | Wrap an existing word, type inside, Cmd/Ctrl+Z then Redo while AM stays open. Repeat exterior seam insertion/replay, notably a coalesced typing group if native History coalesces. | Actual native replay reverses/replays authored input, rebase still-live effect correctly, no mode history entries or preemptive retirement. Report exact replay provenance limitations instead of manufacturing success. |
+| E3-5 | After editing elsewhere, return, perform ordinary inside deletion and explicit dismissal. Undo/Redo after dismissal, and compare independent label. | Canonical text/history correct; no effect resurrection, unaffected label survives, first outward delete dismisses without deleting surrounding native word. |
+| E3-6 | Inspect controlled stale/missing side token or ineligible receipt at a changed cluster/occurrence; optional overlapping native selection replacement. | No stale input authority or silent capture recreation; report minimal boundary. Do not change native owner policy for a presentational ambiguity. |
+
+[Ephemeral Cells III](../../editor/ephemeral-text-stream/specimens/ephemeral-cells-iii/brief.md)
+is the scoped experimental vehicle. Earlier E2 evidence retains actual revision
+and A/B policies; the following old qualification budget remains unauthorised.
 
 ## Proposed qualification budget
 
