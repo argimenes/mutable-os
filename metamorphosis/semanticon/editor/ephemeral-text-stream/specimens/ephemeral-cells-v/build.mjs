@@ -18,6 +18,6 @@ if(result.error||result.status!==0)throw result.error??Error(result.stderr);
 if(result.stderr)process.stderr.write(result.stderr);
 const html=readFileSync(resolve(directory,'template.html'),'utf8');
 const script=result.stdout.replace(/<\/script/gi,'<\\/script');
-const output=process.argv[2]??resolve(directory,'Ephemeral-Cells-IV.html');
+const output=process.argv[2]??resolve(directory,'Ephemeral-Cells-V.html');
 writeFileSync(output,html.replace('<!-- SPECIMEN_BUNDLE -->',()=>'<script>\n'+script+'\n</script>'));
 process.stdout.write(output+'\n');
