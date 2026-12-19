@@ -498,6 +498,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     interest.throwIfAborted();
     source.requireSource();
     if (intent !== gesture) return;
+    message('');
     if (purpose === 'replacement') {
       showPreview(record.name, target);
     } else {

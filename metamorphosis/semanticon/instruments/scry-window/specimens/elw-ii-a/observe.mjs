@@ -330,7 +330,17 @@ try {
   await capture('05-actual-link-text');
   await candidate('Napoleon').click();
   await button('Details').click();
-  await button('Close Details').waitFor();
+  const detailsReady = button('Close Details');
+  const detailsRefusal = scry.getByText('Knowledge changed during retrieval. Retry the request.', { exact: true });
+  await detailsReady.or(detailsRefusal).waitFor();
+  const inspectionRefused = await detailsRefusal.isVisible();
+  if (inspectionRefused) {
+    assert.equal(await passage(), 'The visitor');
+    await button('Details').click();
+    await detailsReady.waitFor();
+    assert.equal(await detailsRefusal.isVisible(), false);
+  }
+  observe('exact inspection owner response', { refusedThenRetried: inspectionRefused });
   assert.match(await scry.locator('.scry-detail').innerText(), /2 observed matching linked ranges/);
   assert.match(await scry.locator('.scry-detail').innerText(), new RegExp(fixture.linkedOwner));
   await capture('06-exact-provenance');
