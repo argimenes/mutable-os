@@ -1,0 +1,98 @@
+{
+  "status": "selected-coverage",
+  "coverage": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 7,
+    "records_parsed": 10,
+    "clauses_parsed": 27,
+    "associations_declared": 13,
+    "associations_verified": 13,
+    "unmapped_records": [],
+    "file_errors": {},
+    "source_errors": {},
+    "association_errors": [],
+    "coverage_complete": false
+  },
+  "matches": [
+    {
+      "record": "logos:uncertain-mutation-continuity",
+      "clause": null,
+      "matched_fields": [],
+      "expression": "(record logos:uncertain-mutation-continuity\n  (clause equivalent-retry\n    (scope admitted-uncertain-operation)\n    (condition uncertain-acknowledgement equivalent-retry)\n    (outcome preserve-operation-identity preserve-request))\n  (clause retirement-and-uncertainty\n    (scope admitted-uncertain-operation)\n    (condition uncertain-acknowledgement navigation-away interaction-retirement)\n    (outcome distinguish-unknown-from-success-and-failure prevent-new-logical-mutation distinguish-recovery-withdrawal-abandonment)))",
+      "extent": {
+        "start": 0,
+        "end": 523
+      },
+      "association_ids": [
+        "logos-map:uncertain-mutation-continuity"
+      ]
+    }
+  ],
+  "associations": {
+    "logos-map:uncertain-mutation-continuity": {
+      "id": "logos-map:uncertain-mutation-continuity",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:uncertain-mutation-continuity",
+        "extent": {
+          "start": 0,
+          "end": 523,
+          "sha256": "2c73deb76938ba2abfc25d1ba83a8c36c209335adcf2537f7f3d29b6fbcfbbcd"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Preserves admitted scope, equivalent retry, uncertainty and withdrawal/abandonment distinctions; symbolic fields abbreviate the bearer and original prose. Read the owner contract rather than importing a CARDex navigation restriction.",
+      "source": "assertion:UncertainMutationContinuity",
+      "status": "verified-bytes-and-identities"
+    }
+  },
+  "sources": {
+    "assertion:UncertainMutationContinuity": {
+      "identity": "assertion:UncertainMutationContinuity",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "UncertainMutationContinuity",
+      "extent": {
+        "start": 4231,
+        "end": 5255,
+        "sha256": "91011dc445970b8580a1bd1833e1b67a6e9503815b9299ba756968ea6db80efa"
+      },
+      "context": {
+        "start": 4231,
+        "end": 5255,
+        "sha256": "91011dc445970b8580a1bd1833e1b67a6e9503815b9299ba756968ea6db80efa"
+      },
+      "marker": "requirement",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
+      "modality": "requirement",
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; requirement modality. Admitted uncertain Knowledge-record operation; borne by CARDex and CabinetKnowledgeAuthority. requirement Adopted proposition; independent runtime applicability and witness coverage require review.",
+      "excerpt": "<assertion\n    id=\"UncertainMutationContinuity\"\n    concerns=\"concept:KnowledgeRecordWrite concept:ApplicationSovereignty\"\n    bearer=\"concept:Cardex concept:CabinetKnowledgeAuthority\"\n    modality=\"requirement\">\n\n    <scope>\n      An admitted operation whose committed outcome\n      has not been acknowledged to its originating\n      consumer.\n    </scope>\n\n    <when>\n      A participant retries, navigates away from\n      or retires an uncertain mutation interaction.\n    </when>\n\n    <ensures>\n      Equivalent retry preserves the original\n      logical operation identity and request.\n    </ensures>\n\n    <ensures>\n      Uncertainty is not represented as established\n      failure or established success.\n    </ensures>\n\n    <ensures>\n      A form transition or Application retirement\n      does not silently reinterpret an uncertain\n      operation as a new logical mutation.\n    </ensures>\n\n    <ensures>\n      Recovery, withdrawal and explicit abandonment\n      remain distinguishable.\n    </ensures>\n\n  </assertion>",
+      "context_key": null,
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "785b8db4fad74a724685892abd216d8c179ca760",
+      "source_sha256": "a75f16766db96197db1e9fe79c000b9599653a7dcab07fafbf75332e2d224856"
+    }
+  },
+  "contexts": {},
+  "work": {
+    "expression_bytes_read": 7004,
+    "mapping_bytes_read": 22069,
+    "source_bytes_read": 130872,
+    "git_batch_processes": 1,
+    "source_files_read": 7,
+    "clauses_parsed": 27,
+    "associations_checked": 13,
+    "matches": 1,
+    "source_excerpt_bytes": 1024,
+    "source_context_bytes": 0,
+    "parse_ms": 0.873084,
+    "mapping_decode_ms": 0.190917,
+    "git_read_ms": 20.563416,
+    "validation_ms": 3.392,
+    "match_and_join_ms": 0.054625,
+    "total_before_output_ms": 25.211542
+  }
+}

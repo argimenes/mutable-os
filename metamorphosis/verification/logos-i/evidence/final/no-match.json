@@ -1,0 +1,40 @@
+{
+  "status": "selected-coverage",
+  "coverage": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 7,
+    "records_parsed": 10,
+    "clauses_parsed": 27,
+    "associations_declared": 13,
+    "associations_verified": 13,
+    "unmapped_records": [],
+    "file_errors": {},
+    "source_errors": {},
+    "association_errors": [],
+    "coverage_complete": false
+  },
+  "matches": [],
+  "associations": {},
+  "sources": {},
+  "contexts": {},
+  "work": {
+    "expression_bytes_read": 7004,
+    "mapping_bytes_read": 22069,
+    "source_bytes_read": 130872,
+    "git_batch_processes": 1,
+    "source_files_read": 7,
+    "clauses_parsed": 27,
+    "associations_checked": 13,
+    "matches": 0,
+    "source_excerpt_bytes": 0,
+    "source_context_bytes": 0,
+    "parse_ms": 0.884417,
+    "mapping_decode_ms": 0.195541,
+    "git_read_ms": 22.005709,
+    "validation_ms": 3.297875,
+    "clauses_visited_for_match": 27,
+    "match_and_join_ms": 0.049,
+    "total_before_output_ms": 26.57225
+  }
+}

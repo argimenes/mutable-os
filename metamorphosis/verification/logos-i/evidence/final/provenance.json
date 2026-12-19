@@ -1,0 +1,48 @@
+{
+  "approved_design": "6906d0739c0f8141917aadb5c92b62c1f802fbbb",
+  "frozen_baseline": "7d58e3ac17940fa9ec63bf4b05cd48b06ee59833",
+  "tested_executable": "d4c6bf51bef577b8b91962de7471cda29c0b04be",
+  "initial_executable": "777db3c3c58f43a1b49d3a2bf648fcd0d65aa1c1",
+  "initial_evidence": "2ee93fde7aa1c39821f91a10cb9d630a8a83c978",
+  "first_corrected_executable": "071578c9fc31e265ce8c5f04a7c51c4d46eef3c3",
+  "first_corrected_evidence": "85436d6358b97bb23792064c4d3424a3b9765df3",
+  "files": {
+    "query.py": {
+      "sha256": "abfe037d665ec0445a71ed7b8a67100408670003c0c60d6d9b112ab19e0dacfd",
+      "git_blob": "170d04d585809ff7d900d63e9b4a901323fa7f60",
+      "bytes": 44257
+    },
+    "ordinary.py": {
+      "sha256": "6fce44963f1670b5da525f2e43849d12233ad5ff8bfd999ef04ddf70c1a12ba6",
+      "git_blob": "4597180a1a3ed50e6256885deb625fffa246762f",
+      "bytes": 3709
+    },
+    "checks.py": {
+      "sha256": "891a032c90d66f5e190a1cda195180e5264489d6bf36ad4653605ad1d65172ca",
+      "git_blob": "f099fdafcd337133e43a73c90846f810ebbcb3af",
+      "bytes": 13830
+    },
+    "compare.py": {
+      "sha256": "ab9ccad038e72d5d5542f0852c4d1c4e3ce66a2f0c9722fd60d26bb9e3c7190a",
+      "git_blob": "8bfbd8f8f33a1104802335e164b482e4a0ab8af8",
+      "bytes": 7651
+    },
+    "specimen/obligations.sexp": {
+      "sha256": "51dc995cc379431114dc81e01c5c08dc41403bbabb875faeba9e14ce9bd06332",
+      "git_blob": "3c6f1161a8d5cc725b0dadccea2f0a90bec5b1e6",
+      "bytes": 7004
+    },
+    "specimen/mappings.json": {
+      "sha256": "96dbdfb9477ba98b3d7ce6ab289344d4ca50429a4f1f70e6d902362acc7ca1a0",
+      "git_blob": "b91a4afbc9226855e499469e76b3e1f9ffef05fc",
+      "bytes": 22069
+    },
+    "specimen/README.md": {
+      "sha256": "bc1e6d2e2a28804e8a802a521642ffe7ce147c52955bbcbe30dcbc3db4a3f8e4",
+      "git_blob": "5700462e3c00b2d451b85b339410aaa9f730873b",
+      "bytes": 4344
+    }
+  },
+  "xml_documents_parsed": 6,
+  "qualification": "Logos I only, second focused correction and requalification"
+}
