@@ -1008,14 +1008,20 @@ footer {
      and the candidate list collapses into a sliver. */
   .scry-passage .scry-query-line { grid-template-columns: minmax(0, 1fr); }
   .scry-passage .scry-workspace {
-    flex: 1 1 180px; min-height: 175px;
+    flex: 1 1 225px; min-height: 225px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(65px, 1fr) minmax(65px, 105px);
+    grid-template-rows: minmax(120px, 1fr) minmax(90px, 95px);
     overflow: hidden;
   }
   .scry-passage .scry-candidates { flex: 1 1 auto; min-height: 0; scroll-padding-block: 4px; }
   .scry-passage .scry-inspector { overflow: auto; border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--rule); padding-top: 5px; }
-  .scry-passage .scry-choice { padding-block: 1px 3px; }
+  .scry-passage .scry-choice { padding: 2px 3px; border: 0; gap: 3px; }
+  .scry-passage .scry-choice legend { float: left; padding: 0; margin-inline-end: 4px; line-height: 1.6; }
+  .scry-passage .scry-toolbar .scry-field { display: flex; align-items: center; gap: 3px; }
+  .scry-passage .scry-toolbar select { padding: 3px; }
+  .scry-passage .scry-selected-summary { padding: 4px 6px; gap: 0; }
+  .scry-passage .scry-inspector { gap: 4px; }
+  .scry-passage .scry-inspect-actions button { padding: 3px 5px; }
   .scry-passage .scry-toolbar { gap: 3px 6px; }
   .scry-passage .scry-search-region { gap: 3px; }
   .scry-passage .scry-creation-actions button { padding-block: 3px; }
