@@ -16,4 +16,4 @@ Entry/readiness remains separately commissioned. This early survey establishes n
 
 - [Qualified identity](../../ontology/glossary.md#term-qualified-identity) — actual owner and referent addressing.
 - [Publication](../../ontology/glossary.md#term-publication) — scope at which installed data becomes observable.
-- [Lifetime](../../ontology/glossary.md#concept-lifetime) — eligibility interval for a scoped participant or capability.
+- [Lease](../../ontology/glossary.md#term-lease) — revocable eligibility interval for a scoped resource acquisition.
