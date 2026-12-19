@@ -142,7 +142,7 @@ export function placeScryPanel(source: ScrySource, access: ScryWindowAccess, ui:
         });
         const measured = { desk: area, origin, fragments };
         const fit = fitScryWindow(measured);
-        if (!fit) throw Error('Scry needs usable room beside the selected passage.');
+        if (!fit) throw Error('Entity Linking Window needs usable room beside the selected text.');
         frame.enqueue('paint', placementReaction, () => {
           if (signal.aborted) return;
           try {

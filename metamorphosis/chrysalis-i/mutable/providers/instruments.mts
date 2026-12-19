@@ -121,7 +121,7 @@ export function createScryDefinition(reader: Supplied<KnowledgeReader>): Applica
         open(request) {
           const candidate = request.value as EntityCandidateRequest;
           if (!(candidate?.signal instanceof AbortSignal) || typeof candidate.choose !== 'function' ||
-              typeof candidate.label !== 'string') throw Error('Scry requires a live candidate request');
+              typeof candidate.label !== 'string') throw Error('Find Entity requires a live candidate request');
           chooseCandidate(candidate);
         },
       };

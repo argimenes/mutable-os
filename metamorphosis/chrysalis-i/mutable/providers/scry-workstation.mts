@@ -72,6 +72,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   let liveMembers: ReturnType<ScrySource['liveMembership']> | undefined;
   /** Continuation tokens describe the full admitted Graph observation. */
   let previousCursor: string | undefined, nextCursor: string | undefined;
+  /** Search has begun but has not yet settled its current page. */
   let loading = false;
   /** Page-local cursor into the detached visible rows. Highlight is read-only. */
   let displayedRows: readonly KnowledgeRecord[] = [];
@@ -84,14 +85,18 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   let composingQuery = false;
   /** The actual current search generation, separate from authorial commitment. */
   let searchGeneration = 0;
+  /** Cancels the one exact inspection associated with the current nomination. */
   let detailsRequest: AbortController | undefined;
   let preview: { wording: string; key: string } | undefined;
   /** Current authorial generation. Query or action changes invalidate older waits. */
   let intent = {};
   let chosen: KnowledgeTarget | undefined;
   let chosenLabel = '';
+  /** One admitted authorial action or creator acquisition in flight. */
   let busy = false;
+  /** Verified durable Cabinet identity for this reader and creator. */
   let cabinet: string | undefined;
+  /** Narrow optional-form creator, discarded with its draft. */
   let writer: ScryEntityCreator | undefined;
   let recoveryTarget: ReturnType<ScryRecovery['read']>;
   let refit = (_passage?: ScryPassage) => {};
@@ -337,7 +342,10 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
           !page.rows.some(record => entityReferenceKey(record.target) === entityReferenceKey(chosen) &&
             !record.deleted && record.name === chosenLabel)) nominate(undefined);
       displayedRows = page.rows;
-      highlight = 0;
+      const nomineePosition = chosen
+        ? displayedRows.findIndex(record => entityReferenceKey(record.target) === entityReferenceKey(chosen))
+        : -1;
+      highlight = Math.max(0, nomineePosition);
       const rows = displayedRows.map(renderCandidate);
       list.replaceChildren(...rows);
       if (focusKey) (rows.find(row => row.dataset.key === focusKey) ?? query).focus({ preventScroll: true });
@@ -514,17 +522,24 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     source.requireSource();
     replaceIntent();
     const entry = intent;
-    const creator = access.borrowCreator();
-    if (await creator.identify() !== cabinet) throw Error('The creation grant belongs to a different Cabinet.');
-    signal.throwIfAborted();
-    if (intent !== entry || recovery.read(cabinet)) return;
-    writer = creator;
-    name.value = query.value.trim() || passage.wording.trim();
-    description.value = '';
-    draft.hidden = false;
+    busy = true;
     renderActions();
-    refit();
-    name.focus({ preventScroll: true });
+    try {
+      const creator = access.borrowCreator();
+      if (await creator.identify() !== cabinet) throw Error('The creation grant belongs to a different Cabinet.');
+      signal.throwIfAborted();
+      source.requireSource();
+      if (intent !== entry || recovery.read(cabinet)) return;
+      writer = creator;
+      name.value = query.value.trim() || passage.wording.trim();
+      description.value = '';
+      draft.hidden = false;
+      refit();
+      name.focus({ preventScroll: true });
+    } finally {
+      busy = false;
+      if (!signal.aborted) renderActions();
+    }
   }
 
   /** Freeze the fields and origin before dispatch. A confirmed receipt becomes

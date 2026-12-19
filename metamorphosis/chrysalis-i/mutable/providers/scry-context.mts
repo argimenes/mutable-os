@@ -20,7 +20,7 @@ const contextualOffer = Symbol('Flint selected-passage Scry offer');
 export function openSelectedPassageScry(context: ApplicationContext, source: ScrySource) {
   let offered = true;
   const takeSource = () => {
-    if (!offered) throw Error('Scry source offer was already used.');
+    if (!offered) throw Error('This selected-text offer was already used.');
     source.host.signal.throwIfAborted();
     source.requireSource();
     offered = false;
@@ -45,7 +45,7 @@ export function createContextualScryDefinition(
     presentation: 'optional', requires: [editionPorts.passages.key],
     start(context, intent) {
       const take = (intent.argument as { [contextualOffer]?: () => ScrySource })?.[contextualOffer];
-      if (!take || !intent.sourceId) throw Error('Scry needs an eligible Flint selection.');
+      if (!take || !intent.sourceId) throw Error('Entity Linking Window needs eligible selected text.');
       const source = take();
       const local = new AbortController();
       const signal = AbortSignal.any([local.signal, source.lifetime, context.sourceSignal, context.signal, installation]);
