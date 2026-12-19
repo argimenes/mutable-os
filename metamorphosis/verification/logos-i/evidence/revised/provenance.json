@@ -1,0 +1,47 @@
+{
+  "approved_design": "6906d0739c0f8141917aadb5c92b62c1f802fbbb",
+  "frozen_baseline": "7d58e3ac17940fa9ec63bf4b05cd48b06ee59833",
+  "tested_executable": "071578c9fc31e265ce8c5f04a7c51c4d46eef3c3",
+  "initial_executable": "777db3c3c58f43a1b49d3a2bf648fcd0d65aa1c1",
+  "initial_evidence": "2ee93fde7aa1c39821f91a10cb9d630a8a83c978",
+  "initial_independent_review": "bfb91986f8388b47c0570f0e138ab1532ec52bd0",
+  "files": {
+    "query.py": {
+      "sha256": "b9c61758044720e38f854026bee91e3100ec58c87f2ed865a5e3ca04028cc187",
+      "git_blob": "7a342d4675640adfaa3972a29804366b1df9bf7e",
+      "bytes": 43198
+    },
+    "ordinary.py": {
+      "sha256": "6fce44963f1670b5da525f2e43849d12233ad5ff8bfd999ef04ddf70c1a12ba6",
+      "git_blob": "4597180a1a3ed50e6256885deb625fffa246762f",
+      "bytes": 3709
+    },
+    "checks.py": {
+      "sha256": "1810208ffbc8bc094f75269be2c47a8692bad8adc9a780a798346d2971f8a28c",
+      "git_blob": "76afb8f9ecd98795ff4b0459650946defbadc65b",
+      "bytes": 11751
+    },
+    "compare.py": {
+      "sha256": "ab9ccad038e72d5d5542f0852c4d1c4e3ce66a2f0c9722fd60d26bb9e3c7190a",
+      "git_blob": "8bfbd8f8f33a1104802335e164b482e4a0ab8af8",
+      "bytes": 7651
+    },
+    "specimen/obligations.sexp": {
+      "sha256": "51dc995cc379431114dc81e01c5c08dc41403bbabb875faeba9e14ce9bd06332",
+      "git_blob": "3c6f1161a8d5cc725b0dadccea2f0a90bec5b1e6",
+      "bytes": 7004
+    },
+    "specimen/mappings.json": {
+      "sha256": "96dbdfb9477ba98b3d7ce6ab289344d4ca50429a4f1f70e6d902362acc7ca1a0",
+      "git_blob": "b91a4afbc9226855e499469e76b3e1f9ffef05fc",
+      "bytes": 22069
+    },
+    "specimen/README.md": {
+      "sha256": "51b0bf7dc19da57731a168840e71e1e88f52f1e348854488400cada237b484b2",
+      "git_blob": "274f264e7fe321c62f58cf747408b6c16f21f07d",
+      "bytes": 4271
+    }
+  },
+  "xml_documents_parsed": 5,
+  "qualification": "Logos I only, scoped correction and requalification"
+}

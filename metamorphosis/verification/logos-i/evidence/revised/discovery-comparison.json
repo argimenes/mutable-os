@@ -1,0 +1,648 @@
+{
+  "method": "Frozen independent inventory counts individual assertions/scenarios/authorial markers, sections and evidence rows (IS-Q5 uses its human decision declaration). Ordinary grep declaration-line exposure counts literal locator present in source-context output, not semantic comprehension. Full ordinary source reading established this inventory. Symbolic direct answer-bearing source counts require verified association; contextual source passages may also mention uncovered records.",
+  "answer_bearing_count": 38,
+  "mapped_answer_bearing_count": 10,
+  "answer_bearing": [
+    {
+      "record": "UncertainMutationContinuity",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 153,
+      "mapped_source": "assertion:UncertainMutationContinuity",
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "primary"
+      ]
+    },
+    {
+      "record": "KnowledgeMutation.RemountRetry",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 417,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "ContinuousKnowledgeCapabilityEligibility",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 115,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "KnowledgeCapability.Reselection",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 399,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "QualifiedKnowledgeReferenceContinuity",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 10,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "DiscoverableKnowledgeCapabilities",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 287,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "FaithfulReferenceAuthorship",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "declaration_line": 103,
+      "mapped_source": "assertion:FaithfulReferenceAuthorship",
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "authority",
+        "persistence"
+      ]
+    },
+    {
+      "record": "Authorship.SelectedEntityIdentity",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "declaration_line": 326,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "DocumentReferentialIndependence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "declaration_line": 10,
+      "mapped_source": "assertion:DocumentReferentialIndependence",
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "persistence"
+      ]
+    },
+    {
+      "record": "GatewayResponsibilityEconomy",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 21,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "ResidentServiceConsumerIndependence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 13,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "SemanticEventOutcomeCoherence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 28,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "Gateway.EventsAcknowledgedOutcome",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 135,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "GatewayParticipationAuthority",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 70,
+      "mapped_source": "assertion:GatewayParticipationAuthority",
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "authority"
+      ]
+    },
+    {
+      "record": "IdentificationGateway.AdmittedOrigin",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 210,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "DocumentGatewaySharedAcquisition",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 49,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "GatewayDocumentReferentialAutonomy",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 56,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "GatewayKnowledgeCacheCoherence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 42,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "Human Approval III",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/verification/scry-recovery-ii/acceptance.md",
+      "declaration_line": 3,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "Accepted scope",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/verification/scry-recovery-ii/acceptance.md",
+      "declaration_line": 16,
+      "mapped_source": "scry-workstation:accepted-scope",
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "primary",
+        "authority"
+      ]
+    },
+    {
+      "record": "Integration and reproducibility",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/verification/scry-recovery-ii/acceptance.md",
+      "declaration_line": 22,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "IS-05",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 21,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "IS-Q5",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 176,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "IS-19",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 65,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "IS-21",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 73,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "IS-22",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 75,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "IS-24",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 83,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "IS-25",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 104,
+      "mapped_source": "inline-scry:IS-25",
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "authority",
+        "persistence"
+      ]
+    },
+    {
+      "record": "IS-26",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "declaration_line": 127,
+      "mapped_source": "inline-scry:IS-26",
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ]
+    },
+    {
+      "record": "Status",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md",
+      "declaration_line": 3,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "Trial: Inline Scry II",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md",
+      "declaration_line": 37,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "Candidate canonical correspondence",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md",
+      "declaration_line": 57,
+      "mapped_source": "semanticon:ContextualDefensiveProportionality",
+      "ordinary_declaration_surfaced_by": [],
+      "symbolic_verified_source_retrieved_by": [
+        "authority"
+      ]
+    },
+    {
+      "record": "L2-2",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "declaration_line": 76,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "L2-3",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "declaration_line": 77,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "L2-4",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "declaration_line": 78,
+      "mapped_source": "inline-scry-ii:L2-4",
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "primary"
+      ]
+    },
+    {
+      "record": "L2-5",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "declaration_line": 79,
+      "mapped_source": "inline-scry-ii:L2-5",
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": [
+        "persistence"
+      ]
+    },
+    {
+      "record": "Source and authority journey",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "declaration_line": 108,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "Proportionality and economic inspection",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "declaration_line": 178,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    }
+  ],
+  "related_control_count": 10,
+  "related_controls": [
+    {
+      "record": "CoherentKnowledgeRecoveryPoint",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 62,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "KnowledgeRecovery.SnapshotInterference",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 405,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "PersistentSemanticInspection",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 193,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "ScholarlyKnowledgeResolution",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "declaration_line": 247,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "GatewayKnowledgeReadCoalescence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 35,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "MentionProjectionConsumerIndependence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 63,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "AgentCapabilityConfinement",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 77,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "AgentTaskLifetimeIndependence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 84,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "AgentProposalCanonicalIndependence",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 91,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "primary",
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    },
+    {
+      "record": "AgentProposalFaithfulAdmission",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "declaration_line": 98,
+      "mapped_source": null,
+      "ordinary_declaration_surfaced_by": [
+        "authority",
+        "persistence"
+      ],
+      "symbolic_verified_source_retrieved_by": []
+    }
+  ],
+  "ordinary_counts": {
+    "primary": 25,
+    "authority": 28,
+    "persistence": 24
+  },
+  "ordinary_union_count": 35,
+  "ordinary_related_primary_count": 6,
+  "ordinary_related_union_count": 10,
+  "symbolic_counts": {
+    "primary": 4,
+    "authority": 6,
+    "persistence": 5
+  },
+  "symbolic_union_count": 10,
+  "symbolic_extraneous_source_ids": [],
+  "symbolic_roots": {
+    "primary": [
+      "logos:is26",
+      "logos:l2-4",
+      "logos:uncertain-mutation-continuity",
+      "logos:workstation-acceptance"
+    ],
+    "authority": [
+      "logos:faithful-reference-authorship",
+      "logos:gateway-participation-authority",
+      "logos:is25",
+      "logos:is26",
+      "logos:proportionality-proposal",
+      "logos:workstation-acceptance"
+    ],
+    "persistence": [
+      "logos:document-referential-independence",
+      "logos:faithful-reference-authorship",
+      "logos:is25",
+      "logos:is26",
+      "logos:l2-5"
+    ]
+  },
+  "revision_note": "Original independently frozen inventory, ordinary baseline commands, terms and declaration-line classifications unchanged; recomputed symbolic lookups from revised executable."
+}

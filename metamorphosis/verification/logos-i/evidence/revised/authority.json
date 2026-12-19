@@ -1,0 +1,483 @@
+{
+  "status": "selected-coverage",
+  "coverage": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 7,
+    "records_parsed": 10,
+    "clauses_parsed": 27,
+    "associations_declared": 13,
+    "associations_verified": 13,
+    "unmapped_records": [],
+    "file_errors": {},
+    "source_errors": {},
+    "association_errors": [],
+    "coverage_complete": false
+  },
+  "matches": [
+    {
+      "record": "logos:faithful-reference-authorship",
+      "clause": "faithful-link",
+      "matched_fields": [
+        [
+          "guard",
+          "exact-intended-extent"
+        ]
+      ],
+      "expression": "(clause faithful-link\n    (scope explicit-reference-authorship)\n    (condition explicit-selection)\n    (guard exact-intended-entity exact-intended-extent eligible-authoring-context refuse-substituted-superseded-target)\n    (outcome exact-reference-authorship))",
+      "extent": {
+        "start": 953,
+        "end": 1213
+      },
+      "association_ids": [
+        "logos-map:faithful-reference-authorship"
+      ]
+    },
+    {
+      "record": "logos:gateway-participation-authority",
+      "clause": "admission",
+      "matched_fields": [
+        [
+          "guard",
+          "owner-grant"
+        ]
+      ],
+      "expression": "(clause admission\n    (scope participation-and-capability)\n    (condition actor-declaration profile-selection capability-invocation)\n    (guard owner-grant distinguish-identification-authentication-authorisation-attribution)\n    (outcome capture-original-participant))",
+      "extent": {
+        "start": 1383,
+        "end": 1651
+      },
+      "association_ids": [
+        "logos-map:gateway-participation-authority"
+      ]
+    },
+    {
+      "record": "logos:workstation-acceptance",
+      "clause": "confirmation",
+      "matched_fields": [
+        [
+          "guard",
+          "fresh-confirmation"
+        ]
+      ],
+      "expression": "(clause confirmation\n    (scope accepted-workstation)\n    (condition material-preferred-name-change)\n    (guard fresh-confirmation)\n    (observation focused-preinstall-refusal independent-session surviving-overlap atomic-native-undo)\n    (limitation accepted-scoped-witness))",
+      "extent": {
+        "start": 2161,
+        "end": 2436
+      },
+      "association_ids": [
+        "logos-map:workstation-acceptance"
+      ]
+    },
+    {
+      "record": "logos:is25",
+      "clause": "direct-selection",
+      "matched_fields": [
+        [
+          "guard",
+          "owner-grant"
+        ],
+        [
+          "guard",
+          "exact-native-source"
+        ]
+      ],
+      "expression": "(clause direct-selection\n    (scope inline-ii-prototype)\n    (condition admitted-current-nominee)\n    (guard owner-grant current-page-and-nomination exact-native-source qualified-entity-key legal-range respect-known-withdrawal checked-native-publisher)\n    (outcome use-observed-qualified-nominee square-observed-name round-preserve-wording omit-repeat-referent-read))",
+      "extent": {
+        "start": 2460,
+        "end": 2828
+      },
+      "association_ids": [
+        "logos-map:is25"
+      ]
+    },
+    {
+      "record": "logos:is26",
+      "clause": "creation-admission",
+      "matched_fields": [
+        [
+          "guard",
+          "owner-grant"
+        ],
+        [
+          "guard",
+          "exact-native-source"
+        ]
+      ],
+      "expression": "(clause creation-admission\n    (scope inline-ii-prototype)\n    (condition explicit-create-gesture)\n    (guard creation-only-role owner-grant exact-native-source valid-captured-name no-other-unresolved-cabinet-operation)\n    (outcome immutable-expected-absence-request deliberate-same-name-permitted))",
+      "extent": {
+        "start": 3294,
+        "end": 3594
+      },
+      "association_ids": [
+        "logos-map:is26"
+      ]
+    },
+    {
+      "record": "logos:is26",
+      "clause": "recovered-link",
+      "matched_fields": [
+        [
+          "guard",
+          "exact-native-source"
+        ]
+      ],
+      "expression": "(clause recovered-link\n    (scope inline-ii-prototype)\n    (condition confirmed-receipt-retained)\n    (guard fresh-explicit-link exact-native-source qualified-entity-key checked-native-publisher)\n    (outcome exact-reference-authorship))",
+      "extent": {
+        "start": 4004,
+        "end": 4241
+      },
+      "association_ids": [
+        "logos-map:is26"
+      ]
+    },
+    {
+      "record": "logos:is26",
+      "clause": "confirmed-target",
+      "matched_fields": [
+        [
+          "guard",
+          "exact-native-source"
+        ]
+      ],
+      "expression": "(clause confirmed-target\n    (scope inline-ii-prototype)\n    (condition acknowledged-commit)\n    (guard exact-native-source qualified-entity-key checked-native-publisher)\n    (outcome use-confirmed-target omit-repeat-referent-read))",
+      "extent": {
+        "start": 4244,
+        "end": 4476
+      },
+      "association_ids": [
+        "logos-map:is26"
+      ]
+    },
+    {
+      "record": "logos:proportionality-proposal",
+      "clause": "candidate-correspondence",
+      "matched_fields": [
+        [
+          "guard",
+          "owner-grant"
+        ],
+        [
+          "scope",
+          "proportionality-review"
+        ]
+      ],
+      "expression": "(clause candidate-correspondence\n    (scope proportionality-review)\n    (guard owner-grant)\n    (outcome proportionate-defensive-measures retain-authored-integrity disclose-residual-risk)\n    (limitation canonical-adoption-pending no-global-owner-contract-change))",
+      "extent": {
+        "start": 5277,
+        "end": 5541
+      },
+      "association_ids": [
+        "logos-map:proportionality-proposal"
+      ]
+    },
+    {
+      "record": "logos:proportionality-proposal",
+      "clause": "scoped-trial",
+      "matched_fields": [
+        [
+          "guard",
+          "exact-native-source"
+        ]
+      ],
+      "expression": "(clause scoped-trial\n    (scope inline-ii-prototype)\n    (condition admitted-current-nominee acknowledged-commit)\n    (guard exact-native-source respect-known-withdrawal native-receipt-evidence)\n    (outcome omit-repeat-referent-read)\n    (limitation no-global-owner-contract-change))",
+      "extent": {
+        "start": 5544,
+        "end": 5828
+      },
+      "association_ids": [
+        "logos-map:proportionality-proposal"
+      ]
+    }
+  ],
+  "associations": {
+    "logos-map:faithful-reference-authorship": {
+      "id": "logos-map:faithful-reference-authorship",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:faithful-reference-authorship",
+        "extent": {
+          "start": 907,
+          "end": 1333,
+          "sha256": "ca50c571041065cebf8a2fbf7f4f4c385e49fbd4e53a5740766b4baddf145611"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers exact intended Entity/extent and refusal of substituted or ineligible action, plus subsequent independent validity; textual scope and bearer remain original.",
+      "source": "assertion:FaithfulReferenceAuthorship",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:gateway-participation-authority": {
+      "id": "logos-map:gateway-participation-authority",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:gateway-participation-authority",
+        "extent": {
+          "start": 1335,
+          "end": 1881,
+          "sha256": "6179dac839654f5cabd77c00f5cf3a7d66a73c2ee382c20c5076118d3bda4a64"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Preserves separate identity, authority, executing owner grant, precommit refusal and original attribution; source specifies scope and bearer.",
+      "source": "assertion:GatewayParticipationAuthority",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:workstation-acceptance": {
+      "id": "logos-map:workstation-acceptance",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:workstation-acceptance",
+        "extent": {
+          "start": 1883,
+          "end": 2437,
+          "sha256": "1f7b3476a8d0e7d1b251f9bf2864c4a4c8b5eb2ef2eb6361bdb617814ab50982"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Captures independent receipt settlement and material name fresh confirmation with scoped native controls; other accepted capabilities and measured witness details remain in prose.",
+      "source": "scry-workstation:accepted-scope",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:is25": {
+      "id": "logos-map:is25",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is25",
+        "extent": {
+          "start": 2439,
+          "end": 3271,
+          "sha256": "f5db94ce2192ab4c65334a130d025451c66c4c82198c835ae4c87dcc8b07d420"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers admitted qualified nominee, native lease/range and publisher boundary, known withdrawal, observed name versus exact reread, and referential independence. Exact generations, legal seams, unavailable diagnostics, and decision rationale remain in source.",
+      "source": "inline-scry:IS-25",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:is26": {
+      "id": "logos-map:is26",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3273,
+          "end": 5234,
+          "sha256": "ccd9373ec04af8ab96f4f777d610dc2291c78ce6541a2ca701f4fa24441f8604"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Separates create admission, same-operation retry, receipt settlement independent of a withdrawing source, fresh explicit recovered Link, native failure and changed receipt, and independently explicit native Undo/Redo and Save. Original exact source/epoch, valid term, brief refusal and session effects remain in prose.",
+      "source": "inline-scry:IS-26",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:proportionality-proposal": {
+      "id": "logos-map:proportionality-proposal",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:proportionality-proposal",
+        "extent": {
+          "start": 5236,
+          "end": 5829,
+          "sha256": "03ad4cdc4d76073dbd332bc37fc0856e7ae9f14b31bfb9af3119a43b39e91aba"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "The exact proposal is source-linked alongside trial and justification; symbolic forms compress contextual likelihood, consequences, recoverability and cost into proportionate defensive measures. It is not a general inference rule.",
+      "source": "semanticon:ContextualDefensiveProportionality",
+      "status": "verified-bytes-and-identities"
+    }
+  },
+  "sources": {
+    "assertion:FaithfulReferenceAuthorship": {
+      "identity": "assertion:FaithfulReferenceAuthorship",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "FaithfulReferenceAuthorship",
+      "extent": {
+        "start": 2594,
+        "end": 3455,
+        "sha256": "e1ab7e16416f1182da82fbc98d8878311842eaff9d43753d63291b25abf0a2ae"
+      },
+      "context": {
+        "start": 2594,
+        "end": 3455,
+        "sha256": "e1ab7e16416f1182da82fbc98d8878311842eaff9d43753d63291b25abf0a2ae"
+      },
+      "marker": "requirement",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
+      "modality": "requirement",
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; requirement modality. Explicit creation or reassignment of an Entity-reference Property. requirement Adopted proposition; independent runtime applicability and witness coverage require review.",
+      "excerpt": "<assertion\n    id=\"FaithfulReferenceAuthorship\"\n    concerns=\"concept:ApplicationSovereignty concept:CabinetKnowledgeAuthority\"\n    bearer=\"concept:ScholarlyMediaExtension concept:LocalEntityReferences concept:Scry\"\n    modality=\"requirement\">\n\n    <scope>\n      Explicit creation or reassignment of\n      an Entity-reference Property.\n    </scope>\n\n    <when>\n      A researcher selects an Entity and commits\n      an annotation through an authoring instrument.\n    </when>\n\n    <ensures>\n      Record exactly the intended Entity identity\n      in the intended Document extent.\n    </ensures>\n\n    <ensures>\n      Refuse substituted or superseded targets\n      and ineligible authoring contexts.\n    </ensures>\n\n    <ensures>\n      Subsequent referent availability does not\n      determine the validity of the committed Property.\n    </ensures>\n\n  </assertion>",
+      "context_key": null,
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "23ac9f319e027ff3ff8b6c445b30904f671c141c",
+      "source_sha256": "dfd751d0d102fe2eadb30c04bd6e5f5d8c18a4ae72fdee221ff7ccc5d86b56ab"
+    },
+    "assertion:GatewayParticipationAuthority": {
+      "identity": "assertion:GatewayParticipationAuthority",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "GatewayParticipationAuthority",
+      "extent": {
+        "start": 9525,
+        "end": 10488,
+        "sha256": "a98e84d954fe64973847e759b6bbe4a0630c0a5417aaa7ce389aae0219b6f9b4"
+      },
+      "context": {
+        "start": 0,
+        "end": 10488,
+        "sha256": "d3beec0d675ecd0916504ff3f85c0970c2b4aac3629883361cd2153aa6cf4fe7"
+      },
+      "marker": "requirement",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
+      "modality": "requirement",
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; source header stages architect-supplied obligations and scenario qualification. No blanket qualification follows. Participation, authentication and operational authority negotiation. requirement Adopted proposition; independent runtime applicability and witness coverage require review.",
+      "excerpt": "<assertion id=\"GatewayParticipationAuthority\" concerns=\"concept:ActorIdentity concept:ApplicationGrant concept:ParticipationSession\" bearer=\"concept:IdentificationGateway concept:LocalIdentityAuthority concept:ApplicationHost\" modality=\"requirement\">\n    <scope>Participation, authentication and operational authority negotiation.</scope>\n    <when>A participant declares an Actor, selects a Profile, acquires or invokes a capability.</when>\n    <ensures>Identification, authentication, authorisation and attribution remain distinct; local Actor declaration does not confer verified identity or elevate permissions.</ensures>\n    <ensures>Executing resource authority checks the applicable grant independently of a Gateway or event claim.</ensures>\n    <ensures>Capture original participant at admission; retirement before commitment refuses ineligible work, and acknowledged or recoverable committed outcomes retain original attribution.</ensures>\n  </assertion>",
+      "context_key": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85:metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml:0:10488",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "039d92b9e8597d03588c7ae9742e9a73a3fae467",
+      "source_sha256": "88ba8c331879504a303fab747971c707fe09848cbe359ad29e508b29b06f78cb"
+    },
+    "scry-workstation:accepted-scope": {
+      "identity": "scry-workstation:accepted-scope",
+      "path": "metamorphosis/verification/scry-recovery-ii/acceptance.md",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "## Accepted scope",
+      "extent": {
+        "start": 996,
+        "end": 2343,
+        "sha256": "ee066e655f0b14baaf94487fdad58f5bcf984cc8d3fd57779d64fa83ce0a0f22"
+      },
+      "context": {
+        "start": 0,
+        "end": 2343,
+        "sha256": "65987473317751ba8f082c158a4574697ea5e7bae12e3402439ec2d45d8ab32f"
+      },
+      "marker": "acceptance",
+      "authority": "phase-ii-human-approval-iii",
+      "scope": "accepted-workstation",
+      "modality": "acceptance",
+      "evidence_status": "accepted-scoped-witness",
+      "tested_revision": "80118e385f1b6c60910b98d90cf36a4933db4c3f",
+      "evidence_revision": "fec831326c5ee02201aede3a02b193d5656deefb",
+      "interpretive_note": "Human Approval III SCRY-RECOVERY-II-004, 18 December 2026. Accepted Phase II Workstation and scoped observations. acceptance Accepted at A; prior exact executable and evidence retain their observed scope.",
+      "excerpt": "## Accepted scope\n\nThe eligible Document occurrence supplies the directed source, logical boundary adjustment and authorial eligibility. The Workstation offers Follow Source and independent query, Cabinet and Live Document candidate scopes, canonical Name and Alias filters, exact detail, and explicit Link, Replace and Link, and Create and Link. The hosted Window and compact fallback use eligible source fit and existing focus, pointer, and input machinery. One registered Scry provider serves independent session activations. Creation receipts can settle independently of the retiring source and presentation. [Source, owner and activation correspondence](construction.md)\n\nThe two stock Chrome journeys observed one demanded live header traversal, two live members and one pinned saved member, zero Knowledge requests during the sampled closed-typing interval, and zero extra Knowledge requests during the sampled geometry changes. The native replacement and new Mention form one Undo/Redo unit. A material preferred-name change requires fresh confirmation. The focused controls cover ordinary pre-install refusal, surviving overlap and independent sessions on one provider. This acceptance is scoped to those observations. [Journey 1](evidence/journey-1.json) · [Journey 2](evidence/journey-2.json) · [Focused results](evidence/owner.tap)\n\n",
+      "context_key": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85:metamorphosis/verification/scry-recovery-ii/acceptance.md:0:2343",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "6491faa96e6f5ee37a4dc886135d7f24d494fa14",
+      "source_sha256": "9f4f687ff34188c089ef159cc95c3ae22e68c5e726e6073e58734444bc89edc1"
+    },
+    "inline-scry:IS-25": {
+      "identity": "inline-scry:IS-25",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "DECISION(Iian) [IS-25]",
+      "extent": {
+        "start": 24264,
+        "end": 25919,
+        "sha256": "8f8fe7d64b92e2f289f4fdaa07da6f30acce07b8ce93889477967209bc1d6bd6"
+      },
+      "context": {
+        "start": 22726,
+        "end": 25919,
+        "sha256": "e725fbc17dc8496d5a272a81bf01f37c0cf0b4e1aac738873daff8387f2a32f0"
+      },
+      "marker": "DECISION(Iian)",
+      "authority": "human-prototype-decision",
+      "scope": "inline-ii-prototype",
+      "modality": "scope-limited-decision",
+      "evidence_status": "exploratory-intent",
+      "interpretive_note": "IS-25 explicit human disposition for the narrow prototype. Inline Scry II direct existing Entity Selection in the usual local single-author operation. scope-limited decision Approved intent; exploratory realisation only.",
+      "excerpt": "DECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)\nto existing-Entity Selection. The usual local single-author operation\nmay use the already admitted qualified detached nominee and its displayed\nname without a fresh exact Entity read or name drift confirmation.\nRetain current page/nomination/source intent, qualified Cabinet/family/id,\nactual reader/occurrence authority, native source owner/lease/epoch/revision,\nlegal range, checked atomic native authoring and actual receipt. Do not use\nunqualified arbitrary JSON, substitute another target, bypass known refusal,\nor disregard a known withdrawal. Do not infer that the Entity now exists\nor its name has not changed merely because a search supplied it. Use the\nobserved name the author actually Selected for square replacement; round\npreserves original wording. Avoid reflexive extra reads, notifications,\nlocks or version checks of the referent solely to address speculative\nrare concurrent mutation. Where an exact qualified referent later cannot\nbe resolved, retain the authored reference; ordinary resolution/indexing\nmay report unresolved/unknown coverage distinctly from genuine absence.\nManual Save preserves native authored bytes independently of Graph\navailability; no synchronous Entity check, Save refusal, forced unlink or\npersistent authored 'missing' flag. This is scoped review of IS-22 and\nIS-D7, not an unreviewed removal of checks across all owner operations.\nNo weakened native authority or authorial range guarantees. Investigate\nnearest shared admissibility seam rather than duplicate a bypass in a UI.\n\n",
+      "context_key": "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:25919",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "130c720fa2f2603ddf5308b4c4690770e08f51ac",
+      "source_sha256": "45cab104cc9fb78250ab5953a03fd7a77ac23ad9549142e1c32b5b653aa06412"
+    },
+    "inline-scry:IS-26": {
+      "identity": "inline-scry:IS-26",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "DECISION(Iian) [IS-26]",
+      "extent": {
+        "start": 25919,
+        "end": 27256,
+        "sha256": "76dc7c1d8a855e53d2353c9ca035113f60d3a36192e55e31fef6413df46b910b"
+      },
+      "context": {
+        "start": 22726,
+        "end": 27256,
+        "sha256": "ef276547828ae856d5e5b55c60ecef70650989def55b1d27789483e9ba180015"
+      },
+      "marker": "DECISION(Iian)",
+      "authority": "human-prototype-decision",
+      "scope": "inline-ii-prototype",
+      "modality": "scope-limited-decision",
+      "evidence_status": "exploratory-intent",
+      "interpretive_note": "IS-26 explicit human disposition for the prototype. Inline Scry II real Create and Link with existing creation-only role and bounded receipt owner. scope-limited decision Approved intent; exploratory realisation only.",
+      "excerpt": "DECISION(Iian) [IS-26] Real Create and Link uses existing creation-only\nGraph role and shared once-per-Cabinet receipt owner, with the exact\nimmutable expected-absence request and same-operation retry. Explicit\ngesture reserves one operation and captures exact ACMS native lease,\nsource revision, extent intent and search term. A deliberate same-name\ncreation is permitted. An acknowledged creation supplies the qualified\ntarget directly; do not retrieve it again merely to Link. If original\nsource/action withdraws while creation settles, retain its confirmed\nreceipt and make it available for fresh explicit Link, never silently\nbind to a new capture. Unconfirmed acknowledgement uses existing recovery\ninstead of another logical create; native link failure preserves Entity\nand confirmed receipt. Retire only that session and its input mode after\nactual changed native Link receipt; ordinary Undo/Redo replays only\nDocument annotation, never Graph creation, never ACM resurrection.\nUse separate narrow creation authority and independent receipt lifetime\nwithout broad Graph writer grant or second ledger. Creator unavailable\nor another unresolved creation: brief honest status, no false DN success,\nno substitute write. Native Save remains explicit. Prototype only;\nproduction gates and full Workstation repertoire remain unchanged.\n\n",
+      "context_key": "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:27256",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "130c720fa2f2603ddf5308b4c4690770e08f51ac",
+      "source_sha256": "45cab104cc9fb78250ab5953a03fd7a77ac23ad9549142e1c32b5b653aa06412"
+    },
+    "semanticon:ContextualDefensiveProportionality": {
+      "identity": "semanticon:ContextualDefensiveProportionality",
+      "path": "metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "PROPOSE(Astra) Candidate canonical registration:",
+      "extent": {
+        "start": 4618,
+        "end": 5036,
+        "sha256": "941bbb78c1d6529e1ed29ed24cfa27d965229b0b9ee0858576499eb48c741e88"
+      },
+      "context": {
+        "start": 0,
+        "end": 5036,
+        "sha256": "493cbfce91fef30a14c1841af40806d8f20d1056ceb72dd0edb453b28ba90efc"
+      },
+      "marker": "PROPOSE(Astra)",
+      "authority": "pending-canonical-review",
+      "scope": "candidate-generic-with-inline-ii-trial",
+      "modality": "proposal",
+      "evidence_status": "proposed-correspondence",
+      "interpretive_note": "Authorially agreed candidate generic; canonical registration requires separate approval. Candidate canonical correspondence and limited Inline Scry II trial. proposal Proposed correspondence; no canonical adoption or universal evidence.",
+      "excerpt": "PROPOSE(Astra) Candidate canonical registration: review\n`ContextualDefensiveProportionality` as a refinement relating those existing\nprinciples, with a stable glossary definition and a scoped assertion about\njustified defensive cost and residual risk. Use the I versus II witness and\nthe actual native/grant refusal boundaries as evidence. No canonical\nregister or adopted owner contract is amended by this proposal.\n\n",
+      "context_key": "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md:0:5036",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "59dadbae27c3b97ba341655866dfd1d89ac6c013",
+      "source_sha256": "22fff6ee66085db2bfeaabfc0a2fd15971e763a45075efec3f3cd8bfb7919b26"
+    }
+  },
+  "contexts": {
+    "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85:metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml:0:10488": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- Glossary. Resident Service: ../../ontology/glossary.md#concept-resident-service. -->\n<revision id=\"ResidentGatewaysAndSymbiosisI\" language=\"Semantica\" version=\"0.3.1-experimental\" baseline=\"c7dad5a172283ec3497aa808ec4a18c55703cfb9\">\n  <!-- Architect-supplied proposed obligations. Agent implementation scenarios qualify Symbiosis I only if implemented; otherwise retain as unqualified planned obligations. -->\n  <assertion id=\"ResidentServiceRegistration\" concerns=\"concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty\" bearer=\"concept:ApplicationHost concept:ResidentService\" modality=\"requirement\">\n    <scope>Registration and activation of resident capability providers.</scope>\n    <when>A Service definition is registered and selected for activation.</when>\n    <ensures>The host activates it through generic Application machinery without manufacturing a Window.</ensures>\n    <ensures>Residence, presentation, startup policy and instance multiplicity are independent characteristics.</ensures>\n    <ensures>Required dependencies are admitted coherently; cycles or failed dependencies receive explicit outcomes.</ensures>\n    <ensures>Core code contains no Gateway-specific identities, graph, media, authentication or agent policy. An independently registered conforming replacement can serve the same consumer contract.</ensures>\n  </assertion>\n  <assertion id=\"ResidentServiceConsumerIndependence\" concerns=\"concept:ApplicationSovereignty concept:ResourceOwnership\" bearer=\"concept:ApplicationHost concept:ResidentService concept:ServiceCapabilityAcquisition\" modality=\"requirement\">\n    <scope>Service residency and independent consumer acquisitions.</scope>\n    <when>A consumer closes, cancels an acquisition or loses its grant.</when>\n    <ensures>Retire only the affected acquisition and dependent delivery; preserve the resident Service and other eligible consumers.</ensures>\n    <ensures>Service shutdown or retirement withdraws its own capabilities and releases associated resources without invalidating unrelated Services.</ensures>\n    <ensures>Residence does not imply perpetual resource, cache or permission retention.</ensures>\n    <ensures>Workspace retirement preserves runtime residents. Accepted runtime shutdown retires dependants before providers and prevents a late starter from reviving a retired boot pass.</ensures>\n  </assertion>\n  <assertion id=\"GatewayResponsibilityEconomy\" concerns=\"concept:MinimumNecessaryKnowledge concept:SemanticCohesion concept:ResourceOwnership\" bearer=\"concept:GraphGateway concept:DocumentGateway concept:IdentificationGateway concept:AgentsGateway\" modality=\"requirement\">\n    <scope>Infrastructure responsibility placement in registered Gateways.</scope>\n    <when>A consumer acquires a domain capability or a Gateway implementation is replaced.</when>\n    <ensures>Consumers depend on declared contracts rather than concrete provider instances, storage technology or transport details.</ensures>\n    <ensures>Migrate existing machinery rather than duplicate it. Domain-specific policy remains with extensions and established authorities.</ensures>\n    <ensures>A Gateway negotiates access; it does not acquire ownership of the canonical resources, route membership or presentation state merely by mediating access.</ensures>\n  </assertion>\n  <assertion id=\"SemanticEventOutcomeCoherence\" concerns=\"concept:CommittedOutcomeIntegrity concept:ComputationalCoherence concept:LifetimeScopedObservation\" bearer=\"concept:SemanticEventExchange concept:GraphGateway concept:DocumentGateway concept:IdentificationGateway\" modality=\"requirement\">\n    <scope>Domain events and operational requests.</scope>\n    <when>An eligible participant invokes a capability or an authoritative outcome becomes established.</when>\n    <ensures>Commands and queries retain explicit outcomes through scoped capability invocation; event delivery does not substitute for acknowledgement, authorisation or lifetime enforcement.</ensures>\n    <ensures>Publish outcome events only for established outcomes, scoped to the applicable identity and authority. Retries, duplicate or delayed notifications must not create duplicate mutations or overwrite a newer observation.</ensures>\n    <ensures>A failing or retired subscriber cannot change an established outcome. UI subscribers may schedule reactions through existing FrameCoordinator contracts. High-frequency streams use appropriate scoped paths.</ensures>\n  </assertion>\n  <assertion id=\"GatewayKnowledgeReadCoalescence\" concerns=\"concept:ComputationalCoherence concept:ResourceOwnership\" bearer=\"concept:GraphGateway concept:CoalescedKnowledgeRead\" modality=\"requirement\">\n    <scope>Overlapping eligible requests for canonical Knowledge records.</scope>\n    <when>Multiple consumers request equivalent records during overlapping acquisition intervals.</when>\n    <ensures>Share physical work only where the authority, activation and effective access scope permit. Bound physical batches and preserve correct per-consumer results.</ensures>\n    <ensures>Cancellation or retirement of one consumer cannot cancel work required by another eligible consumer; suppress delivery to the retired consumer. When the final consumer withdraws, cancel or retire unnecessary work where supported.</ensures>\n    <ensures>Revalidate each acquisition before delivery, including cache hits and late responses.</ensures>\n  </assertion>\n  <assertion id=\"GatewayKnowledgeCacheCoherence\" concerns=\"concept:CommittedOutcomeIntegrity concept:ResourceOwnership concept:ComputationalCoherence\" bearer=\"concept:GraphGateway concept:KnowledgeReadCache\" modality=\"requirement\">\n    <scope>Discardable Knowledge cache and observed canonical mutations.</scope>\n    <when>A record is resolved, changed, retired, restored, or its scope is withdrawn.</when>\n    <ensures>Separate complete qualified identities, activation generations, record families and effective access eligibility. Never use cached records to bypass a revoked grant.</ensures>\n    <ensures>Invalidate or refresh affected cached projections on established relevant outcomes; reject superseded fills and do not let an older read overwrite newer known information.</ensures>\n    <ensures>Distinguish missing, retired, unavailable and pending results. Do not promise coherence with unobserved external writes; retain bounded cache lifetime and explicit refresh or re-acquisition policy.</ensures>\n  </assertion>\n  <assertion id=\"DocumentGatewaySharedAcquisition\" concerns=\"concept:ResourceOwnership concept:ApplicationSovereignty concept:DocumentIdentity\" bearer=\"concept:DocumentGateway concept:DocumentSessionAuthority\" modality=\"requirement\">\n    <scope>Eligible acquisition and release of Document working sessions.</scope>\n    <when>Two Applications explicitly acquire the same shareable session, or one requests an independent working copy.</when>\n    <ensures>Reuse the intended admitted session only where identity, working-copy policy and grant permit. Independent copies and distinct Documents remain distinct.</ensures>\n    <ensures>Keep consumer leases, route membership and occurrence presentation independent; closing one consumer does not retire another eligible lease.</ensures>\n    <ensures>Apply existing dirty-last-owner policy. Unpersisted indispensable state cannot be silently evicted; conditional Save, protected-source and explicit Adoption remain authoritative.</ensures>\n  </assertion>\n  <assertion id=\"GatewayDocumentReferentialAutonomy\" concerns=\"concept:DocumentIdentity concept:ResourceOwnership\" bearer=\"concept:DocumentGateway concept:DocumentSessionAuthority concept:GraphGateway\" modality=\"requirement\">\n    <scope>Ordinary supported Document access and editing without Knowledge.</scope>\n    <when>Graph Gateway or its backend is unavailable, or a referenced Entity is missing or retired.</when>\n    <ensures>Ordinary authorised open, edit, Undo, Redo, render and Save succeed independently of Knowledge availability. Preserve authored reference values and extents except through an authorised Document mutation.</ensures>\n    <ensures>Derived diagnostics distinguish unavailable from missing and create no Document revision, dirty state or history.</ensures>\n    <ensures>No new external authentication or graph lookup prerequisite is imposed on already eligible ordinary offline Document operations.</ensures>\n  </assertion>\n  <assertion id=\"MentionProjectionConsumerIndependence\" concerns=\"concept:SemanticCohesion concept:ComputationalCoherence concept:DocumentIdentity\" bearer=\"concept:DocumentSessionAuthority concept:DocumentMentionProjection\" modality=\"requirement\">\n    <scope>Document-local Entity-reference membership and its presentation consumers.</scope>\n    <when>Ink resonance, LER or CARDex requires reference membership, or a consumer withdraws.</when>\n    <ensures>Use one consistent semantic identity policy for equivalent scalar and qualified local references in an established graph scope; preserve genuinely different authorities.</ensures>\n    <ensures>Maintain a demand-scoped incremental projection; Ink resonance does not depend on LER being mounted. Routine pointer interaction must not require a complete reference-header scan while the projection is active.</ensures>\n    <ensures>Unrelated typing does not cause Knowledge I/O or unrelated membership rebuilds. Release unused projection subscriptions without retiring the Document.</ensures>\n  </assertion>\n  <assertion id=\"GatewayParticipationAuthority\" concerns=\"concept:ActorIdentity concept:ApplicationGrant concept:ParticipationSession\" bearer=\"concept:IdentificationGateway concept:LocalIdentityAuthority concept:ApplicationHost\" modality=\"requirement\">\n    <scope>Participation, authentication and operational authority negotiation.</scope>\n    <when>A participant declares an Actor, selects a Profile, acquires or invokes a capability.</when>\n    <ensures>Identification, authentication, authorisation and attribution remain distinct; local Actor declaration does not confer verified identity or elevate permissions.</ensures>\n    <ensures>Executing resource authority checks the applicable grant independently of a Gateway or event claim.</ensures>\n    <ensures>Capture original participant at admission; retirement before commitment refuses ineligible work, and acknowledged or recoverable committed outcomes retain original attribution.</ensures>\n  </assertion>",
+    "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85:metamorphosis/verification/scry-recovery-ii/acceptance.md:0:2343": "# Scry Recovery II acceptance\n\n**Human Approval III · SCRY-RECOVERY-II-004 · 18 December 2026**\n\nThe Human Architect accepted the independently reviewed Semantic Authoring Workstation and its bounded qualification. The commission authorises consolidation and the annotated milestone. [Formal acceptance](consolidation.smp) · [Construction walkthrough](construction.md) · [Qualification and stock screenshots](qualification.md)\n\n| Role | Exact reference |\n| --- | --- |\n| Prior accepted main and Phase I milestone target | `2013275cc0e94341afde1b88a68fdd438d7d6dde` |\n| Approved Phase II requirements | `0b6ca561293ace6683e577d035f7dbedfb4fbb25` |\n| Approved Phase II design | `fce191b552d50a11b4745bbb9b7209e7dcdf2328` |\n| Tested Phase II executable | `80118e385f1b6c60910b98d90cf36a4933db4c3f` |\n| Original Phase II evidence and review | `fec831326c5ee02201aede3a02b193d5656deefb` |\n| Accepted integration | Annotated `scry-recovery-ii` points to the main revision containing this record |\n\n## Accepted scope\n\nThe eligible Document occurrence supplies the directed source, logical boundary adjustment and authorial eligibility. The Workstation offers Follow Source and independent query, Cabinet and Live Document candidate scopes, canonical Name and Alias filters, exact detail, and explicit Link, Replace and Link, and Create and Link. The hosted Window and compact fallback use eligible source fit and existing focus, pointer, and input machinery. One registered Scry provider serves independent session activations. Creation receipts can settle independently of the retiring source and presentation. [Source, owner and activation correspondence](construction.md)\n\nThe two stock Chrome journeys observed one demanded live header traversal, two live members and one pinned saved member, zero Knowledge requests during the sampled closed-typing interval, and zero extra Knowledge requests during the sampled geometry changes. The native replacement and new Mention form one Undo/Redo unit. A material preferred-name change requires fresh confirmation. The focused controls cover ordinary pre-install refusal, surviving overlap and independent sessions on one provider. This acceptance is scoped to those observations. [Journey 1](evidence/journey-1.json) · [Journey 2](evidence/journey-2.json) · [Focused results](evidence/owner.tap)\n\n",
+    "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:25919": "## Inline Scry II · instantaneous Create and Link\n\nDECISION(Iian) [IS-24] For a nonempty, nonblank ACMS and current eligible mode:\nplain Enter with a current settled successful nonempty result page Selects\nits eligible nominee as before. With an actual settled successful zero-result\nsearch (not pending, failed, withdrawn, unavailable, obsolete, or merely a\npage with no rows and nonzero total), Enter explicitly Create and Links using\nthe captured search term as Entity.Name. Disclose actual search coverage;\nthis gesture is not proof no matching Entity exists throughout the Cabinet.\nCommand+Enter explicitly Create and Links irrespective of result count or\npending search, including when a same-name Entity already exists. Both\nvariants preserve the exact authored ACMS wording when creating; one\nnative Entity-reference annotation, no replacement merely to normalise its\nname. Name is the effective search term captured at the gesture, nonblank\nand valid under the existing creation owner's name rules; use native text\nrather than a generated delimiter or stale query. No mandatory draft,\ndialogue or duplicate check. Plain Enter pending/failed/ineligible is DN.\nEmpty or whitespace-only source cannot create. Repeated gestures while\ncreation is pending are consumed DN. Native unclaimed input still operates.\nThis supersedes the historical zero-result DN in IS-16 and the I-only\ncreation deferral, not the previous evidence. Scope real creation only for\nnonempty follow-source ACMS, with ordinary Mac Command (Meta), not Control.\n\nDECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)\nto existing-Entity Selection. The usual local single-author operation\nmay use the already admitted qualified detached nominee and its displayed\nname without a fresh exact Entity read or name drift confirmation.\nRetain current page/nomination/source intent, qualified Cabinet/family/id,\nactual reader/occurrence authority, native source owner/lease/epoch/revision,\nlegal range, checked atomic native authoring and actual receipt. Do not use\nunqualified arbitrary JSON, substitute another target, bypass known refusal,\nor disregard a known withdrawal. Do not infer that the Entity now exists\nor its name has not changed merely because a search supplied it. Use the\nobserved name the author actually Selected for square replacement; round\npreserves original wording. Avoid reflexive extra reads, notifications,\nlocks or version checks of the referent solely to address speculative\nrare concurrent mutation. Where an exact qualified referent later cannot\nbe resolved, retain the authored reference; ordinary resolution/indexing\nmay report unresolved/unknown coverage distinctly from genuine absence.\nManual Save preserves native authored bytes independently of Graph\navailability; no synchronous Entity check, Save refusal, forced unlink or\npersistent authored 'missing' flag. This is scoped review of IS-22 and\nIS-D7, not an unreviewed removal of checks across all owner operations.\nNo weakened native authority or authorial range guarantees. Investigate\nnearest shared admissibility seam rather than duplicate a bypass in a UI.\n\n",
+    "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:27256": "## Inline Scry II · instantaneous Create and Link\n\nDECISION(Iian) [IS-24] For a nonempty, nonblank ACMS and current eligible mode:\nplain Enter with a current settled successful nonempty result page Selects\nits eligible nominee as before. With an actual settled successful zero-result\nsearch (not pending, failed, withdrawn, unavailable, obsolete, or merely a\npage with no rows and nonzero total), Enter explicitly Create and Links using\nthe captured search term as Entity.Name. Disclose actual search coverage;\nthis gesture is not proof no matching Entity exists throughout the Cabinet.\nCommand+Enter explicitly Create and Links irrespective of result count or\npending search, including when a same-name Entity already exists. Both\nvariants preserve the exact authored ACMS wording when creating; one\nnative Entity-reference annotation, no replacement merely to normalise its\nname. Name is the effective search term captured at the gesture, nonblank\nand valid under the existing creation owner's name rules; use native text\nrather than a generated delimiter or stale query. No mandatory draft,\ndialogue or duplicate check. Plain Enter pending/failed/ineligible is DN.\nEmpty or whitespace-only source cannot create. Repeated gestures while\ncreation is pending are consumed DN. Native unclaimed input still operates.\nThis supersedes the historical zero-result DN in IS-16 and the I-only\ncreation deferral, not the previous evidence. Scope real creation only for\nnonempty follow-source ACMS, with ordinary Mac Command (Meta), not Control.\n\nDECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)\nto existing-Entity Selection. The usual local single-author operation\nmay use the already admitted qualified detached nominee and its displayed\nname without a fresh exact Entity read or name drift confirmation.\nRetain current page/nomination/source intent, qualified Cabinet/family/id,\nactual reader/occurrence authority, native source owner/lease/epoch/revision,\nlegal range, checked atomic native authoring and actual receipt. Do not use\nunqualified arbitrary JSON, substitute another target, bypass known refusal,\nor disregard a known withdrawal. Do not infer that the Entity now exists\nor its name has not changed merely because a search supplied it. Use the\nobserved name the author actually Selected for square replacement; round\npreserves original wording. Avoid reflexive extra reads, notifications,\nlocks or version checks of the referent solely to address speculative\nrare concurrent mutation. Where an exact qualified referent later cannot\nbe resolved, retain the authored reference; ordinary resolution/indexing\nmay report unresolved/unknown coverage distinctly from genuine absence.\nManual Save preserves native authored bytes independently of Graph\navailability; no synchronous Entity check, Save refusal, forced unlink or\npersistent authored 'missing' flag. This is scoped review of IS-22 and\nIS-D7, not an unreviewed removal of checks across all owner operations.\nNo weakened native authority or authorial range guarantees. Investigate\nnearest shared admissibility seam rather than duplicate a bypass in a UI.\n\nDECISION(Iian) [IS-26] Real Create and Link uses existing creation-only\nGraph role and shared once-per-Cabinet receipt owner, with the exact\nimmutable expected-absence request and same-operation retry. Explicit\ngesture reserves one operation and captures exact ACMS native lease,\nsource revision, extent intent and search term. A deliberate same-name\ncreation is permitted. An acknowledged creation supplies the qualified\ntarget directly; do not retrieve it again merely to Link. If original\nsource/action withdraws while creation settles, retain its confirmed\nreceipt and make it available for fresh explicit Link, never silently\nbind to a new capture. Unconfirmed acknowledgement uses existing recovery\ninstead of another logical create; native link failure preserves Entity\nand confirmed receipt. Retire only that session and its input mode after\nactual changed native Link receipt; ordinary Undo/Redo replays only\nDocument annotation, never Graph creation, never ACM resurrection.\nUse separate narrow creation authority and independent receipt lifetime\nwithout broad Graph writer grant or second ledger. Creator unavailable\nor another unresolved creation: brief honest status, no false DN success,\nno substitute write. Native Save remains explicit. Prototype only;\nproduction gates and full Workstation repertoire remain unchanged.\n\n",
+    "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md:0:5036": "# Contextual Defensive Proportionality\n\nStatus: authorially agreed candidate generic; reconcile with existing\nSemantica concepts, then propose canonical registration for separate approval.\nSource: Iian and Sophia's review following Inline Scry I commission.\n\n> Defensive measures shall be proportionate to the likelihood, consequences\n> and recoverability of failure, weighed against the purpose of the system\n> and the costs imposed upon its ordinary operation.\n\nNot an injunction against defensive programming; an injunction against\ncontext-free defensive programming. Assess the actual operating environment\n(single-user, local-first research and authoring, with explicitly admitted\npeer Instruments/agents), not an imagined generic distributed multiuser\nsystem. Consider consequences for user Flow, ordinary work, memory, latency,\nimplementation and verification burden alongside Computational Coherence,\nauthority, native authored integrity and recovery. Avoid claiming a rare\nrace impossible merely because there is one Human Architect. Do not turn\nevery conceivable interleaving into a new general guard, lock or proof.\n\n~~~algorithmica\nfor a proposed defensive measure:\n  identify actual scenario and affected architectural purpose\n  assess likelihood, consequences, recoverability and ordinary-path cost\n  compare prevention, detection/recovery, and accepting residual risk\n  preserve non-negotiable authored integrity and admission boundaries\n  choose the proportionate measure; disclose material residual risk\n~~~\n\nThis is judgement, not a numeric score, obligation to enumerate hypothetical\nfailures or universal exemption from authorisation. Do not silently weaken\nan adopted contract. Escalate meaningful trade-offs to Human Architect,\nespecially where failure could cause irrecoverable loss or unsafe authority.\nPrefer evidence from actual ordinary operation, and small discriminating\nwitnesses when justified.\n\n## Trial: Inline Scry II\n\nAn admitted, detached exact qualified Entity candidate supplies observed\nidentity and displayed name. A fresh exact read on every explicit Selection\nwas adopted in earlier Scry and witnessed in Inline Scry I. A speculative\nintervening referent change is possible but exceptional; it does not\ninvalidate the author's right to preserve their wording and referential\nintention. For this narrow prototype use the admitted record/confirmed\ncreation receipt, not an additional read or name check for hypothetical\ndrift. Preserve the selected native source, native lease admission,\nqualified target, known withdrawal and native changed receipt. The\nreference may later be unresolved; report that at normal resolution or\nderived publication, distinguishing absence from unavailable coverage.\nDo not rewrite the authored reference, force a synchronous DB check during\nSave, or claim referent currency. Authorial persistence remains primary.\nThe choice does not automatically alter accepted Workstation, Graph\nauthorization, generation fences or all other contexts. Reconcile any\ncontract changes at their rightful owners for later approval.\n\n\n## Candidate canonical correspondence\n\nThe existing adopted [Representation Reuse](../../constitution/principles.md#representation-reuse)\nalready requires a technical reason for repeated reads and checks.\n[Economic correctness and locality](../../constitution/principles.md#economic-correctness-and-locality-of-change)\nrequires cost commensurate with useful work. [Cabinet Sovereignty](../../constitution/principles.md#cabinet-sovereignty)\nand [Primacy of Local Persistence](../../constitution/principles.md#primacy-of-local-persistence)\npreserve targeted admission, managed recovery and authored file independence.\nStructural Trust, Conservation of Work and Design Inspectability likewise\ncover the reasoning behind the selected coherence boundary. The new\ncandidate makes the environmental likelihood, consequence, recovery and\nhuman Flow trade-off explicit when assessing additional defensive measures.\nShared reuse alone does not entail that a particular freshness contract can\nbe withdrawn. A plausible counterexample is a destructive or privileged\nmutation after revocation: the proposed proportionality still requires the\nactual owner grant, even if rechecking costs time. For an already admitted\ndetached Entity observation in this disposable authoring context, stale\nreferent existence or name may be discovered later and the exact authored\nqualified reference remains recoverable. IS-25 explicitly authorises that\ntrade-off in II; the accepted Workstation exact-read contract and wider\nauthorisation remain independent.\n\nPROPOSE(Astra) Candidate canonical registration: review\n`ContextualDefensiveProportionality` as a refinement relating those existing\nprinciples, with a stable glossary definition and a scoped assertion about\njustified defensive cost and residual risk. Use the I versus II witness and\nthe actual native/grant refusal boundaries as evidence. No canonical\nregister or adopted owner contract is amended by this proposal.\n\n"
+  },
+  "work": {
+    "expression_bytes_read": 7004,
+    "mapping_bytes_read": 22069,
+    "source_bytes_read": 130872,
+    "git_batch_processes": 1,
+    "source_files_read": 7,
+    "clauses_parsed": 27,
+    "associations_checked": 13,
+    "matches": 9,
+    "source_excerpt_bytes": 6581,
+    "source_context_bytes": 25590,
+    "parse_ms": 0.87525,
+    "mapping_decode_ms": 0.215708,
+    "git_read_ms": 26.668542,
+    "validation_ms": 2.970042,
+    "clauses_visited_for_match": 27,
+    "match_and_join_ms": 0.13125,
+    "total_before_output_ms": 31.106541
+  }
+}

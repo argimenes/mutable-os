@@ -1,0 +1,227 @@
+[
+  {
+    "name": "primary",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "find",
+      "--match",
+      "condition=uncertain-acknowledgement",
+      "--match",
+      "condition=source-withdrawn"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [
+      "logos:is26",
+      "logos:l2-4",
+      "logos:uncertain-mutation-continuity",
+      "logos:workstation-acceptance"
+    ],
+    "sources": [
+      "assertion:UncertainMutationContinuity",
+      "scry-workstation:accepted-scope",
+      "inline-scry:IS-26",
+      "inline-scry-ii:L2-4"
+    ],
+    "verified_associations": 13
+  },
+  {
+    "name": "authority",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "find",
+      "--match",
+      "guard=owner-grant",
+      "--match",
+      "guard=exact-intended-extent",
+      "--match",
+      "guard=exact-native-source",
+      "--match",
+      "guard=fresh-confirmation",
+      "--match",
+      "scope=proportionality-review"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [
+      "logos:faithful-reference-authorship",
+      "logos:gateway-participation-authority",
+      "logos:is25",
+      "logos:is26",
+      "logos:proportionality-proposal",
+      "logos:workstation-acceptance"
+    ],
+    "sources": [
+      "assertion:FaithfulReferenceAuthorship",
+      "assertion:GatewayParticipationAuthority",
+      "scry-workstation:accepted-scope",
+      "inline-scry:IS-25",
+      "inline-scry:IS-26",
+      "semanticon:ContextualDefensiveProportionality"
+    ],
+    "verified_associations": 13
+  },
+  {
+    "name": "persistence",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "find",
+      "--match",
+      "outcome=independent-document-validity-edit-save",
+      "--match",
+      "outcome=preserve-authored-reference",
+      "--match",
+      "outcome=preserve-committed-property-validity",
+      "--match",
+      "outcome=native-only-undo-redo",
+      "--match",
+      "observation=native-only-undo-redo"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [
+      "logos:document-referential-independence",
+      "logos:faithful-reference-authorship",
+      "logos:is25",
+      "logos:is26",
+      "logos:l2-5"
+    ],
+    "sources": [
+      "assertion:DocumentReferentialIndependence",
+      "assertion:FaithfulReferenceAuthorship",
+      "inline-scry:IS-25",
+      "inline-scry:IS-26",
+      "inline-scry-ii:L2-5"
+    ],
+    "verified_associations": 13
+  },
+  {
+    "name": "marker",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "find",
+      "--field",
+      "condition",
+      "--atom",
+      "uncertain-acknowledgement",
+      "--marker",
+      "requirement"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [
+      "logos:uncertain-mutation-continuity"
+    ],
+    "sources": [
+      "assertion:UncertainMutationContinuity"
+    ],
+    "verified_associations": 13
+  },
+  {
+    "name": "source-canonical",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "source",
+      "assertion:UncertainMutationContinuity"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [
+      "logos:uncertain-mutation-continuity"
+    ],
+    "sources": [
+      "assertion:UncertainMutationContinuity"
+    ],
+    "verified_associations": 13
+  },
+  {
+    "name": "source-is26",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "source",
+      "inline-scry:IS-26"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [
+      "logos:is26"
+    ],
+    "sources": [
+      "inline-scry:IS-26"
+    ],
+    "verified_associations": 13
+  },
+  {
+    "name": "target-is26-retry",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "target",
+      "logos:is26",
+      "--clause",
+      "uncertain-retry"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [
+      "logos:is26"
+    ],
+    "sources": [
+      "inline-scry:IS-26",
+      "inline-scry-ii:L2-4"
+    ],
+    "verified_associations": 13
+  },
+  {
+    "name": "no-match",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "find",
+      "--field",
+      "condition",
+      "--atom",
+      "process-restart"
+    ],
+    "exit": 0,
+    "status": "selected-coverage",
+    "records": [],
+    "sources": [],
+    "verified_associations": 13
+  },
+  {
+    "name": "stale-revision",
+    "command": [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-B",
+      "query.py",
+      "source",
+      "inline-scry:IS-26",
+      "--revision",
+      "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"
+    ],
+    "exit": 2,
+    "status": "unresolved-or-partial",
+    "records": [
+      "logos:is26"
+    ],
+    "sources": [
+      "inline-scry:IS-26"
+    ],
+    "verified_associations": 13
+  }
+]

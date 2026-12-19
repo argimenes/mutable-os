@@ -1,0 +1,131 @@
+{
+  "status": "unresolved-or-partial",
+  "coverage": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 7,
+    "records_parsed": 10,
+    "clauses_parsed": 27,
+    "associations_declared": 13,
+    "associations_verified": 13,
+    "unmapped_records": [],
+    "file_errors": {},
+    "source_errors": {},
+    "association_errors": [],
+    "coverage_complete": false
+  },
+  "matches": [
+    {
+      "record": "logos:is26",
+      "clause": null,
+      "matched_fields": [],
+      "expression": "(record logos:is26\n  (clause creation-admission\n    (scope inline-ii-prototype)\n    (condition explicit-create-gesture)\n    (guard creation-only-role owner-grant exact-native-source valid-captured-name no-other-unresolved-cabinet-operation)\n    (outcome immutable-expected-absence-request deliberate-same-name-permitted))\n  (clause uncertain-retry\n    (scope inline-ii-prototype)\n    (condition uncertain-acknowledgement)\n    (outcome preserve-operation-identity preserve-request prevent-new-logical-mutation retain-recovery))\n  (clause source-withdrawal\n    (scope inline-ii-prototype)\n    (condition source-withdrawn acknowledged-commit)\n    (outcome independent-receipt-settlement retain-confirmed-receipt refuse-stale-link))\n  (clause recovered-link\n    (scope inline-ii-prototype)\n    (condition confirmed-receipt-retained)\n    (guard fresh-explicit-link exact-native-source qualified-entity-key checked-native-publisher)\n    (outcome exact-reference-authorship))\n  (clause confirmed-target\n    (scope inline-ii-prototype)\n    (condition acknowledged-commit)\n    (guard exact-native-source qualified-entity-key checked-native-publisher)\n    (outcome use-confirmed-target omit-repeat-referent-read))\n  (clause native-link-failure\n    (scope inline-ii-prototype)\n    (condition native-link-failure)\n    (outcome retain-confirmed-receipt preserve-created-entity))\n  (clause native-result\n    (scope inline-ii-prototype)\n    (condition actual-changed-native-link)\n    (guard actual-changed-receipt)\n    (outcome retire-only-owned-session)\n    (limitation no-broad-writer-grant no-second-receipt-owner no-global-owner-contract-change))\n  (clause native-history\n    (scope inline-ii-prototype)\n    (condition native-undo-redo)\n    (outcome native-only-undo-redo no-graph-write no-mode-resurrection))\n  (clause native-persistence\n    (scope inline-ii-prototype)\n    (condition native-file-persistence)\n    (guard explicit-save-request)\n    (outcome manual-save)))",
+      "extent": {
+        "start": 3273,
+        "end": 5234
+      },
+      "association_ids": [
+        "logos-map:is26"
+      ]
+    },
+    {
+      "record": "logos:is26",
+      "clause": "uncertain-retry",
+      "matched_fields": [],
+      "expression": "(clause uncertain-retry\n    (scope inline-ii-prototype)\n    (condition uncertain-acknowledgement)\n    (outcome preserve-operation-identity preserve-request prevent-new-logical-mutation retain-recovery))",
+      "extent": {
+        "start": 3597,
+        "end": 3799
+      },
+      "association_ids": [
+        "logos-map:is26",
+        "logos-map:is26-retry-correspondence"
+      ]
+    }
+  ],
+  "associations": {
+    "logos-map:is26": {
+      "id": "logos-map:is26",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3273,
+          "end": 5234,
+          "sha256": "ccd9373ec04af8ab96f4f777d610dc2291c78ce6541a2ca701f4fa24441f8604"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Separates create admission, same-operation retry, receipt settlement independent of a withdrawing source, fresh explicit recovered Link, native failure and changed receipt, and independently explicit native Undo/Redo and Save. Original exact source/epoch, valid term, brief refusal and session effects remain in prose.",
+      "source": "inline-scry:IS-26",
+      "status": "stale-requested-revision; historical-pin-only"
+    },
+    "logos-map:is26-retry-correspondence": {
+      "id": "logos-map:is26-retry-correspondence",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3597,
+          "end": 3799,
+          "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+        },
+        "clause": "uncertain-retry"
+      },
+      "disposition": "partial",
+      "rationale": "Selected constituent maps to the uncertainty and same-operation retry portion of IS-26; the surrounding decision supplies eligibility and native-action conditions.",
+      "source": "inline-scry:IS-26",
+      "status": "stale-requested-revision; historical-pin-only"
+    }
+  },
+  "sources": {
+    "inline-scry:IS-26": {
+      "identity": "inline-scry:IS-26",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "DECISION(Iian) [IS-26]",
+      "extent": {
+        "start": 25919,
+        "end": 27256,
+        "sha256": "76dc7c1d8a855e53d2353c9ca035113f60d3a36192e55e31fef6413df46b910b"
+      },
+      "context": {
+        "start": 22726,
+        "end": 27256,
+        "sha256": "ef276547828ae856d5e5b55c60ecef70650989def55b1d27789483e9ba180015"
+      },
+      "marker": "DECISION(Iian)",
+      "authority": "human-prototype-decision",
+      "scope": "inline-ii-prototype",
+      "modality": "scope-limited-decision",
+      "evidence_status": "exploratory-intent",
+      "interpretive_note": "IS-26 explicit human disposition for the prototype. Inline Scry II real Create and Link with existing creation-only role and bounded receipt owner. scope-limited decision Approved intent; exploratory realisation only.",
+      "excerpt": "DECISION(Iian) [IS-26] Real Create and Link uses existing creation-only\nGraph role and shared once-per-Cabinet receipt owner, with the exact\nimmutable expected-absence request and same-operation retry. Explicit\ngesture reserves one operation and captures exact ACMS native lease,\nsource revision, extent intent and search term. A deliberate same-name\ncreation is permitted. An acknowledged creation supplies the qualified\ntarget directly; do not retrieve it again merely to Link. If original\nsource/action withdraws while creation settles, retain its confirmed\nreceipt and make it available for fresh explicit Link, never silently\nbind to a new capture. Unconfirmed acknowledgement uses existing recovery\ninstead of another logical create; native link failure preserves Entity\nand confirmed receipt. Retire only that session and its input mode after\nactual changed native Link receipt; ordinary Undo/Redo replays only\nDocument annotation, never Graph creation, never ACM resurrection.\nUse separate narrow creation authority and independent receipt lifetime\nwithout broad Graph writer grant or second ledger. Creator unavailable\nor another unresolved creation: brief honest status, no false DN success,\nno substitute write. Native Save remains explicit. Prototype only;\nproduction gates and full Workstation repertoire remain unchanged.\n\n",
+      "context_key": "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:27256",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "130c720fa2f2603ddf5308b4c4690770e08f51ac",
+      "source_sha256": "45cab104cc9fb78250ab5953a03fd7a77ac23ad9549142e1c32b5b653aa06412"
+    }
+  },
+  "contexts": {
+    "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:27256": "## Inline Scry II · instantaneous Create and Link\n\nDECISION(Iian) [IS-24] For a nonempty, nonblank ACMS and current eligible mode:\nplain Enter with a current settled successful nonempty result page Selects\nits eligible nominee as before. With an actual settled successful zero-result\nsearch (not pending, failed, withdrawn, unavailable, obsolete, or merely a\npage with no rows and nonzero total), Enter explicitly Create and Links using\nthe captured search term as Entity.Name. Disclose actual search coverage;\nthis gesture is not proof no matching Entity exists throughout the Cabinet.\nCommand+Enter explicitly Create and Links irrespective of result count or\npending search, including when a same-name Entity already exists. Both\nvariants preserve the exact authored ACMS wording when creating; one\nnative Entity-reference annotation, no replacement merely to normalise its\nname. Name is the effective search term captured at the gesture, nonblank\nand valid under the existing creation owner's name rules; use native text\nrather than a generated delimiter or stale query. No mandatory draft,\ndialogue or duplicate check. Plain Enter pending/failed/ineligible is DN.\nEmpty or whitespace-only source cannot create. Repeated gestures while\ncreation is pending are consumed DN. Native unclaimed input still operates.\nThis supersedes the historical zero-result DN in IS-16 and the I-only\ncreation deferral, not the previous evidence. Scope real creation only for\nnonempty follow-source ACMS, with ordinary Mac Command (Meta), not Control.\n\nDECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)\nto existing-Entity Selection. The usual local single-author operation\nmay use the already admitted qualified detached nominee and its displayed\nname without a fresh exact Entity read or name drift confirmation.\nRetain current page/nomination/source intent, qualified Cabinet/family/id,\nactual reader/occurrence authority, native source owner/lease/epoch/revision,\nlegal range, checked atomic native authoring and actual receipt. Do not use\nunqualified arbitrary JSON, substitute another target, bypass known refusal,\nor disregard a known withdrawal. Do not infer that the Entity now exists\nor its name has not changed merely because a search supplied it. Use the\nobserved name the author actually Selected for square replacement; round\npreserves original wording. Avoid reflexive extra reads, notifications,\nlocks or version checks of the referent solely to address speculative\nrare concurrent mutation. Where an exact qualified referent later cannot\nbe resolved, retain the authored reference; ordinary resolution/indexing\nmay report unresolved/unknown coverage distinctly from genuine absence.\nManual Save preserves native authored bytes independently of Graph\navailability; no synchronous Entity check, Save refusal, forced unlink or\npersistent authored 'missing' flag. This is scoped review of IS-22 and\nIS-D7, not an unreviewed removal of checks across all owner operations.\nNo weakened native authority or authorial range guarantees. Investigate\nnearest shared admissibility seam rather than duplicate a bypass in a UI.\n\nDECISION(Iian) [IS-26] Real Create and Link uses existing creation-only\nGraph role and shared once-per-Cabinet receipt owner, with the exact\nimmutable expected-absence request and same-operation retry. Explicit\ngesture reserves one operation and captures exact ACMS native lease,\nsource revision, extent intent and search term. A deliberate same-name\ncreation is permitted. An acknowledged creation supplies the qualified\ntarget directly; do not retrieve it again merely to Link. If original\nsource/action withdraws while creation settles, retain its confirmed\nreceipt and make it available for fresh explicit Link, never silently\nbind to a new capture. Unconfirmed acknowledgement uses existing recovery\ninstead of another logical create; native link failure preserves Entity\nand confirmed receipt. Retire only that session and its input mode after\nactual changed native Link receipt; ordinary Undo/Redo replays only\nDocument annotation, never Graph creation, never ACM resurrection.\nUse separate narrow creation authority and independent receipt lifetime\nwithout broad Graph writer grant or second ledger. Creator unavailable\nor another unresolved creation: brief honest status, no false DN success,\nno substitute write. Native Save remains explicit. Prototype only;\nproduction gates and full Workstation repertoire remain unchanged.\n\n"
+  },
+  "work": {
+    "expression_bytes_read": 7004,
+    "mapping_bytes_read": 22069,
+    "source_bytes_read": 130872,
+    "git_batch_processes": 1,
+    "source_files_read": 7,
+    "clauses_parsed": 27,
+    "associations_checked": 13,
+    "matches": 2,
+    "source_excerpt_bytes": 1337,
+    "source_context_bytes": 4530,
+    "parse_ms": 0.944375,
+    "mapping_decode_ms": 0.190334,
+    "git_read_ms": 20.499459,
+    "validation_ms": 2.717834,
+    "match_and_join_ms": 0.071125,
+    "total_before_output_ms": 24.55325
+  }
+}

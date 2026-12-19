@@ -1,0 +1,362 @@
+{
+  "status": "selected-coverage",
+  "coverage": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 7,
+    "records_parsed": 10,
+    "clauses_parsed": 27,
+    "associations_declared": 13,
+    "associations_verified": 13,
+    "unmapped_records": [],
+    "file_errors": {},
+    "source_errors": {},
+    "association_errors": [],
+    "coverage_complete": false
+  },
+  "matches": [
+    {
+      "record": "logos:document-referential-independence",
+      "clause": "document-survival",
+      "matched_fields": [
+        [
+          "outcome",
+          "independent-document-validity-edit-save"
+        ],
+        [
+          "outcome",
+          "preserve-authored-reference"
+        ]
+      ],
+      "expression": "(clause document-survival\n    (scope authored-knowledge-reference)\n    (condition referent-missing referent-retired referent-unavailable referent-restored)\n    (outcome independent-document-validity-edit-save preserve-authored-reference no-implicit-document-mutation)\n    (guard change-only-through-authorised-document-mutation))",
+      "extent": {
+        "start": 575,
+        "end": 904
+      },
+      "association_ids": [
+        "logos-map:document-referential-independence"
+      ]
+    },
+    {
+      "record": "logos:faithful-reference-authorship",
+      "clause": "committed-reference",
+      "matched_fields": [
+        [
+          "outcome",
+          "preserve-committed-property-validity"
+        ]
+      ],
+      "expression": "(clause committed-reference\n    (condition referent-unavailable)\n    (outcome preserve-committed-property-validity))",
+      "extent": {
+        "start": 1216,
+        "end": 1332
+      },
+      "association_ids": [
+        "logos-map:faithful-reference-authorship"
+      ]
+    },
+    {
+      "record": "logos:is25",
+      "clause": "later-resolution",
+      "matched_fields": [
+        [
+          "outcome",
+          "independent-document-validity-edit-save"
+        ],
+        [
+          "outcome",
+          "preserve-authored-reference"
+        ]
+      ],
+      "expression": "(clause later-resolution\n    (scope inline-ii-prototype)\n    (condition referent-unavailable)\n    (outcome preserve-authored-reference independent-document-validity-edit-save distinguish-absence-from-unavailable)\n    (limitation no-claim-current-referent-currency no-global-owner-contract-change))",
+      "extent": {
+        "start": 2973,
+        "end": 3270
+      },
+      "association_ids": [
+        "logos-map:is25"
+      ]
+    },
+    {
+      "record": "logos:is26",
+      "clause": "native-history",
+      "matched_fields": [
+        [
+          "outcome",
+          "native-only-undo-redo"
+        ]
+      ],
+      "expression": "(clause native-history\n    (scope inline-ii-prototype)\n    (condition native-undo-redo)\n    (outcome native-only-undo-redo no-graph-write no-mode-resurrection))",
+      "extent": {
+        "start": 4911,
+        "end": 5071
+      },
+      "association_ids": [
+        "logos-map:is26"
+      ]
+    },
+    {
+      "record": "logos:l2-5",
+      "clause": "native-history-and-persistence",
+      "matched_fields": [
+        [
+          "observation",
+          "native-only-undo-redo"
+        ]
+      ],
+      "expression": "(clause native-history-and-persistence\n    (scope inline-ii-observation)\n    (condition native-undo-redo explicit-manual-save)\n    (observation native-only-undo-redo original-entity-survived no-graph-write no-mode-resurrection seed-file-unchanged-until-save one-native-file-replace six-qualified-references cold-reopen no-graph-lookup-on-save)\n    (limitation controlled-transport-observation))",
+      "extent": {
+        "start": 6608,
+        "end": 7002
+      },
+      "association_ids": [
+        "logos-map:l2-5"
+      ]
+    }
+  ],
+  "associations": {
+    "logos-map:document-referential-independence": {
+      "id": "logos-map:document-referential-independence",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:document-referential-independence",
+        "extent": {
+          "start": 525,
+          "end": 905,
+          "sha256": "58a66eef0ed245b8627cc09d1d6fcff979ed734f235e85eda0776d2eff727ef5"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers referent availability and authorised change; retain the source's quantification over missing, retired, unavailable and restored records.",
+      "source": "assertion:DocumentReferentialIndependence",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:faithful-reference-authorship": {
+      "id": "logos-map:faithful-reference-authorship",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:faithful-reference-authorship",
+        "extent": {
+          "start": 907,
+          "end": 1333,
+          "sha256": "ca50c571041065cebf8a2fbf7f4f4c385e49fbd4e53a5740766b4baddf145611"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers exact intended Entity/extent and refusal of substituted or ineligible action, plus subsequent independent validity; textual scope and bearer remain original.",
+      "source": "assertion:FaithfulReferenceAuthorship",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:is25": {
+      "id": "logos-map:is25",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is25",
+        "extent": {
+          "start": 2439,
+          "end": 3271,
+          "sha256": "f5db94ce2192ab4c65334a130d025451c66c4c82198c835ae4c87dcc8b07d420"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers admitted qualified nominee, native lease/range and publisher boundary, known withdrawal, observed name versus exact reread, and referential independence. Exact generations, legal seams, unavailable diagnostics, and decision rationale remain in source.",
+      "source": "inline-scry:IS-25",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:is26": {
+      "id": "logos-map:is26",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3273,
+          "end": 5234,
+          "sha256": "ccd9373ec04af8ab96f4f777d610dc2291c78ce6541a2ca701f4fa24441f8604"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Separates create admission, same-operation retry, receipt settlement independent of a withdrawing source, fresh explicit recovered Link, native failure and changed receipt, and independently explicit native Undo/Redo and Save. Original exact source/epoch, valid term, brief refusal and session effects remain in prose.",
+      "source": "inline-scry:IS-26",
+      "status": "verified-bytes-and-identities"
+    },
+    "logos-map:l2-5": {
+      "id": "logos-map:l2-5",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:l2-5",
+        "extent": {
+          "start": 6587,
+          "end": 7003,
+          "sha256": "cfa3a053eee201ce070d27815047d6eccedbbddf35131e2b8e4c5c75d958a81e"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Captures native-only history, actual retained Entity search, explicit Save and six qualified references on reopen; exact revisions and observed coverage remain in source.",
+      "source": "inline-scry-ii:L2-5",
+      "status": "verified-bytes-and-identities"
+    }
+  },
+  "sources": {
+    "assertion:DocumentReferentialIndependence": {
+      "identity": "assertion:DocumentReferentialIndependence",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "DocumentReferentialIndependence",
+      "extent": {
+        "start": 271,
+        "end": 1120,
+        "sha256": "063681809788fcceea9baf327573c371ea29ca8da6a820db7c438dbf3bac6d67"
+      },
+      "context": {
+        "start": 271,
+        "end": 1120,
+        "sha256": "063681809788fcceea9baf327573c371ea29ca8da6a820db7c438dbf3bac6d67"
+      },
+      "marker": "requirement",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
+      "modality": "requirement",
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; requirement modality. Independently authored Documents referencing Knowledge records. requirement Adopted proposition; independent runtime applicability and witness coverage require review.",
+      "excerpt": "<assertion\n    id=\"DocumentReferentialIndependence\"\n    concerns=\"concept:DocumentIdentity concept:ResourceOwnership\"\n    bearer=\"concept:DocumentIdentity concept:CabinetKnowledgeAuthority\"\n    modality=\"requirement\">\n\n    <scope>\n      Independently authored Documents containing\n      references to Knowledge records.\n    </scope>\n\n    <when>\n      A referenced record is missing, retired,\n      unavailable or subsequently restored.\n    </when>\n\n    <ensures>\n      Referent availability does not determine\n      Document validity, mutability or persistence.\n    </ensures>\n\n    <ensures>\n      Preserve authored reference values unless\n      changed through an authorised Document operation.\n    </ensures>\n\n    <ensures>\n      Knowledge retirement or deletion does not\n      implicitly mutate referring Documents.\n    </ensures>\n\n  </assertion>",
+      "context_key": null,
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "23ac9f319e027ff3ff8b6c445b30904f671c141c",
+      "source_sha256": "dfd751d0d102fe2eadb30c04bd6e5f5d8c18a4ae72fdee221ff7ccc5d86b56ab"
+    },
+    "assertion:FaithfulReferenceAuthorship": {
+      "identity": "assertion:FaithfulReferenceAuthorship",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "FaithfulReferenceAuthorship",
+      "extent": {
+        "start": 2594,
+        "end": 3455,
+        "sha256": "e1ab7e16416f1182da82fbc98d8878311842eaff9d43753d63291b25abf0a2ae"
+      },
+      "context": {
+        "start": 2594,
+        "end": 3455,
+        "sha256": "e1ab7e16416f1182da82fbc98d8878311842eaff9d43753d63291b25abf0a2ae"
+      },
+      "marker": "requirement",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
+      "modality": "requirement",
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; requirement modality. Explicit creation or reassignment of an Entity-reference Property. requirement Adopted proposition; independent runtime applicability and witness coverage require review.",
+      "excerpt": "<assertion\n    id=\"FaithfulReferenceAuthorship\"\n    concerns=\"concept:ApplicationSovereignty concept:CabinetKnowledgeAuthority\"\n    bearer=\"concept:ScholarlyMediaExtension concept:LocalEntityReferences concept:Scry\"\n    modality=\"requirement\">\n\n    <scope>\n      Explicit creation or reassignment of\n      an Entity-reference Property.\n    </scope>\n\n    <when>\n      A researcher selects an Entity and commits\n      an annotation through an authoring instrument.\n    </when>\n\n    <ensures>\n      Record exactly the intended Entity identity\n      in the intended Document extent.\n    </ensures>\n\n    <ensures>\n      Refuse substituted or superseded targets\n      and ineligible authoring contexts.\n    </ensures>\n\n    <ensures>\n      Subsequent referent availability does not\n      determine the validity of the committed Property.\n    </ensures>\n\n  </assertion>",
+      "context_key": null,
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "23ac9f319e027ff3ff8b6c445b30904f671c141c",
+      "source_sha256": "dfd751d0d102fe2eadb30c04bd6e5f5d8c18a4ae72fdee221ff7ccc5d86b56ab"
+    },
+    "inline-scry:IS-25": {
+      "identity": "inline-scry:IS-25",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "DECISION(Iian) [IS-25]",
+      "extent": {
+        "start": 24264,
+        "end": 25919,
+        "sha256": "8f8fe7d64b92e2f289f4fdaa07da6f30acce07b8ce93889477967209bc1d6bd6"
+      },
+      "context": {
+        "start": 22726,
+        "end": 25919,
+        "sha256": "e725fbc17dc8496d5a272a81bf01f37c0cf0b4e1aac738873daff8387f2a32f0"
+      },
+      "marker": "DECISION(Iian)",
+      "authority": "human-prototype-decision",
+      "scope": "inline-ii-prototype",
+      "modality": "scope-limited-decision",
+      "evidence_status": "exploratory-intent",
+      "interpretive_note": "IS-25 explicit human disposition for the narrow prototype. Inline Scry II direct existing Entity Selection in the usual local single-author operation. scope-limited decision Approved intent; exploratory realisation only.",
+      "excerpt": "DECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)\nto existing-Entity Selection. The usual local single-author operation\nmay use the already admitted qualified detached nominee and its displayed\nname without a fresh exact Entity read or name drift confirmation.\nRetain current page/nomination/source intent, qualified Cabinet/family/id,\nactual reader/occurrence authority, native source owner/lease/epoch/revision,\nlegal range, checked atomic native authoring and actual receipt. Do not use\nunqualified arbitrary JSON, substitute another target, bypass known refusal,\nor disregard a known withdrawal. Do not infer that the Entity now exists\nor its name has not changed merely because a search supplied it. Use the\nobserved name the author actually Selected for square replacement; round\npreserves original wording. Avoid reflexive extra reads, notifications,\nlocks or version checks of the referent solely to address speculative\nrare concurrent mutation. Where an exact qualified referent later cannot\nbe resolved, retain the authored reference; ordinary resolution/indexing\nmay report unresolved/unknown coverage distinctly from genuine absence.\nManual Save preserves native authored bytes independently of Graph\navailability; no synchronous Entity check, Save refusal, forced unlink or\npersistent authored 'missing' flag. This is scoped review of IS-22 and\nIS-D7, not an unreviewed removal of checks across all owner operations.\nNo weakened native authority or authorial range guarantees. Investigate\nnearest shared admissibility seam rather than duplicate a bypass in a UI.\n\n",
+      "context_key": "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:25919",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "130c720fa2f2603ddf5308b4c4690770e08f51ac",
+      "source_sha256": "45cab104cc9fb78250ab5953a03fd7a77ac23ad9549142e1c32b5b653aa06412"
+    },
+    "inline-scry:IS-26": {
+      "identity": "inline-scry:IS-26",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "DECISION(Iian) [IS-26]",
+      "extent": {
+        "start": 25919,
+        "end": 27256,
+        "sha256": "76dc7c1d8a855e53d2353c9ca035113f60d3a36192e55e31fef6413df46b910b"
+      },
+      "context": {
+        "start": 22726,
+        "end": 27256,
+        "sha256": "ef276547828ae856d5e5b55c60ecef70650989def55b1d27789483e9ba180015"
+      },
+      "marker": "DECISION(Iian)",
+      "authority": "human-prototype-decision",
+      "scope": "inline-ii-prototype",
+      "modality": "scope-limited-decision",
+      "evidence_status": "exploratory-intent",
+      "interpretive_note": "IS-26 explicit human disposition for the prototype. Inline Scry II real Create and Link with existing creation-only role and bounded receipt owner. scope-limited decision Approved intent; exploratory realisation only.",
+      "excerpt": "DECISION(Iian) [IS-26] Real Create and Link uses existing creation-only\nGraph role and shared once-per-Cabinet receipt owner, with the exact\nimmutable expected-absence request and same-operation retry. Explicit\ngesture reserves one operation and captures exact ACMS native lease,\nsource revision, extent intent and search term. A deliberate same-name\ncreation is permitted. An acknowledged creation supplies the qualified\ntarget directly; do not retrieve it again merely to Link. If original\nsource/action withdraws while creation settles, retain its confirmed\nreceipt and make it available for fresh explicit Link, never silently\nbind to a new capture. Unconfirmed acknowledgement uses existing recovery\ninstead of another logical create; native link failure preserves Entity\nand confirmed receipt. Retire only that session and its input mode after\nactual changed native Link receipt; ordinary Undo/Redo replays only\nDocument annotation, never Graph creation, never ACM resurrection.\nUse separate narrow creation authority and independent receipt lifetime\nwithout broad Graph writer grant or second ledger. Creator unavailable\nor another unresolved creation: brief honest status, no false DN success,\nno substitute write. Native Save remains explicit. Prototype only;\nproduction gates and full Workstation repertoire remain unchanged.\n\n",
+      "context_key": "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:27256",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "130c720fa2f2603ddf5308b4c4690770e08f51ac",
+      "source_sha256": "45cab104cc9fb78250ab5953a03fd7a77ac23ad9549142e1c32b5b653aa06412"
+    },
+    "inline-scry-ii:L2-5": {
+      "identity": "inline-scry-ii:L2-5",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "locator": "| L2-5 |",
+      "extent": {
+        "start": 6393,
+        "end": 6990,
+        "sha256": "4016e76a0570b257fee05ead618fa06d5b9752b9c0bc99100357411c08b54a8f"
+      },
+      "context": {
+        "start": 3468,
+        "end": 8663,
+        "sha256": "decf5ce982fe2cee9830e3d90b53b4f57ba4a563fa74182c38528f42e3b53454"
+      },
+      "marker": "observation",
+      "authority": "reported-exploratory-execution",
+      "scope": "inline-ii-disposable-cabinet",
+      "modality": "observation",
+      "evidence_status": "scoped-exploratory-witness",
+      "tested_revision": "09dbebf2f4002085f0626af4e29ea9e6825316a6",
+      "evidence_revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "interpretive_note": "Scoped exploratory reported execution in headless Chrome on disposable macOS Cabinet. Native Undo/Redo, retained Entity, explicit native file Save and cold reopen. observation Exploratory witness; physical keys, general concurrency, stock grants and index correctness unobserved.",
+      "excerpt": "| L2-5 | Actual native Undo at revision 9 removed only Silver Sextant's new native reference, preserving wording and Graph existence. Explicit actual search afterwards found exactly one Silver Sextant with the original new Entity identity. Escape, then Redo revision 10 restored the same Property; no mode resurrection/Graph write. Until explicit Save the seed file bytes were unchanged. Exactly one file replace stored native Text and six qualified references; cold reopen on a new lease epoch restored same owner, authored ranges/values, clean native state and no ACM. No Graph lookup on Save. |",
+      "context_key": "8acf042886e084da93187bf5b1dc76f4664b1813:metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md:3468:8663",
+      "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
+      "git_blob": "bb0411b106c9474cb76de65bcac11b35e37c9c83",
+      "source_sha256": "ccbcc08df877645e76fa21b43b9fe282a748998a1aef02956d5b215f6c7f806e"
+    }
+  },
+  "contexts": {
+    "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:25919": "## Inline Scry II · instantaneous Create and Link\n\nDECISION(Iian) [IS-24] For a nonempty, nonblank ACMS and current eligible mode:\nplain Enter with a current settled successful nonempty result page Selects\nits eligible nominee as before. With an actual settled successful zero-result\nsearch (not pending, failed, withdrawn, unavailable, obsolete, or merely a\npage with no rows and nonzero total), Enter explicitly Create and Links using\nthe captured search term as Entity.Name. Disclose actual search coverage;\nthis gesture is not proof no matching Entity exists throughout the Cabinet.\nCommand+Enter explicitly Create and Links irrespective of result count or\npending search, including when a same-name Entity already exists. Both\nvariants preserve the exact authored ACMS wording when creating; one\nnative Entity-reference annotation, no replacement merely to normalise its\nname. Name is the effective search term captured at the gesture, nonblank\nand valid under the existing creation owner's name rules; use native text\nrather than a generated delimiter or stale query. No mandatory draft,\ndialogue or duplicate check. Plain Enter pending/failed/ineligible is DN.\nEmpty or whitespace-only source cannot create. Repeated gestures while\ncreation is pending are consumed DN. Native unclaimed input still operates.\nThis supersedes the historical zero-result DN in IS-16 and the I-only\ncreation deferral, not the previous evidence. Scope real creation only for\nnonempty follow-source ACMS, with ordinary Mac Command (Meta), not Control.\n\nDECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)\nto existing-Entity Selection. The usual local single-author operation\nmay use the already admitted qualified detached nominee and its displayed\nname without a fresh exact Entity read or name drift confirmation.\nRetain current page/nomination/source intent, qualified Cabinet/family/id,\nactual reader/occurrence authority, native source owner/lease/epoch/revision,\nlegal range, checked atomic native authoring and actual receipt. Do not use\nunqualified arbitrary JSON, substitute another target, bypass known refusal,\nor disregard a known withdrawal. Do not infer that the Entity now exists\nor its name has not changed merely because a search supplied it. Use the\nobserved name the author actually Selected for square replacement; round\npreserves original wording. Avoid reflexive extra reads, notifications,\nlocks or version checks of the referent solely to address speculative\nrare concurrent mutation. Where an exact qualified referent later cannot\nbe resolved, retain the authored reference; ordinary resolution/indexing\nmay report unresolved/unknown coverage distinctly from genuine absence.\nManual Save preserves native authored bytes independently of Graph\navailability; no synchronous Entity check, Save refusal, forced unlink or\npersistent authored 'missing' flag. This is scoped review of IS-22 and\nIS-D7, not an unreviewed removal of checks across all owner operations.\nNo weakened native authority or authorial range guarantees. Investigate\nnearest shared admissibility seam rather than duplicate a bypass in a UI.\n\n",
+    "345410a91da67182234eaaaf89ff67ab6e26a2be:metamorphosis/semanticon/instruments/inline-scry/intent.md:22726:27256": "## Inline Scry II · instantaneous Create and Link\n\nDECISION(Iian) [IS-24] For a nonempty, nonblank ACMS and current eligible mode:\nplain Enter with a current settled successful nonempty result page Selects\nits eligible nominee as before. With an actual settled successful zero-result\nsearch (not pending, failed, withdrawn, unavailable, obsolete, or merely a\npage with no rows and nonzero total), Enter explicitly Create and Links using\nthe captured search term as Entity.Name. Disclose actual search coverage;\nthis gesture is not proof no matching Entity exists throughout the Cabinet.\nCommand+Enter explicitly Create and Links irrespective of result count or\npending search, including when a same-name Entity already exists. Both\nvariants preserve the exact authored ACMS wording when creating; one\nnative Entity-reference annotation, no replacement merely to normalise its\nname. Name is the effective search term captured at the gesture, nonblank\nand valid under the existing creation owner's name rules; use native text\nrather than a generated delimiter or stale query. No mandatory draft,\ndialogue or duplicate check. Plain Enter pending/failed/ineligible is DN.\nEmpty or whitespace-only source cannot create. Repeated gestures while\ncreation is pending are consumed DN. Native unclaimed input still operates.\nThis supersedes the historical zero-result DN in IS-16 and the I-only\ncreation deferral, not the previous evidence. Scope real creation only for\nnonempty follow-source ACMS, with ordinary Mac Command (Meta), not Control.\n\nDECISION(Iian) [IS-25] Apply [Contextual Defensive Proportionality](../../architecture/contextual-defensive-proportionality.md)\nto existing-Entity Selection. The usual local single-author operation\nmay use the already admitted qualified detached nominee and its displayed\nname without a fresh exact Entity read or name drift confirmation.\nRetain current page/nomination/source intent, qualified Cabinet/family/id,\nactual reader/occurrence authority, native source owner/lease/epoch/revision,\nlegal range, checked atomic native authoring and actual receipt. Do not use\nunqualified arbitrary JSON, substitute another target, bypass known refusal,\nor disregard a known withdrawal. Do not infer that the Entity now exists\nor its name has not changed merely because a search supplied it. Use the\nobserved name the author actually Selected for square replacement; round\npreserves original wording. Avoid reflexive extra reads, notifications,\nlocks or version checks of the referent solely to address speculative\nrare concurrent mutation. Where an exact qualified referent later cannot\nbe resolved, retain the authored reference; ordinary resolution/indexing\nmay report unresolved/unknown coverage distinctly from genuine absence.\nManual Save preserves native authored bytes independently of Graph\navailability; no synchronous Entity check, Save refusal, forced unlink or\npersistent authored 'missing' flag. This is scoped review of IS-22 and\nIS-D7, not an unreviewed removal of checks across all owner operations.\nNo weakened native authority or authorial range guarantees. Investigate\nnearest shared admissibility seam rather than duplicate a bypass in a UI.\n\nDECISION(Iian) [IS-26] Real Create and Link uses existing creation-only\nGraph role and shared once-per-Cabinet receipt owner, with the exact\nimmutable expected-absence request and same-operation retry. Explicit\ngesture reserves one operation and captures exact ACMS native lease,\nsource revision, extent intent and search term. A deliberate same-name\ncreation is permitted. An acknowledged creation supplies the qualified\ntarget directly; do not retrieve it again merely to Link. If original\nsource/action withdraws while creation settles, retain its confirmed\nreceipt and make it available for fresh explicit Link, never silently\nbind to a new capture. Unconfirmed acknowledgement uses existing recovery\ninstead of another logical create; native link failure preserves Entity\nand confirmed receipt. Retire only that session and its input mode after\nactual changed native Link receipt; ordinary Undo/Redo replays only\nDocument annotation, never Graph creation, never ACM resurrection.\nUse separate narrow creation authority and independent receipt lifetime\nwithout broad Graph writer grant or second ledger. Creator unavailable\nor another unresolved creation: brief honest status, no false DN success,\nno substitute write. Native Save remains explicit. Prototype only;\nproduction gates and full Workstation repertoire remain unchanged.\n\n",
+    "8acf042886e084da93187bf5b1dc76f4664b1813:metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md:3468:8663": "## L2-1–5 actual observations\n\nExecuted 18 December 2026 in headless Chrome 159.0.8154.112 on macOS,\n1280 × 950. [Recorded snapshots](walkthrough.json) SHA-256\n`69f95d10c059f08dde62f5b90209c7554d8efc645cac1dbe99e4e7cce81cf204`.\n21 matching observations, 21 native projection snapshots equal native Text,\nzero page/native owner errors. [Zero-result preview](preview.png),\n[recovered receipt preview](recovery-preview.png) and\n[linked/reopened preview](linked-preview.png) retain actual visual evidence.\n\n| Discriminator | Observed |\n| --- | --- |\n| L2-1 | Existing qualified painter alias square instantly installed one replacement/reference revision 3, scalar [13,30); round second alias with caret at gap 0 installed annotation-only revision 4, [58,76). Actual owner-qualified target and selected displayed preferred name came from each current admitted page. Two native receipts, zero repeat exact Entity reference reads, zero Graph writes in these two cases. Independent label and unrelated native formatting persisted. |\n| L2-2 | Real empty capture both Enter and Meta+Enter DN. Held actual HTTP 200 zero-result search while pending: plain Enter DN and no writer action. Released it, current settled successful total 0. Plain Enter created Amber Lantern with one actual expected-absence request and one native annotation-only revision 5 [145,158), wording unchanged. Owner's confirmed target directly supplied the qualified reference. No repeat read or modal. |\n| L2-3 | Actual page for Leonardo da Vinci had two existing matches. Delivered trusted Meta+Enter on round initiated distinct same-name creation. Genuine HTTP 200 response held; repeated Meta+Enter/plain Enter consumed DN with unchanged native state and only one logical create. Release installed round annotation-only revision 6 [90,107) with new qualified Entity ID distinct from both seed Entities. |\n| L2-4 | With actual zero-result search still held before delivery, delivered Command+Enter on Violet Compass submitted real creation independent of page arrival. Held genuine owner HTTP 200 acknowledgement, Escape withdrew original source while the shared pending receipt survived; browser Editor lease and native revision remained live/unchanged. After release, confirmed target remained available with no stale Link. Fresh second Violet Compass capture and explicit Link recovered Entity wrote annotation-only revision 7 [216,230). Next Silver Sextant create committed at the actual host; dropped its genuine HTTP 200 response. Existing recovery owner retained unconfirmed immutable expected-absence request. Explicit Retry submitted creation sent exactly same operation ID, Entity ID, original participation and fields; host returned confirmed same target and no native write. Prior matching zero page was explicitly superseded by known acknowledged creation; no extra read to recover. Fresh Link recovered Entity installed revision 8 [250,264). |\n| L2-5 | Actual native Undo at revision 9 removed only Silver Sextant's new native reference, preserving wording and Graph existence. Explicit actual search afterwards found exactly one Silver Sextant with the original new Entity identity. Escape, then Redo revision 10 restored the same Property; no mode resurrection/Graph write. Until explicit Save the seed file bytes were unchanged. Exactly one file replace stored native Text and six qualified references; cold reopen on a new lease epoch restored same owner, authored ranges/values, clean native state and no ACM. No Graph lookup on Save. |\n\nObserved actual interaction operations: eight knowledge-search requests,\nzero knowledge-references requests, five knowledge-write requests (four\ndistinct immutable creates, one confirmed same-operation retry), zero other\nGraph mutation requests; seventeen ticket acquisitions and sixteen releases\nat the snapshot boundary, leaving the Desktop-scoped creator borrow live.\nOne identity-read supplied host-issued participation for the real disposable\ndeclared Profile. Seed 12 Entity writes and two alias imports were\nseparate host fixture establishment. Six actual native completion receipts\nplus native Undo and Redo gave eight changed native gateway/owner receipts.\nThe accepted native file [saved.ink](saved.ink) is actual acknowledged\nfile bytes, SHA-256\n`80e646199f262f8c6462089fc5392be64ca9a70e4c8e3da62223a51488f71470`;\nseed file SHA-256\n`772ecc0d0b05ebbcd2567b03fea0a9838355576006157a1339a3de748ad3e0d8`.\n\nControlled setup identifies actual native source ranges via V's setters.\nThe held search/write responses were fetched through the genuine host\nroutes; one successful creation acknowledgement was deliberately dropped\nat the transport seam to exercise uncertainty. The browser used trusted\nCDP keys and actual pointer controls; physical macOS shortcut routing,\nbrowser chrome interception, OS IME/system clipboard and general\nbidi/touch remain unobserved. Actual folded owner search remains the only\nsupported policy. This is a real scoped exploratory witness; no general\nconcurrent actor race, full stock integration, literalisation, independent\nquery UI, empty insertion, derived-index correctness or production\nworkload/retention qualification is inferred.\n\n"
+  },
+  "work": {
+    "expression_bytes_read": 7004,
+    "mapping_bytes_read": 22069,
+    "source_bytes_read": 130872,
+    "git_batch_processes": 1,
+    "source_files_read": 7,
+    "clauses_parsed": 27,
+    "associations_checked": 13,
+    "matches": 5,
+    "source_excerpt_bytes": 5299,
+    "source_context_bytes": 12918,
+    "parse_ms": 0.903292,
+    "mapping_decode_ms": 0.203541,
+    "git_read_ms": 23.271875,
+    "validation_ms": 2.7315,
+    "clauses_visited_for_match": 27,
+    "match_and_join_ms": 0.112834,
+    "total_before_output_ms": 27.410625
+  }
+}

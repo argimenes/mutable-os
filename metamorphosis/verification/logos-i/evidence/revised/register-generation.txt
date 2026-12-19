@@ -1,0 +1,1 @@
+Generated registers agree with their sources
