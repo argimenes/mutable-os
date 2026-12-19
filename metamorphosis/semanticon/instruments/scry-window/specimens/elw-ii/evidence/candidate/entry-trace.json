@@ -1,0 +1,126 @@
+{
+  "mode": "candidate",
+  "executable": "0315adf837d283f6efb913b5e3c63238fbc2329d",
+  "chrome": "159.0.8154.112",
+  "node": "v22.12.0",
+  "events": [
+    {
+      "type": "keydown",
+      "ctrl": true,
+      "key": "Control",
+      "target": "flow Passage",
+      "active": "flow Passage",
+      "menu": false,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": false,
+      "afterFocus": "flow Passage"
+    },
+    {
+      "type": "pointerdown",
+      "button": 0,
+      "ctrl": true,
+      "target": "flow Passage",
+      "active": "flow Passage",
+      "menu": false,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": false,
+      "afterFocus": "flow Passage"
+    },
+    {
+      "type": "mousedown",
+      "button": 0,
+      "ctrl": true,
+      "target": "flow Passage",
+      "active": "flow Passage",
+      "menu": false,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": false,
+      "afterFocus": "flow Passage"
+    },
+    {
+      "type": "contextmenu",
+      "button": 0,
+      "ctrl": true,
+      "target": "flow Passage",
+      "active": "flow Passage",
+      "menu": false,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": false,
+      "afterFocus": "flow Passage"
+    },
+    {
+      "type": "focusout",
+      "target": "flow Passage",
+      "active": "",
+      "menu": true,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": true,
+      "afterFocus": "Palette"
+    },
+    {
+      "type": "focusin",
+      "target": "Palette",
+      "active": "Palette",
+      "menu": true,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": true,
+      "afterFocus": "Palette"
+    },
+    {
+      "type": "pointerup",
+      "button": 0,
+      "ctrl": true,
+      "target": "flow Passage",
+      "active": "Palette",
+      "menu": true,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": true,
+      "afterFocus": "Palette"
+    },
+    {
+      "type": "mouseup",
+      "button": 0,
+      "ctrl": true,
+      "target": "flow Passage",
+      "active": "Palette",
+      "menu": true,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": true,
+      "afterFocus": "Palette"
+    },
+    {
+      "type": "keyup",
+      "ctrl": false,
+      "key": "Control",
+      "target": "Palette",
+      "active": "Palette",
+      "menu": true,
+      "selection": "the painter",
+      "trusted": true,
+      "afterMenu": true,
+      "afterFocus": "Palette"
+    }
+  ],
+  "toolbar": {
+    "exactSource": "the painter",
+    "initialQuery": "the painter"
+  },
+  "noRangeRefused": true,
+  "menuAfterPress": 1,
+  "menuAfterRelease": 1,
+  "menuAfterControlRelease": 1,
+  "contextual": {
+    "exactSource": "the painter",
+    "initialQuery": "the painter"
+  },
+  "secondaryMenu": 1,
+  "keyboardMenu": 1
+}

@@ -19,7 +19,7 @@ const play = await startDisposableScry();
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
 page.setDefaultTimeout(6000);
-const observations = { mode, chrome: await browser.version(), node: process.version, events: [] };
+const observations = { mode, executable: process.env.SCRY_EXECUTABLE ?? null, chrome: await browser.version(), node: process.version, events: [] };
 try {
   await page.goto(play.url);
   const flint = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Flint$/ }) });
@@ -74,7 +74,14 @@ try {
     const elw = page.getByRole('dialog', { name: 'Entity Linking Window' });
     await elw.waitFor();
     observations.toolbar = { exactSource: await elw.locator('.scry-source').textContent(), initialQuery: await elw.getByRole('searchbox').inputValue() };
+    await page.screenshot({ path: join(artifacts, 'toolbar-route.png') });
     await elw.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await elw.waitFor({ state: 'hidden' });
+    await select('the painter');
+    await page.keyboard.press('End');
+    await flint.getByRole('button', { name: 'Link to Entity…', exact: true }).click();
+    await page.locator('#notice').getByText('Select eligible native text to link to an Entity.').waitFor();
+    observations.noRangeRefused = await elw.count() === 0;
   }
   const point = await select('the painter');
   await page.evaluate(() => window.elwTrace = []);
@@ -91,7 +98,14 @@ try {
   // If Chromium did not deliver a contextual event during the platform
   // sequence, record that limit; independently exercise a conventional
   // secondary-click and keyboard entrance on the actual owner.
-  await page.keyboard.press('Escape');
+  if (mode === 'candidate') {
+    await page.getByRole('menuitem', { name: 'Link to Entity…', exact: true }).click();
+    const elw = page.getByRole('dialog', { name: 'Entity Linking Window' });
+    await elw.waitFor();
+    observations.contextual = { exactSource: await elw.locator('.scry-source').textContent(), initialQuery: await elw.getByRole('searchbox').inputValue() };
+    await elw.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await elw.waitFor({ state: 'hidden' });
+  } else await page.keyboard.press('Escape');
   const secondary = await select('the painter');
   await page.mouse.click(secondary.x, secondary.y, { button: 'right' });
   observations.secondaryMenu = await page.locator('.context-menu-root').count();
@@ -102,6 +116,8 @@ try {
   await page.keyboard.press('Escape');
   if (mode === 'candidate') {
     assert.deepEqual(observations.toolbar, { exactSource: 'the painter', initialQuery: 'the painter' });
+    assert.deepEqual(observations.contextual, observations.toolbar);
+    assert.equal(observations.noRangeRefused, true);
     for (const key of ['menuAfterPress', 'menuAfterRelease', 'menuAfterControlRelease', 'secondaryMenu', 'keyboardMenu'])
       assert.equal(observations[key], 1, key);
   }

@@ -1,0 +1,67 @@
+{
+  "mode": "baseline",
+  "executable": "0e56b651579edaa4beebd44efdc594f8827788cc",
+  "observations": [],
+  "bundleSha256": "f6f20e6ec45fc6f6043df67fb68e2596a205f448bca961037516093c6a2f377c",
+  "stylesheetSha256": "3c7ff18baceff2074678a8d6414746457924a5a0c29479d4c724b92d955c7054",
+  "fixture": {
+    "seedEntityWrites": 23,
+    "block": "text",
+    "owner": "8c7c22e7-a884-40db-9ee6-525ebf1ae5e3",
+    "painter": {
+      "cabinet": "2de9fa9b-fbf0-457c-930f-43c13b048335",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "b8ab3469-fc89-400f-ae44-150c86dfa0f3"
+    },
+    "archivist": {
+      "cabinet": "2de9fa9b-fbf0-457c-930f-43c13b048335",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "32f67609-60c6-4daa-929d-c88f09bcf757"
+    },
+    "botanist": {
+      "cabinet": "2de9fa9b-fbf0-457c-930f-43c13b048335",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "2a8e2d31-a61b-4ac6-9faa-5c1852ab9ccf"
+    },
+    "seedMention": 1,
+    "initialNativeSha256": "8b895c892ae0a6ec8ed8cc294d1a590cd5a9329cf2a25c288c15e326cb11f443"
+  },
+  "browser": "159.0.8154.112",
+  "node": "v22.12.0",
+  "comparison": {
+    "activationMs": 175.27920900000026,
+    "searchMs": 17.667583999999806,
+    "nominationMs": 9.791958000000704,
+    "linkMs": 69.35470900000018,
+    "formReadyMs": 44.665750000000116,
+    "submitMs": 66.5498749999997,
+    "creationTotalMs": 111.24383399999988,
+    "creationRequests": [
+      "knowledge-acquire",
+      "knowledge-write",
+      "knowledge-search",
+      "knowledge-references",
+      "knowledge-release",
+      "knowledge-release",
+      "knowledge-release"
+    ],
+    "sourceUnchanged": true
+  },
+  "requests": {
+    "identity-read": 1,
+    "choices": 1,
+    "activate": 1,
+    "system-read": 2,
+    "list": 1,
+    "read-document-source": 1,
+    "knowledge-acquire": 5,
+    "knowledge-search": 4,
+    "knowledge-references": 2,
+    "knowledge-release": 5,
+    "knowledge-write": 1
+  },
+  "errors": []
+}
