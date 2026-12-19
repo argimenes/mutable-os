@@ -45,18 +45,62 @@ FIELDS = frozenset(("scope", "condition", "outcome", "guard", "observation", "li
 MARKERS = frozenset(("requirement", "acceptance", "DECISION(Iian)", "PROPOSE(Astra)", "observation"))
 CORRESPONDENCE = frozenset(("full", "partial", "derived", "disputed"))
 PINNED_FILES = tuple((revision, path) for revision, paths in CORPUS for path in paths)
-# The exact authorial address convention of the six selected Markdown records.
-# A moved or changed identity/locator pair cannot be silently read as another
-# record, even when the other marker is unique in the same original file.
+@dataclass(frozen=True)
+class MarkdownAddress:
+    """Declared semantic locator and complete context boundaries for a selected record.
+
+    Markers are the exact unique original text in the admitted file; None for the
+    end marker means the end of the current source row, None for context start
+    means file byte zero, and None for context end means the record end.
+    """
+    # Unique basename within the seven admitted paths.
+    filename: str
+    # Exact authored marker identifying the record in that source file.
+    locator: str
+    # Authorial disposition as written or established by that source section.
+    marker: str
+    # Exclusive boundary anchored by named text, or the end of the record row.
+    end_marker: str | None
+    # Inclusive context boundary anchored by text, or the start of the file.
+    context_start: str | None
+    # Exclusive context boundary anchored by text, or the complete record end.
+    context_end: str | None
+
+
+# The small approved Markdown source slice has explicit named record/context
+# boundaries. These are source locators, not a second authoritative requirement
+# register. A shortened excerpt must not retain verified correspondence.
 MARKDOWN_RECORDS = {
-    "scry-workstation:accepted-scope": ("acceptance.md", "## Accepted scope", "acceptance"),
-    "inline-scry:IS-25": ("intent.md", "DECISION(Iian) [IS-25]", "DECISION(Iian)"),
-    "inline-scry:IS-26": ("intent.md", "DECISION(Iian) [IS-26]", "DECISION(Iian)"),
-    "semanticon:ContextualDefensiveProportionality": (
+    "scry-workstation:accepted-scope": MarkdownAddress(
+        "acceptance.md", "## Accepted scope", "acceptance",
+        "## Integration and reproducibility", None, None),
+    "inline-scry:IS-25": MarkdownAddress(
+        "intent.md", "DECISION(Iian) [IS-25]", "DECISION(Iian)",
+        "DECISION(Iian) [IS-26]", "## Inline Scry II · instantaneous Create and Link", None),
+    "inline-scry:IS-26": MarkdownAddress(
+        "intent.md", "DECISION(Iian) [IS-26]", "DECISION(Iian)",
+        "[Inline Scry II brief]", "## Inline Scry II · instantaneous Create and Link", None),
+    "semanticon:ContextualDefensiveProportionality": MarkdownAddress(
         "contextual-defensive-proportionality.md",
-        "PROPOSE(Astra) Candidate canonical registration:", "PROPOSE(Astra)"),
-    "inline-scry-ii:L2-4": ("observations.md", "| L2-4 |", "observation"),
-    "inline-scry-ii:L2-5": ("observations.md", "| L2-5 |", "observation"),
+        "PROPOSE(Astra) Candidate canonical registration:", "PROPOSE(Astra)",
+        "## Glossary", None, None),
+    "inline-scry-ii:L2-4": MarkdownAddress(
+        "observations.md", "| L2-4 |", "observation", None,
+        "## L2-1–5 actual observations", "## Source and authority journey"),
+    "inline-scry-ii:L2-5": MarkdownAddress(
+        "observations.md", "| L2-5 |", "observation", None,
+        "## L2-1–5 actual observations", "## Source and authority journey"),
+}
+
+# Scope and authority categories fixed for the approved source slice. They are
+# validated against the original locator and marker; exact source text remains
+# the authority for nuance. Free-text interpretive notes are never certified.
+SOURCE_CLASSIFICATION = {
+    "requirement": ("adopted-revision", "declared-assertion-scope", "requirement", "requirement-not-witness"),
+    "acceptance": ("phase-ii-human-approval-iii", "accepted-workstation", "acceptance", "accepted-scoped-witness"),
+    "DECISION(Iian)": ("human-prototype-decision", "inline-ii-prototype", "scope-limited-decision", "exploratory-intent"),
+    "PROPOSE(Astra)": ("pending-canonical-review", "candidate-generic-with-inline-ii-trial", "proposal", "proposed-correspondence"),
+    "observation": ("reported-exploratory-execution", "inline-ii-disposable-cabinet", "observation", "scoped-exploratory-witness"),
 }
 
 # Literal vocabulary fixed with the initial formalisation. A query may use
@@ -67,37 +111,39 @@ actual-changed-native-link actual-changed-receipt admitted-current-nominee
 admitted-uncertain-operation atomic-native-undo authored-knowledge-reference
 canonical-adoption-pending capability-invocation capture-original-participant
 change-only-through-authorised-document-mutation checked-native-publisher cold-reopen
-controlled-transport-observation creation-only-role current-page-and-nomination
-deliberate-same-name-permitted disclose-residual-risk distinguish-absence-from-unavailable
+confirmed-receipt-retained controlled-transport-observation creation-only-role
+current-page-and-nomination deliberate-same-name-permitted disclose-residual-risk
+distinguish-absence-from-unavailable
 distinguish-identification-authentication-authorisation-attribution
 distinguish-recovery-withdrawal-abandonment distinguish-unknown-from-success-and-failure
 dropped-real-response eligible-authoring-context eligible-document-source equivalent-retry
 escape-withdrew-source exact-intended-entity exact-intended-extent exact-native-source
 exact-reference-authorship explicit-create-gesture explicit-manual-save
-explicit-reference-authorship explicit-selection focused-preinstall-refusal
-fresh-confirmation fresh-explicit-link held-real-response host-committed
-immutable-expected-absence-request independent-document-validity-edit-save
+explicit-reference-authorship explicit-save-request explicit-selection
+focused-preinstall-refusal fresh-confirmation fresh-explicit-link held-real-response
+host-committed immutable-expected-absence-request independent-document-validity-edit-save
 independent-receipt-settlement independent-session inline-ii-observation
 inline-ii-prototype interaction-retirement known-page-supersession legal-range manual-save
-material-preferred-name-change native-link-failure native-only-undo-redo
-native-revision-eight native-revision-seven native-undo-redo navigation-away
-no-automatic-native-write no-broad-writer-grant no-claim-current-referent-currency
-no-global-owner-contract-change no-graph-lookup-on-save no-graph-write
-no-implicit-document-mutation no-mode-resurrection no-other-unresolved-cabinet-operation
-no-second-receipt-owner no-stale-native-link omit-repeat-referent-read
-one-native-file-replace original-entity-survived owner-grant participation-and-capability
-presentation-retired preserve-authored-reference preserve-committed-property-validity
-preserve-created-entity preserve-operation-identity preserve-request
-prevent-new-logical-mutation profile-selection proportionality-review
+material-preferred-name-change native-file-persistence native-link-failure
+native-only-undo-redo native-receipt-evidence native-revision-eight native-revision-seven
+native-undo-redo navigation-away no-automatic-native-write no-broad-writer-grant
+no-claim-current-referent-currency no-global-owner-contract-change no-graph-lookup-on-save
+no-graph-write no-implicit-document-mutation no-mode-resurrection
+no-other-unresolved-cabinet-operation no-second-receipt-owner no-stale-native-link
+omit-repeat-referent-read one-native-file-replace original-entity-survived owner-grant
+participation-and-capability presentation-retired preserve-authored-reference
+preserve-committed-property-validity preserve-created-entity preserve-operation-identity
+preserve-request prevent-new-logical-mutation profile-selection proportionality-review
 proportionate-defensive-measures qualified-entity-key recoverable-commit referent-missing
 referent-restored referent-retired referent-unavailable refuse-ineligible-work
 refuse-stale-link refuse-substituted-superseded-target registered-provider
 respect-known-withdrawal retain-authored-integrity retain-confirmed-receipt
 retain-original-attribution retain-recovery retire-only-owned-session
 retirement-before-commit round-preserve-wording same-confirmed-target
-seed-file-unchanged-until-save six-qualified-references source-withdrawn
-square-observed-name surviving-overlap uncertain-acknowledgement unchanged-native-revision
-use-confirmed-target use-observed-qualified-nominee valid-captured-name
+same-original-participation seed-file-unchanged-until-save six-qualified-references
+source-withdrawn square-observed-name surviving-overlap uncertain-acknowledgement
+unchanged-native-revision use-confirmed-target use-observed-qualified-nominee
+valid-captured-name
 """.split())
 
 
@@ -317,6 +363,35 @@ def checked_source_file(entry, blobs):
     return blob
 
 
+def require_unique_marker(data, marker):
+    """Resolve an approved original marker uniquely in the admitted source bytes."""
+    encoded = marker.encode("utf-8")
+    if data.count(encoded) != 1:
+        raise ValueError("original Markdown record/context marker is missing or ambiguous")
+    return data.index(encoded)
+
+
+def verify_markdown_address(data, endpoint):
+    """Check identity, actual source marker and complete approved source/context extents.
+
+    Exact bytes alone would accept a rehashed bare marker as correspondence.
+    Check the selected original record's declared boundaries independently.
+    """
+    address = MARKDOWN_RECORDS.get(endpoint["identity"])
+    if not address or (address.filename, address.locator, address.marker) != (
+            Path(endpoint["path"]).name, endpoint["locator"], endpoint["marker"]):
+        raise ValueError("Markdown identity and declared marker mismatch")
+    start = require_unique_marker(data, address.locator)
+    end = (require_unique_marker(data, address.end_marker) if address.end_marker
+           else data.index(b"\n", start))
+    context_start = require_unique_marker(data, address.context_start) if address.context_start else 0
+    context_end = require_unique_marker(data, address.context_end) if address.context_end else end
+    if (endpoint["extent"]["start"], endpoint["extent"]["end"]) != (start, end):
+        raise ValueError("Markdown record extent differs from its complete declared source")
+    if (endpoint["context"]["start"], endpoint["context"]["end"]) != (context_start, context_end):
+        raise ValueError("Markdown source context differs from its complete declared context")
+
+
 def verify_source_endpoint(endpoint, files, blobs, xml_assertions):
     """Locate a named original assertion or authorial Markdown record.
 
@@ -327,7 +402,7 @@ def verify_source_endpoint(endpoint, files, blobs, xml_assertions):
     """
     require_fields(endpoint, ("identity", "path", "revision", "locator", "extent",
                               "context", "marker", "authority", "scope", "modality",
-                              "evidence_status"), ("tested_revision", "evidence_revision"))
+                              "evidence_status", "interpretive_note"), ("tested_revision", "evidence_revision"))
     identity, path, revision = endpoint["identity"], endpoint["path"], endpoint["revision"]
     if not isinstance(identity, str) or not SYMBOL.fullmatch(identity):
         raise ValueError("invalid source identity")
@@ -336,9 +411,11 @@ def verify_source_endpoint(endpoint, files, blobs, xml_assertions):
         raise ValueError("source endpoint revision is unadmitted")
     if endpoint["marker"] not in MARKERS:
         raise ValueError("undeclared source marker")
-    for field in ("authority", "scope", "modality", "evidence_status"):
-        if not isinstance(endpoint[field], str) or not endpoint[field]:
-            raise ValueError(f"missing source {field}")
+    category = tuple(endpoint[field] for field in ("authority", "scope", "modality", "evidence_status"))
+    if SOURCE_CLASSIFICATION.get(endpoint["marker"]) != category:
+        raise ValueError("source authority, scope, modality or evidence classification mismatch")
+    if not isinstance(endpoint["interpretive_note"], str) or not endpoint["interpretive_note"]:
+        raise ValueError("missing authored interpretive note")
     if any(not COMMIT.fullmatch(endpoint[field]) for field in ("tested_revision", "evidence_revision") if field in endpoint):
         raise ValueError("invalid evidence pin")
     data = blobs[path].data
@@ -360,13 +437,13 @@ def verify_source_endpoint(endpoint, files, blobs, xml_assertions):
                 or element.get("modality") != "requirement"
                 or endpoint["marker"] != "requirement" or endpoint["modality"] != "requirement"):
             raise ValueError("assertion extent or modality mismatch")
+        # The resident revision header qualifies its source's staged witness
+        # scope. Retain that context, rather than treating bare modality as proof.
+        context_start = 0 if path.endswith("/resident-gateways-symbiosis-i.xml") else endpoint["extent"]["start"]
+        if (endpoint["context"]["start"], endpoint["context"]["end"]) != (context_start, endpoint["extent"]["end"]):
+            raise ValueError("assertion context does not preserve the declared source scope")
     else:
-        expected = MARKDOWN_RECORDS.get(identity)
-        if expected != (Path(path).name, locator, endpoint["marker"]):
-            raise ValueError("Markdown identity and declared marker mismatch")
-        marker = locator.encode("utf-8")
-        if data.count(marker) != 1 or excerpt.count(marker) != 1:
-            raise ValueError("Markdown source marker is missing, moved or ambiguous")
+        verify_markdown_address(data, endpoint)
     if "tested_revision" in endpoint and endpoint["tested_revision"].encode() not in data:
         raise ValueError("tested revision is not recorded in original source")
     if "evidence_revision" in endpoint:
@@ -431,13 +508,18 @@ class Discovery:
         # Named root and clause indexes; only valid parsed grammar is retained.
         started = time.perf_counter_ns()
         self.records = parse_records(expression_bytes)
+        # Monotonic milliseconds for parsing and validating just expression data.
         self.parse_ms = elapsed(started)
+        # Count of original sidecar bytes admitted by this invocation.
         self.mapping_bytes = len(mapping_bytes)
         started = time.perf_counter_ns()
         self.mapping = parse_mapping_data(mapping_bytes)
+        # Monotonic milliseconds for sidecar JSON decoding and shape admission.
         self.mapping_decode_ms = elapsed(started)
         started = time.perf_counter_ns()
+        # Exact source blobs retained once per admitted path, and source-file errors.
         self.blobs, self.file_errors = read_pinned_source_blobs()
+        # Monotonic milliseconds for the one Git batch and blob response decode.
         self.git_read_ms = elapsed(started)
         # Source identity → (metadata, original excerpt, original context).
         self.sources = {}
@@ -450,6 +532,7 @@ class Discovery:
         started = time.perf_counter_ns()
         self.admit_sources()
         self.admit_associations()
+        # Monotonic milliseconds for source/association validation and lookup assembly.
         self.validation_ms = elapsed(started)
 
     def admit_sources(self):
@@ -613,6 +696,7 @@ class Discovery:
                         contexts.setdefault(context_key, context)
                     sources.setdefault(source_id, {
                         **endpoint, "excerpt": excerpt, "context_key": context_key,
+                        "interpretive_note_status": "authored explanation; compare original source for semantic fidelity",
                         "git_blob": self.blobs[endpoint["path"]].blob,
                         "source_sha256": next(entry["sha256"] for entry in self.mapping["files"]
                                               if entry["path"] == endpoint["path"]),

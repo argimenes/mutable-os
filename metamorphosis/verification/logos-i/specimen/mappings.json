@@ -2,8 +2,8 @@
   "artifact": {
     "identity": "logos:obligations",
     "path": "specimen/obligations.sexp",
-    "sha256": "b546e66e7dd765b7addae3039d98c5347b87c9574a9dfc3e6e3271ce65663ffd",
-    "git_blob": "f3a1a07b86f85f6661fb3459baf9f3e6f8e9eeb1"
+    "sha256": "51dc995cc379431114dc81e01c5c08dc41403bbabb875faeba9e14ce9bd06332",
+    "git_blob": "3c6f1161a8d5cc725b0dadccea2f0a90bec5b1e6"
   },
   "files": [
     {
@@ -73,10 +73,11 @@
         "sha256": "91011dc445970b8580a1bd1833e1b67a6e9503815b9299ba756968ea6db80efa"
       },
       "marker": "requirement",
-      "authority": "Adopted revision listed in A register-sources.xml; requirement modality.",
-      "scope": "Admitted uncertain Knowledge-record operation; borne by CARDex and CabinetKnowledgeAuthority.",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
       "modality": "requirement",
-      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; requirement modality. Admitted uncertain Knowledge-record operation; borne by CARDex and CabinetKnowledgeAuthority. requirement Adopted proposition; independent runtime applicability and witness coverage require review."
     },
     {
       "identity": "assertion:DocumentReferentialIndependence",
@@ -94,10 +95,11 @@
         "sha256": "063681809788fcceea9baf327573c371ea29ca8da6a820db7c438dbf3bac6d67"
       },
       "marker": "requirement",
-      "authority": "Adopted revision listed in A register-sources.xml; requirement modality.",
-      "scope": "Independently authored Documents referencing Knowledge records.",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
       "modality": "requirement",
-      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; requirement modality. Independently authored Documents referencing Knowledge records. requirement Adopted proposition; independent runtime applicability and witness coverage require review."
     },
     {
       "identity": "assertion:FaithfulReferenceAuthorship",
@@ -115,10 +117,11 @@
         "sha256": "e1ab7e16416f1182da82fbc98d8878311842eaff9d43753d63291b25abf0a2ae"
       },
       "marker": "requirement",
-      "authority": "Adopted revision listed in A register-sources.xml; requirement modality.",
-      "scope": "Explicit creation or reassignment of an Entity-reference Property.",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
       "modality": "requirement",
-      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; requirement modality. Explicit creation or reassignment of an Entity-reference Property. requirement Adopted proposition; independent runtime applicability and witness coverage require review."
     },
     {
       "identity": "assertion:GatewayParticipationAuthority",
@@ -136,10 +139,11 @@
         "sha256": "d3beec0d675ecd0916504ff3f85c0970c2b4aac3629883361cd2153aa6cf4fe7"
       },
       "marker": "requirement",
-      "authority": "Adopted revision listed in A register-sources.xml; source header stages architect-supplied obligations and scenario qualification. No blanket qualification follows.",
-      "scope": "Participation, authentication and operational authority negotiation.",
+      "authority": "adopted-revision",
+      "scope": "declared-assertion-scope",
       "modality": "requirement",
-      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+      "evidence_status": "requirement-not-witness",
+      "interpretive_note": "Adopted revision listed in A register-sources.xml; source header stages architect-supplied obligations and scenario qualification. No blanket qualification follows. Participation, authentication and operational authority negotiation. requirement Adopted proposition; independent runtime applicability and witness coverage require review."
     },
     {
       "identity": "scry-workstation:accepted-scope",
@@ -157,12 +161,13 @@
         "sha256": "65987473317751ba8f082c158a4574697ea5e7bae12e3402439ec2d45d8ab32f"
       },
       "marker": "acceptance",
-      "authority": "Human Approval III SCRY-RECOVERY-II-004, 18 December 2026.",
-      "scope": "Accepted Phase II Workstation and scoped observations.",
+      "authority": "phase-ii-human-approval-iii",
+      "scope": "accepted-workstation",
       "modality": "acceptance",
-      "evidence_status": "Accepted at A; prior exact executable and evidence retain their observed scope.",
+      "evidence_status": "accepted-scoped-witness",
       "tested_revision": "80118e385f1b6c60910b98d90cf36a4933db4c3f",
-      "evidence_revision": "fec831326c5ee02201aede3a02b193d5656deefb"
+      "evidence_revision": "fec831326c5ee02201aede3a02b193d5656deefb",
+      "interpretive_note": "Human Approval III SCRY-RECOVERY-II-004, 18 December 2026. Accepted Phase II Workstation and scoped observations. acceptance Accepted at A; prior exact executable and evidence retain their observed scope."
     },
     {
       "identity": "inline-scry:IS-25",
@@ -180,10 +185,11 @@
         "sha256": "e725fbc17dc8496d5a272a81bf01f37c0cf0b4e1aac738873daff8387f2a32f0"
       },
       "marker": "DECISION(Iian)",
-      "authority": "IS-25 explicit human disposition for the narrow prototype.",
-      "scope": "Inline Scry II direct existing Entity Selection in the usual local single-author operation.",
-      "modality": "scope-limited decision",
-      "evidence_status": "Approved intent; exploratory realisation only."
+      "authority": "human-prototype-decision",
+      "scope": "inline-ii-prototype",
+      "modality": "scope-limited-decision",
+      "evidence_status": "exploratory-intent",
+      "interpretive_note": "IS-25 explicit human disposition for the narrow prototype. Inline Scry II direct existing Entity Selection in the usual local single-author operation. scope-limited decision Approved intent; exploratory realisation only."
     },
     {
       "identity": "inline-scry:IS-26",
@@ -201,10 +207,11 @@
         "sha256": "ef276547828ae856d5e5b55c60ecef70650989def55b1d27789483e9ba180015"
       },
       "marker": "DECISION(Iian)",
-      "authority": "IS-26 explicit human disposition for the prototype.",
-      "scope": "Inline Scry II real Create and Link with existing creation-only role and bounded receipt owner.",
-      "modality": "scope-limited decision",
-      "evidence_status": "Approved intent; exploratory realisation only."
+      "authority": "human-prototype-decision",
+      "scope": "inline-ii-prototype",
+      "modality": "scope-limited-decision",
+      "evidence_status": "exploratory-intent",
+      "interpretive_note": "IS-26 explicit human disposition for the prototype. Inline Scry II real Create and Link with existing creation-only role and bounded receipt owner. scope-limited decision Approved intent; exploratory realisation only."
     },
     {
       "identity": "semanticon:ContextualDefensiveProportionality",
@@ -222,10 +229,11 @@
         "sha256": "493cbfce91fef30a14c1841af40806d8f20d1056ceb72dd0edb453b28ba90efc"
       },
       "marker": "PROPOSE(Astra)",
-      "authority": "Authorially agreed candidate generic; canonical registration requires separate approval.",
-      "scope": "Candidate canonical correspondence and limited Inline Scry II trial.",
+      "authority": "pending-canonical-review",
+      "scope": "candidate-generic-with-inline-ii-trial",
       "modality": "proposal",
-      "evidence_status": "Proposed correspondence; no canonical adoption or universal evidence."
+      "evidence_status": "proposed-correspondence",
+      "interpretive_note": "Authorially agreed candidate generic; canonical registration requires separate approval. Candidate canonical correspondence and limited Inline Scry II trial. proposal Proposed correspondence; no canonical adoption or universal evidence."
     },
     {
       "identity": "inline-scry-ii:L2-4",
@@ -243,12 +251,13 @@
         "sha256": "decf5ce982fe2cee9830e3d90b53b4f57ba4a563fa74182c38528f42e3b53454"
       },
       "marker": "observation",
-      "authority": "Scoped exploratory reported execution in headless Chrome on disposable macOS Cabinet.",
-      "scope": "Held real acknowledgement with source withdrawal and dropped real response recovery.",
+      "authority": "reported-exploratory-execution",
+      "scope": "inline-ii-disposable-cabinet",
       "modality": "observation",
-      "evidence_status": "Exploratory witness with controlled transport and native-range setup, not production qualification.",
+      "evidence_status": "scoped-exploratory-witness",
       "tested_revision": "09dbebf2f4002085f0626af4e29ea9e6825316a6",
-      "evidence_revision": "8acf042886e084da93187bf5b1dc76f4664b1813"
+      "evidence_revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "interpretive_note": "Scoped exploratory reported execution in headless Chrome on disposable macOS Cabinet. Held real acknowledgement with source withdrawal and dropped real response recovery. observation Exploratory witness with controlled transport and native-range setup, not production qualification."
     },
     {
       "identity": "inline-scry-ii:L2-5",
@@ -266,12 +275,13 @@
         "sha256": "decf5ce982fe2cee9830e3d90b53b4f57ba4a563fa74182c38528f42e3b53454"
       },
       "marker": "observation",
-      "authority": "Scoped exploratory reported execution in headless Chrome on disposable macOS Cabinet.",
-      "scope": "Native Undo/Redo, retained Entity, explicit native file Save and cold reopen.",
+      "authority": "reported-exploratory-execution",
+      "scope": "inline-ii-disposable-cabinet",
       "modality": "observation",
-      "evidence_status": "Exploratory witness; physical keys, general concurrency, stock grants and index correctness unobserved.",
+      "evidence_status": "scoped-exploratory-witness",
       "tested_revision": "09dbebf2f4002085f0626af4e29ea9e6825316a6",
-      "evidence_revision": "8acf042886e084da93187bf5b1dc76f4664b1813"
+      "evidence_revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "interpretive_note": "Scoped exploratory reported execution in headless Chrome on disposable macOS Cabinet. Native Undo/Redo, retained Entity, explicit native file Save and cold reopen. observation Exploratory witness; physical keys, general concurrency, stock grants and index correctness unobserved."
     }
   ],
   "associations": [
@@ -357,8 +367,8 @@
         "record": "logos:is25",
         "extent": {
           "start": 2439,
-          "end": 3152,
-          "sha256": "9c7e48d823c467713ed9cd062c22b62df737b0deb0a941e7985b3c850c6bdb85"
+          "end": 3271,
+          "sha256": "f5db94ce2192ab4c65334a130d025451c66c4c82198c835ae4c87dcc8b07d420"
         }
       },
       "disposition": "partial",
@@ -371,13 +381,13 @@
       "target": {
         "record": "logos:is26",
         "extent": {
-          "start": 3154,
-          "end": 4636,
-          "sha256": "0410bdd0bc17af0c9d2ced6d34dcb5a36fb89a6cbbc6ee6360eb8f71cc0bdafc"
+          "start": 3273,
+          "end": 5234,
+          "sha256": "ccd9373ec04af8ab96f4f777d610dc2291c78ce6541a2ca701f4fa24441f8604"
         }
       },
       "disposition": "partial",
-      "rationale": "Represents distinct admission, same-operation retry, independent confirmed receipt, fresh explicit Link, native failure, native changed receipt and manual Save. Original exact source/epoch and valid term, brief refusal and session effects are reviewed in prose.",
+      "rationale": "Separates create admission, same-operation retry, receipt settlement independent of a withdrawing source, fresh explicit recovered Link, native failure and changed receipt, and independently explicit native Undo/Redo and Save. Original exact source/epoch, valid term, brief refusal and session effects remain in prose.",
       "source": "inline-scry:IS-26"
     },
     {
@@ -386,8 +396,8 @@
       "target": {
         "record": "logos:is26",
         "extent": {
-          "start": 3478,
-          "end": 3680,
+          "start": 3597,
+          "end": 3799,
           "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
         },
         "clause": "uncertain-retry"
@@ -402,9 +412,9 @@
       "target": {
         "record": "logos:proportionality-proposal",
         "extent": {
-          "start": 4638,
-          "end": 5230,
-          "sha256": "79b1f2336b8176b7b3ef22ed700733d51fcf002b826c691709465086167847de"
+          "start": 5236,
+          "end": 5829,
+          "sha256": "03ad4cdc4d76073dbd332bc37fc0856e7ae9f14b31bfb9af3119a43b39e91aba"
         }
       },
       "disposition": "partial",
@@ -417,13 +427,13 @@
       "target": {
         "record": "logos:l2-4",
         "extent": {
-          "start": 5232,
-          "end": 5986,
-          "sha256": "bb65e4de1f75dac9b1fceb515e152e24294ba77212b241090c5c120ababd971d"
+          "start": 5831,
+          "end": 6585,
+          "sha256": "660a2642bebbf87142faf2d90bddb3294cf801216eb19f28ce65706d534b3820"
         }
       },
       "disposition": "partial",
-      "rationale": "Captures the two separate observed operations, exact equivalent retry, no auto-Link and fresh explicit Link. Full row supplies exact ranges, operation attribution, and transport control; broad runtime outcomes remain unknown.",
+      "rationale": "Captures the two observed operations, identical request/operation/Entity ID and original participation, no automatic native write and fresh explicit Link. No independently verified canonical or audit attribution is claimed. Full row supplies ranges and transport control; broader runtime outcomes remain unknown.",
       "source": "inline-scry-ii:L2-4"
     },
     {
@@ -432,8 +442,8 @@
       "target": {
         "record": "logos:l2-5",
         "extent": {
-          "start": 5988,
-          "end": 6404,
+          "start": 6587,
+          "end": 7003,
           "sha256": "cfa3a053eee201ce070d27815047d6eccedbbddf35131e2b8e4c5c75d958a81e"
         }
       },
@@ -447,8 +457,8 @@
       "target": {
         "record": "logos:is26",
         "extent": {
-          "start": 3478,
-          "end": 3680,
+          "start": 3597,
+          "end": 3799,
           "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
         },
         "clause": "uncertain-retry"
@@ -464,8 +474,8 @@
       "target": {
         "record": "logos:is26",
         "extent": {
-          "start": 3478,
-          "end": 3680,
+          "start": 3597,
+          "end": 3799,
           "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
         },
         "clause": "uncertain-retry"

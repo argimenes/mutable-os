@@ -106,6 +106,48 @@ def qualify_mapping_and_discovery():
     assert wrong.coverage()["associations_verified"] == 11
     observations["different_source_marker_copy"] = wrong.coverage()
 
+    # Independent review reproduced an authority substitution with a rehashed
+    # bare marker. Check both the categorical classification and the complete
+    # original record/context boundaries independently.
+    falsified = copy.deepcopy(ORIGINAL)
+    source = next(item for item in falsified["sources"] if item["identity"] == "inline-scry:IS-26")
+    marker = source["locator"].encode()
+    start = source["extent"]["start"]
+    bare = {"start": start, "end": start + len(marker), "sha256": digest(marker)}
+    source["extent"] = bare
+    source["context"] = bare
+    narrowed_source = Discovery(EXPRESSION, encoded(falsified))
+    assert "complete declared source" in narrowed_source.coverage()["source_errors"]["inline-scry:IS-26"]
+    source["authority"] = "Human Approval III of production"
+    source["scope"] = "Universal production behaviour"
+    source["modality"] = "acceptance"
+    source["evidence_status"] = "Fully qualified"
+    contradictory = Discovery(EXPRESSION, encoded(falsified))
+    assert "classification mismatch" in contradictory.coverage()["source_errors"]["inline-scry:IS-26"]
+    assert contradictory.coverage()["associations_verified"] == 11
+    observations["independent_source_attack_replay"] = {
+        "bare_marker_only": narrowed_source.coverage()["source_errors"],
+        "bare_marker_with_falsified_authority": contradictory.coverage()["source_errors"],
+        "other_associations_verified": contradictory.coverage()["associations_verified"],
+    }
+
+    # The observed retry preserved original participation fields. It did not
+    # independently verify persisted canonical/audit attribution. Receipt
+    # settlement also remains independent of a new native source.
+    lost = discovery.records["logos:l2-4"].fields["lost-response"]["observation"]
+    assert "same-original-participation" in lost and "retain-original-attribution" not in lost
+    assert "guard" not in discovery.records["logos:is26"].fields["source-withdrawal"]
+    assert "fresh-explicit-link" in discovery.records["logos:is26"].fields["recovered-link"]["guard"]
+    assert "manual-save" not in discovery.records["logos:is26"].fields["native-result"]["outcome"]
+    assert discovery.records["logos:is26"].fields["native-persistence"]["guard"] == ("explicit-save-request",)
+    observations["separate_outcome_fidelity"] = {
+        "retry_observation": lost,
+        "receipt_settlement": discovery.records["logos:is26"].fields["source-withdrawal"],
+        "fresh_link": discovery.records["logos:is26"].fields["recovered-link"],
+        "changed_link": discovery.records["logos:is26"].fields["native-result"],
+        "manual_save": discovery.records["logos:is26"].fields["native-persistence"],
+    }
+
     # Byte provenance failure on one source file is isolated from other sources.
     changed_source = copy.deepcopy(ORIGINAL)
     entry = next(file for file in changed_source["files"] if file["path"].endswith("/intent.md"))

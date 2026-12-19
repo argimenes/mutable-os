@@ -55,8 +55,12 @@
   (clause direct-selection
     (scope inline-ii-prototype)
     (condition admitted-current-nominee)
-    (guard owner-grant current-page-and-nomination exact-native-source qualified-entity-key legal-range respect-known-withdrawal checked-native-publisher actual-changed-receipt)
+    (guard owner-grant current-page-and-nomination exact-native-source qualified-entity-key legal-range respect-known-withdrawal checked-native-publisher)
     (outcome use-observed-qualified-nominee square-observed-name round-preserve-wording omit-repeat-referent-read))
+  (clause installation-receipt
+    (scope inline-ii-prototype)
+    (condition actual-changed-native-link)
+    (guard actual-changed-receipt))
   (clause later-resolution
     (scope inline-ii-prototype)
     (condition referent-unavailable)
@@ -76,8 +80,12 @@
   (clause source-withdrawal
     (scope inline-ii-prototype)
     (condition source-withdrawn acknowledged-commit)
-    (guard fresh-explicit-link exact-native-source)
     (outcome independent-receipt-settlement retain-confirmed-receipt refuse-stale-link))
+  (clause recovered-link
+    (scope inline-ii-prototype)
+    (condition confirmed-receipt-retained)
+    (guard fresh-explicit-link exact-native-source qualified-entity-key checked-native-publisher)
+    (outcome exact-reference-authorship))
   (clause confirmed-target
     (scope inline-ii-prototype)
     (condition acknowledged-commit)
@@ -91,8 +99,17 @@
     (scope inline-ii-prototype)
     (condition actual-changed-native-link)
     (guard actual-changed-receipt)
-    (outcome retire-only-owned-session native-only-undo-redo manual-save)
-    (limitation no-broad-writer-grant no-second-receipt-owner no-global-owner-contract-change)))
+    (outcome retire-only-owned-session)
+    (limitation no-broad-writer-grant no-second-receipt-owner no-global-owner-contract-change))
+  (clause native-history
+    (scope inline-ii-prototype)
+    (condition native-undo-redo)
+    (outcome native-only-undo-redo no-graph-write no-mode-resurrection))
+  (clause native-persistence
+    (scope inline-ii-prototype)
+    (condition native-file-persistence)
+    (guard explicit-save-request)
+    (outcome manual-save)))
 
 (record logos:proportionality-proposal
   (clause candidate-correspondence
@@ -103,7 +120,7 @@
   (clause scoped-trial
     (scope inline-ii-prototype)
     (condition admitted-current-nominee acknowledged-commit)
-    (guard exact-native-source respect-known-withdrawal actual-changed-receipt)
+    (guard exact-native-source respect-known-withdrawal native-receipt-evidence)
     (outcome omit-repeat-referent-read)
     (limitation no-global-owner-contract-change)))
 
@@ -116,7 +133,7 @@
   (clause lost-response
     (scope inline-ii-observation)
     (condition uncertain-acknowledgement)
-    (observation dropped-real-response host-committed preserve-operation-identity preserve-request retain-original-attribution same-confirmed-target no-automatic-native-write known-page-supersession fresh-explicit-link native-revision-eight)
+    (observation dropped-real-response host-committed preserve-operation-identity preserve-request same-original-participation same-confirmed-target no-automatic-native-write known-page-supersession fresh-explicit-link native-revision-eight)
     (limitation controlled-transport-observation)))
 
 (record logos:l2-5
