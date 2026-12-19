@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../../../../ontology/glossary.md#term-occurrence.
+     Qualified identity: ../../../../../ontology/glossary.md#term-qualified-identity.
+     Witness: ../../../../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="ELW-II-AuthorialReturn" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+    inResponseTo="ELW-II-001" phase="exploratory-realisation-authorial-play">
+  <semanticate:acknowledgement id="ELWII-Received" inResponseTo="ELW-II-001">
+    <semanticate:authority>The Human Architect's Execute request authorises ELW-II-001's bounded exploratory realisation and proportionate observations. Commission SHA-256 8e96d8e84f6f3dd61bdad7d877710b096b33a483e1d0a780ec04d713bce4d7d3. Production requirements, design, expanded independent review, formal qualification and Human Approval III retain their applicable separate gates.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:baseline role="accepted-main" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="accepted-workstation-executable" revision="80118e385f1b6c60910b98d90cf36a4933db4c3f"/>
+  <semanticate:baseline role="accepted-workstation-evidence" revision="fec831326c5ee02201aede3a02b193d5656deefb"/>
+  <semanticate:baseline role="window-i-authorial-return-and-rebuilt-comparison" revision="0e56b651579edaa4beebd44efdc594f8827788cc"/>
+  <semanticate:baseline role="window-i-tested-executable" revision="38491bd048f3f656ce4e917cc2bb4251833fac8f"/>
+  <semanticate:baseline role="window-i-observed-evidence" revision="a20bb0213e4da24f2c514f84c6a51831c7b869bd"/>
+  <semanticate:baseline role="inline-ii-architectural-return" revision="345410a91da67182234eaaaf89ff67ab6e26a2be"/>
+  <semanticate:baseline role="inline-ii-exploratory-executable" revision="09dbebf2f4002085f0626af4e29ea9e6825316a6"/>
+  <semanticate:baseline role="inline-ii-observed-evidence" revision="8acf042886e084da93187bf5b1dc76f4664b1813"/>
+  <semanticate:baseline role="logos-i-closeout-request" revision="8fbb64ef7dcbdc827546d0dad19b68c92baf222d"/>
+  <semanticate:baseline role="elw-ii-preconstruction-walkthrough" revision="abbbff94c7506fecf1f6bbfbdac6684c7dc41fd6"/>
+  <semanticate:baseline role="elw-ii-tested-source" revision="0315adf837d283f6efb913b5e3c63238fbc2329d"/>
+  <semanticate:baseline role="elw-ii-observed-evidence" revision="3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107"/>
+
+  <semanticate:interpretation id="ELWII-Reading" inResponseTo="ProgressiveVolitionalCommitment">
+    <semanticate:meaning>Deliberate selected-text Link to Entity establishes a captured source and task. Query exploration is independent. Explicit candidate nomination establishes a potential qualified target. Link or eligible Enter authorises one native link. Complete and Link independently authorises a reviewed preferred-name replacement with the link. A deliberate Create and Link gesture authorises one immutable creation request and subsequent eligible Link. An exact owner refusal, source withdrawal or material changed preferred name may require a fresh explicit action. Focus, automatic search results and blank query carry no write authority.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/walkthrough.md" revision="abbbff94c7506fecf1f6bbfbdac6684c7dc41fd6"/>
+    <semanticate:artifact path="metamorphosis/semanticon/architecture/progressive-volitional-commitment.md"/>
+  </semanticate:interpretation>
+  <semanticate:assessment id="ELWII-SemanticDelta" disposition="already-satisfied" inResponseTo="ELWII-EconomicsAndAuthorialPlay">
+    <semanticate:obligation>Retain the established source, canonical identity, owner qualification, native write, History and explicit Save contracts.</semanticate:obligation>
+    <semanticate:basis>Window I exposes extent adjustment, follow toggles and command mode. The commission narrows ordinary ELW presentation to a fixed captured range and independent query, with explicit committed target and creation actions. Existing extent and input capabilities remain available to their other contexts. The discriminating case changes the query from the native wording to a different name, nominates a qualified Entity and links the captured range as written. Authoring uses the accepted exact identity reader and native lease. This is a contextual presentation refinement and vocabulary clarification, with new explicit gesture mappings. Shared Inline II capabilities do not entail the same confirmation or source lifetime. MI-002 continues to distinguish native authored reference from later Graph availability.</semanticate:basis>
+    <semanticate:bind ref="assertion:FaithfulReferenceAuthorship"/>
+    <semanticate:bind ref="assertion:DocumentReferentialIndependence"/>
+    <semanticate:bind ref="assertion:GatewayParticipationAuthority"/>
+    <semanticate:bind ref="assertion:UncertainMutationContinuity"/>
+    <semanticate:bind ref="assertion:ScryProviderAndActivationIndependence"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="ELWII-RealSpecimen" inResponseTo="ELWII-EntryAndVocabulary" state="delivered">
+    <semanticate:outcome>Both selected-text entrances enter one actual contextual ELW provider from the same qualified Flint capture. The toolbar remembers only the current folio's focused mounted TextSurface callback. General Find in Document retains its independent actual repertoire. Default Name, explicit Alias or Name or Alias, Cabinet versus Opened Document and bounded canonical page are displayed. Blank Cabinet prompts without a search request. Explicit blank Opened Document browses the actual membership-constrained bounded page. Candidate name, secondary description, kind, short disambiguation and real matching-form provenance are visible. Pointer and arrow nomination, explicit Enter Link, reviewed Complete and Link, scope-limited direct zero-result creation and optional metadata form use existing owners. A source or search generation check fences delayed work. Both hosted and compact presentations reuse the source geometry and native fit; the compact results and inspection regions scroll independently.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/providers/context-menu.mts"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/providers/scry-workstation.mts"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/observations.md" revision="3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="ELWII-Observed" inResponseTo="ELWII-ScopedEvidence" state="observed" locator="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/evidence/candidate/observations.json">
+    <semanticate:record>Actual disposable local host, Chrome 159.0.8154.112 and Node 22.12.0 on MacBookAir10,1 with 8 GiB RAM. Both entrances capture the same native source and query; caret-only toolbar invocation honestly refuses. At baseline, trusted browser Control-primary mouseup collapsed selection and moved focus outside the context popup, triggering focus dismissal. The scoped admitted-release correction retained menu and selection after release and Control up; secondary and keyboard entrance passed. The four fully visible hosted candidate rows and a full candidate with query, source and Link simultaneously visible at 550 by 680 were witnessed. Blank Cabinet, neutral typing/Undo and resize added zero Knowledge requests. A pending, superseded, failed or provisional composition search produced zero new Entities; repeated Enter during held direct creation produced one Graph write. Exact preferred-name drift required a fresh confirmation. A Graph read generation refusal following a controlled held creation and fixture name change required an explicit Link retry; no native write preceded the successful exact result. Optional description Enter remained native; name Enter submitted. An admitted creation survived source withdrawal; fresh explicit Link authored the next source. One explicit native file replace stored five qualified independent Properties and reopen preserved bytes. TypeScript and nine focused tests passed. The wider Knowledge-commit suite has a Cardex JSDOM AbortSignal realm failure reproduced at the original Window I source. Generated canonical locations.xml detects exploratory source-site drift. No canonical locations were reapplied.</semanticate:record>
+    <semanticate:record>Comparative single action-to-DOM samples in milliseconds, Window I to ELW II: activation 175.3 to 143.5; Leonardo search 17.7 to 35.1; nomination 9.8 to 5.5; Link 69.4 to 62.1 (revised witness includes exact-refusal retry); zero-result creation 111.2 through form to 46.7 direct with controlled acknowledgement. Different result policy, actions, fixture interleavings and automation polling preclude a distribution or general improvement/regression claim. Revised full journey made nineteen searches, seven exact references, two Graph writes and one native file replace. No per-row lookup or additional typing-time work was introduced. Exact artefact hashes reside in provenance.</semanticate:record>
+    <semanticate:limitation>Physical Control-trackpad and OS IME, sustained performance, comprehensive incomplete coverage fixture and general concurrent interleavings await separate scope or human feedback. The actual exact refusal/retry and narrow scrolling are disclosed for assessment. The evidence is exploratory and no production qualification or acceptance is asserted.</semanticate:limitation>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/evidence/candidate/entry-trace.json" revision="3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/evidence/baseline/comparative-timing.json" revision="3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/evidence/candidate/provenance.json" revision="3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107"/>
+  </semanticate:evidence>
+  <semanticate:assessment id="ELWII-Plums-and-Staging" disposition="deferred" inResponseTo="ELWII-StagedLinkingRoadmap">
+    <semanticate:obligation>Preserve the three positive human observations and the separately scoped work.</semanticate:obligation>
+    <semanticate:basis>The three human observations reside in the existing evidence register as ELWII-HumanResponsivenessPlum, ELWII-SemanticaMethodologicalPlum and ELWII-AnnotationDialHoverPlum. PVC remains a source-linked candidate; Contextual Defensive Proportionality retains its separate Inline II scope. DW-060 records the Dial geometry and pointer routing issue with source evidence, and DW-061 general discovery selection and overflow under DW-058. Request a separate Dial corrective commission addressing genuine native editing through the aperture, alignment and preview preservation. Candidate reviewed independent links under DW-057, Linked Text lookup and future subject-specific Claims and Traits require their own dispositions. Inline II remains independently assessable and Logos II awaits recorded Astra review and Human Approval III of Logos I. Published main and all prior branches retain their pinned heads.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semantica/evidence.xml"/>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:assessment>
+  <semanticate:review-request id="ELWII-IianRenewedAuthorialPlay" inResponseTo="ELWII-RealSpecimen" authority="HumanArchitect">
+    <semanticate:scope>Play the actual fresh disposable ELW II host and use the linked brief. Assess both entrances, physical Mac Control-trackpad release, fixed source and independent query, Name and Alias match semantics, provisional Cabinet prompt and Opened Document blank browse, nomination and Enter, direct accented creation, optional metadata Enter, compact scrolling, and perceived responsiveness. Provide the ELW II authorial disposition and separately commission the Dial correction if desired. Inline II has its own play assessment. Any candidate production requirements and design, formal qualification and Human Approval III follow their applicable gates.</semanticate:scope>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/observations.md" revision="3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107"/>
+  </semanticate:review-request>
+</semanticate:response>
