@@ -1,0 +1,478 @@
+{
+  "artifact": {
+    "identity": "logos:obligations",
+    "path": "specimen/obligations.sexp",
+    "sha256": "b546e66e7dd765b7addae3039d98c5347b87c9574a9dfc3e6e3271ce65663ffd",
+    "git_blob": "f3a1a07b86f85f6661fb3459baf9f3e6f8e9eeb1"
+  },
+  "files": [
+    {
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "git_blob": "785b8db4fad74a724685892abd216d8c179ca760",
+      "sha256": "a75f16766db96197db1e9fe79c000b9599653a7dcab07fafbf75332e2d224856",
+      "bytes": 13220
+    },
+    {
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "git_blob": "23ac9f319e027ff3ff8b6c445b30904f671c141c",
+      "sha256": "dfd751d0d102fe2eadb30c04bd6e5f5d8c18a4ae72fdee221ff7ccc5d86b56ab",
+      "bytes": 8972
+    },
+    {
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "git_blob": "039d92b9e8597d03588c7ae9742e9a73a3fae467",
+      "sha256": "88ba8c331879504a303fab747971c707fe09848cbe359ad29e508b29b06f78cb",
+      "bytes": 34725
+    },
+    {
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "path": "metamorphosis/verification/scry-recovery-ii/acceptance.md",
+      "git_blob": "6491faa96e6f5ee37a4dc886135d7f24d494fa14",
+      "sha256": "9f4f687ff34188c089ef159cc95c3ae22e68c5e726e6073e58734444bc89edc1",
+      "bytes": 5334
+    },
+    {
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "git_blob": "130c720fa2f2603ddf5308b4c4690770e08f51ac",
+      "sha256": "45cab104cc9fb78250ab5953a03fd7a77ac23ad9549142e1c32b5b653aa06412",
+      "bytes": 46182
+    },
+    {
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "path": "metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md",
+      "git_blob": "59dadbae27c3b97ba341655866dfd1d89ac6c013",
+      "sha256": "22fff6ee66085db2bfeaabfc0a2fd15971e763a45075efec3f3cd8bfb7919b26",
+      "bytes": 5401
+    },
+    {
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "git_blob": "bb0411b106c9474cb76de65bcac11b35e37c9c83",
+      "sha256": "ccbcc08df877645e76fa21b43b9fe282a748998a1aef02956d5b215f6c7f806e",
+      "bytes": 17038
+    }
+  ],
+  "sources": [
+    {
+      "identity": "assertion:UncertainMutationContinuity",
+      "path": "metamorphosis/semantica/revisions/persistence-iia.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "UncertainMutationContinuity",
+      "extent": {
+        "start": 4231,
+        "end": 5255,
+        "sha256": "91011dc445970b8580a1bd1833e1b67a6e9503815b9299ba756968ea6db80efa"
+      },
+      "context": {
+        "start": 4231,
+        "end": 5255,
+        "sha256": "91011dc445970b8580a1bd1833e1b67a6e9503815b9299ba756968ea6db80efa"
+      },
+      "marker": "requirement",
+      "authority": "Adopted revision listed in A register-sources.xml; requirement modality.",
+      "scope": "Admitted uncertain Knowledge-record operation; borne by CARDex and CabinetKnowledgeAuthority.",
+      "modality": "requirement",
+      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+    },
+    {
+      "identity": "assertion:DocumentReferentialIndependence",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "DocumentReferentialIndependence",
+      "extent": {
+        "start": 271,
+        "end": 1120,
+        "sha256": "063681809788fcceea9baf327573c371ea29ca8da6a820db7c438dbf3bac6d67"
+      },
+      "context": {
+        "start": 271,
+        "end": 1120,
+        "sha256": "063681809788fcceea9baf327573c371ea29ca8da6a820db7c438dbf3bac6d67"
+      },
+      "marker": "requirement",
+      "authority": "Adopted revision listed in A register-sources.xml; requirement modality.",
+      "scope": "Independently authored Documents referencing Knowledge records.",
+      "modality": "requirement",
+      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+    },
+    {
+      "identity": "assertion:FaithfulReferenceAuthorship",
+      "path": "metamorphosis/semantica/revisions/emergence-iib-final.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "FaithfulReferenceAuthorship",
+      "extent": {
+        "start": 2594,
+        "end": 3455,
+        "sha256": "e1ab7e16416f1182da82fbc98d8878311842eaff9d43753d63291b25abf0a2ae"
+      },
+      "context": {
+        "start": 2594,
+        "end": 3455,
+        "sha256": "e1ab7e16416f1182da82fbc98d8878311842eaff9d43753d63291b25abf0a2ae"
+      },
+      "marker": "requirement",
+      "authority": "Adopted revision listed in A register-sources.xml; requirement modality.",
+      "scope": "Explicit creation or reassignment of an Entity-reference Property.",
+      "modality": "requirement",
+      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+    },
+    {
+      "identity": "assertion:GatewayParticipationAuthority",
+      "path": "metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "GatewayParticipationAuthority",
+      "extent": {
+        "start": 9525,
+        "end": 10488,
+        "sha256": "a98e84d954fe64973847e759b6bbe4a0630c0a5417aaa7ce389aae0219b6f9b4"
+      },
+      "context": {
+        "start": 0,
+        "end": 10488,
+        "sha256": "d3beec0d675ecd0916504ff3f85c0970c2b4aac3629883361cd2153aa6cf4fe7"
+      },
+      "marker": "requirement",
+      "authority": "Adopted revision listed in A register-sources.xml; source header stages architect-supplied obligations and scenario qualification. No blanket qualification follows.",
+      "scope": "Participation, authentication and operational authority negotiation.",
+      "modality": "requirement",
+      "evidence_status": "Adopted proposition; independent runtime applicability and witness coverage require review."
+    },
+    {
+      "identity": "scry-workstation:accepted-scope",
+      "path": "metamorphosis/verification/scry-recovery-ii/acceptance.md",
+      "revision": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+      "locator": "## Accepted scope",
+      "extent": {
+        "start": 996,
+        "end": 2343,
+        "sha256": "ee066e655f0b14baaf94487fdad58f5bcf984cc8d3fd57779d64fa83ce0a0f22"
+      },
+      "context": {
+        "start": 0,
+        "end": 2343,
+        "sha256": "65987473317751ba8f082c158a4574697ea5e7bae12e3402439ec2d45d8ab32f"
+      },
+      "marker": "acceptance",
+      "authority": "Human Approval III SCRY-RECOVERY-II-004, 18 December 2026.",
+      "scope": "Accepted Phase II Workstation and scoped observations.",
+      "modality": "acceptance",
+      "evidence_status": "Accepted at A; prior exact executable and evidence retain their observed scope.",
+      "tested_revision": "80118e385f1b6c60910b98d90cf36a4933db4c3f",
+      "evidence_revision": "fec831326c5ee02201aede3a02b193d5656deefb"
+    },
+    {
+      "identity": "inline-scry:IS-25",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "DECISION(Iian) [IS-25]",
+      "extent": {
+        "start": 24264,
+        "end": 25919,
+        "sha256": "8f8fe7d64b92e2f289f4fdaa07da6f30acce07b8ce93889477967209bc1d6bd6"
+      },
+      "context": {
+        "start": 22726,
+        "end": 25919,
+        "sha256": "e725fbc17dc8496d5a272a81bf01f37c0cf0b4e1aac738873daff8387f2a32f0"
+      },
+      "marker": "DECISION(Iian)",
+      "authority": "IS-25 explicit human disposition for the narrow prototype.",
+      "scope": "Inline Scry II direct existing Entity Selection in the usual local single-author operation.",
+      "modality": "scope-limited decision",
+      "evidence_status": "Approved intent; exploratory realisation only."
+    },
+    {
+      "identity": "inline-scry:IS-26",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/intent.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "DECISION(Iian) [IS-26]",
+      "extent": {
+        "start": 25919,
+        "end": 27256,
+        "sha256": "76dc7c1d8a855e53d2353c9ca035113f60d3a36192e55e31fef6413df46b910b"
+      },
+      "context": {
+        "start": 22726,
+        "end": 27256,
+        "sha256": "ef276547828ae856d5e5b55c60ecef70650989def55b1d27789483e9ba180015"
+      },
+      "marker": "DECISION(Iian)",
+      "authority": "IS-26 explicit human disposition for the prototype.",
+      "scope": "Inline Scry II real Create and Link with existing creation-only role and bounded receipt owner.",
+      "modality": "scope-limited decision",
+      "evidence_status": "Approved intent; exploratory realisation only."
+    },
+    {
+      "identity": "semanticon:ContextualDefensiveProportionality",
+      "path": "metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md",
+      "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+      "locator": "PROPOSE(Astra) Candidate canonical registration:",
+      "extent": {
+        "start": 4618,
+        "end": 5036,
+        "sha256": "941bbb78c1d6529e1ed29ed24cfa27d965229b0b9ee0858576499eb48c741e88"
+      },
+      "context": {
+        "start": 0,
+        "end": 5036,
+        "sha256": "493cbfce91fef30a14c1841af40806d8f20d1056ceb72dd0edb453b28ba90efc"
+      },
+      "marker": "PROPOSE(Astra)",
+      "authority": "Authorially agreed candidate generic; canonical registration requires separate approval.",
+      "scope": "Candidate canonical correspondence and limited Inline Scry II trial.",
+      "modality": "proposal",
+      "evidence_status": "Proposed correspondence; no canonical adoption or universal evidence."
+    },
+    {
+      "identity": "inline-scry-ii:L2-4",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "locator": "| L2-4 |",
+      "extent": {
+        "start": 5341,
+        "end": 6392,
+        "sha256": "26f5803a5144d8a0092188ba0a7d9eb40e621947f545e2c1bcc00485d4264f2b"
+      },
+      "context": {
+        "start": 3468,
+        "end": 8663,
+        "sha256": "decf5ce982fe2cee9830e3d90b53b4f57ba4a563fa74182c38528f42e3b53454"
+      },
+      "marker": "observation",
+      "authority": "Scoped exploratory reported execution in headless Chrome on disposable macOS Cabinet.",
+      "scope": "Held real acknowledgement with source withdrawal and dropped real response recovery.",
+      "modality": "observation",
+      "evidence_status": "Exploratory witness with controlled transport and native-range setup, not production qualification.",
+      "tested_revision": "09dbebf2f4002085f0626af4e29ea9e6825316a6",
+      "evidence_revision": "8acf042886e084da93187bf5b1dc76f4664b1813"
+    },
+    {
+      "identity": "inline-scry-ii:L2-5",
+      "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md",
+      "revision": "8acf042886e084da93187bf5b1dc76f4664b1813",
+      "locator": "| L2-5 |",
+      "extent": {
+        "start": 6393,
+        "end": 6990,
+        "sha256": "4016e76a0570b257fee05ead618fa06d5b9752b9c0bc99100357411c08b54a8f"
+      },
+      "context": {
+        "start": 3468,
+        "end": 8663,
+        "sha256": "decf5ce982fe2cee9830e3d90b53b4f57ba4a563fa74182c38528f42e3b53454"
+      },
+      "marker": "observation",
+      "authority": "Scoped exploratory reported execution in headless Chrome on disposable macOS Cabinet.",
+      "scope": "Native Undo/Redo, retained Entity, explicit native file Save and cold reopen.",
+      "modality": "observation",
+      "evidence_status": "Exploratory witness; physical keys, general concurrency, stock grants and index correctness unobserved.",
+      "tested_revision": "09dbebf2f4002085f0626af4e29ea9e6825316a6",
+      "evidence_revision": "8acf042886e084da93187bf5b1dc76f4664b1813"
+    }
+  ],
+  "associations": [
+    {
+      "id": "logos-map:uncertain-mutation-continuity",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:uncertain-mutation-continuity",
+        "extent": {
+          "start": 0,
+          "end": 523,
+          "sha256": "2c73deb76938ba2abfc25d1ba83a8c36c209335adcf2537f7f3d29b6fbcfbbcd"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Preserves admitted scope, equivalent retry, uncertainty and withdrawal/abandonment distinctions; symbolic fields abbreviate the bearer and original prose. Read the owner contract rather than importing a CARDex navigation restriction.",
+      "source": "assertion:UncertainMutationContinuity"
+    },
+    {
+      "id": "logos-map:document-referential-independence",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:document-referential-independence",
+        "extent": {
+          "start": 525,
+          "end": 905,
+          "sha256": "58a66eef0ed245b8627cc09d1d6fcff979ed734f235e85eda0776d2eff727ef5"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers referent availability and authorised change; retain the source's quantification over missing, retired, unavailable and restored records.",
+      "source": "assertion:DocumentReferentialIndependence"
+    },
+    {
+      "id": "logos-map:faithful-reference-authorship",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:faithful-reference-authorship",
+        "extent": {
+          "start": 907,
+          "end": 1333,
+          "sha256": "ca50c571041065cebf8a2fbf7f4f4c385e49fbd4e53a5740766b4baddf145611"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers exact intended Entity/extent and refusal of substituted or ineligible action, plus subsequent independent validity; textual scope and bearer remain original.",
+      "source": "assertion:FaithfulReferenceAuthorship"
+    },
+    {
+      "id": "logos-map:gateway-participation-authority",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:gateway-participation-authority",
+        "extent": {
+          "start": 1335,
+          "end": 1881,
+          "sha256": "6179dac839654f5cabd77c00f5cf3a7d66a73c2ee382c20c5076118d3bda4a64"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Preserves separate identity, authority, executing owner grant, precommit refusal and original attribution; source specifies scope and bearer.",
+      "source": "assertion:GatewayParticipationAuthority"
+    },
+    {
+      "id": "logos-map:workstation-acceptance",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:workstation-acceptance",
+        "extent": {
+          "start": 1883,
+          "end": 2437,
+          "sha256": "1f7b3476a8d0e7d1b251f9bf2864c4a4c8b5eb2ef2eb6361bdb617814ab50982"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Captures independent receipt settlement and material name fresh confirmation with scoped native controls; other accepted capabilities and measured witness details remain in prose.",
+      "source": "scry-workstation:accepted-scope"
+    },
+    {
+      "id": "logos-map:is25",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is25",
+        "extent": {
+          "start": 2439,
+          "end": 3152,
+          "sha256": "9c7e48d823c467713ed9cd062c22b62df737b0deb0a941e7985b3c850c6bdb85"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Covers admitted qualified nominee, native lease/range and publisher boundary, known withdrawal, observed name versus exact reread, and referential independence. Exact generations, legal seams, unavailable diagnostics, and decision rationale remain in source.",
+      "source": "inline-scry:IS-25"
+    },
+    {
+      "id": "logos-map:is26",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3154,
+          "end": 4636,
+          "sha256": "0410bdd0bc17af0c9d2ced6d34dcb5a36fb89a6cbbc6ee6360eb8f71cc0bdafc"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Represents distinct admission, same-operation retry, independent confirmed receipt, fresh explicit Link, native failure, native changed receipt and manual Save. Original exact source/epoch and valid term, brief refusal and session effects are reviewed in prose.",
+      "source": "inline-scry:IS-26"
+    },
+    {
+      "id": "logos-map:is26-retry-correspondence",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3478,
+          "end": 3680,
+          "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+        },
+        "clause": "uncertain-retry"
+      },
+      "disposition": "partial",
+      "rationale": "Selected constituent maps to the uncertainty and same-operation retry portion of IS-26; the surrounding decision supplies eligibility and native-action conditions.",
+      "source": "inline-scry:IS-26"
+    },
+    {
+      "id": "logos-map:proportionality-proposal",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:proportionality-proposal",
+        "extent": {
+          "start": 4638,
+          "end": 5230,
+          "sha256": "79b1f2336b8176b7b3ef22ed700733d51fcf002b826c691709465086167847de"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "The exact proposal is source-linked alongside trial and justification; symbolic forms compress contextual likelihood, consequences, recoverability and cost into proportionate defensive measures. It is not a general inference rule.",
+      "source": "semanticon:ContextualDefensiveProportionality"
+    },
+    {
+      "id": "logos-map:l2-4",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:l2-4",
+        "extent": {
+          "start": 5232,
+          "end": 5986,
+          "sha256": "bb65e4de1f75dac9b1fceb515e152e24294ba77212b241090c5c120ababd971d"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Captures the two separate observed operations, exact equivalent retry, no auto-Link and fresh explicit Link. Full row supplies exact ranges, operation attribution, and transport control; broad runtime outcomes remain unknown.",
+      "source": "inline-scry-ii:L2-4"
+    },
+    {
+      "id": "logos-map:l2-5",
+      "relation": "correspondence",
+      "target": {
+        "record": "logos:l2-5",
+        "extent": {
+          "start": 5988,
+          "end": 6404,
+          "sha256": "cfa3a053eee201ce070d27815047d6eccedbbddf35131e2b8e4c5c75d958a81e"
+        }
+      },
+      "disposition": "partial",
+      "rationale": "Captures native-only history, actual retained Entity search, explicit Save and six qualified references on reopen; exact revisions and observed coverage remain in source.",
+      "source": "inline-scry-ii:L2-5"
+    },
+    {
+      "id": "logos-map:is26-retry-observed-support",
+      "relation": "annotation",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3478,
+          "end": 3680,
+          "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+        },
+        "clause": "uncertain-retry"
+      },
+      "disposition": "partial",
+      "rationale": "Independent semantic annotation records scoped witness support for equivalent retry. Original L2-4 row and context are returned; this edge is not proof of every retry or authority case.",
+      "annotation_kind": "witness-support",
+      "source": "inline-scry-ii:L2-4"
+    },
+    {
+      "id": "logos-map:is26-retry-review-limitation",
+      "relation": "annotation",
+      "target": {
+        "record": "logos:is26",
+        "extent": {
+          "start": 3478,
+          "end": 3680,
+          "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+        },
+        "clause": "uncertain-retry"
+      },
+      "disposition": "derived",
+      "rationale": "Independent annotation records the need to retain unknown acknowledgement versus definitive failure, precommit refusal and independent native action. The partial expression alone cannot settle the whole authority boundary.",
+      "annotation_kind": "review-limitation"
+    }
+  ]
+}
