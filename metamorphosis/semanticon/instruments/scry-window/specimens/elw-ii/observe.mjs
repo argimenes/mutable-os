@@ -22,7 +22,7 @@ const { chromium } = createRequire(new URL('../../../../../../atlas-viewer/packa
 const mode = 'candidate';
 const artifacts = fileURLToPath(new URL('evidence/' + mode + '/', import.meta.url));
 await mkdir(artifacts, { recursive: true });
-let play, browser, page, releaseHeld;
+let play, browser, page, releaseHeld, releaseSearch;
 
 const results = {
   mode,
@@ -79,11 +79,22 @@ try {
       requests.push(request.postDataJSON().op);
   });
 
-  let heldCreation;
+  let heldCreation, heldSearch, failSearch = false;
   await page.route('**/file', async route => {
     const request = route.request();
     if (request.method() !== 'POST') return route.continue();
     const body = request.postDataJSON();
+    if (body.op === 'knowledge-search' && failSearch) {
+      failSearch = false;
+      return route.abort('failed');
+    }
+    if (body.op === 'knowledge-search' && heldSearch) {
+      const arrived = heldSearch;
+      heldSearch = undefined;
+      const response = await route.fetch();
+      await new Promise(resolve => { releaseSearch = resolve; arrived(); });
+      return route.fulfill({ response }).catch(() => undefined);
+    }
     if (body.op === 'knowledge-write' && heldCreation) {
       const response = await route.fetch();
       const result = await response.json();
@@ -246,10 +257,46 @@ try {
     const direct = scry.getByRole('button', { name: 'Create “Café noir” and Link · Enter', exact: true });
     await direct.waitFor();
     await page.waitForFunction(() => !document.querySelector('.scry-creation-actions .scry-confirm')?.disabled);
+    // Superseding and failed results are not evidence of zero.
+    const zeroWrites = requests.filter(op => op === 'knowledge-write').length;
+    const heldPage = new Promise(resolve => { heldSearch = resolve; });
+    await query.fill('Delayed search');
+    await heldPage;
+    assert.equal(await scry.locator('.scry-creation-actions .scry-confirm').isVisible(), false);
+    await query.press('Enter');
+    assert.equal(requests.filter(op => op === 'knowledge-write').length, zeroWrites);
+    await query.fill('Café noir');
+    await direct.waitFor();
+    releaseSearch();
+    const directTerm = await direct.innerText();
+    assert.match(directTerm, /Café noir/);
+    failSearch = true;
+    await query.fill('Unavailable search');
+    await scry.getByText('Search unavailable.', { exact: false }).waitFor();
+    assert.equal(await scry.locator('.scry-creation-actions .scry-confirm').isVisible(), false);
+    await query.press('Enter');
+    assert.equal(requests.filter(op => op === 'knowledge-write').length, zeroWrites);
+    await query.fill('Café noir');
+    await direct.waitFor();
+    // Browser-dispatched composition events check the local guard, not OS IME.
+    await query.dispatchEvent('compositionstart');
+    assert.equal(await direct.isVisible(), false);
+    await query.press('Enter');
+    assert.equal(requests.filter(op => op === 'knowledge-write').length, zeroWrites);
+    await query.dispatchEvent('compositionend');
+    await direct.waitFor();
+    observe('pending, superseded, failed and composition paths', { additionalWrites: 0, recoveredDirectTerm: directTerm });
     await capture('06-direct-create');
     const beforeDirect = requests.filter(op => op === 'knowledge-write').length;
     const createStarted = performance.now();
-    await query.press('Enter');
+    const directCommitted = new Promise(resolve => { heldCreation = resolve; });
+    await query.focus();
+    await page.keyboard.down('Enter');
+    await directCommitted;
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    assert.equal(requests.filter(op => op === 'knowledge-write').length - beforeDirect, 1);
+    releaseHeld();
     await notice.getByText('Entity created and passage linked', { exact: true }).waitFor();
     assert.equal(await source.textContent(), afterReplacement);
     observe('direct creation', { elapsedMs: performance.now() - createStarted,
@@ -338,9 +385,14 @@ try {
     await query.fill('Leonardo');
     await row('Milanese archivist and witness').click();
     assert.ok(await button('Link').isEnabled());
-    await button('Link').scrollIntoViewIfNeeded();
+    const queryBox = await query.boundingBox();
+    const sourceBox = await scry.locator('.scry-source').boundingBox();
+    const panelBox = await scry.boundingBox();
     const linkBox = await button('Link').boundingBox();
-    assert.ok(linkBox.y >= 0 && linkBox.y + linkBox.height <= 680);
+    assert.ok(linkBox.y >= panelBox.y && linkBox.y + linkBox.height <= panelBox.y + panelBox.height);
+    assert.ok(queryBox.y >= panelBox.y && sourceBox.y >= panelBox.y);
+    observe('compact source, query and Link visible together', { panelBox, queryBox, sourceBox, linkBox });
+
     await capture('07-compact-confirmation');
     await close();
   }
@@ -362,6 +414,7 @@ try {
   throw error;
 } finally {
   releaseHeld?.();
+  releaseSearch?.();
   await browser?.close();
   if (play) {
     await play.stop();
