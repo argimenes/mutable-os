@@ -1,0 +1,123 @@
+{
+  "mode": "baseline",
+  "executable": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+  "observations": [
+    {
+      "name": "neutral typing and Undo",
+      "value": {
+        "additionalKnowledgeRequests": 0,
+        "originalText": true
+      }
+    },
+    {
+      "name": "01-follow-source",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "compact": "false",
+        "hosted": "true",
+        "source": "the painter",
+        "query": "the painter",
+        "rows": 1,
+        "knowledgeRequests": 3
+      }
+    },
+    {
+      "name": "02-candidate-comparison",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "compact": "false",
+        "hosted": "true",
+        "source": "the painter",
+        "query": "Leonardo",
+        "rows": 20,
+        "knowledgeRequests": 4
+      }
+    },
+    {
+      "name": "03-exact-details",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "compact": "false",
+        "hosted": "true",
+        "source": "the painter",
+        "query": "Leonardo",
+        "rows": 20,
+        "knowledgeRequests": 5
+      }
+    },
+    {
+      "name": "04-replacement-preview",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "compact": "false",
+        "hosted": "true",
+        "source": "the painter",
+        "query": "Leonardo",
+        "rows": 20,
+        "knowledgeRequests": 6
+      }
+    }
+  ],
+  "bundleSha256": "ce872a0964d0d5e23875003ca5c806dffb8d32242477bb502434aa50a116ba6a",
+  "stylesheetSha256": "41c1a96de69625b991cae3b342435c4beaa548bf178943f35b874af533bb8259",
+  "fixture": {
+    "seedEntityWrites": 23,
+    "block": "text",
+    "owner": "43ca0e65-6e4b-45e8-af0d-60e0a9d1c69b",
+    "painter": {
+      "cabinet": "4a8a7bfd-da3c-41e5-999c-46b995360ba4",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "2711e926-294f-4368-80cf-c23dce60f505"
+    },
+    "archivist": {
+      "cabinet": "4a8a7bfd-da3c-41e5-999c-46b995360ba4",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "655223c1-5b50-430a-a4bf-5a5abfa4892b"
+    },
+    "botanist": {
+      "cabinet": "4a8a7bfd-da3c-41e5-999c-46b995360ba4",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "a9700a84-4d78-400f-b8c6-dc050d7c583d"
+    },
+    "seedMention": 1,
+    "initialNativeSha256": "d45eae4c5f2f215f3ca5cf35bca180c499575ae516b42e915293e7665d5fba68"
+  },
+  "browser": "159.0.8154.112",
+  "node": "v22.12.0",
+  "pageErrors": [],
+  "requests": {
+    "identity-read": 1,
+    "choices": 1,
+    "activate": 1,
+    "system-read": 2,
+    "list": 1,
+    "read-document-source": 1,
+    "knowledge-acquire": 2,
+    "knowledge-search": 2,
+    "knowledge-references": 2,
+    "knowledge-release": 2
+  }
+}

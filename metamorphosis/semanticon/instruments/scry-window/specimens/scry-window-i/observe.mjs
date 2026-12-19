@@ -1,0 +1,305 @@
+/** One bounded real stock/candidate Scry Window play journey. Reuses the
+ * accepted Phase II DOM selection, stock host, request and held-response seams.
+ * Browser input uses trusted CDP delivery except the explicitly prepared
+ * backward DOM range. A fixture-only SQLite name change discriminates the
+ * existing exact confirmation contract; it is not a new authorial writer.
+ * Glossary: [Occurrence](../../../../../ontology/glossary.md#term-occurrence);
+ * [Text gap](../../../../../ontology/glossary.md#term-text-gap) (native scalar;
+ * DOM selection below uses UTF-16); [Witness](../../../../../ontology/glossary.md#term-witness).
+ */
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile, rm, copyFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Database from 'better-sqlite3';
+import { startDisposableScry } from './launch.mjs';
+import { filename, prose } from './seed.mjs';
+import { editionProperties } from '../../../../../chrysalis-i/media/vocabulary.mjs';
+
+const { chromium } = createRequire(new URL('../../../../../../atlas-viewer/package.json', import.meta.url))('playwright-core');
+const mode = process.argv[2];
+if (!['baseline', 'candidate'].includes(mode)) throw Error('Expected baseline or candidate');
+const candidateMode = mode === 'candidate';
+const artifacts = fileURLToPath(new URL('evidence/' + mode + '/', import.meta.url));
+await mkdir(artifacts, { recursive: true });
+let play, browser, page, releaseHeld;
+
+const results = {
+  mode,
+  executable: process.env.SCRY_EXECUTABLE ?? null,
+  observations: [],
+};
+const observe = (name, value) => results.observations.push({ name, value });
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+/** Prepare the fixture's reversed actual DOM selection, counting UTF-16 text
+ * units from the mounted flow start. The existing occurrence converts to
+ * checked scalar gaps. Controls and resulting authoring are real host paths. */
+async function select(flow, label) {
+  await flow.focus();
+  return flow.evaluate((element, phrase) => {
+    const start = element.textContent.indexOf(phrase);
+    if (start < 0) throw Error('Fixture source absent: ' + phrase);
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    function endpoint(at) {
+      walker.currentNode = element;
+      for (let node; (node = walker.nextNode()); ) {
+        if (at <= node.length) return [node, at];
+        at -= node.length;
+      }
+      throw Error('Fixture extent exceeds native flow');
+    }
+    getSelection().setBaseAndExtent(...endpoint(start + phrase.length), ...endpoint(start));
+    return getSelection().toString();
+  }, label);
+}
+
+try {
+  play = await startDisposableScry();
+  const { fixture, url } = play;
+  const nativeFile = join(fixture.cabinet, filename);
+  const initialBytes = await readFile(nativeFile);
+  const assets = new URL('../../../../../chrysalis-i/dist/mutable/', import.meta.url);
+  results.bundleSha256 = digest(await readFile(new URL('app.js', assets)));
+  results.stylesheetSha256 = digest(await readFile(new URL('style.css', assets)));
+  results.fixture = { seedEntityWrites: fixture.seedEntityWrites, block: fixture.block, owner: fixture.owner,
+    painter: fixture.painter.target, archivist: fixture.archivist.target, botanist: fixture.botanist.target,
+    seedMention: fixture.seedMention, initialNativeSha256: digest(initialBytes) };
+  browser = await chromium.launch({ channel: 'chrome', headless: true,
+    args: ['--disk-cache-size=1048576', '--media-cache-size=1048576', '--disable-component-update'] });
+  results.browser = await browser.version();
+  results.node = process.version;
+  const context = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+  page = await context.newPage();
+  page.setDefaultTimeout(9000);
+  const errors = [], requests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/file')
+      requests.push(request.postDataJSON().op);
+  });
+
+  let heldCreation;
+  await page.route('**/file', async route => {
+    const request = route.request();
+    if (request.method() !== 'POST') return route.continue();
+    const body = request.postDataJSON();
+    if (body.op === 'knowledge-write' && heldCreation) {
+      const response = await route.fetch();
+      const result = await response.json();
+      heldCreation(result);
+      heldCreation = undefined;
+      await new Promise(resolve => { releaseHeld = resolve; });
+      return route.fulfill({ response });
+    }
+    return route.continue();
+  });
+  await page.goto(url);
+  const flint = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Flint$/ }) });
+  const source = flint.locator('.folio:visible [data-block="' + fixture.block + '"] .flow').first();
+  const tree = flint.locator('.tree button').filter({ hasText: filename });
+  const scry = page.getByRole('dialog', { name: 'Link Entity', exact: true });
+  const menu = page.getByRole('menu', { name: 'Context menu', exact: true });
+  const notice = page.locator('#notice');
+  const query = scry.getByRole('searchbox', { name: 'Find Entity' });
+  const button = (label, within = scry) => within.getByRole('button', { name: label, exact: true });
+  const row = label => scry.locator('.scry-candidate').filter({ hasText: label }).first();
+  const countKnowledge = () => requests.filter(op => op.startsWith('knowledge-')).length;
+  const passage = () => scry.locator('.scry-source').textContent();
+  async function capture(name) {
+    await page.screenshot({ path: join(artifacts, name + '.png') });
+    const bounds = await scry.boundingBox();
+    observe(name, { bounds, compact: await scry.getAttribute('data-compact'),
+      hosted: await scry.getAttribute('data-hosted'), source: await passage(),
+      query: await query.inputValue(), rows: await scry.locator('.scry-candidate').count(),
+      knowledgeRequests: countKnowledge() });
+  }
+  async function open(phrase) {
+    assert.equal(await select(source, phrase), phrase);
+    await page.keyboard.press('Shift+F10');
+    await menu.getByRole('menuitem', { name: 'Link Entity…', exact: true }).click();
+    await scry.waitFor();
+    assert.equal(await passage(), phrase);
+    await query.focus();
+  }
+  async function close() {
+    await button('Cancel').click();
+    await scry.waitFor({ state: 'hidden' });
+  }
+  await tree.click();
+  await source.waitFor();
+
+  const beforeNeutral = countKnowledge();
+  await select(source, 'the witness');
+  await page.keyboard.press('End');
+  await page.keyboard.insertText('x');
+  await button('Undo', flint).click();
+  assert.equal(await source.textContent(), prose);
+  assert.equal(countKnowledge(), beforeNeutral);
+  observe('neutral typing and Undo', { additionalKnowledgeRequests: 0, originalText: true });
+
+  await open('the painter');
+  await scry.getByText('1 Cabinet matches', { exact: false }).waitFor();
+  await row('Florentine painter and inventor').waitFor();
+  await button('Create Entity…').waitFor();
+  await page.waitForFunction(() => ![...document.querySelectorAll('.scry-passage button')].find(b => b.textContent === 'Create Entity…')?.disabled);
+  assert.equal(await query.inputValue(), 'the painter');
+  await capture('01-follow-source');
+
+  if (candidateMode) {
+    const beforeMode = countKnowledge();
+    await button('Edit independently').click();
+    assert.equal(await query.inputValue(), 'the painter');
+    assert.equal(countKnowledge(), beforeMode);
+    assert.ok(await scry.getByText('Independent query', { exact: true }).isVisible());
+    observe('explicit independent mode', { extraKnowledgeRequests: 0, queryPreserved: true });
+  }
+  await query.fill('Leonardo');
+  await scry.getByText('22 Cabinet matches', { exact: false }).waitFor();
+  await row('Milanese archivist and witness').waitFor();
+  await capture('02-candidate-comparison');
+
+  if (candidateMode) {
+    const beforeAdjust = countKnowledge();
+    await button('Move end next').click();
+    assert.equal(await passage(), 'the painter.');
+    assert.equal(await query.inputValue(), 'Leonardo');
+    await button('Move end previous').click();
+    assert.equal(await passage(), 'the painter');
+    assert.equal(countKnowledge(), beforeAdjust);
+    observe('independent range adjustment', { additionalKnowledgeRequests: 0, queryPreserved: true });
+    await button('Resume Follow').click();
+    assert.equal(await query.inputValue(), 'the painter');
+    await scry.getByText('1 Cabinet matches', { exact: false }).waitFor();
+    await button('Edit independently').click();
+    await query.fill('Leonardo');
+    await scry.getByText('22 Cabinet matches', { exact: false }).waitFor();
+  }
+
+  await row('Florentine painter and inventor').click();
+  assert.equal(await row('Florentine painter and inventor').getAttribute('aria-pressed'), 'true');
+  assert.equal(await source.textContent(), prose);
+  if (candidateMode) {
+    const beforeInputMode = countKnowledge();
+    await button('Switch to Command Mode').click();
+    const command = button('Command navigation');
+    await command.press('ArrowDown');
+    assert.equal(await row('Florentine painter and inventor').getAttribute('aria-pressed'), 'true');
+    assert.equal(await source.textContent(), prose);
+    await button('Switch to Query Mode').click();
+    assert.equal(countKnowledge(), beforeInputMode);
+    observe('command highlight independent of nomination', { additionalKnowledgeRequests: 0, nominationPreserved: true });
+  }
+  await button('Details').click();
+  await button('Close Details').waitFor();
+  await capture('03-exact-details');
+  await button('Close Details').click();
+  await button('Review Replacement…').click();
+  await scry.locator('.scry-replacement').waitFor();
+  assert.ok((await scry.locator('.scry-replacement').innerText()).includes('Leonardo da Vinci'));
+  await capture('04-replacement-preview');
+
+  if (candidateMode) {
+    // Controlled real stored-name revision change using the same disposable
+    // SQLite seam as the original stock name-drift witness, not UI simulation.
+    const fixtureDb = new Database(join(fixture.cabinet, '.mutable', 'mutable.db'));
+    try {
+      fixtureDb.prepare('UPDATE Entity SET name=?,nameKey=?,revision=revision+1 WHERE guid=?')
+        .run('Leonardo II', 'leonardo ii', fixture.painter.id);
+    } finally { fixtureDb.close(); }
+    await button('Replace and Link').click();
+    await scry.getByText('The preferred name changed. Review the new wording and confirm again.', { exact: true }).waitFor();
+    assert.ok((await scry.locator('.scry-replacement').innerText()).includes('Leonardo II'));
+    assert.equal(await source.textContent(), prose);
+    await capture('05-refreshed-exact-name');
+    await button('Replace and Link').click();
+    await notice.getByText('Passage linked to Leonardo II', { exact: true }).waitFor();
+    const afterReplacement = await source.textContent();
+    assert.ok(afterReplacement.includes('mentions Leonardo II.'));
+    await button('Undo', flint).click();
+    assert.equal(await source.textContent(), prose);
+    await button('Redo', flint).click();
+    assert.equal(await source.textContent(), afterReplacement);
+    observe('fresh confirmation and native history', { refusedFirstChange: true, replacement: 'Leonardo II',
+      undoRestored: true, redoRestored: true, seedFileUnchanged: digest(await readFile(nativeFile)) === digest(initialBytes) });
+
+    await open('the collector');
+    await button('Create Entity…').click();
+    await scry.getByLabel('Preferred name').fill('Retained recipient');
+    const committed = new Promise(resolve => { heldCreation = resolve; });
+    await button('Create and Link').click();
+    const receipt = await committed;
+    assert.ok(receipt.id);
+    await select(source, 'the witness');
+    await page.keyboard.press('End');
+    await page.keyboard.insertText('X');
+    await scry.waitFor({ state: 'hidden' });
+    releaseHeld();
+    await button('Undo', flint).click();
+    await open('the reader');
+    await scry.getByText(/Entity created · passage not linked · Retained recipient/).waitFor();
+    await capture('06-recovered-creation');
+    await button('Use created Entity').click();
+    assert.ok(await button('Link').isEnabled());
+    assert.equal(await source.textContent(), afterReplacement);
+    await button('Link').click();
+    await notice.getByText('Entity created and passage linked', { exact: true }).waitFor();
+    observe('withdrawn source and fresh Link', { confirmedEntity: receipt.id, freshSource: 'the reader',
+      noAutomaticNativeWriteOnOldSource: true, nativeWordingPreserved: await source.textContent() === afterReplacement });
+
+    // One separate explicit Save. Verify actual bytes and qualified typed
+    // Properties, rather than using the UI success label as persistence proof.
+    assert.equal(digest(await readFile(nativeFile)), digest(initialBytes));
+    const saveResponse = page.waitForResponse(response => response.request().method() === 'POST'
+      && new URL(response.url()).pathname === '/file' && response.request().postDataJSON().op === 'replace'
+      && response.request().postDataJSON().key === filename);
+    await button('Save', flint).click();
+    assert.ok((await saveResponse).ok());
+    await notice.getByText('Saved Correspondence.ink', { exact: true }).waitFor();
+    const savedBytes = await readFile(nativeFile);
+    const saved = JSON.parse(savedBytes);
+    const mentions = saved.standoff.filter(item => item.type === editionProperties.entityReference);
+    assert.equal(mentions.length, 3);
+    assert.deepEqual(mentions.map(item => item.value.id).sort(), [fixture.botanist.id, fixture.painter.id, receipt.id].sort());
+    await copyFile(nativeFile, join(artifacts, 'saved.ink'));
+    observe('explicit manual Save', { sha256: digest(savedBytes), qualifiedTargets: mentions.map(item => item.value),
+      nativeText: saved.blocks.find(block => block.id === fixture.block).data.text });
+
+    await closeIfVisible();
+    await page.setViewportSize({ width: 550, height: 680 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await open('The archivist');
+    assert.equal(await scry.getAttribute('data-compact'), 'true');
+    await query.fill('Leonardo');
+    await row('Milanese archivist and witness').click();
+    assert.ok(await button('Link').isEnabled());
+    await button('Link').scrollIntoViewIfNeeded();
+    await capture('07-compact-confirmation');
+    await close();
+  } else await close();
+
+  async function closeIfVisible() {
+    if (await scry.isVisible()) await close();
+  }
+  assert.deepEqual(errors, []);
+  results.pageErrors = errors;
+  results.requests = requests.reduce((counts, operation) => {
+    counts[operation] = (counts[operation] ?? 0) + 1;
+    return counts;
+  }, {});
+  await writeFile(join(artifacts, 'observations.json'), JSON.stringify(results, null, 2) + '\n');
+  console.log(JSON.stringify(results));
+} catch (error) {
+  await page?.screenshot({ path: join(artifacts, 'failure.png') }).catch(() => undefined);
+  if (page) console.error((await page.locator('body').innerText().catch(() => 'unavailable')).slice(-4000));
+  throw error;
+} finally {
+  releaseHeld?.();
+  await browser?.close();
+  if (play) {
+    await play.stop();
+    await rm(play.scratch, { recursive: true, force: true });
+  }
+}
