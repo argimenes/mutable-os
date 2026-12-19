@@ -1,0 +1,26 @@
+# ELW II exploratory walkthrough
+
+Commission ELW-II-001 authorises an isolated realisation and authorial observations. Window I return 0e56b651579edaa4beebd44efdc594f8827788cc supplies the actual source lineage; accepted Workstation executable 80118e385f1b6c60910b98d90cf36a4933db4c3f and evidence fec831326c5ee02201aede3a02b193d5656deefb remain authoritative at their established scope. Main 2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85, Inline II return 345410a91da67182234eaaaf89ff67ab6e26a2be and Logos I closeout 8fbb64ef7dcbdc827546d0dad19b68c92baf222d were checked against remote refs; their individual gates remain independent.
+
+## Disposition and caller journey
+
+- Already satisfied: Flint captures the native range and revision; contextual Scry borrows the narrow reader and, on request, creator. The Graph owner admits immutable creation receipts, Flint owns native writes and History, and explicit Save owns file durability. Window I already demonstrates exact completion drift, recovery and compact presentation.
+- Change needed: the toolbar discovery loop launches mutable/scry@1, whose text/entity/action search is a different provider. A selected-text toolbar action routes through the focused mounted TextSurface in the selected folio and the same contextual control as the menu. The existing popup host admits the exact instrument; an absent range refuses. General discovery retains its repertoire.
+- Investigated: the actual baseline Chrome trace in evidence/baseline records a trusted Control-primary contextmenu that transfers focus to Palette, followed by mouseup on the original flow, editor focus restoration and selection collapse, and focusin dismissal. Secondary and keyboard entrance survive. Scope the suppression to the admitted Control-primary release; retain real outside dismissal. Physical trackpad confirmation remains necessary.
+- Fixed source: at admission Flint pins the native range, original wording, owner epoch and revision. Query editing only changes local search intent. Source withdrawal retires the instrument. No boundary adjustment UI or mode switch is needed by this authorial choice; inline exploration has its own disposition.
+- Search: default Name, Cabinet; explicit Alias or Name or Alias and Opened Document, existing Contains/Exact and ordering. Blank Cabinet issues no page read. Explicit Opened Document uses the bounded membership-constrained page (including current native references). SQLite canonical search returns total and unresolved; unsupported native memberships and unknown totals prevent interpreting an empty page as known zero. Results are bounded to twenty, one cancellable request; search change invalidates earlier intent. Matching forms supply actual provenance.
+- Nomination: query focus and initial highlight convey no target. Click or arrow navigation explicitly nominates. Enter on eligible nomination invokes the same Link control; otherwise it dispatches only a currently eligible, visible zero-result action. Exact target read and native admission remain required; Complete and Link uses exact preview and fresh confirmation if preferred wording changes.
+- Creation: the current nonblank settled zero page enables the visible direct action. An optional form can explicitly request richer metadata. The same busy guard, creator identity and origin, immutable operation ID and detached receipt govern both routes. Capture authorial generation before waiting; recheck source and direct eligibility before dispatch. A receipt may survive source withdrawal; a new source requires explicit Link, never speculative second creation. Enter in description remains native.
+- Residency: one per-folio focused surface callback, no typing traversal; one panel page, nomination, exact observation, query and detached receipt owned by existing respective lifetimes. Rendering and reads follow explicit search/commit, with no additional neutral typing, focus or closed-instrument Knowledge work. Responsive two-column layout and scrollable compact stack keep actions in the bounded viewport.
+
+Provisional adoption: blank Cabinet prompt and deliberate Opened Document browse, first ArrowDown nominates the first eligible row. These need renewed human play. General discovery overflow and nomination ambiguity remain separately deferred. Linked Text, independent multiple links, Claims and Traits require their own concrete requirements and authority.
+
+## Evidence plan
+
+Reuse original Window I observations at their exact revision. Run the real disposable host and Cabinet, trace both entrances and real browser event ordering, exercise explicit nomination, blank/alias, direct and optional creation, completion drift, history/Save/reopen and receipt recovery where practical. Record actual observations, counts and timing conditions, compact screenshots and unresolved checks. No formal qualification or production promotion is authorised.
+
+## Glossary
+
+- [Captured invocation](../../../../../ontology/glossary.md#term-captured-invocation) pins owner, epoch and range.
+- [Entity](../../../../../ontology/glossary.md#concept-entity) is the qualified target; native linked wording remains authored text.
+- [Bounded work](../../../../../ontology/glossary.md#term-bounded-work) follows the admitted page or affected native records.
