@@ -392,6 +392,32 @@ def verify_markdown_address(data, endpoint):
         raise ValueError("Markdown source context differs from its complete declared context")
 
 
+def verify_evidence_roles(endpoint, data):
+    """Verify mandatory executable/evidence roles against the pinned source.
+
+    A hash that occurs elsewhere in the file may identify architecture or an
+    earlier experiment. The exact accepted-scope table or observed execution
+    header names the actual role. An exploratory observation's evidence pin
+    is the exact source revision containing that observed record.
+    """
+    marker = endpoint["marker"]
+    if marker == "acceptance":
+        tested = re.findall(rb"(?m)^\| Tested Phase II executable \| `([0-9a-f]{40})` \|$", data)
+        evidence = re.findall(rb"(?m)^\| Original Phase II evidence and review \| `([0-9a-f]{40})` \|$", data)
+    elif marker == "observation":
+        tested = re.findall(rb"(?m)^Tested source `([0-9a-f]{40})` descends", data)
+        evidence = [endpoint["revision"].encode("ascii")]
+    else:
+        if "tested_revision" in endpoint or "evidence_revision" in endpoint:
+            raise ValueError("this source marker cannot confer runtime evidence roles")
+        return
+    if len(tested) != 1 or len(evidence) != 1:
+        raise ValueError("source lacks unique tested executable and evidence role locators")
+    if (endpoint.get("tested_revision"), endpoint.get("evidence_revision")) != (
+            tested[0].decode("ascii"), evidence[0].decode("ascii")):
+        raise ValueError("tested executable or evidence revision role mismatch")
+
+
 def verify_source_endpoint(endpoint, files, blobs, xml_assertions):
     """Locate a named original assertion or authorial Markdown record.
 
@@ -444,12 +470,7 @@ def verify_source_endpoint(endpoint, files, blobs, xml_assertions):
             raise ValueError("assertion context does not preserve the declared source scope")
     else:
         verify_markdown_address(data, endpoint)
-    if "tested_revision" in endpoint and endpoint["tested_revision"].encode() not in data:
-        raise ValueError("tested revision is not recorded in original source")
-    if "evidence_revision" in endpoint:
-        pin = endpoint["evidence_revision"]
-        if pin != revision and pin.encode() not in data:
-            raise ValueError("evidence revision is not the source revision or recorded in original source")
+    verify_evidence_roles(endpoint, data)
     return excerpt.decode(), context.decode()
 
 

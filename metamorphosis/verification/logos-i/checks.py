@@ -131,6 +131,33 @@ def qualify_mapping_and_discovery():
         "other_associations_verified": contradictory.coverage()["associations_verified"],
     }
 
+    # The independent rereview showed that any hash appearing in the source
+    # could previously pass as a tested executable. Reproduce the wrong-role
+    # and missing-role copies, and check acceptance roles and non-witness scope.
+    bad_roles = copy.deepcopy(ORIGINAL)
+    observation = next(item for item in bad_roles["sources"] if item["identity"] == "inline-scry-ii:L2-4")
+    observation["tested_revision"] = "1d03967cfffffe42a3e239a09e279c08615eda1e"
+    observation["evidence_revision"] = "4ac946239c7012fe394cf7d38781ef0d2d4982d5"
+    wrong_roles = Discovery(EXPRESSION, encoded(bad_roles))
+    assert "revision role mismatch" in wrong_roles.coverage()["source_errors"]["inline-scry-ii:L2-4"]
+    assert wrong_roles.coverage()["associations_verified"] == 11
+    del observation["tested_revision"]
+    del observation["evidence_revision"]
+    missing_roles = Discovery(EXPRESSION, encoded(bad_roles))
+    assert "revision role mismatch" in missing_roles.coverage()["source_errors"]["inline-scry-ii:L2-4"]
+    acceptance = next(item for item in bad_roles["sources"] if item["identity"] == "scry-workstation:accepted-scope")
+    acceptance["tested_revision"] = "0b6ca561293ace6683e577d035f7dbedfb4fbb25"
+    proposal = next(item for item in bad_roles["sources"] if item["identity"] == "semanticon:ContextualDefensiveProportionality")
+    proposal["tested_revision"] = "09dbebf2f4002085f0626af4e29ea9e6825316a6"
+    incompatible_roles = Discovery(EXPRESSION, encoded(bad_roles))
+    assert "revision role mismatch" in incompatible_roles.coverage()["source_errors"]["scry-workstation:accepted-scope"]
+    assert "cannot confer runtime evidence roles" in incompatible_roles.coverage()["source_errors"]["semanticon:ContextualDefensiveProportionality"]
+    observations["independent_evidence_role_attack_replay"] = {
+        "wrong_observation_roles": wrong_roles.coverage()["source_errors"],
+        "missing_observation_roles": missing_roles.coverage()["source_errors"],
+        "wrong_acceptance_and_proposal_roles": incompatible_roles.coverage()["source_errors"],
+    }
+
     # The observed retry preserved original participation fields. It did not
     # independently verify persisted canonical/audit attribution. Receipt
     # settlement also remains independent of a new native source.
