@@ -403,6 +403,7 @@ try {
     observe('compact source, query and Link visible together', { panelBox, queryBox, sourceBox, linkBox });
 
     await capture('07-compact-confirmation');
+    assert.ok(results.observations.at(-1).value.visibleRows >= 1, 'At least one full candidate fits in the compact results');
     await close();
   }
 

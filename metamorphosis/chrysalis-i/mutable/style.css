@@ -816,7 +816,7 @@ footer {
   .annotation-dial { animation: none; }
 }
 
-/* Scry Window I exploratory layout. The existing source-aware placement owner
+/* Entity Linking Window II exploratory layout. The existing source-aware placement owner
    supplies the CSS-pixel box; local presentation adapts within that box without
    measuring native ranges or renewing authorial state. The provisional split
    threshold fits a readable candidate list and selected-Entity inspector. */
@@ -1008,9 +1008,9 @@ footer {
      and the candidate list collapses into a sliver. */
   .scry-passage .scry-query-line { grid-template-columns: minmax(0, 1fr); }
   .scry-passage .scry-workspace {
-    flex: 1 1 225px; min-height: 225px;
+    flex: 1 1 248px; min-height: 248px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(120px, 1fr) minmax(90px, 95px);
+    grid-template-rows: minmax(135px, 1fr) minmax(98px, 103px);
     overflow: hidden;
   }
   .scry-passage .scry-candidates { flex: 1 1 auto; min-height: 0; scroll-padding-block: 4px; }
@@ -1027,4 +1027,4 @@ footer {
   .scry-passage .scry-creation-actions button { padding-block: 3px; }
   .scry-passage .scry-footer { position: sticky; bottom: 0; z-index: 1; padding-block: 6px; }
 }
-.scry-passage[data-compact="true"] { scroll-padding-bottom: 70px; }
+.scry-passage[data-compact="true"] { gap: 5px; padding: 8px; scroll-padding-bottom: 70px; }
