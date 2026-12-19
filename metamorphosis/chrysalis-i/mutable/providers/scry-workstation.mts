@@ -400,7 +400,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     if (partial || page.total === undefined) {
       const found = page.total ?? page.rows.length;
       const result = found > 0 ? `At least ${found} ${plural(found)} discovered in ${where}`
-        : `No matches discovered in the available results in ${where}`;
+        : `No matches discovered in the available results for ${where}`;
       const gaps = [unavailable ? `${unavailable} unresolved or unsupported references` : '',
         truncated ? 'linked-wording inspection limit reached' : '',
         page.total === undefined ? 'exact total unavailable' : ''].filter(Boolean).join(', ');

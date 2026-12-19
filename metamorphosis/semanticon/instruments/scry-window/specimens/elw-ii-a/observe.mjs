@@ -113,7 +113,7 @@ try {
   const radio = label => scry.getByRole('radio', { name: label, exact: true });
   const candidate = label => scry.locator('.scry-candidate').filter({ hasText: label }).first();
   const coverage = scry.locator('.scry-coverage');
-  const source = flint.locator('.folio:visible .flow').first();
+  let source = flint.locator('.folio:visible [data-block="text"] .flow').first();
   const passage = () => scry.locator('.scry-source').textContent();
   const count = op => requests.filter(value => value === op).length;
   const knowledgeCount = () => requests.filter(op => op.startsWith('knowledge-')).length;
@@ -124,6 +124,8 @@ try {
   }
   async function document(name) {
     await flint.locator('.tree button').filter({ hasText: name }).click();
+    const lead = name === linkedFilename ? /^Imperial correspondence/ : name === partialFilename ? /^Partial source/ : /^Correspondence/;
+    source = flint.locator('.folio:visible [data-block="text"] .flow').filter({ hasText: lead }).first();
     await source.waitFor();
   }
   async function open(phrase, toolbar = false) {
@@ -348,7 +350,7 @@ try {
   await query.fill('the Emperor');
   await waitCoverage('Search unavailable');
   await assertNoShortcut();
-  await query.fill('the Emperor');
+  await button('Retry search').click();
   await waitCoverage('2 matching entities found in the Opened Document');
   observe('held superseded and failed search', { noAutomaticWrites: true, nextDirectAction: beforeRelease });
   await close();
