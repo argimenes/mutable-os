@@ -309,8 +309,17 @@ try {
     await query.press('ArrowDown');
     const linkStarted = performance.now();
     await query.press('Enter');
-    await notice.getByText('Passage linked to Leonardo II', { exact: true }).waitFor();
-    observe('keyboard Link', { elapsedMs: performance.now() - linkStarted, originalWording: await source.textContent() === afterReplacement });
+    const linked = notice.getByText('Passage linked to Leonardo II', { exact: true });
+    const retry = scry.getByText('Knowledge changed during retrieval. Retry the request.', { exact: true });
+    await linked.or(retry).waitFor();
+    const exactReadRefused = await retry.isVisible();
+    if (exactReadRefused) {
+      assert.equal(await source.textContent(), afterReplacement);
+      await button('Link').click();
+      await linked.waitFor();
+    }
+    observe('keyboard Link', { elapsedMs: performance.now() - linkStarted, exactReadRefused,
+      originalWording: await source.textContent() === afterReplacement });
     await open('the collector');
     await button('Create with details…').click();
     await scry.getByLabel('Preferred name').fill('Retained recipient');

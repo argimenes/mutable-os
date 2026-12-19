@@ -185,7 +185,9 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     const start = Math.min(selection?.anchor ?? hit, selection?.head ?? hit);
     const end = Math.max(selection?.anchor ?? hit, selection?.head ?? hit);
     const inSelection = !!selection && start !== end && (!pointer || (hit >= start && hit < end));
-    if (directLink && (!inSelection || !inspection || !ctx.discover().some(d => d.key === contextualScryKey))) return false;
+    const hasContextualLink = inSelection && !!inspection &&
+      ctx.discover().some(definition => definition.key === contextualScryKey);
+    if (directLink && !hasContextualLink) return false;
     const input = inSelection ? { ...selection, hit } : { anchor: hit, head: hit, hit };
     const source = surface.editor.target;
     try {
@@ -196,9 +198,9 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
       const items: ContextControl[] = [];
       if (inSelection) {
         const range = { start, end };
-        items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
+        if (!directLink) items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
           items: bindFlintTextPalette(lease, surface, input) });
-        if (inspection?.borrowFormattingPreview) {
+        if (!directLink && inspection?.borrowFormattingPreview) {
           items.push({ id: 'ink/annotation-dial', label: 'Annotation Dial…', kind: 'instrument',
             open(host) {
               // Retain the existing exact match and writer path. A character table
@@ -248,7 +250,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
               writeInkRange(lease, source, range, { type: inkMarks.url, value: address.value.trim() }, revision, scope);
             } };
           } },
-          ...(inspection && ctx.discover().some(definition => definition.key === contextualScryKey)
+          ...(hasContextualLink && inspection
             ? [{ id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'instrument' as const,
             open(host: import('./context-menu.mts').ContextInstrumentHost) {
               /** Only Flint holds the native lease. Capture stays exact while search owns focus.
