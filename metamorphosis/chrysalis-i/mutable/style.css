@@ -1012,9 +1012,9 @@ footer {
      and the candidate list collapses into a sliver. */
   .scry-passage .scry-query-line { grid-template-columns: minmax(0, 1fr); }
   .scry-passage .scry-workspace {
-    flex: 1 1 248px; min-height: 248px;
+    flex: 1 1 264px; min-height: 264px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(135px, 1fr) minmax(98px, 103px);
+    grid-template-rows: minmax(151px, 1fr) minmax(98px, 103px);
     overflow: hidden;
   }
   .scry-passage .scry-candidates { flex: 1 1 auto; min-height: 0; scroll-padding-block: 4px; }
@@ -1029,4 +1029,4 @@ footer {
   .scry-passage .scry-creation-actions button { padding-block: 3px; }
   .scry-passage .scry-footer { position: sticky; bottom: 0; z-index: 1; padding-block: 6px; }
 }
-.scry-passage[data-compact="true"] { gap: 5px; padding: 8px; scroll-padding-bottom: 70px; }
+.scry-passage[data-compact="true"] { gap: 4px; padding: 8px; scroll-padding-bottom: 70px; }
