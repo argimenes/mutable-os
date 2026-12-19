@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness; #term-source-anchor; #term-architectural-scenario. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="AnamnesisI-RepositoryRecoveryReturn" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-I-001" phase="documentary-recovery-review">
+  <semanticate:baseline role="accepted-source-and-registers" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="documentary-evidence-and-candidate-review" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  <semanticate:baseline role="paused-checkpoint-preserved" revision="7bc82ae7a1ab60e8899962ab13a8479d5bfdacd9"/>
+  <semanticate:baseline role="transfiguration-context-note" revision="841d46a08b28ae47fec5ff196d57c116fb9b7205"/>
+  <semanticate:acknowledgement id="AnamnesisI-Authority" inResponseTo="ANAMNESIS-I-001">
+    <semanticate:authority>Human Architect approved bounded repository-first recovery, provisional Semanticese/Algorithmica, documentary structural verification and independent source-based review. Exact commission SHA-256 6945134f181cda2527cb8b619411b40a2a8459c7b028cc27a8c6b207fdd9bab2. Paused 19 December and resumed 20 December on explicit user request.</semanticate:authority>
+    <semanticate:record>Isolated review branch based on verified accepted main. Actual architecture, existing accepted Semantica, original historical witnesses, and candidate observations have independent epistemic status. No additional requirements, changed production algorithms, runtime qualification, consolidation or promotion authorised or executed.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/commission.smp" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="AnamnesisI-Coverage" disposition="already-satisfied">
+    <semanticate:record>Comprehensive responsibility census: 598 source-suffix paths including 261 runtime-surface paths, 262 experiment/test/qualification files and 75 material external dependency paths. Detailed recovery of 26 Core, 12 SDK and four public façade files in 17 responsibility families. All 28 public export paths and one package-private import resolved. The survey distinguishes active boundary sources, source declarations, prior trial/support, generated and evidence files. Scope outside inspected current owners/boundaries is explicitly inventoried and deferred, with no completeness claim for all source lines.</semanticate:record>
+    <semanticate:record>New candidate: 17 observation-only assertions and 17 discriminating scenarios, 99 current source sites across 80 files, 19 historic evidence records, 253 typed correspondence rows, 81 existing source-marker typed role correspondences, 23 existing execution witness references, 10 AS-IS expressions with 45 linked stages. Historic records include two original reported comparisons. All seven misunderstanding entries reconciled through original source/correction and current decisions with explicit attribution and limits; no new MI identity established.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/README.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/survey.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/core-sdk.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/recovery.xml" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/algorithmica.smp" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/evidence.xml" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/lineage.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/misunderstandings.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="AnamnesisI-Validation" disposition="already-satisfied">
+    <semanticate:record>Existing generator --check and canonical validator passed (148 concepts, 210 assertions, 306 source anchors, 246 scenarios and canonical relationships, 255 evidence records, 3171 checked references). Scoped candidate verification resolved all 253 source correspondence rows to exact Git blobs, source and span SHA-256, and typed IDs, verified exact inventory and exports, all Algorithmica stages and all 7 MI maps. These are structural/source verification outputs, not behavioural qualification.</semanticate:record>
+    <semanticate:record>Actual independent Codex source inspection preceded candidate writing. Additional independent candidate review verified previous 143 correspondence rows, raised six material and three medium semantic findings. All nine were corrected and independently rechecked, with two minor wording refinements applied afterwards. Actual final full scoped structural check performed by candidate author. Named Astra review is pending, and this independently tasked review is not attributed to Astra.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/validation.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/independent-source-review.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/independent-candidate-review.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/independent-correction-check.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/review-disposition.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="AnamnesisI-PendingWitnesses" disposition="investigate">
+    <semanticate:record>Await the authorised Sophia-curated project conversations; original export has not been supplied. Original utterance timing/attribution, exact branch creation, and unavailable external Codex archive object remain unestablished. Existing scope and future conversational locator plan preserved. Deliver independent review request to named Astra via the Architect or established architectural channel; no named review was claimed.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/conversation-witnesses.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/astra-review-request.smp" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="AnamnesisI-TransfigurationBoundary" disposition="already-satisfied">
+    <semanticate:baseline role="elw-ii-a-tested-executable" revision="2b96bd6258dded9c1a6aace6a194debd398697b9"/>
+    <semanticate:baseline role="elw-ii-a-observed-evidence" revision="2abe7143651b99b37710ca9fe900a4de4db6d9bc"/>
+    <semanticate:baseline role="elw-ii-a-return" revision="f6296b33b1aef3e37370aa6045ffe470d7407b41"/>
+    <semanticate:record>Early Transfiguration interface note records independently governed native mutation, Graph generation-qualified reads/receipts and saved coverage. DW-062 remains real missing Cabinet-wide inverse Link Text capability; no implementation or implicit scope inclusion. DW-063 and physical input/Details exact retrieval scope remain as reported. Independent ongoing ELW and Inline authorial play preserved. No release readiness, authorial freeze or production promotion inferred.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/transfiguration-interface.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  </semanticate:assessment>
+  <semanticate:review-request id="AnamnesisI-ReviewDisposition" inResponseTo="ANAMNESIS-I-001" authority="HumanArchitect">
+    <semanticate:record>Review the completed repository-first documentary recovery and independently observed corrections, and retain the candidate source and meaning correspondence separate from canonical register until the applicable human decision. Existing accepted principles and requirements remain authoritative; implementation details remain scoped observations. Seek explicit disposition of any proposed normative adoption after actual named Astra review, and later conversation enrichment as supplied. No product construction, runtime qualification or release requested in this return.</semanticate:record>
+    <semanticate:record>Anamnesis II/III/IV remain proposed coverage increments. Any future source, algorithm, canonical language or register change and any new runtime witness require their ordinary applicable scope and approval. Record DW-012, DW-013, DW-037, DW-062, DW-063 and fulfilled DW-038 only at their existing authority; no new correction commission follows.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>
