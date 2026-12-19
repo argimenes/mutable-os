@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Witness: ../../../ontology/glossary.md#term-witness.
+     Qualification: ../../../ontology/glossary.md#term-qualification.
+     Architectural Mandate: ../../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="LOGOS-II-EntryGateReturn" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+    inResponseTo="LOGOS-II-001" phase="predecessor-closure">
+  <semanticate:acknowledgement id="LogosII-Receipt" inResponseTo="LOGOS-II-001">
+    <semanticate:authority>On 19 December 2026 the supplied commission LOGOS-II-001 conveys approval of a bounded native architectural expression experiment subject to closure of Logos I. The submitted Execute instruction admits the predecessor-closeout work. The exact supplied commission SHA-256 is b3b7832cdc31d00ace52395e4b87755687c6cbfb83e27c0a7d6b9370c6e87260. Human Approval III for Logos I remains independently reserved by the commission.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/closeout/entry-commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:baseline role="logos-i-approved-design" revision="6906d0739c0f8141917aadb5c92b62c1f802fbbb"/>
+  <semanticate:baseline role="logos-i-frozen-ordinary-source-and-independent-oracle" revision="7d58e3ac17940fa9ec63bf4b05cd48b06ee59833"/>
+  <semanticate:baseline role="logos-i-final-tested-executable" revision="d4c6bf51bef577b8b91962de7471cda29c0b04be"/>
+  <semanticate:baseline role="logos-i-final-measured-evidence" revision="a201f38974f5b4312a0b75adac92267d2d38e1d8"/>
+  <semanticate:baseline role="logos-i-qualification-and-completion-return" revision="42b8b074af8731b8350f9ee614a95f386508d8e6"/>
+  <semanticate:baseline role="accepted-scry-recovery-ii-main" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="stock-scry-recovery-iii-requirements-return" revision="c2b84499ef1790a992a568fbe98cab9f23383a49"/>
+  <semanticate:baseline role="inline-scry-ii-architectural-return" revision="345410a91da67182234eaaaf89ff67ab6e26a2be"/>
+  <semanticate:baseline role="inline-scry-ii-tested-exploratory-source" revision="09dbebf2f4002085f0626af4e29ea9e6825316a6"/>
+  <semanticate:baseline role="inline-scry-ii-observed-evidence" revision="8acf042886e084da93187bf5b1dc76f4664b1813"/>
+
+  <semanticate:interpretation id="LogosII-EntryReading" inResponseTo="LogosII-EntryGate">
+    <semanticate:meaning>The first authorised action is the closeout of the predecessor experiment. We have an independently examined retrieval specimen, its exact source and evidence, and the candid recommendation to retain those results and retire the present construction increment. The separately named Astra review and explicit Human Approval III are still required. After those decisions are recorded, investigate whether selectively composing new symbolic architectural propositions during genuine Scry work improves understanding and communication. Formalisation is discretionary and the engineering decisions retain their existing gates.</semanticate:meaning>
+    <semanticate:record>Established on inspection: remote experiment/logos-i points to the exact completion return; review/logos-i-design points to the approved design. The local checkout is clean and corresponds to the published return. The published Logos branches, tags, local Git history and GitHub pull-request listing for experiment/logos-i show no subsequent Astra review or Human Approval III. The completion return and final independently acting Codex reader expressly reserve both named Astra identity and human acceptance. The new commission expressly reserves closure. No separate Astra channel or verified identity is exposed to this invocation; the existing Semanticate handoff below facilitates the review through the Architectural Assistant.</semanticate:record>
+    <semanticate:record>Established Scry status: remote main remains the accepted Phase II integration, Phase III stock requirements branch remains c2b84499ef1790a992a568fbe98cab9f23383a49, and the Inline Scry II architectural and experimental branches remain 345410a91da67182234eaaaf89ff67ab6e26a2be and 8acf042886e084da93187bf5b1dc76f4664b1813 respectively. Inline II returned for authorial play and subsequent production design/canonical dispositions. No new Scry construction authority is inferred from these branches or LOGOS-II-001.</semanticate:record>
+  </semanticate:interpretation>
+
+  <semanticate:assessment id="LogosI-AlreadyDelivered" disposition="already-satisfied" inResponseTo="LogosII-EntryGate">
+    <semanticate:obligation>Preserve the complete predecessor evidence, bounded retrieval experiment and actual corrections for the outstanding review.</semanticate:obligation>
+    <semanticate:basis>Exact qualification and completion return 42b8b074af8731b8350f9ee614a95f386508d8e6 records ten partial correspondences, thirteen independent associations, fourteen passing controls and the independent reader's resolved material findings, including prior adverse evidence. The actual final tested executable and measured evidence retain their separate pins. Repeated primary retrieval was faster and smaller on the curated corpus, while fresh follow-up timing was mixed/adverse, resident footprint rose and direct discovery covered ten of 38 answer-bearing units. Setup and maintenance costs were appreciable. This supports retaining the experimental record and retiring the current construction increment pending justified later authority.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/qualification.md"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/completion.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/independent-review-final.smp"/>
+  </semanticate:assessment>
+
+  <semanticate:review-request id="LOGOS-I-AstraCloseoutReview" inResponseTo="LogosI-AstraIndependentReview" authority="Astra">
+    <semanticate:scope>Architectural Assistant, convey this source-first independent review request to the separately named Astra reviewer. The seven original corpus paths and exact commits below delimit the comparison. Review their actual meaning and scope, preferably before comparing with the frozen independent assessment and prototype outputs; record review order and any prior exposure. Assess whether the final corrected expression and standoff associations preserve conditions, modality, authority, uncertainty, completeness and witness limitations. Review the preserved initial/revised deficiencies and exact final executable against the approved design, including complete record/context, role-specific evidence pins and named target verification. Assess discovery omissions, comparative economics and the effect on the actual scoped Scry decision. Distinguish source-established obligations, observed outcomes, partiality, confirmed defects and proposals. Return a source-linked Semanticate assessment of the bounded result and retain/retire recommendation; identify any material residual findings requiring disposition. This is an architectural review request within the original authorised scope; it commissions no software construction, extra Scry witness or new experimental extension.</semanticate:scope>
+    <semanticate:record>Original sources at accepted main 2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85 (four files):
+      metamorphosis/semantica/revisions/persistence-iia.xml;
+      metamorphosis/semantica/revisions/emergence-iib-final.xml;
+      metamorphosis/semantica/revisions/resident-gateways-symbiosis-i.xml;
+      metamorphosis/verification/scry-recovery-ii/acceptance.md.</semanticate:record>
+    <semanticate:record>Original sources at Inline II architectural return 345410a91da67182234eaaaf89ff67ab6e26a2be (two files):
+      metamorphosis/semanticon/instruments/inline-scry/intent.md;
+      metamorphosis/semanticon/architecture/contextual-defensive-proportionality.md.</semanticate:record>
+    <semanticate:record>Original observation at Inline II exploratory evidence 8acf042886e084da93187bf5b1dc76f4664b1813 (one file):
+      metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md.
+      The actual Inline tested source is 09dbebf2f4002085f0626af4e29ea9e6825316a6. Read durable source pins and scopes before the Logos evidence.</semanticate:record>
+    <semanticate:record>Review packet: original design 6906d0739c0f8141917aadb5c92b62c1f802fbbb; frozen ordinary baseline and independent reader source oracle 7d58e3ac17940fa9ec63bf4b05cd48b06ee59833; final tested executable d4c6bf51bef577b8b91962de7471cda29c0b04be; measured evidence a201f38974f5b4312a0b75adac92267d2d38e1d8; completion and final independent Codex assessment 42b8b074af8731b8350f9ee614a95f386508d8e6. All are reachable on the published experiment/logos-i branch. Prior independent reader findings were genuine and resolved; their attribution remains IndependentReader rather than an assumed Astra identity.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/design.md"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/baseline/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/baseline/independent-source.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/specimen/obligations.sexp"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/specimen/mappings.json"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/query.py"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/independent-review-initial.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/independent-review-revised.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/independent-review-final.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/final/provenance.json"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/final/checks.json"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/final/discovery-comparison.json"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/evidence/final/comparison.json"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/qualification.md"/>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/completion.smp"/>
+  </semanticate:review-request>
+
+  <semanticate:proposal id="LogosI-RetainAndRetire" inResponseTo="LogosII-EntryGate">
+    <semanticate:outcome>Retain the exact experimental branch history and source, executable, evidence and review pins, including adverse results and independent corrections. Close the present Logos I construction increment and defer any later expansion to a separately justified and authorised decision. This proposal requests acceptance of the bounded experimental record; production adoption, consolidation, tagging and runtime integration require their own authority.</semanticate:outcome>
+    <semanticate:record>DW-059 records possible future mapping continuity investigation at its own gate. DW-057 and DW-058 retain independent Scry work. The existing proposed disposition does not confer further authority.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:review-request id="LOGOS-I-ClosureApprovalIII" inResponseTo="LogosI-RetainAndRetire" authority="HumanArchitect">
+    <semanticate:scope>Once Astra's independently attributed review is conveyed and material findings, if any, have been resolved or dispositioned, decide explicitly whether to grant Human Approval III of Logos I's exact final specimen and evidence at the pins above and close the experiment with the retain-and-retire disposition. Convey the decision in Semanticate. Logos II's authoring micro-plan and any native authoring specimen become eligible only upon recorded closure of the predecessor under LOGOS-II-001.</semanticate:scope>
+  </semanticate:review-request>
+  <semanticate:reservation id="LogosII-EntryPending" owner="HumanArchitect">Predecessor closeout is the present authorised increment. The separately named review and Human Approval III are outstanding in the inspected material. No Logos II authoring specimen or construction is begun. The independent Scry branches and their actual gates retain their authority.</semanticate:reservation>
+</semanticate:response>
