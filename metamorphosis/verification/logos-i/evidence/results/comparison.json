@@ -1,0 +1,543 @@
+{
+  "environment": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.0a5 (v3.12.0a5:3c67ec394f, Feb  7 2023, 09:20:29) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "note": "fresh process does not establish cold filesystem; initial ordinary baseline already frozen",
+  "runs": [
+    {
+      "name": "initial",
+      "question": "primary",
+      "workflow": "ordinary",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "ordinary.py",
+        "primary"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 156.047167,
+      "stdout_bytes": 170703,
+      "stdout_sha256": "dcd3340e87d7b5f67d891990477a8a8711df7b02d1426062ede8d4e199b32c4b",
+      "semantic_output_sha256": "9e9ea826d52a9794800aeaaeb273fce8120861632a69aaab730e61516dbab2ec",
+      "darwin_max_rss_bytes": 17891328,
+      "raw_resource_receipt": "        0.15 real         0.11 user         0.03 sys\n            17891328  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6150  page reclaims\n                  27  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  10  voluntary context switches\n                 137  involuntary context switches\n           283037904  instructions retired\n           102911206  cycles elapsed\n            10453472  peak memory footprint\n",
+      "work": {
+        "source_context_bytes": 167375,
+        "git_processes": 3,
+        "search_ms": 99.903875
+      }
+    },
+    {
+      "name": "initial",
+      "question": "primary",
+      "workflow": "symbolic",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "query.py",
+        "find",
+        "--match",
+        "condition=uncertain-acknowledgement",
+        "--match",
+        "condition=source-withdrawn"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 103.017042,
+      "stdout_bytes": 33556,
+      "stdout_sha256": "7de274c848bb5512551966ecb85c9e58803939d1411075e60befb6a646d1ec49",
+      "semantic_output_sha256": "18ede8d6b96ac0fa72b4532a8c3e7568dc1c7cd54d08ff7910b1991babaaa451",
+      "darwin_max_rss_bytes": 22577152,
+      "raw_resource_receipt": "        0.09 real         0.07 user         0.02 sys\n            22577152  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4105  page reclaims\n                   8  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   2  voluntary context switches\n                  42  involuntary context switches\n           430536101  instructions retired\n           152345053  cycles elapsed\n            14041616  peak memory footprint\n",
+      "work": {
+        "expression_bytes_read": 6405,
+        "mapping_bytes_read": 20760,
+        "source_bytes_read": 130872,
+        "git_batch_processes": 1,
+        "source_files_read": 7,
+        "clauses_parsed": 23,
+        "associations_checked": 13,
+        "matches": 7,
+        "source_excerpt_bytes": 4759,
+        "source_context_bytes": 12068,
+        "parse_ms": 0.799625,
+        "mapping_decode_ms": 0.148666,
+        "git_read_ms": 20.397917,
+        "validation_ms": 2.447,
+        "clauses_visited_for_match": 23,
+        "match_and_join_ms": 0.123083,
+        "total_before_output_ms": 24.101375,
+        "records_matched": [
+          "logos:is26",
+          "logos:l2-4",
+          "logos:uncertain-mutation-continuity",
+          "logos:workstation-acceptance"
+        ],
+        "sources_matched": [
+          "assertion:UncertainMutationContinuity",
+          "inline-scry-ii:L2-4",
+          "inline-scry:IS-26",
+          "scry-workstation:accepted-scope"
+        ]
+      }
+    },
+    {
+      "name": "alternating-1",
+      "question": "primary",
+      "workflow": "symbolic",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "query.py",
+        "find",
+        "--match",
+        "condition=uncertain-acknowledgement",
+        "--match",
+        "condition=source-withdrawn"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 101.638083,
+      "stdout_bytes": 33559,
+      "stdout_sha256": "75bd4d8ef9e116fb25619b898667f37bc6f6196ce983d73524c8a1834038f9da",
+      "semantic_output_sha256": "18ede8d6b96ac0fa72b4532a8c3e7568dc1c7cd54d08ff7910b1991babaaa451",
+      "darwin_max_rss_bytes": 22347776,
+      "raw_resource_receipt": "        0.09 real         0.07 user         0.02 sys\n            22347776  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4082  page reclaims\n                   8  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   2  voluntary context switches\n                  37  involuntary context switches\n           430407102  instructions retired\n           150159696  cycles elapsed\n            13795832  peak memory footprint\n",
+      "work": {
+        "expression_bytes_read": 6405,
+        "mapping_bytes_read": 20760,
+        "source_bytes_read": 130872,
+        "git_batch_processes": 1,
+        "source_files_read": 7,
+        "clauses_parsed": 23,
+        "associations_checked": 13,
+        "matches": 7,
+        "source_excerpt_bytes": 4759,
+        "source_context_bytes": 12068,
+        "parse_ms": 0.818042,
+        "mapping_decode_ms": 0.148208,
+        "git_read_ms": 20.368708,
+        "validation_ms": 2.463708,
+        "clauses_visited_for_match": 23,
+        "match_and_join_ms": 0.120875,
+        "total_before_output_ms": 24.058625,
+        "records_matched": [
+          "logos:is26",
+          "logos:l2-4",
+          "logos:uncertain-mutation-continuity",
+          "logos:workstation-acceptance"
+        ],
+        "sources_matched": [
+          "assertion:UncertainMutationContinuity",
+          "inline-scry-ii:L2-4",
+          "inline-scry:IS-26",
+          "scry-workstation:accepted-scope"
+        ]
+      }
+    },
+    {
+      "name": "alternating-1",
+      "question": "primary",
+      "workflow": "ordinary",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "ordinary.py",
+        "primary"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 152.317625,
+      "stdout_bytes": 170705,
+      "stdout_sha256": "4849a312729240ef7d5cd74d286b11010b15f30aa6a9872071703a9784c227f6",
+      "semantic_output_sha256": "9e9ea826d52a9794800aeaaeb273fce8120861632a69aaab730e61516dbab2ec",
+      "darwin_max_rss_bytes": 17973248,
+      "raw_resource_receipt": "        0.14 real         0.11 user         0.03 sys\n            17973248  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6160  page reclaims\n                  24  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   8  voluntary context switches\n                 128  involuntary context switches\n           282367123  instructions retired\n           103825287  cycles elapsed\n            10535392  peak memory footprint\n",
+      "work": {
+        "source_context_bytes": 167375,
+        "git_processes": 3,
+        "search_ms": 96.996958
+      }
+    },
+    {
+      "name": "alternating-2",
+      "question": "primary",
+      "workflow": "ordinary",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "ordinary.py",
+        "primary"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 154.966625,
+      "stdout_bytes": 170703,
+      "stdout_sha256": "655dbfad19e00418c0b27d5d0234031d7ed7740c3202b52b83cc507adb0dfc00",
+      "semantic_output_sha256": "9e9ea826d52a9794800aeaaeb273fce8120861632a69aaab730e61516dbab2ec",
+      "darwin_max_rss_bytes": 17809408,
+      "raw_resource_receipt": "        0.15 real         0.11 user         0.03 sys\n            17809408  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6183  page reclaims\n                  24  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   7  voluntary context switches\n                 199  involuntary context switches\n           282262590  instructions retired\n           103949997  cycles elapsed\n            10338736  peak memory footprint\n",
+      "work": {
+        "source_context_bytes": 167375,
+        "git_processes": 3,
+        "search_ms": 99.142792
+      }
+    },
+    {
+      "name": "alternating-2",
+      "question": "primary",
+      "workflow": "symbolic",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "query.py",
+        "find",
+        "--match",
+        "condition=uncertain-acknowledgement",
+        "--match",
+        "condition=source-withdrawn"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 102.4235,
+      "stdout_bytes": 33559,
+      "stdout_sha256": "0419e4ffea391be75d16c04304648415b23654eb2eda3354f048da298246dac3",
+      "semantic_output_sha256": "18ede8d6b96ac0fa72b4532a8c3e7568dc1c7cd54d08ff7910b1991babaaa451",
+      "darwin_max_rss_bytes": 22446080,
+      "raw_resource_receipt": "        0.09 real         0.07 user         0.02 sys\n            22446080  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4053  page reclaims\n                   8  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   2  voluntary context switches\n                  37  involuntary context switches\n           429472088  instructions retired\n           149778761  cycles elapsed\n            13844912  peak memory footprint\n",
+      "work": {
+        "expression_bytes_read": 6405,
+        "mapping_bytes_read": 20760,
+        "source_bytes_read": 130872,
+        "git_batch_processes": 1,
+        "source_files_read": 7,
+        "clauses_parsed": 23,
+        "associations_checked": 13,
+        "matches": 7,
+        "source_excerpt_bytes": 4759,
+        "source_context_bytes": 12068,
+        "parse_ms": 0.814166,
+        "mapping_decode_ms": 0.143708,
+        "git_read_ms": 20.767167,
+        "validation_ms": 2.489292,
+        "clauses_visited_for_match": 23,
+        "match_and_join_ms": 0.125583,
+        "total_before_output_ms": 24.469959,
+        "records_matched": [
+          "logos:is26",
+          "logos:l2-4",
+          "logos:uncertain-mutation-continuity",
+          "logos:workstation-acceptance"
+        ],
+        "sources_matched": [
+          "assertion:UncertainMutationContinuity",
+          "inline-scry-ii:L2-4",
+          "inline-scry:IS-26",
+          "scry-workstation:accepted-scope"
+        ]
+      }
+    },
+    {
+      "name": "alternating-3",
+      "question": "primary",
+      "workflow": "symbolic",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "query.py",
+        "find",
+        "--match",
+        "condition=uncertain-acknowledgement",
+        "--match",
+        "condition=source-withdrawn"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 102.020292,
+      "stdout_bytes": 33558,
+      "stdout_sha256": "cbc05312d2023cf41454de4c242ba90d41ed43b2817198f1a16d28d85ee75911",
+      "semantic_output_sha256": "18ede8d6b96ac0fa72b4532a8c3e7568dc1c7cd54d08ff7910b1991babaaa451",
+      "darwin_max_rss_bytes": 22200320,
+      "raw_resource_receipt": "        0.09 real         0.07 user         0.02 sys\n            22200320  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4047  page reclaims\n                   8  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   1  voluntary context switches\n                  34  involuntary context switches\n           429827282  instructions retired\n           150577291  cycles elapsed\n            13599152  peak memory footprint\n",
+      "work": {
+        "expression_bytes_read": 6405,
+        "mapping_bytes_read": 20760,
+        "source_bytes_read": 130872,
+        "git_batch_processes": 1,
+        "source_files_read": 7,
+        "clauses_parsed": 23,
+        "associations_checked": 13,
+        "matches": 7,
+        "source_excerpt_bytes": 4759,
+        "source_context_bytes": 12068,
+        "parse_ms": 0.792958,
+        "mapping_decode_ms": 0.147042,
+        "git_read_ms": 20.434708,
+        "validation_ms": 2.464083,
+        "clauses_visited_for_match": 23,
+        "match_and_join_ms": 0.128459,
+        "total_before_output_ms": 24.10225,
+        "records_matched": [
+          "logos:is26",
+          "logos:l2-4",
+          "logos:uncertain-mutation-continuity",
+          "logos:workstation-acceptance"
+        ],
+        "sources_matched": [
+          "assertion:UncertainMutationContinuity",
+          "inline-scry-ii:L2-4",
+          "inline-scry:IS-26",
+          "scry-workstation:accepted-scope"
+        ]
+      }
+    },
+    {
+      "name": "alternating-3",
+      "question": "primary",
+      "workflow": "ordinary",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "ordinary.py",
+        "primary"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 152.61875,
+      "stdout_bytes": 170702,
+      "stdout_sha256": "e94bcb280851b27f8feba15b82797dadd1f489fb4fcdba0f1506e31cf76311e9",
+      "semantic_output_sha256": "9e9ea826d52a9794800aeaaeb273fce8120861632a69aaab730e61516dbab2ec",
+      "darwin_max_rss_bytes": 18268160,
+      "raw_resource_receipt": "        0.14 real         0.11 user         0.03 sys\n            18268160  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6158  page reclaims\n                  24  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   7  voluntary context switches\n                 128  involuntary context switches\n           282677768  instructions retired\n           103931103  cycles elapsed\n            10879528  peak memory footprint\n",
+      "work": {
+        "source_context_bytes": 167375,
+        "git_processes": 3,
+        "search_ms": 97.238
+      }
+    },
+    {
+      "name": "follow-up",
+      "question": "authority",
+      "workflow": "ordinary",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "ordinary.py",
+        "authority"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 132.873916,
+      "stdout_bytes": 198430,
+      "stdout_sha256": "bfa77124a23ac62573d854010f085069170cbac0623135cfbf2ba8bf86c69a26",
+      "semantic_output_sha256": "cf394e6ef308f8c58e98a5968b3f536db98759e68f823dd7d647e5064b720a5f",
+      "darwin_max_rss_bytes": 18006016,
+      "raw_resource_receipt": "        0.12 real         0.09 user         0.03 sys\n            18006016  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6044  page reclaims\n                  24  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   9  voluntary context switches\n                 141  involuntary context switches\n           283501845  instructions retired\n           103206918  cycles elapsed\n            10568160  peak memory footprint\n",
+      "work": {
+        "source_context_bytes": 195040,
+        "git_processes": 3,
+        "search_ms": 77.545125
+      }
+    },
+    {
+      "name": "follow-up",
+      "question": "authority",
+      "workflow": "symbolic",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "query.py",
+        "find",
+        "--match",
+        "guard=owner-grant",
+        "--match",
+        "guard=exact-intended-extent",
+        "--match",
+        "guard=exact-native-source",
+        "--match",
+        "guard=fresh-confirmation",
+        "--match",
+        "scope=proportionality-review"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 106.982167,
+      "stdout_bytes": 52500,
+      "stdout_sha256": "498cce69379e39fa62e02e502eafd3438276477ec841a5a682048ce5fe1263a1",
+      "semantic_output_sha256": "e13ee54a8d9ad400208c9331faef4122ada6bc35f6083e56f5a51f6a40dddd67",
+      "darwin_max_rss_bytes": 22380544,
+      "raw_resource_receipt": "        0.10 real         0.07 user         0.02 sys\n            22380544  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4087  page reclaims\n                   8  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   2  voluntary context switches\n                  61  involuntary context switches\n           432593867  instructions retired\n           152109190  cycles elapsed\n            13795784  peak memory footprint\n",
+      "work": {
+        "expression_bytes_read": 6405,
+        "mapping_bytes_read": 20760,
+        "source_bytes_read": 130872,
+        "git_batch_processes": 1,
+        "source_files_read": 7,
+        "clauses_parsed": 23,
+        "associations_checked": 13,
+        "matches": 9,
+        "source_excerpt_bytes": 6581,
+        "source_context_bytes": 25590,
+        "parse_ms": 0.833792,
+        "mapping_decode_ms": 0.153209,
+        "git_read_ms": 24.397875,
+        "validation_ms": 2.457333,
+        "clauses_visited_for_match": 23,
+        "match_and_join_ms": 0.13,
+        "total_before_output_ms": 28.377,
+        "records_matched": [
+          "logos:faithful-reference-authorship",
+          "logos:gateway-participation-authority",
+          "logos:is25",
+          "logos:is26",
+          "logos:proportionality-proposal",
+          "logos:workstation-acceptance"
+        ],
+        "sources_matched": [
+          "assertion:FaithfulReferenceAuthorship",
+          "assertion:GatewayParticipationAuthority",
+          "inline-scry:IS-25",
+          "inline-scry:IS-26",
+          "scry-workstation:accepted-scope",
+          "semanticon:ContextualDefensiveProportionality"
+        ]
+      }
+    },
+    {
+      "name": "follow-up",
+      "question": "persistence",
+      "workflow": "symbolic",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "query.py",
+        "find",
+        "--match",
+        "outcome=independent-document-validity-edit-save",
+        "--match",
+        "outcome=preserve-authored-reference",
+        "--match",
+        "outcome=preserve-committed-property-validity",
+        "--match",
+        "outcome=native-only-undo-redo",
+        "--match",
+        "observation=native-only-undo-redo"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 103.41675,
+      "stdout_bytes": 33308,
+      "stdout_sha256": "3548408501401a2c1471d51f1db1f21c4b7401f53a1c34eae649eb41154321b1",
+      "semantic_output_sha256": "3403ed4c5e688b888bb0b3ce02c5a73ff2fc1018b3fc67c68c5a746bd71742d5",
+      "darwin_max_rss_bytes": 22593536,
+      "raw_resource_receipt": "        0.09 real         0.07 user         0.02 sys\n            22593536  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                4094  page reclaims\n                   8  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   1  voluntary context switches\n                  55  involuntary context switches\n           431963601  instructions retired\n           151848678  cycles elapsed\n            13992368  peak memory footprint\n",
+      "work": {
+        "expression_bytes_read": 6405,
+        "mapping_bytes_read": 20760,
+        "source_bytes_read": 130872,
+        "git_batch_processes": 1,
+        "source_files_read": 7,
+        "clauses_parsed": 23,
+        "associations_checked": 13,
+        "matches": 5,
+        "source_excerpt_bytes": 5299,
+        "source_context_bytes": 12918,
+        "parse_ms": 0.79725,
+        "mapping_decode_ms": 0.147625,
+        "git_read_ms": 20.936875,
+        "validation_ms": 2.441166,
+        "clauses_visited_for_match": 23,
+        "match_and_join_ms": 0.113875,
+        "total_before_output_ms": 24.576167,
+        "records_matched": [
+          "logos:document-referential-independence",
+          "logos:faithful-reference-authorship",
+          "logos:is25",
+          "logos:is26",
+          "logos:l2-5"
+        ],
+        "sources_matched": [
+          "assertion:DocumentReferentialIndependence",
+          "assertion:FaithfulReferenceAuthorship",
+          "inline-scry-ii:L2-5",
+          "inline-scry:IS-25",
+          "inline-scry:IS-26"
+        ]
+      }
+    },
+    {
+      "name": "follow-up",
+      "question": "persistence",
+      "workflow": "ordinary",
+      "command": [
+        "/usr/bin/time",
+        "-l",
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-B",
+        "ordinary.py",
+        "persistence"
+      ],
+      "returncode": 0,
+      "external_wall_ms": 131.893458,
+      "stdout_bytes": 207137,
+      "stdout_sha256": "7ad3cb073b0b254d40ea148f995b455f1efc2c9123d765dac0e5a43379380278",
+      "semantic_output_sha256": "f291e2da71fdb891800b655240763a03b562848697e7fb6ec33c29d2a1d39a88",
+      "darwin_max_rss_bytes": 18595840,
+      "raw_resource_receipt": "        0.12 real         0.09 user         0.03 sys\n            18595840  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                6065  page reclaims\n                  24  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   8  voluntary context switches\n                 161  involuntary context switches\n           284093409  instructions retired\n           106258284  cycles elapsed\n            11207208  peak memory footprint\n",
+      "work": {
+        "source_context_bytes": 203734,
+        "git_processes": 3,
+        "search_ms": 74.748125
+      }
+    }
+  ],
+  "warm_follow_up": {
+    "method": "single in-process observation per topic; distinct admitted snapshots; Python regex on original lines versus field/atom matching and source join; includes JSON encoding",
+    "ordinary_snapshot_setup_ms": 20.33825,
+    "symbolic_admission_setup_ms": 23.690666,
+    "results": [
+      {
+        "question": "authority",
+        "ordinary_ms_with_json": 9.710209,
+        "ordinary_json_bytes": 205570,
+        "ordinary_source_lines": 856,
+        "symbolic_ms_with_json": 0.439667,
+        "symbolic_json_bytes": 49231,
+        "symbolic_records": [
+          "logos:faithful-reference-authorship",
+          "logos:gateway-participation-authority",
+          "logos:is25",
+          "logos:is26",
+          "logos:proportionality-proposal",
+          "logos:workstation-acceptance"
+        ]
+      },
+      {
+        "question": "persistence",
+        "ordinary_ms_with_json": 9.598417,
+        "ordinary_json_bytes": 215956,
+        "ordinary_source_lines": 1004,
+        "symbolic_ms_with_json": 0.306625,
+        "symbolic_json_bytes": 30887,
+        "symbolic_records": [
+          "logos:document-referential-independence",
+          "logos:faithful-reference-authorship",
+          "logos:is25",
+          "logos:is26",
+          "logos:l2-5"
+        ]
+      }
+    ]
+  }
+}

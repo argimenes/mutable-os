@@ -1,0 +1,408 @@
+{
+  "admission": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 7,
+    "records_parsed": 10,
+    "clauses_parsed": 23,
+    "associations_declared": 13,
+    "associations_verified": 13,
+    "unmapped_records": [],
+    "file_errors": {},
+    "source_errors": {},
+    "association_errors": [],
+    "coverage_complete": false
+  },
+  "reciprocal_and_shared_target": {
+    "target_associations": [
+      {
+        "id": "logos-map:is26",
+        "relation": "correspondence",
+        "target": {
+          "record": "logos:is26",
+          "extent": {
+            "start": 3154,
+            "end": 4636,
+            "sha256": "0410bdd0bc17af0c9d2ced6d34dcb5a36fb89a6cbbc6ee6360eb8f71cc0bdafc"
+          }
+        },
+        "disposition": "partial",
+        "rationale": "Represents distinct admission, same-operation retry, independent confirmed receipt, fresh explicit Link, native failure, native changed receipt and manual Save. Original exact source/epoch and valid term, brief refusal and session effects are reviewed in prose.",
+        "source": "inline-scry:IS-26",
+        "status": "verified-bytes-and-identities"
+      },
+      {
+        "id": "logos-map:is26-retry-correspondence",
+        "relation": "correspondence",
+        "target": {
+          "record": "logos:is26",
+          "extent": {
+            "start": 3478,
+            "end": 3680,
+            "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+          },
+          "clause": "uncertain-retry"
+        },
+        "disposition": "partial",
+        "rationale": "Selected constituent maps to the uncertainty and same-operation retry portion of IS-26; the surrounding decision supplies eligibility and native-action conditions.",
+        "source": "inline-scry:IS-26",
+        "status": "verified-bytes-and-identities"
+      },
+      {
+        "id": "logos-map:is26-retry-observed-support",
+        "relation": "annotation",
+        "target": {
+          "record": "logos:is26",
+          "extent": {
+            "start": 3478,
+            "end": 3680,
+            "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+          },
+          "clause": "uncertain-retry"
+        },
+        "disposition": "partial",
+        "rationale": "Independent semantic annotation records scoped witness support for equivalent retry. Original L2-4 row and context are returned; this edge is not proof of every retry or authority case.",
+        "annotation_kind": "witness-support",
+        "source": "inline-scry-ii:L2-4",
+        "status": "verified-bytes-and-identities"
+      },
+      {
+        "id": "logos-map:is26-retry-review-limitation",
+        "relation": "annotation",
+        "target": {
+          "record": "logos:is26",
+          "extent": {
+            "start": 3478,
+            "end": 3680,
+            "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+          },
+          "clause": "uncertain-retry"
+        },
+        "disposition": "derived",
+        "rationale": "Independent annotation records the need to retain unknown acknowledgement versus definitive failure, precommit refusal and independent native action. The partial expression alone cannot settle the whole authority boundary.",
+        "annotation_kind": "review-limitation",
+        "status": "verified-bytes-and-identities"
+      }
+    ],
+    "reciprocal_targets": [
+      [
+        "logos:is26",
+        null
+      ],
+      [
+        "logos:is26",
+        "uncertain-retry"
+      ]
+    ],
+    "source_identities": [
+      "inline-scry:IS-26",
+      "inline-scry-ii:L2-4"
+    ],
+    "artifact_digest": "b546e66e7dd765b7addae3039d98c5347b87c9574a9dfc3e6e3271ce65663ffd"
+  },
+  "annotation_withdrawal_copy": {
+    "remaining": [
+      "logos-map:is26",
+      "logos-map:is26-retry-correspondence",
+      "logos-map:is26-retry-review-limitation"
+    ],
+    "artifact_digest_unchanged": "b546e66e7dd765b7addae3039d98c5347b87c9574a9dfc3e6e3271ce65663ffd"
+  },
+  "source_revision_mismatch": {
+    "requested": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+    "status": "unresolved-or-partial",
+    "association_statuses": {
+      "logos-map:is26": "stale-requested-revision; historical-pin-only",
+      "logos-map:is26-retry-correspondence": "stale-requested-revision; historical-pin-only"
+    }
+  },
+  "moved_artifact_copy": {
+    "parsed_records": 10,
+    "verified_associations": 0,
+    "unresolved": [
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review",
+      "target artifact revision/digest mismatch; reattachment needs review"
+    ]
+  },
+  "ambiguous_target_copy": "invalid or duplicate qualified record identity",
+  "different_source_marker_copy": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 7,
+    "records_parsed": 10,
+    "clauses_parsed": 23,
+    "associations_declared": 13,
+    "associations_verified": 11,
+    "unmapped_records": [
+      "logos:is26"
+    ],
+    "file_errors": {},
+    "source_errors": {
+      "inline-scry:IS-26": "Markdown identity and declared marker mismatch"
+    },
+    "association_errors": [
+      {
+        "id": "logos-map:is26",
+        "status": "unresolved",
+        "reason": "source endpoint unavailable: inline-scry:IS-26",
+        "association": {
+          "id": "logos-map:is26",
+          "relation": "correspondence",
+          "target": {
+            "record": "logos:is26",
+            "extent": {
+              "start": 3154,
+              "end": 4636,
+              "sha256": "0410bdd0bc17af0c9d2ced6d34dcb5a36fb89a6cbbc6ee6360eb8f71cc0bdafc"
+            }
+          },
+          "disposition": "partial",
+          "rationale": "Represents distinct admission, same-operation retry, independent confirmed receipt, fresh explicit Link, native failure, native changed receipt and manual Save. Original exact source/epoch and valid term, brief refusal and session effects are reviewed in prose.",
+          "source": "inline-scry:IS-26"
+        }
+      },
+      {
+        "id": "logos-map:is26-retry-correspondence",
+        "status": "unresolved",
+        "reason": "source endpoint unavailable: inline-scry:IS-26",
+        "association": {
+          "id": "logos-map:is26-retry-correspondence",
+          "relation": "correspondence",
+          "target": {
+            "record": "logos:is26",
+            "extent": {
+              "start": 3478,
+              "end": 3680,
+              "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+            },
+            "clause": "uncertain-retry"
+          },
+          "disposition": "partial",
+          "rationale": "Selected constituent maps to the uncertainty and same-operation retry portion of IS-26; the surrounding decision supplies eligibility and native-action conditions.",
+          "source": "inline-scry:IS-26"
+        }
+      }
+    ],
+    "coverage_complete": false
+  },
+  "source_provenance_mismatch_copy": {
+    "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+    "source_files_expected": 7,
+    "source_files_verified": 6,
+    "records_parsed": 10,
+    "clauses_parsed": 23,
+    "associations_declared": 13,
+    "associations_verified": 10,
+    "unmapped_records": [
+      "logos:is25",
+      "logos:is26"
+    ],
+    "file_errors": {
+      "metamorphosis/semanticon/instruments/inline-scry/intent.md": "pinned source revision or file digest mismatch"
+    },
+    "source_errors": {
+      "inline-scry:IS-25": "source endpoint revision is unadmitted",
+      "inline-scry:IS-26": "source endpoint revision is unadmitted"
+    },
+    "association_errors": [
+      {
+        "id": "logos-map:is25",
+        "status": "unresolved",
+        "reason": "source endpoint unavailable: inline-scry:IS-25",
+        "association": {
+          "id": "logos-map:is25",
+          "relation": "correspondence",
+          "target": {
+            "record": "logos:is25",
+            "extent": {
+              "start": 2439,
+              "end": 3152,
+              "sha256": "9c7e48d823c467713ed9cd062c22b62df737b0deb0a941e7985b3c850c6bdb85"
+            }
+          },
+          "disposition": "partial",
+          "rationale": "Covers admitted qualified nominee, native lease/range and publisher boundary, known withdrawal, observed name versus exact reread, and referential independence. Exact generations, legal seams, unavailable diagnostics, and decision rationale remain in source.",
+          "source": "inline-scry:IS-25"
+        }
+      },
+      {
+        "id": "logos-map:is26",
+        "status": "unresolved",
+        "reason": "source endpoint unavailable: inline-scry:IS-26",
+        "association": {
+          "id": "logos-map:is26",
+          "relation": "correspondence",
+          "target": {
+            "record": "logos:is26",
+            "extent": {
+              "start": 3154,
+              "end": 4636,
+              "sha256": "0410bdd0bc17af0c9d2ced6d34dcb5a36fb89a6cbbc6ee6360eb8f71cc0bdafc"
+            }
+          },
+          "disposition": "partial",
+          "rationale": "Represents distinct admission, same-operation retry, independent confirmed receipt, fresh explicit Link, native failure, native changed receipt and manual Save. Original exact source/epoch and valid term, brief refusal and session effects are reviewed in prose.",
+          "source": "inline-scry:IS-26"
+        }
+      },
+      {
+        "id": "logos-map:is26-retry-correspondence",
+        "status": "unresolved",
+        "reason": "source endpoint unavailable: inline-scry:IS-26",
+        "association": {
+          "id": "logos-map:is26-retry-correspondence",
+          "relation": "correspondence",
+          "target": {
+            "record": "logos:is26",
+            "extent": {
+              "start": 3478,
+              "end": 3680,
+              "sha256": "2f9971ab43242602a1d3ad65cdae8476d37e2736c31dc5f086c1d6762416ef08"
+            },
+            "clause": "uncertain-retry"
+          },
+          "disposition": "partial",
+          "rationale": "Selected constituent maps to the uncertainty and same-operation retry portion of IS-26; the surrounding decision supplies eligibility and native-action conditions.",
+          "source": "inline-scry:IS-26"
+        }
+      }
+    ],
+    "coverage_complete": false
+  },
+  "negative_fidelity_fixture": {
+    "description": "Intentional omitted native-link-failure clause, no reattachment",
+    "parser_admitted": true,
+    "source_preservation_clause": "native link failure preserves Entity and confirmed receipt",
+    "omitted_raw_bytes": "(clause native-link-failure\n    (scope inline-ii-prototype)\n    (condition native-link-failure)\n    (outcome retain-confirmed-receipt preserve-created-entity))",
+    "verified_associations": 0,
+    "semantic_disposition": "incomplete and stale; source exception not represented"
+  },
+  "unsafe_and_malformed_forms": {
+    "reader_dispatch": "unrecognised expression token at byte 0",
+    "macro_like_unknown_head": "invalid list arity",
+    "unclosed": "unrecognised trailing bytes or unclosed list at byte 6402",
+    "unknown_value": "undeclared field value in logos:unseen/x/condition"
+  },
+  "structural_selection": {
+    "union": [
+      [
+        "logos:uncertain-mutation-continuity",
+        "equivalent-retry",
+        [
+          [
+            "condition",
+            "uncertain-acknowledgement"
+          ]
+        ]
+      ],
+      [
+        "logos:uncertain-mutation-continuity",
+        "retirement-and-uncertainty",
+        [
+          [
+            "condition",
+            "uncertain-acknowledgement"
+          ]
+        ]
+      ],
+      [
+        "logos:workstation-acceptance",
+        "receipt-settlement",
+        [
+          [
+            "condition",
+            "source-withdrawn"
+          ]
+        ]
+      ],
+      [
+        "logos:is26",
+        "uncertain-retry",
+        [
+          [
+            "condition",
+            "uncertain-acknowledgement"
+          ]
+        ]
+      ],
+      [
+        "logos:is26",
+        "source-withdrawal",
+        [
+          [
+            "condition",
+            "source-withdrawn"
+          ]
+        ]
+      ],
+      [
+        "logos:l2-4",
+        "held-response",
+        [
+          [
+            "condition",
+            "source-withdrawn"
+          ]
+        ]
+      ],
+      [
+        "logos:l2-4",
+        "lost-response",
+        [
+          [
+            "condition",
+            "uncertain-acknowledgement"
+          ]
+        ]
+      ]
+    ],
+    "requirement_only": [
+      [
+        "logos:uncertain-mutation-continuity",
+        "equivalent-retry",
+        [
+          [
+            "condition",
+            "uncertain-acknowledgement"
+          ]
+        ]
+      ],
+      [
+        "logos:uncertain-mutation-continuity",
+        "retirement-and-uncertainty",
+        [
+          [
+            "condition",
+            "uncertain-acknowledgement"
+          ]
+        ]
+      ]
+    ],
+    "substring_not_matched": true,
+    "no_match_partial_coverage": {
+      "scope": "seven pinned source files; only selected records formalised; other obligations and evidence may exist",
+      "source_files_expected": 7,
+      "source_files_verified": 7,
+      "records_parsed": 10,
+      "clauses_parsed": 23,
+      "associations_declared": 13,
+      "associations_verified": 13,
+      "unmapped_records": [],
+      "file_errors": {},
+      "source_errors": {},
+      "association_errors": [],
+      "coverage_complete": false
+    }
+  }
+}
