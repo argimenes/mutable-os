@@ -1,0 +1,41 @@
+{
+  "accepted_stock": "2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85",
+  "architectural_brief_and_stock_observation": "d13817b5c3be40a6fabcd9e958afa063ec909e7a",
+  "initial_candidate": "507f82d8cb118f3e833be703fb7b6eec79d56829",
+  "initial_failure_evidence": "44a72d5681db14512d863fbfde75615415f228a0",
+  "tested_candidate": "38491bd048f3f656ce4e917cc2bb4251833fac8f",
+  "source": [
+    {
+      "path": "metamorphosis/chrysalis-i/mutable/providers/scry-workstation.mts",
+      "git_blob": "eb0cada6e5c23646036df3bab3b3f1d353ed0ed2",
+      "sha256": "4b15151560c1c4cc373faa5623c792ea4e2082cedaef162e0b1a4e279edd7324"
+    },
+    {
+      "path": "metamorphosis/chrysalis-i/mutable/style.css",
+      "git_blob": "bc610b88cd9e279bb4be12ae46c44b783f7d6ff6",
+      "sha256": "3c7ff18baceff2074678a8d6414746457924a5a0c29479d4c724b92d955c7054"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/launch.mjs",
+      "git_blob": "fabf3872fcb628056a78219a3a112aac35bc450f",
+      "sha256": "f090eabcb765bc48ac72a7edb385dc92caaa5ab3a6f1dfab08ef8bd449c12bf0"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/seed.mjs",
+      "git_blob": "e559e1eba0e45dc848ec130ca16554e0904d5254",
+      "sha256": "42a201072547e599546c47270db9f09c26beb3023b8e4b5622a4a6391acc8eb2"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/observe.mjs",
+      "git_blob": "2084ae149fc355521e160fbccc18ba054632afe7",
+      "sha256": "963fb6fdbf55db0a4e127ba7009b93b44061c8fa6ea49bd3f4c8ea66bab88ff3"
+    }
+  ],
+  "object_code": {
+    "app.js": "f6f20e6ec45fc6f6043df67fb68e2596a205f448bca961037516093c6a2f377c",
+    "style.css": "3c7ff18baceff2074678a8d6414746457924a5a0c29479d4c724b92d955c7054"
+  },
+  "browser": "159.0.8154.112",
+  "node": "v22.12.0",
+  "saved_native_sha256": "9b43063020f7364926b21d19e3cf68fc784eb7444be90c6e7ef9dea468adb990"
+}

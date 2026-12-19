@@ -1,0 +1,114 @@
+TAP version 13
+# (node:59592) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Graph Gateway checks creation-only grants and expected absence before the writer transport
+ok 1 - Graph Gateway checks creation-only grants and expected absence before the writer transport
+  ---
+  duration_ms: 11.169416
+  ...
+# Subtest: an A→B→A gesture cannot reuse the original exact Entity confirmation
+ok 2 - an A→B→A gesture cannot reuse the original exact Entity confirmation
+  ---
+  duration_ms: 0.796167
+  ...
+# Subtest: settled unconfirmed abandonment releases only matching local recovery
+ok 3 - settled unconfirmed abandonment releases only matching local recovery
+  ---
+  duration_ms: 0.603458
+  ...
+# Subtest: one Scry installation routes two eligible sessions and releases only the closing session
+ok 4 - one Scry installation routes two eligible sessions and releases only the closing session
+  ---
+  duration_ms: 1.492833
+  ...
+# Subtest: live membership projects each admitted header once and retains qualified coverage
+ok 5 - live membership projects each admitted header once and retains qualified coverage
+  ---
+  duration_ms: 0.636791
+  ...
+# Subtest: canonical scope filters before pagination and binds continuation to the SQL observation
+ok 6 - canonical scope filters before pagination and binds continuation to the SQL observation
+  ---
+  duration_ms: 13.1325
+  ...
+# (node:59593) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: replace and annotate publishes the new text and its typed extent as one history unit
+ok 7 - replace and annotate publishes the new text and its typed extent as one history unit
+  ---
+  duration_ms: 51.427625
+  ...
+# Subtest: would-retire replacement refuses both effects and equal wording only installs the typed Property
+ok 8 - would-retire replacement refuses both effects and equal wording only installs the typed Property
+  ---
+  duration_ms: 3.597917
+  ...
+# Subtest: atomic replacement rechecks the capture epoch and occurrence after the target grant
+ok 9 - atomic replacement rechecks the capture epoch and occurrence after the target grant
+  ---
+  duration_ms: 8.976041
+  ...
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 10 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 17.39925
+  ...
+# Subtest: legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+ok 11 - legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+  ---
+  duration_ms: 5.44725
+  ...
+# Subtest: unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+ok 12 - unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+  ---
+  duration_ms: 7.996791
+  ...
+# Subtest: lease grants cover every header target and both sides of reassignment before mutation
+ok 13 - lease grants cover every header target and both sides of reassignment before mutation
+  ---
+  duration_ms: 57.309791
+  ...
+# Subtest: a header update checks and publishes to the same two participants as unrelated saved content grows
+ok 14 - a header update checks and publishes to the same two participants as unrelated saved content grows
+  ---
+  duration_ms: 45.05325
+  ...
+# Subtest: writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+ok 15 - writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+  ---
+  duration_ms: 2.727709
+  ...
+# Subtest: an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+ok 16 - an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+  ---
+  duration_ms: 3.6535
+  ...
+# Subtest: a discontinuous saved header at the numeric limit recovers all admitted segments
+ok 17 - a discontinuous saved header at the numeric limit recovers all admitted segments
+  ---
+  duration_ms: 1.462667
+  ...
+# Subtest: a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+ok 18 - a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+  ---
+  duration_ms: 3.565125
+  ...
+# Subtest: authored Property and Segment ties survive changing runtime handles and repeated captures
+ok 19 - authored Property and Segment ties survive changing runtime handles and repeated captures
+  ---
+  duration_ms: 8.956375
+  ...
+# Subtest: retiring and replaying tied Properties and Segments preserves authored precedence
+ok 20 - retiring and replaying tied Properties and Segments preserves authored precedence
+  ---
+  duration_ms: 1.565166
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1097.072041
