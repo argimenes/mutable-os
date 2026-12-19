@@ -883,7 +883,7 @@ footer {
   gap: 7px;
   align-items: end;
 }
-.scry-passage .scry-toolbar { align-items: end; gap: 7px; }
+.scry-passage .scry-toolbar { align-items: end; gap: 5px; }
 .scry-passage .scry-toolbar .scry-field { flex: 0 1 auto; }
 .scry-passage .scry-toolbar select { min-width: 0; max-width: 100%; padding-block: 4px; }
 .scry-passage .scry-choice {
@@ -1015,15 +1015,15 @@ footer {
   }
   .scry-passage .scry-candidates { flex: 1 1 auto; min-height: 0; scroll-padding-block: 4px; }
   .scry-passage .scry-inspector { overflow: auto; border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--rule); padding-top: 5px; }
-  .scry-passage .scry-choice { padding: 2px 3px; border: 0; gap: 3px; }
-  .scry-passage .scry-choice legend { float: left; padding: 0; margin-inline-end: 4px; line-height: 1.6; }
+  .scry-passage .scry-choice { padding: 0 2px; border: 0; gap: 4px; }
+  .scry-passage .scry-choice legend { float: left; padding: 0; margin-inline-end: 4px; line-height: 1.4; }
   .scry-passage .scry-toolbar .scry-field { display: flex; align-items: center; gap: 3px; }
   .scry-passage .scry-toolbar select { padding: 3px; }
   .scry-passage .scry-selected-summary { padding: 4px 6px; gap: 0; }
   .scry-passage .scry-inspector { gap: 4px; }
   .scry-passage .scry-inspect-actions button { padding: 3px 5px; }
-  .scry-passage .scry-toolbar { gap: 3px 6px; }
-  .scry-passage .scry-search-region { gap: 3px; }
+  .scry-passage .scry-toolbar { gap: 2px 5px; }
+  .scry-passage .scry-search-region { gap: 2px; }
   .scry-passage .scry-creation-actions button { padding-block: 3px; }
   .scry-passage .scry-footer { position: sticky; bottom: 0; z-index: 1; padding-block: 6px; }
 }

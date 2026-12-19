@@ -61,6 +61,8 @@ export interface KnowledgeRecord {
   /** Claim incidences in source order. */ participants?: readonly KnowledgeParticipant[];
   /** Ordered directed Relationship endpoints. */ endpoints?: readonly KnowledgeParticipant[];
   /** Attached Claim evidence records in the returned window. */ evidence?: readonly Readonly<Record<string, unknown>>[];
+  /** Canonical Cabinet insertion date returned only for date-ordered pages; null denotes unknown. */
+  addedUtc?: string | null;
   /** Current canonical revision, independent of connection and Document revisions. */ revision?: number;
   /** A plain writer must preserve range-bearing names and rich descriptions. */
   nameProtected?: boolean;
@@ -93,6 +95,10 @@ export interface KnowledgeQuery {
     field: 'name' | 'alias' | 'name-or-alias';
     /** Match the complete normalized key or a literal normalized substring. */
     match: 'exact' | 'contains';
+    /** Optional canonical ordering dimension. Absent uses the historical family sort. */
+    orderBy?: 'name' | 'created';
+    /** Direction of canonical value ordering; qualified ID breaks ties ascending. */
+    direction?: 'asc' | 'desc';
     /** Optional complete set of admitted local canonical member keys, before count and pagination. */
     members?: readonly KnowledgeTarget[];
     /** Host-issued cursor bound to this query, Graph connection and data revision. */

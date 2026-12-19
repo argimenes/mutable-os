@@ -24,6 +24,7 @@ import type { KnowledgeRecord } from '../knowledge-contracts.mts';
 import { contextualScryKey, openSelectedPassageScry } from './scry-context.mts';
 import { mountAnnotationDial } from './annotation-dial.mts';
 import { adjustScryPassage, readScryPassage } from './scry-source.mts';
+import { observeOpenedLinkText } from './scry-link-text.mts';
 import { observeLiveEntityMembership } from '../document-gateway.mts';
 
 /** Identity-bearing definitions used in both the local toolbar and the menu.
@@ -277,6 +278,12 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                 liveMembership(cabinet) {
                   requireSource();
                   const observation = observeLiveEntityMembership(lease, cabinet, legacyCabinetBound());
+                  requireSource();
+                  return observation;
+                },
+                liveLinkText(cabinet) {
+                  requireSource();
+                  const observation = observeOpenedLinkText(lease, cabinet, legacyCabinetBound());
                   requireSource();
                   return observation;
                 },

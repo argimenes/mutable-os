@@ -29,6 +29,7 @@ function recordFromEntity(row, cabinet) {
     id: row.id, cabinet, target: cabinetKnowledgeTarget(cabinet, 'entities', row.id), name: row.name, type: row.typename ?? undefined,
     description: row.description ?? undefined, deleted: !!row.deletedUtc,
     aliases: row.aliases?.map(alias => alias.name),
+    ...(Object.hasOwn(row, 'addedUtc') ? { addedUtc: row.addedUtc } : {}),
     revision: row.revision, nameProtected: !!row.nameProtected,
     ...(Object.hasOwn(row, 'createdByActorGuid') ? { attribution: {
       createdByActorGuid: row.createdByActorGuid, createdUtc: row.createdUtc,
@@ -136,7 +137,9 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           throw Error('Invalid Knowledge page');
         if (canonical !== undefined) {
           if (!canonical || deleted || offset) throw Error('Invalid canonical Entity page');
-          const { field, match, after } = canonical;
+          const { field, match, after, orderBy, direction } = canonical;
+          if (orderBy !== undefined && !['name', 'created'].includes(orderBy))
+            throw Error('Invalid canonical Entity sort');
           const constraint = canonical.members;
           if (constraint !== undefined && !Array.isArray(constraint)) throw Error('Expected local member keys');
           const members = constraint && [...new Set(constraint.map(target => {
@@ -145,7 +148,7 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
             return historicalGuid(target.id);
           }))].sort();
           const result = foundation.readKnowledge(db => canonicalEntityPage(db, {
-            term, field, match, sort, limit, members, after, connection,
+            term, field, match, sort: orderBy ?? sort, direction, limit, members, after, connection,
           }));
           return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })) };
         }

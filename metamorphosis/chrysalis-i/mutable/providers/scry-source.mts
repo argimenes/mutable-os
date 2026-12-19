@@ -5,6 +5,7 @@
 import { readCharacterStandoff } from '@metamorphosis/chrysalis-i1';
 import type { Editor } from '../../sdk.ts';
 import type { KnowledgeTarget } from '../knowledge-contracts.mts';
+import type { observeOpenedLinkText } from './scry-link-text.mts';
 import type { observeLiveEntityMembership } from '../document-gateway.mts';
 import type { PresentationInspection } from '@metamorphosis/chrysalis-i1/html';
 import type { ContextInstrumentHost } from './context-menu.mts';
@@ -84,6 +85,8 @@ export interface ScrySource {
   adjust(passage: ScryPassage, motion: ScryEdgeMotion): ScryPassage | undefined;
   /** One demand for the current Document's authored reference membership. */
   liveMembership(cabinet: string): ReturnType<typeof observeLiveEntityMembership>;
+  /** Explicit bounded read of actual linked wording in the captured Document. */
+  liveLinkText(cabinet: string): ReturnType<typeof observeOpenedLinkText>;
   /** Withdraw obsolete native authority after an unrelated owner edit. */
   observeWithdrawal(withdraw: () => void): () => void;
   /** Return eligible native focus and restored direction. */

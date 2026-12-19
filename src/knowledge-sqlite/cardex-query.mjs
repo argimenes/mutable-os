@@ -47,9 +47,10 @@ export function compileNativeEntitySearch({ term, deleted }) {
  * matching forms and ordering use one read transaction. A page cursor consumes
  * the exact request and the connection's observed SQL revision. */
 export function canonicalEntityPage(db, request) {
- const {term,field,match,sort,limit,members,after,connection}=request;
+ const {term,field,match,sort,direction='asc',limit,members,after,connection}=request;
  if (!['name', 'alias', 'name-or-alias'].includes(field) ||
-     !['exact', 'contains'].includes(match) || !['name', 'type'].includes(sort))
+     !['exact', 'contains'].includes(match) || !['name', 'type', 'created'].includes(sort) ||
+     !['asc', 'desc'].includes(direction))
    throw Error('Invalid canonical Entity search');
  const phrase=text(term);
  const key=match==='exact'?phrase.normalize('NFKC').toLowerCase():like(phrase);
@@ -72,13 +73,21 @@ export function canonicalEntityPage(db, request) {
    args.push(...forms.map(()=>key));
  }
  const where=conditions.join(' AND ');
- const order=sort==='type'?'e.typename,e.nameKey,e.guid':'e.nameKey,e.guid';
+ // Canonical writers record local insertion in ISO UTC. An absent or
+ // noncanonical legacy timestamp has unknown date-added provenance.
+ // Unknowns sort last in either direction; GUID orders equal values.
+ const addedDate = sort === 'created'
+   ? "CASE WHEN strftime('%Y-%m-%dT%H:%M:%fZ',e.createdUtc)=e.createdUtc THEN e.createdUtc END"
+   : undefined;
+ const order = addedDate ? `addedUtc IS NULL,addedUtc ${direction},e.guid`
+   : sort === 'type' ? `e.typename ${direction},e.nameKey ${direction},e.guid`
+   : `e.nameKey ${direction},e.guid`;
  return db.transaction(()=>{
    // Start the SQLite read snapshot before binding its connection-local stamp.
    db.prepare('SELECT guid FROM Entity LIMIT 1').get();
    // Connection-local change counters are comparable only for this open store.
    const signature=createHash('sha256')
-     .update(JSON.stringify([connection,sqlRevision(db),phrase,field,match,sort,limit]))
+     .update(JSON.stringify([connection,sqlRevision(db),phrase,field,match,sort,direction,limit]))
      .update(ids??'null').digest('hex');
    let offset=0;
    try {
@@ -93,7 +102,7 @@ export function canonicalEntityPage(db, request) {
    }
    const matchingName=name?', e.nameKey '+operator+' AS matchName':'';
    const rows=db.prepare('SELECT e.guid AS id,e.name,e.typename,e.revision,substr(e.description,1,220) AS description'+
-     matchingName+' FROM Entity e WHERE '+where+' ORDER BY '+order+' LIMIT ? OFFSET ?')
+     matchingName+(addedDate ? ', '+addedDate+' AS addedUtc' : '')+' FROM Entity e WHERE '+where+' ORDER BY '+order+' LIMIT ? OFFSET ?')
      .all(...(name?[key]:[]),...args,limit,offset);
    const findAlias=alias?db.prepare('SELECT a.alias AS wording,a.origin FROM Entity e JOIN EntityAlias a '+
      'ON a.entityGuid=e.guid WHERE e.guid=? AND '+aliasMatch+' ORDER BY a.aliasKey,a.guid LIMIT 1'):undefined;
