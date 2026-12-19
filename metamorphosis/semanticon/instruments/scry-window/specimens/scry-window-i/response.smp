@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../../../../ontology/glossary.md#term-occurrence.
+     Qualified identity: ../../../../../ontology/glossary.md#term-qualified-identity.
+     Witness: ../../../../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="SCRY-WINDOW-I-AuthorialReturn" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+    inResponseTo="SCRY-WINDOW-I-001" phase="exploratory-realisation-authorial-play">
+  <semanticate:acknowledgement id="SWI-Received" inResponseTo="SCRY-WINDOW-I-001">
+    <semanticate:authority>The Human Architect's approval conveyed in SCRY-WINDOW-I-001 on 19 December 2026 and submitted Execute instruction authorise the bounded Window I authorial-play specimen and exploratory observations using actual existing capabilities. The supplied commission SHA-256 is f7bf87ff26253e4a8f834c3e7e43afaecfc252b4d0054e22e347720680acb584. This is explicitly exploratory authority with subsequent production approval and qualification gates preserved.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:baseline role="accepted-main-and-peeled-scry-recovery-ii-tag" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="accepted-phase-ii-tested-executable" revision="80118e385f1b6c60910b98d90cf36a4933db4c3f"/>
+  <semanticate:baseline role="accepted-phase-ii-evidence" revision="fec831326c5ee02201aede3a02b193d5656deefb"/>
+  <semanticate:baseline role="stock-phase-iii-requirements-return" revision="c2b84499ef1790a992a568fbe98cab9f23383a49"/>
+  <semanticate:baseline role="inline-scry-ii-architectural-return" revision="345410a91da67182234eaaaf89ff67ab6e26a2be"/>
+  <semanticate:baseline role="inline-scry-ii-tested-source" revision="09dbebf2f4002085f0626af4e29ea9e6825316a6"/>
+  <semanticate:baseline role="inline-scry-ii-observed-evidence" revision="8acf042886e084da93187bf5b1dc76f4664b1813"/>
+  <semanticate:baseline role="logos-i-outstanding-closure-request" revision="8fbb64ef7dcbdc827546d0dad19b68c92baf222d"/>
+  <semanticate:baseline role="window-i-architectural-brief-and-stock-baseline" revision="d13817b5c3be40a6fabcd9e958afa063ec909e7a"/>
+  <semanticate:baseline role="initial-window-i-provisional-source" revision="507f82d8cb118f3e833be703fb7b6eec79d56829"/>
+  <semanticate:baseline role="initial-window-i-compact-refusal-evidence" revision="44a72d5681db14512d863fbfde75615415f228a0"/>
+  <semanticate:baseline role="final-window-i-tested-provisional-source" revision="38491bd048f3f656ce4e917cc2bb4251833fac8f"/>
+  <semanticate:baseline role="final-window-i-actual-observations-and-native-file" revision="a20bb0213e4da24f2c514f84c6a51831c7b869bd"/>
+
+  <semanticate:interpretation id="SWI-Reading" inResponseTo="SWI-Intent">
+    <semanticate:meaning>For a deliberate semantic authoring session, make the existing accepted passage, independently adjustable query, scope and match, candidate, actual exact preferred name and intended action legible. Keep the real existing admitted Window and Workstation. Explore better presentation through dense actual candidate summaries, distinct nomination and exact inspection, a clear source/query following switch, explicit input mode and adaptive stacked compact layout. The Window's deliberate authorial cadence, exact confirmation and change refusal remain its own accepted contract. Inline Scry uses a separately reviewed immediate cadence; shared capability does not transfer authorisation or confirmation semantics.</semanticate:meaning>
+    <semanticate:record>Remote main and peeled scry-recovery-ii remain the accepted integration. The accepted bundle rebuilt byte-for-byte in the separate branch. The prior stock and exploratory Inline evidence remain independently pinned. Inline II authorial play and the candidate proportionality disposition remain outstanding in the inspected published record. Logos II awaits the separately recorded predecessor closure and does not impede this experiment.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/brief.md"/>
+  </semanticate:interpretation>
+
+  <semanticate:assessment id="SWI-Reuse" disposition="already-satisfied" inResponseTo="SWI-ExploratoryRealisation">
+    <semanticate:obligation>Reuse actual accepted Workstation, source, Graph read and narrow writer, independent creation receipt, native authoring and fit/input owners under their existing admission.</semanticate:obligation>
+    <semanticate:basis>The real contextual definition still installs one independent shared recovery owner and registered input provider. It consumes one eligible captured occurrence offer, acquires the existing reader and creation-only capability on explicit action, mounts the ordinary Scry presentation and retires at source withdrawal without discarding an admitted creation receiver. The presentation change does not add an application definition, creator role, receipt ledger, cache, owner or geometry renderer.</semanticate:basis>
+    <semanticate:bind ref="assertion:FaithfulReferenceAuthorship"/>
+    <semanticate:bind ref="assertion:GatewayParticipationAuthority"/>
+    <semanticate:bind ref="assertion:UncertainMutationContinuity"/>
+    <semanticate:bind ref="assertion:DocumentReferentialIndependence"/>
+    <semanticate:bind ref="assertion:ScryProviderAndActivationIndependence"/>
+  </semanticate:assessment>
+  <semanticate:fulfilment id="SWI-RealSpecimen" inResponseTo="SWI-ExploratoryRealisation" state="delivered">
+    <semanticate:outcome>In the isolated experiment branch, the real existing Workstation presentation and styles alone organise the source, query, actual candidate list, selected result and exact inspector. Source-proven same-name matching form can use its exact visible name and Name match label; different forms and imported/curated Alias evidence retain their actual wording. Independent Query is explicitly enterable without changing query or intent, and the current input mode and switch destination are clear. The inspector renders existing candidate nomination and exact inspection separately; the actual reread preserves the existing changed-name refusal/fresh confirmation. Hosted and compact use the original source-aware fit and same authorial controls. The launcher builds the actual stock Desktop from the experiment checkout and opens a disposable Profile, real Cabinet with 23 Entities and imported aliases, and native seeded Mention via existing owners. No surrogate owner outcomes.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/providers/scry-workstation.mts"/>
+    <semanticate:artifact path="metamorphosis/chrysalis-i/mutable/style.css"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/launch.mjs"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/observations.md"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/evidence/candidate/provenance.json"/>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="SWI-ObservedPlay" inResponseTo="SWI-BoundedExploratoryEvidence" state="observed" locator="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/evidence/candidate/observations.json">
+    <semanticate:record>Actual Chrome 159.0.8154.112, Node 22.12.0 on local Darwin arm64. Baseline stock build matched accepted app and stylesheet digests. Both stock and candidate initial hosted body at 1440 by 950 CSS viewport measured 802 by 499. Candidate returned 22 actual Cabinet matches and at most 20 rows with four fully visible during comparison and details, compared with roughly three then two in the stock screenshots. Real Live Document scope returned one seeded Mention. Explicit Independent mode, independent source range adjustment, command highlight/mode switch, host resize and neutral typing/Undo added zero observed Knowledge requests. One deliberate exact name drift was provoked in the disposable store using the prior accepted controlled fixture seam. The first confirmation rejected the old preview with no native mutation; fresh confirmation authored the checked replacement and native Undo/Redo replayed it. One real held creation response survived source withdrawal, and fresh explicit Link installed the recovered target on the reader passage. Native file bytes stayed unchanged until explicit Save; exactly one replace stored the three qualified independently meaningful native references at the expected scalar extents. Reopen preserved wording and file digest. Compact pointer nomination and reachable Link succeeded at 550 by 680. Twelve search, five exact-reference, one Graph write and one native file replace observed in the whole candidate play sequence, with zero page errors. Twenty existing focused Scry and native Standoff cases and TypeScript passed. JS f6f20e6ec45fc6f6043df67fb68e2596a205f448bca961037516093c6a2f377c; CSS 3c7ff18baceff2074678a8d6414746457924a5a0c29479d4c724b92d955c7054; saved native bytes 9b43063020f7364926b21d19e3cf68fc784eb7444be90c6e7ef9dea468adb990.</semanticate:record>
+    <semanticate:limitation>Exploratory observation from one disposable actual browser journey and separate stock comparison. Prepared exact selection and controlled name/HTTP response seams are identified. No physical OS shortcut/IME, broader concurrency, general latency/heap, saved index or production qualification claim. Actual authorial feedback from Iian remains pending. The independently staged Scry owner evidence retains its original scope.</semanticate:limitation>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/evidence/candidate/saved.ink"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/evidence/candidate/02-candidate-comparison.png"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/evidence/candidate/05-refreshed-exact-name.png"/>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/evidence/candidate/07-compact-confirmation.png"/>
+  </semanticate:evidence>
+  <semanticate:assessment id="SWI-CompactCorrection" disposition="already-satisfied" inResponseTo="SWI-ExploratoryRealisation">
+    <semanticate:obligation>Keep actual compact fallback, candidate hit target and explicit authorial control reachable.</semanticate:obligation>
+    <semanticate:basis>Initial real play passed owner actions through Save and then timed out at compact candidate pointer nomination because the desktop grid rule overrode the responsive stacking rule. Preserved exact initial source, screenshot, partial observations and file evidence at 44a72d5681db14512d863fbfde75615415f228a0. Corrected the local responsive rule specificity and scroll accessibility, and ran the final fresh pinned journey. Actual compact pointer selection and reachable Link now pass. Narrow scroll remains a presentation trade-off for authorial feedback.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/evidence/initial-candidate/failure.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SWI-InlineDisposition" disposition="investigate" inResponseTo="SWI-BaselineAndInlineDisposition">
+    <semanticate:obligation>Provide the exact Inline II play artifact and request authorial disposition and a scoped path to production requirements/design review independently of Window I.</semanticate:obligation>
+    <semanticate:basis>Published Inline II architecture 345410a91da67182234eaaaf89ff67ab6e26a2be, tested exploratory source 09dbebf2f4002085f0626af4e29ea9e6825316a6 and evidence 8acf042886e084da93187bf5b1dc76f4664b1813 remain current. The actual existing local host was observed running and generated executable digests match its prior witness; original host/fixture retained for play. The pinned launch recipe is cited in observations.md. No subsequent Inline II authorial disposition found in the published record. Request Iian's feedback on deliberate direct selection, immediate create/recovery, Mac shortcut experience, and the candidate Contextual Defensive Proportionality scope. Literal compound materialisation, empty insertion, Aa/case policy, independent query and OS IME/clipboard retain their separate unresolved coverage or decisions. Reconcile production requirements and design, later separately authorised qualification and Human Approval III in their own sequence.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="SWI-StagedScope" disposition="deferred" inResponseTo="SWI-StagedRepertoire">
+    <semanticate:obligation>Stage reviewed independent Mentions and wider Scry repertoire at DW-057 and DW-058, retaining independent Property identity, eventual appropriate reviewed History action and actual owner authority. Logos II remains separately gated.</semanticate:obligation>
+    <semanticate:basis>Existing Phase IV roadmap and historical repertoire remain staged, including usage/context ranking, Mention and Document/passage search, external authority and command discovery. The Window I observations address the existing Workstation presentation. No new canonical search/Graph grants, reviewed batch, persistence or Logos capability follows. Logos I's named Astra review and Human Approval III remain outstanding at the predecessor closeout request 8fbb64ef7dcbdc827546d0dad19b68c92baf222d; no Logos II specimen authored.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:review-request id="SWI-IianAuthorialPlay" inResponseTo="SWI-RealSpecimen" authority="HumanArchitect">
+    <semanticate:scope>Play actual Window I through launch.mjs and the directions in observations.md. Review candidate density, matched-form and disambiguation clarity, visibility of source/query/follow and input modes, nominated Entity versus exact preferred-name preview, gestures and compact fit. Decide which provisional changes to preserve, revise or discard. Provide outstanding Inline II play feedback separately. Subsequent production requirements and Human Approval II, explicit qualification and Human Approval III remain reserved. No merge, tag or production adoption requested by this exploratory return.</semanticate:scope>
+    <semanticate:artifact path="metamorphosis/semanticon/instruments/scry-window/specimens/scry-window-i/observations.md"/>
+  </semanticate:review-request>
+</semanticate:response>
