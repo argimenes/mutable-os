@@ -880,8 +880,14 @@ footer {
 .scry-passage .scry-query-line {
   display: grid;
   grid-template-columns: minmax(145px, 1fr);
-  gap: 7px;
+  gap: 2px;
   align-items: end;
+}
+.scry-passage .scry-query-heading {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+}
+.scry-passage .scry-query-heading button {
+  min-height: 0; padding: 0 3px; font-size: 12px; line-height: 1.35;
 }
 .scry-passage .scry-toolbar { align-items: end; gap: 5px; }
 .scry-passage .scry-choice {

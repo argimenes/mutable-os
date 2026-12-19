@@ -165,11 +165,16 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const sourceSection = el('section', 'scry-source-region');
   sourceSection.append(sourceLine);
   const queryLine = el('div', 'scry-query-line');
-  queryLine.append(field('Find Entity', query));
+  const queryHeading = el('div', 'scry-query-heading');
+  query.id = 'scry-query-' + crypto.randomUUID();
+  const queryLabel = el('label', 'scry-field-label', 'Find Entity');
+  queryLabel.htmlFor = query.id;
+  queryHeading.append(queryLabel, create);
+  queryLine.append(queryHeading, query);
   const toolbar = el('div', 'scry-actions scry-toolbar');
   toolbar.append(scope.group, matchField.group, match.group, sort.group, order.group);
   const creationActions = el('div', 'scry-actions scry-creation-actions');
-  creationActions.append(directCreate, create);
+  creationActions.append(directCreate);
   const searchSection = el('section', 'scry-search-region');
   searchSection.append(queryLine, toolbar, creationActions);
   for (const control of [scope.group, matchField.group, match.group, sort.group, order.group]) {
@@ -230,6 +235,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     const active = cabinet ? recovery.read(cabinet) : undefined;
     create.hidden = !draft.hidden;
     directCreate.hidden = !settledEmpty || settledTerm !== query.value || composingQuery || !draft.hidden;
+    creationActions.hidden = directCreate.hidden;
     directCreate.textContent = 'Create “' + query.value.trim() + '” and Link · Enter';
     directCreate.title = matchField.value === 'link-text'
       ? 'Create this preferred name after a settled zero of linked wording in the Opened Document.'

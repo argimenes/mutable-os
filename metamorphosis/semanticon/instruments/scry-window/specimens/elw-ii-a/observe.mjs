@@ -274,12 +274,48 @@ try {
   assert.equal(await passage(), 'the painter');
   observe('prior comparable action-to-observation ms', { activationMs, searchMs, nominationMs });
   await capture('04-comparison');
+  assert.ok(results.observations.at(-1).value.visibleRows >= 4, 'Hosted comparison retains four complete candidate rows');
   await close();
+
+  // Spot-check the moved optional form entrance and unchanged authorial route.
+  await open('Café noir');
+  await waitCoverage('0 matching entities found in the Cabinet');
+  await button('Create with details…').click();
+  const nameField = scry.getByLabel('Preferred name');
+  const descriptionField = scry.getByLabel('Description (optional)');
+  await nameField.fill('Café noir correspondence');
+  await descriptionField.fill('Accent note');
+  await descriptionField.press('Enter');
+  assert.equal(await descriptionField.inputValue(), 'Accent note\n');
+  const optionalWrites = count('knowledge-write');
+  await nameField.press('Enter');
+  await notice.getByText('Entity created and passage linked', { exact: true }).waitFor();
+  assert.equal(count('knowledge-write') - optionalWrites, 1);
+  await scry.waitFor({ state: 'hidden' });
+  assert.equal(await source.textContent(), prose);
+  await button('Undo', flint).click();
+  await open('Café noir');
+  await query.fill('Café noir correspondence');
+  await waitCoverage('1 matching entity found in the Cabinet');
+  assert.equal(await source.textContent(), prose);
+  await close();
+  await button('Redo', flint).click();
+  observe('optional description and name Enter, independent native Undo and Redo', {
+    graphWrites: 1, EntityStillAvailableAfterUndo: true, wordingPreserved: await source.textContent() === prose
+  });
 
   await document(linkedFilename);
   await open('The visitor', true);
   await radio('Opened Document').check();
+  await waitCoverage('0 matching entities found in the Opened Document');
+  const firstLinkedStart = performance.now();
+  const firstLinkedRequests = count('knowledge-search');
   await radio('Link Text').check();
+  await waitCoverage('No matching linked wording in this scope');
+  observe('first linked-wording observation, scoped zero', {
+    elapsedMs: performance.now() - firstLinkedStart,
+    canonicalSearchRequests: count('knowledge-search') - firstLinkedRequests
+  });
   const linkQueryStarted = performance.now(), beforeLinkQuery = count('knowledge-search');
   await query.fill('the Emperor');
   await waitCoverage('2 matching entities found in the Opened Document');
@@ -474,6 +510,7 @@ try {
   assert.ok(linkBox.y >= panelBox.y && linkBox.y + linkBox.height <= panelBox.y + panelBox.height);
   assert.ok(queryBox.y >= panelBox.y && sourceBox.y >= panelBox.y);
   await capture('11-compact');
+  assert.ok(results.observations.at(-1).value.visibleRows >= 1, 'At least one full candidate fits compact results');
   observe('compact source, query and Link', { panelBox, queryBox, sourceBox, linkBox });
   await close();
 
