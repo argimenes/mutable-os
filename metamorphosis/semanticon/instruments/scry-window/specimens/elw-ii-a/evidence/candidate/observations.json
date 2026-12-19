@@ -1,0 +1,2033 @@
+{
+  "mode": "candidate",
+  "executable": "2b96bd6258dded9c1a6aace6a194debd398697b9",
+  "observations": [
+    {
+      "name": "neutral typing and Undo",
+      "value": {
+        "additionalKnowledgeRequests": 0
+      }
+    },
+    {
+      "name": "actual radio repertoire and defaults",
+      "value": [
+        {
+          "group": "Scope",
+          "choices": [
+            "Cabinet",
+            "Opened Document"
+          ],
+          "checked": "Cabinet"
+        },
+        {
+          "group": "Field",
+          "choices": [
+            "Name",
+            "Link Text",
+            "Alias"
+          ],
+          "checked": "Name"
+        },
+        {
+          "group": "Match",
+          "choices": [
+            "Contains",
+            "Exact"
+          ],
+          "checked": "Contains"
+        },
+        {
+          "group": "Sort",
+          "choices": [
+            "By name",
+            "By date added"
+          ],
+          "checked": "By name"
+        },
+        {
+          "group": "Order",
+          "choices": [
+            "Ascending",
+            "Descending"
+          ],
+          "checked": "Ascending"
+        }
+      ]
+    },
+    {
+      "name": "01-defaults",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "source": "the painter",
+        "query": "the painter",
+        "coverage": "0 matching entities found in the Cabinet",
+        "rows": 0,
+        "visibleRows": 0,
+        "knowledgeRequests": 3
+      }
+    },
+    {
+      "name": "blank Cabinet",
+      "value": {
+        "additionalKnowledgeRequests": 0
+      }
+    },
+    {
+      "name": "02-cabinet-link-text-gap",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "source": "the painter",
+        "query": "painter",
+        "coverage": "Link Text is available in the Opened Document. Cabinet saved Link Text search requires a separate capability.",
+        "rows": 0,
+        "visibleRows": 0,
+        "knowledgeRequests": 4
+      }
+    },
+    {
+      "name": "03-date-unknown",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "source": "the painter",
+        "query": "Leonardo",
+        "coverage": "22 matching entities found in the Cabinet · Showing 2 of 22 matching entities",
+        "rows": 2,
+        "visibleRows": 2,
+        "knowledgeRequests": 12
+      }
+    },
+    {
+      "name": "canonical paging and sort",
+      "value": {
+        "namesAsc": [
+          {
+            "id": "5485462d-3ac5-4640-b0d7-b152fa126e24",
+            "name": "Leonardo da Vinci",
+            "evidence": []
+          },
+          {
+            "id": "dbd5603f-1081-4159-8fcf-89268da6aac8",
+            "name": "Leonardo da Vinci",
+            "evidence": []
+          },
+          {
+            "id": "78711191-d0c9-4d8e-8a92-23fd1241c70f",
+            "name": "Leonardo folio 01",
+            "evidence": []
+          },
+          {
+            "id": "212ec992-9bb5-4684-9ef2-0face21df971",
+            "name": "Leonardo folio 02",
+            "evidence": []
+          },
+          {
+            "id": "3e730375-f020-4971-bd25-976818613046",
+            "name": "Leonardo folio 03",
+            "evidence": []
+          },
+          {
+            "id": "ff82dd93-7cd5-4886-9c15-bef8423dbd8a",
+            "name": "Leonardo folio 04",
+            "evidence": []
+          },
+          {
+            "id": "05ee5b9e-bd23-45d3-8458-2c2cf223ec61",
+            "name": "Leonardo folio 05",
+            "evidence": []
+          },
+          {
+            "id": "c49f5bba-6204-47fe-9614-1b541abb39e1",
+            "name": "Leonardo folio 06",
+            "evidence": []
+          },
+          {
+            "id": "fb01e6e0-1ceb-4bac-97db-58dd157602a3",
+            "name": "Leonardo folio 07",
+            "evidence": []
+          },
+          {
+            "id": "11eb537d-836d-4e76-9019-68ec0af92fa7",
+            "name": "Leonardo folio 08",
+            "evidence": []
+          },
+          {
+            "id": "5f08c62d-a3e9-4318-b1f7-740f602a317a",
+            "name": "Leonardo folio 09",
+            "evidence": []
+          },
+          {
+            "id": "76fef3ab-6d3d-4805-aad9-35b8fb2f2b5b",
+            "name": "Leonardo folio 10",
+            "evidence": []
+          },
+          {
+            "id": "2333e825-7c29-4b87-92c0-0c2d679b509b",
+            "name": "Leonardo folio 11",
+            "evidence": []
+          },
+          {
+            "id": "be2d351d-83f0-4825-bf89-82dcc5ca3968",
+            "name": "Leonardo folio 12",
+            "evidence": []
+          },
+          {
+            "id": "b0358dfd-844d-4cb4-a9a3-c478eaa346c9",
+            "name": "Leonardo folio 13",
+            "evidence": []
+          },
+          {
+            "id": "8b48058b-2887-4229-8c34-8624b2801b41",
+            "name": "Leonardo folio 14",
+            "evidence": []
+          },
+          {
+            "id": "71ea528e-b15b-487c-a668-2e0088fbfdb1",
+            "name": "Leonardo folio 15",
+            "evidence": []
+          },
+          {
+            "id": "ca1f53f5-5f6b-4c69-bb48-ed59eb55de0b",
+            "name": "Leonardo folio 16",
+            "evidence": []
+          },
+          {
+            "id": "392a2bd3-53bc-4a6b-97aa-3d2bb1128cda",
+            "name": "Leonardo folio 17",
+            "evidence": []
+          },
+          {
+            "id": "8561ae94-8c5b-43eb-bbf0-6278e94aebcb",
+            "name": "Leonardo folio 18",
+            "evidence": []
+          },
+          {
+            "id": "13aa8685-e5f5-4a18-a36e-b387cf01ab1d",
+            "name": "Leonardo folio 19",
+            "evidence": []
+          },
+          {
+            "id": "ed03c540-4b03-4543-9fde-5ad4e177cee7",
+            "name": "Leonardo folio 20",
+            "evidence": []
+          }
+        ],
+        "namesDesc": [
+          {
+            "id": "ed03c540-4b03-4543-9fde-5ad4e177cee7",
+            "name": "Leonardo folio 20",
+            "evidence": []
+          },
+          {
+            "id": "13aa8685-e5f5-4a18-a36e-b387cf01ab1d",
+            "name": "Leonardo folio 19",
+            "evidence": []
+          },
+          {
+            "id": "8561ae94-8c5b-43eb-bbf0-6278e94aebcb",
+            "name": "Leonardo folio 18",
+            "evidence": []
+          },
+          {
+            "id": "392a2bd3-53bc-4a6b-97aa-3d2bb1128cda",
+            "name": "Leonardo folio 17",
+            "evidence": []
+          },
+          {
+            "id": "ca1f53f5-5f6b-4c69-bb48-ed59eb55de0b",
+            "name": "Leonardo folio 16",
+            "evidence": []
+          },
+          {
+            "id": "71ea528e-b15b-487c-a668-2e0088fbfdb1",
+            "name": "Leonardo folio 15",
+            "evidence": []
+          },
+          {
+            "id": "8b48058b-2887-4229-8c34-8624b2801b41",
+            "name": "Leonardo folio 14",
+            "evidence": []
+          },
+          {
+            "id": "b0358dfd-844d-4cb4-a9a3-c478eaa346c9",
+            "name": "Leonardo folio 13",
+            "evidence": []
+          },
+          {
+            "id": "be2d351d-83f0-4825-bf89-82dcc5ca3968",
+            "name": "Leonardo folio 12",
+            "evidence": []
+          },
+          {
+            "id": "2333e825-7c29-4b87-92c0-0c2d679b509b",
+            "name": "Leonardo folio 11",
+            "evidence": []
+          },
+          {
+            "id": "76fef3ab-6d3d-4805-aad9-35b8fb2f2b5b",
+            "name": "Leonardo folio 10",
+            "evidence": []
+          },
+          {
+            "id": "5f08c62d-a3e9-4318-b1f7-740f602a317a",
+            "name": "Leonardo folio 09",
+            "evidence": []
+          },
+          {
+            "id": "11eb537d-836d-4e76-9019-68ec0af92fa7",
+            "name": "Leonardo folio 08",
+            "evidence": []
+          },
+          {
+            "id": "fb01e6e0-1ceb-4bac-97db-58dd157602a3",
+            "name": "Leonardo folio 07",
+            "evidence": []
+          },
+          {
+            "id": "c49f5bba-6204-47fe-9614-1b541abb39e1",
+            "name": "Leonardo folio 06",
+            "evidence": []
+          },
+          {
+            "id": "05ee5b9e-bd23-45d3-8458-2c2cf223ec61",
+            "name": "Leonardo folio 05",
+            "evidence": []
+          },
+          {
+            "id": "ff82dd93-7cd5-4886-9c15-bef8423dbd8a",
+            "name": "Leonardo folio 04",
+            "evidence": []
+          },
+          {
+            "id": "3e730375-f020-4971-bd25-976818613046",
+            "name": "Leonardo folio 03",
+            "evidence": []
+          },
+          {
+            "id": "212ec992-9bb5-4684-9ef2-0face21df971",
+            "name": "Leonardo folio 02",
+            "evidence": []
+          },
+          {
+            "id": "78711191-d0c9-4d8e-8a92-23fd1241c70f",
+            "name": "Leonardo folio 01",
+            "evidence": []
+          },
+          {
+            "id": "5485462d-3ac5-4640-b0d7-b152fa126e24",
+            "name": "Leonardo da Vinci",
+            "evidence": []
+          },
+          {
+            "id": "dbd5603f-1081-4159-8fcf-89268da6aac8",
+            "name": "Leonardo da Vinci",
+            "evidence": []
+          }
+        ],
+        "datesAsc": [
+          {
+            "id": "5485462d-3ac5-4640-b0d7-b152fa126e24",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.753 UTC"
+            ]
+          },
+          {
+            "id": "78711191-d0c9-4d8e-8a92-23fd1241c70f",
+            "name": "Leonardo folio 01",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.762 UTC"
+            ]
+          },
+          {
+            "id": "212ec992-9bb5-4684-9ef2-0face21df971",
+            "name": "Leonardo folio 02",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.765 UTC"
+            ]
+          },
+          {
+            "id": "3e730375-f020-4971-bd25-976818613046",
+            "name": "Leonardo folio 03",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.766 UTC"
+            ]
+          },
+          {
+            "id": "ff82dd93-7cd5-4886-9c15-bef8423dbd8a",
+            "name": "Leonardo folio 04",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.768 UTC"
+            ]
+          },
+          {
+            "id": "05ee5b9e-bd23-45d3-8458-2c2cf223ec61",
+            "name": "Leonardo folio 05",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.770 UTC"
+            ]
+          },
+          {
+            "id": "c49f5bba-6204-47fe-9614-1b541abb39e1",
+            "name": "Leonardo folio 06",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.771 UTC"
+            ]
+          },
+          {
+            "id": "fb01e6e0-1ceb-4bac-97db-58dd157602a3",
+            "name": "Leonardo folio 07",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.774 UTC"
+            ]
+          },
+          {
+            "id": "11eb537d-836d-4e76-9019-68ec0af92fa7",
+            "name": "Leonardo folio 08",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.777 UTC"
+            ]
+          },
+          {
+            "id": "5f08c62d-a3e9-4318-b1f7-740f602a317a",
+            "name": "Leonardo folio 09",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.782 UTC"
+            ]
+          },
+          {
+            "id": "76fef3ab-6d3d-4805-aad9-35b8fb2f2b5b",
+            "name": "Leonardo folio 10",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.785 UTC"
+            ]
+          },
+          {
+            "id": "2333e825-7c29-4b87-92c0-0c2d679b509b",
+            "name": "Leonardo folio 11",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.787 UTC"
+            ]
+          },
+          {
+            "id": "be2d351d-83f0-4825-bf89-82dcc5ca3968",
+            "name": "Leonardo folio 12",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.788 UTC"
+            ]
+          },
+          {
+            "id": "b0358dfd-844d-4cb4-a9a3-c478eaa346c9",
+            "name": "Leonardo folio 13",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.789 UTC"
+            ]
+          },
+          {
+            "id": "8b48058b-2887-4229-8c34-8624b2801b41",
+            "name": "Leonardo folio 14",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.791 UTC"
+            ]
+          },
+          {
+            "id": "71ea528e-b15b-487c-a668-2e0088fbfdb1",
+            "name": "Leonardo folio 15",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.792 UTC"
+            ]
+          },
+          {
+            "id": "ca1f53f5-5f6b-4c69-bb48-ed59eb55de0b",
+            "name": "Leonardo folio 16",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.793 UTC"
+            ]
+          },
+          {
+            "id": "392a2bd3-53bc-4a6b-97aa-3d2bb1128cda",
+            "name": "Leonardo folio 17",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.796 UTC"
+            ]
+          },
+          {
+            "id": "8561ae94-8c5b-43eb-bbf0-6278e94aebcb",
+            "name": "Leonardo folio 18",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.797 UTC"
+            ]
+          },
+          {
+            "id": "13aa8685-e5f5-4a18-a36e-b387cf01ab1d",
+            "name": "Leonardo folio 19",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.798 UTC"
+            ]
+          },
+          {
+            "id": "ed03c540-4b03-4543-9fde-5ad4e177cee7",
+            "name": "Leonardo folio 20",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.799 UTC"
+            ]
+          },
+          {
+            "id": "dbd5603f-1081-4159-8fcf-89268da6aac8",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Date added unknown"
+            ]
+          }
+        ],
+        "datesDesc": [
+          {
+            "id": "ed03c540-4b03-4543-9fde-5ad4e177cee7",
+            "name": "Leonardo folio 20",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.799 UTC"
+            ]
+          },
+          {
+            "id": "13aa8685-e5f5-4a18-a36e-b387cf01ab1d",
+            "name": "Leonardo folio 19",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.798 UTC"
+            ]
+          },
+          {
+            "id": "8561ae94-8c5b-43eb-bbf0-6278e94aebcb",
+            "name": "Leonardo folio 18",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.797 UTC"
+            ]
+          },
+          {
+            "id": "392a2bd3-53bc-4a6b-97aa-3d2bb1128cda",
+            "name": "Leonardo folio 17",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.796 UTC"
+            ]
+          },
+          {
+            "id": "ca1f53f5-5f6b-4c69-bb48-ed59eb55de0b",
+            "name": "Leonardo folio 16",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.793 UTC"
+            ]
+          },
+          {
+            "id": "71ea528e-b15b-487c-a668-2e0088fbfdb1",
+            "name": "Leonardo folio 15",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.792 UTC"
+            ]
+          },
+          {
+            "id": "8b48058b-2887-4229-8c34-8624b2801b41",
+            "name": "Leonardo folio 14",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.791 UTC"
+            ]
+          },
+          {
+            "id": "b0358dfd-844d-4cb4-a9a3-c478eaa346c9",
+            "name": "Leonardo folio 13",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.789 UTC"
+            ]
+          },
+          {
+            "id": "be2d351d-83f0-4825-bf89-82dcc5ca3968",
+            "name": "Leonardo folio 12",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.788 UTC"
+            ]
+          },
+          {
+            "id": "2333e825-7c29-4b87-92c0-0c2d679b509b",
+            "name": "Leonardo folio 11",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.787 UTC"
+            ]
+          },
+          {
+            "id": "76fef3ab-6d3d-4805-aad9-35b8fb2f2b5b",
+            "name": "Leonardo folio 10",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.785 UTC"
+            ]
+          },
+          {
+            "id": "5f08c62d-a3e9-4318-b1f7-740f602a317a",
+            "name": "Leonardo folio 09",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.782 UTC"
+            ]
+          },
+          {
+            "id": "11eb537d-836d-4e76-9019-68ec0af92fa7",
+            "name": "Leonardo folio 08",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.777 UTC"
+            ]
+          },
+          {
+            "id": "fb01e6e0-1ceb-4bac-97db-58dd157602a3",
+            "name": "Leonardo folio 07",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.774 UTC"
+            ]
+          },
+          {
+            "id": "c49f5bba-6204-47fe-9614-1b541abb39e1",
+            "name": "Leonardo folio 06",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.771 UTC"
+            ]
+          },
+          {
+            "id": "05ee5b9e-bd23-45d3-8458-2c2cf223ec61",
+            "name": "Leonardo folio 05",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.770 UTC"
+            ]
+          },
+          {
+            "id": "ff82dd93-7cd5-4886-9c15-bef8423dbd8a",
+            "name": "Leonardo folio 04",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.768 UTC"
+            ]
+          },
+          {
+            "id": "3e730375-f020-4971-bd25-976818613046",
+            "name": "Leonardo folio 03",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.766 UTC"
+            ]
+          },
+          {
+            "id": "212ec992-9bb5-4684-9ef2-0face21df971",
+            "name": "Leonardo folio 02",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.765 UTC"
+            ]
+          },
+          {
+            "id": "78711191-d0c9-4d8e-8a92-23fd1241c70f",
+            "name": "Leonardo folio 01",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.762 UTC"
+            ]
+          },
+          {
+            "id": "5485462d-3ac5-4640-b0d7-b152fa126e24",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Added 2026-12-19 13:08:27.753 UTC"
+            ]
+          },
+          {
+            "id": "dbd5603f-1081-4159-8fcf-89268da6aac8",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Date added unknown"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "prior comparable action-to-observation ms",
+      "value": {
+        "activationMs": 148.93270800000028,
+        "searchMs": 35.079749999999876,
+        "nominationMs": 9.210500000000138
+      }
+    },
+    {
+      "name": "04-comparison",
+      "value": {
+        "bounds": {
+          "x": 631.609375,
+          "y": 419,
+          "width": 802,
+          "height": 499
+        },
+        "source": "the painter",
+        "query": "Leonardo",
+        "coverage": "22 matching entities found in the Cabinet · Showing 20 of 22 matching entities",
+        "rows": 20,
+        "visibleRows": 4,
+        "knowledgeRequests": 16
+      }
+    },
+    {
+      "name": "optional description and name Enter, independent native Undo and Redo",
+      "value": {
+        "graphWrites": 1,
+        "EntityStillAvailableAfterUndo": true,
+        "wordingPreserved": true
+      }
+    },
+    {
+      "name": "first linked-wording observation, scoped zero",
+      "value": {
+        "elapsedMs": 41.86999999999898,
+        "canonicalSearchRequests": 0
+      }
+    },
+    {
+      "name": "actual linked wording two distinct targets",
+      "value": {
+        "matches": [
+          {
+            "id": "3b4da831-38a7-449a-9b52-cfef50cd1d3e",
+            "name": "Augustus",
+            "evidence": [
+              "Link Text match: the Emperor"
+            ]
+          },
+          {
+            "id": "4fdcd7e4-a9b0-4642-b46d-6d5839cabc17",
+            "name": "Napoleon",
+            "evidence": [
+              "Link Text match: the Emperor · 2 linked ranges"
+            ]
+          }
+        ],
+        "elapsedMs": 31.774333999999726,
+        "searchRequests": 1,
+        "source": "The visitor"
+      }
+    },
+    {
+      "name": "05-actual-link-text",
+      "value": {
+        "bounds": {
+          "x": 436.140625,
+          "y": 415.046875,
+          "width": 848,
+          "height": 499
+        },
+        "source": "The visitor",
+        "query": "the Emperor",
+        "coverage": "2 matching entities found in the Opened Document · Includes unsaved references",
+        "rows": 2,
+        "visibleRows": 2,
+        "knowledgeRequests": 39
+      }
+    },
+    {
+      "name": "exact inspection owner response",
+      "value": {
+        "refusedThenRetried": true
+      }
+    },
+    {
+      "name": "06-exact-provenance",
+      "value": {
+        "bounds": {
+          "x": 436.140625,
+          "y": 415.046875,
+          "width": 848,
+          "height": 499
+        },
+        "source": "The visitor",
+        "query": "the Emperor",
+        "coverage": "2 matching entities found in the Opened Document · Includes unsaved references",
+        "rows": 2,
+        "visibleRows": 2,
+        "knowledgeRequests": 40
+      }
+    },
+    {
+      "name": "blank Opened Document Link Text retains membership browse",
+      "value": {
+        "term": "",
+        "limit": 20,
+        "sort": "name",
+        "field": "name",
+        "match": "contains",
+        "orderBy": "name",
+        "direction": "asc",
+        "members": 24,
+        "continuation": false
+      }
+    },
+    {
+      "name": "linked target paging and sorting",
+      "value": {
+        "linkedAsc": [
+          {
+            "id": "5485462d-3ac5-4640-b0d7-b152fa126e24",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "dbd5603f-1081-4159-8fcf-89268da6aac8",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "78711191-d0c9-4d8e-8a92-23fd1241c70f",
+            "name": "Leonardo folio 01",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "212ec992-9bb5-4684-9ef2-0face21df971",
+            "name": "Leonardo folio 02",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "3e730375-f020-4971-bd25-976818613046",
+            "name": "Leonardo folio 03",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "ff82dd93-7cd5-4886-9c15-bef8423dbd8a",
+            "name": "Leonardo folio 04",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "05ee5b9e-bd23-45d3-8458-2c2cf223ec61",
+            "name": "Leonardo folio 05",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "c49f5bba-6204-47fe-9614-1b541abb39e1",
+            "name": "Leonardo folio 06",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "fb01e6e0-1ceb-4bac-97db-58dd157602a3",
+            "name": "Leonardo folio 07",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "11eb537d-836d-4e76-9019-68ec0af92fa7",
+            "name": "Leonardo folio 08",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "5f08c62d-a3e9-4318-b1f7-740f602a317a",
+            "name": "Leonardo folio 09",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "76fef3ab-6d3d-4805-aad9-35b8fb2f2b5b",
+            "name": "Leonardo folio 10",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "2333e825-7c29-4b87-92c0-0c2d679b509b",
+            "name": "Leonardo folio 11",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "be2d351d-83f0-4825-bf89-82dcc5ca3968",
+            "name": "Leonardo folio 12",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "b0358dfd-844d-4cb4-a9a3-c478eaa346c9",
+            "name": "Leonardo folio 13",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "8b48058b-2887-4229-8c34-8624b2801b41",
+            "name": "Leonardo folio 14",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "71ea528e-b15b-487c-a668-2e0088fbfdb1",
+            "name": "Leonardo folio 15",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "ca1f53f5-5f6b-4c69-bb48-ed59eb55de0b",
+            "name": "Leonardo folio 16",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "392a2bd3-53bc-4a6b-97aa-3d2bb1128cda",
+            "name": "Leonardo folio 17",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "8561ae94-8c5b-43eb-bbf0-6278e94aebcb",
+            "name": "Leonardo folio 18",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "13aa8685-e5f5-4a18-a36e-b387cf01ab1d",
+            "name": "Leonardo folio 19",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "ed03c540-4b03-4543-9fde-5ad4e177cee7",
+            "name": "Leonardo folio 20",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          }
+        ],
+        "linkedDesc": [
+          {
+            "id": "ed03c540-4b03-4543-9fde-5ad4e177cee7",
+            "name": "Leonardo folio 20",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "13aa8685-e5f5-4a18-a36e-b387cf01ab1d",
+            "name": "Leonardo folio 19",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "8561ae94-8c5b-43eb-bbf0-6278e94aebcb",
+            "name": "Leonardo folio 18",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "392a2bd3-53bc-4a6b-97aa-3d2bb1128cda",
+            "name": "Leonardo folio 17",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "ca1f53f5-5f6b-4c69-bb48-ed59eb55de0b",
+            "name": "Leonardo folio 16",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "71ea528e-b15b-487c-a668-2e0088fbfdb1",
+            "name": "Leonardo folio 15",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "8b48058b-2887-4229-8c34-8624b2801b41",
+            "name": "Leonardo folio 14",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "b0358dfd-844d-4cb4-a9a3-c478eaa346c9",
+            "name": "Leonardo folio 13",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "be2d351d-83f0-4825-bf89-82dcc5ca3968",
+            "name": "Leonardo folio 12",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "2333e825-7c29-4b87-92c0-0c2d679b509b",
+            "name": "Leonardo folio 11",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "76fef3ab-6d3d-4805-aad9-35b8fb2f2b5b",
+            "name": "Leonardo folio 10",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "5f08c62d-a3e9-4318-b1f7-740f602a317a",
+            "name": "Leonardo folio 09",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "11eb537d-836d-4e76-9019-68ec0af92fa7",
+            "name": "Leonardo folio 08",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "fb01e6e0-1ceb-4bac-97db-58dd157602a3",
+            "name": "Leonardo folio 07",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "c49f5bba-6204-47fe-9614-1b541abb39e1",
+            "name": "Leonardo folio 06",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "05ee5b9e-bd23-45d3-8458-2c2cf223ec61",
+            "name": "Leonardo folio 05",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "ff82dd93-7cd5-4886-9c15-bef8423dbd8a",
+            "name": "Leonardo folio 04",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "3e730375-f020-4971-bd25-976818613046",
+            "name": "Leonardo folio 03",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "212ec992-9bb5-4684-9ef2-0face21df971",
+            "name": "Leonardo folio 02",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "78711191-d0c9-4d8e-8a92-23fd1241c70f",
+            "name": "Leonardo folio 01",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "5485462d-3ac5-4640-b0d7-b152fa126e24",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          },
+          {
+            "id": "dbd5603f-1081-4159-8fcf-89268da6aac8",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Link Text match: catalogued subject"
+            ]
+          }
+        ],
+        "linkedDates": [
+          {
+            "id": "ed03c540-4b03-4543-9fde-5ad4e177cee7",
+            "name": "Leonardo folio 20",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.799 UTC"
+            ]
+          },
+          {
+            "id": "13aa8685-e5f5-4a18-a36e-b387cf01ab1d",
+            "name": "Leonardo folio 19",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.798 UTC"
+            ]
+          },
+          {
+            "id": "8561ae94-8c5b-43eb-bbf0-6278e94aebcb",
+            "name": "Leonardo folio 18",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.797 UTC"
+            ]
+          },
+          {
+            "id": "392a2bd3-53bc-4a6b-97aa-3d2bb1128cda",
+            "name": "Leonardo folio 17",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.796 UTC"
+            ]
+          },
+          {
+            "id": "ca1f53f5-5f6b-4c69-bb48-ed59eb55de0b",
+            "name": "Leonardo folio 16",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.793 UTC"
+            ]
+          },
+          {
+            "id": "71ea528e-b15b-487c-a668-2e0088fbfdb1",
+            "name": "Leonardo folio 15",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.792 UTC"
+            ]
+          },
+          {
+            "id": "8b48058b-2887-4229-8c34-8624b2801b41",
+            "name": "Leonardo folio 14",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.791 UTC"
+            ]
+          },
+          {
+            "id": "b0358dfd-844d-4cb4-a9a3-c478eaa346c9",
+            "name": "Leonardo folio 13",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.789 UTC"
+            ]
+          },
+          {
+            "id": "be2d351d-83f0-4825-bf89-82dcc5ca3968",
+            "name": "Leonardo folio 12",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.788 UTC"
+            ]
+          },
+          {
+            "id": "2333e825-7c29-4b87-92c0-0c2d679b509b",
+            "name": "Leonardo folio 11",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.787 UTC"
+            ]
+          },
+          {
+            "id": "76fef3ab-6d3d-4805-aad9-35b8fb2f2b5b",
+            "name": "Leonardo folio 10",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.785 UTC"
+            ]
+          },
+          {
+            "id": "5f08c62d-a3e9-4318-b1f7-740f602a317a",
+            "name": "Leonardo folio 09",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.782 UTC"
+            ]
+          },
+          {
+            "id": "11eb537d-836d-4e76-9019-68ec0af92fa7",
+            "name": "Leonardo folio 08",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.777 UTC"
+            ]
+          },
+          {
+            "id": "fb01e6e0-1ceb-4bac-97db-58dd157602a3",
+            "name": "Leonardo folio 07",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.774 UTC"
+            ]
+          },
+          {
+            "id": "c49f5bba-6204-47fe-9614-1b541abb39e1",
+            "name": "Leonardo folio 06",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.771 UTC"
+            ]
+          },
+          {
+            "id": "05ee5b9e-bd23-45d3-8458-2c2cf223ec61",
+            "name": "Leonardo folio 05",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.770 UTC"
+            ]
+          },
+          {
+            "id": "ff82dd93-7cd5-4886-9c15-bef8423dbd8a",
+            "name": "Leonardo folio 04",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.768 UTC"
+            ]
+          },
+          {
+            "id": "3e730375-f020-4971-bd25-976818613046",
+            "name": "Leonardo folio 03",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.766 UTC"
+            ]
+          },
+          {
+            "id": "212ec992-9bb5-4684-9ef2-0face21df971",
+            "name": "Leonardo folio 02",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.765 UTC"
+            ]
+          },
+          {
+            "id": "78711191-d0c9-4d8e-8a92-23fd1241c70f",
+            "name": "Leonardo folio 01",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.762 UTC"
+            ]
+          },
+          {
+            "id": "5485462d-3ac5-4640-b0d7-b152fa126e24",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Added 2026-12-19 13:08:27.753 UTC"
+            ]
+          },
+          {
+            "id": "dbd5603f-1081-4159-8fcf-89268da6aac8",
+            "name": "Leonardo da Vinci",
+            "evidence": [
+              "Link Text match: catalogued subject",
+              "Date added unknown"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "held superseded and failed search",
+      "value": {
+        "noAutomaticWrites": true,
+        "nextDirectAction": "Create “No matching linked wording” and Link · Enter"
+      }
+    },
+    {
+      "name": "07-partial-zero-refusal",
+      "value": {
+        "bounds": {
+          "x": 337.1875,
+          "y": 412.75,
+          "width": 848,
+          "height": 499
+        },
+        "source": "Partial source",
+        "query": "divided title",
+        "coverage": "No matches discovered in the available results for the Opened Document · Partial or unknown coverage (1 unresolved or unsupported references) · Includes unsaved references",
+        "rows": 0,
+        "visibleRows": 0,
+        "knowledgeRequests": 62
+      }
+    },
+    {
+      "name": "08-partial-match",
+      "value": {
+        "bounds": {
+          "x": 337.1875,
+          "y": 412.75,
+          "width": 848,
+          "height": 499
+        },
+        "source": "Partial source",
+        "query": "the Emperor",
+        "coverage": "At least 1 matching entity discovered in the Opened Document · Partial or unknown coverage (1 unresolved or unsupported references) · Includes unsaved references",
+        "rows": 1,
+        "visibleRows": 1,
+        "knowledgeRequests": 63
+      }
+    },
+    {
+      "name": "ordinary Link in current native Document",
+      "value": {
+        "elapsedMs": 33.20141599999988,
+        "exactReadRefused": false
+      }
+    },
+    {
+      "name": "09-current-unsaved-linked-edit",
+      "value": {
+        "bounds": {
+          "x": 436.140625,
+          "y": 415.046875,
+          "width": 848,
+          "height": 499
+        },
+        "source": "The visitor",
+        "query": "new witXness",
+        "coverage": "1 matching entity found in the Opened Document · Includes unsaved references",
+        "rows": 1,
+        "visibleRows": 1,
+        "knowledgeRequests": 77
+      }
+    },
+    {
+      "name": "10-scope-limited-create",
+      "value": {
+        "bounds": {
+          "x": 436.140625,
+          "y": 415.046875,
+          "width": 848,
+          "height": 499
+        },
+        "source": "The visitor",
+        "query": "Unrecorded preferred name",
+        "coverage": "0 matching entities found in the Opened Document · Includes unsaved references · No matching linked wording in this scope. An Entity with this name may exist; choose Name to search.",
+        "rows": 0,
+        "visibleRows": 0,
+        "knowledgeRequests": 77
+      }
+    },
+    {
+      "name": "direct Link Text zero creation",
+      "value": {
+        "elapsedMs": 33.617999999998574,
+        "graphWrites": 1,
+        "authoredSourcePreserved": true
+      }
+    },
+    {
+      "name": "explicit Save",
+      "value": {
+        "qualifiedTarget": {
+          "cabinet": "bf3fcd4c-dee7-44ed-8f69-f0441ec44754",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "0413ebcc-bb5d-4efc-913e-1e86cbc1ac20"
+        },
+        "start": 24,
+        "end": 35,
+        "nativeReferenceCount": 27,
+        "sha256": "038e496318ff4eda34d6fa1b5546ca3a704aeff2ec2c3401417bf739b5292519"
+      }
+    },
+    {
+      "name": "11-compact",
+      "value": {
+        "bounds": {
+          "x": 5.1875,
+          "y": 109,
+          "width": 287,
+          "height": 537.859375
+        },
+        "source": "The visitor",
+        "query": "Leonardo",
+        "coverage": "22 matching entities found in the Cabinet · Showing 20 of 22 matching entities",
+        "rows": 20,
+        "visibleRows": 1,
+        "knowledgeRequests": 102
+      }
+    },
+    {
+      "name": "compact source, query and Link",
+      "value": {
+        "panelBox": {
+          "x": 5.1875,
+          "y": 109,
+          "width": 287,
+          "height": 537.859375
+        },
+        "queryBox": {
+          "x": 14.1875,
+          "y": 192.03125,
+          "width": 269,
+          "height": 29.546875
+        },
+        "sourceBox": {
+          "x": 97.296875,
+          "y": 142.25,
+          "width": 185.890625,
+          "height": 27.59375
+        },
+        "linkBox": {
+          "x": 238.78125,
+          "y": 602.3125,
+          "width": 44.40625,
+          "height": 29.546875
+        }
+      }
+    }
+  ],
+  "bundleSha256": "711c95b6796ecc3e261ab503016934b899768cec22900679d333939e188e6b7a",
+  "stylesheetSha256": "f846bcbeb64db672439b347e7ab1b51e6c211ff168b347080911089bdccf8715",
+  "fixture": {
+    "seedEntityWrites": 25,
+    "linkedOwner": "8773728f-4422-470f-b88e-4fd9f3cecf63",
+    "linkedBlock": "text",
+    "napoleon": {
+      "cabinet": "bf3fcd4c-dee7-44ed-8f69-f0441ec44754",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "4fdcd7e4-a9b0-4642-b46d-6d5839cabc17"
+    },
+    "augustus": {
+      "cabinet": "bf3fcd4c-dee7-44ed-8f69-f0441ec44754",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "3b4da831-38a7-449a-9b52-cfef50cd1d3e"
+    },
+    "unknownDate": {
+      "cabinet": "bf3fcd4c-dee7-44ed-8f69-f0441ec44754",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "dbd5603f-1081-4159-8fcf-89268da6aac8"
+    },
+    "linkedFileInitialSha256": "2194a77df4f9b3747eaf6c4f23a2fc59f3c861fed5e4729062d8e7e9a6f54014"
+  },
+  "browser": "159.0.8154.112",
+  "node": "v22.12.0",
+  "pageErrors": [],
+  "requests": {
+    "identity-read": 1,
+    "choices": 1,
+    "activate": 1,
+    "system-read": 2,
+    "list": 1,
+    "read-document-source": 5,
+    "knowledge-acquire": 22,
+    "knowledge-search": 54,
+    "knowledge-release": 22,
+    "knowledge-write": 2,
+    "knowledge-references": 4,
+    "replace": 1,
+    "system-write": 2
+  },
+  "queryShapes": [
+    {
+      "term": "the painter",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "painter",
+      "limit": 20,
+      "sort": "name",
+      "field": "alias",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "painter",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "desc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "desc",
+      "continuation": true
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": true
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "asc",
+      "continuation": true
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "desc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "desc",
+      "continuation": true
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "desc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Café noir",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Café noir",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Café noir",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Café noir correspondence",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "The visitor",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "The visitor",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 24,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "the Emperor",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 24,
+      "continuation": false
+    },
+    {
+      "term": "the Emperor",
+      "limit": 20,
+      "sort": "name",
+      "field": "alias",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 24,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 24,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 22,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 22,
+      "continuation": true
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "desc",
+      "members": 22,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "desc",
+      "members": 22,
+      "continuation": true
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "desc",
+      "members": 22,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "desc",
+      "members": 22,
+      "continuation": true
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "desc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "desc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "created",
+      "direction": "desc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "Partial source",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Partial source",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 2,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 1,
+      "continuation": false
+    },
+    {
+      "term": "new witness",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Augustus",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "The visitor",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "The visitor",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 24,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 1,
+      "continuation": false
+    },
+    {
+      "term": "The reader",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "The reader",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 25,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 1,
+      "continuation": false
+    },
+    {
+      "term": "The visitor",
+      "limit": 20,
+      "sort": "name",
+      "field": "alias",
+      "match": "exact",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 25,
+      "continuation": false
+    },
+    {
+      "term": "The reader",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "The reader",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 25,
+      "continuation": false
+    },
+    {
+      "term": "",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "members": 1,
+      "continuation": false
+    },
+    {
+      "term": "The visitor",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    },
+    {
+      "term": "Leonardo",
+      "limit": 20,
+      "sort": "name",
+      "field": "name",
+      "match": "contains",
+      "orderBy": "name",
+      "direction": "asc",
+      "continuation": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "testedSourceRevision": "2b96bd6258dded9c1a6aace6a194debd398697b9",
+  "preconstructionRevision": "024ba6bd13c47be7755bab923cbbe9a6e45534f3",
+  "comparisonSourceRevision": "0315adf837d283f6efb913b5e3c63238fbc2329d",
+  "comparisonEvidenceRevision": "3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107",
+  "comparisonEvidenceLocator": "../elw-ii/evidence/candidate/observations.json",
+  "bundleSha256": "711c95b6796ecc3e261ab503016934b899768cec22900679d333939e188e6b7a",
+  "stylesheetSha256": "f846bcbeb64db672439b347e7ab1b51e6c211ff168b347080911089bdccf8715",
+  "hardware": "MacBookAir10,1, 8589934592 bytes RAM, macOS 27.2.1 (26B131), arm64",
+  "browser": "159.0.8154.112",
+  "node": "v22.12.0",
+  "liveHost": "http://127.0.0.1:63510/",
+  "earlierEvidence": {
+    "earlier-exact-details-refusal.png": "23df0d188f06088c38c3d6d9ea2a60d94d920680",
+    "earlier-compact-clipping.png": "5b4f6c87f4c323ef81ce54c506a2b7285fd5b32b"
+  },
+  "artifactsSha256": {
+    "evidence/candidate/01-defaults.png": "ba0370aac33705905c1d340b7d42739e2c4475059cf8abab1cf3ebf2e5c42b97",
+    "evidence/candidate/02-cabinet-link-text-gap.png": "e7eeda2b46becc26fd5d76c49d2fed273ba0649d8ddb2198fc899b2c77464c23",
+    "evidence/candidate/03-date-unknown.png": "18c98df9b1773086dbbed9a9a8239bdd147d0b6e56637ed37aa93a7fbce94197",
+    "evidence/candidate/04-comparison.png": "3c2052c5b0520a5d5f6c16bc617184bfa8f81c513c9a99bd203905f3b3b6122b",
+    "evidence/candidate/05-actual-link-text.png": "48cce024117098fe45dd665112fe68cf5db5672c3a0c2166c3e7a55320a9828c",
+    "evidence/candidate/06-exact-provenance.png": "ba85288cb74252c93a5d76b39a57be83fab17846a0950f3a5b16d769455924d2",
+    "evidence/candidate/07-partial-zero-refusal.png": "830e91a3134a6db53eeb3947c4457894bb4dfb0562fd5279dd5dee0128ebd33d",
+    "evidence/candidate/08-partial-match.png": "35bae826b056c2ea0bd740aaad01c3b43754b0a30b0ee88dbefe3dbc6113d6c6",
+    "evidence/candidate/09-current-unsaved-linked-edit.png": "885cc695aa3d96a231ce1bd57176fde972d4d74970bc1d10b8901a808f229a69",
+    "evidence/candidate/10-scope-limited-create.png": "9aa83fb74faf42ace61279f4fb006abe9c4c3a818556396d6548ce0b13f3d8e8",
+    "evidence/candidate/11-compact.png": "5dea36bbce8ed8901fe342b52d963f3250c4aba0f5c199bc84b564e8939097f0",
+    "evidence/candidate/earlier-compact-clipping.png": "e915b6fd3d4ea48db18d469b9cb6abea962dd7f010694b6aa24fa9ea02936595",
+    "evidence/candidate/earlier-exact-details-refusal.png": "a12023637ef41644a4759523d15e1100bf54e8d2013d059df17f4570fccded06",
+    "evidence/candidate/observations.json": "fe50c39b11e161c5ac48b65ab59b2f7d43197b27db0cdb58a79c701691074f0c",
+    "evidence/candidate/saved-imperial.ink": "038e496318ff4eda34d6fa1b5546ca3a704aeff2ec2c3401417bf739b5292519"
+  }
+}

@@ -2369,4 +2369,9 @@
     <observed>Annotation preview on hover worked beautifully during human play; alignment was slightly off and native text exposed in the aperture could not be edited.</observed>
     <limitations>Return lineage pinned; exact Dial executable and physical geometry trace were not supplied. Separate corrective commission required.</limitations>
   </record>
+  <record id="ELWIIA-HumanAuthorialFidelityPlum" kind="reported-execution" revision="0315adf837d283f6efb913b5e3c63238fbc2329d" producer="HumanArchitect" locator="../semanticon/instruments/scry-window/specimens/elw-ii-a/commission.smp" result="observed">
+    <procedure>Actual Human Architect play of the ELW II specimen returned at 24d1f5832b5bbfac8d563c520cc7a4e39e45993a, with observed evidence at 3d239e5c6b90ffebd038e2ed78a9a0c8fb71e107.</procedure>
+    <observed>Iian reports that Codex Agent implemented the instructions to a 'T' and that none of the matters explicitly addressed had been missed. The subsequent small set of authorial refinements arises from renewed play and design iteration.</observed>
+    <limitations>Scoped human observation of fidelity to communicated intent across these iterations. It establishes neither universal correctness, specific physical Control-click closure, nor acceptance of new features or production promotion.</limitations>
+  </record>
 </evidence>
