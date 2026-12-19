@@ -72,6 +72,9 @@ export function createFlintTabs(
   let active: FlintTab | undefined;
   // Only explicit tab choices and open requests advance this sequence. A late
   // acquisition can supply a background tab without reversing a newer user choice.
+  // One last-focused native TextSurface per mounted folio. Retired surfaces
+  // release their callback; ordinary text edits do not touch this routing map.
+  const focusedLinkSurface = new WeakMap<HTMLElement, () => boolean>();
   let selectionRequest = 0;
   // Counts accepted asynchronous operations still owned by this instance, including
   // file prompts and acquisition. A nested operation has a separate completion.
@@ -164,10 +167,18 @@ export function createFlintTabs(
             virtualizeDocument: true,
             retainPanePosition: true,
             annotationDrawer,
-            bindTextSurface: (surface, inspection) => bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
-              inspection,
-              legacyCabinetBound: () => !!client?.blockBindingScope,
-            }),
+            bindTextSurface: (surface, inspection) => {
+              const openLink = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
+                inspection,
+                legacyCabinetBound: () => !!client?.blockBindingScope,
+              });
+              const remember = () => focusedLinkSurface.set(element, openLink);
+              surface.element.addEventListener('focus', remember, { signal: surface.signal });
+              if (surface.element === surface.element.ownerDocument.activeElement) remember();
+              surface.signal.addEventListener('abort', () => {
+                if (focusedLinkSurface.get(element) === openLink) focusedLinkSurface.delete(element);
+              }, { once: true });
+            },
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
@@ -485,6 +496,8 @@ export function createFlintTabs(
     duplicateBlock: () => bindings.duplicate(current().file.client),
     currentFile: () => current().file,
     currentEdition: () => active?.view,
+    /** Enter the linking instrument only from the selected folio's captured Text. */
+    openSelectedEntityLink: () => active ? focusedLinkSurface.get(active.pane)?.() === true : false,
     currentTarget: () => current().view.activeTarget(),
     paneCount: () => active?.panes.count ?? 0,
     addPane: (split: FlintSplitDirection) => current().panes.addPane(split),

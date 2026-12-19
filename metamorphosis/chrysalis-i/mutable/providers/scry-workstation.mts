@@ -8,8 +8,8 @@
 import { isCabinetKnowledgeTarget, entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import type { KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../knowledge-contracts.mts';
 import { el, observeKnowledgeCommits, report } from '../ui.mjs';
-import type { ScryEdgeMotion, ScryPassage, ScrySource } from './scry-source.mts';
-import type { installScryInputProvider, ScryMode } from './scry-input.mts';
+import type { ScryPassage, ScrySource } from './scry-source.mts';
+import type { installScryInputProvider } from './scry-input.mts';
 import { placeScryPanel, type ScryWindowAccess } from './scry-window.mts';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
 import { confirmScryMention, type ScryCreationRequest, type ScryEntityCreator, type ScryRecovery } from './scry-operations.mts';
@@ -34,12 +34,12 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const { signal, knowledge, recovery } = access;
   const node = el('section', 'scry-passage');
   node.setAttribute('role', 'dialog');
-  node.setAttribute('aria-label', 'Link Entity');
-  let passage = source.passage;
+  node.setAttribute('aria-label', 'Entity Linking Window');
+  const passage = source.passage;
   const excerpt = el('p', 'scry-source', passage.wording);
   // The source row displays the checked local passage; it takes no new snapshot.
   const sourceLine = el('div', 'scry-source-line');
-  sourceLine.append(el('span', 'scry-section-label', 'Passage'), excerpt);
+  sourceLine.append(el('span', 'scry-section-label', 'Selected Text'), excerpt);
   const query = el('input');
   query.type = 'search';
   query.value = passage.wording;
@@ -57,8 +57,10 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   draft.hidden = true;
   const name = el('input');
   name.required = true;
+  name.maxLength = 1000;
   const description = el('textarea');
   description.rows = 2;
+  description.maxLength = 100000;
   const draftButtons = el('div', 'scry-actions');
 
   /** The existing bounded Graph page keeps detached summaries only. Each
@@ -74,10 +76,16 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   /** Page-local cursor into the detached visible rows. Highlight is read-only. */
   let displayedRows: readonly KnowledgeRecord[] = [];
   let highlight = 0;
-  let following = true;
+  /** True only for a settled complete empty page of the current nonblank query. */
+  let settledEmpty = false;
+  /** Exact raw term associated with the last accepted empty page. */
+  let settledTerm: string | undefined;
+  /** Native IME owns provisional input until compositionend. */
+  let composingQuery = false;
+  /** The actual current search generation, separate from authorial commitment. */
+  let searchGeneration = 0;
   let detailsRequest: AbortController | undefined;
   let preview: { wording: string; key: string } | undefined;
-  let mode: ScryMode = 'query';
   /** Current authorial generation. Query or action changes invalidate older waits. */
   let intent = {};
   let chosen: KnowledgeTarget | undefined;
@@ -112,34 +120,16 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const link = button('Link', () => {
     if (chosen) return linkTarget(chosen, chosenLabel, intent, recoveryTarget);
   });
-  const create = button('Create Entity…', openDraft);
+  const create = button('Create with details…', openDraft);
+  const directCreate = button('', () => submitCreation(query.value.trim(), '', true));
+  directCreate.classList.add('scry-confirm');
   const detail = button('Details', () => inspectSelection('detail'));
-  const review = button('Review Replacement…', () => inspectSelection('replacement'));
-  const replace = button('Replace and Link', commitReplacement);
+  const review = button('Review Completion…', () => inspectSelection('replacement'));
+  const replace = button('Complete and Link', commitReplacement);
   const detailView = el('div', 'scry-detail');
   detailView.hidden = true;
   const replacementView = el('div', 'scry-replacement');
   replacementView.hidden = true;
-  const modeLabel = el('span', 'scry-mode-label', 'Query mode');
-  const modeControl = button('Switch to Command Mode', () => selectMode(mode === 'query' ? 'command' : 'query'));
-  modeControl.classList.add('scry-mode-switch');
-  const inputMode = el('div', 'scry-input-mode');
-  inputMode.append(el('span', 'scry-field-label', 'Input mode'), modeLabel, modeControl);
-  const commandPad = el('button', 'scry-command-target', 'Command navigation');
-  commandPad.type = 'button';
-  commandPad.hidden = true;
-  const designate = el('select');
-  designate.setAttribute('aria-label', 'Designated command');
-  for (const [key, title] of [['', 'Choose action'], ['link', 'Link'], ['replace', 'Replace and Link']])
-    designate.append(option(key, title));
-  const command = el('div', 'scry-actions scry-commandbar');
-  command.hidden = true;
-  command.append(field('Command Enter', designate), commandPad);
-  designate.addEventListener('change', () => {
-    replaceIntent();
-    if (designate.value) commandPad.focus({ preventScroll: true });
-  }, { signal });
-
   function option(value: string, label: string) {
     const item = el('option', '', label);
     item.value = value;
@@ -151,72 +141,41 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     for (const [value, title] of items) select.append(option(value, title));
     return select;
   }
-  const scope = picker('Scope', [['cabinet','Cabinet'],['live','Live Document']]);
-  const matchField = picker('Field', [['name-or-alias','Name or alias'],['name','Name'],['alias','Alias']]);
+  /** Make field and scope visible without opening a dropdown. Native radio
+   * groups provide their own focus and arrow-key behavior. */
+  function choices(label: string, items: readonly (readonly [string, string])[]) {
+    const group = el('fieldset', 'scry-choice');
+    group.append(el('legend', '', label));
+    const groupName = crypto.randomUUID();
+    const controls = items.map(([value, title], index) => {
+      const input = el('input');
+      input.type = 'radio'; input.name = groupName; input.value = value; input.checked = index === 0;
+      const item = el('label');
+      item.append(input, document.createTextNode(title));
+      group.append(item);
+      return input;
+    });
+    return { group, get value() { return controls.find(control => control.checked)!.value; } };
+  }
+  const scope = choices('Scope', [['cabinet','Cabinet'],['live','Opened Document']]);
+  const matchField = choices('Field', [['name','Name'],['alias','Alias'],['name-or-alias','Name or Alias']]);
   const match = picker('Match', [['contains','Contains'],['exact','Exact']]);
   const order = picker('Order', [['name','Name'],['type','Kind']]);
-  const unit = picker('Boundary unit', [['grapheme','Grapheme'],['word','Word']]);
-  const follow = button('Resume Follow', () => {
-    following = true;
-    updateFollow();
-    if (query.value !== passage.wording) {
-      query.value = lastQuery = passage.wording;
-      search(true);
-    }
-  });
-  // This explicit presentation choice leaves the current query, nominated
-  // target and authorial generation intact. Only later source/query edits
-  // change the existing search intent.
-  const independent = button('Edit independently', () => {
-    following = false;
-    updateFollow();
-    query.focus({ preventScroll: true });
-  });
-  const sourceControls = el('div', 'scry-actions scry-source-controls');
-  for (const edge of ['start', 'end'] as const) {
-    for (const direction of ['previous', 'next'] as const) {
-      const control = button((edge === 'start' ? 'Start' : 'End') + (direction === 'previous' ? ' ←' : ' →'), () => moveEdge(edge, direction));
-      control.setAttribute('aria-label', 'Move ' + edge + ' ' + direction);
-      sourceControls.append(control);
-    }
-  }
-  sourceControls.append(field('Boundary step', unit));
   const sourceSection = el('section', 'scry-source-region');
-  sourceSection.append(sourceLine, sourceControls);
-  const followLabel = el('span', 'scry-mode-label', 'Following source');
-  const queryMode = el('div', 'scry-query-mode');
-  queryMode.append(followLabel, independent, follow);
+  sourceSection.append(sourceLine);
   const queryLine = el('div', 'scry-query-line');
-  queryLine.append(field('Find Entity', query), queryMode);
+  queryLine.append(field('Find Entity', query));
   const toolbar = el('div', 'scry-actions scry-toolbar');
-  toolbar.append(field('Scope', scope), field('Field', matchField), field('Match', match),
-    field('Order', order), inputMode);
+  toolbar.append(scope.group, matchField.group, field('Match', match), field('Order', order));
+  const creationActions = el('div', 'scry-actions scry-creation-actions');
+  creationActions.append(directCreate, create);
   const searchSection = el('section', 'scry-search-region');
-  searchSection.append(queryLine, toolbar, command);
-  for (const control of [scope, matchField, match, order]) {
+  searchSection.append(queryLine, toolbar, creationActions);
+  for (const control of [scope.group, matchField.group, match, order]) {
     control.addEventListener('change', () => {
-      if (control === scope && scope.value !== 'live') liveMembers = undefined;
+      if (control === scope.group && scope.value !== 'live') liveMembers = undefined;
       search(true);
     }, { signal });
-  }
-  function updateFollow() {
-    followLabel.textContent = following ? 'Following source' : 'Independent query';
-    follow.hidden = following;
-    follow.disabled = following;
-    independent.hidden = !following;
-  }
-  function moveEdge(edge: ScryEdgeMotion['edge'], direction: ScryEdgeMotion['direction']) {
-    const changed = source.adjust(passage, { edge, direction, unit: unit.value === 'word' ? 'word' : 'grapheme' });
-    if (!changed) { message('No eligible boundary in that direction.'); return; }
-    passage = changed;
-    excerpt.textContent = passage.wording;
-    replaceIntent();
-    clearPreview();
-    refit(passage);
-    if (following && query.value !== passage.wording) {
-      query.value = lastQuery = passage.wording;
-      search(true);
-    }
   }
   const cancel = button('Cancel', () => access.dismiss(true));
   const submit = button('Create and Link', submitDraft);
@@ -254,14 +213,14 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   workspace.append(results, inspector);
 
   const secondaryActions = el('div', 'scry-actions scry-secondary-actions');
-  secondaryActions.append(cancel, create);
+  secondaryActions.append(cancel);
   const commitActions = el('div', 'scry-actions scry-commit-actions');
   link.title = 'Link the selected passage, preserving its wording';
   replace.title = 'Replace the passage with the reviewed exact preferred name and link';
   replace.classList.add('scry-confirm');
   commitActions.append(link, replace);
   buttons.append(secondaryActions, commitActions);
-  node.append(el('strong', 'scry-heading', 'Link Entity'), sourceSection, searchSection,
+  node.append(el('strong', 'scry-heading', 'Entity Linking Window'), sourceSection, searchSection,
     workspace, recoveryView, draft, outcome, buttons);
 
   /** Update control eligibility from the active invocation and its same-Cabinet recovery.
@@ -269,16 +228,19 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   function renderActions() {
     const active = cabinet ? recovery.read(cabinet) : undefined;
     create.hidden = !draft.hidden;
+    directCreate.hidden = !settledEmpty || settledTerm !== query.value || composingQuery || !draft.hidden;
+    directCreate.textContent = 'Create “' + query.value.trim() + '” and Link · Enter';
+    directCreate.disabled = busy || loading || !cabinet || Boolean(active);
+
     link.hidden = !draft.hidden;
     create.disabled = busy || !cabinet || Boolean(active);
-    link.disabled = busy || !chosen || !draft.hidden;
-    submit.disabled = busy || !writer || !name.value.trim() || Boolean(active);
+    link.disabled = busy || loading || !chosen || !draft.hidden;
+    submit.disabled = busy || !writer || !name.value.trim() || !name.value.trim().isWellFormed() ||
+      name.value.trim().length > name.maxLength || Boolean(active);
     detail.disabled = review.disabled = busy || !chosen || !draft.hidden;
     detail.hidden = review.hidden = !draft.hidden;
     replace.hidden = !preview || !draft.hidden;
     replace.disabled = busy || !chosen || !preview;
-    designate.options[1].disabled = link.disabled;
-    designate.options[2].disabled = replace.disabled;
     previous.disabled = loading || !previousCursor;
     next.disabled = loading || !nextCursor;
     previous.hidden = !previousCursor;
@@ -307,8 +269,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
    * continuations at this source revision. Superseded asynchronous reads cannot
    * deliver into a new request, even when a previous combination returns. */
   function search(intentChanged: boolean, after?: string) {
-    if (signal.aborted) return;
-    if (intentChanged) {
+    if (signal.aborted || composingQuery) return;
+    const generation = ++searchGeneration;
+    settledEmpty = false;
+    settledTerm = undefined;
+    if (intentChanged || after) {
       nominate(undefined);
       list.replaceChildren();
       displayedRows = [];
@@ -317,11 +282,22 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     const request = new AbortController();
     pagingRequest = request;
     const interest = AbortSignal.any([signal, request.signal]);
+    const term = query.value;
+    if (!term.trim() && scope.value === 'cabinet') {
+      loading = false;
+      previousCursor = nextCursor = undefined;
+      displayedRows = [];
+      list.replaceChildren();
+      coverage.textContent = 'Enter a name or choose Alias to search the Cabinet.';
+      retrySearch.hidden = true;
+      renderActions();
+      return;
+    }
     loading = true;
     previousCursor = nextCursor = undefined;
     retrySearch.hidden = true;
     const isLive = scope.value === 'live';
-    coverage.textContent = isLive ? 'Reading Live Document references…' : 'Searching Cabinet Entities…';
+    coverage.textContent = isLive ? 'Reading Opened Document references…' : 'Searching Cabinet Entities…';
     renderActions();
     void (async () => {
       source.requireSource();
@@ -333,7 +309,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       const liveKeys = members?.targets;
       const page = liveKeys?.length === 0 ? { rows: [], total: 0, unresolved: 0 } :
         await knowledge.search('entities', {
-          term: query.value, limit: pageSize, sort: order.value === 'type' ? 'type' : 'name',
+          term, limit: pageSize, sort: order.value === 'type' ? 'type' : 'name',
           canonical: {
             field: matchField.value === 'name' || matchField.value === 'alias' ? matchField.value : 'name-or-alias',
             match: match.value === 'exact' ? 'exact' : 'contains',
@@ -345,12 +321,21 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       previousCursor = page.previous;
       nextCursor = page.next;
       const unavailable = (members?.unsupported ?? 0) + (page.unresolved ?? 0);
+      // An unknown or partially resolved membership cannot establish zero.
+      // The canonical provider explicitly supplies both total and unresolved.
+      settledTerm = term;
+      settledEmpty = !composingQuery && generation === searchGeneration && !!term.trim() && term.trim().isWellFormed() &&
+        term.trim().length <= query.maxLength && page.total === 0 && page.rows.length === 0 &&
+        page.unresolved === 0 && unavailable === 0 && !after;
       coverage.textContent = (page.total === undefined ? 'Coverage unavailable' :
-        `${page.total} ${isLive ? 'Live Document' : 'Cabinet'} matches`) +
+        `${page.total} ${isLive ? 'Opened Document' : 'Cabinet'} matches`) +
         (unavailable ? ` · Partial coverage (${unavailable} unresolved or unsupported references)` : '') +
         (isLive ? ' · Includes unsaved references' : '');
       const active = node.ownerDocument.activeElement;
       const focusKey = active instanceof HTMLElement && list.contains(active) ? active.dataset.key : undefined;
+      if (chosen && !recoveryTarget && !preview && !busy &&
+          !page.rows.some(record => entityReferenceKey(record.target) === entityReferenceKey(chosen) &&
+            !record.deleted && record.name === chosenLabel)) nominate(undefined);
       displayedRows = page.rows;
       highlight = 0;
       const rows = displayedRows.map(renderCandidate);
@@ -360,6 +345,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     })().catch((error: { code?: string; message?: string }) => {
       if (interest.aborted) return;
       if (after && error.code === 'changed') { search(false); return; }
+      if (chosen && !busy) nominate(undefined);
       displayedRows = [];
       list.replaceChildren();
       coverage.textContent = 'Search unavailable. ' + String(error.message ?? error);
@@ -379,8 +365,10 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
 
   function nominateRecord(record: KnowledgeRecord | undefined) {
     const target = record?.target;
-    if (record && !record.deleted && target && isCabinetKnowledgeTarget(target, 'entities'))
+    if (record && !record.deleted && target && isCabinetKnowledgeTarget(target, 'entities')) {
+      message('');
       nominate(Object.freeze({ ...target }), record.name);
+    }
   }
   function renderCandidate(record: KnowledgeRecord, position: number) {
     const { target } = record;
@@ -399,7 +387,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     // (including its actual origin) retain their own text.
     const sameNameMatch = matchingForms.some(form => form.kind === 'name' && form.wording === record.name);
     const forms = matchingForms.filter(form => form.kind !== 'name' || form.wording !== record.name)
-      .map(form => form.kind === 'name' ? 'Name: ' + form.wording : `Alias (${form.origin}): ${form.wording}`);
+      .map(form => form.kind === 'name' ? 'Name: ' + form.wording : `Alias match: ${form.wording} (${form.origin})`);
     const heading = el('span', 'scry-candidate-heading');
     heading.append(el('strong', 'scry-candidate-name', record.name), el('span', 'scry-candidate-kind',
       [record.type, record.id.slice(-8), sameNameMatch ? 'Name match' : ''].filter(Boolean).join(' · ')));
@@ -413,7 +401,6 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     detailsRequest?.abort();
     preview = undefined;
     replacementView.hidden = true;
-    designate.value = '';
     renderActions();
   }
 
@@ -465,7 +452,6 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     if (wording === passage.wording)
       replacementView.append(el('p', 'scry-coverage', 'Wording already matches; confirmation links as written.'));
     replacementView.hidden = false;
-    designate.value = '';
     renderActions();
   }
 
@@ -544,20 +530,46 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   /** Freeze the fields and origin before dispatch. A confirmed receipt becomes
    * available to the same Cabinet even when this panel cannot show it. */
   async function submitDraft() {
-    if (busy || !writer || !cabinet || !name.value.trim() || recovery.read(cabinet)) return;
+    if (!writer) return;
+    return submitCreation(name.value.trim(), description.value.trim(), false);
+  }
+
+  /** Both deliberate creation entrances freeze the proposed metadata, source
+   * and authorial generation before obtaining the narrow creator. The zero
+   * shortcut must still represent the current settled search at dispatch. */
+  async function submitCreation(proposedName: string, proposedDescription: string, direct: boolean) {
+    if (busy || !cabinet || !proposedName || !proposedName.isWellFormed() || proposedName.length > name.maxLength ||
+        recovery.read(cabinet) || (direct && (!settledEmpty || settledTerm !== query.value || composingQuery || loading))) return;
     source.requireSource();
-    const creator = writer;
-    const origin = creator.captureOrigin();
-    if (!origin) throw Error('Originating writer participation unavailable.');
-    const gesture = intent;
-    const request: ScryCreationRequest = Object.freeze({
-      cabinet, id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null, origin,
-      name: name.value.trim(), ...(description.value.trim() && { description: description.value.trim() }),
-    });
+    const gesture = intent, generation = searchGeneration, cabinetIdentity = cabinet;
     busy = true;
-    if (node.ownerDocument.activeElement === submit) cancel.focus({ preventScroll: true });
-    message('Creating Entity…');
     renderActions();
+    let creator: ScryEntityCreator;
+    let request: ScryCreationRequest | undefined;
+    try {
+      creator = direct ? access.borrowCreator() : writer!;
+      if (await creator.identify() !== cabinetIdentity) throw Error('The creation grant belongs to a different Cabinet.');
+      signal.throwIfAborted();
+      source.requireSource();
+      if (intent !== gesture || recovery.read(cabinetIdentity) ||
+          (direct && (generation !== searchGeneration || !settledEmpty || settledTerm !== query.value || composingQuery || loading))) return;
+      const origin = creator.captureOrigin();
+      if (!origin) throw Error('Originating writer participation unavailable.');
+      request = Object.freeze({
+        cabinet: cabinetIdentity, id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null, origin,
+        name: proposedName, ...(proposedDescription && { description: proposedDescription }),
+      });
+    } catch (error) {
+      message(String(error instanceof Error ? error.message : error));
+      return;
+    } finally {
+      // Keep the guard on while a frozen request settles.
+      if (!request) { busy = false; if (!signal.aborted) renderActions(); }
+    }
+    if (!request) return;
+    if (node.ownerDocument.activeElement === submit || node.ownerDocument.activeElement === directCreate)
+      cancel.focus({ preventScroll: true });
+    message('Creating Entity…');
     let state;
     try {
       state = await recovery.submit(request, creator.create);
@@ -617,22 +629,30 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
 
   let lastQuery = query.value;
   function searchEditedQuery(event: Event) {
-    if ((event as InputEvent).isComposing || query.value === lastQuery) return;
+    if (composingQuery || (event as InputEvent).isComposing || query.value === lastQuery) return;
     lastQuery = query.value;
-    following = false;
-    updateFollow();
     search(true);
   }
   query.addEventListener('input', searchEditedQuery, { signal });
-  query.addEventListener('compositionend', searchEditedQuery, { signal });
+  query.addEventListener('compositionstart', () => {
+    composingQuery = true;
+    settledEmpty = false;
+    pagingRequest?.abort();
+    nominate(undefined);
+    renderActions();
+  }, { signal });
+  query.addEventListener('compositionend', () => {
+    composingQuery = false;
+    lastQuery = query.value;
+    search(true);
+  }, { signal });
   name.addEventListener('input', () => { replaceIntent(); renderActions(); }, { signal });
   description.addEventListener('input', replaceIntent, { signal });
-  updateFollow();
   renderActions();
 
   /** Start I/O only after the contextual placement has been admitted. */
   function startLookup() {
-    activation.enter(mode);
+    activation.enter('query');
     query.focus({ preventScroll: true });
     observeKnowledgeCommits(knowledge, (event: { kind: string }) => { if (event.kind === 'entities') search(false); }, signal);
     search(false);
@@ -644,58 +664,49 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     }).catch(error => message(String(error?.message ?? error)));
   }
 
-  function selectMode(next: ScryMode) {
-    if (mode === next) return;
-    mode = next;
-    replaceIntent();
-    const inCommand = mode === 'command';
-    command.hidden = commandPad.hidden = !inCommand;
-    designate.value = '';
-    modeLabel.textContent = inCommand ? 'Command mode' : 'Query mode';
-    modeControl.textContent = inCommand ? 'Switch to Query Mode' : 'Switch to Command Mode';
-    activation.enter(mode);
-    (inCommand ? commandPad : query).focus({ preventScroll: true });
-  }
   /** Route only a local focused target that owns this session's keyboard
    * claim. Native controls keep their normal actions and composition. */
-  const activation = access.input.open(signal, (currentMode, event) => {
+  const activation = access.input.open(signal, (_currentMode, event) => {
     const target = event.target;
     if (!(target instanceof HTMLElement) || !node.contains(target) ||
         target !== node.ownerDocument.activeElement || event.defaultPrevented || event.isComposing ||
+        (target === query && composingQuery) ||
         event.keyCode === 229 || event.key === 'Process' || event.key === 'Dead' ||
         event.getModifierState('AltGraph') || event.altKey || event.ctrlKey || event.metaKey)
       return 'delegate';
     if (event.key === 'Escape') {
       if (!draft.hidden) closeDraft.click();
       else if (!detailView.hidden) { detailView.hidden = true; detail.focus(); }
-      else if (currentMode === 'command') selectMode('query');
       else access.dismiss(true);
       return 'consume';
     }
     if (event.key === 'Enter' && event.repeat &&
-        (target === query || target === commandPad || target instanceof HTMLButtonElement)) return 'suppress';
-    if (currentMode === 'query' && target === query && event.key === 'Enter' && displayedRows[highlight]) {
-      nominateRecord(displayedRows[highlight]);
+        (target === query || target === name || target instanceof HTMLButtonElement)) return 'suppress';
+    if (target === name && !draft.hidden && event.key === 'Enter') {
+      if (!submit.disabled) submit.click();
       return 'consume';
     }
-    if (currentMode === 'command' && target === commandPad) {
-      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        highlight = Math.min(Math.max(0, displayedRows.length - 1),
-          Math.max(0, highlight + (event.key === 'ArrowDown' ? 1 : -1)));
-        paintHighlight();
-        const row = list.children[highlight];
-        row?.scrollIntoView({ block: 'nearest' });
-        return 'consume';
+    if (target === query && (event.key === 'ArrowDown' || event.key === 'ArrowUp') && displayedRows.length) {
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      let position = chosen ? highlight + step : step === 1 ? 0 : displayedRows.length - 1;
+      while (position >= 0 && position < displayedRows.length) {
+        if (!(list.children[position] as HTMLButtonElement).disabled) {
+          highlight = position;
+          paintHighlight();
+          nominateRecord(displayedRows[position]);
+          list.children[position]?.scrollIntoView({ block: 'nearest' });
+          break;
+        }
+        position += step;
       }
-      if (event.key === ' ' && displayedRows[highlight]) {
-        nominateRecord(displayedRows[highlight]);
-        return 'consume';
-      }
-      if (event.key === 'Enter') {
-        if (designate.value === 'link' && !link.disabled) link.click();
-        if (designate.value === 'replace' && !replace.disabled) replace.click();
-        return 'consume';
-      }
+      return 'consume';
+    }
+    if (event.key === 'Enter' && (target === query || (list.contains(target) && target instanceof HTMLButtonElement))) {
+      if (target !== query && target.dataset.key !== entityReferenceKey(chosen)) return 'native';
+      if (!link.disabled) link.click();
+      else if (target === query && !directCreate.hidden && !directCreate.disabled) directCreate.click();
+      else if (displayedRows.length && !chosen) message('Choose a result with ↑/↓ or click it to nominate.');
+      return 'consume';
     }
     return 'native';
   });

@@ -64,6 +64,8 @@ export interface ContextMenuRequest {
   /** Explicit controls preserve caller order. Absent discovery means zero catalogue queries. */
   readonly items?: readonly ContextControl[];
   discover?(): readonly ContextControl[];
+  /** An explicit caller action may enter this exact admitted top-level instrument. */
+  readonly openInstrument?: string;
   restoreFocus(): void;
   reportFailure(reason: unknown): void;
 }
@@ -466,7 +468,18 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       event.preventDefault(); event.stopPropagation();
     }, { signal });
     document.body.append(root);
-    try { root.showPopover(); appendSurface(composed); }
+    try {
+      root.showPopover();
+      appendSurface(composed);
+      if (request.openInstrument) {
+        const instrument = composed.find(item => item.id === request.openInstrument && item.kind === 'instrument');
+        const surface = layers[0];
+        const entry = Array.from(surface.node.querySelectorAll<HTMLButtonElement>('button[data-context-control]'))
+          .find(button => button.dataset.contextControl === instrument?.id);
+        if (!entry || entry.disabled) { closeMenu(true); return false; }
+        entry.click();
+      }
+    }
     catch (error) { closeMenu(false); throw error; }
     return true;
   }

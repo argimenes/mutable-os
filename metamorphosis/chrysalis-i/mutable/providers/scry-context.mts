@@ -41,7 +41,7 @@ export function createContextualScryDefinition(
   const recovery = createScryRecovery();
   const input = installScryInputProvider(installation);
   return {
-    key: contextualScryKey, title: 'Scry', launcher: false, persistent: false,
+    key: contextualScryKey, title: 'Entity Linking Window', launcher: false, persistent: false,
     presentation: 'optional', requires: [editionPorts.passages.key],
     start(context, intent) {
       const take = (intent.argument as { [contextualOffer]?: () => ScrySource })?.[contextualOffer];

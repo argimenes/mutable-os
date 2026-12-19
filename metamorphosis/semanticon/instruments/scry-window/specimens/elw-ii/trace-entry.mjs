@@ -5,6 +5,7 @@
  * lends the current selection; [Viewport](../../../../../ontology/glossary.md#term-viewport)
  * provides CSS-pixel pointer coordinates.
  */
+import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -99,6 +100,11 @@ try {
   await page.keyboard.press('Shift+F10');
   observations.keyboardMenu = await page.locator('.context-menu-root').count();
   await page.keyboard.press('Escape');
+  if (mode === 'candidate') {
+    assert.deepEqual(observations.toolbar, { exactSource: 'the painter', initialQuery: 'the painter' });
+    for (const key of ['menuAfterPress', 'menuAfterRelease', 'menuAfterControlRelease', 'secondaryMenu', 'keyboardMenu'])
+      assert.equal(observations[key], 1, key);
+  }
   console.log(JSON.stringify(observations));
   await writeFile(join(artifacts, 'entry-trace.json'), JSON.stringify(observations, null, 2) + '\n');
 } finally {

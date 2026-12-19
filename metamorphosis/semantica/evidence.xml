@@ -2356,4 +2356,17 @@
     <limitations>These cases test the scoped Graph reference path. They establish neither global latest-durable state nor heap or latency benefit.</limitations>
     <supports ref="scenario:Graph.CrossCohortSupersededDelivery"/>
   </evidence>
+  <record id="ELWII-HumanResponsivenessPlum" kind="reported-execution" revision="38491bd048f3f656ce4e917cc2bb4251833fac8f" producer="HumanArchitect" locator="../semanticon/instruments/scry-window/specimens/elw-ii/commission.smp" result="observed">
+    <procedure>Actual authorial play with Scry Window I and Mutable on MacBook Air M1, 8 GB RAM, Chrome.</procedure>
+    <observed>The Human Architect reported fast and snappy experience across the system and explicitly requires preserving this quality.</observed>
+    <limitations>Qualitative experience. No latency distribution, workload coverage or performance qualification is established.</limitations>
+  </record>
+  <record id="ELWII-SemanticaMethodologicalPlum" kind="source-observation" revision="0e56b651579edaa4beebd44efdc594f8827788cc" producer="HumanArchitect" locator="../semanticon/instruments/scry-window/specimens/elw-ii/commission.smp" result="observed">
+    <observed>The Architect observes that Semantica enables attention to UI, UX, fine-grained performance and discovery of patterns such as Progressive Volitional Commitment.</observed>
+    <limitations>Methodological observation; no general architectural correctness or canonical promotion is established.</limitations>
+  </record>
+  <record id="ELWII-AnnotationDialHoverPlum" kind="reported-execution" revision="0e56b651579edaa4beebd44efdc594f8827788cc" producer="HumanArchitect" locator="../semanticon/instruments/scry-window/specimens/elw-ii/commission.smp#ELWII-SeparateAnnotationDialReturn" result="observed">
+    <observed>Annotation preview on hover worked beautifully during human play; alignment was slightly off and native text exposed in the aperture could not be edited.</observed>
+    <limitations>Return lineage pinned; exact Dial executable and physical geometry trace were not supplied. Separate corrective commission required.</limitations>
+  </record>
 </evidence>

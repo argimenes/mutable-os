@@ -262,6 +262,13 @@ export function flintDefinition(
       splitControls.addEventListener('toggle', refreshPaneControls, { signal: ctx.signal });
       splitControls.addEventListener('focusin', refreshPaneControls, { signal: ctx.signal });
       toolbar.append(splitControls);
+      if (ctx.discover().some(d => d.key === 'mutable/scry-contextual@1')) {
+        const linkEntity = action('Link to Entity…', () => {
+          if (!tabs.openSelectedEntityLink()) report('Select eligible native text to link to an Entity.');
+        });
+        linkEntity.onpointerdown = event => event.preventDefault();
+        toolbar.append(linkEntity);
+      }
       for (const d of ctx.discover().filter((d) => d.requires?.length && d.launcher !== false)) {
         const button = action(d.title, () => ctx.launch(d.key));
         button.onpointerdown = (e: PointerEvent) => e.preventDefault();

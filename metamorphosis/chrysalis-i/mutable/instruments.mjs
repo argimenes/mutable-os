@@ -19,7 +19,7 @@ export { mountLER } from './ler.mjs';
 export function mountScry(panel, view, knowledge, signal, dismiss) {
   const source = view.capture(signal),
     initial = source.initial,
-    query = input('Scry command', initial ? '*' + initial : '*'),
+    query = input('Find in Document or Entity', initial ? '*' + initial : '*'),
     status = el('small'),
     results = el('div', 'query-results');
   const providers = lookupRegistry();
@@ -31,7 +31,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   providers.register('actions', async (q) =>
     [
       'Expand to all matching passages',
-      'Find entity',
+      'Find Entity',
       ...(source.link ? ['Link passages'] : []),
     ].filter((name) => name.toLowerCase().includes(q.toLowerCase())),
   );
@@ -113,7 +113,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
             name,
             choose() {
               lifetime.throwIfAborted();
-              if (name === 'Find entity') {
+              if (name === 'Find Entity') {
                 query.value = '@';
                 search();
               } else if (name === 'Link passages') return bind();
@@ -133,7 +133,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
    * candidate or passage set during the provider check supersedes this gesture. */
   /* <site id="scry.confirm-selected-entity" contributes="assertion:FaithfulReferenceAuthorship"/> */
   async function bind() {
-    if (candidate) throw Error('This Scry request is choosing a candidate');
+    if (candidate) throw Error('This search is choosing a candidate');
     if (!target || !selected.length) throw Error('Select passages and an entity');
     const chosen = target;
     const confirmed = selected;
@@ -154,7 +154,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
       selected = source.find(literalTerm);
       preview();
     }),
-    action('Find entity', () => {
+    action('Find Entity', () => {
       query.value = '@';
       query.focus();
       search();

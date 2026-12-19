@@ -152,14 +152,30 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
   const { element, signal } = surface;
   const { inspection, legacyCabinetBound } = presentation;
   let bookmark: { revision: number; pointer: number; selection: ReturnType<TextSurface['selection']> } | undefined;
+  // Only the primary release belonging to an admitted Control-click is
+  // cancelled. A new gesture or cancellation retires that one-use guard.
+  function retainControlClickMenuThroughRelease() {
+    const gesture = new AbortController();
+    const lifetime = AbortSignal.any([signal, gesture.signal]);
+    const document = element.ownerDocument;
+    document.addEventListener('pointerdown', () => gesture.abort(), { signal: lifetime, capture: true, once: true });
+    document.addEventListener('pointercancel', () => gesture.abort(), { signal: lifetime, capture: true, once: true });
+    document.addEventListener('mouseup', event => {
+      if (event.button === 0) {
+        event.preventDefault();
+        gesture.abort();
+      }
+    }, { signal: lifetime, capture: true });
+  }
   element.addEventListener('pointerdown', event => {
-    if (event.button === 2 && !surface.composing()) bookmark = { revision: lease.revision, pointer: event.pointerId, selection: surface.selection() };
+    if ((event.button === 2 || (event.button === 0 && event.ctrlKey)) && !surface.composing()) bookmark = { revision: lease.revision, pointer: event.pointerId, selection: surface.selection() };
   }, { signal, capture: true });
   /** Resolve one trusted local target before any transfer of focus. */
-  function openMenu(event: MouseEvent | KeyboardEvent) {
-    if (event.defaultPrevented || surface.composing() || pane.hidden || signal.aborted || !isFlintTextVisible(element) ||
-      event.target instanceof Element && event.target.closest('input,select,textarea,[data-native-context-menu]')) return;
-    const pointer = 'clientX' in event;
+  function openMenu(event?: MouseEvent | KeyboardEvent) {
+    const directLink = !event;
+    if (event?.defaultPrevented || surface.composing() || pane.hidden || signal.aborted || !isFlintTextVisible(element) ||
+      event?.target instanceof Element && event.target.closest('input,select,textarea,[data-native-context-menu]')) return;
+    const pointer = !!event && 'clientX' in event;
     const previous = bookmark;
     bookmark = undefined;
     const matches = pointer && previous && 'pointerId' in event && previous.pointer === event.pointerId && previous.revision === lease.revision;
@@ -169,6 +185,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     const start = Math.min(selection?.anchor ?? hit, selection?.head ?? hit);
     const end = Math.max(selection?.anchor ?? hit, selection?.head ?? hit);
     const inSelection = !!selection && start !== end && (!pointer || (hit >= start && hit < end));
+    if (directLink && (!inSelection || !inspection || !ctx.discover().some(d => d.key === contextualScryKey))) return false;
     const input = inSelection ? { ...selection, hit } : { anchor: hit, head: hit, hit };
     const source = surface.editor.target;
     try {
@@ -232,7 +249,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
             } };
           } },
           ...(inspection && ctx.discover().some(definition => definition.key === contextualScryKey)
-            ? [{ id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'instrument' as const,
+            ? [{ id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'instrument' as const,
             open(host: import('./context-menu.mts').ContextInstrumentHost) {
               /** Only Flint holds the native lease. Capture stays exact while search owns focus.
                * A successful synchronous admission advances only the focus bookmark. */
@@ -294,7 +311,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                 },
               });
             },
-          }] : [{ id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'action' as const, run() {
+          }] : [{ id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'action' as const, run() {
             // Independent Flint compositions can omit contextual authoring and
             // continue using the already supported candidate-only handoff.
             return ctx.open({ kind: 'mutable/entity-candidate@1', value: {
@@ -328,7 +345,13 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
           },
         });
       }
-      const owner = lease.parent(source)?.parent;
+      if (directLink) {
+        const references = items.find(item => item.id === 'ink/references');
+        const linking = references?.kind === 'segment' && references.items.find(item => item.id === 'ink/link-entity');
+        if (!linking || linking.kind !== 'instrument') return false;
+        items.splice(0, items.length, linking);
+      }
+      const owner = directLink ? undefined : lease.parent(source)?.parent;
       // A bare pointer hit in a root-level Text offers the discovered Block
       // actions. Keyboard invocation offers insertion even at a bare caret.
       const discoverOnly = !!(pointer && !items.length && owner && lease.type(owner) === types.document);
@@ -343,23 +366,29 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
           prepare: (host, scope) => prepareTabsDraft(host, args => structural.invoke(inkComposeTabs, args, undefined, scope)) });
         if (children.length) items.push({ id: 'ink/insert', label: 'Insert', glyph: 'plus', kind: 'children', items: () => children });
       }
-      if (!discoverOnly) items.push({ id: 'flint/save-as', label: 'Save As…', glyph: 'copy', kind: 'action',
+      if (!directLink && !discoverOnly) items.push({ id: 'flint/save-as', label: 'Save As…', glyph: 'copy', kind: 'action',
         unavailable: lease.stored ? undefined : 'Save this native Document first.',
         run(scope) {
           scope.throwIfAborted();
           if (pane.hidden || lease.closed) throw Error('The invoking Document is no longer selected');
           return ctx.execute('resource.save-as');
         } });
-      if (!show({ point: contextMenuPoint(event, element), items, discover: () => discoverContextControls(capture),
+      const bounds = directLink ? element.getBoundingClientRect() : undefined;
+      if (!show({ point: event ? contextMenuPoint(event, element) : { x: bounds!.left, y: bounds!.bottom },
+        items, ...(directLink ? { openInstrument: 'ink/link-entity' } : { discover: () => discoverContextControls(capture) }),
         restoreFocus() {
           if (signal.aborted || lease.closed || pane.hidden || !isFlintTextVisible(element)) return;
           if (lease.revision === restorableRevision) surface.restore(restorableSelection.anchor, restorableSelection.head, true);
           else element.focus({ preventScroll: true });
         }, reportFailure: report }, signal)) return;
-      event.preventDefault(); event.stopPropagation();
+      if (event instanceof MouseEvent && event.ctrlKey && event.button === 0) retainControlClickMenuThroughRelease();
+      event?.preventDefault(); event?.stopPropagation();
+      return true;
     } catch (error) { report(error); }
   }
   element.addEventListener('contextmenu', openMenu, { signal });
   element.addEventListener('keydown', event => { if (isContextMenuKey(event)) openMenu(event); }, { signal });
   element.setAttribute('aria-keyshortcuts', 'Alt+Enter Shift+F10 ContextMenu');
+  // Explicit toolbar entry uses the same admitted control and exact capture.
+  return () => openMenu() === true;
 }

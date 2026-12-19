@@ -99,7 +99,7 @@ export function createLERDefinition(reader: Supplied<KnowledgeReader>, integrati
 export function createScryDefinition(reader: Supplied<KnowledgeReader>): ApplicationDefinition {
   return {
     key: 'mutable/scry@1',
-    title: 'Scry',
+    title: 'Find in Document',
     icon: 'search',
     launchGesture: 'Mod+k',
     singleton: true,

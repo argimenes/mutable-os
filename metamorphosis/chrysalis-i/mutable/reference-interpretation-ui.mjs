@@ -104,7 +104,7 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
     const message = el('p');
     message.setAttribute('role', 'status');
     let actor, origin;
-    const choose = action('Find candidate in Scry', () => chooseCandidate({
+    const choose = action('Find Entity candidate', () => chooseCandidate({
       signal: scope,
       label: original.lexical,
       choose(record) {
