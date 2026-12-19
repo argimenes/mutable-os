@@ -1,6 +1,6 @@
 # Anamnesis I · Architectural critical edition of Chrysalis
 
-**Documentary recovery for review, 20 December 2026 Brisbane.** Commission `ANAMNESIS-I-001`. Accepted executable `2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85` (Scry Recovery II). Anamnesis recovers actual architectural knowledge, with the current source as evidence and independently approved meaning as the governing contract. This candidate is physically separate from adopted Semantica registers. It contains source observations and independently scoped prior witnesses. No production construction, canonical adoption, release or promotion is part of this review.
+**Accepted repository-first documentary recovery and reconciliation proposal, 20 December 2026 Brisbane.** Commission `ANAMNESIS-I-001`. Accepted executable `2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85` (Scry Recovery II). Anamnesis recovers actual architectural knowledge, with the current source as evidence and independently approved meaning as the governing contract. This candidate is physically separate from adopted Semantica registers. It contains source observations and independently scoped prior witnesses. No production construction, canonical adoption, release or promotion is part of this review.
 
 ## Navigate the recovery
 
@@ -14,8 +14,14 @@
 | [Chronological lineage](lineage.md), [misunderstandings](misunderstandings.md), [misunderstanding mappings](misunderstanding-map.tsv) | Original meaning, historical alternatives and measured/adverse evidence; all seven existing MI entries with original witnesses, correction, actual scope and current source mapping. |
 | [Conversation witness plan](conversation-witnesses.md) | Pending curated archive and concrete questions. |
 | [Transfiguration-facing note](transfiguration-interface.md) | Relevant independent capabilities and outstanding ELW II A dispositions without obstructing ongoing authorial play. |
-| [First independent source review](independent-source-review.md), [independent candidate review](independent-candidate-review.md), [correction disposition](review-disposition.md), [focused correction check](independent-correction-check.md), [Astra request](astra-review-request.smp) | Actual independent Codex inspection of original sources then candidate, correction record and explicitly pending named Astra review. |
+| [First independent source review](independent-source-review.md), [independent candidate review](independent-candidate-review.md), [correction disposition](review-disposition.md), [focused correction check](independent-correction-check.md), [Astra request](astra-review-request.smp) | Actual independent Codex inspection of original sources then candidate, correction record and original request for the subsequently supplied named Astra review. |
 | [Structural validation and effort](validation.md), [Semanticate return](review.smp) | Actual check results and limits, review decision requested. |
+
+## Documentary acceptance and subsequent reconciliation
+
+The repository-first recovery was accepted at the reviewed return `06df91c5d488208ea9c2f0c2d8f4cf34ad8661a9`, with evidence `13cdf610caa16a5ea8a1a47f298bf94457b0ba6f`. [Human acceptance record](acceptance.md) was committed at `a7467cb3526d0fb3044a85f346b32ec60879eb7c`. Named Astra subsequently supplied the [independent review](astra-independent-review.md). [Astra review disposition](astra-review-disposition.md) records its bounded sample and A1 comparator clarification, and the [Human Architect's MI-006 clarification](mi-006-clarification.smp) confirms that neither Property nor Segment array position intrinsically carries authored meaning while retaining existing compatibility behaviour. The current candidate contains the documented clarification; prior immutable review and evidence remain available at their original revisions.
+
+The [reconciliation proposal](reconciliation.md), [31 proposed source correspondences](reconciliation-correspondences.tsv) and [negative-knowledge discovery proposal](negative-knowledge-discovery.md) are ready for the applicable human disposition. [Reconciliation validation](reconciliation-validation.md) records actual checks. The confirmed MI-006 investigation is recorded against its existing identity with the exact reply. The Human Architect’s specifically authorised related MI-006 commentary is recorded on the review branch. Canonical adoption of proposed correspondences, disposition of Q2 and other proposals await review. Product source, adopted assertions and generated registers are unchanged; the existing register receives only the MI-006 documentary addition.
 
 ## Source correspondence discovery
 
@@ -33,7 +39,7 @@ A changed source revision requires renewed source correspondence inspection. Fil
 
 ## Proposed disposition
 
-Review and refine the physically separate recovery. Adopt only bounded meaning through the applicable Semantica authority and review decision; retain implementation particulars as source observations unless independently justified. Reuse existing MI identities, approved contracts and Deferred Work Register. Named Astra review and supplied conversational corpus remain pending. Later increments, new executable witnesses, changed normative meaning, or product construction require their existing explicit scope and gates. The ongoing ELW and Inline authorial play and Transfiguration entry remain separately governed. The documentary recovery does not establish release readiness.
+Review and refine the physically separate recovery. Adopt only bounded meaning through the applicable Semantica authority and review decision; retain implementation particulars as source observations unless independently justified. Reuse existing MI identities, approved contracts and Deferred Work Register. Named Astra review has been received, and the supplied conversational corpus remains pending. Later increments, new executable witnesses, changed normative meaning, or product construction require their existing explicit scope and gates. The ongoing ELW and Inline authorial play and Transfiguration entry remain separately governed. The documentary recovery does not establish release readiness.
 
 ## Glossary
 

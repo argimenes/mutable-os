@@ -109,7 +109,7 @@
     <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
     <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
     <ensures>Writer-owned catalogue headers are distinct from local range or point anchors and segment identities. Grouped properties and membership changes stage together; final segment removal policy is admitted by vocabulary.</ensures>
-    <exception>Codec maps persisted IDs to local numeric handles. These handles are session-local; explicit schema-2 rank and other historical wire fields can persist under their independently scoped compatibility contract.</exception>
+    <exception>Codec maps persisted IDs to local numeric handles. These handles are session-local; explicit schema-2 rank and other historical wire fields can persist under their independently scoped compatibility contract. Saved Segment ordinal is an implementation observation; the Human Architect confirmed that Property and Segment array position carries no inherent authored meaning. Independently established, explicitly represented type-specific sequence may carry authored meaning. Preserve existing compatibility; see mi-006-clarification.smp.</exception>
     <note>Related adopted assertions for review (their own scope governs): assertion:StandoffPluralityAndDomainSovereignty, assertion:CellCoordinateContinuity.</note>
   </assertion>
   <scenario id="ANI.StandoffIdentity.Discrimination" exercises="assertion:ANI.StandoffIdentity" boundary="identity" origin="core-sdk.md#standoffidentity">

@@ -118,7 +118,7 @@
     <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/application/lease.mts#L50" meaning="assertion:ANI.LeaseAdmission; evidence:ANI.Site054; Native authority checks actual participants at commit."/>
     <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/application/document.mts#L155" meaning="assertion:ANI.SavedCorpus; evidence:ANI.Site057; Native image capture on explicit operation; actual file acknowledgement independent."/>
     <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/host/native-corpus.mjs#L109" meaning="assertion:ANI.SavedCorpus; evidence:ANI.Site083; MI-007; binding and native byte authority stay intact."/>
-    <algorithmica:annotation scope="P5" status="source-verified" ref="../../chrysalis-i/application/block-index.mts#L421" meaning="assertion:ANI.SavedCorpus; evidence:ANI.Site061; Persistent identity and orderFormat-specific ties; no inverse linked-wording operation implied."/>
+    <algorithmica:annotation scope="P5" status="source-verified" ref="../../chrysalis-i/application/block-index.mts#L421" meaning="assertion:ANI.SavedCorpus; evidence:ANI.Site061; orderFormat 3: header rank, persistent Property key, Segment rank, saved Segment ordinal, persistent Segment key. No inverse linked-wording operation implied."/>
   </algorithmica:expression>
   <algorithmica:expression id="ANI.Algorithm.KnowledgeParticipation" phase="AS-IS" role="separate-commitment">
     <algorithmica:notation><![CDATA[

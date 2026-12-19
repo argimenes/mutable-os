@@ -424,7 +424,7 @@
   <record id="ANI.Site061" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/block-index.mts#requestAnnotatedBlockRows; lines=421-600; realisationBlob=615b510525b4dd742ef87bc3f0244981c4dc5241; executableSourceSha256=1fd462cbc70bbe9f79c75be225cd082c5c0a0952bbe8e07127367bcf63a94789; spanSha256=d5a9848777741d63aef4001dfc0d677979f89156b59f4319e1d4a7ba244892c9" result="observed">
     <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
     <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
-    <observed>Pin exact edition; page text and relevant segments, return original extents. Descriptor orderFormat 3 uses stable persistent keys for ties; this is separate from the Cabinet projection profile.</observed>
+    <observed>Pin exact edition; page text and relevant segments, return original extents. Descriptor orderFormat 3 sorts by header rank, persistent Property key, Segment rank, saved Segment ordinal, then persistent Segment key. Native projection neutralises the Document-wide Property source ordinal and absent header rank; explicit schema-2 rank and per-Property saved Segment order survive under the existing compatibility rule. The descriptor format differs from live/older detached compatibility and the SQLite native projection profile.</observed>
     <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
     <addresses ref="assertion:ANI.SavedCorpus" />
   </record>

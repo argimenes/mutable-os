@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-register-of-misunderstandings; #term-segment. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANI-MI006-SegmentOrdinalClarification" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-I-002" phase="semantic-reconciliation">
+  <semanticate:baseline role="accepted-source" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="documentary-return" revision="06df91c5d488208ea9c2f0c2d8f4cf34ad8661a9"/>
+  <semanticate:acknowledgement id="ANI-MI006-HumanClarification" inResponseTo="MI-006">
+    <semanticate:authority>Human Architect, 20 December 2026 Brisbane, directly confirmed the interpretation during the reconciliation conversation. The preceding question was: “Does the saved Segment ordinal represent an intentionally authored sequence of extents within a Standoff Property, or is it merely an incidental consequence of their serialisation as array elements?” The reply is preserved as given below.</semanticate:authority>
+    <semanticate:record>Agreed. Preserve the existing compatibility behaviour, but record the Segment ordinal as an implementation observation rather than an architectural invariant.</semanticate:record>
+    <semanticate:record>Neither Property nor Segment array position intrinsically carries authored semantic meaning. Where a particular Property type requires intentional sequence semantics, that meaning must be independently established and explicitly represented.</semanticate:record>
+    <semanticate:record>Record this investigation against MI-006 as a related potential misunderstanding intercepted during semantic reconciliation. No runtime change is authorised or presently required.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANI-MI006-InterceptedPotentialMisunderstanding" inResponseTo="ANI-MI006-HumanClarification" disposition="already-satisfied">
+    <semanticate:record>Astra A1 correctly identifies actual orderFormat 3 comparator and counterexample. A potential mistaken entailment was intercepted: preserving Segment array ordinal in the current compatibility comparator might be interpreted as evidence that Segment position is inherently authored meaning. No new erroneous belief attribution or product defect is established. The Human Architect has resolved the domain question and authorised recording the related investigation against existing MI-006. The scoped comparator observation, existing compatibility duty and source/evidence locator are preserved. Intentional type-specific extent sequence has independent meaning only when established and explicitly represented. The Human Architect explicitly requested recording the related investigation against MI-006. A bounded documentary commentary addition to that existing register entry is recorded on review/anamnesis-i; the original belief, provenance and correction remain intact. Canonical adoption of proposed new correspondences or other meaning is separately reserved. No runtime change or generated-register change has been made.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/astra-independent-review.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/misunderstandings.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/reconciliation.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/evidence.xml"/>
+  </semanticate:assessment>
+</semanticate:response>
