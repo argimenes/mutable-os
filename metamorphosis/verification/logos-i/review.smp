@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Standoff property: ../../ontology/glossary.md#concept-standoff-property
+     (independent association). Witness: ../../ontology/glossary.md#term-witness
+     (observed execution). Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+    id="LOGOS-I-DesignReturn" protocol="Semanticate-IV-draft"
+    from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+    inResponseTo="LOGOS-I-001" phase="pre-construction-design-review">
+  <semanticate:acknowledgement id="LogosI-Receive" inResponseTo="LOGOS-I-001">
+    <semanticate:authority>The Architect's approval conveyed in LOGOS-I-001 on 19 December 2026 and the submitted Execute instruction authorise the isolated bounded experiment, initial interpretation and design, standoff associations and three evidence concerns, subject to the existing gates. The supplied commission SHA-256 is d403ffdce3847ee2a97b5def98a1ba95420c1d471d270ecf1dd0dd4af8eaf780.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:baseline role="accepted-main-and-peeled-scry-recovery-ii-tag" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="accepted-phase-ii-executable" revision="80118e385f1b6c60910b98d90cf36a4933db4c3f"/>
+  <semanticate:baseline role="accepted-phase-ii-evidence" revision="fec831326c5ee02201aede3a02b193d5656deefb"/>
+  <semanticate:baseline role="phase-iii-requirements-review" revision="c2b84499ef1790a992a568fbe98cab9f23383a49"/>
+  <semanticate:baseline role="inline-scry-i-review" revision="17adf17930937199088f6a8eebf1ecd6fa9912d5"/>
+  <semanticate:baseline role="inline-scry-i-executable" revision="f9b19fc7b8b23d7025f9170e085779340aac96ca"/>
+  <semanticate:baseline role="inline-scry-i-evidence" revision="1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d"/>
+  <semanticate:baseline role="inline-scry-ii-reconciled-architecture" revision="1d03967cfffffe42a3e239a09e279c08615eda1e"/>
+  <semanticate:baseline role="inline-scry-ii-tested-exploratory-source" revision="09dbebf2f4002085f0626af4e29ea9e6825316a6"/>
+  <semanticate:baseline role="inline-scry-ii-observed-evidence" revision="8acf042886e084da93187bf5b1dc76f4664b1813"/>
+  <semanticate:baseline role="inline-scry-ii-architectural-return" revision="345410a91da67182234eaaaf89ff67ab6e26a2be"/>
+  <semanticate:interpretation id="LogosI-Reading" inResponseTo="SymbolicMeaning">
+    <semanticate:meaning>We will see whether a few structured, independently mapped expressions help an engineer find the existing obligations and conditions that matter to Inline Scry's pending authorial and architectural review. Open the exact original source alongside every discovery. Preserve distinctions between adopted obligations, scope-limited human decisions, proposals and actual observations. The expressions are inert data and carry no new architectural authority. Keep ordinary source discovery available, with Scry's work governed by existing approvals.</semanticate:meaning>
+    <semanticate:record>Established: main and its peeled scry-recovery-ii tag match the accepted Phase II integration. The separate Inline Scry II response returns actual exploratory evidence, stops for human play and calls for separate canonical review of Contextual Defensive Proportionality. The prior stock Phase III requirements return requests Human Approval I; the subsequent Semanticon intent and specimen decisions have their expressly scoped authority. No Scry construction or new qualification is authorised by LOGOS-I-001.</semanticate:record>
+    <semanticate:record>Inference for review: the independent native source/receipt and participation boundaries remain relevant to the pending proportionality decision. Counterexample: a committed create with an unknown acknowledgement, followed by a new source capture, cannot infer that another logical create or automatic Link is authorised from the same name. Existing assertions, IS-26 and scoped L2-4/L2-5 evidence establish independent premises. The attached design traces those sources and their semantic delta.</semanticate:record>
+  </semanticate:interpretation>
+  <semanticate:assessment id="LogosI-ReuseRecovery" inResponseTo="InitialInspectionAndBoundedDesign" disposition="already-satisfied">
+    <semanticate:obligation>Preserve the accepted immutable creation receipt owner and independent authoring boundary in the Workstation; reuse the actual scoped Inline evidence.</semanticate:obligation>
+    <semanticate:basis>The accepted main createScryRecovery owns one operation per Cabinet and exact acknowledgement. Inline II's owned source and exploratory return report using that operation, preserving the native admitted source and separate manual Save. L2-4 reports held acknowledgement surviving Escape, and a dropped real response recovered by the same immutable request, followed by distinct fresh explicit Link; L2-5 reports native Undo/Redo and manual Save/reopen. These observations are limited to the pinned experimental execution.</semanticate:basis>
+    <semanticate:bind ref="assertion:UncertainMutationContinuity"/>
+    <semanticate:bind ref="assertion:GatewayParticipationAuthority"/>
+    <semanticate:bind ref="assertion:FaithfulReferenceAuthorship"/>
+    <semanticate:bind ref="assertion:DocumentReferentialIndependence"/>
+    <semanticate:witness revision="8acf042886e084da93187bf5b1dc76f4664b1813" locator="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md#l2-15-actual-observations"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="LogosI-ProportionalityQuestion" inResponseTo="SymbolicSpecimen" disposition="investigate">
+    <semanticate:obligation>Discover which approved obligations govern recovery after uncertain creation or withdrawn source, and which existing observations support the current scoped reuse decision.</semanticate:obligation>
+    <semanticate:basis>The Inline Scry II return includes the pending investigate assessment InlineScryII-Proportionality. The existing Workstation confirmation contract and scoped IS-25 direct Selection differ. Shared representation or capability entails neither a removal of that contract nor general authoring authority. The exact sources and seven-file comparative corpus are proposed in the design.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="LogosI-MappingAndQuery" disposition="change-needed" inResponseTo="StandoffMappings">
+    <semanticate:obligation>Build a minimal, isolated structural discovery specimen with independently owned reciprocal standoff mappings, subject to design approval.</semanticate:obligation>
+    <semanticate:basis>The existing digest-bound Semantica reader provides source reading and literal search, and existing Semantica locators and evidence records establish ID/revision/fingerprint conventions. They do not supply the requested expression-to-source and source-to-expression structural lookup. The proposal reuses those conventions, Python standard library and batched Git object reads, with a bounded inert grammar and separate associations.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:assessment id="LogosI-DeferMappingEvolution" disposition="deferred" inResponseTo="StandoffMappings">
+    <semanticate:obligation>Investigate durable mapping reattachment, AST identity across edits and persistence only on later mandate.</semanticate:obligation>
+    <semanticate:basis>Exact revision-local named targets and independently verified extents meet the current experiment. DW-059 records the explicit deferral. DW-057 and DW-058 preserve independently governed Scry repertoire. MI-002 already records the pertinent reference-lifecycle misunderstanding.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  </semanticate:assessment>
+  <semanticate:proposal id="LogosI-BoundedDesign" inResponseTo="InitialInspectionAndBoundedDesign">
+    <semanticate:outcome>Ten selected records over seven pinned files, standalone S-expression data, independently authored mappings, one bounded Python standard-library read-only query pathway, exact source retrieval and honest coverage. No application/runtime integration is needed. The walkthrough names the corpus, present callers/owners, grammar, mapping identity, revision policy, algorithms, failure boundaries, economic obligations, delivery timeline and limited comparative evidence.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/logos-i/design.md"/>
+  </semanticate:proposal>
+  <semanticate:qualification-authorisation id="LogosI-ReceivedChecks" inResponseTo="LogosThreeExperimentalChecks" approvedBy="HumanArchitect">
+    <semanticate:authority>LOGOS-I-001 explicitly conveys the Architect's approval of the three focused evidence concerns, comparative evidence and standoff mappings. The precise specimen and plan are now submitted for Human Approval II.</semanticate:authority>
+    <semanticate:methods>Read source-derived baseline before formalising, compare safe structural discovery and normal source discovery, exercise the bounded fidelity and standoff controls, measure matched workloads and request independent Astra review of original sources and actual evidence.</semanticate:methods>
+    <semanticate:scope>Semantic fidelity and mapping; discovery effectiveness; economic effectiveness. Exact seven source files, one real Scry question, small isolated specimen, and three focused concerns as detailed in design.md.</semanticate:scope>
+    <semanticate:deliverables>Reproducible source/executable/evidence pins, mapped records and results, raw comparative observations including adverse results, advisory effect on Scry and an independent review and retain/revise/discard assessment.</semanticate:deliverables>
+    <semanticate:exclusions>Production runtime, Core or SDK changes, new dependencies, canonical or grammar migration, general inference service, revised Scry witness budget, production qualification, deployment, merge, self-acceptance and Logos II.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:review-request id="LogosI-HumanApprovalII" inResponseTo="LogosI-BoundedDesign" authority="HumanArchitect">
+    <semanticate:scope>Confirm the concise reading, seven-file corpus and discovery question, standalone inert grammar and external revision-pinned standoff model, read-only implementation, and concrete measurement plan within the already authorised three checks. Construction and qualification of this specimen await the explicit design decision. Request later genuinely independent Astra review and Human Approval III before any authorised consolidation or extension.</semanticate:scope>
+  </semanticate:review-request>
+</semanticate:response>
