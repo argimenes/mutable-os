@@ -816,15 +816,17 @@ footer {
   .annotation-dial { animation: none; }
 }
 
-/* The same Scry controls can use compact contextual placement or a titled Window.
-   Keep confirmation visible while the candidate region absorbs available space. */
+/* Scry Window I exploratory layout. The existing source-aware placement owner
+   supplies the CSS-pixel box; local presentation adapts within that box without
+   measuring native ranges or renewing authorial state. The provisional split
+   threshold fits a readable candidate list and selected-Entity inspector. */
 .scry-passage {
   position: fixed;
   pointer-events: auto;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   padding: 12px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -833,11 +835,10 @@ footer {
   background: var(--surface);
   box-shadow: var(--instrument-shadow);
   color: var(--ink);
-  font: 13px/1.38 system-ui, sans-serif;
+  font: 13px/1.35 system-ui, sans-serif;
+  container: scry / inline-size;
 }
-/* Preserve action and field sizes. Give the candidates the remaining height
-   inside the measured fit, with panel overflow for unusually tight states. */
-.scry-passage > :not(.scry-candidates) { flex-shrink: 0; }
+.scry-passage > :not(.scry-workspace) { flex-shrink: 0; }
 .scry-passage[data-hosted="true"] {
   position: static;
   height: 100%;
@@ -845,51 +846,180 @@ footer {
   border-radius: 0;
   box-shadow: none;
 }
-.scry-passage[data-hosted="true"] .scry-candidates { flex: 1 1 86px; max-height: none; align-content: start; }
 .scry-passage[data-hosted="true"] .scry-heading { display: none; }
-.scry-passage[data-compact="true"] .scry-candidates { min-height: 36px; }
-.scry-passage .scry-toolbar select { min-width: 0; max-width: 100%; }
-.scry-passage .scry-commandbar { align-items: center; }
-.scry-passage .scry-commandbar .scry-field { display: flex; align-items: center; gap: 7px; }
-.scry-passage[data-compact="true"] > .scry-actions:last-child {
-  position: sticky;
-  bottom: -12px;
-  padding-block: 5px;
-  background: var(--surface);
-}
-.scry-passage .scry-detail, .scry-passage .scry-replacement {
-  max-height: 5em;
-  overflow: auto;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  overflow-wrap: anywhere;
-}
-.scry-passage [hidden] { display: none; }
+.scry-passage [hidden] { display: none !important; }
 .scry-passage p { margin: 0; }
 .scry-passage p:empty { display: none; }
 .scry-passage .scry-heading { font-size: 15px; }
-.scry-passage .scry-field { display: grid; gap: 3px; }
-.scry-passage .scry-source { background: var(--paper, var(--surface)); border-inline-start: 2px solid var(--line);
-  padding: 4px 8px; max-height: 4.2em; overflow: auto; overflow-wrap: anywhere; }
+.scry-passage .scry-section-label {
+  display: block;
+  color: var(--focus);
+  font-size: 11px;
+  font-weight: 650;
+}
+.scry-passage .scry-field { display: grid; gap: 2px; min-width: 0; }
+.scry-passage .scry-field-label { font-size: 11px; color: var(--ink); opacity: .85; }
 .scry-passage input, .scry-passage textarea { box-sizing: border-box; width: 100%; min-width: 0; }
-.scry-candidates { display: grid; gap: 4px; min-height: 0; max-height: 150px; overflow: auto; }
-.scry-passage .scry-candidate {
-  display: grid;
-  gap: 2px;
-  text-align: start;
+
+.scry-passage .scry-source-region { display: grid; gap: 3px; }
+.scry-passage .scry-source-line { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.scry-passage .scry-source-line > .scry-section-label { flex: 0 0 auto; }
+.scry-passage .scry-source {
+  flex: 1;
+  min-width: 0;
+  background: var(--paper, var(--surface));
+  border-inline-start: 2px solid var(--annotation);
+  padding: 3px 9px;
+  max-height: 3.8em;
+  overflow: auto;
   overflow-wrap: anywhere;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  font: 16px/1.35 Georgia, serif;
+}
+.scry-passage .scry-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.scry-passage .scry-source-controls { gap: 3px; align-items: center; }
+.scry-passage .scry-source-controls button { padding: 3px 6px; }
+.scry-passage .scry-source-controls .scry-field { display: flex; align-items: center; gap: 5px; }
+.scry-passage .scry-source-controls select { padding-block: 3px; }
+
+.scry-passage .scry-search-region { display: grid; gap: 6px; }
+.scry-passage .scry-query-line {
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) auto;
+  gap: 7px;
+  align-items: end;
+}
+.scry-passage .scry-query-mode { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.scry-passage .scry-mode-label {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--focus);
+  background: color-mix(in srgb, var(--annotation) 15%, var(--surface));
+  border-radius: 4px;
   padding: 5px 7px;
 }
-.scry-passage .scry-candidate[aria-pressed="true"] { color: var(--ink); background: #dce6d5; border-color: #768970; }
-.scry-passage .scry-candidate[data-highlighted="true"] { border-color: #768970; }
-.scry-passage .scry-candidate-kind, .scry-passage .scry-coverage { font-size: 11px; }
-.scry-passage .scry-description { font-size: 12px; }
+.scry-passage .scry-query-mode button, .scry-passage .scry-mode-switch {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  padding: 4px 7px;
+}
+.scry-passage .scry-toolbar { align-items: end; gap: 7px; }
+.scry-passage .scry-toolbar .scry-field { flex: 0 1 auto; }
+.scry-passage .scry-toolbar select { min-width: 0; max-width: 100%; padding-block: 4px; }
+.scry-passage .scry-input-mode {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 2px 5px;
+  margin-inline-start: auto;
+}
+.scry-passage .scry-input-mode > .scry-field-label { grid-column: 1/-1; }
+.scry-passage .scry-commandbar .scry-field { display: flex; align-items: center; gap: 7px; }
+
+.scry-passage .scry-workspace {
+  flex: 1 1 150px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(220px, 1fr);
+  gap: 10px;
+  min-height: 100px;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.scry-passage .scry-results { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+.scry-passage .scry-coverage { font-size: 11px; color: var(--ink); opacity: .85; }
+.scry-candidates { display: grid; align-content: start; gap: 3px; min-height: 0; overflow: auto; flex: 1 1 auto; }
+.scry-passage .scry-candidate {
+  display: grid;
+  gap: 1px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  background: var(--paper, var(--surface));
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--line);
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+.scry-passage .scry-candidate-heading { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; justify-content: space-between; }
+.scry-passage .scry-candidate-name { font-size: 13px; font-weight: 650; }
+.scry-passage .scry-candidate-kind { font-size: 10.5px; color: var(--focus); }
+.scry-passage .scry-description { font-size: 12px; line-height: 1.25; }
+.scry-passage .scry-candidate-match { font-size: 10.5px; color: var(--focus); }
+.scry-passage .scry-candidate[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--annotation) 25%, var(--paper));
+  border-color: var(--focus);
+}
+.scry-passage .scry-candidate[data-highlighted="true"] { border-inline-start-color: var(--focus); }
+.scry-passage .scry-candidate:not([aria-pressed="true"])[data-highlighted="true"] { outline: 1px dashed var(--annotation); outline-offset: -2px; }
+.scry-passage .scry-paging { justify-content: flex-end; }
+.scry-passage .scry-inspector {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  overflow: auto;
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: 10px;
+}
+.scry-passage .scry-inspector > * { flex-shrink: 0; }
+.scry-passage .scry-selected-summary {
+  background: color-mix(in srgb, var(--annotation) 12%, var(--paper));
+  border-radius: 5px;
+  padding: 7px 9px;
+  display: grid;
+  gap: 2px;
+}
+.scry-passage .scry-selected-name { font: 600 15px/1.3 Georgia, serif; overflow-wrap: anywhere; }
+.scry-passage .scry-selected-key, .scry-passage .scry-exact-identity { font-size: 10.5px; color: var(--focus); overflow-wrap: anywhere; }
+.scry-passage .scry-inspect-actions button { border: 1px solid var(--line); background: var(--paper); }
+.scry-passage .scry-detail, .scry-passage .scry-replacement {
+  display: grid;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.scry-passage .scry-exact-name { font-size: 14px; }
+.scry-passage .scry-exact-description { font-size: 12px; }
+.scry-passage .scry-detail button { justify-self: start; }
+.scry-passage .scry-preview-value { display: grid; gap: 1px; }
+.scry-passage .scry-preview-source { font: 15px/1.25 Georgia, serif; }
+.scry-passage .scry-preview-target { font: 600 16px/1.25 Georgia, serif; color: var(--ink-entity); }
+.scry-passage .scry-name-change { font-size: 11px; color: var(--ink-time); border-inline-start: 2px solid var(--ink-time); padding-inline-start: 6px; }
+.scry-passage .scry-create, .scry-passage .scry-recovery:not(:empty) { display: grid; gap: 5px; }
+.scry-passage .scry-recovery:not(:empty) { padding: 7px; border: 1px solid var(--annotation); border-radius: 5px; background: var(--paper); }
+.scry-passage .scry-recovery button { justify-self: start; border: 1px solid var(--line); }
+.scry-passage[data-drafting="true"] .scry-workspace { display: none; }
+.scry-passage .scry-outcome:not(:empty) { font-size: 12px; border-inline-start: 2px solid var(--annotation); padding-inline-start: 7px; }
+.scry-passage .scry-footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  background: var(--surface);
+}
+.scry-passage .scry-secondary-actions, .scry-passage .scry-commit-actions { gap: 4px; }
 .scry-passage :focus-visible { outline: 2px solid #7961a8; outline-offset: 1px; }
-.scry-passage .scry-actions { display: flex; flex-wrap: wrap; gap: 5px; }
-.scry-passage .scry-create, .scry-passage .scry-recovery:not(:empty) { display: grid; gap: 6px; }
-.scry-passage[data-drafting="true"] :is(.scry-candidates, .scry-paging, .scry-coverage) { display: none; }
 .scry-passage button:disabled { opacity: .55; cursor: default; }
-.scry-passage .scry-confirm:not(:disabled) { background: #e9e1f4; border: 1px solid #9a83ba; border-radius: 6px; }
+.scry-passage .scry-confirm:not(:disabled) {
+  background: color-mix(in srgb, var(--annotation) 24%, var(--paper));
+  border: 1px solid var(--focus);
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* A narrow actual Window (including manual resize) and compact contextual
+   placement share the same controls and keyboard route. Use a stacked
+   scrollable presentation with the commit bar kept reachable. */
+@container scry (max-width: 640px) {
+  .scry-query-line { grid-template-columns: minmax(0, 1fr); }
+  .scry-input-mode { margin-inline-start: 0; }
+  .scry-workspace { flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .scry-candidates { flex: 0 1 auto; max-height: 155px; min-height: 36px; }
+  .scry-inspector { overflow: visible; border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--rule); padding-top: 7px; }
+  .scry-footer { position: sticky; bottom: -12px; z-index: 1; padding-block: 6px; }
+}
+.scry-passage[data-compact="true"] .scry-candidates { min-height: 36px; }

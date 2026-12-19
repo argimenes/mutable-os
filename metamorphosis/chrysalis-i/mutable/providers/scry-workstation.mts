@@ -1,6 +1,8 @@
 /** Present one Scry session and keep its current page, exact inspection and
- * explicit action state separate. Graph reads and native writes pass through
- * admitted ports. Glossary. [Captured invocation](../../../ontology/glossary.md#term-captured-invocation)
+ * explicit action state separate. The Window I exploratory presentation organises
+ * the same session's source, query, candidate and exact inspection; no additional
+ * reader, provider or authorial state is acquired. Graph reads and native writes
+ * pass through admitted ports. Glossary. [Captured invocation](../../../ontology/glossary.md#term-captured-invocation)
  * pins the source. [Entity / Mention](../../../ontology/glossary.md#concept-entity)
  * distinguishes the canonical candidate and authored result. */
 import { isCabinetKnowledgeTarget, entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
@@ -35,6 +37,9 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   node.setAttribute('aria-label', 'Link Entity');
   let passage = source.passage;
   const excerpt = el('p', 'scry-source', passage.wording);
+  // The source row displays the checked local passage; it takes no new snapshot.
+  const sourceLine = el('div', 'scry-source-line');
+  sourceLine.append(el('span', 'scry-section-label', 'Passage'), excerpt);
   const query = el('input');
   query.type = 'search';
   query.value = passage.wording;
@@ -47,7 +52,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   outcome.setAttribute('role', 'status');
   const recoveryView = el('div', 'scry-recovery');
   const paging = el('div', 'scry-actions scry-paging');
-  const buttons = el('div', 'scry-actions');
+  const buttons = el('div', 'scry-actions scry-footer');
   const draft = el('section', 'scry-create');
   draft.hidden = true;
   const name = el('input');
@@ -96,8 +101,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     return control;
   }
   function field(label: string, field: HTMLElement) {
-    const group = el('label', 'scry-field', label);
-    group.append(field);
+    const group = el('label', 'scry-field');
+    group.append(el('span', 'scry-field-label', label), field);
     return group;
   }
   const previous = button('Previous page', () => search(false, previousCursor));
@@ -115,7 +120,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   detailView.hidden = true;
   const replacementView = el('div', 'scry-replacement');
   replacementView.hidden = true;
-  const modeControl = button('Command Mode', () => selectMode(mode === 'query' ? 'command' : 'query'));
+  const modeLabel = el('span', 'scry-mode-label', 'Query mode');
+  const modeControl = button('Switch to Command Mode', () => selectMode(mode === 'query' ? 'command' : 'query'));
+  modeControl.classList.add('scry-mode-switch');
+  const inputMode = el('div', 'scry-input-mode');
+  inputMode.append(el('span', 'scry-field-label', 'Input mode'), modeLabel, modeControl);
   const commandPad = el('button', 'scry-command-target', 'Command navigation');
   commandPad.type = 'button';
   commandPad.hidden = true;
@@ -155,18 +164,35 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       search(true);
     }
   });
+  // This explicit presentation choice leaves the current query, nominated
+  // target and authorial generation intact. Only later source/query edits
+  // change the existing search intent.
+  const independent = button('Edit independently', () => {
+    following = false;
+    updateFollow();
+    query.focus({ preventScroll: true });
+  });
   const sourceControls = el('div', 'scry-actions scry-source-controls');
   for (const edge of ['start', 'end'] as const) {
     for (const direction of ['previous', 'next'] as const) {
-      const control = button(edge + (direction === 'previous' ? ' ←' : ' →'), () => moveEdge(edge, direction));
+      const control = button((edge === 'start' ? 'Start' : 'End') + (direction === 'previous' ? ' ←' : ' →'), () => moveEdge(edge, direction));
       control.setAttribute('aria-label', 'Move ' + edge + ' ' + direction);
       sourceControls.append(control);
     }
   }
-  const followLabel = el('span', 'scry-coverage', 'Following source');
-  sourceControls.append(unit, followLabel, follow);
+  sourceControls.append(field('Boundary step', unit));
+  const sourceSection = el('section', 'scry-source-region');
+  sourceSection.append(sourceLine, sourceControls);
+  const followLabel = el('span', 'scry-mode-label', 'Following source');
+  const queryMode = el('div', 'scry-query-mode');
+  queryMode.append(followLabel, independent, follow);
+  const queryLine = el('div', 'scry-query-line');
+  queryLine.append(field('Find Entity', query), queryMode);
   const toolbar = el('div', 'scry-actions scry-toolbar');
-  toolbar.append(scope, matchField, match, order, modeControl);
+  toolbar.append(field('Scope', scope), field('Field', matchField), field('Match', match),
+    field('Order', order), inputMode);
+  const searchSection = el('section', 'scry-search-region');
+  searchSection.append(queryLine, toolbar, command);
   for (const control of [scope, matchField, match, order]) {
     control.addEventListener('change', () => {
       if (control === scope && scope.value !== 'live') liveMembers = undefined;
@@ -175,7 +201,9 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   }
   function updateFollow() {
     followLabel.textContent = following ? 'Following source' : 'Independent query';
+    follow.hidden = following;
     follow.disabled = following;
+    independent.hidden = !following;
   }
   function moveEdge(edge: ScryEdgeMotion['edge'], direction: ScryEdgeMotion['direction']) {
     const changed = source.adjust(passage, { edge, direction, unit: unit.value === 'word' ? 'word' : 'grapheme' });
@@ -205,10 +233,36 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   draftButtons.append(closeDraft, submit);
   draft.append(el('strong', '', 'New Entity'), field('Preferred name', name), field('Description (optional)', description), draftButtons);
   paging.append(previous, next, retrySearch);
-  buttons.append(cancel, create, detail, review, link, replace);
+  const results = el('section', 'scry-results');
+  results.setAttribute('aria-label', 'Search results');
+  results.append(coverage, list, paging);
+
+  // The inspector renders only the existing nomination and exact observations.
+  // Its DOM has the same lifetime as the panel and never owns a Knowledge read.
+  const selectedName = el('p', 'scry-selected-name', 'Choose a candidate');
+  const selectedKey = el('p', 'scry-selected-key');
+  selectedKey.hidden = true;
+  const summary = el('div', 'scry-selected-summary');
+  summary.setAttribute('aria-live', 'polite');
+  summary.append(el('span', 'scry-section-label', 'Selected Entity'), selectedName, selectedKey);
+  const inspectActions = el('div', 'scry-actions scry-inspect-actions');
+  inspectActions.append(detail, review);
+  const inspector = el('section', 'scry-inspector');
+  inspector.setAttribute('aria-label', 'Selected Entity and preparation');
+  inspector.append(summary, inspectActions, detailView, replacementView);
+  const workspace = el('div', 'scry-workspace');
+  workspace.append(results, inspector);
+
+  const secondaryActions = el('div', 'scry-actions scry-secondary-actions');
+  secondaryActions.append(cancel, create);
+  const commitActions = el('div', 'scry-actions scry-commit-actions');
+  link.title = 'Link the selected passage, preserving its wording';
+  replace.title = 'Replace the passage with the reviewed exact preferred name and link';
   replace.classList.add('scry-confirm');
-  node.append(el('strong', 'scry-heading', 'Link Entity'), excerpt, sourceControls, field('Find Entity', query),
-    toolbar, command, coverage, list, paging, detailView, replacementView, recoveryView, draft, outcome, buttons);
+  commitActions.append(link, replace);
+  buttons.append(secondaryActions, commitActions);
+  node.append(el('strong', 'scry-heading', 'Link Entity'), sourceSection, searchSection,
+    workspace, recoveryView, draft, outcome, buttons);
 
   /** Update control eligibility from the active invocation and its same-Cabinet recovery.
    * Existing-Entity linking remains available while a detached operation is incomplete. */
@@ -240,6 +294,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     chosen = target;
     chosenLabel = label;
     recoveryTarget = undefined;
+    // A prior selected page name remains visible even if a subsequent exact
+    // observation supplies different preferred wording. Neither rewrites intent.
+    selectedName.textContent = target ? label : 'Choose a candidate';
+    selectedKey.textContent = target ? 'Entity · ' + target.id.slice(-8) : '';
+    selectedKey.hidden = !target;
     for (const row of list.querySelectorAll('button')) row.setAttribute('aria-pressed', String(row.dataset.key === entityReferenceKey(target)));
     renderActions();
   }
@@ -332,11 +391,16 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     row.dataset.key = key;
     row.className = 'scry-candidate';
     row.setAttribute('aria-pressed', String(entityReferenceKey(chosen) === key));
+    // Display precisely the returned page evidence; a blank/missing match form
+    // is not reconstructed from the query or used as proof of current name.
     const forms = record.matchingForms?.map(form => form.kind === 'name' ? 'Name: ' + form.wording
       : `Alias (${form.origin}): ${form.wording}`) ?? [];
-    row.append(el('strong', '', record.name), el('span', 'scry-candidate-kind',
-      [record.type, ...forms, record.id.slice(-8)].filter(Boolean).join(' · ')));
+    const heading = el('div', 'scry-candidate-heading');
+    heading.append(el('strong', 'scry-candidate-name', record.name), el('span', 'scry-candidate-kind',
+      [record.type, record.id.slice(-8)].filter(Boolean).join(' · ')));
+    row.append(heading);
     if (record.description) row.append(el('span', 'scry-description', record.description));
+    if (forms.length) row.append(el('span', 'scry-candidate-match', forms.join(' · ')));
     return row;
   }
 
@@ -367,8 +431,13 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       showPreview(record.name, target);
     } else {
       const close = button('Close Details', () => { detailView.hidden = true; detail.focus(); });
-      detailView.replaceChildren(el('strong', '', record.name),
-        el('p', '', [record.type, record.id, record.description].filter(Boolean).join(' · ')), close);
+      const exactLabel = el('span', 'scry-section-label', 'Exact Entity');
+      const exactName = el('strong', 'scry-exact-name', record.name);
+      const identity = el('p', 'scry-exact-identity', [record.type, record.id].filter(Boolean).join(' · '));
+      const description = el('p', 'scry-exact-description', record.description ?? '');
+      detailView.replaceChildren(exactLabel, exactName, identity, description, close);
+      if (record.name !== chosenLabel)
+        detailView.insertBefore(el('p', 'scry-name-change', 'Exact name differs from the nominated page name.'), close);
       detailView.hidden = false;
       close.focus({ preventScroll: true });
     }
@@ -378,7 +447,18 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     if (typeof wording !== 'string' || !wording.length || !wording.isWellFormed())
       throw Error('No eligible plain preferred name.');
     preview = { wording, key: entityReferenceKey(target)! };
-    replacementView.textContent = `Replace “${passage.wording}” with “${wording}”`;
+    // Keep the old nomination and current confirmed display distinct. Only
+    // commitReplacement's existing exact reread decides whether the gesture is
+    // still eligible; this presentation merely exposes the material difference.
+    const from = el('div', 'scry-preview-value');
+    from.append(el('span', 'scry-field-label', 'Current passage'), el('span', 'scry-preview-source', passage.wording));
+    const to = el('div', 'scry-preview-value');
+    to.append(el('span', 'scry-field-label', 'Exact preferred name'), el('strong', 'scry-preview-target', wording));
+    replacementView.replaceChildren(el('span', 'scry-section-label', 'Replacement preview'), from, to);
+    if (wording !== chosenLabel)
+      replacementView.append(el('p', 'scry-name-change', 'Exact name differs from the nominated page name.'));
+    if (wording === passage.wording)
+      replacementView.append(el('p', 'scry-coverage', 'Wording already matches; confirmation links as written.'));
     replacementView.hidden = false;
     designate.value = '';
     renderActions();
@@ -566,7 +646,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     const inCommand = mode === 'command';
     command.hidden = commandPad.hidden = !inCommand;
     designate.value = '';
-    modeControl.textContent = inCommand ? 'Query Mode' : 'Command Mode';
+    modeLabel.textContent = inCommand ? 'Command mode' : 'Query mode';
+    modeControl.textContent = inCommand ? 'Switch to Query Mode' : 'Switch to Command Mode';
     activation.enter(mode);
     (inCommand ? commandPad : query).focus({ preventScroll: true });
   }

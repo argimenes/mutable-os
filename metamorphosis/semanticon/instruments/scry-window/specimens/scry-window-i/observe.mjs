@@ -111,10 +111,17 @@ try {
   async function capture(name) {
     await page.screenshot({ path: join(artifacts, name + '.png') });
     const bounds = await scry.boundingBox();
+    const visibleRows = await scry.locator('.scry-candidates').evaluate(element => {
+      const list = element.getBoundingClientRect();
+      return [...element.querySelectorAll('.scry-candidate')].filter(row => {
+        const box = row.getBoundingClientRect();
+        return box.top >= list.top - 1 && box.bottom <= list.bottom + 1;
+      }).length;
+    });
     observe(name, { bounds, compact: await scry.getAttribute('data-compact'),
       hosted: await scry.getAttribute('data-hosted'), source: await passage(),
       query: await query.inputValue(), rows: await scry.locator('.scry-candidate').count(),
-      knowledgeRequests: countKnowledge() });
+      visibleRows, knowledgeRequests: countKnowledge() });
   }
   async function open(phrase) {
     assert.equal(await select(source, phrase), phrase);
@@ -155,6 +162,12 @@ try {
     assert.equal(countKnowledge(), beforeMode);
     assert.ok(await scry.getByText('Independent query', { exact: true }).isVisible());
     observe('explicit independent mode', { extraKnowledgeRequests: 0, queryPreserved: true });
+    await scry.getByLabel('Scope', { exact: true }).selectOption('live');
+    await query.fill('');
+    await scry.getByText('1 Live Document matches', { exact: false }).waitFor();
+    await row('Botanist').waitFor();
+    await capture('01b-live-scope');
+    await scry.getByLabel('Scope', { exact: true }).selectOption('cabinet');
   }
   await query.fill('Leonardo');
   await scry.getByText('22 Cabinet matches', { exact: false }).waitFor();
