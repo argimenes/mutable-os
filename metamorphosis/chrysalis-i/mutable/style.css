@@ -986,13 +986,23 @@ footer {
 .scry-passage .scry-exact-name { font-size: 14px; }
 .scry-passage .scry-exact-description { font-size: 12px; }
 .scry-passage .scry-detail button { justify-self: start; }
-.scry-passage .scry-preview-value { display: grid; gap: 1px; }
+.scry-passage .scry-preview-value { display: grid; grid-template-columns: minmax(95px, auto) minmax(0, 1fr); align-items: baseline; gap: 7px; }
 .scry-passage .scry-preview-source { font: 15px/1.25 Georgia, serif; }
 .scry-passage .scry-preview-target { font: 600 16px/1.25 Georgia, serif; color: var(--ink-entity); }
 .scry-passage .scry-name-change { font-size: 11px; color: var(--ink-time); border-inline-start: 2px solid var(--ink-time); padding-inline-start: 6px; }
-.scry-passage .scry-create, .scry-passage .scry-recovery:not(:empty) { display: grid; gap: 5px; }
-.scry-passage .scry-recovery:not(:empty) { padding: 7px; border: 1px solid var(--annotation); border-radius: 5px; background: var(--paper); }
-.scry-passage .scry-recovery button { justify-self: start; border: 1px solid var(--line); }
+.scry-passage .scry-create { display: grid; gap: 5px; }
+.scry-passage .scry-recovery:not(:empty) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 7px;
+  border: 1px solid var(--annotation);
+  border-radius: 5px;
+  background: var(--paper);
+}
+.scry-passage .scry-recovery p { flex: 1 1 220px; }
+.scry-passage .scry-recovery button { border: 1px solid var(--line); }
 .scry-passage[data-drafting="true"] .scry-workspace { display: none; }
 .scry-passage .scry-outcome:not(:empty) { font-size: 12px; border-inline-start: 2px solid var(--annotation); padding-inline-start: 7px; }
 .scry-passage .scry-footer {
@@ -1015,11 +1025,15 @@ footer {
    placement share the same controls and keyboard route. Use a stacked
    scrollable presentation with the commit bar kept reachable. */
 @container scry (max-width: 640px) {
-  .scry-query-line { grid-template-columns: minmax(0, 1fr); }
-  .scry-input-mode { margin-inline-start: 0; }
-  .scry-workspace { flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); overflow: visible; }
-  .scry-candidates { flex: 0 1 auto; max-height: 155px; min-height: 36px; }
-  .scry-inspector { overflow: visible; border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--rule); padding-top: 7px; }
-  .scry-footer { position: sticky; bottom: -12px; z-index: 1; padding-block: 6px; }
+  /* Match the specificity of the ordinary two-column declarations. Otherwise
+     the narrow container still receives the preferred desktop inspector width
+     and the candidate list collapses into a sliver. */
+  .scry-passage .scry-query-line { grid-template-columns: minmax(0, 1fr); }
+  .scry-passage .scry-input-mode { margin-inline-start: 0; }
+  .scry-passage .scry-workspace { flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .scry-passage .scry-candidates { flex: 0 1 auto; max-height: 155px; min-height: 36px; scroll-padding-block: 4px; }
+  .scry-passage .scry-inspector { overflow: visible; border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--rule); padding-top: 7px; }
+  .scry-passage .scry-footer { position: sticky; bottom: 0; z-index: 1; padding-block: 6px; }
 }
+.scry-passage[data-compact="true"] { scroll-padding-bottom: 70px; }
 .scry-passage[data-compact="true"] .scry-candidates { min-height: 36px; }

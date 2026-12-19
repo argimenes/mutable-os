@@ -215,6 +215,23 @@ try {
   await capture('04-replacement-preview');
 
   if (candidateMode) {
+    // One ordinary host resize preserves the exact nominated source and query.
+    // The established pointer owner admits a shrinking, still-visible box.
+    const hosted = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Scry$/ }) });
+    const beforeBounds = await hosted.boundingBox();
+    const handle = await hosted.locator('.resize').boundingBox();
+    const beforeResize = countKnowledge();
+    await page.mouse.move(handle.x + 8, handle.y + 8);
+    await page.mouse.down();
+    await page.mouse.move(handle.x - 14, handle.y - 18, { steps: 4 });
+    await page.mouse.up();
+    const resized = await hosted.boundingBox();
+    assert.ok(resized.width < beforeBounds.width && resized.height < beforeBounds.height);
+    assert.equal(await passage(), 'the painter');
+    assert.equal(await query.inputValue(), 'Leonardo');
+    assert.equal(countKnowledge(), beforeResize);
+    observe('hosted resize', { before: beforeBounds, after: resized, additionalKnowledgeRequests: 0 });
+
     // Controlled real stored-name revision change using the same disposable
     // SQLite seam as the original stock name-drift witness, not UI simulation.
     const fixtureDb = new Database(join(fixture.cabinet, '.mutable', 'mutable.db'));
@@ -276,9 +293,29 @@ try {
     const mentions = saved.standoff.filter(item => item.type === editionProperties.entityReference);
     assert.equal(mentions.length, 3);
     assert.deepEqual(mentions.map(item => item.value.id).sort(), [fixture.botanist.id, fixture.painter.id, receipt.id].sort());
+    const savedText = saved.blocks.find(block => block.id === fixture.block).data.text;
+    const expectedExtents = new Map([[fixture.botanist.id, 'the botanist'], [fixture.painter.id, 'Leonardo II'],
+      [receipt.id, 'the reader']]);
+    const extents = mentions.map(item => {
+      assert.equal(item.value.cabinet, fixture.painter.target.cabinet);
+      assert.equal(item.value.family, 'entities');
+      assert.equal(item.segments.length, 1);
+      const segment = item.segments[0];
+      assert.equal(segment.block, fixture.block);
+      const { start, end } = segment.anchor;
+      const wording = [...savedText].slice(start, end).join('');
+      assert.equal(wording, expectedExtents.get(item.value.id));
+      return { target: item.value, start, end, wording };
+    });
     await copyFile(nativeFile, join(artifacts, 'saved.ink'));
     observe('explicit manual Save', { sha256: digest(savedBytes), qualifiedTargets: mentions.map(item => item.value),
-      nativeText: saved.blocks.find(block => block.id === fixture.block).data.text });
+      nativeExtents: extents, nativeText: savedText });
+    await button('Close tab', flint).click();
+    await source.waitFor({ state: 'hidden' });
+    await tree.click();
+    await source.waitFor();
+    assert.equal(await source.textContent(), savedText);
+    observe('explicit saved reopen', { reopenedWording: true, savedNativeSha256: digest(await readFile(nativeFile)) });
 
     await closeIfVisible();
     await page.setViewportSize({ width: 550, height: 680 });

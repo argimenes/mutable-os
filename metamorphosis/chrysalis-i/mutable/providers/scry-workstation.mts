@@ -393,11 +393,16 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     row.setAttribute('aria-pressed', String(entityReferenceKey(chosen) === key));
     // Display precisely the returned page evidence; a blank/missing match form
     // is not reconstructed from the query or used as proof of current name.
-    const forms = record.matchingForms?.map(form => form.kind === 'name' ? 'Name: ' + form.wording
-      : `Alias (${form.origin}): ${form.wording}`) ?? [];
-    const heading = el('div', 'scry-candidate-heading');
+    const matchingForms = record.matchingForms ?? [];
+    // The source-proven Name form may be represented by the identical visible
+    // heading plus a Name match label. Different wording and every Alias
+    // (including its actual origin) retain their own text.
+    const sameNameMatch = matchingForms.some(form => form.kind === 'name' && form.wording === record.name);
+    const forms = matchingForms.filter(form => form.kind !== 'name' || form.wording !== record.name)
+      .map(form => form.kind === 'name' ? 'Name: ' + form.wording : `Alias (${form.origin}): ${form.wording}`);
+    const heading = el('span', 'scry-candidate-heading');
     heading.append(el('strong', 'scry-candidate-name', record.name), el('span', 'scry-candidate-kind',
-      [record.type, record.id.slice(-8)].filter(Boolean).join(' · ')));
+      [record.type, record.id.slice(-8), sameNameMatch ? 'Name match' : ''].filter(Boolean).join(' · ')));
     row.append(heading);
     if (record.description) row.append(el('span', 'scry-description', record.description));
     if (forms.length) row.append(el('span', 'scry-candidate-match', forms.join(' · ')));
