@@ -1,0 +1,17 @@
+# Anamnesis II · Final Knowledge/Graph documentary acceptance
+
+20 December 2026 Brisbane. The Human Architect forwarded ANAMNESIS-II-011 with the explicit instruction “Execute.” This constitutes final Human Approval III of exact documentary acceptance candidate `8972c8707e3cb62ae5de2cd23ca4868d2b811164`, together with authorisation to record the superseding persistence direction. [Original 011 commission](knowledge-persistence-direction-commission.smp) · [Human decision and supersession](knowledge-persistence-direction.md) · [Reciprocal acceptance record](knowledge-graph-final-consolidation-acceptance.smp).
+
+Merge `c7234cfe8a98a2695dd1aed0c2dbb20005953249` has parents `3a6713e8707bed0589ae7d901d5377d47cb06a48` (prior accepted main/as-read) and `8972c8707e3cb62ae5de2cd23ca4868d2b811164` (approved candidate), exact reviewed tree `45285054401e5d618b43f2c07990bf91414a337f`. The candidate adds eight documentary files. The subsequent acceptance commit adds only original 011 commission and the separate decision, proposal and acceptance records. Executable and adopted canonical trees remain byte-identical to prior main.
+
+All five original 009 files at review `602a5baba2b871c8574c99a024fa94cbf8e27605` remain byte-identical; all 97 source locators and 16 historical artifact hashes/blobs and both original commissions were reverified. The supplied 011 and independently commissioned 012 identities, digests and pinned artifact paths resolve. Independent K-A1 evidence, reproducer and withdrawn design are preserved at the published investigation pin `b6c91bbedc67e78c640a51fc1198580dccd457b9`. The approved earlier Audit progress decision remains preserved exactly. The original review branch remains reachable; no proposed design or additional executable candidate is merged. The existing generator and structural validator passed, with 148 concepts, 210 assertions, 338 anchors, 246 scenarios, 246 canonical edges, 255 evidence records and 3206 references.
+
+K01–K15 and K-Q1–K-Q6 are accepted in their documentary scope. Current-development-data expendability, ordinary authored Knowledge soft deletion and approved future comprehensive Audit retirement are recorded as governing design direction with independent outcome recovery and attribution preserved. K-A1's reachable failure is **unresolved**; its proposed correction and qualification request are withdrawn and its priority superseded. A proposed misunderstanding-register entry is held for review, with exact authoritative correction and evidence already recorded in the decision addendum. Canonical definitions and registers remain byte-identical. No production deletion, retirement implementation, migration, backup research or new substrate design is authorised by this acceptance.
+
+Q01, P01, Q02, P02/P03, CP01–CP03, HC-Q4, MI-006/MI-007, DW-037/038/044/046/050/064, Native Index 50/51 and all prior unrelated work/evidence scopes retain their recorded dispositions. ANAMNESIS-II-012 is independently authorised by the forwarded commission and proceeds after the verified final main publication. No other tranche is commenced.
+
+## Glossary
+
+- [Witness](../../ontology/glossary.md#term-witness) — attributed source observation or historical executed result at its actual revision.
+- [Commit](../../ontology/glossary.md#term-commit) — authoritative installation, with its own receipt contract.
+- [Qualification](../../ontology/glossary.md#term-qualification) — authorised behavioural evidence at an exact executable.
