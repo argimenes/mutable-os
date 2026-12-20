@@ -53,6 +53,7 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
       group.set(id, next.segments);
     }
   }
+  /* <site id="mentions.observe-header-membership" contributes="assertion:MentionProjectionConsumerIndependence"/> */
   function updateFromTextBlock(delta) {
     const ids = new Set(delta.headers ?? []);
     for (const change of delta.properties) {

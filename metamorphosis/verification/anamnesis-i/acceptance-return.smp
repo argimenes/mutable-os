@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness; #term-source-anchor. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="AnamnesisI-DocumentaryAcceptanceReturn" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-I-002" phase="documentary-acceptance">
+  <semanticate:baseline role="accepted-chrysalis-source" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="accepted-documentary-return" revision="06df91c5d488208ea9c2f0c2d8f4cf34ad8661a9"/>
+  <semanticate:baseline role="documentary-evidence" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  <semanticate:acknowledgement id="ANI-DocumentaryAcceptanceAuthority" inResponseTo="ANAMNESIS-I-002">
+    <semanticate:authority>Human Architect accepted the repository-first Anamnesis I documentary milestone on 20 December 2026 Brisbane, after Sophia's architectural assessment. Exact supplied commission SHA-256 a7547434bf4ead52677a57db405fa88ea54726a5739e7389abb140df6aaa957d. Canonical adoption remains reserved.</semanticate:authority>
+    <semanticate:record>Verified local and remote review/anamnesis-i at 06df91c5d488208ea9c2f0c2d8f4cf34ad8661a9, remote main at 2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85, and all commission-specified artifact blobs at their pinned revisions. Six-commit comparison adds 27 Anamnesis documentary files; evidence-to-return introduces only review.smp.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/documentary-acceptance.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/acceptance.md"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANI-DocumentaryDisposition" disposition="already-satisfied">
+    <semanticate:record>Accepted repository-first documentary recovery, survey, selective depth, source correspondences, historical and misunderstanding evidence, and independent correction disposition as specified in ANAMNESIS-I-002. Preserved original observations and prior review identities without rewriting their epistemic status. Accepted Chrysalis source, canonical manifest and registers remain unchanged. No new production, qualification or normative adoption authority exercised.</semanticate:record>
+  </semanticate:assessment>
+  <semanticate:review-request id="ANI-AstraHandoffAssistance" inResponseTo="ANAMNESIS-I-002" authority="HumanArchitect">
+    <semanticate:record>Ready for delivery of the existing bounded Astra request. Actual named recipient or established delivery channel could not be located in the available tools or repository handoff records; the UI inventory failed before access because the existing Node version was insufficient. No dependency installation or unrelated account/history access undertaken. Request the Architect's assistance identifying an authorised Astra channel or forwarding this immutable request. Delivery and review are pending; do not relabel the earlier independent Codex reviewer.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/astra-review-request.smp" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/review.smp" revision="06df91c5d488208ea9c2f0c2d8f4cf34ad8661a9"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/independent-source-review.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/independent-candidate-review.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/independent-correction-check.md" revision="06df91c5d488208ea9c2f0c2d8f4cf34ad8661a9"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/review-disposition.md" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  </semanticate:review-request>
+  <semanticate:assessment id="ANI-ReservedReconciliation" disposition="investigate">
+    <semanticate:record>Prepare the human-disposition-ready canonical reconciliation delta and concise negative-knowledge practice proposal following genuinely named Astra's source review as specified in the commission. Await curated authorised conversation witnesses. Later Anamnesis increments and Transfiguration scope remain separately approved. No material new architectural issue identified in this bounded documentary acceptance verification.</semanticate:record>
+  </semanticate:assessment>
+</semanticate:response>

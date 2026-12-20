@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Provisional, separate source-observation overlay. Glossary: ../../ontology/glossary.md#term-witness and #term-source-anchor. Actual prior execution references in witnesses.tsv. -->
+<evidence>
+  <record id="ANI.Site001" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/registry.ts#createRegistry; lines=148-391; realisationBlob=dfd7a91a79599030eea4a44b22112e5de1982f55; executableSourceSha256=ef60797d84ad22993814fb85ee64a7f62d4fe02605ae46571b6ec1767a4ec0c5; spanSha256=d901d2be56e241bc22adefd0aba863f72320c440356816ac31a7056f78c6124a; anchors=registry.describe-installed-block-types" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.RegistryAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Stage and capture admitted policies; check captured keys against batch and live maps after provider evaluation; publish maps only after successful check. Detached typology metadata uses installed vocabulary.</observed>
+    <limitations>Static source observation at exact revision. Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</limitations>
+    <addresses ref="assertion:ANI.RegistryAdmission" />
+  </record>
+  <record id="ANI.Site002" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/registry.ts#requireAdmittedAnchorKind; lines=42-130; realisationBlob=dfd7a91a79599030eea4a44b22112e5de1982f55; executableSourceSha256=ef60797d84ad22993814fb85ee64a7f62d4fe02605ae46571b6ec1767a4ec0c5; spanSha256=82d6daec7dbac4ab7813126b3c98ec44c2878666d1646981b02304830f31f2db" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.RegistryAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Checks anchor/value policies and captures role and Block Property definition images.</observed>
+    <limitations>Static source observation at exact revision. Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</limitations>
+    <addresses ref="assertion:ANI.RegistryAdmission" />
+  </record>
+  <record id="ANI.Site003" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/semantic-json.ts#captureSemanticValue; lines=19-65; realisationBlob=a8f36d8c0925427b6382fe4c8853c0eecf919cc5; executableSourceSha256=b2f83ec1c9f0dbd8802b7cbf04e6478c92b46443d87d10dbd5c65e7a641e5776; spanSha256=49f73461c29ed7b84f7c4b4bcc266f9ec00bc12e36a2dac8aba3db7343e15db7" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.RegistryAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Finite plain acyclic JSON is recursively captured; equality uses object keys independent of order and preserves array order.</observed>
+    <limitations>Static source observation at exact revision. Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</limitations>
+    <addresses ref="assertion:ANI.RegistryAdmission" />
+  </record>
+  <record id="ANI.Site004" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/registration.ts#RegistrationBatch; lines=16-192; realisationBlob=8f3a7f8341599d38756742e7a5f596927783d28a; executableSourceSha256=a6ff5f595299b2cd885eb974174c94d1a6a9a7b2363de3e08de43660c0559bd1; spanSha256=29ee27ff66e27ea9aae27a58084fc45ffdbf2d5862601fe331587256f5a600c9" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.RegistryAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Role ends and policy callbacks, descriptions, batch ownership and read-only InstalledVocabulary are distinct capability shapes.</observed>
+    <limitations>Static source observation at exact revision. Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</limitations>
+    <addresses ref="assertion:ANI.RegistryAdmission" />
+  </record>
+  <record id="ANI.Site005" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/graph.ts#admitInitialRelationships; lines=84-227; realisationBlob=31493e85e28dfd41ccb04bb57d7b9910ed9f2fc1; executableSourceSha256=7f0c2ecad65df8a4d7bde570884338352b087bf2af3ace5c6770b3510490e118; spanSha256=4aadd230ee449fb7f957e7ee77431efc598c0b8d60e306d9b92040a9eb3f7239" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.OwnerGraph.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Qualified key, forest and bilateral relationship checks, detached node admission and content state.</observed>
+    <limitations>Static source observation at exact revision. The graph is the admitted native working graph. Cabinet Knowledge and presentation ownership are independently governed.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.Site006" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/graph.ts#requireActiveNode; lines=342-486; realisationBlob=31493e85e28dfd41ccb04bb57d7b9910ed9f2fc1; executableSourceSha256=7f0c2ecad65df8a4d7bde570884338352b087bf2af3ace5c6770b3510490e118; spanSha256=015b2c38ed50bba830e8df40b1a973e80fc3eb25ce20a247c451b931821669f4" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.OwnerGraph.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Private writer maps, active membership versus retention, two-stage admission then relationship and forest validation.</observed>
+    <limitations>Static source observation at exact revision. The graph is the admitted native working graph. Cabinet Knowledge and presentation ownership are independently governed.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.Site007" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/graph-node.ts#GraphNode; lines=32-132; realisationBlob=6422d1143a6fdd11c8efc04cc1abe772fa9fb500; executableSourceSha256=04ae91c8f378d230f2edd9659faf1f1931d9b2c2779850fef339efefa29455fb; spanSha256=79b4c5c9133441a6b7b4c3af2bdc958f63c79337125d8d9a3b37ce6c3c58b73b" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.OwnerGraph.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Ordered outgoing roles, counts, membership and content distinguish seed, structural and editor states; role checks qualify both endpoints.</observed>
+    <limitations>Static source observation at exact revision. The graph is the admitted native working graph. Cabinet Knowledge and presentation ownership are independently governed.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.Site008" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/records.ts#BlockReference; lines=11-199; realisationBlob=8f741247f85fb3660013d87e4ad99ddbfe334082; executableSourceSha256=839fd02c267a0237de074337330c6d6e6aea21544ec7367bc84badbf63d943d8; spanSha256=dc8c8a0a40da82c6c455389a487c17d081c48c6055fabdc1809d047a48669708" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.OwnerGraph.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Owner-qualified references, independent address, graph/relationship records and position, move and assembly shapes.</observed>
+    <limitations>Static source observation at exact revision. The graph is the admitted native working graph. Cabinet Knowledge and presentation ownership are independently governed.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.Site009" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/runtime.ts#Runtime; lines=14-119; realisationBlob=e4d604d842b1cc2644be1bd89ed91f1d15de72b4; executableSourceSha256=934c959548a25bbb3108d107a0a2370910b575e0e58def51bbdf10e907d7d716; spanSha256=715b364c98c869c1682df7bb3f368237f0ebe59f5dbea8d55d59bac0bb29135f" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.OwnerGraph.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Topology, property reader, owner history, adoption, placement and active Runtime operations are exposed as ports.</observed>
+    <limitations>Static source observation at exact revision. The graph is the admitted native working graph. Cabinet Knowledge and presentation ownership are independently governed.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.Site010" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/graph.ts#createIndependentBlock; lines=228-341; realisationBlob=31493e85e28dfd41ccb04bb57d7b9910ed9f2fc1; executableSourceSha256=7f0c2ecad65df8a4d7bde570884338352b087bf2af3ace5c6770b3510490e118; spanSha256=0ef2411639c6081bbc575ae69acaed4f7f0835854c1fe91117e72bf4129b294a; anchors=graph.admit-independent-block" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentAdoption.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Bind one independent private writer and retain actual handle provenance; one-way transfer is associated with membership installation.</observed>
+    <limitations>Static source observation at exact revision. Identity survival does not imply an inverse transfer of independent authority on Undo.</limitations>
+    <addresses ref="assertion:ANI.IndependentAdoption" />
+  </record>
+  <record id="ANI.Site011" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/graph.ts#adoptIndependentBlock; lines=650-722; realisationBlob=31493e85e28dfd41ccb04bb57d7b9910ed9f2fc1; executableSourceSha256=7f0c2ecad65df8a4d7bde570884338352b087bf2af3ace5c6770b3510490e118; spanSha256=f6ea24ee44af4eb3ff29104cde9da75036702be55aecb186b0c01b03fddeb724; anchors=graph.adopt-independent-block" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentAdoption.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Adoption checks registry and versions, prepares transfer, rolls back staging on refusal, seals source on acceptance, produces mapped receipt.</observed>
+    <limitations>Static source observation at exact revision. Identity survival does not imply an inverse transfer of independent authority on Undo.</limitations>
+    <addresses ref="assertion:ANI.IndependentAdoption" />
+  </record>
+  <record id="ANI.Site012" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/independent-block.ts#IndependentBlock; lines=16-67; realisationBlob=0c33b9e0c086301f69823e69e5703ec762ea4691; executableSourceSha256=6b6ab786d9d27cbc4df0af9aa1afe4d4ded9b61401447e8858a9a77454b897e3; spanSha256=31c2c526fee3f60cef250cd29ab50e1c01175a9dbae8f4662c81a6d999e23e4e" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentAdoption.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Independent owner handle, versions, destination placement and transferred Standoff receipt distinguish source and receiver.</observed>
+    <limitations>Static source observation at exact revision. Identity survival does not imply an inverse transfer of independent authority on Undo.</limitations>
+    <addresses ref="assertion:ANI.IndependentAdoption" />
+  </record>
+  <record id="ANI.Site013" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/document.ts#createDocumentAuthority; lines=273-336; realisationBlob=8a0b40dec1591a47a772008b9a9f9ea8a66546e6; executableSourceSha256=616ec15ee7cfde6f2c1e90067c247cb3b45083a55e0157eb1e3fc278f02f4531; spanSha256=674fd9c244f1929496dddec5c0f45998f71e427cdbb8211915822513cd8b86a2" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PreparedCommit.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Semantic command staging through owner authority with final participant admission.</observed>
+    <limitations>Static source observation at exact revision. Preinstallation refusal and installation fault have different recovery boundaries. Atomic visibility does not promise arbitrary rollback after internal failure.</limitations>
+    <addresses ref="assertion:ANI.PreparedCommit" />
+  </record>
+  <record id="ANI.Site014" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/document.ts#atRevision; lines=564-641; realisationBlob=8a0b40dec1591a47a772008b9a9f9ea8a66546e6; executableSourceSha256=616ec15ee7cfde6f2c1e90067c247cb3b45083a55e0157eb1e3fc278f02f4531; spanSha256=d5c37072a5fb7ea58f23f6ac803c716dc977e1a846fde1a8510389e4fdfdc9d7" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PreparedCommit.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Capture input and origin with revision/lifetime guard, refusal allocator restore, synchronous publication cleanup.</observed>
+    <limitations>Static source observation at exact revision. Preinstallation refusal and installation fault have different recovery boundaries. Atomic visibility does not promise arbitrary rollback after internal failure.</limitations>
+    <addresses ref="assertion:ANI.PreparedCommit" />
+  </record>
+  <record id="ANI.Site015" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/document.ts#planTextReplacement; lines=830-942; realisationBlob=8a0b40dec1591a47a772008b9a9f9ea8a66546e6; executableSourceSha256=616ec15ee7cfde6f2c1e90067c247cb3b45083a55e0157eb1e3fc278f02f4531; spanSha256=b8a750206a1a2c793ac7617c921129f9d09549b5e27a8e3aaf672545b0441875; anchors=scry.prepare-native-replacement" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PreparedCommit.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Checked scalar splice, exact no-op, prepared text and Property changes; replacement with annotation checks source and resultant character seams. Canonical replacement annotation marker is inside this span.</observed>
+    <limitations>Static source observation at exact revision. Preinstallation refusal and installation fault have different recovery boundaries. Atomic visibility does not promise arbitrary rollback after internal failure.</limitations>
+    <addresses ref="assertion:ANI.PreparedCommit" />
+  </record>
+  <record id="ANI.Site016" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/document.ts#installPreparedEdit; lines=943-1049; realisationBlob=8a0b40dec1591a47a772008b9a9f9ea8a66546e6; executableSourceSha256=616ec15ee7cfde6f2c1e90067c247cb3b45083a55e0157eb1e3fc278f02f4531; spanSha256=d050f31c2202473cf4e96d02cdfd9a8d597b2678082732a6fcabadeb1348373f" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PreparedCommit.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Prepare replay before installation; install text, semantics, components, structure, revision and history, then publish; seal installation fault.</observed>
+    <limitations>Static source observation at exact revision. Preinstallation refusal and installation fault have different recovery boundaries. Atomic visibility does not promise arbitrary rollback after internal failure.</limitations>
+    <addresses ref="assertion:ANI.PreparedCommit" />
+  </record>
+  <record id="ANI.Site017" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/editing.ts#DocumentAuthority; lines=12-259; realisationBlob=2ddd4a2cb23b44adfc798f02030848f4c66161c1; executableSourceSha256=357d09167c36ead2cb1b5d2d8577229bcc571de22bf77be6f3f1556cd5584710; spanSha256=684114f2959764d4c6a966b7a6b1ae42fed9707b03b7cd45665b552dc6b829f8" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PreparedCommit.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Splice and delta distinguish explicit semantic changes; Editor, History and DocumentAuthority specify distinct commands, guards and receipts.</observed>
+    <limitations>Static source observation at exact revision. Preinstallation refusal and installation fault have different recovery boundaries. Atomic visibility does not promise arbitrary rollback after internal failure.</limitations>
+    <addresses ref="assertion:ANI.PreparedCommit" />
+  </record>
+  <record id="ANI.Site018" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/document.ts#createHistoryPort; lines=218-272; realisationBlob=8a0b40dec1591a47a772008b9a9f9ea8a66546e6; executableSourceSha256=616ec15ee7cfde6f2c1e90067c247cb3b45083a55e0157eb1e3fc278f02f4531; spanSha256=133430285f505dc81d7729b680a554fcaff24bfe12bb7c8255c3cd55abc632fd" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PublicationHistory.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Issued checkpoint sequence and saved content token preserve dirty state independently of later changes.</observed>
+    <limitations>Static source observation at exact revision. Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</limitations>
+    <addresses ref="assertion:ANI.PublicationHistory" />
+  </record>
+  <record id="ANI.Site019" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/document-edit.ts#invertEditForUndo; lines=15-176; realisationBlob=0ae5321f47c22e258148abedecb8a8f18c8d0a2d; executableSourceSha256=3022d00fc91d37bf856972747a5c7b623fbbe45d7eaa8323f3759ea27b9a347e; spanSha256=832e870561cb210c8e06a83d22d7880a1a31ac1124deb9eba113c8c55fe34c06" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PublicationHistory.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Edit before/after images and reversible participant/relationship operations are retained through inversion.</observed>
+    <limitations>Static source observation at exact revision. Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</limitations>
+    <addresses ref="assertion:ANI.PublicationHistory" />
+  </record>
+  <record id="ANI.Site020" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/history-journal.ts#HistoryJournal; lines=20-237; realisationBlob=dc7b6d15cf5d90c5fb481a32b770a8aed26b8036; executableSourceSha256=e229e467a21f1b2292eb87c36917ba25df68bfddaadd46f0cc35c7c903e9d08e; spanSha256=8cb459ec8556478025ab73cbf5db0bd066441ba1dbfae5ac42a4766154fde0ce" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PublicationHistory.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Revision and content tokens, coalescing, undo/redo transfer and bounded retention with deferred membership release.</observed>
+    <limitations>Static source observation at exact revision. Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</limitations>
+    <addresses ref="assertion:ANI.PublicationHistory" />
+  </record>
+  <record id="ANI.Site021" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/block-publication.ts#BlockPublication; lines=13-119; realisationBlob=57056e5a00a126bd95dd5dee2476ca9521d20a69; executableSourceSha256=c21af561a4239baed0e73244b6bfd692688ac2f406177d2cd7fcb2b73a02e71e; spanSha256=1877bf1076d7212966b5375c0e5c390f314cd59f14d13be9fb34ac912036f9df" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PublicationHistory.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Installed primary and participant delta details are eligible only during current synchronous delivery.</observed>
+    <limitations>Static source observation at exact revision. Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</limitations>
+    <addresses ref="assertion:ANI.PublicationHistory" />
+  </record>
+  <record id="ANI.Site022" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/subscriptions.ts#Channel; lines=1-19; realisationBlob=66d10aa7ccb0e1609a5cb029baff2aadb76b45b3; executableSourceSha256=6c71a717fa49e045ca9a51eded446685ed535e1a92de067b12967d134c965bae; spanSha256=6c71a717fa49e045ca9a51eded446685ed535e1a92de067b12967d134c965bae" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PublicationHistory.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Writer reuses shared Channel with withdrawal and failure isolation conventions.</observed>
+    <limitations>Static source observation at exact revision. Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</limitations>
+    <addresses ref="assertion:ANI.PublicationHistory" />
+  </record>
+  <record id="ANI.Site023" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/shared/publication.ts#Channel; lines=23-78; realisationBlob=45dadb07d53541cc56fbe2f0984dd3e678581751; executableSourceSha256=db4b37aa1c2d21f6db7fd0b42d02d5c7ac38b8bd8db53e8fed119990a97cfe45; spanSha256=92ae61ef1ec630b382152ef4a4e663f3f4b08c331f3d310237e91ca57b405fbf" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PublicationHistory.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Captured registration cohort, withdrawn listener checks, failure detachment and close cleanup.</observed>
+    <limitations>Static source observation at exact revision. Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</limitations>
+    <addresses ref="assertion:ANI.PublicationHistory" />
+  </record>
+  <record id="ANI.Site024" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/text-buffer.ts#TextBuffer; lines=68-239; realisationBlob=25d881417e8b043231c8715694f371b4ebb4d39d; executableSourceSha256=19836408c78e00eea73a8c0b0dd14de234362608d4bab8419174c335865dee44; spanSha256=d11925f705df50d03f768a60ecd93c8b9be42da76f82ec783199d6218b81fddd" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BufferCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Bounded leaf construction, cumulative scalar and UTF16 directory, local reads and on-demand assembled string cache.</observed>
+    <limitations>Static source observation at exact revision. Suffix-directory updates remain possible; the measured cost of a particular edit is not universal.</limitations>
+    <addresses ref="assertion:ANI.BufferCoordinates" />
+  </record>
+  <record id="ANI.Site025" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/text-buffer.ts#prepareTextReplacement; lines=240-332; realisationBlob=25d881417e8b043231c8715694f371b4ebb4d39d; executableSourceSha256=19836408c78e00eea73a8c0b0dd14de234362608d4bab8419174c335865dee44; spanSha256=e0bf61aab1f74264322208dc0a9ceb141f4bae853b5d58fef4120deebffc1875" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BufferCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Stages one leaf coordinate replacement or repacks affected leaves and limited neighbour; repairs suffix ends on installation.</observed>
+    <limitations>Static source observation at exact revision. Suffix-directory updates remain possible; the measured cost of a particular edit is not universal.</limitations>
+    <addresses ref="assertion:ANI.BufferCoordinates" />
+  </record>
+  <record id="ANI.Site026" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/coordinates.ts#LeafTextCoordinates; lines=35-201; realisationBlob=e74831df318df94b97875768f32f9a61210d570a; executableSourceSha256=bfbb37d0ffcb2c9b9e88b93a32a1961588cc3e439afc712e72c59c02bc7ac107; spanSha256=8a1adc179d08edab57b132d3167df66cc8244560fd1baeccb9c121ad88f5e878" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BufferCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Supplementary-scalar index yields exact forward and inverse gap conversion and rejects surrogate interior.</observed>
+    <limitations>Static source observation at exact revision. Suffix-directory updates remain possible; the measured cost of a particular edit is not universal.</limitations>
+    <addresses ref="assertion:ANI.BufferCoordinates" />
+  </record>
+  <record id="ANI.Site027" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/directory.ts#replaceDirectoryPageSpan; lines=26-40; realisationBlob=e833c6efd74ec2bc529b0726ce270edffd7fa54e; executableSourceSha256=cf428706108ec594e087f308d779dbaf1a45f55eeab02ae4070f1eb33f0115c9; spanSha256=043795b4cb77f8952fc4480427856c4b3aa050a8c65e20f51f873438917e7b88" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BufferCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Shared directory splice-or-concat policy avoids unbounded spread arguments.</observed>
+    <limitations>Static source observation at exact revision. Suffix-directory updates remain possible; the measured cost of a particular edit is not universal.</limitations>
+    <addresses ref="assertion:ANI.BufferCoordinates" />
+  </record>
+  <record id="ANI.Site028" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/cells.ts#createCellProjection; lines=30-100; realisationBlob=48b3eabbbe4a66d8a8e97ab2f694b4dcf0686ecf; executableSourceSha256=0f3003635fc7f79aedbc1e8c1350a0dca868a65c6480ff8ae9103ba08046d73f; spanSha256=1ecca03504bef947d44a385dc3df0da831e271a8ecb5fb3e34397eaab381345b" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CellProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Acquire per-projection Cell directory and synchronous subscriptions; reconcile on splice and release on close.</observed>
+    <limitations>Static source observation at exact revision. A projected scalar Cell is not the ordinary logical-character abstraction or a persisted Standoff endpoint.</limitations>
+    <addresses ref="assertion:ANI.CellProjection" />
+  </record>
+  <record id="ANI.Site029" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/cell-directory.ts#getOrMaterialiseCell; lines=67-259; realisationBlob=3e21cab2ff35ef86909a3981d7360604864e3d59; executableSourceSha256=09c3bbfdc29f01a9686520cbe756064a77b65e22cbd2f0999de372cc78b674b8; spanSha256=a35fba0e0b7a69e09ca47ee56086f6c436a535c592b856e7bddd4a65350f88ab" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CellProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Binary seek sparse page directory, lazy scalar Cell acquisition and reconciliation preserving surviving Cell object identities.</observed>
+    <limitations>Static source observation at exact revision. A projected scalar Cell is not the ordinary logical-character abstraction or a persisted Standoff endpoint.</limitations>
+    <addresses ref="assertion:ANI.CellProjection" />
+  </record>
+  <record id="ANI.Site030" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/cell-projection.ts#CellProjection; lines=12-28; realisationBlob=46f94277c236be0ef258713acb5474582a271835; executableSourceSha256=bcc7d622dbb14c0a048196cc348e3501f9ddad97ffe811ce70ae28d7a81ea53b; spanSha256=cfe808fc16bded1fa84c35874fd150e4224befd4a96e77cc44a005c990222e5a" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CellProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Projection source is a narrow read/publication port, with scalar Cells and independent disposal.</observed>
+    <limitations>Static source observation at exact revision. A projected scalar Cell is not the ordinary logical-character abstraction or a persisted Standoff endpoint.</limitations>
+    <addresses ref="assertion:ANI.CellProjection" />
+  </record>
+  <record id="ANI.Site031" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/text-coordinates.ts#BlockScalarGap; lines=1-29; realisationBlob=05676e1c3fee645ad498696336ed00724d3961c3; executableSourceSha256=687510a78213911b4a0db2d8994afdf1949f738c96e03fa041c5a54df4c4300a; spanSha256=687510a78213911b4a0db2d8994afdf1949f738c96e03fa041c5a54df4c4300a" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CharacterCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Distinct scalar, character and UTF16 coordinate type labels are TypeScript-side contracts rather than runtime conversion.</observed>
+    <limitations>Static source observation at exact revision. Current whole-Block character tables are demand cached. A source read on acquisition is mandatory; segmentation expense under repeated demand remains a separate question.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.Site032" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/character-standoff.ts#readCharacterStandoff; lines=75-184; realisationBlob=e174aeb1d0e1fdd2a28babd3430cb52c53a996bd; executableSourceSha256=7b00cf70e6e258b82ba406e32ffc9b06df0ad7242d6a1c9932e0068666cd998a; spanSha256=2879aeb9ca7ff06aeac581b698061cd9596be1c64db8f27a7717de8b729248d6; anchors=standoff.read-character-boundaries" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CharacterCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Segment logical graphemes, reuse table for identical editor source text, and expose exact scalar gaps and exceptional reads through a revision-bound view.</observed>
+    <limitations>Static source observation at exact revision. Current whole-Block character tables are demand cached. A source read on acquisition is mandatory; segmentation expense under repeated demand remains a separate question.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.Site033" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/standoff.ts#StandoffCatalogue; lines=191-390; realisationBlob=af852ed0d4afc601b1c6dbc1d509aee93e3ba7ed; executableSourceSha256=a1ebdda5a0706e6ee6a89837ffeaef62739900dd73c2bd64f43fc2e83be56651; spanSha256=db93b01db92904bc48d04a57d0cb32686b9d866206bff921b99beff431f0937e" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StandoffIdentity.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Owner catalogue stores header, binding and per-type lookup; resolves local segment hits into detached catalogue results.</observed>
+    <limitations>Static source observation at exact revision. Codec maps persisted IDs to local numeric handles. These handles are session-local; explicit schema-2 rank and other historical wire fields can persist under their independently scoped compatibility contract.</limitations>
+    <addresses ref="assertion:ANI.StandoffIdentity" />
+  </record>
+  <record id="ANI.Site034" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/standoff.ts#prepareLocalMembershipChanges; lines=391-634; realisationBlob=af852ed0d4afc601b1c6dbc1d509aee93e3ba7ed; executableSourceSha256=a1ebdda5a0706e6ee6a89837ffeaef62739900dd73c2bd64f43fc2e83be56651; spanSha256=577c5d8361044fa0f581c9c4b426c20d1168acd1f2a7767c9ba0592db7de9a37" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StandoffIdentity.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Install semantic patches, stage membership and final removal policy, creation with admitted anchor and value.</observed>
+    <limitations>Static source observation at exact revision. Codec maps persisted IDs to local numeric handles. These handles are session-local; explicit schema-2 rank and other historical wire fields can persist under their independently scoped compatibility contract.</limitations>
+    <addresses ref="assertion:ANI.StandoffIdentity" />
+  </record>
+  <record id="ANI.Site035" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/standoff.ts#prepareSemanticCommand; lines=635-751; realisationBlob=af852ed0d4afc601b1c6dbc1d509aee93e3ba7ed; executableSourceSha256=a1ebdda5a0706e6ee6a89837ffeaef62739900dd73c2bd64f43fc2e83be56651; spanSha256=6303787f64bba8a6450bd87e81a8574ba4205161ea958718db289bd7703b5c3c" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StandoffIdentity.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Stage grouped semantic commands and affected participant changes; enforce source ownership on reassignment and removal.</observed>
+    <limitations>Static source observation at exact revision. Codec maps persisted IDs to local numeric handles. These handles are session-local; explicit schema-2 rank and other historical wire fields can persist under their independently scoped compatibility contract.</limitations>
+    <addresses ref="assertion:ANI.StandoffIdentity" />
+  </record>
+  <record id="ANI.Site036" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/standoff.ts#StandoffProperty; lines=22-186; realisationBlob=737af002d36f21d20abd2c25d97d26933caf8f96; executableSourceSha256=e2ecafbf1092fd9b5314b62cca19f49fe61062ebd04f090785ccbb43891a29a5; spanSha256=15a90c41194e41c7fc08e9d2bc547bda6c40c87112a4d141c8b6ab47b6b34eb7" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StandoffIdentity.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Owner variants, point/range anchors, header and segment identity, grouped commands and revision-bound authority.</observed>
+    <limitations>Static source observation at exact revision. Codec maps persisted IDs to local numeric handles. These handles are session-local; explicit schema-2 rank and other historical wire fields can persist under their independently scoped compatibility contract.</limitations>
+    <addresses ref="assertion:ANI.StandoffIdentity" />
+  </record>
+  <record id="ANI.Site037" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/anchors.ts#Anchors; lines=32-250; realisationBlob=24971d5e5c37e5687906c6922006f918bf1b9472; executableSourceSha256=a41e9fb8cbbbf424ba4aa989e0a8cc95a08c1b4d769e7ef8396ad9350fe297e6; spanSha256=e76774aab1cab5480a78fd2329660cc4c5c0866f40c846f213b7ac030c65b01e" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SparseAnchorage.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Affinity-coded keys, page-directory offsets and handle sharing support selective endpoint queries and suffix shifts.</observed>
+    <limitations>Static source observation at exact revision. Numeric relocation of surviving ranges is not necessarily an explicit semantic membership edit; mass intersection can still be costly.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.Site038" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/intervals.ts#Intervals; lines=43-241; realisationBlob=e8bd31f55ddfd33ed4f2f123f41f803604724b57; executableSourceSha256=e84783a85f6347b6487bf497559ae3a41ad18b83f3934dd74eff62318939ceb3; spanSha256=a06d2631fc136123fc4eca8b063d98c320cc993f5badc8981d0b4ad529141052" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SparseAnchorage.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Balanced interval tree uses shared endpoints and subtree maximum end for selective query traversal.</observed>
+    <limitations>Static source observation at exact revision. Numeric relocation of surviving ranges is not necessarily an explicit semantic membership edit; mass intersection can still be costly.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.Site039" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/ranges.ts#projectMarkAcrossReplacement; lines=29-88; realisationBlob=a562b88b25f57930201379284b700b3f931edd31; executableSourceSha256=a44294d87ad3376a29b2989244abaf9432142e5d85f70077bfb654c1ec7565d1; spanSha256=1c067815c29a798a2613283c85a348286be887cd8fb23a12a06911b87a9637c8" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SparseAnchorage.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Pure numeric projection applies insertion affinity and deletion/replacement survival policy.</observed>
+    <limitations>Static source observation at exact revision. Numeric relocation of surviving ranges is not necessarily an explicit semantic membership edit; mass intersection can still be costly.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.Site040" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/properties.ts#planPropertyChangesForReplacement; lines=122-332; realisationBlob=c0399abdea4968f5af497bb13aeb65918f0d2d6f; executableSourceSha256=586364af351ae51c0977a109aad8194e67ff769bb984381100ec2dd4954beabd; spanSha256=d7af53dbf1829610082f99c6c92d1fe72ab67a374e059645f0ed8ebb7c349600" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SparseAnchorage.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Collect candidate endpoint exceptions, stage explicit changes, shift surviving anchors and report scoped before/after detail.</observed>
+    <limitations>Static source observation at exact revision. Numeric relocation of surviving ranges is not necessarily an explicit semantic membership edit; mass intersection can still be costly.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.Site041" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/ownership-move.ts#prepareOwnershipMove; lines=28-131; realisationBlob=3bdd8a89c31bd105181ae119c77d40e469925250; executableSourceSha256=fdb77c7117e3997516fa76cb85efdaa2a6bfd9717195a3e0d92db6d72678d92a; spanSha256=ad66a79158af31f9a9438b3f55598f5af166edcef3cc4b71e4c96c611adf5a62" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StructuralAssembly.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Check owner and endpoints, final cardinality and cycle; use post-detachment index and preserve affected sequences for inversion.</observed>
+    <limitations>Static source observation at exact revision. A retained inactive node is available to replay only; no universal graph mutation or cross-owner move follows.</limitations>
+    <addresses ref="assertion:ANI.StructuralAssembly" />
+  </record>
+  <record id="ANI.Site042" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/structure.ts#prepareOwnershipAssembly; lines=38-319; realisationBlob=4674d166c9189765a8ce515f8f8dbf327e073226; executableSourceSha256=fed999a5949ba533c94e350894ddf4e59125aa9d107c39abc810776bf70fc3d3; spanSha256=ded1912a159d713a30b48b342cef9e2d27b213e1247a0a16e78b90f0fac0f231" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StructuralAssembly.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Prepare touched link maps, membership, role counts and forest invariants; replay stamps before notifications and retains retirement holds.</observed>
+    <limitations>Static source observation at exact revision. A retained inactive node is available to replay only; no universal graph mutation or cross-owner move follows.</limitations>
+    <addresses ref="assertion:ANI.StructuralAssembly" />
+  </record>
+  <record id="ANI.Site043" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/semantic-split.ts#prepareSplitSegmentEdits; lines=28-84; realisationBlob=dd70930d7d2cfd5b27576c1dbe79f0ad5b6fbfbd; executableSourceSha256=fc219aa3c1dd0752f0aa08d6b04007a94b81cf250308a210c219ab2c92830a47; spanSha256=0da8f659b3bf92b6cc49e906bd8a80976883d045c34c0a43de1f3878a0e7b8bd" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StructuralAssembly.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Suffix hits and EOF points transfer; crossing range keeps left segment and gains right sibling; before-affinity cut point remains left.</observed>
+    <limitations>Static source observation at exact revision. A retained inactive node is available to replay only; no universal graph mutation or cross-owner move follows.</limitations>
+    <addresses ref="assertion:ANI.StructuralAssembly" />
+  </record>
+  <record id="ANI.Site044" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/block-properties.ts#admitBlockProperties; lines=42-193; realisationBlob=bd64602eab1ede492c32c2fadb0cad6f9f66df65; executableSourceSha256=b1c2c9c67fe56f2c865324cb34228bebc584003286f2d2f83efa49733553d562; spanSha256=46df4e8dfe5a94636b771307c83e270e514a563f93cb6dd39a3c7a7382030045" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BlockProperties.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Admit typed intrinsic/direct contributions and descriptor changes; reject incompatible scope and exclusive group; preserve descriptor identity for group replacement.</observed>
+    <limitations>Static source observation at exact revision. Presentation resolution does not itself author Block Properties; persisted opaque fields remain separate from admitted effects.</limitations>
+    <addresses ref="assertion:ANI.BlockProperties" />
+  </record>
+  <record id="ANI.Site045" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/block-property-resolution.ts#resolveBlockProperties; lines=28-170; realisationBlob=33897945e620f4e175ae6e34bd57da26e5eab3df; executableSourceSha256=94394d103b96cd7505001a839c4e871fa26dc3eada34a32cb7624ca306ecdbbf; spanSha256=13c446a2554dbed7962bae06171b1f5bfa6530dbd64c2f02c1cabd5e3262f935" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BlockProperties.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Select inheritable winners and fold eligible layers, retaining provenance and ordered group slots.</observed>
+    <limitations>Static source observation at exact revision. Presentation resolution does not itself author Block Properties; persisted opaque fields remain separate from admitted effects.</limitations>
+    <addresses ref="assertion:ANI.BlockProperties" />
+  </record>
+  <record id="ANI.Site046" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/block-properties.ts#BlockPropertyResolutionInput; lines=14-131; realisationBlob=cdf8d8a6d1f01ef85fe5726497dbf5b41d7aeee3; executableSourceSha256=f6c9f4a6d075cb9b617d9d56a9943188fbf1afa12273f130db7898de8d817a79; spanSha256=e6f2490bf7045fd828886c29bbd28f77a1949fc72df0e94f2edba05c6b7ee389" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BlockProperties.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Entity/occurrence scope, damage, schema, provenance and context form separately typed inputs.</observed>
+    <limitations>Static source observation at exact revision. Presentation resolution does not itself author Block Properties; persisted opaque fields remain separate from admitted effects.</limitations>
+    <addresses ref="assertion:ANI.BlockProperties" />
+  </record>
+  <record id="ANI.Site047" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/html/block-presentation.ts#mountPropertyPresentation; lines=293-427; realisationBlob=4d912d39a588de3d3c0c36d9a57e3e6768790e7b; executableSourceSha256=8fd0476e86cc3029a5da587f8bfeb2ec6f06c1ec60327e26a2fecb8107b8a44c; spanSha256=bb29a03b647f17adf8d54e094384acbf8db2d242561b215e5ecbd7c990b02dca" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BlockProperties.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Occurrence presentation consumes resolved properties and damage without minting authored entity authority.</observed>
+    <limitations>Static source observation at exact revision. Presentation resolution does not itself author Block Properties; persisted opaque fields remain separate from admitted effects.</limitations>
+    <addresses ref="assertion:ANI.BlockProperties" />
+  </record>
+  <record id="ANI.Site048" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/saved-block-properties.mts#deriveSavedBlockPropertyContexts; lines=32-86; realisationBlob=384fdeec7d93673c55b130cad4181b8de85c4a6d; executableSourceSha256=eebacd79490fd11fce65361496df110f6b31118b910bf08471fcc5bf44c656f7; spanSha256=d3025e1ac3faa118ad352ff30aefc89d1bdf575524d2b3c0fb227e24d997f3eb" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.BlockProperties.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Derives contexts from an explicitly saved image for detached presentation.</observed>
+    <limitations>Static source observation at exact revision. Presentation resolution does not itself author Block Properties; persisted opaque fields remain separate from admitted effects.</limitations>
+    <addresses ref="assertion:ANI.BlockProperties" />
+  </record>
+  <record id="ANI.Site049" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/retrieval.ts#RetrievedBlockDescriptor; lines=16-50; realisationBlob=2841911667deb80b50191df33eb25ff54a54a93c; executableSourceSha256=4af70e114601000d0f6811f139cc05c9b25bba97c18e5458511b9706ace28fc1; spanSha256=9907df3ca67ecfbf832fd5c076f5c5a5b8c6856b801ad5bb0aea7d7d3457ffb2" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.ReadProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Detached descriptor and original source intervals, saved edition and property segments are distinct from Editor.</observed>
+    <limitations>Static source observation at exact revision. A read capability, semantic projection or path supplies only its declared read or navigation contract; mutation and occurrence focus require separate eligibility.</limitations>
+    <addresses ref="assertion:ANI.ReadProjection" />
+  </record>
+  <record id="ANI.Site050" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/navigation.ts#navigatorFor; lines=31-243; realisationBlob=f8f7471122c979af95128b98c6ddafbb8c07a6fd; executableSourceSha256=c7e002a8596c864195ad79ca584d9c756980ad9f5323492a10e01c563d83c68e; spanSha256=6f9296ddb98f2906337995e86e078171a2ffe2960003730f97c5a69357dfdfc2" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.ReadProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Resolve logical owned paths using nominated direct children and eligibility; mounted indexes are optional borrowed role images.</observed>
+    <limitations>Static source observation at exact revision. A read capability, semantic projection or path supplies only its declared read or navigation contract; mutation and occurrence focus require separate eligibility.</limitations>
+    <addresses ref="assertion:ANI.ReadProjection" />
+  </record>
+  <record id="ANI.Site051" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/html.ts#public-html-facade; lines=1-43; realisationBlob=4e9dae6e38d59e76da22a8ea9ce25c856c65d6e6; executableSourceSha256=83098a7cbcb53b0696c3298f909b8940b76a4258d0cd5a54319dc0847ec7924c; spanSha256=83098a7cbcb53b0696c3298f909b8940b76a4258d0cd5a54319dc0847ec7924c" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.ReadProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Public presentation surface forwards occurrence, gateway and rendering operations.</observed>
+    <limitations>Static source observation at exact revision. A read capability, semantic projection or path supplies only its declared read or navigation contract; mutation and occurrence focus require separate eligibility.</limitations>
+    <addresses ref="assertion:ANI.ReadProjection" />
+  </record>
+  <record id="ANI.Site052" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/index.ts#public-runtime-facade; lines=1-20; realisationBlob=651570f282f843e51c2a1413034c241b77f1ff6c; executableSourceSha256=3e1c05a170862f40165d1121f148f0a6add7ee054003e8dc70b78240c906f46a; spanSha256=3e1c05a170862f40165d1121f148f0a6add7ee054003e8dc70b78240c906f46a" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.RegistryAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Public runtime, Registry, independent Block, Cells, character boundary and Property resolution exports.</observed>
+    <limitations>Static source observation at exact revision. Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</limitations>
+    <addresses ref="assertion:ANI.RegistryAdmission" />
+  </record>
+  <record id="ANI.Site053" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk.ts#public-type-facade; lines=1-37; realisationBlob=bbb09a226db4a4bd673f245f450c9f2eae94225d; executableSourceSha256=89353fa4f20eb1285abbf961bb5593a955c06e6ed9b1a272c6de603844c00035; spanSha256=89353fa4f20eb1285abbf961bb5593a955c06e6ed9b1a272c6de603844c00035" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.RegistryAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Exports SDK types from responsibility-specific declarations.</observed>
+    <limitations>Static source observation at exact revision. Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</limitations>
+    <addresses ref="assertion:ANI.RegistryAdmission" />
+  </record>
+  <record id="ANI.Site054" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/lease.mts#dispatchLeasedStandoff; lines=50-240; realisationBlob=c5984e3cdbd438ae2858610e893886c6433bc766; executableSourceSha256=3867fcb55968b7cceb49998451b219ab79e7b99f8769e48adbd396099da175de; spanSha256=a1891947e33c206fc71bcd3f48f7989d2a16a71bc2ef963266cbd0a5bff5c900" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Resident lease captures references and allows final all-target checks under writer guard, including lifetime revalidation.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site055" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/commands.mts#commandRegistry; lines=488-643; realisationBlob=d2e97fb96d84974473c7c9d237edb8a4b1eb193e; executableSourceSha256=bca632df3ee244368b3df15c2133c22e5f9aa4bd8842f80f0c0298523e90ba31; spanSha256=029ccf41257784afaf8a067f637390d5a6a0e7ff7e7eac57db9529e84d70fb50" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Registered descriptors and admission separate discovery, dispatch and concrete command handlers.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site056" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/html/gateway.ts#bindNativeEditingGateway; lines=96-708; realisationBlob=b481495f26142e34b6d04df9e8145459cc2de17f; executableSourceSha256=2a7bb41be237306ee55de32add3ddaafbd4718e71b3d3bbbb94a36866633d907; spanSha256=cd927836175810e4349ae768e89952c88658548fc45405dea251bfe7a8ebfb08" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Occurrence-scoped native input bindings coordinate command routing and input lifetime.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site057" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/document.mts#admitDocumentImage; lines=155-368; realisationBlob=88f779a0398d7806ac3dac2410378aec32f3e615; executableSourceSha256=c37a327a68fd689d10bde15ed34c0d42e5be7ff06154f6f63432318715dc8c0c; spanSha256=19f77de8cf1ff5becf3eaf1324c83398e666b1fdf943a49693507bccde94b528" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Admitted native root and runtime; captures wire image for explicit persistence with retained fields and identity mappings.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site058" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/standoff-codec.mts#decodeWireStandoff; lines=57-173; realisationBlob=b711a1afd64e677d870704809cebe2d38ac37fd2; executableSourceSha256=c7b0da7b6ca2ccb0bf635fcd6adf1285b6b5c1850e12c35073f374038c49a784; spanSha256=4a31a88175dc79aa21e18c0fa126363ba4d0ec920f8236df87bbce5f17e2d38e" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Map durable wire Property and Segment IDs to session handles and capture them back, preserving schema and authored extent.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site059" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/loom.mts#createLoom; lines=100-124; realisationBlob=e5ed85046c96b83086e1e1bd2f515c21047ce98d; executableSourceSha256=c390d4482c8e273c4d0615174465aa43a988f45a03309ff5d1110d75acf08ddb; spanSha256=12d6291c14e663e7a16e03a6a6cd0fa2d781ccb8704e374b4718c082e22f6e0c; anchors=loom.fresh-singleton,loom.native-starter,loom.native-restoration" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Separate identity-free construction and restored realisation of a native image.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site060" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/block-index.mts#indexSavedBlocks; lines=138-365; realisationBlob=615b510525b4dd742ef87bc3f0244981c4dc5241; executableSourceSha256=1fd462cbc70bbe9f79c75be225cd082c5c0a0952bbe8e07127367bcf63a94789; spanSha256=fd5ec90b8af390a53c9ee4e382f7a3476c2c5ba23d8b41ac02a36ca2342473cb" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Build saved Block and Standoff derived rows separately from live editing.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site061" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/block-index.mts#requestAnnotatedBlockRows; lines=421-600; realisationBlob=615b510525b4dd742ef87bc3f0244981c4dc5241; executableSourceSha256=1fd462cbc70bbe9f79c75be225cd082c5c0a0952bbe8e07127367bcf63a94789; spanSha256=d5a9848777741d63aef4001dfc0d677979f89156b59f4319e1d4a7ba244892c9" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Pin exact edition; page text and relevant segments, return original extents. Descriptor orderFormat 3 sorts by header rank, persistent Property key, Segment rank, saved Segment ordinal, then persistent Segment key. Native projection neutralises the Document-wide Property source ordinal and absent header rank; explicit schema-2 rank and per-Property saved Segment order survive under the existing compatibility rule. The descriptor format differs from live/older detached compatibility and the SQLite native projection profile.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site062" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/native-corpus.mjs#readEntityMembership; lines=464-545; realisationBlob=52acff244aa34c14735b597e62c9f69df19f2ae3; executableSourceSha256=82f7cde6a6727c1e153b47d2f39b2fea4275f0073e34dbe4179853cde2ce786c; spanSha256=daa9e176b49f4e97c26dae018c294585868374a898326145f39f1bd8cdbdb5fe; anchors=native-index.read-pinned-block,native-index.read-originator" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Generation-bounded membership query and pinned readBlock distinguish derivative coverage and actual retrieval.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site063" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/native-index-projection.mjs#projectNativePropertyHeader; lines=33-101; realisationBlob=dd7e3a89520d492d60e78fcb3b6a534893191190; executableSourceSha256=d8179a2d7671a3fbf038c95b4ab33abc8c99953fd77f137a1b63fb0059dcf665; spanSha256=63c8ff09e60fb0df9d5d25e4dc6166fe2831dc1e84059d39a3fdc09cb9d6f5e7" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Neutral missing header order and zero header array ordinal, stable Property/Segment grouping and preservation of actual schema-2 explicit rank and segment order.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site064" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/transclusion.mts#createResidentTransclusionGateway; lines=145-332; realisationBlob=b1b6b03f92813082f08c4bcc07867fe621afc7b0; executableSourceSha256=a311000a7a4c1f2f8660ca2c1049e38b344d42f690082e3faccd72490f4c9d99; spanSha256=478df9f992559681d953dffa0f2690f6399c4a880b31381dfb97d1c6b9e0d8d3; anchors=transclusion.connect-resident-echo,transclusion.observe-native-deltas,transclusion.delegate-originator-edit" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Scoped resident participation and independent source authority; presentation and saved projection are separate acquisitions.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site065" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/runtime-counters.ts#createRuntimeCounters; lines=17-52; realisationBlob=6a9a06bea2aee6b92621c44cdf05090387493776; executableSourceSha256=1a184f45868baaf31e4f60e0c884b08689ccc0d1856cf284d81bae817b87b429; spanSha256=63d8ed3ff5cd931cb5b1d1f22ad0414effedef1645230b42d09e962318ad9995" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.DiagnosticsWorkspace.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Create work counters and diagnostics with current gauges for actual owned mechanisms.</observed>
+    <limitations>Static source observation at exact revision. Counters and finite budgets are implementation evidence, not timings or global service authority.</limitations>
+    <addresses ref="assertion:ANI.DiagnosticsWorkspace" />
+  </record>
+  <record id="ANI.Site066" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/workspace-authority.ts#createWorkspaceAuthority; lines=25-61; realisationBlob=aafbf5948b169fe55181de9245ebbc6b369e5164; executableSourceSha256=497c8922e99fa2c042e644be03e4335211ec2bd6124f979f9abfd67f4a89fd64; spanSha256=9b310ba2173f02066433d1e30131727262462cba912a9ad12580e0a70bff3fd3" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.DiagnosticsWorkspace.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Placement changes use separate workspace writer component, history and publication without native text catalogue exposure.</observed>
+    <limitations>Static source observation at exact revision. Counters and finite budgets are implementation evidence, not timings or global service authority.</limitations>
+    <addresses ref="assertion:ANI.DiagnosticsWorkspace" />
+  </record>
+  <record id="ANI.Site067" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/sdk/diagnostics.ts#Diagnostics; lines=9-75; realisationBlob=820689c594bb0648ed32507d15bdf66c87ae0d0d; executableSourceSha256=173e8c847a07d6a60fe2a82e9b833fe1d35988509fb93b75ec339bf82b3d16ee; spanSha256=c71bf00f0ab02c598676a02d9fb1dba2173e2c3523f04fa706a8e9c33388c261" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.DiagnosticsWorkspace.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Diagnostics and cumulative work counters specify event/units and current resource quantities.</observed>
+    <limitations>Static source observation at exact revision. Counters and finite budgets are implementation evidence, not timings or global service authority.</limitations>
+    <addresses ref="assertion:ANI.DiagnosticsWorkspace" />
+  </record>
+  <record id="ANI.Site068" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/extensions/foundation.ts#installFoundation; lines=67-140; realisationBlob=9d6fbddaa50f222bc027d87033889b5dcb3b073c; executableSourceSha256=c2946cf91dda718904f9f55d8005cb9535979d9ba87d43fa100c23266824cfce; spanSha256=e8828a6c57dd4ecbf9153d64b2d1fa8e03ebce5799ff85d0b50095f309692fbc" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.RegistryAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Foundation installs declared native vocabulary and bilateral roles through Registry.</observed>
+    <limitations>Static source observation at exact revision. Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</limitations>
+    <addresses ref="assertion:ANI.RegistryAdmission" />
+  </record>
+  <record id="ANI.Site069" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/extensions/topology.ts#installTopology; lines=132-162; realisationBlob=ff1939c0d9da2e79612c4b3d9e3a9513aa37e5d5; executableSourceSha256=7841b56bead7d92d34a44ec046473c32f8ef6f81898b1b2c9642fcfb7bc5bc05; spanSha256=ee4a3f304eb74e833b287bcf6e291a94d41dec46fede7cf021b136f93ba59cf8" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.StructuralAssembly.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Composite providers declare ordered owned roles and navigation policies through registry admission.</observed>
+    <limitations>Static source observation at exact revision. A retained inactive node is available to replay only; no universal graph mutation or cross-owner move follows.</limitations>
+    <addresses ref="assertion:ANI.StructuralAssembly" />
+  </record>
+  <record id="ANI.Site070" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/extensions/edition.mts#mountEditionOccurrence; lines=193-635; realisationBlob=4419f2c6ca3e81dfa5e4be750666dc61141bc8c6; executableSourceSha256=75d7e2bf1121dc3b76b948c146f7dbed90cc04d74f314cf039885a5ba5e7456c; spanSha256=bc2d833bb8699b37615f307647e16eb7fe7a4ebaa65b45c78acd6640f877a240; anchors=edition.ink-lifetime,edition.own-resonance-demand,edition.restore-pane-position" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.ReadProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Mount a source through its Resource and rendering environment, install provider views and occurrence-local capabilities.</observed>
+    <limitations>Static source observation at exact revision. A read capability, semantic projection or path supplies only its declared read or navigation contract; mutation and occurrence focus require separate eligibility.</limitations>
+    <addresses ref="assertion:ANI.ReadProjection" />
+  </record>
+  <record id="ANI.Site071" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/extensions/edition-mentions.mjs#updateFromTextBlock; lines=16-144; realisationBlob=7af40ac12f42a39319249653915ea1d60a2b6a02; executableSourceSha256=8dc95a45ba923a034566e39c7c1cdd5ba1f3fa5649b731a385ad747340ec5832; spanSha256=6212a3d2e0ac80d5b4eb3b11dd52f2ce9d52c22b58285dccbc94a67429ae7767" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SparseAnchorage.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Demanded mention projection follows authored membership and semantic deltas, with independent reader subscriptions.</observed>
+    <limitations>Static source observation at exact revision. Numeric relocation of surviving ranges is not necessarily an explicit semantic membership edit; mass intersection can still be costly.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.Site072" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/html/text-projection.ts#createTextProjection; lines=55-446; realisationBlob=cb6704ba5faaf57005073f9f575b0740fab96198; executableSourceSha256=acd3426e30c9d473b7bb9b260acf16e1f2bfec8f03e19b442b6953b556518f99; spanSha256=05bd71f1d6f8d2459f539463bb09c2b9c0500b0db16d570b18228fdcdac7c93e; anchors=presentation.reconcile-native" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CellProjection.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>UTF-16 text-run view has independent DOM range and style runs; preserves directed selection around projection writes.</observed>
+    <limitations>Static source observation at exact revision. A projected scalar Cell is not the ordinary logical-character abstraction or a persisted Standoff endpoint.</limitations>
+    <addresses ref="assertion:ANI.CellProjection" />
+  </record>
+  <record id="ANI.Site073" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/html/frame-coordinator.ts#createFrameCoordinator; lines=159-384; realisationBlob=da62185bd3fddb53ca43a8cc57eee1d1f699d5d7; executableSourceSha256=6c4bcd6cfd28552a602c5f215b8c5bc2abcb867eb8ad922837cd7e91907223b6; spanSha256=395fcf21baaec5bd8ac8bf7c3e88b1a656ddb301671d3ac6c08c7fef7cc90544; anchors=frame.snapshot-phase,frame.replace-queue,frame.run-eligible,frame.enqueue,frame.defer-counter,frame.coalesce,frame.queue-offer,frame.reconcile-exact,frame.reconcile-guard" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.PublicationHistory.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Occurrence frame batches layout, measure and paint with scoped cancellation; it is downstream of synchronous writer publication.</observed>
+    <limitations>Static source observation at exact revision. Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</limitations>
+    <addresses ref="assertion:ANI.PublicationHistory" />
+  </record>
+  <record id="ANI.Site074" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/invocation.mts#captureInvocation; lines=31-82; realisationBlob=b4f08b030f04e2a9fbafa4b17bf75e6d2e5bed0f; executableSourceSha256=3abdb3e7e8af742ae9d11d2fd54ce175c1dae51626b46b09433aebf961f9dfd3; spanSha256=4c9a39e32e7b3e5f14c44597f3c825b365e140f3a8fdc7ddb0735ebda52319e6" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Capture a lease and occurrence epoch, revision and lifetime; recheck current source at invocation boundary.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site075" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/resolver.mts#createResolver; lines=149-573; realisationBlob=4361df663c1580bc2f43164ebbd4cf23d70b46e0; executableSourceSha256=b676c7bbc8f2c6a5da847403919feac5c62eff26c2498f7fd093e95ae3159ea3; spanSha256=08631dcaefa6e4f9d6c20c5677dbc05f65880b41caca2014517f718b7d7344e8; anchors=resolver.admit-checked-source,resolver.verify-live-filename-offer" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Resolver owns shared residency by binding and independently issued leases, manages acquisition and Save lifetime.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site076" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/desktop/service-boot.mts#startServiceBoot; lines=24-61; realisationBlob=d26058900e37b07c1b6a7e9eb23511aa5589379e; executableSourceSha256=ad9766685ba73186c8a6b16d2ce303f75b282ced1d9e98fbee8b517c389e84c0; spanSha256=211fee638a8934c88ca25cb6d844c606ecc39da558068f8206291449572e4195; anchors=service.cancel-boot-coordinator-wait" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Topologically schedule Service dependencies, report failed/cancelled acquisition and preserve independent ready branches.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site077" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/app.mjs#startBundledDesktop; lines=41-175; realisationBlob=de07e941457dfa033a2bf3075422ccfdf64b69a9; executableSourceSha256=6302768444dea2727b3b13a26c0aa5a8d46e9451d747bd62f98ddb1904a233a4; spanSha256=1d7d7cdd597ee618a49c784e7fc8c30f2f5dce1d780356b580f8ea63da602f42; anchors=classic.resolve-stock-appearance,classic.resolve-stock-reading" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Stock composition distributes separate Graph reader, writer and creator roles among Applications and installs a Document gateway.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site078" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/graph-gateway.mjs#createGraphGateway; lines=38-342; realisationBlob=23c267a1b1a42c4f9f45a6fb554bc0ef066bb94f; executableSourceSha256=2fd7d50bf3f916f7bc5cb195ed749064c5b0b7e4bc3899b103630cf2a7d9c99a; spanSha256=d5e9ad4349f61ac423b4017831378ec3fa9550dd001dd0b7525f94894b3b39f5; anchors=graph.read-eligible-entity-observations,service.invalidate-knowledge-reads,graph.admit-mutation-role,service.share-eligible-knowledge-read" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Resident broker negotiates role-qualified Graph ports with Cabinet activation, separate shared reads and mutations.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site079" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/providers/flint-ink-authoring.mts#prepareCharacterPlacement; lines=32-48; realisationBlob=9647915738a3bae785911bfbce304dca51431491; executableSourceSha256=4d34b497c0c5636a1a62e6c041d1cc0a61a12e763459210e5803dabd4f3deaa3; spanSha256=09837debe8e2c5304e2d0c803407fb19e4e37dec90d5fe9ce80fde7387b13376; anchors=flint.mount-repertoire-authoring" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CharacterCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Flint uses public revision-bound character translation before explicit eligible placement.</observed>
+    <limitations>Static source observation at exact revision. Current whole-Block character tables are demand cached. A source read on acquisition is mandatory; segmentation expense under repeated demand remains a separate question.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.Site080" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/annotation-drawer/operations.mts#captureInvocationRegion; lines=18-93; realisationBlob=1b81698f5a573f254abb5341d7cad179335d0d6d; executableSourceSha256=46143cabe65ec12f8c069783d36af5af35ca717e933f4de9d12ff3a91115e4e9; spanSha256=98ce56a55652ac3c838377217226a83c911e64131db784e9525d4bc0af4d9530" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CharacterCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Capture local scalar envelope, revalidate disjoint splice and translate deliberate character gesture; word policy is separately borrowed.</observed>
+    <limitations>Static source observation at exact revision. Current whole-Block character tables are demand cached. A source read on acquisition is mandatory; segmentation expense under repeated demand remains a separate question.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.Site081" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/annotation-drawer/controller.mts#createAnnotationDrawer; lines=30-542; realisationBlob=52c5528ab997d61b7eec0fe78531c26569347551; executableSourceSha256=67e0e4aa0bc717d1656d3b51f0e9f2d7192ba8dc45257a36f6bfea5961825d48; spanSha256=10fa98795c5c8090dd1d2d1dfabcd2d38ef96a6970f1429708236fbb0081e2b7; anchors=drawer.dispatch-exact-edit,drawer.reuse-detached-label,drawer.refresh-original-region,drawer.capture-targeted-action" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CharacterCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Controller retains exact source and owner lifetime, dismisses outside invoking envelope, uses generated view through callbacks.</observed>
+    <limitations>Static source observation at exact revision. Current whole-Block character tables are demand cached. A source read on acquisition is mandatory; segmentation expense under repeated demand remains a separate question.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.Site082" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/document-derivation.mjs#prepareDocumentDerivation; lines=20-105; realisationBlob=143b9508c46a3945cae47f143b6e1420163a21b3; executableSourceSha256=823321791f3cb3848e768c4940c4573a4f332170003f2c65a0639ed1ddadd43a; spanSha256=fa65c0d5fc196e558106075eae7e35c36234e5de361fefbff535dbd2e657b3d4; anchors=identity.prepare-native-derivation" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.OwnerGraph.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Save As creates new root ownership and derivedFrom, retains constituent IDs and checks relative assets and source/target bindings.</observed>
+    <limitations>Static source observation at exact revision. The graph is the admitted native working graph. Cabinet Knowledge and presentation ownership are independently governed.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.Site083" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/native-corpus.mjs#install-and-account; lines=109-162; realisationBlob=52acff244aa34c14735b597e62c9f69df19f2ae3; executableSourceSha256=82f7cde6a6727c1e153b47d2f39b2fea4275f0073e34dbe4179853cde2ce786c; spanSha256=c7e9d093932e14ecf34c7129064eb9e5a1c4019e340c54db614533c8dffbcafb; anchors=native-index.install-and-account" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Private intent failure is caught before ordinary native install; native receipt and separate coverage/accounting preserve independent outcome.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site084" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs#openCabinetKnowledge; lines=45-476; realisationBlob=6f98b52787d27360b10faca197e2c974b31a6e00; executableSourceSha256=e9ef45317102684f842c7e2e6c364d175ccc7804bcbf12df084a2d573cea92a1; spanSha256=4bef8130588fac7e6488d351c8d94093817d04ef586218e970b066e8f9626be7; anchors=realignment.cabinet-claim-commit,standoff.qualify-writer-receipt,persistence.commit-entity,reconciliation.inspect-recorded-interpretations,reconciliation.confirm-property" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Host opens scoped Cabinet foundation and exposes canonical read/write, qualification, receipts and separately derived source operations.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site085" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/semantic-authoring.mjs#linkCapturedSelection; lines=12-51; realisationBlob=09c6867e4c6e58646c7bd5db4d1a825df8966f8d; executableSourceSha256=37879001b9b8d9f40d042ce0f7c49a829b61b2b34d8dcc89ec3ffeb29a945728; spanSha256=abf469c52bd2b0600d6824c06440b2bc2b1c0d2e76cf7e3b3dfcca5e71a58ef5; anchors=instruments.commit-confirmed-selection" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Resolve exact qualified target, recheck captured native selection, call the independent passage writer only on confirmation.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site086" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/providers/scry-operations.mts#confirmScryMention; lines=43-125; realisationBlob=2e258c7c43764dbd57a73c8e08a2e0e3cd327a9a; executableSourceSha256=cba226acb019cc2d22b2518836b7990e3aeff2d961bdbc726bb64dcefc44d6c0; spanSha256=26d21185af2e0f17d01c3129e6a201113f91f6326344cb4006c47fa3970cb697" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Confirm exact Entity through independent reader and current intent; detached creation recovery retains exact operation across panel lifetimes.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site087" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/commands.mts#command admission and dispatch; lines=231-475; realisationBlob=d2e97fb96d84974473c7c9d237edb8a4b1eb193e; executableSourceSha256=bca632df3ee244368b3df15c2133c22e5f9aa4bd8842f80f0c0298523e90ba31; spanSha256=1223c764bf21813e50de46797afbd8f62a0d4372190563d31af107965bbb4619" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Validate captured expected epoch and revision, schemas and applicable grants across discovery and dispatch; recheck final admission at actual command boundary.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site088" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/folder.mjs#conditional file installation; lines=68-129; realisationBlob=c7c23aa97b9fe06c45858915088730caf97ffb20; executableSourceSha256=737b40c0730375a8e871bb6b8257a3bc3102de510876f4ab209e9b9097a3da1c; spanSha256=2df4aa519c9eec2f574e9c709ed5fa5437f6388ec1f1a6b8e315e4ea59ce7bc0" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Actual folder writer checks expected token, stages and synchronises bytes, then installs and returns a durable receipt or throws a coded uncertain outcome after installation; the caller binding/recovery owns reconciliation.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site089" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/lease.mts#captureForDerivation; lines=659-667; realisationBlob=c5984e3cdbd438ae2858610e893886c6433bc766; executableSourceSha256=3867fcb55968b7cceb49998451b219ab79e7b99f8769e48adbd396099da175de; spanSha256=4528d710e7802314ba209b9ac193efc6750f61ce7a15f405fdfeac6143ac8b0c" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Grant-bound explicit native source capture for derivation requires acknowledged binding, without acknowledging a new source checkpoint.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site090" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/resolver.mts#captureForAdoption; lines=550-554; realisationBlob=4361df663c1580bc2f43164ebbd4cf23d70b46e0; executableSourceSha256=b676c7bbc8f2c6a5da847403919feac5c62eff26c2498f7fd093e95ae3159ea3; spanSha256=fce447a70f78aa4cb6c7865f1a9d9ed3406dab26d731e4ff0550aa2ddd59c187" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Resident source wire capture is also used for explicit Adoption.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site091" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/lease.mts#final lease close; lines=677-689; realisationBlob=c5984e3cdbd438ae2858610e893886c6433bc766; executableSourceSha256=3867fcb55968b7cceb49998451b219ab79e7b99f8769e48adbd396099da175de; spanSha256=cccfd89469f7f31d32c19dd227bdbdbe537df2eead55b9ecbdad352e96f27a73" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Last dirty owner close requires explicit discard or Save; one lease expires before cleanup.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site092" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/application/resolver.mts#queued Save and resident pin; lines=338-385; realisationBlob=4361df663c1580bc2f43164ebbd4cf23d70b46e0; executableSourceSha256=b676c7bbc8f2c6a5da847403919feac5c62eff26c2498f7fd093e95ae3159ea3; spanSha256=8db86237bab3955f67fb109c86791d6d93ebac75c865d4a6d8dafea9684aeb08" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.LeaseAdmission.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Queued Save independently pins resident; release follows cleanup and retained reader lifetimes.</observed>
+    <limitations>Static source observation at exact revision. The user-visible provider or route lifetime is distinct from the admitted working Document.</limitations>
+    <addresses ref="assertion:ANI.LeaseAdmission" />
+  </record>
+  <record id="ANI.Site093" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/native-corpus.mjs#known binding admission; lines=280-319; realisationBlob=52acff244aa34c14735b597e62c9f69df19f2ae3; executableSourceSha256=82f7cde6a6727c1e153b47d2f39b2fea4275f0073e34dbe4179853cde2ce786c; spanSha256=a1118a882e4b6850e51ea009156a95a8c8cc945e3f708ef3e40a1835d5cdce7c; anchors=native-index.observe-native-load" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Load and Save As preserve known conflicting binding refusal while unavailable derived lookup leaves a recoverable gap.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site094" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="metamorphosis/chrysalis-i/host/saved-standoff.mjs#projectAdmittedStandoff; lines=32-72; realisationBlob=3add6bc87b78ac10498d3a0a0a45d960d491dad3; executableSourceSha256=cb92c7c34eef7a9e6e56e7b98c62a701ed19495dcb37c3ec88883414f2d16675; spanSha256=65acf1fcafe2c84bb4b8da3a4c959467bb6c3bf157b7ab43cdc189002e26b447" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Persisted projection neutralises source ordinal while retaining original wire JSON.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site095" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="src/knowledge-sqlite/foundation.mjs#openCabinetFoundation; lines=59-344; realisationBlob=8eef218a1da4eaf21799e844390508d880338411; executableSourceSha256=b8f848f0ee880d4e6754c757d79727775fb2d1791f6abef244a6479ec89e5740; spanSha256=c826586905a26727b32781ecb380e8d5de6878697371f31b8b305f971603f60f; anchors=persistence.snapshot-knowledge-pair,persistence.admit-knowledge-recovery" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Cabinet-scoped SQLite Foundation opens canonical and audit owners and exposes existing guarded operations; host delegates via Cabinet Knowledge.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site096" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="src/knowledge-sqlite/canonical-ledger.mjs#canonicalLedger; lines=49-128; realisationBlob=b539ad241674f93720da20f0bf24086b560f28d1; executableSourceSha256=33fc87628b0de18c78dd35dccfec46d1994dab740a2d1da602ddc34f6f84e4e3; spanSha256=f9f33b9acf39b08f9baaac9d2843ef91f74351105784217e3ad0aae3c34f3aa6; anchors=ledger.read-pending-operation-receipt,ledger.read-delivered-operation-receipt,ledger.install-operation-with-receipt" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.IndependentKnowledge.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Canonical Knowledge ledger owns revision and receipt semantics and durable canonical mutation, distinct from native Document authority.</observed>
+    <limitations>Static source observation at exact revision. No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.Site097" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="src/knowledge-sqlite/native-block-index.mjs#commitNativeDocumentDelta; lines=42-125; realisationBlob=e8b640627ed11196a074be383166d03a3a84927d; executableSourceSha256=d882b7caab0a24aa0ead19cba2ee35c781b659e6a6897fe75d605115a6ab8dc7; spanSha256=3cf8758861df8a2227b1fbc68024fe004edd8b57cdb7dac5653a4899b12a44d9" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Single SQLite publication applies prepared Block/text/posting differences for one Document, with exact generation and derived head.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site098" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="src/knowledge-sqlite/native-standoff.mjs#readEntityStandoffSources; lines=70-95; realisationBlob=8ab7d8628ca24d7cc16468cee55c103555ad0ef3; executableSourceSha256=217d2aa922eb7490c3364f0a0039e5e4a3d27430a852d408cedb3afd1ae6e329; spanSha256=907a942a76a5e7fc9d1bf9a7dc2e21b288df73c25266dafaaf4de9e5fcdeb2cc" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.SavedCorpus.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Derived entity sources and Block range reads have separate bounded page contracts.</observed>
+    <limitations>Static source observation at exact revision. Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.Site099" kind="source-observation" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85" producer="CodexAgent" locator="src/input/word-selection.ts#wordSpans; lines=1-22; realisationBlob=b813d48d2db94fbf8c8e6c68cb252cf59d3bc0c2; executableSourceSha256=cac02554b444a83804f52c61c1620458d15064d98b613bc0bdf1f29488bf1b5f; spanSha256=cac02554b444a83804f52c61c1620458d15064d98b613bc0bdf1f29488bf1b5f" result="observed">
+    <procedure>Inspect exact pinned source extent and its owning or consuming port; compare to ANI.CharacterCoordinates.</procedure>
+    <expected>Decision site resolves to a source-grounded partial correspondence with the observation.</expected>
+    <observed>Requested whole Text Block word segmentation returns half-open scalar gaps including punctuation; whitespace is excluded from word spans.</observed>
+    <limitations>Static source observation at exact revision. Current whole-Block character tables are demand cached. A source read on acquisition is mandatory; segmentation expense under repeated demand remains a separate question.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.HistoryI1" kind="source-observation" revision="d0badbfe725e9da813130b8d92e7ffeb5cb1a26c" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/cells.ts#materialiseCells; lines=1-30; realisationBlob=af31b206ac1ab6862cd08f0ac80860369dc38f8b; executableSourceSha256=d064e4aff680fb9aa6ba8b72fb32468114598609878432c4e1e500d95e00b4a3; spanSha256=d064e4aff680fb9aa6ba8b72fb32468114598609878432c4e1e500d95e00b4a3" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Initial trial eagerly materialised Cell array. Compare I1-C lazy runs.</observed>
+    <limitations>Earlier implementation witness; no domain Cell equivalence.</limitations>
+    <addresses ref="assertion:ANI.BufferCoordinates" />
+  </record>
+  <record id="ANI.HistoryI1C" kind="source-observation" revision="7475ace4b68bccbc8f0d8a7ac36a37a3a9c22211" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/cells.ts#CellRuns; lines=1-37; realisationBlob=0d061566e716a3c99f06b85f63f46f6691142773; executableSourceSha256=fb5b150a37daa3f70b4641dbfd2e2252faba94a03f0f6902113c88b802d5b525; spanSha256=fb5b150a37daa3f70b4641dbfd2e2252faba94a03f0f6902113c88b802d5b525" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>I1-C lazy Cell runs materialise on demand and preserve surviving identities.</observed>
+    <limitations>Historical source, superseded directory mechanics.</limitations>
+    <addresses ref="assertion:ANI.CellProjection" />
+  </record>
+  <record id="ANI.HistoryI1CMarks" kind="source-observation" revision="7475ace4b68bccbc8f0d8a7ac36a37a3a9c22211" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/document.ts#numeric Property changes; lines=200-238; realisationBlob=35a61db76b675e3a3599b1c7f03ad869191bd210; executableSourceSha256=26142ee2cd403d44a53574e4b15e0f2c449997e57913f993a733b059be2ade7d; spanSha256=237b65ef9e39905a018101f772b076ff4cc052cefc75f9f0d6665204c30a1db3" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Earlier writer plans exact numeric Property changes across suffix.</observed>
+    <limitations>Source at I1-C only; compare I1-D sparse change contract.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.HistoryI1D" kind="source-observation" revision="6bd0e45e60f567f8a3c8abdbe4ce8a411670d7eb" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/properties.ts#plan/install/detail; lines=73-178; realisationBlob=7e5a12065208158a2942046640bc3c6213c2ca5b; executableSourceSha256=6b39529878a91ac75477b4b805c049040eaf8af40cbff301ee7edc94242ac61b; spanSha256=c1ccb0b7d008ca973c24b389db1c0e94898b22fcc6947919dcf5097b3da97f91" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>I1-D planned exceptional changes, installed sparse shifts, and provided publication detail.</observed>
+    <limitations>Historical single-extent contract; point/grouped semantics later.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.HistoryGraph" kind="source-observation" revision="77c53a8862039e1b065d5138e6ced3f595798ee6" producer="CodexAgent" locator="metamorphosis/chrysalis-i/core/graph.ts#graph runtime; lines=1-437; realisationBlob=762d2b982019f377951fa424b224c80a38e9f8a1; executableSourceSha256=7f5f3dae9b5a75bf6914aada515e0f0250a6046beda6646eb08c8d0881dd6f1f; spanSha256=7f5f3dae9b5a75bf6914aada515e0f0250a6046beda6646eb08c8d0881dd6f1f" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Graph foundation admits typed ownership and holds reversible membership.</observed>
+    <limitations>Candidate at this exact commit; adverse getter review and subsequent corrections separately recorded.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.HistoryNativeOrder" kind="source-observation" revision="94b6ce522e73425d113c9189db3b05d885ce5044" producer="CodexAgent" locator="metamorphosis/verification/native-index-persistence-i/design.md#publication algorithms; lines=69-82; realisationBlob=ba6bd7ba11f7ace98d6614e8a4e9dfad0fc8bdbd; sourceSha256=2b55cfac12b12676b988cb2183b71a1124ddf07e660d800a3be6f5c0cfc613f3; spanSha256=e047033513de9a1a2aa0827d24daf6b793493bccddb0a1a82246bcb6849f3fa7" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Earlier design treated rank and array fallback order as durable projection concern, later refined by Human Architect.</observed>
+    <limitations>Documentary design witness, no implementation execution.</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.HistoryDrawer" kind="source-observation" revision="541cddca6d5d80dab1711f0373c76cab90421e20" producer="CodexAgent" locator="metamorphosis/verification/annotation-editing-i-design/design.md#view follows caret; lines=1-81; realisationBlob=d63d0869ae565d9073dc5ed68fcbc10d4252160b; sourceSha256=aedb54c6347af33c05f0c466fe40ef34941a8d10be12d73f67121b80aba5075d; spanSha256=aedb54c6347af33c05f0c466fe40ef34941a8d10be12d73f67121b80aba5075d" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Earlier design described broader view-wide caret following.</observed>
+    <limitations>Documentary witness; corrected by original invocation envelope requirement.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.HistoryReferences" kind="source-observation" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" producer="CodexAgent" locator="metamorphosis/semantica/revisions/emergence-iib.xml#HistoricalReferenceContinuity; lines=38-71; realisationBlob=c92bc37a57cebe298d832b5db00024300f59e846; sourceSha256=f333a85da986ec64d2e26e08f360372be9d6c4ecb867e07ec23cd7d2c7651c72; spanSha256=7af0726d1762b08c9eaded61c787f4cffd8b1c83d4ca55e07b97f41fa9a1dff0" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Earlier declaration used historical reference continuity framing; later authoritative correction specifies independent Document validity.</observed>
+    <limitations>Prior declaration, no conclusion that a particular Save failed.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.HistoryIntent" kind="source-observation" revision="aae701e77ab8ba5d47e166377b560fbfd6c08b51" producer="CodexAgent" locator="metamorphosis/verification/native-index-persistence-i/design.md#managed Save and interruption recovery; lines=65-79; realisationBlob=d114f3e029ac17642be57bb27844904a7985ad5b; sourceSha256=457b333785c11e39f5f9bc95d1a1f39f25d029d56d5417b52831562022fd52bd; spanSha256=1f20ee3c8d8926f5a97b639376be1d241fc35232deb12e419083ed70479dbee6" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Earlier approved design made durable intent prerequisite; human amendment superseded the refusal.</observed>
+    <limitations>Documentary authority scoped to historical design; not current eligibility.</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.HistoryCellConcept" kind="source-observation" revision="3f190b36922d6d89f83c7b2cec06d985a98b2e7b" producer="CodexAgent" locator="metamorphosis/verification/cell-semantics-ii/architect-revision.xml#CellCharacterAbstraction; lines=8-31; realisationBlob=d36517e29227ac94ce47d655443fb705947ccaf6; sourceSha256=18f1f94cb520456cc8c0950489f47e8184a92b6f77bb0de1c27659d7563760ce; spanSha256=f1ef7f53539de937a2ecbf73da599b51252caf9b8f1697c0b8ef98d2e7019fea" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Authoritative ordinary logical-character and exact-coordinate continuity correction; native scalar compatibility retained.</observed>
+    <limitations>Approved requirement in accepted slice, reported execution separately linked.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.HistoryPhaseII" kind="source-observation" revision="3faaa35258cfee05a7faad86a88fa4e541bfc81e" producer="CodexAgent" locator="metamorphosis/constitution/phase-ii-directive.md#section 7 Cell-to-SPAN; lines=190-234; realisationBlob=88c4529c8e21689ab05eccad6ecbe0249671510c; sourceSha256=006deae9ab34924b1df7f5429bc4f60391289d189614d4c35cb7a73d899273c5; spanSha256=dc3ac9d752267d0b065be2528aa42f024510ba8e9e2d424ecfe1f681f9a0d7b9" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Explicit pre-register correction of earlier Cell-to-SPAN assumption; independent Block occurrences and representational choice.</observed>
+    <limitations>Original corrective directive. Originating conversation unavailable.</limitations>
+    <addresses ref="assertion:ANI.CellProjection" />
+  </record>
+  <record id="ANI.HistoryDrawerCorrection" kind="source-observation" revision="13a4ef3ca701dbafc3f9510d3ec647cb952f6aae" producer="CodexAgent" locator="metamorphosis/verification/annotation-editing-i/architect-meaning.xml#AnnotationDrawerOccurrence; lines=9-15; realisationBlob=0ef7bd7619aaee7136ebddeee6e225cec9ab181a; sourceSha256=5ad871d6953c1fe9745e1e223e1e9595a87060e06b01c63b74a399740cb32b44; spanSha256=4b2c10c6c7d7ec78868f865d046ff787fac62e0c31250565f5bac152fb895e0f" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Corrected invoking local envelope and exact Drawer focus/lifetime.</observed>
+    <limitations>Approved meaning and source at original executable; independent prior witness separately linked.</limitations>
+    <addresses ref="assertion:ANI.CharacterCoordinates" />
+  </record>
+  <record id="ANI.HistorySaveAsCorrection" kind="source-observation" revision="cd82a3491a74b2230f5097c84f1fd9750d870d54" producer="CodexAgent" locator="metamorphosis/verification/context-menu-i-construction/commission.smp#RecordArchitecturalMisunderstanding; lines=197-243; realisationBlob=c2ac35ba555c077810bab68433ba5d0b11242510; sourceSha256=09c6df9721f8ec2d2ea6754734385bb364ea2ff5c0380f2e285942dfe147876f; spanSha256=aeb66a67b4452ffd40aa5a968cf5cde5d1302158ec1046a031a57837860a6e1e" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Recorded prior collaborator inference, actual provenance and human correction of owner-qualified Save As.</observed>
+    <limitations>Documentary provenance; no inferred runtime defect.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.HistoryOrderCorrection" kind="source-observation" revision="aae701e77ab8ba5d47e166377b560fbfd6c08b51" producer="CodexAgent" locator="metamorphosis/verification/native-index-persistence-i/design-refinement.smp#ConfirmedDesignRefinements and OrderingMisunderstanding; lines=25-44; realisationBlob=158c63520c600e5e8c4f25ea9f80d66877cd8565; sourceSha256=2a48c9229a37d1e63efcea6285b99f93e01545992b346a5390b5523a64a6cd13; spanSha256=11d86e5cacda0d250c61f896f1d9dc80f776458d7fd5b356e4459616001749b0" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Human correction separates Standoff semantic order from incidental array rank, retains scoped compatibility.</observed>
+    <limitations>Corrected design and attributed recorded misconception, not universal rank-removal mandate.</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.HistoryIntentCorrection" kind="source-observation" revision="bd95cc2b571f4392802e30bbf235470b303ed093" producer="CodexAgent" locator="metamorphosis/verification/native-index-persistence-i/local-persistence-amendment.smp#PrimacyOfLocalPersistence and PreinstallRefusalSuperseded; lines=17-38; realisationBlob=8953456d765c92801defe42a238893c29b9679de; sourceSha256=ff9ddbd0618afe4ee588f646a701f356d7d70e38c8f2a85cd37b1df1ee84d450; spanSha256=ba75cba471e5661b8dd46901aeb0d4f44e229fc0d9df9171488983a5f3331ac0" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Human supersession of secondary index-intent refusal for eligible native Save.</observed>
+    <limitations>Corrected human authority at this revision, actual outage runs separately linked.</limitations>
+    <addresses ref="assertion:ANI.SavedCorpus" />
+  </record>
+  <record id="ANI.HistoryReferencesCorrection" kind="source-observation" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b" producer="CodexAgent" locator="metamorphosis/semantica/revisions/emergence-iib-final.xml#DocumentReferentialIndependence; lines=9-37; realisationBlob=23ac9f319e027ff3ff8b6c445b30904f671c141c; sourceSha256=dfd751d0d102fe2eadb30c04bd6e5f5d8c18a4ae72fdee221ff7ccc5d86b56ab; spanSha256=d3da8b054289e5bbd3ae011b0dcdad59350d2de97d910db6101db2ad70838976" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Authorised correction separates native validity, mutability and persistence from referent availability.</observed>
+    <limitations>Documentary requirement at its actual revision; prior execution records separately linked.</limitations>
+    <addresses ref="assertion:ANI.IndependentKnowledge" />
+  </record>
+  <record id="ANI.HistoryGraphReview" kind="source-observation" revision="bb11a24051993fcc55a5a4cda2ffc1ae0d7cef82" producer="CodexAgent" locator="metamorphosis/verification/foundational-design-consolidation/graph.md#executable comparisons and adverse getter case; lines=26-44; realisationBlob=c005ba6964b1aa93048883816094ba7427af49ed; sourceSha256=44fb95f4f7b11084b7c58574bdabfc39ff539e50e22433769c6ca58ec2176a7d; spanSha256=c7baa0f8e36bdbd867673c4d74fdc902d72acbb6d418d23dc566f9e4c2103e6d" result="observed">
+    <procedure>Inspect exact original Git extent and compare recorded later correction in lineage.md and misunderstandings.md.</procedure>
+    <expected>Historical witness resolves at its own revision.</expected>
+    <observed>Prior graph report records altered getter revision and correction, 36 checks and bounded unrelated-Block control.</observed>
+    <limitations>Historical reported engineering evidence, no new execution; original graph report states control and correction context.</limitations>
+    <addresses ref="assertion:ANI.OwnerGraph" />
+  </record>
+  <record id="ANI.I1CReported" kind="historical-reported-execution" revision="7475ace4b68bccbc8f0d8a7ac36a37a3a9c22211" producer="I1 historical qualification (as reported)" locator="metamorphosis/chrysalis-i/qualification/i1c/comparison.json#raw comparison witness; lines=1-3532; realisationBlob=a7dcb8ba6926cfc54ebff241520bfd8d36202e1f; sourceSha256=33753b4cc1dbcac087c81332af1c0aec0f6f5b4a3c48abc6f1d3c4aa1263b144; spanSha256=33753b4cc1dbcac087c81332af1c0aec0f6f5b4a3c48abc6f1d3c4aa1263b144" result="observed">
+    <procedure>Original paired experimental comparison documented at metamorphosis/chrysalis-i/CONSOLIDATION.md at the same committed checkpoint.</procedure>
+    <expected>Compare actual local editing and selective observation costs across candidate mechanisms.</expected>
+    <observed>Four candidate boundary experiments at I1-C. Sparse suffix candidate changed no records with 173 index operations while each model still emitted 10,000 numeric changes; adverse shared-boundary case 7.457 ms vs scan 0.846 ms.</observed>
+    <limitations>Reported historical comparison at this checkpoint; current code, workload, native browser latency and general correctness are unestablished. No fresh execution.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+  <record id="ANI.I1DReported" kind="historical-reported-execution" revision="6bd0e45e60f567f8a3c8abdbe4ce8a411670d7eb" producer="I1 historical qualification (as reported)" locator="metamorphosis/chrysalis-i/qualification/i1d/comparison.json#raw comparison witness; lines=1-779; realisationBlob=b9aba349b4755956d81f0e8c34b7e99b97fe8b27; sourceSha256=8145e21d075661764b686596ab77670d376c9916fce1f7fe92a8ec78a78dae53; spanSha256=8145e21d075661764b686596ab77670d376c9916fce1f7fe92a8ec78a78dae53" result="observed">
+    <procedure>Original paired experimental comparison documented at metamorphosis/chrysalis-i/DELTA-AND-ANCHORAGE.md at the same committed checkpoint.</procedure>
+    <expected>Compare actual local editing and selective observation costs across candidate mechanisms.</expected>
+    <observed>Prefix before 10,000 marks: zero explicit records and 242 index steps, median 4.081 to 0.049 ms; mass retirement 2.361 to 7.278 ms; estimated JS heap 2.86 to 8.21 MB. Selective one-hit query visited 13 nodes.</observed>
+    <limitations>Reported historical comparison at this checkpoint; current code, workload, native browser latency and general correctness are unestablished. No fresh execution.</limitations>
+    <addresses ref="assertion:ANI.SparseAnchorage" />
+  </record>
+</evidence>

@@ -65,6 +65,7 @@ export interface StandoffHeader<Identity extends string | number = number, Scope
    * the admitted Property array. Session handles have no ordering meaning. */
   readonly order: number;
 }
+/* <site id="standoff.declare-owned-segments" declares="assertion:StandoffPluralityAndDomainSovereignty"/> */
 export interface StandoffProperty<Scope extends string | null = string> extends StandoffHeader<number, Scope> {
   /** All active segments in authored order at the same revision. */
   readonly segments: readonly StandoffSegment[];

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-source-anchor; #term-witness; #term-register-of-misunderstandings. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="AnamnesisI-CanonicalReconciliationProposal" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-I-002" phase="semantic-reconciliation-review">
+  <semanticate:baseline role="accepted-chrysalis-source" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="original-documentary-evidence" revision="13cdf610caa16a5ea8a1a47f298bf94457b0ba6f"/>
+  <semanticate:baseline role="accepted-documentary-return" revision="06df91c5d488208ea9c2f0c2d8f4cf34ad8661a9"/>
+  <semanticate:baseline role="human-documentary-acceptance" revision="a7467cb3526d0fb3044a85f346b32ec60879eb7c"/>
+  <semanticate:baseline role="astra-return-and-bounded-reconciliation-documentation" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+  <semanticate:acknowledgement id="ANI-AstraReviewReturned" inResponseTo="ANAMNESIS-I-002">
+    <semanticate:authority>The Human Architect supplied Astra's actual independently attributed review, SHA-256 b9786405f4b18a8ff961dc68ec8289b2860369b62477e802b4e56654ad90419b, and directed execution of the next bounded reconciliation step. Exact report preserved. Existing independent Codex reviews retain attribution and original scope.</semanticate:authority>
+    <semanticate:record>Astra reports independent original-source sample and 38 site fingerprints across 25 revision/path pairs, no new material contradiction, one non-blocking comparator clarification A1. The reported review was documentary, not runtime execution or a full repeat of the earlier candidate audit. A1 is now recorded at the original source locator and candidate observation Site061 with exact ordering; original documentary acceptance and prior pins preserved.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/astra-independent-review.md" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/astra-review-disposition.md" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+  </semanticate:acknowledgement>
+  <semanticate:acknowledgement id="ANI-MI006-ConfirmedMeaning" inResponseTo="ANI-MI006-HumanClarification">
+    <semanticate:authority>On 20 December 2026 Brisbane, the Human Architect explicitly confirmed the clarified meaning and authorised recording the related intercepted potential misunderstanding against existing MI-006. The exact reply is recorded at mi-006-clarification.smp.</semanticate:authority>
+    <semanticate:record>Neither Property nor Segment array position intrinsically carries authored semantic meaning. A specific Property type that requires intentional sequence must independently establish and explicitly represent it. Existing compatibility behaviour is preserved. The saved Segment ordinal and comparator remain implementation observations. No runtime change authorised or needed.</semanticate:record>
+    <semanticate:record>The specifically requested MI-006 commentary and provenance links have been added to the existing register on the isolated review branch, preserving original belief, correction and attribution. This records an intercepted potential misunderstanding, not an invented additional belief, person, defect or MI ID. No other MI record changed, and no broader canonical adoption, generated register or runtime change follows.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/mi-006-clarification.smp" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+    <semanticate:artifact path="metamorphosis/semantica/misunderstandings.xml" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANI-ReconciliationPreparation" disposition="already-satisfied">
+    <semanticate:record>Seventeen family dispositions distinguish already-represented adopted obligations, proposed partial existing-role source correspondence, scoped implementation observations and actual open investigations. Thirty-one narrow proposed source correspondence rows in twenty-seven pinned files, all contained in existing verified wider spans; actual Git blob, file fingerprint and narrower span digest independently recomputed by scoped documentary validation. Existing normative targets and site roles resolve. No adopted assertions, concepts, relationships, source markers or generated registers were changed.</semanticate:record>
+    <semanticate:record>MI-006 Q1 is resolved by actual human confirmation. Q2 asks whether the accepted owner installation-fault boundary needs a canonical scoped expression or the existing historical accepted contract plus strengthened source linkage suffices. No new meaningful defect or universal invariant is inferred. Conversation corpus and previously scoped deferrals remain pending. New runtime qualification, production promotion and later Anamnesis increments remain separately governed.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/reconciliation.md" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/reconciliation-correspondences.tsv" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/reconciliation-validation.md" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+  </semanticate:assessment>
+  <semanticate:proposal id="ANI-NegativeKnowledgePractice">
+    <semanticate:record>Use existing Resolve investigation and ordinary canonical/MI source discovery for relevant affected decisions, selecting independently evidenced corrected interpretations and one discriminating counterexample. The actual MI-006 intercepted potential misunderstanding demonstrates the method. No mandatory additional gate, registry, workflow service, or tool proposed. A small pilot during a separately authorised relevant saved-ordering or persistence change would test actual discovery relevance and work.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/negative-knowledge-discovery.md" revision="baeb4c4faf67cc3af8850a353895e8415a168506"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="ANI-ReconciliationHumanDisposition" inResponseTo="ANAMNESIS-I-002" authority="HumanArchitect">
+    <semanticate:record>Decide the narrow existing-role source correspondence proposals individually or as a scoped group, and whether Q2's already accepted native fault boundary warrants explicit canonical expression with approved recovery scope. Review the proposed negative-knowledge discovery practice separately. Q1's human-confirmed meaning and the specifically requested MI-006 register commentary are recorded and do not await another meaning decision. Broader canonical adoption, source-marker construction, generation and implementation await their applicable explicit approval.</semanticate:record>
+    <semanticate:record>Preserve current compatibility behaviour, accepted source, previous immutable evidence, exact report, authorial play and independent Transfiguration gates. No runtime change or new qualification proposed.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>

@@ -28,7 +28,7 @@ const markLabels = new Map<string, string>([
 /** Validate an active Block's captured source range or caret for ordinary placement.
  * Keep the derived character positions local to this explicit action and pass the
  * same owner revision to the lease's writer. Never move the native selection. */
-/* <site id="flint.prepare-character-standoff" contributes="assertion:CharacterBoundaryCoherence assertion:CharacterAnchorEditAdmission"/> */
+/* <site id="flint.prepare-character-standoff" contributes="assertion:CharacterBoundaryCoherence assertion:CharacterAnchorEditAdmission" checks="assertion:CharacterAnchorEditAdmission"/> */
 export function prepareCharacterPlacement(lease: Resource, block: string, anchor: StandoffAnchor) {
   const characters = readCharacterStandoff(lease.editor({ owner: lease.owner, id: block }), lease.revision);
   return {

@@ -91,6 +91,7 @@ function indexSupplementaryScalars(text: string): IndexedText {
  * installed leaf. Each conversion takes O(log(1 + pair count)) probes and
  * allocates no map. TextBuffer installs the new text and its matching index
  * together before readers can observe a committed edit. */
+/* <site id="text.convert-leaf-coordinate" contributes="assertion:CellCoordinateContinuity"/> */
 export class LeafTextCoordinates {
   /** Ascending leaf-local scalar indices of supplementary scalars in the installed text. A prepared
    * edit can retain this array or replace it. */

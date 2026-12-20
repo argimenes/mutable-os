@@ -75,6 +75,7 @@ export function resolveWirePropertyOwner(
  * The accepted version 1 reader admitted precisely one range per header and its Block
  * owned the live mark. Later readers must preserve this interpretation even if an opaque
  * version 1 header field happens to be named owner or order. */
+/* <site id="standoff.decode-wire-identity" contributes="assertion:CellCoordinateContinuity"/> */
 export function decodeWireStandoff(file: DocumentFile) {
   const headers = indexBy(file.standoff, (header) => header.id);
   const segments = indexBy(

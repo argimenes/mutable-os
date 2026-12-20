@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Provisional observations; outside register-sources.xml. Glossary: ../../ontology/glossary.md#term-architectural-scenario and #term-source-anchor. -->
+<revision id="AnamnesisIRecovery" language="Semantica" version="0.3.1-experimental" baseline="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85">
+  <assertion id="ANI.RegistryAdmission" concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment" bearer="concept:ExtensionFirstConstruction" modality="observation" origin="core-sdk.md#registryadmission">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Registry admission captures a detached immutable definition image, validates roles and values, and publishes an entire batch only after checking captured keys against each other and the live registry after provider evaluation. Typology discovery describes vocabulary without constructing Blocks.</ensures>
+    <exception>Provider callbacks may have independent side effects. This is admission of a vocabulary, not authority to act in a Document.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:PreAdmissionBlockTypologyDiscovery.</note>
+  </assertion>
+  <scenario id="ANI.RegistryAdmission.Discrimination" exercises="assertion:ANI.RegistryAdmission" boundary="authority" origin="core-sdk.md#registryadmission">
+    <given>A default provider runs during admission of a batch.</given>
+    <when>The callback re-enters Registry and installs a colliding key.</when>
+    <ensures>The outer batch sees duplicate conflict before publishing its staged definitions; nested provider effects have their own lifetime.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.OwnerGraph" concerns="concept:OwnerQualifiedIdentity" bearer="concept:OwnerQualifiedIdentity" modality="observation" origin="core-sdk.md#ownergraph">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Runtime admission groups Blocks by owner, establishes a writer for each owner root, checks bilateral roles and the ownership forest, and exposes active identities separately from replay retention.</ensures>
+    <exception>The graph is the admitted native working graph. Cabinet Knowledge and presentation ownership are independently governed.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:DerivedDocumentIdentity, assertion:NativeCanonicalRootCompatibility.</note>
+  </assertion>
+  <scenario id="ANI.OwnerGraph.Discrimination" exercises="assertion:ANI.OwnerGraph" boundary="identity" origin="core-sdk.md#ownergraph">
+    <given>Two native Document roots contain equal local constituent IDs; one node is retired while held in replay.</given>
+    <when>Resolve each qualified ID and attempt active lookup of the retired node.</when>
+    <ensures>Owner-qualified resolution distinguishes the two nodes; retired active lookup refuses while replay can retain the node.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.IndependentAdoption" concerns="concept:IndependenceOfLifetimes" bearer="concept:IndependenceOfLifetimes" modality="observation" origin="core-sdk.md#independentadoption">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>An independent Block holds a private writer with null owner. Adoption stages a qualified destination; admitted source authority seals immediately before installing receiving membership, prior to later semantic state, history and publication. Old subscribers close after receiving publication. The receipt maps semantic handles.</ensures>
+    <exception>Identity survival does not imply an inverse transfer of independent authority on Undo.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:IndependentBlockNativeSemantics, assertion:SurvivingIdentityIndependentLifetime, assertion:OneWayIndependentBlockAdoption.</note>
+  </assertion>
+  <scenario id="ANI.IndependentAdoption.Discrimination" exercises="assertion:ANI.IndependentAdoption" boundary="lifetime" origin="core-sdk.md#independentadoption">
+    <given>One independently acquired Block and an eligible receiver have known revisions.</given>
+    <when>Attempt stale adoption, then accepted adoption and Undo receiver membership.</when>
+    <ensures>Stale attempt leaves independent authority live. Accepted installation seals source before receiver observers. Undo does not recreate source authority.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.PreparedCommit" concerns="concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="observation" origin="core-sdk.md#preparedcommit">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>The owner writer reserves the revision and mutation guard, captures inputs, stages text, semantic and structural changes, admits targets, installs all participants and history, then publishes. Unexpected installation failure seals the writer.</ensures>
+    <exception>Preinstallation refusal and installation fault have different recovery boundaries. Atomic visibility does not promise arbitrary rollback after internal failure.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:QualifiedChangeGranularity, assertion:FaithfulReferenceAuthorship, assertion:DocumentReferentialIndependence.</note>
+  </assertion>
+  <scenario id="ANI.PreparedCommit.Discrimination" exercises="assertion:ANI.PreparedCommit" boundary="coherence" origin="core-sdk.md#preparedcommit">
+    <given>A grouped command has two Block participants and a listener attempts reentry.</given>
+    <when>Commit at current revision, attempt reentrant mutation during notification, then retry at stale revision.</when>
+    <ensures>Both participants are coherent before the first listener; reentry and stale version refuse.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.PublicationHistory" concerns="concept:ComputationalCoherence" bearer="concept:ComputationalCoherence" modality="observation" origin="core-sdk.md#publicationhistory">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Block publication exposes synchronous scoped detail. History retains reversible edits and semantic identities with bounded interactive retention; save checkpoint tokens track authored content separately from increasing revision.</ensures>
+    <exception>Publication detail expires when dispatch returns. History capacity is configuration and current budget policy, not a domain invariant.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:QualifiedChangeGranularity, assertion:DemandAndEffectiveOutcomeEconomy, assertion:NativeCheckpointAuthority, assertion:FramePhaseOrder.</note>
+  </assertion>
+  <scenario id="ANI.PublicationHistory.Discrimination" exercises="assertion:ANI.PublicationHistory" boundary="coherence" origin="core-sdk.md#publicationhistory">
+    <given>Save capture at A, later edit B, and two listeners with distinct registrations.</given>
+    <when>Acknowledge saved A, undo B, and withdraw the second listener during delivery.</when>
+    <ensures>B remains dirty until content A restored; revision increases. Withdrawn listener is skipped.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.BufferCoordinates" concerns="concept:DemandProportionalComputation" bearer="concept:DemandProportionalComputation" modality="observation" origin="core-sdk.md#buffercoordinates">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>TextBuffer stores bounded UTF-16 leaves, scalar/unit cumulative ends and supplementary indices. Prepared replacement repairs affected leaves and suffix directory ends; whole text is assembled on demand.</ensures>
+    <exception>Suffix-directory updates remain possible; the measured cost of a particular edit is not universal.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:CellCoordinateContinuity, assertion:DemandAndEffectiveOutcomeEconomy.</note>
+  </assertion>
+  <scenario id="ANI.BufferCoordinates.Discrimination" exercises="assertion:ANI.BufferCoordinates" boundary="coherence" origin="core-sdk.md#buffercoordinates">
+    <given>Supplementary scalar near a leaf seam and a valid replacement.</given>
+    <when>Prepare replacement and inspect exact inverse UTF-16 conversion for a valid gap and surrogate interior.</when>
+    <ensures>Valid gaps round-trip; surrogate interior refuses. Affected leaves and suffix directory are repaired without repacking unrelated leaf text.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.CellProjection" concerns="concept:ConservationOfIdentity" bearer="concept:ConservationOfIdentity" modality="observation" origin="core-sdk.md#cellprojection">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Each CellProjection lazily owns its sparse scalar Cells, reconciles surviving identities on splice and releases its directory on disposal. Multiple projections of the same editor can coexist independently.</ensures>
+    <exception>A projected scalar Cell is not the ordinary logical-character abstraction or a persisted Standoff endpoint.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:SurvivingIdentityIndependentLifetime, assertion:CellCharacterAbstraction.</note>
+  </assertion>
+  <scenario id="ANI.CellProjection.Discrimination" exercises="assertion:ANI.CellProjection" boundary="lifetime" origin="core-sdk.md#cellprojection">
+    <given>Two independent projections over one Editor have a materialised surviving scalar Cell.</given>
+    <when>Insert before its position, remove another Cell, dispose first projection.</when>
+    <ensures>Surviving Cell identity is preserved per projection. Other acquisition and writer remain live.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.CharacterCoordinates" concerns="concept:ConservationOfIdentity" bearer="concept:ConservationOfIdentity" modality="observation" origin="core-sdk.md#charactercoordinates">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>The SDK translates exact extended-grapheme boundaries through a revision-bound view; cached segmentation is keyed by editor and identical source text. Interior endpoints are explicitly reported without rewriting native storage or materialising Cells.</ensures>
+    <exception>Current whole-Block character tables are demand cached. A source read on acquisition is mandatory; segmentation expense under repeated demand remains a separate question.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:CellCharacterAbstraction, assertion:CellCoordinateContinuity, assertion:CharacterBoundaryCoherence, assertion:CharacterAnchorEditAdmission, assertion:AnnotationDrawerOccurrence.</note>
+  </assertion>
+  <scenario id="ANI.CharacterCoordinates.Discrimination" exercises="assertion:ANI.CharacterCoordinates" boundary="identity" origin="core-sdk.md#charactercoordinates">
+    <given>A combining sequence has an existing interior scalar endpoint and a character view.</given>
+    <when>Acquire view; read the interior anchor; edit owner then use the old view.</when>
+    <ensures>Interior endpoint is reported explicitly; revision change invalidates old view. No automatic native endpoint repair.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.StandoffIdentity" concerns="concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="observation" origin="core-sdk.md#standoffidentity">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Writer-owned catalogue headers are distinct from local range or point anchors and segment identities. Grouped properties and membership changes stage together; final segment removal policy is admitted by vocabulary.</ensures>
+    <exception>Codec maps persisted IDs to local numeric handles. These handles are session-local; explicit schema-2 rank and other historical wire fields can persist under their independently scoped compatibility contract. Saved Segment ordinal is an implementation observation; the Human Architect confirmed that Property and Segment array position carries no inherent authored meaning. Independently established, explicitly represented type-specific sequence may carry authored meaning. Preserve existing compatibility; see mi-006-clarification.smp.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:StandoffPluralityAndDomainSovereignty, assertion:CellCoordinateContinuity.</note>
+  </assertion>
+  <scenario id="ANI.StandoffIdentity.Discrimination" exercises="assertion:ANI.StandoffIdentity" boundary="identity" origin="core-sdk.md#standoffidentity">
+    <given>One Document-owned Property spans two Blocks and a different Block-owned Property has one segment.</given>
+    <when>Update first header and remove one segment; try to transfer Block-owned segment outside owner.</when>
+    <ensures>Damage reaches actual targets; surviving first header retains identity. Outside-owner transfer refuses.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.SparseAnchorage" concerns="concept:ConservationOfSemanticGranularity" bearer="concept:ConservationOfSemanticGranularity" modality="observation" origin="core-sdk.md#sparseanchorage">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Local Properties share sparse affinity-coded endpoints with a paged suffix shift and interval tree; only exceptional edit consequences become explicit history changes. Queries observe projected coordinates.</ensures>
+    <exception>Numeric relocation of surviving ranges is not necessarily an explicit semantic membership edit; mass intersection can still be costly.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:QualifiedChangeGranularity, assertion:DemandAndEffectiveOutcomeEconomy.</note>
+  </assertion>
+  <scenario id="ANI.SparseAnchorage.Discrimination" exercises="assertion:ANI.SparseAnchorage" boundary="coherence" origin="core-sdk.md#sparseanchorage">
+    <given>A large suffix of ranges follows a prefix edit; another edit cuts many of their endpoints.</given>
+    <when>Trace both plans, then request exact detail while publishing.</when>
+    <ensures>Suffix shifts can avoid explicit exceptions; cut requires actual affected records; detail reconstructs eligible before and after.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.StructuralAssembly" concerns="concept:OwnerQualifiedIdentity" bearer="concept:OwnerQualifiedIdentity" modality="observation" origin="core-sdk.md#structuralassembly">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Ownership move and assembly stage only affected role sequences, membership and net cardinality, check roots and cycles, retain reversible images, and publish after installation. Split stages transferred segments with the structural edit.</ensures>
+    <exception>A retained inactive node is available to replay only; no universal graph mutation or cross-owner move follows.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:QualifiedChangeGranularity, assertion:SurvivingIdentityIndependentLifetime.</note>
+  </assertion>
+  <scenario id="ANI.StructuralAssembly.Discrimination" exercises="assertion:ANI.StructuralAssembly" boundary="identity" origin="core-sdk.md#structuralassembly">
+    <given>A movable child has an owned parent; a marked range crosses a possible split.</given>
+    <when>Move to same post-detachment slot, attempt cycle, then eligible split.</when>
+    <ensures>No-op, refusal and an installed same-Property split with distinct segment identities respectively.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.BlockProperties" concerns="concept:EffectiveChange" bearer="concept:EffectiveChange" modality="observation" origin="core-sdk.md#blockproperties">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Block Properties admit scope, applicability, exclusive groups and detached values. Resolution folds registered and host defaults, eligible inheritance, intrinsic, explicit entity and occurrence inputs with provenance.</ensures>
+    <exception>Presentation resolution does not itself author Block Properties; persisted opaque fields remain separate from admitted effects.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:DemandAndEffectiveOutcomeEconomy.</note>
+  </assertion>
+  <scenario id="ANI.BlockProperties.Discrimination" exercises="assertion:ANI.BlockProperties" boundary="coherence" origin="core-sdk.md#blockproperties">
+    <given>An inherited property is masked by explicit entity and temporary occurrence contribution.</given>
+    <when>Remove occurrence contribution and resolve again.</when>
+    <ensures>Entity descriptor identity and inherited data survive; effective contribution and provenance reflect eligible layer.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.ReadProjection" concerns="concept:SemanticNonEntailment" bearer="concept:SemanticNonEntailment" modality="observation" origin="core-sdk.md#readprojection">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Public read representations are detached descriptors or revision-bound segments. Navigation walks owner topology and occurrence grants without mounting; presentation is acquired separately.</ensures>
+    <exception>A read capability, semantic projection or path supplies only its declared read or navigation contract; mutation and occurrence focus require separate eligibility.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:VerifiedNativeSavedEdition, assertion:VerifiedNativeStandoffSource, assertion:ViewportWholeBlockPresentation.</note>
+  </assertion>
+  <scenario id="ANI.ReadProjection.Discrimination" exercises="assertion:ANI.ReadProjection" boundary="authority" origin="core-sdk.md#readprojection">
+    <given>A nominated navigation path crosses a denied ancestor; a saved fragment cuts across a Property.</given>
+    <when>Resolve path and retrieve the pinned fragment.</when>
+    <ensures>Navigation refuses disallowed path; fragment retains original source extent and supplies no new authored segment.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.LeaseAdmission" concerns="concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="observation" origin="core-sdk.md#leaseadmission">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Resident leases fence grants and lifetime, wrap editor commands and recheck every semantic participant at the final owner admission. Registry discovery and command execution remain distinct.</ensures>
+    <exception>The user-visible provider or route lifetime is distinct from the admitted working Document.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:DocumentNegotiationAndLeaseIndependence, assertion:DirtyLastOwnerClose.</note>
+  </assertion>
+  <scenario id="ANI.LeaseAdmission.Discrimination" exercises="assertion:ANI.LeaseAdmission" boundary="authority" origin="core-sdk.md#leaseadmission">
+    <given>A provider closes a scoped grant during final participant admission.</given>
+    <when>Try native dispatch after successful command discovery.</when>
+    <ensures>Final checks refuse the stale request before native publication; other eligible acquisition retains independent lifetime.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.SavedCorpus" concerns="concept:DocumentPersistenceAccess" bearer="concept:DocumentPersistenceAccess" modality="observation" origin="core-sdk.md#savedcorpus">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Explicit native capture traverses the authored image for Save or authorised derivation/adoption. Wire codec maps persistent IDs and exact anchors. Saved-corpus retrieval pins key and generation and reads relevant pages and postings. Native file success and derivative coverage are separate.</ensures>
+    <exception>Source observation cannot establish every host failure outcome. Saved corpus generation does not entail inverse wording search (DW-062).</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:VerifiedNativeSavedEdition, assertion:VerifiedNativeStandoffSource, assertion:NativeFileOperationsIndependentOfIndex, assertion:ManagedNativeIndexEconomy, assertion:KnownNativePendingRetry, assertion:NativeCheckpointAuthority, assertion:RealignmentProjectionEnrichmentConservation.</note>
+  </assertion>
+  <scenario id="ANI.SavedCorpus.Discrimination" exercises="assertion:ANI.SavedCorpus" boundary="persistence" origin="core-sdk.md#savedcorpus">
+    <given>Eligible native file is writable while private index intent recording fails.</given>
+    <when>Install file and then request an obsolete saved generation.</when>
+    <ensures>Actual file acknowledgement proceeds, coverage may be incomplete; obsolete generation refuses retrieval.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.IndependentKnowledge" concerns="concept:CabinetKnowledgeAuthority" bearer="concept:CabinetKnowledgeAuthority" modality="observation" origin="core-sdk.md#independentknowledge">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Resident transclusion, native links and Knowledge records cooperate via detached representations and separate authority. A native link and a Cabinet Entity record have distinct commitments.</ensures>
+    <exception>No cross-store atomicity, arbitrary inverse index or Graph mutation follows from native link admission.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:StandoffPluralityAndDomainSovereignty, assertion:GraphGenerationScopedReadCoherence, assertion:DocumentReferentialIndependence, assertion:ResidentEchoWriterAuthority, assertion:SemanticSelectionCommitment, assertion:VerticalAttributedCommitmentContinuity, assertion:QualifiedKnowledgeReferenceContinuity, assertion:UncertainMutationContinuity, assertion:GatewayParticipationAuthority, assertion:FaithfulReferenceAuthorship.</note>
+  </assertion>
+  <scenario id="ANI.IndependentKnowledge.Discrimination" exercises="assertion:ANI.IndependentKnowledge" boundary="authority" origin="core-sdk.md#independentknowledge">
+    <given>A native link records a qualified Entity and a consuming Cabinet activation changes.</given>
+    <when>Retire old reader/presentation and observe saved link from new activation.</when>
+    <ensures>Old scoped reads retire; authored link retains original target qualification and unavailable status does not rewrite it.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+  <assertion id="ANI.DiagnosticsWorkspace" concerns="concept:ComputationalCoherence" bearer="concept:ComputationalCoherence" modality="observation" origin="core-sdk.md#diagnosticsworkspace">
+    <scope>Source-established responsibility at the pinned Chrysalis executable, within the actual involved owner, caller and lifetime. See evidence addresses and scoped human-readable recovery.</scope>
+    <when>Inspect the scoped current source decisions and representative caller paths named in the source correspondence overlay.</when>
+    <ensures>Runtime counters charge actual units or current quantities; Workspace placement uses writer components and history independently of native Document persistence and text authority.</ensures>
+    <exception>Counters and finite budgets are implementation evidence, not timings or global service authority.</exception>
+    <note>Related adopted assertions for review (their own scope governs): assertion:DemandAndEffectiveOutcomeEconomy.</note>
+  </assertion>
+  <scenario id="ANI.DiagnosticsWorkspace.Discrimination" exercises="assertion:ANI.DiagnosticsWorkspace" boundary="coherence" origin="core-sdk.md#diagnosticsworkspace">
+    <given>Native Document is dirty and Workspace has an independent placement.</given>
+    <when>Change Workspace placement using its admitted history.</when>
+    <ensures>Placement receives its own publication and replay; native saved-content token remains independently dirty.</ensures>
+    <note>Source reasoning scenario; fresh execution is outside this commission. See associated prior witnesses where available.</note>
+  </scenario>
+</revision>

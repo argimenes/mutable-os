@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness and #term-source-anchor. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="AnamnesisI-AstraIndependentRequest" protocol="Semanticate-IV-draft" from="CodexAgent" to="Astra" inResponseTo="ANAMNESIS-I-001" phase="documentary-recovery-review">
+  <semanticate:baseline role="accepted-source" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:review-request id="ANI-Astra-OriginalWitnessReview" inResponseTo="ANAMNESIS-I-001" authority="Astra">
+    <semanticate:record>Pending delivery to the separately named Astra by the Human Architect or established architectural assistant channel. Two independent source-based Codex reviews were actually performed. Their reviewer is not established as Astra. This request makes no assertion of completed named review.</semanticate:record>
+    <semanticate:record>Independently inspect actual accepted source and historical witnesses, before relying on our recovery descriptions. Sample Registry staged-key admission with a nested provider registration; graph owner/active/held identity, one-way independent source seal before receiving membership installation and publication; exact multi-Block commit, installation fault and checkpoint/replay; the initial Standoff/Cell specimen with I1-C/D measurements and Cell Semantics II. Test MI-006 against original compatibility order evidence, human refinement, neutral saved ordinal, explicit rank and exact persistent tie order. Sample MI-007 against superseded design, subsequent amendment, independent adverse established-index outage and focused correction.</semanticate:record>
+    <semanticate:record>Assess current and historical source locator resolution and digest, semantic scope, known counterexamples, attribution, missing responsibilities and independently governed native/Graph, owner/occurrence and character/scalar domains. Report material unresolved issues, source sites, actual pins and proposed dispositions. Preserve original witnesses. No fresh runtime execution or construction is requested.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/core-sdk.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/standoff-and-cells.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/evidence.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/misunderstandings.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-i/independent-candidate-review.md"/>
+  </semanticate:review-request>
+</semanticate:response>

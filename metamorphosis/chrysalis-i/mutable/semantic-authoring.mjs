@@ -35,7 +35,7 @@ export async function resolveAuthoringEntity(knowledge, selected, signal) {
 
 /** Confirm exactly one live selected range. A nonempty selection, its revision,
  * the originating surface and the mode must still agree after independent I/O. */
-/* <site id="instruments.commit-confirmed-selection" contributes="assertion:SemanticSelectionCommitment assertion:LERSelectionAuthoring assertion:SemanticBrushLifetime"/> */
+/* <site id="instruments.commit-confirmed-selection" contributes="assertion:SemanticSelectionCommitment assertion:LERSelectionAuthoring assertion:SemanticBrushLifetime" checks="assertion:FaithfulReferenceAuthorship"/> */
 export async function linkCapturedSelection(knowledge, capture, target, lifetime, requireFocus) {
   if (!capture.selection || !capture.link || !capture.current?.(requireFocus)) return false;
   const confirmed = capture.selection;

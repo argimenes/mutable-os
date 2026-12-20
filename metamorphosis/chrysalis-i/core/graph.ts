@@ -362,6 +362,7 @@ export function createRuntime(
   const { work, detail } = createRuntimeCounters();
   let closed = false;
   /** Resolve a currently active owner/local pair and charge one graph lookup. Retired and unknown IDs are unavailable. */
+  /* <site id="graph.resolve-active-block" contributes="concept:OwnerQualifiedIdentity"/> */
   function requireActiveNode(ref: Ref) {
     // A caller can supply getters which close the runtime or fault this owner.
     // Capture their values before the final lifetime check; encode only primitives.

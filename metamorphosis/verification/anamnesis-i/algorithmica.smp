@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-source-anchor; #term-delta; #term-text-gap. Existing experimental Algorithmica, source-established candidate expressions. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" xmlns:algorithmica="urn:mutable:algorithmica:experimental:1" id="AnamnesisI-ActualAlgorithms" protocol="Semanticate-IV-draft" from="CodexAgent" to="HumanArchitect" inResponseTo="ANAMNESIS-I-001" phase="documentary-recovery">
+  <semanticate:baseline role="accepted-source" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <algorithmica:expression id="ANI.Algorithm.Registry" phase="AS-IS" role="registration-caller-and-authority">
+    <algorithmica:notation><![CDATA[
+[P1] Composition → installFoundation/installTopology → Registry.install(batch)
+[P2] Capture lists, definitions, roles, default values and policies into detached staged arrays; retain callback identities.
+[P3] After last provider call: check captured batch keys against live shared namespace and each other. IF conflict → refuse outer batch.
+[P4] Install properties/defaults-by-capability, Blocks, annotations. Describe installed vocabulary by detached descriptions when asked.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/extensions/foundation.ts#L67" meaning="assertion:ANI.RegistryAdmission; evidence:ANI.Site068; Extension caller and declared role vocabulary; public Registry independently admits batch."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/registry.ts#L42" meaning="assertion:ANI.RegistryAdmission; evidence:ANI.Site002; Validation and detached definitions before publication."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/core/registry.ts#L148" meaning="assertion:ANI.RegistryAdmission; evidence:ANI.Site001; Provider may have independently installed a key. No outer map writes precede check."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/core/registry.ts#L148" meaning="assertion:ANI.RegistryAdmission; evidence:ANI.Site001; Typology discovery independent of constructing a Block."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.OwnerAdmission" phase="AS-IS" role="identity-and-lifetime">
+    <algorithmica:notation><![CDATA[
+[P1] Runtime.admit graph → reserve owner-qualified IDs → create one writer per admitted owner root (including root without Text).
+[P2] Capture node content: structural OR validated seed → bind seed to owner writer when appropriate. Admit bilateral roles → validate ownership forest.
+[P3] Active lookup: capture owner and id → check live runtime/writer → select active node. Held inactive node remains replay-only.
+[P4] Independent creation: private registered type and null-owner writer. Adoption: check same vocabulary, independent handle, expected source and receiver revs → stage destination ref and content.
+[P5] Receiving membership installer: seal independent source immediately before install of receiver membership; map Standoff handles; finish receiving publication; then dispose old source subscriptions. Preinstallation refusal restores staged address/content.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/core/graph.ts#L342" meaning="assertion:ANI.OwnerGraph; evidence:ANI.Site006; Root owns revision even without Editor."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/graph.ts#L84" meaning="assertion:ANI.OwnerGraph; evidence:ANI.Site005; Graph admission and owner-qualified identity."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/core/graph.ts#L342" meaning="assertion:ANI.OwnerGraph; evidence:ANI.Site006; No direct mutable data-map exposed to a caller."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/core/graph.ts#L228" meaning="assertion:ANI.IndependentAdoption; evidence:ANI.Site010; Source identity and live acquisition; no arbitrary copying."/>
+    <algorithmica:annotation scope="P5" status="source-verified" ref="../../chrysalis-i/core/graph.ts#L650" meaning="assertion:ANI.IndependentAdoption; evidence:ANI.Site011; One-way adoption. Undo only receiving membership; internal fault separate."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.NativeCommit" phase="AS-IS" role="transaction-and-publication">
+    <algorithmica:notation><![CDATA[
+[P1] Editor.dispatch or DocumentAuthority.semantics.dispatch(expected owner rev, detached intent) → atRevision: live ∧ idle ∧ version; reserve guard.
+[P2] Prepare scalar splice and exact preimage → plan Property exceptions. Equal text → no splice. For typed wording+mark command, check directed source and grapheme seams; changed wording refuses retiring extent or intersecting header outside exact Block.
+[P3] Stage semantic header and participant changes / component / relation plan → final affected-target admission in writer guard.
+[P4] Prepare inverse or replay → install text + local Property changes + all participant/membership/catalogue effects + history and revision. Fault while installing → seal owner.
+[P5] Publish primary/participant Block deltas → component/relation/owner notices → expire detail → release discarded history.
+[P6] Registered cohort → recheck still registered → deliver. On listener exception detach and report; other listeners remain eligible.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/core/document.ts#L564" meaning="assertion:ANI.PreparedCommit; evidence:ANI.Site014; Busy guard spans staging through delivery; stale/reentrant refusal."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/document.ts#L830" meaning="assertion:ANI.PreparedCommit; evidence:ANI.Site015; Semantic-only equal wording branch precedes changed-wording checks."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/core/document.ts#L273" meaning="assertion:ANI.PreparedCommit; evidence:ANI.Site013; Actual participant check before install."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/core/document.ts#L943" meaning="assertion:ANI.PreparedCommit; evidence:ANI.Site016; Coherent installed state; no arbitrary rollback promise."/>
+    <algorithmica:annotation scope="P5" status="source-verified" ref="../../chrysalis-i/core/block-publication.ts#L13" meaning="assertion:ANI.PublicationHistory; evidence:ANI.Site021; Preimages and scope tied to exact synchronous publication."/>
+    <algorithmica:annotation scope="P6" status="source-verified" ref="../../chrysalis-i/shared/publication.ts#L23" meaning="assertion:ANI.PublicationHistory; evidence:ANI.Site023; Independent registration identity."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.ReplayAndSave" phase="AS-IS" role="temporal-residency">
+    <algorithmica:notation><![CDATA[
+[P1] Record one committed edit → retain reversible images and content tokens. Adjacent eligible insertions within same typing group/occurrence/time coalesce.
+[P2] Undo/redo: move entry between stacks; restore before/after content token; commit new increasing publication revision. New commit drops redo counters and queues its structural holds.
+[P3] Explicit capture → checkpoint(current content token, issued sequence) → end typing group. Later confirm higher sequence → advance saved token. Dirty ⇔ current content token differs.
+[P4] Resolver queued Save pins resident independently; close path enforces final dirty owner policy and retires appropriate lease.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/core/history-journal.ts#L20" meaning="assertion:ANI.PublicationHistory; evidence:ANI.Site020; Finite interactive retention policy; no universal latency inference."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/document-edit.ts#L15" meaning="assertion:ANI.PublicationHistory; evidence:ANI.Site019; Inverse and retained changes are exact local preimages."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/core/document.ts#L218" meaning="assertion:ANI.PublicationHistory; evidence:ANI.Site018; Acknowledge only actual capture outcome; edits meanwhile stay dirty."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/application/resolver.mts#L338" meaning="assertion:ANI.LeaseAdmission; evidence:ANI.Site092; Residency and actual acknowledged commit survive appropriate independent lifetime."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.TextAndCharacters" phase="AS-IS" role="representation-and-cost">
+    <algorithmica:notation><![CDATA[
+[P1] One TextBuffer owns string leaves with scalar and UTF16 cumulative ends and local supplementary starts; binary search exact gap; reject surrogate interior.
+[P2] Read intersecting leaves. Prepare splice → local leaf edit or bounded-neighbour repack → install suffix ends and invalidate whole-text cache.
+[P3] CellProjection read → seek sparse page → allocate requested scalar Cell if absent. On installed splice reconcile page entries and surviving objects. Dispose acquisition releases its directory.
+[P4] Ordinary character demand → read exact text and revision → reuse cached identical text table or segment complete source context → issue revision-bound view. Exact map or explicit interior endpoint; stale view refuses.
+[P5] Drawer captures one occurrence and scalar envelope; disjoint splice outside envelope AND retained selection may shift; touching, overlap or departure retires; word operations borrow word policy.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/core/coordinates.ts#L35" meaning="assertion:ANI.BufferCoordinates; evidence:ANI.Site026; Coordinate origin one Text Block; boundaries explicitly qualified."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/text-buffer.ts#L240" meaning="assertion:ANI.BufferCoordinates; evidence:ANI.Site025; Suffix-directory updates remain a cost; whole text on demand."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/core/cell-directory.ts#L67" meaning="assertion:ANI.CellProjection; evidence:ANI.Site029; Independent projection lifetime and scalar working identity."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/sdk/character-standoff.ts#L75" meaning="assertion:ANI.CharacterCoordinates; evidence:ANI.Site032; Logical character EGC; no Cell materialisation or native rewrite."/>
+    <algorithmica:annotation scope="P5" status="source-verified" ref="../../chrysalis-i/mutable/annotation-drawer/operations.mts#L18" meaning="assertion:ANI.CharacterCoordinates; evidence:ANI.Site080; Correct MI-004 gesture scope independent of writer scope."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.StandoffAnchorage" phase="AS-IS" role="semantic-identity-and-locality">
+    <algorithmica:notation><![CDATA[
+[P1] Admit owner catalogue header + segment bindings; range or point has exact local scalar gaps/affinity. Resolve local hit → header and segment.
+[P2] Text replacement → find affected endpoints and boundary pairs → project candidate marks by affinity/survival → retain explicit changed images.
+[P3] Detach exceptions from interval/anchor indexes → offset translated suffix pages → bind changed postimages. Query uses shared endpoints and subtree furthest-end pruning.
+[P4] During synchronous publication, query delta detail → explicit preimage or inverse shift → exact before/after; after expiry refuse.
+[P5] Semantic command → stage header/segment patches and affected target damage. Last segment removal checks policy. Grouped changes publish in owner transaction.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/core/standoff.ts#L191" meaning="assertion:ANI.StandoffIdentity; evidence:ANI.Site033; Logical header distinct from local anchored extent."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/properties.ts#L122" meaning="assertion:ANI.SparseAnchorage; evidence:ANI.Site040; Pure insertion shifts surviving endpoints without enumerating all mark changes."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/core/anchors.ts#L32" meaning="assertion:ANI.SparseAnchorage; evidence:ANI.Site037; Sparse residency and real mass-cut cost; interval search follows query demand."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/core/block-publication.ts#L13" meaning="assertion:ANI.PublicationHistory; evidence:ANI.Site021; Detail demand independent of durable header identity."/>
+    <algorithmica:annotation scope="P5" status="source-verified" ref="../../chrysalis-i/core/standoff.ts#L635" meaning="assertion:ANI.StandoffIdentity; evidence:ANI.Site035; Multi-Block membership; source ownership admission distinct."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.StructureAndSplit" phase="AS-IS" role="ownership-and-replay">
+    <algorithmica:notation><![CDATA[
+[P1] Move: resolve bilateral owned roles → verify final net counts, cycle and root → post-detachment index → same slot no-op else retain sequence changes.
+[P2] Assembly: copy touched link images and modified role sequences → validate final cardinality/forest/retirement → install/replay original or proposed image → release old occurrences then mount new.
+[P3] Split: left suffix splice + suffix hits + EOF points → before affinity at cut stays; fully right transfers existing segment; crossing keeps left and adds right sibling of same Property.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/core/ownership-move.ts#L28" meaning="assertion:ANI.StructuralAssembly; evidence:ANI.Site041; Actual affected memberships only."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/structure.ts#L38" meaning="assertion:ANI.StructuralAssembly; evidence:ANI.Site042; Inactive retained node versus active membership."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/core/semantic-split.ts#L28" meaning="assertion:ANI.StructuralAssembly; evidence:ANI.Site043; Coordinate origins of each half; outside owner refuses before mutation."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.PropertyReadPresentation" phase="AS-IS" role="layered-read-composition">
+    <algorithmica:notation><![CDATA[
+[P1] Capture admitted scope, value, applicable Block and group; replace explicit group descriptor preserving identity; equal data yields no effective edit.
+[P2] Resolve defaults → host → eligible inherited → intrinsic → entity → occurrence; retain group/provenance.
+[P3] Mount visual property presentation through occurrence-specific port; use damage to update presentation.
+[P4] Navigation: nominate direct child, qualify owned path from occurrence root and per-ancestor grant, return origin/path or stop/delegate.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/core/block-properties.ts#L42" meaning="assertion:ANI.BlockProperties; evidence:ANI.Site044; Opaque wire data has independently preserved meaning; invalid typed contribution refuses."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/core/block-property-resolution.ts#L28" meaning="assertion:ANI.BlockProperties; evidence:ANI.Site045; Derived read, no authoring authority."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/html/block-presentation.ts#L293" meaning="assertion:ANI.BlockProperties; evidence:ANI.Site047; Consumer owns presentation effects."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/navigation.ts#L31" meaning="assertion:ANI.ReadProjection; evidence:ANI.Site050; Focus effect belongs to host, may revalidate after I/O."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.LeaseAndSavedEdition" phase="AS-IS" role="admission-and-detached-read">
+    <algorithmica:notation><![CDATA[
+[P1] Resolve storage binding and native owner → acquire resident lease with its own grants and lifetime. Capture invocation epoch/revision and explicit source.
+[P2] Discover command → validate expected and grant → dispatch through captured lease. For semantic command final guard checks affected participants and lifetime after provider callback.
+[P3] Explicit native capture (Save / eligible derivation / Adoption) → map durable identities and anchors to wire; conditional storage write; optional index-intent failure leaves separate coverage.
+[P4] Native corpus invokes ordinary folder install → actual receipt → enqueue permitted derived publication; pending/untracked coverage honest; known conflict still refuses.
+[P5] Detached retrieval pin key/generation → descriptor + intersecting scalar pages → relevant posting buckets → dedupe Segment → fetch each logical header once → exact original extents.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/application/resolver.mts#L149" meaning="assertion:ANI.LeaseAdmission; evidence:ANI.Site075; Resolver owns resident, not individual view."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/application/lease.mts#L50" meaning="assertion:ANI.LeaseAdmission; evidence:ANI.Site054; Native authority checks actual participants at commit."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/application/document.mts#L155" meaning="assertion:ANI.SavedCorpus; evidence:ANI.Site057; Native image capture on explicit operation; actual file acknowledgement independent."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/host/native-corpus.mjs#L109" meaning="assertion:ANI.SavedCorpus; evidence:ANI.Site083; MI-007; binding and native byte authority stay intact."/>
+    <algorithmica:annotation scope="P5" status="source-verified" ref="../../chrysalis-i/application/block-index.mts#L421" meaning="assertion:ANI.SavedCorpus; evidence:ANI.Site061; orderFormat 3: header rank, persistent Property key, Segment rank, saved Segment ordinal, persistent Segment key. No inverse linked-wording operation implied."/>
+  </algorithmica:expression>
+  <algorithmica:expression id="ANI.Algorithm.KnowledgeParticipation" phase="AS-IS" role="separate-commitment">
+    <algorithmica:notation><![CDATA[
+[P1] Stock composition grants Graph read / creator / writer separately → Graph Gateway role acquisition pins Cabinet activation and participation.
+[P2] Resolve exact qualified target via independent reader → recheck current intent, source selection and lifetime → captured native Link authority.
+[P3] Explicit Create submits expected absence and original operation ID/origin through narrow bridge; canonical writer owns receipt. Recovery slot tracks pending/unconfirmed/confirmed target separately.
+[P4] Resident Echo source through issuing Workspace and native lease; saved image separate acquisition.
+    ]]></algorithmica:notation>
+    <algorithmica:annotation scope="P1" status="source-verified" ref="../../chrysalis-i/mutable/app.mjs#L41" meaning="assertion:ANI.IndependentKnowledge; evidence:ANI.Site077; Visible instrument and role distinct."/>
+    <algorithmica:annotation scope="P2" status="source-verified" ref="../../chrysalis-i/mutable/semantic-authoring.mjs#L12" meaning="assertion:ANI.IndependentKnowledge; evidence:ANI.Site085; Creation requires exact eligible choice, later unavailability does not rewrite authored link."/>
+    <algorithmica:annotation scope="P3" status="source-verified" ref="../../chrysalis-i/mutable/providers/scry-operations.mts#L43" meaning="assertion:ANI.IndependentKnowledge; evidence:ANI.Site086; Canonical Graph commitment and native Link independent. Closing panel does not reverse committed Graph outcome."/>
+    <algorithmica:annotation scope="P4" status="source-verified" ref="../../chrysalis-i/application/transclusion.mts#L145" meaning="assertion:ANI.IndependentKnowledge; evidence:ANI.Site064; Native edit remains owning Document revision and history."/>
+  </algorithmica:expression>
+</semanticate:response>

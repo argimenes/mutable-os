@@ -1,0 +1,27 @@
+# Independent candidate review · response and disposition
+
+20 December 2026. [Independent first source review](independent-source-review.md) and [candidate review](independent-candidate-review.md) were genuinely performed by an independent Codex instance reading pinned originals. At its candidate inspection it independently recomputed all 143 then-current correspondence rows (95 distinct evidence IDs), found zero byte/fingerprint mismatches and reported six material and three medium semantic corrections, plus missing authority and locator links. The following changes were made before final documentary validation. The original review is preserved; later correspondence rows have separate structural checking recorded in [validation](validation.md). The named Astra's review remains unperformed.
+
+| Independent finding | Implemented documentary response |
+| --- | --- |
+| Changed-wording replacement refusal | `PreparedCommit` in [Core/SDK](core-sdk.md#preparedcommit) now says any intersecting extent whose header is owned outside the exact Block refuses changed wording, including same-Block extent of a Document-owned header. Equal wording takes semantic-only branch before those checks. Algorithmica native commit states the difference, cited `document.ts` L887–902. |
+| Exact independent adoption timing | `ANI.IndependentAdoption` observation and narrative now say source authority seals before underlying receiving membership installation, prior to subsequent semantic/history install and first observer; postpublication old-source disposal distinct. Stale refusal and Undo discriminator made explicit. |
+| Persisted rank | `ANI.StandoffIdentity` limit distinguishes session-local numeric handles and explicit schema-2 persisted rank. `SavedCorpus`, MI-006 and historical discussion distinguish order format 3 from native projection profile 1 and preserve existing wire semantics. Added exact saved-standoff decision to overlay. |
+| Registry admission vs architectural adjudication | Replaced inappropriate FoundationalCapabilityAdmission concern/bearer with existing ExtensionFirstConstruction and SemanticNonEntailment concern, runtime installed vocabulary explained in local scope. Duplicate check occurs after provider reads, and candidate scenario states precise conflict outcome. Related adopted typology authority remains separately scoped. No new canonical entity. |
+| Explicit capture callers | Native capture covers explicit Save, qualified derivation and Adoption; source capture for derivation does not acknowledge source checkpoint. Added lease and resolver capture locators and native folder conditional-write boundary. |
+| Graph canonical receipts | IndependentKnowledge now identifies producing bridge and Cabinet ledger as actual ticket/receipt owner and local Scry slots as separate UI recovery. Graph mutation attribution/uncertain commitment authority linked in that family. |
+| Character and Drawer | Cache tied to editor/text equality, not revision; returned view revision-bound. Strictly disjoint splice must exclude both region and retained selection including boundaries. Current evidence and source discrimination corrected. |
+| Empty owner | Clarified owner root with no Text Blocks, distinct from null-owner independent Block. |
+| History and final dirty lease | Clarified combined retained unit and change-record charges for finite history. Added final dirty close, queued Save resident pin and grant/epoch/dispatch decision locators, and related `NativeCheckpointAuthority`, `DirtyLastOwnerClose`. |
+| Historical locators and scoped prior obligations | Original `HistoricalReferenceContinuity` requirement on exact pre-correction `51516de3...` span 38–71, corrected declaration independently located at `c845221e...`. Earlier MI-006 and MI-007 design decision lines and corrections now pinned; additional MI-001, MI-003, MI-004, MI-005 original correction witnesses mapped. Existing role annotations preserve actual typed targets. `RealignmentProjectionEnrichmentConservation` and exact storage principles linked in relevant narrative and coverage. |
+| Concrete discriminating outcomes | 17 scenarios now state independent conditions, action and source-derived outcomes instead of repeating the parent observation. Actual prior execution remains separate in `witnesses.tsv`. |
+
+The focused correction check independently confirmed the prior six material and three medium issues were addressed. Its two final wording refinements were applied to Site087 (final admission) and Site088 (durable receipt or coded uncertain outcome, caller reconciliation). [Focused correction check](independent-correction-check.md).
+
+The correction is documentary, with no new product defect established by this review. The final package still needs the Architect's interpretation/adoption decision and actual named Astra review; it does not invoke a new normative, construction or runtime qualification gate by itself. The next named reviewer should inspect original witnesses, particularly the changed-wording boundary, adoption lifetime, exact persisted rank, and original MI-006/007 decisions and adverse native outage control. See [request](astra-review-request.smp).
+
+## Glossary
+
+- [Witness](../../ontology/glossary.md#term-witness) — Scoped original evidence.
+- [Source anchor](../../ontology/glossary.md#term-source-anchor) — Actual decision site in source.
+- [Scenario](../../ontology/glossary.md#term-architectural-scenario) — Discriminating conditions, action and observed or expected outcome.

@@ -336,6 +336,7 @@ export function createResolver({
       /** Only live clients participate in the decision to discard dirty content. */
       isFinalClient: () => slot.clients === 1,
       /** Capture the current checkpoint and hold a separate pin during the queued write. */
+      /* <site id="resolver.acknowledge-queued-save" contributes="assertion:ConditionalReplacementAcknowledgement"/> */
       save() {
         const { acknowledge, bytes, revision } = resident.wire!.capture();
         // The storage receipt proves content, but carries no observation of

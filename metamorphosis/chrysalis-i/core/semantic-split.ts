@@ -25,6 +25,7 @@ import type { SemanticPatch, SplitPlanning } from './standoff.ts';
  * Example: splitting marked “red fox” just before “fox” leaves one Property with two extents.
  * Return both Blocks’ changes and the membership changes for the writer to commit together.
  */
+/* <site id="standoff.prepare-split-segments" contributes="assertion:SurvivingIdentityIndependentLifetime"/> */
 export function prepareSplitSegmentEdits(
   catalogue: SplitPlanning,
   left: BlockEdit,

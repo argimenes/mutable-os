@@ -27,6 +27,7 @@ import { CellDirectory } from './cell-directory.ts';
  * Example: after an insertion before “B”, the first listener can read the same “B” Cell
  *   at its new index. Closing the projection drops its pages and the borrowed reader.
  */
+/* <site id="cells.materialise-projection" contributes="assertion:SurvivingIdentityIndependentLifetime"/> */
 export function createCellProjection(editor: CellProjectionSource): CellProjection {
   // Clear the source itself at closure. A consumer can keep the empty projection indefinitely.
   let source: CellProjectionSource | undefined = editor;

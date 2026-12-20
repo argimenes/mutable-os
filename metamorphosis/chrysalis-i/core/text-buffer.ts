@@ -237,6 +237,7 @@ export class TextBuffer {
    * Return the inserted scalar count and an installer that replaces the affected text,
    * updates its coordinates and invalidates the cached whole-Block string.
    */
+  /* <site id="text.prepare-replacement" contributes="assertion:QualifiedChangeGranularity"/> */
   prepareTextReplacement(start: number, end: number, inserted: string): PreparedTextReplacement {
     const firstLeaf = this.#findLeafIndexForGap(start, 'scalarEnd');
     let lastLeaf = this.#findLeafIndexForGap(end, 'scalarEnd');

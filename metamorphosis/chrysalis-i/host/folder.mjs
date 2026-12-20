@@ -69,6 +69,7 @@ export async function localFolder(directory, atStage = async () => {}) {
      * token, then link for exclusive creation or rename for replacement. A caller's
      * optional admission check runs synchronously at installation, after preparation.
      * Once admitted, sync and acknowledge according to the existing storage contract. */
+    /* <site id="folder.replace-conditional-file" contributes="assertion:ConditionalReplacementAcknowledgement"/> */
     replace(key, expected, bytes, admitInstallation, prepareInstallation) {
       return queue(key, async () => {
         const target = await resolveRegularFile(key);

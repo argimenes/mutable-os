@@ -8,6 +8,7 @@
 import type { BlockScalarGap } from './text-coordinates.ts';
 
 /** Name one authored Block within its owner. The same pair can be stored and resolved on a later opening. Availability depends on current graph membership. */
+/* <site id="identity.declare-block-address" declares="concept:OwnerQualifiedIdentity"/> */
 export interface BlockReference {
   /** Persistent identity of the Document or Workspace containing the Block. */
   readonly owner: string;

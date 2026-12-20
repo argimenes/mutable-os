@@ -33,6 +33,7 @@ export class BlockPublication {
       : this.#participantDeltas?.get(state);
   }
   /** Resolve a local Mark at this revision only while its own Block is publishing. */
+  /* <site id="publication.describe-local-mark" contributes="assertion:QualifiedChangeGranularity"/> */
   describePublishedMark(state: TextState, delta: Delta<BlockAddress>, id: number) {
     if (
       !delta ||
