@@ -28,6 +28,7 @@ function freezeDetachedInputTree<T>(value: T): T {
 /** Freeze a detached source selection and version. Discovery and dispatch both expire when
  * the occurrence closes or the owner changes.
  */
+/* <site id="invocation.capture-contextual-target" contributes="assertion:ContextMenuInvocationIdentity"/> */
 export function captureInvocation(
   resource: Resource,
   target: Ref,

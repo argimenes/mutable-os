@@ -318,6 +318,7 @@ function createCommandCatalogue() {
         },
       };
       definitions.set(key, registration);
+      /* <site id="commands.withdraw-registration" contributes="assertion:ContextMenuInvocationIdentity"/> */
       return () => {
         if (definitions.get(key) !== registration) {
           return;
