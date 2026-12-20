@@ -103,4 +103,22 @@
       Retain economical intent accounting when possible. Its failure leaves a separate index gap while the eligible conditional file installation proceeds. Acknowledge only the actual file outcome and preserve writer and binding authority.
     </correction>
   </entry>
+  <entry xml:id="MI-008" recorded="2026-12-20" tags="descriptive-normative-confusion false-entailment"
+         concept="../ontology/glossary.md#principle-semantic-non-entailment">
+    <provenance recorder="Codex Agent" correctingAuthority="Human Architect"
+                source="../verification/anamnesis-ii/workspace-authority-reconciliation-commission.smp#ANII-013-AuditMisunderstanding" />
+    <belief>The existence of comprehensive Audit history in a historically approved implementation establishes its preservation as an architectural obligation for future Knowledge Graph persistence.</belief>
+    <commentary>This is an intercepted potential misunderstanding. The Human Architect confirmed the legitimate original intention of a separate audit history database. Semantic Persistence Phase 1 subsequently specified comprehensive before/after events, independent Audit delivery and durable request/result recovery. The existing implementation and the historical K-A1 investigation establish that realization and its limitations. They establish no originator of the intercepted inference or indefinite retention requirement. A recoverable soft-deleted Knowledge record and recovery of an independently necessary original operation outcome can preserve their own identities and attribution without a comprehensive archive of preceding record states. The Human Architect acknowledged Sophia's explicit distinction between the belief and correction with “Ah, perfect!” as conveyed in ANAMNESIS-II-013.
+      <source locator="../../docs/development/MUTABLE_SEMANTIC_PERSISTENCE_PHASE_1_BRIEF.md#6-audit-delivery-and-durable-outcomes" />
+      <source locator="revisions/persistence-i.xml" record="PersistentKnowledgeCommit" />
+      <source locator="revisions/emergence-iii-c.xml" record="VerticalAttributedCommitmentContinuity" />
+      <source locator="https://github.com/argimenes/mutable-os/blob/b6c91bbedc67e78c640a51fc1198580dccd457b9/metamorphosis/verification/anamnesis-ii/audit-progress-investigation.md" />
+      <source locator="../verification/anamnesis-ii/knowledge-persistence-direction.md#semantic-delta-and-provenance" />
+      <source locator="../verification/anamnesis-ii/knowledge-persistence-direction-commission.smp#ANII-011-HumanArchitectClarification" />
+    </commentary>
+    <correction authority="../verification/anamnesis-ii/knowledge-persistence-direction-commission.smp#ANII-011-DeletionAndAuditDirection"
+                decision="../verification/anamnesis-ii/workspace-authority-reconciliation-commission.smp#ANII-013-AuditMisunderstanding">
+      Historical approval of an implementation does not create an immutable architectural obligation. Comprehensive Audit history may retire. Ordinary deletion of authored Knowledge records is soft deletion, with recoverability and exclusion from ordinary current views. Independently meaningful provenance and necessary operation/outcome recovery retain their own justification. Current development data is expendable under ANAMNESIS-II-011's Development Data Expendability direction. Manual backups may be explored later. Existing Audit data need not constrain future persistence remodelling. The original archive, evidence and live authority remain preserved; the future design of persistence is separately commissioned. K-A1 remains established and unresolved, with repair and qualification withdrawn. No actual erasure or runtime change is authorised by this entry.
+    </correction>
+  </entry>
 </misunderstandings>
