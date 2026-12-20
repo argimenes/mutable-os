@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness, #term-source-anchor, #term-commit and #term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANII-KnowledgeGraphDocumentaryAcceptanceReturn" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-II-010" phase="documentary-acceptance-for-final-human-approval">
+  <semanticate:baseline role="accepted-main-and-codex-as-read" revision="3a6713e8707bed0589ae7d901d5377d47cb06a48"/>
+  <semanticate:baseline role="sophia-reviewed-009-candidate" revision="602a5baba2b871c8574c99a024fa94cbf8e27605"/>
+  <semanticate:acknowledgement id="ANII-010-ActualHumanAuthority" inResponseTo="ANAMNESIS-II-010">
+    <semanticate:authority>Human Architect, 20 December 2026 Brisbane, approved Sophia's recommendations with the reply conveyed in the supplied commission, then forwarded it for execution. Original 010 commission SHA-256 72857d65d9087c3c77d09e0dee6ee2ccd8018032d67304a8f5442a4291bf3420, 13323 bytes, verified XML and pinned references. Directly received instruction and recorded earlier reply follow.</semanticate:authority>
+    <semanticate:record>Agreed. Let's continue.</semanticate:record>
+    <semanticate:record>Execute</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/knowledge-graph-reconciliation-commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANII-010-DocumentaryRecoveryAcceptance" inResponseTo="ANII-010-AcceptKnowledgeRecovery" disposition="already-satisfied">
+    <semanticate:basis>Accept K01–K15 and K-Q1–K-Q6 in their attributed documentary source scope. Sophia independently verified R contains only the five 009 documentary files, all 97 span/full-file hashes and blob identities (43 source files), all 16 historical artifact hashes/blobs and original 009 commission bytes. Her selective source/semantic reading did not rerun structural or runtime checks. Codex rechecked all span/evidence pins and original commission; all five files from R survive verbatim. Current generator and structural validator pass: 148 concepts, 210 assertions, 338 anchors, 246 scenarios, 246 canonical edges, 255 evidence records, 3206 references. Executable and canonical trees are identical to accepted main. Existing obligations, prior witness scopes and MI-006/MI-007 retained.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/knowledge-graph-acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/knowledge-graph-recovery.md" revision="602a5baba2b871c8574c99a024fa94cbf8e27605"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ANII-010-AuditPublicationProgressAccepted" inResponseTo="ANII-010-AuditPublicationProgress" disposition="investigate">
+    <semanticate:obligation>Every admitted Audit record must remain publishable. A limit on the amount of work performed in one publication cycle must not render an otherwise valid record permanently unpublishable.</semanticate:obligation>
+    <semanticate:basis>Approved clarification of existing recoverable Audit under PersistentKnowledgeCommit, VerticalAttributedCommitmentContinuity and applicable CommittedOutcomeIntegrity. K-A1 retains its existing identity and at R remains a conditional source boundary with legitimate reachability unestablished and no observed production failure. The separate source-first inquiry may investigate supported reachability, actual recovery calls and the preferred bounded single-record progress direction with ordinary cycle budget preserved. Canonical placement/wording and design require separate review, no selected implementation. The documentary candidate proceeds independently.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:record>Q01 governing meaning accepted, mechanism/qualification pending; P01 held. Q02, P02/P03, CP01–CP03, HC-Q4, DW-037, DW-038, DW-044, DW-046, DW-050, DW-064 and all prior scopes preserved. Prospective Gateway, negative-knowledge pilot, S-expression research, curated conversations and III/IV remain independent. Workspace recovery requires a separate future commission after documentary consolidation.</semanticate:record>
+  <semanticate:review-request id="ANII-010-FinalHumanApprovalIII" inResponseTo="ANII-010-DocumentaryCandidate">
+    <semanticate:record>Request final Human Approval III of the exact published documentary acceptance candidate on review/anamnesis-ii-knowledge-graph, identified in delivery. The separately identified Audit K-A1 investigation/design inquiry has its own review return and remains independent of this candidate. No executable or canonical changes or merge authorised here.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/knowledge-graph-acceptance.md"/>
+  </semanticate:review-request>
+</semanticate:response>
