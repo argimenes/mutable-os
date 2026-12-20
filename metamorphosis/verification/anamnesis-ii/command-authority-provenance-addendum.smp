@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness, #term-source-anchor and #term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANII-CommandAuthorityOriginalCommissionReceipt" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-II-006" phase="bounded-original-byte-provenance-addendum">
+  <semanticate:baseline role="astra-as-read" revision="c0e8eed74a69c28c769ac3eac51bd01733cbb791"/>
+  <semanticate:baseline role="accepted-main" revision="e71d88d053e82d0ee362f1c5af3aa25c5e5890ac"/>
+  <semanticate:baseline role="accepted-command-documentary-review" revision="b4d2cc625f15b5eae99216d79cacf7f22ac679b3"/>
+  <semanticate:baseline role="previous-marker-documentary-candidate" revision="04fa483e6773ac586ab69d909a051ff083f69dba"/>
+  <semanticate:acknowledgement id="ANII-004OriginalCommissionActualReceipt" inResponseTo="ANII-CommandDocumentaryAcceptance">
+    <semanticate:authority>Human Architect, 20 December 2026 Brisbane, forwarded Anamnesis-II-Astra-Command-Authority-Commission (1).smp with instruction to execute following the prior request for the exact original attachment. ANAMNESIS-II-006 authorises preservation and verification of this material as a separate actual receipt. The original commission is directed to named Astra and already returned as that actor's independent documentary witness; this supplement is its Codex receipt and verification.</semanticate:authority>
+    <semanticate:record>Actual original ANAMNESIS-II-004 bytes received, 17032 bytes, SHA-256 b00b6f68e8a2f8bd1e7a22deb867eb23c22f8c053cf0926ee38865354a1f0db2. Both digest and size match Sophia's independent reported check and the original Astra return. XML well-formedness, five baseline revision and seven artifact revision/path pins verified. Original supplied bytes preserved exactly. Earlier absence notes at the reviewed and previous marker candidate pins remain accurate historical records; current provenance gap is fulfilled by this separately attributed receipt.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/command-authority-astra-commission.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/command-authority-provenance-addendum.md"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANII-OriginalProvenanceVerified" inResponseTo="ANII-CommandDocumentaryAcceptance" disposition="already-satisfied">
+    <semanticate:obligation>Complete the exact original commission provenance check without altering the earlier review scope.</semanticate:obligation>
+    <semanticate:basis>Original commission preservation adds only documentary files. Prior review artifacts and named return digests remain exact, approved Q01 governing meaning unchanged, Q01 mechanism and qualification unresolved, P01 held, CP01–CP03 previously approved non-executable marker roles unchanged. Existing generator/check and validator passed 148 concepts, 210 assertions, 338 anchors, 246 scenarios, 246 canonical edges, 255 evidence records, 3206 references. No new runtime or canonical change.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:review-request id="ANII-CommandFinalApprovalIIIWithProvenance" inResponseTo="ANII-CommandFinalHumanApprovalIII">
+    <semanticate:record>Please review the exact updated published candidate identified in the delivery message for final Human Approval III of the same previously submitted documentary and marker-only consolidation, augmented solely by the original commission and independent receipt records. No new canonical wording adoption, implementation, qualification or merge follows from this receipt.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>
