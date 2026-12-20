@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness, #term-source-anchor, #concept-continuous-cabinet-activation and #term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANII-HostCabinetFinalConsolidationAcceptance" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-II-008" phase="accepted-host-cabinet-documentary-consolidation">
+  <semanticate:baseline role="astra-independent-as-read" revision="e71d88d053e82d0ee362f1c5af3aa25c5e5890ac"/>
+  <semanticate:baseline role="prior-accepted-main-and-codex-as-read" revision="a0d06ff046739d4959b0818701633f4413571820"/>
+  <semanticate:baseline role="reviewed-codex-documentary-candidate" revision="ace8c02c6e951bd2268c2117a6251cb7b716db48"/>
+  <semanticate:baseline role="human-approved-reconciled-documentary-candidate" revision="3b9affa2e306fff043fd73bd51e5c7d641bfe955"/>
+  <semanticate:baseline role="consolidation-merge-identical-reviewed-tree" revision="71d64f9900bb1120944894c1a64e284c3d994a1f"/>
+  <semanticate:acknowledgement id="ANII-008-FinalHumanApprovalIIIActualDecision" inResponseTo="ANII-008-FinalHumanApprovalIII">
+    <semanticate:authority>Human Architect, 20 December 2026 Brisbane, granted final Human Approval III for exact documentary revision. Direct human reply preserved in the following records.</semanticate:authority>
+    <semanticate:record>Human Approval III granted for revision `3b9affa2e306fff043fd73bd51e5c7d641bfe955`.</semanticate:record>
+    <semanticate:record>Consolidate into `main`, preserving all existing dispositions.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/host-cabinet-reconciliation-return.smp" revision="3b9affa2e306fff043fd73bd51e5c7d641bfe955"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANII-008-VerifiedConsolidation" inResponseTo="ANII-008-VerificationAndPreservation" disposition="already-satisfied">
+    <semanticate:record>Merge 71d64f9900bb1120944894c1a64e284c3d994a1f has exact prior main and human-approved candidate parents and identical reviewed tree 0c58a236570707d8f07a6291a3521402b3ebd5fb. Nine added documentary files preserve separate Astra and Codex recovery and Sophia's review. All 103 locators and original source/evidence pins reverified. Original ANAMNESIS-II-007 commission SHA-256 680d14e5cf173630dd687e09b41cd3c7b061f1b19223ce213164ff658d8f6c64, named Astra return c48b03caf45bae60955b08caea900b670334ec83d9d66029ebcae642f957d2a9, ANAMNESIS-II-008 commission 7bc15f81fcf496b584ff0124f4d0d962946aeaad9e42ba18f2cd945a5fe36e58 exact original bytes. Prior reviewed Codex files byte-identical. Executable and canonical trees unchanged from A. Existing generator check and structural validator pass: 148 concepts, 210 assertions, 338 anchors, 246 scenarios, 246 canonical edges, 255 evidence records, 3206 references. No runtime qualification follows from this structural verification.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/host-cabinet-final-consolidation-acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/host-cabinet-reconciliation.md" revision="71d64f9900bb1120944894c1a64e284c3d994a1f"/>
+  </semanticate:assessment>
+  <semanticate:record>HC01–HC17 and HC-Q1–Q3 accepted as scoped documentary recovery. HC-Q4 accepted evidence-scope clarification retains actual observation lifetime and lawful acquisition policy with distinct atypical trusted same-object native cases outside reported execution. Q01 governing meaning accepted, its actual mechanism, implementation and qualification pending; P01 held. Q02, P02/P03, CP01–CP03, DW-044, DW-050, DW-064, DW-037, DW-038, DW-046, all other prior deferred dispositions and historical evidence, prospective General Command Gateway, negative-knowledge pilot, curated conversations and III/IV retain recorded scopes. Subsequent Knowledge/Graph ledger, owner admission, durable outcomes and receipts and subsequent Workspace membership/restoration/arrangement recovery retain separate future commission status.</semanticate:record>
+</semanticate:response>
