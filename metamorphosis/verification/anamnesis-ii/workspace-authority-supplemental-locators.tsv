@@ -1,0 +1,2 @@
+Locator	As-read revision	Path	First inclusive	Last inclusive	Git blob	Span SHA-256	Full file SHA-256	Decision scope
+W69	0f693e4361b97a9667ae177cee6b3eba99520f03	metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts	356	372	b84afe6dd4f2d1d3ab1526f4d600ddd9a71200f5	da6356bc691b8aa66caff14473d47c96a73ab966382c15f249084f6b3120fd1b	e6efa10eaace40f064c5a9e5401a2d9f110e0bafbf7cf6e750b307f2fb4fb58e	Exact private capture versus canonical unresolved routes; supplement to W30, W42 and W41
