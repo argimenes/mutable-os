@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness; #term-source-anchor. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANI-FinalConsolidationAcceptance" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-I-004" phase="accepted-documentary-consolidation">
+  <semanticate:baseline role="prior-accepted-main-and-original-probe" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="human-approved-reviewed-candidate" revision="979f119af60b27a7854e759867aefa34653b59bb"/>
+  <semanticate:baseline role="consolidation-merge-identical-reviewed-tree" revision="3eef65a70ee2d8655b707bb21fae4b67cf374c04"/>
+  <semanticate:acknowledgement id="ANI-HumanApprovalIII-ActualDecision" inResponseTo="ANI-FinalHumanApprovalIII">
+    <semanticate:authority>Human Architect, 20 December 2026 Brisbane, explicitly granted final Human Approval III and authorised consolidation into main. The direct human reply is preserved as given in the following records.</semanticate:authority>
+    <semanticate:record>Human Approval III granted.</semanticate:record>
+    <semanticate:record>Approve Anamnesis I revision `979f119af60b27a7854e759867aefa34653b59bb` for consolidation into `main`, in accordance with ANAMNESIS-I-004.</semanticate:record>
+    <semanticate:record>Upon verification of the consolidated revision, authorise Astra to commence ANAMNESIS-II-001.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANI-VerifiedConsolidation" disposition="already-satisfied">
+    <semanticate:record>Exact approved reviewed candidate merged without history rewrite. Merge parents are prior main 2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85 and reviewed 979f119af60b27a7854e759867aefa34653b59bb; merge tree equals reviewed candidate tree. The 26 annotated source files retain identical complete non-marker bytes to the initial Astra probe. Canonical assertions, scenarios, entities, relationships, evidence, register-sources and vocabulary remain byte-identical to the prior main. Existing generator --check and structural validator pass, 148 concepts, 210 assertions, 334 anchors, 246 scenarios, 246 canonical edges, 255 evidence records, 3201 references. No execution or product release qualification follows from documentary consolidation.</semanticate:record>
+    <semanticate:record>MI-006 related potential misunderstanding, current order compatibility, DW-064 deferred investigation, approved future negative-knowledge pilot direction, original Astra and independent Codex reports and all previous documentary source pins retain their actual meaning and authority. The consolidated milestone records approved source correspondence and documentary reconciliation. No new general authored order rule, runtime implementation, recovery mechanism or feature promotion.</semanticate:record>
+  </semanticate:assessment>
+  <semanticate:record>Following verification of actual published main, ANAMNESIS-II-001 becomes eligible for Astra's separately bounded documentary recovery. The Human Architect's handoff is preserved; Astra remains the named actual reviewing actor. Original probe pin is distinct from consolidated source pin even when executable bytes match.</semanticate:record>
+</semanticate:response>
