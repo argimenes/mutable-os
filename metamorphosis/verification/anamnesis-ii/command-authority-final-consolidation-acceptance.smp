@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness, #term-source-anchor and #term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANII-CommandAuthorityFinalConsolidationAcceptance" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-II-006" phase="accepted-command-authority-documentary-consolidation">
+  <semanticate:baseline role="prior-accepted-main" revision="e71d88d053e82d0ee362f1c5af3aa25c5e5890ac"/>
+  <semanticate:baseline role="accepted-documentary-review" revision="b4d2cc625f15b5eae99216d79cacf7f22ac679b3"/>
+  <semanticate:baseline role="human-approved-documentary-and-marker-candidate" revision="94f823d9876e91d65097b92e42ec8cd09f8ee417"/>
+  <semanticate:baseline role="consolidation-merge-identical-reviewed-tree" revision="814ce0af5cd7052b6bf4302270e0869094404364"/>
+  <semanticate:acknowledgement id="ANII-CommandFinalHumanApprovalIIIActualDecision" inResponseTo="ANII-CommandFinalHumanApprovalIII">
+    <semanticate:authority>Human Architect, 20 December 2026 Brisbane. Direct human reply preserved as given in the following records.</semanticate:authority>
+    <semanticate:record>Human Approval III granted for revision `94f823d9876e91d65097b92e42ec8cd09f8ee417`.</semanticate:record>
+    <semanticate:record>Consolidate into `main`, preserving all existing dispositions. Q01 implementation and qualification remain pending; P01 remains held.</semanticate:record>
+    <semanticate:record>Continue ANAMNESIS-II-007 under its existing commission.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/command-authority-acceptance-return.smp" revision="94f823d9876e91d65097b92e42ec8cd09f8ee417"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/command-authority-provenance-addendum.smp" revision="94f823d9876e91d65097b92e42ec8cd09f8ee417"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANII-CommandConsolidationVerified" inResponseTo="ANII-ApprovedCommandPartialCorrespondences" disposition="already-satisfied">
+    <semanticate:record>Merge 814ce0af5cd7052b6bf4302270e0869094404364 has exact prior main and human-approved candidate parents and identical reviewed tree 8fb6f7a18aa89c176ca3bea4d1913d7dc9543154. Original/current source fingerprints verified, complete-marker-line-stripped source unchanged in all three files, CP01–CP03 as approved, all prior anchors and roles preserved. Only generated locations.xml changes among canonical registers. Generator check and structural validator pass at merge: 148 concepts, 210 assertions, 338 anchors, 246 scenarios, 246 canonical edges, 255 evidence records, 3206 references. Original ANAMNESIS-II-004 provenance receipt fulfils the missing-byte record, 17032 bytes, SHA-256 b00b6f68e8a2f8bd1e7a22deb867eb23c22f8c053cf0926ee38865354a1f0db2. Named Astra return SHA-256 669ac615e93c564f0e619daedacbd8617e79c2def064e165e4ee6cc2069172e5 and earlier evidence scopes preserved.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/command-authority-final-consolidation-acceptance.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/command-authority-acceptance-correspondences.tsv" revision="814ce0af5cd7052b6bf4302270e0869094404364"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ANII-CommandPreservedDispositions" inResponseTo="ANII-Q01-PendingMechanism" disposition="investigate">
+    <semanticate:obligation>Permission and independently governed source eligibility must remain coherent until the actual effect is admitted, unless an explicitly authorised grant establishes a different lifetime.</semanticate:obligation>
+    <semanticate:basis>Q01's governing meaning is accepted; actual callable contract, mechanism, implementation and qualification remain pending. P01 remains held at commands.mts decision line 414 with no marker. The proposed scope-specific Q01 canonical wording retains its separate review-only status. Existing runtime evidence, Q02, P02/P03, prior deferred dispositions, future pilot and prospective Gateway retain their existing scopes.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/command-authority-q01-disposition.md" revision="814ce0af5cd7052b6bf4302270e0869094404364"/>
+  </semanticate:assessment>
+  <semanticate:record>ANAMNESIS-II-007 continues under its existing independently attributed Astra commission, with the accepted post-consolidation source and marker pins provided in the accompanying handoff. The host service, Cabinet activation and resource lifecycle recovery may continue while Q01 remains pending.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/host-cabinet-recovery-handoff.smp"/>
+</semanticate:response>
