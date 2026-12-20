@@ -152,6 +152,7 @@ interface AdmittedDocumentImage extends Omit<ResidentDocument, 'epoch' | 'wire'>
 /** Admit live Blocks, marks and ordered relationships from a checked Document image.
  * The caller owns the runtime. Unsupported shapes fail native admission. Route,
  * Standoff, save projection and first-editor access all refer to the same graph. */
+/* <site id="document.admit-native-image" contributes="assertion:NativeCanonicalRootCompatibility"/> */
 export function admitDocumentImage(
   registry: Registry,
   file: DocumentFile,

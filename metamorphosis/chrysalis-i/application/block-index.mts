@@ -445,6 +445,7 @@ function comparePersistentKey(left: string, right: string) {
 /** Yield only the qualified descriptor, pages, occupied buckets and mark headers
  * that serve the requested Block-local scalar interval. Both transports use this
  * assembly, including EOF and missing/corrupt row checks. */
+/* <site id="native-index.read-qualified-rows" contributes="assertion:VerifiedNativeSavedEdition"/> */
 function* requestAnnotatedBlockRows(
   ref: Ref,
   request: { interval?: SourceInterval; expectedRevision?: number },
@@ -519,6 +520,7 @@ function* requestAnnotatedBlockRows(
       if (visible) hits.set(posting.id, posting);
     }
   }
+  /* <site id="native-index.read-demanded-pages" contributes="assertion:ManagedNativeIndexEconomy"/> */
   for (let number = firstPage; number <= lastPage; number++) {
     const data = yield* readRow('page', target.id, number);
     if (data === undefined) throw Error('Missing indexed text page');

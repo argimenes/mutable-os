@@ -240,6 +240,7 @@ export class DocumentWriter<Scope extends string | null = string> {
        * Ignore a completion older than the last acknowledged save. Tell dirty listeners
        *   only when the current content changes between saved and unsaved.
        */
+      /* <site id="history.capture-checkpoint" contributes="assertion:NativeCheckpointAuthority"/> */
       checkpoint() {
         owner.assertReadable();
         const token = owner.#journal.contentToken;
@@ -614,6 +615,7 @@ export class DocumentWriter<Scope extends string | null = string> {
    * Example: a listener may inspect a moved mark while handling the edit. A later close
    *   callback runs after that lookup has expired.
    */
+  /* <site id="document.admit-revision" contributes="concept:DocumentSessionAuthority"/> */
   #atRevision<R extends Receipt>(expected: number, operation: () => R): R {
     this.assertReadable();
     if (this.#busy) throw Error('mutation during admission or publication');
@@ -982,6 +984,7 @@ export class DocumentWriter<Scope extends string | null = string> {
    * If an internal failure interrupts installation, seal the owner and report that it must be reopened.
    * Example: if a mark index fails after a text write, an observer cannot read a half-installed edit.
    */
+  /* <site id="document.install-prepared-edit" contributes="concept:ComputationalCoherence"/> */
   #installPreparedEdit(
     edit: Edit,
     kind: CommitKind,

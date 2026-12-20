@@ -166,6 +166,7 @@ export function createResidentLease(
    * prepared participants inside the revision guard, so a move checks both its old and
    * new target. Header changes check every active target sharing the meaning. An external
    * authorizer can expire the lease or a captured tool even on the last successful grant. */
+  /* <site id="lease.admit-standoff-participants" contributes="concept:DocumentSessionAuthority"/> */
   function dispatchLeasedStandoff(
     command: SemanticCommand | ReplacementAnnotationCommand,
     revision: number,
@@ -676,6 +677,7 @@ export function createResidentLease(
     },
     /** Refuse an implicit discard by the final client. Once accepted, mark the lease expired
      * before callbacks, release all owned resources and report accumulated cleanup failures. */
+    /* <site id="lease.close-final-client" contributes="assertion:DocumentNegotiationAndLeaseIndependence"/> */
     close({ discard = false } = {}) {
       if (!live) {
         return;

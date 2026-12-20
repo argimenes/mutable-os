@@ -22,6 +22,7 @@ import { Channel } from './subscriptions.ts';
  * Example: moving a panel can be undoable and mark the shell dirty even though its Document text
  *   belongs to a different writer.
  */
+/* <site id="workspace.create-component-authority" contributes="concept:Workspace"/> */
 export function createWorkspaceAuthority(owner: string, registry: Registry, revision: number) {
   const { work, detail } = createRuntimeCounters();
   const writer = new DocumentWriter(owner, registry, work, detail, { revision, historyLimit: 512 });

@@ -21,6 +21,7 @@ export interface SourceInterval {
 }
 
 /** Saved presentation inputs for a whole Block of any registered type. No coordinate system is implied. */
+/* <site id="native-index.declare-retrieved-block" declares="assertion:VerifiedNativeSavedEdition"/> */
 export interface RetrievedBlockDescriptor {
   /** Source Document and Block IDs at the indexed generation. */
   readonly ref: Ref;

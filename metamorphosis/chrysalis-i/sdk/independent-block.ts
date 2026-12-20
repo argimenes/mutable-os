@@ -54,6 +54,7 @@ export interface AdoptedStandoffHandle {
 
 /** One receiving commit. Unlike the retained independent handle, the receipt's address
  * and Standoff handles describe only this completed transfer. */
+/* <site id="graph.declare-adoption-receipt" declares="assertion:OneWayIndependentBlockAdoption"/> */
 export interface BlockAdoptionReceipt extends Receipt {
   /** The same live individual originally issued by independent admission. */
   readonly block: IndependentBlock;

@@ -146,6 +146,7 @@ export class Properties {
    * Example: deleting all the words under a mark may retire it. A mark beyond the cut
    *   simply shifts with its anchors when the writer installs the edit.
    */
+  /* <site id="properties.plan-local-replacement" contributes="assertion:QualifiedChangeGranularity"/> */
   planPropertyChangesForReplacement(splice: Splice): PropertyChange[] {
     if (!splice.removedScalars) {
       return [];

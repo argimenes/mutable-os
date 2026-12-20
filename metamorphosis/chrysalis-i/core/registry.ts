@@ -305,6 +305,7 @@ export function createRegistry(): Registry {
       );
       // A provider getter may have installed an independent definition while its inputs were
       // being copied. Check all captured keys after the last provider call and before publishing.
+      /* <site id="registry.admit-batch-keys" checks="assertion:PreAdmissionBlockTypologyDiscovery"/> */
       for (const definition of admittedBlocks) reserveTypeKey(definition.key);
       for (const definition of admittedAnnotations) reserveTypeKey(definition.key);
       for (const definition of admittedProperties) reserveTypeKey(definition.key);

@@ -35,6 +35,7 @@ export function insideInvocationRegion(region: InvocationRegion, occurrence: obj
 /** Revalidate one native splice that is strictly disjoint from both the
  * captured region and the retained selection. An edit touching either
  * boundary lacks that proof and retires the invocation. */
+/* <site id="drawer.revalidate-invocation-region" checks="assertion:AnnotationDrawerOccurrence"/> */
 export function revalidateInvocationRegion(
   region: InvocationRegion, selection: Readonly<{ anchor: BlockScalarGap; head: BlockScalarGap }>, splice: Splice,
 ) {

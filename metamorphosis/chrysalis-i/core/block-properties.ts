@@ -157,6 +157,7 @@ export function admitBlockProperties(
  * Example: choosing a new heading level replaces the existing heading slot and preserves
  *   its descriptor ID. Setting the same level again gives the writer no change to commit.
  */
+/* <site id="block-property.prepare-authored-change" contributes="concept:EffectiveChange"/> */
 export function prepareBlockPropertyChange(
   registry: InstalledVocabulary,
   capabilities: readonly string[],

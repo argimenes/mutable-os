@@ -25,6 +25,7 @@ import { requireOwnedRoles, type GraphNode } from './graph-node.ts';
  * Read the destination index after accounting for detachment. A drop into the same slot changes nothing.
  * Prepare both placements for the writer. On replay, move the same child back to its original slot.
  */
+/* <site id="graph.prepare-ownership-move" contributes="assertion:QualifiedChangeGranularity"/> */
 export function prepareOwnershipMove(
   child: GraphNode,
   destination: GraphNode,

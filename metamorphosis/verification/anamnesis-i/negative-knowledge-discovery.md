@@ -49,3 +49,7 @@ Accept as a proportionate optional practice in existing substantive pre-design s
 - [Register of Misunderstandings](../../ontology/glossary.md#term-register-of-misunderstandings) — Stable records of evidenced beliefs and authorised corrections.
 - [Semantic Triangulation](../../ontology/glossary.md#concept-semantic-triangulation) — Resolve consequential meaning through independent premises and discriminating cases.
 - [Witness](../../ontology/glossary.md#term-witness) — Scoped observation or trial evidence.
+
+## Approved pilot direction · ANAMNESIS-I-003
+
+The Human Architect approved this bounded pilot direction in [ANAMNESIS-I-003](reconciliation-consolidation.smp#ANI-MI006AndNegativeKnowledge). At the next **separately authorised substantive engineering change** for which a known misunderstanding is materially relevant, use the ordinary Semantica Resolve process: locate the actual historical mistake, its authorised correction and one discriminating case, establish whether the prospective design repeats the mistaken inference, and surface material uncertainty. The next actual eligible commissioned change determines the example. MI-006/007 are suitable only if ordering or native persistence genuinely falls within the scope. Ordinary searches, approved links and the reviewed source correspondence suffice for the pilot. Record usefulness and approximate review effort proportionately at that future milestone. No standalone trial, new general review gate, discovery machinery or implementation has begun.
