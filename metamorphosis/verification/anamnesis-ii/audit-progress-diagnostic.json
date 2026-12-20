@@ -1,0 +1,51 @@
+{
+  "asReadRevision": "3a6713e8707bed0589ae7d901d5377d47cb06a48",
+  "nodeVersion": "v22.12.0",
+  "scope": "Synthetic valid canonical public-owner setup; stock server-handler mutation, reopening and recovery; real local disposable SQLite. No browser or user Cabinet.",
+  "cycleBytes": 1048576,
+  "totalBytes": 16777216,
+  "initialParticipants": 52,
+  "removedParticipants": 51,
+  "maxSeedRequestBytes": 22341,
+  "maxSeedReceiptBytes": 68165,
+  "stockChangeBytes": 491,
+  "canonicalRequestBytes": 432,
+  "beforeImageBytes": 1140993,
+  "afterImageBytes": 522,
+  "largeOperationId": "fdeda11c-7280-4027-84ec-e92ee3c4e40c",
+  "originalActor": "46868531-dfce-4c26-945b-34073478abd6",
+  "retryActor": "e4c0e17c-dd8b-4fc9-81c9-49f415309851",
+  "committedClaimRevision": 53,
+  "originalReceiptHash": "3b03f974dbd96b9d39c1e703e443f2c368a1a5c3870cb8431f72f180f39b2b4a",
+  "largeReceiptBytes": 1151423,
+  "largeEvents": 52,
+  "ordinaryBeforeAuditEvents": 2,
+  "ordinaryBeforeReceiptBytes": 1849,
+  "blockedOrderedRows": [
+    {
+      "operationId": "fdeda11c-7280-4027-84ec-e92ee3c4e40c",
+      "timestampUtc": "2026-12-20T05:38:27.923Z",
+      "bytes": 1151423
+    },
+    {
+      "operationId": "cad4625b-b846-46ca-9f61-40b6f8f1a695",
+      "timestampUtc": "2026-12-20T05:38:28.002Z",
+      "bytes": 1496
+    }
+  ],
+  "defaultDeliveryCount": 0,
+  "defaultMutationRetryAndReopenPreservedPending": true,
+  "auditOutageReceiptRecovery": true,
+  "restoredAuditDefaultStillBlocked": true,
+  "explicitBudget": {
+    "limit": 1,
+    "maxBytes": 2097152
+  },
+  "interruptedAuditEvents": 52,
+  "resumedDelivered": 1,
+  "resumedEvents": 52,
+  "laterSmallDelivered": 1,
+  "finalPending": 0,
+  "originalOutcomeAndActorPreserved": true,
+  "duplicateAuditEvents": false
+}
