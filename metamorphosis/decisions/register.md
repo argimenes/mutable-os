@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="exegesis-i-foundational-decisions"></a>
+**21 December 2026 · Exegesis I foundational decisions approved.** The Human Architect approved canonical DocumentBlock identity and superseded indefinite divergent legacy owner/root compatibility, directing later migration or flagging. Independent Knowledge persistence and Persistent Store Independence affirmed; exact approved ApplicationBlock and Minimap statements promoted; CommittedOutcomeIntegrity refined. Capability-based persistence is a prospective design question. [Consolidated decision](../verification/exegesis-i/foundational-acceptance.md) · [Active identity revision](../semantica/revisions/exegesis-i-foundational-identity.xml) · [Persistent Store Independence](../constitution/principles.md#persistent-store-independence) · [DW-065](../semantica/deferred.md#dw-065-canonical-document-identity-transition).
+
 <a id="capabilities-ii-acceptance"></a>
 **15 December 2026 · Capabilities II typology discovery accepted.** The Human Architect accepted the bounded detached SDK discovery surface at reviewed head `0349541c` and commissioned Ontogenesis II separately. The annotated `capabilities-ii` milestone marks the consolidated baseline. [Acceptance and executable correspondence](../verification/capabilities-ii/acceptance.md)
 
