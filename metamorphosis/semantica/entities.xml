@@ -64,7 +64,7 @@
   <identity id="CanonicalRoute" definition="Enduring Workspace route ID in its Cabinet; separate routes can address the same Document." />
   <identity id="ApplicationGrant" definition="Opaque host-issued live generation object, distinct from enduring instance ID." />
   <identity id="OwnerQualifiedIdentity" definition="A Block is qualified by its optional OwnerGUID and its local GUID. Null owner denotes independent identity. Parentage, presentation and storage do not entail ownership." />
-  <identity id="DocumentIdentity" definition="The root DocumentBlock GUID canonically identifies the bounded authored BlockGraph fragment. Filename locates a representation and title supplies the human-readable name." />
+  <identity id="DocumentIdentity" definition="A Document is a bounded authored BlockGraph constituted by a DocumentBlock, which is its root Block. The Document's identity is the identity of that DocumentBlock, independent of its title, filename, placement or presentation." />
   <contract id="AcquireClient" definition="Public resource acquisition contract returns a revocable client and may return no canonical route or presentation." />
   <contract id="ResourceClient" definition="Public client carrying a lease and session with optional canonical route membership." />
   <contract id="ClientRelease" definition="Public release(keepRoute=false) retires one live client; true retains canonical membership." />
@@ -131,7 +131,7 @@
   <participant id="ArchitecturalReviewer" definition="The participant responsible for adjudicating changes to architectural meaning and foundational responsibilities." />
   <operation id="ExtensionConstruction" definition="Realisation of a functional requirement through declared public extension capabilities." />
   <operation id="FoundationalCapabilityAdmission" definition="Architectural adjudication of whether a proposed capability belongs in foundational machinery." />
-  <invariant id="CommittedOutcomeIntegrity" definition="Once an authority installs an admitted mutation, failure of a downstream observer or its diagnostic cannot change the caller-visible outcome of that mutation." />
+  <invariant id="CommittedOutcomeIntegrity" definition="Once an authority installs an admitted mutation, failure of a downstream observer or its diagnostic cannot in itself change the established authoritative outcome. Acknowledgement and observation remain independently governed by their applicable authority and lifetime. An eligible caller represents the outcome according to available evidence, preserving uncertainty where commitment is unconfirmed. A subsequent retirement or reversal of the effect follows its own domain contract." />
   <participant id="SessionKnowledgeService" definition="Desktop-scoped owner of in-memory scholarly records, their mutations and reader notifications." />
   <operation id="KnowledgeRecordWrite" definition="Validate a create or patch, install the session record or durably commit a Cabinet record, publish its family and ID, and return the detached installed version to the caller." />
   <event id="KnowledgeRecordCommitted" definition="One installed mutation within the provider lifetime. Cabinet installation requires durable commitment. The notice contains the record family and stable ID. A query may subsequently see a newer version." />

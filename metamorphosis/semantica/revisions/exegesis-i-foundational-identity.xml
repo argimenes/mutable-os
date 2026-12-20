@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Owner-qualified identity: ../../ontology/glossary.md#concept-owner-qualified-identity.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<!-- Authorial supersession EXEGESIS-I-002, 21 December 2026 Brisbane.
+     Original adopted revision identity-realignment-ii.xml remains unchanged, including its witnesses.
+     Current directive: ../../verification/exegesis-i/foundational-acceptance.md#document-identity-and-supersession. -->
+<revision id="ExegesisIFoundationalIdentity" language="Semantica" version="0.3.1-experimental"
+    baseline="71c5b4a01ed5b6a792ee73ca2d2820a8d06d5615">
+  <assertion id="NativeCanonicalRootCompatibility"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity"
+      bearer="concept:DocumentSessionAuthority" modality="observation">
+    <scope>Formerly approved native compatibility and unchanged transitional realisation; superseded as a continuing target requirement by EXEGESIS-I-002. Historical scenario IdentityRealignmentII.LegacyAndCanonicalRoot retains its original executable and evidence scope.</scope>
+    <when>A supported historical divergent image is admitted or a fresh native Document is created by the previously qualified implementation.</when>
+    <ensures>The current implementation uses the envelope owner as canonical external Document identity and locates the native root with the stored owner and root pair. It preserves both fields on ordinary Save and restoration. A fresh seed uses its newly allocated canonical GUID for both owner and root, with coherent local relations. This is descriptive and historically qualified in the original scope.</ensures>
+  </assertion>
+  <assertion id="CanonicalNativeDocumentIdentity"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Approved target native Document representation, superseding the continuing divergent-field compatibility obligation. Construction and qualification pending.</scope>
+    <when>A native Document is created, derived, persisted or a historical nonconforming representation is addressed under a separately authorised transition.</when>
+    <ensures>The canonical Document identity is the identity of its root DocumentBlock. Fresh and derived native Documents use the new canonical GUID in both stored owner and root fields. Migrate historical nonconforming representations where intended identity can be established, or flag them where it cannot. Preserve qualified Block addresses, independent references and actual applicable authority; do not perpetuate a divergent legacy standard merely to preserve disposable development data.</ensures>
+  </assertion>
+  <assertion id="VerifiedNativeSavedEdition"
+      concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:SemanticNonEntailment"
+      bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Stock Cabinet publication and exact reading of derived saved Block editions.</scope>
+    <when>A native save or explicit verified retry offers a file generation for indexing.</when>
+    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads pin the persistent head and addressed rows in one transaction, independently of residency and mutation grants. Known pending newer generations withhold older exact results and can be retried.</ensures>
+  </assertion>
+  <scenario id="IdentityRealignmentII.LegacyAndCanonicalRoot"
+      exercises="assertion:NativeCanonicalRootCompatibility" boundary="identity">
+    <given>Two native Documents with the same root-local and constituent IDs under different owners.</given>
+    <when>Open, save and reopen both, then create a fresh native Document through Loom.</when>
+    <ensures>The existing owner and root pair survive and the new owner equals its new root, with coherent content membership.</ensures>
+  </scenario>
+  <scenario id="IdentityRealignmentII.SavedEditionRecovery"
+      exercises="assertion:VerifiedNativeSavedEdition" boundary="persistence">
+    <given>Two verified native saves with an equal local Text ID and separate qualified descriptors.</given>
+    <when>Refuse one edition build after file acknowledgement, retry the verified generation and supersede a delayed build with a later Save.</when>
+    <ensures>Both owners resolve exactly. Unavailable or stale coverage is separate from file success. The latest verified edition alone supplies current data.</ensures>
+  </scenario>
+</revision>

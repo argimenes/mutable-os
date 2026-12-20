@@ -31,7 +31,8 @@
   <adopt path="revisions/capabilities-ii.xml" />
   <adopt path="revisions/ontogenesis-ii.xml" />
   <adopt path="revisions/loom-i.xml" />
-  <adopt path="revisions/identity-realignment-ii.xml" />
+  <!-- EXEGESIS-I-002 supersedes the continuing legacy compatibility requirement; successor retains historical identities and unchanged saved-edition declarations. -->
+  <adopt path="revisions/exegesis-i-foundational-identity.xml" />
   <adopt path="revisions/transclusion-i.xml" />
   <adopt path="revisions/transclusion-ii.xml" />
   <adopt path="revisions/transclusion-iii.xml" />
