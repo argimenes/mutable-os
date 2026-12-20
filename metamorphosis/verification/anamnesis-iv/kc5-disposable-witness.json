@@ -1,0 +1,468 @@
+{
+  "executor": "Codex Agent",
+  "executableRevision": "d59cd3a80f521384e2f5b4e1c771bdb9ff95ab9b",
+  "node": "v22.12.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "transport": "direct stock Cabinet service bridge; deterministic connection-signal expiry before delivery",
+  "results": [
+    {
+      "mode": "refused",
+      "ordering": [
+        "CARDex retained exact request before host dispatch",
+        "original participation retired before host dispatch",
+        "actual host refused before commitment",
+        "CARDex settled and recovery state inspected while panel live"
+      ],
+      "operationId": "da5ccf22-d681-4a59-9cf0-5109a089d0a6",
+      "originalActor": "a55364f8-c8f6-4b5a-8fd8-5de5ecf06c3a",
+      "expected": null,
+      "requestedFields": {
+        "name": "Synthetic refused",
+        "type": "",
+        "description": ""
+      },
+      "hostRefusal": {
+        "message": "Participation retired. Submit under the current Profile.",
+        "code": "unavailable"
+      },
+      "hostResult": null,
+      "connectionExpired": false,
+      "applicationRetired": false,
+      "status": "Participation retired. Submit under the current Profile.",
+      "recoveryEntries": 0,
+      "sameRequest": false,
+      "retryVisible": false,
+      "abandonVisible": false,
+      "noticeCount": 0,
+      "outcomeAtFence": null,
+      "outcomeAfterPresentation": {
+        "row": null,
+        "receiptLocation": null,
+        "receipt": null,
+        "deliveredActor": null,
+        "entityEvents": 0
+      }
+    },
+    {
+      "mode": "uncertain",
+      "ordering": [
+        "CARDex retained exact request before host dispatch",
+        "actual host returned committed original result",
+        "uncertain rejection while connection and panel live",
+        "CARDex settled and recovery state inspected while panel live"
+      ],
+      "operationId": "950754fb-10c7-449d-b98d-1d4c92d8acc5",
+      "originalActor": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+      "expected": null,
+      "requestedFields": {
+        "name": "Synthetic uncertain",
+        "type": "",
+        "description": ""
+      },
+      "hostRefusal": null,
+      "hostResult": {
+        "id": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+        "cabinet": "71cb0f97-a93a-41d6-b9ad-2759db4d9472",
+        "target": {
+          "cabinet": "71cb0f97-a93a-41d6-b9ad-2759db4d9472",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "db8ff51e-29f9-42b7-9696-a0706478dd0a"
+        },
+        "name": "Synthetic uncertain",
+        "type": "",
+        "description": "",
+        "deleted": false,
+        "aliases": [],
+        "revision": 0,
+        "nameProtected": false,
+        "attribution": {
+          "createdByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+          "createdUtc": "2026-12-20T13:54:47.057Z",
+          "lastUpdatedByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+          "modifiedUtc": "2026-12-20T13:54:47.057Z"
+        },
+        "descriptionProtected": false
+      },
+      "connectionExpired": false,
+      "applicationRetired": false,
+      "status": "Acknowledgement lost",
+      "recoveryEntries": 1,
+      "sameRequest": true,
+      "retryVisible": true,
+      "abandonVisible": true,
+      "noticeCount": 1,
+      "outcomeAtFence": {
+        "row": {
+          "guid": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+          "name": "Synthetic uncertain",
+          "revision": 0
+        },
+        "receiptLocation": "delivered",
+        "receipt": {
+          "version": 2,
+          "kind": "canonical-mutation",
+          "request": "{\"op\":\"create\",\"id\":\"db8ff51e-29f9-42b7-9696-a0706478dd0a\",\"operationId\":\"950754fb-10c7-449d-b98d-1d4c92d8acc5\",\"expected\":null,\"actorGuid\":\"037a107e-8ccd-4ab4-bbf0-318baf71f272\",\"name\":\"Synthetic uncertain\",\"typename\":\"\",\"description\":\"\"}",
+          "result": {
+            "entity": {
+              "id": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+              "name": "Synthetic uncertain",
+              "revision": 0,
+              "deletedUtc": null,
+              "description": "",
+              "typename": "",
+              "attributes": null,
+              "imageRef": null,
+              "createdByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+              "createdUtc": "2026-12-20T13:54:47.057Z",
+              "lastUpdatedByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+              "modifiedUtc": "2026-12-20T13:54:47.057Z",
+              "nameProtected": 0,
+              "descriptionProtected": 0,
+              "displayName": "Synthetic uncertain",
+              "aliases": []
+            }
+          },
+          "timestampUtc": "2026-12-20T13:54:47.057Z",
+          "actorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+          "events": [
+            {
+              "guid": "18ce0c9f-5741-46ae-af3b-16b4282be47c",
+              "recordType": "Actor",
+              "recordGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+              "before": null,
+              "after": {
+                "guid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+                "typename": "Local participant",
+                "name": "Synthetic original Actor",
+                "attributes": {
+                  "origin": "local-declaration@1"
+                },
+                "createdUtc": "2026-12-20T13:54:46.933Z"
+              },
+              "operation": "create"
+            },
+            {
+              "guid": "c659ffa1-f87f-494c-a278-6f0992b39bb7",
+              "recordType": "Entity",
+              "recordGuid": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+              "before": null,
+              "after": {
+                "guid": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+                "typename": "",
+                "name": "Synthetic uncertain",
+                "nameKey": "synthetic uncertain",
+                "description": "",
+                "attributes": null,
+                "recoveryState": "authored",
+                "revision": 0,
+                "createdByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+                "createdUtc": "2026-12-20T13:54:47.057Z",
+                "lastUpdatedByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+                "modifiedUtc": "2026-12-20T13:54:47.057Z",
+                "nameStrata": null,
+                "descriptionDocument": null,
+                "imageRef": null,
+                "deletedUtc": null
+              },
+              "operation": "create"
+            }
+          ]
+        },
+        "deliveredActor": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+        "entityEvents": 1
+      },
+      "outcomeAfterPresentation": {
+        "row": {
+          "guid": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+          "name": "Synthetic uncertain",
+          "revision": 0
+        },
+        "receiptLocation": "delivered",
+        "receipt": {
+          "version": 2,
+          "kind": "canonical-mutation",
+          "request": "{\"op\":\"create\",\"id\":\"db8ff51e-29f9-42b7-9696-a0706478dd0a\",\"operationId\":\"950754fb-10c7-449d-b98d-1d4c92d8acc5\",\"expected\":null,\"actorGuid\":\"037a107e-8ccd-4ab4-bbf0-318baf71f272\",\"name\":\"Synthetic uncertain\",\"typename\":\"\",\"description\":\"\"}",
+          "result": {
+            "entity": {
+              "id": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+              "name": "Synthetic uncertain",
+              "revision": 0,
+              "deletedUtc": null,
+              "description": "",
+              "typename": "",
+              "attributes": null,
+              "imageRef": null,
+              "createdByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+              "createdUtc": "2026-12-20T13:54:47.057Z",
+              "lastUpdatedByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+              "modifiedUtc": "2026-12-20T13:54:47.057Z",
+              "nameProtected": 0,
+              "descriptionProtected": 0,
+              "displayName": "Synthetic uncertain",
+              "aliases": []
+            }
+          },
+          "timestampUtc": "2026-12-20T13:54:47.057Z",
+          "actorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+          "events": [
+            {
+              "guid": "18ce0c9f-5741-46ae-af3b-16b4282be47c",
+              "recordType": "Actor",
+              "recordGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+              "before": null,
+              "after": {
+                "guid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+                "typename": "Local participant",
+                "name": "Synthetic original Actor",
+                "attributes": {
+                  "origin": "local-declaration@1"
+                },
+                "createdUtc": "2026-12-20T13:54:46.933Z"
+              },
+              "operation": "create"
+            },
+            {
+              "guid": "c659ffa1-f87f-494c-a278-6f0992b39bb7",
+              "recordType": "Entity",
+              "recordGuid": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+              "before": null,
+              "after": {
+                "guid": "db8ff51e-29f9-42b7-9696-a0706478dd0a",
+                "typename": "",
+                "name": "Synthetic uncertain",
+                "nameKey": "synthetic uncertain",
+                "description": "",
+                "attributes": null,
+                "recoveryState": "authored",
+                "revision": 0,
+                "createdByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+                "createdUtc": "2026-12-20T13:54:47.057Z",
+                "lastUpdatedByActorGuid": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+                "modifiedUtc": "2026-12-20T13:54:47.057Z",
+                "nameStrata": null,
+                "descriptionDocument": null,
+                "imageRef": null,
+                "deletedUtc": null
+              },
+              "operation": "create"
+            }
+          ]
+        },
+        "deliveredActor": "037a107e-8ccd-4ab4-bbf0-318baf71f272",
+        "entityEvents": 1
+      }
+    },
+    {
+      "mode": "expired",
+      "ordering": [
+        "CARDex retained exact request before host dispatch",
+        "actual host returned committed original result",
+        "connection expired independently before Promise settlement; panel still live",
+        "CARDex settled and recovery state inspected while panel live"
+      ],
+      "operationId": "9f376b61-ac21-43e7-b280-f503b20062d9",
+      "originalActor": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+      "expected": null,
+      "requestedFields": {
+        "name": "Synthetic expired",
+        "type": "",
+        "description": ""
+      },
+      "hostRefusal": null,
+      "hostResult": {
+        "id": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+        "cabinet": "c504afa0-149a-4f1e-a210-8fbaacc5bc24",
+        "target": {
+          "cabinet": "c504afa0-149a-4f1e-a210-8fbaacc5bc24",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "aeea939d-4205-438a-9887-21ad9d7cac1e"
+        },
+        "name": "Synthetic expired",
+        "type": "",
+        "description": "",
+        "deleted": false,
+        "aliases": [],
+        "revision": 0,
+        "nameProtected": false,
+        "attribution": {
+          "createdByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+          "createdUtc": "2026-12-20T13:54:47.200Z",
+          "lastUpdatedByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+          "modifiedUtc": "2026-12-20T13:54:47.200Z"
+        },
+        "descriptionProtected": false
+      },
+      "connectionExpired": true,
+      "applicationRetired": false,
+      "status": "Context capability expired",
+      "recoveryEntries": 0,
+      "sameRequest": false,
+      "retryVisible": false,
+      "abandonVisible": false,
+      "noticeCount": 1,
+      "outcomeAtFence": {
+        "row": {
+          "guid": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+          "name": "Synthetic expired",
+          "revision": 0
+        },
+        "receiptLocation": "delivered",
+        "receipt": {
+          "version": 2,
+          "kind": "canonical-mutation",
+          "request": "{\"op\":\"create\",\"id\":\"aeea939d-4205-438a-9887-21ad9d7cac1e\",\"operationId\":\"9f376b61-ac21-43e7-b280-f503b20062d9\",\"expected\":null,\"actorGuid\":\"e715d790-3594-46aa-8ae7-3e3fe5a6cee1\",\"name\":\"Synthetic expired\",\"typename\":\"\",\"description\":\"\"}",
+          "result": {
+            "entity": {
+              "id": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+              "name": "Synthetic expired",
+              "revision": 0,
+              "deletedUtc": null,
+              "description": "",
+              "typename": "",
+              "attributes": null,
+              "imageRef": null,
+              "createdByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+              "createdUtc": "2026-12-20T13:54:47.200Z",
+              "lastUpdatedByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+              "modifiedUtc": "2026-12-20T13:54:47.200Z",
+              "nameProtected": 0,
+              "descriptionProtected": 0,
+              "displayName": "Synthetic expired",
+              "aliases": []
+            }
+          },
+          "timestampUtc": "2026-12-20T13:54:47.200Z",
+          "actorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+          "events": [
+            {
+              "guid": "d89976cb-e776-4b18-8005-7c37986c6dbb",
+              "recordType": "Actor",
+              "recordGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+              "before": null,
+              "after": {
+                "guid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+                "typename": "Local participant",
+                "name": "Synthetic original Actor",
+                "attributes": {
+                  "origin": "local-declaration@1"
+                },
+                "createdUtc": "2026-12-20T13:54:47.074Z"
+              },
+              "operation": "create"
+            },
+            {
+              "guid": "9dfd7e3a-2ca2-4c5c-89d6-c90c0049213f",
+              "recordType": "Entity",
+              "recordGuid": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+              "before": null,
+              "after": {
+                "guid": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+                "typename": "",
+                "name": "Synthetic expired",
+                "nameKey": "synthetic expired",
+                "description": "",
+                "attributes": null,
+                "recoveryState": "authored",
+                "revision": 0,
+                "createdByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+                "createdUtc": "2026-12-20T13:54:47.200Z",
+                "lastUpdatedByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+                "modifiedUtc": "2026-12-20T13:54:47.200Z",
+                "nameStrata": null,
+                "descriptionDocument": null,
+                "imageRef": null,
+                "deletedUtc": null
+              },
+              "operation": "create"
+            }
+          ]
+        },
+        "deliveredActor": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+        "entityEvents": 1
+      },
+      "outcomeAfterPresentation": {
+        "row": {
+          "guid": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+          "name": "Synthetic expired",
+          "revision": 0
+        },
+        "receiptLocation": "delivered",
+        "receipt": {
+          "version": 2,
+          "kind": "canonical-mutation",
+          "request": "{\"op\":\"create\",\"id\":\"aeea939d-4205-438a-9887-21ad9d7cac1e\",\"operationId\":\"9f376b61-ac21-43e7-b280-f503b20062d9\",\"expected\":null,\"actorGuid\":\"e715d790-3594-46aa-8ae7-3e3fe5a6cee1\",\"name\":\"Synthetic expired\",\"typename\":\"\",\"description\":\"\"}",
+          "result": {
+            "entity": {
+              "id": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+              "name": "Synthetic expired",
+              "revision": 0,
+              "deletedUtc": null,
+              "description": "",
+              "typename": "",
+              "attributes": null,
+              "imageRef": null,
+              "createdByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+              "createdUtc": "2026-12-20T13:54:47.200Z",
+              "lastUpdatedByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+              "modifiedUtc": "2026-12-20T13:54:47.200Z",
+              "nameProtected": 0,
+              "descriptionProtected": 0,
+              "displayName": "Synthetic expired",
+              "aliases": []
+            }
+          },
+          "timestampUtc": "2026-12-20T13:54:47.200Z",
+          "actorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+          "events": [
+            {
+              "guid": "d89976cb-e776-4b18-8005-7c37986c6dbb",
+              "recordType": "Actor",
+              "recordGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+              "before": null,
+              "after": {
+                "guid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+                "typename": "Local participant",
+                "name": "Synthetic original Actor",
+                "attributes": {
+                  "origin": "local-declaration@1"
+                },
+                "createdUtc": "2026-12-20T13:54:47.074Z"
+              },
+              "operation": "create"
+            },
+            {
+              "guid": "9dfd7e3a-2ca2-4c5c-89d6-c90c0049213f",
+              "recordType": "Entity",
+              "recordGuid": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+              "before": null,
+              "after": {
+                "guid": "aeea939d-4205-438a-9887-21ad9d7cac1e",
+                "typename": "",
+                "name": "Synthetic expired",
+                "nameKey": "synthetic expired",
+                "description": "",
+                "attributes": null,
+                "recoveryState": "authored",
+                "revision": 0,
+                "createdByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+                "createdUtc": "2026-12-20T13:54:47.200Z",
+                "lastUpdatedByActorGuid": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+                "modifiedUtc": "2026-12-20T13:54:47.200Z",
+                "nameStrata": null,
+                "descriptionDocument": null,
+                "imageRef": null,
+                "deletedUtc": null
+              },
+              "operation": "create"
+            }
+          ]
+        },
+        "deliveredActor": "e715d790-3594-46aa-8ae7-3e3fe5a6cee1",
+        "entityEvents": 1
+      }
+    }
+  ]
+}
