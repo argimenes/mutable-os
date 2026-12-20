@@ -5,8 +5,14 @@
     <locator ref="anchor:native-index.read-qualified-rows" annotationLine="448" followingLine="449" />
     <locator ref="anchor:native-index.read-demanded-pages" annotationLine="523" followingLine="524" />
   </file>
+  <file path="chrysalis-i/application/commands.mts" baselineBlob="478a4425598fbeae50b7a17b5ae58f464bff0e42" realisationBlob="28e9434287840fd5c53594e03c374429054b656c" executableSourceSha256="bca632df3ee244368b3df15c2133c22e5f9aa4bd8842f80f0c0298523e90ba31">
+    <locator ref="anchor:commands.withdraw-registration" annotationLine="321" followingLine="322" />
+  </file>
   <file path="chrysalis-i/application/document.mts" baselineBlob="41856cc43ff38bf074bb85bb78ffe1c1d0022810" realisationBlob="000926e0c5f926b6a0d6b813f28315f149b977dd" executableSourceSha256="c37a327a68fd689d10bde15ed34c0d42e5be7ff06154f6f63432318715dc8c0c">
     <locator ref="anchor:document.admit-native-image" annotationLine="155" followingLine="156" />
+  </file>
+  <file path="chrysalis-i/application/invocation.mts" baselineBlob="551823d8a631c5339da272d872f0c9c55eb7670f" realisationBlob="df9740fa2527adcecb5e521e400aea384fad6577" executableSourceSha256="3abdb3e7e8af742ae9d11d2fd54ce175c1dae51626b46b09433aebf961f9dfd3">
+    <locator ref="anchor:invocation.capture-contextual-target" annotationLine="31" followingLine="32" />
   </file>
   <file path="chrysalis-i/application/lease.mts" baselineBlob="ea4484af78459d58052b63d875a258094f45a149" realisationBlob="2bdf5813658436b409566ebb12519a92001218ce" executableSourceSha256="3867fcb55968b7cceb49998451b219ab79e7b99f8769e48adbd396099da175de">
     <locator ref="anchor:lease.admit-standoff-participants" annotationLine="169" followingLine="170" />
@@ -86,8 +92,9 @@
   <file path="chrysalis-i/core/workspace-authority.ts" baselineBlob="3d9543ac0baabbb2176ffc3b3dd8674b4dd30fcd" realisationBlob="5342012bdc644f8759e92edbec4706c6a754575e" executableSourceSha256="497c8922e99fa2c042e644be03e4335211ec2bd6124f979f9abfd67f4a89fd64">
     <locator ref="anchor:workspace.create-component-authority" annotationLine="25" followingLine="26" />
   </file>
-  <file path="chrysalis-i/desktop/capabilities.mts" baselineBlob="fc792b72d15fd437ba262c2ba5e9d82334b6fb0e" realisationBlob="36add310f7ea42b831b44ade683f39138d023821" executableSourceSha256="cfd9a1ca705b37679e9630e06646ea29bd1f13d7df899283027e6d882015ccd1">
-    <locator ref="anchor:service.guard-scoped-capability-invocation" annotationLine="447" followingLine="448" />
+  <file path="chrysalis-i/desktop/capabilities.mts" baselineBlob="fc792b72d15fd437ba262c2ba5e9d82334b6fb0e" realisationBlob="0075860d50964619533b94240b0dec9240742ed9" executableSourceSha256="cfd9a1ca705b37679e9630e06646ea29bd1f13d7df899283027e6d882015ccd1">
+    <locator ref="anchor:service.deliver-guarded-result" annotationLine="120" followingLine="121" />
+    <locator ref="anchor:service.guard-scoped-capability-invocation" annotationLine="448" followingLine="449" />
   </file>
   <file path="chrysalis-i/desktop/contracts.mts" baselineBlob="36ffc0e10b858741cde6351292a7c3f751d8c0ba" realisationBlob="931af89e36ca673db002826ddc9e973f133eb5be" executableSourceSha256="c14815e719bed787d7b614c17208475daec80dbc670b206148915afe1fabf50d">
     <locator ref="anchor:sdk.borrow-resident-capability" annotationLine="161" followingLine="162" />

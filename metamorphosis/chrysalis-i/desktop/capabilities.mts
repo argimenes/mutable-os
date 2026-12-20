@@ -117,6 +117,7 @@ function guardOperations(signal: AbortSignal) {
   /** Deliver one result in the requested direction. Preparing a facade, array or
    * diagnostic can execute user code. Check again after preparation, and at Promise
    * settlement. A void notification can finish after retiring itself. */
+  /* <site id="service.deliver-guarded-result" contributes="assertion:ServiceComposedEligibilityOutcomeIntegrity"/> */
   function deliver(value: unknown, convert: (value: unknown) => unknown): unknown {
     if (value instanceof Promise)
       return value.then(
