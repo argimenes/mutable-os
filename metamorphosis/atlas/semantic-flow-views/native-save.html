@@ -272,6 +272,11 @@ main {
   border-color:#b58d4c;
   background:#fffaf0;
 }
+.branch.browser .node[data-step=notice].inactive {
+  background:#f3f3ef;
+  border-color:#a9b6ae;
+  border-style:dashed;
+}
 .branch.browser .node[data-step=notice][aria-current=true] {
   border-color:var(--warn);
   box-shadow:0 0 0 2px #ead1a5;
@@ -496,16 +501,16 @@ main {
 <p class="case-description" id="case-description" aria-live="polite"></p>
 <ul class="casefallback">
 <li><b>Acknowledged Save</b> — Illustrative successful changed-image Save: file receipt, captured checkpoint and independent managed publication; a later eligible CARDex page observes the current saved occurrence.</li>
-<li><b>Index pending / failed</b> — Illustrative accepted native file with incomplete derived coverage: checkpoint can confirm A while later work is deferred. CARDex may honestly show empty partial coverage; a retry can publish only an eligible attempt.</li>
+<li><b>Index pending / failed</b> — Illustrative successful native receipt and arrangement with incomplete derived coverage. Checkpoint A and the visible Saved notice remain reachable after the successful shell writes, even while index publication is pending or fails. CARDex may report empty partial coverage; retry remains separately eligible.</li>
 <li><b>Native refusal</b> — Illustrative stale authority or competing owner/token: refuse before eligible installation; do not acknowledge the proposed capture. An independent reader can inspect whatever valid prior evidence remains.</li>
 <li><b>Uncertain receipt</b> — Illustrative possible installation with missing durability acknowledgement: exact read-back may verify the captured bytes, with a distinct durability qualifier. If unproved, no new checkpoint; retain conflict or uncertainty.</li>
-<li><b>Arrangement failure · DW-050</b> — Illustrative native receipt followed by failed arrangement. A&#x27;s checkpoint stands, even though the current Flint Saved notice is skipped. Separate shell feedback and busy-gate design remain pending.</li>
+<li><b>Arrangement failure · DW-050</b> — Illustrative successful native receipt followed by failed arrangement, with independently successful managed publication. Checkpoint A stands; the current Flint Saved notice is skipped. Managed indexing and eligible CARDex discovery can still proceed. Separate shell feedback and busy-gate design remain pending.</li>
 </ul>
 </section>
 <div class="workspace">
 <section class="map" aria-labelledby="flow-title">
 <h2 id="flow-title">Responsibility and sequence</h2>
-<p class="mapintro">Select a step for authority, data, source and evidence. Arrows indicate dependencies within the selected source journey. The two branches after the handoff can interleave.</p>
+<p class="mapintro">Select a step for authority, data, source and evidence. Highlighted steps belong to the illustrative path; dimmed, dashed steps are outside that illustration. The outline marks the inspected step independently. Arrows show dependencies, and the two branches after the handoff can interleave. No case claims exhaustive execution.</p>
 <div class="band">
 <p class="band-title">Author invocation &amp; native capture</p>
 <div class="sequence"><a class="node" data-step="invoke" href="#step-invoke" aria-controls="step-invoke"><span class="node-owner">Flint · Gateway · native lease</span><strong>Admit manual Save</strong><span class="node-copy">Capture selected client and check action, epoch and revision.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="capture" href="#step-capture" aria-controls="step-capture"><span class="node-owner">Native writer · Resolver</span><strong>Capture revision A</strong><span class="node-copy">Serialize text, roles and Standoff; retain a matching checkpoint.</span></a></div>
@@ -520,7 +525,7 @@ main {
 <section class="band branch browser">
 <h3 class="band-title">Browser &amp; arrangement</h3>
 <div class="sequence"><a class="node" data-step="checkpoint" href="#step-checkpoint" aria-controls="step-checkpoint"><span class="node-owner">Browser · Native writer</span><strong>Confirm checkpoint A</strong><span class="node-copy">Advance matching byte token and saved content; B can remain dirty.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="notice" href="#step-notice" aria-controls="step-notice"><span class="node-owner">Flint · Workspace · Desktop</span><strong>Publish arrangement &amp; notice</strong><span class="node-copy">Current notice waits for shell writes. DW-050 is open.</span></a></div>
-<p class="branch-note">The notice and arrangement coupling is the current DW-050 issue. No wait for SQL publication.</p>
+<p class="branch-note">The current Saved notice follows successful arrangement (DW-050), independently of SQL publication. When the arrangement fails, the notice outcome is not reached.</p>
 </section>
 <section class="band branch">
 <h3 class="band-title">Managed saved edition</h3>
@@ -1042,7 +1047,7 @@ const cases = [
   {
     "id": "pending",
     "title": "Index pending / failed",
-    "desc": "Illustrative accepted native file with incomplete derived coverage: checkpoint can confirm A while later work is deferred. CARDex may honestly show empty partial coverage; a retry can publish only an eligible attempt.",
+    "desc": "Illustrative successful native receipt and arrangement with incomplete derived coverage. Checkpoint A and the visible Saved notice remain reachable after the successful shell writes, even while index publication is pending or fails. CARDex may report empty partial coverage; retry remains separately eligible.",
     "nodes": [
       "invoke",
       "capture",
@@ -1050,6 +1055,7 @@ const cases = [
       "receipt",
       "handoff",
       "checkpoint",
+      "notice",
       "prepare",
       "query",
       "observe"
@@ -1085,7 +1091,7 @@ const cases = [
   {
     "id": "arrangement",
     "title": "Arrangement failure · DW-050",
-    "desc": "Illustrative native receipt followed by failed arrangement. A's checkpoint stands, even though the current Flint Saved notice is skipped. Separate shell feedback and busy-gate design remain pending.",
+    "desc": "Illustrative successful native receipt followed by failed arrangement, with independently successful managed publication. Checkpoint A stands; the current Flint Saved notice is skipped. Managed indexing and eligible CARDex discovery can still proceed. Separate shell feedback and busy-gate design remain pending.",
     "nodes": [
       "invoke",
       "capture",
@@ -1093,7 +1099,10 @@ const cases = [
       "receipt",
       "handoff",
       "checkpoint",
-      "notice"
+      "prepare",
+      "commit",
+      "query",
+      "observe"
     ],
     "start": "notice"
   }
