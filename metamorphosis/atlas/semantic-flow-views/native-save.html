@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Native Save · Semantic Flow View</title><style>
+:root {
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#182c32;
+  background:#f5f4ef;
+  color-scheme:light;
+  --ink:#182c32;
+  --muted:#53676a;
+  --paper:#fffefa;
+  --line:#ced8d2;
+  --teal:#236b62;
+  --accent:#dfece7;
+  --amber:#fff0cf;
+  --warn:#88511b;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+}
+a {
+  color:#175b55;
+  text-decoration-thickness:1px;
+  text-underline-offset:.16em;
+}
+a:hover {
+  color:#0c3b37;
+}
+button {
+  font:inherit;
+}
+button:focus-visible,a:focus-visible,summary:focus-visible {
+  outline:3px solid #b46d28;
+  outline-offset:4px;
+}
+.mast {
+  background:#17383c;
+  color:#fff;
+  padding:29px clamp(20px,4vw,64px) 25px;
+}
+.mast p {
+  margin:0;
+}
+.mast a {
+  color:#d9f6ec;
+}
+.mast h1 {
+  font-size:clamp(2rem,4vw,3.2rem);
+  letter-spacing:-.045em;
+  margin:5px 0 7px;
+  font-weight:680;
+}
+.mast .kicker {
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  color:#acd2c8;
+}
+.mast .sub {
+  max-width:920px;
+  color:#dce8e4;
+  line-height:1.5;
+}
+.pin {
+  margin-top:14px!important;
+  font: .78rem ui-monospace,monospace;
+  overflow-wrap:anywhere;
+}
+main {
+  max-width:1760px;
+  margin:0 auto;
+  padding:20px clamp(14px,3vw,44px) 48px;
+}
+.context {
+  display:flex;
+  gap:18px;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+  font-size:.9rem;
+  line-height:1.4;
+}
+.context span {
+  color:var(--muted);
+}
+.casebar {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:17px 20px;
+  margin-bottom:20px;
+}
+.casebar h2 {
+  font-size:1rem;
+  margin:0 0 10px;
+}
+.case-controls {
+  display:none;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.enhanced .case-controls {
+  display:flex;
+}
+.case-controls button {
+  border:1px solid #c6d1cb;
+  background:#fff;
+  border-radius:7px;
+  padding:9px 11px;
+  color:#264245;
+  cursor:pointer;
+  font-size:.86rem;
+  font-weight:600;
+}
+.case-controls button[aria-pressed=true] {
+  color:white;
+  background:var(--teal);
+  border-color:var(--teal);
+}
+.case-description {
+  display:none;
+  margin:12px 0 0;
+  color:#3b5556;
+  line-height:1.5;
+  font-size:.95rem;
+}
+.enhanced .case-description {
+  display:block;
+}
+.casefallback {
+  margin:4px 0;
+  padding-left:24px;
+  line-height:1.5;
+}
+.enhanced .casefallback {
+  display:none;
+}
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);
+  gap:20px;
+  align-items:start;
+}
+.map {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  min-width:0;
+}
+.map h2 {
+  font-size:1.2rem;
+  margin:0 0 4px;
+}
+.mapintro {
+  font-size:.88rem;
+  color:var(--muted);
+  margin:0 0 15px;
+  line-height:1.5;
+}
+.band {
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:11px;
+  background:#f6f8f4;
+}
+.band-title {
+  font-weight:700;
+  font-size:.81rem;
+  letter-spacing:.03em;
+  margin:0 0 9px;
+  color:#435a5b;
+}
+.sequence {
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+}
+.node {
+  display:flex;
+  flex:1;
+  min-width:0;
+  flex-direction:column;
+  gap:6px;
+  background:#fff;
+  border:1px solid #bccdc4;
+  border-radius:8px;
+  padding:11px 10px;
+  text-decoration:none;
+  color:var(--ink);
+  line-height:1.28;
+  cursor:pointer;
+}
+.node:hover {
+  border-color:#236b62;
+  background:#f0f7f3;
+}
+.node[aria-current=true] {
+  border:2px solid var(--teal);
+  padding:10px 9px;
+  box-shadow:0 0 0 2px #b9ddcf;
+  background:#edf7f0;
+}
+.node strong {
+  font-size:.99rem;
+  letter-spacing:-.01em;
+}
+.node-owner {
+  color:var(--teal);
+  font-size:.68rem;
+  font-weight:660;
+  text-transform:uppercase;
+  letter-spacing:.035em;
+  overflow-wrap:anywhere;
+}
+.node-copy {
+  font-size:.8rem;
+  color:#50666a;
+}
+.node.inactive {
+  background:#f3f3ef;
+  border-style:dashed;
+}
+.node.inactive .node-owner {
+  color:#697774;
+}
+.arrow {
+  align-self:center;
+  color:#54716d;
+  font-size:1.22rem;
+  flex:0 0 auto;
+}
+.down {
+  text-align:center;
+  color:#52706c;
+  font-size:.83rem;
+  padding:6px;
+  line-height:1.45;
+  font-weight:600;
+}
+.branch-head {
+  text-align:center;
+  padding:12px;
+  border:1px dashed #b8c7be;
+  border-radius:8px;
+  margin:10px 0 8px;
+  font-size:.87rem;
+  color:#345652;
+}
+.branches {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.branch {
+  border-left:3px solid #4e847b;
+  background:#f2f7f4;
+}
+.branch .sequence {
+  flex-direction:column;
+}
+.branch .arrow {
+  transform:rotate(90deg);
+}
+.branch.browser {
+  border-left-color:#a77a41;
+}
+.branch.browser .node[data-step=notice] {
+  border-color:#b58d4c;
+  background:#fffaf0;
+}
+.branch.browser .node[data-step=notice].inactive {
+  background:#f3f3ef;
+  border-color:#a9b6ae;
+  border-style:dashed;
+}
+.branch.browser .node[data-step=notice][aria-current=true] {
+  border-color:var(--warn);
+  box-shadow:0 0 0 2px #ead1a5;
+}
+.reader {
+  margin-top:11px;
+  background:#f6f5f9;
+  border-left:3px solid #7d81a6;
+}
+.reader .band-title {
+  color:#5a5874;
+}
+.reader .node-owner {
+  color:#5a5874;
+}
+.branch-note {
+  margin:8px 0 0;
+  font-size:.81rem;
+  line-height:1.45;
+  color:var(--muted);
+}
+.meaning-index {
+  margin-top:16px;
+  border-top:1px solid var(--line);
+  padding-top:13px;
+}
+.meaning-index summary {
+  font-weight:650;
+  cursor:pointer;
+}
+.meaning-index ul {
+  list-style:none;
+  padding:0;
+  margin:14px 0 0;
+}
+.meaning-index li {
+  border-top:1px solid #e2e6e0;
+  padding:8px 0;
+  overflow-wrap:anywhere;
+  font-size:.83rem;
+}
+.step-links {
+  margin-top:3px;
+  color:var(--muted);
+}
+.detail-stack {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
+}
+.detail {
+  padding:20px 22px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.detail[hidden] {
+  display:none;
+}
+.detail-head {
+  border-bottom:1px solid var(--line);
+  padding:0 0 12px;
+  margin-bottom:15px;
+}
+.eyebrow {
+  display:block;
+  color:#37766c;
+  font-size:.75rem;
+  font-weight:700;
+}
+.detail h2 {
+  margin:5px 0 4px;
+  letter-spacing:-.025em;
+  font-size:1.54rem;
+}
+.detail-head p {
+  margin:0;
+  color:var(--muted);
+  font-size:.87rem;
+}
+.detail dt {
+  font-size:.79rem;
+  color:#486766;
+  font-weight:750;
+  margin:10px 0 3px;
+}
+.detail dd {
+  margin:0;
+  font-size:.92rem;
+  line-height:1.48;
+}
+.detail h3 {
+  font-size:.92rem;
+  margin:17px 0 6px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+.detail .links {
+  list-style:none;
+  margin:0;
+  padding:0;
+  color:#19635a;
+  line-height:1.45;
+  font-size:.82rem;
+}
+.links li+li {
+  margin-top:5px;
+}
+.detail p {
+  font-size:.89rem;
+  line-height:1.45;
+}
+.detail-foot {
+  margin-top:16px;
+}
+.warning {
+  background:var(--amber);
+  padding:10px 12px;
+  border-radius:7px;
+  color:var(--warn);
+}
+.footer {
+  margin-top:22px;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+  color:var(--muted);
+  line-height:1.55;
+  font-size:.84rem;
+}
+@media(max-width:1050px) {
+  .workspace {
+    grid-template-columns:1fr;
+  }
+  .detail-stack {
+    scroll-margin-top:12px;
+  }
+  .node-copy {
+    font-size:.85rem;
+  }
+}
+@media(max-width:580px) {
+  main {
+    padding:13px;
+  }
+  .map {
+    padding:12px;
+  }
+  .sequence {
+    flex-direction:column;
+  }
+  .sequence .arrow {
+    transform:rotate(90deg);
+  }
+  .branches {
+    grid-template-columns:1fr;
+  }
+  .node {
+    padding:12px;
+  }
+  .node[aria-current=true] {
+    padding:11px;
+  }
+  .casebar {
+    padding:14px;
+  }
+  .detail {
+    padding:16px;
+  }
+  .mast {
+    padding:22px 18px;
+  }
+  .context {
+    display:block;
+  }
+  .context span {
+    display:block;
+    margin-top:6px;
+  }
+}
+@media print {
+  .case-controls {
+    display:none!important;
+  }
+  .casefallback {
+    display:block!important;
+  }
+  .workspace {
+    display:block;
+  }
+  .detail[hidden] {
+    display:block!important;
+  }
+  .detail {
+    break-inside:avoid;
+    margin:15px 0;
+  }
+  .map {
+    break-inside:avoid;
+  }
+}
+</style></head>
+<body>
+<header class="mast">
+<p class="kicker">Architecture Atlas · Semantic Flow View</p>
+<h1>Native Save to CARDex</h1>
+<p class="sub">Follow one authorised native Save through durable file commitment, an independent saved-edition projection and a scoped CARDex observation.</p>
+<p class="pin">AS-IS source pin · <a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/verification/anamnesis-iii/final-consolidation-acceptance.md">59191a80c9a2dcecb1cfb095fcde21c7045ac9cb</a></p>
+</header>
+<main>
+<div class="context"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read the recovery, dispositions and coverage assessment</a><span>Documentary specimen · interpretative cases only · no product execution</span></div>
+<section class="casebar" aria-labelledby="case-label">
+<h2 id="case-label">Select an illustrative outcome</h2>
+<div class="case-controls" role="group" aria-label="Illustrative cases">
+<button type="button" data-case="success" aria-pressed="false">Acknowledged Save</button>
+<button type="button" data-case="pending" aria-pressed="false">Index pending / failed</button>
+<button type="button" data-case="refused" aria-pressed="false">Native refusal</button>
+<button type="button" data-case="uncertain" aria-pressed="false">Uncertain receipt</button>
+<button type="button" data-case="arrangement" aria-pressed="false">Arrangement failure · DW-050</button>
+</div>
+<p class="case-description" id="case-description" aria-live="polite"></p>
+<ul class="casefallback">
+<li><b>Acknowledged Save</b> — Illustrative successful changed-image Save: file receipt, captured checkpoint and independent managed publication; a later eligible CARDex page observes the current saved occurrence.</li>
+<li><b>Index pending / failed</b> — Illustrative successful native receipt and arrangement with incomplete derived coverage. Checkpoint A and the visible Saved notice remain reachable after the successful shell writes, even while index publication is pending or fails. CARDex may report empty partial coverage; retry remains separately eligible.</li>
+<li><b>Native refusal</b> — Illustrative stale authority or competing owner/token: refuse before eligible installation; do not acknowledge the proposed capture. An independent reader can inspect whatever valid prior evidence remains.</li>
+<li><b>Uncertain receipt</b> — Illustrative possible installation with missing durability acknowledgement: exact read-back may verify the captured bytes, with a distinct durability qualifier. If unproved, no new checkpoint; retain conflict or uncertainty.</li>
+<li><b>Arrangement failure · DW-050</b> — Illustrative successful native receipt followed by failed arrangement, with independently successful managed publication. Checkpoint A stands; the current Flint Saved notice is skipped. Managed indexing and eligible CARDex discovery can still proceed. Separate shell feedback and busy-gate design remain pending.</li>
+</ul>
+</section>
+<div class="workspace">
+<section class="map" aria-labelledby="flow-title">
+<h2 id="flow-title">Responsibility and sequence</h2>
+<p class="mapintro">Select a step for authority, data, source and evidence. Highlighted steps belong to the illustrative path; dimmed, dashed steps are outside that illustration. The outline marks the inspected step independently. Arrows show dependencies, and the two branches after the handoff can interleave. No case claims exhaustive execution.</p>
+<div class="band">
+<p class="band-title">Author invocation &amp; native capture</p>
+<div class="sequence"><a class="node" data-step="invoke" href="#step-invoke" aria-controls="step-invoke"><span class="node-owner">Flint · Gateway · native lease</span><strong>Admit manual Save</strong><span class="node-copy">Capture selected client and check action, epoch and revision.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="capture" href="#step-capture" aria-controls="step-capture"><span class="node-owner">Native writer · Resolver</span><strong>Capture revision A</strong><span class="node-copy">Serialize text, roles and Standoff; retain a matching checkpoint.</span></a></div>
+</div>
+<div class="down">↓ captured image and expected binding token</div>
+<div class="band">
+<p class="band-title">Conditional file commitment · Cabinet / native storage</p>
+<div class="sequence"><a class="node" data-step="stage" href="#step-stage" aria-controls="step-stage"><span class="node-owner">Cabinet · Conditional file binding</span><strong>Stage &amp; compare</strong><span class="node-copy">Flush temporary bytes, compare predecessor and prepare intent.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="receipt" href="#step-receipt" aria-controls="step-receipt"><span class="node-owner">Folder · Native corpus</span><strong>Install &amp; acknowledge</strong><span class="node-copy">Link or rename, sync directory, return actual file token.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="handoff" href="#step-handoff" aria-controls="step-handoff"><span class="node-owner">Native corpus · Scheduler</span><strong>Record pending &amp; offer</strong><span class="node-copy">Synchronous handoff; later publication is independent.</span></a></div>
+</div>
+<div class="branch-head">↓ File outcome and pending handoff establish the two independent continuations ↓</div>
+<div class="branches">
+<section class="band branch browser">
+<h3 class="band-title">Browser &amp; arrangement</h3>
+<div class="sequence"><a class="node" data-step="checkpoint" href="#step-checkpoint" aria-controls="step-checkpoint"><span class="node-owner">Browser · Native writer</span><strong>Confirm checkpoint A</strong><span class="node-copy">Advance matching byte token and saved content; B can remain dirty.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="notice" href="#step-notice" aria-controls="step-notice"><span class="node-owner">Flint · Workspace · Desktop</span><strong>Publish arrangement &amp; notice</strong><span class="node-copy">Current notice waits for shell writes. DW-050 is open.</span></a></div>
+<p class="branch-note">The current Saved notice follows successful arrangement (DW-050), independently of SQL publication. When the arrangement fails, the notice outcome is not reached.</p>
+</section>
+<section class="band branch">
+<h3 class="band-title">Managed saved edition</h3>
+<div class="sequence"><a class="node" data-step="prepare" href="#step-prepare" aria-controls="step-prepare"><span class="node-owner">Managed corpus · Read-only Worker</span><strong>Prepare eligible delta</strong><span class="node-copy">Shared worker compares the captured owner&#x27;s saved edition.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="commit" href="#step-commit" aria-controls="step-commit"><span class="node-owner">Cabinet derived writer</span><strong>Commit &amp; clear matching gap</strong><span class="node-copy">Guarded transaction installs head and affected rows.</span></a></div>
+<p class="branch-note">Work may be deferred, superseded or fail. Current eligibility follows matching gap clearance.</p>
+</section>
+</div>
+<section class="band reader">
+<h3 class="band-title">Independent CARDex request · before or after index work</h3>
+<div class="sequence"><a class="node" data-step="query" href="#step-query" aria-controls="step-query"><span class="node-owner">CARDex · Graph Gateway · Cabinet</span><strong>Request exact Entity &amp; sources</strong><span class="node-copy">Independent qualified page query may run during pending work.</span></a><span class="arrow" aria-hidden="true">→</span><a class="node" data-step="observe" href="#step-observe" aria-controls="step-observe"><span class="node-owner">CARDex occurrence</span><strong>Deliver current observation</strong><span class="node-copy">Render only selected live result, with coverage and source identity.</span></a></div>
+<p class="branch-note">A qualified reader may see partial coverage while the index is pending; after an eligible publication it can observe current membership. Query lifetime is independent of Save.</p>
+</section>
+<details class="meaning-index"><summary>Navigate from approved meaning to source decisions</summary>
+<ul>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1307-L1315">DocumentNegotiationAndLeaseIndependence</a></b>
+<div class="step-links"><a data-step="invoke" href="#step-invoke">Admit manual Save</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L241-L245">ConditionalReplacementAcknowledgement</a></b>
+<div class="step-links"><a data-step="invoke" href="#step-invoke">Admit manual Save</a>, <a data-step="stage" href="#step-stage">Stage &amp; compare</a>, <a data-step="receipt" href="#step-receipt">Install &amp; acknowledge</a>, <a data-step="checkpoint" href="#step-checkpoint">Confirm checkpoint A</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1109-L1125">ReferenceMutabilityContinuity</a></b>
+<div class="step-links"><a data-step="invoke" href="#step-invoke">Admit manual Save</a>, <a data-step="capture" href="#step-capture">Capture revision A</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1923-L1927">NativeCanonicalRootCompatibility</a></b>
+<div class="step-links"><a data-step="capture" href="#step-capture">Capture revision A</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L375-L381">NativeCheckpointAuthority</a></b>
+<div class="step-links"><a data-step="capture" href="#step-capture">Capture revision A</a>, <a data-step="checkpoint" href="#step-checkpoint">Confirm checkpoint A</a>, <a data-step="notice" href="#step-notice">Publish arrangement &amp; notice</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1065-L1086">DocumentReferentialIndependence</a></b>
+<div class="step-links"><a data-step="capture" href="#step-capture">Capture revision A</a>, <a data-step="query" href="#step-query">Request exact Entity &amp; sources</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1983-L1987">VerifiedNativeStandoffSource</a></b>
+<div class="step-links"><a data-step="stage" href="#step-stage">Stage &amp; compare</a>, <a data-step="receipt" href="#step-receipt">Install &amp; acknowledge</a>, <a data-step="handoff" href="#step-handoff">Record pending &amp; offer</a>, <a data-step="prepare" href="#step-prepare">Prepare eligible delta</a>, <a data-step="commit" href="#step-commit">Commit &amp; clear matching gap</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1993-L1997">ManagedNativeIndexEconomy</a></b>
+<div class="step-links"><a data-step="handoff" href="#step-handoff">Record pending &amp; offer</a>, <a data-step="prepare" href="#step-prepare">Prepare eligible delta</a>, <a data-step="commit" href="#step-commit">Commit &amp; clear matching gap</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L2003-L2007">KnownNativePendingRetry</a></b>
+<div class="step-links"><a data-step="handoff" href="#step-handoff">Record pending &amp; offer</a>, <a data-step="prepare" href="#step-prepare">Prepare eligible delta</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L90-L96">WorkspaceBeforeDesktop</a></b>
+<div class="step-links"><a data-step="notice" href="#step-notice">Publish arrangement &amp; notice</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1563-L1569">CardexStandoffWitnessMaintenance</a></b>
+<div class="step-links"><a data-step="commit" href="#step-commit">Commit &amp; clear matching gap</a>, <a data-step="observe" href="#step-observe">Deliver current observation</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1988-L1992">SavedEntityCorpusDiscovery</a></b>
+<div class="step-links"><a data-step="query" href="#step-query">Request exact Entity &amp; sources</a>, <a data-step="observe" href="#step-observe">Deliver current observation</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1299-L1306">GraphGenerationScopedReadCoherence</a></b>
+<div class="step-links"><a data-step="query" href="#step-query">Request exact Entity &amp; sources</a>, <a data-step="observe" href="#step-observe">Deliver current observation</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1199-L1205">GatewayKnowledgeReadCoalescence</a></b>
+<div class="step-links"><a data-step="query" href="#step-query">Request exact Entity &amp; sources</a></div>
+</li>
+<li><b><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1549-L1555">CardexStandoffDualIdentity</a></b>
+<div class="step-links"><a data-step="observe" href="#step-observe">Deliver current observation</a></div>
+</li>
+</ul>
+<p class="branch-note"><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/constitution/principles.md#L170-L183">Cabinet Sovereignty and Primacy of Local Persistence</a> · <a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/ontology/domain-foundations.md#L9-L37">Authored identity and independence</a> · <a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/misunderstandings.xml#L76-L104">MI-006 and MI-007</a> · <a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/verification/anamnesis-i/algorithmica.smp#L47-L55">Algorithmica: ReplayAndSave</a> · <a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/verification/anamnesis-i/algorithmica.smp#L109-L122">Algorithmica: LeaseAndSavedEdition</a></p>
+</details>
+</section>
+<aside class="detail-stack" aria-label="Step detail" id="inspector">
+<section class="detail" id="step-invoke" data-detail="invoke" aria-labelledby="title-invoke">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-invoke">Admit manual Save</h2>
+<p>Flint · Gateway · native lease</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>Toolbar and Mod+s share resource.save. The delivered-client guard and live lease decide eligibility, then the registered Save primitive rechecks action, version and registration.</dd>
+<dt>Effect authority</dt>
+<dd>Native writer&#x27;s root-scoped Save authority. Already delivered client can outlive the negotiation that delivered it; Q01 generic callback design remains pending.</dd>
+<dt>Data and identity</dt>
+<dd>Document owner/root, bound filename, live epoch and current revision. The initial Entity-reference is already authored.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Application pending work and exact tab busy begin; permission refusal occurs before a newly accepted capture.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1307-L1315">DocumentNegotiationAndLeaseIndependence</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L241-L245">ConditionalReplacementAcknowledgement</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1109-L1125">ReferenceMutabilityContinuity</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/providers/flint.mts#L117-L145">S01 · flint.mts 117–145</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/providers/flint-files.mts#L22-L37">N01 · flint-files.mts 22–37</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/document-gateway.mts#L118-L132">N02 · document-gateway.mts 118–132</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/resources.mts#L378-L389">N03 · resources.mts 378–389</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/application/lease.mts#L644-L659">S06 · lease.mts 644–659</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/application/commands.mts#L408-L434">S08 · commands.mts 408–434</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/semantic-authoring.mjs#L10-L48">S14 · semantic-authoring.mjs 10–48</a></li>
+</ul>
+ <h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3f2bc802f8d4ecc0d9523d6a4f9222408a9f26a0/metamorphosis/verification/standoff-persistence-i/candidate.tap">StandoffPersistenceISavedCorpusWitness</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-capture" data-detail="capture" aria-labelledby="title-capture">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-capture">Capture revision A</h2>
+<p>Native writer · Resolver</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>The synchronous explicit capture serializes the current authored native wire and its persistent Property/Segment identities. The owner history checkpoint captures its internal content token; the Resolver pins residency and sends immutable bytes.</dd>
+<dt>Effect authority</dt>
+<dd>Document writer owns authored content and history. Unknown, stale or faulted source may refuse. Geometry and canonical Graph mutation have no authority over native capture.</dd>
+<dt>Data and identity</dt>
+<dd>Owner/root; local Block IDs; Property/Segment IDs and zero-based scalar gaps [start,end); qualified Entity value; A&#x27;s exact bytes and revision; captured writer content token.</dd>
+<dt>Scope and lifetime</dt>
+<dd>A newer edit B can proceed independently, and its dirty state is compared with A&#x27;s eventual checkpoint.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1923-L1927">NativeCanonicalRootCompatibility</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L375-L381">NativeCheckpointAuthority</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1065-L1086">DocumentReferentialIndependence</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1109-L1125">ReferenceMutabilityContinuity</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/resolver.mts#L335-L363">N04 · resolver.mts 335–363</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/document.mts#L200-L228">N05 · document.mts 200–228</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/document.mts#L237-L263">N06 · document.mts 237–263</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/application/standoff-codec.mts#L134-L174">S11 · standoff-codec.mts 134–174</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/core/document.ts#L233-L270">S12 · document.ts 233–270</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/core/document.ts#L337-L359">S13 · document.ts 337–359</a></li>
+</ul>
+ <h3>Related misunderstanding · authoritative correction</h3>
+<p><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/misunderstandings.xml#L76-L93">MI-006 · Array order and authored meaning</a></p>
+<h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/d159b387e34d505531e28b69b0b51c02e442d673/metamorphosis/verification/native-index-persistence-i/qualification.tap">NativeIndexPersistenceI-Candidate</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-stage" data-detail="stage" aria-labelledby="title-stage">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-stage">Stage &amp; compare</h2>
+<p>Cabinet · Conditional file binding</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>Root-scoped transport admits the submitted native image and its providers. Folder adapter writes/syncs private temporary bytes, reserves the file, reads and compares old token and checks the actual predecessor owner. Corpus attempts intent write under reservation, catches its failure, then verifies the root and addressed file.</dd>
+<dt>Effect authority</dt>
+<dd>Native storage authorises actual conditional file installation. The optional index intent is awaited but cannot veto an otherwise eligible Save. Competing owner/token or failed final binding admission refuses.</dd>
+<dt>Data and identity</dt>
+<dd>Expected predecessor token, new hash/token TA, exact filename, owner and attempt ID.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Explicit whole-image file work; root/cabinet admission and per-binding serialization; no general corpus scan.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L241-L245">ConditionalReplacementAcknowledgement</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1983-L1987">VerifiedNativeStandoffSource</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/storage.mjs#L50-L121">N07 · storage.mjs 50–121</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/transport.mjs#L95-L112">N08 · transport.mjs 95–112</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs#L675-L697">N09 · cabinet-service.mjs 675–697</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/folder.mjs#L68-L138">N10 · folder.mjs 68–138</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs#L216-L225">N11 · cabinet-service.mjs 216–225</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L109-L162">N12 · native-corpus.mjs 109–162</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/host/native-corpus.mjs#L45-L107">S15 · native-corpus.mjs 45–107</a></li>
+</ul>
+ <h3>Related misunderstanding · authoritative correction</h3>
+<p><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/misunderstandings.xml#L94-L105">MI-007 · Save and secondary indexing</a></p>
+<h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/d159b387e34d505531e28b69b0b51c02e442d673/metamorphosis/verification/native-index-persistence-i/qualification.tap">NativeIndexPersistenceI-Candidate</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/756eb1c6e0d0adf1275f8075e75549faffec3b5e/metamorphosis/verification/standoff-persistence-i/correction-candidate.tap">StandoffPersistenceIEarlyCoverageRecovery</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-receipt" data-detail="receipt" aria-labelledby="title-receipt">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-receipt">Install &amp; acknowledge</h2>
+<p>Folder · Native corpus</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>An admitted folder replacement installs the staged file and syncs the directory. Normal receipt carries file-and-directory-sync. If install occurred but receipt is unproved, exact read-back may verify-content; unknown or competing bytes preserve the refusal/uncertainty.</dd>
+<dt>Effect authority</dt>
+<dd>The file provider owns receipt. Neither SQL readiness nor a UI notice decides whether the file was installed.</dd>
+<dt>Data and identity</dt>
+<dd>Captured bytes A, actual resulting token TA, durability qualifier. For ordinary success the provider promise settles after required cleanup.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Native file can be durable before browser receives its acknowledgement. Unknown installation is a distinct condition.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L241-L245">ConditionalReplacementAcknowledgement</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1983-L1987">VerifiedNativeStandoffSource</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/storage.mjs#L50-L121">N07 · storage.mjs 50–121</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/folder.mjs#L68-L138">N10 · folder.mjs 68–138</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L109-L162">N12 · native-corpus.mjs 109–162</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/storage.mjs#L101-L129">N37 · storage.mjs 101–129</a></li>
+</ul>
+ <h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/d159b387e34d505531e28b69b0b51c02e442d673/metamorphosis/verification/native-index-persistence-i/qualification.tap">NativeIndexPersistenceI-Candidate</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/0ee39a889af7b39efdbdf31e09c2eb98cedfc102/metamorphosis/verification/standoff-persistence-i/correction-baseline.tap">StandoffPersistenceIEarlyCoverageControl</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/756eb1c6e0d0adf1275f8075e75549faffec3b5e/metamorphosis/verification/standoff-persistence-i/correction-candidate.tap">StandoffPersistenceIEarlyCoverageRecovery</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-handoff" data-detail="handoff" aria-labelledby="title-handoff">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-handoff">Record pending &amp; offer</h2>
+<p>Native corpus · Scheduler</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>The corpus installer remembers the acknowledged generation, returns pending index/unavailable edition, clears installing and offers snapshot in finally. A full scheduler retains metadata or optional durable intent; worker can run later.</dd>
+<dt>Effect authority</dt>
+<dd>Native receipt and captured checkpoint stand regardless of index intent recording or subsequent SQLite publication.</dd>
+<dt>Data and identity</dt>
+<dd>Exact key/owner/attempt ID/TA, parsed image or recoverable named obligation, known gaps.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Browser acknowledgement and worker preparation descend from the same handoff. The source establishes no order between their executions.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1983-L1987">VerifiedNativeStandoffSource</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1993-L1997">ManagedNativeIndexEconomy</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L2003-L2007">KnownNativePendingRetry</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L109-L162">N12 · native-corpus.mjs 109–162</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L164-L234">N13 · native-corpus.mjs 164–234</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L237-L275">N14 · native-corpus.mjs 237–275</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-index-scheduler.mjs#L9-L75">N15 · native-index-scheduler.mjs 9–75</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L19-L21">N35 · native-corpus.mjs 19–21</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/host/native-corpus.mjs#L45-L107">S15 · native-corpus.mjs 45–107</a></li>
+</ul>
+ <h3>Related misunderstanding · authoritative correction</h3>
+<p><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/misunderstandings.xml#L94-L105">MI-007 · Save and secondary indexing</a></p>
+<h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/d159b387e34d505531e28b69b0b51c02e442d673/metamorphosis/verification/native-index-persistence-i/qualification.tap">NativeIndexPersistenceI-Candidate</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/85c7406a565bd1ba4e115634380ca08a1b3e546b/metamorphosis/verification/native-index-persistence-i/retry-qualification.tap">NativeIndexPersistenceI-StaggeredRetryWitness</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-checkpoint" data-detail="checkpoint" aria-labelledby="title-checkpoint">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-checkpoint">Confirm checkpoint A</h2>
+<p>Browser · Native writer</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>The bound writer sets the acknowledged token. The captured checkpoint closure installs a higher confirmed sequence and notifies dirty listeners only if dirty changes. Flint&#x27;s tab label follows that listener.</dd>
+<dt>Effect authority</dt>
+<dd>Native writer&#x27;s checkpoint is the actual confirmed capture, independent of index and arrangement outcomes.</dd>
+<dt>Data and identity</dt>
+<dd>TA file binding token, captured content token and sequence; resident revision B may be newer.</dd>
+<dt>Scope and lifetime</dt>
+<dd>No new content revision or authored mutation. An older acknowledgement cannot overwrite a newer confirmed checkpoint.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L375-L381">NativeCheckpointAuthority</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L241-L245">ConditionalReplacementAcknowledgement</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/resolver.mts#L335-L363">N04 · resolver.mts 335–363</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/application/storage.mjs#L50-L121">N07 · storage.mjs 50–121</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L245-L249">S03 · flint-tabs.mts 245–249</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/core/document.ts#L233-L270">S12 · document.ts 233–270</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/core/document.ts#L337-L359">S13 · document.ts 337–359</a></li>
+</ul>
+ <h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/d159b387e34d505531e28b69b0b51c02e442d673/metamorphosis/verification/native-index-persistence-i/qualification.tap">NativeIndexPersistenceI-Candidate</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-notice" data-detail="notice" aria-labelledby="title-notice">
+ <header class="detail-head"><span class="eyebrow">Open implementation discrepancy · DW-050</span>
+<h2 id="title-notice">Publish arrangement &amp; notice</h2>
+<p>Flint · Workspace · Desktop</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>After resources.save returns, Flint awaits shell.saveLayout. The Cabinet queue captures arrangement and awaits Workspace then Desktop writes. Only then does Saved notice execute. Failure leaves the valid native checkpoint yet skips the notice; busy/close gates extend through the await.</dd>
+<dt>Effect authority</dt>
+<dd>WorkspaceBeforeDesktop governs shell publication. Approved DW-050 requires independent native acknowledgement and meaningful arrangement failure/retry. Current implementation remains nonconformant at outward UI boundary.</dd>
+<dt>Data and identity</dt>
+<dd>Separate arrangement bytes/tokens; native receipt and checkpoint TA are already established.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Unresolved design and qualification; separately approved change must address notice and possibly busy/command gating.</dd>
+</dl>
+<p class="warning"><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/verification/semantica-flow-consolidation-i/commission.smp#L177-L190">Approved independent native Save acknowledgement</a> · <a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/deferred.md#L63">DW-050 (design pending)</a></p>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L90-L96">WorkspaceBeforeDesktop</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L375-L381">NativeCheckpointAuthority</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/providers/flint-files.mts#L22-L37">N01 · flint-files.mts 22–37</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/resources.mts#L378-L389">N03 · resources.mts 378–389</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/cabinet-persistence.mts#L92-L109">N34 · cabinet-persistence.mts 92–109</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L74-L110">S02 · flint-tabs.mts 74–110</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L299-L307">S04 · flint-tabs.mts 299–307</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L373-L376">S05 · flint-tabs.mts 373–376</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/shell.mts#L111-L113">S16 · shell.mts 111–113</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/resources.mts#L283-L293">S17 · resources.mts 283–293</a></li>
+</ul>
+ <h3>Historical evidence · reported scope</h3>
+<p>No scope-matched executed layout-failure witness in this tranche.</p>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-prepare" data-detail="prepare" aria-labelledby="title-prepare">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-prepare">Prepare eligible delta</h2>
+<p>Managed corpus · Read-only Worker</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>Scheduler owns one active and one waiting job; verified scoped store and eligible snapshot or named recovery. Worker compares current owner&#x27;s head, Block text/context, pages/postings, mark fingerprints and relations. It prepares but cannot commit.</dd>
+<dt>Effect authority</dt>
+<dd>Prepared data grants no writer authority. Eligibility, current store and exact attempt are checked again.</dd>
+<dt>Data and identity</dt>
+<dd>Plan TA, previous head, root/owner/profile, changed Block records, text pages, postings, original mark JSON; qualified local Entity ID.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Known pending retry wake and bounded metadata. Whole-image preparation for this affected owner, no ordinary Cabinet scan or fresh throughput claim.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1993-L1997">ManagedNativeIndexEconomy</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1983-L1987">VerifiedNativeStandoffSource</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L2003-L2007">KnownNativePendingRetry</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L164-L234">N13 · native-corpus.mjs 164–234</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L237-L275">N14 · native-corpus.mjs 237–275</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-index-scheduler.mjs#L9-L75">N15 · native-index-scheduler.mjs 9–75</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-index-worker.mjs#L14-L52">N16 · native-index-worker.mjs 14–52</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-index-projection.mjs#L102-L136">N17 · native-index-projection.mjs 102–136</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-index-projection.mjs#L185-L221">N18 · native-index-projection.mjs 185–221</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/saved-standoff.mjs#L30-L72">N19 · saved-standoff.mjs 30–72</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/native-block-index.mjs#L15-L34">N20 · native-block-index.mjs 15–34</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/host/native-corpus.mjs#L45-L107">S15 · native-corpus.mjs 45–107</a></li>
+</ul>
+ <h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/b4da90f5f2f6b32d6e1031b808d35f0caf0fa2c3/metamorphosis/verification/native-index-persistence-i/focused-qualification.tap">NativeIndexPersistenceI-FocusedCorrectionWitness</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/85c7406a565bd1ba4e115634380ca08a1b3e546b/metamorphosis/verification/native-index-persistence-i/retry-baseline.tap">NativeIndexPersistenceI-StaggeredRetryControl</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/85c7406a565bd1ba4e115634380ca08a1b3e546b/metamorphosis/verification/native-index-persistence-i/retry-qualification.tap">NativeIndexPersistenceI-StaggeredRetryWitness</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-commit" data-detail="commit" aria-labelledby="title-commit">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-commit">Commit &amp; clear matching gap</h2>
+<p>Cabinet derived writer</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>The host checks active attempt and qualified store, previous head and competing binding inside one immediate transaction. It commits complete derived head and changed native rows; matching cleanup subsequently clears only that attempt. Superseded or failed work stays partial or unavailable.</dd>
+<dt>Effect authority</dt>
+<dd>Derived index authority extends only to recoverable native projection. Independent canonical Graph and Audit keep their respective authority.</dd>
+<dt>Data and identity</dt>
+<dd>NativeStandoffSource TA; affected native Blocks, FTS/pages/postings, Property and relation rows; no independent Graph mutation.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Read eligibility follows relevant gap clearance, not just the return of transaction commit. Another outstanding gap can still make coverage partial.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1983-L1987">VerifiedNativeStandoffSource</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1993-L1997">ManagedNativeIndexEconomy</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1563-L1569">CardexStandoffWitnessMaintenance</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L164-L234">N13 · native-corpus.mjs 164–234</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/native-block-index.mjs#L15-L34">N20 · native-block-index.mjs 15–34</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/native-block-index.mjs#L36-L121">N21 · native-block-index.mjs 36–121</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L321-L332">N22 · native-corpus.mjs 321–332</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/foundation.mjs#L164-L201">N29 · foundation.mjs 164–201</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/cardex-standoff.mjs#L95-L175">N30 · cardex-standoff.mjs 95–175</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/migrations/mutable/0015-cardex-standoff.sql#L5-L43">N31 · 0015-cardex-standoff.sql 5–43</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/migrations/mutable/0017-native-standoff-source.sql#L1-L37">N32 · 0017-native-standoff-source.sql 1–37</a></li>
+</ul>
+ <h3>Related misunderstanding · authoritative correction</h3>
+<p><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/misunderstandings.xml#L106-L112">MI-008 · Audit history and authorial intent</a></p>
+<h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/d159b387e34d505531e28b69b0b51c02e442d673/metamorphosis/verification/native-index-persistence-i/qualification.tap">NativeIndexPersistenceI-Candidate</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/85c7406a565bd1ba4e115634380ca08a1b3e546b/metamorphosis/verification/native-index-persistence-i/retry-qualification.tap">NativeIndexPersistenceI-StaggeredRetryWitness</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-query" data-detail="query" aria-labelledby="title-query">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-query">Request exact Entity &amp; sources</h2>
+<p>CARDex · Graph Gateway · Cabinet</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>Registered CARDex reader requests exact Entity and saved source page. Graph Gateway keys exact record, page and source separately per activation and authority; native host checks current ticket/root and reads canonical result then managed native/historical page.</dd>
+<dt>Effect authority</dt>
+<dd>Current selected reader authorises scoped observation. Save receipt does not authorise Knowledge writes or guarantee publication; query needs its own eligibility.</dd>
+<dt>Data and identity</dt>
+<dd>Cabinet-qualified Entity, page ordinal, native and historical membership, saved generation TA where available, partial/current/unavailable coverage.</dd>
+<dt>Scope and lifetime</dt>
+<dd>If TA awaiting commit or cleanup, suppress stale affected native rows and give honest coverage even empty. Query can occur before or after managed publication.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1988-L1992">SavedEntityCorpusDiscovery</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1299-L1306">GraphGenerationScopedReadCoherence</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1199-L1205">GatewayKnowledgeReadCoalescence</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1065-L1086">DocumentReferentialIndependence</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/providers/instruments.mts#L167-L200">S18 · instruments.mts 167–200</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/cardex.mjs#L236-L279">S19 · cardex.mjs 236–279</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/graph-gateway.mjs#L218-L250">S21 · graph-gateway.mjs 218–250</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/graph-gateway.mjs#L302-L311">S22 · graph-gateway.mjs 302–311</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs#L64-L85">S23 · persistent-knowledge.mjs 64–85</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs#L229-L237">S24 · cabinet-service.mjs 229–237</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs#L287-L297">S25 · cabinet-service.mjs 287–297</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs#L165-L174">S26 · persistent-knowledge.mjs 165–174</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L321-L332">N22 · native-corpus.mjs 321–332</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L436-L457">N23 · native-corpus.mjs 436–457</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/native-standoff.mjs#L12-L39">N24 · native-standoff.mjs 12–39</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/native-standoff.mjs#L67-L95">N25 · native-standoff.mjs 67–95</a></li>
+</ul>
+ <h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/3f2bc802f8d4ecc0d9523d6a4f9222408a9f26a0/metamorphosis/verification/standoff-persistence-i/candidate.tap">StandoffPersistenceISavedCorpusWitness</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/756eb1c6e0d0adf1275f8075e75549faffec3b5e/metamorphosis/verification/standoff-persistence-i/correction-candidate.tap">StandoffPersistenceIEarlyCoverageRecovery</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/d159b387e34d505531e28b69b0b51c02e442d673/metamorphosis/verification/native-index-persistence-i/qualification.tap">NativeIndexPersistenceI-Candidate</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+<section class="detail" id="step-observe" data-detail="observe" aria-labelledby="title-observe">
+ <header class="detail-head"><span class="eyebrow">AS-IS · source-derived</span>
+<h2 id="title-observe">Deliver current observation</h2>
+<p>CARDex occurrence</p>
+</header>
+ <dl>
+<dt>Actual implementation</dt>
+<dd>Latest query cancels prior interest. Exact current form and Cabinet target guard rendering; the page shows native source and historical row, and partial or unavailable coverage explicitly even when empty.</dd>
+<dt>Effect authority</dt>
+<dd>The reader&#x27;s current observation has no authoring or durability authority. Missing Entity/row or expired observation cannot delete native authored content or independently enrolled Graph associations.</dd>
+<dt>Data and identity</dt>
+<dd>Current returned page, local scalar extent when available, historical coordinate scope and exact saved representation distinction.</dd>
+<dt>Scope and lifetime</dt>
+<dd>Reader may retire independently. Saved publication and native receipt remain established. No live location or exhaustive membership inferred.</dd>
+</dl>
+ <h3>Approved meaning · stable identities</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1988-L1992">SavedEntityCorpusDiscovery</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1549-L1555">CardexStandoffDualIdentity</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1563-L1569">CardexStandoffWitnessMaintenance</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/semantica/assertions.xml#L1299-L1306">GraphGenerationScopedReadCoherence</a></li>
+</ul>
+ <h3>Source decisions · pinned inclusive lines</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/cardex.mjs#L236-L279">S19 · cardex.mjs 236–279</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/59191a80c9a2dcecb1cfb095fcde21c7045ac9cb/metamorphosis/chrysalis-i/mutable/ui.mjs#L69-L85">S20 · ui.mjs 69–85</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/mutable/cardex.mjs#L301-L336">N26 · cardex.mjs 301–336</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L459-L497">N27 · native-corpus.mjs 459–497</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/metamorphosis/chrysalis-i/host/native-corpus.mjs#L24-L43">N28 · native-corpus.mjs 24–43</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/foundation.mjs#L164-L201">N29 · foundation.mjs 164–201</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/3a6713e8707bed0589ae7d901d5377d47cb06a48/src/knowledge-sqlite/cardex-standoff.mjs#L95-L175">N30 · cardex-standoff.mjs 95–175</a></li>
+</ul>
+ <h3>Historical evidence · reported scope</h3>
+<ul class="links">
+<li><a href="https://github.com/argimenes/mutable-os/blob/756eb1c6e0d0adf1275f8075e75549faffec3b5e/metamorphosis/verification/standoff-persistence-i/correction-candidate.tap">StandoffPersistenceIEarlyCoverageRecovery</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/592a0aba5752fdd6af09e23d4fe821e9522d9e2a/metamorphosis/verification/cardex-standoff-i/final-qualification/focused.tap">CardexFQNativeCoherence</a></li>
+<li><a href="https://github.com/argimenes/mutable-os/blob/85c7406a565bd1ba4e115634380ca08a1b3e546b/metamorphosis/verification/native-index-persistence-i/retry-qualification.tap">NativeIndexPersistenceI-StaggeredRetryWitness</a></li>
+</ul>
+<p class="detail-foot"><a href="../../verification/anamnesis-iv/native-save-reconciliation.md">Read full recovery and evidence limits</a></p>
+</section>
+</aside>
+</div>
+<footer class="footer">
+<p>Source and evidence tables are preserved by identity: <a href="../../verification/anamnesis-iv/native-save-source-locators.tsv">IV supplemental source locators</a> · <a href="../../verification/anamnesis-ii/knowledge-graph-locators.tsv">II original source locators</a> · <a href="../../verification/anamnesis-iv/native-save-historical-evidence.tsv">Historical Standoff witnesses</a> · <a href="../../verification/anamnesis-ii/knowledge-graph-historical-evidence.tsv">II historical evidence</a>.</p>
+<p>Glossary: <a href="../../ontology/glossary.md#term-checkpoint">Checkpoint</a> · <a href="../../ontology/glossary.md#term-binding">Binding</a> · <a href="../../ontology/glossary.md#term-text-gap">Scalar gap</a> · <a href="../../ontology/glossary.md#term-witness">Witness</a>. The source and approved meaning records retain their own authority. This view describes one representative journey and its illustrative alternatives.</p>
+</footer>
+</main>
+<script>
+const cases = [
+  {
+    "id": "success",
+    "title": "Acknowledged Save",
+    "desc": "Illustrative successful changed-image Save: file receipt, captured checkpoint and independent managed publication; a later eligible CARDex page observes the current saved occurrence.",
+    "nodes": [
+      "invoke",
+      "capture",
+      "stage",
+      "receipt",
+      "handoff",
+      "checkpoint",
+      "notice",
+      "prepare",
+      "commit",
+      "query",
+      "observe"
+    ],
+    "start": "handoff"
+  },
+  {
+    "id": "pending",
+    "title": "Index pending / failed",
+    "desc": "Illustrative successful native receipt and arrangement with incomplete derived coverage. Checkpoint A and the visible Saved notice remain reachable after the successful shell writes, even while index publication is pending or fails. CARDex may report empty partial coverage; retry remains separately eligible.",
+    "nodes": [
+      "invoke",
+      "capture",
+      "stage",
+      "receipt",
+      "handoff",
+      "checkpoint",
+      "notice",
+      "prepare",
+      "query",
+      "observe"
+    ],
+    "start": "prepare"
+  },
+  {
+    "id": "refused",
+    "title": "Native refusal",
+    "desc": "Illustrative stale authority or competing owner/token: refuse before eligible installation; do not acknowledge the proposed capture. An independent reader can inspect whatever valid prior evidence remains.",
+    "nodes": [
+      "invoke",
+      "capture",
+      "stage",
+      "query",
+      "observe"
+    ],
+    "start": "stage"
+  },
+  {
+    "id": "uncertain",
+    "title": "Uncertain receipt",
+    "desc": "Illustrative possible installation with missing durability acknowledgement: exact read-back may verify the captured bytes, with a distinct durability qualifier. If unproved, no new checkpoint; retain conflict or uncertainty.",
+    "nodes": [
+      "invoke",
+      "capture",
+      "stage",
+      "receipt",
+      "checkpoint"
+    ],
+    "start": "receipt"
+  },
+  {
+    "id": "arrangement",
+    "title": "Arrangement failure · DW-050",
+    "desc": "Illustrative successful native receipt followed by failed arrangement, with independently successful managed publication. Checkpoint A stands; the current Flint Saved notice is skipped. Managed indexing and eligible CARDex discovery can still proceed. Separate shell feedback and busy-gate design remain pending.",
+    "nodes": [
+      "invoke",
+      "capture",
+      "stage",
+      "receipt",
+      "handoff",
+      "checkpoint",
+      "prepare",
+      "commit",
+      "query",
+      "observe"
+    ],
+    "start": "notice"
+  }
+];
+const details = [...document.querySelectorAll('[data-detail]')];
+const controls = [...document.querySelectorAll('[data-step]')];
+let selected = 'handoff';
+function selectStep(id, updateHash = true, focus = false) {
+  const detail = details.find(section => section.dataset.detail === id);
+  if (!detail) return;
+  selected = id;
+  details.forEach(section => section.hidden = section !== detail);
+  controls.forEach(control => {
+    if (control.dataset.step === id) control.setAttribute('aria-current', 'true');
+    else control.removeAttribute('aria-current');
+  });
+  if (updateHash) history.replaceState(null, '', '#step-' + id);
+  if (focus && matchMedia('(max-width: 1050px)').matches) {
+    const heading = detail.querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    detail.scrollIntoView({block:'start'});
+  }
+}
+function selectCase(id, focusStep = true) {
+  const scenario = cases.find(item => item.id === id);
+  if (!scenario) return;
+  document.querySelectorAll('[data-case]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.case === id)));
+  document.querySelector('#case-description').textContent = scenario.desc;
+  document.querySelectorAll('.node').forEach(node => node.classList.toggle('inactive', !scenario.nodes.includes(node.dataset.step)));
+  if (focusStep) selectStep(scenario.start);
+}
+controls.forEach(control => control.addEventListener('click', event => {
+  event.preventDefault();
+  selectStep(control.dataset.step, true, true);
+}));
+document.querySelectorAll('[data-case]').forEach(button => button.addEventListener('click', () => selectCase(button.dataset.case)));
+window.addEventListener('hashchange', () => selectStep(location.hash.replace(/^#step-/, ''), false));
+document.documentElement.classList.add('enhanced');
+selectCase('success', false);
+const initial = location.hash.replace(/^#step-/, '');
+selectStep(details.some(section => section.dataset.detail === initial) ? initial : selected, false);
+</script></body></html>
