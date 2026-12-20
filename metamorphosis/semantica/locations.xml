@@ -331,12 +331,13 @@
     <locator ref="anchor:native-index.admit-derivative-binding" annotationLine="653" followingLine="654" />
     <locator ref="anchor:service.admit-adoption-installation" annotationLine="718" followingLine="719" />
   </file>
-  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="7c22fede6aa7f0559d2380d14546f051eebcb88b" executableSourceSha256="217ec280a5c2166eaf0acdb754070143e9f6183a495c07ee07b75da9e13a158c">
+  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="201d92bc3e12043322b10c2d9195390f2aee8e12" executableSourceSha256="217ec280a5c2166eaf0acdb754070143e9f6183a495c07ee07b75da9e13a158c">
     <locator ref="anchor:inquiry.submit-explicit-entity-search" annotationLine="106" followingLine="107" />
     <locator ref="anchor:cardex.retain-uncertain-operation" annotationLine="194" followingLine="195" />
     <locator ref="anchor:cardex.inspect-current-record" annotationLine="239" followingLine="240" />
-    <locator ref="anchor:cardex.offer-row-context" annotationLine="486" followingLine="487" />
-    <locator ref="anchor:cardex.observe-record" annotationLine="598" followingLine="599" />
+    <locator ref="anchor:cardex.render-saved-source-coverage" annotationLine="313" followingLine="314" />
+    <locator ref="anchor:cardex.offer-row-context" annotationLine="487" followingLine="488" />
+    <locator ref="anchor:cardex.observe-record" annotationLine="599" followingLine="600" />
   </file>
   <file path="chrysalis-i/mutable/document-gateway.mts" realisationBlob="e05059bdfdfa77613ea256b72d431e8281d339df" executableSourceSha256="e57f0b5bbd1f651b68b5841688af03f11c93f813da54a81eb7bb52b49c04cc1b">
     <locator ref="anchor:scry.observe-live-membership" annotationLine="22" followingLine="23" />
