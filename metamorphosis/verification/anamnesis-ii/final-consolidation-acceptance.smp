@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness; #term-source-anchor; #term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANII-FinalConsolidationAcceptance" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-II-003" phase="accepted-three-packet-documentary-consolidation">
+  <semanticate:baseline role="prior-accepted-main" revision="c0e8eed74a69c28c769ac3eac51bd01733cbb791"/>
+  <semanticate:baseline role="accepted-three-packet-documentary-review" revision="40553761d9e682ff56013819053961693dbeced9"/>
+  <semanticate:baseline role="human-approved-marker-only-and-documentary-candidate" revision="1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2"/>
+  <semanticate:baseline role="consolidation-merge-identical-reviewed-tree" revision="20dd5a76444adea5cf69e464bf2313485d3dbd14"/>
+  <semanticate:acknowledgement id="ANII-HumanApprovalIII-ActualDecision" inResponseTo="ANII-FinalHumanApprovalIII">
+    <semanticate:authority>Human Architect, 20 December 2026 Brisbane, explicitly granted final Human Approval III of the bounded candidate for consolidation into main. Direct human reply preserved as given in the following records.</semanticate:authority>
+    <semanticate:record>Human Approval III granted.</semanticate:record>
+    <semanticate:record>Approve revision `1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2` for bounded documentary and marker-only consolidation into `main`.</semanticate:record>
+    <semanticate:record>Preserve Q01 and P01 as pending investigation under ANAMNESIS-II-004.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/acceptance-return.smp" revision="1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/acceptance-validation.md" revision="1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANII-VerifiedThreePacketConsolidation" inResponseTo="ANII-ApprovedCorrespondenceCandidate" disposition="already-satisfied">
+    <semanticate:record>Exact approved candidate merged preserving history. Merge 20dd5a76444adea5cf69e464bf2313485d3dbd14 has parents c0e8eed74a69c28c769ac3eac51bd01733cbb791 and 1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2, tree identical to the reviewed candidate. Existing generator --check and structural validator passed at the merge; 148 concepts, 210 assertions, 335 anchors, 246 scenarios, 246 canonical edges, 255 evidence records, 3203 references. CARDex full marker-stripped source hash 217ec280a5c2166eaf0acdb754070143e9f6183a495c07ee07b75da9e13a158c matches prior main. Adopted canonical records unchanged; P02 and P03 exactly as authorised. Original named Astra artifact digest 8f6427a5a0b91940666bbb0cb4cdce556755c87de89ddc3c8b16e676b71e3776, Q02 comparison addendum, historical evidence and all prior review scopes preserved. General Command Gateway recorded as future proposal, with no current design or construction commission.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/final-consolidation-acceptance.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ANII-Q01-P01-Pending" inResponseTo="ANII-Q01-Held" disposition="investigate">
+    <semanticate:obligation>Preserve Q01 and P01 pending investigation under ANAMNESIS-II-004.</semanticate:obligation>
+    <semanticate:basis>Q01 remains open on the actual callable source-check and permission policy, using the original and current evidence pins and opposing discriminators. P01 is review-only with no marker installed. The separately authorised Astra tranche retains this pending priority. No implicit correction or new requirement follows from consolidation.</semanticate:basis>
+  </semanticate:assessment>
+</semanticate:response>
