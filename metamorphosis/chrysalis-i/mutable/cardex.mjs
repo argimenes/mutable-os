@@ -236,7 +236,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   /** Select exact record details. A superseded form or retired Window cannot
    * publish a late result, including after a participant navigation. When
    * acknowledging a write, keep the outcome visible even if the exact read fails. */
-  /* <site id="cardex.inspect-current-record" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:VerticalAttributedCommitmentContinuity"/> */
+  /* <site id="cardex.inspect-current-record" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:VerticalAttributedCommitmentContinuity assertion:RealignmentInstrumentScopedDelivery"/> */
   function inspectRecord(family, target, acknowledgement = '') {
     if (!mayNavigate()) return;
     membershipScope?.abort();
@@ -310,6 +310,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     const sources = el('section');
     sources.setAttribute('aria-label', 'Saved mentions');
     detail.append(sources);
+    /* <site id="cardex.render-saved-source-coverage" contributes="assertion:SavedEntityCorpusDiscovery"/> */
     function renderPage({ rows, coverage, next }) {
       sources.replaceChildren(el('h4', '', 'Saved mentions'));
       if (coverage === 'current' && !rows.length) sources.append(el('p', '', 'No indexed saved mentions.'));
