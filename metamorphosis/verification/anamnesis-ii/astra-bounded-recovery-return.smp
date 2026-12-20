@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+  id="ANII-Astra-BoundedRecoveryReturn"
+  protocol="Semanticate-IV-draft"
+  from="Astra" to="CodexAgent"
+  inResponseTo="ANAMNESIS-II-001"
+  phase="independent-documentary-recovery-return">
+
+  <semanticate:baseline role="original-independent-probe"
+    revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="verified-accepted-source"
+    revision="c0e8eed74a69c28c769ac3eac51bd01733cbb791"/>
+  <semanticate:baseline role="received-authorised-handoff"
+    revision="c2a76e564e811f5e3d6c240a5bd4647ff16e5dc9"/>
+
+  <semanticate:record>
+    Receipt acknowledged and commencement gate independently verified.
+    Return contains three bounded documentary packets below, for Codex
+    reconciliation and Human Architect review. No canonical adoption,
+    runtime qualification or completion of wider Anamnesis II is claimed.
+  </semanticate:record>
+  <semanticate:record role="packaging-provenance">Packaged by Astra at the Human Architect's explicit request relayed by Sophia (ArchitecturalAssistant). The following CDATA preserves the complete detailed review body from Astra's prior ANII-Astra-BoundedRecoveryReturn, including Markdown links and tables. This packaging adds no research, findings, runtime execution or repository changes. XML well-formedness verification is a packaging check only, not a Semanticate schema or architectural qualification.</semanticate:record>
+  <semanticate:record role="complete-original-review-body"><![CDATA[
+**Provenance and checks**
+
+I read the [commission](https://github.com/argimenes/mutable-os/blob/c2a76e564e811f5e3d6c240a5bd4647ff16e5dc9/metamorphosis/verification/anamnesis-ii/commission.smp), handoff, README and eleven-span locator table. GitHub’s branch endpoint independently returned accepted main `c0e8eed74a69c28c769ac3eac51bd01733cbb791`; I read its [final consolidation acceptance](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/verification/anamnesis-i/final-consolidation-acceptance.md).
+
+I fetched and directly compared all nine distinct implementation files named in the initial locator table against original probe revision `2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85`. Five were exactly equal; `lease.mts`, `resolver.mts`, `folder.mjs` and `native-corpus.mjs` were equal after removing complete source-marker lines. This independently supports reuse of the original probe for these files. I did not reproduce Codex’s complete 26-file fingerprint audit or its SHA-256 calculations.
+
+All source links below use **accepted main**, unless explicitly described as historical evidence. Existing marker names identify partial correspondences; they do not independently prove general behaviour.
+
+**Packet 1 — Acquisition, admission and retirement**
+
+*Descriptive Semanticese:* an eligible acquisition owns its client authority and presentation; the resident Document owns shared mutable state. An invocation must still be admissible at its effect boundary. A captured, admitted Save holds a distinct lifetime claim.
+
+The stock timeline is:
+
+1. [`Flint.acquireTab`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L147-L199) passes the participant grant and presentation callback to `resources.acquire`; mounting follows acquisition and a further participant-lifetime check.
+2. [`resources.acquire`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/resources.mts#L213-L350) reserves before I/O, resolves the native offer/session, rechecks pending authority and Cabinet identity, then installs client cleanup and retirement handling.
+3. [`route.commit/release`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/route-ownership.mts#L111-L181) revalidates restored route identity and acquisition token. A stale release cannot remove a newer acquisition’s occupation. After `markLive`, negotiation cancellation is no longer the pending-acquisition listener; live ownership handles subsequent retirement.
+4. [`Lease.save`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/application/lease.mts#L644-L690) dispatches with the resident epoch/revision. [`commands.dispatch`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/application/commands.mts#L336-L433) checks arguments, permission, expected version and applicability, prepares the operation, then rechecks permission, invocation lifetime, version and the same registration before Save enters the residency operation.
+5. [`Resolver.save`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/application/resolver.mts#L330-L388) captures once and increments a separate pin before queueing storage work. Its `finally` releases that pin.
+
+Discriminating outcomes:
+
+| Case | Observed boundary |
+|---|---|
+| One client closes while a sibling remains | The closing lease becomes unusable; the shared resident need not disappear. |
+| Live resident, expired invocation | The resident’s continued existence does not restore the invocation’s registration, lifetime or expected revision. |
+| Provider preparation changes authority/version | Final command admission refuses before dispatching Save. Permission callbacks themselves are followed by lease-liveness checks in [`createLeaseCommandContext`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/application/lease.mts#L340-L353). |
+| Last dirty client closes directly | `Lease.close()` refuses without explicit discard; it marks the lease expired before cleanup once closing is admitted. |
+| Stock tab close | [`closeTab`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#L282-L316) refuses while the file operation is busy and rechecks the close-decision revision after the asynchronous discard dialogue. |
+| Retirement after Save capture | The queued Save has its own pin. Client retirement is not a demonstrated rollback of already admitted storage work. |
+
+Existing coverage to reuse: `ReserveBeforeIO`, `RestoreRevalidation`, `StaleReleaseIsolation`, `ReleasePolarity`, `DocumentNegotiationAndLeaseIndependence`, and `ConditionalReplacementAcknowledgement`, through the existing anchors shown above. The command revalidation site is a useful **candidate descriptive correspondence**; this return proposes no new marker or assertion.
+
+Independent source witnesses: [`application-authority.test.mjs` L176–275](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/test/application-authority.test.mjs#L176-L275) distinguishes sibling survival, withdrawn registrations, expired leases and changed revisions. I read those test bodies; I did not execute them.
+
+Historical loading acceptance remains at tested executable `48f82f27c5016e001f9880a93f71d0c71907b907`, recorded in the [original-pin acceptance](https://github.com/argimenes/mutable-os/blob/2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85/metamorphosis/verification/native-document-loading-i/acceptance.md). Its 444/445 ms observations are not evidence of repeatable latency improvement.
+
+Cost units: acquisition checks and potential reconstruction; independently retained client wrappers; capture of a complete native image; retained resident/captured bytes while Save is outstanding. No elapsed-time bound follows.
+
+**Packet 2 — Native Save, uncertainty and visible acknowledgement**
+
+*Descriptive Semanticese:* a Document checkpoint identifies captured content; a binding token identifies acknowledged storage state; Workspace and Desktop publication have separate ownership and receipts.
+
+The purpose-first timeline is capture → conditional installation → acknowledge that capture → separately publish arrangement → stock “Saved” notice.
+
+[`captureDocumentForSave`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/application/document.mts#L203-L262) returns serialized content, revision and checkpoint callback together. [`boundFile`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/application/storage.mjs#L50-L128) queues replacement against its acknowledged token.
+
+At the host, [`dispatchFileRequest`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs#L675-L697) admits submitted native bytes and providers. It reuses the predecessor bytes supplied under the folder reservation and refuses replacement by a different Document owner. [`folder.replace`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/host/folder.mjs#L68-L138) stages/syncs the private file, verifies expected predecessor, prepares installation, performs final admission, installs, syncs the directory and cleans up.
+
+The resulting distinctions are substantive:
+
+- **Normal receipt:** update the binding token and acknowledge the captured checkpoint. Later edits are not thereby acknowledged.
+- **Predecessor conflict:** installation refuses; the captured checkpoint does not advance.
+- **Installed but unacknowledged:** provider reports uncertainty; the binding preserves the unconfirmed capture and performs exact-byte read-back.
+- **Matching read-back:** acknowledge that capture with `durability: 'verified-content'`. This is not the normal `file-and-directory-sync` receipt.
+- **Read-back unavailable:** remain uncertain. **Different token:** conflict. **Original token:** permit a later retry without asserting the attempted bytes were installed.
+
+Stock [`Flint.save`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/providers/flint-files.mts#L25-L36) awaits arrangement publication before its notice. [`saveArrangement`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/cabinet-persistence.mts#L94-L111) captures the layout, awaits Workspace Save, then writes Desktop layout. Thus arrangement failure can prevent the notice after native content has already been acknowledged. This confirms existing **DW-050**, which remains design-pending.
+
+Uncertain persistence is distinct from an unexpected failure **while applying a prepared edit**. The latter seals the affected writer; [`core/document.ts`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/core/document.ts#L987-L1029) retains the cause as `installation-failed`. The [application recovery witness](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/test/application-authority.test.mjs#L389-L425) exercises explicit discard and reopening confirmed stored bytes. It does not establish automatic Undo or adequate stock recovery dialogue. **DW-064 remains deferred.**
+
+Reuse existing `NativeCheckpointAuthority`, `ConditionalReplacementAcknowledgement`, `ArrangementPublication` and `WorkspaceBeforeDesktop` correspondences. Costs include full-image capture/write, predecessor read and parsing, synchronization, queued retained images, and exceptional read-back. The [historical temporal account](https://github.com/argimenes/mutable-os/blob/2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85/metamorphosis/verification/semantica-temporal-flow-i/save-to-cardex.md#L40-L57) already distinguishes these costs and measurement boundaries; this review adds no performance result.
+
+**Packet 3 — Derived coverage and independent Knowledge**
+
+*Descriptive Semanticese:* actual file acknowledgement establishes saved native content. It does not establish completed derived publication or comprehensive discovery. A qualified Knowledge response can contain an independently current Graph record and incomplete saved-source coverage.
+
+[`native-corpus.install`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/host/native-corpus.mjs#L110-L162) attempts private intent accounting during file installation, preserves the actual file receipt, records pending derivation and offers publication. The intent attempt is awaited work; failure is non-vetoing for otherwise eligible file installation. This directly accords with [MI-007](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/semantica/misunderstandings.xml#L94-L104).
+
+[`createNativeIndexScheduler`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/host/native-index-scheduler.mjs#L9-L75) has one running job and one waiting slot. Overflow leaves recovery responsibility with durable intent or bounded pending metadata. Preparation uses a read-only worker tied to Cabinet file identity; the running interval includes host commit and cleanup. Asynchronous scheduling therefore means neither zero work nor guaranteed low latency.
+
+[`publish/recoverImage`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/host/native-corpus.mjs#L165-L274) uses the admitted image when eligible, otherwise rereads the named binding with owner/token checks. An already indexed exact head can skip delta preparation. Deferred eligible attempts retain the shared retry wake.
+
+[`commitNativeDocumentDelta`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/src/knowledge-sqlite/native-block-index.mjs#L36-L121) rechecks authority and prior head inside a synchronous transaction, updates one native owner’s head and prepared Block/text/posting/Property/relation changes, then rechecks before returning. These observed native-table operations are not a general transaction over Document, Graph and Audit authority, nor an obligation to retain SQLite in every future implementation.
+
+Read boundaries remain distinct:
+
+| Read | Qualification and limit |
+|---|---|
+| Broad saved Entity discovery | [`readEntity`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/host/native-corpus.mjs#L443-L450) filters known native gaps, retains historical rows and reports partial coverage when needed. Empty partial results do not prove absence. |
+| Addressed saved membership | [L459–487](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/host/native-corpus.mjs#L459-L487) checks owner, root, binding, optional exact token and gap state in one database observation. It scans at most 100 Property records including lookahead, then filters Entity references. This is not “100 matching Entities.” |
+| Graph inspection plus sources | [`cabinet-service`](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs#L290-L296) retains the Graph result separately from saved-source availability. |
+| CARDex presentation | [`inspectRecord` and saved-source paging](https://github.com/argimenes/mutable-os/blob/c0e8eed74a69c28c769ac3eac51bd01733cbb791/metamorphosis/chrysalis-i/mutable/cardex.mjs#L240-L335) reject superseded detail responses and wrong identities/scopes; non-current coverage remains visible with empty rows. |
+
+Existing coverage includes `NativeFileOperationsIndependentOfIndex`, `KnownNativePendingRetry`, `ManagedNativeIndexEconomy`, `SavedEntityCorpusDiscovery` and `VerifiedNativeSavedEdition`. Costs include intent I/O, optional recovery reads, transferred/captured images, worker comparison rows, changed-row/FTS writes, synchronous commit time and demanded read pages. Neither complete recovery after loss of both tracking and index evidence nor maximum transaction duration is established.
+
+The [historical acceptance](https://github.com/argimenes/mutable-os/blob/2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85/metamorphosis/verification/native-index-persistence-i/acceptance.md) identifies tested executable `0951b19be55ee14a484f8ed2b6402c9b40837203`, the reported 50/51 result and independent Claim-detail failure. The older Standoff walkthrough remains evidence for its earlier inventory/publication algorithm. It is not the current algorithm. MI-006 also remains applicable: observed serialization/query ordering does not itself confer authored semantic meaning.
+
+**Disposition and next sequence**
+
+Accept these as **three descriptive recovery candidates for reconciliation**, preserving this Astra return separately from Codex preparation and historical execution evidence. No material executable drift or contradiction blocks the bounded increment.
+
+Recommended next commissions, in dependency order:
+
+1. Remaining command/provider admission and withdrawal, including capability retirement beyond this Save path.
+2. Host service startup, Cabinet activation and capability ownership.
+3. Wider Knowledge/Graph ledger and receipt authority, using the established saved-native boundary.
+4. Workspace membership/restoration and arrangement lifetimes, preserving DW-050.
+
+Do not infer coverage of these families from the current packets. III/IV, new access layers, negative-knowledge engineering and deferred recovery implementation remain outside this return.
+
+Actual effort: one bounded connector-based documentary pass in this continuation; **17 implementation files retrieved, with selected relevant spans inspected**, two test-source files inspected selectively, nine source-file comparisons, and the stated commission/acceptance/register documents consulted. No reliable elapsed-duration record was collected. No repository files were written, no branch was changed, and no generator, validator, tests or benchmarks were run. Reported historical checks remain attributed to their original records.
+]]></semanticate:record>
+</semanticate:response>

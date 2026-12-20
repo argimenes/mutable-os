@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: ../../ontology/glossary.md#term-witness, #term-source-anchor, #term-invocation and #term-content-token. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="ANII-DocumentaryReconciliationReturn" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" inResponseTo="ANAMNESIS-II-002" phase="bounded-documentary-review">
+  <semanticate:baseline role="accepted-main" revision="c0e8eed74a69c28c769ac3eac51bd01733cbb791"/>
+  <semanticate:baseline role="original-probe" revision="2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85"/>
+  <semanticate:baseline role="authorised-handoff" revision="c2a76e564e811f5e3d6c240a5bd4647ff16e5dc9"/>
+  <semanticate:acknowledgement id="ANII-DocumentaryAuthority" inResponseTo="ANAMNESIS-II-002">
+    <semanticate:authority>Human Architect forwarded the commission and independent Astra return and requested execution on 20 December 2026 Brisbane. The authorised increment is documentary preservation, source/evidence verification, reconciliation and proposal for review on the isolated review branch. The accepted source, canonical registers, runtime and prior evidence remain under their existing authorities.</semanticate:authority>
+    <semanticate:record>Astra return SHA-256 8f6427a5a0b91940666bbb0cb4cdce556755c87de89ddc3c8b16e676b71e3776. Actual bytes preserved; separate commission digest 881349bdc0c02b38edf3c9075e3e3d79fbd29fefa0235fa3104e84b719013ff6. The attributed independent Astra and Sophia scope, supplemental Codex observations and source identity records resolve independently. Entry branch tips matched accepted main and authorised preparation exactly.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/astra-bounded-recovery-return.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/reconciliation-commission.smp"/>
+  </semanticate:acknowledgement>
+  <semanticate:assessment id="ANII-ExistingAuthority" inResponseTo="ANII-ReconcileAgainstAdoptedKnowledge" disposition="already-satisfied">
+    <semanticate:obligation>Reconcile the three packets against existing authority and source correspondences.</semanticate:obligation>
+    <semanticate:basis>Existing route, client, command, conditional replacement, capture, derived coverage and independent Knowledge obligations account for the principal distinctions. ANII.O01–O25 record scoped dispositions; reuse prior Anamnesis I, Atlas and Temporal Flow algorithms, Native Loading and Native Index accepted evidence at the actual executable pins. NativeFileOperationsIndependentOfIndex concerns load and Save As; ordinary Save independence is stated by VerifiedNativeStandoffSource and MI-007. Historical Native Index run remains 50/51 with separate baseline Claim-detail failure. No new assertion is proposed.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/correspondences.tsv"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/reconciliation.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ANII-Q01" inResponseTo="ANII-ReconcileAgainstAdoptedKnowledge" disposition="investigate">
+    <semanticate:obligation>Resolve the actual callable source-check contract and final grant order within independently authorised command-catalogue recovery.</semanticate:obligation>
+    <semanticate:basis>At accepted foundation c64c472f60e104fa613360e9fe9a8880f328c4b5 current() preceded the final permission check. The fdc88afaac54feed1201f2fb4b3c38d6aa402365 source moved it after permission to revalidate an independently owned source. At current A the public comments still describe the earlier order. The platform signal case has its separate final lifetime guarantee. A callable that changes only permission after permission returns, while leaving lease, epoch, revision and registration intact, is a plausible unqualified case. Simply restoring the earlier order could miss source change during authorization. Preserve both source pins and evidence; establish allowed callable effects and actual policy before inferring implementation changes. Ask the Human Architect whether to include this narrow discrimination in the next catalogue tranche. No new normative assertion or behavioral defect finding is adopted.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/reconciliation.md"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="ANII-Q02" inResponseTo="ANII-PreserveAstraReturn" disposition="investigate">
+    <semanticate:obligation>Disposition the mismatch in reported exact comparison counts and scope of the indirectly identified second test-source file.</semanticate:obligation>
+    <semanticate:basis>All eleven exact probe and current corresponding spans verify; nine files match after stripping complete marker lines. Six are byte-identical and three only marker-stripped identical; Astra reported five and four respectively. Native-corpus.mjs has the identical Git blob 52acff244aa34c14735b597e62c9f69df19f2ae3 at both pins. The original report's 17 explicit implementation paths resolve; the second reported test-source file lacks a directly attributed exact span. Codex separately located and read the Standoff and I4 test source, with that separate attribution. Request acceptance of the comparison addendum and further exact witness only if material to later review. No executable drift at the pinned comparisons.</semanticate:basis>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/return-locators.tsv"/>
+  </semanticate:assessment>
+  <semanticate:proposal id="ANII-ProposedSourceRoles" inResponseTo="ANII-ReconcileAgainstAdoptedKnowledge">
+    <semanticate:record>ANII.P01 proposes a partial contributes link from the native command admission decision to concept:DocumentSessionAuthority, with Q01's limit. ANII.P02 proposes adding contributes assertion:RealignmentInstrumentScopedDelivery to existing anchor:cardex.inspect-current-record for scoped detail intent. ANII.P03 proposes contributes assertion:SavedEntityCorpusDiscovery at the exact visible saved coverage decision. The existing checks role for stale-route release and declares role for retrieved descriptor retain their existing scope. No proposed new assertion, marker grammar, or installation.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/proposed-correspondences.tsv"/>
+  </semanticate:proposal>
+  <semanticate:assessment id="ANII-DeferredAndPilot" inResponseTo="ANII-ReconcileAgainstAdoptedKnowledge" disposition="deferred">
+    <semanticate:obligation>Retain separately governed deferred work and engineering pilot authority.</semanticate:obligation>
+    <semanticate:basis>DW-050 approved outcome with design pending; DW-064 separate applied-edit failure recovery investigation; DW-037 and DW-046 retain scope and DW-038 fulfilled in its commissioned control. MI-006 and MI-007 corrections applied as documentary interpretations. Negative-knowledge discovery pilot remains for future authorised substantive work. Conversations pending curated material. No implementation or pilot started.</semanticate:basis>
+  </semanticate:assessment>
+  <semanticate:review-request id="ANII-HumanDocumentaryReview" inResponseTo="ANAMNESIS-II-002">
+    <semanticate:record>Review the documentary candidate, the two questions and three proposed partial correspondences. The exact pushed review commit is supplied with this return. Existing structural checks and scoped exact locator verification are recorded in validation.md. No approval of canonical changes, source-marker installation, runtime implementation, qualification or merge is inferred from review delivery.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/anamnesis-ii/validation.md"/>
+    <semanticate:record>Recommended next independently approved increment: remaining command/provider catalogue admission and withdrawal with one representative caller and adverse lifetime discriminator, incorporating Q01 only upon disposition. Subsequent separate tranches can address host/Cabinet activation and resource lifecycle, independent Knowledge/Graph ledger and receipts, Workspace membership and arrangement restoration. III and IV remain later proposals; no automatic continuation.</semanticate:record>
+  </semanticate:review-request>
+</semanticate:response>
