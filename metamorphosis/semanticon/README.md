@@ -12,7 +12,7 @@ The foreseeable materialisation is Mutable's current Node.js, TypeScript, SolidJ
 
 | Architectural home | Status and current entrance |
 | --- | --- |
-| Persistence · Native Save | [Intent and shared dependencies](persistence/native-save/intent.md), [formal contract](persistence/native-save/contract.xml), [behaviour](persistence/native-save/behaviour.alg.md), [discriminating scenarios](persistence/native-save/scenarios.md). First structural integration candidate, pending independent review and Human Approval III. Existing approved meanings preserved. |
+| Persistence · Native Save | [Intent and shared dependencies](persistence/native-save/intent.md), [formal contract](persistence/native-save/contract.xml), [behaviour](persistence/native-save/behaviour.alg.md), [discriminating scenarios](persistence/native-save/scenarios.md). First accepted structural integration, with governing order of captures/replacements clarified in [I-002 acceptance](../verification/semanticon-integration-i/acceptance.md). Existing approved meanings preserved. |
 
 The module's directory gives an architectural authoring home. Ownership, composition, permissions, membership and lifetimes follow the existing semantic relations and domain contracts. A module may consume several independently governed capabilities. Follow those relationships to their authoritative homes.
 

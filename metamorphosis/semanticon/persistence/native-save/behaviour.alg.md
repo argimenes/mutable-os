@@ -1,6 +1,6 @@
 # Native Save · Algorithmica
 
-Status: maintained architectural expression of approved meaning. Materialisation notes describe the selected current implementation. Structural candidate under review. See [intent and applicable contracts](intent.md), [NativeCheckpointAuthority](contract.xml#NativeCheckpointAuthority) and [scenarios](scenarios.md).
+Status: maintained architectural expression of approved meaning. Materialisation notes describe the selected current implementation. Accepted structural placement and ordering clarification under [Integration I-002](../../../verification/semanticon-integration-i/acceptance.md). See [intent and applicable contracts](intent.md), [NativeCheckpointAuthority](contract.xml#NativeCheckpointAuthority) and [scenarios](scenarios.md).
 
 ## Authoritative and derived state
 
@@ -20,8 +20,10 @@ Submit explicit Save(D, eligible native lease, K)
   obtain immutable authored image A and exact checkpoint for A from coherent D
   retain applicable in-flight native operation pin
 
-Conditional replacement(K, acknowledged predecessor T, A)
-  reconcile any earlier unresolved replacement for K through its existing contract
+Conditional replacement(K, A)
+  coordinate successive attempts for the same binding K
+  reconcile any earlier unresolved replacement for K through its existing contract before admitting the next replacement
+  obtain the then-current acknowledged predecessor T (or admitted absence)
   prepare native image, conditionally verify actual predecessor and owner/binding
   retain economical secondary publication intent where possible
     failure of secondary bookkeeping leaves independent coverage incomplete
@@ -41,7 +43,9 @@ Receipt for A
       no advancement without eligible evidence
 
 On confirmed outcome A
-  advance confirmed binding token and captured checkpoint, in acknowledgement order
+  update the authoritative binding token consistently with the admitted replacement order
+  acknowledge A’s exact captured checkpoint only if it is newer than the last confirmed capture
+  ignore an older or already confirmed completion for checkpoint advancement
   dirty(D) = currentContentIdentity(D) differs from acknowledgedContentIdentity(D)
   independently convey native Save acknowledgement to eligible caller
   release operation pin according to its owning contract
@@ -59,7 +63,7 @@ On confirmed outcome A
     report their separate acknowledgement/failure and applicable retry
 ~~~
 
-A definitive refusal installs no new acknowledged checkpoint. A successful write can precede an ineligible or lost acknowledgement. Exact read-back establishes the captured bytes at the read boundary and is distinct from a stronger complete durability receipt. The binding's accepted predecessor and conflicting token rules determine retry eligibility. No duplicate or unconditional overwrite follows from uncertainty. The Document's actual checkpoint refers to the successful capture even when a newer edit is pending. A later independent domain effect can legitimately change stored or derived state.
+A definitive refusal installs no new acknowledged checkpoint. A successful write can precede an ineligible or lost acknowledgement. Exact read-back establishes the captured bytes at the read boundary and is distinct from a stronger complete durability receipt. The binding's then-current acknowledged predecessor and conflicting token rules determine retry eligibility. Successive replacements of one bound file follow the owning authority’s admitted replacement order; confirmation identifies the exact capture. A delayed older completion cannot regress a newer confirmed checkpoint. This order follows admitted replacement and capture identities, independently of numerical storage tokens, publication revisions or array positions. A genuinely later capture can restore earlier content through Undo and be acknowledged. No duplicate or unconditional overwrite follows from uncertainty. The Document's actual checkpoint refers to the successful capture even when a newer edit is pending. A later independent domain effect can legitimately change stored or derived state.
 
 Receipt and derived work share the actual acknowledged file outcome as a premise, with separate output eligibility. Index preparation and caller receipt delivery have no prescribed total order after the authoritative file acknowledgement. An older derived attempt must never be represented as the newer current generation; known incomplete coverage is disclosed even if a query yields no rows. Arrangement can fail while Save succeeds. Authorial native references survive independent Graph changes. Current Knowledge reads and future outcome recovery remain independently admitted.
 

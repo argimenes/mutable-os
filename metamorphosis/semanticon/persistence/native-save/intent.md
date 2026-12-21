@@ -1,6 +1,6 @@
 # Native Save · Intent and architectural boundary
 
-Status: existing approved architectural meaning, with formal placement proposed under SEMANTICON-INTEGRATION-I-001. Source placement becomes main authority after independent review and Human Approval III. Accepted post-I-005 baseline `2941fdec10267c1e75cc52a7ee472ab2dbd40643`. [I-006 acceptance](../../../verification/exegesis-i/persistence-recovery/acceptance.md)
+Status: approved architectural meaning and maintained formal placement, accepted under [SEMANTICON-INTEGRATION-I-002](../../../verification/semanticon-integration-i/acceptance.md) after independent review and Human Approval III. Accepted post-I-005 baseline `2941fdec10267c1e75cc52a7ee472ab2dbd40643`. [I-006 acceptance](../../../verification/exegesis-i/persistence-recovery/acceptance.md)
 
 ## Purpose and scope
 
