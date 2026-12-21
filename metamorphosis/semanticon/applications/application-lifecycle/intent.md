@@ -1,6 +1,6 @@
 # Application lifecycle · Identity, meaningful state and authority
 
-Status: approved existing architectural meaning through EXEGESIS-I-008; maintained formal placement proposed under SEMANTICON-INTEGRATION-I-005. [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [scenarios](scenarios.md). Accepted main `c9b83358f76d5aaf6d849d889b4917152b9bd0e4`.
+Status: approved existing architectural meaning through EXEGESIS-I-008; maintained formal placement accepted under [SEMANTICON-INTEGRATION-I-006](../../../verification/semanticon-integration-i-005/acceptance.md). [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [scenarios](scenarios.md). Prior accepted main `c9b83358f76d5aaf6d849d889b4917152b9bd0e4`.
 
 ## Enduring scope
 

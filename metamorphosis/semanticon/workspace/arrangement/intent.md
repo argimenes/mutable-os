@@ -1,6 +1,6 @@
 # Workspace arrangement · Context, restoration and publication
 
-Status: approved existing architecture through EXEGESIS-I-008; maintained declaration placement proposed under SEMANTICON-INTEGRATION-I-005. [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [cases](scenarios.md). Accepted baseline `c9b83358f76d5aaf6d849d889b4917152b9bd0e4`.
+Status: approved existing architecture through EXEGESIS-I-008; maintained declaration placement accepted under [SEMANTICON-INTEGRATION-I-006](../../../verification/semanticon-integration-i-005/acceptance.md). [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [cases](scenarios.md). Prior accepted baseline `c9b83358f76d5aaf6d849d889b4917152b9bd0e4`.
 
 ## Intent and division of authority
 

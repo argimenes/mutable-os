@@ -1,6 +1,6 @@
 # Workspace resource routes · Membership, acquisition and retirement
 
-Status: approved existing architectural meaning through EXEGESIS-I-008, including the resolved WorkspaceRemovalOrder requirement; maintained source placement proposed under SEMANTICON-INTEGRATION-I-005. [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [cases](scenarios.md). Accepted main `c9b83358f76d5aaf6d849d889b4917152b9bd0e4`.
+Status: approved existing architectural meaning through EXEGESIS-I-008, including the resolved WorkspaceRemovalOrder requirement; maintained source placement accepted under [SEMANTICON-INTEGRATION-I-006](../../../verification/semanticon-integration-i-005/acceptance.md). [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [cases](scenarios.md). Prior accepted main `c9b83358f76d5aaf6d849d889b4917152b9bd0e4`.
 
 ## Enduring authority and identity
 
