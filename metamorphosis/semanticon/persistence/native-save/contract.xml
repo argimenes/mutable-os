@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Checkpoint: ../../../ontology/glossary.md#term-checkpoint.
+     Binding: ../../../ontology/glossary.md#term-binding.
+     Structural transfer only, SEMANTICON-INTEGRATION-I-001.
+     Historical declaration: ../../../semantica/revisions/persistence-i.xml#NativeCheckpointAuthority.
+     Shared governing contracts remain at their respective active origins; see intent.md. -->
+<revision id="SemanticonIntegrationINativeSave" language="Semantica" version="0.3.1-experimental" baseline="2941fdec10267c1e75cc52a7ee472ab2dbd40643">
+  <assertion id="NativeCheckpointAuthority" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ResourceService" modality="requirement">
+    <scope>Authored native Documents and their relationship to persistent Knowledge.</scope>
+    <when>A Knowledge record changes or a Document reaches an acknowledged Save checkpoint.</when>
+    <ensures>Preserve the existing Document writer, conditional Save and acknowledged file checkpoint contracts.</ensures>
+    <ensures>Knowledge mutation does not implicitly save, rewrite or replace an authored Document.</ensures>
+    <ensures>Derived passage indexes possess no canonical Document mutation authority.</ensures>
+  </assertion>
+</revision>

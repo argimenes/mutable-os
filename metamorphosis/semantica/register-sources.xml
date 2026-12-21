@@ -2,6 +2,8 @@
 <!-- Glossary. Scenario: ../ontology/glossary.md#term-architectural-scenario. -->
 <registerSources version="0.3" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
   <legacy path="assertions-legacy.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-001 transfers NativeCheckpointAuthority to its enduring Save module. -->
+  <adopt path="../semanticon/persistence/native-save/contract.xml" />
   <!-- EXEGESIS-I-006 migrates the two superseded Persistence I assertions from the active legacy inventory. -->
   <adopt path="revisions/exegesis-i-knowledge-commitment.xml" />
   <!-- EXEGESIS-I-006 supersedes CoherentKnowledgeRecoveryPoint; EXEGESIS-I-004 UncertainMutationContinuity remains exact. Both earlier revisions and historical witnesses remain intact. -->

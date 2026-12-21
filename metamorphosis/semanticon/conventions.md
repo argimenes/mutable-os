@@ -1,0 +1,45 @@
+# Semanticon authoring and realisation conventions
+
+These lightweight conventions carry forward the earlier approved [authoring conventions](https://github.com/argimenes/mutable-os/blob/345410a91da67182234eaaaf89ff67ab6e26a2be/metamorphosis/semanticon/conventions.md) and [realisation method](https://github.com/argimenes/mutable-os/blob/345410a91da67182234eaaaf89ff67ab6e26a2be/metamorphosis/semanticon/workflow/realisation.md), reconciled with the [architectural lifecycle](../constitution/semantica.md) and the current integration commission.
+
+## Author at the nearest meaningful capability
+
+Give enduring architectural concerns their natural home. A reusable editorial capability belongs with the editor; a particular Instrument owns its additional interaction and lifetime. Use only files needed by the actual work.
+
+| File | Purpose |
+| --- | --- |
+| `intent.md` | Enduring meaning, responsibilities, examples, questions and decisions. |
+| `contract.xml` | Actual formal Semantica declarations or an explicit reference to shared governing contracts. Adopt through the existing revision mechanism. |
+| `behaviour.alg.md` | Algorithmica for consequential procedural, temporal, computational or relational meaning, including units, owners and bounded work. |
+| `presentation.stx` | Semantex where sufficiently established interface or interaction semantics need expression. |
+| `scenarios.md` | Discriminating cases and linked actual evidence. Qualification has its own gate. |
+
+Use prose, XML, Algorithmica or Semantex according to meaning. An S-expression can express a useful relation or computation where it improves clarity. Compose with shared definitions, explicit dependencies and existing standoff relationships. Directory membership conveys navigation and authoring placement.
+
+Maintain one active formal expression per stable ID. Use the [adopted-source manifest](../semantica/register-sources.xml) and generated indexes. Reuse or relocate a declaration with its meaning intact. Preserve original source and evidence pins when adopting a successor or transferring source. Review semantic deltas separately from structural changes.
+
+## Make intent, authority and evidence inspectable
+
+State actual approval and scope. The earlier optional authoring markers remain available where helpful: REQUIRE for intended obligation, PROPOSE for a candidate, ASSUME for an unestablished premise, DELEGATE for a bounded choice, INVESTIGATE for a specific unknown, QUESTION/ANSWER for dialogue, DECISION for the actual human disposition, and SCENARIO for a discriminating case. Local IDs are useful when a reference requires them; established canonical IDs retain authority. Proportionate prose conveys the same distinctions.
+
+Architecture can describe enduring semantic responsibility and consequential computation while allowing implementation-specific representations and policies. Link actual code and evidence at their own revisions. A historical observation can inform the next change; any new behavioural claim requires its own authorised qualification. Keep design gaps and deferred issues discoverable.
+
+## Work from Architectural Code to realisation and back
+
+Architectural Code expresses intent, contracts, behaviour, presentation and correspondence. Source Code realises them in a concrete language. Object Code is the applicable translated or built representation, where the technology uses one. Executing Code supplies observations from a particular admitted environment. Existing locations, relationships and evidence bind these in both directions.
+
+1. The Human Architect and architectural assistant clarify meaning and resolve consequential uncertainty; record actual authorial dispositions.
+2. The agent reconciles with existing architecture and evidence, then proposes only consequential design choices and economical algorithms under the existing review gates.
+3. With design and construction authority, realise the approved architecture in the current stack. Explicit qualification authority governs behavioural checks. Record actual implementation and evidence at their pins.
+4. Human Approval III accepts the reviewed result before authorised consolidation. Update the single maintained architectural source with approved deltas.
+
+A separately authorised exploratory realisation may use a narrow disposable runnable specimen, with its question, substitutions, provenance, execution scope and observations recorded. Existing Ephemeral Cells, Inline Scry and ELW experiments remain at their own pins. Prototypes can explore a question using appropriate existing capabilities; their observations do not confer production adoption. Reserve tooling, formalisation or testing effort for demonstrated needs.
+
+Use brief reference-bearing Semantications where practical, with architecture maintained in its enduring home. The existing [Semanticate gates](../semanticate/README.md) and [human legibility standard](../constitution/human-legibility.md) continue to govern.
+
+## Glossary
+
+- [Revision](../ontology/glossary.md#term-revision) — an identifiable architectural or authored state.
+- [Capability](../ontology/glossary.md#term-capability) — an operation contract with applicable authority.
+- [Provisional realisation](../semantica/entities.xml#ProvisionalRealisation) — scoped exploration with separately governed adoption.
+- [Witness](../ontology/glossary.md#term-witness) — evidence tied to a particular execution or source observation.
