@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Commit: ../../ontology/glossary.md#term-commit; Cabinet: ../../ontology/glossary.md#concept-cabinet.
+     EXEGESIS-I-006 supersedes only two previously legacy-adopted Persistence I declarations.
+     Original persistence-i.xml remains historical. See ../../verification/exegesis-i/persistence-recovery/acceptance.md. -->
+<revision id="ExegesisIKnowledgeCommitment" language="Semantica" version="0.3.1-experimental" baseline="51e5e9543802deb8879f6858db0e757009612025">
+  <assertion id="PersistentKnowledgeCommit" concerns="concept:KnowledgeRecordWrite concept:KnowledgeRecordCommitted" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>One canonical Knowledge mutation and its independently required operation-outcome recovery contract.</scope>
+    <when>An authorised participant submits a mutation with an operation identity and applicable expected domain revision.</when>
+    <ensures>Validate the operation, record identity and expected revision at the canonical writer.</ensures>
+    <ensures>Establish the durable record change and any operation receipt required by its governing recovery contract as one atomic authoritative commitment, preserving applicable receipt durability and matching operation identity and outcome.</ensures>
+    <ensures>A definitively refused or rolled-back commitment installs no record change and establishes no successful outcome or commit notification.</ensures>
+    <ensures>Within the applicable operation-outcome recovery contract and lifetime, an eligible equivalent retry recovers its original committed outcome without applying the mutation again.</ensures>
+    <ensures>Reusing an operation identity for a different request is refused.</ensures>
+    <ensures>Independent outcome delivery or recovery preserves the established canonical effect and must not introduce a second canonical mutation.</ensures>
+  </assertion>
+  <assertion id="CabinetStorageAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Existing and newly established Cabinet Knowledge stores.</scope>
+    <when>A Knowledge database is opened, initialised, validated, migrated or restored.</when>
+    <ensures>Distinguish a legitimate uninitialised store from missing, damaged, incompatible or mismatched persistent information.</ensures>
+    <ensures>Never initialise replacement storage over an unreadable or unqualified existing database.</ensures>
+    <ensures>Preserve the applicable admitted storage integrity, writer admission and recovery guarantees, and the identity and data continuity required by the authorised transition.</ensures>
+    <ensures>Database-only backup must not be represented as a complete Cabinet backup.</ensures>
+  </assertion>
+</revision>

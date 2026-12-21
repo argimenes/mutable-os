@@ -2,8 +2,10 @@
 <!-- Glossary. Scenario: ../ontology/glossary.md#term-architectural-scenario. -->
 <registerSources version="0.3" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
   <legacy path="assertions-legacy.xml" />
-  <!-- EXEGESIS-I-004 supersedes the scope of UncertainMutationContinuity; original persistence-iia.xml and historical witnesses remain intact. -->
-  <adopt path="revisions/exegesis-i-authority-persistence.xml" />
+  <!-- EXEGESIS-I-006 migrates the two superseded Persistence I assertions from the active legacy inventory. -->
+  <adopt path="revisions/exegesis-i-knowledge-commitment.xml" />
+  <!-- EXEGESIS-I-006 supersedes CoherentKnowledgeRecoveryPoint; EXEGESIS-I-004 UncertainMutationContinuity remains exact. Both earlier revisions and historical witnesses remain intact. -->
+  <adopt path="revisions/exegesis-i-knowledge-recovery.xml" />
   <adopt path="revisions/identification-i.xml" />
   <adopt path="revisions/emergence-iia.xml" />
   <adopt path="revisions/emergence-iib.xml" />
@@ -11,7 +13,7 @@
   <adopt path="revisions/resident-gateways-symbiosis-i.xml" />
   <adopt path="revisions/emergence-iii-a1.xml" />
   <adopt path="revisions/emergence-iii-b.xml" />
-  <adopt path="revisions/emergence-iii-c.xml" />
+  <adopt path="revisions/exegesis-i-vertical-persistence.xml" />
   <adopt path="revisions/emergence-iii-d1.xml" />
   <adopt path="revisions/emergence-iii-d2.xml" />
   <adopt path="revisions/conservation-and-temporal-opportunity.xml" />
@@ -40,8 +42,8 @@
   <adopt path="revisions/viewport-i.xml" />
   <adopt path="revisions/split-view-i.xml" />
   <adopt path="revisions/agent-access-i.xml" />
-  <adopt path="revisions/standoff-persistence-i.xml" />
-  <adopt path="revisions/native-index-persistence-i.xml" />
+  <adopt path="revisions/exegesis-i-standoff-persistence.xml" />
+  <adopt path="revisions/exegesis-i-index-economy.xml" />
   <adopt path="revisions/native-document-loading-i.xml" />
   <adopt path="revisions/known-supersession-coherence.xml" />
   <adopt path="revisions/functional-repertoire-continuity.xml" />
