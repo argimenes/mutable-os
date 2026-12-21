@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Viewport: ../../../ontology/glossary.md#term-viewport.
+     Occurrence: ../../../ontology/glossary.md#term-occurrence.
+     SEMANTICON-INTEGRATION-I-009 structural transfer candidate.
+     Historical declaration: ../../../semantica/revisions/viewport-i.xml#ViewportWholeBlockPresentation.
+     Authority: ../../../verification/exegesis-i/presentation-geometry-viewport/acceptance.md. -->
+<revision id="SemanticonIViewportAndDemand" language="Semantica" version="0.3.1-experimental" baseline="27cd29af19b3245b1c2de83874558556bd144308">
+  <assertion id="ViewportWholeBlockPresentation"
+      concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment"
+      bearer="concept:PresentationIndependentAcquisition" modality="requirement">
+    <scope>One native Document presentation's ordered whole-Block content and input demand.</scope>
+    <when>Viewport demand, native input pins, topology or an explicit logical reveal changes.</when>
+    <ensures>Hoist whole demanded or pinned Blocks through their registered views. Demand alone keeps still-wanted wrappers attached and physically in place in their authored sibling order. Retire independent unneeded occurrences. Retain authored identity, Standoff, native writer state, receiving references and history irrespective of presentation. Logical navigation can hoist an eligible target before exact caret focus. Only the current occurrence lends its presentation resources and dependent Echo access. After preceding layout changes while idle, preserve a still-eligible visible occurrence's reading edge using current observed geometry and discard expired compensation.</ensures>
+  </assertion>
+</revision>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Occurrence: ../../../ontology/glossary.md#term-occurrence. Coherence: ../../../ontology/glossary.md#term-coherence.
+     SEMANTICON-INTEGRATION-I-009 structural transfer candidate.
+     Prior active source: ../../../semantica/assertions-legacy.xml at 27cd29af19b3245b1c2de83874558556bd144308.
+     Historical origin metadata:
+     CollectivePresentationCoherence: revisions/emergence-ic2-final.xml#CollectivePresentationCoherence
+     EffectivePresentationEconomy: revisions/emergence-ic2-final.xml#EffectivePresentationEconomy
+     FramePhaseOrder: constitution/coherence-cadences.md; html/frame-coordinator.ts (contract at baseline)
+     FrameReentryEligibility: html/frame-coordinator.ts (documented contract at baseline); SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Computational-Coherence
+     FrameCoalescing: html/frame-coordinator.ts (FrameScope contract at baseline)
+     IdleLayoutException: html/frame-coordinator.ts (FrameScope contract at baseline)
+     Authority: ../../../verification/exegesis-i/presentation-geometry-viewport/acceptance.md. -->
+<revision id="SemanticonIGeometryAndFrames" language="Semantica" version="0.3.1-experimental" baseline="27cd29af19b3245b1c2de83874558556bd144308">
+  <assertion id="CollectivePresentationCoherence" concerns="concept:ComputationalCoherence concept:PresentationEffect concept:GeometryDependency" bearer="concept:OccurrencePresentation concept:FrameCoordinator" modality="requirement">
+    <scope>All admitted presentation changes affecting one occurrence before dependent measurement.</scope>
+    <when>Multiple presentation contributions change within or across coherence cadences.</when>
+    <ensures>Determine physical damage from the collective effective presentation, not solely from isolated changes compared against installed declarations.</ensures>
+    <ensures>Geometry must not be published as current while unresolved presentation changes can invalidate it.</ensures>
+    <ensures>Exact geometry requests reconcile the necessary pending presentation changes or report that current geometry is unavailable.</ensures>
+    <ensures>Preserve local indexed work, occurrence isolation and the existing frame coordination authority.</ensures>
+  </assertion>
+  <assertion id="EffectivePresentationEconomy" concerns="concept:PresentationEffect concept:ComputationalCoherence" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Reconciliation of changed presentation declarations.</scope>
+    <when>A contribution is added, modified, masked, unmasked or withdrawn.</when>
+    <ensures>Retain the contribution's current declaration even when another contribution masks its effect.</ensures>
+    <ensures>An unchanged collective metric outcome does not itself require fresh geometry measurement.</ensures>
+    <ensures>Ordinary unrelated editing introduces no new document-wide presentation resolution or scans.</ensures>
+  </assertion>
+  <assertion id="FramePhaseOrder" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement">
+    <scope>One scheduled frame pass; only reactions still eligible when entered.</scope>
+    <when>A scheduled host callback flushes shared queues.</when>
+    <ensures>Visit layout then measure then paint; each phase captures its queue on entry.</ensures>
+    <ensures>A reaction cancelled or superseded before entry must not run.</ensures>
+    <exception>Exact idle reconciliation is a separate path, not a three-phase frame.</exception>
+  </assertion>
+  <assertion id="FrameReentryEligibility" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement">
+    <scope>One scheduled frame, offer made during a phase flush; compare ordered phase positions in the same coordinator.</scope>
+    <when>A live scope offers work while a phase is executing.</when>
+    <ensures>Strictly later target phases may run in this frame if the reaction remains eligible.</ensures>
+    <ensures>Current or earlier phase submissions cannot run in this scheduled frame; they await a future eligible pass.</ensures>
+    <ensures>Queue snapshot and replacement, not the deferred counter alone, establish the ordering.</ensures>
+    <exception>Cancellation, supersession and scope failure may prevent any eventual entry.</exception>
+    <exception>Synchronous idle reconciliation is separate from the scheduled-frame eligibility rule.</exception>
+  </assertion>
+  <assertion id="FrameCoalescing" concerns="concept:ComputationalCoherence" bearer="concept:FrameCoordinator" modality="requirement">
+    <scope>One scope and phase, same object key; reaction has not entered.</scope>
+    <when>A newer accepted offer supersedes a pending reaction.</when>
+    <ensures>Only the newest eligible reaction for the key enters.</ensures>
+    <ensures>Other scopes and phases retain independent key namespaces.</ensures>
+    <exception>A callback already entered cannot be undone.</exception>
+    <exception>Consumer must accumulate all damage; coordinator does not own damage.</exception>
+  </assertion>
+  <assertion id="IdleLayoutException" concerns="concept:ComputationalCoherence concept:ExactLayoutReconciliation" bearer="concept:FrameCoordinator" modality="requirement">
+    <scope>Exact reconciliation request in one scope; not an ordinary full-frame flush.</scope>
+    <when>reconcileLayout(key) is called.</when>
+    <ensures>Only the exact pending layout reaction in that scope may run synchronously, and only while idle.</ensures>
+    <ensures>If not idle or no matching pending layout exists, return false without running the requested work.</ensures>
+    <exception>Success means completion of that reaction, not execution of a full frame or another scope.</exception>
+  </assertion>
+</revision>

@@ -2,6 +2,9 @@
 <!-- Glossary. Scenario: ../ontology/glossary.md#term-architectural-scenario. -->
 <registerSources version="0.3" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
   <legacy path="assertions-legacy.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-009 transfers nine exact legacy-active presentation and frame declarations. -->
+  <adopt path="../semanticon/presentation/occurrences-and-projection/contract.xml" />
+  <adopt path="../semanticon/presentation/geometry-and-frames/contract.xml" />
   <!-- SEMANTICON-INTEGRATION-I-005 transfers the existing Application lifecycle, route and arrangement declarations. I-008 resolved WorkspaceRemovalOrder remains exact. -->
   <adopt path="../semanticon/applications/application-lifecycle/contract.xml" />
   <adopt path="../semanticon/workspace/resource-routes/contract.xml" />
@@ -51,7 +54,9 @@
   <adopt path="revisions/transclusion-i.xml" />
   <adopt path="revisions/transclusion-ii.xml" />
   <adopt path="revisions/transclusion-iii.xml" />
-  <adopt path="revisions/viewport-i.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-009 transfers the whole-Block viewport contract and retains original scenario declarations. -->
+  <adopt path="../semanticon/presentation/viewport-and-demand/contract.xml" />
+  <adopt path="revisions/semanticon-i-viewport-scenarios.xml" />
   <adopt path="revisions/split-view-i.xml" />
   <adopt path="revisions/agent-access-i.xml" />
   <adopt path="revisions/semanticon-i-standoff-scenarios.xml" />

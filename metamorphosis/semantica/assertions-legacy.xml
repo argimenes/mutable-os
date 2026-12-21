@@ -1,37 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
 <assertions version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3" status="provisional">
-  <assertion id="FramePhaseOrder" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement" origin="constitution/coherence-cadences.md; html/frame-coordinator.ts (contract at baseline)">
-    <scope>One scheduled frame pass; only reactions still eligible when entered.</scope>
-    <when>A scheduled host callback flushes shared queues.</when>
-    <ensures>Visit layout then measure then paint; each phase captures its queue on entry.</ensures>
-    <ensures>A reaction cancelled or superseded before entry must not run.</ensures>
-    <exception>Exact idle reconciliation is a separate path, not a three-phase frame.</exception>
-  </assertion>
-  <assertion id="FrameReentryEligibility" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (documented contract at baseline); SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Computational-Coherence">
-    <scope>One scheduled frame, offer made during a phase flush; compare ordered phase positions in the same coordinator.</scope>
-    <when>A live scope offers work while a phase is executing.</when>
-    <ensures>Strictly later target phases may run in this frame if the reaction remains eligible.</ensures>
-    <ensures>Current or earlier phase submissions cannot run in this scheduled frame; they await a future eligible pass.</ensures>
-    <ensures>Queue snapshot and replacement, not the deferred counter alone, establish the ordering.</ensures>
-    <exception>Cancellation, supersession and scope failure may prevent any eventual entry.</exception>
-    <exception>Synchronous idle reconciliation is separate from the scheduled-frame eligibility rule.</exception>
-  </assertion>
-  <assertion id="FrameCoalescing" concerns="concept:ComputationalCoherence" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (FrameScope contract at baseline)">
-    <scope>One scope and phase, same object key; reaction has not entered.</scope>
-    <when>A newer accepted offer supersedes a pending reaction.</when>
-    <ensures>Only the newest eligible reaction for the key enters.</ensures>
-    <ensures>Other scopes and phases retain independent key namespaces.</ensures>
-    <exception>A callback already entered cannot be undone.</exception>
-    <exception>Consumer must accumulate all damage; coordinator does not own damage.</exception>
-  </assertion>
-  <assertion id="IdleLayoutException" concerns="concept:ComputationalCoherence concept:ExactLayoutReconciliation" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (FrameScope contract at baseline)">
-    <scope>Exact reconciliation request in one scope; not an ordinary full-frame flush.</scope>
-    <when>reconcileLayout(key) is called.</when>
-    <ensures>Only the exact pending layout reaction in that scope may run synchronously, and only while idle.</ensures>
-    <ensures>If not idle or no matching pending layout exists, return false without running the requested work.</ensures>
-    <exception>Success means completion of that reaction, not execution of a full frame or another scope.</exception>
-  </assertion>
   <assertion id="AdmissionDeliveryIsolation" concerns="concept:RouteAdmissionDelivery" bearer="concept:ResourceService" modality="requirement" origin="revisions/route-admission-observation.xml#AdmissionDeliveryIsolation">
     <scope>Observer scheduling and delivery for one already-live client in its Cabinet activation.</scope>
     <when>Successful deferred admission has completed and at least one registration is eligible.</when>
@@ -142,35 +111,10 @@
     <when>The user dismisses the reading, its surface ends, or an independent lookup fails, synchronously retires the surface or finishes late.</when>
     <ensures>Do not enter a later lookup on a retired reading or publish a late result. Contain failure while reading the independent record including its display fields. File opening, painting and ordinary typing do not request the catalogue.</ensures>
   </assertion>
-  <assertion id="OccurrenceTypography" concerns="concept:PresentationEffect concept:GeometryDependency" bearer="concept:OccurrencePresentation" modality="requirement" origin="revisions/emergence-ic2a.xml#OccurrenceTypography">
-    <scope>Registered native and measured presentations of one mounted text.</scope>
-    <when>A header or inherited typographic policy changes.</when>
-    <ensures>The projection combines bold and italic, selects the greatest authored size rank (larger scale breaks equal ranks), then applies the superscript adjustment once. Only effective metric or extent damage requires new geometry. Drawn paint consumes geometry independently. Reuse the host frame and local indexed bindings.</ensures>
-  </assertion>
-  <assertion id="ScopedPresentationAssets" concerns="concept:ContextualPolicy" bearer="concept:StylesheetEnvironment concept:OccurrencePresentation" modality="requirement" origin="revisions/emergence-ic2a.xml#ScopedPresentationAssets">
-    <scope>Independent readers of the same authored resource.</scope>
-    <when>A reader selects or releases a typographic policy.</when>
-    <ensures>Share installed assets within the environment, retain other consumers, preserve authored declarations, revision, history, dirty state and manual persistence. Explicit personal scaling preserves inherited proportions.</ensures>
-  </assertion>
   <assertion id="BoundScholarlyConvention" concerns="concept:ScholarlyDateAnnotation concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-ic2a.xml#BoundScholarlyConvention">
     <scope>Versioned lexical interpretation declared on a date Property.</scope>
     <when>A reader opens the Property under a different Cabinet default or lacks its provider.</when>
     <ensures>Keep its binding and original lexical payload. Default selection applies at authorship. Missing providers report an unavailable interpretation.</ensures>
-  </assertion>
-  <assertion id="CollectivePresentationCoherence" concerns="concept:ComputationalCoherence concept:PresentationEffect concept:GeometryDependency" bearer="concept:OccurrencePresentation concept:FrameCoordinator" modality="requirement" origin="revisions/emergence-ic2-final.xml#CollectivePresentationCoherence">
-    <scope>All admitted presentation changes affecting one occurrence before dependent measurement.</scope>
-    <when>Multiple presentation contributions change within or across coherence cadences.</when>
-    <ensures>Determine physical damage from the collective effective presentation, not solely from isolated changes compared against installed declarations.</ensures>
-    <ensures>Geometry must not be published as current while unresolved presentation changes can invalidate it.</ensures>
-    <ensures>Exact geometry requests reconcile the necessary pending presentation changes or report that current geometry is unavailable.</ensures>
-    <ensures>Preserve local indexed work, occurrence isolation and the existing frame coordination authority.</ensures>
-  </assertion>
-  <assertion id="EffectivePresentationEconomy" concerns="concept:PresentationEffect concept:ComputationalCoherence" bearer="concept:OccurrencePresentation" modality="requirement" origin="revisions/emergence-ic2-final.xml#EffectivePresentationEconomy">
-    <scope>Reconciliation of changed presentation declarations.</scope>
-    <when>A contribution is added, modified, masked, unmasked or withdrawn.</when>
-    <ensures>Retain the contribution's current declaration even when another contribution masks its effect.</ensures>
-    <ensures>An unchanged collective metric outcome does not itself require fresh geometry measurement.</ensures>
-    <ensures>Ordinary unrelated editing introduces no new document-wide presentation resolution or scans.</ensures>
   </assertion>
   <assertion id="IndependentThematicPolicies" concerns="concept:ContextualPolicy concept:ApplicationSovereignty" bearer="concept:OccurrencePresentation concept:StylesheetEnvironment" modality="requirement" origin="revisions/emergence-ic2-final.xml#IndependentThematicPolicies">
     <scope>Independently selectable interface themes, reading typography and occurrence preferences.</scope>
@@ -179,14 +123,6 @@
     <ensures>Changing one occurrence's reading policy does not implicitly alter another occurrence.</ensures>
     <ensures>Preserve authored content, identity, revision, history, dirty state and persistence guarantees.</ensures>
     <ensures>Invalidate only affected presentation dependencies.</ensures>
-  </assertion>
-  <assertion id="ExtensionOwnedPresentationAssets" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:StylesheetEnvironment" modality="requirement" origin="revisions/emergence-ic2-final.xml#ExtensionOwnedPresentationAssets">
-    <scope>Presentation assets supplied by Application, Block, Property and theme extensions.</scope>
-    <when>An extension declares, acquires or releases a presentation asset.</when>
-    <ensures>The extension owns its stylistic declarations. The rendering environment owns installation, scope, ordering and shared asset lifetime.</ensures>
-    <ensures>Equivalent eligible consumers share installed assets. Conflicting identities are refused coherently.</ensures>
-    <ensures>Retiring one consumer preserves the assets required by surviving consumers.</ensures>
-    <ensures>Installing an independent theme or presentation extension requires no feature-specific modification to foundational presentation machinery.</ensures>
   </assertion>
   <assertion id="DiscoverableThemeConstruction" concerns="concept:ExtensionFirstConstruction concept:ContextualPolicy" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/emergence-ic2-final.xml#DiscoverableThemeConstruction">
     <scope>Theme registration, discovery and selection.</scope>
