@@ -2,7 +2,8 @@
 <!-- Glossary. Scenario: ../ontology/glossary.md#term-architectural-scenario. -->
 <registerSources version="0.3" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
   <legacy path="assertions-legacy.xml" />
-  <adopt path="revisions/persistence-iia.xml" />
+  <!-- EXEGESIS-I-004 supersedes the scope of UncertainMutationContinuity; original persistence-iia.xml and historical witnesses remain intact. -->
+  <adopt path="revisions/exegesis-i-authority-persistence.xml" />
   <adopt path="revisions/identification-i.xml" />
   <adopt path="revisions/emergence-iia.xml" />
   <adopt path="revisions/emergence-iib.xml" />

@@ -395,7 +395,7 @@
     <ensures>Neither Desktop nor Flint acquires CARDex-specific or SQLite-specific knowledge.</ensures>
     <ensures>Ordinary text editing introduces no new database queries, persistence writes or document-wide indexing work.</ensures>
   </assertion>
-  <assertion id="QualifiedKnowledgeReferenceContinuity" concerns="concept:ResourceOwnership concept:DocumentIdentity" bearer="concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/persistence-iia.xml#QualifiedKnowledgeReferenceContinuity">
+  <assertion id="QualifiedKnowledgeReferenceContinuity" concerns="concept:ResourceOwnership concept:DocumentIdentity" bearer="concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/exegesis-i-authority-persistence.xml#QualifiedKnowledgeReferenceContinuity">
     <scope>
       Persistent Knowledge references in authored
       Documents and their derived presentations.
@@ -433,7 +433,7 @@
       reinterpret authored reference information.
     </ensures>
   </assertion>
-  <assertion id="CoherentKnowledgeRecoveryPoint" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:KnowledgeRecordWrite" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-iia.xml#CoherentKnowledgeRecoveryPoint">
+  <assertion id="CoherentKnowledgeRecoveryPoint" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:KnowledgeRecordWrite" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-authority-persistence.xml#CoherentKnowledgeRecoveryPoint">
     <scope>
       Acquisition, publication and restoration of
       a recoverable current-store and audit-store pair.
@@ -472,7 +472,7 @@
       recovery of native Document files.
     </ensures>
   </assertion>
-  <assertion id="ContinuousKnowledgeCapabilityEligibility" concerns="concept:ContinuousCabinetActivation concept:LifetimeScopedObservation" bearer="concept:CabinetKnowledgeAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/persistence-iia.xml#ContinuousKnowledgeCapabilityEligibility">
+  <assertion id="ContinuousKnowledgeCapabilityEligibility" concerns="concept:ContinuousCabinetActivation concept:LifetimeScopedObservation" bearer="concept:CabinetKnowledgeAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/exegesis-i-authority-persistence.xml#ContinuousKnowledgeCapabilityEligibility">
     <scope>
       Knowledge acquisitions, operations and
       observations under one continuous activation.
@@ -498,15 +498,12 @@
       acknowledgement.
     </ensures>
   </assertion>
-  <assertion id="UncertainMutationContinuity" concerns="concept:KnowledgeRecordWrite concept:ApplicationSovereignty" bearer="concept:Cardex concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-iia.xml#UncertainMutationContinuity">
+  <assertion id="UncertainMutationContinuity" concerns="concept:KnowledgeRecordWrite concept:ApplicationSovereignty" bearer="concept:Cardex concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-authority-persistence.xml#UncertainMutationContinuity">
     <scope>
-      An admitted operation whose committed outcome
-      has not been acknowledged to its originating
-      consumer.
+      A submitted logical Knowledge mutation whose admission or committed outcome is unconfirmed to its originating CARDex consumer, within its existing Cabinet operation-outcome recovery contract.
     </scope>
     <when>
-      A participant retries, navigates away from
-      or retires an uncertain mutation interaction.
+      A submitted mutation loses eligible acknowledgement, its outcome otherwise remains unconfirmed, or the participant retries, navigates away from or retires that uncertain mutation interaction.
     </when>
     <ensures>
       Equivalent retry preserves the original
@@ -525,8 +522,11 @@
       Recovery, withdrawal and explicit abandonment
       remain distinguishable.
     </ensures>
+    <ensures>
+      Withholding or losing ordinary acknowledgement does not, by itself, establish refusal. Where applicable existing recovery is supported, preserve the meaningful original operation identity and request within its governing recovery lifetime while its outcome remains unconfirmed, distinguishing actual refusal, eligible confirmation, explicit abandonment and retirement of that recovery lifetime.
+    </ensures>
   </assertion>
-  <assertion id="PersistentSemanticInspection" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-iia.xml#PersistentSemanticInspection">
+  <assertion id="PersistentSemanticInspection" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-authority-persistence.xml#PersistentSemanticInspection">
     <scope>
       Read-only inspection of persistent Claims,
       Traits, Relationships and related records.
@@ -566,7 +566,7 @@
       Bounded results disclose incomplete coverage.
     </ensures>
   </assertion>
-  <assertion id="ScholarlyKnowledgeResolution" concerns="concept:ScholarlyInspection concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-iia.xml#ScholarlyKnowledgeResolution">
+  <assertion id="ScholarlyKnowledgeResolution" concerns="concept:ScholarlyInspection concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-authority-persistence.xml#ScholarlyKnowledgeResolution">
     <scope>
       Inspection of authored scholarly references
       through persistent Knowledge capabilities.
@@ -594,7 +594,7 @@
       publish late results into another occurrence.
     </ensures>
   </assertion>
-  <assertion id="DiscoverableKnowledgeCapabilities" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:Cardex" modality="requirement" origin="revisions/persistence-iia.xml#DiscoverableKnowledgeCapabilities">
+  <assertion id="DiscoverableKnowledgeCapabilities" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:Cardex" modality="requirement" origin="revisions/exegesis-i-authority-persistence.xml#DiscoverableKnowledgeCapabilities">
     <scope>
       Knowledge provider variation and independent
       Application consumption.
