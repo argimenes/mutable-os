@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Witness: ../../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="EXEGESIS-I-014-Return" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" inResponseTo="EXEGESIS-I-014" phase="authorised-consolidation">
+  <semanticate:baseline role="accepted-I-010-main" revision="7df846bedc7728c22b65612866dc4fc73a9277cd"/>
+  <semanticate:baseline role="exact-approved-I-013-parent" revision="f440d65c9a36f2e55c11956ae0fc7d5ae2b1f5f9"/>
+  <semanticate:record>Human Approval III accepts exact I-013. The containing consolidation revision is a direct child of the reviewed parent, with three additive records and one verified DW-065 destination-only replacement. Original accepted and candidate bytes preserved apart from that link. CanonicalNativeDocumentIdentity entire clauses identical, current successor adopted, prior historical compatibility link intact. B1 precision and F1 bidirectional retirement distinction recorded verbatim in additive acceptance. Native Property retirement withdraws that Property; independently authored Graph knowledge survives; Graph retirement does not automatically retire its referencing marks. All 211 assertions and 246 scenarios exact; 105 selected source spans across 52 files reverified (100 exact whole-file rows, five marker-only); 23 historical artifacts exact with original attribution/scope. Generator/check/validator passed 3210 references. Thirteen homes, four pilot records and Logos objective intact.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/exegesis-i/extensions-instruments-block-typology/acceptance.md"/>
+  <semanticate:artifact path="metamorphosis/verification/exegesis-i/extensions-instruments-block-typology/consolidation-commission.smp"/>
+  <semanticate:artifact path="metamorphosis/semantica/deferred.md"/>
+  <semanticate:record>Actual publication pin reported following verification. I-011 may begin only after publication. Future Facta/Knowledge Exegesis requires separately commissioned integration consolidation and distinct commission. Existing checkout reused; earlier integrated branches reachable retirement candidates, held Semantic Failure Counterfactual untouched.</semanticate:record>
+</semanticate:response>
