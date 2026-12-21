@@ -9,7 +9,7 @@ An Application owns its intrinsic behaviour, internal composition, presentation 
 
 A Window is optional. An Application may use any number of resources, including zero. A resource owner admits reads and writes through leases. An Occurrence owns presentation-local selection, geometry and interaction. A change of keyboard focus must preserve any contextual authority whose declared lifetime survives it. Source replacement revokes authority borrowed from the old publication. Independent work held by a borrower remains subject to its own close decision.
 
-The host stores instance identity, definition identity, placement and canonical resource-route claims. Providers interpret their own versioned state. Provider absence, refusal or unsupported state must leave valid references and recoverable bytes available for another attempt. The author controls Document publication.
+In applicable arrangement persistence, the host preserves instance and definition identity, applicable placement and restoration references to admitted Workspace routes. Canonical route membership belongs to the Workspace authority. Providers interpret their own versioned state. Provider absence, refusal or unsupported state must leave valid references and recoverable bytes available for another attempt. The author controls Document publication.
 
 ## Release gate
 

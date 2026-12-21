@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Lease: ../../ontology/glossary.md#term-lease; Witness: ../../ontology/glossary.md#term-witness.
+     EXEGESIS-I-008 adopts the settled W-Q1 meaning, superseding the legacy-active question.
+     Historical origin: ../SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#risks-open-decisions-and-next-experiment.
+     Authority: ../../verification/exegesis-i/application-workspace-presentation/acceptance.md.
+     Preserve the original prior question and actual SDK comment and source evidence. -->
+<revision id="ExegesisIWorkspaceRemoval" language="Semantica" version="0.3.1-experimental" baseline="e4d1eb9e1cdcb6bc5820e322f7e22dc436e3fb27">
+  <assertion id="WorkspaceRemovalOrder" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:Workspace concept:RouteOwnership concept:ApplicationHost" modality="requirement">
+    <scope>Removal of canonical Workspace route membership through an eligible current acquisition release or separately authorised abandonment.</scope>
+    <when>A caller requests removal of the specified owner's canonical Workspace route.</when>
+    <ensures>Removal proceeds under applicable caller authority and matching recorded owner. A current acquisition may request removal while its reservation is current and must relinquish its own occupation on exit, including writer exception. Stale release, participant vacant-route abandonment and trusted host abandonment retain their respective governing contracts.</ensures>
+    <note>W-Q1 authorial disposition resolves the former authority-versus-relinquishment question. Historical SDK comment discrepancy W63 and original source/witness scope survive. Separate SDK comment maintenance awaits its existing review.</note>
+  </assertion>
+</revision>

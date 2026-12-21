@@ -81,12 +81,6 @@
     <exception>No global rule says every membership removal must pass the private token guard.</exception>
     <exception>Host admission and close approval remain separate trusted obligations; host internals are outside the inline slice.</exception>
   </assertion>
-  <assertion id="WorkspaceRemovalOrder" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:Workspace concept:RouteOwnership concept:ApplicationHost" modality="question" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Risks,-open-decisions-and-next-experiment">
-    <scope>Public Workspace removal contract versus normal current client release and trusted batch abandonment.</scope>
-    <when>Compare the SDK comment with implemented paths at baseline.</when>
-    <question>Should the SDK contract describe caller authority at removal or require a prior temporal relinquishment event?</question>
-    <note>SDK comment says remove after relinquishment. Current release attempts removal while token remains current, then relinquishes in finally. Host abandonment has a different path. Unresolved architectural decision; do not repair silently.</note>
-  </assertion>
   <assertion id="WorkspaceBeforeDesktop" concerns="concept:ResourceOwnership" bearer="concept:CabinetPersistence" modality="requirement" origin="specifications/resource-route-ownership.md#Wire-representation-and-compatibility">
     <scope>One queued explicit arrangement publication.</scope>
     <when>Workspace and Desktop writes are attempted for that publication.</when>
@@ -355,6 +349,12 @@
     <ensures>Introduce foundational contracts only where existing capabilities demonstrably fall short.</ensures>
     <ensures>Neither Desktop nor Flint acquires CARDex-specific or SQLite-specific knowledge.</ensures>
     <ensures>Ordinary text editing introduces no new database queries, persistence writes or document-wide indexing work.</ensures>
+  </assertion>
+  <assertion id="WorkspaceRemovalOrder" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:Workspace concept:RouteOwnership concept:ApplicationHost" modality="requirement" origin="revisions/exegesis-i-workspace-removal.xml#WorkspaceRemovalOrder">
+    <scope>Removal of canonical Workspace route membership through an eligible current acquisition release or separately authorised abandonment.</scope>
+    <when>A caller requests removal of the specified owner's canonical Workspace route.</when>
+    <ensures>Removal proceeds under applicable caller authority and matching recorded owner. A current acquisition may request removal while its reservation is current and must relinquish its own occupation on exit, including writer exception. Stale release, participant vacant-route abandonment and trusted host abandonment retain their respective governing contracts.</ensures>
+    <note>W-Q1 authorial disposition resolves the former authority-versus-relinquishment question. Historical SDK comment discrepancy W63 and original source/witness scope survive. Separate SDK comment maintenance awaits its existing review.</note>
   </assertion>
   <assertion id="NativeCheckpointAuthority" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ResourceService" modality="requirement" origin="../semanticon/persistence/native-save/contract.xml#NativeCheckpointAuthority">
     <scope>Authored native Documents and their relationship to persistent Knowledge.</scope>

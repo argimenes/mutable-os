@@ -81,12 +81,6 @@
     <exception>No global rule says every membership removal must pass the private token guard.</exception>
     <exception>Host admission and close approval remain separate trusted obligations; host internals are outside the inline slice.</exception>
   </assertion>
-  <assertion id="WorkspaceRemovalOrder" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:Workspace concept:RouteOwnership concept:ApplicationHost" modality="question" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Risks,-open-decisions-and-next-experiment">
-    <scope>Public Workspace removal contract versus normal current client release and trusted batch abandonment.</scope>
-    <when>Compare the SDK comment with implemented paths at baseline.</when>
-    <question>Should the SDK contract describe caller authority at removal or require a prior temporal relinquishment event?</question>
-    <note>SDK comment says remove after relinquishment. Current release attempts removal while token remains current, then relinquishes in finally. Host abandonment has a different path. Unresolved architectural decision; do not repair silently.</note>
-  </assertion>
   <assertion id="WorkspaceBeforeDesktop" concerns="concept:ResourceOwnership" bearer="concept:CabinetPersistence" modality="requirement" origin="specifications/resource-route-ownership.md#Wire-representation-and-compatibility">
     <scope>One queued explicit arrangement publication.</scope>
     <when>Workspace and Desktop writes are attempted for that publication.</when>
