@@ -104,6 +104,8 @@ The [Ontogenesis I commission](../verification/ontogenesis-i/commission.md#2-sem
 
 Reciprocal inquiry into a consequential concept through multiple perspectives, such as its purpose, behaviour, boundaries and history. Contributors use these perspectives to expose differences in understanding and preserve significant misunderstandings and their remedies in the project's shared semantic knowledge. [Constitutional principle](../constitution/principles.md#principle-of-semantic-triangulation)
 
+The [Semantic Failure Counterfactual](../constitution/semantic-triangulation.md#semantic-failure-counterfactual) is a technique within Semantic Triangulation for questioning whether stated obligations and planned qualification capture the user's intended purpose.
+
 <a id="principle-primacy-of-local-persistence"></a>
 **Primacy of Local Persistence.** An eligible native Save preserves recoverable authored data despite validation or secondary publication failure. The file receipt and index coverage belong to different authorities. [Constitution](../constitution/principles.md#primacy-of-local-persistence)
 

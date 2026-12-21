@@ -16,6 +16,8 @@ Assess whether a requirement is already met before proposing changes. Return mat
 
 At the requirements gate, distinguish an **established fact** supported by evidence, an **authorised requirement** backed by a human decision or adopted contract, an **inference** drawn from premises and a **proposal** for evaluation. For an inference that would affect domain meaning, scope, public contracts, ownership, lifetime, Core or substantial complexity, cite the premises, test a plausible counterexample and identify material alternatives. Obtain human disposition when the inference needs authority. Record it using existing observations, assessments, proposals and authority elements. Ordinary local judgement remains within the approved scope. [Semantic Non-Entailment](../constitution/principles.md#semantic-non-entailment)
 
+Before consequential design approval, use the [Semantic Failure Counterfactual](../constitution/semantic-triangulation.md#semantic-failure-counterfactual) within the existing requirements and design gates.
+
 When a recommendation, limit or investigation is consciously postponed, reconcile it in the [Deferred Work Register](../semantica/deferred.md). Reuse existing stable IDs where they fit, record the originating evidence and reconsideration trigger, and cite the relevant IDs in commissions and reviews. The register records a handover. Execution requires its own authority.
 
 ## Review delivery
