@@ -330,13 +330,6 @@
     <ensures>Prefer existing reusable implementations behind coherent domain contracts over speculative replacement or unnecessary generalisation.</ensures>
     <ensures>Applications consume domain capabilities rather than depending directly on SQLite implementation details for ordinary domain operations.</ensures>
   </assertion>
-  <assertion id="PersistentKnowledgeAuthority" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeAuthority">
-    <scope>Canonical persistent Knowledge records within an admitted Cabinet.</scope>
-    <when>A participant reads or requests mutation of a persistent Knowledge record.</when>
-    <ensures>Domain identity, validation and mutation belong to the Cabinet Knowledge authority independently of any Application or presentation.</ensures>
-    <ensures>Applications consume public reader and writer capabilities rather than database internals.</ensures>
-    <ensures>No session-only shadow store competes with the persistent authority for the same record.</ensures>
-  </assertion>
   <assertion id="CabinetKnowledgeActivation" concerns="concept:CabinetActivation concept:ContinuousCabinetActivation concept:PostIORevalidation" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#CabinetKnowledgeActivation">
     <scope>Acquisition, use and retirement of a persistent Knowledge capability.</scope>
     <when>A Cabinet is activated, replaced or retired, or a Knowledge operation crosses an asynchronous execution boundary.</when>
@@ -355,13 +348,6 @@
     <ensures>Observer failure cannot invalidate a committed mutation or interrupt eligible peer delivery.</ensures>
     <ensures>Observation does not require a Window, mounted Document or active presentation.</ensures>
   </assertion>
-  <assertion id="DurableKnowledgeIdentity" concerns="concept:ResourceOwnership concept:CabinetActivation" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#DurableKnowledgeIdentity">
-    <scope>Persistent Knowledge identity and revision.</scope>
-    <when>A record is retrieved, mutated, reopened or accessed following Cabinet relocation.</when>
-    <ensures>Preserve Cabinet-qualified durable identities, historical identifiers and applicable source namespaces.</ensures>
-    <ensures>Domain revisions remain distinct from database connection counters and presentation revisions.</ensures>
-    <ensures>Reopening or relocating a Cabinet does not regenerate its existing Knowledge identities.</ensures>
-  </assertion>
   <assertion id="PersistentKnowledgeExtensionEconomy" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeExtensionEconomy">
     <scope>Integration of persistent Knowledge services and their first independent consumers.</scope>
     <when>Existing SQLite functionality is admitted into Metamorphosis.</when>
@@ -377,7 +363,14 @@
     <ensures>Knowledge mutation does not implicitly save, rewrite or replace an authored Document.</ensures>
     <ensures>Derived passage indexes possess no canonical Document mutation authority.</ensures>
   </assertion>
-  <assertion id="PersistentKnowledgeCommit" concerns="concept:KnowledgeRecordWrite concept:KnowledgeRecordCommitted" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-knowledge-commitment.xml#PersistentKnowledgeCommit">
+  <assertion id="PersistentKnowledgeAuthority" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/knowledge/contract.xml#PersistentKnowledgeAuthority">
+    <scope>Canonical persistent Knowledge records within an admitted Cabinet.</scope>
+    <when>A participant reads or requests mutation of a persistent Knowledge record.</when>
+    <ensures>Domain identity, validation and mutation belong to the Cabinet Knowledge authority independently of any Application or presentation.</ensures>
+    <ensures>Applications consume public reader and writer capabilities rather than database internals.</ensures>
+    <ensures>No session-only shadow store competes with the persistent authority for the same record.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeCommit" concerns="concept:KnowledgeRecordWrite concept:KnowledgeRecordCommitted" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/knowledge/contract.xml#PersistentKnowledgeCommit">
     <scope>One canonical Knowledge mutation and its independently required operation-outcome recovery contract.</scope>
     <when>An authorised participant submits a mutation with an operation identity and applicable expected domain revision.</when>
     <ensures>Validate the operation, record identity and expected revision at the canonical writer.</ensures>
@@ -387,7 +380,39 @@
     <ensures>Reusing an operation identity for a different request is refused.</ensures>
     <ensures>Independent outcome delivery or recovery preserves the established canonical effect and must not introduce a second canonical mutation.</ensures>
   </assertion>
-  <assertion id="CabinetStorageAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/exegesis-i-knowledge-commitment.xml#CabinetStorageAdmission">
+  <assertion id="DurableKnowledgeIdentity" concerns="concept:ResourceOwnership concept:CabinetActivation" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/knowledge/contract.xml#DurableKnowledgeIdentity">
+    <scope>Persistent Knowledge identity and revision.</scope>
+    <when>A record is retrieved, mutated, reopened or accessed following Cabinet relocation.</when>
+    <ensures>Preserve Cabinet-qualified durable identities, historical identifiers and applicable source namespaces.</ensures>
+    <ensures>Domain revisions remain distinct from database connection counters and presentation revisions.</ensures>
+    <ensures>Reopening or relocating a Cabinet does not regenerate its existing Knowledge identities.</ensures>
+  </assertion>
+  <assertion id="VerifiedNativeSavedEdition" concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="../semanticon/persistence/saved-source-index/contract.xml#VerifiedNativeSavedEdition">
+    <scope>Stock Cabinet publication and exact reading of derived saved Block editions.</scope>
+    <when>A native save or explicit verified retry offers a file generation for indexing.</when>
+    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads pin the persistent head and addressed rows in one transaction, independently of residency and mutation grants. Known pending newer generations withhold older exact results and can be retried.</ensures>
+  </assertion>
+  <assertion id="VerifiedNativeStandoffSource" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/saved-source-index/contract.xml#VerifiedNativeStandoffSource">
+    <scope>Derived persistent membership for eligible saved native Standoff in a Cabinet.</scope>
+    <when>A verified native generation is saved, reconciled or read for source discovery.</when>
+    <ensures>Preserve one owner-qualified identity and the complete wire property. Index eligible Entity identity and exact single-extent scalar ranges. Publish a complete source generation coherently. Account for an acknowledged generation while its binding verification or index publication remains unavailable, including when no matching indexed rows exist. File acknowledgement and the captured checkpoint stand independently of index-intent recording and derived index publication. Durable intent or a known live gap supports targeted recovery, without claiming a path can be recovered after all tracking is lost.</ensures>
+  </assertion>
+  <assertion id="SavedEntityCorpusDiscovery" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/saved-source-index/contract.xml#SavedEntityCorpusDiscovery">
+    <scope>CARDex exact Entity inspection over native and retained historical saved sources.</scope>
+    <when>A reader asks which saved sources contain references to the Entity.</when>
+    <ensures>Discover verifiable native source membership alongside indexed historical membership without source residency or explicit Graph enrolment. Use the persistent managed index for ordinary discovery and report known incomplete publication even on empty pages. Keep independent Graph enrichments under their existing authority.</ensures>
+  </assertion>
+  <assertion id="ManagedNativeIndexEconomy" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/saved-source-index/contract.xml#ManagedNativeIndexEconomy">
+    <scope>Persistent derived native Documents, Blocks, Text pages and Standoff in one managed Cabinet.</scope>
+    <when>A managed native file has acknowledged, a reader opens an indexed Cabinet, or a consumer reads an addressed saved Block or fragment.</when>
+    <ensures>Reuse admitted content for background preparation. Compare the affected owner's persisted inputs and mutate only changed derived records plus the complete Document head. Read persisted heads, requested pages and eligible postings without routine Cabinet traversal, corpus validation or Document reconstruction. Preserve unmarked Block addressability, exact recorded generations, independent canonical Graph records and independently governed provenance and operation-outcome records, including the existing Audit while its contract remains in force.</ensures>
+  </assertion>
+  <assertion id="KnownNativePendingRetry" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/saved-source-index/contract.xml#KnownNativePendingRetry">
+    <scope>Known native index work retained by an active managed Cabinet.</scope>
+    <when>An eligible unqueued binding remains deferred after an earlier retry wake or another attempt settles.</when>
+    <ensures>Keep a future shared retry wake on the ordinary cadence. After transient unavailability clears, offer the still-eligible binding automatically once its deadline has passed. Preserve coverage, actual native and Graph authority, cancellation, supersession and the existing queue bounds. Work whose tracking evidence was lost can still require targeted re-observation.</ensures>
+  </assertion>
+  <assertion id="CabinetStorageAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:CabinetPersistence" modality="requirement" origin="../semanticon/persistence/cabinet-storage/contract.xml#CabinetStorageAdmission">
     <scope>Existing and newly established Cabinet Knowledge stores.</scope>
     <when>A Knowledge database is opened, initialised, validated, migrated or restored.</when>
     <ensures>Distinguish a legitimate uninitialised store from missing, damaged, incompatible or mismatched persistent information.</ensures>
@@ -395,7 +420,17 @@
     <ensures>Preserve the applicable admitted storage integrity, writer admission and recovery guarantees, and the identity and data continuity required by the authorised transition.</ensures>
     <ensures>Database-only backup must not be represented as a complete Cabinet backup.</ensures>
   </assertion>
-  <assertion id="QualifiedKnowledgeReferenceContinuity" concerns="concept:ResourceOwnership concept:DocumentIdentity" bearer="concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/exegesis-i-knowledge-recovery.xml#QualifiedKnowledgeReferenceContinuity">
+  <assertion id="CoherentKnowledgeRecoveryPoint" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:KnowledgeRecordWrite" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/persistence/cabinet-storage/contract.xml#CoherentKnowledgeRecoveryPoint">
+    <scope>Acquisition, publication and restoration of a supported Knowledge recovery point, including any independently required operation outcomes within that recovery contract.</scope>
+    <when>An authorised Knowledge recovery point is established or restored for subsequent canonical operation.</when>
+    <ensures>Establish a coherent boundary for recovered canonical records and independently required operation-outcome records included in the recovery point.</ensures>
+    <ensures>A recovered receipt cannot establish successful commitment when the recovered authoritative state and applicable outcome contract cannot establish that commitment.</ensures>
+    <ensures>Legitimate subsequent mutations may supersede an earlier committed result without invalidating its original outcome within the applicable recovery lifetime.</ensures>
+    <ensures>Prevent or coordinate interfering operations and storage changes while establishing the recovery boundary.</ensures>
+    <ensures>Refuse ordinary writable recovery when the coherence of the recovered state cannot be established through the admitted contract.</ensures>
+    <ensures>Knowledge recovery does not establish recovery of native Document files.</ensures>
+  </assertion>
+  <assertion id="QualifiedKnowledgeReferenceContinuity" concerns="concept:ResourceOwnership concept:DocumentIdentity" bearer="concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#QualifiedKnowledgeReferenceContinuity">
     <scope>
       Persistent Knowledge references in authored
       Documents and their derived presentations.
@@ -433,17 +468,7 @@
       reinterpret authored reference information.
     </ensures>
   </assertion>
-  <assertion id="CoherentKnowledgeRecoveryPoint" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:KnowledgeRecordWrite" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-knowledge-recovery.xml#CoherentKnowledgeRecoveryPoint">
-    <scope>Acquisition, publication and restoration of a supported Knowledge recovery point, including any independently required operation outcomes within that recovery contract.</scope>
-    <when>An authorised Knowledge recovery point is established or restored for subsequent canonical operation.</when>
-    <ensures>Establish a coherent boundary for recovered canonical records and independently required operation-outcome records included in the recovery point.</ensures>
-    <ensures>A recovered receipt cannot establish successful commitment when the recovered authoritative state and applicable outcome contract cannot establish that commitment.</ensures>
-    <ensures>Legitimate subsequent mutations may supersede an earlier committed result without invalidating its original outcome within the applicable recovery lifetime.</ensures>
-    <ensures>Prevent or coordinate interfering operations and storage changes while establishing the recovery boundary.</ensures>
-    <ensures>Refuse ordinary writable recovery when the coherence of the recovered state cannot be established through the admitted contract.</ensures>
-    <ensures>Knowledge recovery does not establish recovery of native Document files.</ensures>
-  </assertion>
-  <assertion id="ContinuousKnowledgeCapabilityEligibility" concerns="concept:ContinuousCabinetActivation concept:LifetimeScopedObservation" bearer="concept:CabinetKnowledgeAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/exegesis-i-knowledge-recovery.xml#ContinuousKnowledgeCapabilityEligibility">
+  <assertion id="ContinuousKnowledgeCapabilityEligibility" concerns="concept:ContinuousCabinetActivation concept:LifetimeScopedObservation" bearer="concept:CabinetKnowledgeAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#ContinuousKnowledgeCapabilityEligibility">
     <scope>
       Knowledge acquisitions, operations and
       observations under one continuous activation.
@@ -469,7 +494,7 @@
       acknowledgement.
     </ensures>
   </assertion>
-  <assertion id="UncertainMutationContinuity" concerns="concept:KnowledgeRecordWrite concept:ApplicationSovereignty" bearer="concept:Cardex concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-knowledge-recovery.xml#UncertainMutationContinuity">
+  <assertion id="UncertainMutationContinuity" concerns="concept:KnowledgeRecordWrite concept:ApplicationSovereignty" bearer="concept:Cardex concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#UncertainMutationContinuity">
     <scope>
       A submitted logical Knowledge mutation whose admission or committed outcome is unconfirmed to its originating CARDex consumer, within its existing Cabinet operation-outcome recovery contract.
     </scope>
@@ -497,7 +522,7 @@
       Withholding or losing ordinary acknowledgement does not, by itself, establish refusal. Where applicable existing recovery is supported, preserve the meaningful original operation identity and request within its governing recovery lifetime while its outcome remains unconfirmed, distinguishing actual refusal, eligible confirmation, explicit abandonment and retirement of that recovery lifetime.
     </ensures>
   </assertion>
-  <assertion id="PersistentSemanticInspection" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-knowledge-recovery.xml#PersistentSemanticInspection">
+  <assertion id="PersistentSemanticInspection" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#PersistentSemanticInspection">
     <scope>
       Read-only inspection of persistent Claims,
       Traits, Relationships and related records.
@@ -537,7 +562,7 @@
       Bounded results disclose incomplete coverage.
     </ensures>
   </assertion>
-  <assertion id="ScholarlyKnowledgeResolution" concerns="concept:ScholarlyInspection concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-knowledge-recovery.xml#ScholarlyKnowledgeResolution">
+  <assertion id="ScholarlyKnowledgeResolution" concerns="concept:ScholarlyInspection concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#ScholarlyKnowledgeResolution">
     <scope>
       Inspection of authored scholarly references
       through persistent Knowledge capabilities.
@@ -565,7 +590,7 @@
       publish late results into another occurrence.
     </ensures>
   </assertion>
-  <assertion id="DiscoverableKnowledgeCapabilities" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:Cardex" modality="requirement" origin="revisions/exegesis-i-knowledge-recovery.xml#DiscoverableKnowledgeCapabilities">
+  <assertion id="DiscoverableKnowledgeCapabilities" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:Cardex" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#DiscoverableKnowledgeCapabilities">
     <scope>
       Knowledge provider variation and independent
       Application consumption.
@@ -1891,20 +1916,15 @@
     <when>The supplied JSON passes native profile and graph admission for its existing owner and provider definitions.</when>
     <ensures>Reuse the native graph and Standoff decoder with the stored qualified identities, text and ordered relationships. Use saved revision and admit no fresh authoring recipes. The isolated runtime has its own disposal duty. File residency requires the resolver's separate admission.</ensures>
   </assertion>
-  <assertion id="NativeCanonicalRootCompatibility" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="observation" origin="revisions/exegesis-i-foundational-identity.xml#NativeCanonicalRootCompatibility">
+  <assertion id="NativeCanonicalRootCompatibility" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="observation" origin="revisions/semanticon-i-native-identity.xml#NativeCanonicalRootCompatibility">
     <scope>Formerly approved native compatibility and unchanged transitional realisation; superseded as a continuing target requirement by EXEGESIS-I-002. Historical scenario IdentityRealignmentII.LegacyAndCanonicalRoot retains its original executable and evidence scope.</scope>
     <when>A supported historical divergent image is admitted or a fresh native Document is created by the previously qualified implementation.</when>
     <ensures>The current implementation uses the envelope owner as canonical external Document identity and locates the native root with the stored owner and root pair. It preserves both fields on ordinary Save and restoration. A fresh seed uses its newly allocated canonical GUID for both owner and root, with coherent local relations. This is descriptive and historically qualified in the original scope.</ensures>
   </assertion>
-  <assertion id="CanonicalNativeDocumentIdentity" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/exegesis-i-foundational-identity.xml#CanonicalNativeDocumentIdentity">
+  <assertion id="CanonicalNativeDocumentIdentity" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-native-identity.xml#CanonicalNativeDocumentIdentity">
     <scope>Approved target native Document representation, superseding the continuing divergent-field compatibility obligation. Construction and qualification pending.</scope>
     <when>A native Document is created, derived, persisted or a historical nonconforming representation is addressed under a separately authorised transition.</when>
     <ensures>The canonical Document identity is the identity of its root DocumentBlock. Fresh and derived native Documents use the new canonical GUID in both stored owner and root fields. Migrate historical nonconforming representations where intended identity can be established, or flag them where it cannot. Preserve qualified Block addresses, independent references and actual applicable authority; do not perpetuate a divergent legacy standard merely to preserve disposable development data.</ensures>
-  </assertion>
-  <assertion id="VerifiedNativeSavedEdition" concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/exegesis-i-foundational-identity.xml#VerifiedNativeSavedEdition">
-    <scope>Stock Cabinet publication and exact reading of derived saved Block editions.</scope>
-    <when>A native save or explicit verified retry offers a file generation for indexing.</when>
-    <ensures>Use verified saved bytes and the qualified owner address. Publish only a complete edition for the current unambiguous binding and generation. Index failure and stale completion cannot undo file acknowledgement or represent old rows as current. Exact saved reads pin the persistent head and addressed rows in one transaction, independently of residency and mutation grants. Known pending newer generations withhold older exact results and can be retried.</ensures>
   </assertion>
   <assertion id="EchoPersistenceByReference" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ResourceOwnership concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-i.xml#EchoPersistenceByReference">
     <scope>Intentional Echo bindings in a receiving BlockGraph and authoritative authored state of their Originators, including unavailable Originators.</scope>
@@ -1956,30 +1976,10 @@
     <when>A caller holding the Document Gateway's current borrow requests its eligible route descriptions.</when>
     <ensures>Project only bound routes the existing Application grant and Workspace membership admit. Return detached canonical identity and an observation of a live client in the current Cabinet activation, or report availability as unknown. Discovery grants no access, opens no resource or presentation, and publishes no authored or Workspace change.</ensures>
   </assertion>
-  <assertion id="VerifiedNativeStandoffSource" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-standoff-persistence.xml#VerifiedNativeStandoffSource">
-    <scope>Derived persistent membership for eligible saved native Standoff in a Cabinet.</scope>
-    <when>A verified native generation is saved, reconciled or read for source discovery.</when>
-    <ensures>Preserve one owner-qualified identity and the complete wire property. Index eligible Entity identity and exact single-extent scalar ranges. Publish a complete source generation coherently. Account for an acknowledged generation while its binding verification or index publication remains unavailable, including when no matching indexed rows exist. File acknowledgement and the captured checkpoint stand independently of index-intent recording and derived index publication. Durable intent or a known live gap supports targeted recovery, without claiming a path can be recovered after all tracking is lost.</ensures>
-  </assertion>
-  <assertion id="SavedEntityCorpusDiscovery" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-standoff-persistence.xml#SavedEntityCorpusDiscovery">
-    <scope>CARDex exact Entity inspection over native and retained historical saved sources.</scope>
-    <when>A reader asks which saved sources contain references to the Entity.</when>
-    <ensures>Discover verifiable native source membership alongside indexed historical membership without source residency or explicit Graph enrolment. Use the persistent managed index for ordinary discovery and report known incomplete publication even on empty pages. Keep independent Graph enrichments under their existing authority.</ensures>
-  </assertion>
-  <assertion id="ManagedNativeIndexEconomy" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-index-economy.xml#ManagedNativeIndexEconomy">
-    <scope>Persistent derived native Documents, Blocks, Text pages and Standoff in one managed Cabinet.</scope>
-    <when>A managed native file has acknowledged, a reader opens an indexed Cabinet, or a consumer reads an addressed saved Block or fragment.</when>
-    <ensures>Reuse admitted content for background preparation. Compare the affected owner's persisted inputs and mutate only changed derived records plus the complete Document head. Read persisted heads, requested pages and eligible postings without routine Cabinet traversal, corpus validation or Document reconstruction. Preserve unmarked Block addressability, exact recorded generations, independent canonical Graph records and independently governed provenance and operation-outcome records, including the existing Audit while its contract remains in force.</ensures>
-  </assertion>
-  <assertion id="NativeFileOperationsIndependentOfIndex" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/exegesis-i-index-economy.xml#NativeFileOperationsIndependentOfIndex">
+  <assertion id="NativeFileOperationsIndependentOfIndex" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:SemanticNonEntailment" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/semanticon-i-native-file-index-boundary.xml#NativeFileOperationsIndependentOfIndex">
     <scope>Actual native file load and Save As within a verified Cabinet.</scope>
     <when>The derived native index is absent or throws during a binding lookup.</when>
     <ensures>Return the admitted native bytes or install the eligible derivative under the existing native authority. A failed lookup establishes neither a competing binding nor its absence. Existing verified competing bindings still refuse derivation, and unavailable index coverage remains visible and eligible for targeted recovery.</ensures>
-  </assertion>
-  <assertion id="KnownNativePendingRetry" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/exegesis-i-index-economy.xml#KnownNativePendingRetry">
-    <scope>Known native index work retained by an active managed Cabinet.</scope>
-    <when>An eligible unqueued binding remains deferred after an earlier retry wake or another attempt settles.</when>
-    <ensures>Keep a future shared retry wake on the ordinary cadence. After transient unavailability clears, offer the still-eligible binding automatically once its deadline has passed. Preserve coverage, actual native and Graph authority, cancellation, supersession and the existing queue bounds. Work whose tracking evidence was lost can still require targeted re-observation.</ensures>
   </assertion>
   <assertion id="NativeAcquisitionRepresentationReuse" concerns="concept:DocumentIdentity concept:ComputationalCoherence concept:ResourceOwnership" bearer="concept:DocumentGateway concept:DocumentSessionAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/native-document-loading-i.xml#NativeAcquisitionRepresentationReuse">
     <scope>Native Document acquisition in an admitted Cabinet, including first presentation and headless acquisition.</scope>

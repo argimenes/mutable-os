@@ -13,10 +13,13 @@ The foreseeable materialisation is Mutable's current Node.js, TypeScript, SolidJ
 | Architectural home | Status and current entrance |
 | --- | --- |
 | Persistence · Native Save | [Intent and shared dependencies](persistence/native-save/intent.md), [formal contract](persistence/native-save/contract.xml), [behaviour](persistence/native-save/behaviour.alg.md), [discriminating scenarios](persistence/native-save/scenarios.md). First accepted structural integration, with governing order of captures/replacements clarified in [I-002 acceptance](../verification/semanticon-integration-i/acceptance.md). Existing approved meanings preserved. |
+| Persistence · Canonical Knowledge | [Intent](persistence/knowledge/intent.md), [contract](persistence/knowledge/contract.xml), [behaviour](persistence/knowledge/behaviour.alg.md), [scenarios](persistence/knowledge/scenarios.md). I-003 structural candidate; existing canonical authority and scoped commitment. |
+| Persistence · Saved-source index | [Intent](persistence/saved-source-index/intent.md), [contract](persistence/saved-source-index/contract.xml), [behaviour](persistence/saved-source-index/behaviour.alg.md), [scenarios](persistence/saved-source-index/scenarios.md). I-003 structural candidate; complete verified saved generation, scoped publication and coverage. |
+| Persistence · Cabinet storage | [Intent](persistence/cabinet-storage/intent.md), [contract](persistence/cabinet-storage/contract.xml), [behaviour](persistence/cabinet-storage/behaviour.alg.md), [scenarios](persistence/cabinet-storage/scenarios.md). I-003 structural candidate; actual owner binding/admission and conditional recovery. |
 
-The module's directory gives an architectural authoring home. Ownership, composition, permissions, membership and lifetimes follow the existing semantic relations and domain contracts. A module may consume several independently governed capabilities. Follow those relationships to their authoritative homes.
+A module's directory gives an architectural authoring home. Ownership, composition, permissions, membership and lifetimes follow the existing semantic relations and domain contracts. A module may consume several independently governed capabilities. Follow those relationships to their authoritative homes.
 
-The [conventions](conventions.md) describe the lightweight authoring and realisation method. The [integration assessment](../verification/semanticon-integration-i/integration-review.md) records the structural transfer and practical walkthrough. The accepted post-I-005 baseline is `2941fdec10267c1e75cc52a7ee472ab2dbd40643`. [I-006 acceptance](../verification/exegesis-i/persistence-recovery/acceptance.md)
+The [conventions](conventions.md) describe the lightweight authoring and realisation method. The [Native Save integration review](../verification/semanticon-integration-i/integration-review.md) and [I-002 acceptance](../verification/semanticon-integration-i/acceptance.md) record the first structural transfer and ordering precision. The [I-003 review](../verification/semanticon-integration-i-003/integration-review.md) records this candidate’s further transfers and bounded walkthroughs. The verified accepted main is `c5ae0fa224a8fb956989bb4ba04583e4c2a24209`. [I-006 acceptance](../verification/exegesis-i/persistence-recovery/acceptance.md)
 
 ## Shared architectural foundations
 
@@ -33,7 +36,7 @@ This entry reconciles the earlier [Semanticon II entry](https://github.com/argim
 
 The earlier [Ephemeral Text Stream](https://github.com/argimenes/mutable-os/blob/345410a91da67182234eaaaf89ff67ab6e26a2be/metamorphosis/semanticon/editor/ephemeral-text-stream/intent.md), [Inline Scry II specimen](https://github.com/argimenes/mutable-os/blob/345410a91da67182234eaaaf89ff67ab6e26a2be/metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/brief.md) and [ELW II A experiment](https://github.com/argimenes/mutable-os/blob/f6296b33b1aef3e37370aa6045ffe470d7407b41/metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii-a/walkthrough.md) remain separately governed on their original branches. Their intent and evidence await any separately authorised adoption.
 
-The Human Architect endorsed capability-oriented homes such as editor, presentation, instruments, applications, gateways and persistence. Additional directories emerge as real architectural modules are integrated. See the integration assessment for the next proposed sequence.
+The Human Architect endorsed capability-oriented homes such as editor, presentation, instruments, applications, gateways and persistence. Additional directories emerge as real architectural modules are integrated. See the I-003 integration assessment for the next proposed sequence.
 
 ## Glossary
 

@@ -1,0 +1,52 @@
+# Cabinet storage authority · Intent and boundary
+
+Status: approved existing meaning after EXEGESIS-I-006; maintained placement proposed under SEMANTICON-INTEGRATION-I-003. [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [cases](scenarios.md). Accepted main `c5ae0fa224a8fb956989bb4ba04583e4c2a24209`.
+
+## Purpose and governing authority
+
+Cabinet is a local directory owning its native files and system storage under [Cabinet Sovereignty](../../../constitution/principles.md#cabinet-sovereignty). The Cabinet owner establishes or resumes applicable persistent storage under actual identity, root, authority, integrity and lifetime. It distinguishes legitimately new storage from unavailable, damaged, incompatible, mismatched or unqualified existing storage. Established reopening uses its admitted root/stores with targeted checks, while initial unmanaged establishment or deliberate investigation may need descendant topology validation. Ordinary browse/discovery avoids repeated recursive Cabinet surveillance.
+
+This module maintains [CabinetStorageAdmission](contract.xml#CabinetStorageAdmission) and [CoherentKnowledgeRecoveryPoint](contract.xml#CoherentKnowledgeRecoveryPoint). The second obligation is conditional on a supported authorised Knowledge recovery point. Preserve coherence of included canonical records and independently required operation outcomes, refuse inconsistent writable restoration under the applicable contract, and distinguish a legitimately later record update from an absent earlier effect. Native file recovery is separately established.
+
+Persistent Knowledge identity endures across supported reopen or relocation; Cabinet activation denotes a particular prepared Cabinet object and continuous activation denotes an uninterrupted interval. Closing, withdrawing or reactivating that object expires prior capability/observation eligibility under its own lifetime. Admitted native clients have independent lifetime through their owner contracts, and independent already established effects remain under their own authority. Storage binding/readiness itself grants no consumer role, persistent write or raw access.
+
+## Operations, state and independent authorities
+
+| Owner / participant | Applicable operation and inputs | Results and lifetime |
+| --- | --- | --- |
+| Cabinet owner / storage admission | Admit actual root, durable Cabinet identity, established/new state and supported provider/storage binding; verify integrity/writer conditions under existing contract. | Admitted store ready for its supported domain operations, or explicit unavailable/damaged/incompatible/mismatch/refusal. Owner releases store/workers under actual lifetime and pins. |
+| Gateway/service and caller authority | Negotiate existing domain operation and scoped role with current activation, grant, independent participation and meaningful target. | Applicable borrow/invocation or refusal; declaration/discovery/readiness remain independent. Each caller/observation has its eligibility and lifetime. |
+| Native file authority | Admitted native binding, expected predecessor, coherent capture; conditional replacement and receipt. | Native file checkpoint under [Native Save](../native-save/intent.md), independent of Knowledge/derived store success. |
+| Cabinet Knowledge authority | Canonical domain validation, qualified identity, admitted operation, effect and applicable original outcomes. | [Canonical Knowledge](../knowledge/intent.md), with separately eligible read/mutation/delivery. |
+| Cabinet derived publication | Eligible verified native generation, affected owner input and current binding. | [Saved-source index](../saved-source-index/intent.md), with coherent edition/query and independent coverage. |
+| Applicable Knowledge recovery authority, when supported | Establish/restore authorised recovery point, validate canonical state and required operation outcomes together, coordinate interfering operations. | Coherent recovery boundary or refusal of ordinary writable recovery. No assertion of recovered native files solely from a Knowledge recovery point. |
+
+Physical sharing of provider, root or storage technology confers no semantic authority across native file, Graph and secondary index. Current owner/storage association has actual supported identity and lifetime. A provider implementing a read or write signals operation support; applicable readiness, binding, permission, operation admission, outcome and observation remain separate.
+
+## Independent storage implementation and bounded provider exploration
+
+[Persistent Store Independence](../../../constitution/principles.md#persistent-store-independence) preserves the ordinary Document and Graph Gateway domain operations and their independent authorities across storage implementations. Earlier A8 approval and I-006 P8 acceptance establish an exploratory direction: evaluate existing domain and capability contracts at the actual Cabinet owner before proposing further provider-binding interface. The current managed Cabinet directly binds one concrete Knowledge authority and concrete Foundation. This is existing owner-side placement, and alternate substitution machinery is absent. Inspect an alternate supported implementation only under separate design authority. Preserve existing capability negotiation, actual domain constraints and independently admitted scope; support by a provider is distinct from caller permission.
+
+No additional provider type, universal storage interface, SQL hierarchy, raw database access, competing canonical provider, per-method registration, generic CRUD, cross-store universal transaction or S-expression engine is established by this architecture. Technology selection, interface design, migration, actual recovery/backup and retirement remain separate. Current foreseeable implementation is Node/TypeScript/SolidJS/Chrysalis with current SQLite realization.
+
+The existing live paired-store recovery and exact outcome receipt/Audit guarantees remain applicable to the admitted implementation until its separately authorised retirement. The I-006 future obligation is conditional on supported recovery points and independently required outcomes; it creates no mandatory backup, dual-store architecture or indefinite retention. Development Data Expendability permits a future separately authorised intentional remodelling/disposal of disposable data, without ordinary destructive reopening or a universal preservation/migration project.
+
+## Shared governing dependencies
+
+| Dependency | Meaning at this boundary |
+| --- | --- |
+| [Cabinet Sovereignty](../../../constitution/principles.md#cabinet-sovereignty), [Persistent Store Independence](../../../constitution/principles.md#persistent-store-independence), [Primacy of Local Persistence](../../../constitution/principles.md#primacy-of-local-persistence) | Established root, independent persistence and storage technology, actual native safe Save. |
+| [DurableKnowledgeIdentity](../knowledge/contract.xml#DurableKnowledgeIdentity), [CabinetActivation](../../../semantica/entities.xml#CabinetActivation), [ContinuousCabinetActivation](../../../semantica/entities.xml#ContinuousCabinetActivation) | Enduring qualified identity distinct from activation and uninterrupted interval. |
+| [CabinetKnowledgeActivation](../../../semantica/assertions.xml#CabinetKnowledgeActivation), [ContinuousKnowledgeCapabilityEligibility](../../../semantica/revisions/semanticon-i-knowledge-lifetimes.xml#ContinuousKnowledgeCapabilityEligibility), [DocumentNegotiationAndLeaseIndependence](../../../semantica/revisions/emergence-iii-b.xml#DocumentNegotiationAndLeaseIndependence) | Persistent Knowledge role/revalidation and separately admitted delivered native lease, with scoped retirement and release. These are shared capability/lifetime contracts rather than provider-owned semantics. |
+| [GatewayResponsibilityEconomy](../../../semantica/revisions/resident-gateways-symbiosis-i.xml#GatewayResponsibilityEconomy), [DiscoverableKnowledgeCapabilities](../../../semantica/revisions/semanticon-i-knowledge-lifetimes.xml#DiscoverableKnowledgeCapabilities), [GatewayParticipationAuthority](../../../semantica/revisions/resident-gateways-symbiosis-i.xml#GatewayParticipationAuthority) | Consumer domain contracts, supported operations, readiness and independent actual grant/participation. |
+| [PersistentKnowledgeCommit](../knowledge/contract.xml#PersistentKnowledgeCommit), [VerticalAttributedCommitmentContinuity](../../../semantica/revisions/exegesis-i-vertical-persistence.xml#VerticalAttributedCommitmentContinuity), [CommittedOutcomeIntegrity](../../../semantica/entities.xml#CommittedOutcomeIntegrity) | Owner's installed effect, independently required recovery and original outcome/attribution survive eligible related observation or delivery failure. |
+| [VerifiedNativeSavedEdition](../saved-source-index/contract.xml#VerifiedNativeSavedEdition), [ConditionalReplacementAcknowledgement](../../../semantica/revisions/emergence-ib-final.xml#ConditionalReplacementAcknowledgement), [NativeFileOperationsIndependentOfIndex](../../../semantica/revisions/semanticon-i-native-file-index-boundary.xml#NativeFileOperationsIndependentOfIndex) | Coherent derived reads and publication differ from native binding receipt. Native load/Save As during index outage retain scoped independent file authority. |
+
+[I-004 A8 acceptance](../../../verification/exegesis-i/authority-capabilities/acceptance.md#provider-exploration), [I-006 Q2/P8 acceptance](../../../verification/exegesis-i/persistence-recovery/acceptance.md#q2-commitment-and-recovery) and [I-005 P8 owner investigation](../../../verification/exegesis-i/persistence-recovery/authorial-review.md#p8--provider-support-and-the-cabinet-binding-responsibility) establish the current approved exploratory and recovery meanings. [Integration review](../../../verification/semanticon-integration-i-003/integration-review.md) pins placement and evidence.
+
+## Glossary
+
+- [Cabinet](../../../ontology/glossary.md#concept-cabinet) — ordinary local directory containing system storage.
+- [Binding](../../../ontology/glossary.md#term-binding) — storage name and authoritative conditional token in native boundary; storage binding more broadly is the owner's admitted instance.
+- [Capability](../../../ontology/glossary.md#term-capability) — scoped operation under independently applicable authority.
+- [Commit](../../../ontology/glossary.md#term-commit) — admitted authoritative effect.

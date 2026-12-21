@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-003 structural transfer, unchanged declarations.
+     Glossary. Capability: ../../../ontology/glossary.md#term-capability; Witness: ../../../ontology/glossary.md#term-witness.
+     Historical originating references (active legacy entries where applicable):
+     PersistentKnowledgeAuthority: ../../../semantica/revisions/persistence-i.xml#PersistentKnowledgeAuthority
+     PersistentKnowledgeCommit: ../../../semantica/revisions/exegesis-i-knowledge-commitment.xml#PersistentKnowledgeCommit
+     DurableKnowledgeIdentity: ../../../semantica/revisions/persistence-i.xml#DurableKnowledgeIdentity
+     Shared governing dependencies: intent.md. -->
+<revision id="SemanticonICanonicalKnowledge" language="Semantica" version="0.3.1-experimental" baseline="c5ae0fa224a8fb956989bb4ba04583e4c2a24209">
+  <assertion id="PersistentKnowledgeAuthority" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Canonical persistent Knowledge records within an admitted Cabinet.</scope>
+    <when>A participant reads or requests mutation of a persistent Knowledge record.</when>
+    <ensures>Domain identity, validation and mutation belong to the Cabinet Knowledge authority independently of any Application or presentation.</ensures>
+    <ensures>Applications consume public reader and writer capabilities rather than database internals.</ensures>
+    <ensures>No session-only shadow store competes with the persistent authority for the same record.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeCommit" concerns="concept:KnowledgeRecordWrite concept:KnowledgeRecordCommitted" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>One canonical Knowledge mutation and its independently required operation-outcome recovery contract.</scope>
+    <when>An authorised participant submits a mutation with an operation identity and applicable expected domain revision.</when>
+    <ensures>Validate the operation, record identity and expected revision at the canonical writer.</ensures>
+    <ensures>Establish the durable record change and any operation receipt required by its governing recovery contract as one atomic authoritative commitment, preserving applicable receipt durability and matching operation identity and outcome.</ensures>
+    <ensures>A definitively refused or rolled-back commitment installs no record change and establishes no successful outcome or commit notification.</ensures>
+    <ensures>Within the applicable operation-outcome recovery contract and lifetime, an eligible equivalent retry recovers its original committed outcome without applying the mutation again.</ensures>
+    <ensures>Reusing an operation identity for a different request is refused.</ensures>
+    <ensures>Independent outcome delivery or recovery preserves the established canonical effect and must not introduce a second canonical mutation.</ensures>
+  </assertion>
+  <assertion id="DurableKnowledgeIdentity" concerns="concept:ResourceOwnership concept:CabinetActivation" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Persistent Knowledge identity and revision.</scope>
+    <when>A record is retrieved, mutated, reopened or accessed following Cabinet relocation.</when>
+    <ensures>Preserve Cabinet-qualified durable identities, historical identifiers and applicable source namespaces.</ensures>
+    <ensures>Domain revisions remain distinct from database connection counters and presentation revisions.</ensures>
+    <ensures>Reopening or relocating a Cabinet does not regenerate its existing Knowledge identities.</ensures>
+  </assertion>
+</revision>

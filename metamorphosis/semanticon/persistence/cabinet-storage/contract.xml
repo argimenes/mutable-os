@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-003 structural transfer, unchanged declarations.
+     Glossary. Capability: ../../../ontology/glossary.md#term-capability; Witness: ../../../ontology/glossary.md#term-witness.
+     Historical originating references (active legacy entries where applicable):
+     CabinetStorageAdmission: ../../../semantica/revisions/exegesis-i-knowledge-commitment.xml#CabinetStorageAdmission
+     CoherentKnowledgeRecoveryPoint: ../../../semantica/revisions/exegesis-i-knowledge-recovery.xml#CoherentKnowledgeRecoveryPoint
+     Shared governing dependencies: intent.md. -->
+<revision id="SemanticonICabinetStorage" language="Semantica" version="0.3.1-experimental" baseline="c5ae0fa224a8fb956989bb4ba04583e4c2a24209">
+  <assertion id="CabinetStorageAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Existing and newly established Cabinet Knowledge stores.</scope>
+    <when>A Knowledge database is opened, initialised, validated, migrated or restored.</when>
+    <ensures>Distinguish a legitimate uninitialised store from missing, damaged, incompatible or mismatched persistent information.</ensures>
+    <ensures>Never initialise replacement storage over an unreadable or unqualified existing database.</ensures>
+    <ensures>Preserve the applicable admitted storage integrity, writer admission and recovery guarantees, and the identity and data continuity required by the authorised transition.</ensures>
+    <ensures>Database-only backup must not be represented as a complete Cabinet backup.</ensures>
+  </assertion>
+  <assertion
+    id="CoherentKnowledgeRecoveryPoint"
+    concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:KnowledgeRecordWrite"
+    bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority"
+    modality="requirement">
+
+    <scope>Acquisition, publication and restoration of a supported Knowledge recovery point, including any independently required operation outcomes within that recovery contract.</scope>
+
+    <when>An authorised Knowledge recovery point is established or restored for subsequent canonical operation.</when>
+
+    <ensures>Establish a coherent boundary for recovered canonical records and independently required operation-outcome records included in the recovery point.</ensures>
+
+    <ensures>A recovered receipt cannot establish successful commitment when the recovered authoritative state and applicable outcome contract cannot establish that commitment.</ensures>
+
+    <ensures>Legitimate subsequent mutations may supersede an earlier committed result without invalidating its original outcome within the applicable recovery lifetime.</ensures>
+
+    <ensures>Prevent or coordinate interfering operations and storage changes while establishing the recovery boundary.</ensures>
+
+    <ensures>Refuse ordinary writable recovery when the coherence of the recovered state cannot be established through the admitted contract.</ensures>
+
+    <ensures>Knowledge recovery does not establish recovery of native Document files.</ensures>
+
+  </assertion>
+</revision>

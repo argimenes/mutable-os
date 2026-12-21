@@ -330,13 +330,6 @@
     <ensures>Prefer existing reusable implementations behind coherent domain contracts over speculative replacement or unnecessary generalisation.</ensures>
     <ensures>Applications consume domain capabilities rather than depending directly on SQLite implementation details for ordinary domain operations.</ensures>
   </assertion>
-  <assertion id="PersistentKnowledgeAuthority" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeAuthority">
-    <scope>Canonical persistent Knowledge records within an admitted Cabinet.</scope>
-    <when>A participant reads or requests mutation of a persistent Knowledge record.</when>
-    <ensures>Domain identity, validation and mutation belong to the Cabinet Knowledge authority independently of any Application or presentation.</ensures>
-    <ensures>Applications consume public reader and writer capabilities rather than database internals.</ensures>
-    <ensures>No session-only shadow store competes with the persistent authority for the same record.</ensures>
-  </assertion>
   <assertion id="CabinetKnowledgeActivation" concerns="concept:CabinetActivation concept:ContinuousCabinetActivation concept:PostIORevalidation" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#CabinetKnowledgeActivation">
     <scope>Acquisition, use and retirement of a persistent Knowledge capability.</scope>
     <when>A Cabinet is activated, replaced or retired, or a Knowledge operation crosses an asynchronous execution boundary.</when>
@@ -354,13 +347,6 @@
     <ensures>Recheck observer eligibility at delivery. Retirement of one consumer preserves other eligible consumers.</ensures>
     <ensures>Observer failure cannot invalidate a committed mutation or interrupt eligible peer delivery.</ensures>
     <ensures>Observation does not require a Window, mounted Document or active presentation.</ensures>
-  </assertion>
-  <assertion id="DurableKnowledgeIdentity" concerns="concept:ResourceOwnership concept:CabinetActivation" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#DurableKnowledgeIdentity">
-    <scope>Persistent Knowledge identity and revision.</scope>
-    <when>A record is retrieved, mutated, reopened or accessed following Cabinet relocation.</when>
-    <ensures>Preserve Cabinet-qualified durable identities, historical identifiers and applicable source namespaces.</ensures>
-    <ensures>Domain revisions remain distinct from database connection counters and presentation revisions.</ensures>
-    <ensures>Reopening or relocating a Cabinet does not regenerate its existing Knowledge identities.</ensures>
   </assertion>
   <assertion id="PersistentKnowledgeExtensionEconomy" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeExtensionEconomy">
     <scope>Integration of persistent Knowledge services and their first independent consumers.</scope>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Block: ../../ontology/glossary.md#concept-block.
+     Bounded work: ../../ontology/glossary.md#term-bounded-work. -->
+<!-- EXEGESIS-I-006 successor to native-index-persistence-i.xml; original historical declaration and evidence retained.
+     Glossary. Commit: ../../ontology/glossary.md#term-commit; Witness: ../../ontology/glossary.md#term-witness.
+     Authority: ../../verification/exegesis-i/persistence-recovery/acceptance.md. -->
+<!-- SEMANTICON-INTEGRATION-I-003 remainder after source transfer from exegesis-i-index-economy.xml.
+     Original revision retained intact. No change to remaining declarations or scenario meanings.
+     Glossary. Witness: ../../ontology/glossary.md#term-witness.
+     Review: ../../verification/semanticon-integration-i-003/integration-review.md. -->
+<revision id="SemanticonINativeFileIndexBoundary" language="Semantica" version="0.3.1-experimental"
+    baseline="c5ae0fa224a8fb956989bb4ba04583e4c2a24209">
+  <assertion id="NativeFileOperationsIndependentOfIndex"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:SemanticNonEntailment"
+      bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Actual native file load and Save As within a verified Cabinet.</scope>
+    <when>The derived native index is absent or throws during a binding lookup.</when>
+    <ensures>Return the admitted native bytes or install the eligible derivative under the existing native authority. A failed lookup establishes neither a competing binding nor its absence. Existing verified competing bindings still refuse derivation, and unavailable index coverage remains visible and eligible for targeted recovery.</ensures>
+  </assertion>
+  <scenario id="NativeIndexPersistenceI.Reopen"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:SavedEntityCorpusDiscovery assertion:VerifiedNativeSavedEdition" boundary="persistence">
+    <given>A small native Save and retained historical mention in one disposable Cabinet.</given>
+    <when>Reopen the managed Cabinet and request membership, a descriptor and a qualified fragment.</when>
+    <ensures>Return native and historical identities, an unmarked descriptor and the exact scalar fragment without ordinary recursive enumeration or Document rebuilding.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Sparse"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource" boundary="persistence">
+    <given>A multi-Block anthology with an unaffected mark whose file ordinal can shift.</given>
+    <when>Change one TextBlock and insert an earlier mark in the saved Property array.</when>
+    <ensures>Mutate just the changed Block, applicable pages, mark and search entries. Keep equal rows and scope foreground acknowledgement separately from publication.</ensures>
+  </scenario>
+  <scenario id="NativeIndexPersistenceI.Interruption"
+      exercises="assertion:ManagedNativeIndexEconomy assertion:VerifiedNativeStandoffSource assertion:ConditionalReplacementAcknowledgement assertion:RealignmentProjectionEnrichmentConservation assertion:NativeFileOperationsIndependentOfIndex assertion:KnownNativePendingRetry" boundary="persistence">
+    <given>A writable managed native binding and an unavailable secondary intent store.</given>
+    <when>Save, observe the pending generation, interrupt recoverable publication, and exercise load and Save As during an established index outage with staggered retry deadlines.</when>
+    <ensures>The durable file receipt and captured checkpoint stand. Known gaps remain partial even for empty results. Native load and eligible Save As complete during the outage. After restoration both known eligible bindings become exact automatically, even when the earlier attempt settles before the later deadline. Named recovery affects only the eligible binding and preserves independent knowledge. A lost unrecorded obligation may require a later targeted observation. A verified competing source still refuses derivation.</ensures>
+  </scenario>
+</revision>

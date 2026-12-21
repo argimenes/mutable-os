@@ -4,10 +4,12 @@
   <legacy path="assertions-legacy.xml" />
   <!-- SEMANTICON-INTEGRATION-I-001 transfers NativeCheckpointAuthority to its enduring Save module. -->
   <adopt path="../semanticon/persistence/native-save/contract.xml" />
-  <!-- EXEGESIS-I-006 migrates the two superseded Persistence I assertions from the active legacy inventory. -->
-  <adopt path="revisions/exegesis-i-knowledge-commitment.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-003 places selected Knowledge, saved-source index and Cabinet storage declarations at their module homes. -->
+  <adopt path="../semanticon/persistence/knowledge/contract.xml" />
+  <adopt path="../semanticon/persistence/saved-source-index/contract.xml" />
+  <adopt path="../semanticon/persistence/cabinet-storage/contract.xml" />
   <!-- EXEGESIS-I-006 supersedes CoherentKnowledgeRecoveryPoint; EXEGESIS-I-004 UncertainMutationContinuity remains exact. Both earlier revisions and historical witnesses remain intact. -->
-  <adopt path="revisions/exegesis-i-knowledge-recovery.xml" />
+  <adopt path="revisions/semanticon-i-knowledge-lifetimes.xml" />
   <adopt path="revisions/identification-i.xml" />
   <adopt path="revisions/emergence-iia.xml" />
   <adopt path="revisions/emergence-iib.xml" />
@@ -37,15 +39,15 @@
   <adopt path="revisions/ontogenesis-ii.xml" />
   <adopt path="revisions/loom-i.xml" />
   <!-- EXEGESIS-I-002 supersedes the continuing legacy compatibility requirement; successor retains historical identities and unchanged saved-edition declarations. -->
-  <adopt path="revisions/exegesis-i-foundational-identity.xml" />
+  <adopt path="revisions/semanticon-i-native-identity.xml" />
   <adopt path="revisions/transclusion-i.xml" />
   <adopt path="revisions/transclusion-ii.xml" />
   <adopt path="revisions/transclusion-iii.xml" />
   <adopt path="revisions/viewport-i.xml" />
   <adopt path="revisions/split-view-i.xml" />
   <adopt path="revisions/agent-access-i.xml" />
-  <adopt path="revisions/exegesis-i-standoff-persistence.xml" />
-  <adopt path="revisions/exegesis-i-index-economy.xml" />
+  <adopt path="revisions/semanticon-i-standoff-scenarios.xml" />
+  <adopt path="revisions/semanticon-i-native-file-index-boundary.xml" />
   <adopt path="revisions/native-document-loading-i.xml" />
   <adopt path="revisions/known-supersession-coherence.xml" />
   <adopt path="revisions/functional-repertoire-continuity.xml" />

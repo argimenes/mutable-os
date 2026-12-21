@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Standoff Property: ../../ontology/glossary.md#concept-standoff-property.
+     Binding: ../../ontology/glossary.md#term-binding. -->
+<!-- EXEGESIS-I-006 successor to standoff-persistence-i.xml; original historical declaration and evidence retained.
+     Glossary. Commit: ../../ontology/glossary.md#term-commit; Witness: ../../ontology/glossary.md#term-witness.
+     Authority: ../../verification/exegesis-i/persistence-recovery/acceptance.md. -->
+<!-- SEMANTICON-INTEGRATION-I-003 remainder after source transfer from exegesis-i-standoff-persistence.xml.
+     Original revision retained intact. No change to remaining declarations or scenario meanings.
+     Glossary. Witness: ../../ontology/glossary.md#term-witness.
+     Review: ../../verification/semanticon-integration-i-003/integration-review.md. -->
+<revision id="SemanticonIStandoffScenarios" language="Semantica" version="0.3.1-experimental"
+    baseline="c5ae0fa224a8fb956989bb4ba04583e4c2a24209">
+  <scenario id="StandoffPersistenceI.Discovery"
+      exercises="assertion:VerifiedNativeStandoffSource assertion:SavedEntityCorpusDiscovery" boundary="persistence">
+    <given>A saved native letter and an indexed historical Codex specimen name the same Entity.</given>
+    <when>Close the native Document, restart the Cabinet host and inspect the Entity.</when>
+    <ensures>Both source memberships appear. The native identities match their saved wire records and qualified single-extent range lookup.</ensures>
+  </scenario>
+  <scenario id="StandoffPersistenceI.Reconciliation"
+      exercises="assertion:VerifiedNativeStandoffSource assertion:RealignmentProjectionEnrichmentConservation" boundary="identity">
+    <given>Two independent Documents have equal local property and Block IDs and one source has a separately authored enrichment.</given>
+    <when>Save an extent change and source withdrawal, then reconcile.</when>
+    <ensures>The changed Document supplies its exact new source membership. The equal local IDs remain distinct. The independent enrichment keeps its identity.</ensures>
+  </scenario>
+  <scenario id="StandoffPersistenceI.Retry"
+      exercises="assertion:VerifiedNativeStandoffSource" boundary="persistence">
+    <given>Initial discovery is complete. The target Entity may have no matching indexed source at the saved filename.</given>
+    <when>A file Save is acknowledged while binding verification or derived publication is unavailable.</when>
+    <ensures>The file acknowledgement stands. Discovery withholds stale native rows and discloses incomplete coverage even on an empty page. Subsequent demand can verify and publish the exact acknowledged generation.</ensures>
+  </scenario>
+</revision>
