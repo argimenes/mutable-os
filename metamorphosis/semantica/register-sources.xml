@@ -26,7 +26,9 @@
   <adopt path="revisions/emergence-iii-d2.xml" />
   <adopt path="revisions/conservation-and-temporal-opportunity.xml" />
   <adopt path="revisions/semantic-triangulation.xml" />
-  <adopt path="revisions/semantic-foundations.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-007: transfer selected exact editor declarations; retain remaining assertions and scenarios in a successor. -->
+  <adopt path="../semanticon/editor/standoff/contract.xml" />
+  <adopt path="revisions/semanticon-i-semantic-foundations-residual.xml" />
   <adopt path="revisions/semantic-realignment-i.xml" />
   <adopt path="revisions/semantic-realignment-i-completion.xml" />
   <adopt path="revisions/cardex-standoff-i.xml" />
@@ -35,7 +37,9 @@
   <adopt path="revisions/persistent-inquiry-i.xml" />
   <adopt path="revisions/repertoire-recovery-i.xml" />
   <adopt path="revisions/repertoire-recovery-ii-vincent-price.xml" />
-  <adopt path="revisions/cell-semantics-ii.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-007: transfer selected exact editor declarations; retain remaining assertions and scenarios in a successor. -->
+  <adopt path="../semanticon/editor/text-and-coordinates/contract.xml" />
+  <adopt path="revisions/semanticon-i-cell-semantics-residual.xml" />
   <adopt path="revisions/annotation-editing-i.xml" />
   <adopt path="revisions/mutable-classic-i.xml" />
   <adopt path="revisions/context-menu-i.xml" />

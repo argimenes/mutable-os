@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Standoff Property: ../../../ontology/glossary.md#concept-standoff-property. Segment: ../../../ontology/glossary.md#term-segment.
+     SEMANTICON-INTEGRATION-I-007 structural transfer candidate.
+     Historical source: ../../../semantica/revisions/semantic-foundations.xml.
+     Authority: ../../../verification/exegesis-i/editor-architecture/acceptance.md.
+     Shared contracts and linked scenarios retain their own homes; see intent.md. -->
+<revision id="SemanticonIStandoff" language="Semantica" version="0.3.1-experimental" baseline="834e1e58d744773b09f8a990bf17f55ca0750759">
+  <assertion id="StandoffPluralityAndDomainSovereignty" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Authored standoff marks, their graph representations, independent graph enrichment and structurally overlapping annotations.</scope>
+    <when>Design or assess annotation coexistence, knowledge projection, graph mutation or a rebuild of derived data.</when>
+    <ensures>A standoff mark is external markup anchored by reference, not hierarchy. Independent marks may overlap and need not agree intellectually. Semantic importance alone does not confer structural privilege.</ensures>
+    <ensures>The Document is the sanction of its authored mark as a mark. Applicable graph representations may receive independently authored graph associations; such enrichment need not mutate the Document. A rebuildable representation is not equivalent to all graph knowledge.</ensures>
+    <ensures>Preserve the established faithful-reference and Document referential-independence obligations; do not infer compulsory round-trip synchronisation, global consistency, or a universal graph-side deletion policy from dual residence.</ensures>
+  </assertion>
+</revision>

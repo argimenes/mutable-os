@@ -1,0 +1,40 @@
+# Editor · Native authoring and history
+
+Status: existing authorial meaning accepted through [Exegesis I-010](../../../verification/exegesis-i/editor-architecture/acceptance.md). Structural placement candidate under SEMANTICON-INTEGRATION-I-007. [Shared governing contracts](contract.md) · [Behaviour](behaviour.alg.md) · [Scenarios](scenarios.md).
+
+## Responsibility
+
+One admitted native writer owns the coherent authored state, revision and retained editing history of its qualified Document, whether or not the source currently has a mounted editor. Ordinary local edits, admitted semantic operations, structural operations and replay are directed to that writer. A current eligible dependent view can submit supported source operations even when its receiving context belongs to a different owner. The writer resolves actual eligibility at effect admission and returns the ordinary outcome. The receiving binding, mounted surface, local selection or a prior grant do not confer native editing authority by themselves.
+
+Q01 governs applicable permission and independently governed source eligibility until actual effect admission, except an explicitly authorised different grant lifetime. Submission and refusal are an ordinary caller relationship; there is no obligatory caller preflight round trip. Expected native revision, source, owner, target type, registered policy and actual eligible participants remain meaningful conditions. Current mechanism and qualification are pending; P01 stays held ([accepted Q01](../../../verification/exegesis-i/authority-capabilities/acceptance.md#q01-actual-effect-admission)). The source owner establishes what authored effect has occurred; live native publication makes a coherent admitted change available to independently eligible observers. A receiving consumer's optional later display cannot redefine that commit.
+
+## Mutation, refusal and coherent publication
+
+The native outcome may be a text splice, a Standoff-only create/edit/remove, an admitted combined replacement and annotation, or an eligible structural/component change. Exact same wording can still yield semantic authoring. A newly authored masked Block Property contribution remains meaningful even if the visible winner is unchanged. The semantic effective change governs history, dirty tracking and required publication, while discretionary consumer work can be suppressed under its own effective outcome contract.
+
+The writer stages actual affected text, catalogue, component and relationship images, exact inverse scope and admitted target checks before installing them coherently. A normal refusal preserves eligible authored state. Unexpected failure while applying a prepared edit can occur after an internal canonical write; current materialisation seals the damaged owner and withholds partial publication. DW-064 separately records recovery design and qualification. There is no implied general rollback, guaranteed safe Undo on a sealed owner, automatic recovery or snapshot system. Separate eligible owners retain their own authority. Preserve cheap local dirty state and bounded preparation/validation proportional to the affected data.
+
+## Retained replay and manual Save
+
+The history journal retains the meaningful inverse edit, authored identities, necessary policy exception images and retained structural obligations within its supported lifetime. Undo or Redo advances the native revision on effective replay while restoring a previously identified authored content state. Working Cell objects and mounted selection/highlight identity follow their own lifetime. Retention, grouping, release and eviction preserve the agreed authoring behaviour, with actual limits as scoped design policy. They do not create comprehensive Audit history or guaranteed perpetual Undo.
+
+Explicit Save captures one coherent authored image and content checkpoint. File authority acknowledges the exact captured state, even as the native writer advances. Current dirty compares authored content identity to acknowledged content identity; no per-keystroke snapshot or search. A newer edit can remain dirty after earlier capture receipt, and eligible Undo to acknowledged content can become clean at a newer revision. An older receipt cannot regress the acknowledged newer checkpoint. The file binding, actual durability/receipt, saved-source generation and independent Graph knowledge are distinct under [Native Save](../../persistence/native-save/intent.md) and the other maintained persistence authorities.
+
+## Shared native source and independent occurrence
+
+An eligible ordinary split view and a supported mounted resident Text Echo are independent occurrences of the applicable source, with separate local selection, viewport, input, geometry, temporary rendering and demand/disposal. A source owner is qualified by its actual D/B and current lease/offer, and a separate intentional receiving binding owns its own contextual configuration. One native source edit enters one source journal; independently eligible views follow its Delta under their own cadence without echoed authoring commits. Unmount retires the dependent access and presentation. It leaves other eligible views, the native writer and the authored binding intact under their own contracts. Remount checks fresh eligible access and current source revision. An independent copy keeps its own source identity and writer even if it contains equal text.
+
+Current Block-owned property changes and receiving Placement-owned changes remain separately authored and may affect different owners. The resolved/inherited or occurrence presentation does not thereby become authored content. The approved ApplicationBlock meaningful-state principle governs appropriately chosen persistent provider-owned preferences; no general ApplicationPresentation scheme follows from native split-view evidence.
+
+## Materialisation and remaining design
+
+The current owner graph, DocumentWriter, public editing SDK, local publication infrastructure and HistoryJournal supply the update and replay mechanisms. The source admission guard, exact combined operation policy, prepared installation, history/content tokens and publication detail correspond to [E4–E7](../../../verification/exegesis-i/editor-architecture/authorial-review.md#e4--intent-admission-coherent-native-effect-and-failure), source locators ANI.RC02/R03, ANI.Site013–021, E09 and P35. E01–E04, P08/P16/P17/P20/P22/P25 trace actual supported Echo and split-view occurrence eligibility. Source and evidence identities remain in the [accepted I-009 tables](../../../verification/exegesis-i/editor-architecture/selected-source-references.tsv). The shared [formal contracts](contract.md) retain complete authoritative meaning at existing homes; no exclusively owned native history assertion is transferred.
+
+Meaningful reconstructability requires a coherent owner/writer, registered native commands, exact revision and authority checks, independent local observers, retained inverses with defined lifetime and independent content-checkpoint acknowledgement. Current storage structures, callback guards, grouping and budget settings are choices within that obligation. The approved Q01 engineering and DW-064 damaged-writer recovery design remain genuinely unresolved. Full geometry, frame, viewport, demand, Instrument and general typology review remain separate. The [scenarios](scenarios.md) illustrate the actual cross-module continuity necessary when source editing connects to Save and discovery.
+
+## Glossary
+
+- [Document](../../../ontology/glossary.md#concept-document) — Identifiable authored BlockGraph constituted as its DocumentBlock.
+- [Commit](../../../ontology/glossary.md#term-commit) — Coherent admitted authoritative effect.
+- [Checkpoint](../../../ontology/glossary.md#term-checkpoint) — Captured authored content identity subject to actual file acknowledgement.
+- [Occurrence](../../../ontology/glossary.md#term-occurrence) — Independently mounted eligible presentation.

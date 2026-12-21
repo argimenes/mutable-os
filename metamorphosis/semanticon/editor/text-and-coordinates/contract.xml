@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Cell: ../../../ontology/glossary.md#term-cell. Text gap: ../../../ontology/glossary.md#term-text-gap.
+     SEMANTICON-INTEGRATION-I-007 structural transfer candidate.
+     Historical source: ../../../semantica/revisions/cell-semantics-ii.xml.
+     Authority: ../../../verification/exegesis-i/editor-architecture/acceptance.md.
+     Shared contracts and linked scenarios retain their own homes; see intent.md. -->
+<revision id="SemanticonITextAndCoordinates" language="Semantica" version="0.3.1-experimental" baseline="834e1e58d744773b09f8a990bf17f55ca0750759">
+  <assertion id="CellCharacterAbstraction" concerns="concept:ConservationOfIdentity"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Logical characters and ordinary Standoff coordinates, independent of storage units.</scope>
+    <when>An ordinary text consumer addresses a character, count, gap, range or point, or performs character-based annotation manipulation.</when>
+    <ensures>A logical Cell abstracts one extended grapheme cluster under the documented default segmentation policy. Ordinary addressing uses logical character positions and boundaries. Character consumers do not need Unicode scalar or UTF-16 arithmetic. The existing scalar and UTF-16 storage and projection contracts may remain where separately identified. The shared boundary translates exact positions at the relevant revision and supplies character neighbours without requiring eager Cell materialisation. Ordinary authoring never silently creates an interior endpoint. No durable Cell identity or specialised sub-character contract is implied.</ensures>
+  </assertion>
+  <assertion id="CellCoordinateContinuity" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+             bearer="concept:ConservationOfIdentity" modality="requirement">
+    <scope>Existing authored text, ranges, points, scalar compatibility contracts, history and saved data.</scope>
+    <when>An anchor is read, presented, written through ordinary character addressing, rebased by a native text edit, replayed or reopened.</when>
+    <ensures>Identify the unit and origin of coordinates before interpreting them. Preserve source text, native scalar wire format, authored identities, exact anchor target, affinity and existing writer authority. Derive exact character equivalents where they exist without rewriting saved anchors. An interior endpoint has no exact ordinary character image; preserve it and explicitly disclose the limitation. An exceptional anchor does not invalidate or lock its Document. Native text edits retain existing scalar rebasing and affinity, with no automatic grapheme snapping or widening. Only an intentional eligible edit may retarget an anchor. Do not silently normalise, renumber, migrate, reinterpret old integers or invent unknown legacy provenance.</ensures>
+  </assertion>
+  <assertion id="CharacterBoundaryCoherence" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>One shared logical boundary for ordinary authoring, including the future Annotation Drawer.</scope>
+    <when>Text is segmented, a native selection is translated, or a character-level command addresses a live source.</when>
+    <ensures>Use the same documented default extended grapheme policy in admitted ordinary consumers. Convert against the exact current source revision and preserve native directed selection, IME, word semantics, editing, history and explicit Save. Segmentation accounts for genuine neighbouring context across internal partitions. A stale or ambiguous command cannot retarget by using old positions. Preserve exact scalar paths for their independently established duties; distinguish them from ordinary character addressing. Reuse the existing source, input and geometry authorities. Do not introduce repeated whole-Block segmentation during normal typing, per-annotation rescans or a Drawer-specific boundary. Measure actual work before introducing additional machinery.</ensures>
+  </assertion>
+  <assertion id="CharacterAnchorEditAdmission" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+             bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Ordinary manipulation of a preserved exact authored range or point.</scope>
+    <when>A consumer inspects, removes, changes a value, moves, resizes or explicitly retargets a mark.</when>
+    <ensures>Representable character boundaries support ordinary eligible placement and manipulation through native authority. For an interior endpoint, retain exact source and presentation where supported; permit inspection, removal and admitted value edits without requiring repair. A character-based extent edit requires a deliberate valid destination rather than implicit adjustment of an unrepresentable endpoint. Preserve the same mark and segment identities and admitted point affinity. A zero-width point remains a point; a nonempty range remains a range. New finer-than-character authoring and automatic reconciliation are outside this contract.</ensures>
+  </assertion>
+</revision>

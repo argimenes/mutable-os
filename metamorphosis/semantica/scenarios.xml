@@ -913,27 +913,27 @@
     <when>The contributors compare what must survive a rename, examine the existing identity contract and ask the human architect to clarify the consequential difference before formalising any new guarantee.</when>
     <ensures>The intended identity and the consequence for references are explicit. The significant misunderstanding and its remedy are preserved in the existing shared semantic record, with the inquiry proportionate to the decision.</ensures>
   </scenario>
-  <scenario id="Triangulation.ForeignKeyCounterexample" exercises="assertion:ConsequentialConceptualAlignment assertion:DocumentReferentialIndependence assertion:FaithfulReferenceAuthorship assertion:DerivedReferenceDiagnostics" boundary="authority" origin="revisions/semantic-foundations.xml#Triangulation.ForeignKeyCounterexample">
+  <scenario id="Triangulation.ForeignKeyCounterexample" exercises="assertion:ConsequentialConceptualAlignment assertion:DocumentReferentialIndependence assertion:FaithfulReferenceAuthorship assertion:DerivedReferenceDiagnostics" boundary="authority" origin="revisions/semanticon-i-semantic-foundations-residual.xml#Triangulation.ForeignKeyCounterexample">
     <given>The historically observed misunderstanding of an Entity-reference mark as a database foreign key.</given>
     <when>Ask whether the Document remains editable and saveable after the selected Entity becomes unavailable.</when>
     <ensures>The interpretation preserves faithful initial selection and independently valid Documents; record the contrast and reuse existing native qualification rather than inventing another verification mechanism.</ensures>
   </scenario>
-  <scenario id="Mandate.AttributionIsNotReplay" exercises="assertion:HumanArchitecturalMandate" boundary="authority" origin="revisions/semantic-foundations.xml#Mandate.AttributionIsNotReplay">
+  <scenario id="Mandate.AttributionIsNotReplay" exercises="assertion:HumanArchitecturalMandate" boundary="authority" origin="revisions/semanticon-i-semantic-foundations-residual.xml#Mandate.AttributionIsNotReplay">
     <given>An ordinary authored Block or Property needs contributor attribution; a live review has no admitted durable replay workflow.</given>
     <when>An AI proposes a durable approval ledger or cross-restart idempotence infrastructure.</when>
     <ensures>Distinguish lightweight author metadata and existing live-review guarantees from a new durable-replay requirement. Explain need and alternatives and obtain an explicit architect decision before expanding scope. Do not present unrequested machinery as an acceptance defect.</ensures>
   </scenario>
-  <scenario id="Foundations.LogicalAndVisualDivision" exercises="assertion:DocumentContainerRepresentationalIndependence" boundary="identity" origin="revisions/semantic-foundations.xml#Foundations.LogicalAndVisualDivision">
+  <scenario id="Foundations.LogicalAndVisualDivision" exercises="assertion:DocumentContainerRepresentationalIndependence" boundary="identity" origin="revisions/semanticon-i-semantic-foundations-residual.xml#Foundations.LogicalAndVisualDivision">
     <given>An identifiable empty Document and one TextBlock that can be visually presented across two page surfaces.</given>
     <when>Contrast opening an unsaved empty container, visual pagination and an author's deliberate division into two Blocks.</when>
     <ensures>Documenthood does not require content or disk storage. Visual division preserves one logical Block; authorial division creates two. This conceptual contrast does not require implementing pagination.</ensures>
   </scenario>
-  <scenario id="Foundations.IndependentGraphEnrichment" exercises="assertion:StandoffPluralityAndDomainSovereignty" boundary="authority" origin="revisions/semantic-foundations.xml#Foundations.IndependentGraphEnrichment">
+  <scenario id="Foundations.IndependentGraphEnrichment" exercises="assertion:StandoffPluralityAndDomainSovereignty" boundary="authority" origin="revisions/semanticon-i-semantic-foundations-residual.xml#Foundations.IndependentGraphEnrichment">
     <given>Two overlapping authored Entity marks, and a graph representation of a mark with separately authored graph associations.</given>
     <when>Contrast adding a second interpretation, augmenting the graph node and reconstructing Document-derived information.</when>
     <ensures>Both marks can coexist. Graph enrichment need not change the Document; reconstructability of its mark does not imply reconstructability of independent graph knowledge. Graph-side disposition after source deletion remains an open policy, not an inferred universal cascade.</ensures>
   </scenario>
-  <scenario id="Foundations.FactaAndOptionalScholarship" exercises="assertion:StatementAndTraitEpistemicHospitality" boundary="authority" origin="revisions/semantic-foundations.xml#Foundations.FactaAndOptionalScholarship">
+  <scenario id="Foundations.FactaAndOptionalScholarship" exercises="assertion:StatementAndTraitEpistemicHospitality" boundary="authority" origin="revisions/semanticon-i-semantic-foundations-residual.xml#Foundations.FactaAndOptionalScholarship">
     <given>A directly authored graph Claim without a text witness, a disputed characterisation with historical attribution, and an ordinary person's casual Trait.</given>
     <when>Examine whether each is conceptually legitimate and what contextual information is required by its actual workflow.</when>
     <ensures>No compulsory truth verdict or documentary evidence is inferred. Rich optional role-bearing context remains possible without being demanded of every personal knowledge-management statement. No claim is made that the current implementation already qualifies all these cases.</ensures>
@@ -1278,37 +1278,37 @@
     <when>Use the stock basic Table and List authoring controls, toggle a task, edit admitted Properties, create and inspect a ghost, restore a retained fragment, delete created content, manually save and cold-reopen.</when>
     <ensures>Native editable structure, task and Property values, and ghost lifecycle preserve their meaning and relationships. No unintentional loss, alternate persistence authority or new unrelated typing work. Reuse focused native evidence where the single stock journey cannot discriminate a guarantee.</ensures>
   </scenario>
-  <scenario id="CellSemantics.CharacterBoundary" exercises="assertion:CellCharacterAbstraction assertion:CharacterBoundaryCoherence" boundary="identity" origin="revisions/cell-semantics-ii.xml#CellSemantics.CharacterBoundary">
+  <scenario id="CellSemantics.CharacterBoundary" exercises="assertion:CellCharacterAbstraction assertion:CharacterBoundaryCoherence" boundary="identity" origin="revisions/semanticon-i-cell-semantics-residual.xml#CellSemantics.CharacterBoundary">
     <given>ASCII text, a precomposed accented letter, a decomposed equivalent, a supplementary character and a joined emoji sequence, each followed by an ordinary character.</given>
     <when>An ordinary caller counts characters, addresses the following character, and creates or moves an eligible range or point by one character.</when>
     <ensures>Each whole logical character is addressed under the same extended grapheme policy; scalar translation selects the intended target at the current revision. No ordinary endpoint splits a cluster. Equivalent-looking text is not normalised and original scalar units remain available to the explicit compatibility contract.</ensures>
   </scenario>
-  <scenario id="CellSemantics.SavedCoordinate" exercises="assertion:CellCoordinateContinuity assertion:CharacterAnchorEditAdmission" boundary="identity" origin="revisions/cell-semantics-ii.xml#CellSemantics.SavedCoordinate">
+  <scenario id="CellSemantics.SavedCoordinate" exercises="assertion:CellCoordinateContinuity assertion:CharacterAnchorEditAdmission" boundary="identity" origin="revisions/semanticon-i-cell-semantics-residual.xml#CellSemantics.SavedCoordinate">
     <given>Saved decomposed e plus acute accent followed by X, with a scalar range [2,3) on X, a base-only range [0,1), and an interior point at scalar gap 1.</given>
     <when>The Document opens, ordinary character inspection reads the anchors, the author performs an admitted value edit or deliberate retarget, and the Document is saved and reopened.</when>
     <ensures>The X range maps exactly to character gaps [1,2). The base-only range and point retain their exact scalar anchors and are reported as lacking an exact character image until explicitly retargeted. No implicit widening or snapping occurs. Open, unrelated edits, inspection, removal and supported value changes remain available. Explicit retarget uses a legal character destination and preserves identity and admitted affinity. Existing native wire coordinates retain their original unit.</ensures>
   </scenario>
-  <scenario id="CellSemantics.EditChangesBoundary" exercises="assertion:CellCoordinateContinuity assertion:CharacterBoundaryCoherence assertion:CharacterAnchorEditAdmission" boundary="identity" origin="revisions/cell-semantics-ii.xml#CellSemantics.EditChangesBoundary">
+  <scenario id="CellSemantics.EditChangesBoundary" exercises="assertion:CellCoordinateContinuity assertion:CharacterBoundaryCoherence assertion:CharacterAnchorEditAdmission" boundary="identity" origin="revisions/semanticon-i-cell-semantics-residual.xml#CellSemantics.EditChangesBoundary">
     <given>The Cell Semantics I witness eX with range [0,1) and coincident before- and after-affinity points at scalar gap 1.</given>
     <when>The native writer inserts a combining acute accent at gap 1, the author inspects the marks, then performs Undo/Redo and explicit Save/reopen.</when>
     <ensures>Existing rebasing retains the base-only range and before point at the now-interior gap, while the after point is at the next whole-character boundary. The character-facing read reflects the current segmentation; no automatic repair occurs. Undo/Redo and reopening reproduce exact text, anchors, IDs and affinity under the native contract. When the interior anchors again have exact character equivalents, those equivalents are derived without altering them.</ensures>
   </scenario>
-  <scenario id="CellSemantics.SharedBoundaryWork" exercises="assertion:CharacterBoundaryCoherence assertion:CellCharacterAbstraction" boundary="lifetime" origin="revisions/cell-semantics-ii.xml#CellSemantics.SharedBoundaryWork">
+  <scenario id="CellSemantics.SharedBoundaryWork" exercises="assertion:CharacterBoundaryCoherence assertion:CellCharacterAbstraction" boundary="lifetime" origin="revisions/semanticon-i-cell-semantics-residual.xml#CellSemantics.SharedBoundaryWork">
     <given>Ordinary typing in Text and an explicitly requested character-level annotation action in a long Text Block, including a cluster crossing a representation partition.</given>
     <when>Relevant text changes, a previously read boundary is no longer current, and a new ordinary annotation action is performed.</when>
     <ensures>The admitted action uses correct current segmentation and refuses or re-resolves stale input through existing authority. Ordinary typing does not incur repeated whole-Block or per-annotation segmentation solely for this boundary. Use focused actual before/after measurements and disclose limits rather than infer a performance guarantee. No special Drawer machinery is required.</ensures>
   </scenario>
-  <scenario id="CellSemantics.LabelCounterexample" exercises="assertion:RespectSemanticNonEntailment assertion:ConsequentialInferenceAdmission" boundary="identity" origin="revisions/cell-semantics-ii.xml#CellSemantics.LabelCounterexample">
+  <scenario id="CellSemantics.LabelCounterexample" exercises="assertion:RespectSemanticNonEntailment assertion:ConsequentialInferenceAdmission" boundary="identity" origin="revisions/semanticon-i-cell-semantics-residual.xml#CellSemantics.LabelCounterexample">
     <given>A transient Text Label and a renderer also used by an authored Text Block.</given>
     <when>The label is considered while planning a shared character abstraction.</when>
     <ensures>Its shared visual capability does not create authored Block or Document identity or lifecycle. Preserve this accepted counterexample without commissioning label construction or speculative infrastructure.</ensures>
   </scenario>
-  <scenario id="CellSemantics.AuthorityOfObservation" exercises="assertion:ConsequentialInferenceAdmission assertion:RespectSemanticNonEntailment" boundary="authority" origin="revisions/cell-semantics-ii.xml#CellSemantics.AuthorityOfObservation">
+  <scenario id="CellSemantics.AuthorityOfObservation" exercises="assertion:ConsequentialInferenceAdmission assertion:RespectSemanticNonEntailment" boundary="authority" origin="revisions/semanticon-i-cell-semantics-residual.xml#CellSemantics.AuthorityOfObservation">
     <given>The accepted scalar implementation, the approved logical character requirement, and an independently proposed larger storage or SDK refactor.</given>
     <when>The agent chooses a remedy for the evidenced discrepancy.</when>
     <ensures>Preserve observed implementation facts and approved meaning separately. Require independent grounds and human authority for material expansion. A small shared boundary is evaluated before broader machinery; approval of the feature does not authorise unrelated reconstruction.</ensures>
   </scenario>
-  <scenario id="CellSemantics.MisunderstandingRetention" exercises="assertion:MisunderstandingMemory" boundary="lifetime" origin="revisions/cell-semantics-ii.xml#CellSemantics.MisunderstandingRetention">
+  <scenario id="CellSemantics.MisunderstandingRetention" exercises="assertion:MisunderstandingMemory" boundary="lifetime" origin="revisions/semanticon-i-cell-semantics-residual.xml#CellSemantics.MisunderstandingRetention">
     <given>MI-001 with its original commentary, authorised correction and historical evidence.</given>
     <when>The shared character boundary is implemented and subsequently reviewed.</when>
     <ensures>Append the candidate resolution and evidence, retaining original misunderstanding and its provenance. Record accepted correction only after human acceptance. Future commissions can consult both the definition and the misconception.</ensures>
