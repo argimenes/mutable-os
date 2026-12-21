@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 residual from transclusion-i.xml.
+     Original revision remains intact. All residual declarations retain exact authored clauses and order.
+     Glossary. Scenario: ../../ontology/glossary.md#term-architectural-scenario.
+     Review: ../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonITransclusionIResidual" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <scenario id="TransclusionI.HeadlessPropagation" exercises="assertion:ResidentEchoConnection" boundary="coherence">
+    <given>A real resident Text with Standoff and two headless dependent Echoes, including an authored same-Document binding.</given>
+    <when>Observe both, author Text and replay under the native source, then close one Echo.</when>
+    <ensures>Both receive the same native sequence after their coherent initial state. One retirement leaves the other and the Originator active.</ensures>
+  </scenario>
+  <scenario id="TransclusionI.SourceAttribution" exercises="assertion:ResidentEchoWriterAuthority" boundary="authority">
+    <given>Two exact native leases in one Workspace and a saved receiving structural binding.</given>
+    <when>Replace source text and create a local Standoff property through the receiving Echo.</when>
+    <ensures>Each accepted intention advances only the source revision and is observed there and through eligible Echoes. Native Undo operates on the source. The receiver's established authored checkpoint stays clean.</ensures>
+  </scenario>
+  <scenario id="TransclusionI.RefusalAndRetirement" exercises="assertion:ResidentEchoWriterAuthority assertion:ResidentEchoConnection" boundary="lifetime">
+    <given>An issued offer and an eligible reader, plus another Workspace in the same local Cabinet.</given>
+    <when>Refuse an intention, downgrade during admission, receive a direct source edit, reject a foreign participant and close and reopen the source.</when>
+    <ensures>Refused and retired writers have no effect. Eligible readers still follow direct source edits until the acquired source retires. The reopened source cannot renew old authority.</ensures>
+  </scenario>
+</revision>

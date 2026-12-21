@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 residual from context-menu-i.xml.
+     Original revision remains intact. All residual declarations retain exact authored clauses and order.
+     Glossary. Scenario: ../../ontology/glossary.md#term-architectural-scenario.
+     Review: ../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonIContextMenuIResidual" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <assertion id="DerivedDocumentIdentity" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Native Save As and its downstream searchable copies.</scope>
+    <when>An eligible Document is persisted as a derivative in its Cabinet.</when>
+    <ensures>Persist a new root GUID with derivedFrom, retaining the title, constituent local GUIDs, unsaved authored state and correctly qualified references. Preserve source bytes, dirty state and independent presentations. Refuse filename collision. Search copies are derivative and any projection failure stays separate from successful file persistence.</ensures>
+  </assertion>
+  <scenario id="ContextMenu.RegistrationReplacement" exercises="assertion:ContextMenuScopedLifetime assertion:ContextMenuInvocationIdentity" boundary="lifetime">
+    <given>A discovered command or rich control prepared under installation A.</given><when>A is removed and B occupies the same logical key before delivery.</when><ensures>The retained request cannot invoke B. Fresh discovery and unrelated instruments remain eligible.</ensures>
+  </scenario>
+  <scenario id="ContextMenu.DerivedDocument" exercises="assertion:DerivedDocumentIdentity" boundary="persistence">
+    <given>Two native Documents with the same local text ID, targeted internal references and independent external references.</given><when>Persist a derivative of one with unsaved changes and refresh its searchable copies.</when><ensures>Canonical Document IDs and qualified rows remain distinct, typed internal references are requalified, and original bytes and external references remain intact.</ensures>
+  </scenario>
+  <scenario id="ContextMenu.Composition"
+      exercises="assertion:ContextMenuComposition assertion:InstrumentPresentationIndependence assertion:ContextMenuInvocationIdentity assertion:ContextMenuScopedLifetime"
+      boundary="authority">
+
+    <given>
+      An extension-defined annotation segment,
+      ordinary caller-defined commands and
+      independently available structural controls.
+      Flint supplies two TextBlocks and a Palette with its existing Formatting and Alignment rows.
+    </given>
+
+    <when>
+      Compose a contextual menu and present
+      the annotation segment in an embedded
+      Application surface.
+      Reveal the Flint Palette in a child menu and bind the same actions in an independent presentation.
+    </when>
+
+    <ensures>
+      Reuse control semantics and command identity
+      without menu-specific domain implementations.
+      Preserve both Palette rows, their state and the exact captured source across hosts.
+      Retire a presentation's own work and refuse retained actions on revised, hidden or retired sources.
+    </ensures>
+  </scenario>
+  <scenario id="ContextMenu.ExactTarget"
+      exercises="assertion:ContextMenuInvocationIdentity"
+      boundary="identity">
+
+    <given>
+      Two distinct eligible editing targets.
+    </given>
+
+    <when>
+      Invoke the menu on the first target,
+      move focus into a nested control,
+      and subsequently submit an operation.
+    </when>
+
+    <ensures>
+      Affect only the original eligible target,
+      or refuse if its invocation has expired.
+    </ensures>
+  </scenario>
+  <scenario id="ContextMenu.ProvisionalComposition"
+      exercises="assertion:ContextualDraftIndependence assertion:ContextMenuInvocationIdentity"
+      boundary="authority">
+
+    <given>
+      A contextual structural composer and
+      a captured insertion location.
+    </given>
+
+    <when>
+      Change its proposed parameters,
+      cancel one proposal and submit another.
+    </when>
+
+    <ensures>
+      Parameter changes and cancellation do
+      not author unintended content.
+
+      Submission invokes the existing authority
+      against the intended location.
+    </ensures>
+  </scenario>
+  <scenario id="ContextMenu.Retirement"
+      exercises="assertion:ContextMenuScopedLifetime"
+      boundary="lifetime">
+
+    <given>
+      An open contextual menu with nested input
+      and another independent Instrument.
+    </given>
+
+    <when>
+      Withdraw the menu's provider or retire
+      its invoking source.
+    </when>
+
+    <ensures>
+      Expire affected controls and pending work
+      without disturbing the independent Instrument.
+
+      Preserve intentional focus and refuse
+      late operations on expired targets.
+    </ensures>
+  </scenario>
+</revision>

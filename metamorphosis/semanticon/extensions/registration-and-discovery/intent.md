@@ -1,0 +1,29 @@
+# Extension registration and discovery
+
+I-011 structural candidate. Provide a reusable boundary through which independent extensions contribute versioned semantic definitions and describe the installed native Block vocabulary. The enduring obligation [PreAdmissionBlockTypologyDiscovery](contract.xml#PreAdmissionBlockTypologyDiscovery) comes from Capabilities II and retains its complete original scope. [I-014 acceptance](../../../verification/exegesis-i/extensions-instruments-block-typology/acceptance.md), [E1/E2](../../../verification/exegesis-i/extensions-instruments-block-typology/authorial-review.md#e1--registered-vocabulary-provides-declared-meaning-and-admission-criteria). See [Algorithmica](behaviour.alg.md) and [scenarios](scenarios.md).
+
+## Responsibility and authority
+
+Installed declarations establish exact key/version, supported capabilities, applicability, type-specific role constraints and relevant value/anchor policy. The trusted composing owner admits a declaration through the Registry; the consuming native owner independently admits creation, restoration and authoring. A description permits tooling to understand installed definitions before selecting an individual or acquiring live access. Its detached values contain the exact declared semantics and no executable grant. The scoped participant can receive a narrower vocabulary facade. A semantic type, visual provider and admitted native individual have separate identities and lifetimes. Preserve native state when a visual contribution withdraws; a genuinely unsupported required semantic definition may safely refuse native admission before publication. The visual presentation may be unavailable while an admitted semantic instance survives.
+
+A genuine extension uses shared apparatus through declared public contracts. An extension can supply new type names and provider-specific policy without changing generic Core authoring. The common SDK must earn any new abstraction through a concrete inability to realise an actual requirement. Existing supported version keys/aliases and exact lookup preserve admitted meaning. General compatibility ordering, provider isolation mechanism, semantic hot unloading, automatic live rebind and a global catalogue remain independently governed.
+
+| Shared authority | Responsibility consumed |
+| --- | --- |
+| [ExtensionFirstConstruction](../../../semantica/entities.xml#ExtensionFirstConstruction), [EarnedGenerality](../../../constitution/extension-first-directive.md#earned-generality), [ExtensionCostAccountability](../../../semantica/assertions-legacy.xml#ExtensionCostAccountability) | Try actual SDK, demonstrate economics and obtain approval of significant foundational changes. |
+| [SemanticNonEntailment](../../../semantica/entities.xml#SemanticNonEntailment), [ExplicitInstrumentAwareness](../../../constitution/principles.md#explicit-instrument-awareness) | Declaration and representation preserve separately established capability, identity, authority and scope. |
+| [AgentExtensionRegistrationContinuity](../../../semantica/revisions/emergence-iii-d2.xml#AgentExtensionRegistrationContinuity) | Agent-specific proposal decode, independent review and authoring adapters retain independent roles under their own contract. Metadata and decoding alone grant no write. |
+| [Block typology](../../blocks/typology-and-composition/intent.md), [Resource routes](../../workspace/resource-routes/intent.md), [Application lifecycle](../../applications/application-lifecycle/intent.md) | Actual endpoint admission, leased access and participant generation remain native or host responsibilities. |
+| [Standoff](../../editor/standoff/intent.md), [Occurrences and projection](../../presentation/occurrences-and-projection/intent.md), [ExtensionOwnedPresentationAssets](../../presentation/occurrences-and-projection/contract.xml#ExtensionOwnedPresentationAssets), [Instrument context](../../instruments/context-and-lifecycle/intent.md) | Typed native intention, independent rendering contributions and contextual effect admission. |
+
+## Actual realisation and boundaries
+
+E01–E13/T01/T02/T06/T07 and ANI.RC01 in the immutable [I-013 source table](../../../verification/exegesis-i/extensions-instruments-block-typology/selected-source-references.tsv) trace the stock mediaServices composition, Foundation and legacy media providers; captured/frozen declarations, exact namespace keys and final staged collision check; describeBlockTypes detached role/capability metadata; narrowed Resource participant lookup. Independent native renderer installation E04/E33/E34 consumes its own definition. Stock Bold supplies true and nonempty selected range in E14/E15 under actual owner admission, while E03's declaration accepts range and point and has no specialised value validation. This UI policy cannot define a domain restriction. Local type callbacks and field representation remain provider policy. The current shared namespace is a realised Registry choice in its stated scope.
+
+The Capabilities II baseline/candidate and IndependentVocabularyPort archive retain exact scope in the [historical table](../../../verification/exegesis-i/extensions-instruments-block-typology/selected-evidence-references.tsv). Discovery charges requested vocabulary and emitted metadata, and capture charges offered definitions and actual validation/default data. Ordinary content editing reuses installed policy; unrelated native or visual work requires an actual changed dependency. DW-020 catalogue remains deferred, Q01 authority at effect admission and P01 held.
+
+## Glossary
+
+- [Registration](../../../ontology/glossary.md#term-registration) — Admission of a declaration into its owning registry.
+- [Typology](../../../ontology/glossary.md#term-typology) — Installed versioned native definition and capabilities/roles.
+- [Cardinality](../../../ontology/glossary.md#term-cardinality) — Minimum and maximum count at a relationship endpoint.

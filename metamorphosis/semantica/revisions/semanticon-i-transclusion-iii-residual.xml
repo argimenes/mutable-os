@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 residual from transclusion-iii.xml.
+     Original revision remains intact. All residual declarations retain exact authored clauses and order.
+     Glossary. Scenario: ../../ontology/glossary.md#term-architectural-scenario.
+     Review: ../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonITransclusionIiiResidual" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <scenario id="TransclusionIII.MountedSourceDelivery"
+      exercises="assertion:MountedResidentTextEcho assertion:ResidentEchoConnection" boundary="coherence">
+    <given>Two Flint Echo occurrences and an eligible Originator with no mounted source surface.</given>
+    <when>Use native browser Text input and the registered mark action at one occurrence, then edit directly at the source.</when>
+    <ensures>Both occurrences reflect resulting Text and Standoff with independent selection and DOM range endpoints. Ordinary mounted replacement adds no whole-source text or mark reads and no storage calls.</ensures>
+  </scenario>
+  <scenario id="TransclusionIII.MountedAuthoringAuthority"
+      exercises="assertion:MountedResidentTextEcho assertion:ResidentEchoWriterAuthority assertion:EchoPersistenceByReference" boundary="authority">
+    <given>Two saved native Documents in one verified Workspace, with a saved receiving binding and an eligible source offer.</given>
+    <when>Author through the mounted Echo, replay at the source and downgrade the offer before another input.</when>
+    <ensures>The source owns the one edit and replay and only its dirty state changes. The downgraded input leaves the source unchanged and source changes remain readable. The receiving saved file retains its owned reference.</ensures>
+  </scenario>
+  <scenario id="TransclusionIII.MountedOccurrenceRetirement"
+      exercises="assertion:MountedResidentTextEcho assertion:EchoPersistenceByReference assertion:ResidentEchoConnection" boundary="lifetime">
+    <given>A persisted same-Document Flint binding and independently mounted receiving occurrences.</given>
+    <when>Retire one mount, hoist it again, restore the native Document under a new lease and finally revoke the current route.</when>
+    <ensures>Retirement removes its own surface and eligibility only. A current new occurrence can use a new offer. The old connection cannot author, and loss of the current route leaves the original receiving reference intact.</ensures>
+  </scenario>
+</revision>

@@ -75,7 +75,7 @@ A **Block entity** is an authoritative owned Block, distinct from the scholarly 
 | Term | Meaning |
 |---|---|
 | <a id="term-originator"></a>Originator | An authored Block eligible to be followed by a dependent Echo. Its own writer holds authorial authority. |
-| <a id="term-echo"></a>Echo | A dependent live connection to an Originator. Its authored receiving binding, when present, persists the qualified source by reference. The connection and the source content have separate lifetimes. [EchoPersistenceByReference](../semantica/revisions/transclusion-i.xml) |
+| <a id="term-echo"></a>Echo | A dependent live connection to an Originator. Its authored receiving binding, when present, persists the qualified source by reference. The connection and the source content have separate lifetimes. [EchoPersistenceByReference](../semanticon/blocks/source-bindings/contract.xml#EchoPersistenceByReference) |
 
 ### Ontogenesis I terminology
 

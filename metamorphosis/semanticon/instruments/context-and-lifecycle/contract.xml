@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 structural transfer candidate.
+     Original active and historical sources: revisions/semantic-realignment-i.xml, revisions/context-menu-i.xml.
+     Glossary. Typology: ../../../ontology/glossary.md#term-typology. Role: ../../../ontology/glossary.md#term-role.
+     Authority: ../../../verification/exegesis-i/extensions-instruments-block-typology/acceptance.md.
+     Review: ../../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonIInstrumentContextAndLifecycle" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <assertion id="RealignmentInstrumentScopedDelivery" concerns="concept:GraphGateway concept:DocumentGateway concept:ServiceCapabilityAcquisition concept:LifetimeScopedObservation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement">
+    <scope>Independent inquiry, citation, authoring and binding instruments with actual admitted ports.</scope>
+    <when>Change intent, receive a commit notice, supersede selection, switch Cabinet, retire provider or owner, or remount.</when>
+    <ensures>Only the exact latest intent and acquisition can publish current read data. Old results clear or explicitly lose current status on scope retirement; equal GUID in another Cabinet is not equality. Fresh activation requires fresh acquisition.</ensures>
+    <ensures>Observations and resources are independently scoped and released once. No late callback grants writer authority, revives a retired view or affects a peer; no duplicated subscriptions or reads. Explicit commands revalidate under their own authorities.</ensures>
+  </assertion>
+  <assertion id="ContextMenuComposition"
+      concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty"
+      bearer="concept:OccurrencePresentation"
+      modality="requirement">
+
+    <scope>
+      Composition of contextual Instruments.
+    </scope>
+
+    <when>
+      A caller invokes a Context Menu or an
+      eligible extension contributes controls.
+    </when>
+
+    <ensures>
+      Compose caller-defined and discovered
+      contributions through public contracts.
+
+      Offer exact caller composition, eligible discovery or their combination.
+      Explicit items keep their order. In a hybrid the first stable control or
+      choice identity prevails. Support local grouping and independently meaningful
+      Palette Segments, actions, choices, nested surfaces and contextual inputs.
+
+      Neither the core nor the generic menu
+      interprets application-specific operations.
+    </ensures>
+  </assertion>
+  <assertion id="InstrumentPresentationIndependence"
+      concerns="concept:OccurrencePresentation concept:SemanticNonEntailment"
+      bearer="concept:OccurrencePresentation"
+      modality="requirement">
+
+    <scope>
+      Controls and Palette Segments presented
+      in independently owned surfaces.
+    </scope>
+
+    <when>
+      An admitted control is presented in a
+      Context Menu or embedded palette.
+    </when>
+
+    <ensures>
+      Preserve the meaning of the underlying
+      operation independently of its presentation.
+
+      Presentation does not confer mutation,
+      resource, persistence or input authority.
+
+      Do not require a menu-specific command
+      implementation.
+
+      Preserve the independently named control and Palette Segment definitions when
+      they are mounted in contextual and embedded surfaces. Later transformation
+      remains an independent authority decision.
+    </ensures>
+  </assertion>
+  <assertion id="ContextMenuInvocationIdentity"
+      concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority"
+      bearer="concept:InteractionModeAuthority concept:DocumentSessionAuthority"
+      modality="requirement">
+
+    <scope>
+      Contextual invocation and subsequent
+      command preparation.
+    </scope>
+
+    <when>
+      Focus, selection or presentation changes
+      after an operation's invocation is captured.
+    </when>
+
+    <ensures>
+      Preserve the exact intended target.
+
+      Revalidate relevant authority, identity,
+      revision and applicability at execution.
+
+      Never silently retarget a command to the
+      currently focused occurrence.
+
+      Refuse expired or ambiguous invocations. A retained control or draft expires when its exact original command registration is withdrawn, even if another provider subsequently registers its logical key. Document writes use the captured
+      lease epoch, version and detached source. Other operations revalidate through
+      their own authorities with their applicable identity and lifetime.
+    </ensures>
+  </assertion>
+  <assertion id="ContextualDraftIndependence"
+      concerns="concept:SemanticNonEntailment concept:InteractionModeAuthority"
+      bearer="concept:InteractionModeAuthority"
+      modality="requirement">
+
+    <scope>
+      Contextual native fields and miniature
+      composition Instruments.
+    </scope>
+
+    <when>
+      A user enters arguments or previews a
+      proposed structural operation.
+    </when>
+
+    <ensures>
+      Provisional values remain distinct from
+      authored state.
+
+      Explicit submission prepares arguments for existing owner admission.
+      Grid dimensions and labelled Tabs are submitted coherently using the admitted Ink assembly. Existing eligible notes link at an exact captured gap. A missing authority is disclosed.
+
+      Cancellation creates no unintended
+      authored mutation.
+
+      Preserve native input, IME and intentional
+      focus ownership.
+    </ensures>
+  </assertion>
+  <assertion id="ContextMenuScopedLifetime"
+      concerns="concept:LifetimeScopedObservation concept:OccurrencePresentation"
+      bearer="concept:InteractionModeAuthority"
+      modality="requirement">
+
+    <scope>
+      Menu, submenu, control and invocation
+      presentation lifetimes.
+    </scope>
+
+    <when>
+      An Instrument opens, changes scope,
+      dismisses or loses source eligibility.
+    </when>
+
+    <ensures>
+      Use existing scoped input and presentation
+      facilities.
+
+      Withdraw affected registrations, drafts
+      and dependent work at their proper boundary.
+
+      Preserve unrelated Instruments and Application lifetimes. Restore focus only
+      when the closing scope held it and an appropriate destination is still eligible.
+
+      Closed menus introduce no unconditional
+      discovery, geometry or rendering work
+      into ordinary text editing.
+    </ensures>
+  </assertion>
+</revision>

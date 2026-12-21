@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 residual from loom-i.xml.
+     Original revision remains intact. All residual declarations retain exact authored clauses and order.
+     Glossary. Scenario: ../../ontology/glossary.md#term-architectural-scenario.
+     Review: ../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonILoomIResidual" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <scenario id="LoomI.FreshHeadlessCreation" exercises="assertion:LoomFreshCreation" boundary="identity">
+    <given>An installed extension Text typology with a creator and a trusted local Loom caller.</given>
+    <when>Invoke the same identity-free JSON twice. Use one native writer and the existing Document starter, then offer the edited Block to the receiving Runtime.</when>
+    <ensures>Both individuals are unowned and have distinct GUIDs. The extension supplies only seed data and the native writer edits text and Standoff. Adoption preserves the live instance and GUID and retires the old port. An unknown typology or invalid seed refuses admission.</ensures>
+  </scenario>
+  <scenario id="LoomI.RealisedDocument" exercises="assertion:LoomNativeReconstitution" boundary="identity">
+    <given>A saved native Document image with an extension typology, authored text and Standoff, and relationship rows given out of sibling order.</given>
+    <when>Call restore and inspect the live graph and authored identity through the SDK.</when>
+    <ensures>The owner, Blocks, Standoff, saved revision and authored order survive. Restoration never invokes the installed creator. Disposing the graph retires its issued access.</ensures>
+  </scenario>
+</revision>

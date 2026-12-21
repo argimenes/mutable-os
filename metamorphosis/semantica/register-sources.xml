@@ -32,7 +32,10 @@
   <!-- SEMANTICON-INTEGRATION-I-007: transfer selected exact editor declarations; retain remaining assertions and scenarios in a successor. -->
   <adopt path="../semanticon/editor/standoff/contract.xml" />
   <adopt path="revisions/semanticon-i-semantic-foundations-residual.xml" />
-  <adopt path="revisions/semantic-realignment-i.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-011 exact transfers and independently retained residuals. Original revisions remain historic evidence. -->
+  <adopt path="../semanticon/blocks/source-bindings/contract.xml" />
+  <adopt path="../semanticon/instruments/context-and-lifecycle/contract.xml" />
+  <adopt path="revisions/semanticon-i-semantic-realignment-i-residual.xml" />
   <adopt path="revisions/semantic-realignment-i-completion.xml" />
   <adopt path="revisions/cardex-standoff-i.xml" />
   <adopt path="revisions/cardex-standoff-i-final-qualification.xml" />
@@ -45,15 +48,17 @@
   <adopt path="revisions/semanticon-i-cell-semantics-residual.xml" />
   <adopt path="revisions/annotation-editing-i.xml" />
   <adopt path="revisions/mutable-classic-i.xml" />
-  <adopt path="revisions/context-menu-i.xml" />
-  <adopt path="revisions/capabilities-ii.xml" />
-  <adopt path="revisions/ontogenesis-ii.xml" />
-  <adopt path="revisions/loom-i.xml" />
+  <adopt path="revisions/semanticon-i-context-menu-i-residual.xml" />
+  <adopt path="../semanticon/extensions/registration-and-discovery/contract.xml" />
+  <adopt path="revisions/semanticon-i-capabilities-ii-residual.xml" />
+  <adopt path="../semanticon/blocks/typology-and-composition/contract.xml" />
+  <adopt path="revisions/semanticon-i-ontogenesis-ii-residual.xml" />
+  <adopt path="revisions/semanticon-i-loom-i-residual.xml" />
   <!-- EXEGESIS-I-002 supersedes the continuing legacy compatibility requirement; successor retains historical identities and unchanged saved-edition declarations. -->
   <adopt path="revisions/semanticon-i-native-identity.xml" />
-  <adopt path="revisions/transclusion-i.xml" />
+  <adopt path="revisions/semanticon-i-transclusion-i-residual.xml" />
   <adopt path="revisions/transclusion-ii.xml" />
-  <adopt path="revisions/transclusion-iii.xml" />
+  <adopt path="revisions/semanticon-i-transclusion-iii-residual.xml" />
   <!-- SEMANTICON-INTEGRATION-I-009 transfers the whole-Block viewport contract and retains original scenario declarations. -->
   <adopt path="../semanticon/presentation/viewport-and-demand/contract.xml" />
   <adopt path="revisions/semanticon-i-viewport-scenarios.xml" />

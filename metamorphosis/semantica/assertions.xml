@@ -1428,114 +1428,253 @@
     <ensures>Preserve role-bearing n-ary expression and the distinction between a Trait characterisation and a compulsory intrinsic classification. Rich attribution and evidence may be expressed but must not become universal scholarly obligations. Current structural admission and authority constraints still apply to the operations that own them.</ensures>
     <ensures>Do not infer a universal equivalence-deduplication policy or elimination of Entity typenames. Resolve consequential uncertainty with the human architect before adding obligations.</ensures>
   </assertion>
-  <assertion id="RealignmentIndependentDomainExistence" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentIndependentDomainExistence">
-    <scope>Independent Graph Knowledge, authored Documents and the semantic references between them.</scope>
-    <when>Create a statement directly or via annotation; add, change or withdraw a textual witness; remove a Document; or retire a Graph referent.</when>
-    <ensures>Independent Graph Knowledge retains its identity, semantic content, attribution and graph-owned revision unless changed by a separately authorised Graph operation. Creation through an annotation confers no Document lifecycle authority over the created Knowledge.</ensures>
-    <ensures>A Document operation may withdraw its own authored reference and associated derived membership. It does not implicitly delete the referenced Claim, Trait, Relationship, Entity or graph-only enrichment, including when the last witness disappears.</ensures>
-    <ensures>Graph mutation does not author a Document change. A recognised mark with a missing, retired or unavailable target remains valid, editable and saveable; existing diagnostics distinguish the states. Faithful selection is still required at explicit authoring.</ensures>
-  </assertion>
-  <assertion id="RealignmentProjectionEnrichmentConservation" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection concept:ResourceOwnership" bearer="concept:CabinetKnowledgeAuthority concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentProjectionEnrichmentConservation">
-    <scope>Maintenance of actually admitted Document-derived Graph or mention projections with independently authored graph enrichment.</scope>
-    <when>A mark changes extent, is withdrawn, becomes unavailable or its reconstructable projection is rebuilt.</when>
-    <ensures>Distinguish source-authored mark, derived representation and independent enrichment by authority and identity. Derived maintenance does not overwrite or cascade-delete independent Graph information. Rebuilds preserve graph-owned knowledge and relationships.</ensures>
-    <ensures>Pure reconstructable membership may be removed or rebuilt by its owner. Preserve enriched graph-side source identity and graph-owned information when the authored occurrence is withdrawn. Distinguish withdrawn or unresolved association from current authored occurrence and from verified deletion. An independently authored quotation may survive withdrawal of its present anchor. Current navigation requires an admitted exact witness; never fabricate or silently re-anchor one. If no admitted non-destructive maintenance path exists, refuse the destructive cleanup alone; ordinary Document mutation and Save remain independent.</ensures>
-    <ensures>No compulsory bidirectional synchronisation, global consistency, cross-store transaction, or new projection machinery is inferred.</ensures>
-  </assertion>
-  <assertion id="RealignmentRoleAwareInquiry" concerns="concept:CabinetKnowledgeAuthority concept:ReadKnowledgeRecords concept:GraphGateway concept:SemanticCohesion" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentRoleAwareInquiry">
-    <scope>Explicit researcher inquiry over n-ary statements through normal admitted Knowledge capabilities.</scope>
-    <when>Search a literal expression, ask for a qualified Entity in a participant role, qualify a statement by context or characteristic, or combine such predicates.</when>
-    <ensures>Keep lexical discovery distinct from semantic inquiry. The latter applies qualified target identity and exact participant or qualifier role on the corresponding incidence. Independent constraints combine conjunctively; the same Entity may occur in both roles without conflation.</ensures>
-    <ensures>Preserve all statement identities, role-bearing participants, optional contexts, partial Time and distinct attributions through query and exact inspection; no label-only substitution or implicit mandatory date, witness or truth filter.</ensures>
-    <ensures>Results are bounded, ordered and paged under a declared scope; report completeness or continuation honestly. A successful empty result differs from missing capability, failure, stale or unavailable data. Use existing canonical queries and appropriate indexes; do not scan unrelated authored Documents.</ensures>
-  </assertion>
-  <assertion id="RealignmentInquiryInstrumentAccess" concerns="concept:ApplicationSovereignty concept:GraphGateway concept:ReadKnowledgeRecords concept:OccurrencePresentation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentInquiryInstrumentAccess">
-    <scope>Normal researcher entry points for explicit role inquiry, exact Claim inspection and inverse navigation.</scope>
-    <when>Select an Entity/Concept, specify a role or qualifier, explicitly run or revise a query, select a result or navigate from an incidence.</when>
-    <ensures>Expose role-aware inquiry and exact identity through a registered instrument and existing admitted Graph port. Show query scope, roles, distinct participants and qualifiers and optional evidence; do not require the participant name to occur in the expression.</ensures>
-    <ensures>An instrument may be separate from CARDex. A lexical list need not become a universal search shell. Inspection, navigation and filter changes do not grant writer authority or perform canonical mutations.</ensures>
-    <ensures>Only the current eligible query or exact selection may establish the current projection. Retire stale results on changed authority; preserve independent peers, bounded explicit refresh and applicable focus.</ensures>
-  </assertion>
-  <assertion id="RealignmentClaimTraitAuthorship" concerns="concept:KnowledgeRecordWrite concept:CabinetKnowledgeAuthority concept:AttributedTraitClaim concept:ActorIdentity" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentClaimTraitAuthorship">
-    <scope>Creation and revision of Claims and Traits through existing canonical graph writer contracts.</scope>
-    <when>An eligible Actor explicitly commits a draft with zero or more role-bearing participants and permitted qualifiers, or updates an existing statement.</when>
-    <ensures>Admit graph-first Claims without documentary witnesses, truth verdict, compulsory dates or historical speaker; retain actual structural validation. Traits remain identified statements with a subject and characteristic Concept according to the admitted structural contract, not intrinsic Entity classification. Preserve optional scholarly context and attribution.</ensures>
-    <ensures>Distinguish authoring Actor from the represented speaker or AccordingTo participant. Preserve separate identities for independently authored same-label or divergent assertions; preserve roles and qualifiers without flattening.</ensures>
-    <ensures>Use the canonical writer and existing revision/attribution/receipt contracts. Stale revision, refusal and indeterminate outcome do not become success. No implicit Document creation, evidence manufacture, auto-deduplication or source mutation.</ensures>
-  </assertion>
-  <assertion id="RealignmentDraftCommandBoundary" concerns="concept:ApplicationSovereignty concept:KnowledgeRecordWrite concept:CommittedOutcomeIntegrity concept:ServiceCapabilityAcquisition" bearer="concept:Application concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentDraftCommandBoundary">
-    <scope>Claim/Trait draft, explicit authoring command and acknowledgement.</scope>
-    <when>Edit draft fields, select an Entity, cancel, commit, retire a capability during an operation, or recover its outcome.</when>
-    <ensures>Draft, inspection, query and preview are non-authoritative. Only a live explicit native command can author graph Knowledge. Capture the intended targets, exact Cabinet, Actor and revision; reject substituted targets and stale/retired authority.</ensures>
-    <ensures>Keep draft errors and uncertain outcomes separate from committed outcomes; an equivalent retry or recovery follows existing receipt rules. A late acknowledgement never authors again, revives an expired grant or overwrites a newer draft. Preserve independent peers.</ensures>
-  </assertion>
-  <assertion id="RealignmentAssociationCitationIdentity" concerns="concept:ConservationOfIdentity concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentAssociationCitationIdentity">
-    <scope>Exact citations to identified directional associations, including qualified imported MetaRelation assertions and canonical Relationships.</scope>
-    <when>Inspect or select an association, interpret a legacy reference, or rename an endpoint or change its display projection.</when>
-    <ensures>The reference denotes the selected association identity in its governing authority and family, not a participant, label or endpoint pair. Preserve direction and role-bearing endpoints; two associations with the same endpoints/type but distinct identities remain distinct.</ensures>
-    <ensures>Admit a historical RelationAssertion by explicit proven mapping from its legacy namespace and retained GUID/role evidence. Do not silently equate it with a simple Relationship row or generic Entity merely because identifiers or labels match. No universal addressing requirement is inferred.</ensures>
-    <ensures>Ordinary recognised native references do not require historical proof for routine display. Legacy qualification determines the meaning of the imported representation, not the validity of every Document reference.</ensures>
-  </assertion>
-  <assertion id="RealignmentRelationshipMarkAdmission" concerns="concept:ScholarlyMediaExtension concept:DocumentSemanticAuthoring concept:DocumentIdentity" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentRelationshipMarkAdmission">
-    <scope>Native relationship-reference extension and narrow conversion of admitted portable Codex relationship marks.</scope>
-    <when>Open the W09 portable .ink, adopt it, save/reopen, change text around the mark, or encounter an unrelated unsupported mark.</when>
-    <ensures>Admit the supported relationship-reference family through an extension-owned registration. Preserve mark identity, intended referent, metadata, range semantics and overlapping neighbours across lossless conversion and native edit history. Preserve the source according to the existing media contract.</ensures>
-    <ensures>Retain safe refusal for genuinely unsupported representations. A recognised reference to an absent graph target is not an unsupported format and does not block native editing or persistence. No unrelated conversion relaxation or core domain-specific branch.</ensures>
-  </assertion>
-  <assertion id="RealignmentRelationshipMarkAuthorship" concerns="concept:DocumentSemanticAuthoring concept:CabinetKnowledgeAuthority concept:ApplicationSovereignty" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority concept:Application" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentRelationshipMarkAuthorship">
-    <scope>Explicit authoring, reassignment, navigation and diagnostics for a recognised Relationship citation.</scope>
-    <when>Select an exact association and a live text capture, confirm a mark or reassign it, undo or redo the mark, or navigate between text and Knowledge.</when>
-    <ensures>Use the existing scoped capture and native Document writer to record the exact selected association identity and intended extent. Refuse superseded selection, wrong scope, ineligible authoring and ambiguous target. Reading, previewing, selecting and cancellation do not author marks.</ensures>
-    <ensures>Citation does not author or modify the association. Subsequent absence, retirement or unavailability does not rewrite the mark. Undo and redo affect only the admitted Document command; independent graph Knowledge remains intact.</ensures>
-    <ensures>Return to an exact textual occurrence through an existing admitted projection where available; do not manufacture witness or navigation results.</ensures>
-  </assertion>
-  <assertion id="RealignmentIntentionalBlockBinding" concerns="concept:DocumentIdentity concept:ResourceOwnership concept:ConservationOfIdentity concept:ExtensionFirstConstruction" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:ExtensionConstruction" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentIntentionalBlockBinding">
+  <assertion id="RealignmentIntentionalBlockBinding" concerns="concept:DocumentIdentity concept:ResourceOwnership concept:ConservationOfIdentity concept:ExtensionFirstConstruction" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:ExtensionConstruction" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#RealignmentIntentionalBlockBinding">
     <scope>A supported live TextBlock/subtree binding authored inside a second receiving composition in the same Cabinet.</scope>
     <when>Explicitly transclude an eligible source, acquire it, reconstruct the receiving Document or render another occurrence.</when>
     <ensures>Persist a distinct intentional binding/placement identity qualified to the source Block and its authority; it is neither content equality, a storage path, a copy nor another Window over the Document. Keep source logical identity, receiving context and mounted occurrence separate.</ensures>
     <ensures>The source owns shared content, structure and authored properties. Receiving placement owns its contextual configuration under existing contracts. No competing editable source payload or second canonical writer is created.</ensures>
     <ensures>Support a bounded real TextBlock/subtree slice. Reject inadmissible compositions and cycles without partial placement. Read-only binding remains possible when only a reader is admitted; no cross-Cabinet or universal Block-type mandate.</ensures>
   </assertion>
-  <assertion id="RealignmentSharedBlockEditAuthority" concerns="concept:DocumentSessionAuthority concept:SharedDocumentSession concept:ResourceOwnership concept:DocumentSemanticAuthoring" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:OccurrencePresentation" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentSharedBlockEditAuthority">
-    <scope>Authorised editing through separately mounted occurrences of one supported source Block/subtree.</scope>
-    <when>Edit source text, descendants or authored Standoff; edit through a bound occurrence; retire one view; or alter receiving context.</when>
-    <ensures>Every shared content mutation goes through the one eligible source writer and history, with normal attribution, revalidation and acknowledgement. A receiver cannot write source merely by owning a placement. The source edit propagates to eligible bound views by existing coherence cadence; a contextual change changes only its receiver.</ensures>
-    <ensures>Cells, geometry, selection, focus, transient properties and view disposal remain occurrence-local. Neither incidental mount nor closure creates, removes or transfers an authored binding or canonical ownership.</ensures>
-    <ensures>Preserve independent views, graph-reference values, source Undo/Redo and unrelated work bounds. No mirrored authoring command, global scan or mandatory Knowledge retrieval.</ensures>
-  </assertion>
-  <assertion id="RealignmentBindingPersistenceContinuity" concerns="concept:DocumentIdentity concept:DocumentPersistenceAccess concept:ConditionalFileBinding concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:CabinetPersistence" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentBindingPersistenceContinuity">
+  <assertion id="RealignmentBindingPersistenceContinuity" concerns="concept:DocumentIdentity concept:DocumentPersistenceAccess concept:ConditionalFileBinding concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:CabinetPersistence" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#RealignmentBindingPersistenceContinuity">
     <scope>Saving and reopening receiving composition with intentional live binding, including unavailable source.</scope>
     <when>Persist, close/reopen, rename or rekey the source through a supported operation; lose its eligible acquisition; or fail to resolve the source.</when>
     <ensures>Persist binding identity and qualified source target, not competing editable content. A supported relocation preserves identity through existing resolution; a path hint alone is not identity.</ensures>
     <ensures>Missing, retired and unavailable source are explicit diagnostics. Retain authored binding and allow unrelated host edits/Save; no fabricated or same-label source. Source retirement invalidates eligibility but does not automatically unlink or detach receiving placements.</ensures>
     <ensures>A failed admission or persistence is not a successful binding. Preserve independently committed content, and do not invent distributed sync, cross-Cabinet or global source-deletion policy.</ensures>
   </assertion>
-  <assertion id="RealignmentUnlinkDetachDistinct" concerns="concept:DocumentIdentity concept:ResourceOwnership concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:DocumentSemanticAuthoring" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentUnlinkDetachDistinct">
+  <assertion id="RealignmentUnlinkDetachDistinct" concerns="concept:DocumentIdentity concept:ResourceOwnership concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:DocumentSemanticAuthoring" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#RealignmentUnlinkDetachDistinct">
     <scope>Receiving Document authoring of unlink, detach, duplicate and their history.</scope>
     <when>Explicitly remove a receiving binding, detach it into independent supported content, duplicate a source, or undo/redo these operations.</when>
     <ensures>Unlink removes only the chosen placement. Source and other bindings remain. Undo restores that exact binding identity; redo removes it under receiving authority.</ensures>
     <ensures>Detach produces an independent supported subtree in the receiving composition from the observed source revision, with fresh logical identities as required by duplication and retained intended graph targets. Later edits are independent; duplicate from the outset is not transclusion.</ensures>
     <ensures>Undo/Redo preserves the respective binding and copied identities without repeating a source mutation. If the source is unavailable when restoring a binding, retain diagnostic binding. Failed or stale commands do not silently substitute content; defer unresolved source-retirement policies.</ensures>
   </assertion>
-  <assertion id="RealignmentInstrumentScopedDelivery" concerns="concept:GraphGateway concept:DocumentGateway concept:ServiceCapabilityAcquisition concept:LifetimeScopedObservation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentInstrumentScopedDelivery">
+  <assertion id="EchoPersistenceByReference" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ResourceOwnership concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:CabinetPersistence" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#EchoPersistenceByReference">
+    <scope>Intentional Echo bindings in a receiving BlockGraph and authoritative authored state of their Originators, including unavailable Originators.</scope>
+    <when>Persist or reconstitute the receiving Document, observe or author through a live Echo, or lose or renew an eligible Originator connection.</when>
+    <ensures>Persist the Echo by reference: its distinct dependent instance or binding identity, qualified Originator address, placement and applicable receiving-owned durable configuration. Persist the Originator's authored content and Standoff under its own authorial authority; do not establish duplicate authoritative content, independent Echo file identity, a competing writer or independent authored history.</ensures>
+    <ensures>Reconstitution retains an unresolved Echo binding when the Originator is unavailable, without guessing the source, fabricating content or silently detaching it. Session handles, connection state, transaction history and transient projections are not authored Echo persistence.</ensures>
+    <ensures>Receiving-owned authored binding and placement changes affect the receiving Document; accepted content or Standoff changes through the Echo belong to the Originator's writer, history and dirty state. Authoritative content delivery alone does not constitute an authored receiving-document mutation.</ensures>
+    <exception>A separately approved derived cache may represent a known source generation with explicit freshness and availability, but is disposable, non-authoritative and grants no independent editing or persistence. Explicit detach or derivation separately authorises creation of independent content.</exception>
+  </assertion>
+  <assertion id="ResidentEchoConnection" concerns="concept:OwnerQualifiedIdentity concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#ResidentEchoConnection">
+    <scope>Live dependent access to eligible leased Text from actual resident participants of one Workspace session.</scope>
+    <when>The Originator offers access and the receiver connects for headless observation.</when>
+    <ensures>Verify the exact source and receiver leases, their Workspace participation and the binding when supplied. Return a dependent connection with coherent initial text and Standoff and deliver native source deltas without copying authored state. Source, receiver, route or session retirement ends eligible access. Withdrawing one Echo preserves other eligible connections and the source.</ensures>
+  </assertion>
+  <assertion id="ResidentEchoWriterAuthority" concerns="concept:ResourceOwnership concept:DocumentSessionAuthority concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#ResidentEchoWriterAuthority">
+    <scope>Source-mediated Text and local Standoff intentions through a live Echo in the issuing Workspace.</scope>
+    <when>The receiver presents a scoped intention at an expected source revision.</when>
+    <ensures>Use the issuing lease and the Originator's admission, revision, transaction and history. Check source policy, exact target and both participants at the final boundary. Refusal preserves native and dependent state. Successful authoring belongs to the Originator's dirty state and history. A downgrade preserves eligible reading. A retired offer cannot author in a later lease epoch.</ensures>
+  </assertion>
+  <assertion id="MountedResidentTextEcho" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#MountedResidentTextEcho">
+    <scope>Ordinary resident Text Echoes in mounted native Document presentations under an eligible Workspace.</scope>
+    <when>A receiving binding hoists eligible Text, submits supported input, follows native deltas or retires.</when>
+    <ensures>Use a current resident Echo for accepted Text and local Standoff creation, source delivery and authoring admission. Preserve native coordinates, source-owned revision, dirty state and history. Source Undo and Redo propagate as native deltas. The occurrence owns its input, selection, geometry and disposers.</ensures>
+    <ensures>Unhoist expires the dependent access without deleting the receiving binding or retiring peer occurrences. A later mount and a restored Workspace route require new checks on the current lease and offer. An unavailable source leaves the exact persisted relationship intact.</ensures>
+  </assertion>
+  <assertion id="RealignmentInstrumentScopedDelivery" concerns="concept:GraphGateway concept:DocumentGateway concept:ServiceCapabilityAcquisition concept:LifetimeScopedObservation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement" origin="../semanticon/instruments/context-and-lifecycle/contract.xml#RealignmentInstrumentScopedDelivery">
     <scope>Independent inquiry, citation, authoring and binding instruments with actual admitted ports.</scope>
     <when>Change intent, receive a commit notice, supersede selection, switch Cabinet, retire provider or owner, or remount.</when>
     <ensures>Only the exact latest intent and acquisition can publish current read data. Old results clear or explicitly lose current status on scope retirement; equal GUID in another Cabinet is not equality. Fresh activation requires fresh acquisition.</ensures>
     <ensures>Observations and resources are independently scoped and released once. No late callback grants writer authority, revives a retired view or affects a peer; no duplicated subscriptions or reads. Explicit commands revalidate under their own authorities.</ensures>
   </assertion>
-  <assertion id="RealignmentSemantexAuthorityFidelity" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty concept:SemanticCohesion concept:ComputationalCoherence" bearer="concept:Application concept:OccurrencePresentation concept:ExtensionConstruction" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentSemantexAuthorityFidelity">
+  <assertion id="ContextMenuComposition" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty" bearer="concept:OccurrencePresentation" modality="requirement" origin="../semanticon/instruments/context-and-lifecycle/contract.xml#ContextMenuComposition">
+    <scope>
+      Composition of contextual Instruments.
+    </scope>
+    <when>
+      A caller invokes a Context Menu or an
+      eligible extension contributes controls.
+    </when>
+    <ensures>
+      Compose caller-defined and discovered
+      contributions through public contracts.
+
+      Offer exact caller composition, eligible discovery or their combination.
+      Explicit items keep their order. In a hybrid the first stable control or
+      choice identity prevails. Support local grouping and independently meaningful
+      Palette Segments, actions, choices, nested surfaces and contextual inputs.
+
+      Neither the core nor the generic menu
+      interprets application-specific operations.
+    </ensures>
+  </assertion>
+  <assertion id="InstrumentPresentationIndependence" concerns="concept:OccurrencePresentation concept:SemanticNonEntailment" bearer="concept:OccurrencePresentation" modality="requirement" origin="../semanticon/instruments/context-and-lifecycle/contract.xml#InstrumentPresentationIndependence">
+    <scope>
+      Controls and Palette Segments presented
+      in independently owned surfaces.
+    </scope>
+    <when>
+      An admitted control is presented in a
+      Context Menu or embedded palette.
+    </when>
+    <ensures>
+      Preserve the meaning of the underlying
+      operation independently of its presentation.
+
+      Presentation does not confer mutation,
+      resource, persistence or input authority.
+
+      Do not require a menu-specific command
+      implementation.
+
+      Preserve the independently named control and Palette Segment definitions when
+      they are mounted in contextual and embedded surfaces. Later transformation
+      remains an independent authority decision.
+    </ensures>
+  </assertion>
+  <assertion id="ContextMenuInvocationIdentity" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority" bearer="concept:InteractionModeAuthority concept:DocumentSessionAuthority" modality="requirement" origin="../semanticon/instruments/context-and-lifecycle/contract.xml#ContextMenuInvocationIdentity">
+    <scope>
+      Contextual invocation and subsequent
+      command preparation.
+    </scope>
+    <when>
+      Focus, selection or presentation changes
+      after an operation's invocation is captured.
+    </when>
+    <ensures>
+      Preserve the exact intended target.
+
+      Revalidate relevant authority, identity,
+      revision and applicability at execution.
+
+      Never silently retarget a command to the
+      currently focused occurrence.
+
+      Refuse expired or ambiguous invocations. A retained control or draft expires when its exact original command registration is withdrawn, even if another provider subsequently registers its logical key. Document writes use the captured
+      lease epoch, version and detached source. Other operations revalidate through
+      their own authorities with their applicable identity and lifetime.
+    </ensures>
+  </assertion>
+  <assertion id="ContextualDraftIndependence" concerns="concept:SemanticNonEntailment concept:InteractionModeAuthority" bearer="concept:InteractionModeAuthority" modality="requirement" origin="../semanticon/instruments/context-and-lifecycle/contract.xml#ContextualDraftIndependence">
+    <scope>
+      Contextual native fields and miniature
+      composition Instruments.
+    </scope>
+    <when>
+      A user enters arguments or previews a
+      proposed structural operation.
+    </when>
+    <ensures>
+      Provisional values remain distinct from
+      authored state.
+
+      Explicit submission prepares arguments for existing owner admission.
+      Grid dimensions and labelled Tabs are submitted coherently using the admitted Ink assembly. Existing eligible notes link at an exact captured gap. A missing authority is disclosed.
+
+      Cancellation creates no unintended
+      authored mutation.
+
+      Preserve native input, IME and intentional
+      focus ownership.
+    </ensures>
+  </assertion>
+  <assertion id="ContextMenuScopedLifetime" concerns="concept:LifetimeScopedObservation concept:OccurrencePresentation" bearer="concept:InteractionModeAuthority" modality="requirement" origin="../semanticon/instruments/context-and-lifecycle/contract.xml#ContextMenuScopedLifetime">
+    <scope>
+      Menu, submenu, control and invocation
+      presentation lifetimes.
+    </scope>
+    <when>
+      An Instrument opens, changes scope,
+      dismisses or loses source eligibility.
+    </when>
+    <ensures>
+      Use existing scoped input and presentation
+      facilities.
+
+      Withdraw affected registrations, drafts
+      and dependent work at their proper boundary.
+
+      Preserve unrelated Instruments and Application lifetimes. Restore focus only
+      when the closing scope held it and an appropriate destination is still eligible.
+
+      Closed menus introduce no unconditional
+      discovery, geometry or rendering work
+      into ordinary text editing.
+    </ensures>
+  </assertion>
+  <assertion id="RealignmentIndependentDomainExistence" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentIndependentDomainExistence">
+    <scope>Independent Graph Knowledge, authored Documents and the semantic references between them.</scope>
+    <when>Create a statement directly or via annotation; add, change or withdraw a textual witness; remove a Document; or retire a Graph referent.</when>
+    <ensures>Independent Graph Knowledge retains its identity, semantic content, attribution and graph-owned revision unless changed by a separately authorised Graph operation. Creation through an annotation confers no Document lifecycle authority over the created Knowledge.</ensures>
+    <ensures>A Document operation may withdraw its own authored reference and associated derived membership. It does not implicitly delete the referenced Claim, Trait, Relationship, Entity or graph-only enrichment, including when the last witness disappears.</ensures>
+    <ensures>Graph mutation does not author a Document change. A recognised mark with a missing, retired or unavailable target remains valid, editable and saveable; existing diagnostics distinguish the states. Faithful selection is still required at explicit authoring.</ensures>
+  </assertion>
+  <assertion id="RealignmentProjectionEnrichmentConservation" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection concept:ResourceOwnership" bearer="concept:CabinetKnowledgeAuthority concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentProjectionEnrichmentConservation">
+    <scope>Maintenance of actually admitted Document-derived Graph or mention projections with independently authored graph enrichment.</scope>
+    <when>A mark changes extent, is withdrawn, becomes unavailable or its reconstructable projection is rebuilt.</when>
+    <ensures>Distinguish source-authored mark, derived representation and independent enrichment by authority and identity. Derived maintenance does not overwrite or cascade-delete independent Graph information. Rebuilds preserve graph-owned knowledge and relationships.</ensures>
+    <ensures>Pure reconstructable membership may be removed or rebuilt by its owner. Preserve enriched graph-side source identity and graph-owned information when the authored occurrence is withdrawn. Distinguish withdrawn or unresolved association from current authored occurrence and from verified deletion. An independently authored quotation may survive withdrawal of its present anchor. Current navigation requires an admitted exact witness; never fabricate or silently re-anchor one. If no admitted non-destructive maintenance path exists, refuse the destructive cleanup alone; ordinary Document mutation and Save remain independent.</ensures>
+    <ensures>No compulsory bidirectional synchronisation, global consistency, cross-store transaction, or new projection machinery is inferred.</ensures>
+  </assertion>
+  <assertion id="RealignmentRoleAwareInquiry" concerns="concept:CabinetKnowledgeAuthority concept:ReadKnowledgeRecords concept:GraphGateway concept:SemanticCohesion" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentRoleAwareInquiry">
+    <scope>Explicit researcher inquiry over n-ary statements through normal admitted Knowledge capabilities.</scope>
+    <when>Search a literal expression, ask for a qualified Entity in a participant role, qualify a statement by context or characteristic, or combine such predicates.</when>
+    <ensures>Keep lexical discovery distinct from semantic inquiry. The latter applies qualified target identity and exact participant or qualifier role on the corresponding incidence. Independent constraints combine conjunctively; the same Entity may occur in both roles without conflation.</ensures>
+    <ensures>Preserve all statement identities, role-bearing participants, optional contexts, partial Time and distinct attributions through query and exact inspection; no label-only substitution or implicit mandatory date, witness or truth filter.</ensures>
+    <ensures>Results are bounded, ordered and paged under a declared scope; report completeness or continuation honestly. A successful empty result differs from missing capability, failure, stale or unavailable data. Use existing canonical queries and appropriate indexes; do not scan unrelated authored Documents.</ensures>
+  </assertion>
+  <assertion id="RealignmentInquiryInstrumentAccess" concerns="concept:ApplicationSovereignty concept:GraphGateway concept:ReadKnowledgeRecords concept:OccurrencePresentation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentInquiryInstrumentAccess">
+    <scope>Normal researcher entry points for explicit role inquiry, exact Claim inspection and inverse navigation.</scope>
+    <when>Select an Entity/Concept, specify a role or qualifier, explicitly run or revise a query, select a result or navigate from an incidence.</when>
+    <ensures>Expose role-aware inquiry and exact identity through a registered instrument and existing admitted Graph port. Show query scope, roles, distinct participants and qualifiers and optional evidence; do not require the participant name to occur in the expression.</ensures>
+    <ensures>An instrument may be separate from CARDex. A lexical list need not become a universal search shell. Inspection, navigation and filter changes do not grant writer authority or perform canonical mutations.</ensures>
+    <ensures>Only the current eligible query or exact selection may establish the current projection. Retire stale results on changed authority; preserve independent peers, bounded explicit refresh and applicable focus.</ensures>
+  </assertion>
+  <assertion id="RealignmentClaimTraitAuthorship" concerns="concept:KnowledgeRecordWrite concept:CabinetKnowledgeAuthority concept:AttributedTraitClaim concept:ActorIdentity" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentClaimTraitAuthorship">
+    <scope>Creation and revision of Claims and Traits through existing canonical graph writer contracts.</scope>
+    <when>An eligible Actor explicitly commits a draft with zero or more role-bearing participants and permitted qualifiers, or updates an existing statement.</when>
+    <ensures>Admit graph-first Claims without documentary witnesses, truth verdict, compulsory dates or historical speaker; retain actual structural validation. Traits remain identified statements with a subject and characteristic Concept according to the admitted structural contract, not intrinsic Entity classification. Preserve optional scholarly context and attribution.</ensures>
+    <ensures>Distinguish authoring Actor from the represented speaker or AccordingTo participant. Preserve separate identities for independently authored same-label or divergent assertions; preserve roles and qualifiers without flattening.</ensures>
+    <ensures>Use the canonical writer and existing revision/attribution/receipt contracts. Stale revision, refusal and indeterminate outcome do not become success. No implicit Document creation, evidence manufacture, auto-deduplication or source mutation.</ensures>
+  </assertion>
+  <assertion id="RealignmentDraftCommandBoundary" concerns="concept:ApplicationSovereignty concept:KnowledgeRecordWrite concept:CommittedOutcomeIntegrity concept:ServiceCapabilityAcquisition" bearer="concept:Application concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentDraftCommandBoundary">
+    <scope>Claim/Trait draft, explicit authoring command and acknowledgement.</scope>
+    <when>Edit draft fields, select an Entity, cancel, commit, retire a capability during an operation, or recover its outcome.</when>
+    <ensures>Draft, inspection, query and preview are non-authoritative. Only a live explicit native command can author graph Knowledge. Capture the intended targets, exact Cabinet, Actor and revision; reject substituted targets and stale/retired authority.</ensures>
+    <ensures>Keep draft errors and uncertain outcomes separate from committed outcomes; an equivalent retry or recovery follows existing receipt rules. A late acknowledgement never authors again, revives an expired grant or overwrites a newer draft. Preserve independent peers.</ensures>
+  </assertion>
+  <assertion id="RealignmentAssociationCitationIdentity" concerns="concept:ConservationOfIdentity concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentAssociationCitationIdentity">
+    <scope>Exact citations to identified directional associations, including qualified imported MetaRelation assertions and canonical Relationships.</scope>
+    <when>Inspect or select an association, interpret a legacy reference, or rename an endpoint or change its display projection.</when>
+    <ensures>The reference denotes the selected association identity in its governing authority and family, not a participant, label or endpoint pair. Preserve direction and role-bearing endpoints; two associations with the same endpoints/type but distinct identities remain distinct.</ensures>
+    <ensures>Admit a historical RelationAssertion by explicit proven mapping from its legacy namespace and retained GUID/role evidence. Do not silently equate it with a simple Relationship row or generic Entity merely because identifiers or labels match. No universal addressing requirement is inferred.</ensures>
+    <ensures>Ordinary recognised native references do not require historical proof for routine display. Legacy qualification determines the meaning of the imported representation, not the validity of every Document reference.</ensures>
+  </assertion>
+  <assertion id="RealignmentRelationshipMarkAdmission" concerns="concept:ScholarlyMediaExtension concept:DocumentSemanticAuthoring concept:DocumentIdentity" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentRelationshipMarkAdmission">
+    <scope>Native relationship-reference extension and narrow conversion of admitted portable Codex relationship marks.</scope>
+    <when>Open the W09 portable .ink, adopt it, save/reopen, change text around the mark, or encounter an unrelated unsupported mark.</when>
+    <ensures>Admit the supported relationship-reference family through an extension-owned registration. Preserve mark identity, intended referent, metadata, range semantics and overlapping neighbours across lossless conversion and native edit history. Preserve the source according to the existing media contract.</ensures>
+    <ensures>Retain safe refusal for genuinely unsupported representations. A recognised reference to an absent graph target is not an unsupported format and does not block native editing or persistence. No unrelated conversion relaxation or core domain-specific branch.</ensures>
+  </assertion>
+  <assertion id="RealignmentRelationshipMarkAuthorship" concerns="concept:DocumentSemanticAuthoring concept:CabinetKnowledgeAuthority concept:ApplicationSovereignty" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority concept:Application" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentRelationshipMarkAuthorship">
+    <scope>Explicit authoring, reassignment, navigation and diagnostics for a recognised Relationship citation.</scope>
+    <when>Select an exact association and a live text capture, confirm a mark or reassign it, undo or redo the mark, or navigate between text and Knowledge.</when>
+    <ensures>Use the existing scoped capture and native Document writer to record the exact selected association identity and intended extent. Refuse superseded selection, wrong scope, ineligible authoring and ambiguous target. Reading, previewing, selecting and cancellation do not author marks.</ensures>
+    <ensures>Citation does not author or modify the association. Subsequent absence, retirement or unavailability does not rewrite the mark. Undo and redo affect only the admitted Document command; independent graph Knowledge remains intact.</ensures>
+    <ensures>Return to an exact textual occurrence through an existing admitted projection where available; do not manufacture witness or navigation results.</ensures>
+  </assertion>
+  <assertion id="RealignmentSharedBlockEditAuthority" concerns="concept:DocumentSessionAuthority concept:SharedDocumentSession concept:ResourceOwnership concept:DocumentSemanticAuthoring" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:OccurrencePresentation" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentSharedBlockEditAuthority">
+    <scope>Authorised editing through separately mounted occurrences of one supported source Block/subtree.</scope>
+    <when>Edit source text, descendants or authored Standoff; edit through a bound occurrence; retire one view; or alter receiving context.</when>
+    <ensures>Every shared content mutation goes through the one eligible source writer and history, with normal attribution, revalidation and acknowledgement. A receiver cannot write source merely by owning a placement. The source edit propagates to eligible bound views by existing coherence cadence; a contextual change changes only its receiver.</ensures>
+    <ensures>Cells, geometry, selection, focus, transient properties and view disposal remain occurrence-local. Neither incidental mount nor closure creates, removes or transfers an authored binding or canonical ownership.</ensures>
+    <ensures>Preserve independent views, graph-reference values, source Undo/Redo and unrelated work bounds. No mirrored authoring command, global scan or mandatory Knowledge retrieval.</ensures>
+  </assertion>
+  <assertion id="RealignmentSemantexAuthorityFidelity" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty concept:SemanticCohesion concept:ComputationalCoherence" bearer="concept:Application concept:OccurrencePresentation concept:ExtensionConstruction" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentSemantexAuthorityFidelity">
     <scope>Experimental generated views for realignment, actual registered typed components, controllers and adapters, and separately qualified stock product routes.</scope>
     <when>Compile, mount, read, edit a draft, explicitly invoke a command, retire the instance or add a compatible registered adapter.</when>
     <ensures>Use existing static Semantex syntax, declared typed bindings, ordinary readable SolidJS and deterministic trace. Components own presentation; controllers own local state and explicit command intent; actual admitted ports own authority. Markup, reads and observations grant no mutation permission.</ensures>
     <ensures>Reuse existing scoped read/observation primitives without new grammar or domain branches. No duplicated orchestration or fictitious adapter/anchor. Candidate trace and passing compiler do not prove runtime authority. Keep production Semantex experimental unless separately accepted; the normal product must actually recover the authorised activity.</ensures>
   </assertion>
-  <assertion id="RealignmentBoundedWorkPreservation" concerns="concept:ComputationalCoherence concept:DemandProportionalComputation concept:ConservationOfSemanticGranularity concept:FrameCoordinator" bearer="concept:FlintApplication concept:Application concept:OccurrencePresentation concept:GraphGateway concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentBoundedWorkPreservation">
+  <assertion id="RealignmentBoundedWorkPreservation" concerns="concept:ComputationalCoherence concept:DemandProportionalComputation concept:ConservationOfSemanticGranularity concept:FrameCoordinator" bearer="concept:FlintApplication concept:Application concept:OccurrencePresentation concept:GraphGateway concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentBoundedWorkPreservation">
     <scope>Ordinary editing, role inquiry, explicit semantic operations and propagation of a changed shared Block.</scope>
     <when>Type unrelated text, change one binding or source Block, explicitly query, or retire an independent view.</when>
     <ensures>Preserve existing zero unrelated Knowledge requests, snapshots and unrelated collection mutations on the matched ordinary Flint workload. No per-keystroke unrelated global traversal, graph writes or sync. Localized changes use available exact deltas, frame coordination and identity-preserving rendering.</ensures>
     <ensures>Bound semantic query results and work by admitted demand; measure increasing unrelated corpus and independent occurrence workloads, count graph requests, snapshots, row visits and DOM changes. Report genuine parity gaps; do not hide pre-existing close-pane adverse evidence.</ensures>
   </assertion>
-  <assertion id="RealignmentEvidenceDiscipline" concerns="concept:SemanticTriangulation concept:ArchitecturalMandate concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semantic-realignment-i.xml#RealignmentEvidenceDiscipline">
+  <assertion id="RealignmentEvidenceDiscipline" concerns="concept:SemanticTriangulation concept:ArchitecturalMandate concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentEvidenceDiscipline">
     <scope>Each scoped implementation slice and its claimed semantic realignment.</scope>
     <when>A historical/current discrepancy is identified, a repair is authorised, a scenario is designed, code is translated or evidence is claimed.</when>
     <ensures>Compare complementary witnesses and locate the first proven contemporary discrepancy; distinguish conservation, deliberate evolution, omission, conflation and accretion. Do not mechanically reproduce historical code or substitute archaeology for repair.</ensures>
@@ -1771,147 +1910,32 @@
     <when>An eligible Text occurrence has native focus or a contextual instrument is invoked.</when>
     <ensures>Apply Classic native caret and selection colour without replacing the browser's selection, movement or IME. A contextual Mustering Point ornament, if demonstrated with existing occurrence-local geometry, is non-interactive presentation and implies neither an authored anchor nor target, focus or mutation authority. No always-on measurement for decorative ornamentation. Preserve the complete ornament and palette mustering obligation for Ovid I if the existing boundary is insufficient. Preserve the distinction between the invoking source and the focused instrument.</ensures>
   </assertion>
-  <assertion id="ContextMenuComposition" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty" bearer="concept:OccurrencePresentation" modality="requirement" origin="revisions/context-menu-i.xml#ContextMenuComposition">
-    <scope>
-      Composition of contextual Instruments.
-    </scope>
-    <when>
-      A caller invokes a Context Menu or an
-      eligible extension contributes controls.
-    </when>
-    <ensures>
-      Compose caller-defined and discovered
-      contributions through public contracts.
-
-      Offer exact caller composition, eligible discovery or their combination.
-      Explicit items keep their order. In a hybrid the first stable control or
-      choice identity prevails. Support local grouping and independently meaningful
-      Palette Segments, actions, choices, nested surfaces and contextual inputs.
-
-      Neither the core nor the generic menu
-      interprets application-specific operations.
-    </ensures>
-  </assertion>
-  <assertion id="InstrumentPresentationIndependence" concerns="concept:OccurrencePresentation concept:SemanticNonEntailment" bearer="concept:OccurrencePresentation" modality="requirement" origin="revisions/context-menu-i.xml#InstrumentPresentationIndependence">
-    <scope>
-      Controls and Palette Segments presented
-      in independently owned surfaces.
-    </scope>
-    <when>
-      An admitted control is presented in a
-      Context Menu or embedded palette.
-    </when>
-    <ensures>
-      Preserve the meaning of the underlying
-      operation independently of its presentation.
-
-      Presentation does not confer mutation,
-      resource, persistence or input authority.
-
-      Do not require a menu-specific command
-      implementation.
-
-      Preserve the independently named control and Palette Segment definitions when
-      they are mounted in contextual and embedded surfaces. Later transformation
-      remains an independent authority decision.
-    </ensures>
-  </assertion>
-  <assertion id="ContextMenuInvocationIdentity" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority" bearer="concept:InteractionModeAuthority concept:DocumentSessionAuthority" modality="requirement" origin="revisions/context-menu-i.xml#ContextMenuInvocationIdentity">
-    <scope>
-      Contextual invocation and subsequent
-      command preparation.
-    </scope>
-    <when>
-      Focus, selection or presentation changes
-      after an operation's invocation is captured.
-    </when>
-    <ensures>
-      Preserve the exact intended target.
-
-      Revalidate relevant authority, identity,
-      revision and applicability at execution.
-
-      Never silently retarget a command to the
-      currently focused occurrence.
-
-      Refuse expired or ambiguous invocations. A retained control or draft expires when its exact original command registration is withdrawn, even if another provider subsequently registers its logical key. Document writes use the captured
-      lease epoch, version and detached source. Other operations revalidate through
-      their own authorities with their applicable identity and lifetime.
-    </ensures>
-  </assertion>
-  <assertion id="ContextualDraftIndependence" concerns="concept:SemanticNonEntailment concept:InteractionModeAuthority" bearer="concept:InteractionModeAuthority" modality="requirement" origin="revisions/context-menu-i.xml#ContextualDraftIndependence">
-    <scope>
-      Contextual native fields and miniature
-      composition Instruments.
-    </scope>
-    <when>
-      A user enters arguments or previews a
-      proposed structural operation.
-    </when>
-    <ensures>
-      Provisional values remain distinct from
-      authored state.
-
-      Explicit submission prepares arguments for existing owner admission.
-      Grid dimensions and labelled Tabs are submitted coherently using the admitted Ink assembly. Existing eligible notes link at an exact captured gap. A missing authority is disclosed.
-
-      Cancellation creates no unintended
-      authored mutation.
-
-      Preserve native input, IME and intentional
-      focus ownership.
-    </ensures>
-  </assertion>
-  <assertion id="ContextMenuScopedLifetime" concerns="concept:LifetimeScopedObservation concept:OccurrencePresentation" bearer="concept:InteractionModeAuthority" modality="requirement" origin="revisions/context-menu-i.xml#ContextMenuScopedLifetime">
-    <scope>
-      Menu, submenu, control and invocation
-      presentation lifetimes.
-    </scope>
-    <when>
-      An Instrument opens, changes scope,
-      dismisses or loses source eligibility.
-    </when>
-    <ensures>
-      Use existing scoped input and presentation
-      facilities.
-
-      Withdraw affected registrations, drafts
-      and dependent work at their proper boundary.
-
-      Preserve unrelated Instruments and Application lifetimes. Restore focus only
-      when the closing scope held it and an appropriate destination is still eligible.
-
-      Closed menus introduce no unconditional
-      discovery, geometry or rendering work
-      into ordinary text editing.
-    </ensures>
-  </assertion>
-  <assertion id="DerivedDocumentIdentity" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/context-menu-i.xml#DerivedDocumentIdentity">
+  <assertion id="DerivedDocumentIdentity" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-context-menu-i-residual.xml#DerivedDocumentIdentity">
     <scope>Native Save As and its downstream searchable copies.</scope>
     <when>An eligible Document is persisted as a derivative in its Cabinet.</when>
     <ensures>Persist a new root GUID with derivedFrom, retaining the title, constituent local GUIDs, unsaved authored state and correctly qualified references. Preserve source bytes, dirty state and independent presentations. Refuse filename collision. Search copies are derivative and any projection failure stays separate from successful file persistence.</ensures>
   </assertion>
-  <assertion id="PreAdmissionBlockTypologyDiscovery" concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ApplicationSovereignty" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/capabilities-ii.xml#PreAdmissionBlockTypologyDiscovery">
+  <assertion id="PreAdmissionBlockTypologyDiscovery" concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ApplicationSovereignty" bearer="concept:ChangeAuthor" modality="requirement" origin="../semanticon/extensions/registration-and-discovery/contract.xml#PreAdmissionBlockTypologyDiscovery">
     <scope>Discovery of installed native Block typologies from the Chrysalis SDK before graph admission.</scope>
     <when>Local tooling requests registered typology metadata without knowing type keys in advance.</when>
     <ensures>Return detached machine-readable metadata derived from the registry's installed Block definitions. Include exact versioned type keys, capability labels and endpoint constraints with their actual direction, kind, peer and cardinalities. An extension enters this view by successful native registration. A rejected batch contributes nothing. Reading does not invoke provider handlers, construct an individual, expose registration or execution authority, or assert a live provider or permission. Preserve exact lookup and graph admission.</ensures>
   </assertion>
-  <assertion id="IndependentBlockNativeSemantics" concerns="concept:SemanticNonEntailment concept:ConservationOfIdentity concept:ExtensionFirstConstruction" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/ontogenesis-ii.xml#IndependentBlockNativeSemantics">
+  <assertion id="IndependentBlockNativeSemantics" concerns="concept:SemanticNonEntailment concept:ConservationOfIdentity concept:ExtensionFirstConstruction" bearer="concept:ChangeAuthor" modality="requirement" origin="../semanticon/blocks/typology-and-composition/contract.xml#IndependentBlockNativeSemantics">
     <scope>Read a typed JSON singleton for independent admission through the installed native Block vocabulary.</scope>
     <when>The registered ordinary Block has no mandatory peers and has a null domain owner.</when>
     <ensures>Admit one live individual under an explicit independent writer lifetime, without establishing a Document, synthetic owner or presentation. Its text and Block-owned Standoff use native revision, anchor validation and coherent publication. Unknown types and missing mandatory peers still refuse admission. Typology inspection grants no authoring access.</ensures>
   </assertion>
-  <assertion id="OneWayIndependentBlockAdoption" concerns="concept:ConservationOfIdentity concept:ResourceOwnership concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/ontogenesis-ii.xml#OneWayIndependentBlockAdoption">
+  <assertion id="OneWayIndependentBlockAdoption" concerns="concept:ConservationOfIdentity concept:ResourceOwnership concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="../semanticon/blocks/typology-and-composition/contract.xml#OneWayIndependentBlockAdoption">
     <scope>One-way adoption of an independently edited Block into a compatible receiving Document using the same installed vocabulary.</scope>
     <when>The holder offers the live individual at its current revision and the receiving writer admits its role, revision and ownership.</when>
     <ensures>Install the same individual and Block ID with a receiving qualified address. Preserve its authored text, Standoff values and anchors, issuing receiving session handles with explicit correspondence. Before receiving publication expire the independent authority. An ordinary refusal leaves each writer intact. Receiving Undo and Redo change active Document membership without reviving the independent writer.</ensures>
   </assertion>
-  <assertion id="LoomFreshCreation" concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ConservationOfIdentity" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/loom-i.xml#LoomFreshCreation">
+  <assertion id="LoomFreshCreation" concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ConservationOfIdentity" bearer="concept:ChangeAuthor" modality="requirement" origin="../semanticon/blocks/typology-and-composition/contract.xml#LoomFreshCreation">
     <scope>A local caller uses the issued Loom port with identity-free JSON to create an independent singleton or use the native Document starter.</scope>
     <when>The exact installed singleton typology or the existing Document profile admits the requested data.</when>
     <ensures>The optional installed singleton creator prepares only text and settings. Loom supplies the new singleton GUID and delegates native admission with null owner. The native Document starter supplies a fresh owner and internally coherent references. The caller receives real scoped writer access and owns disposal. An invalid seed is refused before a live handle is issued.</ensures>
   </assertion>
-  <assertion id="LoomNativeReconstitution" concerns="concept:ConservationOfIdentity concept:SemanticNonEntailment concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/loom-i.xml#LoomNativeReconstitution">
+  <assertion id="LoomNativeReconstitution" concerns="concept:ConservationOfIdentity concept:SemanticNonEntailment concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="../semanticon/blocks/typology-and-composition/contract.xml#LoomNativeReconstitution">
     <scope>A local caller explicitly requests admission of a supported realised native Document image.</scope>
     <when>The supplied JSON passes native profile and graph admission for its existing owner and provider definitions.</when>
     <ensures>Reuse the native graph and Standoff decoder with the stored qualified identities, text and ordered relationships. Use saved revision and admit no fresh authoring recipes. The isolated runtime has its own disposal duty. File residency requires the resolver's separate admission.</ensures>
@@ -1926,24 +1950,6 @@
     <when>A native Document is created, derived, persisted or a historical nonconforming representation is addressed under a separately authorised transition.</when>
     <ensures>The canonical Document identity is the identity of its root DocumentBlock. Fresh and derived native Documents use the new canonical GUID in both stored owner and root fields. Migrate historical nonconforming representations where intended identity can be established, or flag them where it cannot. Preserve qualified Block addresses, independent references and actual applicable authority; do not perpetuate a divergent legacy standard merely to preserve disposable development data.</ensures>
   </assertion>
-  <assertion id="EchoPersistenceByReference" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ResourceOwnership concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-i.xml#EchoPersistenceByReference">
-    <scope>Intentional Echo bindings in a receiving BlockGraph and authoritative authored state of their Originators, including unavailable Originators.</scope>
-    <when>Persist or reconstitute the receiving Document, observe or author through a live Echo, or lose or renew an eligible Originator connection.</when>
-    <ensures>Persist the Echo by reference: its distinct dependent instance or binding identity, qualified Originator address, placement and applicable receiving-owned durable configuration. Persist the Originator's authored content and Standoff under its own authorial authority; do not establish duplicate authoritative content, independent Echo file identity, a competing writer or independent authored history.</ensures>
-    <ensures>Reconstitution retains an unresolved Echo binding when the Originator is unavailable, without guessing the source, fabricating content or silently detaching it. Session handles, connection state, transaction history and transient projections are not authored Echo persistence.</ensures>
-    <ensures>Receiving-owned authored binding and placement changes affect the receiving Document; accepted content or Standoff changes through the Echo belong to the Originator's writer, history and dirty state. Authoritative content delivery alone does not constitute an authored receiving-document mutation.</ensures>
-    <exception>A separately approved derived cache may represent a known source generation with explicit freshness and availability, but is disposable, non-authoritative and grants no independent editing or persistence. Explicit detach or derivation separately authorises creation of independent content.</exception>
-  </assertion>
-  <assertion id="ResidentEchoConnection" concerns="concept:OwnerQualifiedIdentity concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/transclusion-i.xml#ResidentEchoConnection">
-    <scope>Live dependent access to eligible leased Text from actual resident participants of one Workspace session.</scope>
-    <when>The Originator offers access and the receiver connects for headless observation.</when>
-    <ensures>Verify the exact source and receiver leases, their Workspace participation and the binding when supplied. Return a dependent connection with coherent initial text and Standoff and deliver native source deltas without copying authored state. Source, receiver, route or session retirement ends eligible access. Withdrawing one Echo preserves other eligible connections and the source.</ensures>
-  </assertion>
-  <assertion id="ResidentEchoWriterAuthority" concerns="concept:ResourceOwnership concept:DocumentSessionAuthority concept:CommittedOutcomeIntegrity" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/transclusion-i.xml#ResidentEchoWriterAuthority">
-    <scope>Source-mediated Text and local Standoff intentions through a live Echo in the issuing Workspace.</scope>
-    <when>The receiver presents a scoped intention at an expected source revision.</when>
-    <ensures>Use the issuing lease and the Originator's admission, revision, transaction and history. Check source policy, exact target and both participants at the final boundary. Refusal preserves native and dependent state. Successful authoring belongs to the Originator's dirty state and history. A downgrade preserves eligible reading. A retired offer cannot author in a later lease epoch.</ensures>
-  </assertion>
   <assertion id="CabinetSavedTransclusionDiscovery" concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/transclusion-ii.xml#CabinetSavedTransclusionDiscovery">
     <scope>Derived discovery of intentional receiving bindings in supported native saved Documents of one verified Cabinet.</scope>
     <when>A headless consumer requests coverage reconstruction or saved inbound, outgoing or unresolved discovery.</when>
@@ -1953,12 +1959,6 @@
     <scope>Saved receiving observations and exact saved Text Originator reads within one Cabinet activation.</scope>
     <when>A verified native installation changes a binding, or a consumer asks for a saved relationship or source.</when>
     <ensures>The current relation and exact source data agree with a pinned managed indexed generation and known pending coverage. Pending work may be retried. A newer verified installation supersedes old contributions. Observed changes, competing owners and incomplete coverage withhold current data. Saved information describes a verified saved edition independently of unsaved writer state, live offers, leases and permission.</ensures>
-  </assertion>
-  <assertion id="MountedResidentTextEcho" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement" origin="revisions/transclusion-iii.xml#MountedResidentTextEcho">
-    <scope>Ordinary resident Text Echoes in mounted native Document presentations under an eligible Workspace.</scope>
-    <when>A receiving binding hoists eligible Text, submits supported input, follows native deltas or retires.</when>
-    <ensures>Use a current resident Echo for accepted Text and local Standoff creation, source delivery and authoring admission. Preserve native coordinates, source-owned revision, dirty state and history. Source Undo and Redo propagate as native deltas. The occurrence owns its input, selection, geometry and disposers.</ensures>
-    <ensures>Unhoist expires the dependent access without deleting the receiving binding or retiring peer occurrences. A later mount and a restored Workspace route require new checks on the current lease and offer. An unavailable source leaves the exact persisted relationship intact.</ensures>
   </assertion>
   <assertion id="ViewportWholeBlockPresentation" concerns="concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:LifetimeScopedObservation concept:SemanticNonEntailment" bearer="concept:PresentationIndependentAcquisition" modality="requirement" origin="../semanticon/presentation/viewport-and-demand/contract.xml#ViewportWholeBlockPresentation">
     <scope>One native Document presentation's ordered whole-Block content and input demand.</scope>

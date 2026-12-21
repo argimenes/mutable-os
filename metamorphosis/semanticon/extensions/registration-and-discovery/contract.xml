@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 structural transfer candidate.
+     Original active and historical sources: revisions/capabilities-ii.xml.
+     Glossary. Typology: ../../../ontology/glossary.md#term-typology. Role: ../../../ontology/glossary.md#term-role.
+     Authority: ../../../verification/exegesis-i/extensions-instruments-block-typology/acceptance.md.
+     Review: ../../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonIRegistrationAndDiscovery" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <assertion id="PreAdmissionBlockTypologyDiscovery"
+      concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ApplicationSovereignty"
+      bearer="concept:ChangeAuthor" modality="requirement">
+    <scope>Discovery of installed native Block typologies from the Chrysalis SDK before graph admission.</scope>
+    <when>Local tooling requests registered typology metadata without knowing type keys in advance.</when>
+    <ensures>Return detached machine-readable metadata derived from the registry's installed Block definitions. Include exact versioned type keys, capability labels and endpoint constraints with their actual direction, kind, peer and cardinalities. An extension enters this view by successful native registration. A rejected batch contributes nothing. Reading does not invoke provider handlers, construct an individual, expose registration or execution authority, or assert a live provider or permission. Preserve exact lookup and graph admission.</ensures>
+  </assertion>
+</revision>

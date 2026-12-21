@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 residual from capabilities-ii.xml.
+     Original revision remains intact. All residual declarations retain exact authored clauses and order.
+     Glossary. Scenario: ../../ontology/glossary.md#term-architectural-scenario.
+     Review: ../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonICapabilitiesIiResidual" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <scenario id="CapabilitiesII.DetachedTypologyDiscovery"
+      exercises="assertion:PreAdmissionBlockTypologyDiscovery" boundary="authority">
+    <given>A read-only caller and a registry with stock types, plus an independently loaded extension with owned and reference roles and finite and unbounded cardinalities. No live Blocks or presentations have been constructed.</given>
+    <when>Read before and after successful registration, and after rejection of a batch with a duplicate key.</when>
+    <ensures>The new type appears through the same reader as stock types. The JSON-round-trippable image preserves all declared endpoint metadata without executable members or mutable registry references. The earlier image retains its old contents and the failed batch adds nothing.</ensures>
+  </scenario>
+</revision>

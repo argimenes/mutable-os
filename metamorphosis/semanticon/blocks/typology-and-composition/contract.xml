@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-011 structural transfer candidate.
+     Original active and historical sources: revisions/ontogenesis-ii.xml, revisions/loom-i.xml.
+     Glossary. Typology: ../../../ontology/glossary.md#term-typology. Role: ../../../ontology/glossary.md#term-role.
+     Authority: ../../../verification/exegesis-i/extensions-instruments-block-typology/acceptance.md.
+     Review: ../../../verification/semanticon-integration-i-011/integration-review.md. -->
+<revision id="SemanticonITypologyAndComposition" language="Semantica" version="0.3.1-experimental" baseline="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0">
+  <assertion id="IndependentBlockNativeSemantics"
+      concerns="concept:SemanticNonEntailment concept:ConservationOfIdentity concept:ExtensionFirstConstruction"
+      bearer="concept:ChangeAuthor" modality="requirement">
+    <scope>Read a typed JSON singleton for independent admission through the installed native Block vocabulary.</scope>
+    <when>The registered ordinary Block has no mandatory peers and has a null domain owner.</when>
+    <ensures>Admit one live individual under an explicit independent writer lifetime, without establishing a Document, synthetic owner or presentation. Its text and Block-owned Standoff use native revision, anchor validation and coherent publication. Unknown types and missing mandatory peers still refuse admission. Typology inspection grants no authoring access.</ensures>
+  </assertion>
+  <assertion id="OneWayIndependentBlockAdoption"
+      concerns="concept:ConservationOfIdentity concept:ResourceOwnership concept:CommittedOutcomeIntegrity"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>One-way adoption of an independently edited Block into a compatible receiving Document using the same installed vocabulary.</scope>
+    <when>The holder offers the live individual at its current revision and the receiving writer admits its role, revision and ownership.</when>
+    <ensures>Install the same individual and Block ID with a receiving qualified address. Preserve its authored text, Standoff values and anchors, issuing receiving session handles with explicit correspondence. Before receiving publication expire the independent authority. An ordinary refusal leaves each writer intact. Receiving Undo and Redo change active Document membership without reviving the independent writer.</ensures>
+  </assertion>
+  <assertion id="LoomFreshCreation"
+      concerns="concept:ExtensionFirstConstruction concept:SemanticNonEntailment concept:ConservationOfIdentity"
+      bearer="concept:ChangeAuthor" modality="requirement">
+    <scope>A local caller uses the issued Loom port with identity-free JSON to create an independent singleton or use the native Document starter.</scope>
+    <when>The exact installed singleton typology or the existing Document profile admits the requested data.</when>
+    <ensures>The optional installed singleton creator prepares only text and settings. Loom supplies the new singleton GUID and delegates native admission with null owner. The native Document starter supplies a fresh owner and internally coherent references. The caller receives real scoped writer access and owns disposal. An invalid seed is refused before a live handle is issued.</ensures>
+  </assertion>
+  <assertion id="LoomNativeReconstitution"
+      concerns="concept:ConservationOfIdentity concept:SemanticNonEntailment concept:CommittedOutcomeIntegrity"
+      bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>A local caller explicitly requests admission of a supported realised native Document image.</scope>
+    <when>The supplied JSON passes native profile and graph admission for its existing owner and provider definitions.</when>
+    <ensures>Reuse the native graph and Standoff decoder with the stored qualified identities, text and ordered relationships. Use saved revision and admit no fresh authoring recipes. The isolated runtime has its own disposal duty. File residency requires the resolver's separate admission.</ensures>
+  </assertion>
+</revision>
