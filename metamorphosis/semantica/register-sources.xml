@@ -2,8 +2,10 @@
 <!-- Glossary. Scenario: ../ontology/glossary.md#term-architectural-scenario. -->
 <registerSources version="0.3" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
   <legacy path="assertions-legacy.xml" />
-  <!-- EXEGESIS-I-008 resolves the formerly open WorkspaceRemovalOrder question under accepted W-Q1. -->
-  <adopt path="revisions/exegesis-i-workspace-removal.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-005 transfers the existing Application lifecycle, route and arrangement declarations. I-008 resolved WorkspaceRemovalOrder remains exact. -->
+  <adopt path="../semanticon/applications/application-lifecycle/contract.xml" />
+  <adopt path="../semanticon/workspace/resource-routes/contract.xml" />
+  <adopt path="../semanticon/workspace/arrangement/contract.xml" />
   <!-- SEMANTICON-INTEGRATION-I-001 transfers NativeCheckpointAuthority to its enduring Save module. -->
   <adopt path="../semanticon/persistence/native-save/contract.xml" />
   <!-- SEMANTICON-INTEGRATION-I-003 places selected Knowledge, saved-source index and Cabinet storage declarations at their module homes. -->

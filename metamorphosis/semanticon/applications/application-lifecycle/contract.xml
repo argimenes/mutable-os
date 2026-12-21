@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-005 structural transfer, exact approved assertions.
+     Glossary. Application: ../../../ontology/glossary.md#concept-application; Lease: ../../../ontology/glossary.md#term-lease.
+     Prior declared origins (active legacy entries where applicable):
+     DirtyLastOwnerClose: ../../../semantica/revisions/emergence-ib-final.xml#DirtyLastOwnerClose
+     UnavailableMembershipNotice: ../../../semantica/revisions/emergence-ic1.xml#UnavailableMembershipNotice
+     Shared governing dependencies: intent.md. -->
+<revision id="SemanticonIApplicationLifecycle" language="Semantica" version="0.3.1-experimental" baseline="c9b83358f76d5aaf6d849d889b4917152b9bd0e4">
+  <assertion id="DirtyLastOwnerClose" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:ApplicationHost concept:FlintApplication" modality="requirement">
+    <scope>Approved explicit Application group close with dirty Document participation shared across Flint instances.</scope>
+    <when>The host awaits close decisions and surviving participation may change before retirement.</when>
+    <ensures>Retire the group only while the consent and surviving participation on which its dirty Document decisions depended remain valid. Withdrawal of the last other participant cannot silently authorise discarding edits. A provider can inspect the closing group without changing the membership used by its peers or the host.</ensures>
+  </assertion>
+  <assertion id="UnavailableMembershipNotice" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:FlintApplication concept:ApplicationHost" modality="requirement">
+    <scope>Explicit operator closure of a Flint Application with unavailable resource memberships.</scope>
+    <when>The Desktop requests consent to relinquish the reading set.</when>
+    <ensures>Explain the consequence before release and allow the reader to keep the instance. Preserve dirty consent and ordinary clean closure. A presentation release or Cabinet suspension retains its own disposition. Closing alone writes neither the authored files nor the arrangement.</ensures>
+  </assertion>
+</revision>

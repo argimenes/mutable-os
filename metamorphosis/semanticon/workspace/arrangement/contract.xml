@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-005 structural transfer, exact approved assertions.
+     Glossary. Application: ../../../ontology/glossary.md#concept-application; Lease: ../../../ontology/glossary.md#term-lease.
+     Prior declared origins (active legacy entries where applicable):
+     WorkspaceBeforeDesktop: ../../../semantica/specifications/resource-route-ownership.md#Wire-representation-and-compatibility
+     Shared governing dependencies: intent.md. -->
+<revision id="SemanticonIArrangement" language="Semantica" version="0.3.1-experimental" baseline="c9b83358f76d5aaf6d849d889b4917152b9bd0e4">
+  <assertion id="WorkspaceBeforeDesktop" concerns="concept:ResourceOwnership" bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>One queued explicit arrangement publication.</scope>
+    <when>Workspace and Desktop writes are attempted for that publication.</when>
+    <ensures>Await Workspace save before conditional Desktop replacement.</ensures>
+    <ensures>A Workspace success and Desktop failure can diverge; recovery is separate.</ensures>
+    <before first="anchor:persistence.workspace-ack" second="anchor:persistence.desktop-write" />
+  </assertion>
+</revision>
