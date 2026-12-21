@@ -1,6 +1,6 @@
 # Canonical Knowledge · Intent and authority
 
-Status: approved existing domain meaning after EXEGESIS-I-006; maintained source placement proposed under SEMANTICON-INTEGRATION-I-003. [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [cases](scenarios.md). Accepted main `c5ae0fa224a8fb956989bb4ba04583e4c2a24209`.
+Status: approved existing domain meaning after EXEGESIS-I-006; maintained source placement accepted under [SEMANTICON-INTEGRATION-I-004](../../../verification/semanticon-integration-i-003/acceptance.md). [Formal contract](contract.xml), [behaviour](behaviour.alg.md), [cases](scenarios.md). Accepted main `c5ae0fa224a8fb956989bb4ba04583e4c2a24209`.
 
 ## Enduring responsibility
 

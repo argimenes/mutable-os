@@ -22,8 +22,11 @@ Prepare candidate for current binding/generation
   retain candidate with exact predecessor head, binding, generation and projection profile
 
 At publication by actual Cabinet derived authority
-  recheck eligible attempt, current binding and generation; fence superseded work
-  establish complete new head and corresponding changed derived rows in one coherent commitment
+  under the same coherent commitment, recheck eligible attempt and current binding/generation
+  verify the actual predecessor head and persisted baseline against the exact preparation baseline
+    including predecessor generation, projection profile and binding identity (or equivalent baseline identity / admitted absence)
+  if superseded or mismatched => reject or discard plan; retain truthful coverage and follow existing eligible known-work recovery
+  otherwise establish complete new head and corresponding changed derived rows in one coherent commitment
     preserve unchanged rows and independent authored Knowledge, provenance and required outcomes
   handle matched pending bookkeeping independently
   if unavailable, superseded or pending cleanup leaves gap => truthful coverage
@@ -44,7 +47,7 @@ For retained known eligible work deferred by transient outage
 
 A native file can be confirmed before any derived projection exists. Install A, then acknowledge newer B and remove mark M. A delayed candidate for A must be fenced at current generation check; if B publication fails, old A postings cannot be represented as current, including on a no-results page. A separately established surviving Graph relation or enrichment linked to M remains independently authored. Restoration of eligible indexing allows B's exact verified generation to become current. Actual current observations depend on managed publication, known gaps and applicable explicit checks; there is no inference from unobserved external edits.
 
-All ordering concerns actual owning generation/head, source profile, applicable attempt identity and authority. Coherent head/rows read and publication remain required independently of database technology. The native Save ordered capture/conditional predecessor contract remains at its [native module](../native-save/behaviour.alg.md).
+A prepared delta applies to the predecessor derived head and matching persisted inputs observed during preparation. Target eligibility alone cannot establish that this predecessor still holds. The actual predecessor is checked at the coherent commitment boundary; a mismatched base cannot receive a stale delta or establish current mixed-generation coverage. All ordering concerns actual owning generation/head, source profile, applicable attempt identity and authority, independently of lexical token or array order. Coherent head/rows read and publication remain required independently of database technology. The native Save ordered capture/conditional predecessor contract remains at its [native module](../native-save/behaviour.alg.md).
 
 ## Affected units and residency
 
