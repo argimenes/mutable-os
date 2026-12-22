@@ -106,8 +106,8 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
-  <!-- LER-RECOVERY-I-004 submitted for Human Approval III; original requirement and approved design retain exact pins. -->
-  <implementation id="IMP-I-004" readiness="ready-for-construction"
+  <!-- LER-RECOVERY-I-005: Human Approval III accepted the exact reviewed scoped implementation and two documentary refinements. -->
+  <implementation id="IMP-I-004" readiness="already-satisfied"
       acceptedRevision="7994457e6cc51f27d51ab1594f0d43cccf9c9010">
     <governing home="metamorphosis/semanticon">
       <ref path="metamorphosis/semantica/revisions/emergence-iia.xml" fragment="ScryQuerySelectionIndependence"/>
@@ -123,6 +123,8 @@
       <ref role="approved-principle" revision="93ea9d541ed3bb01cca0e946cc9dbf77c4de97bf" path="metamorphosis/semantica/revisions/bounded-retrieval-and-cache-coherence.xml" fragment="BoundedRetrievalByDefault"/>
       <ref role="approved-principle" revision="93ea9d541ed3bb01cca0e946cc9dbf77c4de97bf" path="metamorphosis/semantica/revisions/bounded-retrieval-and-cache-coherence.xml" fragment="ScopedCacheCoherence"/>
       <ref role="approved-design-composition" revision="93ea9d541ed3bb01cca0e946cc9dbf77c4de97bf" path="metamorphosis/semantica/coherence/demand-scoped-retrieval.sexp"/>
+      <ref role="accepted-default-clarification" revision="6eea07ca2d2528b815c2fe85c16d8f387bc8414d" path="metamorphosis/semantica/revisions/bounded-retrieval-and-cache-coherence.xml" fragment="BoundedRetrievalByDefault"/>
+      <ref role="accepted-scoped-composition" revision="6eea07ca2d2528b815c2fe85c16d8f387bc8414d" path="metamorphosis/semantica/coherence/demand-scoped-retrieval.sexp"/>
     </governing>
     <origin revision="0649623c506168b9d7fe163b56517b9f275ea71c"
         path="metamorphosis/verification/ler-recovery-i/requirements-acceptance.md"
@@ -143,10 +145,10 @@
     <delta classification="refined">
       <before>Contextual selected-passage linking offers canonical Name/Alias search and optional native reference-header membership. Actual authored linked wording is unavailable as a search field.</before>
       <after>In its invoking admitted live Document including eligible unsaved changes, the existing contextual Instrument can find exact qualified canonical Entities from actual owned singly anchored nonempty native reference wording, independently of captured destination and canonical name. Preserve explicit selection, native effect, creation, history and faithful saved discovery with honest coverage.</after>
-      <disposition>Human Approval I accepted the feature. I-004 confirms demand-bounded retrieval and scoped cache coherence and supersedes arbitrary total ceilings. Final additive SDK/Core and Graph projection design plus amended qualification received explicit Human Approval II and have been materially realised and qualified. Implementation acceptance awaits Human Approval III. Cabinet-wide linked wording and reviewed multiple linking remain outside scope.</disposition>
+      <disposition>Human Approval I accepted the feature. I-004 confirms demand-bounded retrieval and scoped cache coherence and supersedes arbitrary total ceilings. Final additive SDK/Core and Graph projection design plus amended qualification received explicit Human Approval II and have been materially realised and qualified. Human Approval III accepted the exact reviewed candidate and two scoped documentary refinements under I-005. Cabinet-wide linked wording and reviewed multiple linking remain outside scope.</disposition>
     </delta>
-    <materialisation status="submitted" revision="e796a696189790eb8207e6e6c5869f29501920e7">
-      <scope>Existing mutable/scry-contextual@1 and invoking Flint native lease, extension-local source observation and workstation interaction, existing Graph canonical member page and exact reads, native writer/history and manual Save/CARDex. Independent mutable/ler@1 has its own scope. Approved additive bounded header traversal and single-extent inspection, exact canonical rank partition/consistency and scoped observation realised. Exact executable and evidence are submitted for independent review; no migration or new persistent index.</scope>
+    <materialisation status="accepted" revision="e796a696189790eb8207e6e6c5869f29501920e7">
+      <scope>Existing mutable/scry-contextual@1 and invoking Flint native lease, extension-local source observation and workstation interaction, existing Graph canonical member page and exact reads, native writer/history and manual Save/CARDex. Independent mutable/ler@1 has its own scope. Approved additive bounded header traversal and single-extent inspection, exact canonical rank partition/consistency and scoped observation realised. Exact executable and evidence independently reviewed and accepted under Human Approval III. The scope preserves the existing persistent stores.</scope>
       <source path="metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts" locator="flint.capture-context-invocation"/>
       <source path="metamorphosis/chrysalis-i/mutable/providers/scry-source.mts" locator="ScrySource"/>
       <source path="metamorphosis/chrysalis-i/mutable/providers/scry-context.mts" locator="createContextualScryDefinition"/>
@@ -168,8 +170,9 @@
       <dependency path="metamorphosis/semanticon/persistence/cabinet-storage/behaviour.alg.md" fragment="establishment-binding-and-release"/>
       <dependency path="metamorphosis/semantica/patterns/asynchronous-outcome-management.md" fragment="asynchronous-outcome-management"/>
     </materialisation>
-    <schedule priority="unassigned" state="commissioned" decision="LER-RECOVERY-I-004" commission="LER-RECOVERY-I-004">
+    <schedule priority="unassigned" state="completed" decision="LER-RECOVERY-I-005" commission="LER-RECOVERY-I-004">
       <ref role="explicit-construction-and-qualification-commission" revision="84c7126214ff9f1f4d99fd9ca5d66986d43dac8c" path="metamorphosis/verification/ler-recovery-i/final-design-acceptance.md"/>
+      <ref role="completion-commission" revision="6eea07ca2d2528b815c2fe85c16d8f387bc8414d" path="metamorphosis/verification/ler-recovery-i/consolidation-commission.smp" fragment="LER-RECOVERY-I-005"/>
     </schedule>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II-and-qualification-authority" revision="84c7126214ff9f1f4d99fd9ca5d66986d43dac8c" path="metamorphosis/verification/ler-recovery-i/final-design-acceptance.md"/>
@@ -183,6 +186,10 @@
           path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii-a/observations.md"
           witnessRevision="2b96bd6258dded9c1a6aace6a194debd398697b9">Exploratory live linked wording and partial coverage. Different executable and scope; no qualification of IMP-I-004.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="6eea07ca2d2528b815c2fe85c16d8f387bc8414d" path="metamorphosis/verification/ler-recovery-i/consolidation-approval.md" fragment="human-approval-iii"/>
+      <ref role="approved-reviewed-candidate" revision="93908b024a5451948b8dba23c8ff3e567609cf0c" path="metamorphosis/verification/ler-recovery-i/implementation-review.md"/>
+      <ref role="qualified-executable-review" revision="14cc55a333b394b408c7a00208714253a10c6664" path="metamorphosis/verification/ler-recovery-i/implementation-review.md" fragment="actual-qualification"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>
