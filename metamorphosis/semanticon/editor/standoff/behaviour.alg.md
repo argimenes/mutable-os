@@ -162,6 +162,48 @@ During explicit native Save, capture exact P identity, owner, type, value, metad
 
 Actual source is pinned in the [I-009 source table](../../../verification/exegesis-i/editor-architecture/selected-source-references.tsv), notably ANI.Site033–040, ANI.Site021, ANI.RC16 and E05–E07. Historical I1-C/I1-D [evidence](../../../verification/exegesis-i/editor-architecture/selected-evidence-references.tsv) demonstrates why representation and Delta delivery must be evaluated together. Numeric thresholds and measurements remain historical and current semantic scope is richer.
 
+## Bounded type traversal and extent inspection (LER I-004 candidate)
+
+The approved [retrieval principle](../../../constitution/principles.md#bounded-retrieval-by-default) applies to the native catalogue. The present bulk `headers(type)` calls `listHeadersOfType`, iterates the full indexed set and sorts returned immutable headers. `property(id)` materialises and sorts all siblings. Preserve these existing complete-read contracts and their callers.
+
+~~~algorithmica
+type HeaderStep = {
+  rows: readonly AuthoredHeader[]
+  visited: number
+  done: boolean
+}
+type HeaderTraversal = {
+  next(visitBudget?: number): HeaderStep
+  close(): void
+}
+type ExtentInspection =
+  | { kind: "absent" }
+  | { kind: "multiple"; count: number }
+  | { kind: "single"; segment: AuthoredSegment }
+  | { kind: "empty" }
+
+operation openHeaderTraversal(type, actual owner revision and scope): HeaderTraversal
+  acquire iterator of existing type-indexed handle Set
+  capture owner revision and leased scope
+  next: verify actual current read authority and exact revision
+    visit at most visitBudget indexed handles, including inactive blocks
+    append active headers by actual returned traversal order
+    yield done only on exhaustion; empty rows with more work is lawful
+    recheck current scope, return detached immutable header references without materialising their segment membership
+  close: drop iterator; no further reads
+
+operation inspectPropertyExtents(id, actual owner revision and scope): ExtentInspection
+  verify current eligible header and owner
+  inspect existing membership Set.size
+  if count != 1 return absence/empty/multiple with count, no extent array
+  resolve only sole Segment handle and exact active Block mark
+  return exact identified Segment or absent
+~~~
+
+Proposed concrete additive SDK methods `StandoffAuthority.openHeaderTraversal(type, expectedRevision)` and `inspectPropertyExtents(id, expectedRevision)`, exposed via `LeasedStandoff`. The owner retains the iterator over `StandoffCatalogue.#byType`, checks active Block ownership per visited row and retires it on revision change using the existing owner revision channel only while the cursor is active; the lease wraps every call under current grant, lease/epoch and exact capture revision; use existing leaseCleanups to close and remove the cursor on lease retirement. Exhaustion or explicit close withdraws the revision subscription and cleanup registration. `#members.size` and first iterator handle suffice for single-extent eligibility. No new index, persistent cursor, sibling sort, authorial ordering claim or mutation upkeep. Default 128 indexed visits per step, validated positive integer with local proposed maximum 1,024 per call; tune from evidence. Bulk APIs retain their existing explicit historical names, whole read economics, ordering compatibility and actual caller contracts. Traverse in existing Set iteration order at one revision; MI-006 prohibits inferring inherent authored sequence. A header may carry large immutable value/metadata references already resident in the same writer; this path returns existing references with no deep-copy or serialization. The recipient retains only required fields. Failure and retirement release cursors; no continuation resumes across a different revision, owner or lease.
+
+[Final design and qualification](../../../verification/ler-recovery-i/final-design-review.md) establishes the exact proposed construction boundary. This addition remains a candidate API pending Human Approval II.
+
 ## Glossary
 
 - [Anchor handle](../../../ontology/glossary.md#term-anchor-handle) — Working reference to a scalar gap and affinity held by live local borrowers.

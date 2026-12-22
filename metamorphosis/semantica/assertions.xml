@@ -2021,4 +2021,16 @@
     <ensures>Install the provider once for the owning Gateway. Each admitted session owns its own context and entered activation. Focus and the actual channel target establish applicability independently of mounted lifetime. Session retirement releases its frames. Provider withdrawal releases all of its own frames under the existing Gateway contract.</ensures>
     <ensures>Retiring one session leaves independent eligible sessions and their shared registration available. Inactive keyboard claims leave neutral input eligible, even while an independent pointer target can operate.</ensures>
   </assertion>
+  <assertion id="BoundedRetrievalByDefault" concerns="concept:DemandProportionalComputation concept:NonRediscovery concept:ComputationalCoherence" bearer="concept:Application concept:ArchitecturalReviewer" modality="requirement" origin="revisions/bounded-retrieval-and-cache-coherence.xml#BoundedRetrievalByDefault">
+    <scope>Potentially growing collection retrieval across SDK and owning authority boundaries.</scope>
+    <when>An eligible caller requests a collection or its successive observations.</when>
+    <ensures>Ordinary collection retrieval exposes paginated or equivalent resumable traversal. Actual work, allocation, transport and residency follow eligible demand; a returned page limit alone does not establish bounded acquisition. Preserve identity, applicable traversal order and consistency, including sparse intermediate results and explicit continuation or retirement.</ensures>
+    <ensures>A collective acquisition is eligible where the independent semantic demand requires the complete explicit requested set and collective retrieval is economical. Explain demand, growth, projection, work, retained bytes, concurrency, exceptional cases, reuse and invalidation. One logical read may use bounded physical requests. Preserve justified bulk authorial and exact singleton contracts; a step limit does not itself impose a total discovery ceiling.</ensures>
+  </assertion>
+  <assertion id="ScopedCacheCoherence" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:NonRediscovery" bearer="concept:Application concept:ArchitecturalReviewer" modality="requirement" origin="revisions/bounded-retrieval-and-cache-coherence.xml#ScopedCacheCoherence">
+    <scope>Derived and acquired representations retained for eligible reuse.</scope>
+    <when>A consumer requests, reuses, supersedes or retires cached observations.</when>
+    <ensures>Identify owning scope, qualified identity or query and source generation, actual dependencies and validity, eligible demand and independent delivery, residency, mutation upkeep, invalidation and retirement. Preserve valid independent representations across irrelevant changes where the governing contracts permit.</ensures>
+    <ensures>Assess cold acquisition as well as retained values and hits; reuse sufficient eligible projections without redundant fetch. A cache provides no extension of expired authority or mutation admission. The principle imposes neither universal caching nor a persistent duplicate index.</ensures>
+  </assertion>
 </assertions>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Human-authorised principle refinement, LER-RECOVERY-I-004.
+     Glossary: ../../ontology/glossary.md#term-bounded-work, #term-revision.
+     Exact proposed SDK and cache materialisation awaits Human Approval II. -->
+<revision id="BoundedRetrievalAndCacheCoherence" language="Semantica" version="0.3.1-experimental" baseline="7994457e6cc51f27d51ab1594f0d43cccf9c9010">
+  <assertion id="BoundedRetrievalByDefault" concerns="concept:DemandProportionalComputation concept:NonRediscovery concept:ComputationalCoherence" bearer="concept:Application concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Potentially growing collection retrieval across SDK and owning authority boundaries.</scope>
+    <when>An eligible caller requests a collection or its successive observations.</when>
+    <ensures>Ordinary collection retrieval exposes paginated or equivalent resumable traversal. Actual work, allocation, transport and residency follow eligible demand; a returned page limit alone does not establish bounded acquisition. Preserve identity, applicable traversal order and consistency, including sparse intermediate results and explicit continuation or retirement.</ensures>
+    <ensures>A collective acquisition is eligible where the independent semantic demand requires the complete explicit requested set and collective retrieval is economical. Explain demand, growth, projection, work, retained bytes, concurrency, exceptional cases, reuse and invalidation. One logical read may use bounded physical requests. Preserve justified bulk authorial and exact singleton contracts; a step limit does not itself impose a total discovery ceiling.</ensures>
+  </assertion>
+  <assertion id="ScopedCacheCoherence" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:NonRediscovery" bearer="concept:Application concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Derived and acquired representations retained for eligible reuse.</scope>
+    <when>A consumer requests, reuses, supersedes or retires cached observations.</when>
+    <ensures>Identify owning scope, qualified identity or query and source generation, actual dependencies and validity, eligible demand and independent delivery, residency, mutation upkeep, invalidation and retirement. Preserve valid independent representations across irrelevant changes where the governing contracts permit.</ensures>
+    <ensures>Assess cold acquisition as well as retained values and hits; reuse sufficient eligible projections without redundant fetch. A cache provides no extension of expired authority or mutation admission. The principle imposes neither universal caching nor a persistent duplicate index.</ensures>
+  </assertion>
+</revision>

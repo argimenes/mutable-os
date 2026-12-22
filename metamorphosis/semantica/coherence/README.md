@@ -93,3 +93,14 @@ Use the record IDs and referenced Stable IDs for a bounded documentary lookup of
 - [Revision](../../ontology/glossary.md#term-revision) — Identified authored or repository state in its actual domain.
 - [Architectural scenario](../../ontology/glossary.md#term-architectural-scenario) — Conditions and expected outcome exercising a scoped assertion.
 - [Witness](../../ontology/glossary.md#term-witness) — Scoped historical observation, not an implication of an illustrative case.
+
+## Demand-scoped retrieval (LER I-004)
+
+[Candidate composition](demand-scoped-retrieval.sexp) uses the approved retrieval and scoped cache principles; exact materialisation awaits review. Existing four coherence records retain their exact bytes.
+
+| Reference | Governing or provenance source |
+| --- | --- |
+| assertion:BoundedRetrievalByDefault | [Governing or provenance source](../revisions/bounded-retrieval-and-cache-coherence.xml#BoundedRetrievalByDefault) |
+| assertion:ScopedCacheCoherence | [Governing or provenance source](../revisions/bounded-retrieval-and-cache-coherence.xml#ScopedCacheCoherence) |
+| assertion:GatewayKnowledgeCacheCoherence | [Governing or provenance source](../revisions/resident-gateways-symbiosis-i.xml#GatewayKnowledgeCacheCoherence) |
+| case:LER-I-004 | [Governing or provenance source](../../verification/ler-recovery-i/final-design-review.md#case-ler-i-004) |

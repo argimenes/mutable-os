@@ -120,6 +120,9 @@
       <ref path="metamorphosis/semanticon/persistence/saved-source-index/contract.xml" fragment="SavedEntityCorpusDiscovery"/>
       <ref path="metamorphosis/semantica/coherence/shared-source-presentations.sexp"/>
       <ref path="metamorphosis/semantica/coherence/saved-mention-discoverability.sexp"/>
+      <ref role="approved-principle-candidate-source" path="metamorphosis/semantica/revisions/bounded-retrieval-and-cache-coherence.xml" fragment="BoundedRetrievalByDefault"/>
+      <ref role="approved-principle-candidate-source" path="metamorphosis/semantica/revisions/bounded-retrieval-and-cache-coherence.xml" fragment="ScopedCacheCoherence"/>
+      <ref role="candidate-composition" path="metamorphosis/semantica/coherence/demand-scoped-retrieval.sexp"/>
     </governing>
     <origin revision="0649623c506168b9d7fe163b56517b9f275ea71c"
         path="metamorphosis/verification/ler-recovery-i/requirements-acceptance.md"
@@ -128,19 +131,28 @@
         path="metamorphosis/verification/ler-recovery-i/requirements.md" fragment="preferred-scope-for-human-approval-i"/>
     <ref role="design-commission" revision="0649623c506168b9d7fe163b56517b9f275ea71c"
         path="metamorphosis/verification/ler-recovery-i/design-commission.smp" fragment="LER-RECOVERY-I-002"/>
+    <ref role="previous-design" revision="76fdb8e52df1306b22346170126083be629fa8f6" path="metamorphosis/verification/ler-recovery-i/design-review.md"/>
+    <ref role="final-design-commission-candidate" path="metamorphosis/verification/ler-recovery-i/final-design-commission.smp" fragment="LER-RECOVERY-I-004"/>
     <delta classification="refined">
       <before>Contextual selected-passage linking offers canonical Name/Alias search and optional native reference-header membership. Actual authored linked wording is unavailable as a search field.</before>
       <after>In its invoking admitted live Document including eligible unsaved changes, the existing contextual Instrument can find exact qualified canonical Entities from actual owned singly anchored nonempty native reference wording, independently of captured destination and canonical name. Preserve explicit selection, native effect, creation, history and faithful saved discovery with honest coverage.</after>
-      <disposition>Human Approval I accepted the bounded feature. Candidate design and proposed qualification commissioned for review only. Cabinet-wide linked wording and reviewed multiple linking are outside scope; no new formal declaration or selected implementation is accepted.</disposition>
+      <disposition>Human Approval I accepted the feature. I-004 confirms demand-bounded retrieval and scoped cache coherence and supersedes arbitrary total ceilings. Final additive SDK/Core and Graph projection design plus amended qualification await explicit Human Approval II. Cabinet-wide linked wording and reviewed multiple linking remain outside scope.</disposition>
     </delta>
     <materialisation status="not-started">
-      <scope>Existing mutable/scry-contextual@1 and invoking Flint native lease, extension-local source observation and workstation interaction, existing Graph canonical member page and exact reads, native writer/history and manual Save/CARDex. Independent mutable/ler@1 has its own scope. No approved SDK/Core addition, migration or new persistent index.</scope>
+      <scope>Existing mutable/scry-contextual@1 and invoking Flint native lease, extension-local source observation and workstation interaction, existing Graph canonical member page and exact reads, native writer/history and manual Save/CARDex. Independent mutable/ler@1 has its own scope. Candidate additive bounded header traversal and single-extent inspection, exact canonical rank partition/consistency and scoped observation design await approval. No approved executable addition yet, migration or new persistent index.</scope>
       <source path="metamorphosis/chrysalis-i/mutable/providers/flint-context-menu.mts" locator="selected passage contextual offer"/>
       <source path="metamorphosis/chrysalis-i/mutable/providers/scry-source.mts" locator="ScrySource"/>
       <source path="metamorphosis/chrysalis-i/mutable/providers/scry-context.mts" locator="createContextualScryDefinition"/>
       <source path="metamorphosis/chrysalis-i/mutable/providers/scry-workstation.mts" locator="mountScryPassagePanel"/>
       <source path="metamorphosis/chrysalis-i/mutable/document-gateway.mts" locator="observeLiveEntityMembership"/>
       <source path="metamorphosis/chrysalis-i/application/lease.mts" locator="LeasedStandoff"/>
+      <source path="metamorphosis/chrysalis-i/sdk/standoff.ts" locator="StandoffAuthority"/>
+      <source path="metamorphosis/chrysalis-i/core/standoff.ts" locator="listHeadersOfType"/>
+      <source path="metamorphosis/chrysalis-i/core/document.ts" locator="semantics"/>
+      <source path="metamorphosis/chrysalis-i/application/resource-contracts.mts" locator="LeasedStandoff"/>
+      <source path="metamorphosis/chrysalis-i/mutable/knowledge-contracts.mts" locator="KnowledgeQuery"/>
+      <source path="metamorphosis/chrysalis-i/mutable/graph-gateway.mjs" locator="readShared"/>
+      <source path="metamorphosis/chrysalis-i/mutable/entity-observations.mjs" locator="createEntityObservations"/>
       <source path="metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs" locator="canonicalEntityPage"/>
       <source path="src/knowledge-sqlite/cardex-query.mjs" locator="canonicalEntityPage"/>
       <dependency path="metamorphosis/semanticon/persistence/knowledge/behaviour.alg.md" fragment="identity-state-and-operation-flow"/>
@@ -148,7 +160,7 @@
       <dependency path="metamorphosis/semanticon/persistence/cabinet-storage/behaviour.alg.md" fragment="establishment-binding-and-release"/>
       <dependency path="metamorphosis/semantica/patterns/asynchronous-outcome-management.md" fragment="asynchronous-outcome-management"/>
     </materialisation>
-    <schedule priority="unassigned" state="design-commissioned" decision="LER-RECOVERY-I-002"/>
+    <schedule priority="unassigned" state="design-commissioned" decision="LER-RECOVERY-I-004"/>
     <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised"/>
     <qualification status="not-run">
       <evidence kind="historical-witness" revision="f6296b33b1aef3e37370aa6045ffe470d7407b41"

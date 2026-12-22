@@ -211,6 +211,18 @@ Reuse a representation already retrieved, decoded, admitted or transformed when 
 
 Before retrieving, decoding or instantiating an identified resource, use the existing Gateway and owner to determine whether an eligible representation or in-flight acquisition can serve the request. Check scope, identity, generation, authority and lifetime at delivery. An already instantiated authoring resource can serve a separate occurrence within its grants. A saved projection can serve an eligible saved read within its coverage. This rule governs selection of a representation. Any extension of its lifetime or access requires independent grounds. Preserve the difference between ordinary reuse and an explicitly required integrity, freshness or recovery check. [Approved interpretation](../verification/native-document-loading-i/commission.smp#ResidentIdentity)
 
+<a id="bounded-retrieval-by-default"></a>
+### Bounded Retrieval by Default
+
+Potentially growing SDK collection queries ordinarily expose paginated or equivalent resumable retrieval. Bound actual owner traversal, allocation, transport and retained work by the live demand; a small response alone does not establish bounded acquisition. Continuation preserves the applicable order, identity, scope and consistency, including an empty intermediate page with further work. Page size is a workload choice, and a per-step safeguard does not imply a total discovery ceiling.
+
+A collective read is appropriate where independent semantic demand requires the complete explicit dataset and collective acquisition is economical. Identify the owners, actual requested set, projection fields, growth, work and retained bytes, concurrency, reuse, invalidation, retirement and exceptional cases. One logical demand may use bounded physical batches. Preserve legitimate bulk authorial and exact identity-addressed reads under their own contracts. For example, an admitted Document already contains authored Standoff references. When an interested Instrument needs the qualified Entity projections collectively, deduplicate its actual addresses and obtain the appropriate fields through an eligible shared acquisition. Native opening, typing and Save do not await optional enrichment. A returned thumbnail URL carries no authority to retrieve all image assets. [Semantica](../semantica/revisions/bounded-retrieval-and-cache-coherence.xml#BoundedRetrievalByDefault)
+
+<a id="scoped-cache-coherence"></a>
+### Scoped Cache Coherence
+
+Retain an observation only under a named owner, actual eligible query/identity/source scope, dependency validity, demand and release policy. Reuse the representation and independently eligible delivery where its authority, freshness and projection suffice. Assess cold acquisition as well as cache hits, residency, concurrency, relevant changes, invalidation or update and retirement. Preserve independent valid observations across irrelevant changes where the actual contracts allow. A retained value cannot revive expired authority or admit a mutation. There is no universal cache, TTL or persistent duplicate index requirement. [Semantica](../semantica/revisions/bounded-retrieval-and-cache-coherence.xml#ScopedCacheCoherence)
+
 ### Standoff Index Principle
 
 The author’s Document governs its saved Standoff Properties. The purpose of the persistent Standoff index is to connect Entities to Text Blocks and through them to Documents. Publish searchable membership from verified saved generations, preserving source identity and authored data. Native file acknowledgement and the currency of corpus discovery have separate owners and outcomes.

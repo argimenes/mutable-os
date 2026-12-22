@@ -73,6 +73,8 @@
   <adopt path="revisions/known-supersession-coherence.xml" />
   <adopt path="revisions/functional-repertoire-continuity.xml" />
   <adopt path="revisions/contextual-claim-arbitration.xml" />
+  <!-- LER-RECOVERY-I-004: approved principle clarification; exact scoped materialisation awaits design acceptance. -->
+  <adopt path="revisions/bounded-retrieval-and-cache-coherence.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

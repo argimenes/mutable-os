@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="LER-RECOVERY-I-004-DesignReturn" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" inResponseTo="LER-RECOVERY-I-004" phase="final-design-review">
+  <semanticate:baseline role="accepted-main" revision="7994457e6cc51f27d51ab1594f0d43cccf9c9010"/>
+  <semanticate:baseline role="I-002-reviewed-design" revision="76fdb8e52df1306b22346170126083be629fa8f6"/>
+  <semanticate:baseline role="Human-Approval-I" revision="0649623c506168b9d7fe163b56517b9f275ea71c"/>
+  <semanticate:artifact path="metamorphosis/verification/ler-recovery-i/final-design-review.md"/>
+  <semanticate:artifact path="metamorphosis/verification/ler-recovery-i/final-qualification-plan.md"/>
+  <semanticate:artifact path="metamorphosis/semanticon/instruments/entity-linking/behaviour.alg.md"/>
+  <semanticate:artifact path="metamorphosis/semanticon/instruments/entity-linking/presentation.stx"/>
+  <semanticate:interpretation id="LER-I-004-FinalDesign">
+    <semanticate:meaning>Bound potential collection retrieval at actual owner acquisition and logical eligible demand. Adopt the two authorised governing principle refinements. Recover all eligible live linked wording via resumable native traversal and single extent inspection before allocation. Preserve legacy bulk contract behavior and actual traversal order under MI-006. No arbitrary total limit; blank live membership browses actual complete observed demand. Subsequent queries reuse eligible metadata and bounded local wording retention. Full exact range normalization is a justified complete-range operation with disclosed worst relevant extent cost.</semanticate:meaning>
+    <semanticate:record>Two additive Standoff SDK methods under owned lease/revision. Canonical explicit member rank partitions to 100 keys and existing 20-row displayed pages with exact SQL consistency; finite exact qualified set global order/count only after complete assembly. Existing Graph eligible coalescence/field cache reused where projection and evidence agree. No open-time unconditional enrichment, global cache or extra index. Preserve explicit native target/effect/creation/Save and honest coverage. See final review and amended qualification plan for exact source scope, economic choices and staged tests.</semanticate:record>
+  </semanticate:interpretation>
+  <semanticate:record>IMP-I-004 design pending, materialisation not started, qualification not run, construction/qualification not authorised. Previous I-002 artifacts exact in ancestry and five pins match. I-003 series originals not located; their independently supplied digests and consolidated authority retained in design review. Published containing Git revision supplied in review delivery. No executable changes or runtime qualification before final approval.</semanticate:record>
+  <semanticate:request>Human Approval II of exact final design revision and amended qualification plan, explicit construction and qualification authority under I-004. On approval proceed directly to stock baseline failure, scoped construction and actual focused qualification, then Human Approval III review.</semanticate:request>
+  <!-- Glossary: ../../ontology/glossary.md#term-revision, #term-bounded-work, #term-qualification. -->
+</semanticate:response>

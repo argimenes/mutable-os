@@ -104,6 +104,31 @@ See [IV Knowledge reconciliation](../../../verification/anamnesis-iv/knowledge-c
 
 These are current provider, Gateway and CARDex bindings, with original scoped evidence preserved. Independently justified durable operation outcomes remain essential, while MI-008 supersedes comprehensive Audit history as a future duty. The live receipt/Audit pair remains governed while in force; database-specific ledger shape and provider adaptation remain separately governed. Q01 direct mechanism remains pending and P01 held. Current Graph/Knowledge actual mechanisms use Node/TypeScript and SQLite; the architecture specifies owner and domain guarantees.
 
+## Demand-scoped collective membership and projection (LER I-004 candidate)
+
+[Bounded Retrieval by Default](../../../constitution/principles.md#bounded-retrieval-by-default) and [Scoped Cache Coherence](../../../constitution/principles.md#scoped-cache-coherence) clarify the existing eligible read and shared observation contracts. The Graph Gateway already coalesces equivalent reads by activation/role/request, resolves explicit qualified Entity sets through 100-ID physical requests, retains a disposable per-activation field cache (1,024 entries and 2 MiB estimated retained charge), guards demanded revisions and invalidates affected keys. LER's existing `resolveReferences` caller and Document Gateway's associated Entity read already borrow that contract. Source authoring's exact `resolveAuthoringEntity` retains its current evidence and eligibility policy. Do not universally enrich Documents on open or prefetch assets.
+
+~~~algorithmica
+type CanonicalMemberRank = { address: KnowledgeAddress; nameKey: string; kind: string | null }
+type MemberPartition = { members: readonly KnowledgeAddress[]; canonicalFilter; order; consistency? }
+type CanonicalRankRead = { ranks: readonly CanonicalMemberRank[]; unresolved: number; consistency }
+
+operation readCanonicalMemberRanks(interest: KnowledgeReadInterest, partition: MemberPartition): CanonicalRankRead
+  qualify actual reader and Cabinet, at most local physical batch of explicit keys
+  reuse existing canonical active/name/alias predicate and SQL key ordering
+  obtain exact stored sort keys and qualified IDs only, with connection SQL revision stamp
+  require expected consistency when supplied; deliver current rank observations
+
+operation readCanonicalMemberPage(interest: KnowledgeReadInterest, pageKeys, filter, consistency)
+  read existing canonical summary/matching forms for explicit current page of <=20 ordered keys
+  require same admitted consistency and qualified identities
+  deliver only current eligible interest
+~~~
+
+The new Instrument needs global canonical order/count across an explicitly complete, finite matched set; its physical partitions need only ordering keys and active/unresolved coverage. Proposed optional `canonical.rankOnly` and `canonical.consistency` on current `KnowledgeQuery`; result adds optional `ranks` and `consistency`. Rank-only is an explicit complete partition operation (max 100 raw member entries and limit 100; validate input length before cloning/mapping/deduplication at the owning read, require explicit members). Existing detail read with expected consistency is bounded to one physical member partition as well; normal Cabinet page and existing legitimate collective canonical read behavior are unchanged. A current page reads only its 20 keys with the same canonical lexical predicate or empty term for native membership matching. Use actual persisted `nameKey` and nullable `typename`, with SQLite BINARY UTF-8 lexicographic comparison and GUID tie; no locale comparator. On first partition stamp the current connection and `sqlRevision` within the canonical read transaction, require exact stamp on later partitions and detail pages. Changed stamp retires assembled ranks; reattempt only as current demand, preserving native observation. No long-lived SQL transaction or remote session table.
+
+Graph Gateway may restrict invalidation of this bounded exact-member read to its admitted member keys, preserving its existing grant and independent delivery fences; broad Cabinet queries retain family invalidation. The SQL revision is still coarse, so an unrelated commit can refuse a later partition/page; this does not invalidate native wording or unrelated Graph field entries. Rank summaries and matching forms have different projection and consistency than full reference resolve. Reuse existing equal physical in-flight search and qualified field cache where actually compatible; no new global cache or duplicate general Entity store. The assembled ranks belong solely to the current Instrument demand; reuse if exact member/filter/order and scope still agree; retire on change or withdrawal. Existing exact authoring read uses the Gateway's existing current-evidence policy, never an assembled rank as effect authority.
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — owner installs an admitted authoritative change.

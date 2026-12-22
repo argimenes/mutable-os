@@ -1,6 +1,6 @@
 # Entity linking · Algorithmica
 
-Candidate design for IMP-I-004. [Intent](intent.md), [governing contract](contract.md), [presentation](presentation.stx) and [scenarios](scenarios.md). These pseudo-TypeScript structures and named operations describe responsibilities and state transitions; they do not add an SDK or runtime. Current API correspondence and costs follow the algorithms.
+Final I-004 design candidate for IMP-I-004, superseding the I-002 observation/transport ceilings. [Intent](intent.md), [governing contract](contract.md), [presentation](presentation.stx) and [scenarios](scenarios.md). These pseudo-TypeScript structures and named operations describe responsibilities and state transitions; they do not add an SDK or runtime. Current API correspondence and costs follow the algorithms.
 
 ## Captured target, independent query and observed evidence
 
@@ -36,15 +36,10 @@ type QueryIntent = {
   order: "name" | "type"
   after?: Cursor
 }
-type LiveExtent = {
-  source: SourceAtRevision
-  property: AuthoredHeader["id"]
-  segment: AuthoredSegment["id"]
-  start: NativeAnchor["gap"]
-  end: NativeAnchor["gap"]
-  entity: KnowledgeAddress
-  wording: string
-  normalized: string
+type ExtentExample = {
+  descriptor: ExtentDescriptor
+  wordingPreview: string
+  clipped: boolean
 }
 type LiveCoverage = {
   typesRequested: number
@@ -54,28 +49,24 @@ type LiveCoverage = {
   segmentRowsReturned: number
   requestedScalars: number
   retainedNormalizedUnits: number
+  continuationSteps: number
+  extentInspectionCalls: number
+  cacheHits: number
+  cacheMisses: number
   eligibleExtents: number
   unsupported: number
   foreignOrUnqualified: number
   readFailures: number
-  truncated: boolean
-}
-type Observation = {
-  sourceRevision: OwnerRevision
-  epoch: ResidentEpoch
-  cabinet: CabinetIdentity
-  activation: CabinetActivation
-  lifetime: WindowLifetime
-  extents: readonly LiveExtent[]
-  coverage: LiveCoverage
+  traversalComplete: boolean
+  interrupted: boolean
 }
 type MatchGroup = {
   entity: KnowledgeAddress
   count: number                            // actual observed matching extents, not mounted rows
-  examples: readonly LiveExtent[]           // first two distinct exact wordings with provenance
+  examples: readonly ExtentExample[]        // up to two bounded previews with exact provenance
 }
 type Page = {
-  observation?: Observation
+  membership?: NativeMembership
   request: QueryIntent
   groups?: ReadonlyMap<QualifiedEntityKey, MatchGroup>
   canonical?: KnowledgeObservation
@@ -85,168 +76,199 @@ type Page = {
   next?: Cursor
 }
 type Result =
-    { kind: "idle" | "unavailable-mode" | "loading" | "retired"; reason: string }
+    { kind: "idle" | "unavailable-mode" | "retired"; reason: string }
+  | { kind: "loading"; phase: "membership" | "wording" | "rank" | "page"; observedProgress: number }
   | { kind: "refused" | "unavailable"; reason: string }
   | { kind: "settled"; page: Page; coverage: "complete" | "partial" }
 ~~~
 
-The existing `ScryPassage` carries anchor/head and sorted scalar [start,end) and exact wording. Flint captures the qualified owner/Block, epoch, revision, occurrence and actual source grant in closures. `KnowledgeAddress` is the existing concrete `KnowledgeTarget` (Cabinet UUID, namespace mutable/cabinet-knowledge@1, family entities, Entity GUID). Use the existing qualified key operation, including its existing transitional spelling behavior. Property/Segment live numeric handles are exact within this owner/epoch/revision; they need no persisted-ID conversion for a detached live observation. `LiveCoverage` is local to one acquisition, a cumulative count of actual requested/returned work, not persistent telemetry. `Page.total` is distinct canonical keys, not extents. Omission of a native observation means no linked-wording matching; a canonical page size is 20.
+The existing `ScryPassage` carries anchor/head and sorted scalar [start,end) and exact wording. Flint captures the qualified owner/Block, epoch, revision, occurrence and actual source grant in closures. `KnowledgeAddress` is the existing concrete `KnowledgeTarget` (Cabinet UUID, namespace mutable/cabinet-knowledge@1, family entities, Entity GUID). Use the existing qualified key operation, including its existing transitional spelling behavior. Property/Segment live numeric handles are exact within this owner/epoch/revision; they need no persisted-ID conversion for a detached live observation. `LiveCoverage` is local to one acquisition, a cumulative count of actual requested/returned work, not persistent telemetry. `Page.total` is distinct canonical keys, not extents. Omission of matched evidence means no linked-wording matching; canonical display page size is 20.
 
-## Observation and filtering
+## Demand-scoped acquisition and literal matching
 
 ~~~algorithmica
-operation observeLiveLinkedText(target: CapturedTarget, interest: KnowledgeReadInterest): Observation | "refused"
-  requireSource(target); qualify exact current Cabinet binding, activation and interest
-  initialize detached observation and zero counters
-  for each existing registered readable Entity-reference type:
-    stop with truncated coverage before another type acquisition if header, scalar or normalized budget exhausted and types remain
-    requireSource and current interest
-    charge type request
-    headers = lease.semantics.headers(type)       // entire type-indexed sorted array
-    charge returned header rows
-    for header in authored order:
-      stop with truncated coverage before visiting beyond 2000 total headers
-      charge visited header; require header.document equals invoking owner
-      qualify header.value using existing qualifyEntityReference with actual legacy binding only
-      if foreign/unqualified/nil: charge omission; continue
-      charge property request before calling lease.semantics.property(header.id)
-      on property read failure: charge read failure; continue if authority still eligible
-      property = successfully returned snapshot
-      charge all returned segment rows
-      if property missing or inconsistent: charge read failure; continue
-      if owner variant unsupported, or segment count != 1: charge unsupported; continue
-      segment = only segment
-      if block-owned and segment.block differs from owner.block: charge read failure; continue
-      if point or empty range: charge unsupported; continue
-      resolve exact eligible native Text Block via same invoking lease.editor
-      if unsupported Block or failed lookup/range validation: charge read failure; continue
-      if proposed scalar length plus previous requested scalars exceeds 100000:
-        mark truncated; stop observation
-      charge requested scalar length before read (including failed attempts)
-      wording = editor.readRange(start, end)
-      if failed, wrong scalar length, empty or ill-formed: charge read failure; continue
-      normalized = wording.normalize("NFKC").toLowerCase()
-      if normalized UTF-16 length plus previous retained normalized units exceeds 200000:
-        mark truncated; stop observation
-      retain exact source, identities, scalar range, qualified Entity, wording and normalized value
-      charge retained units and eligible extent; release complete Property snapshot
-    release header array before obtaining next type
-  requireSource and current activation/interest again
-  return detached observation valid only for exact owner, epoch, revision and live demand
+type NativeMembership = {
+  sourceRevision: OwnerRevision
+  epoch: ResidentEpoch
+  cabinet: CabinetIdentity
+  activation: CabinetActivation
+  // minimal admitted header identity and qualified target per actual reference
+  headers: readonly { property: AuthoredHeader["id"]; entity: KnowledgeAddress }[]
+  targets: ReadonlyMap<QualifiedEntityKey, KnowledgeAddress>
+  coverage: LiveCoverage
+}
+type ExtentDescriptor = {
+  source: SourceAtRevision
+  property: AuthoredHeader["id"]
+  segment: AuthoredSegment["id"]
+  start: NativeAnchor["gap"]
+  end: NativeAnchor["gap"]
+  entity: KnowledgeAddress
+}
+opaque type DemandRecencyCache // per-Instrument bounded wording entries; no authority
+type LiveDemand = {
+  membership?: NativeMembership
+  extents?: readonly ExtentDescriptor[]
+  // Disposable exact-range wording cache charged in UTF-16 units.
+  wordingCache: DemandRecencyCache
+  lifetime: WindowLifetime
+}
 
-operation matchObservedLinkedText(observation: Observation, query: QueryIntent): Map<QualifiedEntityKey, MatchGroup>
-  require exact current live observation
-  require nonblank well-formed query with no NUL
-  key = query.wording.normalize("NFKC").toLowerCase()
-  for retained extent in observation:
-    test literal includes(key) for Contains, equality for Exact
-    on match group by existing entityReferenceKey(extent.entity)
-    increment count once per authored Property/Segment
-    retain up to two first distinct original wording examples, using references to detached extents
-  return groups
+operation acquireMembership(target: CapturedTarget, actual live demand)
+  requireSource and current Cabinet activation/interest
+  for each distinct registered readable Entity-reference type:
+    traversal = lease.semantics.openHeaderTraversal(type, captured revision)
+    while not done:
+      require current source and live demand
+      step = traversal.next()   // default 128 visited handles; actual returned traversal order
+      charge visited, returned, acquisition and continuation count
+      for returned header:
+        verify invoking native owner and exact qualified Entity target
+        use admitted legacyCabinetBound() only for transitional bare GUID
+        charge foreign, malformed, unsupported owner omissions
+        retain minimal exact header handle and qualified target; deduplicate identities
+      yield to cancellable UI task before another step
+    close traversal on exhaustion, exceptional exit or retirement
+    on actual eligible native read failure report partial coverage and known progress
+  require current source and activation again
+  return complete observed membership or partial omissions (no total cap)
+
+operation acquireExtentDescriptors(membership: NativeMembership)
+  on explicit nonempty Opened Document Linked Text demand only:
+    for membership headers in bounded steps:
+      require source and demand; inspectPropertyExtents(header.property, membership.sourceRevision)
+      charge cardinality and actual extent lookup
+      if sole active segment with nonempty scalar range and valid owner/Block:
+        retain exact Property/Segment and qualified extent descriptor
+      else charge unsupported or read failure
+      yield and recheck before next step
+  return all observed eligible descriptors, with omissions and actual completion
+
+operation matchObservedLinkedText(demand: LiveDemand, query: QueryIntent)
+  require complete traversal or explicitly known omission outcome and exact source
+  require nonempty well-formed query, <=1000 UTF-16 units and no NUL; do not trim
+  normalize query using NFKC and lowercase
+  for each descriptor in cancellable work steps:
+    acquire exact native wording at scalar [start,end) through admitted lease.editor
+      reuse exact descriptor wording image if current and retained
+      cache miss: read ranges in scalar chunks <=4096, validate exact length/well-formedness
+      assemble full wording for exact NFKC/lowercase (see complete-range exception)
+      cache only if within recency retention allowance, evict old entries as needed
+    test literal includes or equality, charge attempted ranges/units and matching work
+    group by existing entityReferenceKey; increment count once per Property/Segment
+    retain up to two bounded original wording example previews and exact extent provenance
+    yield and check current query/demand; discard superseded groups
+  return complete observed groups and honest omissions
 ~~~
 
-Only distinct registered readable types are traversed; if the same header handle can reappear, the per-observation visited handles deduplicate before counts and extraction. Native document-owned and valid block-owned reference marks are eligible. A receiving Placement's independently owned semantics do not enter this lease. Existing allowed transitional bare IDs require `legacyCabinetBound()` to establish their Cabinet; qualified foreign target, nil/malformed/lexical values and unsupported anchors are omissions. A deleted/missing canonical Entity with valid native reference is counted separately by canonical resolution. An error while obtaining a whole type header inventory gives unavailable/partial with explicit reason if earlier evidence remains; a failed authority/revision check discards the entire observation. Do not guess an extent or read unrelated Block text to fill omissions.
+Native membership is acquired once per actual live scope at exact captured revision, independently of query intent. A pending acquisition is shared by subsequent eligible queries in that same scope; a retired query cannot deliver rows. Name/Alias/blank membership browse does not require extent acquisition. If Linked Text is requested later, inspect the retained eligible header handles rather than repeat type traversal. If Linked Text is first, its minimal membership remains available for Name/Alias/browse. Membership/extent metadata is retained only for this eligible finite Document demand, O(relevant reference count); it is not a second native Standoff catalogue. No new common cache between the LER live incremental projection and this exact revision observation: LER's projection tracks Segment membership across revisions and its qualification covers a different scope. They share current native type/index operations and existing qualified Graph resolve where compatible.
 
-Match uses the same literal NFKC/lowercase key as current `canonicalEntityPage` (SQL LIKE escapes %, _ and backslash; Exact equality). Linked Text uses string inclusion and equality on validated Unicode wording; no trim, word stemming, regex or alias synthesis. Empty string is the only blank mode, including when follow captures no query only if explicitly cleared; whitespace can be actual linked wording. Stock canonical term limit is 1000 UTF-16 units; apply this and reject NUL or malformed query in Linked Text mode. A native range containing NUL can be retained as literal wording and matched by admissible queries, since it is never passed to SQL. Case folding and compatibility normalization follow existing key generation, not locale collation. The proposed 200,000 UTF-16 normalized retention limit additionally bounds case/compatibility expansion after normalizing one range; transient result can exceed it and is discarded.
+Header iteration uses actual Set traversal order, which is stable while the exact owner revision survives. MI-006: order is a deterministic observation, not an authored sequence. Do not derive semantics from numeric handles, serialised array order or mounted occurrence. Header immutable payload is already in resident owner; retain only qualified address and handle, not value or metadata. The proposed owner API is defined in [Standoff Algorithmica](../../editor/standoff/behaviour.alg.md#bounded-type-traversal-and-extent-inspection-ler-i-004-candidate). A returned empty chunk with more work is not absence. No permanent total header, attempted scalar, normalized string, or distinct member ceiling. Genuine malformed, point/multiple, foreign/unqualified/nil, missing active Block or failed range reads report omissions. Authority or source revision loss discards the observation.
 
-## Query and effect timeline
+Whole-extent normalization is the justified complete-range exception. NFKC composition and Unicode lowercasing across chunk boundaries can differ from independently normalized chunks; concatenating chunk-normalized strings is incorrect. Read exact scalar slices (4,096 is a provisional work unit, not a total limit), yield/check between chunks, then assemble and normalize one full eligible extent. The single JS join/normalize/lowercase and literal match allocate and take time relative to that extent and can be large. It is independently required for exact comparison and no safe existing streaming Unicode normalizer is available. At most one uncached full-range operation is outstanding per Instrument, with one temporary original and normalized image and corresponding chunk assembly. No fabricated partial normalization, arbitrary length refusal or universal latency claim. Actual allocation/read failure is partial/unavailable; cancellation is cooperative between synchronous steps. Test long combining sequences and raw scalar length growth; if cost proves unacceptable, seek approval for a separately scoped streaming normalization design. Display previews up to 160 original scalars per example with explicit clipping; exact range and source identities retained and full wording may be read on explicit Details demand. Examples are display evidence from distinct extents; prefer distinct original wording when known without retaining redundant long strings. Count every matching authored extent, regardless of example clipping.
+
+Reuse raw/normalized images only within this exact owner revision and live demand, proposed 1 MiB estimated UTF-16 bytes plus per-entry charge (an accounting limit, not a measured JavaScript heap bound) as a local recency policy (eviction only, not coverage). Charge original wording when cached, normalized wording, entry overhead separately; no cache entry if too large, retry exact read on later explicit demand. Bulk native descriptors plus matched keys/group counts are proportional to explicitly demanded relevant references; no whole source text or permanent index. On cold query inspect each necessary range; on repeated query reuse warm entries and descriptors, with honest potential rereads after eviction, bounded retained text and no reacquisition of header inventory. Exact source withdrawal retires this Instrument and all its observations even for unrelated native edit in same owner, consistent with stock capture. Graph changes do not discard current native membership/wording. Unrelated Documents, views, edits and ordinary typing cause no new query work.
+
+## Canonical global order and physical pages
+
+~~~algorithmica
+type CanonicalRank = { entity: KnowledgeAddress; nameKey: string; kind: string | null }
+type RankAssembly = {
+  intent: QueryIntent
+  members: readonly KnowledgeAddress[]
+  consistency: string
+  ranks: readonly CanonicalRank[]
+  unresolved: number
+}
+
+operation assembleCanonicalRanks(members, query, interest)
+  deduplicate exact qualified members; if empty settle local observed zero
+  use canonical term for Name/Alias; empty canonical term for Linked Text or membership browse
+  split explicit member keys into physical batches <=100
+  for batch in independent cancellable sequential requests:
+    readScopedKnowledge(interest, canonical rankOnly members=batch, limit=100,
+                        existing field/match/order, expected consistency after first)
+    require same Cabinet, exact intent and stamp; accumulate rank keys and unresolved
+    yield between requests
+  globally merge bounded sorted runs incrementally using exact SQLite BINARY ordering
+    by nameKey/GUID or nullable kind/nameKey/GUID
+  return ranks only when every observed member batch settles at same consistency
+  on refused/changed batch: discard incomplete rank assembly; state withheld total/order
+
+operation readRankedPage(assembly: RankAssembly, position, current interest)
+  take next/previous 20 qualified keys from complete ordered rank sequence
+  readScopedKnowledge(interest, existing canonical summary page constrained to those keys,
+                       same field/match/term/order, expected consistency)
+  require exact current ranked ids, stamp, source, grant, request and intent
+  join detached linked match group evidence by qualified key
+  deliver observed canonical total, unresolved, native omissions, page and actual coverage
+~~~
+
+User sees “Reading Opened Document references…”, then “Matching linked wording…” (where applicable), then “Ordering observed Entities…” with observed progress only. No complete result/total/global order until native traversal and partition assembly are settled. With actual native omissions, final rank sequence and count are complete only over observed eligible keys and clearly partial in scope. An unavailable Graph partition or changed stamp cannot establish a global order; show unavailable/changed with Retry rather than nominal complete partial page. Exact local zero is complete only for a complete eligible native observation. Cabinet nonblank Name/Alias use existing canonical paging. Cabinet Linked Text stays disabled; blank Cabinet idle. Blank Opened Document browses all admitted membership with no 2,000-key refusal, and no claim of linked-text matches. All live canonical fields use finite explicit collective membership demand with bounded physical transport, preserving canonical predicate/order including Name/Kind and next/previous. User can cancel/dismiss during acquisition.
+
+Canonical rank projection and consistency are the small additive changes proposed in [Knowledge Algorithmica](../../persistence/knowledge/behaviour.alg.md#demand-scoped-collective-membership-and-projection-ler-i-004-candidate). Every partition has at most 100 explicit IDs: use existing membership query and bound work via key-addressed join/index lookup before sort, no Cabinet-wide scan. Qualification checks actual plan and visited rows. Request bytes scale with at most 100 four-field qualified UUID keys (~15 KB plus envelope); responses rank only exact type, nameKey and target of at most 100, variable key lengths charged. Page summary projection at most 20; existing canonical matching form behavior preserved. No full Graph records per member, no N separate single-ID calls. One rank per observed active matching Entity is required to establish global count/order; retain only keys and rank fields until current demand retires, discard partition temporary arrays after merge. Incremental merge of disjoint sorted runs (bounded steps, O(N log batches) comparisons, O(N) current rank state, allow measured temporary arrays). Compare UTF-8 SQLite BINARY bytes including supplementary characters, nullable kind before text, GUID tie, not JavaScript locale order. Existing canonical query bound to connection and SQL revision for consistency across batches/page actual reads. Changes may cause retry (including independent SQL writes under coarse stamp); native cache remains valid. No automatic infinite retry loop on churn.
+
+Reuse rank assembly if exact matched key set, canonical filter and order agree and current eligibility remains, e.g. Linked Text query changes wording but matches identical Entities. Native matched counts/examples still recompute independently. New query/change cancels its prior request, retains only current assembly; Graph known affected Entity change invalidates membership result, including previously unresolved keys, and clears Linked Text nomination before refresh. Only relevant keys of explicit membership affect current rank notice handling; broad Cabinet searches retain stock family behavior. Coarse SQL consistency can still reject next requested page even after irrelevant change, transparently re-rank on current Retry; no refresh of native observation or independent field cache. Graph Gateway's existing shared coalescing and resolved-field cache serve independently eligible exact resolution consumers, including LER and current authoring confirmation; summary/rank projection has different truth and fields and does not create a general competing field cache.
+
+## Explicit effect and lifecycle
 
 ~~~algorithmica
 operation beginQuery(query: QueryIntent)
-  retire previous async request and its delivery
-  on a new filter, or Linked Text page navigation/refresh: retire selection/detail/replacement intent
-  on change of scope away from live: release live membership and linked observation
-  require captured source and actual current instrument lifetime
-  if cabinet + linked-text: publish unavailable-mode; return without Knowledge search
-  if cabinet + empty: publish idle; return without Knowledge search
-  qualify current scoped Knowledge read via existing referenceCabinet
-  if live + linked-text + nonempty:
-    acquire observeLiveLinkedText once on first explicit demand at this revision
-    groups = matchObservedLinkedText(observation, query)
-    members = distinct keys in groups
-    canonicalTerm = ""; canonicalField = "name"    // existing membership-only page predicate
-  else if live:
-    acquire existing source.liveMembership once per live scope
-    members = existing exact qualified membership; canonicalTerm = query.wording
-    if query.wording is empty and members.length > 2000:
-      report explicit membership browse limit refusal; no Graph page request; return
-    canonicalField = supported field or "name" for blank browse
-  else:
-    members absent; canonicalTerm = query.wording; canonicalField = query.field
-  if members is empty: settle local zero with actual observation coverage, no Graph search
-  else:
-    result = readScopedKnowledge(interest, canonical Entity page(
-      canonicalTerm, canonicalField, query.match, query.order, 20, members, query.after))
-    check current query, request identity, source, activation and lifetime before delivery
-    join Linked Text evidence to returned exact qualified record keys only
-    settle with canonical total and unresolved and actual native coverage
-    complete only if no truncation, native omission/read failure or unresolved member
-    otherwise report observed total, page and separate omission reasons as partial
-  on changed cursor: clear affected nomination and restart first page for current intent
-  on current failure: report unavailable or refused, disable nomination/effect
-  on retired/superseded work: discard delivery and release detached references
+  retire superseded delivery, clear nomination on filter changes
+  guard Cabinet Linked Text unavailable and Cabinet blank idle locally
+  require exact captured source and actual scoped Graph binding
+  for live: acquire or share live membership and optional descriptors/matching
+  assemble rank result for explicit current live membership or matches
+  deliver only current eligible page after request/source/grant checks
+  clear Linked Text nomination on page, refresh or Retry; existing Name/Alias
+    selection may survive current canonical paging under existing exact effect checks
+  known changed eligibility clears affected nomination
 
 operation nominateCandidate(currentRow)
-  require current settled page, current query and eligible captured source
-  store explicit qualified selection, distinct from keyboard highlight
-  clear older detail or completion intent
+  require eligible current page and original capture; store exact qualified key
+  distinct from navigation highlight; clear older review
 
 operation inspectCandidate(purpose: "details" | "completion")
-  exact currently admitted Graph read for nominated key
-  require current intent, source, nomination and lifetime at delivery
-  show exact canonical identity/details or explicit old wording and canonical replacement preview
+  use existing exact Graph read with current evidence; check current source/intent at delivery
+  show canonical detail and original extent evidence or explicit replacement review
 
 operation linkCapturedTarget(action: "link" | "complete", explicitCurrentConsent)
-  require current eligible nomination, invocation and exact source
-  resolve current canonical Entity through existing exact read
-  recheck original target, current consent, query/nomination and scope
-  if complete and canonical wording differs from reviewed wording:
-    display updated preview; require new consent; return
-  request: NativeOperation = existing admitted native qualified reference operation
-  submitNativeOperation(captured owner, captured revision, captured origin, request)
-  direct preserves exact wording; complete replaces and annotates atomically
-  on changed receipt acknowledge native effect and lawful restorable focus; retire window
-  on refusal retain truthful outcome; no silent target refresh
+  require current eligible nominated Entity and original captured native target
+  resolve current canonical Entity through existing resolveAuthoringEntity
+  recheck source, grant, nomination and intent
+  if complete and preferred wording changed: preview again and require fresh consent
+  submitNativeOperation(captured owner, captured revision, captured origin, NativeOperation)
+  direct preserves original wording; complete is one replaceAndAnnotate receipt
+  acknowledge actual changed receipt and eligible focus; retire window
+  refusal preserves truthful outcome
 
 operation createAndLink(explicitDraft)
-  use current stock narrow creator and immutable operation request
-  preserve confirmed, unconfirmed, refused and recovered original outcome independently
-  if created and eligible current captured target: link via existing exact target path
-  if created and link refused or source retired: retain created-only outcome
-  recover only original attributed operation using existing recovery path
+  use existing scoped creator and immutable operation identity/recovery
+  actual canonical creation independently committed, refused or unconfirmed
+  link only if current eligible captured target, else created-only outcome
+  recover original attributed operation, no duplicate
 ~~~
 
-Page navigation and retry reuse the same observation and matched keys for the same filter. Existing Entity commit observations may refresh the current eligible page only; idle or unavailable modes return locally, and Linked Text refresh clears its nomination. Existing independently scoped creator binding and recovery may still obtain the Cabinet identity, without an enumeration request. A query or mode change clears nomination, selection-dependent detail and completion review. Proposed stricter rule for Linked Text pagination/retry clears nomination before the page is superseded, requiring an explicit row nomination in the delivered page. Existing Name/Alias cross-page explicit selection may be kept under its existing exact effect checks and only while current eligible. If a known changed cursor/Graph eligibility invalidates the selection, clear it; a lost/retired result is never actionable. Existing exact Graph read admits canonical active record immediately before native Link; the actual native writer separately rechecks source and lifetime.
+Invocation, source adjustment, following and independent query preserve I-002 target semantics and native preview. Stock Scry source `requireSource` captures lease/epoch/revision/pane; owner revision withdrawal, Cabinet/lease/instrument close and lost grant cancel all work, close native cursor and release retained observations. Keyboard IME, command mode/nomination, explicit Link versus Complete and Link, Create and Link, honest unknown outcome and lawful focus remain as specified. Native history and unlink operate only on the owned reference; Save stays explicit. Fresh invocation observes unsaved changes, while CARDex saved discovery depends on actual verified saved generation and independent derived coverage.
 
-Invocation begins with Flint source offer, existing registered contextual open, existing temporary SVG preview and source-aware window fit. Query initially follows captured wording. Explicit input stops follow, and explicit boundary motion moves only the selected target within the same current revision, updates preview, adjusts followed query if enabled. Resume Follow is explicit. Cursor/query focus elsewhere is independent; an owner revision change (even unrelated native edit within that Document), lease/occurrence withdrawal, tab/Cabinet close or source expiry follows current refusal/close/reacquire policy. Actual source admission permits one native history unit and advances only lawful focus bookmark; a fresh invocation sees unsaved changes. Undo/redo or unlink changes owned native references; a fresh observation is needed and canonical record persists. Explicit Save has its own verified generation and independently incomplete saved index outcome. No live observation supplies evidence that a saved generation has been indexed.
+## Source scope for proposed construction
 
-## Current correspondence and proposed implementation sites
+All local paths are in `metamorphosis/chrysalis-i/` unless explicitly qualified. Scope is additive and exact, subject to Human Approval II.
 
-| Current baseline location | Proposed change and owner |
+| Owner / current source | Proposed responsibility |
 | --- | --- |
-| `mutable/providers/flint-context-menu.mts` selected offer and `requireSource`, `scry-source.mts` | Add one extension-local live-wording observation closure on existing ScrySource, with existing lease, binding, `requireSource` and current lifetime checks. Keep write/preview/restore paths. Rename visible Link to Entity… where existing contextual command is exposed, preserve registered keys. |
-| `mutable/providers/scry-context.mts` contextual activation | Existing discovery, permission/activation, window lifetime and withdrawal. No additional registration or broader grant. |
-| `mutable/providers/scry-link-text.mts` (proposed extension-local file, historical counterpart at 2b96bd6) | Acquire and filter exact live extents, return detached coverage and groups. Use `entityTypes` and current qualification helpers, independently of `document-gateway.mts:observeLiveEntityMembership`. |
-| `mutable/providers/scry-workstation.mts` `mountScryPassagePanel`, `search`, `nominate`, `inspectSelection`, `linkTarget`, draft/recovery | Own field and scope controls, one live demand, current async requests, group join, coverage, explicit actions. Preserve current Name/Alias and creator ports. `mutable/style.css` only where existing constrained layout needs local sizing. |
-| `host/cabinet-knowledge.mjs` search and `src/knowledge-sqlite/cardex-query.mjs:canonicalEntityPage` | Reuse existing canonical constrained membership, empty term, strict target qualification, Name/Kind and cursor. Host permits 1–100 rows and consumes explicit member array (no separate member cap in this method); SQL consumes the host-de-duplicated keys, checks active rows, counts unresolved and uses one read transaction. No SQL/schema change expected. |
-| `application/lease.mts` and `core/document.ts`, `core/standoff.ts` | Existing grant-checked `headers`, `property`, leased editor `readRange`. Core `listHeadersOfType` visits the indexed type set, filters active owners and sorts all returned headers; `property` materializes/sorts every sibling. No new SDK or Core requested. |
-| Native writer and saved-source paths | Existing `writeInkRange` / `lease.semantics.replaceAndAnnotate`, native history, manual Save and saved CARDex path. No new writer, persistent index, or change to independent LER listing. |
+| `sdk/standoff.ts`, `core/standoff.ts`, `core/document.ts`, `application/resource-contracts.mts`, `application/lease.mts` | Two additive bounded read methods, exact iterator/lease/revision guard, cardinality inspection. Existing bulk contracts and mutation upkeep preserved. |
+| `mutable/providers/flint-context-menu.mts`, `scry-source.mts`, proposed `scry-link-text.mts`, `scry-workstation.mts`, `mutable/style.css` if needed | Demand ownership, scoped caches, explicit linked-wording groups, continuation status, current query/nomination and existing effect/focus paths. `scry-context.mts` only if existing lifecycle needs narrow integration. |
+| `mutable/document-gateway.mts` | Reuse existing qualified-header rules in live demand; retain existing membership bulk caller contract for other callers. |
+| `mutable/knowledge-contracts.mts`, `mutable/graph-gateway.mjs`, `host/cabinet-knowledge.mjs`, `src/knowledge-sqlite/cardex-query.mjs` | Add optional exact partition rank projection and expected consistency for current canonical read; scope coalesced exact member invalidation; retain other current Graph requests. No schema, provider or persistent store addition. |
+| Existing LER `mutable/ler.mjs`, `extensions/edition-mentions.mjs`, `mutable/entity-observations.mjs`, `mutable/persistent-knowledge.mjs` | Existing collective resolve and shared field cache already satisfy that demand. Keep existing independent projection contract and exact authoring resolution. No new global cache or broad retrospective rewrite. |
+| Existing focused/native/Graph/browser tests per amended plan | Later explicit qualification scope only. |
 
-All paths except the explicitly qualified SQLite path are under `metamorphosis/chrysalis-i/`. Existing stock `observeLiveEntityMembership` visits headers without extent reads, including previously admitted membership for unsupported ranges. Blank Opened Document is that membership browse, independent of Linked Text matching. The existing path has no consumer header cap or key cap. Proposed transport safeguard for explicit blank live browse: if the detached membership exceeds 2,000 distinct keys, refuse the page with “Opened Document membership exceeds this browse limit” and honest coverage. Preserve stock nonblank Name/Alias/combined membership search without a new cap; its existing unpaged distinct-key transport remains an inherited relevant-source cost. No arbitrarily ordered sampling or broad search. The blank-browse restriction requires approval since stock behavior accepted larger sets.
-
-## Work, residency and review limits
-
-For each acquired type with H indexed headers, initial traversal/filtering is O(H), returned array O(H active), sort O(H log H); the 2,000 visit cap cannot bound either. Each property read for a qualified header materializes S sibling extents and sorts them O(S log S) with O(S) temporary residency before the single-range test. One enormous multi-segment property can therefore exceed the consumer's intended work budget. Already immutable header values are referenced, not JSON-cloned by this SDK path. Track total returned rows and maximum single array/segment count separately from visited work. The proposed explicit-demand limited design accepts the known relevant-owner acquisition cost to avoid broad SDK work. A future measured unacceptable acquisition would require a separately approved scoped paged/type cursor and bounded single-extent inspection; no present API is asserted to provide those limits.
-
-Raw retained wording consumes at most 200,000 UTF-16 units for 100,000 valid scalars; normalized retained text at most 200,000 UTF-16 units. One normalization temporary may exceed the latter, charged separately in later measurement. Iteration and grouping per Instrument query keystroke cost up to the retained extent count and total normalized string length plus literal comparison algorithm cost; no repeat native read, DOM scan, full Document serialization or saved corpus query. Groups and retained examples reference existing detached objects. Linked Text matched unique keys and admitted blank browse keys are at most 2,000. Each qualified key is four fixed fields with two UUIDs, approximately 153 JSON bytes including delimiters, less than 350 KB for 2,000 keys plus request envelope; measure actual UTF-8 bytes and transport behavior later, including each page request. Host sorts and de-duplicates keys and SQLite resolves membership and orders active rows; page delivery 20 rows, counts and unresolved. The existing SQL predicate can perform real Graph query/order work, and the design does not claim a database plan or latency bound. Page cursors are tied to exact query/keys/order/SQL revision; carry no authority beyond that observation.
-
-Only one detached observation per current live scope, one stock membership set if demanded, one current request and one delivered page/group set; release on live scope/source/instrument retirement. Canceled async transport may still finish at authority, but cannot enter or deliver a retired callback. Source read and matching are synchronous, so check pre/post and before each new acquisition; cancellation cannot preempt a synchronous SDK array materialisation. Existing native and Graph state, geometry, Save and unrelated typing remain under their original owners. No new background work, persistent cache, or editor keypress listener. Retire old page and query group references on supersession. Work counters, bound values and UI behavior are proposed, unmeasured in current stock.
+No new per-author-keystroke acquisition, layout recalculation, serialisation, file scan, implicit Save or Graph mutation. Work counters and source correspondence in the [final review](../../../verification/ler-recovery-i/final-design-review.md) and [amended plan](../../../verification/ler-recovery-i/final-qualification-plan.md).
 
 ## Glossary
 
-- [Text gap](../../../ontology/glossary.md#term-text-gap) — zero-based scalar gap in the exact Block revision, half-open range.
-- [Entity](../../../ontology/glossary.md#concept-entity) — qualified Cabinet Knowledge record.
-- [Standoff Property](../../../ontology/glossary.md#concept-standoff-property) — native independently authored semantic identity and its segments.
-- [Revision](../../../ontology/glossary.md#term-revision) — exact owner image or independent canonical observation.
-- [Bounded work](../../../ontology/glossary.md#term-bounded-work) — distinguish consumer budgets from unpaged owning SDK work.
+- [Text gap](../../../ontology/glossary.md#term-text-gap) — scalar boundary from exact Block start in half-open range.
+- [Entity](../../../ontology/glossary.md#concept-entity) — qualified canonical Knowledge record.
+- [Revision](../../../ontology/glossary.md#term-revision) — exact native owner state or separately admitted Graph consistency.
+- [Bounded work](../../../ontology/glossary.md#term-bounded-work) — actual work beneath response, charged by demand and tested with growing scope.

@@ -7,7 +7,7 @@
      Glossary: ../../../ontology/glossary.md#concept-entity (qualified record),
      #term-text-gap (Block-local scalar gap), #term-occurrence (invoking view). -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1"
-    xmlns:d="urn:mutable:semantex:design-candidate:ler-i-002"
+    xmlns:d="urn:mutable:semantex:design-candidate:ler-i-004"
     id="EntityLinkingWindow" controller="EntityLinkingController" lifetime="InstrumentInstance">
   <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
   <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
@@ -29,14 +29,15 @@
       <d:projection name="followStatus, canResumeFollow" from="query.following and current captured target; Following source or Independent query"/>
       <d:projection name="isLive, commandMode" from="local.scope == live; local.mode == command"/>
       <d:projection name="completeCountAndPage" from="settled Page.total exact observed eligible Entity count; current page count/total; includes unsaved references when live"/>
-      <d:projection name="observedCountAndOmissions" from="settled Page.total observed eligible Entity count; partial header/extent/foreign/read/truncation and unresolved counts; no global negative assertion"/>
+      <d:projection name="observedCountAndOmissions" from="settled Page.total observed eligible Entity count; partial native extent/foreign/read/coverage and unresolved counts; no global negative assertion"/>
+      <d:projection name="observedProgress" from="visited native handles, observed extents, settled member batches; no complete count or globally ordered page before complete traversal and canonical assembly"/>
       <d:projection name="failureReason, canRetry" from="current refused/unavailable result and still eligible source"/>
       <d:projection name="hasPrevious, hasNext" from="current settled canonical Page cursor and request eligibility"/>
       <d:projection name="rows" from="current Page canonical records joined by exact qualified key; no rows for idle/loading/retired/failed modes"/>
       <d:projection name="row.qualifiedKey, row.name, row.kind, row.idSuffix, row.description" from="current canonical record address and fields"/>
       <d:projection name="row.nominated, row.highlighted" from="explicit key equality and separate local navigation index"/>
       <d:projection name="row.hasLinkedEvidence, row.observedMatchingExtentCount, row.examples" from="current Page.groups exact key; group count; up to two distinct wordings"/>
-      <d:projection name="example.wording, example.sourceDescription, example.propertySegmentKey" from="LiveExtent exact wording and owner/revision/Block/Property/Segment/scalar gaps; qualified extent identity"/>
+      <d:projection name="example.wording, example.sourceDescription, example.propertySegmentKey" from="ExtentExample bounded exact original preview and clipping, descriptor owner/revision/Block/Property/Segment/scalar gaps; qualified extent identity"/>
       <d:projection name="row.hasCanonicalForms, row.canonicalForms" from="current stock matchingForms in Name/Alias mode only"/>
       <d:projection name="canInspect, canLink" from="current eligible explicit nomination, current settled intent and source, no busy effect or open draft; separately check actual exact admission at action"/>
       <d:projection name="detailsOpen, exactRecord, nominatedEvidence" from="current inspectCandidate exact outcome and nominated matched evidence; clear on nomination retirement"/>
@@ -115,7 +116,11 @@
         <d:Case when="cabinet and linked-text" text="Linked Text is available in Opened Document. Choose that scope or another field."/>
         <d:Case when="cabinet and empty and other field" text="Enter words to search Cabinet Entities."/>
         <d:Case when="live and empty" text="Browsing Opened Document Entity membership · includes unsaved references"/>
-        <d:Case when="loading" text="Reading current references or searching Entities…"/>
+        <d:Case when="acquiring live membership" text="Reading Opened Document references…" stx:bind-progress="controller.observedProgress"/>
+        <d:Case when="matching linked wording" text="Matching linked wording…" stx:bind-progress="controller.observedProgress"/>
+        <d:Case when="ordering matched membership" text="Ordering observed Entities…" stx:bind-progress="controller.observedProgress"/>
+        <d:Case when="loading canonical page" text="Searching Entities…"/>
+        <d:Case when="changed continuation" text="Entity results changed. Retry search."/>
         <d:Case when="settled complete" stx:bind-text="controller.completeCountAndPage"/>
         <d:Case when="settled partial" stx:bind-text="controller.observedCountAndOmissions"/>
         <d:Case when="unavailable or refused" stx:bind-text="controller.failureReason"/>
@@ -134,7 +139,7 @@
                     d:countMeaning="observed matching native extents; examples bounded">
                   <stx:each source="row.examples" as="example" key="propertySegmentKey">
                     <d:Example stx:bind-wording="example.wording" stx:bind-provenance="example.sourceDescription"
-                        d:wrap="wrap; bounded preview, exact provenance via Details; no retargeting"/>
+                        d:wrap="wrap; bounded original wording preview, visible clipping, exact provenance and explicit full wording via Details; no retargeting"/>
                   </stx:each>
                 </d:Evidence>
               </stx:when>
