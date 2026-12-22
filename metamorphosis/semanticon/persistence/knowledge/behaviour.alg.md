@@ -4,40 +4,87 @@ Existing approved architecture and current scoped realisation. See [intent](inte
 
 ## Identity, state and operation flow
 
-A qualified Knowledge target combines its durable Cabinet identity, applicable record family/source namespace and domain identifier. Domain record revision is meaningful at the writer; connection consistency and presentation state remain independent. Durable canonical authored records and necessary operation outcomes are owner state. Active grants/participation and read interests are scoped, with independent expiry. Detached observations carry their own consistency context; cached observations are discardable.
+Independently authored Knowledge remains available through scoped eligible domain operations. Durable records and required original outcomes belong to the canonical owner; independent caller interests, cached observations and delivery lifetimes belong to their own scopes. The pseudo-TypeScript expresses existing domain meaning and does not add a generic storage or command interface.
 
 ~~~algorithmica
-Read admitted domain operation(scope, qualified target, query)
-  Graph Gateway negotiates independent role, current Cabinet activation and interest
-  share physical retrieval only among equivalent eligible interests
-  executing authority verifies actual request scope and supported named domain operation
-  retrieve applicable record/query in coherent domain read scope
-  separately qualify delivery for each current interest and known supersession
-  deliver detached current eligible result or truthful unavailable/retired/missing/changed outcome
+import { CabinetIdentity, CabinetActivation } from "../cabinet-storage/behaviour.alg.md"
 
-Explicit logical mutation(operation identity, target, request, applicable revision, participant)
-  receive otherwise admissible submission
-  executing owner validates current caller role, Cabinet activation and applicable access
-  if existing independently required outcome contract supports equivalent recovery:
-    distinguish established equivalent original outcome, substituted request, and uncertain absence
-    eligible equivalent recovery => return original outcome and attribution; no duplicate effect
-  for a fresh effect, apply original participation/source and domain identity,
-    applicable expected revision or absence, and actual effect-admission constraints
-  if actual fresh effect admission fails:
-    refuse without committing or publishing successful mutation
-  establish durable authoritative change and required operation receipt atomically
-    original operation identity, result, applicable receipt durability and Actor agree
-  publish committed-domain notice only after commitment
-    independently qualify observer lifetime and current observation
-  ordinary acknowledgement remains independently eligible
-  if outcome unconfirmed:
-    maintain meaningful original intent and identity within applicable recovery contract
-    distinguish definitive refusal, eligible recovery/confirmation, explicit abandonment and retirement
+opaque type RecordFamily
+opaque type SourceNamespace
+opaque type LogicalRecordId
+export opaque type KnowledgeRevision
+opaque type ReadConsistency
+opaque type DetachedDomainResult
+opaque type ActorIdentity
+opaque type ActualParticipation
+opaque type ScopedInterest
+opaque type OperationIdentity
+
+export type KnowledgeAddress = {
+  cabinet: CabinetIdentity
+  family: RecordFamily
+  namespace: SourceNamespace
+  record: LogicalRecordId
+}
+
+export type KnowledgeReadInterest = {
+  activation: CabinetActivation
+  participation: ActualParticipation
+  scope: ScopedInterest
+}
+
+export type KnowledgeObservation = {
+  consistency: ReadConsistency
+  result: DetachedDomainResult
+  // declared request scope, exact record identities/revisions, resolution and coverage
+}
+
+export type KnowledgeMutationIntent = {
+  operation: OperationIdentity
+  target: KnowledgeAddress
+  expected?: KnowledgeRevision | AdmittedAbsence
+  participant: ActualParticipation
+  actor: ActorIdentity
+  // exact originally submitted family-specific meaning and source
+}
 ~~~
 
-If an original operation has committed, withdrawal of delivery eligibility governs that delivery. It does not itself undo the effect, confer fresh permission or prove refusal. Later legitimate mutations may advance current state. In a recovery contract where operation absence cannot be established, do not manufacture fresh admission from missing evidence. The explicitly attributed vertical path distinguishes recovery of original attribution from execution of a new mutation with current participation. No mandatory caller-side preflight, automatic retry, generalized persistent receipt or cross-restart guarantee follows.
+KnowledgeAddress preserves durable qualified identity across supported relocation/reopen, including relevant family and namespace; name or equal local ID elsewhere cannot substitute it. ActualParticipation denotes independently admitted role and caller/source conditions, not a caller-asserted Actor. The domain record revision and connection/read consistency record different boundaries. DetachedDomainResult is the existing scoped domain response, with actual values, identities, resolution and coverage. Scope includes independent interest identity, expiry and requested observation; each delivery uses its own actual eligibility. The applicable expected revision or admitted absence has meaning at actual canonical effect admission; omitting an expectation provides no evidence of absence. Intent retains original participant/Actor and exact request, not a new grant; existing recovery contract controls equivalent intent admission.
 
-Ordinary Graph views exclude retired records and withhold paths requiring them. If a related independently authored object survives, separately eligible contextual inspection may report its retired referent. Retirement follows each object's domain contract. An authored native reference remains valid, with its own identity and saved-source coverage. Actual related-record policy beyond the approved traversal/inspection distinction awaits authorised design.
+~~~algorithmica
+export operation readScopedKnowledge(interest: KnowledgeReadInterest,
+                                      named domain request): KnowledgeObservation
+  Graph Gateway qualifies current activation, actual role, request and interest
+  share physical retrieval only for equivalent eligible interests
+  executing authority verifies exact Cabinet/family/record and supported operation scope
+  obtain detached result in coherent domain read scope
+  for each interest independently, qualify current eligibility and observed supersession
+  deliver applicable current result or truthful unavailable/retired/missing/changed status
+
+export operation commitKnowledgeMutation(intent: KnowledgeMutationIntent,
+                                         actual current caller and domain request)
+  receive otherwise admissible explicit submission
+  qualify current caller role, Cabinet activation and applicable access
+  where independently required original-outcome recovery applies:
+    eligible equivalent original operation => return established original result/Actor
+    substituted request with same operation identity => refuse
+    if absence cannot be established => retain unconfirmed outcome under contract
+  for fresh effect only:
+    validate intended record, original participation/source/Actor and expected revision/absence
+    apply actual owner/domain effect admission before installation
+    definitive refusal or rolled-back admission => no installed effect or successful notice
+    commit authoritative changed aggregate and any applicable required receipt coherently
+      match original operation, result, attribution and applicable durability
+    publish committed-domain notice after commitment
+  qualify acknowledgement and observer delivery independently
+  if outcome unconfirmed:
+    retain meaningful scoped original intent/identity under applicable recovery contract
+    allow eligible confirmation/recovery, explicit abandonment or retirement as governed
+~~~
+
+If an original operation has committed, withdrawal of delivery eligibility governs that delivery. It does not itself undo the effect, confer fresh permission or prove refusal. Later legitimate mutations may advance current state. In a recovery contract where operation absence cannot be established, do not manufacture fresh admission from missing evidence. The explicitly attributed vertical path distinguishes recovery of original attribution from execution of a new mutation with current participation. The existing [Asynchronous Outcome Management](../../../semantica/patterns/asynchronous-outcome-management.md) and scoped [UncertainMutationContinuity](../../../semantica/revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml#UncertainMutationContinuity) govern applicable recovery and retirement. No mandatory caller-side preflight, automatic retry, generalized persistent receipt or cross-restart guarantee follows.
+
+Ordinary Graph views exclude retired records and withhold paths requiring them under approved soft retirement, preserving recoverable identity/content according to the owner. If a related independently authored object survives, separately eligible contextual inspection may report its retired referent. Retirement follows each object's domain contract. An authored native reference remains valid, with its own identity and saved-source coverage. Independent Claims, qualifications, enrichments and native marks survive without automatic cascade. Actual related-record policy beyond the approved traversal/inspection distinction awaits authorised design.
 
 ## Economic units and residency
 
@@ -51,11 +98,11 @@ See [IV Knowledge reconciliation](../../../verification/anamnesis-iv/knowledge-c
 | --- | --- |
 | G12/G16, R05/R07/R08/R09 | Graph Gateway exact Entity inspection, pinned activation/role ticket and Cabinet service admission. Cabinet Knowledge validates current store and exact family/ID namespace; Foundation returns resolved/retired/missing Entity and consistency context. Optional saved-source page is independently scoped. |
 | G21/G25/G26/G17 | Current Entity authoring validates expected revision/absence, fields, current participation, exact original operation outcome (if present) and equivalent request. SQLite canonical ledger installs row and exact pending receipt together or rolls back, with original Actor and outcome. Host publishes authoritative change and attempts independent Audit drain. |
-| G27/G29, KX16 | Current separate Audit transaction and matching pending cleanup preserve actual current receipt/historical payload contract. Missing/invalid Audit can leave an uncertain operation absence; default bounded publication can fail to progress an oversized receipt (K-A1). |
-| G05/KX02 | Current CARDex retains request for ordinary uncertain rejection and eligible retry; guarded settlement can turn transport-only expiry into AbortError while still-live panel discards initial request (KC5 controlled witness). Correct eligibility guard stands. |
+| G27/G29, KX16 | Current separate Audit transaction and matching pending cleanup preserve actual current receipt/historical payload contract. Missing/invalid Audit can leave an uncertain operation absence; default bounded publication can fail to progress an oversized receipt (K-A1 established reachability, repair and qualification withdrawn). |
+| G05/KX02 | Current CARDex retains request for ordinary uncertain rejection and eligible retry; guarded settlement can turn transport-only expiry into AbortError while still-live panel discards initial request (KC5 controlled witness). Correct eligibility guard stands; KC5 remains unresolved within the controlled witness, with full browser ordering and fresh recovery unqualified. |
 | KX12/KX13/KX14 | Current Entity current/deleted filters and exact status support selected reads. Relationship lookup does not uniformly exclude retired endpoints. The approved ordinary retirement/traversal semantics exceed qualified stock ordinary retirement scope. |
 
-These are current provider, Gateway and CARDex bindings, with original scoped evidence preserved. Independently justified durable operation outcomes remain essential, while full Audit history, database-specific ledger shape and provider adaptation are separately governed by approved future direction. Current Graph/Knowledge actual mechanisms use Node/TypeScript and SQLite; the architecture specifies owner and domain guarantees.
+These are current provider, Gateway and CARDex bindings, with original scoped evidence preserved. Independently justified durable operation outcomes remain essential, while MI-008 supersedes comprehensive Audit history as a future duty. The live receipt/Audit pair remains governed while in force; database-specific ledger shape and provider adaptation remain separately governed. Q01 direct mechanism remains pending and P01 held. Current Graph/Knowledge actual mechanisms use Node/TypeScript and SQLite; the architecture specifies owner and domain guarantees.
 
 ## Glossary
 

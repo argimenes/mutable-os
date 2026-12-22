@@ -4,39 +4,100 @@ Existing approved architecture and selected current realisation. See [intent](in
 
 ## Projection, current coverage and recovery
 
-Let K denote verified Cabinet scope and qualified native binding, D the intended Document owner, T the exact saved generation token. Head(D) describes one complete published edition with applicable source profile. Derived rows for that edition preserve qualified Block/property identifiers and complete relevant source wire values. An eligible currently acknowledged T is independently established by native file authority. Known pending or installing attempt P is scoped to K/D/T and actual current Cabinet lifetime. Preparation data has candidate status until the owning publication authority establishes a coherent edition.
+A researcher discovers verified saved source even when the Document is closed. The Cabinet's derived owner accounts for the native file acknowledgement, complete coherent publication and independently eligible observations. These types express the existing relationships, independent of physical storage representation.
 
 ~~~algorithmica
-On verified acknowledged native generation K,D,T
-  account for exact generation and pending/known work under owning Cabinet
-  record economical intent where available
-    failure leaves independent coverage incomplete; native receipt stands
-  offer admitted image and attempt metadata to eligible managed preparation
+import { QualifiedBlockIdentity } from "../../shared/identity.alg.md"
+import { NativeAnchor } from "../../editor/text-and-coordinates/behaviour.alg.md"
+import { AuthoredHeader, AuthoredSegment } from "../../editor/standoff/behaviour.alg.md"
+import { NativeFileBinding, VerifiedSavedGeneration,
+         AcknowledgedNativeCapture } from "../native-save/behaviour.alg.md"
+import { CabinetActivation } from "../cabinet-storage/behaviour.alg.md"
+import { KnowledgeAddress } from "../knowledge/behaviour.alg.md"
 
-Prepare candidate for current binding/generation
-  reuse eligible admitted image; when recovery needs source, verify named file/owner/token
-  pin affected owner's persisted head and relevant existing inputs
-  derive descriptors, addressed text pages, exact eligible scalar extents, complete wire property
-  preserve unmarked Block addressability and independent authored reference/enrichment identities
-  compare fingerprints or equivalent qualified values to plan changed derived records
-  retain candidate with exact predecessor head, binding, generation and projection profile
+opaque type ProjectionProfile
+opaque type AttemptIdentity
+opaque type PersistedInputs
+opaque type OwnerProjectionDelta
 
-At publication by actual Cabinet derived authority
-  under the same coherent commitment, recheck eligible attempt and current binding/generation
-  verify the actual predecessor head and persisted baseline against the exact preparation baseline
-    including predecessor generation, projection profile and binding identity (or equivalent baseline identity / admitted absence)
-  if superseded or mismatched => reject or discard plan; retain truthful coverage and follow existing eligible known-work recovery
-  otherwise establish complete new head and corresponding changed derived rows in one coherent commitment
-    preserve unchanged rows and independent authored Knowledge, provenance and required outcomes
-  handle matched pending bookkeeping independently
-  if unavailable, superseded or pending cleanup leaves gap => truthful coverage
+type CompleteHead = {
+  source: VerifiedSavedGeneration
+  profile: ProjectionProfile
+}
 
-On eligible read of addressed saved source or Entity membership
-  pin matching persistent head and addressed rows in one coherent read transaction
-  if known newer/ambiguous/pending work affects exact currency:
-    withhold old exact result; report partial/unavailable even if no postings
-  return exact eligible data and separate coverage to current caller
-  independently qualify delivery and interest according to the governing read contract
+type PublicationAttempt = {
+  activation: CabinetActivation
+  identity: AttemptIdentity
+  source: VerifiedSavedGeneration
+  profile: ProjectionProfile
+}
+
+type PreparedOwnerEdition = {
+  attempt: PublicationAttempt
+  predecessor: CompleteHead | AdmittedAbsence
+  baseline: PersistedInputs
+  delta: OwnerProjectionDelta
+}
+
+type SavedMark = {
+  source: VerifiedSavedGeneration
+  block: QualifiedBlockIdentity
+  header: AuthoredHeader
+  segments: Collection<AuthoredSegment>
+  completeWireProperty: ExactWireProperty
+  extent?: { start: NativeAnchor["gap"]; end: NativeAnchor["gap"] }
+}
+
+type AddressedSavedSourceScope =
+    { kind: "addressed"; binding: NativeFileBinding; address: RequestedBlockOrFragment }
+  | { kind: "membership"; entity: KnowledgeAddress; page: RequestedMembershipPage }
+
+type SavedEditionRead = {
+  head: CompleteHead
+  addressedRows: AddressedProjectionRows
+}
+
+export type SavedSourceCoverage = {
+  scope: AddressedSavedSourceScope
+  status: "complete" | "partial" | "unavailable"
+  nativeEditions: Collection<SavedEditionRead>
+  // independently eligible retained historical results where applicable
+}
+~~~
+
+The source must qualify the actual Cabinet/binding, Document, Block and generation. CompleteHead refers to a complete published edition, including applicable profile. AdmittedAbsence refers to actual absence of derived predecessor under the admitted owner/profile/binding, distinct from ignorance. PersistedInputs denotes exact affected-owner preparation baseline including matching inputs. A SavedMark describes a participating Block and source identity, authored header/Segment meaning and full wire Property independently of projection shape; it need not embed duplicate reconstructed copies. The optional extent describes an eligible single extent in zero-origin Unicode scalar gaps within its saved TextBlock, half-open range or intentional point (equal gaps); full wire preserves affinity and multisegment meaning, including eligible membership on participating Blocks and truthful omitted-range coverage when multiextent exact range is unsupported. The addressed read scope names the actual Block/fragment or qualified Entity and requested membership page, including eligible retained historical membership where applicable. A membership request may span relevant saved owners in its admitted Cabinet; an addressed read qualifies the particular binding. Each returned native edition identifies its coherent head and requested addressed projection rows. Coverage reports the actual scoped publication, including known gaps, even if it returns no rows. Collections express demanded page contents, without implying a whole corpus read or new stored copy.
+
+~~~algorithmica
+operation offerAcknowledgedEdition(A: AcknowledgedNativeCapture, attempt: PublicationAttempt)
+  verify attempt.source equals A.generation under actual eligible Cabinet authority
+  account for exact generation and known work, optionally retain economical intent
+    bookkeeping failure leaves gap; native acknowledgement stands
+  offer admitted image to eligible preparation while available
+
+operation prepareOwnerEdition(attempt: PublicationAttempt): PreparedOwnerEdition
+  reuse eligible admitted image; for required recovery verify named file/owner/token
+  pin affected owner's complete predecessor head (or admitted absence) and applicable persisted inputs
+  derive addressed descriptors, Text pages, eligible SavedMark postings and relevant rows
+  retain unmarked Block addressability and independent authored enrichments
+  compare fingerprints or equivalent qualified values; plan changed derived records
+  retain exact preparation baseline, with predecessor generation/profile/binding
+
+operation publishOwnerEdition(candidate: PreparedOwnerEdition)
+  at coherent commitment under actual Cabinet derived authority:
+    recheck current eligible attempt, binding, generation and profile
+    require actual predecessor and persisted baseline still equal preparation baseline
+      including generation, profile and binding or admitted absence
+    mismatch => discard or refuse plan; preserve truthful gap and eligible known-work recovery
+    otherwise establish complete head and changed rows together
+      preserve equal rows, independent Knowledge, provenance and required outcomes
+  clean up only matching pending bookkeeping; disclose any remaining known coverage gap
+
+operation readSavedSource(activation: CabinetActivation, scope: AddressedSavedSourceScope): SavedSourceCoverage
+  qualify actual read and requested Cabinet/owner/address or Entity membership
+  pin persistent matching head and addressed rows in one coherent read boundary
+  if known newer/ambiguous/pending affected generation prevents exact currency:
+    withhold old exact-as-current results; report partial/unavailable even when empty
+  return eligible data with separate coverage; qualify each delivery independently
 
 For retained known eligible work deferred by transient outage
   preserve shared future retry wake on ordinary cadence
@@ -45,7 +106,7 @@ For retained known eligible work deferred by transient outage
   if all tracking lost, deliberate targeted re-observation may be required
 ~~~
 
-A native file can be confirmed before any derived projection exists. Install A, then acknowledge newer B and remove mark M. A delayed candidate for A must be fenced at current generation check; if B publication fails, old A postings cannot be represented as current, including on a no-results page. A separately established surviving Graph relation or enrichment linked to M remains independently authored. Restoration of eligible indexing allows B's exact verified generation to become current. Actual current observations depend on managed publication, known gaps and applicable explicit checks; there is no inference from unobserved external edits.
+A native file can be confirmed before any derived projection exists. Save A, then remove mark M in live content. Eligible saved membership still describes A until B is acknowledged, independently of the live edit. Acknowledge newer B containing the removal. A delayed candidate for A must be fenced at current generation check; if B publication fails, old A postings cannot be represented as current, including on a no-results page. A separately established surviving Graph relation or enrichment linked to M remains independently authored. Restoration of eligible indexing allows B's exact verified generation to become current. Actual current observations depend on managed publication, known gaps and applicable explicit checks; there is no inference from unobserved external edits.
 
 A prepared delta applies to the predecessor derived head and matching persisted inputs observed during preparation. Target eligibility alone cannot establish that this predecessor still holds. The actual predecessor is checked at the coherent commitment boundary; a mismatched base cannot receive a stale delta or establish current mixed-generation coverage. All ordering concerns actual owning generation/head, source profile, applicable attempt identity and authority, independently of lexical token or array order. Coherent head/rows read and publication remain required independently of database technology. The native Save ordered capture/conditional predecessor contract remains at its [native module](../native-save/behaviour.alg.md).
 

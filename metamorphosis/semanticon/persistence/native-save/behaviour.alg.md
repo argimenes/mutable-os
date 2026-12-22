@@ -4,68 +4,106 @@ Status: maintained architectural expression of approved meaning. Materialisation
 
 ## Authoritative and derived state
 
-Let `D` be the admitted native Document owner and `K` its pinned Cabinet storage binding (namespace and filename). The Document's content identity changes on meaningful authored content change; an undo may return to an earlier content identity at a later publication revision. A capture holds authored bytes, the exact captured content identity, and a checkpoint acknowledgement appropriate to it. Current working state may advance while the capture is in flight. The condition for dirty is a comparison of current content identity with the acknowledged content checkpoint. Incremental dirty state keeps ordinary typing independent of serialization.
+The author preserves the exact eligible Document, even when editing advances, Knowledge is unavailable or arrangement fails. These conceptual imports and operations express existing owner contracts; no concrete API or scheduling follows from the notation.
 
-The binding holds last confirmed provider token T (or admitted absence). T identifies a stored generation in its provider contract, distinct from the Document's logical identity and publication revision. An unresolved replacement retains exact capture and relevant binding/recovery identity under the existing contract. It must be compared against that binding before a later replacement can establish a different acknowledgement.
+~~~algorithmica
+import { OwnerGuid } from "../../shared/identity.alg.md"
+import { OwnerRevision } from "../../editor/authoring-and-history/behaviour.alg.md"
+import { CabinetBinding } from "../cabinet-storage/behaviour.alg.md"
 
-The derived index owns complete saved-edition heads and affected-owner projections. Verified source image, qualified owner, pinned binding and exact saved token establish the projection input. Pending work and known gaps fence exact current coverage. Arrangement and presentation have separate owners, state, acknowledged storage and lifetime.
+opaque type ProviderToken
+opaque type WriterSaveCapture
+opaque type CaptureSequence
+opaque type NativeSavePin
+
+export type NativeFileBinding = {
+  cabinet: CabinetBinding
+  owner: OwnerGuid
+  namespace: StorageNamespace
+  filename: BoundFilename
+}
+
+type BoundCheckpoint = {
+  binding: NativeFileBinding
+  predecessor: ProviderToken | AdmittedAbsence
+  confirmedCapture?: CaptureSequence
+}
+
+type AdmittedSave = {
+  binding: NativeFileBinding
+  capture: WriterSaveCapture
+  capturedRevision: OwnerRevision
+  sequence: CaptureSequence
+  pin: NativeSavePin
+}
+
+export type VerifiedSavedGeneration = {
+  binding: NativeFileBinding
+  token: ProviderToken
+}
+
+export type AcknowledgedNativeCapture = {
+  generation: VerifiedSavedGeneration
+  admitted: AdmittedSave
+  evidence: "complete-receipt" | "verified-content"
+}
+~~~
+
+WriterSaveCapture borrows the existing coherent authoring-and-history capture (its immutable authored wire image, captured content identity and exact writer checkpoint). It is the same capture across the file boundary. Its sequence qualifies acknowledgement of that capture within the owning binding; absence of a prior confirmed capture is independent of file absence. Publication revision, content identity and provider generation are independent. StorageNamespace, BoundFilename and AdmittedAbsence are the existing qualified target and eligible first-write condition. Neither absence of a derived row nor an unresolved result establishes admitted absence of a file. The actual native owner may be at a newer revision with different content or may Undo to acknowledged content. Dirty is current authored content identity compared to the confirmed captured identity, using incremental writer state. AcknowledgedNativeCapture conveys file evidence, without extending capture or pin lifetime beyond applicable Save and recovery. The smaller VerifiedSavedGeneration identifies the exact acknowledged edition even after the capture's bytes are released. Cabinet derived publication and arrangement own separate state.
 
 ## Intended flow and meaningful ordering
 
-The operation and data names here describe contracts. The notation expresses causal relationships, without selecting a new public API or prescribing scheduling beyond those relationships.
-
 ~~~algorithmica
-Submit explicit Save(D, eligible native lease, K)
-  receiving authority admits applicable command/source/target conditions
-  obtain immutable authored image A and exact checkpoint for A from coherent D
-  retain applicable in-flight native operation pin
+operation submitExplicitSave(D: OwnerGuid, K: NativeFileBinding, eligible native lease)
+  admit applicable command, native owner and target conditions
+  obtain existing coherent WriterSaveCapture, exact revision and content checkpoint
+  assign the actual capture sequence and retain applicable native operation pin
+  submit admitted capture A to conditionalReplacement under actual binding state
 
-Conditional replacement(K, A)
-  coordinate successive attempts for the same binding K
-  reconcile any earlier unresolved replacement for K through its existing contract before admitting the next replacement
-  obtain the then-current acknowledged predecessor T (or admitted absence)
-  prepare native image, conditionally verify actual predecessor and owner/binding
-  retain economical secondary publication intent where possible
-    failure of secondary bookkeeping leaves independent coverage incomplete
-  at actual file effect admission apply file safety, root, binding and authority
-    definitive refusal => preserve previous confirmed checkpoint; return refusal
-    otherwise install A under owning file authority
+operation conditionalReplacement(A: AdmittedSave, state: BoundCheckpoint)
+  coordinate successive replacements of A.binding
+  resolve an earlier unresolved replacement under its existing binding contract
+    before admitting the next replacement
+  use state.predecessor as then-current acknowledged token or admitted absence
+  prepare exact immutable image A
+  secondary intent may be retained under its independent contract
+    no required pre-install dependency; failure leaves incomplete independent coverage
+  at actual file effect admission verify root, target, safety, owner/binding,
+    current authority and conditional predecessor
+  definitive refusal => preserve prior confirmed checkpoint; return refusal
+  otherwise conditionally install exact captured wire image under file authority
+  assess actual result:
+    complete provider receipt => confirm A with exact token and complete-receipt
+    unconfirmed result =>
+      eligible exact matching read-back => confirm A with token and verified-content
+      conflicting actual predecessor/token => preserve competing file; report conflict
+      unresolved => retain exact capture and binding/recovery scope for eligible retry
+                    without checkpoint advancement
 
-Receipt for A
-  complete admitted provider receipt => acknowledge exact token and checkpoint A
-  unconfirmed result =>
-    if eligible exact read-back at K matches A:
-      acknowledge A at verified-content strength
-    else if actual token conflicts with predecessor:
-      preserve competing file and report conflict
-    else:
-      retain/resolve unconfirmed state using existing explicit retry contract
-      no advancement without eligible evidence
-
-On confirmed outcome A
-  update the authoritative binding token consistently with the admitted replacement order
-  acknowledge A’s exact captured checkpoint only if it is newer than the last confirmed capture
-  ignore an older or already confirmed completion for checkpoint advancement
-  dirty(D) = currentContentIdentity(D) differs from acknowledgedContentIdentity(D)
-  independently convey native Save acknowledgement to eligible caller
-  release operation pin according to its owning contract
-
-  independently offer verified saved A for managed derived publication:
-    prepare affected-owner projection from admitted image or eligible verified source
-    at commitment verify exact current binding, generation and applicable authority
-    if eligible commit complete edition; handle matching pending bookkeeping
-    if failure or known supersession preserve truthful incomplete/current coverage
-    exact read uses one coherent saved-head and addressed-row read boundary
-
-  independently applicable arrangement operations:
-    admit eligible stored pending first routes where contract calls for it
-    publish Workspace then Desktop under their own owning storage contract
-    report their separate acknowledgement/failure and applicable retry
+operation acknowledgeNativeCapture(A: AcknowledgedNativeCapture, state: BoundCheckpoint)
+  qualify exact matching binding and capture/evidence
+  if first confirmation or A.admitted.sequence follows state.confirmedCapture
+    in actual admitted capture/replacement order:
+      advance binding token to A.generation.token and confirm that capture
+      acknowledge exact writer checkpoint from A.admitted.capture
+  otherwise preserve confirmed binding token and checkpoint
+  dirty(A.admitted.binding.owner) = current content identity differs from acknowledged content identity
+  after authoritative acknowledgement, independently eligible effects include:
+    convey actual file acknowledgement to eligible caller
+    offer verified A for managed saved-source publication:
+      prepare affected-owner projection from admitted image or verified source
+      require exact current binding, generation, attempt and preparation baseline
+      publish coherent edition or retain truthful incomplete coverage; handle matching pending work
+      exact read pins head and addressed rows coherently
+    admit applicable stored first routes and captured arrangement:
+      publish Workspace then Desktop under their own storage contract
+      return independent acknowledgement/failure and applicable retry
+  release applicable operation pin under its existing contract
 ~~~
 
 A definitive refusal installs no new acknowledged checkpoint. A successful write can precede an ineligible or lost acknowledgement. Exact read-back establishes the captured bytes at the read boundary and is distinct from a stronger complete durability receipt. The binding's then-current acknowledged predecessor and conflicting token rules determine retry eligibility. Successive replacements of one bound file follow the owning authority’s admitted replacement order; confirmation identifies the exact capture. A delayed older completion cannot regress a newer confirmed checkpoint. This order follows admitted replacement and capture identities, independently of numerical storage tokens, publication revisions or array positions. A genuinely later capture can restore earlier content through Undo and be acknowledged. No duplicate or unconditional overwrite follows from uncertainty. The Document's actual checkpoint refers to the successful capture even when a newer edit is pending. A later independent domain effect can legitimately change stored or derived state.
 
-Receipt and derived work share the actual acknowledged file outcome as a premise, with separate output eligibility. Index preparation and caller receipt delivery have no prescribed total order after the authoritative file acknowledgement. An older derived attempt must never be represented as the newer current generation; known incomplete coverage is disclosed even if a query yields no rows. Arrangement can fail while Save succeeds. Authorial native references survive independent Graph changes. Current Knowledge reads and future outcome recovery remain independently admitted.
+Receipt and derived work share the actual acknowledged file outcome as a premise, with separate output eligibility. Index preparation and caller receipt delivery have no prescribed total order after the authoritative file acknowledgement. An older derived attempt must never be represented as the newer current generation; known incomplete coverage is disclosed even if a query yields no rows. No ordering of independent branches or extra capture lifetime follows from the listed branches. Arrangement can fail while Save succeeds. Authorial native references survive independent Graph changes. Current Knowledge reads and future outcome recovery remain independently admitted.
 
 ## Unit, residency and economic obligations
 
