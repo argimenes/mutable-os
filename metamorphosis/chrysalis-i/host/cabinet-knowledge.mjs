@@ -136,18 +136,21 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           throw Error('Invalid Knowledge page');
         if (canonical !== undefined) {
           if (!canonical || deleted || offset) throw Error('Invalid canonical Entity page');
-          const { field, match, after } = canonical;
+          const { field, match, after, rankOnly, consistency } = canonical;
           const constraint = canonical.members;
           if (constraint !== undefined && !Array.isArray(constraint)) throw Error('Expected local member keys');
+          if ((rankOnly || consistency !== undefined) && (!Array.isArray(constraint) || constraint.length > 100))
+            throw Error('Expected one bounded canonical member partition');
           const members = constraint && [...new Set(constraint.map(target => {
             if (!isCabinetKnowledgeTarget(target, 'entities') || target.cabinet !== cabinet)
               throw Error('Expected an Entity qualified to this Cabinet');
             return historicalGuid(target.id);
           }))].sort();
           const result = foundation.readKnowledge(db => canonicalEntityPage(db, {
-            term, field, match, sort, limit, members, after, connection,
+            term, field, match, sort, limit, members, after, connection, rankOnly, consistency,
           }));
-          return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })) };
+          return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })),
+            ...(result.ranks && { ranks: result.ranks.map(rank => ({ ...rank, target: cabinetKnowledgeTarget(cabinet, 'entities', rank.id) })) }) };
         }
         const { where: filter, args, aliasPattern } = compileNativeEntitySearch({ term, deleted });
         const page = 'SELECT guid AS id,name,typename,revision,deletedUtc' +

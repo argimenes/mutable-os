@@ -158,9 +158,30 @@ test('by-type header lookup across 1,000 coincident segments performs zero seman
   assert.equal('segments' in headers[0], false);
   assert.equal(runtime.diagnostics().semanticHits, before.semanticHits);
   assert.equal(runtime.diagnostics().semanticInventories, before.semanticInventories);
+  assert.deepEqual(semantics.inspectPropertyExtents(property, owner.revision), { kind: 'multiple', count: 1000 });
+  assert.equal(runtime.diagnostics().semanticHits, before.semanticHits);
   const first = semantics.property(property).segments[0];
   const joins = runtime.diagnostics().semanticHits;
   assert.deepEqual(semantics.segment(first.id), { header: headers[0], segment: first });
   assert.equal(runtime.diagnostics().semanticHits - joins, 1);
   runtime.dispose();
+});
+
+test('type traversal can visit an inactive Block-owned header before an active header', () => {
+  const { runtime, owner, second } = openTwoBlocks();
+  try {
+    for (const block of [second.id, refs.text.id]) {
+      owner.semantics.dispatch({ kind: 'createProperty', owner: { kind: 'block', block },
+        type: types.red, value: true, segments: [{ block, anchor: { kind: 'range', start: 0, end: 1 } }] },
+        owner.revision);
+    }
+    runtime.assemble(refs.document, { place: [], retire: [second.id] }, owner.revision);
+    const reader = owner.semantics.openHeaderTraversal(types.red, owner.revision);
+    const sparse = reader.next(1);
+    assert.deepEqual(sparse, { rows: [], visited: 1, done: false });
+    const active = reader.next(1);
+    assert.equal(active.rows.length, 1);
+    assert.equal(active.done, true);
+    reader.close();
+  } finally { runtime.dispose(); }
 });

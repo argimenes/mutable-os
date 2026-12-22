@@ -97,6 +97,10 @@ export interface KnowledgeQuery {
     members?: readonly KnowledgeTarget[];
     /** Host-issued cursor bound to this query, Graph connection and data revision. */
     after?: string;
+    /** Explicit bounded member rank-only projection, no summary fields. */
+    rankOnly?: boolean;
+    /** Exact current connection/read consistency from the first partition. */
+    consistency?: string;
   };
 }
 export interface SavedReferenceBinding {
@@ -185,6 +189,10 @@ export interface KnowledgeReader {
     previous?: string;
     /** Number of constrained member identities without a current canonical Entity. */
     unresolved?: number;
+    /** Exact connection and SQL observation of a bounded member partition. */
+    consistency?: string;
+    /** Complete sort keys of one bounded explicitly addressed rank partition. */
+    ranks?: readonly { readonly id: string; readonly target: KnowledgeTarget; readonly nameKey: string; readonly kind: string | null }[];
     /** Detached records included in this requested page. */
     rows: readonly KnowledgeRecord[];
   }>;

@@ -47,10 +47,13 @@ export function compileNativeEntitySearch({ term, deleted }) {
  * matching forms and ordering use one read transaction. A page cursor consumes
  * the exact request and the connection's observed SQL revision. */
 export function canonicalEntityPage(db, request) {
- const {term,field,match,sort,limit,members,after,connection}=request;
+ const {term,field,match,sort,limit,members,after,connection,rankOnly,consistency}=request;
  if (!['name', 'alias', 'name-or-alias'].includes(field) ||
      !['exact', 'contains'].includes(match) || !['name', 'type'].includes(sort))
    throw Error('Invalid canonical Entity search');
+ if ((rankOnly || consistency!==undefined) && (!Array.isArray(members) || members.length>100 || after!==undefined))
+   throw Error('Expected one bounded canonical member partition');
+ if (rankOnly && limit!==100) throw Error('Rank partition requires complete bounded membership');
  const phrase=text(term);
  const key=match==='exact'?phrase.normalize('NFKC').toLowerCase():like(phrase);
  const operator=match==='exact'?'= ?':"LIKE ? ESCAPE '\\'";
@@ -71,14 +74,20 @@ export function canonicalEntityPage(db, request) {
    conditions.push('('+forms.join(' OR ')+')');
    args.push(...forms.map(()=>key));
  }
- const where=conditions.join(' AND ');
+ const joinedMembers=consistency!==undefined && !rankOnly;
+ const from=joinedMembers?'json_each(?) m CROSS JOIN Entity e ON e.guid=m.value':'Entity e';
+ const where=(joinedMembers?conditions.filter(condition=>condition!=='e.guid IN (SELECT value FROM json_each(?))'):conditions).join(' AND ');
  const order=sort==='type'?'e.typename,e.nameKey,e.guid':'e.nameKey,e.guid';
  return db.transaction(()=>{
    // Start the SQLite read snapshot before binding its connection-local stamp.
    db.prepare('SELECT guid FROM Entity LIMIT 1').get();
    // Connection-local change counters are comparable only for this open store.
+   const revision=sqlRevision(db);
+   const observation=createHash('sha256').update(JSON.stringify([connection,revision])).digest('hex');
+   if(consistency!==undefined && consistency!==observation)
+     throw Object.assign(Error('Candidate members changed. Retry search.'),{code:'changed'});
    const signature=createHash('sha256')
-     .update(JSON.stringify([connection,sqlRevision(db),phrase,field,match,sort,limit]))
+     .update(JSON.stringify([connection,revision,phrase,field,match,sort,limit]))
      .update(ids??'null').digest('hex');
    let offset=0;
    try {
@@ -91,13 +100,22 @@ export function canonicalEntityPage(db, request) {
    } catch (cause) {
      throw Object.assign(Error('Candidate page changed. Start again at the first page.',{cause}),{code:'changed'});
    }
+   // A complete explicitly bounded rank partition needs only persisted order
+   // keys and missing-key coverage. Join from the supplied keys before sorting.
+   // Canonical predicates remain identical to the summary page.
+   if(rankOnly){
+     const rankWhere=conditions.filter(condition=>condition!=='e.guid IN (SELECT value FROM json_each(?))').join(' AND ');
+     const ranks=db.prepare('SELECT e.guid AS id,e.nameKey,e.typename AS kind FROM json_each(?) m CROSS JOIN Entity e ON e.guid=m.value WHERE '+rankWhere+' ORDER BY '+order).all(ids,...args.slice(1));
+     const unresolved=db.prepare('SELECT count(*) AS n FROM json_each(?) m WHERE NOT EXISTS (SELECT 1 FROM Entity e WHERE e.guid=m.value AND e.deletedUtc IS NULL)').get(ids).n;
+     return {rows:[],ranks,total:ranks.length,unresolved,consistency:observation};
+   }
    const matchingName=name?', e.nameKey '+operator+' AS matchName':'';
    const rows=db.prepare('SELECT e.guid AS id,e.name,e.typename,e.revision,substr(e.description,1,220) AS description'+
-     matchingName+' FROM Entity e WHERE '+where+' ORDER BY '+order+' LIMIT ? OFFSET ?')
+     matchingName+' FROM '+from+' WHERE '+where+' ORDER BY '+order+' LIMIT ? OFFSET ?')
      .all(...(name?[key]:[]),...args,limit,offset);
    const findAlias=alias?db.prepare('SELECT a.alias AS wording,a.origin FROM Entity e JOIN EntityAlias a '+
      'ON a.entityGuid=e.guid WHERE e.guid=? AND '+aliasMatch+' ORDER BY a.aliasKey,a.guid LIMIT 1'):undefined;
-   const total=db.prepare('SELECT count(*) AS n FROM Entity e WHERE '+where).get(...args).n;
+   const total=db.prepare('SELECT count(*) AS n FROM '+from+' WHERE '+where).get(...args).n;
    const unresolved=ids===undefined?0:db.prepare(
      'SELECT count(*) AS n FROM json_each(?) m WHERE NOT EXISTS '+
      '(SELECT 1 FROM Entity e WHERE e.guid=m.value AND e.deletedUtc IS NULL)').get(ids).n;
@@ -108,6 +126,7 @@ export function canonicalEntityPage(db, request) {
        return {...row,forms:[...(named?[named]:[]),...(alternate?[{kind:'alias',...alternate}]:[])]};
      }),
      total, unresolved,
+     ...(consistency!==undefined && {consistency:observation}),
      next:offset+rows.length<total?pageCursor(signature,offset+rows.length):undefined,
      previous:offset?pageCursor(signature,Math.max(0,offset-limit)):undefined,
    };

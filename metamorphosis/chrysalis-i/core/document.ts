@@ -290,6 +290,40 @@ export class DocumentWriter<Scope extends string | null = string> {
           this.assertReadable();
           return this.#catalogue.listHeadersOfType(type);
         },
+        openHeaderTraversal: (type, revision) => {
+          this.assertReadable();
+          if (this.#revision !== revision) throw Error('Owner revision changed');
+          const traversal = this.#catalogue.openHeaderTraversal(type);
+          let active = true;
+          let release: (() => void) | undefined;
+          const close = () => {
+            if (!active) return;
+            active = false;
+            traversal.close();
+            release?.();
+          };
+          // A cursor is the only new observer; retirement removes it before
+          // any subsequent owner revision can be read through this iterator.
+          release = this.#meta.revision.registerListener(close, close, close);
+          return {
+            next: budget => {
+              this.assertReadable();
+              if (!active || this.#revision !== revision) {
+                close();
+                throw Error('Header traversal revision expired');
+              }
+              const step = traversal.next(budget);
+              if (step.done) close();
+              return step;
+            },
+            close,
+          };
+        },
+        inspectPropertyExtents: (id, revision) => {
+          this.assertReadable();
+          if (this.#revision !== revision) throw Error('Owner revision changed');
+          return this.#catalogue.inspectPropertyExtents(id);
+        },
         segment: (id) => {
           this.assertReadable();
           return this.#catalogue.resolveActiveSegment(id);

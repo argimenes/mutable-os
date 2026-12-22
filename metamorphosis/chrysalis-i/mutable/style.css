@@ -869,6 +869,8 @@ footer {
 .scry-passage p:empty { display: none; }
 .scry-passage .scry-heading { font-size: 15px; }
 .scry-passage .scry-field { display: grid; gap: 3px; }
+.scry-selected-source { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; gap: 8px; }
+.scry-selected-source > strong { font-size: 12px; padding-block: 4px; }
 .scry-passage .scry-source { background: var(--paper, var(--surface)); border-inline-start: 2px solid var(--line);
   padding: 4px 8px; max-height: 4.2em; overflow: auto; overflow-wrap: anywhere; }
 .scry-passage input, .scry-passage textarea { box-sizing: border-box; width: 100%; min-width: 0; }

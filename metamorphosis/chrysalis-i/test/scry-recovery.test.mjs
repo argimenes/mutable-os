@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import Database from 'better-sqlite3';
 import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
-import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { cabinetKnowledgeTarget, entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createGraphGateway, graphCreateEntity, graphWrite } from '../mutable/graph-gateway.mjs';
 import { createScryRecovery, confirmScryMention } from '../mutable/providers/scry-operations.mts';
 import { installScryInputProvider } from '../mutable/providers/scry-input.mts';
@@ -179,5 +179,139 @@ test('canonical rank partition returns exact stored sort keys and rejects a chan
     assert.ok(ranks.consistency);
     db.prepare("UPDATE Entity SET nameKey='changed' WHERE guid='a'").run();
     assert.throws(() => canonicalEntityPage(db, { ...query, consistency: ranks.consistency }), { code: 'changed' });
+  } finally { db.close(); }
+});
+
+/** The local filter reads eligible range descriptors once and retains actual
+ * wording independently of Graph sort. Exercise sparse empty continuation,
+ * qualified identity, unsupported extent and cross-chunk Unicode. */
+test('linked wording traverses large explicit demand, caches valid wording, and never counts raw text', async () => {
+  const { createLiveLinkedTextDemand } = await import('../mutable/providers/scry-link-text.mts');
+  const { entityTypes } = await import('../extensions/edition-mentions.mjs');
+  const owner = 'document';
+  const other = cabinetKnowledgeTarget(cabinet, 'entities', 'ac017aa3-15fd-40b5-85a3-9e9e52e3f17e');
+  const long = 'a'.repeat(4095) + 'e\u0301' + 'a'.repeat(100000);
+  const text = long + ' the Emperor the Emperor unlinked';
+  const scalars = [...text];
+  const longLength = [...long].length;
+  const headers = Array.from({ length: 2003 }, (_, index) => ({
+    document: owner, id: index + 1, value: index === 1 ? other : target,
+  }));
+  headers.push({ document: owner, id: 2004, value: { ...target, cabinet: other.id } });
+  const start = longLength + 1;
+  let traversalCalls = 0, inspected = 0, rangeReads = 0;
+  const abort = new AbortController();
+  const lease = {
+    owner, revision: 1,
+    semantics: {
+      openHeaderTraversal(type) {
+        traversalCalls++;
+        let position = 0, first = true;
+        return {
+          next() {
+            if (type !== entityTypes[0]) return { rows: [], done: true, visited: 0 };
+            if (first) { first = false; return { rows: [], done: false, visited: 128 }; }
+            const rows = headers.slice(position, position + 128);
+            position += rows.length;
+            return { rows, done: position === headers.length, visited: rows.length };
+          },
+          close() {},
+        };
+      },
+      inspectPropertyExtents(property) {
+        inspected++;
+        if (property === 2003) return { kind: 'multiple', count: 100000 };
+        const anchor = property === 1 ? { kind: 'range', start: 0, end: longLength }
+          : { kind: 'range', start, end: start + 11 };
+        return { kind: 'single', segment: { id: property, block: 'block', anchor } };
+      },
+    },
+    editor() {
+      return { length: scalars.length, readRange(start, end) {
+        rangeReads++;
+        return scalars.slice(start, end).join('');
+      } };
+    },
+  };
+  const demand = createLiveLinkedTextDemand(lease, cabinet, false, () => {}, abort.signal);
+  const observed = await demand.membership();
+  assert.equal(observed.headers.length, 2003);
+  assert.equal(observed.targets.size, 2);
+  assert.ok(observed.visited > 2000);
+  const match = await demand.match('the Emperor', true, abort.signal);
+  assert.equal(match.groups.get(entityReferenceKey(target)).count, 2000);
+  assert.equal(match.groups.get(entityReferenceKey(other)).count, 1);
+  assert.equal(match.unsupported, 2);
+  const count = rangeReads;
+  const again = await demand.match('É', false, abort.signal);
+  assert.equal(again.groups.get(entityReferenceKey(target)).count, 1);
+  assert.equal(rangeReads, count);
+  assert.equal((await demand.match('unlinked', false, abort.signal)).groups.size, 0);
+  assert.equal(inspected, 2003);
+  assert.equal(traversalCalls, new Set(entityTypes).size);
+  assert.ok(demand.work().cacheHits > 0);
+  assert.ok(demand.work().attemptedScalars > 100000);
+  assert.ok(demand.work().retainedBytes <= 1024 * 1024);
+  abort.abort();
+  assert.equal(demand.work().retainedBytes, 0);
+  assert.throws(() => demand.membership(), /abort/i);
+});
+
+/** Use the actual SQL canonical membership predicate with a bounded transport
+ * adapter. Independent active keys cross 21 batches and every display page
+ * comes from the same ordered observation, including nullable kind keys. */
+test('complete explicit membership has no 2000-key ceiling and pages global canonical order', async () => {
+  const { assembleScryRanks, readScryRankPage, sameRankDemand } = await import('../mutable/providers/scry-link-text.mts');
+  const db = new Database(':memory:');
+  try {
+    db.exec(`
+      CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,revision INTEGER,description TEXT,deletedUtc TEXT);
+      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
+    `);
+    const targets = new Map();
+    const names = ['a', '𐀀', 'Ｚ', '\ue000'];
+    const insert = db.prepare('INSERT INTO Entity VALUES(?,?,?,?,?,?,NULL)');
+    const create = db.transaction(() => {
+      for (let index = 0; index < 2101; index++) {
+        const id = `00000000-0000-0000-0000-${String(index + 1).padStart(12, '0')}`;
+        const target = cabinetKnowledgeTarget(cabinet, 'entities', id);
+        targets.set(entityReferenceKey(target), target);
+        const name = names[index % names.length];
+        insert.run(id, name, name.normalize('NFKC').toLowerCase(), index % 2 ? null : 'Person', 0, 'description');
+      }
+    });
+    create();
+    let batches = 0, maxKeys = 0, maxRequestBytes = 0;
+    const reader = { async search(_family, query) {
+      const { canonical, ...rest } = query;
+      batches++;
+      maxKeys = Math.max(maxKeys, canonical.members.length);
+      maxRequestBytes = Math.max(maxRequestBytes, Buffer.byteLength(JSON.stringify(query)));
+      const page = canonicalEntityPage(db, { ...rest, ...canonical, connection: 'fixture',
+        members: canonical.members.map(target => target.id) });
+      return { ...page, ranks: page.ranks?.map(rank => ({ ...rank, target: cabinetKnowledgeTarget(cabinet, 'entities', rank.id) })),
+        rows: page.rows.map(row => ({ ...row, target: cabinetKnowledgeTarget(cabinet, 'entities', row.id) })) };
+    } };
+    const signal = new AbortController().signal;
+    const filter = { term: '', field: 'name', match: 'contains', sort: 'type' };
+    const rank = await assembleScryRanks(reader, targets, filter, signal);
+    assert.equal(rank.ranks.length, 2101);
+    assert.equal(batches, 22);
+    assert.equal(maxKeys, 100);
+    assert.ok(maxRequestBytes < 20000);
+    const plan = db.prepare('EXPLAIN QUERY PLAN SELECT e.guid,e.nameKey,e.typename FROM json_each(?) m CROSS JOIN Entity e ON e.guid=m.value WHERE e.deletedUtc IS NULL ORDER BY e.typename,e.nameKey,e.guid').all(JSON.stringify([...targets.values()].slice(0, 100).map(target => target.id)));
+    assert.ok(plan.some(step => /SEARCH e USING INDEX.*guid/.test(step.detail)));
+    assert.ok(!plan.some(step => /SCAN e\b/.test(step.detail)));
+    const expected = db.prepare('SELECT guid FROM Entity ORDER BY typename,nameKey,guid').all().map(row => row.guid);
+    assert.deepEqual(rank.ranks.map(row => row.id), expected);
+    assert.equal(await sameRankDemand(rank, targets, filter, signal), true);
+    const page = await readScryRankPage(reader, rank, 2080, 20, signal);
+    assert.deepEqual(page.rows.map(row => row.id), expected.slice(2080, 2100));
+    assert.equal(page.total, 2101);
+    const last = await readScryRankPage(reader, rank, Number(page.next), 20, signal);
+    assert.deepEqual(last.rows.map(row => row.id), expected.slice(2100));
+    assert.equal(last.next, undefined);
+    db.prepare("UPDATE Entity SET nameKey='changed' WHERE guid=?").run(expected[0]);
+    await assert.rejects(readScryRankPage(reader, rank, 0, 20, signal), { code: 'changed' });
   } finally { db.close(); }
 });

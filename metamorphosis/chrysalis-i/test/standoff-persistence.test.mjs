@@ -399,6 +399,8 @@ test('lease grants cover every header target and both sides of reassignment befo
     'dispatch',
     'handleForAuthoredId',
     'headers',
+    'inspectPropertyExtents',
+    'openHeaderTraversal',
     'properties',
     'property',
     'query',
@@ -447,12 +449,15 @@ test('lease grants cover every header target and both sides of reassignment befo
   assert.equal(lease.revision, 0);
 
   // This actor may even close its own lease during an unconstrained typed dispatch.
+  const closingTraversal = semantics.openHeaderTraversal(types.red, lease.revision);
   duringOtherGrant = () => lease.close();
   assert.throws(() => semantics.dispatch({ kind: 'removeProperty', property: 52 }, 0), {
     code: 'disposed',
   });
   assert.throws(() => semantics.property(52), { code: 'disposed' });
   assert.throws(() => semantics.headers(types.red), { code: 'disposed' });
+  assert.throws(() => closingTraversal.next(), { code: 'disposed' });
+  assert.throws(() => semantics.inspectPropertyExtents(52, 0), { code: 'disposed' });
   assert.throws(() => semantics.segment(original.segments[0].id), { code: 'disposed' });
   assert.deepEqual(peer.semantics.property(52), original);
   duringOtherGrant = undefined;

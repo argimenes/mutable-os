@@ -75,7 +75,7 @@ export interface StorageProvider {
 /** The actor may inspect this Document’s semantics and request edits. Only the resident
  * writer determines which Blocks participate. The lease rechecks a grant on each one. */
 export interface LeasedStandoff
-  extends Pick<StandoffAuthority, 'property' | 'properties' | 'headers' | 'segment' | 'query'> {
+  extends Pick<StandoffAuthority, 'property' | 'properties' | 'headers' | 'segment' | 'query' | 'openHeaderTraversal' | 'inspectPropertyExtents'> {
   /** Read the authored ID for a live local handle. For unsaved marks this is
    * the ID the current writer would persist, without capturing file bytes. */
   authoredId(handle: number): string | undefined;

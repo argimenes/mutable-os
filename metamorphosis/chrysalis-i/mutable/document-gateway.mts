@@ -15,6 +15,13 @@ import { entityTypes } from '../extensions/edition-mentions.mjs';
 
 export const documentAccess = 'mutable/document-access@1';
 
+/** Qualify only the native local Entity reference convention explicitly
+ * admitted for this Cabinet. No bare GUID or foreign Cabinet is inferred. */
+export function qualifyLiveEntityTarget(value: unknown, cabinet: string, legacyBound: boolean): KnowledgeTarget | undefined {
+  const target = qualifyEntityReference(value, legacyBound ? cabinet : undefined);
+  return target && target.cabinet === cabinet && isLocalEntityGuid(target.id) ? { ...target } : undefined;
+}
+
 /** Project the authored Entity membership of an already-admitted occurrence.
  * The caller checks its publication before and after this synchronous demand.
  * Visit each registered reference header once, deduplicate exact local IDs and
@@ -27,8 +34,8 @@ export function observeLiveEntityMembership(lease: Resource, cabinet: string, le
   for (const type of entityTypes) {
     for (const header of lease.semantics.headers(type)) {
       inspected++;
-      const qualified = qualifyEntityReference(header.value, legacyBound ? cabinet : undefined);
-      if (!qualified || qualified.cabinet !== cabinet || !isLocalEntityGuid(qualified.id)) {
+      const qualified = qualifyLiveEntityTarget(header.value, cabinet, legacyBound);
+      if (!qualified) {
         unsupported++;
         continue;
       }

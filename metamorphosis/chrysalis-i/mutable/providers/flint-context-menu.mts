@@ -24,7 +24,7 @@ import type { KnowledgeRecord } from '../knowledge-contracts.mts';
 import { contextualScryKey, openSelectedPassageScry } from './scry-context.mts';
 import { mountAnnotationDial } from './annotation-dial.mts';
 import { adjustScryPassage, readScryPassage } from './scry-source.mts';
-import { observeLiveEntityMembership } from '../document-gateway.mts';
+import { createLiveLinkedTextDemand } from './scry-link-text.mts';
 
 /** Identity-bearing definitions used in both the local toolbar and the menu.
  * Each mount supplies its own capture and state. */
@@ -232,7 +232,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
             } };
           } },
           ...(inspection && ctx.discover().some(definition => definition.key === contextualScryKey)
-            ? [{ id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'instrument' as const,
+            ? [{ id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'instrument' as const,
             open(host: import('./context-menu.mts').ContextInstrumentHost) {
               /** Only Flint holds the native lease. Capture stays exact while search owns focus.
                * A successful synchronous admission advances only the focus bookmark. */
@@ -255,11 +255,9 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                   if (moved) restorableSelection = { ...input, anchor: moved.anchor, head: moved.head };
                   return moved;
                 },
-                liveMembership(cabinet) {
+                liveDemand(cabinet, lifetime) {
                   requireSource();
-                  const observation = observeLiveEntityMembership(lease, cabinet, legacyCabinetBound());
-                  requireSource();
-                  return observation;
+                  return createLiveLinkedTextDemand(lease, cabinet, legacyCabinetBound(), requireSource, lifetime);
                 },
                 observeWithdrawal(withdraw) {
                   return lease.subscribeOwner('revision', () => { if (!admittingMention) withdraw(); });
@@ -294,7 +292,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                 },
               });
             },
-          }] : [{ id: 'ink/link-entity', label: 'Link Entity…', glyph: 'search', kind: 'action' as const, run() {
+          }] : [{ id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'action' as const, run() {
             // Independent Flint compositions can omit contextual authoring and
             // continue using the already supported candidate-only handoff.
             return ctx.open({ kind: 'mutable/entity-candidate@1', value: {

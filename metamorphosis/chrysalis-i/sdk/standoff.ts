@@ -162,9 +162,35 @@ export type SegmentQuery =
       /** Inclusive lower scalar gap. */ start: BlockScalarGap;
       /** Exclusive upper scalar gap for point membership. A range ending here can be contained. */ end: BlockScalarGap;
     };
+/** One resumable read of an existing registered type index. Visits include
+ * inactive headers; a sparse step can return no rows while done is false. */
+export interface StandoffHeaderStep<Scope extends string | null = string> {
+  readonly rows: readonly StandoffHeader<number, Scope>[];
+  /** Number of indexed handles actually visited in this step. */
+  readonly visited: number;
+  /** The exact scoped traversal is exhausted. */
+  readonly done: boolean;
+}
+/** Owner-revision and reader-lifetime bound traversal. Close releases its iterator. */
+export interface StandoffHeaderTraversal<Scope extends string | null = string> {
+  /** Default 128 indexed visits, at most 1024 per call. No total discovery limit. */
+  next(visitBudget?: number): StandoffHeaderStep<Scope>;
+  close(): void;
+}
+/** Inspect cardinality before allocating any segment snapshot. Only the single
+ * case reads one active Segment, in its current Block-local scalar coordinates. */
+export type StandoffExtentInspection =
+  | { readonly kind: 'absent' | 'empty' }
+  | { readonly kind: 'multiple'; readonly count: number }
+  | { readonly kind: 'single'; readonly segment: StandoffSegment };
+
 export interface StandoffAuthority<Scope extends string | null = string> {
   /** Active immutable headers in authored order for this registered key. Reads no segment extents. */
   headers(type: string): readonly StandoffHeader<number, Scope>[];
+  /** Traverse the active type index without sorting or allocating the full collection. */
+  openHeaderTraversal(type: string, expectedRevision: number): StandoffHeaderTraversal<Scope>;
+  /** Read actual cardinality and at most one extent at the declared owner revision. */
+  inspectPropertyExtents(id: number, expectedRevision: number): StandoffExtentInspection;
   /** Resolve one live segment and its header without enumerating sibling extents. */
   segment(id: number): SegmentHit<number, Scope> | undefined;
   /** Read one header and all its active extents in authored order. */

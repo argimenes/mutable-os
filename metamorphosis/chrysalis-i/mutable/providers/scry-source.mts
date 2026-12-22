@@ -5,7 +5,7 @@
 import { readCharacterStandoff } from '@metamorphosis/chrysalis-i1';
 import type { Editor } from '../../sdk.ts';
 import type { KnowledgeTarget } from '../knowledge-contracts.mts';
-import type { observeLiveEntityMembership } from '../document-gateway.mts';
+import type { LiveLinkedTextDemand } from './scry-link-text.mts';
 import type { PresentationInspection } from '@metamorphosis/chrysalis-i1/html';
 import type { ContextInstrumentHost } from './context-menu.mts';
 import { segmentLogicalWords } from '../../html/cell-runs.ts';
@@ -83,7 +83,7 @@ export interface ScrySource {
   /** Read and renew one legal edge without a native edit. */
   adjust(passage: ScryPassage, motion: ScryEdgeMotion): ScryPassage | undefined;
   /** One demand for the current Document's authored reference membership. */
-  liveMembership(cabinet: string): ReturnType<typeof observeLiveEntityMembership>;
+  liveDemand(cabinet: string, lifetime: AbortSignal): LiveLinkedTextDemand;
   /** Withdraw obsolete native authority after an unrelated owner edit. */
   observeWithdrawal(withdraw: () => void): () => void;
   /** Return eligible native focus and restored direction. */

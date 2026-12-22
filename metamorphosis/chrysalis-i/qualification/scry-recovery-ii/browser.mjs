@@ -124,10 +124,15 @@ try {
   page.setDefaultTimeout(7000);
   results.browser = await browser.version();
   const errors = [], requests = [];
+  const memberReads = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => {
-    if (request.method() === 'POST' && new URL(request.url()).pathname === '/file')
-      requests.push(request.postDataJSON().op);
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/file') {
+      const body = request.postDataJSON();
+      requests.push(body.op);
+      if (body.op === 'knowledge-search' && body.query?.canonical?.members)
+        memberReads.push({ keys: body.query.canonical.members.length, bytes: Buffer.byteLength(request.postData() ?? ''), rankOnly: Boolean(body.query.canonical.rankOnly) });
+    }
   });
   let creation;
   await page.route('**/file', async route => {
@@ -144,13 +149,13 @@ try {
     return route.continue();
   });
   const bundleLines = (await readFile(bundle, 'utf8')).split('\n');
-  const headerLine = bundleLines.findIndex(line => line.includes('for (const header of lease.semantics.headers(type))'));
+  const headerLine = bundleLines.findIndex(line => line.includes('const traversal = lease.semantics.openHeaderTraversal(type, revision)'));
   assert.ok(headerLine > 0);
   await page.addInitScript(() => { window.scryHeaderPasses = 0; });
   const debuggerSession = await context.newCDPSession(page);
   await debuggerSession.send('Debugger.enable');
   // Same non-pausing conditional breakpoint seam as the residency witness.
-  const membershipLine = bundleLines.findIndex(line => line.includes('function observeLiveEntityMembership('));
+  const membershipLine = bundleLines.findIndex(line => line.includes('async function acquireMembership('));
   assert.ok(membershipLine > 0);
   await debuggerSession.send('Debugger.setBreakpointByUrl', {
     lineNumber: membershipLine + 1, url: new URL('/app.js', url).href,
@@ -162,7 +167,7 @@ try {
   const tree = name => flint.locator('.tree button').filter({ hasText: name });
   const flow = block => flint.locator('.folio:visible [data-block="' + block + '"] .flow').first();
   const source = flow(fixture.block);
-  const scry = page.getByRole('dialog', { name: 'Link Entity', exact: true });
+  const scry = page.getByRole('dialog', { name: 'Entity Linking Window', exact: true });
   const menu = page.getByRole('menu', { name: 'Context menu', exact: true });
   const notice = page.locator('#notice');
   await notice.evaluate(node => {
@@ -180,7 +185,7 @@ try {
   async function open(label, editor = source) {
     const selected = await select(editor, label);
     await page.keyboard.press('Shift+F10');
-    await menu.getByRole('menuitem', { name: 'Link Entity…', exact: true }).click();
+    await menu.getByRole('menuitem', { name: 'Link to Entity…', exact: true }).click();
     await scry.waitFor();
     assert.equal(await scry.locator('.scry-source').textContent(), label);
     await query.evaluate(node => node.focus());
@@ -229,31 +234,83 @@ try {
     // The stock failure is discriminating: a legitimate Name link must succeed
     // first, then the new field must find its exact authored unsaved wording.
     const before = await readFile(file);
+    const journeyStart = performance.now();
     await open('he waited');
+    await scry.getByLabel('Boundary unit').selectOption('word');
+    await button('Move end previous').click();
+    await scry.getByLabel('Boundary unit').selectOption('grapheme');
+    await button('Move end previous').click();
+    assert.equal(await scry.locator('.scry-source').textContent(), 'he');
     await query.fill('Leonardo');
     await candidate('Florentine painter and inventor').click();
     await button('Link').click();
     await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
     assert.deepEqual(await readFile(file), before);
+    // Actual editor insertion inside the linked native range, before Save.
+    await select(source, 'he waited');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.insertText('X');
+    assert.ok((await source.textContent()).includes('hXe waited'));
+    await open('the painter');
+    await scry.getByLabel('Scope').selectOption('live');
+    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
+    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await query.fill('hXe');
+    await candidate('Florentine painter and inventor').waitFor();
+    assert.deepEqual(await readFile(file), before);
+    await cancel();
+    await button('Undo', flint).click();
+    assert.equal(await source.textContent(), prose);
+    // Same linked wording can independently refer to a different canonical homonym.
+    await open('he waited');
+    await scry.getByLabel('Boundary unit').selectOption('word');
+    await button('Move end previous').click();
+    await scry.getByLabel('Boundary unit').selectOption('grapheme');
+    await button('Move end previous').click();
+    assert.equal(await scry.locator('.scry-source').textContent(), 'he');
+    await query.fill('Leonardo');
+    await candidate('Milanese archivist and witness').click();
+    await button('Link').click();
+    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
     await open('the painter');
     await scry.getByLabel('Scope').selectOption('live');
     const fields = await scry.getByLabel('Field', { exact: true }).locator('option').evaluateAll(options => options.map(option => option.value));
     assert.ok(fields.includes('linked-text'), 'Linked Text field is missing after a successful actual Name Link');
     await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
-    await query.fill('he waited');
+    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await query.fill('the witness');
+    await scry.getByText('0 Opened Document matches', { exact: false }).waitFor();
+    await query.fill('he');
     await candidate('Florentine painter and inventor').waitFor();
+    await candidate('Milanese archivist and witness').waitFor();
+    await scry.getByText('2 Opened Document matches', { exact: false }).waitFor();
     assert.equal(await scry.locator('.scry-source').textContent(), 'the painter');
+    await scry.getByLabel('Scope').selectOption('cabinet');
+    await scry.getByText(/Linked Text is available in Opened Document/).waitFor();
+    await scry.getByLabel('Scope').selectOption('live');
+    await candidate('Florentine painter and inventor').waitFor();
     await screenshot('linked-text-wide.png');
+    await page.setViewportSize({ width: 550, height: 680 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await screenshot('linked-text-compact.png');
+    await page.setViewportSize({ width: 1440, height: 950 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await candidate('Florentine painter and inventor').click();
     await button('Link').click();
     await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
     assert.equal(await source.textContent(), prose);
     const saved = await save();
-    assert.equal(references(saved).length, 2);
-    assert.ok(references(saved).every(mark => mark.value.id === fixture.painter.id));
+    assert.equal(references(saved).length, 3);
+    assert.deepEqual(references(saved).map(mark => mark.value.id).sort(), [fixture.painter.id, fixture.painter.id, fixture.archivist.id].sort());
+    const savedPhrases = references(saved).map(mark => {
+      const anchor = mark.segments[0].anchor;
+      return [...prose].slice(anchor.start, anchor.end).join('');
+    });
+    assert.deepEqual(savedPhrases.sort(), ['he', 'he', 'the painter']);
     const savedToken = createHash('sha256').update(await readFile(file)).digest('hex');
-    assert.deepEqual(await indexedMembers(saved.owner, savedToken), [fixture.painter.id]);
-    results.linked = { unsaved: true, independentSource: true, savedToken };
+    assert.deepEqual(await indexedMembers(saved.owner, savedToken), [fixture.painter.id, fixture.archivist.id].sort());
+    results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
   if (run !== '2' && run !== 'linked') {
     const beforeClosed = requests.length;
@@ -309,7 +366,7 @@ try {
     await open('the painter');
     await scry.getByLabel('Scope').selectOption('live');
     await query.fill('');
-    await scry.getByText('2 Live Document matches', { exact: false }).waitFor();
+    await scry.getByText('2 Opened Document Entities', { exact: false }).waitFor();
     assert.equal(await page.evaluate(() => window.scryHeaderPasses), 1);
     assert.deepEqual(await indexedMembers(pinned.owner, savedToken), [fixture.painter.id]);
     await scry.getByLabel('Order').selectOption('type');
@@ -319,7 +376,7 @@ try {
 
     await query.fill('Leonardo');
     await candidate('Florentine painter and inventor').click();
-    await button('Review Replacement…').click();
+    await button('Review Completion…').click();
     await scry.getByText('Replace “the painter” with “Leonardo”').waitFor();
     const panel = scry.locator('.scry-replacement');
     assert.equal(await panel.isVisible(), true);
@@ -328,11 +385,11 @@ try {
       fixtureDb.prepare('UPDATE Entity SET name=?,nameKey=?,revision=revision+1 WHERE guid=?')
         .run('Leonardo II', 'leonardo ii', fixture.painter.id);
     } finally { fixtureDb.close(); }
-    await button('Replace and Link').click();
+    await button('Complete and Link').click();
     await scry.getByText('Replace “the painter” with “Leonardo II”').waitFor();
     assert.ok((await source.textContent()).includes('mentions the painter.'));
     await screenshot('replacement-review.png');
-    await button('Replace and Link').click();
+    await button('Complete and Link').click();
     await notice.getByText('Passage linked to Leonardo II', { exact: true }).waitFor();
     assert.ok((await source.textContent()).includes('mentions Leonardo II.'));
     await button('Undo', flint).click();
@@ -361,7 +418,7 @@ try {
     assert.ok(wrapped.lines > 1);
     await scry.getByText('0 Cabinet matches').waitFor();
     const geometryReads = requests.filter(op => op.startsWith('knowledge-')).length;
-    const pane = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Scry$/ }) });
+    const pane = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Entity Linking Window$/ }) });
     await pane.waitFor();
     const before = await pane.boundingBox();
     const title = await pane.locator('.titlebar').boundingBox();

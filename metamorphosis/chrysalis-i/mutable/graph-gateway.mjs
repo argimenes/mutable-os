@@ -288,9 +288,16 @@ export function createGraphGateway(transport, current, participationFrom, allowM
            * change search membership or order even when its ID was absent from
            * the captured page. Invalidate these pending pages by family. */
           async search(family, query, request) {
+            const canonical = query?.canonical;
+            if ((canonical?.rankOnly || canonical?.consistency !== undefined) &&
+                (!Array.isArray(canonical.members) || canonical.members.length > 100))
+              throw Error('Expected one bounded canonical member partition');
             const page = structuredClone(query);
             return readShared({
               method: 'search', family, args: worker => [family, page, worker], keyArgs: page,
+              // A bounded exact-member partition cannot gain unrelated Entity keys.
+              ids: family === 'entities' && (page.canonical?.rankOnly || page.canonical?.consistency !== undefined) &&
+                Array.isArray(page.canonical.members) ? affectedIds(page.canonical.members) : undefined,
             }, request);
           },
           inquireClaims(query, request) {

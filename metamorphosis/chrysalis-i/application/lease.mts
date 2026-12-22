@@ -200,6 +200,33 @@ export function createResidentLease(
       requireLiveLease();
       return resident.authority.semantics.headers(type);
     },
+    openHeaderTraversal(type, revision) {
+      requireLiveLease();
+      const traversal = resident.authority.semantics.openHeaderTraversal(type, revision);
+      const close = () => {
+        leaseCleanups.delete(close);
+        traversal.close();
+      };
+      leaseCleanups.add(close);
+      return {
+        next(budget) {
+          try {
+            requireLiveLease();
+            const step = traversal.next(budget);
+            if (step.done) close();
+            return step;
+          } catch (error) {
+            close();
+            throw error;
+          }
+        },
+        close,
+      };
+    },
+    inspectPropertyExtents(id, revision) {
+      requireLiveLease();
+      return resident.authority.semantics.inspectPropertyExtents(id, revision);
+    },
     segment(id) {
       requireLiveLease();
       return resident.authority.semantics.segment(id);

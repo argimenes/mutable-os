@@ -23,6 +23,8 @@ import type {
   StandoffHeader as SDKStandoffHeader,
   StandoffProperty as SDKStandoffProperty,
   StandoffSegment,
+  StandoffHeaderTraversal,
+  StandoffExtentInspection,
 } from '../sdk.ts';
 import type { BlockEdit, Edit, TextState } from './document-edit.ts';
 import { requireAdmittedAnchorKind, requireAdmittedPropertyValue } from './registry.ts';
@@ -298,6 +300,53 @@ export class StandoffCatalogue {
     }
     return headers.sort(this.#comparePropertyOrder);
   }
+  /** Borrow the existing type-set order for a bounded reader at a fixed owner
+   * revision. The caller supplies revision/lifetime retirement. Set cardinality
+   * avoids a speculative extra visit and distinguishes empty sparse steps. */
+  openHeaderTraversal(type: string): StandoffHeaderTraversal<string | null> {
+    const handles = this.#byType.get(type);
+    let remaining = handles?.size ?? 0;
+    let iterator = handles?.values();
+    let closed = false;
+    function close() {
+      closed = true;
+      iterator = undefined;
+    }
+    return {
+      next: (visitBudget = 128) => {
+        if (closed) throw Error('Header traversal closed');
+        if (!Number.isSafeInteger(visitBudget) || visitBudget < 1 || visitBudget > 1024)
+          throw RangeError('Header visit budget must be between 1 and 1024');
+        const rows: StandoffHeader[] = [];
+        const visited = Math.min(remaining, visitBudget);
+        for (let index = 0; index < visited; index++) {
+          const id = iterator!.next().value!;
+          const header = this.#headers.get(id)!;
+          if (header.owner.kind === 'document' || this.#host.isTextBlockActive(header.owner.block))
+            rows.push(header);
+        }
+        remaining -= visited;
+        const done = remaining === 0;
+        if (done) close();
+        return { rows, visited, done };
+      },
+      close,
+    };
+  }
+
+  /** Inspect the existing membership Set without snapshotting or sorting any
+   * sibling extents. A sole inactive target is absent from the active view. */
+  inspectPropertyExtents(id: number): StandoffExtentInspection {
+    const header = this.#headers.get(id);
+    if (!header || (header.owner.kind === 'block' && !this.#host.isTextBlockActive(header.owner.block)))
+      return { kind: 'absent' };
+    const members = this.#members.get(id);
+    if (!members?.size) return { kind: 'empty' };
+    if (members.size > 1) return { kind: 'multiple', count: members.size };
+    const hit = this.resolveActiveSegment(members.values().next().value!);
+    return hit ? { kind: 'single', segment: hit.segment } : { kind: 'absent' };
+  }
+
   /** Materialise one complete Property for explicit semantic inspection or manual capture. */
   property(id: number): StandoffProperty | undefined {
     const header = this.#headers.get(id);
