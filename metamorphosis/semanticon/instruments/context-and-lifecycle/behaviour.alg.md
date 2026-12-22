@@ -86,7 +86,7 @@ operation captureOrRestoreMeaningfulApplicationBlockState(owner)
   preserve eligible dormant/unavailable representation under state contract
 ~~~
 
-Retiring a native Standoff Property independently withdraws its derived membership under native authority, while independently authored Graph knowledge persists. Graph retirement leaves surviving native marks; derived membership follows its own scope. Instrument withdrawal retires optional effects, not native marks or independent Graph records. Native dirty/history and manual Save follow actual authorised native edit/capture. Meaningful ApplicationBlock state and existing focus policy govern restoration; stored description does not revive expired permission.
+The native owner retires the authored Standoff Property. Independently governed derived membership reconciles according to its own source and lifetime. Saved-source membership follows the verified saved generation and its publication status, not an unsaved native edit. Independently authored Graph knowledge remains unaffected. Graph retirement leaves surviving native marks; derived membership follows its own scope. Instrument withdrawal retires optional effects, not native marks or independent Graph records. Native dirty/history and manual Save follow actual authorised native edit/capture. Meaningful ApplicationBlock state and existing focus policy govern restoration; stored description does not revive expired permission.
 
 ## Overview source and geometry boundary
 
