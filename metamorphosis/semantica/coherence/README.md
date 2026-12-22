@@ -96,7 +96,7 @@ Use the record IDs and referenced Stable IDs for a bounded documentary lookup of
 
 ## Demand-scoped retrieval (LER I-004)
 
-[Candidate composition](demand-scoped-retrieval.sexp) uses the approved retrieval and scoped cache principles; exact materialisation awaits review. Existing four coherence records retain their exact bytes.
+[Accepted scoped composition](demand-scoped-retrieval.sexp) uses the approved retrieval and scoped cache principles and records the realised and qualified LER materialisation. The historical candidate metadata remains at reviewed revision `93908b024a5451948b8dba23c8ff3e567609cf0c`. The existing four coherence records retain their exact bytes. The expression remains illustrative documentary composition, while actual scoped evidence is independently recorded and revision-pinned.
 
 | Reference | Governing or provenance source |
 | --- | --- |
@@ -104,3 +104,16 @@ Use the record IDs and referenced Stable IDs for a bounded documentary lookup of
 | assertion:ScopedCacheCoherence | [Governing or provenance source](../revisions/bounded-retrieval-and-cache-coherence.xml#ScopedCacheCoherence) |
 | assertion:GatewayKnowledgeCacheCoherence | [Governing or provenance source](../revisions/resident-gateways-symbiosis-i.xml#GatewayKnowledgeCacheCoherence) |
 | case:LER-I-004 | [Governing or provenance source](../../verification/ler-recovery-i/final-design-review.md#case-ler-i-004) |
+
+
+Evidence metadata resolves to actual scoped observations as follows.
+
+| Metadata | Exact revision and witness |
+| --- | --- |
+| qualified-executable | `e796a696189790eb8207e6e6c5869f29501920e7`, actual qualified implementation. |
+| qualification-report | `14cc55a333b394b408c7a00208714253a10c6664`, [implementation review](../../verification/ler-recovery-i/implementation-review.md). |
+| focused-test-witness | `367a420ad4c125a53291e9623bbd24e2f991d777`, [56 focused test results](../../verification/ler-recovery-i/evidence-i004/focused.tap) at the evidence revision. |
+| extended-browser-witness | `7c2ff7d5980ffb47020cec8d3d6fe8ad09b8bb66`, [actual linked journey](../../verification/ler-recovery-i/evidence-i004/linked.json) at the evidence revision. |
+| large-browse-witness | `e796a696189790eb8207e6e6c5869f29501920e7`, [actual 2,101-member browse](../../verification/ler-recovery-i/evidence-i004/large.json) at the evidence revision. |
+
+[I-005 Human Approval III](../../verification/ler-recovery-i/consolidation-approval.md#human-approval-iii) accepts that exact scoped materialisation and its disclosed limitations. The metadata is navigational and does not assert that the S-expression executes or proves runtime behavior.
