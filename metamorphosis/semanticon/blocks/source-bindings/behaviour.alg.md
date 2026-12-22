@@ -84,7 +84,8 @@ operation explicitUnlink(binding: AuthoredBinding, receivingRevision: OwnerRevis
 operation explicitDetach(binding: AuthoredBinding, observed: SourceAtRevision)
   capture exact supported observed source revision and intended Graph references
   prepare distinct independent receiving content/appropriate fresh identities
-  admit actual source capture and receiving placement through actual R authority
+  revalidate exact source capture under its own eligible access
+  admit receiving placement through receiving owner R
   replace chosen binding with admitted independent receiving content
   replay retained binding/copied identities without repeating source mutation or acquisition
 
