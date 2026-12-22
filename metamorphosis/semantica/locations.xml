@@ -86,6 +86,9 @@
   <file path="chrysalis-i/core/semantic-split.ts" baselineBlob="17a5d345a716c662882f7c7ec9e9ccc1a35933c9" realisationBlob="1124f90814177c81c87452444d80b0e9dc0e0f9c" executableSourceSha256="fc219aa3c1dd0752f0aa08d6b04007a94b81cf250308a210c219ab2c92830a47">
     <locator ref="anchor:standoff.prepare-split-segments" annotationLine="28" followingLine="29" />
   </file>
+  <file path="chrysalis-i/core/standoff.ts" baselineBlob="38d30b26b9417181f8c59f8c11a0ed2b0962a7a4" realisationBlob="eec6bce25004511df417738992318a8942bfe965" executableSourceSha256="74c8fc7e3f33c084c4251b5aa8592d625b2e539a69fcabc5752d7914f280373c">
+    <locator ref="anchor:standoff.open-bounded-header-traversal" annotationLine="306" followingLine="307" />
+  </file>
   <file path="chrysalis-i/core/text-buffer.ts" baselineBlob="acada30fff71e734e5ff647e3ae2dcb9f3c75e5e" realisationBlob="6e903ab433dbfd7c1b2208f795d1ebd74418a4b9" executableSourceSha256="19836408c78e00eea73a8c0b0dd14de234362608d4bab8419174c335865dee44">
     <locator ref="anchor:text.prepare-replacement" annotationLine="240" followingLine="241" />
   </file>
@@ -435,6 +438,9 @@
   </file>
   <file path="chrysalis-i/mutable/providers/scry-input.mts" realisationBlob="8f377ffa87c6c56ba1f7f191c9859d3f92e08fb2" executableSourceSha256="74bb7911752f11f5b619eeb82fa2743f9df2e98239a8cda15b5cff9920a812a9">
     <locator ref="anchor:scry.install-input-provider" annotationLine="22" followingLine="23" />
+  </file>
+  <file path="chrysalis-i/mutable/providers/scry-link-text.mts" realisationBlob="8a863374f961221ed6f60cc75b8ec840addeff63" executableSourceSha256="540b9551f1071355b0b702fad40bc839b44132d4a42d50ae0bac5b980f3a14b0">
+    <locator ref="anchor:scry.observe-live-linked-wording" annotationLine="40" followingLine="41" />
   </file>
   <file path="chrysalis-i/mutable/reference-interpretation-ui.mjs" realisationBlob="97d5c7aca823616e1b3390ac6d7a59f2ff9fd3d8" executableSourceSha256="8805579fcb9b1d823b756f8087f101dc3987931a1778dc65a805d7fb97f5f779">
     <locator ref="anchor:ler.propose-reference-interpretation" annotationLine="89" followingLine="90" />

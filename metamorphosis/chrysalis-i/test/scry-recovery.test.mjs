@@ -185,7 +185,7 @@ test('canonical rank partition returns exact stored sort keys and rejects a chan
 /** The local filter reads eligible range descriptors once and retains actual
  * wording independently of Graph sort. Exercise sparse empty continuation,
  * qualified identity, unsupported extent and cross-chunk Unicode. */
-test('linked wording traverses large explicit demand, caches valid wording, and never counts raw text', async () => {
+test('linked wording traverses large explicit demand, caches valid wording, and never counts raw text', async t => {
   const { createLiveLinkedTextDemand } = await import('../mutable/providers/scry-link-text.mts');
   const { entityTypes } = await import('../extensions/edition-mentions.mjs');
   const owner = 'document';
@@ -238,12 +238,16 @@ test('linked wording traverses large explicit demand, caches valid wording, and 
   assert.equal(observed.headers.length, 2003);
   assert.equal(observed.targets.size, 2);
   assert.ok(observed.visited > 2000);
+  const coldStart = performance.now();
   const match = await demand.match('the Emperor', true, abort.signal);
+  const coldMs = performance.now() - coldStart;
   assert.equal(match.groups.get(entityReferenceKey(target)).count, 2000);
   assert.equal(match.groups.get(entityReferenceKey(other)).count, 1);
   assert.equal(match.unsupported, 2);
   const count = rangeReads;
+  const warmStart = performance.now();
   const again = await demand.match('É', false, abort.signal);
+  const warmMs = performance.now() - warmStart;
   assert.equal(again.groups.get(entityReferenceKey(target)).count, 1);
   assert.equal(rangeReads, count);
   assert.equal((await demand.match('unlinked', false, abort.signal)).groups.size, 0);
@@ -252,6 +256,7 @@ test('linked wording traverses large explicit demand, caches valid wording, and 
   assert.ok(demand.work().cacheHits > 0);
   assert.ok(demand.work().attemptedScalars > 100000);
   assert.ok(demand.work().retainedBytes <= 1024 * 1024);
+  t.diagnostic(JSON.stringify({ coldMs, warmMs, work: demand.work() }));
   abort.abort();
   assert.equal(demand.work().retainedBytes, 0);
   assert.throws(() => demand.membership(), /abort/i);
@@ -260,7 +265,7 @@ test('linked wording traverses large explicit demand, caches valid wording, and 
 /** Use the actual SQL canonical membership predicate with a bounded transport
  * adapter. Independent active keys cross 21 batches and every display page
  * comes from the same ordered observation, including nullable kind keys. */
-test('complete explicit membership has no 2000-key ceiling and pages global canonical order', async () => {
+test('complete explicit membership has no 2000-key ceiling and pages global canonical order', async t => {
   const { assembleScryRanks, readScryRankPage, sameRankDemand } = await import('../mutable/providers/scry-link-text.mts');
   const db = new Database(':memory:');
   try {
@@ -294,7 +299,9 @@ test('complete explicit membership has no 2000-key ceiling and pages global cano
     } };
     const signal = new AbortController().signal;
     const filter = { term: '', field: 'name', match: 'contains', sort: 'type' };
+    const rankStart = performance.now();
     const rank = await assembleScryRanks(reader, targets, filter, signal);
+    const rankMs = performance.now() - rankStart;
     assert.equal(rank.ranks.length, 2101);
     assert.equal(batches, 22);
     assert.equal(rank.work.partitions, 22);
@@ -304,6 +311,7 @@ test('complete explicit membership has no 2000-key ceiling and pages global cano
     const plan = db.prepare('EXPLAIN QUERY PLAN SELECT e.guid,e.nameKey,e.typename FROM json_each(?) m CROSS JOIN Entity e ON e.guid=m.value WHERE e.deletedUtc IS NULL ORDER BY e.typename,e.nameKey,e.guid').all(JSON.stringify([...targets.values()].slice(0, 100).map(target => target.id)));
     assert.ok(plan.some(step => /SEARCH e USING INDEX.*guid/.test(step.detail)));
     assert.ok(!plan.some(step => /SCAN e\b/.test(step.detail)));
+    t.diagnostic(JSON.stringify({ rankMs, maxKeys, maxRequestBytes, work: rank.work, plan }));
     const expected = db.prepare('SELECT guid FROM Entity ORDER BY typename,nameKey,guid').all().map(row => row.guid);
     assert.deepEqual(rank.ranks.map(row => row.id), expected);
     assert.equal(await sameRankDemand(rank, targets, filter, signal), true);

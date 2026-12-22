@@ -303,6 +303,7 @@ export class StandoffCatalogue {
   /** Borrow the existing type-set order for a bounded reader at a fixed owner
    * revision. The caller supplies revision/lifetime retirement. Set cardinality
    * avoids a speculative extra visit and distinguishes empty sparse steps. */
+  /* <site id="standoff.open-bounded-header-traversal" contributes="assertion:BoundedRetrievalByDefault assertion:StandoffPluralityAndDomainSovereignty"/> */
   openHeaderTraversal(type: string): StandoffHeaderTraversal<string | null> {
     const handles = this.#byType.get(type);
     let remaining = handles?.size ?? 0;

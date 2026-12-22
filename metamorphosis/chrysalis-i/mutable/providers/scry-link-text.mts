@@ -37,6 +37,7 @@ const yieldTask = () => new Promise<void>(resolve => setTimeout(resolve, 0));
 
 /** Own one exact invoking revision's demand. Query retirement does not discard
  * a still-eligible in-flight membership acquisition; scope retirement does. */
+/* <site id="scry.observe-live-linked-wording" contributes="assertion:ScopedCacheCoherence assertion:ScryQuerySelectionIndependence assertion:BoundedRetrievalByDefault"/> */
 export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, legacyBound: boolean,
   requireSource: () => void, lifetime: AbortSignal) {
   const revision = lease.revision;

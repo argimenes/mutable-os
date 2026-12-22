@@ -295,6 +295,9 @@ try {
     await screenshot('linked-text-wide.png');
     await page.setViewportSize({ width: 550, height: 680 });
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await candidate('Florentine painter and inventor').scrollIntoViewIfNeeded();
+    await candidate('Florentine painter and inventor').click();
+    assert.equal(await button('Link').isEnabled(), true);
     await screenshot('linked-text-compact.png');
     await page.setViewportSize({ width: 1440, height: 950 });
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -451,7 +454,9 @@ try {
     await query.fill('');
     await ime.send('Input.imeSetComposition', { text: 'Leon', selectionStart: 4, selectionEnd: 4 });
     await ime.send('Input.insertText', { text: 'Leonardo' });
-    await candidate('Florentine painter and inventor').waitFor();
+    // Phase I may have renamed the painter beyond the first canonical page.
+    // The archivist is the exact Phase II nominee and exists in both fixtures.
+    await candidate('Milanese archivist and witness').waitFor();
     await query.press('Enter');
     await scry.getByRole('button', { name: 'Link', exact: true }).waitFor();
     assert.equal(await source.textContent().then(text => text.includes('the donor and the recipient')), true);

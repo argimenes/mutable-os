@@ -126,6 +126,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const detail = button('Details', () => inspectSelection('detail'));
   const review = button('Review Completion…', () => inspectSelection('replacement'));
   const replace = button('Complete and Link', commitReplacement);
+  const selectedEntity = el('p', 'scry-coverage');
+  selectedEntity.hidden = true;
   const detailView = el('div', 'scry-detail');
   detailView.hidden = true;
   const replacementView = el('div', 'scry-replacement');
@@ -228,7 +230,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   buttons.append(cancel, create, detail, review, link, replace);
   replace.classList.add('scry-confirm');
   node.append(el('strong', 'scry-heading', 'Entity Linking Window'), selectedSource, sourceControls, field('Find Entity', query),
-    toolbar, command, coverage, list, paging, detailView, replacementView, recoveryView, draft, outcome, buttons);
+    toolbar, command, coverage, list, paging, selectedEntity, detailView, replacementView, recoveryView, draft, outcome, buttons);
 
   /** Update control eligibility from the active invocation and its same-Cabinet recovery.
    * Existing-Entity linking remains available while a detached operation is incomplete. */
@@ -259,6 +261,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     detailView.hidden = true;
     chosen = target;
     chosenLabel = label;
+    selectedEntity.hidden = !target;
+    selectedEntity.textContent = target ? `Selected Entity · ${label} · ${target.id.slice(-8)}` : '';
     recoveryTarget = undefined;
     for (const row of list.querySelectorAll('button')) row.setAttribute('aria-pressed', String(row.dataset.key === entityReferenceKey(target)));
     renderActions();
@@ -354,6 +358,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
         : `${isLive ? 'Opened Document' : 'Cabinet'} ${page.total === 1 ? 'match' : 'matches'}`;
       coverage.textContent = (page.total === undefined ? 'Coverage unavailable' : `${page.total} ${label}`) +
         (unavailable ? ` · Partial coverage (${unsupported} unsupported or unread references; ${page.unresolved ?? 0} unresolved Entities)` : '') +
+        (page.total !== undefined && page.rows.length < page.total ? ` · Showing ${page.rows.length} of ${page.total}` : '') +
         (isLive ? ' · Includes unsaved references' : '');
       const active = node.ownerDocument.activeElement;
       const focusKey = active instanceof HTMLElement && list.contains(active) ? active.dataset.key : undefined;
