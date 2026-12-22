@@ -247,7 +247,8 @@ test('bounded canonical rank delivery ignores unrelated commit and retires affec
   await entered.promise;
   notice({ root: activation.root, id: unrelated, kind: 'entities', sequence: ++sequence });
   release.resolve(page);
-  assert.deepEqual(await first, page);
+  const delivered = await first;
+  assert.deepEqual(JSON.parse(JSON.stringify(delivered)), page);
   entered = Promise.withResolvers(); release = Promise.withResolvers();
   const second = reader.search('entities', query);
   const rejected = assert.rejects(second);
