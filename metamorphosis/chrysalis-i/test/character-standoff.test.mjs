@@ -159,3 +159,33 @@ test('SharedBoundaryWork: a cluster crosses a TextBuffer leaf and typing never r
   assert.equal(current.characterAt(4096), 'e\u0301');
   assert.equal(fullReads, 2);
 });
+
+
+test('bounded header traversal visits at most its step and inspects only the sole segment', (t) => {
+  const resident = openDocument(t, newDocument('bounded', 'abc'));
+  const { semantics } = resident.authority;
+  for (let index = 0; index < 260; index++) {
+    semantics.dispatch({
+      kind: 'createProperty', owner: { kind: 'block', block: 'text' }, type: types.red,
+      value: String(index), segments: [{ block: 'text', anchor: range(0, 1) }],
+    }, resident.authority.revision);
+  }
+  const revision = resident.authority.revision;
+  const cursor = semantics.openHeaderTraversal(types.red, revision);
+  const first = cursor.next();
+  assert.equal(first.visited, 128);
+  assert.equal(first.rows.length, 128);
+  assert.equal(first.done, false);
+  assert.equal(semantics.inspectPropertyExtents(first.rows[0].id, revision).kind, 'single');
+  const second = cursor.next(100);
+  assert.equal(second.visited, 100);
+  assert.equal(second.rows.length, 100);
+  const last = cursor.next();
+  assert.equal(last.rows.length, 32);
+  assert.equal(last.done, true);
+  assert.equal(new Set([...first.rows, ...second.rows, ...last.rows].map(row => row.id)).size, 260);
+  cursor.close();
+  const retired = semantics.openHeaderTraversal(types.red, revision);
+  resident.authority.undo();
+  assert.throws(() => retired.next(), /revision|expired|closed/i);
+});

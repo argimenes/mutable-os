@@ -225,7 +225,37 @@ try {
     } finally { database.close(); }
   }
 
-  if (run !== '2') {
+  if (run === 'linked') {
+    // The stock failure is discriminating: a legitimate Name link must succeed
+    // first, then the new field must find its exact authored unsaved wording.
+    const before = await readFile(file);
+    await open('he waited');
+    await query.fill('Leonardo');
+    await candidate('Florentine painter and inventor').click();
+    await button('Link').click();
+    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    assert.deepEqual(await readFile(file), before);
+    await open('the painter');
+    await scry.getByLabel('Scope').selectOption('live');
+    const fields = await scry.getByLabel('Field', { exact: true }).locator('option').evaluateAll(options => options.map(option => option.value));
+    assert.ok(fields.includes('linked-text'), 'Linked Text field is missing after a successful actual Name Link');
+    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
+    await query.fill('he waited');
+    await candidate('Florentine painter and inventor').waitFor();
+    assert.equal(await scry.locator('.scry-source').textContent(), 'the painter');
+    await screenshot('linked-text-wide.png');
+    await candidate('Florentine painter and inventor').click();
+    await button('Link').click();
+    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    assert.equal(await source.textContent(), prose);
+    const saved = await save();
+    assert.equal(references(saved).length, 2);
+    assert.ok(references(saved).every(mark => mark.value.id === fixture.painter.id));
+    const savedToken = createHash('sha256').update(await readFile(file)).digest('hex');
+    assert.deepEqual(await indexedMembers(saved.owner, savedToken), [fixture.painter.id]);
+    results.linked = { unsaved: true, independentSource: true, savedToken };
+  }
+  if (run !== '2' && run !== 'linked') {
     const beforeClosed = requests.length;
     await select(source, 'the witness');
     await page.keyboard.press('End');
@@ -326,7 +356,7 @@ try {
       liveMembers: 2, pinnedSavedMembers: 1, savedToken, liveObservationPasses: 1, closedKnowledgeRequests: 0 };
   }
 
-  if (run !== '1') {
+  if (run !== '1' && run !== 'linked') {
     const wrapped = await open('the donor and the recipient together across a long sentence that wraps in this edition.');
     assert.ok(wrapped.lines > 1);
     await scry.getByText('0 Cabinet matches').waitFor();

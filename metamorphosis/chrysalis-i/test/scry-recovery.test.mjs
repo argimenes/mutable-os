@@ -160,3 +160,24 @@ test('canonical scope filters before pagination and binds continuation to the SQ
     db.close();
   }
 });
+
+
+test('canonical rank partition returns exact stored sort keys and rejects a changed observation', () => {
+  const db = new Database(':memory:');
+  try {
+    db.exec(`
+      CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,revision INTEGER,description TEXT,deletedUtc TEXT);
+      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
+      INSERT INTO Entity VALUES ('a','Alpha','alpha',NULL,0,'one',NULL), ('b','Beta','beta','Person',0,'two',NULL);
+    `);
+    const query = { connection: 'rank-reader', term: '', field: 'name', match: 'contains',
+      sort: 'type', members: ['a','b','missing'], limit: 100, rankOnly: true };
+    const ranks = canonicalEntityPage(db, query);
+    assert.deepEqual(ranks.ranks, [{ id: 'a', nameKey: 'alpha', kind: null }, { id: 'b', nameKey: 'beta', kind: 'Person' }]);
+    assert.equal(ranks.rows.length, 0);
+    assert.equal(ranks.unresolved, 1);
+    assert.ok(ranks.consistency);
+    db.prepare("UPDATE Entity SET nameKey='changed' WHERE guid='a'").run();
+    assert.throws(() => canonicalEntityPage(db, { ...query, consistency: ranks.consistency }), { code: 'changed' });
+  } finally { db.close(); }
+});
