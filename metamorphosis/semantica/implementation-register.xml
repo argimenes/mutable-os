@@ -133,6 +133,9 @@
         path="metamorphosis/verification/ler-recovery-i/design-commission.smp" fragment="LER-RECOVERY-I-002"/>
     <ref role="previous-design" revision="76fdb8e52df1306b22346170126083be629fa8f6" path="metamorphosis/verification/ler-recovery-i/design-review.md"/>
     <ref role="final-design-commission" revision="93ea9d541ed3bb01cca0e946cc9dbf77c4de97bf" path="metamorphosis/verification/ler-recovery-i/final-design-commission.smp" fragment="LER-RECOVERY-I-004"/>
+    <ref role="recovered-authorial-commission" revision="6e84554f53fd5f066e1b89544264eee3a00d158d" path="metamorphosis/verification/ler-recovery-i/retrieval-cache-economy-commission.smp" fragment="LER-RECOVERY-I-003-B"/>
+    <ref role="documentary-reconciliation" revision="6e84554f53fd5f066e1b89544264eee3a00d158d" path="metamorphosis/verification/ler-recovery-i/retrieval-cache-economy-reconciliation.md"/>
+    <ref role="collection-and-cache-review-control" revision="6e84554f53fd5f066e1b89544264eee3a00d158d" path="metamorphosis/constitution/human-legibility.md" fragment="collection-retrieval-and-cache-design-review"/>
     <ref role="approved-final-design" revision="93ea9d541ed3bb01cca0e946cc9dbf77c4de97bf" path="metamorphosis/verification/ler-recovery-i/final-design-review.md"/>
     <ref role="approved-qualification-plan" revision="93ea9d541ed3bb01cca0e946cc9dbf77c4de97bf" path="metamorphosis/verification/ler-recovery-i/final-qualification-plan.md"/>
     <related kind="deferred" id="DW-057" path="metamorphosis/semantica/deferred.md" fragment="dw-057-scry-source-and-reviewed-mentions"/>
