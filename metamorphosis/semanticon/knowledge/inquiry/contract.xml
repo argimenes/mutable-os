@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEMANTICON-INTEGRATION-I-013 structural transfer candidate.
+     Original active sources: revisions/semanticon-i-knowledge-lifetimes.xml, revisions/semanticon-i-semantic-realignment-i-residual.xml.
+     Glossary. Claim: ../../../ontology/glossary.md#concept-claim. Role: ../../../ontology/glossary.md#term-role.
+     Authority: ../../../verification/exegesis-i/facta-and-knowledge/acceptance.md.
+     Review: ../../../verification/semanticon-integration-i-013/integration-review.md. -->
+<revision id="SemanticonIKnowledgeInquiry" language="Semantica" version="0.3.1-experimental" baseline="e6b1d380e3364de22eb51b249975fbd088b07b91">
+  <assertion
+    id="PersistentSemanticInspection"
+    concerns="concept:ResourceOwnership concept:ApplicationSovereignty"
+    bearer="concept:CabinetKnowledgeAuthority"
+    modality="requirement">
+
+    <scope>
+      Read-only inspection of persistent Claims,
+      Traits, Relationships and related records.
+    </scope>
+
+    <when>
+      An authorised consumer requests a semantic
+      record or its associated participants,
+      qualifiers or endpoints.
+    </when>
+
+    <ensures>
+      Preserve canonical record identity, type,
+      revision, source namespace and available
+      attribution.
+    </ensures>
+
+    <ensures>
+      Preserve participant identities and roles,
+      qualifier semantics, relationship direction
+      and relevant authored values.
+    </ensures>
+
+    <ensures>
+      A Trait is interpreted according to the
+      existing canonical Knowledge model rather
+      than reconstructed from a presentation label.
+    </ensures>
+
+    <ensures>
+      Distinguish missing, retired, unavailable,
+      ambiguous and unqualified information.
+    </ensures>
+
+    <ensures>
+      A read does not create, modify or implicitly
+      repair canonical Knowledge records or
+      authored Documents.
+    </ensures>
+
+    <ensures>
+      Joined semantic results identify their
+      applicable read consistency boundary.
+      Bounded results disclose incomplete coverage.
+    </ensures>
+
+  </assertion>
+  <assertion id="RealignmentRoleAwareInquiry" concerns="concept:CabinetKnowledgeAuthority concept:ReadKnowledgeRecords concept:GraphGateway concept:SemanticCohesion" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement">
+    <scope>Explicit researcher inquiry over n-ary statements through normal admitted Knowledge capabilities.</scope>
+    <when>Search a literal expression, ask for a qualified Entity in a participant role, qualify a statement by context or characteristic, or combine such predicates.</when>
+    <ensures>Keep lexical discovery distinct from semantic inquiry. The latter applies qualified target identity and exact participant or qualifier role on the corresponding incidence. Independent constraints combine conjunctively; the same Entity may occur in both roles without conflation.</ensures>
+    <ensures>Preserve all statement identities, role-bearing participants, optional contexts, partial Time and distinct attributions through query and exact inspection; no label-only substitution or implicit mandatory date, witness or truth filter.</ensures>
+    <ensures>Results are bounded, ordered and paged under a declared scope; report completeness or continuation honestly. A successful empty result differs from missing capability, failure, stale or unavailable data. Use existing canonical queries and appropriate indexes; do not scan unrelated authored Documents.</ensures>
+  </assertion>
+</revision>

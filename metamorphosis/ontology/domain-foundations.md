@@ -78,7 +78,7 @@ A Trait is a kind of Claim that characterises a subject through a characteristic
 
 An author may deliberately associate independently identified documentary witnesses with the same identified Claim, or author distinct Claims expressing equivalent propositional content. Statement identity, intended attribution and association are independently authorial. Equivalence of expression or witness content alone supplies neither Claim identity nor permission to merge, duplicate, relink or retire independently authored records. Preserve each independently authored witness association and statement under its applicable authority.
 
-[Approved FQ1](../verification/exegesis-i/facta-and-knowledge/acceptance.md#fq1-statement-and-witness-identity) · [StatementAndTraitEpistemicHospitality](../semantica/revisions/semanticon-i-semantic-foundations-residual.xml#StatementAndTraitEpistemicHospitality) · [RealignmentClaimTraitAuthorship](../semantica/revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentClaimTraitAuthorship)
+[Approved FQ1](../verification/exegesis-i/facta-and-knowledge/acceptance.md#fq1-statement-and-witness-identity) · [StatementAndTraitEpistemicHospitality](../semanticon/knowledge/facta-and-roles/contract.xml#StatementAndTraitEpistemicHospitality) · [RealignmentClaimTraitAuthorship](../semanticon/knowledge/facta-and-roles/contract.xml#RealignmentClaimTraitAuthorship)
 
 <a id="fq2-typename-and-characterisation"></a>
 
@@ -86,7 +86,7 @@ An author may deliberately associate independently identified documentary witnes
 
 An Entity's explicitly chosen typename may express descriptive classification or an independently established structural kind required by an admitted capability. Where no applicable structural contract requires a typename, characterisation may be expressed through optional role-bearing statements without mandating intrinsic classification. A Trait remains an independently identified Claim with its intended characteristic, subject and optional context. Neither typename nor contextual Trait alone entails the other or an automatic Entity type change. Preserve existing meaningful typenames, applicable role admission and the author's intentional classification choices.
 
-[Approved FQ2](../verification/exegesis-i/facta-and-knowledge/acceptance.md#fq2-typename-and-characterisation) · [StatementAndTraitEpistemicHospitality](../semantica/revisions/semanticon-i-semantic-foundations-residual.xml#StatementAndTraitEpistemicHospitality) · [RealignmentClaimTraitAuthorship](../semantica/revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentClaimTraitAuthorship)
+[Approved FQ2](../verification/exegesis-i/facta-and-knowledge/acceptance.md#fq2-typename-and-characterisation) · [StatementAndTraitEpistemicHospitality](../semanticon/knowledge/facta-and-roles/contract.xml#StatementAndTraitEpistemicHospitality) · [RealignmentClaimTraitAuthorship](../semanticon/knowledge/facta-and-roles/contract.xml#RealignmentClaimTraitAuthorship)
 
 ## 5. From scholarly apparatus to citizen annotation
 

@@ -1,6 +1,6 @@
 # Instrument context and lifecycle · Discriminating scenarios
 
-The original [ContextMenu.RegistrationReplacement, Composition, ExactTarget, ProvisionalComposition and Retirement](../../../semantica/revisions/semanticon-i-context-menu-i-residual.xml) and [Realignment.LatestQueryAndCitation](../../../semantica/revisions/semanticon-i-semantic-realignment-i-residual.xml#Realignment.LatestQueryAndCitation) scenarios retain their exact authored meaning. The separately adopted [AnnotationDrawer](../../../semantica/revisions/annotation-editing-i.xml) scenarios retain their exact specialised scope. Paper journeys below compose these constraints with existing authority.
+The original [ContextMenu.RegistrationReplacement, Composition, ExactTarget, ProvisionalComposition and Retirement](../../../semantica/revisions/semanticon-i-context-menu-i-residual.xml) and [Realignment.LatestQueryAndCitation](../../../semantica/revisions/semanticon-i-semantic-realignment-i-013-residual.xml#Realignment.LatestQueryAndCitation) scenarios retain their exact authored meaning. The separately adopted [AnnotationDrawer](../../../semantica/revisions/annotation-editing-i.xml) scenarios retain their exact specialised scope. Paper journeys below compose these constraints with existing authority.
 
 ## Exact invocation versus local presentation
 

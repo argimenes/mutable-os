@@ -430,99 +430,7 @@
     <ensures>Refuse ordinary writable recovery when the coherence of the recovered state cannot be established through the admitted contract.</ensures>
     <ensures>Knowledge recovery does not establish recovery of native Document files.</ensures>
   </assertion>
-  <assertion id="QualifiedKnowledgeReferenceContinuity" concerns="concept:ResourceOwnership concept:DocumentIdentity" bearer="concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#QualifiedKnowledgeReferenceContinuity">
-    <scope>
-      Persistent Knowledge references in authored
-      Documents and their derived presentations.
-    </scope>
-    <when>
-      A reference is authored, resolved, saved,
-      reopened or encountered in another Cabinet.
-    </when>
-    <ensures>
-      Newly authored persistent references retain
-      sufficient durable qualification to identify
-      their intended canonical target independently
-      of the current activation or presentation.
-    </ensures>
-    <ensures>
-      Equal unqualified record identifiers do not
-      establish identity across distinct canonical
-      Knowledge namespaces.
-    </ensures>
-    <ensures>
-      A change of Cabinet context cannot silently
-      substitute a different canonical target.
-    </ensures>
-    <ensures>
-      Resolution, grouping, observation and navigation
-      preserve the applicable target qualification.
-    </ensures>
-    <ensures>
-      Preserve historical lexical identifiers and
-      source meaning. Unknown qualification remains
-      explicitly unresolved or ambiguous.
-    </ensures>
-    <ensures>
-      Unavailable resolution does not destroy or
-      reinterpret authored reference information.
-    </ensures>
-  </assertion>
-  <assertion id="ContinuousKnowledgeCapabilityEligibility" concerns="concept:ContinuousCabinetActivation concept:LifetimeScopedObservation" bearer="concept:CabinetKnowledgeAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#ContinuousKnowledgeCapabilityEligibility">
-    <scope>
-      Knowledge acquisitions, operations and
-      observations under one continuous activation.
-    </scope>
-    <when>
-      A Cabinet is withdrawn, replaced or reactivated,
-      including reuse of a prepared Cabinet object.
-    </when>
-    <ensures>
-      Capability eligibility belongs to its original
-      continuous activation and applicable grant.
-    </ensures>
-    <ensures>
-      Reactivation cannot revive a retired capability.
-    </ensures>
-    <ensures>
-      Pending acquisition and operation results
-      cannot enter a superseding activation.
-    </ensures>
-    <ensures>
-      Retain the distinction between refusal before
-      commitment, durable commitment and unavailable
-      acknowledgement.
-    </ensures>
-  </assertion>
-  <assertion id="UncertainMutationContinuity" concerns="concept:KnowledgeRecordWrite concept:ApplicationSovereignty" bearer="concept:Cardex concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#UncertainMutationContinuity">
-    <scope>
-      A submitted logical Knowledge mutation whose admission or committed outcome is unconfirmed to its originating CARDex consumer, within its existing Cabinet operation-outcome recovery contract.
-    </scope>
-    <when>
-      A submitted mutation loses eligible acknowledgement, its outcome otherwise remains unconfirmed, or the participant retries, navigates away from or retires that uncertain mutation interaction.
-    </when>
-    <ensures>
-      Equivalent retry preserves the original
-      logical operation identity and request.
-    </ensures>
-    <ensures>
-      Uncertainty is not represented as established
-      failure or established success.
-    </ensures>
-    <ensures>
-      A form transition or Application retirement
-      does not silently reinterpret an uncertain
-      operation as a new logical mutation.
-    </ensures>
-    <ensures>
-      Recovery, withdrawal and explicit abandonment
-      remain distinguishable.
-    </ensures>
-    <ensures>
-      Withholding or losing ordinary acknowledgement does not, by itself, establish refusal. Where applicable existing recovery is supported, preserve the meaningful original operation identity and request within its governing recovery lifetime while its outcome remains unconfirmed, distinguishing actual refusal, eligible confirmation, explicit abandonment and retirement of that recovery lifetime.
-    </ensures>
-  </assertion>
-  <assertion id="PersistentSemanticInspection" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#PersistentSemanticInspection">
+  <assertion id="PersistentSemanticInspection" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="../semanticon/knowledge/inquiry/contract.xml#PersistentSemanticInspection">
     <scope>
       Read-only inspection of persistent Claims,
       Traits, Relationships and related records.
@@ -562,7 +470,106 @@
       Bounded results disclose incomplete coverage.
     </ensures>
   </assertion>
-  <assertion id="ScholarlyKnowledgeResolution" concerns="concept:ScholarlyInspection concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#ScholarlyKnowledgeResolution">
+  <assertion id="RealignmentRoleAwareInquiry" concerns="concept:CabinetKnowledgeAuthority concept:ReadKnowledgeRecords concept:GraphGateway concept:SemanticCohesion" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="../semanticon/knowledge/inquiry/contract.xml#RealignmentRoleAwareInquiry">
+    <scope>Explicit researcher inquiry over n-ary statements through normal admitted Knowledge capabilities.</scope>
+    <when>Search a literal expression, ask for a qualified Entity in a participant role, qualify a statement by context or characteristic, or combine such predicates.</when>
+    <ensures>Keep lexical discovery distinct from semantic inquiry. The latter applies qualified target identity and exact participant or qualifier role on the corresponding incidence. Independent constraints combine conjunctively; the same Entity may occur in both roles without conflation.</ensures>
+    <ensures>Preserve all statement identities, role-bearing participants, optional contexts, partial Time and distinct attributions through query and exact inspection; no label-only substitution or implicit mandatory date, witness or truth filter.</ensures>
+    <ensures>Results are bounded, ordered and paged under a declared scope; report completeness or continuation honestly. A successful empty result differs from missing capability, failure, stale or unavailable data. Use existing canonical queries and appropriate indexes; do not scan unrelated authored Documents.</ensures>
+  </assertion>
+  <assertion id="QualifiedKnowledgeReferenceContinuity" concerns="concept:ResourceOwnership concept:DocumentIdentity" bearer="concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml#QualifiedKnowledgeReferenceContinuity">
+    <scope>
+      Persistent Knowledge references in authored
+      Documents and their derived presentations.
+    </scope>
+    <when>
+      A reference is authored, resolved, saved,
+      reopened or encountered in another Cabinet.
+    </when>
+    <ensures>
+      Newly authored persistent references retain
+      sufficient durable qualification to identify
+      their intended canonical target independently
+      of the current activation or presentation.
+    </ensures>
+    <ensures>
+      Equal unqualified record identifiers do not
+      establish identity across distinct canonical
+      Knowledge namespaces.
+    </ensures>
+    <ensures>
+      A change of Cabinet context cannot silently
+      substitute a different canonical target.
+    </ensures>
+    <ensures>
+      Resolution, grouping, observation and navigation
+      preserve the applicable target qualification.
+    </ensures>
+    <ensures>
+      Preserve historical lexical identifiers and
+      source meaning. Unknown qualification remains
+      explicitly unresolved or ambiguous.
+    </ensures>
+    <ensures>
+      Unavailable resolution does not destroy or
+      reinterpret authored reference information.
+    </ensures>
+  </assertion>
+  <assertion id="ContinuousKnowledgeCapabilityEligibility" concerns="concept:ContinuousCabinetActivation concept:LifetimeScopedObservation" bearer="concept:CabinetKnowledgeAuthority concept:CabinetPersistence" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml#ContinuousKnowledgeCapabilityEligibility">
+    <scope>
+      Knowledge acquisitions, operations and
+      observations under one continuous activation.
+    </scope>
+    <when>
+      A Cabinet is withdrawn, replaced or reactivated,
+      including reuse of a prepared Cabinet object.
+    </when>
+    <ensures>
+      Capability eligibility belongs to its original
+      continuous activation and applicable grant.
+    </ensures>
+    <ensures>
+      Reactivation cannot revive a retired capability.
+    </ensures>
+    <ensures>
+      Pending acquisition and operation results
+      cannot enter a superseding activation.
+    </ensures>
+    <ensures>
+      Retain the distinction between refusal before
+      commitment, durable commitment and unavailable
+      acknowledgement.
+    </ensures>
+  </assertion>
+  <assertion id="UncertainMutationContinuity" concerns="concept:KnowledgeRecordWrite concept:ApplicationSovereignty" bearer="concept:Cardex concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml#UncertainMutationContinuity">
+    <scope>
+      A submitted logical Knowledge mutation whose admission or committed outcome is unconfirmed to its originating CARDex consumer, within its existing Cabinet operation-outcome recovery contract.
+    </scope>
+    <when>
+      A submitted mutation loses eligible acknowledgement, its outcome otherwise remains unconfirmed, or the participant retries, navigates away from or retires that uncertain mutation interaction.
+    </when>
+    <ensures>
+      Equivalent retry preserves the original
+      logical operation identity and request.
+    </ensures>
+    <ensures>
+      Uncertainty is not represented as established
+      failure or established success.
+    </ensures>
+    <ensures>
+      A form transition or Application retirement
+      does not silently reinterpret an uncertain
+      operation as a new logical mutation.
+    </ensures>
+    <ensures>
+      Recovery, withdrawal and explicit abandonment
+      remain distinguishable.
+    </ensures>
+    <ensures>
+      Withholding or losing ordinary acknowledgement does not, by itself, establish refusal. Where applicable existing recovery is supported, preserve the meaningful original operation identity and request within its governing recovery lifetime while its outcome remains unconfirmed, distinguishing actual refusal, eligible confirmation, explicit abandonment and retirement of that recovery lifetime.
+    </ensures>
+  </assertion>
+  <assertion id="ScholarlyKnowledgeResolution" concerns="concept:ScholarlyInspection concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml#ScholarlyKnowledgeResolution">
     <scope>
       Inspection of authored scholarly references
       through persistent Knowledge capabilities.
@@ -590,7 +597,7 @@
       publish late results into another occurrence.
     </ensures>
   </assertion>
-  <assertion id="DiscoverableKnowledgeCapabilities" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:Cardex" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes.xml#DiscoverableKnowledgeCapabilities">
+  <assertion id="DiscoverableKnowledgeCapabilities" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:Cardex" modality="requirement" origin="revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml#DiscoverableKnowledgeCapabilities">
     <scope>
       Knowledge provider variation and independent
       Application consumption.
@@ -1409,24 +1416,31 @@
     <ensures>The Document is the sanction of its authored mark as a mark. Applicable graph representations may receive independently authored graph associations; such enrichment need not mutate the Document. A rebuildable representation is not equivalent to all graph knowledge.</ensures>
     <ensures>Preserve the established faithful-reference and Document referential-independence obligations; do not infer compulsory round-trip synchronisation, global consistency, or a universal graph-side deletion policy from dual residence.</ensures>
   </assertion>
-  <assertion id="HumanArchitecturalMandate" concerns="concept:ArchitecturalMandate concept:EarnedGenerality concept:TemporalOpportunity concept:ContingentDebt" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-foundations-residual.xml#HumanArchitecturalMandate">
-    <scope>Substantial inferred machinery and new cross-cutting obligations, especially authorisation, traceability, verification, provenance, synchronisation and replay.</scope>
-    <when>An AI contributor proposes an extensive engineering investment beyond established requirements.</when>
-    <ensures>Explain concrete necessity, assumptions, alternatives, proportionality, cost, risk of deferral and alignment with the project vision; obtain explicit human architect disposition before undertaking or mandating the work.</ensures>
-    <ensures>Distinguish new proposals from present defects and established obligations. Raise present security, correctness and integrity risks; preserve existing obligations, ordinary engineering judgement, and the separate explicit authorisation requirement for Provisional Realisation.</ensures>
-  </assertion>
-  <assertion id="DocumentContainerRepresentationalIndependence" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-foundations-residual.xml#DocumentContainerRepresentationalIndependence">
-    <scope>Conceptual interpretation of Documents, Blocks and representational transformations.</scope>
-    <when>A design depends on Documenthood, storage, Block identity or visual division.</when>
-    <ensures>A Document is an identifiable logical container constituted as a DocumentBlock, including an empty or memory-resident one; file persistence, a particular editor and a visual occurrence are not necessary to its meaning.</ensures>
-    <ensures>Distinguish authorial division from presentation division, meaningful continuity from identity in all respects, and an intentional transclusion binding from identical content. Do not infer universal identity rules or a mandate to realise every possible Block composition.</ensures>
-  </assertion>
-  <assertion id="StatementAndTraitEpistemicHospitality" concerns="concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-foundations-residual.xml#StatementAndTraitEpistemicHospitality">
+  <assertion id="StatementAndTraitEpistemicHospitality" concerns="concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="../semanticon/knowledge/facta-and-roles/contract.xml#StatementAndTraitEpistemicHospitality">
     <scope>Domain meaning and admission requirements for Claim and Trait statements.</scope>
     <when>A researcher authors or investigates graph knowledge, with or without a documentary witness.</when>
     <ensures>Claims are sovereign statements, whether true, mistaken, disputed, believed, deliberately false or fictional. Their existence does not depend on documentary witnesses, verified truth or consensus.</ensures>
     <ensures>Preserve role-bearing n-ary expression and the distinction between a Trait characterisation and a compulsory intrinsic classification. Rich attribution and evidence may be expressed but must not become universal scholarly obligations. Current structural admission and authority constraints still apply to the operations that own them.</ensures>
     <ensures>Do not infer a universal equivalence-deduplication policy or elimination of Entity typenames. Resolve consequential uncertainty with the human architect before adding obligations.</ensures>
+  </assertion>
+  <assertion id="RealignmentClaimTraitAuthorship" concerns="concept:KnowledgeRecordWrite concept:CabinetKnowledgeAuthority concept:AttributedTraitClaim concept:ActorIdentity" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="../semanticon/knowledge/facta-and-roles/contract.xml#RealignmentClaimTraitAuthorship">
+    <scope>Creation and revision of Claims and Traits through existing canonical graph writer contracts.</scope>
+    <when>An eligible Actor explicitly commits a draft with zero or more role-bearing participants and permitted qualifiers, or updates an existing statement.</when>
+    <ensures>Admit graph-first Claims without documentary witnesses, truth verdict, compulsory dates or historical speaker; retain actual structural validation. Traits remain identified statements with a subject and characteristic Concept according to the admitted structural contract, not intrinsic Entity classification. Preserve optional scholarly context and attribution.</ensures>
+    <ensures>Distinguish authoring Actor from the represented speaker or AccordingTo participant. Preserve separate identities for independently authored same-label or divergent assertions; preserve roles and qualifiers without flattening.</ensures>
+    <ensures>Use the canonical writer and existing revision/attribution/receipt contracts. Stale revision, refusal and indeterminate outcome do not become success. No implicit Document creation, evidence manufacture, auto-deduplication or source mutation.</ensures>
+  </assertion>
+  <assertion id="HumanArchitecturalMandate" concerns="concept:ArchitecturalMandate concept:EarnedGenerality concept:TemporalOpportunity concept:ContingentDebt" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-foundations-i-013-residual.xml#HumanArchitecturalMandate">
+    <scope>Substantial inferred machinery and new cross-cutting obligations, especially authorisation, traceability, verification, provenance, synchronisation and replay.</scope>
+    <when>An AI contributor proposes an extensive engineering investment beyond established requirements.</when>
+    <ensures>Explain concrete necessity, assumptions, alternatives, proportionality, cost, risk of deferral and alignment with the project vision; obtain explicit human architect disposition before undertaking or mandating the work.</ensures>
+    <ensures>Distinguish new proposals from present defects and established obligations. Raise present security, correctness and integrity risks; preserve existing obligations, ordinary engineering judgement, and the separate explicit authorisation requirement for Provisional Realisation.</ensures>
+  </assertion>
+  <assertion id="DocumentContainerRepresentationalIndependence" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-foundations-i-013-residual.xml#DocumentContainerRepresentationalIndependence">
+    <scope>Conceptual interpretation of Documents, Blocks and representational transformations.</scope>
+    <when>A design depends on Documenthood, storage, Block identity or visual division.</when>
+    <ensures>A Document is an identifiable logical container constituted as a DocumentBlock, including an empty or memory-resident one; file persistence, a particular editor and a visual occurrence are not necessary to its meaning.</ensures>
+    <ensures>Distinguish authorial division from presentation division, meaningful continuity from identity in all respects, and an intentional transclusion binding from identical content. Do not infer universal identity rules or a mandate to realise every possible Block composition.</ensures>
   </assertion>
   <assertion id="RealignmentIntentionalBlockBinding" concerns="concept:DocumentIdentity concept:ResourceOwnership concept:ConservationOfIdentity concept:ExtensionFirstConstruction" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:ExtensionConstruction" modality="requirement" origin="../semanticon/blocks/source-bindings/contract.xml#RealignmentIntentionalBlockBinding">
     <scope>A supported live TextBlock/subtree binding authored inside a second receiving composition in the same Cabinet.</scope>
@@ -1594,87 +1608,73 @@
       into ordinary text editing.
     </ensures>
   </assertion>
-  <assertion id="RealignmentIndependentDomainExistence" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentIndependentDomainExistence">
+  <assertion id="RealignmentIndependentDomainExistence" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentIndependentDomainExistence">
     <scope>Independent Graph Knowledge, authored Documents and the semantic references between them.</scope>
     <when>Create a statement directly or via annotation; add, change or withdraw a textual witness; remove a Document; or retire a Graph referent.</when>
     <ensures>Independent Graph Knowledge retains its identity, semantic content, attribution and graph-owned revision unless changed by a separately authorised Graph operation. Creation through an annotation confers no Document lifecycle authority over the created Knowledge.</ensures>
     <ensures>A Document operation may withdraw its own authored reference and associated derived membership. It does not implicitly delete the referenced Claim, Trait, Relationship, Entity or graph-only enrichment, including when the last witness disappears.</ensures>
     <ensures>Graph mutation does not author a Document change. A recognised mark with a missing, retired or unavailable target remains valid, editable and saveable; existing diagnostics distinguish the states. Faithful selection is still required at explicit authoring.</ensures>
   </assertion>
-  <assertion id="RealignmentProjectionEnrichmentConservation" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection concept:ResourceOwnership" bearer="concept:CabinetKnowledgeAuthority concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentProjectionEnrichmentConservation">
+  <assertion id="RealignmentProjectionEnrichmentConservation" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:DocumentMentionProjection concept:ResourceOwnership" bearer="concept:CabinetKnowledgeAuthority concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentProjectionEnrichmentConservation">
     <scope>Maintenance of actually admitted Document-derived Graph or mention projections with independently authored graph enrichment.</scope>
     <when>A mark changes extent, is withdrawn, becomes unavailable or its reconstructable projection is rebuilt.</when>
     <ensures>Distinguish source-authored mark, derived representation and independent enrichment by authority and identity. Derived maintenance does not overwrite or cascade-delete independent Graph information. Rebuilds preserve graph-owned knowledge and relationships.</ensures>
     <ensures>Pure reconstructable membership may be removed or rebuilt by its owner. Preserve enriched graph-side source identity and graph-owned information when the authored occurrence is withdrawn. Distinguish withdrawn or unresolved association from current authored occurrence and from verified deletion. An independently authored quotation may survive withdrawal of its present anchor. Current navigation requires an admitted exact witness; never fabricate or silently re-anchor one. If no admitted non-destructive maintenance path exists, refuse the destructive cleanup alone; ordinary Document mutation and Save remain independent.</ensures>
     <ensures>No compulsory bidirectional synchronisation, global consistency, cross-store transaction, or new projection machinery is inferred.</ensures>
   </assertion>
-  <assertion id="RealignmentRoleAwareInquiry" concerns="concept:CabinetKnowledgeAuthority concept:ReadKnowledgeRecords concept:GraphGateway concept:SemanticCohesion" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentRoleAwareInquiry">
-    <scope>Explicit researcher inquiry over n-ary statements through normal admitted Knowledge capabilities.</scope>
-    <when>Search a literal expression, ask for a qualified Entity in a participant role, qualify a statement by context or characteristic, or combine such predicates.</when>
-    <ensures>Keep lexical discovery distinct from semantic inquiry. The latter applies qualified target identity and exact participant or qualifier role on the corresponding incidence. Independent constraints combine conjunctively; the same Entity may occur in both roles without conflation.</ensures>
-    <ensures>Preserve all statement identities, role-bearing participants, optional contexts, partial Time and distinct attributions through query and exact inspection; no label-only substitution or implicit mandatory date, witness or truth filter.</ensures>
-    <ensures>Results are bounded, ordered and paged under a declared scope; report completeness or continuation honestly. A successful empty result differs from missing capability, failure, stale or unavailable data. Use existing canonical queries and appropriate indexes; do not scan unrelated authored Documents.</ensures>
-  </assertion>
-  <assertion id="RealignmentInquiryInstrumentAccess" concerns="concept:ApplicationSovereignty concept:GraphGateway concept:ReadKnowledgeRecords concept:OccurrencePresentation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentInquiryInstrumentAccess">
+  <assertion id="RealignmentInquiryInstrumentAccess" concerns="concept:ApplicationSovereignty concept:GraphGateway concept:ReadKnowledgeRecords concept:OccurrencePresentation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentInquiryInstrumentAccess">
     <scope>Normal researcher entry points for explicit role inquiry, exact Claim inspection and inverse navigation.</scope>
     <when>Select an Entity/Concept, specify a role or qualifier, explicitly run or revise a query, select a result or navigate from an incidence.</when>
     <ensures>Expose role-aware inquiry and exact identity through a registered instrument and existing admitted Graph port. Show query scope, roles, distinct participants and qualifiers and optional evidence; do not require the participant name to occur in the expression.</ensures>
     <ensures>An instrument may be separate from CARDex. A lexical list need not become a universal search shell. Inspection, navigation and filter changes do not grant writer authority or perform canonical mutations.</ensures>
     <ensures>Only the current eligible query or exact selection may establish the current projection. Retire stale results on changed authority; preserve independent peers, bounded explicit refresh and applicable focus.</ensures>
   </assertion>
-  <assertion id="RealignmentClaimTraitAuthorship" concerns="concept:KnowledgeRecordWrite concept:CabinetKnowledgeAuthority concept:AttributedTraitClaim concept:ActorIdentity" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentClaimTraitAuthorship">
-    <scope>Creation and revision of Claims and Traits through existing canonical graph writer contracts.</scope>
-    <when>An eligible Actor explicitly commits a draft with zero or more role-bearing participants and permitted qualifiers, or updates an existing statement.</when>
-    <ensures>Admit graph-first Claims without documentary witnesses, truth verdict, compulsory dates or historical speaker; retain actual structural validation. Traits remain identified statements with a subject and characteristic Concept according to the admitted structural contract, not intrinsic Entity classification. Preserve optional scholarly context and attribution.</ensures>
-    <ensures>Distinguish authoring Actor from the represented speaker or AccordingTo participant. Preserve separate identities for independently authored same-label or divergent assertions; preserve roles and qualifiers without flattening.</ensures>
-    <ensures>Use the canonical writer and existing revision/attribution/receipt contracts. Stale revision, refusal and indeterminate outcome do not become success. No implicit Document creation, evidence manufacture, auto-deduplication or source mutation.</ensures>
-  </assertion>
-  <assertion id="RealignmentDraftCommandBoundary" concerns="concept:ApplicationSovereignty concept:KnowledgeRecordWrite concept:CommittedOutcomeIntegrity concept:ServiceCapabilityAcquisition" bearer="concept:Application concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentDraftCommandBoundary">
+  <assertion id="RealignmentDraftCommandBoundary" concerns="concept:ApplicationSovereignty concept:KnowledgeRecordWrite concept:CommittedOutcomeIntegrity concept:ServiceCapabilityAcquisition" bearer="concept:Application concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentDraftCommandBoundary">
     <scope>Claim/Trait draft, explicit authoring command and acknowledgement.</scope>
     <when>Edit draft fields, select an Entity, cancel, commit, retire a capability during an operation, or recover its outcome.</when>
     <ensures>Draft, inspection, query and preview are non-authoritative. Only a live explicit native command can author graph Knowledge. Capture the intended targets, exact Cabinet, Actor and revision; reject substituted targets and stale/retired authority.</ensures>
     <ensures>Keep draft errors and uncertain outcomes separate from committed outcomes; an equivalent retry or recovery follows existing receipt rules. A late acknowledgement never authors again, revives an expired grant or overwrites a newer draft. Preserve independent peers.</ensures>
   </assertion>
-  <assertion id="RealignmentAssociationCitationIdentity" concerns="concept:ConservationOfIdentity concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentAssociationCitationIdentity">
+  <assertion id="RealignmentAssociationCitationIdentity" concerns="concept:ConservationOfIdentity concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension" bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentAssociationCitationIdentity">
     <scope>Exact citations to identified directional associations, including qualified imported MetaRelation assertions and canonical Relationships.</scope>
     <when>Inspect or select an association, interpret a legacy reference, or rename an endpoint or change its display projection.</when>
     <ensures>The reference denotes the selected association identity in its governing authority and family, not a participant, label or endpoint pair. Preserve direction and role-bearing endpoints; two associations with the same endpoints/type but distinct identities remain distinct.</ensures>
     <ensures>Admit a historical RelationAssertion by explicit proven mapping from its legacy namespace and retained GUID/role evidence. Do not silently equate it with a simple Relationship row or generic Entity merely because identifiers or labels match. No universal addressing requirement is inferred.</ensures>
     <ensures>Ordinary recognised native references do not require historical proof for routine display. Legacy qualification determines the meaning of the imported representation, not the validity of every Document reference.</ensures>
   </assertion>
-  <assertion id="RealignmentRelationshipMarkAdmission" concerns="concept:ScholarlyMediaExtension concept:DocumentSemanticAuthoring concept:DocumentIdentity" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentRelationshipMarkAdmission">
+  <assertion id="RealignmentRelationshipMarkAdmission" concerns="concept:ScholarlyMediaExtension concept:DocumentSemanticAuthoring concept:DocumentIdentity" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentRelationshipMarkAdmission">
     <scope>Native relationship-reference extension and narrow conversion of admitted portable Codex relationship marks.</scope>
     <when>Open the W09 portable .ink, adopt it, save/reopen, change text around the mark, or encounter an unrelated unsupported mark.</when>
     <ensures>Admit the supported relationship-reference family through an extension-owned registration. Preserve mark identity, intended referent, metadata, range semantics and overlapping neighbours across lossless conversion and native edit history. Preserve the source according to the existing media contract.</ensures>
     <ensures>Retain safe refusal for genuinely unsupported representations. A recognised reference to an absent graph target is not an unsupported format and does not block native editing or persistence. No unrelated conversion relaxation or core domain-specific branch.</ensures>
   </assertion>
-  <assertion id="RealignmentRelationshipMarkAuthorship" concerns="concept:DocumentSemanticAuthoring concept:CabinetKnowledgeAuthority concept:ApplicationSovereignty" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority concept:Application" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentRelationshipMarkAuthorship">
+  <assertion id="RealignmentRelationshipMarkAuthorship" concerns="concept:DocumentSemanticAuthoring concept:CabinetKnowledgeAuthority concept:ApplicationSovereignty" bearer="concept:ScholarlyMediaExtension concept:DocumentSessionAuthority concept:Application" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentRelationshipMarkAuthorship">
     <scope>Explicit authoring, reassignment, navigation and diagnostics for a recognised Relationship citation.</scope>
     <when>Select an exact association and a live text capture, confirm a mark or reassign it, undo or redo the mark, or navigate between text and Knowledge.</when>
     <ensures>Use the existing scoped capture and native Document writer to record the exact selected association identity and intended extent. Refuse superseded selection, wrong scope, ineligible authoring and ambiguous target. Reading, previewing, selecting and cancellation do not author marks.</ensures>
     <ensures>Citation does not author or modify the association. Subsequent absence, retirement or unavailability does not rewrite the mark. Undo and redo affect only the admitted Document command; independent graph Knowledge remains intact.</ensures>
     <ensures>Return to an exact textual occurrence through an existing admitted projection where available; do not manufacture witness or navigation results.</ensures>
   </assertion>
-  <assertion id="RealignmentSharedBlockEditAuthority" concerns="concept:DocumentSessionAuthority concept:SharedDocumentSession concept:ResourceOwnership concept:DocumentSemanticAuthoring" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:OccurrencePresentation" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentSharedBlockEditAuthority">
+  <assertion id="RealignmentSharedBlockEditAuthority" concerns="concept:DocumentSessionAuthority concept:SharedDocumentSession concept:ResourceOwnership concept:DocumentSemanticAuthoring" bearer="concept:DocumentSessionAuthority concept:DocumentGateway concept:OccurrencePresentation" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentSharedBlockEditAuthority">
     <scope>Authorised editing through separately mounted occurrences of one supported source Block/subtree.</scope>
     <when>Edit source text, descendants or authored Standoff; edit through a bound occurrence; retire one view; or alter receiving context.</when>
     <ensures>Every shared content mutation goes through the one eligible source writer and history, with normal attribution, revalidation and acknowledgement. A receiver cannot write source merely by owning a placement. The source edit propagates to eligible bound views by existing coherence cadence; a contextual change changes only its receiver.</ensures>
     <ensures>Cells, geometry, selection, focus, transient properties and view disposal remain occurrence-local. Neither incidental mount nor closure creates, removes or transfers an authored binding or canonical ownership.</ensures>
     <ensures>Preserve independent views, graph-reference values, source Undo/Redo and unrelated work bounds. No mirrored authoring command, global scan or mandatory Knowledge retrieval.</ensures>
   </assertion>
-  <assertion id="RealignmentSemantexAuthorityFidelity" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty concept:SemanticCohesion concept:ComputationalCoherence" bearer="concept:Application concept:OccurrencePresentation concept:ExtensionConstruction" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentSemantexAuthorityFidelity">
+  <assertion id="RealignmentSemantexAuthorityFidelity" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty concept:SemanticCohesion concept:ComputationalCoherence" bearer="concept:Application concept:OccurrencePresentation concept:ExtensionConstruction" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentSemantexAuthorityFidelity">
     <scope>Experimental generated views for realignment, actual registered typed components, controllers and adapters, and separately qualified stock product routes.</scope>
     <when>Compile, mount, read, edit a draft, explicitly invoke a command, retire the instance or add a compatible registered adapter.</when>
     <ensures>Use existing static Semantex syntax, declared typed bindings, ordinary readable SolidJS and deterministic trace. Components own presentation; controllers own local state and explicit command intent; actual admitted ports own authority. Markup, reads and observations grant no mutation permission.</ensures>
     <ensures>Reuse existing scoped read/observation primitives without new grammar or domain branches. No duplicated orchestration or fictitious adapter/anchor. Candidate trace and passing compiler do not prove runtime authority. Keep production Semantex experimental unless separately accepted; the normal product must actually recover the authorised activity.</ensures>
   </assertion>
-  <assertion id="RealignmentBoundedWorkPreservation" concerns="concept:ComputationalCoherence concept:DemandProportionalComputation concept:ConservationOfSemanticGranularity concept:FrameCoordinator" bearer="concept:FlintApplication concept:Application concept:OccurrencePresentation concept:GraphGateway concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentBoundedWorkPreservation">
+  <assertion id="RealignmentBoundedWorkPreservation" concerns="concept:ComputationalCoherence concept:DemandProportionalComputation concept:ConservationOfSemanticGranularity concept:FrameCoordinator" bearer="concept:FlintApplication concept:Application concept:OccurrencePresentation concept:GraphGateway concept:DocumentSessionAuthority" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentBoundedWorkPreservation">
     <scope>Ordinary editing, role inquiry, explicit semantic operations and propagation of a changed shared Block.</scope>
     <when>Type unrelated text, change one binding or source Block, explicitly query, or retire an independent view.</when>
     <ensures>Preserve existing zero unrelated Knowledge requests, snapshots and unrelated collection mutations on the matched ordinary Flint workload. No per-keystroke unrelated global traversal, graph writes or sync. Localized changes use available exact deltas, frame coordination and identity-preserving rendering.</ensures>
     <ensures>Bound semantic query results and work by admitted demand; measure increasing unrelated corpus and independent occurrence workloads, count graph requests, snapshots, row visits and DOM changes. Report genuine parity gaps; do not hide pre-existing close-pane adverse evidence.</ensures>
   </assertion>
-  <assertion id="RealignmentEvidenceDiscipline" concerns="concept:SemanticTriangulation concept:ArchitecturalMandate concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentEvidenceDiscipline">
+  <assertion id="RealignmentEvidenceDiscipline" concerns="concept:SemanticTriangulation concept:ArchitecturalMandate concept:ApplicationSovereignty" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentEvidenceDiscipline">
     <scope>Each scoped implementation slice and its claimed semantic realignment.</scope>
     <when>A historical/current discrepancy is identified, a repair is authorised, a scenario is designed, code is translated or evidence is claimed.</when>
     <ensures>Compare complementary witnesses and locate the first proven contemporary discrepancy; distinguish conservation, deliberate evolution, omission, conflation and accretion. Do not mechanically reproduce historical code or substitute archaeology for repair.</ensures>

@@ -16,7 +16,9 @@
   <adopt path="../semanticon/persistence/saved-source-index/contract.xml" />
   <adopt path="../semanticon/persistence/cabinet-storage/contract.xml" />
   <!-- EXEGESIS-I-006 supersedes CoherentKnowledgeRecoveryPoint; EXEGESIS-I-004 UncertainMutationContinuity remains exact. Both earlier revisions and historical witnesses remain intact. -->
-  <adopt path="revisions/semanticon-i-knowledge-lifetimes.xml" />
+  <!-- SEMANTICON-INTEGRATION-I-013 exact Facta and Knowledge Inquiry transfers. Preserve prior residuals and historical sources. -->
+  <adopt path="../semanticon/knowledge/inquiry/contract.xml" />
+  <adopt path="revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml" />
   <adopt path="revisions/identification-i.xml" />
   <adopt path="revisions/emergence-iia.xml" />
   <adopt path="revisions/emergence-iib.xml" />
@@ -31,11 +33,12 @@
   <adopt path="revisions/semantic-triangulation.xml" />
   <!-- SEMANTICON-INTEGRATION-I-007: transfer selected exact editor declarations; retain remaining assertions and scenarios in a successor. -->
   <adopt path="../semanticon/editor/standoff/contract.xml" />
-  <adopt path="revisions/semanticon-i-semantic-foundations-residual.xml" />
+  <adopt path="../semanticon/knowledge/facta-and-roles/contract.xml" />
+  <adopt path="revisions/semanticon-i-semantic-foundations-i-013-residual.xml" />
   <!-- SEMANTICON-INTEGRATION-I-011 exact transfers and independently retained residuals. Original revisions remain historic evidence. -->
   <adopt path="../semanticon/blocks/source-bindings/contract.xml" />
   <adopt path="../semanticon/instruments/context-and-lifecycle/contract.xml" />
-  <adopt path="revisions/semanticon-i-semantic-realignment-i-residual.xml" />
+  <adopt path="revisions/semanticon-i-semantic-realignment-i-013-residual.xml" />
   <adopt path="revisions/semantic-realignment-i-completion.xml" />
   <adopt path="revisions/cardex-standoff-i.xml" />
   <adopt path="revisions/cardex-standoff-i-final-qualification.xml" />

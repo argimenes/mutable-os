@@ -42,8 +42,8 @@ The following links resolve the current candidate's assertion IDs to actual acti
 | assertion:OccurrenceTypography | [Governing or provenance source](../../semanticon/presentation/occurrences-and-projection/contract.xml#OccurrenceTypography) |
 | assertion:PendingAbortRetention | [Governing or provenance source](../../semanticon/workspace/resource-routes/contract.xml#PendingAbortRetention) |
 | assertion:QualifiedChangeGranularity | [Governing or provenance source](../revisions/conservation-and-temporal-opportunity.xml#QualifiedChangeGranularity) |
-| assertion:RealignmentProjectionEnrichmentConservation | [Governing or provenance source](../revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentProjectionEnrichmentConservation) |
-| assertion:RealignmentSharedBlockEditAuthority | [Governing or provenance source](../revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentSharedBlockEditAuthority) |
+| assertion:RealignmentProjectionEnrichmentConservation | [Governing or provenance source](../revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentProjectionEnrichmentConservation) |
+| assertion:RealignmentSharedBlockEditAuthority | [Governing or provenance source](../revisions/semanticon-i-semantic-realignment-i-013-residual.xml#RealignmentSharedBlockEditAuthority) |
 | assertion:ReserveBeforeIO | [Governing or provenance source](../../semanticon/workspace/resource-routes/contract.xml#ReserveBeforeIO) |
 | assertion:RestoreRevalidation | [Governing or provenance source](../../semanticon/workspace/resource-routes/contract.xml#RestoreRevalidation) |
 | assertion:SavedEntityCorpusDiscovery | [Governing or provenance source](../../semanticon/persistence/saved-source-index/contract.xml#SavedEntityCorpusDiscovery) |
