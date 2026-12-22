@@ -284,6 +284,11 @@ try {
     await scry.getByLabel('Boundary unit').selectOption('grapheme');
     await button('Move end previous').click();
     assert.equal(await scry.locator('.scry-source').textContent(), 'he');
+    const beforeBlank = requests.filter(op => op === 'knowledge-search').length;
+    await query.fill('');
+    await scry.getByText('Enter words to search Cabinet Entities.').waitFor();
+    await pause(40);
+    assert.equal(requests.filter(op => op === 'knowledge-search').length, beforeBlank);
     await query.fill('Leonardo');
     await candidate('Florentine painter and inventor').click();
     await button('Link').click();
@@ -359,7 +364,19 @@ try {
     assert.deepEqual(savedPhrases.sort(), ['he', 'he', 'the painter']);
     const savedToken = createHash('sha256').update(await readFile(file)).digest('hex');
     assert.deepEqual(await indexedMembers(saved.owner, savedToken), [fixture.painter.id, fixture.archivist.id].sort());
-    results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
+    await button('Split view', flint).click();
+    const occurrences = flint.locator('.folio:visible [data-block="' + fixture.block + '"] .flow');
+    await page.waitForFunction(count => document.querySelectorAll('.folio:not([hidden]) [data-block] .flow').length >= count, 2);
+    assert.ok(await occurrences.count() >= 2);
+    await open('the painter');
+    await scry.getByLabel('Scope').selectOption('live');
+    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
+    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await query.fill('he');
+    await scry.getByText('2 Opened Document matches', { exact: false }).waitFor();
+    assert.equal(await scry.getByText('Linked Text · 1 matching range', { exact: true }).count(), 2);
+    await cancel();
+    results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
   if (run !== '2' && run !== 'linked' && run !== 'large') {
     const beforeClosed = requests.length;
