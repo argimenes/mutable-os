@@ -364,7 +364,8 @@ try {
     assert.deepEqual(savedPhrases.sort(), ['he', 'he', 'the painter']);
     const savedToken = createHash('sha256').update(await readFile(file)).digest('hex');
     assert.deepEqual(await indexedMembers(saved.owner, savedToken), [fixture.painter.id, fixture.archivist.id].sort());
-    await button('Split view', flint).click();
+    await flint.getByText('Split view', { exact: true }).click();
+    await button('Split side by side', flint).click();
     const occurrences = flint.locator('.folio:visible [data-block="' + fixture.block + '"] .flow');
     await page.waitForFunction(count => document.querySelectorAll('.folio:not([hidden]) [data-block] .flow').length >= count, 2);
     assert.ok(await occurrences.count() >= 2);
