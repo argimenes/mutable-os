@@ -439,7 +439,7 @@
   <file path="chrysalis-i/mutable/providers/scry-input.mts" realisationBlob="8f377ffa87c6c56ba1f7f191c9859d3f92e08fb2" executableSourceSha256="74bb7911752f11f5b619eeb82fa2743f9df2e98239a8cda15b5cff9920a812a9">
     <locator ref="anchor:scry.install-input-provider" annotationLine="22" followingLine="23" />
   </file>
-  <file path="chrysalis-i/mutable/providers/scry-link-text.mts" realisationBlob="8a863374f961221ed6f60cc75b8ec840addeff63" executableSourceSha256="540b9551f1071355b0b702fad40bc839b44132d4a42d50ae0bac5b980f3a14b0">
+  <file path="chrysalis-i/mutable/providers/scry-link-text.mts" realisationBlob="74f8a0e677b347e8785e5d266b67d7fdc50afed0" executableSourceSha256="a3dd3e92313b45fd13446731ff68c3465fe61c47958a0def0aeb12d5103f159b">
     <locator ref="anchor:scry.observe-live-linked-wording" annotationLine="40" followingLine="41" />
   </file>
   <file path="chrysalis-i/mutable/reference-interpretation-ui.mjs" realisationBlob="97d5c7aca823616e1b3390ac6d7a59f2ff9fd3d8" executableSourceSha256="8805579fcb9b1d823b756f8087f101dc3987931a1778dc65a805d7fb97f5f779">

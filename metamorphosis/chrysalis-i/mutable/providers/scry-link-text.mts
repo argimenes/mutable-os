@@ -43,7 +43,7 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
   const revision = lease.revision;
   let membership: Promise<Membership> | undefined;
   let extentObservation: Promise<ExtentObservation> | undefined;
-  const wordingCache = new Map<number, Wording & { charge: number }>();
+  const wordingCache = new Map<string, Wording & { charge: number }>();
   let retainedBytes = 0;
   /** One full-range read owns temporary text even across cooperative yields. */
   let wordingRead: Promise<Wording> | undefined;
@@ -146,11 +146,14 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
    * A single unusually long extent can still allocate a large temporary image. */
   async function materialiseWording(extent: LinkedExtent, interest: AbortSignal): Promise<Wording> {
     requireCurrent(interest);
-    const hit = wordingCache.get(extent.property);
+    // Within this captured owner/revision, coincident exact ranges share
+    // wording while their independent Property/Segment evidence stays distinct.
+    const rangeKey = JSON.stringify([extent.block, extent.start, extent.end]);
+    const hit = wordingCache.get(rangeKey);
     if (hit) {
       work.cacheHits++;
-      wordingCache.delete(extent.property);
-      wordingCache.set(extent.property, hit);
+      wordingCache.delete(rangeKey);
+      wordingCache.set(rangeKey, hit);
       return hit;
     }
     work.cacheMisses++;
@@ -173,19 +176,19 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
     const normalized = original.normalize('NFKC').toLowerCase();
     work.maxOriginalUnits = Math.max(work.maxOriginalUnits, original.length);
     work.maxNormalizedUnits = Math.max(work.maxNormalizedUnits, normalized.length);
-    const charge = 2 * (original.length + normalized.length) + 96;
+    const charge = 2 * (original.length + normalized.length + rangeKey.length) + 96;
     if (charge <= wordingBudgetBytes) {
       // A replacement of an existing cache entry can only happen via
       // independent query progress; account for the actual installed entry.
-      const old = wordingCache.get(extent.property);
-      if (old) { retainedBytes -= old.charge; wordingCache.delete(extent.property); }
+      const old = wordingCache.get(rangeKey);
+      if (old) { retainedBytes -= old.charge; wordingCache.delete(rangeKey); }
       while (retainedBytes + charge > wordingBudgetBytes) {
         const oldest = wordingCache.keys().next().value!;
         retainedBytes -= wordingCache.get(oldest)!.charge;
         wordingCache.delete(oldest);
         work.evictions++;
       }
-      wordingCache.set(extent.property, { original, normalized, charge });
+      wordingCache.set(rangeKey, { original, normalized, charge });
       retainedBytes += charge;
     }
     return { original, normalized };

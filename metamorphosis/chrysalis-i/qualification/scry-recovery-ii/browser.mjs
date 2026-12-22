@@ -52,6 +52,8 @@ async function seed() {
     fields: { name, type, description },
   }, () => {}, grant).record;
   let painter, archivist, botanist;
+  const cabinetId = graph.cabinet;
+  const largeTargets = [];
   try {
     painter = make('Leonardo', 'Person', 'Florentine painter and inventor');
     archivist = make('Leonardo', 'Person', 'Milanese archivist and witness');
@@ -66,12 +68,29 @@ async function seed() {
   try {
     db.prepare('INSERT INTO EntityAlias(guid,entityGuid,alias,aliasKey,origin) VALUES (?,?,?,?,?)')
       .run(crypto.randomUUID(), painter.id, 'Léonard', 'léonard', 'imported');
+    if (run === 'large') {
+      // Disposable qualification fixture only: create distinct canonical
+      // records in one transaction before opening the actual host.
+      const insert = db.prepare('INSERT INTO Entity(guid,name,nameKey,typename) VALUES(?,?,?,?)');
+      db.transaction(() => {
+        for (let index = 1; index <= 2101; index++) {
+          const id = crypto.randomUUID();
+          const name = 'Bulk entity ' + String(index).padStart(4, '0');
+          insert.run(id, name, name.toLowerCase(), 'Person');
+          largeTargets.push({ cabinet: cabinetId, namespace: 'mutable/cabinet-knowledge@1', family: 'entities', id });
+        }
+      })();
+    }
   } finally { db.close(); }
 
   const repository = createResolver({ ...mediaServices(), storage: await localFolder(cabinet) });
   const edition = await repository.create(filename, { text: prose });
   const peer = await repository.create('Peer.ink', { text: peerText });
   const block = edition.first.id, peerBlock = peer.first.id;
+  for (const value of largeTargets) edition.semantics.dispatch({
+    kind: 'createProperty', owner: { kind: 'document' }, type: editionProperties.entityReference, value,
+    segments: [{ block, anchor: { kind: 'range', start: 0, end: 'Correspondence'.length } }],
+  }, edition.revision);
   await edition.save();
   await peer.save();
   edition.close();
@@ -230,6 +249,30 @@ try {
     } finally { database.close(); }
   }
 
+  if (run === 'large') {
+    await open('the painter');
+    const started = performance.now();
+    await scry.getByLabel('Scope').selectOption('live');
+    await query.fill('');
+    await scry.getByText('2101 Opened Document Entities', { exact: false }).waitFor();
+    await candidate('Bulk entity 0001').waitFor();
+    await button('Next page').click();
+    await candidate('Bulk entity 0021').waitFor();
+    await button('Previous page').click();
+    await candidate('Bulk entity 0001').waitFor();
+    const blankMs = performance.now() - started;
+    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
+    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await query.fill('Correspondence');
+    await scry.getByText('2101 Opened Document matches', { exact: false }).waitFor();
+    assert.ok(memberReads.every(read => read.keys <= 100));
+    assert.equal(await page.evaluate(() => window.scryHeaderPasses), 1);
+    results.large = { blankMs, total: 2101, physicalRequests: memberReads.length,
+      maxMembers: Math.max(...memberReads.map(read => read.keys)),
+      maxBytes: Math.max(...memberReads.map(read => read.bytes)), nativeAcquisitions: 1 };
+    await screenshot('large-live-membership.png');
+    await cancel();
+  }
   if (run === 'linked') {
     // The stock failure is discriminating: a legitimate Name link must succeed
     // first, then the new field must find its exact authored unsaved wording.
@@ -318,7 +361,7 @@ try {
     assert.deepEqual(await indexedMembers(saved.owner, savedToken), [fixture.painter.id, fixture.archivist.id].sort());
     results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
-  if (run !== '2' && run !== 'linked') {
+  if (run !== '2' && run !== 'linked' && run !== 'large') {
     const beforeClosed = requests.length;
     await select(source, 'the witness');
     await page.keyboard.press('End');
@@ -419,7 +462,7 @@ try {
       liveMembers: 2, pinnedSavedMembers: 1, savedToken, liveObservationPasses: 1, closedKnowledgeRequests: 0 };
   }
 
-  if (run !== '1' && run !== 'linked') {
+  if (run !== '1' && run !== 'linked' && run !== 'large') {
     const wrapped = await open('the donor and the recipient together across a long sentence that wraps in this edition.');
     assert.ok(wrapped.lines > 1);
     await scry.getByText('0 Cabinet matches').waitFor();
