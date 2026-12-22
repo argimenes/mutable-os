@@ -11,7 +11,8 @@ Author receiving binding
   select exact intended source address under eligible current source and receiver
   prepare suitable receiving native binding/settings and placement
   admit receiver's actual role, identity, owner revision and supported no-cycle policy
-  after successful receiving edit, persist the authored binding by reference
+  after successful receiving edit, retain the authored binding in the receiving native state
+  on ordinary explicit native Save, persist the captured authored binding by reference under existing checkpoint authority
   never copy source-authoritative text merely to establish live binding
 
 On explicit source demand for a saved or current binding

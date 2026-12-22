@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="SEMANTICON-INTEGRATION-I-012-Return" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" inResponseTo="SEMANTICON-INTEGRATION-I-012" phase="authorised-consolidation">
+  <semanticate:baseline role="accepted-I-014-main" revision="cb29ad2ec2d29cd060e94f29ab46d016b6e0fea0"/>
+  <semanticate:baseline role="exact-reviewed-I-011-parent" revision="4fda40e96b1e4b8b1d803872f20a0fee0eced4df"/>
+  <semanticate:record>Human Approval III accepts 17 homes, 16 adopted contracts, 60 cumulative transfers. The containing consolidation revision is the direct child of reviewed parent, with exact two authorised Algorithmica replacements (A receiving edit retains binding in native state, ordinary explicit Save persists captured binding under existing checkpoint authority; B registered definition and admitted Instrument instance have distinct identities) plus three additive records. Actual publication pin follows verified push. No other candidate byte changes. 211 assertions and 246 scenarios exactly preserved in formal meaning, 18 true transfers, 14 remaining assertion and 51 scenario rebindings; 27 link-only changes reverified. 105 source spans across 52 files, 100 exact rows and five marker-only, 23 original evidence artifacts, all 60 pilot references and both bounded retrievals rechecked. Generator/check/validator passed 3210 references. Prior authority, dispositions, original evidence, I-014 F1 and DW-065, four pilot records and Logos direction preserved. No runtime qualification.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/semanticon-integration-i-011/acceptance.md"/>
+  <semanticate:artifact path="metamorphosis/verification/semanticon-integration-i-011/consolidation-commission.smp"/>
+  <semanticate:artifact path="metamorphosis/semanticon/blocks/source-bindings/behaviour.alg.md"/>
+  <semanticate:artifact path="metamorphosis/semanticon/instruments/context-and-lifecycle/behaviour.alg.md"/>
+  <semanticate:record>Existing checkout reused; reachable integrated branches potential retirement candidates only. Held Semantic Failure Counterfactual unchanged. I-015 may begin after actual publication. Finite roadmap closure and later feature recovery remain separately governed.</semanticate:record>
+</semanticate:response>
