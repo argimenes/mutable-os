@@ -70,6 +70,24 @@ N-ary Claims enable Entities to perform roles in relation to a statement: subjec
 
 A Trait is a kind of Claim that characterises a subject through a characteristic Concept, not necessarily an intrinsic taxonomic fact. Consider the illustrative case of Landucci describing the Venetians as untrustworthy. What matters to a researcher may be what Landucci thought or expressed in Florence at that moment, not whether the judgement was objectively true. The graph can capture the attributed characteristic and useful context; a researcher's recording or interpretation is distinguishable from the historical speaker. The point is the intellectual freedom to explore such characterisations and their contexts, not an obligation to require formal provenance for every casual Trait. An ordinary user can call a book beautiful without identifying a historical source or citing evidence.
 
+### Resolved authorial decisions · 22 December 2026
+
+<a id="fq1-statement-and-witness-identity"></a>
+
+**FQ1 · Statement and witness identity**
+
+An author may deliberately associate independently identified documentary witnesses with the same identified Claim, or author distinct Claims expressing equivalent propositional content. Statement identity, intended attribution and association are independently authorial. Equivalence of expression or witness content alone supplies neither Claim identity nor permission to merge, duplicate, relink or retire independently authored records. Preserve each independently authored witness association and statement under its applicable authority.
+
+[Approved FQ1](../verification/exegesis-i/facta-and-knowledge/acceptance.md#fq1-statement-and-witness-identity) · [StatementAndTraitEpistemicHospitality](../semantica/revisions/semanticon-i-semantic-foundations-residual.xml#StatementAndTraitEpistemicHospitality) · [RealignmentClaimTraitAuthorship](../semantica/revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentClaimTraitAuthorship)
+
+<a id="fq2-typename-and-characterisation"></a>
+
+**FQ2 · Typename and contextual characterisation**
+
+An Entity's explicitly chosen typename may express descriptive classification or an independently established structural kind required by an admitted capability. Where no applicable structural contract requires a typename, characterisation may be expressed through optional role-bearing statements without mandating intrinsic classification. A Trait remains an independently identified Claim with its intended characteristic, subject and optional context. Neither typename nor contextual Trait alone entails the other or an automatic Entity type change. Preserve existing meaningful typenames, applicable role admission and the author's intentional classification choices.
+
+[Approved FQ2](../verification/exegesis-i/facta-and-knowledge/acceptance.md#fq2-typename-and-characterisation) · [StatementAndTraitEpistemicHospitality](../semantica/revisions/semanticon-i-semantic-foundations-residual.xml#StatementAndTraitEpistemicHospitality) · [RealignmentClaimTraitAuthorship](../semantica/revisions/semanticon-i-semantic-realignment-i-residual.xml#RealignmentClaimTraitAuthorship)
+
 ## 5. From scholarly apparatus to citizen annotation
 
 Codex's scholarly capabilities, including use in the Hildegard von Bingen Letters Project at Mainz, evolved into personal knowledge management. Mutable retains scholarly expressiveness without making scholarship compulsory. A person may simply make a mark or organise knowledge meaningful to them. They may enrich it later, or never do so. It is not an incomplete act merely because more formal semantic articulation was possible.
@@ -100,8 +118,6 @@ These are a small set of discriminating questions to revisit when relevant. They
 
 ### Unresolved questions; do not silently decide
 
-- If two historical witnesses express equivalent propositional content, does the researcher intend one Claim with two witnesses, two distinct Claim statements, or either? No automatic equivalence-based deduplication or forced duplication is authorised by this discussion.
-- How should intrinsic Entity typenames (e.g. Person) relate to role-based or Trait characterisation? The question remains open. Existing typenames need not be abolished or made universally mandatory because of the anti-taxonomic philosophy.
 - Exact identifier continuity, merge, conversion and binding semantics across all Block transformations are not yet specified by this conceptual discussion.
 - Where a graph edit intentionally breaks alignment with an authored mark, what particular UI diagnostics, repair paths or workflows should be offered? Clarify only when a concrete use case calls for it.
 
