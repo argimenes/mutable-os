@@ -442,7 +442,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     if (purpose === 'replacement') {
       showPreview(record.name, target);
     } else {
-      const close = button('Close Details', () => { detailView.hidden = true; detail.focus(); });
+      const close = button('Close Details', () => { request.abort(); detailView.hidden = true; detail.focus(); });
       const detailFields = [el('strong', '', record.name),
         el('p', '', [record.type, target.cabinet, target.namespace, target.family, record.id, record.description].filter(Boolean).join(' · '))];
       const group = linkedGroups?.get(entityReferenceKey(target)!);
@@ -686,7 +686,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       return 'delegate';
     if (event.key === 'Escape') {
       if (!draft.hidden) closeDraft.click();
-      else if (!detailView.hidden) { detailView.hidden = true; detail.focus(); }
+      else if (!detailView.hidden) { detailsRequest?.abort(); detailView.hidden = true; detail.focus(); }
       else if (preview) { clearPreview(); review.focus(); }
       else if (currentMode === 'command') selectMode('query');
       else access.dismiss(true);

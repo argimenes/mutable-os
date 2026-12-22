@@ -297,6 +297,8 @@ test('complete explicit membership has no 2000-key ceiling and pages global cano
     const rank = await assembleScryRanks(reader, targets, filter, signal);
     assert.equal(rank.ranks.length, 2101);
     assert.equal(batches, 22);
+    assert.equal(rank.work.partitions, 22);
+    assert.ok(rank.work.comparisons <= 2101 * Math.ceil(Math.log2(22)));
     assert.equal(maxKeys, 100);
     assert.ok(maxRequestBytes < 20000);
     const plan = db.prepare('EXPLAIN QUERY PLAN SELECT e.guid,e.nameKey,e.typename FROM json_each(?) m CROSS JOIN Entity e ON e.guid=m.value WHERE e.deletedUtc IS NULL ORDER BY e.typename,e.nameKey,e.guid').all(JSON.stringify([...targets.values()].slice(0, 100).map(target => target.id)));

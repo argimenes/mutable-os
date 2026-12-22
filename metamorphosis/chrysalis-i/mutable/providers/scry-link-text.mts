@@ -44,6 +44,8 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
   let extentObservation: Promise<ExtentObservation> | undefined;
   const wordingCache = new Map<number, Wording & { charge: number }>();
   let retainedBytes = 0;
+  /** One full-range read owns temporary text even across cooperative yields. */
+  let wordingRead: Promise<Wording> | undefined;
   // Counters describe the cumulative acquisition/filter work during this
   // demand and present retained cache charge, never persistent telemetry.
   const work = {
@@ -141,7 +143,7 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
   /** Read exact scalar chunks and normalize the complete range together, so
    * compatibility composition and context-sensitive lowercase cannot split.
    * A single unusually long extent can still allocate a large temporary image. */
-  async function readWording(extent: LinkedExtent, interest: AbortSignal): Promise<Wording> {
+  async function materialiseWording(extent: LinkedExtent, interest: AbortSignal): Promise<Wording> {
     requireCurrent(interest);
     const hit = wordingCache.get(extent.property);
     if (hit) {
@@ -186,6 +188,21 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
       retainedBytes += charge;
     }
     return { original, normalized };
+  }
+
+  /** Serialize whole-range temporaries across query supersession and explicit
+   * detail reads. A queued request rechecks its own lifetime before acquisition. */
+  function readWording(extent: LinkedExtent, interest: AbortSignal): Promise<Wording> {
+    const previous = wordingRead;
+    const current = (async () => {
+      if (previous) await previous.catch(() => {});
+      requireCurrent(interest);
+      return materialiseWording(extent, interest);
+    })();
+    wordingRead = current;
+    return current.finally(() => {
+      if (wordingRead === current) wordingRead = undefined;
+    });
   }
 
   /** Query changes reuse the current native descriptor inventory. Each
@@ -255,6 +272,8 @@ export type ScryRankAssembly = {
   ranks: readonly Rank[];
   consistency?: string;
   unresolved: number;
+  /** Physical rank batches and actual merge comparisons for this assembly. */
+  work: { partitions: number; comparisons: number };
 };
 
 /** SQLite's BINARY order compares UTF-8 strings by scalar sequence. JS UTF-16
@@ -301,6 +320,7 @@ export async function assembleScryRanks(reader: KnowledgeReader, members: Readon
   let runs: Rank[][] = [];
   let consistency: string | undefined;
   let unresolved = 0;
+  let partitions = 0, comparisons = 0;
   let batch: KnowledgeTarget[] = [];
   async function readBatch() {
     signal.throwIfAborted();
@@ -317,6 +337,7 @@ export async function assembleScryRanks(reader: KnowledgeReader, members: Readon
       throw Error('Invalid canonical rank identity.');
     consistency = page.consistency;
     unresolved += page.unresolved ?? 0;
+    partitions++;
     runs.push([...page.ranks]);
     batch = [];
     await yieldTask();
@@ -338,8 +359,12 @@ export async function assembleScryRanks(reader: KnowledgeReader, members: Readon
           await yieldTask();
           signal.throwIfAborted();
         }
-        merged.push(b >= right.length || (a < left.length && compareRanks(left[a], right[b], filter.sort) <= 0)
-          ? left[a++] : right[b++]);
+        let takeLeft = b >= right.length;
+        if (a < left.length && b < right.length) {
+          comparisons++;
+          takeLeft = compareRanks(left[a], right[b], filter.sort) <= 0;
+        }
+        merged.push(takeLeft ? left[a++] : right[b++]);
       }
       next.push(merged);
       await yieldTask();
@@ -348,7 +373,7 @@ export async function assembleScryRanks(reader: KnowledgeReader, members: Readon
     runs = next;
   }
   signal.throwIfAborted();
-  return { members, filter, ranks: runs[0] ?? [], consistency, unresolved };
+  return { members, filter, ranks: runs[0] ?? [], consistency, unresolved, work: { partitions, comparisons } };
 }
 
 /** Resolve only the visible qualified keys at the same SQL observation.

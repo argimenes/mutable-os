@@ -245,6 +245,7 @@ try {
     await candidate('Florentine painter and inventor').click();
     await button('Link').click();
     await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await scry.waitFor({ state: 'hidden' });
     assert.deepEqual(await readFile(file), before);
     // Actual editor insertion inside the linked native range, before Save.
     await select(source, 'he waited');
@@ -273,6 +274,7 @@ try {
     await candidate('Milanese archivist and witness').click();
     await button('Link').click();
     await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await scry.waitFor({ state: 'hidden' });
     await open('the painter');
     await scry.getByLabel('Scope').selectOption('live');
     const fields = await scry.getByLabel('Field', { exact: true }).locator('option').evaluateAll(options => options.map(option => option.value));
@@ -299,6 +301,7 @@ try {
     await candidate('Florentine painter and inventor').click();
     await button('Link').click();
     await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await scry.waitFor({ state: 'hidden' });
     assert.equal(await source.textContent(), prose);
     const saved = await save();
     assert.equal(references(saved).length, 3);
