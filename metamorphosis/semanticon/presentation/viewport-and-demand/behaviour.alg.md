@@ -1,75 +1,115 @@
 # Viewport and demand · Algorithmica
 
-Candidate structural expression of [intent](intent.md), [ViewportWholeBlockPresentation](contract.xml#ViewportWholeBlockPresentation) and [scenarios](scenarios.md).
+Candidate expression of [intent](intent.md), [ViewportWholeBlockPresentation](contract.xml#ViewportWholeBlockPresentation) and [scenarios](scenarios.md). Whole authored membership and physical demand have independent lifetimes. The conceptual types and operations preserve the local extent/roster and observed-edge responsibilities, with current policies explicitly identified.
 
 ## Owner and units
 
-The native Document writer owns the authored ordered role sequence of qualified child references and authorial retirement. One eligible presentation owns the local directory V of logical refs, ordinals and estimated/remembered row heights (CSS px), mounted roster W with exact wrapper identities, currently observed rows, actual input and reveal pins, temporary viewport/reading position and eligible scope. Viewport reading uses actual scrollTop, inner width and height, role origin and measured border rectangles relative to scrollport inner top, in CSS px. An absent row's retained height is provisional. A reading anchor is an exact still-eligible mounted row and observed edge from a valid sample, not an enduring absolute pixel.
+~~~algorithmica
+import { QualifiedBlockIdentity } from "../../shared/identity.alg.md"
+import { OccurrenceScope } from "../occurrences-and-projection/behaviour.alg.md"
+import { GeometryObservation, offerFrameReaction } from "../geometry-and-frames/behaviour.alg.md"
+
+opaque type EligibleLogicalRole  // actual current source scope and authored ordered role
+opaque type Ordinal
+opaque type ExtentDirectory
+opaque type WrapperIdentity
+opaque type ViewportSample
+opaque type DemandPins
+
+type RowPresentation = {
+  child: QualifiedBlockIdentity
+  ordinal: Ordinal
+  wrapper: WrapperIdentity
+  occurrence: OccurrenceScope
+}
+
+type LocalViewport = {
+  role: EligibleLogicalRole
+  extentDirectory: ExtentDirectory
+  mountedRoster: Collection<RowPresentation>
+  pins: DemandPins
+  readingSample?: ViewportSample
+}
+~~~
+
+The native Document writer owns the ordered role and native retirement. Local V tracks copied logical refs, ordinals and estimated/remembered heights; W tracks actual mounted wrappers and valid observations. Collection here denotes actual roster membership without a prescribed container. Retained absent-row height is provisional. CSS px scrollTop, inner width/height, role origin and border rects relative to scrollport inner top are local viewport metrics. Reading anchor identifies a still-eligible exact mounted row and observed edge in a valid sample; it has no enduring absolute pixel identity.
 
 ## Demand and actual placement
 
 ~~~algorithmica
-On native topology publication for the eligible role
-  replace local ordered child directory and ordinal map
-  remove obsolete footprint estimates
-  rebuild local extent directory from valid estimates and nominal policy
-  release obsolete mounted presentations of children no longer eligible in the role
-  authored membership and retirement remain decisions of native owner
-  reconcile actual authored reorder only on that distinct change path
+operation onNativeTopologyPublication(V: LocalViewport)
+  replace local logical directory and ordinal map from actual published role order
+  remove obsolete footprint estimates; rebuild extent directory from valid estimates/policy
+  release obsolete mounted presentations no longer eligible in the role
+  reconcile actual authored reorder on its distinct owner-driven path
 
-On ordinary viewport scroll, resize or changed demand
-  obtain current local scroll metrics and observed mounted-row edges
-  accept changed footprint measurements only for exact still-current wrapper
-  update affected extent entries
-  determine wanted viewport window using actual visible anchor/role origin and prefix/inverse lookup
-  union wanted window, currently visible rows and eligible disjoint input pins
-    focus, native selection endpoints, composition, drag, explicit reveal, dormant reading position
-  unchanged pin set itself does not require another demand pass
+operation ordinaryViewportDemand(V: LocalViewport)
+  sample current scroll metrics and mounted-row edges
+  update affected extent entries only for exact still-current wrapper measurement
+  wanted = viewport window by visible anchor / role origin and prefix/inverse lookup
+  union wanted with currently visible rows and actual eligible disjoint pins
+    focus, native selection endpoints, composition, drag, explicit reveal, dormant reading
+  unchanged pin set alone does not need another pass
 
-Reconcile physical roster under current logical order
-  sort actual wanted ordinals
-  establish entering views through eligible registered mounts
+operation reconcilePhysicalRoster(V: LocalViewport)
+  sort actual wanted ordinals and establish entering views under eligible registered mounts
   maintain gap estimates from extent prefix differences
   reserve growing footprints before outgoing release / shrinking or removing gaps
-  preserve still-wanted wrappers attached and physically in place on demand-only change
-  retire only outgoing unneeded presentation resources and current measurement
-  retain last footprint as provisional estimate if logical member remains
+  retain still-wanted wrappers attached and in physical place on demand-only changes
+  retire outgoing unneeded presentation resources and exact current measurement
+  preserve provisional last footprint if logical member remains
 ~~~
 
-Current prefix/row lookup uses cumulative Fenwick extent directory with local ordinal map and typed numeric arrays. Current nominal 44 CSS px height and overscan 180 CSS px apply in the stock native root content viewport; different actual policy shall be justified in future design. Prefix and inverse extent lookup and single affected extent correction are logarithmic in the directory size. Topology rebuild and actual DOM reconciliation have different units and costs. Actual ordinary scroll reads current mounted rows, pins and affected spacers rather than traversing the full logical sequence. Retained wrappers avoid disrupting native caret during demand changes. A legitimate authored reorder can move retained DOM through its explicit route.
+[Native publication](../../editor/authoring-and-history/behaviour.alg.md#native-source-and-dependent-views) and [demand economy](scenarios.md#demand-economy-and-retained-wrapper) preserve native authored membership, identity, Standoff and history on physical release. Current local cumulative Fenwick extent directory/ordinal map and typed numeric arrays use nominal 44 CSS px height and 180 CSS px overscan for stock root native content. Prefix/inverse lookup and one affected extent update are logarithmic in directory size; topology rebuild and actual DOM reconciliation have their own costs. Ordinary scroll reads current mounted rows, eligible pins and affected spacers instead of traversing the full logical role. Attached wrappers preserve native caret; an explicit authored reorder may move retained DOM.
 
 ## Actual measured reading edge and eligible reveal
 
 ~~~algorithmica
-Measure current viewport
-  sample native scroll position, inner dimensions, role origin, exact mounted wrapper edges
-  capture first intersecting eligible row in authored order as reading candidate
-  record topology / geometry revision and current scroll metrics
-  determine actual preceding footprint or row-height change and matching anchor displacement
+operation measureViewport(V: LocalViewport)
+  sample native scroll, inner dimensions, role origin, exact mounted wrapper edges
+  capture first eligible intersecting row in authored order as candidate reading anchor
+  retain topology / geometry revision and sampled current metrics
+  determine actual preceding footprint/row-height change and matching displacement
 
-Layout reconciliation
-  if topology changed, discard expired sample and offer new work
+operation reconcileLayout(V: LocalViewport)
+  if topology changed:
+    discard expired sample; offerFrameReaction for fresh eligible work
   if sampled metrics changed or displacement needs correction:
     reread current mounted edges under actual eligibility
-  qualify same viewport position, exact retained intersecting anchor wrapper and actual preceding change
-  only with live valid measured displacement:
-    adjust scrollTop by that actual displacement
-    clear expired reading snapshot and request another eligible pass
-  otherwise discard stale compensation; ordinary demand uses current observation
-  reconcile necessary wanted wrappers/gaps around retained rows
+  qualify same viewport position, exact retained intersecting wrapper and preceding change
+  only with current valid observed displacement:
+    adjust scrollTop by actual displacement
+    clear expired reading snapshot; offerFrameReaction for another eligible pass
+  otherwise discard stale compensation and use current observation
+  reconcile needed wrappers/gaps around retained rows
 
-Reveal eligible logical target
+export abstract operation revealLogicalTarget(role: EligibleLogicalRole,
+                                               target: QualifiedBlockIdentity)
   check current source, ordered logical membership and actual navigation/occurrence scope
-  temporarily pin requested child and hoist fresh registered occurrence if not mounted
-  acquire exact current view/input/geometry for valid navigation continuation
-  retire reveal pin at its existing cadence; revalidate late focus/selection continuation
+  temporarily pin target; hoist fresh registered whole-Block occurrence if absent
+  acquire exact current view/input and eligible GeometryObservation for navigation
+  release reveal pin at its existing cadence; revalidate late focus/selection continuation
 ~~~
 
-Current readingDisplacement uses same viewport position/metrics and exact wrapper, visible intersection and preceding footprint/row-height changes. It compares current observed edge movement, rather than estimating motion from offscreen prefix changes. The 0.5 CSS px edge tolerance and 1/64 CSS px extent noise threshold are current parameters. ResizeObserver samples actual current wrapper; stale/retired sample ignored. Topology or scroll/context change can expire prior sample; an applied actual compensation clears the previous reading state and offers a new pass. No general scroll lock or persisted absolute pixel policy. An offscreen target can be hoisted without mounting all children and fresh eligible scope/revision supplies its measured state. The current navigation/Measure and conditional Layout re-read path belongs to the same shared cadence but has its own exact measurement boundary.
+Current [readingDisplacement](../../../chrysalis-i/html/block-viewport.ts) checks same viewport position/metrics, exact wrapper, visible intersection and preceding footprint/row-height changes. It measures current observed edge motion rather than estimating from offscreen prefix changes. 0.5 CSS px edge tolerance and 1/64 CSS px extent threshold are current parameters. ResizeObserver accepts actual current wrappers; stale/retired samples are ignored. Topology, scroll or context change can expire a sample. Applied correction clears prior reading state and requests a fresh pass; no general scroll lock or persistent absolute pixel. A target can be hoisted without mounting all children; fresh eligible scope supplies measured state. The shared frame environment coordinates current navigation Measure and conditional guarded Layout reread at this boundary.
 
 ## Overview composition and current limit
 
-An admitted selected source's logical overview membership is independent of its mounted subset. A synopsis may use valid provisional footprints or other coarse data independently of exact geometry. An eligible logical target can request fresh reveal with current access, and expired map scope cannot navigate another source. Map withdrawal releases its own effects independently of native writer and active view. Current implementation enumerates mounted surfaces and creates its initial SVG rows and subscriptions; entry-time ResizeObserver updates those rows and scroll fractions, not later logical membership/remount geometry. I-Q1 already records this mismatch with approved logical coverage. No new map design or API selected. See [logical coverage decision](../../../verification/anamnesis-iii/extension-instrument-acceptance.md#approved-minimap-logical-coverage), [I-Q1](../../../verification/anamnesis-iii/extension-instrument-acceptance.md#minimap-open-engineering), and the [coherence case](../../../semantica/coherence/logical-minimap-coverage.sexp).
+~~~algorithmica
+opaque type ActualSelectedLogicalMembership
+opaque type EstimatedSynopsis
+
+export type LogicalOverview = {
+  role: EligibleLogicalRole
+  membership: ActualSelectedLogicalMembership  // independent of physical mounting
+}
+
+type OverviewTargetDetail = EstimatedSynopsis | GeometryObservation | "unavailable"
+~~~
+
+ActualSelectedLogicalMembership denotes the existing approved logical coverage relationship; EstimatedSynopsis denotes allowable coarse/provisional information, not a chosen storage structure or new owner API. OverviewTargetDetail distinguishes information about each actual target/demand, with coarse and exact detail able to coexist across the logical coverage. The approved overview membership is independent of mounting. Eligible logical target navigation uses revealLogicalTarget at fresh current scope; retired map scope cannot navigate another source. Map withdrawal releases its own effects independently of writer and active view. This is the overview boundary consumed by [Instrument lifecycle](../../instruments/context-and-lifecycle/behaviour.alg.md#overview-source-and-geometry-boundary).
+
+Current implementation obtains mounted surfaces at entry, builds initial SVG rows and subscribes to those elements; entry-time ResizeObserver updates initial rows and scroll fractions but later logical membership/remount geometry may be absent or stale. [Logical coverage decision](../../../verification/anamnesis-iii/extension-instrument-acceptance.md#approved-minimap-logical-coverage), [I-Q1](../../../verification/anamnesis-iii/extension-instrument-acceptance.md#minimap-open-engineering) and [coherence case](../../../semantica/coherence/logical-minimap-coverage.sexp) preserve this discrepancy. No precise economical replacement or new API chosen.
 
 ## Work and lifecycle
 

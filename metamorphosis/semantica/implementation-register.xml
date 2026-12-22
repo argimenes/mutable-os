@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ADOPTED PILOT. Scheduling and evidence correspondence; no new formal Semantica declaration or execution authority.
+     Adoption: ../verification/semantic-reconciliation-i/acceptance.md.
+     Design: ../verification/implementation-register-i/review.md. Glossary: ../ontology/glossary.md#term-revision,
+     #term-qualification, #term-witness. Each entry pins accepted meaning; future changed meaning gets a new ID
+     linked to its superseded entry. Omit an implementation revision when no applicable executable exists. -->
+<implementationRegister version="0.1-pilot" status="adopted-pilot"
+    baseline="00624807160fd09835203b1abd1de604d7021d62">
+  <implementation id="IMP-I-001" readiness="no-implementation-required"
+      acceptedRevision="00624807160fd09835203b1abd1de604d7021d62">
+    <governing home="metamorphosis/semanticon">
+      <ref path="metamorphosis/semanticon/README.md"/>
+      <ref path="metamorphosis/verification/algorithmica-refinement-i-011/completion-review.md" fragment="composition-inventory-and-owning-boundaries"/>
+      <ref path="metamorphosis/verification/algorithmica-refinement-i-011/composition-inventory.tsv"/>
+    </governing>
+    <origin revision="00624807160fd09835203b1abd1de604d7021d62"
+        path="metamorphosis/verification/algorithmica-refinement-i-011/final-consolidation-acceptance.md"
+        fragment="final-accepted-scope" decision="ALGORITHMICA-REFINEMENT-I-012"/>
+    <delta classification="preserved">
+      <before>The accepted architectural recovery corpus has nineteen maintained homes with consequential behavioural expressions.</before>
+      <after>The same architectural obligations are expressed compositionally by the accepted refined Algorithmica and shared identity.</after>
+      <disposition>Documentary re-expression only. No executable change required; one programme disposition rather than a task per file.</disposition>
+    </delta>
+    <materialisation status="not-required">
+      <scope>No executable scope or new dependency. Exact accepted expressions and scoped architectural meanings retain their authority.</scope>
+    </materialisation>
+    <schedule priority="not-applicable" state="no-work"/>
+    <authority requirements="accepted" design="not-applicable" construction="not-applicable" qualification="not-applicable"/>
+    <qualification status="not-applicable">
+      <evidence kind="documentary" revision="00624807160fd09835203b1abd1de604d7021d62"
+          path="metamorphosis/verification/algorithmica-refinement-i-011/final-consolidation-acceptance.md"
+          fragment="verified-preservation-and-review-limits">Structural checks and independently accepted documentation only. No runtime witness.</evidence>
+    </qualification>
+    <implementationAcceptance status="not-applicable"/>
+  </implementation>
+  <implementation id="IMP-I-002" readiness="design-pending"
+      acceptedRevision="00624807160fd09835203b1abd1de604d7021d62">
+    <governing home="metamorphosis/semanticon/persistence/native-save">
+      <ref path="metamorphosis/semanticon/persistence/native-save/contract.xml" fragment="NativeCheckpointAuthority"/>
+      <ref path="metamorphosis/semanticon/persistence/native-save/behaviour.alg.md" fragment="intended-flow-and-meaningful-ordering"/>
+      <ref path="metamorphosis/semanticon/persistence/native-save/scenarios.md" fragment="native-success-with-independent-secondary-failure"/>
+      <ref path="metamorphosis/semanticon/workspace/arrangement/contract.xml" fragment="WorkspaceBeforeDesktop"/>
+      <ref path="metamorphosis/semanticon/workspace/arrangement/scenarios.md" fragment="native-save-and-arrangement-partial-outcome"/>
+      <ref path="metamorphosis/verification/semantica-flow-consolidation-i/commission.smp" fragment="IndependentDocumentSaveAcknowledgement"/>
+    </governing>
+    <origin revision="bfcbe46672d630c101e170a28563511725c6e689"
+        path="metamorphosis/verification/semantica-flow-consolidation-i/acceptance.md"
+        fragment="adopted-guidance-and-limits" decision="SEMANTICA-FLOW-CONSOLIDATION-I-001"/>
+    <related kind="deferred" id="DW-050" path="metamorphosis/semantica/deferred.md" fragment="dw-050-independent-native-save-acknowledgement"/>
+    <delta classification="refined">
+      <before>The native file and captured checkpoint are acknowledged independently; the current Flint outward Saved notice awaits arrangement.</before>
+      <after>The eligible author receives the successful native Save outcome on actual verified receipt, independently of arrangement and derived publication. Arrangement retains its own outcome.</after>
+      <disposition>Approved outcome; interaction, busy/pending/close and command design remain pending under DW-050.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Known current caller boundary: Flint file commands and separate shell/arrangement call. Exact change sites and design remain to be determined in an authorised design.</scope>
+      <source path="metamorphosis/verification/exegesis-i/application-workspace-presentation/selected-source-references.tsv" locator="W52"/>
+      <source path="metamorphosis/verification/exegesis-i/persistence-recovery/selected-source-references.tsv" locator="S16"/>
+      <dependency path="metamorphosis/semanticon/workspace/resource-routes/contract.xml" fragment="FirstSaveAdmission"/>
+      <dependency path="metamorphosis/semanticon/workspace/arrangement/contract.xml" fragment="WorkspaceBeforeDesktop"/>
+      <dependency path="metamorphosis/semanticon/applications/application-lifecycle/contract.xml" fragment="DirtyLastOwnerClose"/>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised"/>
+    <qualification status="not-run">
+      <evidence kind="source-observation" revision="6f5ea4e4461d318ea83c9b496c3172a54c54f531"
+          path="metamorphosis/verification/anamnesis-iv/native-save-acceptance.md" fragment="accepted-c1c6">C1 identifies the actual notice/arrangement discrepancy. C2–C6 preserve source, receipt and coverage scope. No qualified outward notice fix.</evidence>
+      <evidence kind="historical-witness" revision="00624807160fd09835203b1abd1de604d7021d62"
+          path="metamorphosis/semantica/evidence.xml" fragment="DesktopInterruptedReceiptQualified"
+          witnessRevision="e53faf30fcfc2c8c917acf4e3bac66b6cb40c84e">Historical interrupted file receipt controls, not a qualification of the pending independent notice.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
+  <implementation id="IMP-I-003" readiness="design-pending"
+      acceptedRevision="00624807160fd09835203b1abd1de604d7021d62">
+    <governing home="metamorphosis/semanticon/blocks/typology-and-composition">
+      <ref path="metamorphosis/semantica/revisions/semanticon-i-native-identity.xml" fragment="CanonicalNativeDocumentIdentity"/>
+      <ref path="metamorphosis/semantica/revisions/semanticon-i-native-identity.xml" fragment="NativeCanonicalRootCompatibility"/>
+      <ref path="metamorphosis/semanticon/shared/identity.alg.md" fragment="qualified-native-identity"/>
+      <ref path="metamorphosis/semanticon/blocks/typology-and-composition/scenarios.md" fragment="creation-restoration-and-adoption"/>
+      <ref path="metamorphosis/semantica/scenarios.xml" fragment="IdentityRealignmentII.LegacyAndCanonicalRoot"/>
+    </governing>
+    <origin revision="c50ca1d5d7b9bb2fac23dd8c4ce68f640e13501a"
+        path="metamorphosis/verification/exegesis-i/foundational-acceptance.md"
+        fragment="document-identity-and-supersession" decision="EXEGESIS-I-002"/>
+    <related kind="deferred" id="DW-065" path="metamorphosis/semantica/deferred.md" fragment="dw-065-canonical-document-identity-transition"/>
+    <delta classification="superseded">
+      <before>The historical owner/root compatibility behavior was authorised and distinguishes admitted divergent owner/root pairs.</before>
+      <after>The canonical target identifies Document with its root DocumentBlock. Historical nonconforming representations should migrate where intended identity is established, or be flagged where ambiguous.</after>
+      <disposition>Target approved. Actual mapping, migration or flagging design, data scope, legacy retirement and qualification remain separately pending.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Known native identity, admission, stored root/owner, recognised references and affected binding/route/Graph-source identity contracts. No selected code change or data transition.</scope>
+      <source path="metamorphosis/verification/exegesis-i/extensions-instruments-block-typology/selected-source-references.tsv" locator="T10"/>
+      <source path="metamorphosis/verification/exegesis-i/extensions-instruments-block-typology/selected-source-references.tsv" locator="T25"/>
+      <dependency path="metamorphosis/semantica/entities.xml" fragment="OwnerQualifiedIdentity"/>
+      <dependency path="metamorphosis/semanticon/workspace/resource-routes/contract.xml" fragment="RestoreRevalidation"/>
+      <dependency path="metamorphosis/semanticon/persistence/saved-source-index/contract.xml" fragment="VerifiedNativeSavedEdition"/>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised"/>
+    <qualification status="not-run">
+      <evidence kind="historical-witness" revision="00624807160fd09835203b1abd1de604d7021d62"
+          path="metamorphosis/semantica/evidence.xml" fragment="IdentityRealignmentIINativeWitness"
+          witnessRevision="077486c0c412e417ac46dcc45d6593a23589c37a">Earlier scoped legacy/canonical identity witness. It does not qualify the superseding migration-or-flag target.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
+</implementationRegister>

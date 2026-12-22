@@ -1,71 +1,103 @@
 # Occurrences and projection · Algorithmica
 
-Candidate structural expression of approved [intent](intent.md), [formal](contract.xml) and shared contracts. Operations below describe responsibilities and selected actual current algorithms.
+Candidate expression of [intent](intent.md), [formal](contract.xml) and shared contracts. The author's view follows a shared authored source with independent input, interpretation and physical projection. Pseudo-TypeScript imports name cooperating architectural responsibilities; abstract operations retain actual owner admission. Concrete browser/DOM strategies below identify current materialisation.
 
 ## Owner and residency
 
-D/B is qualified native authored source with revision R, registered semantic headers/Segments and one native writer/history. T identifies a separate eligible receiving binding where applicable. Each O has current source lease/offer, local mount and borrower scope, projected Text/run mapping, owned DOM, active or dormant logical directed selection and eligible visual contributions. Authorial writer owns access, commit, identity and history; presentation owns local projecting effects. Installed semantic definitions and separately installed visual renderers have their own registry owners. Rendering environment shares installed eligible style assets through independently released root leases.
-
 ~~~algorithmica
-Admit a supported occurrence O of source D/B
-  qualify actual current native lease and relevant binding/placement and mount scope
-  acquire current registered semantic read and eligible visual interpretation
-  obtain exact source revision and authored text/mark membership
-  install local Text and source-to-projected-run mapping, subscriptions, input and effects
-  read-only eligibility may preserve reading without permitting source write
-  independent unsupported visual definition can omit rendering while valid authored mark survives
+import { SourceAtRevision, DirectedScalarSelection, NativeAnchor,
+         translateOrdinaryDestination } from "../../editor/text-and-coordinates/behaviour.alg.md"
+import { NativePublicationDelta, NativeOperation, QualifiedEligibleOrigin,
+         submitNativeOperation } from "../../editor/authoring-and-history/behaviour.alg.md"
+import { invalidateOccurrenceGeometry } from "../geometry-and-frames/behaviour.alg.md"
 
-On native input in active occurrence
-  capture directed selection or browser target at current source
-  convert from projected UTF-16 and DOM Text-node offsets to exact native scalar gaps
-  preserve ordinary character boundary contract as applicable
-  provisional composition retains private working DOM state and final admission remains native
-  submit intended operation at expected current source revision under actual permission
-  ordinary refusal leaves authorial state unchanged
+opaque type OccurrenceIdentity
+opaque type ReceivingBinding
+opaque type LiveSourceAccess
+opaque type BorrowerScope
 
-On admitted source commit at R_after
-  receive coherent native Delta in each independently eligible occurrence
-  invalidate necessary geometry before immediate projection mutation
-  patch affected native text runs and local directed selection
-  rebase eligible dormant selection without diverting active browser focus
-  stage actual changed header/membership/anchor or run contributions
-  acknowledge current source revision locally, offer necessary visual repair
+export type OccurrenceScope = {
+  occurrence: OccurrenceIdentity
+  source: SourceAtRevision
+  receivingBinding?: ReceivingBinding
+  access: LiveSourceAccess
+  borrower: BorrowerScope
+}
+
+// Named independently scoped projection coordinates in current browser materialisation.
+export opaque type ProjectedUtf16Gap
+export opaque type DomTextOffset   // code units from one actual mounted Text node
+opaque type MountedTextNode
+
+export abstract operation projectCurrentGap(O: OccurrenceScope,
+                                           gap: NativeAnchor["gap"]):
+    { projected: ProjectedUtf16Gap; node: MountedTextNode; offset: DomTextOffset }
+    | "unavailable"
+  require current exact source revision, nonprovisional mounted coverage and eligibility
+  convert exact native scalar to projected UTF-16 gap and actual run/node-local offset
 ~~~
 
-Ordinary scalar splice and registered Standoff operations go through [native authoring](../../editor/authoring-and-history/behaviour.alg.md). Current single-run DOM replaceData is efficient; wider cross-run splice/style changes may require affected split/join, native Range endpoint repair and local reconciliation. The run directory carries UTF-16 lengths from the named mounted Text, with exact mapping to per-node local offset; native scalar coordinate conversion remains the source's responsibility. Immediate text, source revision and selection precede optional geometry drawing. History and dirty state follow actual admitted native effect, not its display. Eligible source bindings and visual state cannot mint source permission. Q01 governing actual admission remains, with mechanism/qualification pending.
+This expresses [OccurrencePresentation](../../../semantica/entities.xml#OccurrencePresentation) and [OwnerQualifiedIdentity](../../../semantica/entities.xml#OwnerQualifiedIdentity) without a required record schema or DOM-based identity. SourceAtRevision qualifies D/B and R through the accepted Editor and shared identity assets. The source field denotes the current eligible source image followed by that mount, with independently captured requests pinned to their own revision. Actual optional receiving binding T, scope and access have independent lifetime and admission. One native writer owns text, mark membership, revision/history and actual authoring authority; each O owns its local Text/run projection, active/dormant selection, eligible visual contributions, DOM and geometry. Semantic definitions, visual providers and rendering-environment asset installations retain independent owners.
+
+~~~algorithmica
+operation admitOccurrence(source, actualBinding, mount)
+  qualify live lease/offer and distinct receiving placement/mount scope
+  acquire eligible semantic read and registered visual interpretation
+  read exact source revision, text and authored mark membership
+  install local Text mapping, input, subscriptions and effects
+  read-only eligibility retains appropriate reading
+  unsupported visual interpretation may omit drawing while native mark survives
+
+operation onActiveInput(O: OccurrenceScope, origin: QualifiedEligibleOrigin,
+                        intent: NativeOperation)
+  capture DirectedScalarSelection or actual browser target against current source
+  map projected UTF-16 and exact DOM Text-node offsets to native scalar coordinates
+  honour translateOrdinaryDestination for applicable ordinary character authoring
+  provisional composition owns private working DOM until native effect admission
+  submitNativeOperation with actual origin, intent, expected owner revision and applicable permission
+  ordinary refusal preserves eligible native source state
+
+operation followAdmittedSourceDelta(O: OccurrenceScope,
+                                     delta: NativePublicationDelta)
+  receive coherent Delta in current independently eligible occurrence
+  invalidateOccurrenceGeometry for necessary affected region before projection mutation
+  patch affected projected text/runs and directed selection
+  rebase eligible dormant selection without stealing active browser focus
+  stage actual changed header/membership/anchor or run contributions
+  acknowledge local revision and offer necessary visual repair
+~~~
+
+Current single-run DOM replaceData patches affected UTF-16 text, while wider cross-run/style changes can require split/join, native Range endpoint repair and local reconciliation. The run directory maps from mounted projected text start to actual Text-node offset; source conversion retains native scalar/ordinary grapheme meaning. Immediate text, current source revision and selection precede optional geometry drawing. Dirty state and history follow actual native effect. [Q01](../../../verification/exegesis-i/authority-capabilities/acceptance.md#q01-actual-effect-admission) preserves permission and independent source eligibility at admission; its mechanism and qualification remain pending. Local geometry or a receiving binding supplies no source authority.
 
 ## Effective visual declarations and asset lifetime
 
 ~~~algorithmica
-Resolve collective eligible local contributions in O
-  preserve actual independent declaration identity and owner
-  for registered native styles compose applicable overlapping weight and face
-  select greatest authored size rank, larger scale breaks equal rank
-  apply the registered superscript adjustment once
-  reconcile changed affected native style runs with current extent
-  if collective effective metric or extent changes:
-    invalidate dependent occurrence geometry and schedule required layout repair
-  else:
-    retain valid existing physical observation after pending changes settle
+operation composeEffectiveVisuals(O: OccurrenceScope)
+  retain each current eligible contribution's independent declaration and owner
+  for overlapping registered native styles combine applicable Bold and Italic
+  choose greatest authored size rank; larger scale breaks equal rank
+  apply registered superscript adjustment once
+  reconcile affected native style runs at current extent
+  changed collective metric/extent -> invalidateOccurrenceGeometry and offer repair
+  unchanged effective metric/extent -> retain valid physical image once settled
   drawn paint borrows eligible geometry independently
-  a private preview contributes only to this view until explicit source admission
+  private preview contributes only locally until explicit source admission
 
-Acquire style asset for eligible presentation root
-  provider supplies versioned identity, scope and trusted CSS
-  compare declared content/scope to any existing installed asset of same identity
-  conflicting asset identity refuses before publishing an incompatible installation
-  equivalent valid asset shares environment installation under a new root lease
-  root's final lease removes only its scope association
-  final installation lease removes installed asset; independent consumers survive
+operation acquireStyleAsset(eligibleRoot, providerDeclaration)
+  preserve extension ownership of versioned identity, scope, trusted CSS
+  refuse conflicting declared content/scope for existing same identity before installation
+  equivalent valid asset shares environment installation under distinct root lease
 
-On visual renderer withdrawal or occurrence retirement
-  remove only its registered interpretation/effects and owned dependent resources
-  reconcile relevant effective style and measured damage if still demanded
-  preserve independently authored content and peer consumers
-  remount asks for fresh actual scope and current source state
+operation releaseVisualScope(rootLease)
+  remove root's scope association at final root lease
+  remove installed asset at final installation lease
+  on renderer/occurrence withdrawal release only dependent interpretation/resources
+  reconcile affected effective style/damage if still demanded
+  preserve native authorship and independently eligible peers
+  remount obtains fresh actual scope and current source
 ~~~
 
-Current rendering environment uses trusted scope-specific CSS declarations, versioned identity and per-root lease counts plus installation use count. Native-run renderer lookup interprets eligible current header/Segment hits; absence skips a binding, while unknown semantic definition can refuse native admission under the native registry. Current style composition's superscript factor and color precedence are specific implementation choices within the registered behaviour. The local preview's exact source revision and invocation fence prevent late source edit or measurement; any committed masked authored contribution still belongs to authorial source history even when effective visual result is unchanged. [Collective metrics and geometry](../geometry-and-frames/behaviour.alg.md) describe current effect reconciliation and deferred publication.
+[OccurrenceTypography](contract.xml#OccurrenceTypography), [ScopedPresentationAssets](contract.xml#ScopedPresentationAssets) and [ExtensionOwnedPresentationAssets](contract.xml#ExtensionOwnedPresentationAssets) preserve current scope and effective change. Personal scale retains inherited-relative proportion. Current environment uses trusted versioned scope-specific CSS, per-root lease and installation counts; 0.78 superscript multiplier and colour precedence are specific registered materialisation choices. Native renderer lookup interprets current eligible header/Segment hits; unavailable renderer skips a visual binding while a genuinely unknown semantic definition may refuse native admission. Private preview stays source-revision/invocation fenced. A masked committed authored change still enters native history even if collective metric remains unchanged; style withdrawal and highlight mounting are local visual operations. See [geometry](../geometry-and-frames/behaviour.alg.md#current-exact-demand-and-local-repair) and [authored meaning scenario](scenarios.md#authored-meaning-registered-visual-effect-and-maskunmask).
 
 ## Work and lifetime
 

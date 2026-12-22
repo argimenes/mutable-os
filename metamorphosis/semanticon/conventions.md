@@ -14,6 +14,8 @@ Give enduring architectural concerns their natural home. A reusable editorial ca
 | `presentation.stx` | Semantex where sufficiently established interface or interaction semantics need expression. |
 | `scenarios.md` | Discriminating cases and linked actual evidence. Qualification has its own gate. |
 
+For material user-facing feature design, author or reuse Semantex for precise presentation and interaction semantics and review it with Algorithmica before Human Approval II; if not needed, record why. Preserve actual scope and authority in the [approved feature-recovery addendum](../verification/algorithmica-refinement-i/Feature-Recovery-Semantex-Presentation-Addendum.smp).
+
 Use prose, XML, Algorithmica or Semantex according to meaning. An S-expression can express a useful relation or computation where it improves clarity. Compose with shared definitions, explicit dependencies and existing standoff relationships. Directory membership conveys navigation and authoring placement.
 
 Maintain one active formal expression per stable ID. Use the [adopted-source manifest](../semantica/register-sources.xml) and generated indexes. Reuse or relocate a declaration with its meaning intact. Preserve original source and evidence pins when adopting a successor or transferring source. Review semantic deltas separately from structural changes.
@@ -36,6 +38,10 @@ Architectural Code expresses intent, contracts, behaviour, presentation and corr
 A separately authorised exploratory realisation may use a narrow disposable runnable specimen, with its question, substitutions, provenance, execution scope and observations recorded. Existing Ephemeral Cells, Inline Scry and ELW experiments remain at their own pins. Prototypes can explore a question using appropriate existing capabilities; their observations do not confer production adoption. Reserve tooling, formalisation or testing effort for demonstrated needs.
 
 Use brief reference-bearing Semantications where practical, with architecture maintained in its enduring home. The existing [Semanticate gates](../semanticate/README.md) and [human legibility standard](../constitution/human-legibility.md) continue to govern.
+
+Record the implementation disposition of each consequential accepted semantic revision in the [Implementation Register](../semantica/implementation-register.xml), including an explicit no-code-change or already-conforming disposition with applicable scoped evidence. Implementation Semantications identify the stable implementation ID and accepted governing revision. Link existing deferred, misunderstanding, source and qualification records. Scheduling and readiness do not confer execution or qualification authority, which remain governed by the existing human approval gates. Retain superseded revision-specific dispositions and evidence.
+
+For consequential implementation contributions, apply targeted [Semantic Reconciliation](../../.agents/skills/semantic-reconciliation/SKILL.md) with the actual governing revision, affected home, independent source/evidence correspondence and applicable implementation ID. Propose the necessary architectural expression or correspondence change, or record why meaning is preserved. Semantic Delta Review and existing human approval gates govern adoption; code does not establish authoritative meaning by itself.
 
 ## Glossary
 

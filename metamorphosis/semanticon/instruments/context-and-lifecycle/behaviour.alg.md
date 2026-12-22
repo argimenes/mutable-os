@@ -1,65 +1,98 @@
 # Instrument context and lifecycle · Algorithmica
 
-[Intent](intent.md) · [Contract](contract.xml) · [Scenarios](scenarios.md).
+[Intent](intent.md) · [Contract](contract.xml) · [Scenarios](scenarios.md). An Instrument expresses intended interaction with an actual authority, with local presentation and result delivery separately scoped. Named conceptual types and operations link existing capability meanings and do not specify a new runtime or interface.
 
 ## Independent owning units
 
-A registered definition has its own identity and declares eligible controls/capabilities. An admitted Instrument instance has its own distinct identity. Actual application or occurrence owns local state and presentation lifetime; contextual caller and source possess distinct current scopes. Invocation capture identifies the intended source owner, target, relevant revision or epoch and exact registered interpretation. For ordinary native Text, source range uses Block-local zero-based scalar half-open gaps or exact ordinary character gaps through established translation; mounted geometry uses actual occurrence layout CSS pixels in its named projection coordinate space. Graph read/write target uses exact qualified Cabinet/record and applicable revision/Actor and query scope. Draft or preview has local ephemeral identity. Committed mutation and applicable outcome/receipt belong to the actual native or Graph authority.
-
 ~~~algorithmica
-Register and select contextual Instrument
-  compose explicit controls in their defined order and eligible discovered contributions
-  keep their applicable exact registration and operation identity
-  choose actual current intended target and live caller
-  admit source/participant and required scoped capabilities by existing owner/host ports
-  capture exact source identity, current relevant revision/epoch and lifetime
-  if unavailable or expired: refuse effect or disclose applicable unavailable status
-  start eligible local presentation and observation
+import { SourceAtRevision, DirectedScalarSelection,
+         translateOrdinaryDestination } from "../../editor/text-and-coordinates/behaviour.alg.md"
+import { NativeOperation, QualifiedEligibleOrigin,
+         submitNativeOperation } from "../../editor/authoring-and-history/behaviour.alg.md"
+import { OccurrenceScope } from "../../presentation/occurrences-and-projection/behaviour.alg.md"
+import { GeometryDemand, readCurrentGeometry,
+         offerFrameReaction } from "../../presentation/geometry-and-frames/behaviour.alg.md"
+import { LogicalOverview, revealLogicalTarget } from "../../presentation/viewport-and-demand/behaviour.alg.md"
 
-During local interaction
-  retain captured target across focus and selection changes under contract
-  maintain local fields, optional draft and reversible preview under their own scope
-  observe actual relevant source and geometry changes in current eligible occurrence
-  revalidate captured revision, effect identity, applicable permission and lifetime on use
-  publish only current eligible read results; retire or disclose old status
+opaque type DefinitionIdentity
+opaque type InstrumentInstanceIdentity
+opaque type CapturedOperationIdentity
+opaque type IntendedTarget           // actual qualified source/owner and operation target
+opaque type InvocationScope         // actual caller/source and relevant revision or epoch
+opaque type LocalDraft
 
-On explicit submission
-  construct actual eligible intent for the appropriate owner
-  pass through existing native/Graph effect admission, with intended source and applicable revision
-  ordinary refusal preserves prior state; native or Graph owner establishes admitted effect
-  reflect result under independently current delivery/draft scope
-  where commitment unconfirmed, retain scoped uncertainty and existing applicable recovery identity
-  an expired delivery scope cannot grant fresh permission or reverse already committed work
+type Invocation = {
+  definition: DefinitionIdentity
+  instance: InstrumentInstanceIdentity
+  operation: CapturedOperationIdentity
+  target: IntendedTarget
+  scope: InvocationScope
+  occurrence?: OccurrenceScope
+}
 ~~~
 
-Palette E15 captures exact visible Text, epoch, version and selection range before invoking native formatting. Drawer P66/P67 binds a particular invocation region/segment, may refresh within it or close, maintains focus/draft rules and exact changed source. The actual private caret fragment and label geometry demand uses existing occurrence geometry. Its measured boxes and local CSS-pixel viewport projection require current source/revision/layout. If safe caret-related placement cannot be established, its scoped dock fallback preserves source layout and scrollport. The Drawer specialised clauses give specifics; other contextual surfaces can use their own eligible presentation. Graph query delivery requires exact current Cabinet/intent; retained data can survive as data with status distinct from a current published result. Q01 reserves actual admission, with mechanism separately pending.
+A registered definition declares eligible controls/capabilities; an admitted instance has independent identity. Actual application or occurrence owns local state and presentation lifetime; invocation target includes exact registration, actual caller/owner/source and current revision/epoch. A Text target can carry SourceAtRevision and DirectedScalarSelection with zero-based half-open scalar range or deliberate ordinary gaps through established conversion. Physical positioning uses actual occurrence observation in its named CSS px space. Graph target means exact qualified Cabinet/record, applicable revision, Actor and query scope. LocalDraft or preview identity remains ephemeral. Actual native/Graph owner establishes committed effect and receipt. Fields denote semantic relations, not a required invocation object or grant.
+
+~~~algorithmica
+operation registerAndSelectContextualInstrument(caller, intendedTarget)
+  compose explicit controls in declared order and eligible discovered contributions
+  retain exact registration and operation identity
+  qualify actual intended target and live caller/source/participant
+  borrow required current scoped capabilities via existing owner/host ports
+  capture exact target, revision/epoch and lifetime
+  if unavailable/expired refuse effect or disclose unavailable
+  admit independent local presentation and observation
+
+operation interact(I: Invocation, draft: LocalDraft)
+  retain exact capture across incidental focus/selection change under contract
+  maintain private fields, draft and reversible preview
+  observe relevant current source and occurrence geometry
+  revalidate captured identity, revision, applicable permission and lifetime on use
+  publish exact latest eligible read results; retire or mark old status
+
+operation submitExplicitIntent(I: Invocation, origin, intendedOperation)
+  construct actual intent and relevant expected revision for appropriate effect owner
+  for eligible native operation:
+    translateOrdinaryDestination where deliberate ordinary placement requires
+    submitNativeOperation with NativeOperation and actual QualifiedEligibleOrigin
+  for Graph operation: existing authorised Graph port admits exact intended effect
+  ordinary refusal preserves eligible prior state without extending eligibility
+  actual owner establishes admitted effect and applicable outcome
+  reflect result only under independently current delivery/draft scope
+  unconfirmed commitment retains scoped uncertainty and applicable recovery identity
+  expired delivery grants no fresh permission and cannot reverse committed effect
+~~~
+
+[ContextMenuInvocationIdentity](contract.xml#ContextMenuInvocationIdentity), [ContextMenuComposition](contract.xml#ContextMenuComposition), [ContextualDraftIndependence](contract.xml#ContextualDraftIndependence) and [RealignmentInstrumentScopedDelivery](contract.xml#RealignmentInstrumentScopedDelivery) govern capture, ordered explicit/eligible discovered controls (in hybrid composition first stable identity prevails), and result scope. [Q01 actual admission](../../../verification/exegesis-i/authority-capabilities/acceptance.md#q01-actual-effect-admission) mechanism/qualification remains pending and P01 held. [Asynchronous Outcome Management](../../../semantica/patterns/asynchronous-outcome-management.md), [UncertainMutationContinuity](../../../semantica/revisions/semanticon-i-knowledge-lifetimes-i-013-residual.xml#UncertainMutationContinuity) preserve actual canonical outcome, independent delivery and existing matching-operation recovery; definitive refusal differs from unknown commitment. KC5 remains unresolved in its established diagnostic scope. No generic lease renewal or new receipt mechanism follows.
+
+Palette E15 captures visible Text, epoch, version and selection before native formatting. Drawer P66/P67 binds exact invocation region/Segment; refresh within admitted region or close, preserve focus/draft and changed source rules. Its private caret and label GeometryDemand uses readCurrentGeometry at actual source/revision/layout. Exact viewport placement uses existing geometry and clearance; pending/unavailable/offscreen or insufficient room uses existing dock fallback, preserving source layout/scrollport. Other Instruments have separately scoped presentation; Drawer obligations are specialised. Graph read results require actual current Cabinet/intent, with retained data's status distinct from a current result.
 
 ## Scope withdrawal and state
 
 ~~~algorithmica
-On cancellation, source publication replacement, registration withdrawal or retirement
-  expire affected invocation and borrowed access at their governing boundary
-  release local demand, event observation, frame work, private preview and presentation
-  stop stale callbacks or mark prior data as no longer current
-  preserve independently eligible source writer, other views and durable admitted operations
-  honour eligible existing focus restoration policy
-  apply actual owner retirement only by its own separately admitted command
+operation withdrawContext(I: Invocation)
+  on cancellation, source replacement, registration withdrawal or retirement:
+    expire invocation and borrowed access at their governing boundary
+    release local demand, observation, frame work, preview and presentation
+    stop late callbacks or mark prior data noncurrent
+    preserve independently eligible writer, other views and admitted durable operations
+    restore focus only when closing scope held it and destination remains eligible
+    actual owner retirement needs its own separately admitted command
 
-When capturing or restoring meaningful ApplicationBlock state
-  retain the owner's chosen durable state and eligible arrangement identity
-  exclude incidental runtime and live authority machinery from persistent representation
-  re-admit actual definition, instance and source access on restoration
-  preserve dormant or unavailable representation under applicable state contract
-  never renew an expired grant merely by retained record
+operation captureOrRestoreMeaningfulApplicationBlockState(owner)
+  retain chosen meaningful durable state and eligible arrangement identity
+  exclude incidental runtime machinery and live grants from stored representation
+  on restoration re-admit actual definition, instance and source access
+  preserve eligible dormant/unavailable representation under state contract
 ~~~
 
-Retiring native Standoff Property withdraws it under native authority, not its independently authored Graph referent. Retiring Graph record leaves surviving native marks intact. Derived membership reconciles under its scope. Instrument withdrawal releases optional effects without removing actual authored marks or independent Graph knowledge. Native dirty/history and file Save follow actual authorised native edit/capture; local view update is a different responsibility.
+The native owner retires the authored Standoff Property. Independently governed derived membership reconciles according to its own source and lifetime. Saved-source membership follows the verified saved generation and its publication status, not an unsaved native edit. Independently authored Graph knowledge remains unaffected. Graph retirement leaves surviving native marks; derived membership follows its own scope. Instrument withdrawal retires optional effects, not native marks or independent Graph records. Native dirty/history and manual Save follow actual authorised native edit/capture. Meaningful ApplicationBlock state and existing focus policy govern restoration; stored description does not revive expired permission.
 
 ## Overview source and geometry boundary
 
-Minimap derives approved logical coverage from admitted selected source scope independently of physical mounting. Coarse/estimated synopsis, actual current measured details and unavailable information remain distinguishable. Eligible navigation uses current addressed source view and existing logical reveal facility. Current I27–I30 obtains mounted Text list at start, builds row SVGs and subscribes to actual current geometry in that roster. Initial observed elements and later viewport mount/retirement discrepancy leave I-Q1 open. Current geometry painting consumes damaged slices in occurrence-local CSS pixels, scroll fraction owns the viewport indicator, and exact view/navigation has its own current lifetime. No precise replacement algorithm is established.
+Consume the viewport home's [LogicalOverview and revealLogicalTarget](../../presentation/viewport-and-demand/behaviour.alg.md#overview-composition-and-current-limit) meaning and actual eligible logical reveal. The approved source-qualified coverage includes logical children independently of mounted roster, with provisional versus actual measured detail. Current Instrument I27–I30 begins with mounted Text list, creates SVG rows/subscriptions and can lag subsequent mount/retirement; the viewport home records I-Q1's open discrepancy and no replacement algorithm. [Approved logical coverage](../../../verification/anamnesis-iii/extension-instrument-acceptance.md#approved-minimap-logical-coverage) remains governing. Painting consumes damaged local CSS px slices, scroll fraction owns viewport indicator, current navigation requires actual eligible target/lifetime. Withdraw map's own effects independently of native writer or viewport.
 
-Economic work follows actual registered contributions, eligible active controls, current changed source/query scope, affected observed geometry and actual admitted owner operation; closed Instrument incurs no unconditional Drawer-specific lookup, character segmentation or geometry work. Selected historical DW-012 demand counts have their actual fixture boundaries. Reuse shared frame coordinator and cached geometry. Release current subscriptions and reject late stale results on actual source/registration withdrawal. DW-013 stays separately governed.
+Economic work follows actual registered contributions, active controls, changed source/query scope, affected observed geometry and admitted owner operation. Closed Instrument introduces no unconditional Drawer lookup, segmentation or geometry work. Historical DW-012 counts retain fixture scope; DW-013 remains separate. Reuse existing frame coordinator via offerFrameReaction for eligible affected scopes and valid geometry; release subscriptions and reject stale delivery on actual withdrawal.
 
 ## Glossary
 
