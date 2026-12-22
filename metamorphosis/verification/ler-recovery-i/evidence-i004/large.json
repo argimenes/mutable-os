@@ -1,0 +1,13 @@
+{
+  "executable": "e796a696189790eb8207e6e6c5869f29501920e7",
+  "browser": "159.0.8154.113",
+  "large": {
+    "blankMs": 1240.712208,
+    "total": 2101,
+    "physicalRequests": 26,
+    "maxMembers": 100,
+    "maxBytes": 16040,
+    "nativeAcquisitions": 1
+  },
+  "pageErrors": []
+}

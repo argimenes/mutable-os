@@ -1,0 +1,44 @@
+{
+  "executable": "e796a696189790eb8207e6e6c5869f29501920e7",
+  "browser": "159.0.8154.113",
+  "sourceAndAuthoring": {
+    "reversedSelection": true,
+    "nativeGraphemeAndWord": true,
+    "cabinetMatches": 22,
+    "importedAlias": true,
+    "refreshedReplacementRequiredConfirmation": true,
+    "nativeUndoRedoAndSaveReopen": true,
+    "liveMembers": 2,
+    "pinnedSavedMembers": 1,
+    "savedToken": "8e5bc411354deb331d1dc278bc635b72a490764e8623aa3b06cf0dc79ca01f0b",
+    "liveObservationPasses": 1,
+    "closedKnowledgeRequests": 0
+  },
+  "interaction": {
+    "hosted": true,
+    "moved": {
+      "x": 313.6875,
+      "y": 58.53125,
+      "width": 850,
+      "height": 447
+    },
+    "resized": {
+      "x": 313.6875,
+      "y": 58.53125,
+      "width": 828,
+      "height": 421
+    },
+    "nativeIme": true,
+    "inactiveKeyboardClaim": true,
+    "eligiblePointer": true,
+    "repeatedEnterRefused": true,
+    "focusRestored": true,
+    "compact": true,
+    "receiptSurvivedSourceChange": true,
+    "freshLink": true,
+    "rejectedUnsafeMove": true,
+    "measuredSourceLines": 2,
+    "extraGeometryKnowledgeRequests": 0
+  },
+  "pageErrors": []
+}

@@ -1,6 +1,6 @@
 # Entity linking · Algorithmica
 
-Final I-004 design candidate for IMP-I-004, superseding the I-002 observation/transport ceilings. [Intent](intent.md), [governing contract](contract.md), [presentation](presentation.stx) and [scenarios](scenarios.md). These pseudo-TypeScript structures and named operations describe responsibilities and state transitions; they do not add an SDK or runtime. Current API correspondence and costs follow the algorithms.
+I-004 Human Approval II design and submitted materialisation correspondence for IMP-I-004, superseding the I-002 observation/transport ceilings. [Intent](intent.md), [governing contract](contract.md), [presentation](presentation.stx) and [scenarios](scenarios.md). These pseudo-TypeScript structures and named operations describe responsibilities and state transitions; the concrete SDK and runtime correspondence follows the algorithms. Current API correspondence and costs follow the algorithms.
 
 ## Captured target, independent query and observed evidence
 
@@ -150,7 +150,7 @@ operation matchObservedLinkedText(demand: LiveDemand, query: QueryIntent)
   normalize query using NFKC and lowercase
   for each descriptor in cancellable work steps:
     acquire exact native wording at scalar [start,end) through admitted lease.editor
-      reuse exact descriptor wording image if current and retained
+      reuse wording image of exact coincident Block/scalar range if current and retained; preserve each authored identity
       cache miss: read ranges in scalar chunks <=4096, validate exact length/well-formedness
       assemble full wording for exact NFKC/lowercase (see complete-range exception)
       cache only if within recency retention allowance, evict old entries as needed
@@ -167,7 +167,7 @@ Header iteration uses actual Set traversal order, which is stable while the exac
 
 Whole-extent normalization is the justified complete-range exception. NFKC composition and Unicode lowercasing across chunk boundaries can differ from independently normalized chunks; concatenating chunk-normalized strings is incorrect. Read exact scalar slices (4,096 is a provisional work unit, not a total limit), yield/check between chunks, then assemble and normalize one full eligible extent. The single JS join/normalize/lowercase and literal match allocate and take time relative to that extent and can be large. It is independently required for exact comparison and no safe existing streaming Unicode normalizer is available. At most one uncached full-range operation is outstanding per Instrument, with one temporary original and normalized image and corresponding chunk assembly. No fabricated partial normalization, arbitrary length refusal or universal latency claim. Actual allocation/read failure is partial/unavailable; cancellation is cooperative between synchronous steps. Test long combining sequences and raw scalar length growth; if cost proves unacceptable, seek approval for a separately scoped streaming normalization design. Display previews up to 160 original scalars per example with explicit clipping; exact range and source identities retained and full wording may be read on explicit Details demand. Examples are display evidence from distinct extents; prefer distinct original wording when known without retaining redundant long strings. Count every matching authored extent, regardless of example clipping.
 
-Reuse raw/normalized images only within this exact owner revision and live demand, proposed 1 MiB estimated UTF-16 bytes plus per-entry charge (an accounting limit, not a measured JavaScript heap bound) as a local recency policy (eviction only, not coverage). Charge original wording when cached, normalized wording, entry overhead separately; no cache entry if too large, retry exact read on later explicit demand. Bulk native descriptors plus matched keys/group counts are proportional to explicitly demanded relevant references; no whole source text or permanent index. On cold query inspect each necessary range; on repeated query reuse warm entries and descriptors, with honest potential rereads after eviction, bounded retained text and no reacquisition of header inventory. Exact source withdrawal retires this Instrument and all its observations even for unrelated native edit in same owner, consistent with stock capture. Graph changes do not discard current native membership/wording. Unrelated Documents, views, edits and ordinary typing cause no new query work.
+Reuse raw/normalized images only within this exact owner revision and live demand, 1 MiB estimated UTF-16 bytes plus per-entry charge (an accounting limit, not a measured JavaScript heap bound) as a local recency policy (eviction only, not coverage). Charge original wording when cached, normalized wording, entry overhead separately; no cache entry if too large, retry exact read on later explicit demand. Bulk native descriptors plus matched keys/group counts are proportional to explicitly demanded relevant references; no whole source text or permanent index. On cold query inspect each necessary range; on repeated query reuse warm entries and descriptors, with honest potential rereads after eviction, bounded retained text and no reacquisition of header inventory. Exact source withdrawal retires this Instrument and all its observations even for unrelated native edit in same owner, consistent with stock capture. Graph changes do not discard current native membership/wording. Unrelated Documents, views, edits and ordinary typing cause no new query work.
 
 ## Canonical global order and physical pages
 
@@ -251,9 +251,10 @@ operation createAndLink(explicitDraft)
 
 Invocation, source adjustment, following and independent query preserve I-002 target semantics and native preview. Stock Scry source `requireSource` captures lease/epoch/revision/pane; owner revision withdrawal, Cabinet/lease/instrument close and lost grant cancel all work, close native cursor and release retained observations. Keyboard IME, command mode/nomination, explicit Link versus Complete and Link, Create and Link, honest unknown outcome and lawful focus remain as specified. Native history and unlink operate only on the owned reference; Save stays explicit. Fresh invocation observes unsaved changes, while CARDex saved discovery depends on actual verified saved generation and independent derived coverage.
 
-## Source scope for proposed construction
+<a id="source-scope-for-proposed-construction"></a>
+## Source scope for approved construction
 
-All local paths are in `metamorphosis/chrysalis-i/` unless explicitly qualified. Scope is additive and exact, subject to Human Approval II.
+All local paths are in `metamorphosis/chrysalis-i/` unless explicitly qualified. Scope is additive and exact under Human Approval II at 93ea9d541ed3bb01cca0e946cc9dbf77c4de97bf. Actual source correspondence and qualification at the tested revision are documented in the implementation review.
 
 | Owner / current source | Proposed responsibility |
 | --- | --- |
@@ -263,6 +264,8 @@ All local paths are in `metamorphosis/chrysalis-i/` unless explicitly qualified.
 | `mutable/knowledge-contracts.mts`, `mutable/graph-gateway.mjs`, `host/cabinet-knowledge.mjs`, `src/knowledge-sqlite/cardex-query.mjs` | Add optional exact partition rank projection and expected consistency for current canonical read; scope coalesced exact member invalidation; retain other current Graph requests. No schema, provider or persistent store addition. |
 | Existing LER `mutable/ler.mjs`, `extensions/edition-mentions.mjs`, `mutable/entity-observations.mjs`, `mutable/persistent-knowledge.mjs` | Existing collective resolve and shared field cache already satisfy that demand. Keep existing independent projection contract and exact authoring resolution. No new global cache or broad retrospective rewrite. |
 | Existing focused/native/Graph/browser tests per amended plan | Later explicit qualification scope only. |
+
+Actual exact wording retention is keyed by qualified Block/scalar range within one owner revision; independent coincident Property/Segment counts remain intact. Whole-range temporaries are serialized across query supersession and detail reads.
 
 No new per-author-keystroke acquisition, layout recalculation, serialisation, file scan, implicit Save or Graph mutation. Work counters and source correspondence in the [final review](../../../verification/ler-recovery-i/final-design-review.md) and [amended plan](../../../verification/ler-recovery-i/final-qualification-plan.md).
 

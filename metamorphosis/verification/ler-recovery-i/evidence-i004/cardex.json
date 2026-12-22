@@ -1,0 +1,276 @@
+{
+  "browser": "159.0.8154.113",
+  "laboratory": false,
+  "exactOverlappingMark": true,
+  "inspectionLeavesGraphEmpty": true,
+  "attributedExistingClaimEnrichment": true,
+  "documentBytesIndependent": true,
+  "exactLiveNavigation": true,
+  "boundedInverse": true,
+  "savedRefresh": true,
+  "transcludedOccurrenceResolvesSameGraphMark": true,
+  "distinctClaimRelations": true,
+  "canceledDraftAndAmendment": true,
+  "withdrawalPreservesClaimAndPeer": true,
+  "unrelatedOpenDocuments": 0,
+  "typing": {
+    "knowledgeRequests": 0,
+    "nativeFileReads": 0,
+    "detailMutations": 0,
+    "elapsedMs": 30.600000023841858
+  },
+  "scrolling": {
+    "knowledgeRequests": 0,
+    "nativeFileReads": 0,
+    "detailMutations": 0,
+    "elapsedMs": 22.400000035762787,
+    "container": "folio",
+    "scrollTopChange": 999,
+    "scrollHeight": 2244
+  },
+  "explicitRefresh": {
+    "nativeRefreshes": 1,
+    "dependentStandoffReads": 1
+  },
+  "paging": {
+    "authored": [
+      "00192901-e7c7-4b5e-a046-8172361d4339",
+      "02d2cfe8-1901-447f-b9e0-c7aabc987251",
+      "1031f1ad-34cc-4128-b060-0531a9c95c85",
+      "1aaf30d2-e5cd-4e2c-9599-27db0a8dfc20",
+      "245926fd-0da5-46d8-a5f9-f5357513467d",
+      "26a07463-ee1f-49aa-a98b-ec4d981f5b11",
+      "2ad87f1a-ea9e-4c1d-ab30-6907320725c5",
+      "3de78162-1cbf-4468-b6e0-220da1f28e7b",
+      "4183c4b5-8bed-48a1-8eb0-5ca11e410b14",
+      "43649480-817b-4deb-baa4-a2e7d9930a69",
+      "4a0feeff-8af9-48d2-91e9-72f0ecc11f08",
+      "518e9afa-7a8c-4793-ac76-38a44a346ef6",
+      "5f4cf8ee-80a1-478b-847a-6f451275aecf",
+      "60a75405-bac3-44db-b60b-919abdac295d",
+      "6ab64455-9386-4126-82f7-c99744742706",
+      "75b3504b-9428-47bc-9d73-b80b43e8a193",
+      "87b1bb13-c503-4340-9411-1cb0a81c5eeb",
+      "94bba4b2-bcb7-46fd-8b7b-348066c2e4f9",
+      "96f09bbf-01c4-4484-8429-7e31b9c61115",
+      "a2e36c02-46a3-4d5b-a6ce-e79420dbab5e",
+      "a7db2dcc-542f-4392-a8a4-c78467250124",
+      "be558b62-d4b8-44ee-ab5f-8e32b320ad61",
+      "d9dea8fd-945d-4759-a87f-6c11b213aaef",
+      "e11571d6-e3bd-4a2e-82b2-6d35798c1413",
+      "f61c5650-1c35-4b54-a4b2-21ecbd500000",
+      "f7fcdf24-48e6-49a9-a431-1785ebdbe1d6",
+      "fc1e91ec-6356-4697-91b8-cd9797b84c5c"
+    ],
+    "enriched": [
+      "3888182f-1f4e-4f62-8954-8661e8a08f33",
+      "3de78162-1cbf-4468-b6e0-220da1f28e7b"
+    ],
+    "sameLabelOther": "3888182f-1f4e-4f62-8954-8661e8a08f33",
+    "unenrolledProperties": [
+      "p27",
+      "p28"
+    ],
+    "queryArguments": [
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "60a75405-bac3-44db-b60b-919abdac295d",
+        "revision": "2:200"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "f7fcdf24-48e6-49a9-a431-1785ebdbe1d6",
+        "revision": "2:200"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "60a75405-bac3-44db-b60b-919abdac295d",
+        "revision": "2:200"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "revision": "2:200"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "60a75405-bac3-44db-b60b-919abdac295d",
+        "revision": "2:200"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "f7fcdf24-48e6-49a9-a431-1785ebdbe1d6",
+        "revision": "2:200"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "f7fcdf24-48e6-49a9-a431-1785ebdbe1d6",
+        "revision": "2:200"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "5f4cf8ee-80a1-478b-847a-6f451275aecf",
+        "revision": "2:204"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "revision": "2:204"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "518e9afa-7a8c-4793-ac76-38a44a346ef6",
+        "revision": "2:208"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "e11571d6-e3bd-4a2e-82b2-6d35798c1413",
+        "revision": "2:208"
+      },
+      {
+        "kind": "inverse",
+        "mode": "authored-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12,
+        "after": "518e9afa-7a8c-4793-ac76-38a44a346ef6",
+        "revision": "2:208"
+      },
+      {
+        "kind": "inverse",
+        "mode": "enrichment-target",
+        "target": {
+          "cabinet": "bd5eaaf7-2c79-4141-8eba-902aa79b23ac",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "ebb88577-99c5-4b7b-adbc-d45b3f9bc97d"
+        },
+        "limit": 12
+      }
+    ]
+  },
+  "executable": "e796a696189790eb8207e6e6c5869f29501920e7"
+}

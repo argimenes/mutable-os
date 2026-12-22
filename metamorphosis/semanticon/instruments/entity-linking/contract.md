@@ -1,6 +1,6 @@
 # Entity linking · governing contracts
 
-Candidate composition for IMP-I-004. The accepted references below govern their existing scopes. The approved LER requirement adds the specific live Linked Text capability, with the proposed local interpretation in [Algorithmica](behaviour.alg.md). The I-004 commission authorises the two retrieval/cache principle clarifications; exact materialisation awaits Human Approval II.
+Candidate composition for IMP-I-004. The accepted references below govern their existing scopes. The approved LER requirement adds the specific live Linked Text capability, with the proposed local interpretation in [Algorithmica](behaviour.alg.md). The I-004 commission authorises the two retrieval/cache principle clarifications; exact materialisation was accepted at Human Approval II; final independent implementation acceptance remains pending.
 
 | Authority | Consequence for this design |
 | --- | --- |

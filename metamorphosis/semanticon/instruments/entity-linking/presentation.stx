@@ -30,7 +30,6 @@
       <d:projection name="isLive, commandMode" from="local.scope == live; local.mode == command"/>
       <d:projection name="completeCountAndPage" from="settled Page.total exact observed eligible Entity count; current page count/total; includes unsaved references when live"/>
       <d:projection name="observedCountAndOmissions" from="settled Page.total observed eligible Entity count; partial native extent/foreign/read/coverage and unresolved counts; no global negative assertion"/>
-      <d:projection name="observedProgress" from="visited native handles, observed extents, settled member batches; no complete count or globally ordered page before complete traversal and canonical assembly"/>
       <d:projection name="failureReason, canRetry" from="current refused/unavailable result and still eligible source"/>
       <d:projection name="hasPrevious, hasNext" from="current settled canonical Page cursor and request eligibility"/>
       <d:projection name="rows" from="current Page canonical records joined by exact qualified key; no rows for idle/loading/retired/failed modes"/>
@@ -40,6 +39,7 @@
       <d:projection name="example.wording, example.sourceDescription, example.propertySegmentKey" from="ExtentExample bounded exact original preview and clipping, descriptor owner/revision/Block/Property/Segment/scalar gaps; qualified extent identity"/>
       <d:projection name="row.hasCanonicalForms, row.canonicalForms" from="current stock matchingForms in Name/Alias mode only"/>
       <d:projection name="canInspect, canLink" from="current eligible explicit nomination, current settled intent and source, no busy effect or open draft; separately check actual exact admission at action"/>
+      <d:projection name="hasClippedExamples, readFullExample" from="exact nominated extent example clipping; explicit eligible range read, cancel on detail retirement"/>
       <d:projection name="detailsOpen, exactRecord, nominatedEvidence" from="current inspectCandidate exact outcome and nominated matched evidence; clear on nomination retirement"/>
       <d:projection name="completionOpen, approvedReplacement, canComplete" from="current explicit review of exact canonical wording and current eligible nomination; busy/refusal disables"/>
       <d:projection name="draftOpen, canCreate, canSubmitDraft" from="existing creator/draft authority; active Cabinet and no pending receipt or busy action; submitted draft requires nonblank preferred name"/>
@@ -112,21 +112,31 @@
         </d:Select>
         <d:Button label="Command Mode" stx:bind-pressed="controller.commandMode" stx:bind-onClick="controller.toggleMode"/>
       </d:Toolbar>
+      <stx:when test="controller.commandMode">
+        <d:CommandBar>
+          <d:Select label="Command Enter" initial="" stx:bind-onSelect="controller.designate">
+            <d:Option value="" label="Choose action"/>
+            <d:Option value="link" label="Link"/>
+            <d:Option value="replace" label="Complete and Link"/>
+          </d:Select>
+          <d:Button label="Command navigation" stx:bind-onKey="controller.commandKey"/>
+        </d:CommandBar>
+      </stx:when>
       <d:StatusRegion role="status" stx:bind-status="controller.result" d:announce="polite; whole explicit coverage phrase">
         <d:Case when="cabinet and linked-text" text="Linked Text is available in Opened Document. Choose that scope or another field."/>
         <d:Case when="cabinet and empty and other field" text="Enter words to search Cabinet Entities."/>
-        <d:Case when="live and empty" text="Browsing Opened Document Entity membership · includes unsaved references"/>
-        <d:Case when="acquiring live membership" text="Reading Opened Document references…" stx:bind-progress="controller.observedProgress"/>
-        <d:Case when="matching linked wording" text="Matching linked wording…" stx:bind-progress="controller.observedProgress"/>
-        <d:Case when="ordering matched membership" text="Ordering observed Entities…" stx:bind-progress="controller.observedProgress"/>
-        <d:Case when="loading canonical page" text="Searching Entities…"/>
+        <d:Case when="live and empty" text="Opened Document Entities · Includes unsaved references"/>
+        <d:Case when="acquiring live membership" text="Reading Opened Document references…"/>
+        <d:Case when="matching linked wording" text="Matching linked wording…"/>
+        <d:Case when="ordering matched membership" text="Ordering observed Entities…"/>
+        <d:Case when="loading canonical page" text="Searching Cabinet Entities…"/>
         <d:Case when="changed continuation" text="Entity results changed. Retry search."/>
         <d:Case when="settled complete" stx:bind-text="controller.completeCountAndPage"/>
         <d:Case when="settled partial" stx:bind-text="controller.observedCountAndOmissions"/>
         <d:Case when="unavailable or refused" stx:bind-text="controller.failureReason"/>
         <d:Case when="retired" text="Source changed. Select the passage again."/>
       </d:StatusRegion>
-      <d:Comparison d:layout="wide: candidate region beside selected Entity when space permits; compact: stacked in same DOM order">
+      <d:Comparison d:layout="current stock single-column comparison; compact same DOM order with independent list scroll">
         <d:ResultList aria-label="Entity candidates" d:overflow="scroll; row content wraps; distinguish highlight from nomination">
           <stx:each source="controller.rows" as="row" key="qualifiedKey">
             <d:CandidateButton stx:bind-identity="row.qualifiedKey" stx:bind-pressed="row.nominated"
@@ -154,34 +164,22 @@
           <d:Button label="Next page" stx:bind-enabled="controller.hasNext" stx:bind-onClick="controller.next"/>
           <d:Button label="Retry search" stx:bind-visible="controller.canRetry" stx:bind-onClick="controller.retry"/>
         </d:Paging>
-        <d:Nomination label="Selected Entity" stx:bind-record="controller.nomination" empty="Choose a candidate">
-          <d:Button label="Details" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.details"/>
-          <d:Button label="Review Completion…" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.reviewCompletion"/>
+        <d:Nomination label="Selected Entity" stx:bind-record="controller.nomination" empty="hidden" d:summary="explicit name and qualified identity suffix">
           <stx:when test="controller.detailsOpen">
             <d:Details stx:bind-record="controller.exactRecord" stx:bind-linkedEvidence="controller.nominatedEvidence"
                 d:identity="full qualified canonical address; owner/revision/Property/Segment/Block/scalar gaps of exact examples">
+              <d:Button label="Read full linked wording" stx:bind-visible="controller.hasClippedExamples" stx:bind-onClick="controller.readFullExample" d:onePer="clipped exact linked extent"/>
               <d:Button label="Close Details" stx:bind-onClick="controller.closeDetails"/>
             </d:Details>
           </stx:when>
           <stx:when test="controller.completionOpen">
             <d:CompletionReview stx:bind-old="controller.captured.wording" stx:bind-new="controller.approvedReplacement"
                 d:consent="exact current replacement; name drift requires new review">
-              <d:Button label="Complete and Link" stx:bind-enabled="controller.canComplete" stx:bind-onClick="controller.complete"/>
-              <d:Button label="Back" stx:bind-onClick="controller.closeCompletion"/>
+
             </d:CompletionReview>
           </stx:when>
         </d:Nomination>
       </d:Comparison>
-      <stx:when test="controller.commandMode">
-        <d:CommandBar>
-          <d:Select label="Command Enter" initial="" stx:bind-onSelect="controller.designate">
-            <d:Option value="" label="Choose action"/>
-            <d:Option value="link" label="Link"/>
-            <d:Option value="replace" label="Complete and Link"/>
-          </d:Select>
-          <d:Button label="Command navigation" stx:bind-onKey="controller.commandKey"/>
-        </d:CommandBar>
-      </stx:when>
       <stx:when test="controller.draftOpen">
         <d:Draft label="New Entity">
           <d:Input label="Preferred name" stx:bind-value="controller.draft.name"/>
@@ -196,7 +194,10 @@
       <d:Footer d:placement="reachable after scroll; cancel left, explicit action right">
         <d:Button label="Cancel" stx:bind-onClick="controller.dismiss"/>
         <d:Button label="Create Entity…" stx:bind-enabled="controller.canCreate" stx:bind-onClick="controller.openDraft"/>
+        <d:Button label="Details" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.details"/>
+        <d:Button label="Review Completion…" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.reviewCompletion"/>
         <d:Button label="Link" stx:bind-enabled="controller.canLink" stx:bind-onClick="controller.link"/>
+        <d:Button label="Complete and Link" stx:bind-visible="controller.completionOpen" stx:bind-enabled="controller.canComplete" stx:bind-onClick="controller.complete"/>
       </d:Footer>
     </d:Window>
   </stx:presentation>
