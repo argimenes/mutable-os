@@ -4,65 +4,141 @@ Approved existing architecture, including I-008 authority clarification. [Intent
 
 ## Admission and handoff
 
-Let C be the prepared/admitted Cabinet scope, R one canonical route, A the recorded Application definition/instance, G the actual live grant, Q the captured exclusive reservation, D intended qualified native identity and binding, N the negotiation and L an independently delivered native lease. Workspace membership and storage acknowledgement are separate states. Actual occupation holds its own generation Q. One native owner can have independent eligible clients. Delivery begins its own applicable observation interval.
+A Workspace's canonical resource membership supports independently eligible Applications and native writers. The following types make the enduring record, live occupation and native delivery distinct. They express existing domain responsibilities without selecting a new capability or representation.
 
 ~~~algorithmica
-Restore/admit existing route R in C
-  authenticate G and check admitted A, recorded canonical R, intended D and applicable binding
-  reserve current exclusive Q before async model resolution or native session opening
+import { ApplicationIdentity, LiveApplication } from "../../applications/application-lifecycle/behaviour.alg.md"
+import { CabinetIdentity, CabinetActivation } from "../../persistence/cabinet-storage/behaviour.alg.md"
+import { QualifiedBlockIdentity } from "../../shared/identity.alg.md"
+import { NativeFileBinding } from "../../persistence/native-save/behaviour.alg.md"
+
+opaque type RouteIdentity
+opaque type RecordedNativeAddress
+opaque type PreparedCabinetScope
+opaque type ReservationGeneration
+opaque type ResourceNegotiation
+opaque type NativeLease
+opaque type ClientIdentity
+opaque type AdmissionObservationInterval
+
+type ReleaseDisposition = "RemoveMembership" | "RetainMembership"
+
+export type CanonicalRoute = {
+  cabinet: CabinetIdentity
+  id: RouteIdentity
+  owner: ApplicationIdentity
+  intendedRoot: QualifiedBlockIdentity
+  recordedAddress: RecordedNativeAddress
+}
+
+type RouteReservation = {
+  prepared: PreparedCabinetScope
+  route?: CanonicalRoute
+  generation: ReservationGeneration
+  origin: LiveApplication
+  negotiation: ResourceNegotiation
+}
+
+export type LiveNativeClient = {
+  identity: ClientIdentity
+  lease: NativeLease
+  root: QualifiedBlockIdentity
+  binding?: NativeFileBinding
+  route?: RouteIdentity
+  observation: AdmissionObservationInterval
+  // actual service-issued client and applicable owner/cleanup scope
+}
+~~~
+
+CanonicalRoute qualifies the durable route within Cabinet identity, admitted definition/instance, intended native owner/root pair and recorded storage key/address. The owner is the actual admitted participant, including existing eligible historical owner claim; a historical record lacking an instance uses actual admitted host restoration and the legacy claim under the existing contract. A remembered ID supplies no claim. Supported divergent native owner/root identities retain their transitional meaning (DW-065). RecordedNativeAddress describes the intended binding, while independently admitted NativeFileBinding identifies the actual file target; no token or permission is inferred from the record. PreparedCabinetScope denotes the actual applicable prepared Cabinet object and its storage/Workspace scope, including same-object distinction from a continuous activation. ReservationGeneration identifies exclusive occupation of the named route under that coordinator. A new pending claim may have no named route until admission; cleanup acts only on its own applicable claim. Negotiation has its own lifetime, distinct from delivered native lease and separately owned observation. A client may be live without a route or stored file. The actual lease remains independent of the originating grant/negotiation according to its own contract.
+
+~~~algorithmica
+export operation restoreNativeRoute(R: CanonicalRoute, A: LiveApplication,
+                                    C: CabinetActivation, N: ResourceNegotiation): LiveNativeClient
+  authenticate actual A.grant in current C; match admitted owner, exact canonical R, intended root and address
+  install exclusive reservation Q under actual prepared scope before async resolution/open
   await actual native resolution and session acquisition
   after asynchronous boundaries recheck grant cancellation and current Cabinet
-  at actual admission reauthenticate, compare current Q and captured canonical route fields
-  verify actual native lease root/owner identity against D's admitted saved pair
+  at actual admission reauthenticate and compare current Q and captured canonical route fields
+  verify actual native lease root owner/local pair against R.intendedRoot and eligible binding
   if eligible:
-    admit actual live client L and applicable route witness
-    register client and install live owner-abort and lease-close cleanup
-    detach pending abort cleanup at handoff
-    deliver current L
+    admit actual live client and applicable route witness
+    register client, install live owner-abort and lease-close cleanup
+    detach pending cleanup at handoff; deliver current L with lawful observation interval
   else:
-    release own pending claim with RetainMembership
-    handle staged session through its owner
-    report refusal/uncertain or unavailable acquisition according to contract
+    release own pending reservation with RetainMembership
+    handle staged session/lease through its actual owner
+    report refusal, uncertainty or unavailable acquisition according to contract
 
-New eligible native non-draft client
-  actual native source admission may yield live L with no canonical R yet
-  direct native lease Save can establish native file independently
-  service Save or explicit arrangement publication attempts actual eligible stored-binding admission
-  establish canonical R once at owning Workspace and finish pending bookkeeping
-  schedule applicable admission observation for the exact client and activation
-  Workspace storage acknowledgement follows its own publication
+On new eligible native non-draft client
+  actual native source admission may deliver L before storage and canonical route exist
+  an eligible already stored binding may be admitted before live delivery
+  direct native lease Save can acknowledge native file independently
+  service Save subsequently applies the same stored-pending admission nexus to its eligible binding
+
+export operation admitStoredPendingRoutes(actual eligible stored pending scope)
+  for still-eligible addressed pending stored clients:
+    admit canonical route once through actual Workspace authority for exact eligible stored binding
+    establish owning grant admission and own occupation as applicable
+    finish pending bookkeeping; remove matching pending-admission entry
+    for previously route-less live client apply the admission observation finalisation below
+  Workspace storage acknowledgement follows independently
 ~~~
 
 Existing delivered native lease, grant and negotiation are different lifetimes. Continuous observation eligibility begins at lawful live delivery under actual admission policy; prior registrations cannot revive after withdrawal and same-object reuse. HC-Q4 retains specific fresh filename/restore distinctions. No generated route for session-only draft or Window solely to participate. A remembered route or old grant cannot substitute current authority.
 
-Actual route-admission event contains only the route identifier. Schedule one logical transition after successful bookkeeping and removal of pending entry. Delivery occurs asynchronously after originating synchronous turn, without guarantees about settlement of Save/publication. Independently captured registrations before finalisation can each receive once if still eligible, with idempotent cancellation. Already assigned client registrations are inert; no replay, no retained listener. Retired/old scopes stop callback entry; already-entered arbitrary work follows its own contract. No event from direct lease Save alone, failed admission, normal restored stored route initial snapshot, repeated publication, membership removal or session-only draft. No observer failure can reverse canonical admission, and no notification work on ordinary editing. [AdmissionDeliveryIsolation](../../../semantica/assertions.xml#AdmissionDeliveryIsolation) retains its independent binding and source.
+Actual route-admission event contains only the route identifier. This observation is scoped to the exact live client and captured continuous activation.
+
+~~~algorithmica
+On eligible admission subscription(L: LiveNativeClient, observer)
+  retired client => refuse
+  already assigned route => inert cancellation, no replay or retained registration
+  live route-less client => independent registration with idempotent cancellation
+
+On successful deferred admission finalisation of previously route-less L
+  after bookkeeping and removal of pending entry capture eligible registrations
+  schedule one logical transition containing only route identifier
+  after originating synchronous turn, for each captured registration:
+    recheck cancellation, actual current client, grant, lease and captured activation
+    if eligible invoke once; isolate observer failure from canonical admission
+  release completed/obsolete registrations and retained callback references
+~~~
+
+Delivery promises no Save/publication settlement. Client release, owner retirement, lease closure or Cabinet withdrawal stops subsequent callback entry; entered work follows its own contract. Successor registrations are independent. No event from direct lease Save alone, failed admission, normal restored stored route initial snapshot, repeated publication, membership removal or session-only draft. No notification work on ordinary editing. [AdmissionDeliveryIsolation](../../../semantica/assertions.xml#AdmissionDeliveryIsolation) retains its independent binding and source.
 
 ## Current release and independently authorised abandonment
 
 ~~~algorithmica
-Release Q associated with captured C,R,A and live client
+operation releaseLiveClient(L: LiveNativeClient, keepRoute = false)
+  if already retired => no repeated effects
+  retire own client/subscriptions and detach applicable cleanup
+  select RetainMembership if keepRoute, otherwise RemoveMembership
+  release own claim under actual disposition; close own live session even on writer error
+
+On owner abort or lease closure
+  owner abort with close selects removal; other owner abort or lease closure selects retention
+  use own live retirement and the applicable cleanup under existing contract
+
+operation releaseReservation(Q: RouteReservation, disposition: ReleaseDisposition)
   detach own pending/owned cleanup as applicable
-  compare Q to actual current occupation of R
-  if stale: no successor occupation or membership effect
+  if Q has no named claim or is stale under actual current occupation => no successor/membership effect
   if current and eligible:
-    choose disposition under existing ReleasePolarity contract
-      explicit/default live client release removes unless retention requested
-      pending failure/abort and ordinary owner/lease closure outside explicit close retain
-    for RemoveMembership, attempt Workspace writer removal while Q is current
-      match recorded owner and actual authority
+    pending failure/abort retains membership
+    for RemoveMembership, attempt actual Workspace writer removal while Q is current
+      match recorded owner and actual caller authority
       successful removal forgets matching admitted membership
     on exit relinquish own Q even if Workspace writer throws
-    close own live client/session under existing service contract
 
-Participant abandonment
-  authenticate live grant and match owner + admitted route
+operation abandonParticipantRoute(R: CanonicalRoute, A: LiveApplication)
+  authenticate actual live grant and match owner + admitted canonical route
   require vacancy before independently authorised removal
 
-Trusted host abandonment
-  actual host closure/retirement approval and explicitly admitted restoration membership
-  match owner; include current authenticated grant admissions where applicable
-  remove eligible canonical Workspace membership under owner authority
-  no required per-route vacancy for this independent path
+export operation abandonHostMemberships(owner: ApplicationIdentity, actual approved close,
+                                         admitted restoration memberships, applicable live grant)
+  require actual host closure/retirement approval and matching admitted owner
+  combine explicitly admitted restoration memberships with authenticated grant admissions where supplied
+  remove only eligible matching canonical Workspace memberships under owner authority
+  this independent host path has no per-route vacancy requirement
 ~~~
 
 This is the I-008 authority-based [WorkspaceRemovalOrder](contract.xml#WorkspaceRemovalOrder) requirement and existing exact related clauses. It does not extend private token guard globally, require a temporal relinquish-before-remove rule, or guarantee rollback of multiple routes. Current writer error still relinquishes actual occupation; success of removal or file rollback cannot be inferred. Repeated client release does not repeat effects. Authored files are independent; own lease/occurrence retirement does not delete native content or an eligible peer. Dirty and unavailable consent govern legitimate close in their own Application contract.
