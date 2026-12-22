@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- REVIEW CANDIDATE ONLY. Scheduling and evidence correspondence, not adopted Semantica or execution authority.
+<!-- ADOPTED PILOT. Scheduling and evidence correspondence; no new formal Semantica declaration or execution authority.
+     Adoption: ../verification/semantic-reconciliation-i/acceptance.md.
      Design: ../verification/implementation-register-i/review.md. Glossary: ../ontology/glossary.md#term-revision,
      #term-qualification, #term-witness. Each entry pins accepted meaning; future changed meaning gets a new ID
      linked to its superseded entry. Omit an implementation revision when no applicable executable exists. -->
-<implementationRegister version="0.1-pilot" status="unadopted-candidate"
+<implementationRegister version="0.1-pilot" status="adopted-pilot"
     baseline="00624807160fd09835203b1abd1de604d7021d62">
   <implementation id="IMP-I-001" readiness="no-implementation-required"
       acceptedRevision="00624807160fd09835203b1abd1de604d7021d62">

@@ -1,4 +1,4 @@
-# Review-only draft. Glossary: ../../../../metamorphosis/ontology/glossary.md#term-qualification.
+# Adopted explicit-use pilot. Glossary: ../../../../metamorphosis/ontology/glossary.md#term-qualification.
 interface:
   display_name: "Semantic Reconciliation (pilot)"
   short_description: "Review Mutable implementation diffs against accepted meaning"
