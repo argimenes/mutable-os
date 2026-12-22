@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Claim: ../../ontology/glossary.md#concept-claim.
+     Witness: ../../ontology/glossary.md#term-witness. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="SEMANTICON-INTEGRATION-I-014-Return" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" inResponseTo="SEMANTICON-INTEGRATION-I-014" phase="authorised-consolidation">
+  <semanticate:baseline role="accepted-I-016-main" revision="e6b1d380e3364de22eb51b249975fbd088b07b91"/>
+  <semanticate:baseline role="exact-reviewed-I-013-parent" revision="aa5d0ce02d142e05523bbb12d5a8f7fe977a5ce6"/>
+  <semanticate:record>Human Approval III accepts two final homes and four transfers, giving 19 homes, 18 adopted contracts, one shared governing home and 64 cumulative transfers. Direct child of reviewed I-013 with exact one-sentence Facta witness association clarification, status-only README and two intent introduction updates, three additive records. Original review bytes preserved. Exact FQ1/FQ2, K5a acceptance and actual original review anchor linked. All 211/246 complete declarations and former 66 rebindings verified, nine historical narrative bodies preserved, 36 navigation substitutions exact. 59 selected spans/32 files and 22 evidence identities reverified, four pilot lists and all 60 references resolved, two bounded retrievals repeated, generator/check/validator passed 3210 references. Other prior scopes, source/tests/markers and Logos research direction unchanged. Documentary acceptance, no runtime qualification. Actual published main pin follows verified push.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/semanticon-integration-i-013/acceptance.md"/>
+  <semanticate:artifact path="metamorphosis/verification/semanticon-integration-i-013/consolidation-commission.smp"/>
+  <semanticate:artifact path="metamorphosis/semanticon/knowledge/facta-and-roles/intent.md"/>
+  <semanticate:artifact path="metamorphosis/semanticon/knowledge/inquiry/intent.md"/>
+  <semanticate:artifact path="metamorphosis/semanticon/README.md"/>
+  <semanticate:record>Existing checkout reused; nine earlier integrated review candidates reachable subject to independently verified idle status and separate authorisation. Held Semantic Failure Counterfactual unchanged. Global Semantic Coherence I-001 may proceed only after verified publication. Distinct final closure and future selected feature authority reserved.</semanticate:record>
+</semanticate:response>
