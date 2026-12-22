@@ -325,3 +325,30 @@ test('complete explicit membership has no 2000-key ceiling and pages global cano
     await assert.rejects(readScryRankPage(reader, rank, 0, 20, signal), { code: 'changed' });
   } finally { db.close(); }
 });
+
+test('wording cache eviction changes acquisition work without truncating discovery', async () => {
+  const { createLiveLinkedTextDemand } = await import('../mutable/providers/scry-link-text.mts');
+  const { entityTypes } = await import('../extensions/edition-mentions.mjs');
+  const length = 150000;
+  const text = 'x'.repeat(length) + 'y'.repeat(length);
+  const headers = [1, 2].map(id => ({ id, document: 'owner', value: target }));
+  const lease = { owner: 'owner', revision: 1, semantics: {
+    openHeaderTraversal(type) {
+      return { next: () => ({ rows: type === entityTypes[0] ? headers : [], done: true, visited: type === entityTypes[0] ? 2 : 0 }), close() {} };
+    },
+    inspectPropertyExtents(id) {
+      return { kind: 'single', segment: { id, block: 'text', anchor: { kind: 'range', start: (id - 1) * length, end: id * length } } };
+    },
+  }, editor() { return { length: text.length, readRange: (start, end) => text.slice(start, end) }; } };
+  const lifetime = new AbortController();
+  const demand = createLiveLinkedTextDemand(lease, cabinet, false, () => {}, lifetime.signal);
+  assert.equal((await demand.match('x', false, lifetime.signal)).groups.get(entityReferenceKey(target)).count, 1);
+  const before = demand.work();
+  assert.equal((await demand.match('y', false, lifetime.signal)).groups.get(entityReferenceKey(target)).count, 1);
+  const after = demand.work();
+  assert.ok(after.evictions > before.evictions);
+  assert.ok(after.rangeReads > before.rangeReads);
+  assert.ok(after.retainedBytes <= 1024 * 1024);
+  lifetime.abort();
+  assert.equal(demand.work().retainedBytes, 0);
+});

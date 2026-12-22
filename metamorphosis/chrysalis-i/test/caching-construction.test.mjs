@@ -211,3 +211,55 @@ test('a live page cannot deliver after its admitted source changes during Entity
   release.resolve();
   assert.deepEqual(await result, { status: 'stale' });
 });
+
+test('bounded canonical rank delivery ignores unrelated commit and retires affected or expired interest', async t => {
+  const activationController = new AbortController();
+  const activation = { root: 'rank-test', signal: activationController.signal };
+  const cabinet = '00000000-0000-0000-0000-000000000010';
+  const target = cabinetKnowledgeTarget(cabinet, 'entities', '00000000-0000-0000-0000-000000000001');
+  const unrelated = '00000000-0000-0000-0000-000000000002';
+  let notice, sequence = 0;
+  let entered = Promise.withResolvers(), release = Promise.withResolvers();
+  const transport = {
+    signal: new AbortController().signal,
+    observeKnowledge(read) { notice = read; return () => {}; },
+    async call(op) {
+      if (op === 'knowledge-acquire') return { ticket: 'reader', cabinet, noticeSequence: sequence };
+      if (op === 'knowledge-release') return;
+      assert.equal(op, 'knowledge-search');
+      entered.resolve();
+      return release.promise;
+    },
+  };
+  const host = createApplicationHost();
+  host.register(createGraphGateway(transport, () => activation, () => undefined, () => true));
+  let context;
+  host.register({ key: 'rank-reader', title: 'Rank reader', start(ctx) { context = ctx; return {}; } });
+  await host.startServices();
+  await host.launch('rank-reader');
+  t.after(() => host.shutdown());
+  const reader = context.service(graphRead);
+  const query = { term: '', limit: 100, canonical: {
+    field: 'name', match: 'contains', members: [target], rankOnly: true,
+  } };
+  const page = { rows: [], ranks: [{ id: target.id, target, nameKey: 'a', kind: null }], total: 1, consistency: 'first' };
+  const first = reader.search('entities', query);
+  await entered.promise;
+  notice({ root: activation.root, id: unrelated, kind: 'entities', sequence: ++sequence });
+  release.resolve(page);
+  assert.deepEqual(await first, page);
+  entered = Promise.withResolvers(); release = Promise.withResolvers();
+  const second = reader.search('entities', query);
+  const rejected = assert.rejects(second);
+  await entered.promise;
+  notice({ root: activation.root, id: target.id, kind: 'entities', sequence: ++sequence });
+  release.resolve(page);
+  await rejected;
+  entered = Promise.withResolvers(); release = Promise.withResolvers();
+  const third = reader.search('entities', query);
+  const expired = assert.rejects(third);
+  await entered.promise;
+  activationController.abort();
+  release.resolve(page);
+  await expired;
+});
