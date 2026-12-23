@@ -1113,9 +1113,9 @@ try {
     assert.equal(await query.inputValue(), 'Cafe\u0301 noir');
     await query.fill('Leonardo');
     await scry.getByText('22 matching entities found in the Cabinet', { exact: false }).waitFor();
-    await button('Next page').click();
-    await candidate('folio 20').waitFor();
-    await button('Previous page').click();
+    // A conservative current SQL stamp can change during native publication.
+    // Reuse the existing oracle with explicit Retry and retain each refusal.
+    await verifyTwoPages('name',false,22);
     await candidate('Florentine painter and inventor').waitFor();
     await radio('Alias').click();
     await radio('Exact').click();
