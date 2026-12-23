@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="CARDex-Library-Card-Nexus-Return" protocol="Semanticate-IV-draft"
+ from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" phase="implementation-review"
+ inResponseTo="CARDex-Library-Card-Nexus-Approval">
+  <!-- Glossary: ../../ontology/glossary.md#term-occurrence, #concept-entity, #term-qualification. -->
+  <semanticate:baseline role="accepted-integration" revision="eb8bb150771e75d02d1662cd58326f0ba314738e"/>
+  <semanticate:baseline role="preceding-qualified-review" revision="d4634c11374ede8db813d4e4c6365179952e8e0f"/>
+  <semanticate:baseline role="approved-library-card-design" revision="1c6e1f8e29ea63971d7979860c23ea53c10da28c"/>
+  <semanticate:baseline role="qualified-executable" revision="07ba02744d6e9f09c5575dcd15f2d73603337e41"/>
+  <semanticate:baseline role="evidence" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3"/>
+  <semanticate:record>IMP-I-012 supplements IMP-I-011. Native library-card styling and four Entity tabs implement the approved Semantex and human-supplied mockup. Exact selected Entity, independent owner reads, writer authority and prior receipts remain qualified at their respective scope. Actual browser witness at 985 and 590 CSS pixels confirms one shared saved-source read for two Mentions and one represented Document, exact record return with second page and 227 CSS pixels retained scroll, roving keyboard focus, real semantic tags, three empty sections and zero authored writes during tab navigation and modal cancellation. Prior independent owner evidence is preserved. No consolidation or retirement is authorised.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3"/>
+  <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/evidence/library-card-nexus/entity-view-wide.png" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3"/>
+  <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/evidence/library-card-nexus/entity-view-narrow.png" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3"/>
+  <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/evidence/library-card-nexus/browser.log" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3"/>
+  <semanticate:review-request id="CARDex-Library-Card-Nexus-HumanApprovalIII" state="independent-acceptance-pending">
+    <semanticate:scope>Independent visual and functional review against the approved library-card Semantex and mockup; consider the scoped actual witness and distinct authorial Cabinet on local port 56983. Human Approval III of this dependent increment and applicable consolidation authority must be explicit.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

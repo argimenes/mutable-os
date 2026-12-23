@@ -431,4 +431,29 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
+  <implementation id="IMP-I-012" readiness="ready-for-construction" acceptedRevision="1c6e1f8e29ea63971d7979860c23ea53c10da28c">
+    <governing home="metamorphosis/verification/cardex-mature-recovery-i">
+      <ref path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-presentation.stx"/>
+      <ref path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-approval.smp"/>
+    </governing>
+    <origin revision="1c6e1f8e29ea63971d7979860c23ea53c10da28c" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-approval.smp" decision="CARDex-Library-Card-Nexus-Approval"/>
+    <ref role="preceding-qualified-nexus" revision="d4634c11374ede8db813d4e4c6365179952e8e0f" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-011"/>
+    <ref role="approved-presentation" revision="1c6e1f8e29ea63971d7979860c23ea53c10da28c" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-presentation.stx"/>
+    <delta classification="refined">
+      <before>Qualified Entity Nexus used the native vertical shell, combined saved-source disclosure and independent recorded Query membership disclosure.</before>
+      <after>Approved library-card native presentation, actual Entity roles and direction tags, and four selected-Entity tabs. Mentions and Documents share one admitted bounded saved-source page; return from a connected record restores tab, page and scroll.</after>
+      <disposition>Supplemental scoped presentation and local-state refinement. Prior IMP-I-011 underlying meaning and qualification remain at their actual pins. Construction and focused qualification explicitly approved; independent Human Approval III pending.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="07ba02744d6e9f09c5575dcd15f2d73603337e41">
+      <scope>Scope-local paper and forest style, stock titlebar, Entity identity, local tabs, bounded source observation and exact record presentation. Existing Cabinet, Query, Claim and Relationship authority paths preserved.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="submitted" decision="CARDex-Library-Card-Nexus-Approval" commission="CARDexEntityNexusLibraryCard"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="human-approval-and-qualification" revision="1c6e1f8e29ea63971d7979860c23ea53c10da28c" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-approval.smp"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3" witnessRevision="07ba02744d6e9f09c5575dcd15f2d73603337e41" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md">Actual mounted wide and narrow views, real bounded shared saved-source observation, exact connected-record return with second page and scroll, keyboard tabs, no incidental authored writes, and stock build/typecheck.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
