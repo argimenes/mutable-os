@@ -1,0 +1,295 @@
+kind	name	exact_tip	status	nominal_kib	tag_object	reason
+prune	mutable-algorithmica-i.8DGT5f	a1a1d63959495fc0996549399dc0fc99b44b2b87	removed			
+prune	mutable-cache-construction.neKdTg	3bf7e26778a4b7c1ecda5e267e8de3b4a4329232	removed			
+prune	mutable-cache-correction.H2KxOm	bba498dd1b08b49f3e79faf73358e2f9aec00779	removed			
+prune	mutable-cache-qualification.tdvwpu	c4b73b8e30991715c81b989bb8ab9aebfbceed1b	removed			
+prune	checkout	b57342535e7424911b9f2e5289c729cbc744a135	removed			
+prune	checkout	71af356301699538b813a08d7e8bd7e049f4e4f6	removed			
+prune	realignment-close-baseline.yyeLSD	5613cff91a39534545c60eeeef02db4536e1fe2a	removed			
+prune	speedy-stage1-baseline-6c5db67	6c5db672cf0ac91c0d554bc622f11b6c5f28107f	removed			
+prune	speedy-stage2-baseline-075b3b8	075b3b88832c13ca5d8032f57955adebf2e1fda3	removed			
+prune	speedy-stage3-baseline-a08eeb8	a08eeb83f0b8febca35356c031dcbcbbea598852	removed			
+prune	speedy-stage3-without-grouping	075b3b88832c13ca5d8032f57955adebf2e1fda3	removed			
+prune	speedy-stage4-baseline-298b8f9	298b8f9e44cad0fe184c1cf6148b1f311359f369	removed			
+prune	speedy-stage4-without-entities	a08eeb83f0b8febca35356c031dcbcbbea598852	removed			
+prune	speedy-stage5-without-compact	298b8f9e44cad0fe184c1cf6148b1f311359f369	removed			
+prune	candidate	4d437f707a867576494dd815cfb1177c1c779965	removed			
+worktrees	mutable-anamnesis-i	979f119af60b27a7854e759867aefa34653b59bb	removed	446460		
+worktrees	mutable-anamnesis-ii	1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2	removed	446720		
+worktrees	mutable-anamnesis-ii-command-authority	94f823d9876e91d65097b92e42ec8cd09f8ee417	removed	447012		
+worktrees	mutable-anamnesis-ii-host-cabinet	3b9affa2e306fff043fd73bd51e5c7d641bfe955	removed	447228		
+worktrees	mutable-anamnesis-ii-knowledge-graph	8972c8707e3cb62ae5de2cd23ca4868d2b811164	removed	447388		
+worktrees	mutable-anamnesis-ii-workspace-authority	3d6ecd6bc43336ffbb43164250528a1e823eb9e8	removed	447580		
+worktrees	mutable-anamnesis-iii-extension-instrument	08129ef6ef21b4ae2759e32e2c1bcb98d02d080c	removed	447716		
+worktrees	mutable-anamnesis-iii-presentation	acc9f362a9427f3025f7bfce82c65540f4f89493	removed	447844		
+worktrees	mutable-anamnesis-iii-typology	5a3064929704b41eda1b8bba976fdcbd87f3bcfb	removed	447976		
+worktrees	mutable-anamnesis-iv	75f1d66623adbc20d5fd75325d4ec583be1a8982	removed	448176		
+worktrees	mutable-anamnesis-iv-knowledge	3d0ced56d764a606db3461dc44eb3731b25f1639	removed	448296		
+worktrees	mutable-anamnesis-iv-patterns	f2d671683e37c080d98ba7165be4bec4bb0b29ea	removed	448448		
+worktrees	mutable-annotation-dial-i-construction	72298d01b5bfd9f1fe2d31c52ecb64e4380b7906	removed	449980		
+worktrees	mutable-annotation-dial-i-design	ff198e351ee79683c430f17cb91651fa80a626f7	removed	441100		
+worktrees	mutable-elw-ii	24d1f5832b5bbfac8d563c520cc7a4e39e45993a	removed	456296		
+worktrees	mutable-elw-ii-baseline	0e56b651579edaa4beebd44efdc594f8827788cc	removed	453340		
+worktrees	mutable-ephemeral-cells-i	560835b662db88b44734d60e7eeaabbe0bb3d041	removed	445868		
+worktrees	mutable-ephemeral-cells-ii	04b943e6126c11aec5987696371d8387fb4e13ee	removed	446304		
+worktrees	mutable-ephemeral-cells-iii	7d60354a4af87d8f0dc4bb68e50568e25dbd215e	removed	446500		
+worktrees	mutable-ephemeral-cells-iv	998b5dfd3a94d0947cab5fc0e66ebf8592acaff9	removed	10964		
+worktrees	mutable-ephemeral-cells-v	ad76d57233cad568d4d65599dc9f881356775dae	removed	11136		
+worktrees	mutable-exegesis-i-application-workspace-presentation	e4d1eb9e1cdcb6bc5820e322f7e22dc436e3fb27	removed	449544		
+worktrees	mutable-exegesis-i-authority	87db5cc6fc75d8cf83f26be571ce1d5f818c02c8	removed	448776		
+worktrees	mutable-exegesis-i-authority-consolidation	b75c5a5763146a4f5ccf2d63f33930d4924eb693	removed	448836		
+worktrees	mutable-exegesis-i-foundations	c50ca1d5d7b9bb2fac23dd8c4ce68f640e13501a	removed	448660		
+worktrees	mutable-exegesis-i-persistence	51e5e9543802deb8879f6858db0e757009612025	removed	448952		
+worktrees	mutable-exegesis-i-persistence-consolidation	2941fdec10267c1e75cc52a7ee472ab2dbd40643	removed	449056		
+worktrees	mutable-inline-scry-i	1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d	removed	86220		
+worktrees	mutable-inline-scry-ii	8acf042886e084da93187bf5b1dc76f4664b1813	removed	87420		
+worktrees	mutable-ovid-i-design	833e92b0d063b1d653ae139336cfdf1e45dded35	removed	441028		
+worktrees	mutable-pivot-assessment-acceptance	d6343d78a57d83f366b990159323784869fd06ba	removed	440976		
+worktrees	mutable-pivot-recovery-assessment-i	383df38a7888ad04d9831fa0d845e44f40099636	removed	440968		
+worktrees	mutable-scry-recovery-i-consolidation	2013275cc0e94341afde1b88a68fdd438d7d6dde	removed	307156		
+worktrees	mutable-scry-recovery-i-construction	42381f530a30bf52b1ab3a0bce5a2e753903059d	removed	283604		
+worktrees	mutable-scry-recovery-i-design	ded59f3c044dfce24cd0febc45c7d2be59adf798	removed	443564		
+worktrees	mutable-scry-recovery-ii-consolidation	2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85	removed	297232		
+worktrees	mutable-scry-recovery-ii-construction	fec831326c5ee02201aede3a02b193d5656deefb	removed	297220		
+worktrees	mutable-scry-recovery-ii-design	fce191b552d50a11b4745bbb9b7209e7dcdf2328	removed	292672		
+worktrees	mutable-scry-recovery-ii-requirements	0b6ca561293ace6683e577d035f7dbedfb4fbb25	removed	292600		
+worktrees	mutable-scry-window-i	0e56b651579edaa4beebd44efdc594f8827788cc	removed	453328		
+worktrees	mutable-semanticon-i	9391cd7f23f05443bfd9854261b01bcae7798499	removed	445600		
+worktrees	mutable-semanticon-ii	acb5da0909e3dcdbd35f005a362bc2b7de464099	removed	445664		
+worktrees	mutable-semanticon-ii-inline-scry-i	17adf17930937199088f6a8eebf1ecd6fa9912d5	removed	3768		
+worktrees	mutable-semanticon-ii-inline-scry-ii	345410a91da67182234eaaaf89ff67ab6e26a2be	removed	3816		
+worktrees	mutable-semanticon-ii-iteration-2	aab55af5e1bb7df94d1b5310fa6168bc4379500b	removed	445704		
+worktrees	mutable-semanticon-ii-iteration-3	efb16167ec9e16ae7682b400adba56cf400cd07f	removed	445744		
+worktrees	mutable-semanticon-ii-iteration-4	83c551558f6cdf9d36dfa5bd10687330af50ad41	removed	3672		
+worktrees	mutable-semanticon-ii-iteration-5	458884d6ae76ab476d12545fb5526087758d1d42	removed	3708		
+worktrees	mutable-semanticon-integration-i-knowledge-persistence	59b9a02c5395ef6ca2d52e21badeb78b253c3e2c	removed	449388		
+worktrees	mutable-semanticon-integration-i-native-save	1e9359262b0d1855e5d4dd7fab1d9ecbb3164e4f	removed	449168		
+worktrees	speedy-flow-main	0b5a9872db1a98f84678a5d0d7b41f182fd63040	removed	2317216		
+worktrees	speedy-semantica-explicit-retirement	8499432799015e9176a50f949fcd1a8c64940297	removed	419240		
+worktrees	speedy-semantica-resource-cohesion	c7b4f0770692786f8909784b4f58038faf00cb4b	removed	422764		
+worktrees	speedy-semantica-route-observation	31b9866b596da041a9273ea70cf8ae0d6f0bd562	removed	422548		
+worktrees	speedy-semantica-temporal-flow-i	51085fb6114261e429f20ec3831bd6ef15f7c920	removed	439896		
+branches	refs/heads/docs/annotation-editing-i-design	541cddca6d5d80dab1711f0373c76cab90421e20	removed			
+branches	refs/heads/docs/capabilities-i-discovery	5b01be3b22d2b28761bf32dd25fead2386a8b0aa	removed			
+branches	refs/heads/docs/cell-semantics-i	3e0a1ecaf3058fa411e37557801d93201086210a	removed			
+branches	refs/heads/docs/context-menu-i-design	67589997f18a08c62c8b2ceda0e66a7f69632ec2	removed			
+branches	refs/heads/docs/ontogenesis-i-discovery	e155963cf1a1f8a781929bcfb7d91f01efd926ce	removed			
+branches	refs/heads/docs/semantic-excavation-i	141dc9386a9117e2b9c838a7f24236807cebad4d	removed			
+branches	refs/heads/docs/semantic-triangulation	3943aac7b36c312a21c275ca4d8cc22b442d8cba	removed			
+branches	refs/heads/docs/semanticate-iv	d2478644a0643e648b58ece5485f787bff3b7162	removed			
+branches	refs/heads/experiment/semanticon-elw-ii	24d1f5832b5bbfac8d563c520cc7a4e39e45993a	removed			
+branches	refs/heads/experiment/semanticon-ii-ephemeral-cells-i	560835b662db88b44734d60e7eeaabbe0bb3d041	removed			
+branches	refs/heads/experiment/semanticon-ii-ephemeral-cells-ii	04b943e6126c11aec5987696371d8387fb4e13ee	removed			
+branches	refs/heads/experiment/semanticon-ii-ephemeral-cells-iii	7d60354a4af87d8f0dc4bb68e50568e25dbd215e	removed			
+branches	refs/heads/experiment/semanticon-ii-ephemeral-cells-iv	998b5dfd3a94d0947cab5fc0e66ebf8592acaff9	removed			
+branches	refs/heads/experiment/semanticon-ii-ephemeral-cells-v	ad76d57233cad568d4d65599dc9f881356775dae	removed			
+branches	refs/heads/experiment/semanticon-ii-inline-scry-i	1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d	removed			
+branches	refs/heads/experiment/semanticon-ii-inline-scry-ii	8acf042886e084da93187bf5b1dc76f4664b1813	removed			
+branches	refs/heads/experiment/semanticon-scry-window-i	0e56b651579edaa4beebd44efdc594f8827788cc	removed			
+branches	refs/heads/feature/capabilities-ii-typology-discovery	0349541caeaa61571a18f7fa6c645e5b9506edcb	removed			
+branches	refs/heads/feature/cardex-standoff-i	fe7f1172909672b0c754e63405e29c3451140eb1	removed			
+branches	refs/heads/feature/cell-semantics-ii	164a568112332d01486fd10590f61577393204e4	removed			
+branches	refs/heads/feature/context-menu-i-construction	c5b19e27bdba9b1154ce67c879d12f87a0ac6505	removed			
+branches	refs/heads/feature/mutable-classic-i	61cf3e91de6e6e3fa119d21e4293378f52a8d264	removed			
+branches	refs/heads/feature/persistent-inquiry-i	e3f97214ec1b6bb1a9d330c46d5b102782e2fab2	removed			
+branches	refs/heads/feature/repertoire-recovery-i-masque	13ad74aa97401c3ddcefcd1099e342db865ba043	removed			
+branches	refs/heads/feature/repertoire-recovery-ii-vincent-price	80a125b5318b63bb79508fe2ca72ec2287765125	removed			
+branches	refs/heads/realignment/semantic-realignment-i	62a4f2a572d65464a4e0c5a1da1c6acb9d1a001f	removed			
+branches	refs/heads/review/agent-access-i-read-side	cc2f74169de6202c2c0aa5da61d27ba4bc6172f4	removed			
+branches	refs/heads/review/algorithmica-i-prefetch-pilot	a1a1d63959495fc0996549399dc0fc99b44b2b87	removed			
+branches	refs/heads/review/anamnesis-i	979f119af60b27a7854e759867aefa34653b59bb	removed			
+branches	refs/heads/review/anamnesis-ii	1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2	removed			
+branches	refs/heads/review/anamnesis-ii-command-authority	94f823d9876e91d65097b92e42ec8cd09f8ee417	removed			
+branches	refs/heads/review/anamnesis-ii-host-cabinet	3b9affa2e306fff043fd73bd51e5c7d641bfe955	removed			
+branches	refs/heads/review/anamnesis-ii-knowledge-graph	8972c8707e3cb62ae5de2cd23ca4868d2b811164	removed			
+branches	refs/heads/review/anamnesis-ii-workspace-authority	3d6ecd6bc43336ffbb43164250528a1e823eb9e8	removed			
+branches	refs/heads/review/anamnesis-iii-extension-instrument	08129ef6ef21b4ae2759e32e2c1bcb98d02d080c	removed			
+branches	refs/heads/review/anamnesis-iii-presentation	acc9f362a9427f3025f7bfce82c65540f4f89493	removed			
+branches	refs/heads/review/anamnesis-iii-typology	5a3064929704b41eda1b8bba976fdcbd87f3bcfb	removed			
+branches	refs/heads/review/anamnesis-iv-final-promotion	f2d671683e37c080d98ba7165be4bec4bb0b29ea	removed			
+branches	refs/heads/review/anamnesis-iv-knowledge	3d0ced56d764a606db3461dc44eb3731b25f1639	removed			
+branches	refs/heads/review/anamnesis-iv-native-save	75f1d66623adbc20d5fd75325d4ec583be1a8982	removed			
+branches	refs/heads/review/anamnesis-iv-patterns	c53bac5cd9ce5b0fd510ad4bbe30881926252a36	removed			
+branches	refs/heads/review/annotation-dial-i-consolidation	64edd8702a897e5d64968ac860367fe9d570ec6b	removed			
+branches	refs/heads/review/annotation-dial-i-construction	72298d01b5bfd9f1fe2d31c52ecb64e4380b7906	removed			
+branches	refs/heads/review/annotation-dial-i-design	ff198e351ee79683c430f17cb91651fa80a626f7	removed			
+branches	refs/heads/review/annotation-dial-i-proportional-sizing	ebacefee7888761bc7a1c6e283eceb6d3e901eb0	removed			
+branches	refs/heads/review/document-caching-semantic-prefetch-i-construction	3bf7e26778a4b7c1ecda5e267e8de3b4a4329232	removed			
+branches	refs/heads/review/document-caching-semantic-prefetch-i-correction	bba498dd1b08b49f3e79faf73358e2f9aec00779	removed			
+branches	refs/heads/review/document-caching-semantic-prefetch-i-design	a3a2f6c935e5a162b9c242d6070523d6b12a5a8c	removed			
+branches	refs/heads/review/document-caching-semantic-prefetch-i-qualification	c4b73b8e30991715c81b989bb8ab9aebfbceed1b	removed			
+branches	refs/heads/review/document-caching-semantic-prefetch-i-resumed	0b5a9872db1a98f84678a5d0d7b41f182fd63040	removed			
+branches	refs/heads/review/exegesis-i-application-workspace-presentation	e4d1eb9e1cdcb6bc5820e322f7e22dc436e3fb27	removed			
+branches	refs/heads/review/exegesis-i-authority	87db5cc6fc75d8cf83f26be571ce1d5f818c02c8	removed			
+branches	refs/heads/review/exegesis-i-authority-consolidation	b75c5a5763146a4f5ccf2d63f33930d4924eb693	removed			
+branches	refs/heads/review/exegesis-i-foundational-consolidation	c50ca1d5d7b9bb2fac23dd8c4ce68f640e13501a	removed			
+branches	refs/heads/review/exegesis-i-foundations	b341af36dc103b4301d25fd2644848342266464c	removed			
+branches	refs/heads/review/exegesis-i-persistence	51e5e9543802deb8879f6858db0e757009612025	removed			
+branches	refs/heads/review/exegesis-i-persistence-consolidation	2941fdec10267c1e75cc52a7ee472ab2dbd40643	removed			
+branches	refs/heads/review/flint-viewport-scroll-i	592943eaa6b820bc83d67a01589ac12b60b07d2c	removed			
+branches	refs/heads/review/identity-realignment-i-discovery	a4707829889b6d270c3ff7e72e9358f28f550cab	removed			
+branches	refs/heads/review/identity-realignment-ii	8f0789a7fadc14227e9ea15b60e2ac1380bfb6a4	removed			
+branches	refs/heads/review/loom-i-ontogenic-gateway	2f4829ab74b000c097dfa2b4dd093ae3eff67494	removed			
+branches	refs/heads/review/ontogenesis-ii-independent-block	1e7f09f5a2700c171ab23f6cb2c5e622b4adf334	removed			
+branches	refs/heads/review/ovid-i-design	833e92b0d063b1d653ae139336cfdf1e45dded35	removed			
+branches	refs/heads/review/palette-i-design	23f2b9fa1d51d1cf4d03ae3df7c7bb0bb53a6599	removed			
+branches	refs/heads/review/pivot-recovery-assessment-i	383df38a7888ad04d9831fa0d845e44f40099636	removed			
+branches	refs/heads/review/pivot-recovery-assessment-i-acceptance	d6343d78a57d83f366b990159323784869fd06ba	removed			
+branches	refs/heads/review/scry-recovery-i-consolidation	2013275cc0e94341afde1b88a68fdd438d7d6dde	removed			
+branches	refs/heads/review/scry-recovery-i-construction	42381f530a30bf52b1ab3a0bce5a2e753903059d	removed			
+branches	refs/heads/review/scry-recovery-i-design	ded59f3c044dfce24cd0febc45c7d2be59adf798	removed			
+branches	refs/heads/review/scry-recovery-ii-consolidation	2bdbcba1e293aa9a0a1012a88b4c29e4ba5ebc85	removed			
+branches	refs/heads/review/scry-recovery-ii-construction	fec831326c5ee02201aede3a02b193d5656deefb	removed			
+branches	refs/heads/review/scry-recovery-ii-design	fce191b552d50a11b4745bbb9b7209e7dcdf2328	removed			
+branches	refs/heads/review/scry-recovery-ii-requirements	0b6ca561293ace6683e577d035f7dbedfb4fbb25	removed			
+branches	refs/heads/review/semantex-ia	2abaf03a817078ba6b9f6182c6bfde151d5848b6	removed			
+branches	refs/heads/review/semantex-iia	d176c10adc70ae84229d00a853ff0134dabdc2f6	removed			
+branches	refs/heads/review/semantex-iib	0093852b6363d75b1b380d885a9a5dbd722a1c81	removed			
+branches	refs/heads/review/semantic-audit-i-a	51b0eeb5e6311eaacb3777bddc387c4fbfb66d39	removed			
+branches	refs/heads/review/semantica-representation-flow-i	9321121cd5df5b89f0ad06164734792308bd2aae	removed			
+branches	refs/heads/review/semantica-temporal-flow-i	51085fb6114261e429f20ec3831bd6ef15f7c920	removed			
+branches	refs/heads/review/semanticon-integration-i-knowledge-persistence	59b9a02c5395ef6ca2d52e21badeb78b253c3e2c	removed			
+branches	refs/heads/review/semanticon-integration-i-native-save	1e9359262b0d1855e5d4dd7fab1d9ecbb3164e4f	removed			
+branches	refs/heads/review/split-view-i-independent-panes	367e19bd487b9c54940fcd6a4ac86e98901d58a7	removed			
+branches	refs/heads/review/standoff-persistence-i	85c7406a565bd1ba4e115634380ca08a1b3e546b	removed			
+branches	refs/heads/review/transclusion-i-resident-echo	f49df9d47254a5e17bcb2dd8e18570dc36205e06	removed			
+branches	refs/heads/review/transclusion-ii-saved-discovery	f3a319e129299a5777ec30402242d73482f00f6e	removed			
+branches	refs/heads/review/transclusion-iii-mounted-echo	7b7050c3f05a1e1b696a31454a2adb55b631455f	removed			
+branches	refs/heads/review/viewport-i-whole-block	f9eba376a23378f815f424de34148f275c2e5b3c	removed			
+branches	refs/heads/semantex-i	5d39be416bf41290f224ec490d708e2f8f307546	removed			
+branches	refs/heads/semantica/explicit-retirement-disposition	8499432799015e9176a50f949fcd1a8c64940297	removed			
+branches	refs/heads/semantica/resource-service-cohesion	c7b4f0770692786f8909784b4f58038faf00cb4b	removed			
+branches	refs/heads/semantica/route-admission-observation	31b9866b596da041a9273ea70cf8ae0d6f0bd562	removed			
+remote	refs/heads/docs/annotation-editing-i-design	541cddca6d5d80dab1711f0373c76cab90421e20	removed			
+remote	refs/heads/docs/capabilities-i-discovery	5b01be3b22d2b28761bf32dd25fead2386a8b0aa	removed			
+remote	refs/heads/docs/cell-semantics-i	3e0a1ecaf3058fa411e37557801d93201086210a	removed			
+remote	refs/heads/docs/context-menu-i-design	67589997f18a08c62c8b2ceda0e66a7f69632ec2	removed			
+remote	refs/heads/docs/ontogenesis-i-discovery	e155963cf1a1f8a781929bcfb7d91f01efd926ce	removed			
+remote	refs/heads/docs/semantic-excavation-i	141dc9386a9117e2b9c838a7f24236807cebad4d	removed			
+remote	refs/heads/docs/semantic-triangulation	3943aac7b36c312a21c275ca4d8cc22b442d8cba	removed			
+remote	refs/heads/docs/semanticate-iv	d2478644a0643e648b58ece5485f787bff3b7162	removed			
+remote	refs/heads/experiment/semanticon-elw-ii	24d1f5832b5bbfac8d563c520cc7a4e39e45993a	removed			
+remote	refs/heads/experiment/semanticon-ii-ephemeral-cells-i	560835b662db88b44734d60e7eeaabbe0bb3d041	removed			
+remote	refs/heads/experiment/semanticon-ii-ephemeral-cells-ii	04b943e6126c11aec5987696371d8387fb4e13ee	removed			
+remote	refs/heads/experiment/semanticon-ii-ephemeral-cells-iii	7d60354a4af87d8f0dc4bb68e50568e25dbd215e	removed			
+remote	refs/heads/experiment/semanticon-ii-ephemeral-cells-iv	998b5dfd3a94d0947cab5fc0e66ebf8592acaff9	removed			
+remote	refs/heads/experiment/semanticon-ii-ephemeral-cells-v	ad76d57233cad568d4d65599dc9f881356775dae	removed			
+remote	refs/heads/experiment/semanticon-ii-inline-scry-i	1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d	removed			
+remote	refs/heads/experiment/semanticon-ii-inline-scry-ii	8acf042886e084da93187bf5b1dc76f4664b1813	removed			
+remote	refs/heads/experiment/semanticon-scry-window-i	0e56b651579edaa4beebd44efdc594f8827788cc	removed			
+remote	refs/heads/feature/capabilities-ii-typology-discovery	0349541caeaa61571a18f7fa6c645e5b9506edcb	removed			
+remote	refs/heads/feature/cardex-standoff-i	fe7f1172909672b0c754e63405e29c3451140eb1	removed			
+remote	refs/heads/feature/cell-semantics-ii	164a568112332d01486fd10590f61577393204e4	removed			
+remote	refs/heads/feature/context-menu-i-construction	c5b19e27bdba9b1154ce67c879d12f87a0ac6505	removed			
+remote	refs/heads/feature/mutable-classic-i	61cf3e91de6e6e3fa119d21e4293378f52a8d264	removed			
+remote	refs/heads/feature/persistent-inquiry-i	e3f97214ec1b6bb1a9d330c46d5b102782e2fab2	removed			
+remote	refs/heads/feature/repertoire-recovery-i-masque	13ad74aa97401c3ddcefcd1099e342db865ba043	removed			
+remote	refs/heads/feature/repertoire-recovery-ii-vincent-price	80a125b5318b63bb79508fe2ca72ec2287765125	removed			
+remote	refs/heads/realignment/semantic-realignment-i	62a4f2a572d65464a4e0c5a1da1c6acb9d1a001f	removed			
+remote	refs/heads/review/agent-access-i-read-side	cc2f74169de6202c2c0aa5da61d27ba4bc6172f4	removed			
+remote	refs/heads/review/algorithmica-i-prefetch-pilot	a1a1d63959495fc0996549399dc0fc99b44b2b87	removed			
+remote	refs/heads/review/anamnesis-i	979f119af60b27a7854e759867aefa34653b59bb	removed			
+remote	refs/heads/review/anamnesis-ii	1aeedf255875d42d1ee8ccefaea30c4a5e24f3b2	removed			
+remote	refs/heads/review/anamnesis-ii-command-authority	94f823d9876e91d65097b92e42ec8cd09f8ee417	removed			
+remote	refs/heads/review/anamnesis-ii-host-cabinet	3b9affa2e306fff043fd73bd51e5c7d641bfe955	removed			
+remote	refs/heads/review/anamnesis-ii-knowledge-graph	8972c8707e3cb62ae5de2cd23ca4868d2b811164	removed			
+remote	refs/heads/review/anamnesis-ii-workspace-authority	3d6ecd6bc43336ffbb43164250528a1e823eb9e8	removed			
+remote	refs/heads/review/anamnesis-iii-extension-instrument	08129ef6ef21b4ae2759e32e2c1bcb98d02d080c	removed			
+remote	refs/heads/review/anamnesis-iii-presentation	acc9f362a9427f3025f7bfce82c65540f4f89493	removed			
+remote	refs/heads/review/anamnesis-iii-typology	5a3064929704b41eda1b8bba976fdcbd87f3bcfb	removed			
+remote	refs/heads/review/anamnesis-iv-final-promotion	f2d671683e37c080d98ba7165be4bec4bb0b29ea	removed			
+remote	refs/heads/review/anamnesis-iv-knowledge	3d0ced56d764a606db3461dc44eb3731b25f1639	removed			
+remote	refs/heads/review/anamnesis-iv-native-save	75f1d66623adbc20d5fd75325d4ec583be1a8982	removed			
+remote	refs/heads/review/anamnesis-iv-patterns	c53bac5cd9ce5b0fd510ad4bbe30881926252a36	removed			
+remote	refs/heads/review/annotation-dial-i-construction	72298d01b5bfd9f1fe2d31c52ecb64e4380b7906	removed			
+remote	refs/heads/review/annotation-dial-i-design	ff198e351ee79683c430f17cb91651fa80a626f7	removed			
+remote	refs/heads/review/annotation-dial-i-proportional-sizing	ebacefee7888761bc7a1c6e283eceb6d3e901eb0	removed			
+remote	refs/heads/review/document-caching-semantic-prefetch-i-construction	3bf7e26778a4b7c1ecda5e267e8de3b4a4329232	removed			
+remote	refs/heads/review/document-caching-semantic-prefetch-i-correction	bba498dd1b08b49f3e79faf73358e2f9aec00779	removed			
+remote	refs/heads/review/document-caching-semantic-prefetch-i-design	a3a2f6c935e5a162b9c242d6070523d6b12a5a8c	removed			
+remote	refs/heads/review/document-caching-semantic-prefetch-i-qualification	c4b73b8e30991715c81b989bb8ab9aebfbceed1b	removed			
+remote	refs/heads/review/document-caching-semantic-prefetch-i-resumed	0b5a9872db1a98f84678a5d0d7b41f182fd63040	removed			
+remote	refs/heads/review/exegesis-i-application-workspace-presentation	e4d1eb9e1cdcb6bc5820e322f7e22dc436e3fb27	removed			
+remote	refs/heads/review/exegesis-i-authority	87db5cc6fc75d8cf83f26be571ce1d5f818c02c8	removed			
+remote	refs/heads/review/exegesis-i-authority-consolidation	b75c5a5763146a4f5ccf2d63f33930d4924eb693	removed			
+remote	refs/heads/review/exegesis-i-foundational-consolidation	c50ca1d5d7b9bb2fac23dd8c4ce68f640e13501a	removed			
+remote	refs/heads/review/exegesis-i-foundations	b341af36dc103b4301d25fd2644848342266464c	removed			
+remote	refs/heads/review/exegesis-i-persistence	51e5e9543802deb8879f6858db0e757009612025	removed			
+remote	refs/heads/review/exegesis-i-persistence-consolidation	2941fdec10267c1e75cc52a7ee472ab2dbd40643	removed			
+remote	refs/heads/review/flint-viewport-scroll-i	592943eaa6b820bc83d67a01589ac12b60b07d2c	removed			
+remote	refs/heads/review/identity-realignment-i-discovery	a4707829889b6d270c3ff7e72e9358f28f550cab	removed			
+remote	refs/heads/review/identity-realignment-ii	8f0789a7fadc14227e9ea15b60e2ac1380bfb6a4	removed			
+remote	refs/heads/review/loom-i-ontogenic-gateway	2f4829ab74b000c097dfa2b4dd093ae3eff67494	removed			
+remote	refs/heads/review/ontogenesis-ii-independent-block	1e7f09f5a2700c171ab23f6cb2c5e622b4adf334	removed			
+remote	refs/heads/review/ovid-i-design	833e92b0d063b1d653ae139336cfdf1e45dded35	removed			
+remote	refs/heads/review/palette-i-design	23f2b9fa1d51d1cf4d03ae3df7c7bb0bb53a6599	removed			
+remote	refs/heads/review/pivot-recovery-assessment-i	383df38a7888ad04d9831fa0d845e44f40099636	removed			
+remote	refs/heads/review/scry-recovery-i-construction	42381f530a30bf52b1ab3a0bce5a2e753903059d	removed			
+remote	refs/heads/review/scry-recovery-i-design	ded59f3c044dfce24cd0febc45c7d2be59adf798	removed			
+remote	refs/heads/review/scry-recovery-ii-construction	fec831326c5ee02201aede3a02b193d5656deefb	removed			
+remote	refs/heads/review/scry-recovery-ii-design	fce191b552d50a11b4745bbb9b7209e7dcdf2328	removed			
+remote	refs/heads/review/scry-recovery-ii-requirements	0b6ca561293ace6683e577d035f7dbedfb4fbb25	removed			
+remote	refs/heads/review/semantex-ia	2abaf03a817078ba6b9f6182c6bfde151d5848b6	removed			
+remote	refs/heads/review/semantex-iia	d176c10adc70ae84229d00a853ff0134dabdc2f6	removed			
+remote	refs/heads/review/semantex-iib	0093852b6363d75b1b380d885a9a5dbd722a1c81	removed			
+remote	refs/heads/review/semantic-audit-i-a	51b0eeb5e6311eaacb3777bddc387c4fbfb66d39	removed			
+remote	refs/heads/review/semantica-representation-flow-i	9321121cd5df5b89f0ad06164734792308bd2aae	removed			
+remote	refs/heads/review/semantica-temporal-flow-i	51085fb6114261e429f20ec3831bd6ef15f7c920	removed			
+remote	refs/heads/review/semanticon-integration-i-knowledge-persistence	59b9a02c5395ef6ca2d52e21badeb78b253c3e2c	removed			
+remote	refs/heads/review/semanticon-integration-i-native-save	1e9359262b0d1855e5d4dd7fab1d9ecbb3164e4f	removed			
+remote	refs/heads/review/split-view-i-independent-panes	367e19bd487b9c54940fcd6a4ac86e98901d58a7	removed			
+remote	refs/heads/review/standoff-persistence-i	85c7406a565bd1ba4e115634380ca08a1b3e546b	removed			
+remote	refs/heads/review/transclusion-i-resident-echo	f49df9d47254a5e17bcb2dd8e18570dc36205e06	removed			
+remote	refs/heads/review/transclusion-ii-saved-discovery	f3a319e129299a5777ec30402242d73482f00f6e	removed			
+remote	refs/heads/review/transclusion-iii-mounted-echo	7b7050c3f05a1e1b696a31454a2adb55b631455f	removed			
+remote	refs/heads/review/viewport-i-whole-block	f9eba376a23378f815f424de34148f275c2e5b3c	removed			
+remote	refs/heads/semantex-i	5d39be416bf41290f224ec490d708e2f8f307546	removed			
+archive_tag	archive/confluence-i/experiment/semanticon-elw-ii	24d1f5832b5bbfac8d563c520cc7a4e39e45993a	published and verified		6bff5f0e265de271cd7aa2f1e711dc6d1883d814	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-ii-ephemeral-cells-i	560835b662db88b44734d60e7eeaabbe0bb3d041	published and verified		62eb92459a6197b4350b52f70bfe114fc74500de	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-ii-ephemeral-cells-ii	04b943e6126c11aec5987696371d8387fb4e13ee	published and verified		effdee82e95fa1d435707ea38af1d81bd23885dd	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-ii-ephemeral-cells-iii	7d60354a4af87d8f0dc4bb68e50568e25dbd215e	published and verified		2bc9fbc14e169fb225500003dffa9494a2973e49	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-ii-ephemeral-cells-iv	998b5dfd3a94d0947cab5fc0e66ebf8592acaff9	published and verified		e091f54d7897d610e9132afe850f7869205d7ba2	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-ii-ephemeral-cells-v	ad76d57233cad568d4d65599dc9f881356775dae	published and verified		946221855121cb3c2f191b4de7c53276ba3ad84f	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-ii-inline-scry-i	1605ab6428e7845aad1a8bf50e2a8e9fb32fcb7d	published and verified		087b9214a581e687abf0929b0fd4fdbbbe1b60e5	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-ii-inline-scry-ii	8acf042886e084da93187bf5b1dc76f4664b1813	published and verified		f30b0c5081c4019ef6dd53cc3368325d8624f851	historical experimental checkpoint
+archive_tag	archive/confluence-i/experiment/semanticon-scry-window-i	0e56b651579edaa4beebd44efdc594f8827788cc	published and verified		d8afec5062877f333ebe4edb4f8df5487be388b7	historical experimental checkpoint
+worktree	speedy-ts-reactive	69b1f19f0fccaf4b5c6743d9817ea45d5e09f00a	held and verified	8763256		primary common Git directory and shared installed dependencies; original SQLite repair preserved in place; private ignored data
+worktree	mutable-anamnesis-ii-audit-investigation	b6c91bbedc67e78c640a51fc1198580dccd457b9	held and verified	447460		pending Audit progress design, preserve review checkout
+worktree	mutable-annotation-dial-i-consolidation	a0ff7c687ddea8011d61f9430b7be051c1bb5ff2	held and verified	457772		canonical integration checkout; current disposable authorial runtime stays active
+worktree	mutable-audit	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	358260		Renaissance independent workspace; scope held
+worktree	mutable-builder	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	358260		Renaissance independent workspace; scope held
+worktree	mutable-elw-ii-a	f6296b33b1aef3e37370aa6045ffe470d7407b41	held and verified	459112		active historical authorial comparison runtime and worktree
+worktree	mutable-logos-i	6906d0739c0f8141917aadb5c92b62c1f802fbbb	held and verified	445512		independent Logos design gate; retained checkout
+worktree	mutable-logos-i-experiment	8fbb64ef7dcbdc827546d0dad19b68c92baf222d	held and verified	447208		independent Logos experimental review, retained checkout
+worktree	mutable-qa	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	358260		Renaissance independent workspace; scope held
+worktree	mutable-renaissance	12214ec59c4f703323ae566b28ecec1244b93034	held and verified	358272		Renaissance independent workspace; scope held
+worktree	mutable-scry-recovery-iii-requirements	c2b84499ef1790a992a568fbe98cab9f23383a49	held and verified	293496		pending requirements disposition, preserve review checkout
+worktree	speedy-semantex-consolidation	14835abe5c067633d3a5f1df9430ca47e6a899df	held and verified	435848		ignored vaults with independent data, hold intact
+worktree	speedy-semantex-i	f698da86d981ab13443b1f9669a622ade1ce7504	held and verified	437384		ignored vaults with independent data, hold intact
+local_ref	refs/heads/experiment/logos-i	8fbb64ef7dcbdc827546d0dad19b68c92baf222d	held and verified			independent Logos evidence and predecessor disposition
+local_ref	refs/heads/experiment/semanticon-elw-ii-a	f6296b33b1aef3e37370aa6045ffe470d7407b41	held and verified			active historical radio-group play candidate, pending mature ELW refinement; preserve
+local_ref	refs/heads/feature/annotation-editing-i	f24a73fefe0dfdea4c8efab2a09aaa3da40ee5d2	held and verified			unique animated explainer episode; unrelated authored publication material, preserve
+local_ref	refs/heads/feature/context-menu-i	08ab3c948a69fd7108399d3ce69f210d08956c27	held and verified			earlier context-menu qualification, accepted later construction is separate; preserve exact earlier review
+local_ref	refs/heads/main	e56b118b4cd74aeba5d781dfe76d833f6dc0eb6d	held and verified			retained checkout, independent programme or stable publication ref
+local_ref	refs/heads/pr/3	7b0e143d01d6568cb429a5a47f390f7bd57bbd42	held and verified			independent historical phext PR with unique upstream lineage, preserve
+local_ref	refs/heads/renaissance	12214ec59c4f703323ae566b28ecec1244b93034	held and verified			independent Renaissance architecture, preserve
+local_ref	refs/heads/renaissance-builder	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified			retained checkout, independent programme or stable publication ref
+local_ref	refs/heads/renaissance-qa	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified			retained checkout, independent programme or stable publication ref
+local_ref	refs/heads/review/anamnesis-ii-audit-investigation	b6c91bbedc67e78c640a51fc1198580dccd457b9	held and verified			Audit publication progress proposal awaits separate authority
+local_ref	refs/heads/review/logos-i-design	6906d0739c0f8141917aadb5c92b62c1f802fbbb	held and verified			independent Logos design and acceptance gate
+local_ref	refs/heads/review/native-document-loading-i-design	69b1f19f0fccaf4b5c6743d9817ea45d5e09f00a	held and verified			retained checkout, independent programme or stable publication ref
+local_ref	refs/heads/review/scry-recovery-iii-requirements	c2b84499ef1790a992a568fbe98cab9f23383a49	held and verified			Inline semantic authoring requirements awaiting separate authority
+local_ref	refs/heads/review/semantex-convergence-i	f698da86d981ab13443b1f9669a622ade1ce7504	held and verified			retained checkout, independent programme or stable publication ref
+local_ref	refs/heads/review/semantex-ii-c	14835abe5c067633d3a5f1df9430ca47e6a899df	held and verified			retained checkout, independent programme or stable publication ref
+local_ref	refs/heads/review/semantic-failure-counterfactual-i	61dc6f8142ee45e15a782161df40ec13f9aa21e0	held and verified			four-file constitutional proposal explicitly held by later acceptance; requires human disposition
+local_ref	refs/heads/review/semanticon-i	9391cd7f23f05443bfd9854261b01bcae7798499	held and verified			early Ephemeral Text Streams and Inline Scry architectural design, independent adoption authority
+local_ref	refs/heads/review/semanticon-ii	acb5da0909e3dcdbd35f005a362bc2b7de464099	held and verified			unique Semanticon authorial/review increment; separately governed architecture, source and evidence preserved
+local_ref	refs/heads/review/semanticon-ii-inline-scry-i	17adf17930937199088f6a8eebf1ecd6fa9912d5	held and verified			unique Semanticon authorial/review increment; separately governed architecture, source and evidence preserved
+local_ref	refs/heads/review/semanticon-ii-inline-scry-ii	345410a91da67182234eaaaf89ff67ab6e26a2be	held and verified			unique Semanticon authorial/review increment; separately governed architecture, source and evidence preserved
+local_ref	refs/heads/review/semanticon-ii-iteration-2	aab55af5e1bb7df94d1b5310fa6168bc4379500b	held and verified			unique Semanticon authorial/review increment; separately governed architecture, source and evidence preserved
+local_ref	refs/heads/review/semanticon-ii-iteration-3	efb16167ec9e16ae7682b400adba56cf400cd07f	held and verified			unique Semanticon authorial/review increment; separately governed architecture, source and evidence preserved
+local_ref	refs/heads/review/semanticon-ii-iteration-4	83c551558f6cdf9d36dfa5bd10687330af50ad41	held and verified			unique Semanticon authorial/review increment; separately governed architecture, source and evidence preserved
+local_ref	refs/heads/review/semanticon-ii-iteration-5	458884d6ae76ab476d12545fb5526087758d1d42	held and verified			unique Semanticon authorial/review increment; separately governed architecture, source and evidence preserved
+local_ref	refs/heads/symbolic-attributes	22afddf3e42ff35c34bfe40c8346f5aa0560a80e	held and verified			unfinished historical prototype, preserve
+local_ref	refs/heads/recovery/confluence-i/sqlite-build-repair	30e1e7f4b044b9d73aa13ce7fe5966414052a7de	held and verified			local recovery commit; reproduced from private archive; separate acceptance required
+local_ref	refs/heads/recovery/confluence-i/elw-baseline-comparison	1b2e19ba9a030baf4bd774112e35d86c23b097cc	held and verified			local recovery commit; reproduced from private archive; separate acceptance required

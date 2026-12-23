@@ -1,0 +1,11 @@
+{
+  "copy_method": "distinct file inodes, streaming byte copy and fsync; SHA-256 checked for each file; directory 0700 and files 0600; local FileVault-protected data volume; no mounted external or network volume found",
+  "count": 21,
+  "bytes": 437703831,
+  "all_hashes_verified": true,
+  "bundle_sha256": "a2b912930c4d6e6a4dbadbe07c6385577fe4c530ffd1c422906632267f56f87e",
+  "additional_pack_sha256": "e4beaa3e09a9d38be22fd6150b5f7e08e9d1f623d91e4f5ea41ea49367dab507",
+  "second_copy_restore_ref_count": 359,
+  "second_copy_objects_verified": 809,
+  "fsck_exit": 0
+}

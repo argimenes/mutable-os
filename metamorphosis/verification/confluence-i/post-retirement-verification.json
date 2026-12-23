@@ -1,0 +1,62 @@
+{
+  "all_expected_local_branch_refs": 28,
+  "all_expected_remote_heads": 21,
+  "all_expected_remote_tags": 83,
+  "held_worktrees_verified": 13,
+  "archive_ref_anchors_verified": 53,
+  "recovery_refs_verified": 2,
+  "retired_worktree_paths_absent": 55,
+  "second_copy_initial_files_verified": 21,
+  "second_copy_additional_files": [
+    {
+      "path": "retirement-results.json",
+      "sha256": "8a79d2c9c329a7a8b259a0ff761dfff608684ee949c8dc1257ae8140b57947be"
+    },
+    {
+      "path": "originals-after-gate/metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/compare-window-i.mjs",
+      "sha256": "29e76d09a162c999ad1e412baba3804108706142fe025d679ff5927bab2effbf"
+    },
+    {
+      "path": "originals-after-gate/metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/evidence/baseline/comparative-timing.json",
+      "sha256": "bde8f6c8abddf5f784f6fde08aef0daccf8d33d67e135cc34675eec066e1ee23"
+    }
+  ],
+  "second_copy_ref_restore_count": 359,
+  "second_copy_objects_verified": 809,
+  "second_copy_restore_fsck_exit": 0,
+  "second_copy_restored_files": [
+    {
+      "path": "scripts/build-sqlite-foundation.mjs",
+      "tip": "30e1e7f4b044b9d73aa13ce7fe5966414052a7de",
+      "sha256": "d9aa068736426c95d23107a8bb73225f95d33338937e20199c5a77d4670e96c6"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/compare-window-i.mjs",
+      "tip": "1b2e19ba9a030baf4bd774112e35d86c23b097cc",
+      "sha256": "29e76d09a162c999ad1e412baba3804108706142fe025d679ff5927bab2effbf"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/evidence/baseline/comparative-timing.json",
+      "tip": "1b2e19ba9a030baf4bd774112e35d86c23b097cc",
+      "sha256": "bde8f6c8abddf5f784f6fde08aef0daccf8d33d67e135cc34675eec066e1ee23"
+    },
+    {
+      "path": "metamorphosis/chrysalis-i/mutable/providers/scry-workstation.mts",
+      "tip": "2b96bd6258dded9c1a6aace6a194debd398697b9",
+      "sha256": "bbcfd55e11d608c13432fe49ef0c4b939b503cc7f9a49f01a89cebc9addac579"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii-a/evidence/candidate/05-actual-link-text.png",
+      "tip": "2abe7143651b99b37710ca9fe900a4de4db6d9bc",
+      "sha256": "48cce024117098fe45dd665112fe68cf5db5672c3a0c2166c3e7a55320a9828c"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii-a/launch.mjs",
+      "tip": "f6296b33b1aef3e37370aa6045ffe470d7407b41",
+      "sha256": "6655247e6df9fd07642eed927b7bd6cdc3411b3ac913992cb48c838ba66df009"
+    }
+  ],
+  "private_archive_same_volume": true,
+  "archive_bundle_sha256": "a2b912930c4d6e6a4dbadbe07c6385577fe4c530ffd1c422906632267f56f87e",
+  "archive_additional_pack_sha256": "e4beaa3e09a9d38be22fd6150b5f7e08e9d1f623d91e4f5ea41ea49367dab507"
+}
