@@ -12,6 +12,9 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
+import { createResolver } from '../../application/index.mjs';
+import { mediaServices } from '../../media/convert.mjs';
+import { localFolder } from '../../host/folder.mjs';
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json',import.meta.url))('playwright-core');
 const workspace=await mkdtemp(join(tmpdir(),'cardex-nexus-browser-')), cabinet=join(workspace,'Research');
 let server,browser,page,db;
@@ -29,6 +32,9 @@ try{
     qualifiers:[incidence('type-of',concept)]};
   store.commitClaim(claim,()=>{},participation);
   store.deliverAudit();store.close();
+  const resolver=createResolver({...mediaServices(),storage:await localFolder(cabinet)});
+  const independent=await resolver.create('Independent.ink',{text:'Unrelated authored text.'});
+  await independent.save();independent.close();
   db=new Database(join(cabinet,'.mutable','mutable.db'),{readonly:true});
   server=spawn(process.execPath,['--experimental-strip-types',fileURLToPath(new URL('../../mutable/server.mjs',import.meta.url)),'--cabinet',cabinet],
     {env:{...process.env,MUTABLE_PORT:'0',MUTABLE_SETTINGS_DIR:join(workspace,'settings')},stdio:['ignore','pipe','inherit']});
@@ -49,6 +55,10 @@ try{
   await click(profile,'Create Profile');
   await profile.getByLabel('Active Profile').selectOption({label:'Reader · Scholar'});
   await profile.locator('summary').click();
+  const flint=page.locator('.pane').filter({has:page.locator('.titlebar strong',{hasText:/^Flint$/})}).first();
+  await flint.locator('.tree button').filter({hasText:'Independent.ink'}).click();
+  const flow=flint.locator('.folio:visible .flow').filter({hasText:'Unrelated authored text.'});
+  await flow.waitFor();
   await click(page.locator('#launcher'),'Cardex');
   const cardex=page.locator('.pane').filter({has:page.locator('.titlebar strong',{hasText:/^Cardex$/})});
   await cardex.getByLabel('Search records').fill('Leonardo');
@@ -79,6 +89,13 @@ try{
   await page.keyboard.press('Escape');
   assert.equal(db.prepare('SELECT count(*) FROM Claim').pluck().get(),1);
   const relations=cardex.getByRole('region',{name:'Relations',exact:true});
+  const priorWrites=requests.filter(op=>op==='knowledge-write-relationship'||op==='knowledge-commit-claim').length;
+  await flow.focus();
+  await page.keyboard.press('End');
+  await page.keyboard.insertText(' Saved locally.');
+  await flow.filter({hasText:'Saved locally.'}).waitFor();
+  await page.keyboard.press(process.platform==='darwin'?'Meta+s':'Control+s');
+  assert.equal(requests.filter(op=>op==='knowledge-write-relationship'||op==='knowledge-commit-claim').length,priorWrites);
   await click(relations,'New');
   const draft=page.locator('dialog.cardex-picker[open]').last();
   await draft.getByRole('button',{name:'Choose Entity',exact:true}).click();
@@ -115,7 +132,7 @@ try{
 
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({browser:browser.version(),ordinaryEnterQueryWrites:0,explicitAllQueryWrites:1,
-    nestedSelection:true,traitAndClaimSeparated:true,relationshipWrites:1,exactRelationship:true,sharedTraitSubjects:2,distinctTraitCreated:true},null,2));
+    nestedSelection:true,traitAndClaimSeparated:true,relationshipWrites:1,exactRelationship:true,unrelatedTypingGraphWrites:0,sharedTraitSubjects:2,distinctTraitCreated:true},null,2));
 }catch(error){if(page){console.error(await page.locator('body').innerText().catch(()=>''));console.error(await page.locator('dialog').evaluateAll(ds=>ds.map(d=>({html:d.outerHTML.slice(0,1500),modal:d.matches(':modal')}))).catch(()=>[]));}throw error;}
 finally{
   db?.close();await browser?.close();

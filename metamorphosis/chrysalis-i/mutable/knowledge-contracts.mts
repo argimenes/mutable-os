@@ -122,7 +122,7 @@ export interface KnowledgeRecord {
   nameProtected?: boolean;
   /** Rich description edits require the corresponding semantic editor. */
   descriptionProtected?: boolean;
-  /** Canonical local insertion UTC in date-ordered search, null when unknown. Absent in other projections. */ addedUtc?: string | null;
+  /** Canonical local insertion UTC, null when unknown. Present in native catalogue pages and canonical date-ordered pages. */ addedUtc?: string | null;
   /** Name shown by record search and the local mention catalogue. */ name: string;
   /** Optional kind as reported by the source graph. */ type?: string;
   /** Alternative names for entity search. */ aliases?: readonly string[];

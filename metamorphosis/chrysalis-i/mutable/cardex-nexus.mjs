@@ -166,11 +166,24 @@ export function createCardexPickers(panel, reader, lifetime) {
       const line=el('div','criterion-row');
       const roleField=input('Role',role==='type-of'?'Characteristic':role);
       const familyField=choices('Role family',[['participant','Participant'],['qualifier','Qualifier']]);
+      const suggestions=el('datalist');
+      suggestions.id='cardex-roles-'+crypto.randomUUID();
+      roleField.setAttribute('list',suggestions.id);
+      function showRoleSuggestions() {
+        const roles=familyField.value==='participant'?['Subject','AccordingTo','Object']:['Characteristic','At time'];
+        suggestions.replaceChildren(...roles.map(role=>new Option(role)));
+      }
       familyField.value=family;
-      const entity=appendEntityField(line,'Entity',view.signal,()=>familyField.value==='qualifier'&&['type-of','Characteristic'].includes(roleField.value)?'Concept':familyField.value==='qualifier'&&roleField.value==='at-time'?'Time':undefined);
+      const entity=appendEntityField(line,'Entity',view.signal,()=>familyField.value==='qualifier'&&['type-of','Characteristic'].includes(roleField.value)?'Concept':familyField.value==='qualifier'&&['at-time','At time'].includes(roleField.value)?'Time':undefined);
       const row={roleField,familyField,entity,edited:false};
-      roleField.oninput=familyField.onchange=()=>{row.edited=true;};
-      line.prepend(field('Role',roleField),familyField);
+      function roleChanged(){
+        row.edited=true;
+        if(familyField.value==='qualifier'&&['Characteristic','type-of','At time','at-time'].includes(roleField.value))entity.clear();
+        showRoleSuggestions();
+      }
+      roleField.oninput=familyField.onchange=roleChanged;
+      showRoleSuggestions();
+      line.prepend(field('Role',roleField),suggestions,familyField);
       line.append(action('Remove',()=>{rows.splice(rows.indexOf(row),1);line.remove();}));
       rows.push(row);
       criteria.append(line);
@@ -187,7 +200,11 @@ export function createCardexPickers(panel, reader, lifetime) {
       try {
         const roles=rows.flatMap(row=>{
           const entity=row.entity.value(),wording=row.roleField.value.trim();
-          const role=row.familyField.value==='qualifier'&&wording==='Characteristic'?'type-of':wording;
+          let role=wording;
+          if(row.familyField.value==='qualifier'){
+            if(wording==='Characteristic')role='type-of';
+            if(wording==='At time')role='at-time';
+          }
           if (!entity && !row.edited) return [];
           if (!entity || !role) throw Error('Complete or remove each Role–Entity criterion.');
           return [{role,family:row.familyField.value,entity:entity.target}];

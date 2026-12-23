@@ -134,3 +134,34 @@ test('recorded-year overlap uses actual Time and documentary evidence survives u
   assert.deepEqual(read({source:sources[0].source,roles:[{family:'participant',role:'AccordingTo',entity:person.target}]}),[]);
   assert.deepEqual(store.search({eligibleKind:'Time'}).rows.map(row=>row.id).sort(),[time.id,uncertain.id].sort());
 });
+
+test('Relationship ticket admits only binary authoring through the Cabinet service', async t => {
+  const { mkdir, mkdtemp, rm } = await import('node:fs/promises');
+  const { createDesktopFileService } = await import('../mutable/cabinet-service.mjs');
+  const { localFolder } = await import('../host/folder.mjs');
+  const { createLocalIdentity } = await import('../host/local-identity.mjs');
+  const workspace=await mkdtemp(join(tmpdir(),'cardex-relationship-grant-'));
+  const root=join(workspace,'Research');
+  await mkdir(root,{recursive:true});
+  const identity=await createLocalIdentity(await localFolder(join(workspace,'settings')));
+  const files=createDesktopFileService([{kind:'cabinet',location:root}]);
+  t.after(async()=>{files.releaseSession();identity.close();await rm(workspace,{recursive:true,force:true});});
+  const profile=(await identity.request({op:'identity-create',name:'Research',actorName:'Author'})).profiles.at(-1);
+  const {participation}=await identity.request({op:'identity-select',profileId:profile.id});
+  const call=(op,fields={})=>files({op,...fields},undefined,identity);
+  const [choice]=await call('choices');
+  const activation=(await call('activate',{choice:choice.id,mode:'initialise',consent:true})).id;
+  const acquire=role=>call('knowledge-acquire',{root:activation,role});
+  const reader=await acquire('reader'),writer=await acquire('writer'),relation=await acquire('relationship-writer');
+  const args=grant=>({root:activation,cabinet:grant.cabinet,ticket:grant.ticket,participation,origin:participation});
+  const create=name=>call('knowledge-write',{...args(writer),change:{id:randomUUID(),operationId:randomUUID(),expected:null,fields:{name}}});
+  const a=await create('A'),b=await create('B');
+  const change={cabinet:relation.cabinet,id:randomUUID(),operationId:randomUUID(),expected:null,source:a.target,target:b.target,type:'knows'};
+  await assert.rejects(call('knowledge-write-relationship',{...args(reader),change}),/writer capability/);
+  await assert.rejects(call('knowledge-write',{...args(relation),change:{id:randomUUID(),operationId:randomUUID(),expected:null,fields:{name:'Refused'}}}),/scoped/);
+  assert.equal((await call('knowledge-write-relationship',{...args(relation),change})).id,change.id);
+  assert.deepEqual(await call('knowledge-write-relationship',{...args(relation),change}),{id:change.id,cabinet:relation.cabinet,
+    target:{cabinet:relation.cabinet,namespace:'mutable/cabinet-knowledge@1',family:'relationships',id:change.id}});
+  await call('release-root',{root:activation});
+  await assert.rejects(call('knowledge-write-relationship',{...args(relation),change}),/retired|unavailable|grant|active Cabinet/i);
+});
