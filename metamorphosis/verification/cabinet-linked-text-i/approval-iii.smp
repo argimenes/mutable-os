@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response
+  xmlns:semanticate="urn:mutable:semanticate:1"
+  id="CLT-I-ApprovalIII-ELW-RefinementB-ApprovalI"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant"
+  to="CodexAgent"
+  phase="human-approval">
+
+  <semanticate:authority>
+    The Human Architect explicitly approves both decisions
+    presented for authorial approval on 23 December 2026.
+  </semanticate:authority>
+
+  <semanticate:interpretation id="CLT-I-ApprovalIII">
+    <semanticate:meaning>
+      Cabinet Linked Text I is accepted within its qualified
+      scope. Human Approval III and consolidation authority
+      are granted.
+    </semanticate:meaning>
+
+    <semanticate:baseline
+      role="qualified-executable"
+      revision="fd1990018447808d0297d17f00e8b28de46c4b04"/>
+
+    <semanticate:baseline
+      role="published-review"
+      revision="acdf6a06c430805513b5c5334bea5ff2a767180b"/>
+
+    <semanticate:record>
+      Record acceptance, close IMP-I-006 within its qualified
+      scope, and consolidate into semantica-chrysalis.
+      Preserve main, historical evidence and running authorial
+      specimens. Apply established Confluence retirement
+      safeguards.
+    </semanticate:record>
+  </semanticate:interpretation>
+
+  <semanticate:interpretation id="ELW-RefinementB-ApprovalI">
+    <semanticate:meaning>
+      Human Approval I is granted for the complete revised
+      ELW Refinement B requirements.
+    </semanticate:meaning>
+
+    <semanticate:record>
+      Preserve the accepted retrieval architecture.
+      Implement the following requirements in the proposed
+      presentation and interaction design:
+
+      1. Default Field to Linked Text.
+      2. Compact candidate presentation of at most three lines:
+         bold Entity name, optional description, optional
+         distinct mention wording.
+      3. Four compact endpoint controls: Expand, Compress,
+         Move start left, Move start right.
+      4. Boundary unit radio group: Word, Character.
+         Character retains grapheme-aware semantics.
+      5. Rename Resume Follow to Reset, restoring query
+         correspondence with Selected Text.
+      6. Rename Create with details to Create and position
+         adjacent to the Find Entity input on the same row.
+      7. Double-clicking a result explicitly links that Entity
+         to Selected Text through the existing qualified
+         linking operation and consent safeguards.
+      8. Simplify Command Mode presentation while preserving
+         its established interaction behaviour.
+      9. Confirm Cabinet database-backed Name, Alias and
+         Linked Text retrieval through focused regression tests.
+    </semanticate:record>
+
+    <semanticate:record>
+      Preserve all remaining requirements and safeguards
+      in the latest ELW-Refinement-B-Draft.smp.
+      Maintain semantic correspondence between Semanticon
+      and Chrysalis.
+
+      Proceed directly to a compact design and qualification
+      proposal for Human Approval II. Do not reopen accepted
+      retrieval architecture or begin construction prematurely.
+    </semanticate:record>
+  </semanticate:interpretation>
+
+  <semanticate:interpretation id="Roadmap-Stage4">
+    <semanticate:meaning>
+      Following Cabinet Linked Text I consolidation, commence
+      Inline Entity Linking requirements recovery.
+    </semanticate:meaning>
+
+    <semanticate:record>
+      Recover the historical square-bracket Complete and Link
+      and round-bracket Link interactions using the established
+      Inline Scry specimens and qualified current capabilities.
+
+      Reuse rather than reinvestigate. No separate preparatory
+      retrieval investigation is required. Coordinate the
+      Refinement B and Inline Entity Linking review baselines
+      while preserving their respective approval gates.
+    </semanticate:record>
+  </semanticate:interpretation>
+
+</semanticate:response>
