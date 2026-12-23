@@ -1,0 +1,2072 @@
+{
+  "executable": "c365f9e634e991257dafe30fc37a5d404ebf5efb",
+  "browser": "159.0.8154.113",
+  "refinementB": {
+    "initialLinkedText": true,
+    "allEndpointControls": true,
+    "reset": true,
+    "canonicalName": "825ac972-b6f6-4628-9e88-ab1c902c5ada",
+    "canonicalAlias": "833f1423-3ff6-4f5f-9e71-5e59dcba733d",
+    "closedSavedTarget": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9",
+    "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+    "rawExcluded": true,
+    "actualHostRestart": true,
+    "optionalReaderAbsentFixture": true,
+    "liveVersusSaved": true,
+    "detachedAndHeldConsentRefused": true,
+    "closedTypingKnowledgeRequests": 0,
+    "threeLineRows": true,
+    "longAndMissingDescriptionRows": true,
+    "distinctWordingExamples": true,
+    "distinctExtentCount": 3,
+    "oneDoubleClickEffect": true,
+    "undoRedo": true,
+    "fieldReads": [
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "e1bbc05d-6912-4968-8980-9cadeb45a446",
+          "term": "the painter",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "e5275693655366a387fd34466975941913533a5ca123daa7dca432b4bfff7a22"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "e1bbc05d-6912-4968-8980-9cadeb45a446"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "f63f33b2-1a39-45c7-8dae-61b3ee24b985",
+          "term": "held independent",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "e5275693655366a387fd34466975941913533a5ca123daa7dca432b4bfff7a22"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "f63f33b2-1a39-45c7-8dae-61b3ee24b985"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "00c97bf3-3fe7-4efe-8e6a-3f3f321ba5fe",
+          "term": " the painter. ",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "e5275693655366a387fd34466975941913533a5ca123daa7dca432b4bfff7a22"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "00c97bf3-3fe7-4efe-8e6a-3f3f321ba5fe"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": " the painter. ",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": " the painter. ",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botanist",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botanist",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botan",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botan",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botan",
+          "sort": "name",
+          "canonical": {
+            "field": "alias",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Léonard",
+          "sort": "name",
+          "canonical": {
+            "field": "alias",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Léonard",
+          "sort": "name",
+          "canonical": {
+            "field": "alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Léon",
+          "sort": "name",
+          "canonical": {
+            "field": "alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Léon",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Density fixture",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "0cb00dbc-e8df-4835-80af-917e6c8168e4",
+          "term": "Density fixture",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "0cb00dbc-e8df-4835-80af-917e6c8168e4"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "97d5e938-33fe-4897-af17-1b4beba1ee27",
+          "term": "ZQ",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "4100860f-9562-4ebd-803f-0a0ab2f278a8"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "4100860f-9562-4ebd-803f-0a0ab2f278a8"
+              }
+            ],
+            "consistency": "1ec7ca0671365816053e9b079a67c7e02e531928883d14c996a3b5a05b90c0dc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "ZQ",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "4100860f-9562-4ebd-803f-0a0ab2f278a8"
+          },
+          "address": {
+            "owner": "34d92cdf-5115-4308-8f82-7b6ca11b3c20",
+            "property": "p1",
+            "generation": "2e7e0c2c5e08fd45e9797b10b521b7972a45c933ce8671b5e07ac1d66865e62d"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "ZQ",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "4100860f-9562-4ebd-803f-0a0ab2f278a8"
+          },
+          "address": {
+            "owner": "34d92cdf-5115-4308-8f82-7b6ca11b3c20",
+            "property": "p2",
+            "generation": "2e7e0c2c5e08fd45e9797b10b521b7972a45c933ce8671b5e07ac1d66865e62d"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "97d5e938-33fe-4897-af17-1b4beba1ee27"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "5a135be3-8e23-4615-81df-156c3830fa27",
+          "term": "ZQ",
+          "exact": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "5a135be3-8e23-4615-81df-156c3830fa27"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "131500b0-7b0f-43b9-b609-945e1d318e4b",
+          "term": "the witness",
+          "exact": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "131500b0-7b0f-43b9-b609-945e1d318e4b"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "ad709d1f-188e-41ef-888e-4eb6e9381fbf",
+          "term": "unrelated passage",
+          "exact": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "consistency": "1ec7ca0671365816053e9b079a67c7e02e531928883d14c996a3b5a05b90c0dc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "unrelated passage",
+          "exact": true,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p1",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "unrelated passage",
+          "exact": true,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p2",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "ad709d1f-188e-41ef-888e-4eb6e9381fbf"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "1fe308ab-518b-42c1-ae10-0a5b97fa3103",
+          "term": "unrelated passage",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "1fe308ab-518b-42c1-ae10-0a5b97fa3103"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "07919842-c493-49d3-ba4b-ed79dfeaa9da",
+          "term": "e",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "consistency": "1ec7ca0671365816053e9b079a67c7e02e531928883d14c996a3b5a05b90c0dc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "e",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p1",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "e",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p2",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "07919842-c493-49d3-ba4b-ed79dfeaa9da"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "4b006417-d13d-42dd-a8ae-3bd49e0f2a16",
+          "term": "the witness",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "4b006417-d13d-42dd-a8ae-3bd49e0f2a16"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "d4d66ff9-4705-456a-b399-b69be1883c29",
+          "term": "e",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "consistency": "1ec7ca0671365816053e9b079a67c7e02e531928883d14c996a3b5a05b90c0dc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "e",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p1",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "e",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p2",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true,
+            "consistency": "1ec7ca0671365816053e9b079a67c7e02e531928883d14c996a3b5a05b90c0dc",
+            "consent": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "d4d66ff9-4705-456a-b399-b69be1883c29"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "bd16ce60-c8a2-498a-8d5b-9242e15aef34",
+          "term": "the witness",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "bd16ce60-c8a2-498a-8d5b-9242e15aef34"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "914410f0-3add-48a3-b230-1484474f267f",
+          "term": "e",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "consistency": "1ec7ca0671365816053e9b079a67c7e02e531928883d14c996a3b5a05b90c0dc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "e",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p1",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d",
+          "term": "e",
+          "exact": false,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p2",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true,
+            "consistency": "1ec7ca0671365816053e9b079a67c7e02e531928883d14c996a3b5a05b90c0dc",
+            "consent": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "ddc9c71c309c278ebf7cc6fdb600628c1cdda9197ed18752c25f0154ce1cf17d"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "6fab5d0c-266a-4c35-94d1-7412548ec788",
+          "term": "the collector",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "587c5520c28380074d8c309679984d0f66bd40014c6cb09d7d21f257e8b4b518"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "6fab5d0c-266a-4c35-94d1-7412548ec788"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "consistency": "1b42920bdbab3768ee889bc5270513d8302b54f7ab7cc0a76b0e306c2351eba4"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "887bbfb8-f9e2-4b3b-a6c5-6247aa9b29bf",
+          "term": " tXhe painter. ",
+          "exact": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "587c5520c28380074d8c309679984d0f66bd40014c6cb09d7d21f257e8b4b518"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "887bbfb8-f9e2-4b3b-a6c5-6247aa9b29bf"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "3fbf98be-e150-4b96-b964-dc8f4e915447",
+          "term": " the painter. ",
+          "exact": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "consistency": "1b42920bdbab3768ee889bc5270513d8302b54f7ab7cc0a76b0e306c2351eba4"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "587c5520c28380074d8c309679984d0f66bd40014c6cb09d7d21f257e8b4b518",
+          "term": " the painter. ",
+          "exact": true,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "f349c547-32cb-4959-857d-e476cdf88567",
+            "property": "p1",
+            "generation": "eff9d089517dd3fa7ffcf59ac9a2a94dbaf1686a18967eab4d8d1f12b5d9cb84"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "587c5520c28380074d8c309679984d0f66bd40014c6cb09d7d21f257e8b4b518"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "8f2be6be-7c52-41f6-a1eb-2215dc1fd9f4",
+          "term": "the collector",
+          "exact": false
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "8f2be6be-7c52-41f6-a1eb-2215dc1fd9f4"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "ebb7304f-d0e7-4347-829d-2cf4619aab56",
+          "term": "the collector",
+          "exact": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "ebb7304f-d0e7-4347-829d-2cf4619aab56"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "search",
+          "interest": "e2c0ef44-3535-46e1-b736-916f7bb861d6",
+          "term": "unrelated passage",
+          "exact": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "consistency": "80f4e6c52d11722801b8ddc27c9284184e170a846a3d67bc83bd1f62424f1bb7"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "89337b527f808cec4e672c3097e88cf3f5ff341299100edcd1339199bb8ba036",
+          "term": "unrelated passage",
+          "exact": true,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p1",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "example",
+          "observation": "89337b527f808cec4e672c3097e88cf3f5ff341299100edcd1339199bb8ba036",
+          "term": "unrelated passage",
+          "exact": true,
+          "target": {
+            "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+          },
+          "address": {
+            "owner": "a10e726e-d99a-4e70-9454-fdfd23d65980",
+            "property": "p2",
+            "generation": "308e461b22dd2262cfb9242d7a73c96f25f3789cf05aa8ae4feb359ad921c0e8"
+          }
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "89337b527f808cec4e672c3097e88cf3f5ff341299100edcd1339199bb8ba036"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "check",
+          "observation": "89337b527f808cec4e672c3097e88cf3f5ff341299100edcd1339199bb8ba036"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-saved-linked-text",
+        "query": {
+          "kind": "release",
+          "interest": "e2c0ef44-3535-46e1-b736-916f7bb861d6"
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "unrelated passage",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botanist",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botanist",
+          "sort": "name",
+          "canonical": {
+            "field": "alias",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Léonard",
+          "sort": "name",
+          "canonical": {
+            "field": "alias",
+            "match": "exact",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the collector",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botanist",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botanist",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "members": [
+              {
+                "cabinet": "4feacc23-4b2b-4afc-ac4d-1b01bb103ed1",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "b5200e7f-8e85-4cb2-ad97-25c3e38c5ca9"
+              }
+            ],
+            "rankOnly": true
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Botanist",
+          "sort": "name",
+          "canonical": {
+            "field": "name",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 20
+        },
+        "term": null,
+        "exact": null
+      }
+    ],
+    "actualRequestCounts": {
+      "knowledge-acquire": 7,
+      "knowledge-search": 48,
+      "knowledge-saved-linked-text": 68,
+      "knowledge-references": 5,
+      "knowledge-release": 8,
+      "replace": 3,
+      "system-write": 6,
+      "identity-read": 1,
+      "choices": 1,
+      "activate": 1,
+      "system-read": 2,
+      "list": 1,
+      "read-document-source": 2
+    }
+  },
+  "consentRetries": [],
+  "pageRetries": [],
+  "memberReads": [
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 547,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 547,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 459,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    }
+  ],
+  "pageErrors": []
+}

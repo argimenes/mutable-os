@@ -29,6 +29,18 @@ After a real pointer selection of a filter, use Up/Down and Enter without refocu
 
 Two saved Documents contain overlapping or identical wording linked to distinct qualified Entities, one repeated reference and an unlinked phrase. An unsaved edit changes linked wording in the invoking Document. Cabinet yields only eligible saved generations, with distinct Entity and scope-qualified occurrence counts and exact source evidence. Opened Document sees the unsaved wording. A known pending generation withdraws old evidence; after publication the new current generation becomes discoverable. A partial positive allows deliberate nomination at current source and Graph admission; incomplete zero affords no direct creation. Explicit complete scoped zero requires both current native and canonical observations. [Qualification plan](../../../verification/cabinet-linked-text-i/qualification-plan.md).
 
+## Refinement B · additional discriminators
+
+| Witness | Expected outcome |
+| --- | --- |
+| Initial eligible Field, unavailable saved reader | Linked Text is selected initially when supported; on unavailable scope select Name visibly, explain Linked Text availability in Opened Document, and issue the actual selected query. Real provider refusal remains visible. |
+| Compact bounded examples | Three lines maximum, repeated displayed wording deduplicated while distinct saved/live occurrence counts and provenance remain in Details, canonical alias and date inspectable there. |
+| Endpoints and Reset | Word or Character motion adjusts only the named end/start; invalid move refuses; independent query remains independent, Reset follows actual selected wording. No authorial edit. |
+| Single versus double-click | Single nominates. Double-click exact current row routes one checked native Link to captured source. Detached or changed row/intent and busy state refuse; manual Save, native Undo/Redo and independent recovery remain as existing. |
+| Cabinet search routes | Unique canonical Name and Alias, closed saved linked wording, raw text excluded, unsaved live linked wording distinct, persisted identities retained across host restart. Existing retrieval owners reused. |
+
+See [approved qualification](../../../verification/elw-refinement-b/qualification-plan.md).
+
 ## Glossary
 
 - [Qualification](../../../ontology/glossary.md#term-qualification) — later reproducible evidence of an approved obligation.

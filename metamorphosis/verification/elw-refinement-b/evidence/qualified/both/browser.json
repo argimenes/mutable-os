@@ -1,0 +1,224 @@
+{
+  "executable": "c365f9e634e991257dafe30fc37a5d404ebf5efb",
+  "browser": "159.0.8154.113",
+  "sourceAndAuthoring": {
+    "reversedSelection": true,
+    "nativeGraphemeAndWord": true,
+    "cabinetMatches": 22,
+    "importedAlias": true,
+    "refreshedReplacementRequiredConfirmation": true,
+    "nativeUndoRedoAndSaveReopen": true,
+    "liveMembers": 2,
+    "pinnedSavedMembers": 1,
+    "savedToken": "49af439dd159cac7ab1d9b3a0f4c5c101db9b6519a250ea8db0d2cb6af800679",
+    "liveObservationPasses": 1,
+    "closedKnowledgeRequests": 0
+  },
+  "interaction": {
+    "hosted": true,
+    "moved": {
+      "x": 313.6875,
+      "y": 58.53125,
+      "width": 850,
+      "height": 478
+    },
+    "resized": {
+      "x": 313.6875,
+      "y": 58.53125,
+      "width": 828,
+      "height": 452
+    },
+    "nativeIme": true,
+    "inactiveKeyboardClaim": true,
+    "eligiblePointer": true,
+    "repeatedEnterRefused": true,
+    "focusRestored": true,
+    "compact": true,
+    "receiptSurvivedSourceChange": true,
+    "freshLink": true,
+    "rejectedUnsafeMove": true,
+    "measuredSourceLines": 2,
+    "extraGeometryKnowledgeRequests": 0
+  },
+  "consentRetries": [],
+  "pageRetries": [],
+  "memberReads": [
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 554,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 619,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 608,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 672,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 611,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 675,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 619,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 526,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 558,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 619,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 526,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 558,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "created",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    }
+  ],
+  "pageErrors": []
+}

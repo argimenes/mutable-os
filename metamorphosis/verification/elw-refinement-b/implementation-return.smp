@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="ELW-B-ImplementationReturn" protocol="Semanticate-IV-draft" from="CodexAgent"
+ to="ArchitecturalAssistantAndHumanArchitect" phase="implementation-review" inResponseTo="ELW-B-ApprovalII">
+  <!-- Glossary: ../../ontology/glossary.md#term-revision, #term-qualification, #term-bounded-work. -->
+  <semanticate:baseline role="accepted-integration" revision="35982d14edb7c12d93a95eeb0260155ce2127caa" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="approved-design" revision="39ccafe0f320a50c29544b168a9c9f29b5d5ef15"/>
+  <semanticate:baseline role="tested-executable" revision="c365f9e634e991257dafe30fc37a5d404ebf5efb"/>
+  <semanticate:baseline role="additional-b-witness" revision="dfee44d8530cb486cdd8653c0c84f1cb42f0164d"/>
+  <semanticate:baseline role="additional-preservation-witness" revision="358fff5bb50a6fda651ac3931a3ae48b8b6225f9"/>
+  <semanticate:baseline role="qualification-evidence" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c"/>
+  <semanticate:acknowledgement id="ELW-B-ConstructionAuthority">
+    <semanticate:authority>Human Approval II and explicit qualification authorisation conveyed in the 23 December 2026 approval. IMP-I-007 records the scoped refinement; IMP-I-006 remains accepted at its own pin.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/approval-ii.smp" revision="272e7a888fc7c4b3e6721fd1f58f8fb11951796b"/>
+  </semanticate:acknowledgement>
+  <semanticate:qualification-authorisation id="ELW-B-ActualQualificationAuthority" inResponseTo="ELW-B-QualificationPlan" approvedBy="HumanArchitect">
+    <semanticate:authority>Explicit Human Architect authorisation recorded in ELW-B-QualificationAuthorisation in approval-ii.smp at 272e7a888fc7c4b3e6721fd1f58f8fb11951796b.</semanticate:authority>
+    <semanticate:methods>Mount actual stock browser and Cabinet, reproduce baseline feature failure, run focused actual presentation and native, canonical and saved SQLite, owner and preservation witnesses.</semanticate:methods>
+    <semanticate:scope>Approved design and qualification-plan.md at 39ccafe0f320a50c29544b168a9c9f29b5d5ef15.</semanticate:scope>
+    <semanticate:deliverables>Exact executable, witness/evidence revisions, source correspondence, bounded work and actual route evidence, disposable playable Cabinet and review.</semanticate:deliverables>
+    <semanticate:exclusions>New retrieval architecture, Core/SDK addition, Inline Entity Linking construction or qualification, automatic consolidation or general pre-effect read rule.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+  <semanticate:fulfilment id="ELW-B-QualifiedReturn" inResponseTo="ELW-B-ApprovalII">
+    <semanticate:record>Approved controls, compact candidate rows and Details, source following, eligible fallback and double-click explicit checked Link constructed in Workstation and CSS. Actual browser evidence includes complete-zero and explicit creation, keyboard/IME and native preservation, stale row/intent/source and busy refusal, distinct Name/Alias/Linked Text Cabinet route, closed saved vs unsaved live and real host restart. Six full browser journeys plus expanded B, 59 owner and 69 SQLite checks. Scoped source reconciliation, expected baseline failure, conservative page Retry and fixture/tool environment corrections and actual economics documented. Independent architectural review and human acceptance remain pending.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/implementation-review.md" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c"/>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/evidence/qualified/b/browser.json" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c"/>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/evidence/qualified/additional-b/browser.json" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c"/>
+    <semanticate:record>New disposable authorial play is running at http://127.0.0.1:61031/#cc510400-7d69-44fd-82aa-e3bec8c99869. Served bundle hash corresponds to the tested executable. Prior CLT specimen remains active. IEL-I design is separately published, independently awaiting HII including explicit Core/SDK decision and qualification authorisation.</semanticate:record>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="ELW-B-HumanApprovalIII" inResponseTo="ELW-B-QualifiedReturn" state="independent-acceptance-pending">
+    <semanticate:scope>Independently review actual executable, scoped qualification, corresponding Semanticon and authorial play. Grant Human Approval III and explicit consolidation authority if accepted. Preserve active specimens, accepted integration and main until authorised subsequent action. No next-stage authority is inferred.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

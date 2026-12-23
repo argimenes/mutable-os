@@ -1,0 +1,127 @@
+(node:50010) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50020) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50020) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scry witness stopped: Mutable II
+Desktop
+Cabinet
+Save Workspace
+Profile
+Appearance 
+Context default
+Slate
+Classic
+Cabinet
+Flint
+Cabinet
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Cardex
+Flint
+×
+Correspondence.inkRoute assigned
+New
+Open external
+Save
+Copy to Cabinet
+Block binding
+Ink authoring
+Inspect annotation
+Annotations…
+Link to Entity…
+Venetian
+Contemporary
+Classic
+125% text
+Reading defaults
+Undo
+Redo
+Split view
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+New Window
+Close tab
+Cabinet files
+↻
+▤ Correspondence.ink
+▤ Peer.ink
+Correspondence.ink
+Correspondence
+A note for the Cabinet
+
+The archivist writes that he waited through the storm.
+A later letter mentions the painter. Café noir is offered.
+The third letter identifies the collector.
+A fresh note credits the donor and the recipient together across a long sentence that wraps in this edition.
+The final leaf describes the reader. The index names the witness.
+Entity Linking Window
+×
+Selected Text
+
+the painter
+
+Following source
+Adjust selected text
+start ←
+start →
+end ←
+end →
+Grapheme
+Word
+Resume Follow
+Find Entity
+Create with details…
+Scope
+Cabinet
+Opened Document
+Field
+Name
+Linked Text
+Alias
+Match
+Contains
+Exact
+Sort
+By name
+By date added
+Order
+Ascending
+Descending
+Command Mode
+Create “the painter” and Link · Enter
+
+0 matching entities found in the Cabinet
+
+Details
+Review Completion…
+Cancel
+Link
+Cabinet open · Cabinet
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Linked Text is the initial eligible field
+
+false !== true
+
+    at file:///Users/iianneill/Documents/GitHub/mutable-annotation-dial-i-consolidation/metamorphosis/chrysalis-i/qualification/scry-recovery-ii/browser.mjs:373:12
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:459:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual'
+}
+
+Node.js v22.12.0

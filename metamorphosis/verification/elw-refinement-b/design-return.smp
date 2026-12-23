@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+  id="ELW-RefinementB-DesignReturn" protocol="Semanticate-IV-draft"
+  from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+  inResponseTo="CLT-I-ApprovalIII-ELW-RefinementB-ApprovalI" phase="design-review">
+  <!-- Glossary: ../../ontology/glossary.md#concept-entity and #term-qualification. -->
+  <semanticate:baseline role="accepted-integration" revision="35982d14edb7c12d93a95eeb0260155ce2127caa" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="qualified-executable" revision="fd1990018447808d0297d17f00e8b28de46c4b04"/>
+  <semanticate:baseline role="accepted-published-review" revision="acdf6a06c430805513b5c5334bea5ff2a767180b"/>
+  <semanticate:acknowledgement id="ELW-B-ApprovalI">
+    <semanticate:authority>Human Approval I covers the complete revised authorial draft, including the nine enumerated requirements. Cabinet Linked Text I has been accepted and consolidated. This document returns the proposed design and qualification plan for Human Approval II.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/cabinet-linked-text-i/approval-iii.smp" revision="35982d14edb7c12d93a95eeb0260155ce2127caa"/>
+    <semanticate:artifact path="metamorphosis/verification/cabinet-linked-text-i/architectural-review-and-refinement-b-draft.smp" revision="35982d14edb7c12d93a95eeb0260155ce2127caa"/>
+  </semanticate:acknowledgement>
+  <semanticate:proposal id="ELW-B-Design" inResponseTo="ELW-RefinementB-ApprovalI">
+    <semanticate:meaning>Compact existing Window. Default eligible Linked Text with visible Name fallback. Candidate rows contain at most three visual lines, retaining exact Details and coverage. Use existing source adjustment, query following, creation, command and Link paths. Double-click is explicit current qualified Link consent. Maintain existing retrieval, native source and saved observation obligations. No Core or SDK additions proposed.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/design-review.md"/>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/presentation.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/qualification-plan.md"/>
+    <semanticate:record>Both this candidate and the independent Inline Entity Linking requirements return originate from the exact accepted baseline. Neither review introduces executable changes or changes the other's requirements.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:proposal id="ELW-B-QualificationPlan" inResponseTo="ELW-B-Design">
+    <semanticate:meaning>Qualify all approved controls and row presentation, current scoped effects, native and receipt preservation, actual Cabinet database routes, bounded work and legibility with existing real witnesses at pinned revisions.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/qualification-plan.md"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="ELW-B-HumanApprovalII" inResponseTo="ELW-B-Design" state="independent-acceptance-pending">
+    <semanticate:scope>Approve the proposed Semantex and Algorithmica design for construction and explicitly authorise the focused qualification plan. Construction and qualification await the respective approvals. Return any desired changes for review.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

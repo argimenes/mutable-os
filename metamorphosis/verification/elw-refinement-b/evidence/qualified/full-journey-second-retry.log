@@ -1,0 +1,119 @@
+(node:52916) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52919) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52919) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scry witness stopped: Mutable II
+Desktop
+Cabinet
+Save Workspace
+Profile
+Appearance 
+Context default
+Slate
+Classic
+Cabinet
+Flint
+Cabinet
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Cardex
+Flint
+×
+Correspondence.inkRoute assigned
+New
+Open external
+Save
+Copy to Cabinet
+Block binding
+Ink authoring
+Inspect annotation
+Annotations…
+Link to Entity…
+Venetian
+Contemporary
+Classic
+125% text
+Reading defaults
+Undo
+Redo
+Split view
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+New Window
+Close tab
+Cabinet files
+↻
+▤ Correspondence.ink
+▤ Peer.ink
+Correspondence.ink
+Correspondence
+A note for the Cabinet
+
+The archivist writes that he waited through the storm.
+A later letter mentions the painter. Café noir is offered.
+The third letter identifies the collector.
+A fresh note credits the donor and the recipient together across a long sentence that wraps in this edition.
+The final leaf describes the reader. The index names the witness.
+Entity Linking Window
+×
+Selected Text
+⇥
+⇤
+←│
+│→
+Boundary unit
+Word
+Character
+Reset
+
+Café noir
+
+Find Entity
+Create
+Scope
+Cabinet
+Opened Document
+Field
+Name
+Linked Text
+Alias
+Match
+Contains
+Exact
+Sort
+By name
+By date added
+Order
+Ascending
+Descending
+Commands
+
+Entity results changed. Retry search.
+
+Retry search
+Details
+Review Completion…
+Cancel
+Link
+Cabinet open · Cabinet
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 7000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog', { name: 'Entity Linking Window', exact: true }).getByRole('button').filter({ hasText: 'folio 20' }).first() to be visible[22m
+
+    at /Users/iianneill/Documents/GitHub/mutable-annotation-dial-i-consolidation/metamorphosis/chrysalis-i/qualification/scry-recovery-ii/browser.mjs:1117:33 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

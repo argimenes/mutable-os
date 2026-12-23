@@ -20,6 +20,10 @@ The authorial keyboard route includes query and result-list navigation, with exp
 
 [Human Approval II](../../../verification/cabinet-linked-text-i/approval-ii.smp) adopts discovery of actual authored native linked wording in currently verified eligible saved single nonempty scalar ranges, including closed Documents. Cabinet results represent the independent saved observation. Opened Document retains its actual live state including unsaved edits. Distinct eligible active Entities appear once, with independent counts and exact bounded saved source evidence. Name, Alias, current Selected Text, canonical rank, explicit consent and native writer authority retain their accepted meaning. Known incomplete coverage withholds the scoped-zero shortcut. Partial qualified positive nomination is eligible subject to current native and Graph observation and actual source admission.
 
+## Refinement B · approved presentation
+
+[Human Approval II](../../../verification/elw-refinement-b/approval-ii.smp) approves default eligible Linked Text with visible canonical fallback when unavailable, compact candidate rows of at most three visible lines (bold name, optional description, optional distinct observed wording), four independent endpoint controls, Word/Character (grapheme), Reset following, adjacent Create, Commands and explicit current-row double-click Link. Details retains qualified identity, date, actual matching forms, count and exact source provenance. The five search groups, scoped-zero Enter creation, separate creation details, keyboard, native writer and observation/receipt safeguards retain established meaning. See [constructed design](../../../verification/elw-refinement-b/design-review.md) and [presentation](presentation.stx). Human Approval III is recorded in the [Refinement B acceptance](../../../verification/elw-refinement-b/acceptance.md).
+
 ## Glossary
 
 - [Entity / Mention](../../../ontology/glossary.md#concept-entity) — independently addressed Entity and its actual authored reference extent.
