@@ -1,0 +1,51 @@
+{
+  "executable": "c365f9e634e991257dafe30fc37a5d404ebf5efb",
+  "browser": "159.0.8154.113",
+  "toolbar": {
+    "refusesEmptySelection": true,
+    "pointer": true,
+    "keyboard": true,
+    "directWindow": true,
+    "activeSplitPane": true,
+    "undoRedo": true,
+    "savedMention": true,
+    "emptySelectionRequests": 0
+  },
+  "consentRetries": [],
+  "pageRetries": [],
+  "memberReads": [
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 0,
+      "bytes": 295,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    }
+  ],
+  "pageErrors": []
+}
