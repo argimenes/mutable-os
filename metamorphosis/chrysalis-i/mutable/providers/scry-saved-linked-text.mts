@@ -41,7 +41,10 @@ export class SavedLinkedDemand {
   /** Verify current native admission separately from canonical consistency. */
   async check(signal:AbortSignal) {
     if(!this.observation)throw Error('Saved observation unavailable');
-    await this.reader.check(this.observation,AbortSignal.any([signal,this.lifetime.signal]));
+    const interest=AbortSignal.any([signal,this.lifetime.signal]);
+    try{await this.reader.check(this.observation,interest);}catch(error){
+      interest.throwIfAborted();throw Object.assign(Error('Saved Linked Text verification unavailable or changed. Retry search.'),{code:'changed',cause:error});
+    }
   }
   /** Group all finite observed matches, retaining at most two exact addresses
    * per qualified Entity. Then reuse the existing rank-only partition path. */
@@ -95,8 +98,11 @@ export class SavedLinkedDemand {
     return visible;
   }
   /** Read one exact original interval (preview by default) at the same stamp. */
-  example(target:KnowledgeTarget,address:SavedLinkedAddress,signal:AbortSignal,start?:number) {
+  async example(target:KnowledgeTarget,address:SavedLinkedAddress,signal:AbortSignal,start?:number) {
     if(!this.observation)throw Error('Saved observation unavailable');
-    return this.reader.example({observation:this.observation,term:this.term,exact:this.exact,target,address,start},AbortSignal.any([signal,this.lifetime.signal]));
+    const interest=AbortSignal.any([signal,this.lifetime.signal]);
+    try{return await this.reader.example({observation:this.observation,term:this.term,exact:this.exact,target,address,start},interest);}catch(error){
+      interest.throwIfAborted();throw Object.assign(Error('Saved Linked Text evidence unavailable or changed. Retry search.'),{code:'changed',cause:error});
+    }
   }
 }

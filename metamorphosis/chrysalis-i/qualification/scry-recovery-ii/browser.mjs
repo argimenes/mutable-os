@@ -399,6 +399,11 @@ try {
     const started = performance.now();
     await radio('Opened Document').click();
     await query.fill('');
+    for(let attempt=0;attempt<3;attempt++){
+      const settled=await Promise.race([scry.getByText('2101 entities found in the Opened Document',{exact:false}).waitFor().then(()=>true),button('Retry search').waitFor().then(()=>false)]);
+      if(settled)break;
+      pageRetries.push({phase:'initial live membership',attempt:attempt+1});await button('Retry search').click();
+    }
     await scry.getByText('2101 entities found in the Opened Document', { exact: false }).waitFor();
     await candidate('Bulk entity 0001').waitFor();
     await button('Next page').click();
