@@ -775,6 +775,27 @@ export class DocumentWriter<Scope extends string | null = string> {
       const plan = this.#planTextReplacement(state, command);
       edit = plan?.edit;
       prepared = plan?.prepared;
+    } else if (command.kind === 'surroundRange') {
+      const { start, end, prefix, suffix } = command;
+      this.#requireOrderedScalarRange(state, start, end);
+      if (typeof prefix !== 'string' || typeof suffix !== 'string' ||
+          !prefix || !suffix || !prefix.isWellFormed() || !suffix.isWellFormed())
+        throw Error('invalid surrounding text');
+      if (start === end) {
+        const plan = this.#planTextReplacement(state, { kind: 'replace', start, end, text: prefix + suffix });
+        edit = plan?.edit;
+        prepared = plan?.prepared;
+      } else {
+        // Stage two insertions against the same native preimage. Descending
+        // order means neither remaining seam moves before its insertion.
+        const insertion = (at: number, inserted: string): Splice => ({
+          at, unit: state.buffer.blockScalarGapToUtf16Gap(at), removed: '', removedScalars: 0,
+          inserted, insertedScalars: [...inserted].length,
+        });
+        const splices = [insertion(end, suffix), insertion(start, prefix)] as const;
+        prepared = state.buffer.prepareSurroundSplices(splices);
+        edit = { state, splices, properties: [] };
+      }
     } else if (command.kind === 'annotate' || command.kind === 'annotateMany') {
       const policy = this.#registry.annotation(command.type);
       requireAdmittedAnchorKind(policy, 'range');
@@ -986,6 +1007,8 @@ export class DocumentWriter<Scope extends string | null = string> {
     const text = edit.text;
     const splice = text?.splice;
     const baseRevision = this.#revision;
+    if (!prepared && text?.splices)
+      prepared = text.state.buffer.prepareSurroundSplices(text.splices);
     if (!prepared && text && splice) {
       const state = text.state;
       const { at, unit, removed, inserted } = splice;
@@ -1036,7 +1059,12 @@ export class DocumentWriter<Scope extends string | null = string> {
       edit.component?.install(revision);
       edit.relationship?.installMembershipChange();
       if (text) {
-        text.state.properties.installPropertyChanges(text.properties, splice, this.#policies);
+        if (text.splices) {
+          // The insertions preserve existing endpoint handles; inverse replay
+          // removes only their inserted text after intervening actions undo.
+          for (const seam of text.splices)
+            text.state.properties.installPropertyChanges([], seam, this.#policies);
+        } else text.state.properties.installPropertyChanges(text.properties, splice, this.#policies);
         text.state.contentRevision = revision;
       }
       if (edit.participants)

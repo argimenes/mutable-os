@@ -10,6 +10,7 @@ import { createGraphGateway, graphCreateEntity, graphWrite } from '../mutable/gr
 import { createScryRecovery, confirmScryMention } from '../mutable/providers/scry-operations.mts';
 import { installScryInputProvider } from '../mutable/providers/scry-input.mts';
 import { observeLiveEntityMembership } from '../mutable/document-gateway.mts';
+import { migrate } from '../../../src/knowledge-sqlite/schema.mjs';
 import { canonicalEntityPage } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 
 const cabinet = 'b6850bc3-715c-4317-a0be-3da0cd37c024';
@@ -131,15 +132,13 @@ test('live membership projects each admitted header once and retains qualified c
 test('canonical scope filters before pagination and binds continuation to the SQL observation', () => {
   const db = new Database(':memory:');
   try {
-    db.exec(`
-      CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,revision INTEGER,description TEXT,deletedUtc TEXT);
-      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
-      INSERT INTO Entity VALUES
+    migrate(db, 'mutable', { fresh: true });
+    db.exec(`INSERT INTO Entity(guid,name,nameKey,typename,revision,description,deletedUtc) VALUES
         ('a','Ángel','ángel','Person',0,'Named',null),
         ('b','Beatriz','beatriz','Person',0,'Aliased',null),
         ('c','Catarina','catarina','Person',0,'Unmatched',null),
         ('d','Ángel','ángel','Person',0,'Outside the member set',null);
-      INSERT INTO EntityAlias VALUES ('x','b','Ángel','ángel','imported'),('y','c','Ángel','ángel','observed');
+      INSERT INTO EntityAlias(guid,entityGuid,alias,aliasKey,origin) VALUES ('x','b','Ángel','ángel','imported'),('y','c','Ángel','ángel','observed');
     `);
     const request = { connection: 'cabinet-reader-1', term: 'A\u0301NGEL', field: 'name-or-alias',
       match: 'exact', sort: 'name', members: ['a','b','c','missing'], limit: 1 };
@@ -165,10 +164,8 @@ test('canonical scope filters before pagination and binds continuation to the SQ
 test('canonical rank partition returns exact stored sort keys and rejects a changed observation', () => {
   const db = new Database(':memory:');
   try {
-    db.exec(`
-      CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,revision INTEGER,description TEXT,deletedUtc TEXT);
-      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
-      INSERT INTO Entity VALUES ('a','Alpha','alpha',NULL,0,'one',NULL), ('b','Beta','beta','Person',0,'two',NULL);
+    migrate(db, 'mutable', { fresh: true });
+    db.exec(`INSERT INTO Entity(guid,name,nameKey,typename,revision,description,deletedUtc) VALUES ('a','Alpha','alpha',NULL,0,'one',NULL), ('b','Beta','beta','Person',0,'two',NULL);
     `);
     const query = { connection: 'rank-reader', term: '', field: 'name', match: 'contains',
       sort: 'type', members: ['a','b','missing'], limit: 100, rankOnly: true };
@@ -269,13 +266,10 @@ test('complete explicit membership has no 2000-key ceiling and pages global cano
   const { assembleScryRanks, readScryRankPage, sameRankDemand } = await import('../mutable/providers/scry-link-text.mts');
   const db = new Database(':memory:');
   try {
-    db.exec(`
-      CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,revision INTEGER,description TEXT,deletedUtc TEXT);
-      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
-    `);
+    migrate(db, 'mutable', { fresh: true });
     const targets = new Map();
     const names = ['a', '𐀀', 'Ｚ', '\ue000'];
-    const insert = db.prepare('INSERT INTO Entity VALUES(?,?,?,?,?,?,NULL)');
+    const insert = db.prepare('INSERT INTO Entity(guid,name,nameKey,typename,revision,description,deletedUtc) VALUES(?,?,?,?,?,?,NULL)');
     const create = db.transaction(() => {
       for (let index = 0; index < 2101; index++) {
         const id = `00000000-0000-0000-0000-${String(index + 1).padStart(12, '0')}`;
@@ -360,15 +354,12 @@ test('canonical name and insertion date order across all 2101 keys, both directi
   const { assembleScryRanks, readScryRankPage, sameRankDemand } = await import('../mutable/providers/scry-link-text.mts');
   const db = new Database(':memory:');
   try {
-    db.exec(`CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,
-      revision INTEGER,description TEXT,deletedUtc TEXT,createdUtc TEXT);
-      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
-      CREATE INDEX IX_Entity_Created ON Entity(createdUtc);`);
+    migrate(db, 'mutable', { fresh: true });
     const targets = new Map();
     const names = ['a', '𐀀', 'Ｚ', '\ue000'];
     const unknown = [null, '2024-01-01T24:00:00.000Z', '2023-02-29T00:00:00.000Z',
       '2024-01-01T00:00:00Z', '2024-01-01T00:00:00.000+00:00', '2024-02-30T00:00:00.000Z'];
-    const insert = db.prepare('INSERT INTO Entity VALUES(?,?,?,?,?,?,NULL,?)');
+    const insert = db.prepare('INSERT INTO Entity(guid,name,nameKey,typename,revision,description,deletedUtc,createdUtc) VALUES(?,?,?,?,?,?,NULL,?)');
     const fixture = [];
     db.transaction(() => {
       for (let index = 0; index < 2101; index++) {

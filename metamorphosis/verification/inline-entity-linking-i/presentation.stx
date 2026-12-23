@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IEL-I design candidate, structural Semantex profile and d:* controller notation.
+     Glossary: ../../ontology/glossary.md#term-text-gap (canonical scalar gap), #term-occurrence. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:inline-entity-linking-i"
+    id="InlineEntityLinkingI" controller="InlineEntityLinkingController" lifetime="OriginatingOccurrence">
+  <stx:realises assertion="assertion:ModeScopedInputEligibility"/>
+  <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
+  <stx:realises assertion="assertion:ScryProviderAndActivationIndependence"/>
+  <stx:realises assertion="assertion:UncertainMutationContinuity"/>
+  <stx:declarations>
+    <d:source role="native editing and receipt seam" href="../../chrysalis-i/html/gateway.ts"/>
+    <d:source role="native projection mapping" href="../../chrysalis-i/html/text-projection.ts"/>
+    <d:source role="existing scoped capability and recovery" href="../../chrysalis-i/mutable/providers/scry-context.mts"/>
+    <stx:state name="variant" type="string" owner="OriginatingOccurrence"/>
+    <stx:state name="unit" type="string" initial="word" owner="InstrumentInstance"/>
+    <d:controllerContract algorithmica="behaviour.alg.md">
+      <d:projection name="capture, sourceLocus" from="eligible independently anchored Block scalar half-open extent; source occurrence and side-affiliated generated runs"/>
+      <d:projection name="query" from="current bounded captured native wording; current folded Cabinet Name-or-alias Contains"/>
+      <d:projection name="page, nomination" from="current qualified settled successful page; first eligible nominated automatically; no old pending page"/>
+      <d:projection name="canSelect, canCreateZero, canForceCreate" from="eligible exact current source/action, qualified current nominee or applicable complete zero or explicit force; valid nonempty following source; narrow creator and available recovery slot for creation"/>
+      <d:projection name="recovery" from="existing independent Cabinet slot; separately manual fresh link/retry"/>
+      <d:event name="select" transition="explicit current nominee, scope-specific D2 admission, square Complete and Link or round Link"/>
+      <d:event name="enter" transition="current eligible nominee select; complete applicable zero create and link; otherwise consume no effect"/>
+      <d:event name="forceCreate" transition="explicit valid creation independent of result count or pending search"/>
+      <d:event name="literalClose" transition="current physical matching closer; checked atomic surround transaction; retire on actual receipt"/>
+      <d:event name="retire" transition="withdraw only active pair/interest; preserve physical pending recovery and native owner"/>
+    </d:controllerContract>
+  </stx:declarations>
+  <stx:presentation>
+    <d:NativeTextOccurrence stx:bind-source="controller.capture" d:coordinate="Block scalar native gap; projection DOM UTF-16 with side mapping">
+      <d:GeneratedRun stx:bind-anchor="controller.capture.start" stx:bind-glyphs="controller.opening" authored="false" d:fold="one visual navigation step per complete run"/>
+      <d:NativePhrase stx:bind-wording="controller.query"/>
+      <d:GeneratedRun stx:bind-anchor="controller.capture.end" stx:bind-glyphs="controller.closing" authored="false" d:fold="one visual navigation step per complete run"/>
+    </d:NativeTextOccurrence>
+    <d:InlineDrawer stx:bind-anchor="controller.sourceLocus" d:placement="adjacent to invoking range; compact existing geometry owner; keep native focus and editor available" stx:bind-status="controller.status">
+      <d:Header d:layout="one compact row">
+        <d:Text stx:bind-text="controller.actionLabel" d:values="Complete and Link | Link"/>
+        <d:Button label="Word / Character" stx:bind-label="controller.unit" stx:bind-onClick="controller.toggleUnit"/>
+        <d:Button label="Aa" disabled="true" title="Folded search; sensitive case unavailable" aria-label="Case-insensitive search; sensitive case unavailable"/>
+      </d:Header>
+      <d:Status role="status" stx:bind-text="controller.coverage" d:values="Searching | Complete current results and count | Partial/Unavailable/Retry | Complete zero | Empty capture"/>
+      <d:CandidateList pageSize="10" d:pageKeys="1 2 3 4 5 6 7 8 9 0">
+        <stx:each source="controller.page.rows" as="row" key="qualifiedKey">
+          <d:CandidateButton stx:bind-identity="row.qualifiedKey" stx:bind-pressed="row.nominated"
+              stx:bind-onClick="row.nominate" d:pointer="nominate only; native focus retained">
+            <d:Text stx:bind-text="row.accelerator"/>
+            <d:Name stx:bind-text="row.name" weight="bold"/>
+            <stx:when test="row.hasDescription"><d:Text stx:bind-text="row.description"/></stx:when>
+            <stx:when test="row.hasMatchingForm"><d:Text stx:bind-text="row.actualMatchingForm"/></stx:when>
+          </d:CandidateButton>
+        </stx:each>
+      </d:CandidateList>
+      <d:Actions d:layout="small wrapping controls, keyboard equivalents">
+        <d:Button label="Previous" stx:bind-enabled="controller.canPrevious" stx:bind-onClick="controller.previous"/>
+        <d:Button label="Next" stx:bind-enabled="controller.canNext" stx:bind-onClick="controller.next"/>
+        <d:Button label="Start left" stx:bind-onClick="controller.startPrevious"/>
+        <d:Button label="Start right" stx:bind-onClick="controller.startNext"/>
+        <d:Button label="End left" stx:bind-onClick="controller.endPrevious"/>
+        <d:Button label="End right" stx:bind-onClick="controller.endNext"/>
+        <d:Button stx:bind-label="controller.actionLabel" stx:bind-enabled="controller.canSelect" stx:bind-onClick="controller.select"/>
+        <stx:when test="controller.canCreateZero"><d:Button label="Create and Link · Enter" stx:bind-onClick="controller.enter"/></stx:when>
+        <d:Button label="Create and Link · ⌘Enter" title="Deliberately create a new Entity even if a match exists" stx:bind-enabled="controller.canForceCreate" stx:bind-onClick="controller.forceCreate"/>
+        <d:Button label="Cancel" stx:bind-onClick="controller.retire"/>
+      </d:Actions>
+      <d:Status role="status" stx:bind-text="controller.outcome"/>
+    </d:InlineDrawer>
+    <d:Recovery stx:bind-record="controller.recovery" d:lifetime="existing Cabinet receipt slot independent of active pair">
+      <d:Button label="Retry submitted creation" stx:bind-visible="controller.unconfirmed" stx:bind-onClick="controller.retryOriginal"/>
+      <d:Button label="Abandon recovery" stx:bind-visible="controller.unconfirmed" stx:bind-onClick="controller.abandonOriginal"/>
+      <d:Button label="Link recovered Entity" stx:bind-enabled="controller.eligibleFreshSource" stx:bind-visible="controller.confirmed" stx:bind-onClick="controller.linkRecovered"/>
+    </d:Recovery>
+  </stx:presentation>
+  <d:interaction>
+    <d:key when="eligible current native Block or drawer; outside IME" key="Enter" action="enter"/>
+    <d:key when="eligible current native Block or drawer; outside IME" key="Meta+Enter" action="forceCreate"/>
+    <d:key when="eligible current native Block or drawer" key="Up/Down; Control+1–9/0" action="nominate only"/>
+    <d:key when="eligible current native Block or drawer" key="Control+Left/Right" action="previous/next page"/>
+    <d:key when="eligible current native Block or drawer" key="Shift+Left/Right" action="move closing boundary"/>
+    <d:key when="eligible current native Block or drawer" key="Meta+Shift+Left/Right" action="move opening boundary"/>
+    <d:key when="eligible current native Block or drawer" key="Tab" action="toggle Word/Character"/>
+    <d:key when="eligible current native Block or drawer" key="Escape" action="settle physical pending if applicable and retire"/>
+    <d:rule>Ordinary unclaimed native input and IME use native gateway. No claims across unrelated input, overriding mode, expired occurrence, sensitive-case unavailable control, or history replay.</d:rule>
+  </d:interaction>
+</stx:instrument>

@@ -274,8 +274,8 @@ function openDrawer(
   document.defaultView?.addEventListener('resize', schedulePlacement, { signal });
   frame.own(inspection.observeGeometry(schedulePlacement));
   frame.own(surface.editor.subscribe(delta => {
-    if (delta.splice) {
-      const revalidated = revalidateInvocationRegion(region, directed, delta.splice);
+    for (const splice of delta.splices ?? (delta.splice ? [delta.splice] : [])) {
+      const revalidated = revalidateInvocationRegion(region, directed, splice);
       if (!revalidated) return close();
       region = revalidated.region;
       directed = revalidated.selection;

@@ -1,3 +1,4 @@
+import type { OccurrenceInputEffects, OccurrenceInputParticipant, InputSettlement } from './occurrence-input-effects.ts';
 /**
  * Translate native editing in one mounted text occurrence into commands for its shared
  * Document writer. DOM offsets, including directed selection and composition drafts, are
@@ -119,6 +120,14 @@ export function bindNativeEditingGateway(
   const options = { signal: events.signal };
   let composition: NativeComposition | undefined;
   let dispatchingHere = false;
+  let participant: OccurrenceInputParticipant | undefined;
+  let localAdmission = false;
+  let localDelta: Delta | undefined;
+  const settleEffect = (reason: InputSettlement) => participant?.settle(reason);
+  function publishLocalReceipt(receipt: import('../sdk.ts').Receipt, kind: 'replace'|'undo'|'redo'|'surroundRange') {
+    if (receipt.changed && participant?.observesReceipts()) participant.localReceipt({receipt, delta: localDelta, kind});
+    localDelta = undefined;
+  }
   let mounted = true;
   const occurrence = {};
   let typingGroup = {};
@@ -130,10 +139,15 @@ export function bindNativeEditingGateway(
   for (const name of ['blur', 'pointerdown', 'compositionstart', 'copy', 'cut', 'paste']) {
     surface.addEventListener(name, breakTypingAndClipboardContinuity, options);
   }
+  surface.addEventListener('blur', () => settleEffect('blur'), options);
   /** Break the typing group and dispatch against the current owner revision. Restore the
    * origin-specific structural bookmark or native UTF-16 selection from the receipt. */
   function dispatchHistoryAndRestoreSelection(kind: 'undo' | 'redo') {
+    settleEffect('history');
     breakTypingAndClipboardContinuity();
+    const priorAdmission = localAdmission;
+    localAdmission = true;
+    localDelta = undefined;
     try {
       const receipt = editor.dispatch({ kind }, editor.revision, {
         occurrence,
@@ -144,9 +158,10 @@ export function bindNativeEditingGateway(
       } else if (receipt.selection) {
         setDirectedUtf16Selection(...receipt.selection);
       }
+      publishLocalReceipt(receipt, kind);
     } catch (error) {
       report(String(error));
-    }
+    } finally { localAdmission = priorAdmission; localDelta = undefined; }
   }
   /** Submit an ordered UTF-16 selection as a Block-local scalar replacement. The synchronous
    * delta patches text before this call positions the caret. Record both native selections
@@ -157,6 +172,7 @@ export function bindNativeEditingGateway(
     text: string,
     base = editor.revision,
     typing = false,
+    placeCaret = true,
   ) {
     if (!typing) {
       breakTypingAndClipboardContinuity();
@@ -164,8 +180,10 @@ export function bindNativeEditingGateway(
     const before = readDirectedUtf16Selection();
     const afterUnit = startUnit + text.length;
     dispatchingHere = true;
+    localAdmission = true;
+    localDelta = undefined;
     try {
-      editor.dispatch(
+      const receipt = editor.dispatch(
         { kind: 'replace', start: editor.scalarAt(startUnit), end: editor.scalarAt(endUnit), text },
         base,
         {
@@ -175,11 +193,15 @@ export function bindNativeEditingGateway(
           after: [afterUnit, afterUnit],
         },
       );
-      setDirectedUtf16Selection(afterUnit, afterUnit);
+      if (placeCaret) setDirectedUtf16Selection(afterUnit, afterUnit);
+      publishLocalReceipt(receipt, 'replace');
+      return receipt;
     } catch (error) {
       report(String(error));
     } finally {
       dispatchingHere = false;
+      localAdmission = false;
+      localDelta = undefined;
     }
   }
   /** Sort the occurrence’s directed DOM endpoints in UTF-16 units for slicing. Preserve the
@@ -196,9 +218,15 @@ export function bindNativeEditingGateway(
   }
   /** Rebuild the native projection after provisional composition or an uncancellable native
    * edit. Full text and highlight recovery is confined to this boundary. */
-  function restoreSurfaceFromEditor(splice?: Delta['splice']) {
+  function restoreSurfaceFromEditor(splice?: Delta['splice'], splices?: Delta['splices']) {
     const committed = editor.read();
-    if (splice) {
+    if (splices) {
+      let before = committed;
+      for (const seam of [splices[1], splices[0]])
+        before = before.slice(0, seam.unit) + seam.removed + before.slice(seam.unit + seam.inserted.length);
+      projection.recover(before);
+      projection.replaceSurroundData(splices);
+    } else if (splice) {
       const before =
         committed.slice(0, splice.unit) +
         splice.removed +
@@ -214,44 +242,38 @@ export function bindNativeEditingGateway(
    * caller positions its own caret. A concurrent edit invalidates an active native
    * composition draft. */
   function reconcileNativeTextWithDelta(delta: Delta) {
-    const textReplacement = delta.splice;
-    if (retainSelectionThroughEdits && remembered && textReplacement) {
-      const { at, removedScalars, insertedScalars } = textReplacement;
-      remembered.anchor = rebaseSelectionGap(remembered.anchor, at, removedScalars, insertedScalars);
-      remembered.head = rebaseSelectionGap(remembered.head, at, removedScalars, insertedScalars);
+    if (localAdmission && participant?.observesReceipts()) localDelta = delta;
+    const replacements = delta.splices ?? (delta.splice ? [delta.splice] : []);
+    if (retainSelectionThroughEdits && remembered) {
+      for (const { at, removedScalars, insertedScalars } of replacements) {
+        remembered.anchor = rebaseSelectionGap(remembered.anchor, at, removedScalars, insertedScalars);
+        remembered.head = rebaseSelectionGap(remembered.head, at, removedScalars, insertedScalars);
+      }
     }
     if (composition) {
-      endCompositionAndRestoreProjection(delta.splice);
+      if (!localAdmission && participant?.observesReceipts()) participant.withdrawn();
+      endCompositionAndRestoreProjection(delta.splice, delta.splices);
       surface.blur();
       report('Composition cancelled after a concurrent edit.');
       return;
     }
-    if (!textReplacement) {
-      return;
-    }
+    if (!replacements.length) return;
     const ownsNativeSelection = !retainSelectionThroughEdits || surface.ownerDocument.activeElement === surface;
     const directedSelection = dispatchingHere || !ownsNativeSelection ? undefined : readDirectedUtf16Selection();
-    projection.replaceData(
-      textReplacement.unit,
-      textReplacement.removed.length,
-      textReplacement.inserted,
-    );
-    if (directedSelection) {
-      setDirectedUtf16Selection(
-        rebaseSelectionGap(
-          directedSelection.anchor,
-          textReplacement.unit,
-          textReplacement.removed.length,
-          textReplacement.inserted.length,
-        ),
-        rebaseSelectionGap(
-          directedSelection.head,
-          textReplacement.unit,
-          textReplacement.removed.length,
-          textReplacement.inserted.length,
-        ),
-      );
+    let anchor = directedSelection?.anchor, head = directedSelection?.head;
+    // Remove the sparse effect shells before native RunDirectory mutation.
+    // A successfully installed exact local receipt may renew them afterwards.
+    projection.clearGeneratedRuns(true);
+    if (delta.splices) projection.replaceSurroundData(delta.splices);
+    else if (delta.splice) projection.replaceData(delta.splice.unit, delta.splice.removed.length, delta.splice.inserted);
+    for (const replacement of replacements) {
+      if (anchor !== undefined && head !== undefined) {
+        anchor = rebaseSelectionGap(anchor, replacement.unit, replacement.removed.length, replacement.inserted.length);
+        head = rebaseSelectionGap(head, replacement.unit, replacement.removed.length, replacement.inserted.length);
+      }
     }
+    if (anchor !== undefined && head !== undefined) setDirectedUtf16Selection(anchor, head);
+    if (!localAdmission && participant?.observesReceipts()) participant.withdrawn();
   }
   /** Keep provisional composition native. For committed input, use the browser target range or directed selection and dispatch one admitted text or history command. */
   function handleBeforeInput(event: Event) {
@@ -260,7 +282,7 @@ export function bindNativeEditingGateway(
       return;
     }
     eventData.preventDefault();
-    const range = eventData.getTargetRanges()[0];
+    let range: StaticRange|undefined = eventData.getTargetRanges()[0];
     let bounds;
     try {
       bounds = range
@@ -277,6 +299,15 @@ export function bindNativeEditingGateway(
     }
     if (!bounds) {
       return;
+    }
+    if (participant && !eventData.isComposing) {
+      const result = participant.beforeInput({event:eventData,start:editor.scalarAt(bounds[0]),end:editor.scalarAt(bounds[1]),revision:editor.revision});
+      if (result === 'consume') return;
+      if (result === 'recompute') {
+        range = undefined;
+        bounds = readOrderedUtf16Range();
+        if (!bounds) return;
+      }
     }
     if (
       !range &&
@@ -464,6 +495,10 @@ export function bindNativeEditingGateway(
     if (eventData.defaultPrevented) {
       return;
     }
+    if (participant && !eventData.isComposing && !composition && participant.keydown(eventData)) {
+      eventData.preventDefault();
+      return;
+    }
     if (
       eventData.ctrlKey ||
       eventData.metaKey ||
@@ -503,6 +538,10 @@ export function bindNativeEditingGateway(
     }
     const bounds = readOrderedUtf16Range();
     if (!bounds || bounds[0] === bounds[1]) {
+      if (projection.hasGeneratedRuns() && bounds) {
+        eventData.clipboardData.setData('text/plain','');
+        eventData.preventDefault();
+      }
       return;
     }
     try {
@@ -515,6 +554,7 @@ export function bindNativeEditingGateway(
       report(String(error));
     }
   }
+  surface.addEventListener('copy', () => settleEffect('clipboard'), options);
   surface.addEventListener('copy', copySelectedText, options);
   /** Capture the revision, selection, focus and request generation before clipboard I/O.
    * Discard stale results, normalise pasted newlines and mutate only after successful
@@ -580,6 +620,7 @@ export function bindNativeEditingGateway(
       report(String(error));
     }
   }
+  surface.addEventListener('cut', () => settleEffect('clipboard'), options);
   surface.addEventListener('cut', cutSelectedText, options);
   /** Use event text when available; otherwise start a versioned clipboard read. Only plain text crosses the command boundary. */
   function pastePlainText(eventData: ClipboardEvent) {
@@ -602,10 +643,13 @@ export function bindNativeEditingGateway(
       );
     }
   }
+  surface.addEventListener('paste', () => settleEffect('clipboard'), options);
   surface.addEventListener('paste', pastePlainText, options);
   surface.addEventListener(
     'compositionstart',
     () => {
+      settleEffect('composition');
+      projection.clearGeneratedRuns();
       composition = { selection: readDirectedUtf16Selection(), revision: editor.revision };
       projection.suspendStyles();
       compositionChanged?.(true);
@@ -614,10 +658,10 @@ export function bindNativeEditingGateway(
   );
   /** Restore admissible native boundaries before announcing the IME handoff. The session
    * expires even if recovery throws. Subsequent committed edits follow the regular writer path. */
-  function endCompositionAndRestoreProjection(splice?: Delta['splice']) {
+  function endCompositionAndRestoreProjection(splice?: Delta['splice'], splices?: Delta['splices']) {
     composition = undefined;
     try {
-      restoreSurfaceFromEditor(splice);
+      restoreSurfaceFromEditor(splice, splices);
     } finally {
       compositionChanged?.(false);
     }
@@ -643,7 +687,44 @@ export function bindNativeEditingGateway(
     }
   }
   surface.addEventListener('compositionend', commitComposition, options);
+  const inputEffects: OccurrenceInputEffects = {
+    register(next) {
+      if (participant) throw Error('Occurrence already has an input effect participant');
+      participant = next;
+      return () => { if (participant === next) { participant = undefined; projection.clearGeneratedRuns(); } };
+    },
+    dispatching: () => localAdmission,
+    literal(start, end, text, revision) {
+      if (editor.revision !== revision || !mounted) return;
+      return dispatchUtf16RangeReplacement(editor.unitAt(start),editor.unitAt(end),text,revision,false,
+        surface.ownerDocument.activeElement === surface);
+    },
+    surround(start,end,prefix,suffix,revision) {
+      if (editor.revision !== revision || !mounted) return;
+      breakTypingAndClipboardContinuity();
+      const before = readDirectedUtf16Selection();
+      const after = editor.unitAt(end) + prefix.length + suffix.length;
+      localAdmission = dispatchingHere = true;
+      localDelta = undefined;
+      try {
+        const receipt = editor.dispatch({kind:'surroundRange',start,end,prefix,suffix},revision,{
+          occurrence,before:before && [before.anchor,before.head],after:[after,after],
+        });
+        setDirectedUtf16Selection(after,after);
+        publishLocalReceipt(receipt,'surroundRange');
+        return receipt;
+      } catch(error) { report(String(error)); }
+      finally { localAdmission = dispatchingHere = false; localDelta=undefined; }
+    },
+    settle: settleEffect,
+    setRuns(items) {
+      projection.setGeneratedRuns(items.map(item=>({element:item.element,unit:editor.unitAt(item.gap)})));
+    },
+    side: projection.generatedSide,
+    place: projection.placeGeneratedSide,
+  };
   return {
+    inputEffects,
     apply: reconcileNativeTextWithDelta,
     keydown,
     selected: readOrderedUtf16Range,
@@ -697,6 +778,9 @@ export function bindNativeEditingGateway(
       return composition !== undefined;
     },
     dispose() {
+      settleEffect('dispose');
+      participant?.withdrawn();
+      participant = undefined;
       mounted = false;
       events.abort();
       if (composition) {

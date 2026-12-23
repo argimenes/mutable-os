@@ -14,6 +14,37 @@ import { createScryRecovery, type ScryEntityCreator } from './scry-operations.mt
 
 export const contextualScryKey = 'mutable/scry-contextual@1';
 const contextualOffer = Symbol('Flint selected-passage Scry offer');
+const inlineOffer = Symbol('Document Inline Entity Linking offer');
+
+export interface InlineScryAccess {
+  readonly signal: AbortSignal;
+  readonly knowledge: KnowledgeReader;
+  readonly recovery: ReturnType<typeof createScryRecovery>;
+  readonly borrowCreator: () => ScryEntityCreator;
+  readonly input: ReturnType<typeof installScryInputProvider>;
+}
+/** One exact originating occurrence supplies a disposable offer. It owns
+ * generated runs and attachment; the contextual participant owns Graph and
+ * any accepted creation receiver. */
+export interface InlineScryOffer {
+  readonly lifetime: AbortSignal;
+  requireSource(): void;
+  attach(access: InlineScryAccess): void;
+  retire(): void;
+  refuse(reason: string): void;
+}
+export function openInlineScry(context: ApplicationContext, offer: InlineScryOffer) {
+  let offered = true;
+  void context.launch(contextualScryKey, { sourceId: context.id, argument: {
+    [inlineOffer]: () => {
+      if (!offered) throw Error('Inline offer already used');
+      offer.requireSource();
+      offered = false;
+      return offer;
+    },
+  }}).catch(error => offer.refuse(String(error?.message ?? error)));
+}
+
 
 /** Offer one checked invocation from Flint's pinned publication. Only the
  * contextual definition may consume the offer while its original menu is live. */
@@ -44,6 +75,21 @@ export function createContextualScryDefinition(
     key: contextualScryKey, title: 'Entity Linking Window', launcher: false, persistent: false,
     presentation: 'optional', requires: [editionPorts.passages.key],
     start(context, intent) {
+      const takeInline = (intent.argument as {[inlineOffer]?:()=>InlineScryOffer})?.[inlineOffer];
+      if (takeInline && intent.sourceId) {
+        const source = takeInline();
+        const signal = AbortSignal.any([source.lifetime,context.sourceSignal,context.signal,installation]);
+        signal.throwIfAborted();
+        const knowledge = reader(context,signal);
+        let settling = false;
+        const retireSettled = () => {
+          if (signal.aborted && !settling && !context.signal.aborted) void context.close().catch(report);
+        };
+        signal.addEventListener('abort', () => { source.retire(); retireSettled(); }, {once:true});
+        source.attach({signal,knowledge,recovery,input,borrowCreator:() =>
+          borrowContextualCreator(context,signal,creator,value=>{settling=value;if(!value)retireSettled();})});
+        return {canClose:() => {source.retire();return !settling;}};
+      }
       const take = (intent.argument as { [contextualOffer]?: () => ScrySource })?.[contextualOffer];
       if (!take || !intent.sourceId) throw Error('Scry needs an eligible Flint selection.');
       const source = take();
@@ -86,26 +132,10 @@ export function createContextualScryDefinition(
       signal.addEventListener('abort', stopSource, { once: true });
 
       function borrowCreator(): ScryEntityCreator {
-        signal.throwIfAborted();
-        const port = creator(context, context.signal);
-        return {
-          identify: port.identify, captureOrigin: port.captureOrigin,
-          async create(request) {
-            signal.throwIfAborted();
-            settlingCreation = true;
-            try {
-              const record = await port.create(request, signal);
-              return { id: record.id, name: record.name, ...(record.target && { target: { ...record.target } }) };
-            } catch (error) {
-              if ((error as { name?: unknown })?.name === 'AbortError')
-                throw Object.assign(Error('Creation acknowledgement unavailable.'), { code: 'uncertain' });
-              throw error;
-            } finally {
-              settlingCreation = false;
-              retireSettledApplication();
-            }
-          },
-        };
+        return borrowContextualCreator(context,signal,creator,value=>{
+          settlingCreation=value;
+          if (!value) retireSettledApplication();
+        });
       }
       mountScryPassagePanel(source, {
         signal, knowledge, recovery, borrowCreator, input, dismiss,
@@ -127,6 +157,32 @@ export function createContextualScryDefinition(
         },
       });
       return { canClose: () => { dismiss(true, false); return !settlingCreation; } };
+    },
+  };
+}
+
+
+/** Borrow the existing narrow creator for either Scry presentation. Keep the
+ * authenticated receiver while its independent operation settles. */
+function borrowContextualCreator(context: ApplicationContext, signal: AbortSignal,
+  creator: (context: ApplicationContext, signal: AbortSignal) => ScryEntityCreator,
+  settling: (active: boolean) => void): ScryEntityCreator {
+  signal.throwIfAborted();
+  const port = creator(context,context.signal);
+  return {
+    identify: port.identify,
+    captureOrigin: port.captureOrigin,
+    async create(request) {
+      signal.throwIfAborted();
+      settling(true);
+      try {
+        const record = await port.create(request,signal);
+        return {id:record.id,name:record.name,...(record.target && {target:{...record.target}})};
+      } catch(error) {
+        if ((error as {name?:unknown})?.name === 'AbortError')
+          throw Object.assign(Error('Creation acknowledgement unavailable.'),{code:'uncertain'});
+        throw error;
+      } finally { settling(false); }
     },
   };
 }

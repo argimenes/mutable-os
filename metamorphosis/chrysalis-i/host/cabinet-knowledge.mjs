@@ -12,7 +12,7 @@ import { randomUUID } from 'node:crypto';
 import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.mjs';
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
-import { canonicalEntityPage, compileNativeEntitySearch } from '../../../src/knowledge-sqlite/cardex-query.mjs';
+import { admitObservedZeroEntityCreation, canonicalEntityPage, compileNativeEntitySearch } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { qualifyStandoffRead } from './cardex-standoff.mjs';
@@ -137,12 +137,14 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           throw Error('Invalid Knowledge page');
         if (canonical !== undefined) {
           if (!canonical || deleted || offset) throw Error('Invalid canonical Entity page');
-          const { field, match, after, rankOnly, consistency, orderBy, direction, consent } = canonical;
+          const { field, match, after, rankOnly, consistency, orderBy, direction, consent, reassess } = canonical;
           if (orderBy !== undefined && !['name', 'created'].includes(orderBy)) throw Error('Invalid canonical Entity order');
           if (direction !== undefined && !['asc', 'desc'].includes(direction)) throw Error('Invalid canonical Entity direction');
           const constraint = canonical.members;
           if (consent !== undefined && (consent !== true || !rankOnly || !Array.isArray(constraint) || constraint.length > 1))
             throw Error('Consent observation requires at most one exact member');
+          if (reassess !== undefined && (reassess !== true || consent !== true || constraint?.length !== 1))
+            throw Error('Reassessment requires explicit singleton consent');
           if (constraint !== undefined && !Array.isArray(constraint)) throw Error('Expected local member keys');
           if ((rankOnly || consistency !== undefined) && (!Array.isArray(constraint) || constraint.length > 100))
             throw Error('Expected one bounded canonical member partition');
@@ -152,7 +154,7 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
             return historicalGuid(target.id);
           }))].sort();
           const result = foundation.readKnowledge(db => canonicalEntityPage(db, {
-            term, field, match, sort: orderBy ?? sort, direction, limit, members, after, connection, rankOnly, consistency,
+            term, field, match, sort: orderBy ?? sort, direction, limit, members, after, connection, rankOnly, consistency, reassess,
           }));
           return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })),
             ...(result.ranks && { ranks: result.ranks.map(rank => ({ ...rank, target: cabinetKnowledgeTarget(cabinet, 'entities', rank.id) })) }) };
@@ -391,13 +393,17 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
        * checks activation in the transaction and commits the receipt with the
        * record. A retry consults that receipt even after an intervening edit. */
       /* <site id="persistence.commit-entity" contributes="assertion:PersistentKnowledgeCommit assertion:PersistentKnowledgeAuthority assertion:AttributedKnowledgeCommit assertion:GatewayParticipationAuthority"/> */
-      write({ id, operationId, expected, fields }, eligible = () => {}, participation) {
+      write({ id, operationId, expected, fields, zeroObservation }, eligible = () => {}, participation) {
         guid(operationId);
         if (expected !== null && (!Number.isSafeInteger(expected) || expected < 0))
           throw Error('Expected Entity revision required');
         if (!fields || typeof fields !== 'object' || !Object.keys(fields).length ||
           Object.keys(fields).some(key => !['name', 'type', 'description'].includes(key) || typeof fields[key] !== 'string'))
           throw Error('Supply editable Entity fields');
+        if (zeroObservation !== undefined && (expected !== null || typeof zeroObservation?.term !== 'string' ||
+            zeroObservation.term.length > 1000 || !zeroObservation.term.trim() || fields.name !== zeroObservation.term.trim() ||
+            typeof zeroObservation.proof !== 'string' || !/^\d+\.[a-f0-9]{64}$/.test(zeroObservation.proof)))
+          throw Error('Expected an observed complete-zero Inline creation');
         const check = () => { eligible(); participation?.check(); verifyCurrentStore(); };
         check();
         const prior = foundation.operationOutcome(operationId);
@@ -411,6 +417,7 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           op: expected === null ? 'create' : 'update', id, operationId, expected,
           actorGuid: committed ? prior.actorGuid : actor?.id ?? null,
           name: fields.name, typename: fields.type, description: fields.description,
+          ...(zeroObservation !== undefined && { zeroObservation: { term: zeroObservation.term, proof: zeroObservation.proof } }),
         };
         const checkCommitment = () => {
           check();
@@ -424,7 +431,11 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
               (entity?.descriptionProtected && fields.description !== undefined && fields.description !== entity.description))
             throw Error('This Entity field has rich content and requires its original editor');
         }
-        const result = foundation.entities(request, checkCommitment, actor);
+        // The callback runs after ledger receipt recognition in its immediate
+        // transaction. A replay never re-admits a previously committed effect.
+        const admitCreation = zeroObservation === undefined ? undefined : () =>
+          foundation.readKnowledge(db => admitObservedZeroEntityCreation(db, connection, request.zeroObservation));
+        const result = foundation.entities(request, checkCommitment, actor, admitCreation);
         return { record: asRecord(result.entity), committed: !committed && result.outcome !== 'already-equivalent' };
       },
       /** Inspect recorded interpretations for a deliberately requested saved

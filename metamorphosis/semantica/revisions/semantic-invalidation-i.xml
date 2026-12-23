@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Human-authorised principle, SI-I-001. Scoped executable acceptance pending.
+     Glossary: ../../ontology/glossary.md#term-revision, #term-bounded-work. -->
+<revision id="SemanticInvalidationI" language="Semantica" version="0.3.1-experimental" baseline="51a11f1c6f40eb68a5e0f9a580072fbbdce2577f">
+  <assertion id="SemanticLocalityOfInvalidation" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:CabinetKnowledgeAuthority" bearer="concept:Application concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Observations and deliberate authorial intentions across owning read and mutation boundaries.</scope>
+    <when>A dependency signal, retained observation or deliberate action requires admission or reevaluation.</when>
+    <ensures>An observation or authorial intention shall be invalidated only by a change to a dependency material to its meaning or admissibility. Shared storage, elapsed time and unrelated system activity do not, in themselves, constitute grounds for invalidation.</ensures>
+    <ensures>A relevant-domain revision change may call for scoped reevaluation. If the material predicate or intended choice agrees and independent source, authority, identity and lifetime conditions hold, the existing explicit gesture may proceed. A material change requires the appropriate fresh choice. Establish race-safe admission within the actual mutation owner where necessary. Separate or composite domains follow the actual read contracts; this principle imposes no universal validation protocol or dependency engine.</ensures>
+  </assertion>
+</revision>

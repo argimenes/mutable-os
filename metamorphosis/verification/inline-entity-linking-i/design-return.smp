@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+  id="IEL-I-DesignReturn" protocol="Semanticate-IV-draft"
+  from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+  phase="design-review" inResponseTo="IEL-I-ApprovalI">
+  <!-- Glossary: ../../ontology/glossary.md#term-captured-invocation, #term-text-gap, #term-qualification. -->
+  <semanticate:baseline role="accepted-integration" revision="35982d14edb7c12d93a95eeb0260155ce2127caa" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="approved-requirements-review" revision="dc1f1ffbfaf6d470ff0bbde16e924fa8cbe6bb68"/>
+  <semanticate:baseline role="historical-architectural-code" revision="345410a91da67182234eaaaf89ff67ab6e26a2be"/>
+  <semanticate:baseline role="historical-experimental-executable" revision="09dbebf2f4002085f0626af4e29ea9e6825316a6"/>
+  <semanticate:baseline role="historical-experimental-evidence" revision="8acf042886e084da93187bf5b1dc76f4664b1813"/>
+  <semanticate:acknowledgement id="IEL-I-ApprovedMeaning">
+    <semanticate:authority>Human Approval I approves IEL-01–09 including D1–D5, expressly bounded D2 and positive/complete-zero/force Enter distinction. Reuse qualified current canonical search, checked native writer and independent creation receipt.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/approval-i.smp"/>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/intent.md"/>
+    <semanticate:record>IMP-I-008 records the approved requirements at 279093763ba18931a99109448c1b31bd986ef956, with design, construction and qualification authority still pending as applicable.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:proposal id="IEL-I-ScopedDesign" inResponseTo="IEL-I-ApprovalI">
+    <semanticate:meaning>One active scoped Inline effect owns its independent capture and generated runs, with native TextSurface ingress/current local receipt, existing compact canonical page and contextual reader/creator helper. Positive Enter explicitly selects its current first or deliberately nominated candidate. Square completes and links; round links existing words. Complete applicable zero Enter creates and links. Meta+Enter or force action authorises distinct creation independently of search; both preserve original native wording. Use existing checked writer and shared independent receipt recovery. D2 exact read plus canonical observation is local to IEL I, with explicit measured costs and no future precedent. DW-057 retains staged repertoire and the separately governable validity-based observation alternative.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/contract.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/behaviour.alg.md"/>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/presentation.stx"/>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/scenarios.md"/>
+  </semanticate:proposal>
+  <semanticate:proposal id="IEL-I-OccurrenceExtension" inResponseTo="IEL-I-ScopedDesign">
+    <semanticate:meaning>Approve the necessary optional TextSurface/native gateway occurrence-scoped fresh-input and exact local-receipt admission, sparse generated run projection and physical pending settlement before native manual Save. Preserve existing native writer, coordinate/geometry owner and ordinary-input path. Use current contextual helper with its actual authenticated narrow role, no general Flint writer or duplicate recovery owner.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/behaviour.alg.md" fragment="proposed-extension-a--native-occurrence-intent-and-receipt"/>
+  </semanticate:proposal>
+  <semanticate:proposal id="IEL-I-CoreSurroundExtension" inResponseTo="IEL-I-ScopedDesign">
+    <semanticate:meaning>Explicit architectural decision required. To materialise two distinct literal delimiter seams atomically while preserving surviving native cells, Property identities and affinity, propose a narrow checked surround-range command and two-splice publication variant of one native revision/history entry, using prepared affected TextBuffer leaves and existing anchor/History owners. Existing single-splice semantics continue. Review all SDK consumers of the new publication and resolve compatibility before enabling this operation. Two separate writes or whole-phrase replacement fail the approved conservation outcome. This is a consequential Core and SDK addition seeking explicit approval, with no general multi-splice framework.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/behaviour.alg.md" fragment="proposed-extension-b--atomic-bounded-surrounding-punctuation"/>
+  </semanticate:proposal>
+  <semanticate:proposal id="IEL-I-QualificationPlan" inResponseTo="IEL-I-ScopedDesign">
+    <semanticate:meaning>Propose actual browser and native owner qualification of approved interaction, current qualified search and effects, including physical/native recovery, two-seam literalisation, same-Block capture renewal, exact D2 read counts and economics, complete-zero and force distinctions, independent creation recovery, actual bounded-work typing and preservations. Baseline discrimination, exact pins, independent review and disposable authorial play. Qualification requires explicit authorisation.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/qualification-plan.md"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="IEL-I-HumanApprovalII" state="independent-acceptance-pending" inResponseTo="IEL-I-ScopedDesign">
+    <semanticate:scope>Grant HII of the candidate design including explicit SDK/presentation and Core surrounding-punctuation additions, and separately authorise the proposed qualification plan. Review the proposed compatibility boundary and return any material alternative for disposition. Construction and qualification remain gated. ELW B and IEL I reviews retain their common accepted integration baseline and separate authority.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

@@ -12,6 +12,7 @@
  * [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
  * [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
  */
+import type { Splice } from '../sdk.ts';
 import { LeafTextCoordinates, type CoordinateWork } from './coordinates.ts';
 
 /** An admitted proposal belongs to the buffer and text version from which it was prepared. */
@@ -222,6 +223,61 @@ export class TextBuffer {
       }
     }
     return this.#cache;
+  }
+  /** Prepare the two disjoint literal seam edits (forward surround or its
+   * inverse) before touching native content. Convert application-order
+   * coordinates to the common preimage, repack only touched leaf spans, then
+   * install in descending directory order and rewrite cumulative ends once.
+   * If the seams share a leaf, stage both changes to that leaf together.
+   * Removed strings must correspond to the present native text. */
+  prepareSurroundSplices(splices: readonly [Splice, Splice]): PreparedTextReplacement {
+    const [first, second] = splices;
+    const inserting = splices.every(seam => !seam.removedScalars && seam.insertedScalars > 0);
+    const removing = splices.every(seam => !seam.insertedScalars && seam.removedScalars > 0);
+    if ((!inserting && !removing) || (inserting && first.at <= second.at) ||
+        (removing && first.at >= second.at)) throw Error('Expected two ordered literal seams');
+    const shift = first.at < second.at ? first.removedScalars - first.insertedScalars : 0;
+    const ordered = [
+      { splice: first, start: first.at },
+      { splice: second, start: second.at + shift },
+    ].sort((a, b) => a.start - b.start);
+    if (ordered[0].start + ordered[0].splice.removedScalars > ordered[1].start) throw Error('Surround seams overlap');
+    const spans: { first: number; last: number; changes: typeof ordered }[] = [];
+    for (const change of ordered) {
+      const { splice, start } = change;
+      const end = start + splice.removedScalars;
+      const firstLeaf = this.#findLeafIndexForGap(start, 'scalarEnd');
+      const lastLeaf = this.#findLeafIndexForGap(end, 'scalarEnd');
+      if (this.readScalarRange(start, end) !== splice.removed ||
+          !splice.inserted.isWellFormed() || [...splice.inserted].length !== splice.insertedScalars)
+        throw Error('Surround seam changed or invalid');
+      const previous = spans.at(-1);
+      if (previous && previous.last >= firstLeaf) {
+        previous.last = Math.max(previous.last, lastLeaf);
+        previous.changes.push(change);
+      } else spans.push({ first: firstLeaf, last: lastLeaf, changes: [change] });
+    }
+    const plans = spans.map(span => {
+      const origin = this.#leaves[span.first - 1]?.unitEnd ?? 0;
+      let text = this.#leaves.slice(span.first, span.last + 1).map(leaf => leaf.text).join('');
+      for (const { splice, start } of [...span.changes].reverse()) {
+        const localStart = this.blockScalarGapToUtf16Gap(start) - origin;
+        const localEnd = this.blockScalarGapToUtf16Gap(start + splice.removedScalars) - origin;
+        text = text.slice(0, localStart) + splice.inserted + text.slice(localEnd);
+      }
+      return { ...span, leaves: buildLeavesFromText(text, this.#work, true) };
+    });
+    return {
+      insertedScalarCount: first.insertedScalars + second.insertedScalars,
+      installTextReplacement: () => {
+        for (let index = plans.length - 1; index >= 0; index--) {
+          const plan = plans[index];
+          this.#leaves = replaceDirectoryPageSpan(this.#leaves, plan.first, plan.last, plan.leaves);
+        }
+        this.#cache = undefined;
+        this.#recomputeCumulativeEndsFromLeaf(plans[0].first);
+      },
+    };
   }
   /** Stage replacement of [start, end) in Block-local scalar gaps with a well-formed
    * string. Reject invalid or reversed gaps and malformed Unicode. Return the

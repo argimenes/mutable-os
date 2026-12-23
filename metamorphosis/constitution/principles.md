@@ -223,6 +223,13 @@ A collective read is appropriate where independent semantic demand requires the 
 
 Retain an observation only under a named owner, actual eligible query/identity/source scope, dependency validity, demand and release policy. Reuse the representation and independently eligible delivery where its authority, freshness and projection suffice. Assess cold acquisition as well as cache hits, residency, concurrency, relevant changes, invalidation or update and retirement. Preserve independent valid observations across irrelevant changes where the actual contracts allow. A retained value cannot revive expired authority or admit a mutation. There is no universal cache, TTL or persistent duplicate index requirement. [Semantica](../semantica/revisions/bounded-retrieval-and-cache-coherence.xml#ScopedCacheCoherence)
 
+<a id="semantic-locality-of-invalidation"></a>
+### Semantic Locality of Invalidation
+
+An observation or authorial intention shall be invalidated only by a change to a dependency material to its meaning or admissibility. Shared storage, elapsed time and unrelated system activity do not, in themselves, constitute grounds for invalidation.
+
+A change signal identifies an occasion for scoped reevaluation. When the material predicate or selected identity and intended wording still agree and the source and authority remain eligible, the original deliberate intention may proceed. A material change requires the fresh appropriate authorial choice. Native Document content and derived saved indexes, canonical Entities, Claims (including specialised Traits), Relationships and saved Queries may have independently justified observation bases. An observation can depend on multiple domains, for example a Relationship with canonical endpoint names. Derive these dependencies from actual read contracts. The principle creates no general dependency engine or universal freshness protocol. [Approved commission](../verification/semantic-invalidation-i/commission.smp#semantic-locality-of-invalidation) · [Semantica](../semantica/revisions/semantic-invalidation-i.xml#SemanticLocalityOfInvalidation) · [Entity-search owner correspondence](../verification/semantic-invalidation-i/design.md)
+
 ### Standoff Index Principle
 
 The author’s Document governs its saved Standoff Properties. The purpose of the persistent Standoff index is to connect Entities to Text Blocks and through them to Documents. Publish searchable membership from verified saved generations, preserving source identity and authored data. Native file acknowledgement and the currency of corpus discovery have separate owners and outcomes.

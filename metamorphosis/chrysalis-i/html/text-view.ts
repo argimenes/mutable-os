@@ -118,6 +118,8 @@ export interface MarkStyle {
 /** Host access to one mounted editor. Selection, restore and preview use Block-local scalar
  * gaps. hit accepts viewport CSS pixels. signal expires all occurrence-owned interactions. */
 export interface TextSurface {
+  /** Optional occurrence-local typed-input, receipt and generated effect UI. */
+  inputEffects?: import('./occurrence-input-effects.ts').OccurrenceInputEffects;
   /** Editable DOM surface from which native input and viewport hit testing originate. */
   element: HTMLElement;
   /** Mount-root element distinguishing this presentation from other views of the same Block. */
@@ -472,6 +474,7 @@ export function mountText(
   if (bridge) options.presentation?.(bridge.inspection, port.ref.id);
   if (input) port.navigation?.target(input);
   if (input) options.surface?.({
+    ...(!options.restrictedCommands && {inputEffects:input.inputEffects}),
     keydown: input.keydown,
     element: editableSurface,
     occurrence: port.occurrence,
@@ -595,12 +598,12 @@ export function mountText(
   /** Patch the text first. Queue property IDs with explicit changes and surviving boundaries
    * collapsed by the DOM splice. Current positions are resolved on the eventual frame. */
   const release = editor.subscribe((delta) => {
-    if (bridge && delta.splice)
+    const replacements = delta.splices ?? (delta.splice ? [delta.splice] : []);
+    if (bridge && replacements.length)
       bridge.geometry.invalidateText(
-        bridge.geometry.hasDemand() ? paragraphStartBefore(delta.splice.unit) : 0,
+        bridge.geometry.hasDemand() ? paragraphStartBefore(Math.min(...replacements.map(splice => splice.unit))) : 0,
       );
-    if (delta.splice && previews.size) {
-      const { unit, removed, inserted } = delta.splice;
+    for (const { unit, removed, inserted } of previews.size ? replacements : []) {
       // Match the native Range replacement rule. A gap in the deleted text
       // collapses to its left edge. A later gap follows the UTF-16 length change.
       const rebase = (gap: number) =>
@@ -615,8 +618,8 @@ export function mountText(
       }
     }
     if (input) input.apply(delta);
-    else if (delta.splice) projection.replaceData(delta.splice.unit,
-      delta.splice.removed.length, delta.splice.inserted);
+    else if (delta.splices) projection.replaceSurroundData(delta.splices);
+    else if (delta.splice) projection.replaceData(delta.splice.unit, delta.splice.removed.length, delta.splice.inserted);
     for (const header of delta.headers ?? []) {
       changedHeaders.add(header);
       bridge?.prepareHeaderStyle(header);
@@ -636,14 +639,15 @@ export function mountText(
     }
     // replaceData collapses endpoints in the cut onto its left edge. Surviving
     // logical endpoints following the insertion at its right edge need repair.
-    const splice = delta.splice;
-    if (splice?.insertedScalars) {
-      for (const id of editor.boundaries(splice.at + splice.insertedScalars)) {
-        pendingMarkIds.add(id);
-      }
+    const finalSeams = replacements.map((seam, index) => {
+      const later = replacements[index + 1];
+      const at = later && later.at < seam.at ? seam.at + later.insertedScalars - later.removedScalars : seam.at;
+      return { at, insertedScalars: seam.insertedScalars };
+    });
+    for (const seam of finalSeams) if (seam.insertedScalars) {
+      for (const id of editor.boundaries(seam.at + seam.insertedScalars)) pendingMarkIds.add(id);
     }
-    captionsDirty ||=
-      delta.properties.length > 0 || (!!splice && rangeInspector.affected(splice.at));
+    captionsDirty ||= delta.properties.length > 0 || finalSeams.some(seam => rangeInspector.affected(seam.at));
     bridge?.acknowledgeRevision(delta.revision);
     if (pendingMarkIds.size || changedHeaders.size || captionsDirty) scheduleRepair();
   });

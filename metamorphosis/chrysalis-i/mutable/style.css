@@ -935,3 +935,17 @@ footer {
 .scry-passage[data-drafting="true"] .scry-workspace { display: none; }
 .scry-passage button:disabled { opacity: .55; cursor: default; }
 .scry-passage .scry-confirm:not(:disabled) { background: #e9e1f4; border: 1px solid #9a83ba; border-radius: 6px; }
+
+/* Inline Entity Linking generated runs are owned by their native occurrence.
+   The drawer follows the existing frame cadence; it is not a text decoration. */
+.inline-scry-marker { color: #7559a0; background: #eee8f5; border-radius: 2px; white-space: nowrap; }
+.inline-scry-drawer { position: fixed; z-index: 10000; padding: 8px; max-height: min(360px, 75vh); overflow: auto;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); box-shadow: 0 3px 12px #0003; font-size: 12px; }
+.inline-scry-header, .inline-scry-actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.inline-scry-header strong { margin-right: auto; }
+.inline-scry-results { display: grid; gap: 3px; max-height: 180px; overflow: auto; }
+.inline-scry-results button { display: grid; text-align: start; gap: 2px; min-width: 0; }
+.inline-scry-results button > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.inline-scry-results button[aria-pressed="true"] { background: #dce6d5; border-color: #768970; }
+.inline-scry-drawer p { margin: 4px 0; }
+.inline-scry-drawer p:empty { display:none; }

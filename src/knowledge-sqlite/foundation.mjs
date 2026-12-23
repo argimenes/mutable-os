@@ -131,14 +131,15 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
     return {
       vaultGuid: identity.vaultGuid,
       /** Route Entity requests through the canonical interpreter. The optional
-       * host declaration is installed only in the ledger's new-write branch. */
-      entities(request, check, declaredActor) {
+       * host declaration is installed only in the ledger's new-write branch.
+       * An optional zero-admission callback shares that same writer reservation. */
+      entities(request, check, declaredActor, admitCreation) {
         active();
         if (entityMutation(request.op)) writable();
         const writer = declaredActor ? {
           mutate(input, perform, guard) { return ledger.mutate(input, perform, guard, declaredActor); },
         } : ledger;
-        return canonicalEntities(mutable, request, check, writer);
+        return canonicalEntities(mutable, request, check, writer, admitCreation);
       },
       cache(request, check) { active(); check?.(); if(request.op!=='get')writable(); return sharedCache(mutable,request); },
       cardex(request, check) { active(); if(request.op==='semantic')semanticActive(); if(['save','delete','restore','bulk-state'].includes(request.op)||request.op==='semantic'&&request.command?.op!=='get')writable(); return canonicalCardex(mutable,ledger,request,check); },

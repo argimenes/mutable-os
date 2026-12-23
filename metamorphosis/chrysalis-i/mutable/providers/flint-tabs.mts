@@ -31,6 +31,7 @@ import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block
 import { readFlintState, readResourceOffer } from './flint-state.mts';
 import { createContextMenu } from './context-menu.mts';
 import { bindFlintContextMenu } from './flint-context-menu.mts';
+import { bindInlineEntityLinking } from './inline-scry.mts';
 import { createFlintPaneLayout, type FlintSplitDirection } from './flint-panes.mts';
 /** One bound file operation. Save/Adoption can borrow this handle without access to
  * the tab collection, DOM projection or public context publication. */
@@ -144,6 +145,10 @@ export function createFlintTabs(
   /** One callback per eligible mounted native Text. Weak keys and surface
    * withdrawal retire the toolbar route with the existing occurrence. */
   const entityLinkInvocations = new WeakMap<HTMLElement, () => boolean>();
+  /** Only occurrences with a physical pending symbol are resident here. Save
+   * settles those of its exact currently selected file without scanning panes. */
+  const pendingInline = new Map<ResourceClient,Map<HTMLElement,()=>void>>();
+
 
   /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
   /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
@@ -173,6 +178,20 @@ export function createFlintTabs(
                 legacyCabinetBound: () => !!client?.blockBindingScope,
               });
               entityLinkInvocations.set(surface.element, invoke);
+              if (client && inspection && surface.inputEffects && ctx.discover().some(definition=>definition.key==='mutable/scry-contextual@1')) {
+                const receiver=client;
+                bindInlineEntityLinking(ctx,lease,surface,inspection,settle=>{
+                  const entries=pendingInline.get(receiver);
+                  if(settle){
+                    const current=entries??new Map();
+                    current.set(surface.element,settle);
+                    pendingInline.set(receiver,current);
+                  }else if(entries){
+                    entries.delete(surface.element);
+                    if(!entries.size)pendingInline.delete(receiver);
+                  }
+                });
+              }
               surface.signal.addEventListener('abort', () => entityLinkInvocations.delete(surface.element), { once: true });
             },
             registry,
@@ -477,6 +496,10 @@ export function createFlintTabs(
 
   return {
     closeContextInstrument: showMenu.closeInstrument,
+    settleInlineInput() {
+      if(!active)return;
+      for(const settle of [...(pendingInline.get(active.file.client)?.values()??[])])settle();
+    },
     /** Restore the current pane's eligible selection before selecting the
      * exact mounted Text callback. Keyboard toolbar focus is independent of the source. */
     openEntityLink() {

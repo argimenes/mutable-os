@@ -45,6 +45,10 @@ export function createCellProjection(editor: CellProjectionSource): CellProjecti
     if (!delta || delta.revision <= projectedRevision) {
       return;
     }
+    if (delta.splices) {
+      for (const seam of delta.splices)
+        cellDirectory.reconcileCellsAfterTextReplacement(seam.at, seam.removedScalars, seam.insertedScalars);
+    }
     const textReplacement = delta.splice;
     if (textReplacement) {
       cellDirectory.reconcileCellsAfterTextReplacement(

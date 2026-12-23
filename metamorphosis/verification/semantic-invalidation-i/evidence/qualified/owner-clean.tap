@@ -1,0 +1,208 @@
+(node:64813) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:64814) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Graph Gateway checks creation-only grants and expected absence before the writer transport
+ok 1 - Graph Gateway checks creation-only grants and expected absence before the writer transport
+  ---
+  duration_ms: 6.012875
+  ...
+# Subtest: an A→B→A gesture cannot reuse the original exact Entity confirmation
+ok 2 - an A→B→A gesture cannot reuse the original exact Entity confirmation
+  ---
+  duration_ms: 0.543083
+  ...
+# Subtest: settled unconfirmed abandonment releases only matching local recovery
+ok 3 - settled unconfirmed abandonment releases only matching local recovery
+  ---
+  duration_ms: 0.346959
+  ...
+# Subtest: one Scry installation routes two eligible sessions and releases only the closing session
+ok 4 - one Scry installation routes two eligible sessions and releases only the closing session
+  ---
+  duration_ms: 0.725458
+  ...
+# Subtest: live membership projects each admitted header once and retains qualified coverage
+ok 5 - live membership projects each admitted header once and retains qualified coverage
+  ---
+  duration_ms: 0.379875
+  ...
+# Subtest: canonical scope filters before pagination and binds continuation to the SQL observation
+ok 6 - canonical scope filters before pagination and binds continuation to the SQL observation
+  ---
+  duration_ms: 73.763042
+  ...
+# Subtest: canonical rank partition returns exact stored sort keys and rejects a changed observation
+ok 7 - canonical rank partition returns exact stored sort keys and rejects a changed observation
+  ---
+  duration_ms: 24.441417
+  ...
+# Subtest: linked wording traverses large explicit demand, caches valid wording, and never counts raw text
+ok 8 - linked wording traverses large explicit demand, caches valid wording, and never counts raw text
+  ---
+  duration_ms: 179.074875
+  ...
+# {"coldMs":85.74133299999994,"warmMs":27.45150000000001,"work":{"headerSteps":18,"visitedHeaders":2132,"returnedHeaders":2004,"extentInspections":2003,"rangeReads":27,"attemptedScalars":104108,"cacheHits":6004,"cacheMisses":2,"evictions":0,"maxOriginalUnits":104097,"maxNormalizedUnits":104096,"retainedBytes":416704}}
+# Subtest: complete explicit membership has no 2000-key ceiling and pages global canonical order
+ok 9 - complete explicit membership has no 2000-key ceiling and pages global canonical order
+  ---
+  duration_ms: 254.500208
+  ...
+# {"rankMs":144.741083,"maxKeys":100,"maxRequestBytes":15917,"work":{"partitions":22,"comparisons":8828},"plan":[{"id":5,"parent":0,"notused":0,"detail":"SCAN m VIRTUAL TABLE INDEX 1:"},{"id":10,"parent":0,"notused":46,"detail":"SEARCH e USING INDEX sqlite_autoindex_Entity_1 (guid=?)"},{"id":24,"parent":0,"notused":0,"detail":"USE TEMP B-TREE FOR ORDER BY"}]}
+# Subtest: wording cache eviction changes acquisition work without truncating discovery
+ok 10 - wording cache eviction changes acquisition work without truncating discovery
+  ---
+  duration_ms: 172.027334
+  ...
+# Subtest: canonical name and insertion date order across all 2101 keys, both directions, ties and unknown
+ok 11 - canonical name and insertion date order across all 2101 keys, both directions, ties and unknown
+  ---
+  duration_ms: 925.090291
+  ...
+# [{"sort":"name","direction":"asc","elapsed":146.48308299999985,"rankPartitions":22,"comparisons":8778,"maxKeys":100,"maxBytes":15934,"responseBytes":170711},{"sort":"name","direction":"desc","elapsed":142.808667,"rankPartitions":22,"comparisons":8850,"maxKeys":100,"maxBytes":15935,"responseBytes":170711},{"sort":"created","direction":"asc","elapsed":155.74762499999997,"rankPartitions":22,"comparisons":9449,"maxKeys":100,"maxBytes":15937,"responseBytes":247436},{"sort":"created","direction":"desc","elapsed":151.989458,"rankPartitions":22,"comparisons":9487,"maxKeys":100,"maxBytes":15938,"responseBytes":247436}]
+# (node:64815) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"beforeDatabase":"1:97","afterDatabase":"1:109","actualNativeGeneration":"generation-1"}
+# Subtest: native index publication does not invalidate an unchanged canonical Entity observation
+ok 12 - native index publication does not invalidate an unchanged canonical Entity observation
+  ---
+  duration_ms: 89.533458
+  ...
+# {"actualGeneration":"generation-2","beforeIndex":"0","beforeReplay":"1","beforeAlias":"3","beforeRollback":"5","afterRestart":"5"}
+# Subtest: observed-zero creation is admitted under the same write reservation and immutable receipt
+ok 13 - observed-zero creation is admitted under the same write reservation and immutable receipt
+  ---
+  duration_ms: 143.374208
+  ...
+# Subtest: Entity revision migration is additive and covers returned fields and alias eligibility
+ok 14 - Entity revision migration is additive and covers returned fields and alias eligibility
+  ---
+  duration_ms: 48.625834
+  ...
+# (node:64816) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:64816) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:64816) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:64816) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: canonical Entity/alias/Relationship worker semantics, retries, restart, read-only and backup
+ok 15 - canonical Entity/alias/Relationship worker semantics, retries, restart, read-only and backup
+  ---
+  duration_ms: 376.452125
+  ...
+# (node:64816) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: canonical audit failure rolls back Entity mutation; bounded outbox never drops events
+ok 16 - canonical audit failure rolls back Entity mutation; bounded outbox never drops events
+  ---
+  duration_ms: 416.591125
+  ...
+# (node:64817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh/repeated migration preserves identities, checksums and independent databases
+ok 17 - fresh/repeated migration preserves identities, checksums and independent databases
+  ---
+  duration_ms: 59.436375
+  ...
+# Subtest: version 10 upgrades to the current schema and reopens without changing authored associations
+ok 18 - version 10 upgrades to the current schema and reopens without changing authored associations
+  ---
+  duration_ms: 39.26575
+  ...
+# Subtest: rejects future version without mutating database
+ok 19 - rejects future version without mutating database
+  ---
+  duration_ms: 24.372458
+  ...
+# Subtest: rejects version disagreement without mutating database
+ok 20 - rejects version disagreement without mutating database
+  ---
+  duration_ms: 24.298875
+  ...
+# Subtest: rejects checksum without mutating database
+ok 21 - rejects checksum without mutating database
+  ---
+  duration_ms: 24.854583
+  ...
+# Subtest: rejects kind without mutating database
+ok 22 - rejects kind without mutating database
+  ---
+  duration_ms: 24.52025
+  ...
+# Subtest: rejects value grammar without mutating database
+ok 23 - rejects value grammar without mutating database
+  ---
+  duration_ms: 25.245708
+  ...
+# Subtest: rejects application id without mutating database
+ok 24 - rejects application id without mutating database
+  ---
+  duration_ms: 26.071375
+  ...
+# Subtest: rejects missing index without mutating database
+ok 25 - rejects missing index without mutating database
+  ---
+  duration_ms: 25.561833
+  ...
+# Subtest: rejects extra schema without mutating database
+ok 26 - rejects extra schema without mutating database
+  ---
+  duration_ms: 25.047542
+  ...
+# Subtest: failed future migration rolls back DDL, data and migration metadata together
+ok 27 - failed future migration rolls back DDL, data and migration metadata together
+  ---
+  duration_ms: 27.24775
+  ...
+# Subtest: successful future migration is transactional and repeatable; old runner rejects it
+ok 28 - successful future migration is transactional and repeatable; old runner rejects it
+  ---
+  duration_ms: 49.485584
+  ...
+# Subtest: Entity identity, alias origins, relationship endpoints and strict authored-value storage
+ok 29 - Entity identity, alias origins, relationship endpoints and strict authored-value storage
+  ---
+  duration_ms: 25.076083
+  ...
+# Subtest: source consistency, unresolved targets, linked segments and half-open ranges
+ok 30 - source consistency, unresolved targets, linked segments and half-open ranges
+  ---
+  duration_ms: 26.495125
+  ...
+# Subtest: FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+ok 31 - FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+  ---
+  duration_ms: 27.240666
+  ...
+# Subtest: derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+ok 32 - derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+  ---
+  duration_ms: 26.319125
+  ...
+# Subtest: representative query plans have indexed access in both directions and for ranges
+ok 33 - representative query plans have indexed access in both directions and for ranges
+  ---
+  duration_ms: 24.802958
+  ...
+# Subtest: audit constraints and rollback are isolated from current state
+ok 34 - audit constraints and rollback are isolated from current state
+  ---
+  duration_ms: 26.517458
+  ...
+# Subtest: Standoff migration preserves every released checksum and independent Graph rows after derived clear
+ok 35 - Standoff migration preserves every released checksum and independent Graph rows after derived clear
+  ---
+  duration_ms: 40.1445
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4402.131625

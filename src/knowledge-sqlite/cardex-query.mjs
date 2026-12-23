@@ -5,7 +5,6 @@
  * [Entity](../../metamorphosis/ontology/glossary.md#concept-entity) — an independently addressed Knowledge record.
  */
 import {createHash} from 'node:crypto';
-import {sqlRevision} from './reconcile.mjs';
 export const eligible="s.typename='codex/entity-reference' AND s.isDeleted=0 AND s.isRetired=0 AND s.resolution IN ('direct','resolved') AND r.typename='document-block' AND r.indexStatus IN ('complete','incomplete')";
 const text=(v,max=1000)=>{if(typeof v!=='string'||v.length>max||v.includes('\0'))throw Error('Invalid search value');return v;};
 const like=v=>'%'+text(v).normalize('NFKC').toLowerCase().replace(/[\\%_]/g,'\\$&')+'%';
@@ -42,20 +41,17 @@ export function compileNativeEntitySearch({ term, deleted }) {
    " OR lower(e.typename) LIKE ? ESCAPE '\\' OR lower(e.guid) LIKE ? ESCAPE '\\')",
    args:[...args,...match.args,pattern,pattern],aliasPattern:pattern};
 }
-/** Search a canonical Entity page through the current Cabinet connection. The
- * host has checked the local IDs before this call. Count, missing-key coverage,
- * matching forms and ordering use one read transaction. A page cursor consumes
- * the exact request and the connection's observed SQL revision. */
-export function canonicalEntityPage(db, request) {
- const {term,field,match,sort,limit,members,after,connection,rankOnly,consistency}=request;
- const direction = request.direction ?? 'asc';
- if (!['name', 'alias', 'name-or-alias'].includes(field) ||
-     !['exact', 'contains'].includes(match) || !['name', 'type', 'created'].includes(sort) ||
-     !['asc', 'desc'].includes(direction))
-   throw Error('Invalid canonical Entity search');
- if ((rankOnly || consistency!==undefined) && (!Array.isArray(members) || members.length>100 || after!==undefined))
-   throw Error('Expected one bounded canonical member partition');
- if (rankOnly && limit!==100) throw Error('Rank partition requires complete bounded membership');
+/** Read the cumulative canonical search row-change counter in this SQLite
+ * snapshot. It advances transactionally through Entity/eligible Alias triggers. */
+export function readEntitySearchRevision(db) {
+ const revision=db.prepare("SELECT value FROM SchemaInfo WHERE key='entitySearchRevisionV1'").pluck().get();
+ if(typeof revision!=='string'||!/^\d+$/.test(revision)) throw Error('Entity search revision unavailable');
+ return revision;
+}
+
+/** Build the actual canonical predicate shared by pages and zero admission.
+ * Member restriction can narrow a page independently of its lexical meaning. */
+function canonicalEntityPredicate({term,field,match,members}) {
  const phrase=text(term);
  const key=match==='exact'?phrase.normalize('NFKC').toLowerCase():like(phrase);
  const operator=match==='exact'?'= ?':"LIKE ? ESCAPE '\\'";
@@ -65,7 +61,7 @@ export function canonicalEntityPage(db, request) {
  const conditions=['e.deletedUtc IS NULL'];
  const args=[];
  const ids=members===undefined?undefined:JSON.stringify(members);
- if (ids!==undefined) {
+ if(ids!==undefined) {
    conditions.push('e.guid IN (SELECT value FROM json_each(?))');
    args.push(ids);
  }
@@ -76,6 +72,56 @@ export function canonicalEntityPage(db, request) {
    conditions.push('('+forms.join(' OR ')+')');
    args.push(...forms.map(()=>key));
  }
+ return {phrase,key,operator,name,alias,aliasMatch,conditions,args,ids};
+}
+
+/** Tokens bind one store opening and persisted revision. For zero evidence the
+ * exact Inline predicate is additionally bound; only a complete zero page
+ * issues this proof. The revision is visible so stale proof can be verified
+ * without retaining an observation cache. */
+function entitySearchToken(connection,revision,term) {
+ const digest=createHash('sha256').update(JSON.stringify([connection,revision,term])).digest('hex');
+ return revision+'.'+digest;
+}
+function issuedRevision(connection,token,term) {
+ const revision=typeof token==='string'?token.split('.')[0]:undefined;
+ if(!revision||!/^\d+$/.test(revision)||entitySearchToken(connection,revision,term)!==token)
+   throw Object.assign(Error('Entity search observation expired. Choose the current result.'),{code:'changed'});
+ return revision;
+}
+
+/** Admit an observed complete-zero Inline creation inside the canonical owner's
+ * immediate writer transaction. An unchanged issued proof costs one scalar
+ * read; a changed basis uses the identical full predicate's existence check.
+ * The ledger checks prior receipts before invoking this new-write guard. */
+export function admitObservedZeroEntityCreation(db, connection, {term,proof}) {
+ if(!db.inTransaction)throw Error('Zero admission requires the canonical write transaction');
+ const phrase=text(term);
+ if(!phrase.trim())throw Error('Choose nonblank Entity wording');
+ const prior=issuedRevision(connection,proof,phrase);
+ if(readEntitySearchRevision(db)===prior)return;
+ const {conditions,args}=canonicalEntityPredicate({term:phrase,field:'name-or-alias',match:'contains'});
+ if(db.prepare('SELECT EXISTS(SELECT 1 FROM Entity e WHERE '+conditions.join(' AND ')+')').pluck().get(...args))
+   throw Object.assign(Error('Entity matches changed. Choose the current result.'),{code:'changed'});
+}
+
+/** Search a canonical Entity page through the current Cabinet connection. The
+ * host has checked local IDs. Count, coverage, forms, ordering and owner basis
+ * share one read snapshot. Only explicit singleton consent can reassess an
+ * older same-connection basis; paging and multi-member partitions stay strict. */
+export function canonicalEntityPage(db, request) {
+ const {term,field,match,sort,limit,members,after,connection,rankOnly,consistency,reassess}=request;
+ const direction = request.direction ?? 'asc';
+ if (!['name', 'alias', 'name-or-alias'].includes(field) ||
+     !['exact', 'contains'].includes(match) || !['name', 'type', 'created'].includes(sort) ||
+     !['asc', 'desc'].includes(direction))
+   throw Error('Invalid canonical Entity search');
+ if ((rankOnly || consistency!==undefined) && (!Array.isArray(members) || members.length>100 || after!==undefined))
+   throw Error('Expected one bounded canonical member partition');
+ if (rankOnly && limit!==100) throw Error('Rank partition requires complete bounded membership');
+ if(reassess!==undefined&&(reassess!==true||!rankOnly||members?.length!==1||consistency===undefined))
+   throw Error('Reassessment requires one selected Entity observation');
+ const {phrase,key,operator,name,alias,aliasMatch,conditions,args,ids}=canonicalEntityPredicate(request);
  const joinedMembers=consistency!==undefined && !rankOnly;
  const from=joinedMembers?'json_each(?) m CROSS JOIN Entity e ON e.guid=m.value':'Entity e';
  const where=(joinedMembers?conditions.filter(condition=>condition!=='e.guid IN (SELECT value FROM json_each(?))'):conditions).join(' AND ');
@@ -91,13 +137,13 @@ export function canonicalEntityPage(db, request) {
    : sort === 'type' ? 'e.typename COLLATE BINARY ' + primaryDirection + ',' + nameOrder : nameOrder;
  const order = primaryOrder + ',e.guid COLLATE BINARY ASC';
  return db.transaction(()=>{
-   // Start the SQLite read snapshot before binding its connection-local stamp.
-   db.prepare('SELECT guid FROM Entity LIMIT 1').get();
-   // Connection-local change counters are comparable only for this open store.
-   const revision=sqlRevision(db);
-   const observation=createHash('sha256').update(JSON.stringify([connection,revision])).digest('hex');
-   if(consistency!==undefined && consistency!==observation)
-     throw Object.assign(Error('Candidate members changed. Retry search.'),{code:'changed'});
+   // Reading the owner counter establishes the same snapshot as the rows.
+   const revision=readEntitySearchRevision(db);
+   const observation=entitySearchToken(connection,revision);
+   if(consistency!==undefined && consistency!==observation) {
+     if(!reassess)throw Object.assign(Error('Candidate members changed. Retry search.'),{code:'changed'});
+     issuedRevision(connection,consistency);
+   }
    const signature=createHash('sha256')
      .update(JSON.stringify([connection,revision,phrase,field,match,sort,direction,limit]))
      .update(ids??'null').digest('hex');
@@ -117,7 +163,7 @@ export function canonicalEntityPage(db, request) {
    // Canonical predicates remain identical to the summary page.
    if(rankOnly){
      const rankWhere=conditions.filter(condition=>condition!=='e.guid IN (SELECT value FROM json_each(?))').join(' AND ');
-     const ranks=db.prepare('SELECT e.guid AS id,e.nameKey,e.typename AS kind'+dateProjection+' FROM json_each(?) m CROSS JOIN Entity e ON e.guid=m.value WHERE '+rankWhere+' ORDER BY '+order).all(ids,...args.slice(1));
+     const ranks=db.prepare('SELECT e.guid AS id,e.nameKey,e.typename AS kind'+(reassess?',e.name':'')+dateProjection+' FROM json_each(?) m CROSS JOIN Entity e ON e.guid=m.value WHERE '+rankWhere+' ORDER BY '+order).all(ids,...args.slice(1));
      const unresolved=db.prepare('SELECT count(*) AS n FROM json_each(?) m WHERE NOT EXISTS (SELECT 1 FROM Entity e WHERE e.guid=m.value AND e.deletedUtc IS NULL)').get(ids).n;
      return {rows:[],ranks,total:ranks.length,unresolved,consistency:observation};
    }
@@ -139,6 +185,7 @@ export function canonicalEntityPage(db, request) {
      }),
      total, unresolved,
      consistency:observation,
+     ...(ids===undefined && !total && phrase.trim() && field==='name-or-alias' && match==='contains' && {zeroObservation:entitySearchToken(connection,revision,phrase)}),
      next:offset+rows.length<total?pageCursor(signature,offset+rows.length):undefined,
      previous:offset?pageCursor(signature,Math.max(0,offset-limit)):undefined,
    };

@@ -259,7 +259,7 @@ The change published for one accepted revision. It identifies the target Block a
 
 ### Owner revision
 
-In Chrysalis the number of an accepted owner publication. Undoing an edit advances the revision even when the resulting content matches an earlier checkpoint.
+In Chrysalis the number of an accepted owner publication. Undoing an edit advances the revision even when the resulting content matches an earlier checkpoint. A canonical Entity-search revision is a persisted Cabinet row-change counter for query-relevant Entity and eligible Alias fields. It can signal that a predicate needs reevaluation while the predicate's meaning and an explicit choice remain unchanged. [Semantic Locality of Invalidation](../constitution/principles.md#semantic-locality-of-invalidation).
 
 <a id="term-document-authority"></a>
 

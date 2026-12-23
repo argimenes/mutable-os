@@ -25,8 +25,10 @@ export function entityCommand(request){
  if(!['Entity','Relationship'].includes(recordType)||relationship!==(recordType==='Relationship'))throw Error('Canonical record type and operation differ');
  return input;
 }
-/** Canonical database operations only. Never creates aliases/relationships from mentions. */
-export function canonicalEntities(db, request, check = () => {}, ledger = canonicalLedger(db)) {
+/** Canonical database operations only. Never creates aliases/relationships from mentions.
+ * The optional Cabinet-owned observed-zero guard is invoked only by a fresh
+ * create inside the ledger's immediate transaction, after receipt lookup. */
+export function canonicalEntities(db, request, check = () => {}, ledger = canonicalLedger(db), admitCreation) {
   check();
   if (!request || typeof request !== 'object' || Buffer.byteLength(JSON.stringify(request)) > 32768) throw Error('Entity request budget exceeded');
   const {op}=request;
@@ -86,6 +88,10 @@ export function canonicalEntities(db, request, check = () => {}, ledger = canoni
     const collision=()=>{for(const t of canonicalTables)if(t!=='Time'&&db.prepare(`SELECT 1 FROM ${t} WHERE guid=?`).get(id))throw Error('Canonical GUID already exists');};
     ctx.change(table,id,()=>{
       if(op==='create'){
+        if(request.zeroObservation!==undefined){
+          if(!admitCreation)throw Error('Observed-zero creation requires the Cabinet admission owner');
+          admitCreation();
+        }
         const name=string(request.name),old=entity(db,id),typename=request.typename===undefined?null:nullable(request.typename,256),description=request.description===undefined?null:nullable(request.description),attrs=request.attributes===undefined?null:attributes(request.attributes);
         if(old){if(old.name!==name||request.typename!==undefined&&old.typename!==typename||request.description!==undefined&&old.description!==description||request.attributes!==undefined&&JSON.stringify(old.attributes)!==attrs)throw Error('Entity GUID already exists with different data');result={entity:old,outcome:'already-equivalent'};return;}
         collision();db.prepare('INSERT INTO Entity(guid,name,nameKey,typename,description,attributes,createdByActorGuid,createdUtc,lastUpdatedByActorGuid,modifiedUtc) VALUES(?,?,?,?,?,?,?,?,?,?)').run(id,name,key(name),typename,description,attrs,actorGuid,now,actorGuid,now);result={entity:entity(db,id)};
@@ -94,8 +100,17 @@ export function canonicalEntities(db, request, check = () => {}, ledger = canoni
         const name=request.name===undefined?old.name:string(request.name),typename=request.typename===undefined?old.typename:nullable(request.typename,256);
         if(typename!=='Time'&&db.prepare("SELECT 1 FROM sqlite_schema WHERE name='Time'").get()&&db.prepare('SELECT 1 FROM Time WHERE entityGuid=?').get(id))throw Error('Time extension requires Entity typename Time');
         if(typename!=='Concept'&&db.prepare("SELECT 1 FROM sqlite_schema WHERE name='ClaimQualifier'").get()&&db.prepare("SELECT 1 FROM ClaimQualifier WHERE entityGuid=? AND role='type-of'").get(id))throw Error('Existing type-of Claim qualifications require Concept Entity');
+        const description=request.description===undefined?old.description:nullable(request.description);
+        const oldAttributes=old.attributes===null?null:JSON.stringify(old.attributes);
+        const nextAttributes=request.attributes===undefined?oldAttributes:attributes(request.attributes);
+        // An equivalent plain-field request retains the current record revision.
+        // Its new operation still obtains an independent ledger receipt.
+        if(name===old.name&&typename===old.typename&&description===old.description&&nextAttributes===oldAttributes&&
+            db.prepare('SELECT nameKey FROM Entity WHERE guid=?').pluck().get(id)===key(name)){
+          result={entity:old,outcome:'already-equivalent'};return;
+        }
         // Plain API edits cannot safely retarget local semantic ranges or a rich Description.
-        db.prepare('UPDATE Entity SET nameStrata=CASE WHEN name=? THEN nameStrata ELSE NULL END,descriptionDocument=CASE WHEN description IS ? THEN descriptionDocument ELSE NULL END,name=?,nameKey=?,typename=?,description=?,attributes=?,revision=revision+1,lastUpdatedByActorGuid=?,modifiedUtc=? WHERE guid=? AND revision=?').run(name,request.description===undefined?old.description:nullable(request.description),name,key(name),typename,request.description===undefined?old.description:nullable(request.description),request.attributes===undefined?(old.attributes===null?null:JSON.stringify(old.attributes)):attributes(request.attributes),actorGuid,now,id,request.expected);result={entity:entity(db,id)};
+        db.prepare('UPDATE Entity SET nameStrata=CASE WHEN name=? THEN nameStrata ELSE NULL END,descriptionDocument=CASE WHEN description IS ? THEN descriptionDocument ELSE NULL END,name=?,nameKey=?,typename=?,description=?,attributes=?,revision=revision+1,lastUpdatedByActorGuid=?,modifiedUtc=? WHERE guid=? AND revision=?').run(name,description,name,key(name),typename,description,nextAttributes,actorGuid,now,id,request.expected);result={entity:entity(db,id)};
       }else if(op==='alias-add'){
         const name=string(request.name);if(!entity(db,request.entityId))throw Error('Entity missing');collision();
         if(db.prepare('SELECT count(*) AS n FROM EntityAlias WHERE entityGuid=?').get(request.entityId).n>=200)throw Error('Entity alias budget exceeded');

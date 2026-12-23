@@ -304,9 +304,29 @@ export class Properties {
     id: number,
     splice?: Splice,
     change?: PropertyChange,
+    splices?: readonly [Splice, Splice],
   ): MarkDetail {
     const after = change && 'after' in change ? change.after : this.snapshotPropertyById(id);
     let before = after;
+    if (splices && after) {
+      // Ordered literal seams have no exceptional Property changes. Undo
+      // their suffix translations in reverse to recover the original keys.
+      const entry = this.#records.get(id)!;
+      let start = readEncodedAnchorKey(entry.start), end = readEncodedAnchorKey(entry.end);
+      let membershipChanged = false;
+      const overlaps = (a: number, b: number, at: number, count: number) =>
+        !after.pointAffinity && count > 0 && Math.floor(a / 2) < at + count && Math.floor(b / 2) > at;
+      for (const seam of [splices[1], splices[0]]) {
+        membershipChanged ||= overlaps(start, end, seam.at, seam.insertedScalars);
+        const previous = (key: number) => key > 2 * (seam.at + seam.insertedScalars)
+          ? key + 2 * (seam.removedScalars - seam.insertedScalars) : key;
+        start = previous(start);
+        end = previous(end);
+        membershipChanged ||= overlaps(start, end, seam.at, seam.removedScalars);
+      }
+      before = Object.freeze({...after,start:Math.floor(start/2),end:Math.floor(end/2)});
+      return Object.freeze({before,after,membershipChanged});
+    }
     if (change) {
       before = 'before' in change ? change.before : undefined;
     }

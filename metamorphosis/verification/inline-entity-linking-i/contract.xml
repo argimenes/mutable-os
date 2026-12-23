@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate scoped IEL-I obligations, awaiting HII. Reference: intent.md, behaviour.alg.md.
+     Existing assertions ModeScopedInputEligibility, ScryProviderAndActivationIndependence,
+     FaithfulReferenceAuthorship, UncertainMutationContinuity and InstrumentPresentationIndependence
+     retain their accepted meaning. D2 is a commission-specific design decision.
+     Glossary: ../../ontology/glossary.md#term-captured-invocation, #term-text-gap, #concept-entity. -->
+<revision id="InlineEntityLinkingIContractCandidate" language="Semantica" version="0.3.1-experimental"
+    baseline="35982d14edb7c12d93a95eeb0260155ce2127caa">
+  <assertion id="IELIActiveInvocationAndCapture" concerns="concept:InteractionModeAuthority concept:DocumentSessionAuthority concept:OccurrencePresentation" bearer="concept:InteractionModeAuthority" modality="requirement">
+    <scope>The one eligible originating Text occurrence and active Inline Entity Linking I presentation.</scope>
+    <when>Fresh admitted authorial input forms the square or round opener pair.</when>
+    <ensures>The native selection, following word or suffix, or empty point determines the independent captured phrase. Generated delimiters occupy presentation-owned runs with zero authored extent. Ordinary native input, selection, composition, History, manual Save and source authority remain independently governed. Physically typed incomplete symbols have explicit admission or recovery. A matching literal close installs native punctuation at both seams in one authorial action conserving ordinary endpoint affinity and interior identities. Escape and eligible outward seam deletion retire generated effects.</ensures>
+    <ensures>Active mode claims only the approved current scoped keys. Exact eligible local receipt renews the independently anchored extent. Unchanged effective wording causes no new search. Native selection and source intent remain independent. Word and Character motion change one legal edge, permit coincidence, and preserve native authorial state.</ensures>
+  </assertion>
+  <assertion id="IELIExplicitSelectionAndCreation" concerns="concept:InteractionModeAuthority concept:DocumentSessionAuthority concept:CabinetKnowledgeAuthority" bearer="concept:InteractionModeAuthority" modality="requirement">
+    <scope>IEL-I current qualified Cabinet page, exact capture and explicit effect.</scope>
+    <when>The eligible author invokes Enter or the corresponding deliberate pointer action, or separately force Create and Link.</when>
+    <ensures>Fresh settled nonempty pages automatically nominate first eligible target. Navigation or arrival alone grants no write. Ordinary Enter Selects the current eligible nominee, or deliberately Creates and Links when complete applicable current search returns zero. Pending, failed, unavailable, stale, partial zero or ineligible capture supplies no effect. Meta+Enter and explicit force Create and Link express distinct deliberate creation consent independently of results, with eligible nonempty valid following source and admitted narrow creator.</ensures>
+    <ensures>Square Complete and Link installs canonical preferred wording and typed Entity reference in one admitted native action; round Link preserves native wording. Creation in both variants annotates original wording. Exact source, current intent, qualified identity and actual owner admission govern the receipt. Changed observed square name requires renewed confirmation under scoped D2 only. Independent original creation operation and receipt survive source retirement; recovery demands fresh eligible Link.</ensures>
+  </assertion>
+</revision>

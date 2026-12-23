@@ -307,4 +307,72 @@
       <ref role="approved-evidence" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c" path="metamorphosis/verification/elw-refinement-b/implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-008" readiness="already-satisfied" acceptedRevision="279093763ba18931a99109448c1b31bd986ef956">
+    <governing home="metamorphosis/verification/inline-entity-linking-i">
+      <ref path="metamorphosis/verification/inline-entity-linking-i/requirements.md"/>
+      <ref path="metamorphosis/verification/inline-entity-linking-i/intent.md"/>
+      <ref path="metamorphosis/verification/inline-entity-linking-i/approval-i.smp" fragment="IEL-I-ApprovalI"/>
+    </governing>
+    <origin revision="279093763ba18931a99109448c1b31bd986ef956" path="metamorphosis/verification/inline-entity-linking-i/approval-i.smp" fragment="IEL-I-ApprovalI" decision="IEL-I-ApprovalI"/>
+    <ref role="approved-design" revision="0dca6e1abc0d758299d8e21f0e62b3657c649f04" path="metamorphosis/verification/inline-entity-linking-i/design-return.smp"/>
+    <related kind="deferred" id="DW-057" path="metamorphosis/semantica/deferred.md" fragment="dw-057-scry-source-and-reviewed-mentions"/>
+    <related kind="implementation" id="IMP-I-006" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-006"/>
+    <delta classification="refined">
+      <before>Existing accepted Window and historical experimental Inline Scry have independent approval and evidence.</before>
+      <after>Approved active square and round interaction requirements, scoped D2, actual complete-zero Enter and explicit force creation, required native preservation under current owner admission.</after>
+      <disposition>Human Approval II explicitly approved the occurrence SDK and atomic two-seam Core extension and qualification. Implemented meaning and original scoped measurements submitted. SI-I-001 correction addresses the actual extended growth failure under IMP-I-009. The Human Architect accepts the corrected result within its qualified scope, preserving original full-plan limits.</disposition>
+    </delta>
+    <ref role="superseding-correction-review" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" path="metamorphosis/verification/semantic-invalidation-i/implementation-review.md"/>
+    <related kind="implementation" id="IMP-I-009" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-009"/>
+    <materialisation status="accepted" revision="c67ea4e2b39bc81cf78b203d5e30b074003c04dc">
+      <scope>Actual native occurrence input/receipt and sparse presentation, checked atomic surround, contextual canonical query and shared native authoring and creator recovery. Original executable 04a83839c9005ee9d5a3b89ae0d86edbef3e061a retains its historical evidence. Corrected candidate uses independent Entity-search revision and atomic observed-zero admission; see IMP-I-009.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="completed" decision="SI-I-HumanApprovalIII" commission="IEL-I-ScopedDesign"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-I" revision="279093763ba18931a99109448c1b31bd986ef956" path="metamorphosis/verification/inline-entity-linking-i/approval-i.smp"/>
+      <ref role="Human-Approval-II" revision="217e80257ae76ffef72d85ca70ef8d54566712e3" path="metamorphosis/verification/inline-entity-linking-i/approval-ii.smp" fragment="IEL-I-ApprovalII"/>
+      <ref role="qualification-authorisation" revision="217e80257ae76ffef72d85ca70ef8d54566712e3" path="metamorphosis/verification/inline-entity-linking-i/approval-ii.smp" fragment="IEL-I-QualificationAuthority"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="historical-witness" revision="8acf042886e084da93187bf5b1dc76f4664b1813" witnessRevision="09dbebf2f4002085f0626af4e29ea9e6825316a6" path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md">Historical experimental evidence remains distinct from the current execution.</evidence>
+      <evidence kind="empirical" revision="f7fa973eff2faef6d4ffa0c2806d83f3514f69b5" witnessRevision="04a83839c9005ee9d5a3b89ae0d86edbef3e061a" path="metamorphosis/verification/inline-entity-linking-i/implementation-review.md">76 focused owner tests, actual Inline/ELW/Linked Text journeys and unaffected closed-tool growth work passed. Active creation during unrelated growth did not settle within the witness Retry bound. Further plan measurements were intentionally limited in response to the Human Architect’s local-first proportionality direction. Independent disposition pending.</evidence>
+      <evidence kind="empirical" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" witnessRevision="c67ea4e2b39bc81cf78b203d5e30b074003c04dc" path="metamorphosis/verification/semantic-invalidation-i/implementation-review.md">Corrected Inline actual complete journey with 25 unrelated Documents, no manual search Retry, actual nonmatching and matching intervening canonical writes, focused owner tests and scoped preservation. Original unmeasured full-plan matters retain their stated limits.</evidence>
+    </qualification>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="6e6769364cef586cbc843af3270fbfb8f8b8f40e" path="metamorphosis/verification/semantic-invalidation-i/approval-iii.smp" fragment="SI-I-HumanApprovalIII"/>
+      <ref role="approved-review" revision="126c97f4cf0a260839d801c6f33814f7c7753f45" path="metamorphosis/verification/semantic-invalidation-i/implementation-return.smp"/>
+      <ref role="approved-evidence" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" path="metamorphosis/verification/semantic-invalidation-i/implementation-review.md"/>
+    </implementationAcceptance>
+  </implementation>
+  <implementation id="IMP-I-009" readiness="already-satisfied" acceptedRevision="c71479ffeb9c409ad7ba880d652bed9ffe7e8a53">
+    <governing home="metamorphosis/verification/semantic-invalidation-i">
+      <ref path="metamorphosis/verification/semantic-invalidation-i/commission.smp" fragment="SI-I-001-Commission"/>
+      <ref path="metamorphosis/verification/semantic-invalidation-i/design.md"/>
+      <ref revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" path="metamorphosis/semantica/revisions/semantic-invalidation-i.xml" fragment="SemanticLocalityOfInvalidation"/>
+    </governing>
+    <origin revision="c71479ffeb9c409ad7ba880d652bed9ffe7e8a53" path="metamorphosis/verification/semantic-invalidation-i/commission.smp" fragment="SI-I-001-Commission" decision="SI-I-001-Commission"/>
+    <related kind="implementation" id="IMP-I-008" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-008"/>
+    <related kind="misunderstanding" id="MI-009" path="metamorphosis/semantica/misunderstandings.xml" fragment="MI-009"/>
+    <delta classification="refined">
+      <before>Canonical pages and scoped IEL consent depend on a database-wide revision; complete-zero admission has a separate empty member rank read before creation.</before>
+      <after>Owner-kept Entity-search revision and current predicate/identity admission, with zero proof checked in the actual ledger transaction. Unrelated native index and nonmatching Entity changes permit the original eligible intention. Changed match or intended square name requires current explicit choice.</after>
+      <disposition>SI-I-001 authorises the scoped constitutional principle and concrete correction, construction and focused qualification. IEL-specific D2 and independent native and saved observation authority preserved. Human Approval III accepts the governing principle and corrected implementation within qualified scope.</disposition>
+    </delta>
+    <materialisation status="accepted" revision="c67ea4e2b39bc81cf78b203d5e30b074003c04dc">
+      <scope>Persisted Entity-search row-change revision in existing metadata, shared canonical query consistency/cursors, scoped IEL selected-record reappraisal and zero proof with atomic admission/immutable receipt, migration packaging. No other domain revision migration.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="completed" decision="SI-I-HumanApprovalIII" commission="SI-I-001-Commission"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="commission-and-qualified-scope" revision="c71479ffeb9c409ad7ba880d652bed9ffe7e8a53" path="metamorphosis/verification/semantic-invalidation-i/commission.smp"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="c71479ffeb9c409ad7ba880d652bed9ffe7e8a53" witnessRevision="18dbc010ea567250b1e179eee4eb54f846121974" path="metamorphosis/verification/semantic-invalidation-i/evidence/baseline.tap">Expected failure from actual independent native generation publication.</evidence>
+      <evidence kind="empirical" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" witnessRevision="c67ea4e2b39bc81cf78b203d5e30b074003c04dc" path="metamorphosis/verification/semantic-invalidation-i/implementation-review.md">Focused SI-Q01–06 passed, within the stated scoped measurements and limits. Earlier ELW and CLT mounted preservation uses identical stock product source. Independent review pending.</evidence>
+    </qualification>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="6e6769364cef586cbc843af3270fbfb8f8b8f40e" path="metamorphosis/verification/semantic-invalidation-i/approval-iii.smp" fragment="SI-I-HumanApprovalIII"/>
+      <ref role="approved-review" revision="126c97f4cf0a260839d801c6f33814f7c7753f45" path="metamorphosis/verification/semantic-invalidation-i/implementation-return.smp"/>
+      <ref role="approved-evidence" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" path="metamorphosis/verification/semantic-invalidation-i/implementation-review.md"/>
+    </implementationAcceptance>
+  </implementation>
 </implementationRegister>

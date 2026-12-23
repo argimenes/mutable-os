@@ -147,6 +147,7 @@ interface InstalledCommand<A extends object = object> {
 }
 const primitiveActions: Record<PreparedPlan['kind'], Grant> = {
   replace: 'edit',
+  surroundRange: 'edit',
   annotate: 'edit',
   remove: 'edit',
   undo: 'history',
@@ -562,6 +563,11 @@ export function installCommands(commands: CommandRegistry, collective = true) {
     'replace',
     { start: nonnegativeInteger, end: nonnegativeInteger, text: { type: 'string' } },
     (args) => ({ ...args, kind: 'replace' }),
+  );
+  registerEdit(
+    'surroundRange',
+    { start: nonnegativeInteger, end: nonnegativeInteger, prefix: { type: 'string' }, suffix: { type: 'string' } },
+    (args) => ({ ...args, kind: 'surroundRange' }),
   );
   if (collective) {
     registerEdit(

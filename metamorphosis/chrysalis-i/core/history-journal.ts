@@ -115,7 +115,9 @@ export class HistoryJournal {
     if (edit.participants)
       for (const block of edit.participants)
         changes += block.properties.length + (block.headers?.length ?? 0);
-    const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
+    const units = edit.text?.splices
+      ? edit.text.splices.reduce((total,seam) => total + seam.inserted.length + seam.removed.length, 0)
+      : (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
     let semanticUnits = edit.component?.retainedUnits ?? 0;
     if (edit.component) changes++;
     if (edit.semantics)

@@ -121,4 +121,14 @@
       Historical approval of an implementation does not create an immutable architectural obligation. Comprehensive Audit history may retire. Ordinary deletion of authored Knowledge records is soft deletion, with recoverability and exclusion from ordinary current views. Independently meaningful provenance and necessary operation/outcome recovery retain their own justification. Current development data is expendable under ANAMNESIS-II-011's Development Data Expendability direction. Manual backups may be explored later. Existing Audit data need not constrain future persistence remodelling. The original archive, evidence and live authority remain preserved; the future design of persistence is separately commissioned. K-A1 remains established and unresolved, with repair and qualification withdrawn. No actual erasure or runtime change is authorised by this entry.
     </correction>
   </entry>
+  <entry xml:id="MI-009" recorded="2026-12-23" tags="false-entailment contextual-transference"
+         concept="../ontology/glossary.md#term-revision">
+    <belief>A database-wide SQLite change establishes that an unchanged canonical Entity-search observation or deliberate Entity creation is obsolete.</belief>
+    <commentary>The prior canonical page and rank stamp used sqlRevision, whose total_changes and data_version include independently authored and derived work. A controlled actual native index publication moved the database revision from 1:92 to 1:104, and refused the unchanged complete-zero observation. The earlier growth failure is consistent with this mechanism; its exact original event chronology is unestablished. A nonmatching Entity change also distinguishes a domain revision signal from actual predicate meaning.
+      <source locator="../verification/semantic-invalidation-i/evidence/baseline.tap"/>
+      <source locator="../verification/inline-entity-linking-i/implementation-review.md"/>
+    </commentary>
+    <correction authority="../constitution/principles.md#semantic-locality-of-invalidation"
+                decision="../verification/semantic-invalidation-i/commission.smp#semantic-locality-of-invalidation">Use an actual relevant owner observation. Reevaluate the material predicate or nominated identity when necessary, preserve independently eligible unchanged gestures, and protect new creation admission inside its canonical write transaction. Preserve native, source, lifetime and integrity authority. The correction introduces no universal freshness machinery.</correction>
+  </entry>
 </misunderstandings>

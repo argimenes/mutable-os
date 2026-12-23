@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+  id="IEL-I-RequirementsReturn" protocol="Semanticate-IV-draft"
+  from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+  inResponseTo="CLT-I-ApprovalIII-ELW-RefinementB-ApprovalI" phase="requirements-review">
+  <!-- Glossary: ../../ontology/glossary.md#concept-entity, #term-captured-invocation. -->
+  <semanticate:baseline role="accepted-integration" revision="35982d14edb7c12d93a95eeb0260155ce2127caa" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="historical-architecture" revision="345410a91da67182234eaaaf89ff67ab6e26a2be"/>
+  <semanticate:baseline role="historical-experimental-executable" revision="09dbebf2f4002085f0626af4e29ea9e6825316a6"/>
+  <semanticate:baseline role="historical-experimental-evidence" revision="8acf042886e084da93187bf5b1dc76f4664b1813"/>
+  <semanticate:acknowledgement id="IEL-I-InquiryAuthority">
+    <semanticate:authority>The Human Architect authorised Stage 4 recovered requirements inquiry following consolidation of Cabinet Linked Text I, using existing Inline Scry specimens and established current capabilities. Requirements approval remains pending. Refinement B design review is separate.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/cabinet-linked-text-i/approval-iii.smp" revision="35982d14edb7c12d93a95eeb0260155ce2127caa"/>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="IEL-I-RecoveredMeaning">
+    <semanticate:meaning>Active typed square pair completes and links a captured native phrase to a qualified selected Entity; active round pair links while preserving its original wording. Recover generated delimiters, literal close, Escape and native editing/History, independently anchored capture, compact current canonical results, historical key cadence and explicit Selection. Use established current retrieval, admission, native effects and independent creation recovery.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/requirements.md"/>
+    <semanticate:record>Proposed decisions D1–D5 explicitly reconcile historical first-row nomination, current exact observation and name drift, scoped-zero and deliberate forced creation, extended repertoire staging and native interaction ownership. No preparatory retrieval investigation, construction or qualification is claimed. Review source, evidence and requirement meanings at their respective pins.</semanticate:record>
+  </semanticate:interpretation>
+  <semanticate:review-request id="IEL-I-HumanApprovalI" state="requirements-approval-pending">
+    <semanticate:scope>Approve IEL-01–09 and dispositions D1–D5, especially historical automatic first nomination with explicit Selection, preservation of current exact observation and native authority, separately deliberate Command+Enter same-name/pending creation, folded nonempty follow-source staging and the physical input preservation requirements. Record any alternative dispositions. Approval permits a subsequent compact design and qualification proposal for Human Approval II.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

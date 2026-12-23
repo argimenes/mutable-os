@@ -233,3 +233,22 @@ test('moving a short style between distant runs excludes the untouched middle fr
   assert(repairs.length >= 2);
   assert(repairs.every(([start, end]) => end < 500 || start > 501));
 });
+
+
+test('two-splice projection publishes only coherent styled text and preserves sparse generated coordinate mapping',t=>{
+  const {host,projection:p,document}=createExample(t,'A🌿BCD');
+  p.setRunStyle('inside',1,5,{fontWeight:'bold'});
+  const first=document.createElement('span'),second=document.createElement('span');
+  first.textContent='[[';second.textContent=']]';
+  p.setGeneratedRuns([{element:first,unit:1},{element:second,unit:5}]);
+  assert.equal(p.length(),6);assert.equal(p.substringData(0,6),'A🌿BCD');
+  assert.equal(p.offsetAt(first,0),1);assert.equal(p.offsetAt(second,0),5);
+  p.clearGeneratedRuns();
+  let deliveries=0;
+  p.subscribeRepartition(()=>{deliveries++;assert.equal(host.textContent,'A[[🌿BC]]D');});
+  p.replaceSurroundData([
+    {at:4,unit:5,removed:'',removedScalars:0,inserted:']]',insertedScalars:2},
+    {at:1,unit:1,removed:'',removedScalars:0,inserted:'[[',insertedScalars:2},
+  ]);
+  assert.equal(host.textContent,'A[[🌿BC]]D');assert.ok(deliveries>0);
+});

@@ -175,21 +175,22 @@ function mentionSource(source: EditionSource): MentionSource {
         editor = source.readTextEditor?.(block) ?? surfaces.get(block)?.editor;
       if (!editor) return;
       const stop = editor.subscribe((delta) => {
-        const splice = delta.splice;
-        if (!splice) return;
+        const replacements = delta.splices ?? (delta.splice ? [delta.splice] : []);
+        if (!replacements.length) return;
         const affected = new Set(
           delta.properties.flatMap((change) =>
             change.kind === 'retired' ? [] : [change.after.segment],
           ),
         );
-        for (const h of lease.semantics.query(block, { kind: 'at', at: splice.at }))
-          affected.add(h.segment.id);
-        if (splice.insertedScalars)
-          for (const mark of editor.intersect(
-            splice.at,
-            splice.at + splice.insertedScalars,
-          ))
-            affected.add(mark.segment);
+        replacements.forEach((splice,index) => {
+          const later = replacements[index + 1];
+          const at = later && later.at < splice.at ? splice.at + later.insertedScalars - later.removedScalars : splice.at;
+          for (const h of lease.semantics.query(block, { kind: 'at', at }))
+            affected.add(h.segment.id);
+          if (splice.insertedScalars)
+            for (const mark of editor.intersect(at, at + splice.insertedScalars))
+              affected.add(mark.segment);
+        });
         for (const id of affected) {
           if (!ids.has(id)) continue;
           const anchor = lease.semantics.segment(id)?.segment.anchor;

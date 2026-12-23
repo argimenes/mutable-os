@@ -1,0 +1,19 @@
+{
+  "executable": "c365f9e634e991257dafe30fc37a5d404ebf5efb",
+  "browser": "159.0.8154.113",
+  "inlineClosed": {
+    "elapsedMs": 28.021958000000268,
+    "work": {
+      "whole": 0,
+      "range": 10,
+      "replace": 10,
+      "surround": 0
+    },
+    "unrelated": 0,
+    "knowledgeRequests": 0
+  },
+  "consentRetries": [],
+  "pageRetries": [],
+  "memberReads": [],
+  "pageErrors": []
+}

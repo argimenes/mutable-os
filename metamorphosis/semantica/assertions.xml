@@ -2038,4 +2038,10 @@
     <ensures>Identify owning scope, qualified identity or query and source generation, actual dependencies and validity, eligible demand and independent delivery, residency, mutation upkeep, invalidation and retirement. Preserve valid independent representations across irrelevant changes where the governing contracts permit.</ensures>
     <ensures>Assess cold acquisition as well as retained values and hits; reuse sufficient eligible projections without redundant fetch. A cache provides no extension of expired authority or mutation admission. The principle imposes neither universal caching nor a persistent duplicate index.</ensures>
   </assertion>
+  <assertion id="SemanticLocalityOfInvalidation" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:CabinetKnowledgeAuthority" bearer="concept:Application concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semantic-invalidation-i.xml#SemanticLocalityOfInvalidation">
+    <scope>Observations and deliberate authorial intentions across owning read and mutation boundaries.</scope>
+    <when>A dependency signal, retained observation or deliberate action requires admission or reevaluation.</when>
+    <ensures>An observation or authorial intention shall be invalidated only by a change to a dependency material to its meaning or admissibility. Shared storage, elapsed time and unrelated system activity do not, in themselves, constitute grounds for invalidation.</ensures>
+    <ensures>A relevant-domain revision change may call for scoped reevaluation. If the material predicate or intended choice agrees and independent source, authority, identity and lifetime conditions hold, the existing explicit gesture may proceed. A material change requires the appropriate fresh choice. Establish race-safe admission within the actual mutation owner where necessary. Separate or composite domains follow the actual read contracts; this principle imposes no universal validation protocol or dependency engine.</ensures>
+  </assertion>
 </assertions>

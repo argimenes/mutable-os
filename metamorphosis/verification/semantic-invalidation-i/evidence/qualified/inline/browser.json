@@ -1,0 +1,615 @@
+{
+  "executable": "c67ea4e2b39bc81cf78b203d5e30b074003c04dc",
+  "browser": "159.0.8154.113",
+  "inline": {
+    "nonmatchingCanonicalCreation": true,
+    "matchingCreationRefused": true,
+    "closedWork": {
+      "whole": 0,
+      "range": 10,
+      "replace": 10,
+      "surround": 0
+    },
+    "activeWork": {
+      "whole": 0,
+      "range": 2,
+      "replace": 4,
+      "surround": 0
+    },
+    "freshWordSuffixEmpty": true,
+    "actualImeNoInvocation": true,
+    "physicalPendingMismatch": true,
+    "physicalCtrlPaging": true,
+    "pendingPlainEnterRefused": true,
+    "failedAndPartialZeroRefused": true,
+    "squareNameDriftRequiresFresh": true,
+    "retries": [],
+    "activeRebaseUndoRedo": true,
+    "invalidatedSelection": {
+      "elapsedMs": 44.30450000000019,
+      "requests": [
+        {
+          "op": "knowledge-references",
+          "bytes": 219
+        },
+        {
+          "op": "knowledge-search",
+          "bytes": 585
+        },
+        {
+          "op": "knowledge-release",
+          "bytes": 120
+        },
+        {
+          "op": "knowledge-release",
+          "bytes": 120
+        }
+      ]
+    },
+    "stableSelection": {
+      "elapsedMs": 45.61124999999993,
+      "requests": [
+        {
+          "op": "knowledge-references",
+          "bytes": 219
+        },
+        {
+          "op": "knowledge-search",
+          "bytes": 586
+        },
+        {
+          "op": "knowledge-release",
+          "bytes": 120
+        },
+        {
+          "op": "knowledge-release",
+          "bytes": 120
+        }
+      ]
+    },
+    "closedElapsed": 34.30687500000022,
+    "activeElapsed": 33.68104099999982,
+    "unrelated": 25,
+    "nativePasteNoInvocation": true,
+    "pendingSaved": true,
+    "receiptRecovery": true,
+    "wordCharacterMotion": true,
+    "literalClose": true,
+    "physicalPendingEscape": true,
+    "positiveSquare": true,
+    "positiveRound": true,
+    "zeroEnter": true,
+    "forceEnter": true,
+    "cancelNative": true,
+    "actualGraphWrites": 4,
+    "fieldReads": [
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the painter",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the painter",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "rankOnly": true,
+            "consent": true,
+            "reassess": true,
+            "consistency": "27.2d3b9ef7c24360f20f90041bfcd4ee442a1f13e0342a3d2ec0890be0e90cf857",
+            "members": [
+              {
+                "cabinet": "2d9c3654-2882-4121-be0f-c85eca23dbfe",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "120b2f0e-1afc-418b-b1d3-ec1d52896afd"
+              }
+            ]
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the collector",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the collector",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "rankOnly": true,
+            "consent": true,
+            "reassess": true,
+            "consistency": "27.2d3b9ef7c24360f20f90041bfcd4ee442a1f13e0342a3d2ec0890be0e90cf857",
+            "members": [
+              {
+                "cabinet": "2d9c3654-2882-4121-be0f-c85eca23dbfe",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "79bad85d-a90a-40d3-8a9e-55aca397bde6"
+              }
+            ]
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the donor",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Leonardo",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the reader",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the reader",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the reader",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "rankOnly": true,
+            "consent": true,
+            "reassess": true,
+            "consistency": "31.a64a50b4fdae0f3d9c225d84f2eb5aedafa1a19a2830372fbdb9f390af2a51ef",
+            "members": [
+              {
+                "cabinet": "2d9c3654-2882-4121-be0f-c85eca23dbfe",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "120b2f0e-1afc-418b-b1d3-ec1d52896afd"
+              }
+            ]
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Caf",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": " Caf",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Caf",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the recipient",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the witness",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Leonardo",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Leonardo",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "after": "eyJrZXkiOiIxZmU3YTU5MDQxMzE1Njg0NmM1NWFlYWU5MjExNDgzNjdiYzE5NDc3YmMwYzQ1OWJmMTQwYmJhYjhjYjJkNmYxIiwib2Zmc2V0IjoxMH0"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "Leonardo",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "after": "eyJrZXkiOiIxZmU3YTU5MDQxMzE1Njg0NmM1NWFlYWU5MjExNDgzNjdiYzE5NDc3YmMwYzQ1OWJmMTQwYmJhYjhjYjJkNmYxIiwib2Zmc2V0IjowfQ"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the recipient",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the witness",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the witness",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the witness",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the witness",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "rankOnly": true,
+            "consent": true,
+            "reassess": true,
+            "consistency": "33.03f427e04d3910a51357b8c8cb316d7edec39d028a466949e8ac8bc420285fdc",
+            "members": [
+              {
+                "cabinet": "2d9c3654-2882-4121-be0f-c85eca23dbfe",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "4cc2edf7-b8cd-48fd-bd6c-9115b2622be7"
+              }
+            ]
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the reader",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the reader",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc"
+          },
+          "limit": 10,
+          "candidateDetails": true
+        },
+        "term": null,
+        "exact": null
+      },
+      {
+        "op": "knowledge-search",
+        "query": {
+          "term": "the reader",
+          "sort": "name",
+          "canonical": {
+            "field": "name-or-alias",
+            "match": "contains",
+            "orderBy": "name",
+            "direction": "asc",
+            "rankOnly": true,
+            "consent": true,
+            "reassess": true,
+            "consistency": "34.eca75827acf8f05e40cf5b1a7b0aefcd129789bee4af2567eb08aa68f7b55ef8",
+            "members": [
+              {
+                "cabinet": "2d9c3654-2882-4121-be0f-c85eca23dbfe",
+                "namespace": "mutable/cabinet-knowledge@1",
+                "family": "entities",
+                "id": "120b2f0e-1afc-418b-b1d3-ec1d52896afd"
+              }
+            ]
+          },
+          "limit": 100
+        },
+        "term": null,
+        "exact": null
+      }
+    ]
+  },
+  "consentRetries": [],
+  "pageRetries": [],
+  "memberReads": [
+    {
+      "keys": 1,
+      "bytes": 586,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 588,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 585,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 586,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 585,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    }
+  ],
+  "pageErrors": []
+}
