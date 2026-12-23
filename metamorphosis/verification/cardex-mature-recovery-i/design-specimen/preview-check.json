@@ -1,0 +1,18 @@
+{
+  "scope": "design-only illustrative fixture",
+  "browser": "159.0.8154.113",
+  "desktop": {
+    "width": 1080,
+    "height": 790
+  },
+  "narrow": {
+    "width": 440,
+    "height": 760
+  },
+  "createdEditedFixture": true,
+  "firstEntityInEmptyFixture": true,
+  "traitFixture": true,
+  "emptySearch": true,
+  "errors": [],
+  "horizontalOverflow": false
+}

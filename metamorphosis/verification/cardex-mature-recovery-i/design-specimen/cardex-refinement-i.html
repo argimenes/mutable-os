@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARDex Refinement I — design specimen</title>
+<!-- Design-only specimen. Glossary: ../../../ontology/glossary.md#concept-entity,
+     #concept-trait, #concept-claim. The fixture is held in memory, never sent to a Cabinet. -->
+<style>
+:root {
+  color-scheme: light;
+  --paper:#fffdf7;
+  --surface:#f7f4eb;
+  --line:#c5c2bb;
+  --rule:#dedbd5;
+  --ink:#262d29;
+  --muted:#627168;
+  --focus:#527469;
+  --selected:#dce7df;
+  --heading:#35584f;
+  --nav:#ede9df;
+  font:
+    14px/1.45 "DM Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  background: #e9e7df;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 26px 22px 38px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: .42;
+  cursor: default;
+}
+button {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px 11px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+button:hover:not(:disabled) {
+  background: #e8e9e0;
+}
+button.primary {
+  background: var(--heading);
+  border-color: var(--heading);
+  color: white;
+}
+button.primary:hover:not(:disabled) {
+  background: #466e61;
+}
+button.quiet {
+  border: 0;
+  background: none;
+  color: #345c50;
+  padding: 6px 0;
+  text-align: left;
+}
+input:not([type=radio]),
+textarea {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+input[type=radio] {
+  accent-color: var(--focus);
+}
+.review {
+  max-width: 985px;
+  margin: 0 auto 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.review strong {
+  font-size: 13px;
+}
+.review small {
+  color: #58655d;
+}
+.review button {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.window {
+  max-width: 985px;
+  margin: auto;
+  border: 1px solid #a6b3a8;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 18px 45px #303a3020, 0 2px 7px #303a3013;
+}
+.titlebar {
+  background: var(--heading);
+  color: white;
+  padding: 10px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.titlebar strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.titlebar small {
+  color: #e1ece5;
+  font-size: 12px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  min-height: 620px;
+}
+.section-nav {
+  background: var(--nav);
+  border-right: 1px solid var(--line);
+  padding: 18px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.section-nav button {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: normal;
+}
+.section-nav [aria-current=true] {
+  background: var(--heading);
+  color: #fff;
+}
+.section-nav [aria-current=true]:hover {
+  background: var(--heading);
+}
+main {
+  padding: 23px 26px 20px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.screen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 620;
+  letter-spacing: -.025em;
+}
+h2 {
+  font-size: 19px;
+  margin: 0;
+  line-height: 1.3;
+}
+h3 {
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+p {
+  margin: 0;
+  color: var(--muted);
+}
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto auto;
+  gap: 7px;
+  align-items: end;
+}
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495950;
+  display: block;
+  margin-bottom: 5px;
+}
+.filters {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+  align-items: center;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+fieldset legend {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  max-height: clamp(175px, calc(100dvh - 460px), 380px);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  table-layout: fixed;
+}
+thead {
+  background: #f0ede4;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+  color: #59685f;
+  font-weight: 650;
+  padding: 9px 11px;
+}
+td {
+  border-top: 1px solid var(--rule);
+  padding: 8px 11px;
+  vertical-align: top;
+  font-size: 13px;
+}
+th.name {
+  width: 34%;
+}
+th.type {
+  width: 17%;
+}
+tr:hover td {
+  background: #f1f3eb;
+}
+tr.selected td {
+  background: var(--selected);
+}
+td .name-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #284f44;
+  font-weight: 600;
+  white-space: normal;
+}
+td small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+td.desc {
+  color: #535f55;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pager button {
+  padding: 5px 9px;
+}
+.empty {
+  min-height: 250px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px;
+}
+.empty strong {
+  font-size: 16px;
+}
+.empty p {
+  max-width: 330px;
+}
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 13px;
+}
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.detail-head small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.datum {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.datum > span:first-child {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.value {
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.related {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  display: grid;
+  gap: 7px;
+}
+.related details {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+}
+summary {
+  cursor: pointer;
+  color: #345c50;
+  font-weight: 550;
+}
+details p {
+  padding: 8px 0;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 650px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.form-row > label {
+  font-size: 13px;
+  font-weight: 600;
+  padding-top: 9px;
+}
+.form-row small {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  margin-top: 7px;
+}
+.notice {
+  font-size: 12px;
+  color: #486958;
+  min-height: 18px;
+}
+.trait-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+.trait-list button {
+  background: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 12px;
+  text-align: left;
+}
+.trait-list button:last-child {
+  border-bottom: 0;
+}
+.picker-results {
+  display: grid;
+  gap: 4px;
+  margin-top: 5px;
+}
+.picker-results button {
+  text-align: left;
+  background: var(--paper);
+}
+.picker-results small {
+  display: block;
+  color: var(--muted);
+}
+.picked {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 9px;
+  background: var(--selected);
+  border-radius: 4px;
+}
+.note {
+  font-size: 12px;
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width:760px) {
+  body {
+    padding: 12px 8px;
+  }
+  .shell {
+    grid-template-columns: 115px minmax(0, 1fr);
+    min-height: 580px;
+  }
+  main {
+    padding: 16px 13px;
+    gap: 14px;
+  }
+  .section-nav {
+    padding: 12px 5px;
+  }
+  .section-nav button {
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+  .titlebar {
+    padding: 9px 10px;
+  }
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .toolbar .find {
+    grid-column: 1/-1;
+  }
+  .toolbar button {
+    justify-self: start;
+  }
+  .screen-head h1 {
+    font-size: 19px;
+  }
+  .filters {
+    gap: 10px;
+  }
+  .datum,
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .form-row > label {
+    padding-top: 0;
+  }
+  .table-wrap {
+    max-height: 340px;
+  }
+  th.name {
+    width: 62%;
+  }
+  th.type {
+    width: auto;
+  }
+  th.desc,
+  td.desc {
+    display: none;
+  }
+  .detail-head {
+    flex-wrap: wrap;
+  }
+  .review {
+    font-size: 12px;
+  }
+  .review small {
+    display: block;
+  }
+  .empty {
+    padding: 14px;
+  }
+  .pager {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+</style>
+</head>
+<body>
+<div class="review"><div><strong>CARDex Refinement I — design preview</strong><small> · Illustrative data · changes remain in this preview</small></div><div><button id="preview-empty">Empty Cabinet</button> <button id="reset">Reset preview</button></div></div>
+<div class="window" aria-label="CARDex proposed instrument">
+  <header class="titlebar"><strong>CARDex</strong><small>Florentine correspondence</small></header>
+  <div class="shell">
+    <nav class="section-nav" aria-label="CARDex sections">
+      <button data-section="Entities" aria-current="true">Entities</button><button data-section="Claims">Claims</button><button data-section="Relationships">Relationships</button><button data-section="Traits">Traits</button><button data-section="Document">Document</button><button data-section="Standoff">Standoff</button><button data-section="Saved Queries">Saved Queries</button>
+    </nav>
+    <main id="content"></main>
+  </div>
+</div>
+<p id="preview-note" class="review" role="status" style="margin-top:9px"></p>
+<script>
+// Illustrative records and screen-local state. No network, Cabinet or native persistence.
+const seed = [
+  ["Ada Lovelace", "Person", "Mathematician and writer.", ["Augusta Ada King"]],
+  ["Andrea del Verrocchio", "Person", "Florentine sculptor, painter and goldsmith.", []],
+  ["Botticelli", "Person", "Florentine painter.", ["Sandro Botticelli"]],
+  ["Florence", "Place", "City in Tuscany.", ["Firenze"]],
+  ["Francesco Guicciardini", "Person", "Historian and statesman.", []],
+  ["Ginevra de\u2019 Benci", "Person", "Subject of a portrait by Leonardo.", []],
+  ["Isabella d\u2019Este", "Person", "Renaissance collector and patron.", []],
+  ["Leonardo da Vinci", "Person", "Florentine painter, inventor and observer.", ["Leonardo", "Leonardo di ser Piero"]],
+  ["Luca Landucci", "Person", "Apothecary and diarist.", []],
+  ["Medici", "Family", "Florentine family.", []],
+  ["Patronage", "Concept", "Support for artists or other practitioners.", []],
+  ["Renaissance painting", "Concept", "Painting of the Renaissance period.", []],
+  ["Trustworthiness", "Concept", "A contextual characteristic of being trustworthy.", []],
+  ["Venice", "Place", "City in the Venetian lagoon.", ["Venezia"]],
+  ["Vespasiano da Bisticci", "Person", "Bookseller and biographer.", []],
+  ["Old catalogue entry", "Person", "Illustrative retired record.", [], true]
+];
+const makeRecords = () => seed.map(([name, type, description, aliases, deleted = false], index) => ({ id: String(index + 1), name, type, description, aliases, deleted }));
+// Preview records and Trait fixtures live only until Reset or closing the file.
+// state owns the current section, search, page, selected fixture and screen.
+let records = makeRecords(), state, traits, formDirty = false;
+const content = document.querySelector("#content"), previewNote = document.querySelector("#preview-note");
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const record = (id) => records.find((item) => item.id === id);
+// Restore the initial fixture and the populated catalogue view.
+function reset() {
+  records = makeRecords();
+  traits = [{ id: "t1", subject: "8", characteristic: "12", expression: "Leonardo \u2014 Renaissance painting" }, { id: "t2", subject: "7", characteristic: "11", expression: "Isabella \u2014 Patronage" }];
+  state = { section: "Entities", screen: "browse", term: "", status: "Active", sort: "Name", page: 0, selected: "8", notice: "" };
+  formDirty = false;
+  previewNote.textContent = "";
+  render();
+}
+// Navigate the two proposed preview journeys; other real panels are reviewed separately.
+function chooseSection(section) {
+  if (formDirty && !confirm("Discard the preview draft?"))
+    return;
+  if (!["Entities", "Traits"].includes(section)) {
+    previewNote.textContent = section + " retains its existing workflow in the common shell; its detailed design is a later review.";
+    return;
+  }
+  formDirty = false;
+  state.section = section;
+  state.screen = section === "Entities" ? "browse" : "traits";
+  state.notice = "";
+  previewNote.textContent = section === "Traits" ? "Traits: initial functional route using the existing Claim owner; full authoring refinement follows." : "";
+  render();
+}
+for (const button of document.querySelectorAll("[data-section]"))
+  button.addEventListener("click", () => chooseSection(button.dataset.section));
+document.querySelector(".section-nav").addEventListener("keydown", (event) => {
+  if (!["ArrowUp", "ArrowDown"].includes(event.key))
+    return;
+  const buttons = [...document.querySelectorAll("[data-section]")];
+  const at = buttons.indexOf(document.activeElement);
+  if (at < 0)
+    return;
+  event.preventDefault();
+  buttons[(at + buttons.length + (event.key === "ArrowDown" ? 1 : -1)) % buttons.length].focus();
+});
+document.querySelector("#reset").addEventListener("click", reset);
+document.querySelector("#preview-empty").addEventListener("click", () => {
+  if (formDirty && !confirm("Discard the preview draft?"))
+    return;
+  reset();
+  records = [];
+  traits = [];
+  state.selected = void 0;
+  render();
+});
+function render() {
+  for (const button of document.querySelectorAll("[data-section]"))
+    button.toggleAttribute("aria-current", button.dataset.section === state.section);
+  for (const button of document.querySelectorAll("[data-section][aria-current]"))
+    button.setAttribute("aria-current", "true");
+  if (state.section === "Traits") {
+    renderTraits();
+    return;
+  }
+  if (state.screen === "browse")
+    renderBrowse();
+  else if (state.screen === "inspect")
+    renderInspect();
+  else
+    renderForm();
+}
+function goBrowse() {
+  if (formDirty && !confirm("Discard the preview draft?"))
+    return;
+  formDirty = false;
+  state.screen = "browse";
+  state.notice = "";
+  render();
+  const last = content.querySelector(`[data-record="${state.selected}"]`);
+  last?.focus();
+}
+// Filter illustrative records by displayed local status/search and order.
+function browseRows() {
+  let term = state.term.toLocaleLowerCase();
+  const eligible = records.filter((row) => row.deleted === (state.status === "Deleted") && (!term || [row.name, row.type, ...row.aliases, row.id].some((v) => v.toLocaleLowerCase().includes(term))));
+  eligible.sort((a, b) => state.sort === "Identifier" ? Number(a.id) - Number(b.id) : state.sort === "Type" ? a.type.localeCompare(b.type) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+  return eligible;
+}
+function radio(name, labels, selected) {
+  return labels.map((label) => `<label><input type="radio" name="${name}" value="${label}" ${selected === label ? "checked" : ""}>${label}</label>`).join("");
+}
+function renderBrowse() {
+  content.innerHTML = `<div class="screen-head"><h1>Entities</h1><button class="primary" id="new">New Entity</button></div><div class="toolbar"><label class="find"><span class="field-label">Find Entity</span><input id="find" value="${escapeHtml(state.term)}" placeholder="Name, alias or type" autocomplete="off"></label><button id="record-search">Record search</button><button id="refresh">Refresh</button></div><div class="filters"><fieldset><legend>Status</legend>${radio("status", ["Active", "Deleted"], state.status)}</fieldset><fieldset><legend>Sort by</legend>${radio("sort", ["Name", "Type", "Identifier"], state.sort)}</fieldset></div><div id="results"></div><p class="notice" role="status" id="notice">${escapeHtml(state.notice)}</p>`;
+  const find = content.querySelector("#find");
+  find.addEventListener("input", () => {
+    state.term = find.value;
+    state.page = 0;
+    state.notice = "";
+    updateResults();
+  });
+  find.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      recordSearch();
+    }
+  });
+  content.querySelectorAll("input[type=radio]").forEach((input) => input.addEventListener("change", () => {
+    state[input.name] = input.value;
+    state.page = 0;
+    updateResults();
+  }));
+  content.querySelector("#record-search").addEventListener("click", recordSearch);
+  content.querySelector("#refresh").addEventListener("click", () => {
+    state.notice = "Preview refreshed";
+    updateResults();
+  });
+  content.querySelector("#new").addEventListener("click", () => {
+    state.screen = "new";
+    formDirty = false;
+    render();
+    content.querySelector("#preferred").focus();
+  });
+  updateResults();
+}
+function recordSearch() {
+  state.notice = "Search recorded in preview";
+  updateResults();
+}
+// Render the current bounded fixture page without replacing the search input or focus.
+function updateResults() {
+  const list = browseRows();
+  const pageSize = 12;
+  state.page = Math.min(state.page, Math.max(0, Math.ceil(list.length / pageSize) - 1));
+  const first = state.page * pageSize;
+  const page = list.slice(first, first + pageSize);
+  const target = content.querySelector("#results");
+  const notice = content.querySelector("#notice");
+  notice.textContent = state.notice;
+  const term = state.term.toLocaleLowerCase();
+  target.innerHTML = `<div class="result-head"><span>${list.length} ${list.length === 1 ? "Entity" : "Entities"}</span></div>${page.length ? `<div class="table-wrap"><table><thead><tr><th class="name">Preferred name</th><th class="type">Type</th><th class="desc">Description</th></tr></thead><tbody>${page.map((r) => {
+    const matching = term && r.aliases.find((alias) => alias.toLocaleLowerCase().includes(term));
+    return `<tr class="${r.id === state.selected ? "selected" : ""}"><td><button class="name-button" data-record="${r.id}">${escapeHtml(r.name)}</button>${matching ? `<small>${escapeHtml(matching)}</small>` : ""}</td><td>${escapeHtml(r.type || "\u2014")}</td><td class="desc">${escapeHtml(r.description)}</td></tr>`;
+  }).join("")}</tbody></table></div><div class="pager"><button id="prev" ${first === 0 ? "disabled" : ""}>Previous</button><span>${first + 1}\u2013${first + page.length} of ${list.length}</span><button id="next" ${first + page.length >= list.length ? "disabled" : ""}>Next</button></div>` : `<div class="empty"><strong>${state.term ? "No matching Entities" : state.status === "Deleted" ? "No retired Entities" : "No Entities yet"}</strong><p>${state.term ? "Try a different search or change the status." : state.status === "Deleted" ? "Retired Entities will appear here." : "Create an Entity to begin the catalogue."}</p>${state.term ? '<button id="empty-action">Clear search</button>' : ""}</div>`}`;
+  target.querySelectorAll("[data-record]").forEach((b) => b.addEventListener("click", () => {
+    state.selected = b.dataset.record;
+    state.screen = "inspect";
+    state.notice = "";
+    render();
+  }));
+  target.querySelector("#prev")?.addEventListener("click", () => {
+    state.page--;
+    updateResults();
+  });
+  target.querySelector("#next")?.addEventListener("click", () => {
+    state.page++;
+    updateResults();
+  });
+  target.querySelector("#empty-action")?.addEventListener("click", () => {
+    if (state.term) {
+      state.term = "";
+      state.page = 0;
+      renderBrowse();
+      content.querySelector("#find").focus();
+    } else {
+      state.screen = "new";
+      render();
+    }
+  });
+}
+// Render one selected fixture and preserve the browse context for Back.
+function renderInspect() {
+  const r = record(state.selected);
+  if (!r) {
+    goBrowse();
+    return;
+  }
+  content.innerHTML = `<div class="back"><button class="quiet" id="back">\u2190 Back to Entities</button>${r.deleted ? "Retired Entity" : '<button id="edit" class="primary">Edit Entity</button>'}</div><div class="detail-head"><div><h1>${escapeHtml(r.name)}</h1></div></div><div class="details"><div class="datum"><span>Type</span><span class="value">${escapeHtml(r.type || "\u2014")}</span></div><div class="datum"><span>Description</span><span class="value">${escapeHtml(r.description || "\u2014")}</span></div><div class="datum"><span>Aliases</span><span class="value">${r.aliases.length ? r.aliases.map(escapeHtml).join(" \xB7 ") : "No aliases"}</span></div></div><div class="related"><details><summary>Saved mentions</summary><p>Preview: no saved mention fixtures.</p></details><details><summary>Saved Queries</summary><p>Preview: no recorded Query membership fixtures.</p></details><button class="quiet" id="participant">Use as Claim participant</button><button class="quiet" id="annotations">Explore enrolled annotations</button></div><p class="notice" role="status">${escapeHtml(state.notice)}</p>`;
+  content.querySelector("#back").onclick = goBrowse;
+  content.querySelector("#edit")?.addEventListener("click", () => {
+    state.screen = "edit";
+    formDirty = false;
+    render();
+    content.querySelector("#preferred").focus();
+  });
+  content.querySelector("#participant").onclick = () => {
+    previewNote.textContent = "The real instrument opens its existing qualified Claim participant inquiry.";
+  };
+  content.querySelector("#annotations").onclick = () => {
+    previewNote.textContent = "The real instrument opens the existing enrolled Standoff explorer.";
+  };
+}
+// Edit the selected or new in-memory fixture only on explicit Create/Save.
+function renderForm() {
+  const isNew = state.screen === "new";
+  const r = isNew ? { name: "", type: "", description: "", aliases: [] } : record(state.selected);
+  content.innerHTML = `<div class="back"><button class="quiet" id="back">\u2190 Back to Entities</button></div><h1>${isNew ? "New Entity" : "Edit Entity"}</h1><form id="entity-form"><div class="form-row"><label for="preferred">Preferred name</label><div><input id="preferred" required maxlength="1000" value="${escapeHtml(r.name)}" autocomplete="off" placeholder="e.g. Leonardo da Vinci"></div></div><div class="form-row"><label for="type">Type <small>(optional)</small></label><div><input id="type" value="${escapeHtml(r.type)}" placeholder="e.g. Person"></div></div><div class="form-row"><label for="description">Description <small>(optional)</small></label><div><textarea id="description" rows="5" placeholder="A brief description">${escapeHtml(r.description)}</textarea></div></div>${isNew ? "" : `<div class="datum"><span>Aliases</span><span class="value">${r.aliases.length ? r.aliases.map(escapeHtml).join(" \xB7 ") : "No aliases"}<small class="note">Alias editing is a separate refinement.</small></span></div>`}<div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">${isNew ? "Create Entity" : "Save Entity"}</button></div></form>`;
+  const cancel = () => {
+    if (formDirty && !confirm("Discard the preview draft?"))
+      return;
+    formDirty = false;
+    state.screen = isNew ? "browse" : "inspect";
+    render();
+  };
+  content.querySelector("#back").onclick = goBrowse;
+  content.querySelector("#cancel").onclick = cancel;
+  const form = content.querySelector("form");
+  form.addEventListener("input", () => {
+    formDirty = true;
+  });
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const name = content.querySelector("#preferred").value.trim();
+    if (!name) {
+      content.querySelector("#preferred").focus();
+      return;
+    }
+    const next = { ...r, id: isNew ? String(Math.max(0, ...records.map((r2) => Number(r2.id))) + 1) : r.id, name, type: content.querySelector("#type").value.trim(), description: content.querySelector("#description").value.trim(), deleted: false };
+    if (isNew)
+      records.push(next);
+    else
+      records.splice(records.findIndex((item) => item.id === r.id), 1, next);
+    state.selected = next.id;
+    state.screen = "inspect";
+    state.notice = isNew ? "Entity created in preview" : "Entity saved in preview";
+    formDirty = false;
+    render();
+  };
+}
+function renderTraits() {
+  if (state.screen === "trait-form") {
+    renderTraitForm();
+    return;
+  }
+  if (state.screen === "trait-inspect") {
+    const r = traits.find((t) => t.id === state.traitId);
+    content.innerHTML = `<div class="back"><button class="quiet" id="trait-back">\u2190 Back to Traits</button><button class="primary" id="trait-edit">Edit Trait</button></div><h1>Trait</h1><div class="details"><div class="datum"><span>Subject</span><span>${escapeHtml(record(r.subject).name)}</span></div><div class="datum"><span>Characteristic</span><span>${escapeHtml(record(r.characteristic).name)}</span></div><div class="datum"><span>Expression</span><span>${escapeHtml(r.expression || "\u2014")}</span></div></div>`;
+    content.querySelector("#trait-back").onclick = () => {
+      state.screen = "traits";
+      render();
+    };
+    content.querySelector("#trait-edit").onclick = () => {
+      state.screen = "trait-form";
+      state.traitEdit = r.id;
+      render();
+    };
+    return;
+  }
+  content.innerHTML = `<div class="screen-head"><h1>Traits</h1><button class="primary" id="new-trait">New Trait</button></div><div class="result-head"><span>${traits.length} illustrative Traits</span></div><div class="trait-list">${traits.map((t) => `<button data-trait="${t.id}">${escapeHtml(t.expression || "Trait")}</button>`).join("")}</div>`;
+  content.querySelector("#new-trait").onclick = () => {
+    state.screen = "trait-form";
+    state.traitEdit = void 0;
+    render();
+  };
+  content.querySelectorAll("[data-trait]").forEach((b) => b.onclick = () => {
+    state.traitId = b.dataset.trait;
+    state.screen = "trait-inspect";
+    render();
+  });
+}
+// Demonstrate qualified-choice presentation with fixture IDs and a Concept-only characteristic.
+function renderTraitForm() {
+  const prior = traits.find((t) => t.id === state.traitEdit);
+  const values = { subject: prior?.subject, characteristic: prior?.characteristic };
+  content.innerHTML = `<button class="quiet" id="trait-back" style="align-self:flex-start">\u2190 Back to Traits</button><h1>${prior ? "Edit Trait" : "New Trait"}</h1><form id="trait-form"><div class="form-row"><label for="subject">Subject</label><div id="subject-picker"></div></div><div class="form-row"><label for="characteristic">Characteristic</label><div id="characteristic-picker"></div></div><div class="form-row"><label for="expression">Expression <small>(optional)</small></label><textarea id="expression" placeholder="Optional authorial wording">${escapeHtml(prior?.expression || "")}</textarea></div><div class="actions"><button type="button" id="trait-cancel">Cancel</button><button class="primary" id="save-trait" type="submit">${prior ? "Save Trait" : "Create Trait"}</button></div><p class="notice" id="trait-notice"></p></form>`;
+  const renderPicker = (field) => {
+    const box = content.querySelector("#" + field + "-picker");
+    if (values[field]) {
+      box.innerHTML = `<div class="picked"><span>${escapeHtml(record(values[field]).name)} <small>\xB7 ${escapeHtml(record(values[field]).type)}</small></span><button type="button">Change</button></div>`;
+      box.querySelector("button").onclick = () => {
+        values[field] = void 0;
+        formDirty = true;
+        renderPicker(field);
+        box.querySelector("input").focus();
+      };
+      return;
+    }
+    box.innerHTML = `<input id="${field}" placeholder="${field === "characteristic" ? "Find a Concept" : "Find an Entity"}" autocomplete="off"><div class="picker-results"></div>`;
+    const input = box.querySelector("input"), results = box.querySelector(".picker-results");
+    input.oninput = () => {
+      const q = input.value.toLowerCase();
+      const candidates = records.filter((r) => !r.deleted && (field !== "characteristic" || r.type === "Concept") && [r.name, ...r.aliases].some((v) => v.toLowerCase().includes(q))).slice(0, 5);
+      results.innerHTML = q ? candidates.map((r) => `<button type="button" data-pick="${r.id}">${escapeHtml(r.name)}<small>${escapeHtml(r.type)}</small></button>`).join("") : "";
+      results.querySelectorAll("button").forEach((b) => b.onclick = () => {
+        values[field] = b.dataset.pick;
+        formDirty = true;
+        renderPicker(field);
+      });
+    };
+  };
+  renderPicker("subject");
+  renderPicker("characteristic");
+  const exit = () => {
+    if (formDirty && !confirm("Discard the preview draft?"))
+      return;
+    formDirty = false;
+    state.screen = "traits";
+    render();
+  };
+  content.querySelector("#trait-back").onclick = exit;
+  content.querySelector("#trait-cancel").onclick = exit;
+  content.querySelector("#expression").oninput = () => {
+    formDirty = true;
+  };
+  content.querySelector("form").onsubmit = (event) => {
+    event.preventDefault();
+    if (!values.subject || !values.characteristic) {
+      content.querySelector("#trait-notice").textContent = "Choose a Subject and a Characteristic Concept.";
+      return;
+    }
+    const r = { id: prior?.id || "new" + Date.now(), ...values, expression: content.querySelector("#expression").value };
+    if (prior)
+      traits.splice(traits.indexOf(prior), 1, r);
+    else
+      traits.push(r);
+    formDirty = false;
+    state.traitId = r.id;
+    state.screen = "trait-inspect";
+    render();
+  };
+}
+reset();
+</script>
+</body>
+</html>

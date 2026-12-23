@@ -1,5 +1,7 @@
 # Mature CARDex recovery I · requirements inquiry
 
+The historical inquiry below retains its original evidence and proposals. The Human Architect subsequently approved the revised CR-01–08 direction in [CARDex Refinement I](../semantic-invalidation-i/approval-iii.smp#CARDex-Refinement-I). The [first screen design](refinement-i-design.md) reconciles this inquiry with the accepted corrected IEL/SI integration and governs the pending Human Approval II review.
+
 Commissioned by the Human Architect on 23 December 2026 in [CARDex-Mature-Recovery-Commission](../elw-refinement-b/approval-iii.smp#CARDex-Mature-Recovery-Commission). Accepted integration `51a11f1c6f40eb68a5e0f9a580072fbbdce2577f`. IEL I construction is a separate commission. Reviewed multi-occurrence linking is deferred in sequence under DW-057.
 
 ## Existing historical and current evidence

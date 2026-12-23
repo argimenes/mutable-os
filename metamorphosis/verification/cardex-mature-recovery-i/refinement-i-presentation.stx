@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proposed CARDex Refinement I Semantex. Human Approval II pending.
+     d:* is the maintained design notation, not a compiler catalogue.
+     Glossary: ../../ontology/glossary.md#concept-entity, #concept-trait,
+     #concept-claim, #term-uncertain-write. -->
+<d:application xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:cardex"
+ id="CARDexRefinementI" registration="mutable/cardex@1" lifetime="ApplicationInstance">
+  <stx:declarations>
+    <d:source role="current maintained presentation" href="../../semanticon/applications/cardex/presentation.stx"/>
+    <d:source role="actual record/read and current drafts" href="../../chrysalis-i/mutable/cardex.mjs"/>
+    <d:source role="actual Claim and Trait role inquiry/draft" href="../../chrysalis-i/mutable/claim-instrument.mjs"/>
+    <d:source role="qualified role and Trait meaning" href="../../semanticon/knowledge/facta-and-roles/contract.xml"/>
+    <d:source role="specimen rendering" href="design-specimen/cardex-refinement-i.html"/>
+    <d:controllerContract algorithmica="refinement-i-design.md">
+      <d:projection name="section" owner="Cardex occurrence" from="one active permitted section; left navigation order Entities, Claims, Relationships, Traits, Document, Standoff, Saved Queries"/>
+      <d:projection name="entityBrowse" owner="Cardex occurrence" from="term, active/deleted, sort name/type/id, offset, returned page, selected qualified address and focus; retained through Entity inspection, draft and permitted return"/>
+      <d:projection name="entityDetail" from="current exact owner inspection; optional separately admitted saved-source and Query membership requests"/>
+      <d:projection name="entityDraft" from="local new or revision-pinned edit of plain fields; only changed editable fields dispatch; independent immutable recovery slot"/>
+      <d:projection name="traitBrowse" from="existing Claim inquiry constrained typename Trait; bounded 12-row page and actual Claim identities"/>
+      <d:projection name="traitDraft" from="existing Claim owner, kind Trait, qualified Subject participant(s), characteristic type-of Concept qualifier(s), optional expression/evidence; preserve additional incidences on edit"/>
+      <d:event name="switchSection" transition="apply existing operation/close admission and local dirty cancellation choice; retire outgoing read interests and restore permitted section demand"/>
+      <d:event name="editEntitySearch" transition="set effective term or filter/sort, reset offset, run one bounded reader lookup, supersede prior request; no saved Query or graph mutation"/>
+      <d:event name="recordSearch" transition="existing explicit inquiry writer issues or records native-entity-search definition for term and deleted status; ordinary search still works if recording unavailable"/>
+      <d:event name="inspectEntity" transition="exact qualified target, retire old detail interest; preserve browse context; read current record"/>
+      <d:event name="commitEntity" transition="expected absence or exact current revision, original participation, existing EntityWriter; on acknowledgement current exact inspect and refresh retained page; uncertain outcome retains original immutable request"/>
+      <d:event name="browseTraits" transition="inquireClaims with typename Trait, current Cabinet and optional exact Subject/type-of predicate; continue exact page cursor and revision; expired snapshot restarts same inquiry at first page with refresh notice"/>
+      <d:event name="commitTrait" transition="existing ClaimWriter with kind Trait, independently identified incidences and expected revision or absence; current Claim receipt/recovery; no Entity typename change"/>
+    </d:controllerContract>
+  </stx:declarations>
+  <stx:presentation>
+    <d:Window title="CARDex" d:host="Mutable Desktop" d:singleton="true" d:initialBounds="right-aligned within available workspace, proposed up to 985 by 700 CSS px; existing user resizing honoured">
+      <d:Split orientation="horizontal" d:height="available window; stable scrollable content pane; no wrapping of section strip">
+        <d:VerticalSectionNavigation aria-label="CARDex sections" d:width="140 CSS px; 115 at content width below 760 CSS px; content scrolls; long labels wrap inside their own button">
+          <d:Button label="Entities" operation="switchSection(entities)" stx:bind-current="section.entities"/>
+          <d:Button label="Claims" operation="switchSection(claims)" stx:bind-current="section.claims"/>
+          <d:Button label="Relationships" operation="switchSection(relationships)" stx:bind-current="section.relationships"/>
+          <d:Button label="Traits" operation="switchSection(traits)" stx:bind-current="section.traits"/>
+          <d:Button label="Document" operation="switchSection(document)" stx:bind-current="section.document"/>
+          <stx:when test="ports.hasEditionStandoffAndReader"><d:Button label="Standoff" operation="switchSection(standoff)" stx:bind-current="section.standoff"/></stx:when>
+          <stx:when test="ports.hasInquiryReader"><d:Button label="Saved Queries" operation="switchSection(queries)" stx:bind-current="section.queries"/></stx:when>
+          <d:Interaction d:keys="Tab visits buttons; Up/Down moves focus; Enter/Space activates; aria-current identifies active section; retain keyboard focus on explicit Back"/>
+        </d:VerticalSectionNavigation>
+        <d:ContentPane>
+          <stx:when test="section.entities">
+            <stx:when test="entities.screen = browse">
+              <d:Heading label="Entities"/><stx:when test="ports.hasEntityWriter"><d:Button label="New Entity" intent="primary" stx:bind-enabled="entityWriterReady"/></stx:when>
+              <d:Toolbar>
+                <d:Input label="Find Entity" placeholder="Name, alias or type" stx:bind-value="entityBrowse.term" stx:bind-onInput="editEntitySearch"/>
+                <stx:when test="ports.hasInquiryWriter"><d:Button label="Record search" operation="recordSearch" d:keyboard="Enter in Find Entity; existing native-defined saved Query semantics"/></stx:when>
+                <d:Button label="Refresh" operation="refreshPage"/>
+              </d:Toolbar>
+              <d:RadioGroup label="Status" stx:bind-value="entityBrowse.status"><d:Radio label="Active" value="active"/><d:Radio label="Deleted" value="deleted"/></d:RadioGroup>
+              <d:RadioGroup label="Sort by" stx:bind-value="entityBrowse.sort"><d:Radio label="Name" value="name"/><d:Radio label="Type" value="type"/><d:Radio label="Identifier" value="id"/></d:RadioGroup>
+              <d:StatusRegion stx:bind-text="entityBrowse.currentLoadingFailureOrCount"/>
+              <stx:when test="entityBrowse.successfulNonempty">
+                <d:Table aria-label="Entities" d:scroll="bounded page; independently scrollable body and visible header" d:columns="Preferred name 34%, Type 17%, Description remainder; at narrow width hide optional Description, Name 62%, Type remainder">
+                  <stx:each source="entityBrowse.page.rows" as="entity" key="qualifiedAddress">
+                    <d:TableRow stx:bind-current="entityBrowse.selected = entity.target">
+                      <d:Button stx:bind-label="entity.name" operation="inspectEntity(entity.target)"/>
+                      <stx:when test="entity.matchingAlias"><d:Small stx:bind-text="entity.matchingAlias"/></stx:when>
+                      <d:Text stx:bind-text="entity.type" fallback="—"/>
+                      <d:Text stx:bind-text="entity.descriptionExcerpt" d:clip="one line" fallback=""/>
+                    </d:TableRow>
+                  </stx:each>
+                </d:Table>
+                <d:Pager pageSize="12"><d:Button label="Previous" stx:bind-enabled="entityBrowse.hasPrevious"/><d:Text stx:bind-text="entityBrowse.rangeAndTotal"/><d:Button label="Next" stx:bind-enabled="entityBrowse.hasNext"/></d:Pager>
+              </stx:when>
+              <stx:when test="entityBrowse.successfulEmpty">
+                <d:EmptyState d:labels="No matching Entities | No Entities yet | No retired Entities; actual settled scope governs"/>
+                <stx:when test="entityBrowse.term"><d:Button label="Clear search" operation="clearTerm"/></stx:when>
+              </stx:when>
+              <stx:when test="entityBrowse.unavailable"><d:StatusRegion d:text="Search unavailable"/><d:Button label="Retry search"/></stx:when>
+              <d:StatusRegion stx:bind-text="queryRecordingOutcome"><stx:when test="recordedQuery"><d:Button label="Open recorded Query"/></stx:when></d:StatusRegion>
+            </stx:when>
+            <stx:when test="entities.screen = inspect">
+              <d:Button label="Back to Entities" operation="restoreBrowseAndFocus"/>
+              <stx:when test="entityDetail.eligiblePlainEditor"><d:Button label="Edit Entity" intent="primary"/></stx:when>
+              <d:Heading stx:bind-text="entityDetail.preferredName"/><d:StatusRegion stx:bind-text="entityDetail.stateOrDiagnostic"/>
+              <d:Field label="Type" stx:bind-text="entityDetail.type" fallback="—"/>
+              <d:Field label="Description" stx:bind-text="entityDetail.description" fallback="—" d:preserve="whitespace and rich owner protection; no rewrite through display"/>
+              <d:Field label="Aliases" stx:bind-text="entityDetail.aliases" fallback="No aliases" d:readonly="current canonical values"/>
+              <d:Disclosure label="Saved mentions" d:onOpen="existing exact saved-source inspection; page and honest generation/coverage; preserve navigation and provenance"/>
+              <stx:when test="ports.hasInquiryReader"><d:Disclosure label="Saved Queries" d:onOpen="existing membership reader; navigation to exact recorded Query"/></stx:when>
+              <stx:when test="ports.hasClaimInquiry"><d:Button label="Use as Claim participant"/><stx:when test="entityDetail.type = Concept"><d:Button label="Use as Claim qualifier"/></stx:when></stx:when>
+              <stx:when test="ports.hasEditionStandoffAndReader"><d:Button label="Explore enrolled annotations"/></stx:when>
+            </stx:when>
+            <stx:when test="entities.screen = new or edit">
+              <d:Button label="Back to Entities" operation="cancelDraftThenRestoreBrowse"/>
+              <d:Heading stx:bind-text="entityDraft.modeLabel" d:values="New Entity | Edit Entity"/>
+              <d:Input label="Preferred name" required="true" stx:bind-value="entityDraft.name" stx:bind-enabled="entityDraft.canEditName"/>
+              <d:Input label="Type (optional)" stx:bind-value="entityDraft.type"/>
+              <d:Textarea label="Description (optional)" stx:bind-value="entityDraft.description" stx:bind-enabled="entityDraft.canEditDescription"/>
+              <stx:when test="entityDraft.protectedFields"><d:StatusRegion d:text="This field has rich content; use its original editor."/></stx:when>
+              <stx:when test="entityDraft.isEdit"><d:Field label="Aliases" readonly="true" stx:bind-text="entityDraft.aliases"/></stx:when>
+              <d:Button label="Cancel" operation="cancelDraft"/><d:Button stx:bind-label="entityDraft.commitLabel" d:values="Create Entity | Save Entity" intent="primary" stx:bind-enabled="entityDraft.validAndWriterReady" operation="commitEntity"/>
+              <d:StatusRegion stx:bind-text="entityDraft.outcome"/>
+            </stx:when>
+          </stx:when>
+          <stx:when test="section.traits">
+            <stx:when test="traitBrowse.active"><d:Heading label="Traits"/><stx:when test="ports.hasClaimWriter"><d:Button label="New Trait" intent="primary"/></stx:when>
+              <stx:when test="ports.hasClaimInquiry"><d:BoundedClaimList d:fixedKind="Trait" d:reader="existing inquireClaims" pageSize="12" d:empty="No Traits found" d:selection="exact Claim target"/></stx:when>
+              <stx:when test="not(ports.hasClaimInquiry)"><d:StatusRegion d:text="Trait inquiry unavailable"/></stx:when>
+              <d:Pager pageSize="12"><d:Button label="Previous"/><d:Button label="Next"/></d:Pager><d:StatusRegion stx:bind-text="traitBrowse.status"/>
+            </stx:when>
+            <stx:when test="traitDetail.active"><d:Button label="Back to Traits"/><d:Heading label="Trait"/><d:ExistingClaimInspection d:roleLabels="Subject; Characteristic; optional expression and actual context"/><stx:when test="ports.hasClaimWriter and traitDetail.complete"><d:Button label="Edit Trait"/></stx:when></stx:when>
+            <stx:when test="traitDraft.active"><d:Button label="Back to Traits"/><d:Heading stx:bind-text="traitDraft.modeLabel" d:values="New Trait | Edit Trait"/>
+              <d:QualifiedEntityPicker label="Subject" d:incidence="ClaimParticipant Subject" required="true" d:search="existing bounded Entity picker; exact accepted target; no raw ID input"/>
+              <d:QualifiedEntityPicker label="Characteristic" d:incidence="ClaimQualifier type-of" required="true" d:eligible="qualified Concept; current owner checks; disclose sparse page and continue"/>
+              <d:Textarea label="Expression (optional)"/><d:Disclosure label="Additional context" d:existing="extra participants, qualifiers and optional evidence; preserve all unedited existing IDs; no compulsory context"/>
+              <d:Button label="Cancel"/><d:Button stx:bind-label="traitDraft.commitLabel" d:values="Create Trait | Save Trait" intent="primary" operation="commitTrait"/><d:StatusRegion stx:bind-text="traitDraft.outcome"/>
+            </stx:when>
+          </stx:when>
+          <stx:when test="section.claims or section.relationships or section.document or section.standoff or section.queries"><d:RetainedView d:source="../../semanticon/applications/cardex/presentation.stx" d:contract="existing working panels and operations mounted in stable content pane; no newly proposed Relationship writer"/></stx:when>
+          <d:Recovery d:source="current Entity and Claim operation recovery; exact original operation, Retry and explicit Abandon; independent section navigation/close guards"/>
+        </d:ContentPane>
+      </d:Split>
+    </d:Window>
+  </stx:presentation>
+</d:application>
