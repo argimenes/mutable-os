@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Approved scoped IEL-I obligations, implemented candidate awaiting HIII. Reference: intent.md, behaviour.alg.md.
+<!-- Approved scoped IEL-I obligations, accepted corrected implementation within qualified scope. Reference: intent.md, behaviour.alg.md.
      Existing assertions ModeScopedInputEligibility, ScryProviderAndActivationIndependence,
      FaithfulReferenceAuthorship, UncertainMutationContinuity and InstrumentPresentationIndependence
      retain their accepted meaning. D2 is a commission-specific design decision.

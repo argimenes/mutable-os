@@ -1,6 +1,6 @@
 # Inline Entity Linking I · constructive Algorithmica
 
-The exact [approved design](../../../verification/inline-entity-linking-i/behaviour.alg.md) is preserved at the approved review pin and the [approval](../../../verification/inline-entity-linking-i/approval-ii.smp) authorises these narrowly scoped native and presentation additions. [Baseline reconciliation](../../../verification/inline-entity-linking-i/baseline-reconciliation.md) establishes accepted B integration and the independent inline mode. This is actual implementation correspondence awaiting Human Approval III.
+The exact [approved design](../../../verification/inline-entity-linking-i/behaviour.alg.md) is preserved at the approved review pin and the [approval](../../../verification/inline-entity-linking-i/approval-ii.smp) authorises these narrowly scoped native and presentation additions. [Baseline reconciliation](../../../verification/inline-entity-linking-i/baseline-reconciliation.md) establishes accepted B integration and the independent inline mode. The corrected implementation correspondence is accepted within its qualified scope. [Acceptance](../../../verification/semantic-invalidation-i/acceptance.md).
 
 ## Actual caller and effect owner
 

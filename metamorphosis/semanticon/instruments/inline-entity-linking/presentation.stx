@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- IEL-I constructed presentation awaiting HIII, structural Semantex profile and d:* controller notation.
+<!-- IEL-I accepted corrected presentation, structural Semantex profile and d:* controller notation.
      Glossary: ../../../ontology/glossary.md#term-text-gap (canonical scalar gap), #term-occurrence. -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:inline-entity-linking-i"
     id="InlineEntityLinkingI" controller="InlineEntityLinkingController" lifetime="OriginatingOccurrence">
