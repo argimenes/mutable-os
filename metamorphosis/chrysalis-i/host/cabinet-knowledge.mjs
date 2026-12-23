@@ -35,6 +35,7 @@ function recordFromEntity(row, cabinet) {
       lastUpdatedByActorGuid: row.lastUpdatedByActorGuid, modifiedUtc: row.modifiedUtc,
     } } : {}),
     descriptionProtected: !!row.descriptionProtected,
+    ...(Object.hasOwn(row, 'addedUtc') ? { addedUtc: row.addedUtc } : {}),
   };
 }
 
@@ -136,8 +137,12 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           throw Error('Invalid Knowledge page');
         if (canonical !== undefined) {
           if (!canonical || deleted || offset) throw Error('Invalid canonical Entity page');
-          const { field, match, after, rankOnly, consistency } = canonical;
+          const { field, match, after, rankOnly, consistency, orderBy, direction, consent } = canonical;
+          if (orderBy !== undefined && !['name', 'created'].includes(orderBy)) throw Error('Invalid canonical Entity order');
+          if (direction !== undefined && !['asc', 'desc'].includes(direction)) throw Error('Invalid canonical Entity direction');
           const constraint = canonical.members;
+          if (consent !== undefined && (consent !== true || !rankOnly || !Array.isArray(constraint) || constraint.length > 1))
+            throw Error('Consent observation requires at most one exact member');
           if (constraint !== undefined && !Array.isArray(constraint)) throw Error('Expected local member keys');
           if ((rankOnly || consistency !== undefined) && (!Array.isArray(constraint) || constraint.length > 100))
             throw Error('Expected one bounded canonical member partition');
@@ -147,7 +152,7 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
             return historicalGuid(target.id);
           }))].sort();
           const result = foundation.readKnowledge(db => canonicalEntityPage(db, {
-            term, field, match, sort, limit, members, after, connection, rankOnly, consistency,
+            term, field, match, sort: orderBy ?? sort, direction, limit, members, after, connection, rankOnly, consistency,
           }));
           return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })),
             ...(result.ranks && { ranks: result.ranks.map(rank => ({ ...rank, target: cabinetKnowledgeTarget(cabinet, 'entities', rank.id) })) }) };

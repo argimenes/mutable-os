@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Maintained Entity Linking Window presentation, originating in IMP-I-004.
+<!-- ELW-A-INTEGRATION-I-001 materialised presentation under approved design, submitted for Human Approval III.
      Semantex I structural profile: stx:instrument,
      stx:realises, stx:declarations, stx:state, stx:presentation, stx:each,
      stx:when and stx:bind-* paths. d:* elements and attributes describe the current provider using
@@ -8,7 +8,7 @@
      Glossary: ../../../ontology/glossary.md#concept-entity (qualified record),
      #term-text-gap (Block-local scalar gap), #term-occurrence (invoking view). -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1"
-    xmlns:d="urn:mutable:semantex:design-candidate:ler-i-004"
+    xmlns:d="urn:mutable:semantex:design-candidate:elw-a-integration-i"
     id="EntityLinkingWindow" controller="EntityLinkingController" lifetime="InstrumentInstance">
   <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
   <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
@@ -26,7 +26,8 @@
     <stx:state name="scope" type="string" initial="cabinet" owner="InstrumentInstance"/>
     <stx:state name="field" type="string" initial="name" owner="InstrumentInstance"/>
     <stx:state name="match" type="string" initial="contains" owner="InstrumentInstance"/>
-    <stx:state name="order" type="string" initial="name" owner="InstrumentInstance"/>
+    <stx:state name="sort" type="string" initial="name" owner="InstrumentInstance"/>
+    <stx:state name="direction" type="string" initial="asc" owner="InstrumentInstance"/>
     <stx:state name="mode" type="string" initial="query" owner="InstrumentInstance"/>
     <stx:state name="following" type="boolean" initial="true" owner="InstrumentInstance"/>
     <d:controllerContract algorithmica="behaviour.alg.md">
@@ -38,8 +39,8 @@
       <d:bind name="draft" type="existing immutable creator request and recovery" init="closed"/>
       <d:projection name="followStatus, canResumeFollow" from="query.following and current captured target; Following source or Independent query"/>
       <d:projection name="isLive, commandMode" from="local.scope == live; local.mode == command"/>
-      <d:projection name="completeCountAndPage" from="settled Page.total exact observed eligible Entity count; current page count/total; includes unsaved references when live"/>
-      <d:projection name="observedCountAndOmissions" from="settled Page.total observed eligible Entity count; partial native extent/foreign/read/coverage and unresolved counts; no global negative assertion"/>
+      <d:projection name="completeCountAndPage" from="settled Page.total exact observed eligible Entity count; matching entities found in actual scope; current page count/total; includes unsaved references when live"/>
+      <d:projection name="observedCountAndOmissions" from="Observed Page.total entities in actual scope · Partial or unknown coverage; explicit unsupported/unread and unresolved counts"/>
       <d:projection name="failureReason, canRetry" from="current refused/unavailable result and still eligible source"/>
       <d:projection name="hasPrevious, hasNext" from="current settled canonical Page cursor and request eligibility"/>
       <d:projection name="rows" from="current Page canonical records joined by exact qualified key; no rows for idle/loading/retired/failed modes"/>
@@ -57,20 +58,23 @@
       <d:projection name="detailsOpen, exactRecord, nominatedEvidence" from="current inspectCandidate exact outcome and nominated matched evidence; clear on nomination retirement"/>
       <d:projection name="completionOpen, approvedReplacement, canComplete" from="current explicit review of exact canonical wording and current eligible nomination; busy/refusal disables"/>
       <d:projection name="draftOpen, canCreate, canSubmitDraft" from="existing creator/draft authority; active Cabinet and no pending receipt or busy action; submitted draft requires nonblank preferred name"/>
+      <d:projection name="dateMode, row.addedUtc" from="effective sort created; canonical known UTC or null unknown projected in date mode"/>
+      <d:projection name="canDirectCreate, directCreationScope, directCreationLabel" from="current applicable settled complete zero; valid nonblank unchanged trimmed raw name; eligible source creator and no busy or receipt; visible scope-limited proposed name"/>
       <d:projection name="outcome, creationRecovery" from="stock scoped creation/native outcome and independent original operation recovery"/>
       <d:event name="setQuery" operation="beginQuery" transition="stop following; clear nomination; reset page"/>
-      <d:event name="setScope" operation="beginQuery" transition="reset page; release live observation on leaving live"/>
+      <d:event name="setScope" operation="beginQuery" transition="clear nomination; reset page; release live observation on leaving live"/>
       <d:event name="setField" operation="beginQuery" transition="explicit field; reset page and nomination"/>
       <d:event name="setMatch" operation="beginQuery" transition="reset page and nomination"/>
-      <d:event name="setOrder" operation="beginQuery" transition="reset page and nomination"/>
-      <d:event name="previous" operation="beginQuery" transition="current intent previous cursor; clear Linked Text nomination"/>
-      <d:event name="next" operation="beginQuery" transition="current intent next cursor; clear Linked Text nomination"/>
-      <d:event name="retry" operation="beginQuery" transition="current intent first page; clear Linked Text nomination"/>
-      <d:event name="nominate" operation="nominateCandidate" transition="explicit row only"/>
+      <d:event name="setSort, setDirection" operation="beginQuery" transition="reset page and nomination"/>
+      <d:event name="previous" operation="beginQuery" transition="current intent previous cursor; clear nomination"/>
+      <d:event name="next" operation="beginQuery" transition="current intent next cursor; clear nomination"/>
+      <d:event name="retry" operation="beginQuery" transition="current intent first page; clear nomination"/>
+      <d:event name="nominate" operation="nominateCandidate" transition="explicit row click, query or result-row Arrow navigation, or Enter on an eligible focused un-nominated row"/>
       <d:event name="details" operation="inspectCandidate" transition="details"/>
       <d:event name="reviewCompletion" operation="inspectCandidate" transition="completion"/>
-      <d:event name="link" operation="linkCapturedTarget" transition="direct"/>
-      <d:event name="complete" operation="linkCapturedTarget" transition="complete with current consent"/>
+      <d:event name="link" operation="linkCapturedTarget" transition="direct; exact row and bounded singleton SQL stamp check before native source write"/>
+      <d:event name="complete" operation="linkCapturedTarget" transition="complete with current consent and bounded singleton SQL stamp check"/>
+      <d:event name="createDirect" operation="createAndLink" transition="current complete scoped zero; empty exact member stamp check; immutable scoped recovery request"/>
       <d:event name="submitDraft" operation="createAndLink" transition="existing scoped creator/recovery"/>
       <d:event name="moveStartPrevious, moveStartNext, moveEndPrevious, moveEndNext" operation="existing ScrySource.adjust" transition="explicit endpoint/unit; update capture, native preview and followed query"/>
       <d:event name="toggleMode, designate, commandKey" operation="existing workstation selectMode and activation.route" transition="local native focus, explicit designation, applicable nomination or link/complete operation"/>
@@ -91,7 +95,7 @@
       <d:Source label="Selected Text" stx:bind-wording="controller.captured.wording" readonly="true"
           d:preview="owned temporary CSS Highlight ranges through the invoking TextSurface.preview; removed on source retirement or dismissal"
           d:wrap="wrap long captured wording; constrained own overflow"/>
-      <d:BoundaryControls label="Adjust selected text">
+      <d:BoundaryControls label="Adjust selected text" d:compact="native disclosure closed initially; following status visible; same controls when open, refit hosted panel">
         <d:Button label="start ←" aria-label="Move start previous" stx:bind-onClick="controller.moveStartPrevious"/>
         <d:Button label="start →" aria-label="Move start next" stx:bind-onClick="controller.moveStartNext"/>
         <d:Button label="end ←" aria-label="Move end previous" stx:bind-onClick="controller.moveEndPrevious"/>
@@ -106,26 +110,30 @@
       <d:SearchInput label="Find Entity" maxLength="1000" stx:bind-value="controller.query.wording"
           stx:bind-onInput="controller.setQuery" d:initialFocus="true"
           d:ime="native composition; search once on compositionend; ordinary input independent of selected source"/>
-      <d:Toolbar d:wrap="groups stay together when possible; native selects retain exclusive selection">
-        <d:Select label="Scope" stx:bind-value="local.scope" stx:bind-onSelect="controller.setScope">
-          <d:Option value="cabinet" label="Cabinet"/>
-          <d:Option value="live" label="Opened Document"/>
-        </d:Select>
-        <d:Select label="Field" stx:bind-value="local.field" stx:bind-onSelect="controller.setField">
-          <d:Option value="name" label="Name"/>
-          <d:Option value="linked-text" label="Linked Text" stx:bind-enabled="controller.isLive"
+      <d:Button label="Create with details…" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canCreate" stx:bind-onClick="controller.openDraft"/>
+      <d:Toolbar d:wrap="native fieldsets, groups wrap as units when possible; labels wrap within narrow groups">
+        <d:RadioGroup label="Scope" initial="cabinet" stx:bind-value="local.scope" stx:bind-onChange="controller.setScope">
+          <d:Radio value="cabinet" label="Cabinet"/>
+          <d:Radio value="live" label="Opened Document"/>
+        </d:RadioGroup>
+        <d:RadioGroup label="Field" initial="name" stx:bind-value="local.field" stx:bind-onChange="controller.setField">
+          <d:Radio value="name" label="Name"/>
+          <d:Radio value="linked-text" label="Linked Text" stx:bind-enabled="controller.isLive"
               d:disabledReason="Linked Text is available in Opened Document"/>
-          <d:Option value="alias" label="Alias"/>
-          <d:Option value="name-or-alias" label="Name or alias"/>
-        </d:Select>
-        <d:Select label="Match" stx:bind-value="local.match" stx:bind-onSelect="controller.setMatch">
-          <d:Option value="contains" label="Contains"/>
-          <d:Option value="exact" label="Exact"/>
-        </d:Select>
-        <d:Select label="Order" stx:bind-value="local.order" stx:bind-onSelect="controller.setOrder">
-          <d:Option value="name" label="Name"/>
-          <d:Option value="type" label="Kind"/>
-        </d:Select>
+          <d:Radio value="alias" label="Alias"/>
+        </d:RadioGroup>
+        <d:RadioGroup label="Match" initial="contains" stx:bind-value="local.match" stx:bind-onChange="controller.setMatch">
+          <d:Radio value="contains" label="Contains"/>
+          <d:Radio value="exact" label="Exact"/>
+        </d:RadioGroup>
+        <d:RadioGroup label="Sort" initial="name" stx:bind-value="local.sort" stx:bind-onChange="controller.setSort">
+          <d:Radio value="name" label="By name"/>
+          <d:Radio value="created" label="By date added"/>
+        </d:RadioGroup>
+        <d:RadioGroup label="Order" initial="asc" stx:bind-value="local.direction" stx:bind-onChange="controller.setDirection">
+          <d:Radio value="asc" label="Ascending"/>
+          <d:Radio value="desc" label="Descending"/>
+        </d:RadioGroup>
         <d:Button stx:bind-label="controller.modeLabel" d:values="Command Mode | Query Mode" stx:bind-onClick="controller.toggleMode"/>
       </d:Toolbar>
       <stx:when test="controller.commandMode">
@@ -152,7 +160,11 @@
         <d:Case when="unavailable or refused" stx:bind-text="controller.failureReason"/>
         <d:Case when="retired" text="Source changed. Select the passage again."/>
       </d:StatusRegion>
-      <d:Comparison d:layout="current stock single-column comparison; compact same DOM order with independent list scroll">
+      <stx:when test="controller.canDirectCreate">
+        <d:Text stx:bind-text="controller.directCreationScope" d:meaning="complete scoped zero; independent preferred name and selected native wording"/>
+        <d:Button stx:bind-label="controller.directCreationLabel" d:labelPattern="Create “name” and Link" stx:bind-onClick="controller.createDirect"/>
+      </stx:when>
+      <d:Comparison d:layout="wide two-column comparison when useful; compact stack in DOM order with independent list scroll">
         <d:ResultList aria-label="Entity candidates" pageSize="20" d:overflow="scroll; row content wraps; distinguish highlight from nomination">
           <stx:each source="controller.rows" as="row" key="qualifiedKey">
             <d:CandidateButton stx:bind-identity="row.qualifiedKey" stx:bind-pressed="row.nominated"
@@ -161,6 +173,7 @@
               <d:Identity stx:bind-kind="row.kind" stx:bind-suffix="row.idSuffix">
                 <stx:when test="row.hasCanonicalForms"><d:Evidence stx:bind-matchingForms="row.canonicalForms" d:labels="Name: wording; Alias (origin): wording"/></stx:when>
               </d:Identity>
+              <stx:when test="controller.dateMode"><d:Date label="Date added" stx:bind-value="row.addedUtc" unknown="Date added unknown"/></stx:when>
               <d:Description stx:bind-text="row.description"/>
               <stx:when test="row.hasLinkedEvidence">
                 <d:Evidence label="Linked Text" stx:bind-count="row.observedMatchingExtentCount"
@@ -220,7 +233,6 @@
       <d:StatusRegion stx:bind-status="controller.outcome" role="status"/>
       <d:Footer d:placement="reachable after scroll; cancel left, explicit action right">
         <d:Button label="Cancel" stx:bind-onClick="controller.dismiss"/>
-        <d:Button label="Create Entity…" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canCreate" stx:bind-onClick="controller.openDraft"/>
         <d:Button label="Details" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.details"/>
         <d:Button label="Review Completion…" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.reviewCompletion"/>
         <d:Button label="Link" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canLink" stx:bind-onClick="controller.link"/>
@@ -230,10 +242,16 @@
   </stx:presentation>
   <d:interaction>
     <d:availability rule="Cabinet + Linked Text retained if reached from live; disabled, explained; choose explicit other field or return to live; no hidden search"/>
-    <d:availability rule="No Link, Details or Completion until explicit current eligible nomination; Create requires existing creator and explicit draft intent, no blank-query creation shortcut"/>
-    <d:focus rule="Initial query; Tab/Shift-Tab actual DOM order; native selects and editing own arrows; result navigation only in applicable query/command route; disabled/hidden controls skipped"/>
+    <d:availability rule="No Link, Details or Completion until explicit current eligible nomination; Direct creation requires settled complete applicable current zero, valid unchanged trimmed nonblank name, creator, current source and scope, no pending receipt; optional draft is independent explicit authoring"/>
+    <d:focus rule="Initial query; Tab/Shift-Tab actual DOM order; native keyboard radio arrows stay within group; pointer filter activation and radio Enter return query focus without nomination or effect; query and focused candidate arrows navigate results; native selects and editing own arrows; disabled/hidden controls skipped"/>
     <d:key when="query composing or native control editing" key="Enter/Escape/Arrow" action="native IME/control routing; no implicit effect"/>
-    <d:key when="query, not composing" key="Enter" action="nominate highlighted eligible row only"/>
+    <d:key when="query, not composing" key="Enter" action="Link explicitly nominated current row; else direct settled complete zero creation if eligible; else prompt explicit nomination"/>
+    <d:key when="query, not composing" key="ArrowUp/ArrowDown" action="move and explicitly nominate eligible candidate, retain query focus"/>
+    <d:key when="focused eligible result row" key="ArrowUp/ArrowDown" action="focus and explicitly nominate adjacent eligible candidate within page"/>
+    <d:key when="focused eligible result row" key="Enter" action="nominate that row if not already nominated; otherwise explicit Link at current admission"/>
+    <d:key when="keyboard-focused native filter radio" key="Enter" action="return query focus only"/>
+    <d:focus rule="Pointer filter activation returns Find Entity focus after native selection; native keyboard filter navigation retains focus; focus alone never nominates"/>
+    <d:key when="draft preferred name" key="Enter" action="submit explicit valid name, ignore repeats and composition"/>
     <d:key when="command navigation" key="ArrowUp/ArrowDown; Space" action="move highlight; explicitly nominate with Space"/>
     <d:key when="command navigation" key="Enter" action="designated current eligible explicit action; completion requires reviewed consent; repeats ignored"/>
     <d:key when="draft" key="Escape" action="back to query; ordinary textarea Enter native"/>

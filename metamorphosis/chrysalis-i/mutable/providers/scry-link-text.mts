@@ -267,8 +267,12 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
 export type LiveLinkedTextDemand = ReturnType<typeof createLiveLinkedTextDemand>;
 
 type Rank = NonNullable<Awaited<ReturnType<KnowledgeReader['search']>>['ranks']>[number];
-type CanonicalFilter = {
-  term: string; sort: 'name' | 'type'; field: 'name' | 'alias' | 'name-or-alias'; match: 'exact' | 'contains';
+export type CanonicalFilter = {
+  /** Raw lexical term; empty for admitted native linked membership or blank browse. */ term: string;
+  /** Effective globally ordered primary projection. */ sort: 'name' | 'type' | 'created';
+  /** Independent primary direction; absent means compatible ascending. */ direction?: 'asc' | 'desc';
+  /** Canonical field predicate, independent of native linked wording. */ field: 'name' | 'alias' | 'name-or-alias';
+  /** Complete normalized key or literal substring. */ match: 'exact' | 'contains';
 };
 export type ScryRankAssembly = {
   members: ReadonlyMap<string, KnowledgeTarget>;
@@ -292,14 +296,34 @@ function compareScalarText(left: string, right: string): number {
   }
   return left.length - a - (right.length - b);
 }
-function compareRanks(left: Rank, right: Rank, sort: CanonicalFilter['sort']) {
-  if (sort === 'type') {
-    if (left.kind === null && right.kind !== null) return -1;
-    if (right.kind === null && left.kind !== null) return 1;
-    const kind = compareScalarText(left.kind ?? '', right.kind ?? '');
+/** Match SQLite BINARY primary order across individually sorted partitions.
+ * Unknown dates always follow known dates; identity ties are ascending. */
+function compareRanks(left: Rank, right: Rank, filter: CanonicalFilter) {
+  const direction = filter.direction === 'desc' ? -1 : 1;
+  const identity = () => compareScalarText(left.id, right.id);
+  if (filter.sort === 'created') {
+    if (left.addedUtc == null && right.addedUtc != null) return 1;
+    if (right.addedUtc == null && left.addedUtc != null) return -1;
+    return direction * compareScalarText(left.addedUtc ?? '', right.addedUtc ?? '') || identity();
+  }
+  if (filter.sort === 'type') {
+    if (left.kind === null && right.kind !== null) return -direction;
+    if (right.kind === null && left.kind !== null) return direction;
+    const kind = direction * compareScalarText(left.kind ?? '', right.kind ?? '');
     if (kind) return kind;
   }
-  return compareScalarText(left.nameKey, right.nameKey) || compareScalarText(left.id, right.id);
+  return direction * compareScalarText(left.nameKey, right.nameKey) || identity();
+}
+
+/** Express the canonical ordering through the compatible outer family sort
+ * and the narrow nested date/direction extension. Exact keys and stamp remain
+ * caller-owned; this function only constructs the common query fields. */
+export function canonicalScryQuery(filter: CanonicalFilter): KnowledgeQuery {
+  return {
+    term: filter.term, sort: filter.sort === 'type' ? 'type' : 'name',
+    canonical: { field: filter.field, match: filter.match,
+      ...(filter.sort !== 'type' && { orderBy: filter.sort }), direction: filter.direction ?? 'asc' },
+  };
 }
 
 /** Exact filter and qualified membership agreement permits reuse of rank
@@ -328,9 +352,10 @@ export async function assembleScryRanks(reader: KnowledgeReader, members: Readon
   let batch: KnowledgeTarget[] = [];
   async function readBatch() {
     signal.throwIfAborted();
+    const query = canonicalScryQuery(filter);
     const page = await reader.search('entities', {
-      term: filter.term, sort: filter.sort, limit: 100,
-      canonical: { field: filter.field, match: filter.match, members: batch, rankOnly: true, consistency },
+      ...query, limit: 100,
+      canonical: { ...query.canonical!, members: batch, rankOnly: true, consistency },
     }, signal);
     signal.throwIfAborted();
     if (!page.consistency || (consistency && page.consistency !== consistency) || !page.ranks ||
@@ -366,7 +391,7 @@ export async function assembleScryRanks(reader: KnowledgeReader, members: Readon
         let takeLeft = b >= right.length;
         if (a < left.length && b < right.length) {
           comparisons++;
-          takeLeft = compareRanks(left[a], right[b], filter.sort) <= 0;
+          takeLeft = compareRanks(left[a], right[b], filter) <= 0;
         }
         merged.push(takeLeft ? left[a++] : right[b++]);
       }
@@ -388,10 +413,10 @@ export async function readScryRankPage(reader: KnowledgeReader, assembly: ScryRa
   if (!Number.isSafeInteger(offset) || offset < 0 || (ranks.length && offset >= ranks.length))
     throw Error('Invalid candidate page.');
   const keys = ranks.slice(offset, offset + pageSize);
-  if (!keys.length) return { rows: [], total: 0, unresolved, next: undefined, previous: undefined };
+  if (!keys.length) return { rows: [], total: 0, unresolved, consistency, next: undefined, previous: undefined };
+  const query = canonicalScryQuery(filter);
   const request: KnowledgeQuery = {
-    term: filter.term, sort: filter.sort, limit: pageSize,
-    canonical: { field: filter.field, match: filter.match, members: keys.map(rank => rank.target), consistency },
+    ...query, limit: pageSize, canonical: { ...query.canonical!, members: keys.map(rank => rank.target), consistency },
   };
   const page = await reader.search('entities', request, signal);
   signal.throwIfAborted();
@@ -399,7 +424,7 @@ export async function readScryRankPage(reader: KnowledgeReader, assembly: ScryRa
       page.rows.some((record, index) => entityReferenceKey(record.target) !== entityReferenceKey(keys[index].target)))
     throw Object.assign(Error('Entity results changed. Retry search.'), { code: 'changed' });
   return {
-    rows: page.rows, total: ranks.length, unresolved,
+    rows: page.rows, total: ranks.length, unresolved, consistency,
     previous: offset ? String(Math.max(0, offset - pageSize)) : undefined,
     next: offset + pageSize < ranks.length ? String(offset + pageSize) : undefined,
   };

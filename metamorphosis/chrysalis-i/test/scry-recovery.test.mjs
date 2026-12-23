@@ -352,3 +352,99 @@ test('wording cache eviction changes acquisition work without truncating discove
   lifetime.abort();
   assert.equal(demand.work().retainedBytes, 0);
 });
+
+/** Compare all globally merged IDs against an independent UTF-8/date oracle,
+ * with date/name distribution deliberately unrelated to partition position.
+ * SQLite canonical query is the physical owner for each rank and summary. */
+test('canonical name and insertion date order across all 2101 keys, both directions, ties and unknown', async t => {
+  const { assembleScryRanks, readScryRankPage, sameRankDemand } = await import('../mutable/providers/scry-link-text.mts');
+  const db = new Database(':memory:');
+  try {
+    db.exec(`CREATE TABLE Entity(guid TEXT PRIMARY KEY,name TEXT,nameKey TEXT,typename TEXT,
+      revision INTEGER,description TEXT,deletedUtc TEXT,createdUtc TEXT);
+      CREATE TABLE EntityAlias(guid TEXT,entityGuid TEXT,alias TEXT,aliasKey TEXT,origin TEXT);
+      CREATE INDEX IX_Entity_Created ON Entity(createdUtc);`);
+    const targets = new Map();
+    const names = ['a', '𐀀', 'Ｚ', '\ue000'];
+    const unknown = [null, '2024-01-01T24:00:00.000Z', '2023-02-29T00:00:00.000Z',
+      '2024-01-01T00:00:00Z', '2024-01-01T00:00:00.000+00:00', '2024-02-30T00:00:00.000Z'];
+    const insert = db.prepare('INSERT INTO Entity VALUES(?,?,?,?,?,?,NULL,?)');
+    const fixture = [];
+    db.transaction(() => {
+      for (let index = 0; index < 2101; index++) {
+        const id = `00000000-0000-0000-0000-${String(index + 1).padStart(12, '0')}`;
+        const target = cabinetKnowledgeTarget(cabinet, 'entities', id);
+        targets.set(entityReferenceKey(target), target);
+        const name = names[index % names.length], nameKey = name.normalize('NFKC').toLowerCase();
+        const addedUtc = index % 11 === 0 ? null : new Date(Date.UTC(2024, 0, 1 + ((index * 137) % 83))).toISOString();
+        const raw = addedUtc ?? unknown[Math.floor(index / 11) % unknown.length];
+        fixture.push({ id, nameKey, addedUtc });
+        insert.run(id, name, nameKey, 'Person', 0, 'description', raw);
+      }
+    })();
+    const stats = [];
+    let batches = 0, maxKeys = 0, maxBytes = 0, responseBytes = 0;
+    const reader = { async search(_family, query) {
+      const { canonical, ...rest } = query;
+      batches++;
+      maxKeys = Math.max(maxKeys, canonical.members.length);
+      maxBytes = Math.max(maxBytes, Buffer.byteLength(JSON.stringify(query)));
+      const page = canonicalEntityPage(db, { ...rest, ...canonical, sort: canonical.orderBy ?? rest.sort,
+        connection: 'date-rank-fixture', members: canonical.members.map(target => target.id) });
+      responseBytes += Buffer.byteLength(JSON.stringify(page));
+      return { ...page, ranks: page.ranks?.map(rank => ({ ...rank, target: cabinetKnowledgeTarget(cabinet, 'entities', rank.id) })),
+        rows: page.rows.map(row => ({ ...row, target: cabinetKnowledgeTarget(cabinet, 'entities', row.id) })) };
+    } };
+    const signal = new AbortController().signal;
+    const bytes = (a,b) => Buffer.compare(Buffer.from(a), Buffer.from(b));
+    for (const sort of ['name','created']) for (const direction of ['asc','desc']) {
+      const filter = { term: '', field: 'name', match: 'contains', sort, direction };
+      const multiplier = direction === 'asc' ? 1 : -1;
+      const expected = [...fixture].sort((left,right) => {
+        if (sort === 'created') {
+          if (left.addedUtc === null && right.addedUtc !== null) return 1;
+          if (right.addedUtc === null && left.addedUtc !== null) return -1;
+          return multiplier * bytes(left.addedUtc ?? '', right.addedUtc ?? '') || bytes(left.id,right.id);
+        }
+        return multiplier * bytes(left.nameKey,right.nameKey) || bytes(left.id,right.id);
+      });
+      batches = maxKeys = maxBytes = responseBytes = 0;
+      const start = performance.now();
+      const assembly = await assembleScryRanks(reader, targets, filter, signal);
+      const elapsed = performance.now() - start;
+      assert.deepEqual(assembly.ranks.map(row => row.id), expected.map(row => row.id));
+      assert.equal(batches, 22);
+      assert.equal(maxKeys, 100);
+      if (sort === 'created') assert.deepEqual(assembly.ranks.map(row => row.addedUtc), expected.map(row => row.addedUtc));
+      else assert.ok(assembly.ranks.every(row => !Object.hasOwn(row,'addedUtc')));
+      const first = await readScryRankPage(reader, assembly, 0, 20, signal);
+      const later = await readScryRankPage(reader, assembly, 2080, 20, signal);
+      assert.deepEqual(first.rows.map(r=>r.id), expected.slice(0,20).map(r=>r.id));
+      assert.deepEqual(later.rows.map(r=>r.id), expected.slice(2080,2100).map(r=>r.id));
+      assert.equal(await sameRankDemand(assembly, targets, {...filter,direction: direction==='asc'?'desc':'asc'}, signal), false);
+      const cabinetQuery = {...filter,connection:'cabinet-date',limit:20};
+      const cabinetFirst = canonicalEntityPage(db,cabinetQuery);
+      assert.deepEqual(cabinetFirst.rows.map(r=>r.id),expected.slice(0,20).map(r=>r.id));
+      assert.throws(()=>canonicalEntityPage(db,{...cabinetQuery,direction:direction==='asc'?'desc':'asc',after:cabinetFirst.next}),{code:'changed'});
+      assert.throws(()=>canonicalEntityPage(db,{...cabinetQuery,sort:sort==='name'?'created':'name',after:cabinetFirst.next}),{code:'changed'});
+      stats.push({sort,direction,elapsed,rankPartitions:assembly.work.partitions, comparisons:assembly.work.comparisons,maxKeys,maxBytes,responseBytes});
+    }
+    const filter = {term:'',field:'name',match:'contains',sort:'created',direction:'desc'};
+    const initial = await assembleScryRanks(reader,targets,filter,signal);
+    const stamp = initial.consistency;
+    // An independent commit changes SQL consistency even if it cannot change
+    // this partition's membership. No stale snapshot may admit consent.
+    db.prepare("UPDATE Entity SET description='changed' WHERE guid=?").run(fixture.at(-1).id);
+    assert.throws(()=>canonicalEntityPage(db,{...filter,members:[],rankOnly:true,limit:100,connection:'date-rank-fixture',consistency:stamp}),{code:'changed'});
+    await assert.rejects(readScryRankPage(reader,initial,0,20,signal),{code:'changed'});
+    let enteredPartitions=0;
+    const interruptedReader = {async search(family,query){
+      if(++enteredPartitions===2)
+        db.prepare("UPDATE Entity SET description='during rank assembly' WHERE guid=?").run(fixture.at(-1).id);
+      return reader.search(family,query);
+    }};
+    await assert.rejects(assembleScryRanks(interruptedReader,targets,filter,signal),{code:'changed'});
+    assert.equal(enteredPartitions,2);
+    t.diagnostic(JSON.stringify(stats));
+  } finally { db.close(); }
+});

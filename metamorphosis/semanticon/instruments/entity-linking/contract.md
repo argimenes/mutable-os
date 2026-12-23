@@ -1,6 +1,6 @@
 # Entity linking · governing contracts
 
-Candidate composition for IMP-I-004. The accepted references below govern their existing scopes. The approved LER requirement adds the specific live Linked Text capability, with the proposed local interpretation in [Algorithmica](behaviour.alg.md). The I-004 commission authorises the two retrieval/cache principle clarifications; exact materialisation was accepted at Human Approval II; final independent implementation acceptance remains pending.
+Accepted LER Recovery I-004 composition and ELW Refinement A Integration I materialisation for review. The accepted references below govern their existing scopes. The approved LER requirement adds the specific live Linked Text capability, with the proposed local interpretation in [Algorithmica](behaviour.alg.md). The I-004 commission authorises the two retrieval/cache principle clarifications; exact materialisation was accepted at Human Approval II; LER Recovery I implementation was accepted and consolidated. Refinement A acceptance is pending Human Approval III.
 
 | Authority | Consequence for this design |
 | --- | --- |
@@ -20,11 +20,11 @@ Prior stock search reads canonical Name and Alias with optional membership by ow
 
 Counterexample: a repeated mounted view of “he” and an unlinked “he” can appear to give three matches while there is only one authored extent. A UI showing three rows and successfully writing a link to a different source would still violate ownership and query independence. The distinguishing checks are authored Property/Segment identity, captured native source at exact revision, and one actual writer receipt for the intended original range.
 
-## Refinement A Integration I · proposed contract delta
+## Refinement A Integration I · approved and materialised contract delta
 
-[Design review](../../../verification/elw-refinement-a-integration-i/design-review.md) proposes five native exclusive control groups, distinct Name and Alias, independent sort/direction and canonical insertion date ordering with unknown last. All existing LER source, extent, qualified membership, cache, Graph and recovery obligations continue. Count and shortcut require actual complete settled observation, positive partial eligibility remains explicit; consent for a current nominated row adds a bounded exact-key SQL stamp check before native effect. Direct zero creation adds an empty-key stamp check after creator identification, with source/intent recheck; independently authored details creation retains separate explicit consent. This candidate is subject to Human Approval II and qualification.
+[Design review](../../../verification/elw-refinement-a-integration-i/design-review.md) proposes five native exclusive control groups, distinct Name and Alias, independent sort/direction and canonical insertion date ordering with unknown last. All existing LER source, extent, qualified membership, cache, Graph and recovery obligations continue. Count and shortcut require actual complete settled observation, positive partial eligibility remains explicit; consent for a current nominated row adds a bounded exact-key SQL stamp check before native effect. Direct zero creation adds an empty-key stamp check after creator identification, with source/intent recheck; independently authored details creation retains separate explicit consent. Candidate construction and qualification are authorised by [Human Approval II](../../../verification/elw-refinement-a-integration-i/approval-ii.smp); integration acceptance remains pending Human Approval III.
 
-For the proposed keyboard correction, native radio keyboard arrows select only a filter. Pointer filter activation or Enter on a focused radio returns Find Entity focus without nomination. Query or focused result-row Up/Down navigates and explicitly nominates; focus alone confers no nomination. Enter on the current nominee invokes ordinary Link at exact admission; Enter on another focused eligible row nominates only.
+For the keyboard correction, native radio keyboard arrows select only a filter. Pointer filter activation or Enter on a focused radio returns Find Entity focus without nomination. Query or focused result-row Up/Down navigates and explicitly nominates; focus alone confers no nomination. Enter on the current nominee invokes ordinary Link at exact admission; Enter on another focused eligible row nominates only.
 
 ## Glossary
 

@@ -837,7 +837,7 @@ footer {
 }
 /* Preserve action and field sizes. Give the candidates the remaining height
    inside the measured fit, with panel overflow for unusually tight states. */
-.scry-passage > :not(.scry-candidates) { flex-shrink: 0; }
+.scry-passage > :not(.scry-workspace) { flex-shrink: 0; }
 .scry-passage[data-hosted="true"] {
   position: static;
   height: 100%;
@@ -845,9 +845,47 @@ footer {
   border-radius: 0;
   box-shadow: none;
 }
-.scry-passage[data-hosted="true"] .scry-candidates { flex: 1 1 86px; max-height: none; align-content: start; }
+.scry-passage[data-hosted="true"] .scry-workspace { flex: 1 1 130px; }
 .scry-passage[data-hosted="true"] .scry-heading { display: none; }
-.scry-passage[data-compact="true"] .scry-candidates { min-height: 36px; }
+/* Result list is the independent scroll owner. Keep a complete short row and
+   nearby actions visible when the host's compact bounds permit. */
+.scry-passage .scry-source-region, .scry-passage .scry-search-region { display: grid; gap: 4px; min-width: 0; }
+.scry-passage .scry-query-heading { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 12px; }
+.scry-passage .scry-query-heading button { padding: 2px 4px; font-size: 12px; }
+.scry-passage .scry-boundary-disclosure summary { font-size: 11px; cursor: pointer; }
+.scry-passage .scry-choice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 3px;
+  border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; margin: 0; min-width: 0; max-width: 100%;
+}
+.scry-passage .scry-choice legend { font-size: 11px; float: left; padding: 0 3px 0 0; line-height: 1.5; }
+.scry-passage .scry-choice label { display: flex; align-items: center; gap: 3px; font-size: 12px; }
+.scry-passage .scry-choice input { width: auto; margin: 0; accent-color: var(--focus); }
+.scry-passage .scry-workspace {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); min-height: 120px;
+  gap: 9px; border-block-start: 1px solid var(--line); padding-block-start: 6px;
+}
+.scry-passage .scry-results { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; }
+.scry-passage .scry-results > :not(.scry-candidates) { flex-shrink: 0; }
+.scry-passage .scry-results .scry-candidates { flex: 1 1 auto; min-height: 74px; max-height: none; align-content: start; }
+.scry-passage .scry-inspector { min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 5px; border-inline-start: 1px solid var(--line); padding-inline-start: 8px; }
+.scry-passage .scry-inspector > * { flex-shrink: 0; }
+.scry-passage .scry-inspector .scry-coverage { overflow-wrap: anywhere; background: var(--paper, var(--surface)); padding: 5px; }
+.scry-passage .scry-paging { justify-content: flex-end; }
+.scry-passage > .scry-actions:last-child { justify-content: space-between; }
+.scry-passage[data-compact="true"] { gap: 4px; padding: 8px; }
+.scry-passage[data-compact="true"] .scry-choice { border: 0; padding: 0 2px; gap: 3px; }
+/* Stack the regions at their actual minimum content height. The outer
+   panel scrolls when needed; the list itself cannot spill into the inspector. */
+.scry-passage[data-compact="true"] .scry-workspace { display: flex; flex-direction: column; flex: 1 0 auto; min-height: 0; gap: 5px; }
+.scry-passage[data-compact="true"] .scry-results { flex: 1 0 auto; }
+.scry-passage[data-compact="true"] .scry-toolbar > button { padding: 2px 5px; font-size: 11px; }
+.scry-passage[data-compact="true"] .scry-inspector { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 4px; overflow: visible; flex: 0 0 auto; }
+.scry-passage[data-compact="true"] .scry-results .scry-candidates { flex: 0 0 86px; min-height: 86px; max-height: 86px; }
+/* Linked examples and date evidence add a line to a standard name row. */
+.scry-passage[data-compact="true"]:has(.scry-choice input:is([value="linked-text"],[value="created"]):checked) .scry-results .scry-candidates {
+  flex-basis: 110px; min-height: 110px; max-height: 110px;
+}
+.scry-passage[data-compact="true"] .scry-actions button { padding-block: 3px; }
 .scry-passage .scry-toolbar select { min-width: 0; max-width: 100%; }
 .scry-passage .scry-commandbar { align-items: center; }
 .scry-passage .scry-commandbar .scry-field { display: flex; align-items: center; gap: 7px; }
@@ -892,6 +930,6 @@ footer {
 .scry-passage :focus-visible { outline: 2px solid #7961a8; outline-offset: 1px; }
 .scry-passage .scry-actions { display: flex; flex-wrap: wrap; gap: 5px; }
 .scry-passage .scry-create, .scry-passage .scry-recovery:not(:empty) { display: grid; gap: 6px; }
-.scry-passage[data-drafting="true"] :is(.scry-candidates, .scry-paging, .scry-coverage) { display: none; }
+.scry-passage[data-drafting="true"] .scry-workspace { display: none; }
 .scry-passage button:disabled { opacity: .55; cursor: default; }
 .scry-passage .scry-confirm:not(:disabled) { background: #e9e1f4; border: 1px solid #9a83ba; border-radius: 6px; }

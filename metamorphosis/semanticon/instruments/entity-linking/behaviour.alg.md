@@ -33,7 +33,8 @@ type QueryIntent = {
   scope: "cabinet" | "live"
   field: "name" | "linked-text" | "alias" | "name-or-alias"
   match: "contains" | "exact"
-  order: "name" | "type"
+  sort: "name" | "created" | "type"  // type remains an independently compatible provider capability
+  direction: "asc" | "desc"
   after?: Cursor
 }
 type ExtentExample = {
@@ -204,9 +205,9 @@ operation readRankedPage(assembly: RankAssembly, position, current interest)
   deliver observed canonical total, unresolved, native omissions, page and actual coverage
 ~~~
 
-User sees “Reading Opened Document references…”, then “Matching linked wording…” (where applicable), then “Ordering observed Entities…” with observed progress only. No complete result/total/global order until native traversal and partition assembly are settled. With actual native omissions, final rank sequence and count are complete only over observed eligible keys and clearly partial in scope. An unavailable Graph partition or changed stamp cannot establish a global order; show unavailable/changed with Retry rather than nominal complete partial page. Exact local zero is complete only for a complete eligible native observation. Cabinet nonblank Name/Alias use existing canonical paging. Cabinet Linked Text stays disabled; blank Cabinet idle. Blank Opened Document browses all admitted membership with no 2,000-key refusal, and no claim of linked-text matches. All live canonical fields use finite explicit collective membership demand with bounded physical transport, preserving canonical predicate/order including Name/Kind and next/previous. User can cancel/dismiss during acquisition.
+User sees “Reading Opened Document references…”, then “Matching linked wording…” (where applicable), then “Ordering observed Entities…” with observed progress only. No complete result/total/global order until native traversal and partition assembly are settled. With actual native omissions, final rank sequence and count are complete only over observed eligible keys and clearly partial in scope. An unavailable Graph partition or changed stamp cannot establish a global order; show unavailable/changed with Retry rather than nominal complete partial page. Exact local zero is complete only for a complete eligible native observation. Cabinet nonblank Name/Alias use existing canonical paging. Cabinet Linked Text stays disabled; blank Cabinet idle. Blank Opened Document browses all admitted membership with no 2,000-key refusal, and no claim of linked-text matches. All live canonical fields use finite explicit collective membership demand with bounded physical transport, preserving canonical predicate/order including name/date, independent direction and next/previous. User can cancel/dismiss during acquisition.
 
-Canonical rank projection and consistency are the small additive changes proposed in [Knowledge Algorithmica](../../persistence/knowledge/behaviour.alg.md#demand-scoped-collective-membership-and-projection-ler-i-004-candidate). Every partition has at most 100 explicit IDs: use existing membership query and bound work via key-addressed join/index lookup before sort, no Cabinet-wide scan. Qualification checks actual plan and visited rows. Request bytes scale with at most 100 four-field qualified UUID keys (~15 KB plus envelope); responses rank only exact type, nameKey and target of at most 100, variable key lengths charged. Page summary projection at most 20; existing canonical matching form behavior preserved. No full Graph records per member, no N separate single-ID calls. One rank per observed active matching Entity is required to establish global count/order; retain only keys and rank fields until current demand retires, discard partition temporary arrays after merge. Incremental merge of disjoint sorted runs (bounded steps, O(N log batches) comparisons, O(N) current rank state, allow measured temporary arrays). Compare UTF-8 SQLite BINARY bytes including supplementary characters, nullable kind before text, GUID tie, not JavaScript locale order. Existing canonical query bound to connection and SQL revision for consistency across batches/page actual reads. Changes may cause retry (including independent SQL writes under coarse stamp); native cache remains valid. No automatic infinite retry loop on churn.
+Canonical rank projection and consistency are the small additive changes proposed in [Knowledge Algorithmica](../../persistence/knowledge/behaviour.alg.md#demand-scoped-collective-membership-and-projection-ler-i-004-candidate). Every partition has at most 100 explicit IDs: use existing membership query and bound work via key-addressed join/index lookup before sort, no Cabinet-wide scan. Qualification checks actual plan and visited rows. Request bytes scale with at most 100 four-field qualified UUID keys (~15 KB plus envelope); responses rank exact type, nameKey and target of at most 100, plus canonical UTC or unknown in date mode only, variable key lengths charged. Page summary projection at most 20; existing canonical matching form behavior preserved. No full Graph records per member, no N separate single-ID calls. One rank per observed active matching Entity is required to establish global count/order; retain only keys and rank fields until current demand retires, discard partition temporary arrays after merge. Incremental merge of disjoint sorted runs (bounded steps, O(N log batches) comparisons, O(N) current rank state, allow measured temporary arrays). Compare UTF-8 SQLite BINARY bytes including supplementary characters, nullable kind according to legacy direction, known dates before unknown in either direction, stable ascending GUID tie, not JavaScript locale order. Existing canonical query bound to connection and SQL revision for consistency across batches/page actual reads. Changes may cause retry (including independent SQL writes under coarse stamp); native cache remains valid. No automatic infinite retry loop on churn.
 
 Reuse rank assembly if exact matched key set, canonical filter and order agree and current eligibility remains, e.g. Linked Text query changes wording but matches identical Entities. Native matched counts/examples still recompute independently. New query/change cancels its prior request, retains only current assembly; Graph known affected Entity change invalidates membership result, including previously unresolved keys, and clears Linked Text nomination before refresh. Only relevant keys of explicit membership affect current rank notice handling; broad Cabinet searches retain stock family behavior. Coarse SQL consistency can still reject next requested page even after irrelevant change, transparently re-rank on current Retry; no refresh of native observation or independent field cache. Graph Gateway's existing shared coalescing and resolved-field cache serve independently eligible exact resolution consumers, including LER and current authoring confirmation; summary/rank projection has different truth and fields and does not create a general competing field cache.
 
@@ -220,8 +221,7 @@ operation beginQuery(query: QueryIntent)
   for live: acquire or share live membership and optional descriptors/matching
   assemble rank result for explicit current live membership or matches
   deliver only current eligible page after request/source/grant checks
-  clear Linked Text nomination on page, refresh or Retry; existing Name/Alias
-    selection may survive current canonical paging under existing exact effect checks
+  clear result nomination on all incompatible page, refresh or Retry transitions
   known changed eligibility clears affected nomination
 
 operation nominateCandidate(currentRow)
@@ -237,12 +237,17 @@ operation linkCapturedTarget(action: "link" | "complete", explicitCurrentConsent
   resolve current canonical Entity through existing resolveAuthoringEntity
   recheck source, grant, nomination and intent
   if complete and preferred wording changed: preview again and require fresh consent
+  for a search-row nominee: read new singleton rank-only observation at settled SQL stamp
+  require same current result, key, source and intent before native effect
   submitNativeOperation(captured owner, captured revision, captured origin, NativeOperation)
   direct preserves original wording; complete is one replaceAndAnnotate receipt
   acknowledge actual changed receipt and eligible focus; retire window
   refusal preserves truthful outcome
 
-operation createAndLink(explicitDraft)
+operation createAndLink(explicitDraftOrCompleteScopedZero)
+  for direct scoped zero: capture settled valid query, source and intent; identify creator
+    require same Cabinet; read new empty rank-only observation at settled stamp if present
+    require same settlement, eligible source and intention before submission
   use existing scoped creator and immutable operation identity/recovery
   actual canonical creation independently committed, refused or unconfirmed
   link only if current eligible captured target, else created-only outcome
@@ -269,9 +274,9 @@ Actual exact wording retention is keyed by qualified Block/scalar range within o
 
 No new per-author-keystroke acquisition, layout recalculation, serialisation, file scan, implicit Save or Graph mutation. Work counters and source correspondence in the [final review](../../../verification/ler-recovery-i/final-design-review.md) and [amended plan](../../../verification/ler-recovery-i/final-qualification-plan.md).
 
-## Refinement A Integration I · proposed Algorithmica delta
+## Refinement A Integration I · approved and materialised Algorithmica delta
 
-See the [source-grounded algorithms and timeline](../../../verification/elw-refinement-a-integration-i/design-review.md#algorithmica-and-ownership-walkthrough) for the exact proposed current/proposed pathways, not yet implemented. Extend QueryIntent with effective sort (name, created, existing type capability) and independent direction, carry SQL stamp to settled observation, bind reuse/continuation to both options and clear nomination on changed intent. Date rank projects only canonical insertion UTC or unknown; merge ordered exact-member runs using unknown-last in both directions and ascending GUID ties. Summary acquisition follows exact global visible keys. On explicit effect, exact canonical identity read then one bounded singleton rank check at captured stamp, followed by synchronous native source/intent recheck. Complete zero direct creation checks an empty exact member observation at the settled stamp, or obtains a stamp if native empty membership required no Graph read, and uses the existing immutable recovery operation. Preserve native demand/cancellation, normalization and receipt owners.
+See the [source-grounded algorithms and timeline](../../../verification/elw-refinement-a-integration-i/design-review.md#algorithmica-and-ownership-walkthrough) for the approved pathways, materialised in the current candidate. Extend QueryIntent with effective sort (name, created, existing type capability) and independent direction, carry SQL stamp to settled observation, bind reuse/continuation to both options and clear nomination on changed intent. Date rank projects only canonical insertion UTC or unknown; merge ordered exact-member runs using unknown-last in both directions and ascending GUID ties. Summary acquisition follows exact global visible keys. On explicit effect, exact canonical identity read then one bounded singleton rank check at captured stamp, followed by synchronous native source/intent recheck. Complete zero direct creation checks an empty exact member observation at the settled stamp, or obtains a stamp if native empty membership required no Graph read, and uses the existing immutable recovery operation. Preserve native demand/cancellation, normalization and receipt owners.
 
 Keyboard routing uses the active focus owner within the ELW. From query focus, arrow navigation retains query focus; from a candidate button, arrows advance focus and nominate the adjacent eligible row in the current page. Enter in the query or on the nominated row invokes the explicit ordinary Link; another focused row receives nomination only. Pointer filter selection or radio Enter hands focus back to the query, while native radio arrows remain within the filter. Navigation touches at most the current displayed page and issues no additional Knowledge read.
 

@@ -43,6 +43,10 @@ export function createGraphGateway(transport, current, participationFrom, allowM
     start(context) {
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
       const shared = createSharedKnowledgeReads(lifetime);
+      // Monotone consent observation identity within this gateway lifetime.
+      // Each explicit zero/one-key fence must start its own owner request even
+      // when an equivalent earlier request is still being delivered.
+      let consentObservation = 0;
       const acquire = createCabinetKnowledgeAccess(transport, current, () => participationFrom(context), {
         lifetime, beforeNotice: invalidateAffectedReads, readEntityObservations: readEligibleEntityFields,
         onReadUnavailable: activation => withdrawEntityObservations(activation.signal),
@@ -292,9 +296,13 @@ export function createGraphGateway(transport, current, participationFrom, allowM
             if ((canonical?.rankOnly || canonical?.consistency !== undefined) &&
                 (!Array.isArray(canonical.members) || canonical.members.length > 100))
               throw Error('Expected one bounded canonical member partition');
+            if (canonical?.consent !== undefined && (canonical.consent !== true || family !== 'entities' ||
+                !canonical.rankOnly || !Array.isArray(canonical.members) || canonical.members.length > 1))
+              throw Error('Consent observation requires at most one exact member');
             const page = structuredClone(query);
             return readShared({
-              method: 'search', family, args: worker => [family, page, worker], keyArgs: page,
+              method: 'search', family, args: worker => [family, page, worker],
+              keyArgs: page.canonical?.consent ? [page, ++consentObservation] : page,
               // A bounded exact-member partition cannot gain unrelated Entity keys.
               ids: family === 'entities' && (page.canonical?.rankOnly || page.canonical?.consistency !== undefined) &&
                 Array.isArray(page.canonical.members) ? affectedIds(page.canonical.members) : undefined,

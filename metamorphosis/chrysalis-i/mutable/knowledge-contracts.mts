@@ -66,6 +66,7 @@ export interface KnowledgeRecord {
   nameProtected?: boolean;
   /** Rich description edits require the corresponding semantic editor. */
   descriptionProtected?: boolean;
+  /** Canonical local insertion UTC in date-ordered search, null when unknown. Absent in other projections. */ addedUtc?: string | null;
   /** Name shown by record search and the local mention catalogue. */ name: string;
   /** Optional kind as reported by the source graph. */ type?: string;
   /** Alternative names for entity search. */ aliases?: readonly string[];
@@ -93,6 +94,9 @@ export interface KnowledgeQuery {
     field: 'name' | 'alias' | 'name-or-alias';
     /** Match the complete normalized key or a literal normalized substring. */
     match: 'exact' | 'contains';
+    /** Effective canonical sort dimension. Omission preserves the outer legacy family sort. */ orderBy?: 'name' | 'created';
+    /** Direction of primary sort keys. Identity tie and unknown-date partition remain ascending. */ direction?: 'asc' | 'desc';
+    /** Require a new owner observation for explicit consent, only for rank-only zero/one-member reads. */ consent?: true;
     /** Optional complete set of admitted local canonical member keys, before count and pagination. */
     members?: readonly KnowledgeTarget[];
     /** Host-issued cursor bound to this query, Graph connection and data revision. */
@@ -189,10 +193,10 @@ export interface KnowledgeReader {
     previous?: string;
     /** Number of constrained member identities without a current canonical Entity. */
     unresolved?: number;
-    /** Exact connection and SQL observation of a bounded member partition. */
+    /** Exact connection and SQL observation of a canonical page or member partition. */
     consistency?: string;
     /** Complete sort keys of one bounded explicitly addressed rank partition. */
-    ranks?: readonly { readonly id: string; readonly target: KnowledgeTarget; readonly nameKey: string; readonly kind: string | null }[];
+    ranks?: readonly { readonly id: string; readonly target: KnowledgeTarget; readonly nameKey: string; readonly kind: string | null; /** Date-mode canonical insertion UTC, or null for unknown. */ readonly addedUtc?: string | null }[];
     /** Detached records included in this requested page. */
     rows: readonly KnowledgeRecord[];
   }>;

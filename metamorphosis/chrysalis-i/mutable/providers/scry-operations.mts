@@ -45,14 +45,21 @@ export async function confirmScryMention(input: {
   target: KnowledgeTarget;
   signal: AbortSignal;
   current: () => boolean;
+  /** Explicit current candidate observation, when the nominee belongs to a search page. */
+  checkObservation?: () => Promise<void>;
   write: (target: KnowledgeTarget) => void;
 }) {
-  const { reader, target, signal, current, write } = input;
+  const { reader, target, signal, current, checkObservation, write } = input;
   signal.throwIfAborted();
   if (!current()) throw Error('The Link confirmation changed.');
   await resolveAuthoringEntity(reader, { id: target.id, cabinet: target.cabinet, target }, signal);
   signal.throwIfAborted();
   if (!current()) throw Error('The Link confirmation changed. Confirm the current choice.');
+  if (checkObservation) {
+    await checkObservation();
+    signal.throwIfAborted();
+    if (!current()) throw Error('The Link confirmation changed. Confirm the current choice.');
+  }
   write(target);
 }
 

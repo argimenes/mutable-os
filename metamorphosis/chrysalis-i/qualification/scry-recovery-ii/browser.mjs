@@ -54,6 +54,7 @@ async function seed() {
   let painter, archivist, botanist;
   const cabinetId = graph.cabinet;
   const largeTargets = [];
+  let orderFixture = [];
   try {
     painter = make('Leonardo', 'Person', 'Florentine painter and inventor');
     archivist = make('Leonardo', 'Person', 'Milanese archivist and witness');
@@ -71,16 +72,24 @@ async function seed() {
     if (run === 'large') {
       // Disposable qualification fixture only: create distinct canonical
       // records in one transaction before opening the actual host.
-      const insert = db.prepare('INSERT INTO Entity(guid,name,nameKey,typename) VALUES(?,?,?,?)');
+      const insert = db.prepare('INSERT INTO Entity(guid,name,nameKey,typename,createdUtc) VALUES(?,?,?,?,?)');
       db.transaction(() => {
         for (let index = 1; index <= 2101; index++) {
           const id = crypto.randomUUID();
           const name = 'Bulk entity ' + String(index).padStart(4, '0');
-          insert.run(id, name, name.toLowerCase(), 'Person');
+          const date = index % 13 === 0 ? null : new Date(Date.UTC(2024, 0, 1 + ((index * 137) % 83))).toISOString();
+          insert.run(id, name, name.toLowerCase(), 'Person', date);
           largeTargets.push({ cabinet: cabinetId, namespace: 'mutable/cabinet-knowledge@1', family: 'entities', id });
         }
       })();
     }
+    if (run === 'mature') {
+      const update = db.prepare('UPDATE Entity SET createdUtc=? WHERE guid=?');
+      const names = db.prepare("SELECT guid FROM Entity WHERE nameKey LIKE 'leonardo%' ORDER BY guid").all();
+      names.forEach((row,index) => update.run(index===0 ? null : index===1 ? '2024-01-01T24:00:00.000Z' :
+        new Date(Date.UTC(2024,0,1+((index*7)%11))).toISOString(),row.guid));
+    }
+    orderFixture = db.prepare("SELECT guid AS id,nameKey,createdUtc FROM Entity WHERE nameKey LIKE ?").all(run==='large'?'bulk entity%':'leonardo%');
   } finally { db.close(); }
 
   const repository = createResolver({ ...mediaServices(), storage: await localFolder(cabinet) });
@@ -91,11 +100,15 @@ async function seed() {
     kind: 'createProperty', owner: { kind: 'document' }, type: editionProperties.entityReference, value,
     segments: [{ block, anchor: { kind: 'range', start: 0, end: 'Correspondence'.length } }],
   }, edition.revision);
+  if (run === 'mature') edition.semantics.dispatch({
+    kind:'createProperty', owner:{kind:'document'},type:editionProperties.entityReference,value:botanist.target,
+    segments:['the painter','the donor'].map(wording=>({block,anchor:{kind:'range',start:scalarGap(prose,prose.indexOf(wording)),end:scalarGap(prose,prose.indexOf(wording)+wording.length)}})),
+  },edition.revision);
   await edition.save();
   await peer.save();
   edition.close();
   peer.close();
-  return { block, peerBlock, painter, archivist, botanist, actor };
+  return { block, peerBlock, painter, archivist, botanist, actor, orderFixture };
 }
 
 /** Select one source extent by reconstructing actual browser direction on its
@@ -150,14 +163,27 @@ try {
       const body = request.postDataJSON();
       requests.push(body.op);
       if (body.op === 'knowledge-search' && body.query?.canonical?.members)
-        memberReads.push({ keys: body.query.canonical.members.length, bytes: Buffer.byteLength(request.postData() ?? ''), rankOnly: Boolean(body.query.canonical.rankOnly) });
+        memberReads.push({ keys: body.query.canonical.members.length, bytes: Buffer.byteLength(request.postData() ?? ''), rankOnly: Boolean(body.query.canonical.rankOnly), consent: Boolean(body.query.canonical.consent), sort: body.query.canonical.orderBy, direction: body.query.canonical.direction });
     }
   });
-  let creation;
+  let creation, consentGate;
   await page.route('**/file', async route => {
     const request = route.request();
     if (request.method() !== 'POST') return route.continue();
     const body = request.postDataJSON();
+    if (body.op === 'knowledge-search' && body.query?.canonical?.consent && consentGate) {
+      const gate = consentGate;
+      consentGate = undefined;
+      if (gate.beforeOwner) {
+        gate.entered();
+        await new Promise(resolve => { gate.release = resolve; });
+        return route.continue().catch(()=>undefined);
+      }
+      const response = await route.fetch();
+      gate.entered();
+      await new Promise(resolve => { gate.release = resolve; });
+      return route.fulfill({response}).catch(()=>undefined);
+    }
     if (body.op === 'knowledge-write' && creation) {
       const response = await route.fetch();
       creation(await response.json());
@@ -170,7 +196,7 @@ try {
   const bundleLines = (await readFile(bundle, 'utf8')).split('\n');
   const headerLine = bundleLines.findIndex(line => line.includes('const traversal = lease.semantics.openHeaderTraversal(type, revision)'));
   assert.ok(headerLine > 0);
-  await page.addInitScript(() => { window.scryHeaderPasses = 0; });
+  await page.addInitScript(() => { window.scryHeaderPasses = 0; window.scryWordingPasses = 0; });
   const debuggerSession = await context.newCDPSession(page);
   await debuggerSession.send('Debugger.enable');
   // Same non-pausing conditional breakpoint seam as the residency witness.
@@ -181,6 +207,12 @@ try {
     condition: '(globalThis.scryHeaderPasses++, false)',
   });
 
+  const wordingLine = bundleLines.findIndex(line => line.includes('async function matchWording('));
+  assert.ok(wordingLine > 0);
+  await debuggerSession.send('Debugger.setBreakpointByUrl', {
+    lineNumber: wordingLine + 1, url: new URL('/app.js', url).href,
+    condition: '(globalThis.scryWordingPasses++, false)',
+  });
   await page.goto(url);
   const flint = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Flint$/ }) });
   const tree = name => flint.locator('.tree button').filter({ hasText: name });
@@ -196,6 +228,7 @@ try {
     }).observe(node, { childList: true });
   });
   const query = scry.getByRole('searchbox', { name: 'Find Entity' });
+  const radio = label => scry.getByRole('radio', { name: label, exact: true });
   const button = (label, scope = scry) => scope.getByRole('button', { name: label, exact: true });
   const candidate = label => scry.getByRole('button').filter({ hasText: label }).first();
   await tree(filename).click();
@@ -207,12 +240,29 @@ try {
     await menu.getByRole('menuitem', { name: 'Link to Entity…', exact: true }).click();
     await scry.waitFor();
     assert.equal(await scry.locator('.scry-source').textContent(), label);
-    await query.evaluate(node => node.focus());
     return selected;
   }
   async function cancel() {
     await button('Cancel').click();
     await scry.waitFor({ state: 'hidden' });
+  }
+  // Record real conservative SQL stamp refusals and require a fresh explicit
+  // selection and confirmation. A retry is an observed outcome, not a pass of
+  // the original gesture. No automated product write is introduced.
+  const consentRetries = [];
+  async function linkAndObserve(label) {
+    const nominated = scry.locator('.scry-candidate[aria-pressed="true"]');
+    const key = await nominated.first().getAttribute('data-id');
+    const success = notice.getByText(label, { exact: true });
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await button('Link').click();
+      const linked = await Promise.race([scry.waitFor({state:'hidden'}).then(()=>true), button('Retry search').waitFor().then(()=>false)]);
+      if (linked) { await success.waitFor(); return; }
+      consentRetries.push({label, attempt: attempt+1, outcome: await scry.locator('.scry-outcome').textContent()});
+      await button('Retry search').click();
+      await scry.locator('.scry-candidate[data-id="' + key + '"]').click();
+    }
+    assert.fail('Consent retry did not settle');
   }
   async function save() {
     const before = await page.evaluate(() => window.scrySaveReceipts);
@@ -249,6 +299,54 @@ try {
     } finally { database.close(); }
   }
 
+  /** Compare actual visible result IDs against a fixture oracle for scalar
+   * UTF-8 ordering and canonical ISO insertion order. */
+  function orderOracle(sort, descending) {
+    const validDate = value => {
+      if (!value) return null;
+      const date = new Date(value);
+      return Number.isFinite(+date) && date.toISOString() === value ? value : null;
+    };
+    const compare = (a,b) => Buffer.compare(Buffer.from(a),Buffer.from(b));
+    return [...fixture.orderFixture].sort((left,right) => {
+      const a = sort === 'created' ? validDate(left.createdUtc) : left.nameKey;
+      const b = sort === 'created' ? validDate(right.createdUtc) : right.nameKey;
+      if (a===null && b!==null) return 1;
+      if (b===null && a!==null) return -1;
+      return (descending?-1:1)*compare(a??'',b??'') || compare(left.id,right.id);
+    }).map(row=>row.id);
+  }
+  const visibleIds = () => scry.locator('.scry-candidate').evaluateAll(rows=>rows.map(row=>row.dataset.id));
+  const pageRetries = [];
+  async function verifyTwoPages(sort, descending, count) {
+    const expected = orderOracle(sort,descending);
+    async function waitIds(ids) {
+      return page.waitForFunction(expectedIds => {
+        const rows = [...document.querySelectorAll('.scry-candidate')].map(row=>row.dataset.id);
+        if (rows.join()===expectedIds.join()) return 'page';
+        const retry = [...document.querySelectorAll('.scry-paging button')].find(button=>button.textContent==='Retry search');
+        return retry && !retry.hidden && !retry.parentElement.hidden ? 'retry' : false;
+      },ids).then(handle=>handle.jsonValue());
+    }
+    for(let attempt=0;attempt<3;attempt++){
+      const first = await waitIds(expected.slice(0,20));
+      if(first==='page'){
+        assert.deepEqual(await visibleIds(),expected.slice(0,20));
+        await button('Next page').click();
+        const second = await waitIds(expected.slice(20,40));
+        if(second==='page'){
+          assert.deepEqual(await visibleIds(),expected.slice(20,40));
+          assert.ok((await scry.locator('.scry-coverage[role=status]').textContent()).includes(String(count)));
+          await button('Previous page').click();
+          if(await waitIds(expected.slice(0,20))==='page') return;
+        }
+      }
+      pageRetries.push({sort,descending,attempt:attempt+1});
+      await button('Retry search').click();
+    }
+    assert.fail('Changed page did not settle after explicit retry');
+  }
+
   if (run === 'toolbar') {
     const link = button('Link to Entity…', flint);
     const beforeRefusal = requests.length;
@@ -263,8 +361,7 @@ try {
     await query.fill('Leonardo');
     await candidate('Florentine painter and inventor').click();
     await screenshot('toolbar-entity-link.png');
-    await button('Link').click();
-    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await linkAndObserve('Passage linked to Leonardo');
     await scry.waitFor({ state: 'hidden' });
     await button('Undo', flint).click();
     assert.ok(!references(await save()).some(mark => mark.value.id === fixture.painter.id));
@@ -291,24 +388,35 @@ try {
   if (run === 'large') {
     await open('the painter');
     const started = performance.now();
-    await scry.getByLabel('Scope').selectOption('live');
+    await radio('Opened Document').click();
     await query.fill('');
-    await scry.getByText('2101 Opened Document Entities', { exact: false }).waitFor();
+    await scry.getByText('2101 entities found in the Opened Document', { exact: false }).waitFor();
     await candidate('Bulk entity 0001').waitFor();
     await button('Next page').click();
     await candidate('Bulk entity 0021').waitFor();
     await button('Previous page').click();
     await candidate('Bulk entity 0001').waitFor();
     const blankMs = performance.now() - started;
-    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
-    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    assert.equal(await page.evaluate(()=>window.scryWordingPasses),0);
+    await radio('Linked Text').click();
+    await radio('Exact').click();
     await query.fill('Correspondence');
-    await scry.getByText('2101 Opened Document matches', { exact: false }).waitFor();
+    await scry.getByText('2101 matching entities found in the Opened Document', { exact: false }).waitFor();
+    const orderPhases = [];
+    for (const [dimension, label] of [['name','By name'],['created','By date added']]) {
+      await radio(label).click();
+      for (const [descending,direction] of [[false,'Ascending'],[true,'Descending']]) {
+        const start = performance.now(), before = memberReads.length;
+        await radio(direction).click();
+        await verifyTwoPages(dimension,descending,2101);
+        orderPhases.push({dimension,direction,elapsedMs:performance.now()-start,requests:memberReads.length-before});
+      }
+    }
     assert.ok(memberReads.every(read => read.keys <= 100));
     assert.equal(await page.evaluate(() => window.scryHeaderPasses), 1);
     results.large = { blankMs, total: 2101, physicalRequests: memberReads.length,
       maxMembers: Math.max(...memberReads.map(read => read.keys)),
-      maxBytes: Math.max(...memberReads.map(read => read.bytes)), nativeAcquisitions: 1 };
+      maxBytes: Math.max(...memberReads.map(read => read.bytes)), nativeAcquisitions: 1, blankWordingAcquisitions: 0, orderPhases };
     await screenshot('large-live-membership.png');
     await cancel();
   }
@@ -330,8 +438,7 @@ try {
     assert.equal(requests.filter(op => op === 'knowledge-search').length, beforeBlank);
     await query.fill('Leonardo');
     await candidate('Florentine painter and inventor').click();
-    await button('Link').click();
-    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await linkAndObserve('Passage linked to Leonardo');
     await scry.waitFor({ state: 'hidden' });
     assert.deepEqual(await readFile(file), before);
     // Actual editor insertion inside the linked native range, before Save.
@@ -341,9 +448,9 @@ try {
     await page.keyboard.insertText('X');
     assert.ok((await source.textContent()).includes('hXe waited'));
     await open('the painter');
-    await scry.getByLabel('Scope').selectOption('live');
-    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
-    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await radio('Opened Document').click();
+    await radio('Linked Text').click();
+    await radio('Exact').click();
     await query.fill('hXe');
     await candidate('Florentine painter and inventor').waitFor();
     assert.deepEqual(await readFile(file), before);
@@ -359,25 +466,26 @@ try {
     assert.equal(await scry.locator('.scry-source').textContent(), 'he');
     await query.fill('Leonardo');
     await candidate('Milanese archivist and witness').click();
-    await button('Link').click();
-    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await linkAndObserve('Passage linked to Leonardo');
     await scry.waitFor({ state: 'hidden' });
     await open('the painter');
-    await scry.getByLabel('Scope').selectOption('live');
-    const fields = await scry.getByLabel('Field', { exact: true }).locator('option').evaluateAll(options => options.map(option => option.value));
+    await radio('Opened Document').click();
+    const fields = await scry.getByRole('group', { name: 'Field', exact: true }).getByRole('radio').evaluateAll(options => options.map(option => option.value));
     assert.ok(fields.includes('linked-text'), 'Linked Text field is missing after a successful actual Name Link');
-    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
-    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await radio('Linked Text').click();
+    await radio('Exact').click();
     await query.fill('the witness');
-    await scry.getByText('0 Opened Document matches', { exact: false }).waitFor();
+    await scry.getByText('0 matching entities found in the Opened Document', { exact: false }).waitFor();
     await query.fill('he');
     await candidate('Florentine painter and inventor').waitFor();
     await candidate('Milanese archivist and witness').waitFor();
-    await scry.getByText('2 Opened Document matches', { exact: false }).waitFor();
+    await scry.getByText('2 matching entities found in the Opened Document', { exact: false }).waitFor();
     assert.equal(await scry.locator('.scry-source').textContent(), 'the painter');
-    await scry.getByLabel('Scope').selectOption('cabinet');
+    const beforeUnavailable = requests.filter(op=>op==='knowledge-search').length;
+    await radio('Cabinet').click();
     await scry.getByText(/Linked Text is available in Opened Document/).waitFor();
-    await scry.getByLabel('Scope').selectOption('live');
+    assert.equal(requests.filter(op=>op==='knowledge-search').length,beforeUnavailable);
+    await radio('Opened Document').click();
     await candidate('Florentine painter and inventor').waitFor();
     await screenshot('linked-text-wide.png');
     await page.setViewportSize({ width: 550, height: 680 });
@@ -389,8 +497,7 @@ try {
     await page.setViewportSize({ width: 1440, height: 950 });
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await candidate('Florentine painter and inventor').click();
-    await button('Link').click();
-    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await linkAndObserve('Passage linked to Leonardo');
     await scry.waitFor({ state: 'hidden' });
     assert.equal(await source.textContent(), prose);
     const saved = await save();
@@ -409,16 +516,206 @@ try {
     await page.waitForFunction(count => document.querySelectorAll('.folio:not([hidden]) [data-block] .flow').length >= count, 2);
     assert.ok(await occurrences.count() >= 2);
     await open('the painter');
-    await scry.getByLabel('Scope').selectOption('live');
-    await scry.getByLabel('Field', { exact: true }).selectOption('linked-text');
-    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await radio('Opened Document').click();
+    await radio('Linked Text').click();
+    await radio('Exact').click();
     await query.fill('he');
-    await scry.getByText('2 Opened Document matches', { exact: false }).waitFor();
+    await scry.getByText('2 matching entities found in the Opened Document', { exact: false }).waitFor();
     assert.equal(await scry.getByText('Linked Text · 1 matching range', { exact: true }).count(), 2);
     await cancel();
     results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
-  if (run !== '2' && run !== 'linked' && run !== 'large' && run !== 'toolbar') {
+  if (run === 'mature') {
+    const searchCount = () => requests.filter(op=>op==='knowledge-search').length;
+    const writeCount = () => requests.filter(op=>op==='knowledge-write').length;
+    const nominee = scry.locator('.scry-candidate[aria-pressed="true"]');
+    const candidateRows = scry.locator('.scry-candidate');
+    await open('the painter');
+    await query.fill('Leonardo');
+    await scry.getByText('22 matching entities found in the Cabinet', {exact:false}).waitFor();
+    const defaults = await scry.locator('.scry-choice').evaluateAll(groups=>groups.map(group=>({
+      name:group.querySelector('legend').textContent, values:[...group.querySelectorAll('label')].map(label=>label.textContent),
+      checked:group.querySelector('input:checked').parentElement.textContent,
+    })));
+    assert.deepEqual(defaults.map(group=>group.checked),['Cabinet','Name','Contains','By name','Ascending']);
+    await screenshot('mature-defaults.png');
+    for (const [dimension,label] of [['name','By name'],['created','By date added']]) {
+      await radio(label).click();
+      for (const [descending,direction] of [[false,'Ascending'],[true,'Descending']]) {
+        await radio(direction).click();
+        await verifyTwoPages(dimension,descending,22);
+      }
+    }
+    await radio('By date added').click();
+    await button('Next page').click();
+    await scry.getByText('Date added unknown',{exact:true}).first().waitFor();
+    await screenshot('mature-date-unknown.png');
+    await button('Previous page').click();
+    await radio('By name').click();
+    await radio('Ascending').click();
+    await page.waitForFunction(()=>document.activeElement?.getAttribute('type')==='search');
+    await candidateRows.nth(19).waitFor();
+    const beforeNavigation = searchCount(), beforeWrites = writeCount();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await nominee.getAttribute('data-id'),await candidateRows.first().getAttribute('data-id'));
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await nominee.getAttribute('data-id'),await candidateRows.nth(1).getAttribute('data-id'));
+    await candidateRows.nth(4).focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await nominee.getAttribute('data-id'),await candidateRows.nth(5).getAttribute('data-id'));
+    assert.equal(await candidateRows.nth(5).evaluate(row=>row===document.activeElement),true);
+    await candidateRows.nth(3).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await nominee.getAttribute('data-id'),await candidateRows.nth(3).getAttribute('data-id'));
+    assert.equal(searchCount(),beforeNavigation); assert.equal(writeCount(),beforeWrites);
+    await radio('Ascending').focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await radio('Descending').isChecked(),true);
+    assert.equal(await nominee.count(),0);
+    await page.keyboard.press('Enter');
+    assert.equal(await query.evaluate(row=>row===document.activeElement),true);
+    await query.press('Enter');
+    assert.equal(await nominee.count(),0);
+    assert.equal(writeCount(),beforeWrites);
+    // A fresh in-flight singleton response must not use a changed gesture.
+    await candidateRows.first().click();
+    const held = {entered:undefined,release:undefined,beforeOwner:false};
+    const arrival = new Promise(resolve=>{held.entered=resolve;});
+    consentGate=held;
+    await button('Link').click();
+    await arrival;
+    await query.fill('No such target for held consent');
+    held.release();
+    await scry.getByText('0 matching entities found in the Cabinet',{exact:false}).waitFor();
+    assert.equal(await scry.isVisible(),true);
+    assert.equal(writeCount(),beforeWrites);
+    // A direct shortcut whose owner observation has not started must reject
+    // a newer unrelated store mutation. Fixture-only write is independent
+    // from the captured native source.
+    const zeroGate={entered:undefined,release:undefined,beforeOwner:true};
+    const zeroArrival = new Promise(resolve=>{zeroGate.entered=resolve;});
+    consentGate=zeroGate;
+    await query.press('Enter');
+    await zeroArrival;
+    const changedDb=new Database(join(cabinet,'.mutable','mutable.db'));
+    try { changedDb.prepare('UPDATE Entity SET description=? WHERE guid=?').run('Independent observation',fixture.botanist.id); }
+    finally{changedDb.close();}
+    zeroGate.release();
+    await button('Retry search').waitFor();
+    assert.equal(writeCount(),beforeWrites);
+    await button('Retry search').click();
+    await scry.getByText('0 matching entities found in the Cabinet',{exact:false}).waitFor();
+    // Actual direct creation, distinct name and original source.
+    await query.fill('Unrecorded preferred name');
+    await scry.getByText('0 matching entities found in the Cabinet',{exact:false}).waitFor();
+    await screenshot('mature-direct-create.png');
+    await query.press('Enter');
+    await notice.getByText('Entity created and passage linked',{exact:true}).waitFor();
+    await scry.waitFor({state:'hidden'});
+    assert.equal(writeCount(),beforeWrites+1);
+    await open('the collector');
+    await radio('Opened Document').click();
+    await radio('Linked Text').click();
+    await radio('Exact').click();
+    await query.fill('never linked words');
+    await scry.getByText(/Observed 0 matching entities/).waitFor();
+    assert.equal(await scry.getByRole('button',{name:/Create “/}).count(),0);
+    await query.press('Enter');
+    assert.equal(writeCount(),beforeWrites+1);
+    await query.fill('the painter');
+    await candidate('Unrecorded preferred name').waitFor();
+    await scry.getByText(/Observed 1 matching entity/).waitFor();
+    await candidate('Unrecorded preferred name').click();
+    assert.equal(await button('Link').isEnabled(),true);
+    await screenshot('mature-linked-partial.png');
+    await cancel();
+    // Exercise both approved Enter routes on real native source writes.
+    for (const rowFocus of [false,true]) {
+      await open('the reader');
+      await query.fill('Leonardo');
+      await candidateRows.first().waitFor();
+      await query.press('ArrowDown');
+      const key = await nominee.getAttribute('data-id');
+      const label = await nominee.locator('strong').first().textContent();
+      for (let attempt=0;attempt<3;attempt++) {
+        if(rowFocus) await nominee.focus();
+        else await query.focus();
+        await page.keyboard.press('Enter');
+        const linked=await Promise.race([scry.waitFor({state:'hidden'}).then(()=>true),button('Retry search').waitFor().then(()=>false)]);
+        if(linked) {await notice.getByText('Passage linked to '+label,{exact:true}).waitFor();break;}
+        consentRetries.push({label:'Keyboard Link '+label,attempt:attempt+1,outcome:await scry.locator('.scry-outcome').textContent()});
+        await button('Retry search').click();
+        await scry.locator('.scry-candidate[data-id="'+key+'"]').click();
+      }
+      assert.equal(await scry.isVisible(),false);
+      await button('Undo',flint).click();
+    }
+    // Independent form: multiline description, name Enter submits; query
+    // and native selected wording remain independent.
+    await open('the donor');
+    await button('Create with details…').click();
+    await scry.getByLabel('Preferred name').fill('Independently authored name');
+    const description=scry.getByLabel('Description (optional)');
+    await description.fill('one'); await description.press('Enter'); await description.press('2');
+    assert.equal(await description.inputValue(),'one\n2');
+    await scry.getByLabel('Preferred name').press('Enter');
+    await notice.getByText('Entity created and passage linked',{exact:true}).waitFor();
+    assert.equal(writeCount(),beforeWrites+2);
+    await button('Undo',flint).click(); await button('Redo',flint).click();
+    const matureSaved = await save();
+    assert.equal(references(matureSaved).length,3, 'No native effect from superseded/partial gestures or undone keyboard links');
+    // Empty native membership has no prior Graph stamp. The direct gesture
+    // acquires one empty-member owner observation and then explicitly creates.
+    await tree('Peer.ink').click();
+    const peer = flow(fixture.peerBlock);
+    await peer.filter({hasText:'unrelated passage'}).waitFor();
+    await open('unrelated passage',peer);
+    await radio('Opened Document').click();
+    await radio('Linked Text').click();
+    await query.fill('New peer entity');
+    await scry.getByText('0 matching entities found in the Opened Document',{exact:false}).waitFor();
+    await query.press('Enter');
+    await notice.getByText('Entity created and passage linked',{exact:true}).waitFor();
+    await scry.waitFor({state:'hidden'});
+    assert.equal(writeCount(),beforeWrites+3);
+    await open('separate edition',peer);
+    await radio('Opened Document').click();
+    await radio('Linked Text').click();
+    await query.fill('unrelated passage');
+    await candidate('New peer entity').waitFor();
+    await cancel();
+    await tree(filename).click();
+    await source.filter({hasText:'The archivist'}).waitFor();
+    await page.setViewportSize({width:550,height:680});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await open('The archivist');
+    await query.fill('Leonardo');
+    await candidateRows.first().scrollIntoViewIfNeeded();
+    await candidateRows.first().click();
+    const compactBox=await scry.boundingBox(), listBox=await scry.locator('.scry-candidates').boundingBox();
+    const rowBox=await candidateRows.first().boundingBox(), linkBox=await button('Link').boundingBox();
+    const inspectorBox=await scry.locator('.scry-inspector').boundingBox();
+    await screenshot('mature-compact.png');
+    assert.ok(rowBox.y>=listBox.y-1 && rowBox.y+rowBox.height<=listBox.y+listBox.height+1);
+    assert.ok(linkBox.y+linkBox.height<=compactBox.y+compactBox.height+1);
+    assert.ok(listBox.y+listBox.height<=inspectorBox.y+1);
+    // Traverse real DOM focus from the first candidate through the list and
+    // inspector to the Link action. Focus alone must preserve the nominee.
+    const originalNominee=await nominee.getAttribute('data-id');
+    let detailsReached=false, linkReached=false, tabSteps=0;
+    for(;tabSteps<30;tabSteps++){
+      await page.keyboard.press('Tab');
+      if(await button('Details').evaluate(control=>control===document.activeElement)) detailsReached=true;
+      if(await button('Link').evaluate(control=>control===document.activeElement)){linkReached=true;break;}
+    }
+    assert.equal(detailsReached,true); assert.equal(linkReached,true);
+    assert.equal(await nominee.getAttribute('data-id'),originalNominee);
+    await cancel();
+    results.mature={defaults,globalOrder:true,queryAndRowNavigation:true,navigationSearchRequests:0,
+      radioKeyboard:true,heldConsentRetired:true,unrelatedMutationRefused:true,staleWrites:0,
+      directCreation:true,liveEmptyDirectCreation:true,queryEnterLink:true,rowEnterLink:true,partialZeroRefused:true,partialPositive:true,optionalDetails:true,compact:{compactBox,listBox,rowBox,linkBox,detailsReached,linkReached,tabSteps}};
+  }
+  if (run !== '2' && run !== 'linked' && run !== 'large' && run !== 'toolbar' && run !== 'mature') {
     const beforeClosed = requests.length;
     await select(source, 'the witness');
     await page.keyboard.press('End');
@@ -441,23 +738,22 @@ try {
     await button('Resume Follow').click();
     assert.equal(await query.inputValue(), 'Cafe\u0301 noir');
     await query.fill('Leonardo');
-    await scry.getByText('22 Cabinet matches').waitFor();
+    await scry.getByText('22 matching entities found in the Cabinet', { exact: false }).waitFor();
     await button('Next page').click();
     await candidate('folio 20').waitFor();
     await button('Previous page').click();
     await candidate('Florentine painter and inventor').waitFor();
-    await scry.getByLabel('Field', { exact: true }).selectOption('alias');
-    await scry.getByLabel('Match', { exact: true }).selectOption('exact');
+    await radio('Alias').click();
+    await radio('Exact').click();
     await query.fill('LE\u0301ONARD');
     await candidate('Alias (imported): Léonard').waitFor();
-    await query.press('Enter');
+    await query.press('ArrowDown');
     assert.equal(await scry.getByRole('button', { name: 'Link', exact: true }).isEnabled(), true);
     assert.equal(await source.textContent(), prose);
     await button('Details').click();
     await scry.getByRole('button', { name: 'Close Details' }).waitFor();
     await button('Close Details').click();
-    await button('Link').click();
-    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await linkAndObserve('Passage linked to Leonardo');
     const pinned = await save();
     assert.equal(references(pinned).length, 1);
     const savedToken = createHash('sha256').update(await readFile(file)).digest('hex');
@@ -466,16 +762,15 @@ try {
     await open('the donor');
     await query.fill('Botanist');
     await candidate('Botanist').click();
-    await button('Link').click();
-    await notice.getByText('Passage linked to Botanist', { exact: true }).waitFor();
+    await linkAndObserve('Passage linked to Botanist');
     assert.equal(references(JSON.parse(await readFile(file, 'utf8'))).length, 1);
     await open('the painter');
-    await scry.getByLabel('Scope').selectOption('live');
+    await radio('Opened Document').click();
     await query.fill('');
-    await scry.getByText('2 Opened Document Entities', { exact: false }).waitFor();
+    await scry.getByText('2 entities found in the Opened Document', { exact: false }).waitFor();
     assert.equal(await page.evaluate(() => window.scryHeaderPasses), 1);
     assert.deepEqual(await indexedMembers(pinned.owner, savedToken), [fixture.painter.id]);
-    await scry.getByLabel('Order').selectOption('type');
+    await radio('By date added').click();
     await candidate('Botanist').waitFor();
     assert.equal(await page.evaluate(() => window.scryHeaderPasses), 1);
     await screenshot('live-scope.png');
@@ -495,6 +790,13 @@ try {
     await scry.getByText('Replace “the painter” with “Leonardo II”').waitFor();
     assert.ok((await source.textContent()).includes('mentions the painter.'));
     await screenshot('replacement-review.png');
+    await button('Complete and Link').click();
+    await button('Retry search').waitFor();
+    assert.ok((await source.textContent()).includes('mentions the painter.'));
+    await button('Retry search').click();
+    await candidate('Florentine painter and inventor').click();
+    await button('Review Completion…').click();
+    await scry.getByText('Replace “the painter” with “Leonardo II”').waitFor();
     await button('Complete and Link').click();
     await notice.getByText('Passage linked to Leonardo II', { exact: true }).waitFor();
     assert.ok((await source.textContent()).includes('mentions Leonardo II.'));
@@ -519,10 +821,10 @@ try {
       liveMembers: 2, pinnedSavedMembers: 1, savedToken, liveObservationPasses: 1, closedKnowledgeRequests: 0 };
   }
 
-  if (run !== '1' && run !== 'linked' && run !== 'large' && run !== 'toolbar') {
+  if (run !== '1' && run !== 'linked' && run !== 'large' && run !== 'toolbar' && run !== 'mature') {
     const wrapped = await open('the donor and the recipient together across a long sentence that wraps in this edition.');
     assert.ok(wrapped.lines > 1);
-    await scry.getByText('0 Cabinet matches').waitFor();
+    await scry.getByText('0 matching entities found in the Cabinet').waitFor();
     const geometryReads = requests.filter(op => op.startsWith('knowledge-')).length;
     const pane = page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: /^Entity Linking Window$/ }) });
     await pane.waitFor();
@@ -557,7 +859,7 @@ try {
     // Phase I may have renamed the painter beyond the first canonical page.
     // The archivist is the exact Phase II nominee and exists in both fixtures.
     await candidate('Milanese archivist and witness').waitFor();
-    await query.press('Enter');
+    await query.press('ArrowDown');
     await scry.getByRole('button', { name: 'Link', exact: true }).waitFor();
     assert.equal(await source.textContent().then(text => text.includes('the donor and the recipient')), true);
     await button('Command Mode').click();
@@ -591,7 +893,7 @@ try {
     assert.equal(await source.evaluate(() => getSelection().toString()), 'the collector');
 
     await open('the collector');
-    await button('Create Entity…').click();
+    await button('Create with details…').click();
     await scry.getByLabel('Preferred name').fill('Retained recipient');
     const committed = new Promise(resolve => { creation = resolve; });
     await button('Create and Link').click();
@@ -625,6 +927,9 @@ try {
       receiptSurvivedSourceChange: true, freshLink: true, rejectedUnsafeMove: true,
       measuredSourceLines: wrapped.lines, extraGeometryKnowledgeRequests: 0 };
   }
+  results.consentRetries = consentRetries;
+  results.pageRetries = pageRetries;
+  results.memberReads = memberReads;
   assert.deepEqual(errors, []);
   results.pageErrors = errors;
   if (artifacts) await writeFile(join(artifacts, 'browser.json'), JSON.stringify(results, null, 2) + '\n');

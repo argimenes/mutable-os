@@ -264,3 +264,46 @@ test('bounded canonical rank delivery ignores unrelated commit and retires affec
   release.resolve(page);
   await expired;
 });
+
+/** Consent rank requests must begin a fresh physical retrieval after their
+ * initiating gesture, even while byte-identical older work waits for delivery. */
+test('explicit consent does not join a pending equal singleton or empty rank request', async t => {
+  const activation = { root: 'consent-test', signal: new AbortController().signal };
+  const cabinet = '00000000-0000-0000-0000-000000000010';
+  const target = cabinetKnowledgeTarget(cabinet,'entities','00000000-0000-0000-0000-000000000001');
+  const calls = [];
+  const entered = [Promise.withResolvers(),Promise.withResolvers(),Promise.withResolvers(),Promise.withResolvers()];
+  const transport = {
+    signal: new AbortController().signal,
+    observeKnowledge() { return () => {}; },
+    async call(op) {
+      if (op === 'knowledge-acquire') return {ticket:'reader',cabinet,noticeSequence:0};
+      if (op === 'knowledge-release') return;
+      assert.equal(op,'knowledge-search');
+      const index = calls.length;
+      const response = Promise.withResolvers();
+      calls.push(response);
+      entered[index].resolve();
+      return response.promise;
+    },
+  };
+  const host = createApplicationHost();
+  host.register(createGraphGateway(transport,()=>activation,()=>undefined,()=>true));
+  let context;
+  host.register({key:'consent-reader',title:'Consent reader',start(ctx){context=ctx;return {};}});
+  await host.startServices(); await host.launch('consent-reader');
+  t.after(()=>host.shutdown());
+  const reader = context.service(graphRead);
+  for (const members of [[target],[]]) {
+    const query = {term:'',limit:100,canonical:{field:'name',match:'contains',members,rankOnly:true,consent:true}};
+    const index = calls.length;
+    const earlier = reader.search('entities',query);
+    await entered[index].promise;
+    const later = reader.search('entities',query);
+    await Promise.race([entered[index+1].promise, new Promise((_,reject)=>setTimeout(()=>reject(Error('Consent joined older physical work')),1000))]);
+    calls[index+1].resolve({rows:[],ranks:[],total:0,consistency:'new observation'});
+    calls[index].resolve({rows:[],ranks:[],total:0,consistency:'earlier observation'});
+    assert.equal((await later).consistency,'new observation');
+    assert.equal((await earlier).consistency,'earlier observation');
+  }
+});
