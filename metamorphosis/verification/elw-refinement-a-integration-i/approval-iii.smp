@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+  id="ELW-A-INTEGRATION-I-ApprovalIII" protocol="Semanticate-IV-draft"
+  from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+  inResponseTo="ELW-A-INTEGRATION-I-001-ImplementationReturn" phase="human-approval-iii">
+  <semanticate:authority>23 December 2026 Brisbane. Asked the Human Architect whether, after authorial play and independent architectural review, they gave Human Approval III to executable b1349e6f7f7e54e254acbd8632e3c0cd5e00d581 and published evidence revision b4d9e02f51e4029b6f6cc37dc5744cf554174fcf, including the disclosed conservative SQL-stamp retries and compact placement limits, and authorised consolidation into semantica-chrysalis. The Human Architect replied “Approve Human Approval III and authorised consolidation”. The reply is recorded verbatim as given.</semanticate:authority>
+  <semanticate:baseline role="approved-executable" revision="b1349e6f7f7e54e254acbd8632e3c0cd5e00d581"/>
+  <semanticate:baseline role="approved-evidence" revision="b4d9e02f51e4029b6f6cc37dc5744cf554174fcf" branch="review/elw-refinement-a-integration-i"/>
+  <semanticate:baseline role="prior-integration" revision="1b50cea3401fd99d38d89cec07e7754276cfe559" branch="semantica-chrysalis"/>
+  <semanticate:record>The Human Architect separately acknowledged the established reason the Linked Text radio is disabled in Cabinet scope: “Understood.” Their approval conveys acceptance of the scoped live mature ELW and authorised consolidation. Cabinet-wide saved Linked Text remains separately governed. Physical Mac Control-click remains a manual authorial check as disclosed.</semanticate:record>
+  <semanticate:record>Preserve the exact approved executable and evidence, all held branches, currently running original and corrected historical specimens and both integrated authorial play hosts. Publish approved integration by fast-forward to semantica-chrysalis with the acceptance and roadmap correspondence. Stable main retains separate promotion authority.</semanticate:record>
+  <!-- Glossary: ../../ontology/glossary.md#term-revision, #term-qualification. -->
+</semanticate:response>

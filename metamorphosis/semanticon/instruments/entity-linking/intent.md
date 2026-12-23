@@ -1,6 +1,6 @@
 # Entity linking · live linked wording
 
-LER Recovery I-004 accepted and consolidated. ELW Refinement A Integration I is approved for construction and qualification at Human Approval II and submitted for Human Approval III. The [approved requirements](../../../verification/ler-recovery-i/requirements-acceptance.md) establish the scope. The [contract](contract.md), [Algorithmica](behaviour.alg.md), [Semantex](presentation.stx) and [scenarios](scenarios.md) together describe its governing meaning and candidate realisation.
+LER Recovery I-004 accepted and consolidated. ELW Refinement A Integration I is approved for construction and qualification at Human Approval II and accepted at Human Approval III. The [approved requirements](../../../verification/ler-recovery-i/requirements-acceptance.md) establish the scope. The [contract](contract.md), [Algorithmica](behaviour.alg.md), [Semantex](presentation.stx) and [scenarios](scenarios.md) together describe its governing meaning and candidate realisation.
 
 An author may select “he”, search Name “Leonardo”, nominate Leonardo da Vinci, then Link the selected native wording. At a fresh invocation in that Document, Linked Text “he” can discover the same qualified Entity from its actual authored reference, including unsaved edits. The new selected passage remains the destination of the next deliberate action. Distinct Entities linked using identical wording remain independent candidates, even if their preferred names coincide.
 
