@@ -104,7 +104,7 @@ async function seed() {
     kind:'createProperty', owner:{kind:'document'},type:editionProperties.entityReference,value:botanist.target,
     segments:['the painter','the donor'].map(wording=>({block,anchor:{kind:'range',start:scalarGap(prose,prose.indexOf(wording)),end:scalarGap(prose,prose.indexOf(wording)+wording.length)}})),
   },edition.revision);
-  if(run==='linked'){
+  if(run==='linked'||run==='mature'){
     const wording='unrelated passage';
     peer.semantics.dispatch({kind:'createProperty',owner:{kind:'document'},type:editionProperties.entityReference,value:archivist.target,
       segments:[{block:peerBlock,anchor:{kind:'range',start:scalarGap(peerText,peerText.indexOf(wording)),end:scalarGap(peerText,peerText.indexOf(wording)+wording.length)}}]},peer.revision);
@@ -561,6 +561,15 @@ try {
     await scry.getByText(/Saved Correspondence.ink · Document/).waitFor();
     await screenshot('cabinet-linked-details.png');
     await button('Close Details').click();
+    // Deliberately change independent canonical observation while the exact
+    // saved-row consent request has not reached its owner. No stale Link.
+    const savedGate={entered:undefined,release:undefined,beforeOwner:true};
+    const savedArrival=new Promise(resolve=>{savedGate.entered=resolve;});consentGate=savedGate;
+    await button('Link').click();await savedArrival;
+    const independentDb=new Database(join(cabinet,'.mutable','mutable.db'));
+    try{independentDb.prepare('UPDATE Entity SET description=? WHERE guid=?').run('Changed independent canonical observation',fixture.botanist.id);}finally{independentDb.close();}
+    savedGate.release();await button('Retry search').waitFor();assert.equal(await scry.isVisible(),true);
+    await button('Retry search').click();await candidate('Florentine painter and inventor').click();
     await linkAndObserve('Passage linked to Leonardo');
     await scry.waitFor({state:'hidden'});
     await button('Undo',flint).click();
@@ -585,7 +594,7 @@ try {
     await scry.getByText('2 matching entities found in the Opened Document', { exact: false }).waitFor();
     assert.equal(await scry.getByText('Linked Text · 1 matching range', { exact: true }).count(), 2);
     await cancel();
-    results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedClosedDocument:true, savedSearchMs, savedExplicitLink:true, savedCompleteZeroCreation:true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
+    results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedClosedDocument:true, savedSearchMs, savedExplicitLink:true, savedChangedCanonicalConsentRefused:true, savedCompleteZeroCreation:true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
   if (run === 'mature') {
     const searchCount = () => requests.filter(op=>op==='knowledge-search').length;
@@ -710,7 +719,10 @@ try {
     await scry.getByText(/Observed 0 matching Entities · 0 matching saved ranges · Partial coverage/).waitFor();
     assert.equal(await scry.getByRole('button',{name:/Create “/}).count(),0);
     await query.press('Enter');assert.equal(writeCount(),beforeWrites+1);
-    await cancel();
+    await query.fill('unrelated passage');
+    await scry.getByText(/Observed 1 matching Entity · 1 matching saved range · Partial coverage/).waitFor();
+    await candidate('Milanese archivist and witness').click();assert.equal(await button('Link').isEnabled(),true);
+    await linkAndObserve('Passage linked to Leonardo');await scry.waitFor({state:'hidden'});await button('Undo',flint).click();
     // Exercise both approved Enter routes on real native source writes.
     for (const rowFocus of [false,true]) {
       await open('the reader');
