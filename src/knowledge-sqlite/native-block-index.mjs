@@ -5,6 +5,8 @@
  * [Block](../../metamorphosis/ontology/glossary.md#concept-block) — a constituent keyed by Document and local ID.
  * [Token](../../metamorphosis/ontology/glossary.md#term-token) — exact saved byte identity, recorded on the complete head.
  */
+import { applyLinkedExtentDelta } from './native-linked-extent.mjs';
+
 export const nativeProjectionProfile = 1;
 
 /** Fetch the addressable head, including migration-17 sources that need backfill. */
@@ -42,7 +44,7 @@ export function readNativeBlockParts(db, document, block, text, postings) {
 export function commitNativeDocumentDelta(db, plan, check) {
   const transaction = db.transaction(() => {
     check();
-    const { head, previous, blocks, marks, relations } = plan;
+    const { head, previous, blocks, marks, relations, linked } = plan;
     const document = head.document;
     const prior = readNativeDocumentHead(db, document);
     if (prior?.generation !== previous?.generation || prior?.profile !== previous?.profile || prior?.path !== previous?.path)
@@ -52,11 +54,12 @@ export function commitNativeDocumentDelta(db, plan, check) {
     if (other) throw Error('Competing native Document at this binding');
     if (prior?.generation === head.generation && prior.profile === head.profile) return { writes: 0 };
 
-    db.prepare(`INSERT INTO NativeStandoffSource(document,path,generation,title,rangeOmissions,root,revision,profile,wireSchema)
-      VALUES (@document,@path,@generation,@title,@rangeOmissions,@root,@revision,@profile,@wireSchema)
+    db.prepare(`INSERT INTO NativeStandoffSource(document,path,generation,title,rangeOmissions,root,revision,profile,wireSchema,linkedTextProfile,linkedTextOmissions)
+      VALUES (@document,@path,@generation,@title,@rangeOmissions,@root,@revision,@profile,@wireSchema,@linkedTextProfile,@linkedTextOmissions)
       ON CONFLICT(document) DO UPDATE SET path=excluded.path,generation=excluded.generation,
         title=excluded.title,rangeOmissions=excluded.rangeOmissions,root=excluded.root,
-        revision=excluded.revision,profile=excluded.profile,wireSchema=excluded.wireSchema`).run(head);
+        revision=excluded.revision,profile=excluded.profile,wireSchema=excluded.wireSchema,
+        linkedTextProfile=excluded.linkedTextProfile,linkedTextOmissions=excluded.linkedTextOmissions`).run(head);
     let writes = 1, ftsWrites = 0, blockWrites = 0;
     const removeBlock = db.prepare('DELETE FROM NativeBlock WHERE document=? AND block=?');
     for (const removed of blocks.remove) {
@@ -109,9 +112,11 @@ export function commitNativeDocumentDelta(db, plan, check) {
         sourceBlock=excluded.sourceBlock,placement=excluded.placement`);
     for (const id of relations.remove) removeRelation.run(document, id);
     for (const row of relations.write) writeRelation.run({ ...row, document });
+    const linkedWrites = applyLinkedExtentDelta(db, document, linked);
     check();
     return {
-      writes: writes + marks.remove.length + marks.write.length + relations.remove.length + relations.write.length,
+      linkedWrites,
+      writes: linkedWrites + writes + marks.remove.length + marks.write.length + relations.remove.length + relations.write.length,
       ftsWrites, blockWrites, changedBlocks: blocks.write.map(({ row }) => row.block),
       markWrites: marks.remove.length + marks.write.length,
     };

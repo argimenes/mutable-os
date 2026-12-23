@@ -8,6 +8,7 @@ import type { KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../knowl
 import { el, observeKnowledgeCommits, report } from '../ui.mjs';
 import type { ScryEdgeMotion, ScryPassage, ScrySource } from './scry-source.mts';
 import { assembleScryRanks, canonicalScryQuery, readScryRankPage, sameRankDemand, type CanonicalFilter, type LinkedGroup, type LiveLinkedTextDemand, type ScryRankAssembly } from './scry-link-text.mts';
+import { SavedLinkedDemand, type SavedEvidenceGroup } from './scry-saved-linked-text.mts';
 import type { installScryInputProvider, ScryMode } from './scry-input.mts';
 import { placeScryPanel, type ScryWindowAccess } from './scry-window.mts';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
@@ -32,6 +33,7 @@ interface ScrySettledObservation {
   /** Durable Cabinet qualification from the admitted Knowledge reader. */ readonly cabinet: string;
   /** Actual query scope, independent of the selected source wording. */ readonly scope: 'cabinet' | 'live';
   /** SQL connection/revision stamp; absent only if empty native demand did not require Graph. */ readonly consistency?: string;
+  /** Current saved native observation, independent of canonical stamp. */ readonly saved?: SavedLinkedDemand;
   /** True only when distinct eligible coverage is complete and applicable. */ readonly complete: boolean;
   /** Observed distinct canonical count; absent when the provider cannot establish it. */ readonly total?: number;
 }
@@ -85,6 +87,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   /** Exact qualified member demand of the current Graph acquisition, once native matching settles. */
   let activeRankMembers: ReadonlyMap<string, KnowledgeTarget> | undefined;
   let linkedGroups: ReadonlyMap<string, LinkedGroup> | undefined;
+  /** One saved predicate demand and visible actual source examples. */
+  let savedDemand: SavedLinkedDemand | undefined;
+  let savedGroups: ReadonlyMap<string,SavedEvidenceGroup> | undefined;
+  function retireSavedDemand() {savedDemand?.retire();savedDemand=undefined;savedGroups=undefined;}
+  signal.addEventListener('abort',retireSavedDemand,{once:true});
   function retireLiveDemand() {
     liveScope?.abort();
     liveScope = undefined;
@@ -112,6 +119,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   let intent = {};
   /** Exists only during one creator dispatch; cancels pre-dispatch admission when its gesture expires. */
   let pendingCreationAdmission: AbortController | undefined;
+  /** Exact ID submitted by this explicit creator gesture, until its receipt/link settles. */
+  let pendingCreatedId: string | undefined;
   let chosen: KnowledgeTarget | undefined;
   let chosenLabel = '';
   let busy = false;
@@ -122,6 +131,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const replaceIntent = () => {
     pendingCreationAdmission?.abort();
     pendingCreationAdmission = undefined;
+    pendingCreatedId = undefined;
     intent = {};
   };
   const message = (text: string) => { if (!signal.aborted) outcome.textContent = text; };
@@ -209,8 +219,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   }
   const scope = choices('Scope', [['cabinet','Cabinet'],['live','Opened Document']]);
   const matchField = choices('Field', [['name','Name'],['linked-text','Linked Text'],['alias','Alias']]);
-  matchField.controls[1].disabled = true;
-  matchField.controls[1].title = 'Linked Text is available in Opened Document';
+  matchField.controls[1].disabled = !knowledge.savedLinkedText;
+  matchField.controls[1].title = knowledge.savedLinkedText ? '' : 'Linked Text is available in Opened Document';
   matchField.controls[1].parentElement!.title = matchField.controls[1].title;
   matchField.controls[1].setAttribute('aria-description', matchField.controls[1].title);
   const match = choices('Match', [['contains','Contains'],['exact','Exact']]);
@@ -252,7 +262,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   for (const control of [scope.group, matchField.group, match.group, sort.group, order.group]) {
     control.addEventListener('change', () => {
       if (control === scope.group) {
-        matchField.controls[1].disabled = scope.value !== 'live';
+        matchField.controls[1].disabled = scope.value !== 'live' && !knowledge.savedLinkedText;
         if (scope.value !== 'live') retireLiveDemand();
       }
       search(true);
@@ -367,7 +377,14 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
 
   /** Resolve the current query. A live native demand can outlast one query,
    * while every presentation result and Graph page belongs to its own request. */
-  function search(intentChanged: boolean, after?: string) {
+  function withdrawSavedObservation(preserveCreation = false) {
+    if(scope.value!=='cabinet'||matchField.value!=='linked-text')return;
+    pagingRequest?.abort();savedDemand?.invalidate();savedGroups=undefined;settlement=undefined;displayedRows=[];
+    if(!preserveCreation)nominate(undefined);
+    list.replaceChildren();previousCursor=nextCursor=undefined;loading=false;
+    coverage.textContent='Saved Linked Text changed · Retry search';retrySearch.hidden=false;renderActions();
+  }
+  function search(intentChanged: boolean, after?: string, coalesce=false) {
     if (signal.aborted || composingQuery) return;
     settlement = undefined;
     activeRankMembers = undefined;
@@ -376,6 +393,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     const term = query.value;
     const browse = isLive && !term.trim();
     const linkedExact = match.value === 'exact';
+    const savedLinked=!isLive&&linked;
+    if(!savedLinked||savedDemand?.term!==term||savedDemand?.exact!==linkedExact)retireSavedDemand();
     if (intentChanged || after || (chosen && !recoveryTarget)) {
       if (intentChanged) message('');
       nominate(undefined);
@@ -389,16 +408,16 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     loading = false;
     previousCursor = nextCursor = undefined;
     retrySearch.hidden = true;
-    if (!validQuery(term) || (!isLive && (linked || !term.trim()))) {
+    if (!validQuery(term) || (!isLive && ((linked && !knowledge.savedLinkedText) || !term.trim()))) {
       displayedRows = []; list.replaceChildren();
       coverage.textContent = !validQuery(term) ? 'Search unavailable. Enter valid wording of at most 1000 code units.' : linked
-        ? 'Linked Text is available in Opened Document. Choose that scope or another field.'
+        ? (knowledge.savedLinkedText ? 'Enter words to search saved linked wording.' : 'Linked Text is available in Opened Document. Choose that scope or another field.')
         : 'Enter words to search Cabinet Entities.';
       renderActions();
       return;
     }
     loading = true;
-    coverage.textContent = isLive ? 'Reading Opened Document references…' : 'Searching Cabinet Entities…';
+    coverage.textContent = isLive ? 'Reading Opened Document references…' : savedLinked ? 'Searching saved linked wording…' : 'Searching Cabinet Entities…';
     const field = matchField.value === 'alias' ? 'alias' : 'name';
     const filter: CanonicalFilter = {
       term: linked || browse ? '' : term,
@@ -409,6 +428,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     };
     renderActions();
     void (async () => {
+      if(savedLinked&&coalesce)await new Promise<void>(resolve=>{
+        const done=()=>{clearTimeout(timer);interest.removeEventListener('abort',done);resolve();};
+        const timer=setTimeout(done,120);interest.addEventListener('abort',done,{once:true});
+      });
+      interest.throwIfAborted();
       source.requireSource();
       const identity = cabinet ?? await knowledge.referenceCabinet?.(interest);
       interest.throwIfAborted();
@@ -416,6 +440,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       if (!identity) throw Error('Canonical Cabinet unavailable.');
       let unsupported = 0;
       let groups: ReadonlyMap<string, LinkedGroup> | undefined;
+      let savedExtentCount: number|undefined;
+      let nativeComplete=true;
       let page;
       if (isLive) {
         if (!liveDemand) {
@@ -444,6 +470,20 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
         source.requireSource();
         liveRank = rank;
         page = await readScryRankPage(knowledge, rank, after === undefined ? 0 : Number(after), pageSize, interest);
+      } else if(savedLinked) {
+        const reader=knowledge.savedLinkedText;
+        if(!reader)throw Error('Saved Linked Text unavailable');
+        const demand=savedDemand??=new SavedLinkedDemand(reader,term,linkedExact,()=>withdrawSavedObservation());
+        const observed=await demand.match(knowledge,filter,interest);
+        interest.throwIfAborted();source.requireSource();
+        coverage.textContent='Ordering observed Entities…';
+        activeRankMembers=observed.members;
+        page=await readScryRankPage(knowledge,observed.rank,after===undefined?0:Number(after),pageSize,interest);
+        const examples=await demand.examples(page.rows.map(row=>row.target!),interest);
+        interest.throwIfAborted();savedGroups=examples;
+        savedExtentCount=observed.extentCount;
+        nativeComplete=demand.coverage?.state==='complete';
+        unsupported=demand.coverage?.omittedReferences??0;
       } else {
         const canonical = canonicalScryQuery(filter);
         page = await knowledge.search('entities', { ...canonical, limit: pageSize,
@@ -456,15 +496,20 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       previousCursor = page.previous;
       nextCursor = page.next;
       const unavailable = unsupported + (page.unresolved ?? 0);
-      const complete = unavailable === 0 && page.total !== undefined && page.unresolved !== undefined;
+      const complete = nativeComplete && unavailable === 0 && page.total !== undefined && page.unresolved !== undefined;
       settlement = { filter, term, cabinet: identity, scope: isLive ? 'live' : 'cabinet',
-        consistency: page.consistency, complete, total: page.total };
+        consistency: page.consistency, complete, total: page.total, ...(savedLinked&&{saved:savedDemand}) };
       const location = isLive ? 'the Opened Document' : 'the Cabinet';
       const total = page.total ?? page.rows.length;
       const noun = browse ? (total === 1 ? 'entity' : 'entities')
         : (total === 1 ? 'matching entity' : 'matching entities');
       coverage.textContent = complete ? `${total} ${noun} found in ${location}`
         : `Observed ${total} ${noun} in ${location} · Partial or unknown coverage (${unsupported} unsupported or unread references; ${page.unresolved ?? 0} unresolved Entities)`;
+      if(savedLinked){
+        const native=savedDemand?.coverage;
+        coverage.textContent=`${complete?'':'Observed '}${total} matching ${total===1?'Entity':'Entities'} · ${savedExtentCount??0} matching saved ${(savedExtentCount??0)===1?'range':'ranges'}`;
+        if(!complete)coverage.textContent+=` · Partial coverage (${native?.withheldHeads??0} withheld sources; ${unsupported} unsupported references; ${page.unresolved??0} unresolved Entities${native?.moreUnknown?'; pending or unknown coverage':''})`;
+      }
       if (page.total !== undefined && page.rows.length < page.total)
         coverage.textContent += ` · Showing ${page.rows.length} of ${page.total}`;
       if (isLive) coverage.textContent += ' · Includes unsaved references';
@@ -482,6 +527,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       if (interest.aborted) return;
       if (error.code === 'changed') {
         liveRank = undefined;
+        if(savedLinked){savedDemand?.invalidate();savedGroups=undefined;}
         nominate(undefined);
 
       }
@@ -490,7 +536,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       displayedRows = [];
       list.replaceChildren();
       settlement = undefined;
-      coverage.textContent = error.code === 'changed' ? 'Entity results changed. Retry search.' : 'Search unavailable. ' + String(error.message ?? error);
+      coverage.textContent = error.code === 'changed' ? (savedLinked?'Saved Linked Text changed · Retry search':'Entity results changed. Retry search.') : 'Search unavailable. ' + String(error.message ?? error);
       retrySearch.hidden = false;
     }).finally(() => {
       if (pagingRequest !== request || signal.aborted) return;
@@ -531,6 +577,14 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       row.append(el('span', 'scry-candidate-kind', `Linked Text · ${group.count} matching range${group.count === 1 ? '' : 's'}`));
       for (const example of group.examples) row.append(el('span', 'scry-description', example.wording + (example.clipped ? '…' : '')));
     }
+    const saved=key&&savedGroups?.get(key);
+    if(saved){
+      row.append(el('span','scry-candidate-kind',`Linked Text · ${saved.count} matching saved range${saved.count===1?'':'s'}`));
+      for(const example of saved.examples){
+        row.append(el('span','scry-description',example.wording+(example.clipped?'…':'')),
+          el('span','scry-candidate-kind',[example.extent.title,example.extent.binding].filter(Boolean).join(' · ')));
+      }
+    }
     return row;
   }
 
@@ -557,6 +611,12 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     interest.throwIfAborted();
     source.requireSource();
     if (intent !== gesture) return;
+    const observed=settlement;
+    if(observed?.saved){
+      try{await observed.saved.check(interest);}catch(error){refuseChangedObservation(error,observed);throw error;}
+    }
+    interest.throwIfAborted();source.requireSource();
+    if(intent!==gesture)return;
     if (purpose === 'replacement') {
       showPreview(record.name, target);
     } else {
@@ -578,6 +638,25 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
               if (intent === gesture) full.replaceWith(el('p', '', wording));
             });
             detailFields.push(full);
+          }
+        }
+      }
+      const saved=savedGroups?.get(entityReferenceKey(target)!);
+      if(saved&&savedDemand){
+        const demand=savedDemand;
+        for(const example of saved.examples){
+          const extent=example.extent;
+          detailFields.push(el('p','',`Saved ${extent.binding} · Document ${extent.owner} · scope ${extent.scope} · root ${extent.root} · generation ${extent.generation} · Property ${extent.property} · Segment ${extent.segment} · Block ${extent.block} · [${extent.start}, ${extent.end})`));
+          const wording=el('p','',example.wording+(example.clipped?'…':''));detailFields.push(wording);
+          if(example.nextStart!==undefined){
+            let nextStart=example.nextStart;
+            const more=button('Read more linked wording',async()=>{
+              let part;
+              try{part=await demand.example(target,extent,interest,nextStart);}catch(error){refuseChangedObservation(error,observed);throw error;}
+              interest.throwIfAborted();source.requireSource();if(intent!==gesture)return;
+              wording.textContent=wording.textContent!.replace(/…$/,'')+part.wording+(part.clipped?'…':'');
+              if(part.nextStart===undefined)more.remove();else nextStart=part.nextStart;
+            });detailFields.push(more);
           }
         }
       }
@@ -629,6 +708,9 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
         result.ranks?.length !== (target ? 1 : 0) ||
         (target && entityReferenceKey(result.ranks?.[0]?.target) !== entityReferenceKey(target)))
       throw Object.assign(Error('Entity results changed. Retry search.'), { code: 'changed' });
+    if(observed.saved)await observed.saved.check(signal);
+    signal.throwIfAborted();source.requireSource();
+    if(settlement!==observed)throw Object.assign(Error('Entity results changed. Retry search.'),{code:'changed'});
   }
   /** Retire a stale candidate observation and expose an explicit retry.
    * Scoped independent creation receipts remain recoverable. */
@@ -636,6 +718,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     if (!observed || (error as {code?: string})?.code !== 'changed' || settlement !== observed) return;
     settlement = undefined;
     liveRank = undefined;
+    if(observed.saved){savedDemand?.invalidate();savedGroups=undefined;}
     if (chosen && !recoveryTarget) nominate(undefined);
     list.replaceChildren(); displayedRows = [];
     previousCursor = nextCursor = undefined;
@@ -789,6 +872,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     let state;
     const admission = new AbortController();
     pendingCreationAdmission = admission;
+    pendingCreatedId = request.id;
     try {
       const interest = AbortSignal.any([signal, admission.signal]);
       state = await recovery.submit(request, operation => creator.create(operation, interest));
@@ -797,7 +881,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     } finally {
       if (pendingCreationAdmission === admission) pendingCreationAdmission = undefined;
     }
-    if (signal.aborted || !state) return;
+    if (signal.aborted || !state) {pendingCreatedId=undefined;return;}
     draft.hidden = true;
     writer = undefined;
     busy = false;
@@ -807,6 +891,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       message('Entity created · passage not linked');
       if (gesture === intent) await linkTarget(state.target, request.name, gesture, state);
     } else message('Creation unconfirmed. Inspect the recovery choices.');
+    if(pendingCreatedId===request.id)pendingCreatedId=undefined;
   }
 
   /** Reopening observes only the admitted Cabinet. Retry keeps the original
@@ -852,11 +937,12 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     lastQuery = query.value;
     following = false;
     updateFollow();
-    search(true);
+    search(true,undefined,true);
   }
   query.addEventListener('input', searchEditedQuery, { signal });
   query.addEventListener('compositionstart', () => {
     composingQuery = true;
+    retireSavedDemand();
     settlement = undefined;
     pagingRequest?.abort();
     nominate(undefined);
@@ -882,6 +968,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     query.focus({ preventScroll: true });
     observeKnowledgeCommits(knowledge, (event: { kind: string; id?: string; target?: KnowledgeTarget }) => {
       if (event.kind !== 'entities') return;
+      if(scope.value==='cabinet'&&matchField.value==='linked-text'){
+        // The immutable creator receipt independently governs the subsequent link.
+        // Its own canonical commit retires search evidence, not its explicit gesture.
+        withdrawSavedObservation(!!pendingCreatedId&&event.id===pendingCreatedId);return;
+      }
       if (scope.value === 'live') {
         const key = entityReferenceKey(event.target ?? event.id, cabinet);
         if (!activeRankMembers) {

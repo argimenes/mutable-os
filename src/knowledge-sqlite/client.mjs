@@ -77,6 +77,7 @@ export async function openSqliteFoundation(options) {
   return {
     // Internal host capabilities; not exposed through a browser/request route.
     prepareNativeDelta: (payload, signal) => cancellable('prepare-native-delta', payload, signal),
+    prepareLinkedExtentBackfill: (payload, signal) => cancellable('prepare-linked-extent-backfill', payload, signal),
     inventory:()=>request('inventory'),resourceProjection:resourceId=>request('resource-projection',undefined,{resourceId}),
     cache:(payload,signal)=>cancellable('cache',payload,signal),
     cardex:(payload,signal)=>cancellable('cardex',payload,signal),

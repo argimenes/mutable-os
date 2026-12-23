@@ -19,12 +19,14 @@ export function createCabinetKnowledgeAccess(
   { lifetime = transport.signal, beforeNotice, readEntityObservations, onReadUnavailable } = {},
 ) {
   const notices = createKnowledgeObservation();
+  const linkedNotices = createKnowledgeObservation();
   // The high-water sequence describes the accepted notice stream in this
   // activation. Each subscriber still checks the sequence of its own admission.
   const observedSequence = new WeakMap();
   /* <site id="knowledge.admit-ordered-commit-notice" contributes="assertion:SemanticEventOutcomeCoherence"/> */
   const stop = transport.observeKnowledge(event => {
     const activation = current();
+    if(event.kind==='saved-linked-text'){if(activation?.root===event.root&&!activation.signal.aborted)linkedNotices.publish(event);return;}
     if (!activation || activation.root !== event.root || activation.signal.aborted ||
         !Number.isSafeInteger(event.sequence) || event.sequence <= (observedSequence.get(activation.signal) ?? 0)) return;
     observedSequence.set(activation.signal, event.sequence);
@@ -104,6 +106,22 @@ export function createCabinetKnowledgeAccess(
     /* <site id="knowledge.discover-capabilities" contributes="assertion:DiscoverableKnowledgeCapabilities"/> */
     const reader = {
       families,
+      ...(role==='reader'&&{savedLinkedText:{
+        async search(query, signal) {const {cabinet}=await acquireTicket(signal);return invoke('knowledge-saved-linked-text',{cabinet,query:{kind:'search',...query}},signal);},
+        async example(query, signal) {const {cabinet}=await acquireTicket(signal);return invoke('knowledge-saved-linked-text',{cabinet,query:{kind:'example',...query}},signal);},
+        async check(observation, signal) {const {cabinet}=await acquireTicket(signal);return invoke('knowledge-saved-linked-text',{cabinet,query:{kind:'check',observation}},signal);},
+        observe(changed, signal) {
+          const registration=new AbortController();
+          const interest=AbortSignal.any([owner,signal,registration.signal]);
+          linkedNotices.observe(event=>{if(eligible()&&!interest.aborted&&event.root===activation.root)changed();},interest);
+          return ()=>registration.abort();
+        },
+        async release(interest) {
+          if(!acquisition||!eligible())return;
+          const {ticket,cabinet}=await acquisition;
+          return transport.call('knowledge-saved-linked-text',{root:activation.root,ticket,cabinet,query:{kind:'release',interest}});
+        },
+      }}),
       async referenceCabinet(signal) { return (await acquireTicket(signal)).cabinet; },
       standoff(query, signal) {
         return acquireTicket(signal).then(({ cabinet }) =>

@@ -307,6 +307,11 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           check();
         });
       },
+      /** Same admitted writer reservation for a derived linked-key backfill. */
+      commitLinkedExtentBackfill(plan, check) {
+        verifyCurrentStore();
+        return foundation.commitLinkedExtentBackfill(plan, () => {verifyCurrentStore();check();});
+      },
       removeMissingNativeSource(head, check) {
         verifyCurrentStore();
         return foundation.removeMissingNativeSource(head, check);

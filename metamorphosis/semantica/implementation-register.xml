@@ -235,4 +235,32 @@
       <ref role="approved-evidence" revision="b4d9e02f51e4029b6f6cc37dc5744cf554174fcf" path="metamorphosis/verification/elw-refinement-a-integration-i/implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-006" readiness="ready-for-construction" acceptedRevision="a5b00d536db69236374485a010660a068ec90d45">
+    <governing home="metamorphosis/semanticon/instruments/entity-linking">
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/intent.md"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/contract.md"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/presentation.stx"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/scenarios.md"/>
+      <ref path="metamorphosis/semanticon/persistence/saved-source-index/contract.xml" fragment="CabinetSavedLinkedWordingDiscovery"/>
+      <ref path="metamorphosis/semanticon/persistence/knowledge/behaviour.alg.md"/>
+    </governing>
+    <origin revision="a5b00d536db69236374485a010660a068ec90d45" path="metamorphosis/verification/cabinet-linked-text-i/approval-ii.smp" decision="CLT-I-001-ApprovalII"/>
+    <ref role="approved-design" revision="4f1a300abdb5b2d4c81465f312dd22c82f4d2a23" path="metamorphosis/verification/cabinet-linked-text-i/design-review.md"/>
+    <ref role="approved-qualification-plan" revision="4f1a300abdb5b2d4c81465f312dd22c82f4d2a23" path="metamorphosis/verification/cabinet-linked-text-i/qualification-plan.md"/>
+    <related kind="implementation" id="IMP-I-005" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-005"/>
+    <related kind="deferred" id="DW-058" path="metamorphosis/semantica/deferred.md" fragment="dw-058-scry-wider-functional-repertoire"/>
+    <delta classification="refined">
+      <before>Live authored linked-wording discovery retained independent saved-source target membership; Cabinet Linked Text was unavailable.</before>
+      <after>Cabinet verified saved actual linked-wording discovery with independent saved/native and canonical observation, counts, evidence, coverage and consent.</after>
+      <disposition>Approved additive native derivative and existing reader boundary. Evidence-bound recovery confirmed. Preserve live LER, exact effect, Graph and native Save independence.</disposition>
+    </delta>
+    <materialisation status="in-progress"><scope>Native index migration and affected-owner delta, shared worker backfill, scoped Cabinet read and ELW bounded display and current native/canonical observation checks.</scope></materialisation>
+    <schedule priority="unassigned" state="commissioned" decision="CLT-I-001-ApprovalII" commission="CLT-I-001"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II-and-qualification-authority" revision="a5b00d536db69236374485a010660a068ec90d45" path="metamorphosis/verification/cabinet-linked-text-i/approval-ii.smp"/>
+    </authority>
+    <qualification status="pending"/>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

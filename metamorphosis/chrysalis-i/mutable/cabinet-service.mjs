@@ -195,6 +195,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     const root = roots.get(id);
     if (!root) return false;
     roots.delete(id);
+    root.managed.corpus.releaseLinkedInterest();
     root.managed.routes--;
     releaseManagedCabinet(root.managed);
     return true;
@@ -235,7 +236,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         throw Object.assign(Error('Cabinet Knowledge capability retired'), { code: 'unavailable' });
       root.folder.verifyRootAtCommit();
     };
-    if (op === 'knowledge-release') return root.knowledgeTickets.delete(ticket);
+    if (op === 'knowledge-release') {root.linkedReaders.delete(ticket);root.managed.corpus.releaseLinkedInterest();return root.knowledgeTickets.delete(ticket);}
     if (op === 'knowledge-status') {
       eligible();
       const home = root.folder.marker;
@@ -283,6 +284,14 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       throw Error('Inquiry ticket is scoped to Inquiry operations');
     if (op === 'knowledge-resolve') return root.knowledge.resolve(ids);
     if (op === 'knowledge-search') return root.knowledge.search(query, kind);
+    if (op === 'knowledge-saved-linked-text') {
+      if (ticketRole !== 'reader' || cabinet !== root.knowledge.cabinet) throw Error('Expected current Cabinet reading authority');
+      if (query?.kind === 'release') {if(root.linkedReaders.get(ticket)===query.interest)root.linkedReaders.delete(ticket);root.managed.corpus.releaseLinkedInterest();return true;}
+      if(query?.kind==='search'&&typeof query.interest==='string')root.linkedReaders.set(ticket,query.interest);
+      const result=await root.managed.corpus.readLinkedText(root.knowledge,query,eligible);
+      eligible();
+      return result;
+    }
     if (op === 'knowledge-inquire-claims') return root.knowledge.inquireClaims(query);
     if (op === 'knowledge-inspect') {
       if (cabinet !== undefined && cabinet !== root.knowledge.cabinet) return { status: 'unavailable' };
@@ -488,6 +497,11 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
             managed.corpus = createNativeCorpus({
               folder, scope: blockBindingScope, scheduler,
               beforeCommit: beforeNativeCommit, beforeCleanup: beforeNativeCleanup, observe: observeNativeIndex,
+              linkedInterested: () => [...roots.values()].some(route=>route.managed===managed&&route.linkedReaders.size),
+              linkedChanged: version => {
+                for (const [root,route] of roots) if(route.managed===managed&&route.linkedReaders.size)
+                  publishKnowledge({root,kind:'saved-linked-text',version});
+              },
               inspect: bytes => inspectSavedNativeDocument(bytes, registry),
               async read(key) {
                 await requireVerifiedBinding(folder, key);
@@ -522,6 +536,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         folder, disk: managed.disk, system, blockBindingScope, managed,
         get knowledge() { return managed.knowledge; },
         knowledgeTickets: new Map(),
+        linkedReaders: new Map(),
         knowledgeNoticeSequence: 0,
       });
       let restoreChoice = choice;

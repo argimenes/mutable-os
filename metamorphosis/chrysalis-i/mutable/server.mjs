@@ -134,7 +134,7 @@ const server = http.createServer(async (req, res) => {
           throw Object.assign(Error('Desktop session retired'), { code: 'unavailable' });
         // Deferred derivation, Adoption and explicit discovery rebuild are cancellable
         // before their commitment boundaries. An admitted ordinary Save can finish.
-        if (['adopt', 'save-as', 'rebuild-transclusion-index'].includes(body.op) && res.destroyed)
+        if (['adopt', 'save-as', 'rebuild-transclusion-index', 'knowledge-saved-linked-text'].includes(body.op) && res.destroyed)
           throw Object.assign(Error('Cabinet request retired'), { code: 'unavailable' });
       };
       const result = typeof body.op === 'string' && body.op.startsWith('identity-')

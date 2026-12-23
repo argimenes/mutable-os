@@ -34,6 +34,62 @@ export interface SavedEntitySources {
   /** Historical rows and independently verified native rows. */ readonly rows: readonly SavedEntitySource[];
   /** Zero-based continuation page, or null when both source queries end. */ readonly next: number | null;
 }
+/** Deferred exact source address within a native saved observation. */
+export interface SavedLinkedAddress {
+  /** Native envelope owner. */ readonly owner: string;
+  /** Local native Property identity. */ readonly property: string;
+  /** Verified saved file token of the owner. */ readonly generation: string;
+}
+export interface SavedLinkedCoverage {
+  /** Complete only for the established eligible managed evidence scope. */ readonly state: 'complete' | 'partial';
+  /** Whether native establishment and known pending coverage are complete. */ readonly nativeEstablished: boolean;
+  /** Physical source heads examined. */ readonly observedHeads: number;
+  /** Heads excluded by admission or profile. */ readonly withheldHeads: number;
+  /** Unsupported Entity-reference Properties counted once in admitted heads. */ readonly omittedReferences: number;
+  /** Known locations whose verification is outstanding. */ readonly unknownLocations: number;
+  /** Additional unknown coverage, including an incomplete establishment. */ readonly moreUnknown: boolean;
+}
+export interface SavedLinkedGroup {
+  /** Exact qualified canonical candidate. */ readonly target: KnowledgeTarget;
+  /** Number of matching actual authored extents in this window. */ readonly count: number;
+  /** At most two deferred evidence addresses in physical order. */ readonly examples: readonly SavedLinkedAddress[];
+}
+export interface SavedLinkedExample {
+  /** Exact canonical target of this native link. */ readonly target: KnowledgeTarget;
+  /** Verified source address, independently of the invoking live destination. */ readonly extent: SavedLinkedAddress & {
+    /** Native Cabinet binding qualifier. */ readonly scope: string;
+    /** Recorded native root identity. */ readonly root: string;
+    /** Cabinet-relative filename. */ readonly binding: string;
+    /** Saved title if available. */ readonly title: string | null;
+    /** Local TextBlock identity. */ readonly block: string;
+    /** Original native Segment identity. */ readonly segment: string;
+    /** Inclusive zero-based saved Block scalar gap. */ readonly start: number;
+    /** Exclusive saved Block scalar gap. */ readonly end: number;
+  };
+  /** Actual original saved scalar slice. */ readonly wording: string;
+  /** True when another exact interval remains. */ readonly clipped: boolean;
+  /** Next saved Block scalar gap for explicit disclosure. */ readonly nextStart?: number;
+}
+/** Narrow read-only capability on the pinned Cabinet Knowledge reader.
+ * Each query resumes only its own observation and exact predicate. */
+export interface SavedLinkedTextReader {
+  search(query: {interest: string; term: string; exact: boolean; observation?: string; after?: string}, signal: AbortSignal): Promise<{
+    /** Native observation stamp independent of Graph consent. */ observation: string;
+    /** Scope admission at the observed generations. */ coverage: SavedLinkedCoverage;
+    /** Physical bounded groups. */ groups: readonly SavedLinkedGroup[];
+    /** Physical candidates consumed in the continuation, including withheld and nonmatching rows. */ visited: number;
+    /** Candidate entries returned by physical SQL calls, including fetched rows not consumed. */ examined: number;
+    /** Bounded physical SQL page read count. */ physicalPages: number;
+    /** Largest synchronous physical candidate read in milliseconds. */ maxBatchMs: number;
+    /** Exclusive bound continuation of the same observation and predicate. */ next?: string;
+  }>;
+  example(query: {observation: string; term: string; exact: boolean; target: KnowledgeTarget; address: SavedLinkedAddress; start?: number}, signal: AbortSignal): Promise<SavedLinkedExample>;
+  check(observation: string, signal: AbortSignal): Promise<{observation: string; coverage: SavedLinkedCoverage}>;
+  /** Observe native admission changes in the pinned Cabinet. */
+  observe(changed: () => void, signal: AbortSignal): () => void;
+  /** Release one explicit demand interest; unrelated native Save continues. */
+  release(interest: string): Promise<unknown>;
+}
 /** Bounded read result detached from the provider. */
 export interface KnowledgeInspection {
   /** Outcome for this exact request. */ status: KnowledgeResolutionStatus;
@@ -150,6 +206,8 @@ export interface KnowledgeReader {
   readonly lifetime?: AbortSignal;
   /** Families this provider can discover. Legacy readers expose their existing catalogue. */
   readonly families?: readonly RecordFamily[];
+  /** Optional saved native linked-wording read in the current Cabinet. */
+  readonly savedLinkedText?: SavedLinkedTextReader;
   /** Durable graph identity of this pinned reader, for semantic mention grouping.
    * Fails if the Cabinet acquisition is unavailable or the reader has retired. */
   referenceCabinet?(signal?: AbortSignal): Promise<string>;

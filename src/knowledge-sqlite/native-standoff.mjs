@@ -53,7 +53,7 @@ export function publishNativeStandoff(db, source, rows, check) {
     const { document, path, generation, title, rangeOmissions } = source;
     db.prepare(`INSERT INTO NativeStandoffSource(document,path,generation,title,rangeOmissions)
       VALUES(?,?,?,?,?) ON CONFLICT(document) DO UPDATE SET
-      path=excluded.path,generation=excluded.generation,title=excluded.title,rangeOmissions=excluded.rangeOmissions`)
+      path=excluded.path,generation=excluded.generation,title=excluded.title,rangeOmissions=excluded.rangeOmissions,profile=NULL,linkedTextProfile=NULL,linkedTextOmissions=NULL`)
       .run(document, path, generation, title, rangeOmissions);
     db.prepare('DELETE FROM NativeStandoffProperty WHERE document = ?').run(document);
     const insert = db.prepare(`INSERT INTO NativeStandoffProperty

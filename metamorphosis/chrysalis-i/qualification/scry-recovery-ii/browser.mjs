@@ -104,6 +104,11 @@ async function seed() {
     kind:'createProperty', owner:{kind:'document'},type:editionProperties.entityReference,value:botanist.target,
     segments:['the painter','the donor'].map(wording=>({block,anchor:{kind:'range',start:scalarGap(prose,prose.indexOf(wording)),end:scalarGap(prose,prose.indexOf(wording)+wording.length)}})),
   },edition.revision);
+  if(run==='linked'){
+    const wording='unrelated passage';
+    peer.semantics.dispatch({kind:'createProperty',owner:{kind:'document'},type:editionProperties.entityReference,value:archivist.target,
+      segments:[{block:peerBlock,anchor:{kind:'range',start:scalarGap(peerText,peerText.indexOf(wording)),end:scalarGap(peerText,peerText.indexOf(wording)+wording.length)}}]},peer.revision);
+  }
   await edition.save();
   await peer.save();
   edition.close();
@@ -157,7 +162,7 @@ try {
   results.browser = await browser.version();
   const errors = [], requests = [];
   const memberReads = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', error => {errors.push(error.message);console.error(error.stack);});
   page.on('request', request => {
     if (request.method() === 'POST' && new URL(request.url()).pathname === '/file') {
       const body = request.postDataJSON();
@@ -422,6 +427,22 @@ try {
       maxMembers: Math.max(...memberReads.map(read => read.keys)),
       maxBytes: Math.max(...memberReads.map(read => read.bytes)), nativeAcquisitions: 1, blankWordingAcquisitions: 0, orderPhases };
     await screenshot('large-live-membership.png');
+    const savedStart=performance.now();
+    await radio('Cabinet').click();
+    await scry.getByText(/2101 matching Entities · 2101 matching saved ranges/).waitFor();
+    results.large.savedInitialMs=performance.now()-savedStart;
+    const savedOrderPhases=[];
+    for(const [dimension,label] of [['name','By name'],['created','By date added']]){
+      await radio(label).click();
+      for(const [descending,direction] of [[false,'Ascending'],[true,'Descending']]){
+        const start=performance.now(),before=memberReads.length;
+        await radio(direction).click();
+        await verifyTwoPages(dimension,descending,2101);
+        savedOrderPhases.push({dimension,direction,elapsedMs:performance.now()-start,requests:memberReads.length-before});
+      }
+    }
+    results.large.savedOrderPhases=savedOrderPhases;
+    await screenshot('large-cabinet-linked.png');
     await cancel();
   }
   if (run === 'linked') {
@@ -446,11 +467,13 @@ try {
     await scry.waitFor({ state: 'hidden' });
     assert.deepEqual(await readFile(file), before);
     // Actual editor insertion inside the linked native range, before Save.
+    const savedReadsBeforeTyping=requests.filter(op=>op==='knowledge-saved-linked-text').length;
     await select(source, 'he waited');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.insertText('X');
     assert.ok((await source.textContent()).includes('hXe waited'));
+    assert.equal(requests.filter(op=>op==='knowledge-saved-linked-text').length,savedReadsBeforeTyping);
     await open('the painter');
     await radio('Opened Document').click();
     await radio('Linked Text').click();
@@ -485,10 +508,17 @@ try {
     await candidate('Milanese archivist and witness').waitFor();
     await scry.getByText('2 matching entities found in the Opened Document', { exact: false }).waitFor();
     assert.equal(await scry.locator('.scry-source').textContent(), 'the painter');
-    const beforeUnavailable = requests.filter(op=>op==='knowledge-search').length;
     await radio('Cabinet').click();
-    await scry.getByText(/Linked Text is available in Opened Document/).waitFor();
-    assert.equal(requests.filter(op=>op==='knowledge-search').length,beforeUnavailable);
+    await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
+    assert.equal(await scry.locator('.scry-candidate').count(),0);
+    await query.fill('unrelated passage');
+    await candidate('Milanese archivist and witness').waitFor();
+    await scry.getByText(/1 matching Entity · 1 matching saved range/).waitFor();
+    await candidate('Milanese archivist and witness').click();
+    await button('Details').click();
+    await scry.getByText(/Saved Peer.ink · Document/).waitFor();
+    await button('Close Details').click();
+    await query.fill('he');
     await radio('Opened Document').click();
     await candidate('Florentine painter and inventor').waitFor();
     await screenshot('linked-text-wide.png');
@@ -514,6 +544,29 @@ try {
     assert.deepEqual(savedPhrases.sort(), ['he', 'he', 'the painter']);
     const savedToken = createHash('sha256').update(await readFile(file)).digest('hex');
     assert.deepEqual(await indexedMembers(saved.owner, savedToken), [fixture.painter.id, fixture.archivist.id].sort());
+    await open('the collector');
+    await radio('Linked Text').click();
+    await radio('Exact').click();
+    const savedSearchStart=performance.now();
+    await query.fill('he');
+    await scry.getByText(/2 matching Entities · 2 matching saved ranges/).waitFor();
+    const savedSearchMs=performance.now()-savedSearchStart;
+    await candidate('Florentine painter and inventor').click();
+    await button('Details').click();
+    await scry.getByText(/Saved Correspondence.ink · Document/).waitFor();
+    await screenshot('cabinet-linked-details.png');
+    await button('Close Details').click();
+    await linkAndObserve('Passage linked to Leonardo');
+    await scry.waitFor({state:'hidden'});
+    await button('Undo',flint).click();
+    await open('the donor');
+    await radio('Linked Text').click();await radio('Exact').click();
+    await query.fill('Unrecorded saved name');
+    await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
+    await scry.getByRole('button',{name:'Create “Unrecorded saved name” and Link'}).waitFor();
+    await query.press('Enter');
+    await notice.getByText('Entity created and passage linked',{exact:true}).waitFor();
+    await scry.waitFor({state:'hidden'});await button('Undo',flint).click();
     await flint.getByText('Split view', { exact: true }).click();
     await button('Split side by side', flint).click();
     const occurrences = flint.locator('.folio:visible [data-block="' + fixture.block + '"] .flow');
@@ -527,7 +580,7 @@ try {
     await scry.getByText('2 matching entities found in the Opened Document', { exact: false }).waitFor();
     assert.equal(await scry.getByText('Linked Text · 1 matching range', { exact: true }).count(), 2);
     await cancel();
-    results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
+    results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedClosedDocument:true, savedSearchMs, savedExplicitLink:true, savedCompleteZeroCreation:true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
   if (run === 'mature') {
     const searchCount = () => requests.filter(op=>op==='knowledge-search').length;
@@ -647,6 +700,11 @@ try {
     await candidate('Unrecorded preferred name').click();
     assert.equal(await button('Link').isEnabled(),true);
     await screenshot('mature-linked-partial.png');
+    await radio('Cabinet').click();
+    await query.fill('never linked words');
+    await scry.getByText(/Observed 0 matching Entities · 0 matching saved ranges · Partial coverage/).waitFor();
+    assert.equal(await scry.getByRole('button',{name:/Create “/}).count(),0);
+    await query.press('Enter');assert.equal(writeCount(),beforeWrites+1);
     await cancel();
     // Exercise both approved Enter routes on real native source writes.
     for (const rowFocus of [false,true]) {

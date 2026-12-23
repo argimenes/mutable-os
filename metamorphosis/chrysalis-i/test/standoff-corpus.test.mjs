@@ -540,6 +540,8 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
     assert.equal((await staged).durable, false);
     const empty = (await discover(unmentionedEntity)).savedSources;
     assert.deepEqual([empty.coverage, empty.rows.length], ['partial', 0]);
+    const linkedEmpty=await call('knowledge-saved-linked-text',{root:editingRoot,ticket:editingTicket,cabinet,query:{kind:'search',term:'unmentioned',exact:true}});
+    assert.equal(linkedEmpty.coverage.state,'partial');assert.equal(linkedEmpty.groups.length,0);
     assert.equal((await call('saved-block', { root: editingRoot, ref: { owner: native.owner, id: block },
       expectedToken: checkpoint })).block, undefined);
     await fs.unlink(intentDir);
@@ -693,6 +695,8 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   const pendingImage = JSON.parse(await fs.readFile(path.join(folder, key), 'utf8'));
   pendingImage.rev++;
   pendingImage.blocks.find(row => row.id === block).data.text += ' after restart.';
+  const templateMark=pendingImage.standoff.find(mark=>mark.id==='p2');
+  pendingImage.standoff.push({...templateMark,id:'tracking-witness',segments:[{...templateMark.segments[0],id:'tracking-segment',anchor:{kind:'range',start:2,end:10}}]});
   const interruptedReceipt = await interruptAcknowledgedSave(folder, key, completed.token, pendingImage);
   assert.equal(interruptedReceipt.durability, 'file-and-directory-sync');
   assert.equal((await fs.readdir(intentDir)).filter(name => name.endsWith('.json')).length, 1);
@@ -707,7 +711,15 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
   // An acknowledged file can also survive without a durable trace of its gap.
   // After a real termination, reopen directly and recover only on targeted load.
   pendingImage.rev++;
-  pendingImage.blocks.find(row => row.id === block).data.text += ' unrecorded.';
+  const linkedMark=pendingImage.standoff.find(mark=>mark.id==='tracking-witness');
+  const linkedRange=linkedMark.segments[0].anchor;
+  const linkedBlock=pendingImage.blocks.find(row=>row.id===block);
+  const scalars=[...linkedBlock.data.text];
+  const priorLinkedWording=scalars.slice(linkedRange.start,linkedRange.end).join('');
+  scalars[linkedRange.start]='Z';
+  const currentLinkedWording=scalars.slice(linkedRange.start,linkedRange.end).join('');
+  assert.notEqual(priorLinkedWording,currentLinkedWording);
+  linkedBlock.data.text=scalars.join('')+' unrecorded.';
   await fs.rename(intentDir, intentBackup);
   await fs.writeFile(intentDir, 'Intent directory intentionally unavailable.');
   const unrecorded = await interruptAcknowledgedSave(folder, key, interruptedReceipt.token, pendingImage);
@@ -719,8 +731,20 @@ test('a verified Flint Save adds the native source to CARDex after restart', asy
     expectedToken: unrecorded.token, annotated: true });
   assert.equal(exactAfterLoss.edition.indexedToken, interruptedReceipt.token);
   assert.equal(exactAfterLoss.block, undefined);
+  const lossTicket=(await call('knowledge-acquire',{root:afterLoss,role:'reader'})).ticket;
+  const linkedQuery=async term=>call('knowledge-saved-linked-text',{root:afterLoss,ticket:lossTicket,cabinet,query:{kind:'search',term,exact:true}});
+  const priorLinked=await linkedQuery(priorLinkedWording);
+  const priorExample=await call('knowledge-saved-linked-text',{root:afterLoss,ticket:lossTicket,cabinet,query:{kind:'example',term:priorLinkedWording,exact:true,observation:priorLinked.observation,target:linkedMark.value,address:{owner:native.owner,property:linkedMark.id,generation:interruptedReceipt.token}}});
+  // With every tracking trace gone, the old established generation is still
+  // the available observation. Supplying the new exact generation refuses it.
+  assert.equal(priorExample.wording,priorLinkedWording);
+  await assert.rejects(call('knowledge-saved-linked-text',{root:afterLoss,ticket:lossTicket,cabinet,query:{kind:'example',term:priorLinkedWording,exact:true,observation:priorLinked.observation,target:linkedMark.value,address:{owner:native.owner,property:linkedMark.id,generation:unrecorded.token}}}),error=>error.code==='changed');
   assert.equal((await call('read', { root: afterLoss, key })).token, unrecorded.token);
   await indexReady(afterLoss, native.owner, unrecorded.token);
+  const currentLinked=await linkedQuery(currentLinkedWording);
+  const verifiedExample=await call('knowledge-saved-linked-text',{root:afterLoss,ticket:lossTicket,cabinet,query:{kind:'example',term:currentLinkedWording,exact:true,observation:currentLinked.observation,target:linkedMark.value,address:{owner:native.owner,property:linkedMark.id,generation:unrecorded.token}}});
+  assert.equal(verifiedExample.wording,currentLinkedWording);
+  await assert.rejects(call('knowledge-saved-linked-text',{root:afterLoss,ticket:lossTicket,cabinet,query:{kind:'check',observation:priorLinked.observation}}),error=>error.code==='changed');
   await observeEventually(() => fs.readdir(intentDir), entries => !entries.length);
   await call('release-root', { root: afterLoss });
   console.log(JSON.stringify({ scenario: 'interruption', killedAfterReceipt: true,

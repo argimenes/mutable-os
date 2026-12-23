@@ -14,6 +14,8 @@ import { retrievePinnedNativeBlock } from '../application/block-index.mts';
 import { cabinetKnowledgeScopeEntryBudget } from '../../../src/knowledge-sqlite/vault-scope.mjs';
 import { nativeProjectionProfile, readNativeEditionRow } from '../../../src/knowledge-sqlite/native-block-index.mjs';
 import { projectNativePropertyHeader } from './native-index-projection.mjs';
+import { createNativeLinkedQuery } from './native-linked-query.mjs';
+import { linkedTextProfile } from '../../../src/knowledge-sqlite/native-linked-extent.mjs';
 import { createNativeIndexIntents } from './native-index-intents.mjs';
 
 const pendingLimit = 32;
@@ -42,7 +44,7 @@ function readIndexedBlock(db, ref, annotated, interval, token) {
   return { edition: { status: 'current', token: head.generation, indexedToken: head.generation }, block };
 }
 
-export function createNativeCorpus({ folder, scope, read, inspect, acquireStore, scheduler, beforeCommit, beforeCleanup, observe }) {
+export function createNativeCorpus({ folder, scope, read, inspect, acquireStore, scheduler, beforeCommit, beforeCleanup, observe, linkedChanged, linkedInterested }) {
   const intents = createNativeIndexIntents(folder, scope);
   const enqueueBinding = bindingQueue();
   const workerKey = path.join(folder.marker, 'mutable.db');
@@ -59,9 +61,66 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
   let closed = false;
   let entryLimitReached = false;
   let scan, backfill;
+  let checkingIntents=false;
   /** The Cabinet's one outstanding wake for pending publication or private intent recovery. */
   let retry;
   const cancelled = new AbortController();
+  /** Admission epoch is independent of SQL writes. Each actual pending or
+   * coverage transition fences prior saved-linked-wording observations. */
+  let linkedEpoch = 0;
+  let linkedNoticeQueued = false;
+  let linkedBackfillRunning = false;
+  let linkedBackfillTimer;
+  let linkedBackfillAbort;
+  let linkedBackfillAfter = '';
+  let linkedBackfillComplete=false;
+  function invalidateLinkedObservation() {
+    linkedEpoch++;
+    if (!linkedChanged || linkedNoticeQueued || !linkedInterested?.()) return;
+    linkedNoticeQueued=true;
+    queueMicrotask(()=>{linkedNoticeQueued=false;if(!closed){try{linkedChanged(linkedEpoch);}catch{/* Notice failure cannot revoke publication. */}}});
+  }
+  const globalUncertainty = () => !!(untracked || moreRecords || intentUnavailable || checkingIntents);
+  const linkedQuery = createNativeLinkedQuery({scope,activation:randomUUID(),epoch:()=>linkedEpoch,
+    gap:isKnownGap,globalUncertainty,coverageState:describeCoverage});
+
+  /** Derivative-only recovery borrows the existing worker only when idle.
+   * One bounded head page and one owner plan are held, with no saved-file read.
+   * Save/recovery offers retain precedence. A later demand retries failure. */
+  function offerLinkedBackfill(store) {
+    if(closed||linkedBackfillComplete||linkedBackfillRunning||linkedBackfillTimer||!linkedInterested?.()||globalUncertainty())return;
+    if(pending.size||installing.size){scheduleLinkedBackfill(store);return;}
+    const rows=store.readNativeCorpus(db=>db.prepare(`SELECT document,path,generation,profile,linkedTextProfile
+      FROM NativeStandoffSource WHERE document>? ORDER BY document LIMIT 128`).all(linkedBackfillAfter));
+    const head=rows.find(row=>row.profile===nativeProjectionProfile&&row.linkedTextProfile!==linkedTextProfile&&!isKnownGap(row.document,row.path));
+    if(!head){
+      if(rows.length===128){linkedBackfillAfter=rows.at(-1).document;scheduleLinkedBackfill(store,0);}
+      else {linkedBackfillAfter='';linkedBackfillComplete=true;}
+      return;
+    }
+    const eligibleHead=()=>!closed&&linkedInterested?.()&&!globalUncertainty()&&!isKnownGap(head.document,head.path);
+    let committed=false;
+    const retirement=new AbortController();
+    linkedBackfillRunning=scheduler.offer(workerKey,async prepare=>{
+      if(!eligibleHead())return;
+      const plan=await prepare(store.nativePreparationBinding(),{linkedBackfill:true,head,cabinet:store.cabinet},AbortSignal.any([cancelled.signal,retirement.signal]));
+      if(!eligibleHead())return;
+      const changes=store.commitLinkedExtentBackfill(plan,()=>{verifyActive();if(!eligibleHead())throw Error('Linked backfill retired');});
+      committed=true;
+      observe?.({stage:'linked-backfill',owner:head.document,...changes});
+      invalidateLinkedObservation();
+    },error=>{
+      linkedBackfillRunning=false;linkedBackfillAbort=undefined;
+      if(!error){linkedBackfillAfter=committed?head.document:'';scheduleLinkedBackfill(store,0);}
+      else linkedBackfillAfter='';
+    },true);
+    if(linkedBackfillRunning)linkedBackfillAbort=retirement;else scheduleLinkedBackfill(store);
+  }
+  function scheduleLinkedBackfill(store, delay=retryDelayMs) {
+    if(closed||linkedBackfillTimer||!linkedInterested?.())return;
+    linkedBackfillTimer=setTimeout(()=>{linkedBackfillTimer=undefined;try{offerLinkedBackfill(store);}catch{/* Explicit next demand can retry. */}},delay);
+    linkedBackfillTimer.unref();
+  }
 
   function verifyActive() {
     if (closed) throw Error('Native Cabinet publication retired');
@@ -69,6 +128,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
   }
   const eligible = attempt => !closed && pending.get(attempt.key) === attempt && !installing.has(attempt.key);
   function remember(attempt) {
+    invalidateLinkedObservation();
     if (pending.has(attempt.key) || pending.size < pendingLimit) {
       pending.set(attempt.key, attempt);
       return true;
@@ -90,6 +150,8 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
   /** Read only private intents on restart or as a bounded slot becomes free. */
   function discoverOutstanding() {
     return scan ??= (async () => {
+      checkingIntents=true;
+      invalidateLinkedObservation();
       moreRecords = false;
       try {
         for await (const record of intents.records()) {
@@ -100,6 +162,8 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
         intentUnavailable = false;
       } catch { intentUnavailable = true; }
     })().finally(() => {
+      checkingIntents=false;
+      invalidateLinkedObservation();
       scan = undefined;
       offerPendingNativePublication();
       if (intentUnavailable) scheduleNativeRetryWake();
@@ -116,6 +180,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
       const prior = pending.get(key);
       const attempt = { key, owner: image.owner, id: randomUUID(), durable: false };
       installing.set(key, attempt);
+      invalidateLinkedObservation();
       let prepared = false;
       let acknowledged = false;
       try {
@@ -155,7 +220,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
         }
         throw error;
       } finally {
-        if (installing.get(key) === attempt) installing.delete(key);
+        if (installing.get(key) === attempt) {installing.delete(key);invalidateLinkedObservation();}
         if (acknowledged) offerPendingNativePublication(attempt, { image, encodedBytes });
       }
     });
@@ -210,7 +275,8 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
         }, cancelled.signal);
         observe?.({ stage: 'preparation', milliseconds: performance.now() - started,
           workerMs: plan.preparationMs, comparisonRows: plan.comparisonRows, resolvedContexts: plan.resolvedContexts,
-          snapshotBytes: ready.encodedBytes, workerHeapBytes: plan.workerHeapBytes });
+          snapshotBytes: ready.encodedBytes, workerHeapBytes: plan.workerHeapBytes,
+          linkedComparisonRows:plan.linked.comparisonRows,linkedExtractedRanges:plan.linked.extractedRanges,linkedExtractedScalars:plan.linked.extractedScalars });
         if (!eligible(attempt)) return;
         await beforeCommit?.(attempt, plan);
         const mutations = store.commitNativeDocumentDelta(plan, () => {
@@ -218,6 +284,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
           if (!eligible(attempt)) throw Error('Saved publication was superseded');
         });
         observe?.({ stage: 'publication', ...mutations });
+        invalidateLinkedObservation();
       }
     }
     await beforeCleanup?.(attempt);
@@ -230,6 +297,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
         try { await intents.remove(attempt.key, attempt.id); } catch {}
       }
       pending.delete(attempt.key);
+      invalidateLinkedObservation();
     });
     if (moreRecords) void discoverOutstanding();
   }
@@ -332,6 +400,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
   function rebuild(store, maxEntries = cabinetKnowledgeScopeEntryBudget, check = verifyActive, reconcile = false) {
     return backfill ??= (async () => {
       store.setNativeCorpusEstablished(false);
+      invalidateLinkedObservation();
       entryLimitReached = false;
       const lostAtStart = untracked;
       const seen = reconcile ? new Set() : undefined;
@@ -395,6 +464,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
               if (attempt?.owner === head.document) {
                 if (attempt.durable) await intents.remove(head.path, attempt.id);
                 pending.delete(head.path);
+                invalidateLinkedObservation();
               }
             });
           }
@@ -402,6 +472,7 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
         if (untracked === lostAtStart) untracked = 0;
       }
       if (!incomplete) store.setNativeCorpusEstablished(true);
+      invalidateLinkedObservation();
       return { state: isIncomplete(store) ? 'partial' : 'complete' };
     })().finally(() => { backfill = undefined; });
   }
@@ -532,12 +603,24 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
         return { coverage, subject, matches };
       });
     },
+    /** Current scoped saved-linked demand, admitted by the Cabinet reader. */
+    async readLinkedText(store, query, admit) {
+      if(query.kind==='search'&&!query.after)offerLinkedBackfill(store);
+      return linkedQuery(store,query,admit);
+    },
+    /** Last saved-search interest can retire derivative-only preparation. */
+    releaseLinkedInterest() {
+      if(linkedInterested?.())return;
+      clearTimeout(linkedBackfillTimer);linkedBackfillTimer=undefined;
+      linkedBackfillAbort?.abort();
+    },
     isKnownGap,
     refuseKnownDerivationBindingConflict,
     close() {
       closed = true;
       cancelled.abort();
       clearTimeout(retry);
+      clearTimeout(linkedBackfillTimer);
       pending.clear();
       scheduler.release(workerKey);
     },

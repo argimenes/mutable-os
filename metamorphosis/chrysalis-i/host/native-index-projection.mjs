@@ -9,6 +9,8 @@ import { resolveSavedBlockPropertyContext } from '../application/saved-block-pro
 import { resolveWirePropertyOwner } from '../application/standoff-codec.mts';
 import { blockBindingType, isBlockBindingAddress } from '../extensions/block-binding.mts';
 import { nativeProjectionProfile, readNativeBlockParts, readNativeComparison, readNativeEditionRow } from '../../../src/knowledge-sqlite/native-block-index.mjs';
+import { prepareLinkedExtentDelta } from './native-linked-projection.mjs';
+import { linkedTextProfile } from '../../../src/knowledge-sqlite/native-linked-extent.mjs';
 import { projectAdmittedStandoff } from './saved-standoff.mjs';
 
 const digest = text => createHash('sha256').update(text).digest('hex');
@@ -112,6 +114,7 @@ export function prepareNativeDocumentDelta(db, { image, key, token, cabinet }, r
     children.get(edge.subject).push(edge.object.id);
   }
   const lengths = new Map();
+  const changedTextBlocks = new Set();
   const blocks = { write: [], remove: [] };
   const metas = new Map(image.blocks.map(block => [block.id, block]));
   let comparisonRows = previous.blocks.length + previous.marks.length + previous.relations.length;
@@ -128,6 +131,7 @@ export function prepareNativeDocumentDelta(db, { image, key, token, cabinet }, r
       throw Error('Expected a well-formed native TextBlock');
     const textHash = isText ? digest(text) : null;
     const textChanged = (prior?.textHash ?? null) !== textHash;
+    if (textChanged) changedTextBlocks.add(block.id);
     const scalars = isText && textChanged ? Array.from(text) : undefined;
     const scalarLength = isText ? scalars?.length ?? prior.scalarLength : null;
     if (isText) lengths.set(block.id, scalarLength);
@@ -197,6 +201,7 @@ export function prepareNativeDocumentDelta(db, { image, key, token, cabinet }, r
   }
   blocks.remove = [...oldBlocks.values()];
   const { rows, ...source } = projectAdmittedStandoff(image, cabinet, lengths, true);
+  const linked = prepareLinkedExtentDelta(db,{image,rows,lengths,changedTextBlocks,previous:previous.head});
   const marks = compareNativeRows(previous.marks, rows.map(row => ({ ...row, fingerprint: fingerprint(row) })),
     row => row.property, row => row.fingerprint);
   const relations = compareNativeRows(previous.relations, image.relations.map(edge => {
@@ -213,10 +218,10 @@ export function prepareNativeDocumentDelta(db, { image, key, token, cabinet }, r
   // A receiving binding's source can change without changing the structural edge.
   // Compare its derived placement alongside the raw edge in the baseline.
   return {
-    previous: previous.head, blocks, marks: { write: marks.write, remove: marks.remove.map(row => row.property) },
+    previous: previous.head, blocks, linked, marks: { write: marks.write, remove: marks.remove.map(row => row.property) },
     relations: { write: relations.write, remove: relations.remove.map(row => row.relation) },
     head: { ...source, path: key, generation: token, root: image.root, revision: image.rev,
-      wireSchema: image.schema, profile: nativeProjectionProfile },
+      wireSchema: image.schema, profile: nativeProjectionProfile, linkedTextProfile, linkedTextOmissions: linked.omissions },
     comparisonRows, resolvedContexts, workerHeapBytes: process.memoryUsage().heapUsed, preparationMs: performance.now() - started,
   };
 }

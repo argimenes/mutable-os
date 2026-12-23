@@ -9,6 +9,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import Database from 'better-sqlite3';
 import { validateSchema } from '../../../src/knowledge-sqlite/schema.mjs';
 import { mediaServices } from '../media/convert.mjs';
+import { prepareLinkedExtentBackfill } from './native-linked-projection.mjs';
 import { prepareNativeDocumentDelta } from './native-index-projection.mjs';
 
 /** Accept detached admitted images and return delta plans. Release the transaction
@@ -34,15 +35,16 @@ export function runNativePreparation(port, { file, identity, cabinet }) {
           port.close();
           return;
         }
-        if (operation !== 'prepare-native-delta' || payload.cabinet !== cabinet)
+        if (!['prepare-native-delta','prepare-linked-extent-backfill'].includes(operation) || payload.cabinet !== cabinet)
           throw Error('Invalid native preparation request');
-        const check = () => {
+        const checkCancellation = () => {
           if (payload.cancellation && Atomics.load(payload.cancellation, 0))
             throw Error('Native preparation was cancelled');
-          verifyFile();
         };
+        const check = () => {checkCancellation();verifyFile();};
         check();
-        const value = db.transaction(() => prepareNativeDocumentDelta(db, payload, registry))();
+        const value = db.transaction(() => operation === 'prepare-native-delta'
+          ? prepareNativeDocumentDelta(db, payload, registry) : prepareLinkedExtentBackfill(db, payload.head, checkCancellation))();
         check();
         port.postMessage({ id, value });
       } catch (error) {

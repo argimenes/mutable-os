@@ -17,6 +17,7 @@ import { canonicalLedger } from './canonical-ledger.mjs';
 import { canonicalSemantics, semanticMutation } from './semantics.mjs';
 import { confirmReferenceInterpretation, prepareReferenceInterpretationLookup } from './reference-reconciliation.mjs';
 import * as indexing from './reconcile.mjs';
+import { commitLinkedExtentBackfill } from './native-linked-extent.mjs';
 import { commitNativeDocumentDelta } from './native-block-index.mjs';
 import { readPersistentInquiry, commitPersistentInquiry, qualifyInquiryCommand } from './persistent-inquiry.mjs';
 import { readCardexStandoff, commitCardexStandoff, refreshCardexStandoff } from './cardex-standoff.mjs';
@@ -174,6 +175,11 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       commitNativeDocumentDelta(plan, check) {
         active(); writable();
         return commitNativeDocumentDelta(mutable, plan, check);
+      },
+      /** Publish derived wording against the verified existing base generation. */
+      commitLinkedExtentBackfill(plan, check) {
+        active(); writable();
+        return commitLinkedExtentBackfill(mutable, plan, check);
       },
       /** Explicit reconciliation can retire a still-current derived head after the
        * Cabinet verifies its file is gone. Graph and Audit tables are independent. */

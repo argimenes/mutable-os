@@ -23,7 +23,8 @@ export function createNativeIndexScheduler() {
       const client = await openSqliteFoundation({ ...binding, readOnly: true, nativePreparation: true });
       borrowed = { binding, client };
     }
-    try { return await borrowed.client.prepareNativeDelta(payload, signal); }
+    try { return await (payload.linkedBackfill ? borrowed.client.prepareLinkedExtentBackfill(payload, signal)
+      : borrowed.client.prepareNativeDelta(payload, signal)); }
     catch (error) {
       await borrowed.client.close().catch(() => {});
       borrowed = undefined;
@@ -33,8 +34,8 @@ export function createNativeIndexScheduler() {
 
   /** Return false when the one waiting slot is occupied. The caller keeps its
    * durable obligation or bounded live metadata and retries without the image. */
-  function offer(key, run, settled) {
-    if (waiting) return false;
+  function offer(key, run, settled, idleOnly = false) {
+    if (waiting || (idleOnly && running)) return false;
     waiting = { key, run, settled };
     if (!running) {
       running = true;
