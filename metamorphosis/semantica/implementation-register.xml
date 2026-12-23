@@ -192,4 +192,47 @@
       <ref role="qualified-executable-review" revision="14cc55a333b394b408c7a00208714253a10c6664" path="metamorphosis/verification/ler-recovery-i/implementation-review.md" fragment="actual-qualification"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-005" readiness="already-satisfied"
+      acceptedRevision="789d49368701e4295caacfe6b00901c1f23b0b11">
+    <governing home="metamorphosis/semanticon/instruments/entity-linking">
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/intent.md"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/contract.md"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/presentation.stx"/>
+      <ref path="metamorphosis/semanticon/instruments/entity-linking/scenarios.md"/>
+      <ref path="metamorphosis/semanticon/persistence/knowledge/behaviour.alg.md"/>
+    </governing>
+    <origin revision="78b89d33ee57cc3e1bcf735a654a8b2cb903a361"
+        path="metamorphosis/verification/elw-refinement-a-integration-i/commission.smp" fragment="ELW-A-INTEGRATION-I-001" decision="ELW-A-INTEGRATION-I-001"/>
+    <ref role="approved-design" revision="789d49368701e4295caacfe6b00901c1f23b0b11"
+        path="metamorphosis/verification/elw-refinement-a-integration-i/design-review.md"/>
+    <ref role="approved-qualification-plan" revision="789d49368701e4295caacfe6b00901c1f23b0b11"
+        path="metamorphosis/verification/elw-refinement-a-integration-i/qualification-plan.md"/>
+    <related kind="implementation" id="IMP-I-004" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-004"/>
+    <related kind="deferred" id="DW-058" path="metamorphosis/semantica/deferred.md" fragment="dw-058-scry-wider-functional-repertoire"/>
+    <delta classification="refined">
+      <before>Accepted live LER search uses stock selectors and existing name/type canonical order, independent source capture and bounded retrieval.</before>
+      <after>Mature five native radio groups and deliberate query/result keyboard and creation gestures, independent name/date direction and unknown-last global order, exact current consent observation with current source admission.</after>
+      <disposition>Approved design and qualified independent refinement of the accepted IMP-I-004 live-retrieval obligations. Existing extent acquisition, cache, Graph, native writer, manual Save and independent CARDex preserve their accepted authority. Cabinet saved Linked Text remains separately governed.</disposition>
+    </delta>
+    <materialisation status="accepted" revision="b1349e6f7f7e54e254acbd8632e3c0cd5e00d581">
+      <scope>Existing ELW workstation, scoped CSS, native membership rank assembly and exact authoring operations, canonical Knowledge contracts, Graph Gateway, Cabinet adapter and SQLite canonical query. No Core, schema, broad service or saved wording addition.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="completed" decision="ELW-A-INTEGRATION-I-ApprovalIII" commission="ELW-A-INTEGRATION-I-001"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II-and-qualification-authority" revision="88ce7cb1e5dc686cadb524130195366d37e7ff58" path="metamorphosis/verification/elw-refinement-a-integration-i/approval-ii.smp"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="b4d9e02f51e4029b6f6cc37dc5744cf554174fcf" path="metamorphosis/verification/elw-refinement-a-integration-i/implementation-review.md"
+          fragment="qualification-results-and-economy" witnessRevision="b1349e6f7f7e54e254acbd8632e3c0cd5e00d581">Forty owner tests, five actual integrated browser journeys, actual CARDex inverse, build/typecheck and structural checks. Exact pinned observations, conservative retry and authorial placement limitations.</evidence>
+      <evidence kind="empirical" revision="b4d9e02f51e4029b6f6cc37dc5744cf554174fcf" path="metamorphosis/verification/elw-refinement-a-integration-i/evidence/integrated/mature.json"
+          witnessRevision="b1349e6f7f7e54e254acbd8632e3c0cd5e00d581">Mature controls, exact query/result keyboard, actual complete scoped creation, stale/partial/refusal, compact keyboard reach.</evidence>
+      <evidence kind="historical-witness" revision="84ac856aa362c72c2f170b4713973ea757b60ec2" path="metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii-a/keyboard-correction.md"
+          witnessRevision="66f75208b655976f94450ef5001aecbf7b658521">Independent corrected historical witness. Its older retrieval architecture does not qualify the integrated executable.</evidence>
+    </qualification>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="42ddfc88c133b01cb8be463be7cc3578087f1efc" path="metamorphosis/verification/elw-refinement-a-integration-i/approval-iii.smp"/>
+      <ref role="approved-evidence" revision="b4d9e02f51e4029b6f6cc37dc5744cf554174fcf" path="metamorphosis/verification/elw-refinement-a-integration-i/implementation-review.md"/>
+    </implementationAcceptance>
+  </implementation>
 </implementationRegister>
