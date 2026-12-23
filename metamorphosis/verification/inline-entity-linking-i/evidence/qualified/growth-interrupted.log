@@ -1,0 +1,125 @@
+(node:59521) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59525) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:59525) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Scry witness stopped: Mutable II
+Desktop
+Cabinet
+Save Workspace
+Profile
+Appearance 
+Context default
+Slate
+Classic
+Cabinet
+Flint
+Cabinet
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Cardex
+Flint
+×
+Correspondence.inkRoute assigned
+New
+Open external
+Save
+Copy to Cabinet
+Block binding
+Ink authoring
+Inspect annotation
+Annotations…
+Link to Entity…
+Venetian
+Contemporary
+Classic
+125% text
+Reading defaults
+Undo
+Redo
+Split view
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+New Window
+Close tab
+Cabinet files
+↻
+▤ Correspondence.ink
+▤ Peer.ink
+▤ Unrelated 0.ink
+▤ Unrelated 1.ink
+▤ Unrelated 10.ink
+▤ Unrelated 11.ink
+▤ Unrelated 12.ink
+▤ Unrelated 13.ink
+▤ Unrelated 14.ink
+▤ Unrelated 15.ink
+▤ Unrelated 16.ink
+▤ Unrelated 17.ink
+▤ Unrelated 18.ink
+▤ Unrelated 19.ink
+▤ Unrelated 2.ink
+▤ Unrelated 20.ink
+▤ Unrelated 21.ink
+▤ Unrelated 22.ink
+▤ Unrelated 23.ink
+▤ Unrelated 24.ink
+▤ Unrelated 3.ink
+▤ Unrelated 4.ink
+▤ Unrelated 5.ink
+▤ Unrelated 6.ink
+▤ Unrelated 7.ink
+▤ Unrelated 8.ink
+▤ Unrelated 9.ink
+Correspondence.ink
+Correspondence
+A note for the Cabinet
+
+The archivist writes that he waited through the storm.
+A later letter mentions Leonardo. Café noir is offered.
+The third letter identifies the collector.
+A fresh note credits [[the donor]] and the recipient together across a long sentence that wraps in this edition.
+The final leaf describes the reader. The index names the witness.
+Saved Correspondence.ink
+Complete and Link
+Word
+Aa · folded
+
+0 matching Entities
+
+Previous
+Next
+Start ←
+Start →
+End ←
+End →
+Complete and Link · Enter
+Create and Link · Enter
+Create and Link · ⌘Enter
+Retry search
+Cancel
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Inline action never settled after explicit Retry
+    at enterWithRetry (file:///Users/iianneill/Documents/GitHub/mutable-inline-entity-linking-i-design/metamorphosis/chrysalis-i/qualification/scry-recovery-ii/browser.mjs:446:14)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:459:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-inline-entity-linking-i-design/metamorphosis/chrysalis-i/qualification/scry-recovery-ii/browser.mjs:486:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: undefined,
+  operator: 'fail'
+}
+
+Node.js v22.12.0
