@@ -498,11 +498,29 @@ try {
     consentGate=held;
     await row.dblclick();
     await arrival;
+    const consentCount=memberReads.filter(read=>read.consent).length;
+    await row.dblclick();
+    assert.equal(memberReads.filter(read=>read.consent).length,consentCount);
     await query.fill('the witness');
     held.release();
     await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
     assert.equal(await scry.isVisible(),true);
     assert.deepEqual(await readFile(file),savedBefore);
+    await query.fill('e');
+    await scry.getByText(/1 matching Entity · 3 matching saved ranges/).waitFor();
+    const sourceGate={entered:undefined,release:undefined,beforeOwner:false};
+    const sourceArrival=new Promise(resolve=>{sourceGate.entered=resolve;});
+    consentGate=sourceGate;
+    await row.dblclick();
+    await sourceArrival;
+    await select(source,'the witness');
+    await page.keyboard.press('End');
+    await page.keyboard.insertText('X');
+    await scry.waitFor({state:'hidden'});
+    sourceGate.release();
+    await button('Undo',flint).click();
+    assert.equal(await source.textContent(),prose);
+    await open(adjusted);
     await query.fill('e');
     await scry.getByText(/1 matching Entity · 3 matching saved ranges/).waitFor();
     await row.dblclick();
@@ -605,7 +623,7 @@ try {
     await cancel();
     await debuggerSession.send('Debugger.removeBreakpoint',{breakpointId:absent.breakpointId});
     results.refinementB={initialLinkedText:true,allEndpointControls:true,reset:true,canonicalName:fixture.botanist.id,canonicalAlias:fixture.painter.id,
-      closedSavedTarget:fixture.archivist.id,cabinet:fixture.cabinetId,rawExcluded:true,actualHostRestart:true,optionalReaderAbsentFixture:true,liveVersusSaved:true,detachedAndHeldConsentRefused:true,closedTypingKnowledgeRequests:0,threeLineRows:true,longAndMissingDescriptionRows:true,distinctWordingExamples:true,distinctExtentCount:3,oneDoubleClickEffect:true,undoRedo:true,
+      closedSavedTarget:fixture.archivist.id,cabinet:fixture.cabinetId,rawExcluded:true,actualHostRestart:true,optionalReaderAbsentFixture:true,liveVersusSaved:true,detachedAndHeldConsentRefused:true,duplicateBusyConsentRefused:true,sourceWithdrawalRefused:true,closedTypingKnowledgeRequests:0,threeLineRows:true,longAndMissingDescriptionRows:true,distinctWordingExamples:true,distinctExtentCount:3,oneDoubleClickEffect:true,undoRedo:true,
       fieldReads,actualRequestCounts:requests.slice(before).reduce((counts,op)=>(counts[op]=(counts[op]??0)+1,counts),{})};
   }
   if (run === 'toolbar') {
