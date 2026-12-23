@@ -164,4 +164,12 @@ test('Relationship ticket admits only binary authoring through the Cabinet servi
     target:{cabinet:relation.cabinet,namespace:'mutable/cabinet-knowledge@1',family:'relationships',id:change.id}});
   await call('release-root',{root:activation});
   await assert.rejects(call('knowledge-write-relationship',{...args(relation),change}),/retired|unavailable|grant|active Cabinet/i);
+  const reopened=(await call('activate',{choice:choice.id,mode:'open'})).id;
+  const fresh=await call('knowledge-acquire',{root:reopened,role:'relationship-writer'});
+  const receipt=await call('knowledge-write-relationship',{...args(fresh),root:reopened,change});
+  assert.equal(receipt.id,change.id);
+  const currentReader=await call('knowledge-acquire',{root:reopened,role:'reader'});
+  const inspected=await call('knowledge-inspect',{root:reopened,ticket:currentReader.ticket,cabinet:fresh.cabinet,
+    kind:'relationships',recordId:change.id});
+  assert.deepEqual(inspected.record.endpoints.map(endpoint=>endpoint.target.id),[a.id,b.id]);
 });

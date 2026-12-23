@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -94,7 +94,10 @@ try{
   await page.keyboard.press('End');
   await page.keyboard.insertText(' Saved locally.');
   await flow.filter({hasText:'Saved locally.'}).waitFor();
+  const saved=page.waitForResponse(response=>response.url().endsWith('/file')&&response.request().postDataJSON()?.op==='replace');
   await page.keyboard.press(process.platform==='darwin'?'Meta+s':'Control+s');
+  assert.ok((await saved).ok());
+  assert.match(await readFile(join(cabinet,'Independent.ink'),'utf8'),/Saved locally/);
   assert.equal(requests.filter(op=>op==='knowledge-write-relationship'||op==='knowledge-commit-claim').length,priorWrites);
   await click(relations,'New');
   const draft=page.locator('dialog.cardex-picker[open]').last();
@@ -132,7 +135,7 @@ try{
 
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({browser:browser.version(),ordinaryEnterQueryWrites:0,explicitAllQueryWrites:1,
-    nestedSelection:true,traitAndClaimSeparated:true,relationshipWrites:1,exactRelationship:true,unrelatedTypingGraphWrites:0,sharedTraitSubjects:2,distinctTraitCreated:true},null,2));
+    nestedSelection:true,traitAndClaimSeparated:true,relationshipWrites:1,exactRelationship:true,unrelatedTypingGraphWrites:0,unrelatedNativeSave:true,sharedTraitSubjects:2,distinctTraitCreated:true},null,2));
 }catch(error){if(page){console.error(await page.locator('body').innerText().catch(()=>''));console.error(await page.locator('dialog').evaluateAll(ds=>ds.map(d=>({html:d.outerHTML.slice(0,1500),modal:d.matches(':modal')}))).catch(()=>[]));}throw error;}
 finally{
   db?.close();await browser?.close();
