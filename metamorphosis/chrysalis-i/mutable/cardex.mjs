@@ -505,6 +505,10 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   function refresh() {
     recordRows?.abort();
     const family = kind;
+    if(nativeNexus){
+      const label=family==='entities'?'Find Entity':family==='traits'?'Find Trait':family==='claims'?'Find Claim':'Find Relation';
+      term.setAttribute('aria-label',label);term.placeholder=label;
+    }
     if(nativeNexus && entityDetail)return;
     submitSearch.hidden = queryNotice.hidden = !inquiryWriter || family !== 'entities';
     claimInquiry.hidden = family !== 'claims' || !reader.inquireClaims;
@@ -535,7 +539,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         if(family==='traits')return await reader.cardexRead({kind:'claims',claimKind:'Trait',expression:term.value,after:traitPage},scope);
         return await reader.search(family, {
           term: term.value, deleted: filter.selectedIndex === 1, sort: nativeNexus?'name':sort.value, offset, limit: size,
-          ...(nativeNexus&&family==='entities'?{status:filter.value.toLowerCase(),orderBy:sort.value,direction:direction.value}:{})
+          ...(nativeNexus&&family==='entities'?{status:filter.value.toLowerCase(),orderBy:sort.value,direction:direction.value,candidateDetails:true}:{})
         }, scope);
       } catch (error) {
         if (!scope.aborted) notice.textContent = error.message;
@@ -545,16 +549,25 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       recordRows = new AbortController();
       const rowLifetime = AbortSignal.any([signal, recordRows.signal, ...(reader.lifetime ? [reader.lifetime] : [])]);
       rows.replaceChildren();
+      const entityTable=nativeNexus&&family==='entities';
+      rows.classList.toggle('entity-table',entityTable);
+      if(entityTable){
+        const headings=el('div','entity-table-heading');
+        for(const title of ['Name','Type','Date Added','Description'])headings.append(el('span','',title));
+        rows.append(headings);
+      }
       for (const record of result.rows) {
         const openRecord = () => {
           if (!mayNavigate()) return;
           if (sessionWrite) renderForm(record);
           else return inspectRecord(family==='traits'?'claims':family, record);
         };
-        const row = action(record.name, openRecord, 'record-row');
+        const row = action(entityTable?'':record.name, openRecord, 'record-row');
         bindRowMenu(row, rowLifetime, openRecord);
-        row.append(el('small', '', record.type ?? (record.temporary ? 'Session record' : '')));
-        if(nativeNexus&&family==='entities')row.append(el('small','',record.addedUtc?.slice(0,10)??'Unknown'));
+        if(entityTable){
+          row.append(el('strong','',record.name),el('small','',record.type??''),
+            el('small','',record.addedUtc?.slice(0,10)??'Unknown'),el('small','',record.description??''));
+        }else row.append(el('small', '', record.type ?? (record.temporary ? 'Session record' : '')));
         rows.append(row);
         if(returnFocusId===record.id){row.focus({preventScroll:true});returnFocusId=undefined;}
       }

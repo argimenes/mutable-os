@@ -61,8 +61,8 @@ try{
   await flow.waitFor();
   await click(page.locator('#launcher'),'Cardex');
   const cardex=page.locator('.pane').filter({has:page.locator('.titlebar strong',{hasText:/^Cardex$/})});
-  await cardex.getByLabel('Search records').fill('Leonardo');
-  await cardex.getByLabel('Search records').press('Enter');
+  await cardex.getByLabel('Find Entity').fill('Leonardo');
+  await cardex.getByLabel('Find Entity').press('Enter');
   await cardex.getByRole('button',{name:/^Leonardo/}).waitFor();
   assert.equal(db.prepare('SELECT count(*) FROM Query').pluck().get(),0);
   await cardex.getByRole('radio',{name:'All',exact:true}).check();
@@ -110,7 +110,7 @@ try{
   assert.equal(db.prepare('SELECT count(*) FROM Relationship WHERE sourceEntityGuid=? AND targetEntityGuid=?').pluck().get(leo.id,peer.id),1);
   assert.equal(requests.filter(op=>op==='knowledge-write-relationship').length,1);
   await click(cardex,'Back to Entities');
-  await cardex.getByLabel('Search records').fill('Peer');
+  await cardex.getByLabel('Find Entity').fill('Peer');
   await click(cardex,/^Peer/);
   const peerTraits=cardex.getByRole('region',{name:'Traits',exact:true});
   await click(peerTraits,'Connect existing');

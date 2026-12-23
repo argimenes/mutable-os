@@ -981,3 +981,13 @@ footer {
 .cardex-picker .recorded-year-fields input { width: 100%; }
 .nexus-results .record-row strong,.picker-results .record-row strong { display: block; font-weight: 600; }
 .nexus-results .record-row small,.picker-results .record-row small { margin-top: 2px; }
+.cardex .entity-table :is(.entity-table-heading,.record-row) {
+  display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.4fr);
+  gap: 8px; align-items: start; text-align: left; width: 100%;
+}
+.cardex .entity-table-heading { padding: 6px 8px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); }
+.cardex .entity-table .record-row { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .cardex .entity-table :is(.entity-table-heading,.record-row) { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+  .cardex .entity-table :is(.entity-table-heading,.record-row) > :nth-child(n+3) { display: none; }
+}
