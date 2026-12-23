@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proposed additive Semanticon assertion for CLT-I-001; awaiting Human Approval II.
+     Glossary: ../../ontology/glossary.md#concept-cabinet, #term-text-gap,
+     #term-identity-qualification, #term-token, #term-bounded-work. -->
+<revision id="CabinetLinkedTextIContractCandidate" language="Semantica" version="0.3.1-experimental" baseline="c57df3eae1027336c07c3e78e5e0c083bb3d168e">
+  <assertion id="CabinetSavedLinkedWordingDiscovery"
+      concerns="concept:DocumentIdentity concept:OwnerQualifiedIdentity concept:ComputationalCoherence concept:CabinetKnowledgeAuthority"
+      bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Cabinet Entity Linking Window discovery by actual wording of eligible current verified saved native single nonempty supported scalar extents, including nonresident Documents.</scope>
+    <when>An eligible scoped reader explicitly requests Cabinet Linked Text Exact or Contains search.</when>
+    <ensures>Admit only exact qualified native saved evidence of the observed generation and actual supported linked extent. Match the complete source wording by the established normalized predicate. Preserve separate extent evidence and qualified active canonical Entity membership, count and global canonical order. Expose bounded actual original wording with exact owner, binding, generation, Block, Property, Segment and scalar extent provenance. Independently disclose incomplete or unavailable coverage, including absence of matches. Withdraw changed observations before further settlement, paging, evidence read or explicit consent. Partial positive nomination requires current exact effect admission; direct scoped-zero creation requires complete current saved coverage, canonical observation and deliberate consent. Authored native files remain authoritative, and derived discovery publication and recovery preserve eligible file acknowledgement, existing independent Graph authority, live Opened Document observation and CARDex discovery.</ensures>
+  </assertion>
+</revision>
