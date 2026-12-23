@@ -22,6 +22,10 @@ status: authoritative-roadmap
 **10 December 2026.** I-B is undergoing human acceptance review after Authority, Coherence and Core Consolidation. I-C remains suspended. [Candidate and qualification](../../verification/authority-coherence/report.md)
 
 
+## Programme integration and publication
+
+Confluence I establishes `semantica-chrysalis` as the single accepted integration destination for Chrysalis and Semantica. Temporary initiatives originate there and accepted increments return there under existing qualification and approval gates. `main` retains stable publication snapshots through explicitly authorised promotion. At closure record integration, reconciliation, supersession, preservation or retirement dispositions, the exact evidence and archive coverage before workspace and ref retirement. [Confluence I commission](../../verification/confluence-i/commission.smp) · [Branch convention](../../../AGENTS.md#historical-milestones-and-branch-economy)
+
 ## Feature Recovery continuation
 
 The immediate next activity is authorial play of the accepted Entity Linking Window. The approved direction below is a prospective sequence for selective recovery. Detailed feature selection, priority and design remain subject to the Human Architect's actual feedback and the applicable feature commissions, requirements and design approvals.

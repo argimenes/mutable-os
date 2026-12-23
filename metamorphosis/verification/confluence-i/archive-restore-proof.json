@@ -1,0 +1,55 @@
+{
+  "bundle_sha256": "a2b912930c4d6e6a4dbadbe07c6385577fe4c530ffd1c422906632267f56f87e",
+  "bundle_bytes": 357443184,
+  "unreachable_pack_sha256": "e4beaa3e09a9d38be22fd6150b5f7e08e9d1f623d91e4f5ea41ea49367dab507",
+  "unreachable_pack_bytes": 77268281,
+  "verified_refs": 359,
+  "verified_objects": 809,
+  "restored_objects": 575,
+  "fsck_exit": 0,
+  "counterfactual_missing_recovery_detected": true,
+  "verified_files": [
+    {
+      "path": "scripts/build-sqlite-foundation.mjs",
+      "tip": "30e1e7f4b044b9d73aa13ce7fe5966414052a7de",
+      "sha256": "d9aa068736426c95d23107a8bb73225f95d33338937e20199c5a77d4670e96c6"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/compare-window-i.mjs",
+      "tip": "1b2e19ba9a030baf4bd774112e35d86c23b097cc",
+      "sha256": "29e76d09a162c999ad1e412baba3804108706142fe025d679ff5927bab2effbf"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii/evidence/baseline/comparative-timing.json",
+      "tip": "1b2e19ba9a030baf4bd774112e35d86c23b097cc",
+      "sha256": "bde8f6c8abddf5f784f6fde08aef0daccf8d33d67e135cc34675eec066e1ee23"
+    },
+    {
+      "path": "metamorphosis/chrysalis-i/mutable/providers/scry-workstation.mts",
+      "tip": "2b96bd6258dded9c1a6aace6a194debd398697b9",
+      "sha256": "bbcfd55e11d608c13432fe49ef0c4b939b503cc7f9a49f01a89cebc9addac579"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii-a/evidence/candidate/05-actual-link-text.png",
+      "tip": "2abe7143651b99b37710ca9fe900a4de4db6d9bc",
+      "sha256": "48cce024117098fe45dd665112fe68cf5db5672c3a0c2166c3e7a55320a9828c"
+    },
+    {
+      "path": "metamorphosis/semanticon/instruments/scry-window/specimens/elw-ii-a/launch.mjs",
+      "tip": "f6296b33b1aef3e37370aa6045ffe470d7407b41",
+      "sha256": "6655247e6df9fd07642eed927b7bd6cdc3411b3ac913992cb48c838ba66df009"
+    }
+  ],
+  "independent_bare_tips": [
+    {
+      "name": "mutable-cleanup.git",
+      "ref_tips": 23,
+      "missing": 2
+    },
+    {
+      "name": "mutable-verify.git",
+      "ref_tips": 23,
+      "missing": 2
+    }
+  ]
+}
