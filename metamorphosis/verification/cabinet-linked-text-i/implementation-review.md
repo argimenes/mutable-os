@@ -80,4 +80,3 @@ The construction commission's [preparatory reconnaissance](next-roadmap-reconnai
 - [Text gap](../../ontology/glossary.md#term-text-gap) — zero-origin saved TextBlock scalar boundary, exclusive end for a range.
 - [Token](../../ontology/glossary.md#term-token) — the actual native byte receipt's generation, separate from temporary native and canonical observations.
 - [Bounded work](../../ontology/glossary.md#term-bounded-work) — actual physical candidate rows, scalar extraction, persistence, transport and scoped retention.
-
