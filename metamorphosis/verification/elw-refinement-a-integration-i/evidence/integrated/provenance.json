@@ -1,0 +1,39 @@
+{
+  "testedExecutableRevision": "b1349e6f7f7e54e254acbd8632e3c0cd5e00d581",
+  "approvedDesignRevision": "789d49368701e4295caacfe6b00901c1f23b0b11",
+  "acceptedIntegrationBase": "1b50cea3401fd99d38d89cec07e7754276cfe559",
+  "bundleSha256": "5f15be0db3f3ec37da3c6bde97e9d29f78c585f28a8a9b76b71260a83b7e0908",
+  "stylesheetSha256": "0147cc065c0f6b241c70a34879706c63b47b1eaa8a0516fa9eee31cd90e8a89e",
+  "node": "v22.12.0",
+  "browser": "159.0.8154.113",
+  "sqlite": "3.50.4",
+  "hardware": "MacBookAir10,1, 8589934592 bytes RAM, macOS 27.2.1 (26B131)",
+  "freshAuthorialHostPort": 51474,
+  "freshAuthorialCabinet": "private disposable fixture, loopback; launch fragment supplied to Human Architect separately",
+  "playVerified": {
+    "cabinet": "Cabinet",
+    "fixtureVisible": true,
+    "linkedMatches": 2,
+    "pageErrors": []
+  },
+  "artifactsSha256": {
+    "authorial-linked.png": "ad589d0b0ee6a8327abd4b5b64889e3a296fc2f34912aeb524769043d22814c5",
+    "both.json": "d2b378575beda4677b608b740938f845c86a73d306d87d2e934ab68df9b22d4c",
+    "build.log": "c8c6ee8184a3029bd59c63820667ab83bcd3d42ebb5300ac3a722b3801d6023b",
+    "cardex.json": "280013ad0e1ffb90ac9131d0aa0c096bf1a13ca700e998bf4f7b6b366e7a2c6f",
+    "large.json": "3d34e891a3f2ab253264f79ce949bb93aeb505ffd62133a0c95e132994d2ab94",
+    "linked-text-compact.png": "f97efc56cc75bbec36556aad5ac2bce14e6a5ad47ba7775c40a21f839b9e5446",
+    "linked-text-wide.png": "c10738f2a4d0a072e88ef38a1ba2afdd3f87a2950c9e4c55844ccc6707184b11",
+    "linked.json": "92746db775c29dd79903f32cb817460f9390dbc5ebe8a0b6788239ea1a16017d",
+    "mature-compact.png": "666e144979b55844c5f8e1276203388eb538b08f84997d3c83d2d6e09a587393",
+    "mature-date-unknown.png": "24562cf17fbb92ce2c67f6ef7e2541426cabd0453ec38043192bb908dde811a5",
+    "mature-defaults.png": "136df4fa6419c4a2361597988781e1183af025d12a133f22ac92cbf05065ff29",
+    "mature-direct-create.png": "877c49c9103044de9220607201b9914d6fc619c879db0ae5698cb453425fba27",
+    "mature-linked-partial.png": "f696ffc9f23c739b6141e8c32f61995b9a95733653e964219cd8deaab07ea9ce",
+    "mature.json": "51124f512e47b67b0e2201d920fb218cc64091510cae65799917187e3d91b849",
+    "owner.log": "4e2124fca85c820aa8c49ea4bfdd7589f4513724531c8f7a7bad570cac4cdaca",
+    "structural.log": "c904efbf52390a4dbe9d6b21450eee322679b421ac7eba0fe99cc8c8670ea7b6",
+    "toolbar.json": "b9aa29848225a612315bc9e06499b7f7d67fb6aca63934b13fb93e1ad4367d9b",
+    "typecheck.log": "cacced4996c1f7a3dc41668d64b7b45f6eafc4abcb668066dce2ce613561eaaf"
+  }
+}

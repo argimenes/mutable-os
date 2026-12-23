@@ -1,0 +1,41 @@
+{
+  "executable": "b1349e6f7f7e54e254acbd8632e3c0cd5e00d581",
+  "browser": "159.0.8154.113",
+  "toolbar": {
+    "refusesEmptySelection": true,
+    "pointer": true,
+    "keyboard": true,
+    "directWindow": true,
+    "activeSplitPane": true,
+    "undoRedo": true,
+    "savedMention": true,
+    "emptySelectionRequests": 0
+  },
+  "consentRetries": [
+    {
+      "label": "Passage linked to Leonardo",
+      "attempt": 1,
+      "outcome": "Candidate members changed. Retry search."
+    }
+  ],
+  "pageRetries": [],
+  "memberReads": [
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    }
+  ],
+  "pageErrors": []
+}

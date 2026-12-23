@@ -1,0 +1,315 @@
+{
+  "executable": "b1349e6f7f7e54e254acbd8632e3c0cd5e00d581",
+  "browser": "159.0.8154.113",
+  "linked": {
+    "unsaved": true,
+    "editedWording": true,
+    "separateIdentities": true,
+    "independentSource": true,
+    "actualRepeatedPresentations": true,
+    "blankCabinetNoSearch": true,
+    "savedToken": "40f687804c3b8e4c9cbb652e0979c5f77f24431bdc1881bcf412292b595e4873",
+    "journeyMs": 2354.973583,
+    "memberReads": [
+      {
+        "keys": 1,
+        "bytes": 555,
+        "rankOnly": true,
+        "consent": true,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 555,
+        "rankOnly": true,
+        "consent": true,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 462,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 451,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 515,
+        "rankOnly": false,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 555,
+        "rankOnly": true,
+        "consent": true,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 619,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 608,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 672,
+        "rankOnly": false,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 608,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 672,
+        "rankOnly": false,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 547,
+        "rankOnly": true,
+        "consent": true,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 619,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 451,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 515,
+        "rankOnly": false,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 1,
+        "bytes": 515,
+        "rankOnly": false,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 608,
+        "rankOnly": true,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      },
+      {
+        "keys": 2,
+        "bytes": 672,
+        "rankOnly": false,
+        "consent": false,
+        "sort": "name",
+        "direction": "asc"
+      }
+    ]
+  },
+  "consentRetries": [
+    {
+      "label": "Passage linked to Leonardo",
+      "attempt": 1,
+      "outcome": "Candidate members changed. Retry search."
+    }
+  ],
+  "pageRetries": [],
+  "memberReads": [
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 462,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 619,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 608,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 672,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 608,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 672,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 547,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 619,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 451,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 1,
+      "bytes": 515,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 608,
+      "rankOnly": true,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    },
+    {
+      "keys": 2,
+      "bytes": 672,
+      "rankOnly": false,
+      "consent": false,
+      "sort": "name",
+      "direction": "asc"
+    }
+  ],
+  "pageErrors": []
+}
