@@ -286,6 +286,12 @@ See [approved candidate Algorithmica](../../../verification/cabinet-linked-text-
 
 The actual implementation entry is `scry-workstation.mts`, `scry-saved-linked-text.mts`, and the optional reader capability in `knowledge-contracts.mts` and `persistent-knowledge.mjs`. Saved result counts distinguish active Entity count and matching active extent count. Current implementation values (128 physical candidate rows, 2048 entries/window, 128 groups/window, 160 scalar preview, 4096 scalar explicit disclosure and 120 ms committed query coalescence) are tuning parameters within bounded-work contracts.
 
+## Refinement B · constructed presentation and pointer consent
+
+[Workstation](../../../chrysalis-i/mutable/providers/scry-workstation.mts) reconciles field availability before initial or scope-change query. The search and consent algorithms above remain the actual owner routes. The Word/Character radio value directly supplies the existing source.adjust motion: end next/previous, start previous/next. Reset restores following and searches only on changed wording. The unit switch has no query effect.
+
+For each delivered qualified record, render name, nonempty description and one compact line of distinct displayed bounded example wording. Keep the example records and counts untouched. Details uses the current page record's matched forms and date alongside the existing checked exact record and linked extent evidence. CSS caps each row child to one visual line at normal and compact fits. On an eligible row click, verify mounted row identity against the current settled page position, then nominate and remember the resulting local intent. On native double-click, verify that row still belongs to the same page and current intent, that chosen identity matches and Link is eligible. Invoke the existing Link control, which reserves busy before current exact/canonical and saved observation checks. Refusal and successful native receipt use existing handling. A detached row, superseded intent or repeated busy gesture does not authorise another effect. No additional retrieval or persistence. See [purpose-first design](../../../verification/elw-refinement-b/design-review.md).
+
 ## Glossary
 
 - [Text gap](../../../ontology/glossary.md#term-text-gap) — scalar boundary from exact Block start in half-open range.

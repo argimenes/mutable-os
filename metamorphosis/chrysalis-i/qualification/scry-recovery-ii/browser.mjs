@@ -123,7 +123,7 @@ async function seed() {
   await peer.save();
   edition.close();
   peer.close();
-  return { block, peerBlock, painter, archivist, botanist, actor, orderFixture };
+  return { block, peerBlock, painter, archivist, botanist, actor, orderFixture, cabinetId };
 }
 
 /** Select one source extent by reconstructing actual browser direction on its
@@ -171,12 +171,14 @@ try {
   page.setDefaultTimeout(7000);
   results.browser = await browser.version();
   const errors = [], requests = [];
-  const memberReads = [];
+  const memberReads = [], fieldReads = [];
   page.on('pageerror', error => {errors.push(error.message);console.error(error.stack);});
   page.on('request', request => {
     if (request.method() === 'POST' && new URL(request.url()).pathname === '/file') {
       const body = request.postDataJSON();
       requests.push(body.op);
+      if (body.op === 'knowledge-search' || body.op === 'knowledge-saved-linked-text')
+        fieldReads.push({op:body.op,query:body.query??null,term:body.term??null,exact:body.exact??null});
       if (body.op === 'knowledge-search' && body.query?.canonical?.members)
         memberReads.push({ keys: body.query.canonical.members.length, bytes: Buffer.byteLength(request.postData() ?? ''), rankOnly: Boolean(body.query.canonical.rankOnly), consent: Boolean(body.query.canonical.consent), sort: body.query.canonical.orderBy, direction: body.query.canonical.direction });
     }
@@ -259,6 +261,12 @@ try {
     await menu.getByRole('menuitem', { name: 'Link to Entity…', exact: true }).click();
     await scry.waitFor();
     assert.equal(await scry.locator('.scry-source').textContent(), label);
+    // Earlier journeys intentionally exercise canonical retrieval. Select its
+    // explicit field now that the approved initial field is Linked Text.
+    if (run !== 'b') {
+      assert.equal(await radio('Linked Text').isChecked(), true);
+      await radio('Name').click();
+    }
     return selected;
   }
   async function cancel() {
@@ -373,7 +381,7 @@ try {
     assert.equal(await radio('Linked Text').isChecked(), true, 'Linked Text is the initial eligible field');
     const before = requests.length;
     const boundary = scry.getByRole('group',{name:'Boundary unit'});
-    assert.deepEqual(await boundary.getByRole('radio').allTextContents(), ['','']);
+    assert.deepEqual(await boundary.getByRole('radio').evaluateAll(options=>options.map(option=>option.parentElement.textContent)), ['Word','Character']);
     assert.equal(await radio('Character').isChecked(), true);
     const controls = ['Expand','Compress','Move start left','Move start right'];
     for (const label of controls) assert.equal(await button(label).count(),1);
@@ -402,6 +410,11 @@ try {
     await query.fill('Botanist');
     await candidate('Botanist').waitFor();
     assert.deepEqual(await visibleIds(),[fixture.botanist.id]);
+    await radio('Contains').click();
+    await query.fill('Botan');
+    await candidate('Botanist').waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.botanist.id]);
+    await radio('Exact').click();
     await radio('Alias').click();
     await query.fill('Léonard');
     await candidate('Leonardo').waitFor();
@@ -410,9 +423,17 @@ try {
     await button('Details').click();
     await scry.getByText('Alias (imported): Léonard',{exact:true}).waitFor();
     await button('Close Details').click();
+    await radio('Contains').click();
+    await query.fill('Léon');
+    await candidate('Leonardo').waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.painter.id]);
     await radio('Linked Text').click();
+    await radio('Exact').click();
     await query.fill('the witness');
     await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
+    await query.fill('unrelated passage');
+    await scry.getByText(/1 matching Entity · 2 matching saved ranges/).waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.archivist.id]);
     await radio('Contains').click();
     await query.fill('e');
     await scry.getByText(/1 matching Entity · 3 matching saved ranges/).waitFor();
@@ -431,6 +452,27 @@ try {
     await screenshot('refinement-b-compact.png');
     await page.setViewportSize({width:1440,height:950});
     const savedBefore = await readFile(file);
+    // A detached row still carrying the same identity cannot link after a
+    // replacement query. A current double-click can, through the same consent.
+    const detached = await row.elementHandle();
+    await query.fill('the witness');
+    await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
+    await detached.evaluate(element=>element.dispatchEvent(new MouseEvent('dblclick',{bubbles:true})));
+    assert.equal(await scry.isVisible(),true);
+    await query.fill('e');
+    await scry.getByText(/1 matching Entity · 3 matching saved ranges/).waitFor();
+    const held = {entered:undefined,release:undefined,beforeOwner:false};
+    const arrival = new Promise(resolve=>{held.entered=resolve;});
+    consentGate=held;
+    await row.dblclick();
+    await arrival;
+    await query.fill('the witness');
+    held.release();
+    await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
+    assert.equal(await scry.isVisible(),true);
+    assert.deepEqual(await readFile(file),savedBefore);
+    await query.fill('e');
+    await scry.getByText(/1 matching Entity · 3 matching saved ranges/).waitFor();
     await row.dblclick();
     await scry.waitFor({state:'hidden'});
     await notice.getByText('Passage linked to Leonardo',{exact:true}).waitFor();
@@ -441,10 +483,98 @@ try {
     await button('Undo',flint).click();
     assert.equal(references(await save()).length,0);
     await button('Redo',flint).click();
-    assert.equal(references(await save()).length,1);
+    const finalImage = await save();
+    assert.equal(references(finalImage).length,1);
+    const ref = references(finalImage)[0];
+    const range = ref.segments[0].anchor;
+    const savedWording = [...prose].slice(range.start,range.end).join('');
+    const beforeClosed = requests.length;
+    await select(source,'the painter');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.insertText('X');
+    const liveWording = savedWording.replace('the painter','tXhe painter');
+    assert.ok((await source.textContent()).includes('tXhe painter'));
+    assert.deepEqual(requests.slice(beforeClosed).filter(op=>op.startsWith('knowledge-')),[]);
+    await open('the collector');
+    await radio('Opened Document').click();
+    await radio('Exact').click();
+    await query.fill(liveWording);
+    await candidate('Leonardo').waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.archivist.id]);
+    await radio('Cabinet').click();
+    await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
+    await query.fill(savedWording);
+    await scry.getByText(/1 matching Entity · 1 matching saved range/).waitFor();
+    await cancel();
+    await button('Undo',flint).click();
+    const savedToken = createHash('sha256').update(await readFile(file)).digest('hex');
+    assert.deepEqual(await indexedMembers(finalImage.owner,savedToken),[fixture.archivist.id]);
+    // Restart the actual host with the same Cabinet; no browser cache is an
+    // oracle for the new host query. Verify original DB and qualified identity.
+    await page.goto('about:blank');
+    const stopped = once(server,'exit');
+    server.kill();
+    await stopped;
+    server = spawn(process.execPath,['--experimental-strip-types',entry,'--cabinet',cabinet],{
+      env:{...process.env,MUTABLE_PORT:'0',MUTABLE_SETTINGS_DIR:join(scratch,'settings')},stdio:['ignore','pipe','inherit'],
+    });
+    const restarted = createInterface({input:server.stdout});
+    const [restartLine] = await once(restarted,'line');
+    restarted.close();
+    const restartUrl = restartLine.match(/http:\/\/\S+/)[0];
+    await page.goto(restartUrl);
+    await tree(filename).click();
+    await source.waitFor();
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await select(source,'the collector');
+    await button('Link to Entity…',flint).click();
+    await scry.waitFor();
+    await radio('Exact').click();
+    await query.fill('unrelated passage');
+    await scry.getByText(/1 matching Entity · 2 matching saved ranges/).waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.archivist.id]);
+    await row.click();
+    await button('Details').click();
+    await scry.getByText(new RegExp(fixture.cabinetId)).first().waitFor();
+    await button('Close Details').click();
+    await radio('Name').click();
+    await query.fill('Botanist');
+    await candidate('Botanist').waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.botanist.id]);
+    await radio('Alias').click();
+    await query.fill('Léonard');
+    await candidate('Leonardo').waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.painter.id]);
+    await cancel();
+    // Fixture-only capability absence at the actual mounted presenter entry:
+    // retain the real reader and all of its canonical routes, omit only the
+    // optional saved reader capability for this invocation.
+    const entryLine = bundleLines.findIndex(line=>line.includes('const { signal, knowledge, recovery } = access;'));
+    assert.ok(entryLine>0);
+    const absent = await debuggerSession.send('Debugger.setBreakpointByUrl',{
+      lineNumber:entryLine,url:new URL('/app.js',restartUrl).href,
+      condition:'(access = {...access, knowledge: {...access.knowledge, savedLinkedText: undefined}}, false)',
+    });
+    await select(source,'the collector');
+    await button('Link to Entity…',flint).click();
+    await scry.waitFor();
+    assert.equal(await radio('Name').isChecked(),true);
+    assert.equal(await radio('Linked Text').isDisabled(),true);
+    await scry.getByText(/Linked Text is available in Opened Document/).waitFor();
+    await query.fill('Botanist');
+    await candidate('Botanist').waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.botanist.id]);
+    await radio('Opened Document').click();
+    assert.equal(await radio('Linked Text').isEnabled(),true);
+    await radio('Linked Text').click();
+    await radio('Cabinet').click();
+    assert.equal(await radio('Name').isChecked(),true);
+    await cancel();
+    await debuggerSession.send('Debugger.removeBreakpoint',{breakpointId:absent.breakpointId});
     results.refinementB={initialLinkedText:true,allEndpointControls:true,reset:true,canonicalName:fixture.botanist.id,canonicalAlias:fixture.painter.id,
-      closedSavedTarget:fixture.archivist.id,rawExcluded:true,threeLineRows:true,distinctExtentCount:3,oneDoubleClickEffect:true,undoRedo:true,
-      actualRequestCounts:requests.slice(before).reduce((counts,op)=>(counts[op]=(counts[op]??0)+1,counts),{})};
+      closedSavedTarget:fixture.archivist.id,cabinet:fixture.cabinetId,rawExcluded:true,actualHostRestart:true,optionalReaderAbsentFixture:true,liveVersusSaved:true,detachedAndHeldConsentRefused:true,closedTypingKnowledgeRequests:0,threeLineRows:true,distinctExtentCount:3,oneDoubleClickEffect:true,undoRedo:true,
+      fieldReads,actualRequestCounts:requests.slice(before).reduce((counts,op)=>(counts[op]=(counts[op]??0)+1,counts),{})};
   }
   if (run === 'toolbar') {
     const link = button('Link to Entity…', flint);
@@ -457,6 +587,7 @@ try {
     await link.click();
     await scry.waitFor();
     assert.equal(await scry.locator('.scry-source').textContent(), 'he waited');
+    await radio('Name').click();
     await query.fill('Leonardo');
     await candidate('Florentine painter and inventor').click();
     await screenshot('toolbar-entity-link.png');
@@ -546,10 +677,10 @@ try {
     const before = await readFile(file);
     const journeyStart = performance.now();
     await open('he waited');
-    await scry.getByLabel('Boundary unit').selectOption('word');
-    await button('Move end previous').click();
-    await scry.getByLabel('Boundary unit').selectOption('grapheme');
-    await button('Move end previous').click();
+    await radio('Word').click();
+    await button('Compress').click();
+    await radio('Character').click();
+    await button('Compress').click();
     assert.equal(await scry.locator('.scry-source').textContent(), 'he');
     const beforeBlank = requests.filter(op => op === 'knowledge-search').length;
     await query.fill('');
@@ -581,10 +712,10 @@ try {
     assert.equal(await source.textContent(), prose);
     // Same linked wording can independently refer to a different canonical homonym.
     await open('he waited');
-    await scry.getByLabel('Boundary unit').selectOption('word');
-    await button('Move end previous').click();
-    await scry.getByLabel('Boundary unit').selectOption('grapheme');
-    await button('Move end previous').click();
+    await radio('Word').click();
+    await button('Compress').click();
+    await radio('Character').click();
+    await button('Compress').click();
     assert.equal(await scry.locator('.scry-source').textContent(), 'he');
     await query.fill('Leonardo');
     await candidate('Milanese archivist and witness').click();
@@ -682,7 +813,12 @@ try {
     await radio('Exact').click();
     await query.fill('he');
     await scry.getByText('2 matching entities found in the Opened Document', { exact: false }).waitFor();
-    assert.equal(await scry.getByText('Linked Text · 1 matching range', { exact: true }).count(), 2);
+    for (const candidateRow of await scry.locator('.scry-candidate').all()) {
+      await candidateRow.click();
+      await button('Details').click();
+      await scry.getByText('Linked Text · 1 matching range',{exact:true}).waitFor();
+      await button('Close Details').click();
+    }
     await cancel();
     results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedClosedDocument:true, savedSearchMs, savedExplicitLink:true, savedChangedCanonicalConsentRefused:true, savedCompleteZeroCreation:true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
@@ -709,7 +845,11 @@ try {
     }
     await radio('By date added').click();
     await button('Next page').click();
-    await scry.getByText('Date added unknown',{exact:true}).first().waitFor();
+    const unknownId = orderOracle('created',true).at(-1);
+    await scry.locator('.scry-candidate[data-id="'+unknownId+'"]').click();
+    await button('Details').click();
+    await scry.getByText('Date added unknown',{exact:true}).waitFor();
+    await button('Close Details').click();
     await screenshot('mature-date-unknown.png');
     await button('Previous page').click();
     await radio('By name').click();
@@ -837,7 +977,7 @@ try {
     // Independent form: multiline description, name Enter submits; query
     // and native selected wording remain independent.
     await open('the donor');
-    await button('Create with details…').click();
+    await button('Create').click();
     await scry.getByLabel('Preferred name').fill('Independently authored name');
     const description=scry.getByLabel('Description (optional)');
     await description.fill('one'); await description.press('Enter'); await description.press('2');
@@ -911,15 +1051,15 @@ try {
     assert.equal(await page.evaluate(() => window.scryHeaderPasses), 0);
 
     assert.equal((await open('Caf')).reversed, true);
-    await button('Move end next').click();
+    await button('Expand').click();
     assert.equal(await scry.locator('.scry-source').textContent(), 'Cafe\u0301');
     assert.equal(await query.inputValue(), 'Cafe\u0301');
     await query.fill('Leonardo');
-    await scry.getByLabel('Boundary unit').selectOption('word');
-    await button('Move end next').click();
+    await radio('Word').click();
+    await button('Expand').click();
     assert.equal(await scry.locator('.scry-source').textContent(), 'Cafe\u0301 noir');
     assert.equal(await query.inputValue(), 'Leonardo');
-    await button('Resume Follow').click();
+    await button('Reset').click();
     assert.equal(await query.inputValue(), 'Cafe\u0301 noir');
     await query.fill('Leonardo');
     await scry.getByText('22 matching entities found in the Cabinet', { exact: false }).waitFor();
@@ -930,12 +1070,12 @@ try {
     await radio('Alias').click();
     await radio('Exact').click();
     await query.fill('LE\u0301ONARD');
-    await candidate('Alias (imported): Léonard').waitFor();
+    await candidate('Florentine painter and inventor').waitFor();
     await query.press('ArrowDown');
     assert.equal(await scry.getByRole('button', { name: 'Link', exact: true }).isEnabled(), true);
     assert.equal(await source.textContent(), prose);
     await button('Details').click();
-    await scry.getByRole('button', { name: 'Close Details' }).waitFor();
+    await scry.getByText('Alias (imported): Léonard',{exact:true}).waitFor();
     await button('Close Details').click();
     await linkAndObserve('Passage linked to Leonardo');
     const pinned = await save();
@@ -1046,7 +1186,7 @@ try {
     await query.press('ArrowDown');
     await scry.getByRole('button', { name: 'Link', exact: true }).waitFor();
     assert.equal(await source.textContent().then(text => text.includes('the donor and the recipient')), true);
-    await button('Command Mode').click();
+    await button('Commands').click();
     await scry.getByLabel('Designated command').selectOption('link');
     await screenshot('command-confirmation.png');
     // The other editable source owns its own neutral Enter/keypress while
@@ -1077,7 +1217,7 @@ try {
     assert.equal(await source.evaluate(() => getSelection().toString()), 'the collector');
 
     await open('the collector');
-    await button('Create with details…').click();
+    await button('Create').click();
     await scry.getByLabel('Preferred name').fill('Retained recipient');
     const committed = new Promise(resolve => { creation = resolve; });
     await button('Create and Link').click();

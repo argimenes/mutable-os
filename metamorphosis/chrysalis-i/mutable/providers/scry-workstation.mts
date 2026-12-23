@@ -51,7 +51,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   let passage = source.passage;
   const excerpt = el('p', 'scry-source', passage.wording);
   const selectedSource = el('div', 'scry-selected-source');
-  selectedSource.append(el('strong', '', 'Selected Text'), excerpt);
+  selectedSource.append(el('strong', '', 'Selected Text'));
   const query = el('input');
   query.type = 'search';
   query.value = passage.wording;
@@ -158,7 +158,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const link = button('Link', () => {
     if (chosen) return linkTarget(chosen, chosenLabel, intent, recoveryTarget);
   });
-  const create = button('Create with details…', openDraft);
+  const create = button('Create', openDraft);
   const directCreate = button('', createDirect);
   directCreate.classList.add('scry-confirm');
   directCreate.hidden = true;
@@ -171,7 +171,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   detailView.hidden = true;
   const replacementView = el('div', 'scry-replacement');
   replacementView.hidden = true;
-  const modeControl = button('Command Mode', () => selectMode(mode === 'query' ? 'command' : 'query'));
+  const modeControl = button('Commands', () => selectMode(mode === 'query' ? 'command' : 'query'));
+  modeControl.setAttribute('aria-pressed', 'false');
   const commandPad = el('button', 'scry-command-target', 'Command navigation');
   commandPad.type = 'button';
   commandPad.hidden = true;
@@ -191,12 +192,6 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     const item = el('option', '', label);
     item.value = value;
     return item;
-  }
-  function picker(label: string, items: readonly (readonly [string, string])[]) {
-    const select = el('select');
-    select.setAttribute('aria-label', label);
-    for (const [value, title] of items) select.append(option(value, title));
-    return select;
   }
   /** Native exclusive controls own their own keyboard selection. The group
    * name is unique to this mounted instance, even with multiple ELWs. */
@@ -219,15 +214,32 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   }
   const scope = choices('Scope', [['cabinet','Cabinet'],['live','Opened Document']]);
   const matchField = choices('Field', [['name','Name'],['linked-text','Linked Text'],['alias','Alias']]);
-  matchField.controls[1].disabled = !knowledge.savedLinkedText;
-  matchField.controls[1].title = knowledge.savedLinkedText ? '' : 'Linked Text is available in Opened Document';
-  matchField.controls[1].parentElement!.title = matchField.controls[1].title;
-  matchField.controls[1].setAttribute('aria-description', matchField.controls[1].title);
+  const fieldAvailability = el('p', 'scry-coverage');
+  fieldAvailability.setAttribute('role', 'status');
+  matchField.controls[1].checked = true;
+
+  /** Pick the actual eligible field before dispatching the initial or changed
+   * scope query. Capability absence has a visible fallback; reader failures
+   * retain their own predicate and existing Retry outcome. */
+  function reconcileFieldAvailability() {
+    const linkedControl = matchField.controls[1];
+    const available = scope.value === 'live' || Boolean(knowledge.savedLinkedText);
+    linkedControl.disabled = !available;
+    const explanation = available ? '' : 'Linked Text is available in Opened Document. Searching by the selected canonical field.';
+    linkedControl.title = explanation;
+    linkedControl.parentElement!.title = explanation;
+    linkedControl.setAttribute('aria-description', explanation);
+    if (!available && linkedControl.checked) matchField.controls[0].checked = true;
+    fieldAvailability.textContent = explanation;
+  }
+  reconcileFieldAvailability();
   const match = choices('Match', [['contains','Contains'],['exact','Exact']]);
   const sort = choices('Sort', [['name','By name'],['created','By date added']]);
   const order = choices('Order', [['asc','Ascending'],['desc','Descending']]);
-  const unit = picker('Boundary unit', [['grapheme','Grapheme'],['word','Word']]);
-  const follow = button('Resume Follow', () => {
+  const unit = choices('Boundary unit', [['word','Word'],['grapheme','Character']]);
+  unit.group.classList.add('scry-boundary-unit');
+  unit.controls[1].checked = true;
+  const follow = button('Reset', () => {
     following = true;
     updateFollow();
     if (query.value !== passage.wording) {
@@ -236,33 +248,28 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     }
   });
   const sourceControls = el('div', 'scry-actions scry-source-controls');
-  for (const edge of ['start', 'end'] as const) {
-    for (const direction of ['previous', 'next'] as const) {
-      const control = button(edge + (direction === 'previous' ? ' ←' : ' →'), () => moveEdge(edge, direction));
-      control.setAttribute('aria-label', 'Move ' + edge + ' ' + direction);
-      sourceControls.append(control);
-    }
+  // These glyphs identify the affected endpoint. The accessible name and
+  // title give the exact action without relying on interpretation of the icon.
+  const endpointActions = [
+    ['Expand', '⇥', 'end', 'next'],
+    ['Compress', '⇤', 'end', 'previous'],
+    ['Move start left', '←│', 'start', 'previous'],
+    ['Move start right', '│→', 'start', 'next'],
+  ] as const;
+  for (const [label, icon, edge, direction] of endpointActions) {
+    const control = button(icon, () => moveEdge(edge, direction));
+    control.setAttribute('aria-label', label);
+    control.title = label;
+    sourceControls.append(control);
   }
-  const followLabel = el('span', 'scry-coverage', 'Following source');
-  sourceControls.append(unit, follow);
-  const boundaryDisclosure = el('details', 'scry-boundary-disclosure');
-  const boundarySummary = el('summary', '', 'Adjust selected text');
-  boundaryDisclosure.open = true;
-  boundaryDisclosure.append(boundarySummary, sourceControls);
-  // Compact presentation starts with the existing boundary controls folded.
-  // Observe the host's existing fit classification, with no layout reads.
-  const fitChanges = new MutationObserver(() => {
-    boundaryDisclosure.open = node.dataset.compact !== 'true';
-  });
-  fitChanges.observe(node, { attributes: true, attributeFilter: ['data-compact'] });
-  signal.addEventListener('abort', () => fitChanges.disconnect(), { once: true });
-  boundaryDisclosure.addEventListener('toggle', () => refit(), { signal });
+  sourceControls.append(unit.group, follow);
+  selectedSource.append(sourceControls, excerpt);
   const toolbar = el('div', 'scry-actions scry-toolbar');
   toolbar.append(scope.group, matchField.group, match.group, sort.group, order.group, modeControl);
   for (const control of [scope.group, matchField.group, match.group, sort.group, order.group]) {
     control.addEventListener('change', () => {
       if (control === scope.group) {
-        matchField.controls[1].disabled = scope.value !== 'live' && !knowledge.savedLinkedText;
+        reconcileFieldAvailability();
         if (scope.value !== 'live') retireLiveDemand();
       }
       search(true);
@@ -280,7 +287,6 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     }, { signal });
   }
   function updateFollow() {
-    followLabel.textContent = following ? 'Following source' : 'Independent query';
     follow.disabled = following;
   }
   function moveEdge(edge: ScryEdgeMotion['edge'], direction: ScryEdgeMotion['direction']) {
@@ -317,9 +323,9 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   query.id = 'scry-query-' + crypto.randomUUID();
   const queryLabel = el('label', '', 'Find Entity');
   queryLabel.htmlFor = query.id;
-  queryHeading.append(queryLabel, create);
+  queryHeading.append(query, create);
   const queryRegion = el('section', 'scry-search-region');
-  queryRegion.append(queryHeading, query, toolbar, command, directCreate);
+  queryRegion.append(queryLabel, queryHeading, toolbar, fieldAvailability, command, directCreate);
   const results = el('section', 'scry-results');
   results.append(coverage, list, paging);
   const inspector = el('section', 'scry-inspector');
@@ -330,7 +336,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const comparison = el('div', 'scry-workspace');
   comparison.append(results, inspector);
   const sourceRegion = el('div', 'scry-source-region');
-  sourceRegion.append(selectedSource, followLabel, boundaryDisclosure);
+  sourceRegion.append(selectedSource);
   node.append(el('strong', 'scry-heading', 'Entity Linking Window'), sourceRegion, queryRegion,
     comparison, recoveryView, draft, outcome, buttons);
 
@@ -556,34 +562,47 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     if (!loading && settlement && record && !record.deleted && target && isCabinetKnowledgeTarget(target, 'entities'))
       nominate(Object.freeze({ ...target }), record.name);
   }
+  /** Present one currently delivered record. Click nominates only; the
+   * double-click must still belong to this exact mounted page row and its
+   * current nomination. The Link control owns consent and synchronously
+   * reserves the existing busy operation before awaiting an owner read. */
   function renderCandidate(record: KnowledgeRecord, position: number) {
     const { target } = record;
     const key = entityReferenceKey(target);
-    const row = button('', () => { highlight = position; paintHighlight(); nominateRecord(record); });
+    // The current intent after this row's last eligible click belongs only
+    // to this mounted page row and is released with it.
+    let clickIntent: object | undefined;
+    const row = button('', () => {
+      if (!isCurrentRow()) return;
+      highlight = position;
+      paintHighlight();
+      nominateRecord(record);
+      clickIntent = intent;
+    });
+    function isCurrentRow() {
+      return !signal.aborted && !busy && !loading && draft.hidden && Boolean(settlement) &&
+        displayedRows[position] === record && list.children[position] === row && !row.disabled;
+    }
+    row.addEventListener('dblclick', () => {
+      if (!isCurrentRow() || clickIntent !== intent || link.disabled || !key || key !== entityReferenceKey(chosen) || recoveryTarget) return;
+      link.click();
+    }, { signal });
     row.disabled = record.deleted === true || !isCabinetKnowledgeTarget(target, 'entities');
     row.dataset.id = record.id;
     row.dataset.key = key;
     row.className = 'scry-candidate';
     row.setAttribute('aria-pressed', String(entityReferenceKey(chosen) === key));
-    const forms = record.matchingForms?.map(form => form.kind === 'name' ? 'Name: ' + form.wording
-      : `Alias (${form.origin}): ${form.wording}`) ?? [];
-    row.append(el('strong', '', record.name), el('span', 'scry-candidate-kind',
-      [record.type, ...forms, record.id.slice(-8)].filter(Boolean).join(' · ')));
-    if (sort.value === 'created') row.append(el('span', 'scry-candidate-kind',
-      record.addedUtc == null ? 'Date added unknown' : 'Date added ' + record.addedUtc));
-    if (record.description) row.append(el('span', 'scry-description', record.description));
-    const group = key && linkedGroups?.get(key);
-    if (group) {
-      row.append(el('span', 'scry-candidate-kind', `Linked Text · ${group.count} matching range${group.count === 1 ? '' : 's'}`));
-      for (const example of group.examples) row.append(el('span', 'scry-description', example.wording + (example.clipped ? '…' : '')));
-    }
-    const saved=key&&savedGroups?.get(key);
-    if(saved){
-      row.append(el('span','scry-candidate-kind',`Linked Text · ${saved.count} matching saved range${saved.count===1?'':'s'}`));
-      for(const example of saved.examples){
-        row.append(el('span','scry-description',example.wording+(example.clipped?'…':'')),
-          el('span','scry-candidate-kind',[example.extent.title,example.extent.binding].filter(Boolean).join(' · ')));
-      }
+    row.append(el('strong', '', record.name));
+    if (record.description?.trim()) row.append(el('span', 'scry-description', record.description));
+    const group = key ? (linkedGroups?.get(key) ?? savedGroups?.get(key)) : undefined;
+    if (group?.examples.length) {
+      // Existing examples are bounded. Deduplicate their displayed original
+      // wording only; the group retains every observed extent count/identity.
+      const displayedWording = [...new Set(group.examples.map(example =>
+        example.wording + (example.clipped ? '…' : '')))].filter(Boolean);
+      const continuation = group.count > group.examples.length ? ' · …' : '';
+      if (displayedWording.length)
+        row.append(el('span', 'scry-linked-wording', displayedWording.join(' · ') + continuation));
     }
     return row;
   }
@@ -623,8 +642,19 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       const close = button('Close Details', () => { request.abort(); detailView.hidden = true; detail.focus(); });
       const detailFields = [el('strong', '', record.name),
         el('p', '', [record.type, target.cabinet, target.namespace, target.family, record.id, record.description].filter(Boolean).join(' · '))];
+      // Preserve the actual page's matched forms, date and coverage alongside
+      // the independently checked exact record. No extra read for row metadata.
+      const observedRecord = displayedRows.find(candidate => entityReferenceKey(candidate.target) === entityReferenceKey(target));
+      if (observedRecord) {
+        for (const form of observedRecord.matchingForms ?? []) {
+          const label = form.kind === 'name' ? 'Name: ' : 'Alias (' + form.origin + '): ';
+          detailFields.push(el('p', '', label + form.wording));
+        }
+        detailFields.push(el('p', '', observedRecord.addedUtc == null ? 'Date added unknown' : 'Date added ' + observedRecord.addedUtc));
+      }
       const group = linkedGroups?.get(entityReferenceKey(target)!);
       if (group && liveDemand) {
+        detailFields.push(el('p', '', 'Linked Text · ' + group.count + ' matching range' + (group.count === 1 ? '' : 's')));
         const demand = liveDemand;
         for (const example of group.examples) {
           const extent = example.extent;
@@ -643,9 +673,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       }
       const saved=savedGroups?.get(entityReferenceKey(target)!);
       if(saved&&savedDemand){
+        detailFields.push(el('p', '', 'Linked Text · ' + saved.count + ' matching saved range' + (saved.count === 1 ? '' : 's')));
         const demand=savedDemand;
         for(const example of saved.examples){
           const extent=example.extent;
+          if(extent.title && extent.title !== extent.binding) detailFields.push(el('p', '', extent.title));
           detailFields.push(el('p','',`Saved ${extent.binding} · Document ${extent.owner} · scope ${extent.scope} · root ${extent.root} · generation ${extent.generation} · Property ${extent.property} · Segment ${extent.segment} · Block ${extent.block} · [${extent.start}, ${extent.end})`));
           const wording=el('p','',example.wording+(example.clipped?'…':''));detailFields.push(wording);
           if(example.nextStart!==undefined){
@@ -1003,7 +1035,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     const inCommand = mode === 'command';
     command.hidden = commandPad.hidden = !inCommand;
     designate.value = '';
-    modeControl.textContent = inCommand ? 'Query Mode' : 'Command Mode';
+    modeControl.setAttribute('aria-pressed', String(inCommand));
     activation.enter(mode);
     (inCommand ? commandPad : query).focus({ preventScroll: true });
   }
