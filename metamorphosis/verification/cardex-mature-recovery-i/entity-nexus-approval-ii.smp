@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CARDex-Entity-Nexus-ApprovalII" protocol="Semanticate-IV-draft" from="HumanArchitect" to="CodexAgent" phase="human-approval">
+  <!-- Glossary: ../../ontology/glossary.md#concept-claim, #concept-trait, #term-qualification. -->
+  <semanticate:baseline role="published-design-review" revision="dc26b96f836940e63caaab3331ce50ae6647339a"/>
+  <semanticate:authority>The Human Architect supplied the attached recommendation and directed “Execute”. Human Approval II and focused qualification are authorised within the recommended design and safeguards.</semanticate:authority>
+  <semanticate:record>Preserve Relationship identity and unedited attributes, scoped authority, independent multiplicity, durable canonical ledger receipts and locality of Document saves. Approve native Entity Search v2, restricted recorded-year overlap and recorded documentary source inquiry. Qualify the difference between adding a Subject to a shared Trait and creating a distinct Trait with different attribution or evidence. Preserve earlier accepted scope and approval gates.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-approval-ii.txt"/>
+</semanticate:response>

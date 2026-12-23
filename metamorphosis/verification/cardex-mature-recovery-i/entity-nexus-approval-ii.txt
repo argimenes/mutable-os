@@ -1,0 +1,84 @@
+Excellent! I've reviewed the published design, the revised Semantex, the CRR-01–12 commission and the proposed qualification programme at `dc26b96f`.
+
+**My recommendation is to proceed with Human Approval II**, subject to a small number of architectural safeguards.
+
+I particularly like that CARDex is evolving from an Entity catalogue into an **Entity-centred knowledge authoring environment**. It is becoming somewhere to develop knowledge, rather than merely inspect knowledge already accumulated elsewhere.
+
+## **1. Design decisions I endorse**
+
+| Decision                                                         | Assessment                                                                            |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Entity as the nexus of Traits, Relations and Claims              | Strongly endorse                                                                      |
+| Context-specific Knowledge Pickers                               | Strongly endorse                                                                      |
+| Nested Entity selection within a Claim inquiry                   | Strongly endorse                                                                      |
+| Conjunctive Role–Entity predicates                               | Approve                                                                               |
+| Traits excluded from the adjacent Claims section                 | Approve; avoids redundant presentation without creating a separate persistence family |
+| Explicit New and Connect operations                              | Approve                                                                               |
+| Name, Type and actual Date Added sorting                         | Approve                                                                               |
+| Explicit recording of searches, independently of ordinary search | Approve                                                                               |
+| Associated years distinguished from record insertion dates       | Approve                                                                               |
+| Documentary evidence distinguished from attribution              | Strongly endorse                                                                      |
+
+The distinction between **selecting a piece of knowledge and acquiring authority to change it** is especially important. The picker returns an identity; the receiving context determines what the author intends to do with it; the canonical owner governs the mutation.
+
+That is very much in the spirit of Semantica.
+
+## **2. The persistent Relationship writer**
+
+I support introducing this capability. CARDex would otherwise be a rather peculiar knowledge management instrument if it could inspect Relationships but not establish them.
+
+However, I would make the following explicit within the approval:
+
+- **Identity:** editing an existing Relationship preserves its identity and unedited attributes.
+- **Authority:** the writer exposes only the approved Relationship operations, not unrestricted Graph mutation.
+- **Multiplicity:** two Relationships with identical endpoints and types must not automatically be assumed to be the same record.
+- **Persistence:** creation and amendment must use the existing canonical ledger and durable receipt machinery.
+- **Locality:** unrelated Document saves must neither impede nor invalidate Relationship authoring.
+
+I would also approve the proposed distinction between reusing a Relationship's type and editing the Relationship itself.
+
+## **3. Something particularly promising**
+
+The Claim Picker is effectively becoming a **semantic inquiry instrument**.
+
+## **Find Claims**
+
+Illustrative inquiry
+
+| Role        | Entity            |
+| ----------- | ----------------- |
+| Subject     | Leonardo da Vinci |
+| AccordingTo | Luca Landucci     |
+
+Associated years
+
+**1490–1510**
+
+Find statements satisfying every specified condition simultaneously.
+
+What excites me here is that the user can interrogate the structure of knowledge without learning SQL, SPARQL or a specialised query language.
+
+In time, these family-specific pickers could become reusable instruments throughout Mutable, rather like the ELW — although I would resist generalising their implementation prematurely.
+
+## **4. Remaining approval decisions**
+
+I recommend approving:
+
+- **Native Entity Search v2:** explicit recording of searches with All status, retaining compatibility with v1.
+- **Recorded-year overlap:** the deliberately restricted temporal interpretation, without pretending to solve general historical chronology.
+- **Recorded documentary source inquiry:** retaining historical evidence associations independently of present document availability.
+- **Focused qualification:** the proposed actual-Cabinet journeys and owner tests.
+
+For qualification, I would add one counterfactual drawn from our recent constitutional work:
+
+> Could every search and mutation test pass while the author inadvertently changes the meaning of an existing piece of knowledge?
+
+In particular, we should witness the difference between adding another Subject to an existing Trait and creating a distinct Trait with the same characteristic but different attribution or evidence.
+
+## **Verdict**
+
+Recommended for Human Approval II
+
+I have reviewed the pinned repository documents and relevant persistence structures, but have not independently exercised the local HTML preview. My recommendation therefore concerns the published architectural design, not visual acceptance or runtime qualification.
+
+I think we're steadily recovering something rather special here: **CARDex as the intellectual workbench of Mutable's Knowledge Graph.**
