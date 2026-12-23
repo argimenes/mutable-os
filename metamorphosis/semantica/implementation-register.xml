@@ -375,4 +375,29 @@
       <ref role="approved-evidence" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" path="metamorphosis/verification/semantic-invalidation-i/implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-010" readiness="design-pending" acceptedRevision="6e6769364cef586cbc843af3270fbfb8f8b8f40e">
+    <governing home="metamorphosis/verification/cardex-mature-recovery-i">
+      <ref path="metamorphosis/verification/semantic-invalidation-i/approval-iii.smp" fragment="CARDex-ApprovedDirection"/>
+      <ref revision="6c329e322bb964d7eca53bba09f32e933d3fba7e" path="metamorphosis/verification/cardex-mature-recovery-i/requirements.md"/>
+    </governing>
+    <origin revision="6e6769364cef586cbc843af3270fbfb8f8b8f40e" path="metamorphosis/verification/semantic-invalidation-i/approval-iii.smp" fragment="CARDex-Refinement-I" decision="CARDex-ApprovedDirection"/>
+    <ref role="proposed-design" revision="441079c8303a9da3359b61551d0409b0f5918600" path="metamorphosis/verification/cardex-mature-recovery-i/refinement-i-design.md"/>
+    <ref role="proposed-presentation" revision="441079c8303a9da3359b61551d0409b0f5918600" path="metamorphosis/verification/cardex-mature-recovery-i/refinement-i-presentation.stx"/>
+    <delta classification="refined">
+      <before>Existing stock horizontal CARDex family navigation, generic Entity forms and independently meaningful Claim, Relationship, Document, Standoff and Saved Queries workflows. Trait Claim semantics exist without a distinct section.</before>
+      <after>Approved revised first-increment direction: left vertical navigation, dedicated real Trait section, compact Entity browse, inspection, intuitive new/edit and preserved actual capabilities. Subsequent screen-specific authoring refinements use independent approval.</after>
+      <disposition>Human Approval I granted. Concrete first design, including initial Trait route reusing Claim owner, is submitted for Human Approval II. Proposed order, sizing, current control set and scope require review. New persistent Entity deletion/restoration and Relationship writer capabilities need separate precise design disposition.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Proposed first shell and Entity browse/inspection/new/edit, plus genuine initial Traits browse/inspect/create/edit through existing Claim owner. Existing other panels and authority preserved; no product construction.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="Human-Approval-I" revision="6e6769364cef586cbc843af3270fbfb8f8b8f40e" path="metamorphosis/verification/semantic-invalidation-i/approval-iii.smp" fragment="CARDex-Refinement-I"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="441079c8303a9da3359b61551d0409b0f5918600" path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/preview-check.json">Interactive illustrative presentation preview, not actual qualified production implementation evidence.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

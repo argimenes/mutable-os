@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="CARDex-Refinement-I-DesignReturn" protocol="Semanticate-IV-draft"
+ from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" phase="design-review" inResponseTo="CARDex-Refinement-I">
+  <!-- Glossary: ../../ontology/glossary.md#concept-entity, #concept-trait, #term-qualification. -->
+  <semanticate:baseline role="accepted-IEL-SI-integration" revision="eb8bb150771e75d02d1662cd58326f0ba314738e" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="prior-requirements-review" revision="6c329e322bb964d7eca53bba09f32e933d3fba7e"/>
+  <semanticate:baseline role="requirements-reconciliation" revision="48ca65daf1e59e5814d9528a8ff8ec4c2594bd74"/>
+  <semanticate:baseline role="first-design-and-preview" revision="441079c8303a9da3359b61551d0409b0f5918600"/>
+  <semanticate:acknowledgement id="CARDex-Refinement-I-RequirementsAuthority">
+    <semanticate:authority>Human Approval I of revised first-increment CR-01–08, recorded with corrected IEL/SI Human Approval III at 6e6769364cef586cbc843af3270fbfb8f8b8f40e. IMP-I-010 records requirements accepted; concrete design and qualification authorisation remain pending.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/semantic-invalidation-i/approval-iii.smp" revision="6e6769364cef586cbc843af3270fbfb8f8b8f40e" fragment="CARDex-Refinement-I"/>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="IEL-SI-Consolidation">
+    <semanticate:record>Accepted integration fast-forwarded to exact corrected review and recorded acceptance and closure of IMP-I-008 and IMP-I-009 at eb8bb150771e75d02d1662cd58326f0ba314738e. Tag inline-entity-linking-i-semantic-invalidation-i marks the accepted checkpoint. No product delta from corrected tested executable to reviewed product; structural checks passed. Four active authorial specimens and branch refs preserved, main remains e56b118b4cd74aeba5d781dfe76d833f6dc0eb6d. Existing CARDex branch reconciled in the clean integration checkout for design delivery only; preserve identifiable accepted integration checkout afterward.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/semantic-invalidation-i/acceptance.md" revision="eb8bb150771e75d02d1662cd58326f0ba314738e"/>
+  </semanticate:fulfilment>
+  <semanticate:proposal id="CARDex-Refinement-I-FirstDesign">
+    <semanticate:meaning>Approve first design for stable vertical navigation (Entities, Claims, Relationships, Traits, Document, Standoff, Saved Queries), compact pageable Entity catalogue, separate explicit New, Inspect, Edit and Cancel/Save, retained browse context, current Name/Alias/Type search and actual status/order, conditional Record search and independent saved/source disclosures. Propose a real initial Trait route with existing Claim-kind inquiry, exact inspection, required Subject and characteristic Concept picker and existing ClaimWriter, preserving existing incidences and evidence. Full subsequent Trait, Claim, Relationship and selected Entity detail/persistence refinement remain separately designed. Proposed order, sizing, control layout and initial Trait scope are submitted for HII, without new Core/SDK or mutation capability.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/refinement-i-design.md" revision="441079c8303a9da3359b61551d0409b0f5918600"/>
+    <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/refinement-i-presentation.stx" revision="441079c8303a9da3359b61551d0409b0f5918600"/>
+    <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/cardex-refinement-i.html" revision="441079c8303a9da3359b61551d0409b0f5918600"/>
+    <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/entities.png" revision="441079c8303a9da3359b61551d0409b0f5918600"/>
+    <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/trait-creation-sketch.png" revision="441079c8303a9da3359b61551d0409b0f5918600"/>
+    <semanticate:record>Standalone interactive preview at /Users/iianneill/Downloads/CARDex-Refinement-I-Design.html matches committed artifact. Actual preview checks exercised illustrative populated and empty screens, new/edit and Trait creation, desktop/narrow presentation without browser errors. This is design evidence only. Persistent Entity soft delete/restore and Relationship authoring lack the admitted stock capability and are explicitly staged for precise future design; first screen uses only current Entity/Claim owners. The actual prior working panels are retained.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:proposal id="CARDex-Refinement-I-QualificationPlan">
+    <semanticate:meaning>Request explicit qualification authority for one focused stock mounted browser journey and targeted owner checks covering adopted first shell, Entity and initial Trait operations, real saved/reopened records, meaningful refusal and recovery, retained existing panel entry points and bounded work. No historical full-suite replay or unrelated migration.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/refinement-i-qualification.md" revision="441079c8303a9da3359b61551d0409b0f5918600"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="CARDex-Refinement-I-HumanApprovalII" inResponseTo="CARDex-Refinement-I-FirstDesign" state="independent-acceptance-pending">
+    <semanticate:scope>Review the common shell and first Entity screen shown, including functional initial Traits route and proposed controls. Approve concrete construction and separately authorise the qualification plan if accepted. Persistent state/Relationship writer extensions, richer identity and subsequent screen refinements retain their own approvals.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
