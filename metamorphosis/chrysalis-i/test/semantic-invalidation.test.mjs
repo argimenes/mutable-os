@@ -68,7 +68,18 @@ test('observed-zero creation is admitted under the same write reservation and im
   store.commitNativeDocumentDelta(plan, () => {});
   assert.equal(db.prepare('SELECT generation FROM NativeStandoffSource').get().generation, 'generation-2');
   assert.equal(revision(), beforeIndex);
-  assert.equal(write(initial).record.id, initial.id);
+  // During the authentic ledger's admission callbacks, a separate SQLite
+  // writer cannot acquire the same reservation. No data is installed by this
+  // probe, including callbacks before the owner begins its transaction.
+  db.pragma('busy_timeout = 0');
+  let reserved = false;
+  const competingWriter = db.transaction(() => {});
+  const checkReservation = () => {
+    try { competingWriter.immediate(); }
+    catch(error) { if(error.code!=='SQLITE_BUSY')throw error; reserved=true; }
+  };
+  assert.equal(store.write(initial,checkReservation,participation).record.id, initial.id);
+  assert.ok(reserved, 'Actual canonical transaction excluded a competing writer');
   const beforeReplay = revision();
   assert.equal(write({id:initial.id,operationId:randomUUID(),expected:0,fields:{name:initial.fields.name}}).committed,false);
   assert.equal(write(initial).committed, false);

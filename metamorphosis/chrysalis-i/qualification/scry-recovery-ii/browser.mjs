@@ -660,13 +660,13 @@ try {
     await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
     let changedZero;
     if(process.env.SI_WITNESS==='1'){
-      await pair('the recipient','((');
+      await pair('the witness','((');
       await inline.getByText('0 matching Entities',{exact:true}).waitFor();
-      changedZero={name:'the recipient'};beforeObservedCreation=changedZero;
+      changedZero={name:'the witness'};beforeObservedCreation=changedZero;
       await page.keyboard.press('Enter');
       await inline.getByText('Entity matches changed. Choose the current result.',{exact:true}).waitFor();
       const nominee=inline.locator('.inline-scry-results button[aria-pressed="true"]');
-      await nominee.filter({hasText:'the recipient'}).waitFor();
+      await nominee.filter({hasText:'the witness'}).waitFor();
       const actual=new Database(join(cabinet,'.mutable','mutable.db'));
       try{assert.equal(actual.prepare('SELECT count(*) FROM Entity WHERE guid=?').pluck().get(changedZero.originalId),0);}
       finally{actual.close();}
