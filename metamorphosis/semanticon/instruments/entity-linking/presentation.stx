@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ELW Refinement B approved design as constructed; final acceptance pending.
+<!-- ELW Refinement B approved design as constructed; accepted at Human Approval III.
      Semantex I structural profile: stx:instrument,
      stx:realises, stx:declarations, stx:state, stx:presentation, stx:each,
      stx:when and stx:bind-* paths. d:* elements and attributes describe the current provider using
