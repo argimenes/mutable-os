@@ -1,0 +1,109 @@
+(node:84545) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84546) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Mutable II
+Desktop
+Cabinet
+Save Workspace
+Profile
+Appearance 
+Context default
+Slate
+Classic
+Florentine correspondence
+Flint
+Cabinet
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+Cardex
+Flint
+×
+New
+Open external
+Save
+Copy to Cabinet
+Block binding
+Ink authoring
+Inspect annotation
+Annotations…
+Link to Entity…
+Venetian
+Contemporary
+Classic
+125% text
+Reading defaults
+Undo
+Redo
+Split view
+LER
+Scry
+Relationship Citation
+Minimap
+Research Agent
+New Window
+Close tab
+Cabinet files
+↻
+▤ Florentine notes.ink
+Flint
+Cardex
+×
+Entities
+Traits
+Relations
+Claims
+Document
+Standoff
+Saved Queries
+Back to Entities
+Andrea del Verrocchio
+
+Person
+
+Florentine sculptor, painter and goldsmith.
+
+Edit
+Traits
+New
+Connect existing
+Trait
+Subject: Andrea del Verrocchio · Characteristic: Renaissance painter
+Relations
+New
+Connect existing
+Leonardo da Vinci → studied with → Andrea del Verrocchio · Incoming
+Claims
+New
+Connect existing
+The painter began work on a study in Florence.
+Participant: Andrea del Verrocchio · Subject: Leonardo da Vinci · AccordingTo: Luca Landucci · Object: Florence
+Saved mentions and Documents
+Recorded Query membership
+Explore enrolled annotationsUse as Claim participant
+
+Cabinet Knowledge is available.
+Check Knowledge availability
+Cabinet open · Florentine correspondence
+(node:84546) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Entity card requires the approved local tablist
+
+0 !== 1
+
+    at file:///Users/iianneill/Documents/GitHub/mutable-cardex-library-card-nexus/metamorphosis/chrysalis-i/qualification/cardex-library-card-nexus/browser.mjs:97:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual'
+}
+
+Node.js v22.12.0

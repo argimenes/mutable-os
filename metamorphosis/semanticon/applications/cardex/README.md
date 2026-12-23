@@ -6,6 +6,8 @@ The [revised Entity nexus and contextual Knowledge Picker design](../../../verif
 
 The submitted materialisation uses a native CARDex branch of [maintained Semantex](presentation.stx), the existing family and identity owner, bounded current read pages and a separately acquired binary Relationship writer. [Implementation correspondence and qualification](../../../verification/cardex-mature-recovery-i/entity-nexus-implementation-review.md) records the concrete caller journey, work units and limits. Independent Human Approval III remains pending. Existing Facta, Inquiry, Knowledge persistence and Standoff owner obligations remain in force.
 
+The separately approved [library-card refinement](../../../verification/cardex-mature-recovery-i/library-card-nexus-presentation.stx) and [approval](../../../verification/cardex-mature-recovery-i/library-card-nexus-approval.smp) supplement the qualified Entity Nexus review. The [implementation review](../../../verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md) describes the occurrence-local theme, selected Entity navigation, shared saved-source page and focused visual/interaction witness. Prior qualified Cabinet and owner meanings remain independently governed.
+
 ## Glossary
 
 - [Entity](../../../ontology/glossary.md#concept-entity) — independently addressed canonical record.

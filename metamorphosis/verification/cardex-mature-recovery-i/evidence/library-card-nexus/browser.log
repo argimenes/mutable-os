@@ -1,0 +1,24 @@
+(node:84883) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84884) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:84884) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "159.0.8154.113",
+  "nativeRootLabel": "Florentine correspondence",
+  "tabs": 4,
+  "sources": {
+    "mentions": 2,
+    "representedDocuments": 1,
+    "ownerReadsWhileSwitching": 1
+  },
+  "exactConnectedReturn": true,
+  "selectedRowFocus": true,
+  "nativeWritesDuringTabNavigation": 0,
+  "emptySections": 3,
+  "retainedSecondPage": true,
+  "retainedScrollCssPixels": 227,
+  "narrowWidth": 590,
+  "wideWidth": 985
+}

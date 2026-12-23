@@ -12,6 +12,8 @@
   <stx:declarations>
     <d:source role="singleton registration, Window and optional Edition access" href="../../../chrysalis-i/mutable/providers/instruments.mts"/>
     <d:source role="catalogue and record inspection" href="../../../chrysalis-i/mutable/cardex.mjs"/>
+    <d:source role="library-card Entity and tab occurrence" href="../../../chrysalis-i/mutable/cardex-entity-card.mjs"/>
+    <d:source role="approved library-card presentation refinement" href="../../../verification/cardex-mature-recovery-i/library-card-nexus-presentation.stx"/>
     <d:source role="native contextual pickers and Entity nexus" href="../../../chrysalis-i/mutable/cardex-nexus.mjs"/>
     <d:source role="bounded canonical owner pages" href="../../../chrysalis-i/host/cardex-nexus-read.mjs"/>
     <d:source role="approved CRR-01–12 proposed presentation" href="../../../verification/cardex-mature-recovery-i/entity-nexus-presentation.stx"/>
@@ -143,7 +145,8 @@
     </d:Window>
   </stx:presentation>
   <d:component id="NativeCardex" d:provider="mountCardex" d:scope="native reader exposing cardexRead">
-    <d:Navigation d:layout="left vertical, narrow wraps" d:order="Entities, Traits, Relations, Claims, Document, Standoff (admitted), Saved Queries (admitted)"/>
+    <d:Masthead d:host="existing Window titlebar" d:appearance="forest, cream serif CARDex title, admitted Cabinet display label when available, existing close control"/>
+    <d:Navigation d:layout="connected filing-card rail, narrow compresses or wraps" d:order="Entities, Claims, Relationships, Traits, Document, Standoff (admitted), Queries (admitted; accessible Saved Queries)"/>
     <stx:when test="view.isCatalogue">
       <d:Input label="Find Entity" d:visibility="Entity catalogue" d:enter="read-only refresh; no Query command"/>
       <d:RadioGroup label="Status" initial="Active" d:values="Active, Deleted, All"/>
@@ -156,19 +159,33 @@
       <d:Pager d:conditional="current page"/>
     </stx:when>
     <stx:when test="view.isEntityNexus">
-      <d:Button label="Back to Entities" d:effect="retain catalogue criteria, offset and row focus"/>
-      <d:Heading stx:bind-text="record.name"/><d:IdentityFields d:fields="type, aliases, description" d:protected="existing rich-field owner"/>
-      <d:Button label="Edit" stx:bind-visible="record.canEdit"/>
-      <stx:each source="nexus.sections" as="section" key="family">
-        <d:Section stx:bind-aria-label="section.title">
-          <d:Heading stx:bind-text="section.title"/><d:Button label="New" stx:bind-visible="section.canAuthor"/><d:Button label="Connect existing" stx:bind-visible="section.canAuthor"/>
-          <d:ConnectedSummaryList d:families="Traits, Relations, Claims excluding Traits" d:pageSize="8" d:context="exact qualifying roles or binary direction; bounded labels; no per-row exact read"/>
-          <d:StatusRegion d:states="Loading | No matching records | Unavailable"/><d:Button stx:bind-label="section.moreLabel" stx:bind-visible="section.hasNext"/>
-        </d:Section>
-      </stx:each>
-      <d:Disclosure label="Saved mentions and Documents" d:owner="existing saved-source observation; represented Documents grouped within returned page"/>
-      <d:Disclosure label="Recorded Query membership" d:owner="existing Inquiry reader"/>
-      <d:RetainedActions d:operations="Explore enrolled annotations; Use as Claim participant or qualifier"/>
+      <d:Toolbar d:appearance="forest back text, primary Edit Entity, ruled divider">
+        <d:Button label="Back to Entities" d:effect="retain catalogue criteria, offset and row focus"/>
+        <d:Button label="Edit Entity" stx:bind-visible="record.canEdit"/>
+      </d:Toolbar>
+      <d:Heading stx:bind-text="record.name" d:appearance="large serif"/>
+      <d:IdentityFields d:fields="Type, Aliases, Description" d:empty="—" d:protected="existing rich-field owner"/>
+      <d:TabBar aria-label="Selected Entity views" d:owner="selected Entity occurrence" d:keys="Left/Right roving focus; Enter or Space activates; Tab enters selected panel" d:appearance="attached warm filing-card tabs">
+        <d:Tab label="Overview"/><d:Tab label="Mentions"/><d:Tab label="Documents"/>
+        <stx:when test="ports.hasInquiryReader"><d:Tab label="Queries"/></stx:when>
+      </d:TabBar>
+      <d:TabPanel d:retained="active tab, exact Entity, bounded page cursors, focus and CSS pixel scroll; retire superseded interests">
+        <stx:when test="entityTab.overview">
+          <stx:each source="nexus.sections" as="section" key="family">
+            <d:Section stx:bind-aria-label="section.title" d:appearance="ruled paper card">
+              <d:Heading stx:bind-text="section.title"/>
+              <d:Button stx:bind-label="section.newLabel" d:values="New Trait | New Relation | New Claim" stx:bind-visible="section.canAuthor"/>
+              <d:Button stx:bind-label="section.connectLabel" d:values="Connect existing | Find relation" stx:bind-visible="section.canAuthor"/>
+              <d:ConnectedSummaryList d:families="Traits, Relations, Claims excluding Traits" d:pageSize="8" d:context="actual matching role tags or binary direction; existing bounded labels; one exact row target"/>
+              <d:StatusRegion d:states="Loading | No connected family records | Unavailable"/><d:Button stx:bind-label="section.moreLabel" stx:bind-visible="section.hasNext"/>
+            </d:Section>
+          </stx:each>
+          <d:RetainedActions d:operations="Explore enrolled annotations; Use as Claim participant or qualifier"/>
+        </stx:when>
+        <stx:when test="entityTab.mentions"><d:SavedMentions d:owner="existing exact saved-source observation" d:scope="one admitted page; range and coverage retained"/></stx:when>
+        <stx:when test="entityTab.documents"><d:RepresentedDocuments d:owner="same saved-source page" d:scope="exact Document plus format, page-local counts and coverage"/></stx:when>
+        <stx:when test="entityTab.queries"><d:RecordedMembership d:owner="existing Inquiry reader" d:demand="only tab activation; preserve mode and page cursor"/></stx:when>
+      </d:TabPanel>
     </stx:when>
     <d:PickerShell d:provider="createCardexPickers" d:lifetime="modal and nested parent signal; focus returns to invoking action"
         d:keys="Up/Down result focus, Enter activates focused result, Escape closes top dialog">
