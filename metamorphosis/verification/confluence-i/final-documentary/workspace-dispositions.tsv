@@ -1,0 +1,14 @@
+name	branch	tip	status	size_kib	reason
+speedy-ts-reactive	refs/heads/review/native-document-loading-i-design	69b1f19f0fccaf4b5c6743d9817ea45d5e09f00a	hold	8699800	common Git/dependency owner with original dirty SQLite repair and ignored private data; protected
+mutable-anamnesis-ii-audit-investigation	refs/heads/review/anamnesis-ii-audit-investigation	b6c91bbedc67e78c640a51fc1198580dccd457b9	retire-clean-idle	447460	Idle clean review checkout; exact source pin verified; pending decision centrally indexed; only shared dependency symlinks where present.
+mutable-annotation-dial-i-consolidation	refs/heads/semantica-chrysalis	cd7be9a7774887dcd571ec77dc87ca4c74d959b9	hold	457984	sole integration destination; active canonical checkout
+mutable-audit	detached	083d72d17a093c6d55eadc866f629d03f70e6ca7	hold	358260	Independent audit workspace, preserve
+mutable-builder	refs/heads/renaissance-builder	083d72d17a093c6d55eadc866f629d03f70e6ca7	hold	358260	independent Renaissance Builder; hold
+mutable-elw-ii-a	refs/heads/experiment/semanticon-elw-ii-a	f6296b33b1aef3e37370aa6045ffe470d7407b41	hold	459112	active historical authorial specimen, mature ELW refinement separate
+mutable-logos-i	refs/heads/review/logos-i-design	6906d0739c0f8141917aadb5c92b62c1f802fbbb	retire-clean-idle	445512	Idle clean review checkout; exact source pin verified; pending decision centrally indexed; only shared dependency symlinks where present.
+mutable-logos-i-experiment	refs/heads/experiment/logos-i	8fbb64ef7dcbdc827546d0dad19b68c92baf222d	retire-clean-idle	447208	Idle clean review checkout; exact source pin verified; pending decision centrally indexed; only shared dependency symlinks where present.
+mutable-qa	refs/heads/renaissance-qa	083d72d17a093c6d55eadc866f629d03f70e6ca7	hold	358260	independent Renaissance QA; hold
+mutable-renaissance	refs/heads/renaissance	12214ec59c4f703323ae566b28ecec1244b93034	hold	358272	independent Renaissance work; hold
+mutable-scry-recovery-iii-requirements	refs/heads/review/scry-recovery-iii-requirements	c2b84499ef1790a992a568fbe98cab9f23383a49	retire-clean-idle	293496	Idle clean review checkout; exact source pin verified; pending decision centrally indexed; only shared dependency symlinks where present.
+speedy-semantex-consolidation	refs/heads/review/semantex-ii-c	14835abe5c067633d3a5f1df9430ca47e6a899df	hold	435848	protected vault-bearing Semantex worktree; ancestor of accepted lineage
+speedy-semantex-i	refs/heads/review/semantex-convergence-i	f698da86d981ab13443b1f9669a622ade1ce7504	hold	437384	protected vault-bearing Semantex worktree; ancestor of accepted lineage
