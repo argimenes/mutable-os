@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CARDex-Library-Card-Nexus-Approval" protocol="Semanticate-IV-draft" from="HumanArchitect" to="CodexAgent" phase="human-approval">
+  <!-- Glossary: ../../ontology/glossary.md#concept-entity, #term-occurrence, #term-qualification. -->
+  <semanticate:baseline role="published-qualified-review" revision="d4634c11374ede8db813d4e4c6365179952e8e0f"/>
+  <semanticate:authority>The Human Architect supplied the Library Card Semantex and directed Execute. Asked whether this authorises construction and focused actual-Cabinet qualification of the exact visual and local-tab refinement, the Human Architect replied “Yes, implement and qualify the supplied design”. The Human Architect subsequently provided the Entity/View screenshot as visual authority.</semanticate:authority>
+  <semanticate:interpretation>Implement the warm paper, forest masthead, filing-card side rail, Entity identity hierarchy, local Overview/Mentions/Documents/Queries tab presentation, exact connection rows and actual role tags. Preserve all accepted domain, reader, writer and previous qualification scope. This is an approved increment of IMP-I-011, with prior review preserved and independent Human Approval III still pending.</semanticate:interpretation>
+  <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-presentation.stx"/>
+  <semanticate:qualification-authorisation id="CARDex-Library-Card-Nexus-Qualification" inResponseTo="CARDex-Library-Card-Nexus-Approval" approvedBy="HumanArchitect">
+    <semanticate:authority>Explicit reply quoted above.</semanticate:authority>
+    <semanticate:methods>One mounted actual-Cabinet visual and interaction journey, including wide/narrow, populated/empty, exact connected record return, keyboard tabs, shared source page and no incidental writes. Typecheck and stock build. Preserve earlier owner qualification.</semanticate:methods>
+    <semanticate:scope>Native CARDex presentation and local tab lifetimes only.</semanticate:scope>
+    <semanticate:deliverables>Actual screenshots, focused evidence, pinned executable and published review.</semanticate:deliverables>
+    <semanticate:exclusions>Unrelated suites, new Graph or document grants, broader projection, schema changes or consolidation.</semanticate:exclusions>
+  </semanticate:qualification-authorisation>
+</semanticate:response>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CARDex Entity Nexus · Library-card visual refinement.
+     Design candidate only; not a description of the executable, not a Semantication,
+     and not Human Approval III. Compose with the qualified native presentation and
+     the approved CRR-01–12 design. d:* is descriptive Semantex notation.
+     Glossary: ../../ontology/glossary.md#concept-entity, #concept-trait, #concept-claim. -->
+<d:application xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:cardex"
+ id="CARDexEntityNexusLibraryCard" registration="mutable/cardex@1" lifetime="ApplicationInstance">
+  <stx:declarations>
+    <d:source role="qualified runtime correspondence; remains unchanged" href="../../semanticon/applications/cardex/presentation.stx" revision="d4634c11374ede8db813d4e4c6365179952e8e0f"/>
+    <d:source role="approved Entity Nexus design and interaction contracts; retained except explicit presentation differences" href="entity-nexus-presentation.stx" revision="dc26b96f836940e63caaab3331ce50ae6647339a"/>
+    <d:source role="qualification and scope" href="entity-nexus-implementation-review.md" revision="d4634c11374ede8db813d4e4c6365179952e8e0f"/>
+    <d:visualReference name="image(20261223-220549).webp" provenance="Human-supplied CARDex library-card mockup, 2026-12-24" interpretation="visual design authority for this candidate; Andrea del Verrocchio and all illustrated record content are examples, not fixture requirements or historical proof"/>
+    <d:scope d:changes="native CARDex visual shell, selected Entity hierarchy, local tab navigation, section and row presentation, action labels"
+      d:preserve="all qualified readers, writers, capabilities, records, receipts, search and admission rules, existing independent views, legacy path, Cabinet and Profile lifetimes; qualified implementation correspondence takes precedence over obsolete pre-qualification details in earlier design (including 12-row contextual picker and First page/Next continuation)"
+      d:nonAuthority="no runtime change, new write grant, broader read projection, migration, source scan, or approval inferred from this document"/>
+
+    <d:palette d:scope="native CARDex occurrence; no global Mutable theme mutation" d:values="approximate visual targets from mockup; tune contrast against actual rendering">
+      <d:Colour name="forest" value="#204735" usage="masthead, primary action surface, record links and active navigation text"/>
+      <d:Colour name="forestHover" value="#163629" usage="primary action hover, pressed and focus accents"/>
+      <d:Colour name="paper" value="#F8F3E8" usage="selected card, active tab, content canvas"/>
+      <d:Colour name="cardStock" value="#EEE7D7" usage="surround, inactive tabs, secondary surfaces"/>
+      <d:Colour name="ink" value="#24241C" usage="body and headings"/>
+      <d:Colour name="secondaryInk" value="#56554A" usage="secondary metadata and context"/>
+      <d:Colour name="rule" value="#A49F8D" usage="thin card outlines and separators"/>
+      <d:Colour name="rolePaper" value="#E2E7D5" usage="quiet role and direction tags with dark forest ink"/>
+      <d:Colour name="focus" value="#28674A" usage="visible keyboard focus outline; not colour alone"/>
+      <d:Material name="libraryCard" surface="warm cream matte paper; optionally extremely subtle non-raster texture" rule="no ornamental imagery, large gradients, heavy shadow or noise; legibility first"/>
+    </d:palette>
+    <d:typography>
+      <d:Type name="display" family="Georgia, Times New Roman, serif" weight="600–700" size="Entity name 27–36 CSS px fluid; section headings 19–23; navigation 17–19" colour="ink"/>
+      <d:Type name="interface" family="system-ui, sans-serif" size="13–15 CSS px; context not below 12" weight="400–600" colour="ink" lineHeight="1.35–1.5"/>
+      <d:Type name="masthead" family="Georgia, Times New Roman, serif" size="21–25 CSS px" weight="700" colour="paper"/>
+    </d:typography>
+    <d:geometry d:units="CSS px; visual targets, not fixed image coordinates"
+       d:window="honour current native Window bounds, host title controls and user resizing; avoid duplicate CARDex title bars; do not force the 1448×1086 mockup dimensions"
+       d:gaps="8–12 between controls; 12–18 between sections; 12–20 card padding"
+       d:tabs="rounded shoulders with a shallow angled outer edge; subtle 1px rule; selected tab visually joins its panel with no dividing baseline"
+       d:panels="6–10 radius for cards; thin warm-grey outline; modest outer card shadow only"
+       d:responsive="side rail about 140–180 wide; compress to 115 where useful; wrap long navigation labels within their own tab; stack actions below heading before clipping; body scrolls in its existing bounded pane; all controls reachable by keyboard"/>
+
+    <d:projection name="entityTab" owner="selected Entity occurrence" from="Overview | Mentions | Documents | Queries; default Overview for a newly inspected Entity; retain tab, bounded page and scroll when returning from an exact connected record or draft for the same Entity"/>
+    <d:projection name="sourcePage" owner="existing saved-source observation" from="the selected qualified Entity and existing bounded source page and coverage; Mentions and Documents are two presentations of the same admitted observation, not independent corpus scans"/>
+    <d:event name="switchEntityTab" transition="read-only local tab selection; preserve Entity identity and catalogue return context; retire superseded page interests; demand only admitted panel; no Query recording, native Save or semantic mutation"/>
+    <d:event name="restoreEntityNexus" transition="preserve originating qualified Entity and applicable local tab/scroll/focus; refresh affected bounded observations through their current owners"/>
+  </stx:declarations>
+
+  <stx:presentation>
+    <d:Window title="CARDex" d:host="Mutable Desktop" d:singleton="true" d:theme="libraryCard">
+      <d:Masthead background="forest" d:height="compact 42–50 CSS px" d:layout="CARDex left; actual Cabinet or workspace label right when already available">
+        <d:Heading label="CARDex" d:type="masthead"/>
+        <d:ContextLabel stx:bind-text="currentCabinet.displayName" d:visible="only when a real admitted display label is available" d:truncate="one line; accessible full label" d:colour="paper"/>
+      </d:Masthead>
+      <d:Split orientation="horizontal" d:layout="card-index rail and generous selected card; existing content scroll ownership">
+        <d:VerticalSectionNavigation aria-label="CARDex sections" d:appearance="stacked filing-card tabs; selected cream tab integrates with main card, inactive stock tabs retain visible rules and rounded outer shoulders" d:active="bold forest ink, physical tab continuity and aria-current; not colour alone">
+          <d:Button label="Entities" operation="switchSection(entities)" stx:bind-current="section.entities"/>
+          <d:Button label="Claims" operation="switchSection(claims)" stx:bind-current="section.claims"/>
+          <d:Button label="Relationships" operation="switchSection(relationships)" stx:bind-current="section.relationships"/>
+          <d:Button label="Traits" operation="switchSection(traits)" stx:bind-current="section.traits"/>
+          <d:Button label="Document" operation="switchSection(document)" stx:bind-current="section.document"/>
+          <stx:when test="ports.hasEditionStandoffAndReader"><d:Button label="Standoff" operation="switchSection(standoff)" stx:bind-current="section.standoff"/></stx:when>
+          <stx:when test="ports.hasInquiryReader"><d:Button label="Queries" aria-label="Saved Queries" operation="switchSection(queries)" stx:bind-current="section.queries"/></stx:when>
+          <d:Interaction d:keys="retain existing keyboard activation, navigation, retirement and close guards"/>
+        </d:VerticalSectionNavigation>
+        <d:ContentPane background="paper" d:appearance="single continuous warm card, thin ruled perimeter, restrained shadow">
+          <stx:when test="view.isCatalogue"><d:RetainedCatalogue d:source="entity-nexus-presentation.stx" d:style="apply paper palette and typography; preserve actual catalogue controls, v1/v2 recording and qualified selection"/></stx:when>
+          <stx:when test="view.isEntityNexus">
+            <d:EntityNexus>
+              <d:Toolbar d:layout="Back left; Edit Entity right; bottom hairline">
+                <d:Button label="Back to Entities" glyph="arrow-left" operation="restoreCatalogue" d:style="text forest; no enclosing heavy button"/>
+                <d:Button label="Edit Entity" operation="editEntity" intent="primary" stx:bind-visible="nexus.eligibleEditor"/>
+              </d:Toolbar>
+              <d:Heading stx:bind-text="nexus.name" d:type="display"/>
+              <d:IdentityFields d:layout="Type and Aliases on first line; vertical separator when space permits; Description on subsequent line; wrap at narrower width"
+                d:protected="existing richer fields and current canonical values; visual display cannot rewrite them">
+                <d:Field label="Type" stx:bind-text="nexus.type" fallback="—"/>
+                <d:Field label="Aliases" stx:bind-text="nexus.aliases" fallback="—"/>
+                <d:Field label="Description" stx:bind-text="nexus.description" fallback="—"/>
+              </d:IdentityFields>
+              <d:TabBar aria-label="Selected Entity views" d:appearance="horizontal index-card tabs attached to one outlined panel; active paper, inactive cardStock; wrap without overlap or horizontally scroll at small widths">
+                <d:Tab label="Overview" value="overview" operation="switchEntityTab(overview)" stx:bind-current="entityTab.overview"/>
+                <d:Tab label="Mentions" value="mentions" operation="switchEntityTab(mentions)" stx:bind-current="entityTab.mentions"/>
+                <d:Tab label="Documents" value="documents" operation="switchEntityTab(documents)" stx:bind-current="entityTab.documents"/>
+                <stx:when test="ports.hasInquiryReader"><d:Tab label="Queries" value="queries" operation="switchEntityTab(queries)" stx:bind-current="entityTab.queries"/></stx:when>
+                <d:Interaction d:keys="one active tab; Left/Right roving focus; Enter/Space activation; Tab enters selected panel; explicit labels and selected state"/>
+              </d:TabBar>
+              <d:TabPanel d:appearance="card outline joins active tab; no heavy nested background">
+                <stx:when test="entityTab.overview">
+                  <d:Section name="Traits" d:predicate="exact Entity in participant OR qualifier, Claim typename Trait" d:layout="outlined section card, ruled header, compact rows">
+                    <d:SectionHeader><d:Heading label="Traits" d:type="display"/><d:Button label="New Trait" operation="newTraitSeedSubject" stx:bind-enabled="ports.claimWriterReady"/><d:Button label="Connect existing" operation="openTraitPicker" intent="primary" stx:bind-enabled="ports.claimWriterReady"/></d:SectionHeader>
+                    <d:ConnectedSummaryList family="Trait" d:pageSize="8" d:rowStyle="KnowledgeRecordRow" d:primary="authored expression if present, otherwise genuine Subject · Characteristic structured label" d:secondary="actual Subject, Characteristic and other admitted roles" d:tags="selected Entity's actual role or roles" d:selection="inspect exact Trait Claim identity; not automatic edit or role mutation"/>
+                    <d:StatusRegion d:states="No connected Traits | Loading | Partial | Unavailable"/><d:Pager d:conditional="current bounded continuation"/>
+                  </d:Section>
+                  <d:Section name="Relations" d:predicate="exact Entity source or target, distinct binary edge identity" d:layout="outlined section card, ruled header, compact rows">
+                    <d:SectionHeader><d:Heading label="Relations" d:type="display"/><d:Button label="New Relation" operation="newRelationSeedSource" stx:bind-enabled="ports.relationshipWriterReady"/><d:Button label="Find relation" operation="openRelationshipPicker" intent="primary"/></d:SectionHeader>
+                    <d:ConnectedSummaryList family="Relationship" d:pageSize="8" d:rowStyle="KnowledgeRecordRow" d:primary="actual Source → type → Target, with direction preserved" d:secondary="Source: actual label · Target: actual label" d:tags="Incoming | Outgoing | Both relative to selected Entity; disclose unresolved or retired endpoint" d:selection="inspect exact binary Relationship; no third endpoint"/>
+                    <d:StatusRegion d:states="No connected Relations | Loading | Partial | Unavailable"/><d:Pager d:conditional="current bounded continuation"/>
+                  </d:Section>
+                  <d:Section name="Claims" d:predicate="exact Entity in participant OR qualifier; excludes separately displayed Traits" d:layout="outlined section card, ruled header, compact rows">
+                    <d:SectionHeader><d:Heading label="Claims" d:type="display"/><d:Button label="New Claim" operation="newClaimSeedSubject" stx:bind-enabled="ports.claimWriterReady"/><d:Button label="Connect existing" operation="openClaimPicker" intent="primary" stx:bind-enabled="ports.claimWriterReady"/></d:SectionHeader>
+                    <d:ConnectedSummaryList family="Claim" d:pageSize="8" d:rowStyle="KnowledgeRecordRow" d:primary="bounded authored expression or truthful structured label" d:secondary="actual admitted role labels and associated Time; documentary source only if genuinely already available in bounded projection, otherwise available from deliberate exact inspection" d:tags="actual selected Entity role(s)" d:selection="exact Claim identity irrespective of duplicate wording"/>
+                    <d:StatusRegion d:states="No connected Claims | Loading | Partial | Unavailable"/><d:Pager d:conditional="current bounded continuation"/>
+                  </d:Section>
+                  <d:RetainedActions d:source="entity-nexus-presentation.stx" d:placement="compact contextual actions below sections; preserve capability gating"/>
+                </stx:when>
+                <stx:when test="entityTab.mentions"><d:RetainedMentions d:source="entity-nexus-presentation.stx" d:demand="existing saved-source reader on tab activation; preserve actual exact marks, page navigation, coverage and qualified navigation; no whole-Cabinet completeness claim"/></stx:when>
+                <stx:when test="entityTab.documents"><d:RepresentedDocuments d:source="entity-nexus-presentation.stx" d:demand="project exact document+format identities from admitted saved-source page, reusing same observation when still eligible" d:scope="page-local represented Documents; preserve coverage and distinguish unavailable from zero; not the deferred all-Documents detail"/></stx:when>
+                <stx:when test="entityTab.queries"><d:RetainedQueryMembership d:source="entity-nexus-presentation.stx" d:demand="existing exact recorded Query membership; does not run or create Queries merely by opening this tab"/></stx:when>
+              </d:TabPanel>
+            </d:EntityNexus>
+          </stx:when>
+          <d:RetainedDraftsPickersAndOtherViews d:source="entity-nexus-presentation.stx" d:style="coherent cream surfaces, forest primary actions, thin neutral rules; retain existing qualified interactions, role criteria, source search labels, explicit review/Connect, cursor scope and recovery" d:authority="no redefinition of Claim, Trait, Relationship or Query semantics"/>
+        </d:ContentPane>
+      </d:Split>
+    </d:Window>
+  </stx:presentation>
+
+  <d:component id="KnowledgeRecordRow">
+    <d:Row d:appearance="paper; hairline separator between records; no artificial alternating cards" d:layout="primary and secondary text stacked on left, quiet role/direction tags top right; wrap tags below on narrow widths">
+      <d:Button stx:bind-label="row.primary" operation="inspectExactRecord(row.target)" d:appearance="forest, medium weight, underlined text link" d:identity="one qualified record target, not independently clickable fragments without an admitted exact destination"/>
+      <d:Text stx:bind-text="row.actualSecondaryContext" d:type="interface" d:colour="secondaryInk" d:wrap="natural, bounded projection only"/>
+      <d:RoleTags d:appearance="rolePaper, dark forest text, small softly rounded rectangles" d:source="actual matching roles or actual binary direction; never decorative, never imply attribution from identity alone"/>
+      <d:StatusRegion d:states="actual omitted context | unavailable identity | retired reference when applicable" d:visibility="only when true; preserve exact record inspection"/>
+    </d:Row>
+  </d:component>
+  <d:acceptance d:visual="compare wide and narrow authored Entity views with supplied mockup: masthead, connected vertical rail, selected-card continuity, identity hierarchy, four local tabs where admitted, three always-present overview sections, readable record context, consistent primary/secondary actions and role tags"
+    d:interaction="verify real populated and empty Entities, view-local tab selection, shared Mentions/Documents source scope, exact row selection, Back and focus return, keyboard and resizing, no accidental Graph, Query or Document writes"
+    d:qualification="presentation candidate only; any subsequent construction and focused actual witness require separate explicit commission and approval; retain qualified executable and prior evidence unchanged"/>
+</d:application>

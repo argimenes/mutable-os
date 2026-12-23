@@ -1,0 +1,17 @@
+# CARDex library-card Entity view · scoped implementation
+
+Approved [Semantex](library-card-nexus-presentation.stx) and [Human Approval](library-card-nexus-approval.smp) supplement IMP-I-011 at the exact published qualified review `d4634c11374ede8db813d4e4c6365179952e8e0f`. The human-supplied screenshot shows the intended forest masthead, filing-card rail, large serif Entity identity, attached local tabs, and role-labelled rows. Illustrated historical content is illustrative.
+
+**Delta.** The previous native shell presents combined saved sources in a disclosure and independently requested Query membership. The approved change separates their presentation into Overview, Mentions, Documents and Queries, with one shared saved-source observation. The selected Entity and actual role/edge identities stay qualified. The existing legacy reader path remains available. Cabinet label comes from the already admitted composition display name, when present, and is withdrawn with its reader. Style is occurrence-scoped. Use the host's existing titlebar as masthead without adding a second titlebar or changing its drag/close behaviour.
+
+**Ownership and timeline.** The selected Entity occurrence owns the active tab, one bounded saved-source page and its zero-based owner page number, the applicable Query membership cursor state, and the local scroll/focus value. Enter Overview borrows the existing three section reader operations. Enter either source tab borrows the existing exact Entity saved-source page; switching between Mentions and Documents projects the same returned page in memory. A page change uses the existing bounded continuation. Leaving the source pair aborts unsettled work. A return from exact record/draft retains the selected tab and applicable position while reacquiring observations through the same owners. Selecting a different Entity disposes the prior scope and starts Overview. Queries demand the existing inverse membership reader only. No source scan or new counter, Graph or Document mutation. Role tags use only existing matching role target values and actual binary direction. If the bounded owner projection lacks a source or other context, the exact inspector supplies it on deliberate inspection. All source pages and tab state are occurrence-local, released at navigation or retirement.
+
+**Qualification.** Single actual-Cabinet mounted journey as authorised, with a populated and empty Entity, navigation order and exact row return, visual screenshot wide/narrow, keyboard tabs, one shared admitted source page reused between Mentions and Documents, Query membership demand, no incidental Graph/Query/Document writes and no catalogue re-query on tab switches. Existing owner and canonical-receipt qualification at the prior review retains its scope. No historical full suite.
+
+**Checkout.** The prior review checkout `mutable-iel-i-integration-baseline` serves a running authorial specimen. The dependent temporary `review/cardex-library-card-nexus` checkout preserves that exact baseline, and the clean accepted integration checkout and stable publication. Shared dependency symlinks avoid duplicate installation. Retire only after explicit acceptance/consolidation with the standing safeguards.
+
+## Glossary
+
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — mounted presentation lifetime.
+- [Entity](../../ontology/glossary.md#concept-entity) — independently qualified record.
+- [Bounded work](../../ontology/glossary.md#term-bounded-work) — work proportional to the affected page and selected records.
