@@ -1,0 +1,71 @@
+{
+  "final_ref_and_workspace_checks": {
+    "retired_paths_absent": 4,
+    "retired_local_refs_absent": 14,
+    "retired_remote_refs_absent": 14,
+    "held_worktrees_exact": 9,
+    "held_ignored_entry_drift": [
+      "mutable-annotation-dial-i-consolidation"
+    ],
+    "remaining_local_heads": 14,
+    "remaining_remote_heads": 7,
+    "remote_tags": 88,
+    "all_original_tags_and_archive_refs_exact": true,
+    "all_covering_ancestry_verified": true,
+    "protected_independent_directories_exist": true
+  },
+  "post_retirement_archive_restore": {
+    "primary_and_secondary_archive_hashes_verified": true,
+    "bundle_sha256": "a2b912930c4d6e6a4dbadbe07c6385577fe4c530ffd1c422906632267f56f87e",
+    "additional_pack_sha256": "e4beaa3e09a9d38be22fd6150b5f7e08e9d1f623d91e4f5ea41ea49367dab507",
+    "independent_restore_refs": 359,
+    "archival_tips_verified": 14,
+    "increment_artifact_entries_checked": 202,
+    "distinct_increment_objects_verified": 210,
+    "covering_ancestry_verified": true,
+    "fsck_exit": 0,
+    "representative_restored_files": [
+      {
+        "revision": "b6c91bbedc67e78c640a51fc1198580dccd457b9",
+        "path": "metamorphosis/verification/anamnesis-ii/audit-progress-diagnostic.json",
+        "sha256": "33e1c660200f83ee6c02246914a098d94f7fd7450181aaaa626080dbc6d7927c"
+      },
+      {
+        "revision": "6906d0739c0f8141917aadb5c92b62c1f802fbbb",
+        "path": "metamorphosis/verification/logos-i/design.md",
+        "sha256": "d561603872e17ec5b45aed650c8e06ea4b2a62ce638e4ff5946d15157879bb0d"
+      },
+      {
+        "revision": "8fbb64ef7dcbdc827546d0dad19b68c92baf222d",
+        "path": "metamorphosis/verification/logos-i/qualification.md",
+        "sha256": "a5a3aea768ef5a9ca354a0ff2b45aaab3f0ff719a40944c3e42babb74f6d158f"
+      },
+      {
+        "revision": "c2b84499ef1790a992a568fbe98cab9f23383a49",
+        "path": "metamorphosis/verification/scry-recovery-iii/inline.stx",
+        "sha256": "544d86962eaf73ce666108e590364e2dd02ff01ccb2ac764cb4699067b555ef0"
+      },
+      {
+        "revision": "61dc6f8142ee45e15a782161df40ec13f9aa21e0",
+        "path": "metamorphosis/constitution/semantic-triangulation.md",
+        "sha256": "f0593abfd031010df393c4763313800e194f0340831240e0dec71fb724006910"
+      },
+      {
+        "revision": "458884d6ae76ab476d12545fb5526087758d1d42",
+        "path": "metamorphosis/semanticon/README.md",
+        "sha256": "0de9bc469c23688ef2dcd9be9bd2717dbad874888bf314c38cfef6bb93a8645e"
+      },
+      {
+        "revision": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+        "path": "metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/brief.md",
+        "sha256": "d124eb863e65405c8a328661fab5a8ec066ecd62d471851b772d7cec16c8176f"
+      },
+      {
+        "revision": "08ab3c948a69fd7108399d3ce69f210d08956c27",
+        "path": "metamorphosis/verification/context-menu-i/stock.json",
+        "sha256": "8493453f08851ea8b5cee0944618658960bfdc7b54470da0f054f5bb0731bde9"
+      }
+    ],
+    "external_volume_available": false
+  }
+}

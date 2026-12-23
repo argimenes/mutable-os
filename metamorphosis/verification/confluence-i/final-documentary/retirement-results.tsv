@@ -1,0 +1,61 @@
+kind	name	tip	result	tag_object	reason
+worktree	mutable-anamnesis-ii-audit-investigation	b6c91bbedc67e78c640a51fc1198580dccd457b9	removed	—	Approved exact clean idle checkout retirement.
+worktree	mutable-logos-i	6906d0739c0f8141917aadb5c92b62c1f802fbbb	removed	—	Approved exact clean idle checkout retirement.
+worktree	mutable-logos-i-experiment	8fbb64ef7dcbdc827546d0dad19b68c92baf222d	removed	—	Approved exact clean idle checkout retirement.
+worktree	mutable-scry-recovery-iii-requirements	c2b84499ef1790a992a568fbe98cab9f23383a49	removed	—	Approved exact clean idle checkout retirement.
+branches	refs/heads/experiment/logos-i	8fbb64ef7dcbdc827546d0dad19b68c92baf222d	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/feature/context-menu-i	08ab3c948a69fd7108399d3ce69f210d08956c27	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/anamnesis-ii-audit-investigation	b6c91bbedc67e78c640a51fc1198580dccd457b9	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/logos-i-design	6906d0739c0f8141917aadb5c92b62c1f802fbbb	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/scry-recovery-iii-requirements	c2b84499ef1790a992a568fbe98cab9f23383a49	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semantic-failure-counterfactual-i	61dc6f8142ee45e15a782161df40ec13f9aa21e0	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-i	9391cd7f23f05443bfd9854261b01bcae7798499	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-ii	acb5da0909e3dcdbd35f005a362bc2b7de464099	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-ii-inline-scry-i	17adf17930937199088f6a8eebf1ecd6fa9912d5	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-ii-inline-scry-ii	345410a91da67182234eaaaf89ff67ab6e26a2be	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-ii-iteration-2	aab55af5e1bb7df94d1b5310fa6168bc4379500b	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-ii-iteration-3	efb16167ec9e16ae7682b400adba56cf400cd07f	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-ii-iteration-4	83c551558f6cdf9d36dfa5bd10687330af50ad41	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+branches	refs/heads/review/semanticon-ii-iteration-5	458884d6ae76ab476d12545fb5526087758d1d42	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/experiment/logos-i	8fbb64ef7dcbdc827546d0dad19b68c92baf222d	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/feature/context-menu-i	08ab3c948a69fd7108399d3ce69f210d08956c27	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/anamnesis-ii-audit-investigation	b6c91bbedc67e78c640a51fc1198580dccd457b9	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/logos-i-design	6906d0739c0f8141917aadb5c92b62c1f802fbbb	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/scry-recovery-iii-requirements	c2b84499ef1790a992a568fbe98cab9f23383a49	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semantic-failure-counterfactual-i	61dc6f8142ee45e15a782161df40ec13f9aa21e0	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-i	9391cd7f23f05443bfd9854261b01bcae7798499	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-ii	acb5da0909e3dcdbd35f005a362bc2b7de464099	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-ii-inline-scry-i	17adf17930937199088f6a8eebf1ecd6fa9912d5	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-ii-inline-scry-ii	345410a91da67182234eaaaf89ff67ab6e26a2be	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-ii-iteration-2	aab55af5e1bb7df94d1b5310fa6168bc4379500b	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-ii-iteration-3	efb16167ec9e16ae7682b400adba56cf400cd07f	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-ii-iteration-4	83c551558f6cdf9d36dfa5bd10687330af50ad41	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+remote	refs/heads/review/semanticon-ii-iteration-5	458884d6ae76ab476d12545fb5526087758d1d42	removed	—	Guarded approved historical ref retirement; covering archival reachability checked.
+archive tag	archive/confluence-i-002/semanticon-review-lineage	345410a91da67182234eaaaf89ff67ab6e26a2be	published and verified	920a06ae7a0da774eedf322027a367c3fb20e602	Historical original tip retained with its existing authority.
+archive tag	archive/confluence-i-002/logos-i-experimental-return	8fbb64ef7dcbdc827546d0dad19b68c92baf222d	published and verified	f6422805e2fe10b4ca4373028616e474edfee3ce	Historical original tip retained with its existing authority.
+archive tag	archive/confluence-i-002/audit-progress-investigation	b6c91bbedc67e78c640a51fc1198580dccd457b9	published and verified	e6b4ea34223cdf0627d571a9e84a855397e49486	Historical original tip retained with its existing authority.
+archive tag	archive/confluence-i-002/scry-recovery-iii-requirements	c2b84499ef1790a992a568fbe98cab9f23383a49	published and verified	1e66c7b606b4898eac8cf1490a78ffeb47a758c7	Historical original tip retained with its existing authority.
+archive tag	archive/confluence-i-002/semantic-failure-counterfactual	61dc6f8142ee45e15a782161df40ec13f9aa21e0	published and verified	e82478a2272e4d43b28c4714e08ee3f058ad73cf	Historical original tip retained with its existing authority.
+worktree	speedy-ts-reactive	69b1f19f0fccaf4b5c6743d9817ea45d5e09f00a	held and verified	—	common Git/dependency owner with original dirty SQLite repair and ignored private data; protected
+worktree	mutable-annotation-dial-i-consolidation	e475f0c4c946bb68766f8788d3b5a66d216ef524	held and verified	—	sole integration destination; active canonical checkout
+worktree	mutable-audit	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	—	Independent audit workspace, preserve
+worktree	mutable-builder	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	—	independent Renaissance Builder; hold
+worktree	mutable-elw-ii-a	f6296b33b1aef3e37370aa6045ffe470d7407b41	held and verified	—	active historical authorial specimen, mature ELW refinement separate
+worktree	mutable-qa	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	—	independent Renaissance QA; hold
+worktree	mutable-renaissance	12214ec59c4f703323ae566b28ecec1244b93034	held and verified	—	independent Renaissance work; hold
+worktree	speedy-semantex-consolidation	14835abe5c067633d3a5f1df9430ca47e6a899df	held and verified	—	protected vault-bearing Semantex worktree; ancestor of accepted lineage
+worktree	speedy-semantex-i	f698da86d981ab13443b1f9669a622ade1ce7504	held and verified	—	protected vault-bearing Semantex worktree; ancestor of accepted lineage
+local branch	refs/heads/experiment/semanticon-elw-ii-a	f6296b33b1aef3e37370aa6045ffe470d7407b41	held and verified	—	active historical authorial specimen, mature ELW refinement separate
+local branch	refs/heads/feature/annotation-editing-i	f24a73fefe0dfdea4c8efab2a09aaa3da40ee5d2	held and verified	—	independent authored explainer episode and possible private render artifacts; hold
+local branch	refs/heads/main	e56b118b4cd74aeba5d781dfe76d833f6dc0eb6d	held and verified	—	stable publication reference
+local branch	refs/heads/pr/3	7b0e143d01d6568cb429a5a47f390f7bd57bbd42	held and verified	—	historical independently governed Phext PR lineage; hold
+local branch	refs/heads/recovery/confluence-i/elw-baseline-comparison	1b2e19ba9a030baf4bd774112e35d86c23b097cc	held and verified	—	private recovery commit preserving original detached comparison state; original evidence already archived
+local branch	refs/heads/recovery/confluence-i/sqlite-build-repair	30e1e7f4b044b9d73aa13ce7fe5966414052a7de	held and verified	—	private unqualified recovery commit; original remains in common checkout
+local branch	refs/heads/renaissance	12214ec59c4f703323ae566b28ecec1244b93034	held and verified	—	independent Renaissance work; hold
+local branch	refs/heads/renaissance-builder	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	—	independent Renaissance Builder; hold
+local branch	refs/heads/renaissance-qa	083d72d17a093c6d55eadc866f629d03f70e6ca7	held and verified	—	independent Renaissance QA; hold
+local branch	refs/heads/review/native-document-loading-i-design	69b1f19f0fccaf4b5c6743d9817ea45d5e09f00a	held and verified	—	common Git/dependency owner with original dirty SQLite repair and ignored private data; protected
+local branch	refs/heads/review/semantex-convergence-i	f698da86d981ab13443b1f9669a622ade1ce7504	held and verified	—	protected vault-bearing Semantex worktree; ancestor of accepted lineage
+local branch	refs/heads/review/semantex-ii-c	14835abe5c067633d3a5f1df9430ca47e6a899df	held and verified	—	protected vault-bearing Semantex worktree; ancestor of accepted lineage
+local branch	refs/heads/semantica-chrysalis	e475f0c4c946bb68766f8788d3b5a66d216ef524	held and verified	—	sole integration destination; active canonical checkout
+local branch	refs/heads/symbolic-attributes	22afddf3e42ff35c34bfe40c8346f5aa0560a80e	held and verified	—	historical unfinished independent prototype; hold
