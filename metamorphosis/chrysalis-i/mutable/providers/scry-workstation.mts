@@ -182,6 +182,18 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       if (control === scope.group && scope.value !== 'live') liveMembers = undefined;
       search(true);
     }, { signal });
+    // Pointer selection completes the native radio gesture before returning to
+    // the query. Keyboard radio arrows retain their own focus and selection.
+    // A subsequent focus move or dismissal wins over this scheduled handoff.
+    control.addEventListener('click', event => {
+      if (!(event instanceof MouseEvent) || event.detail === 0 || !(event.target instanceof HTMLElement)) return;
+      const activatedRadio = event.target.closest('label')?.querySelector('input[type="radio"]');
+      if (!activatedRadio) return;
+      requestAnimationFrame(() => {
+        if (!signal.aborted && draft.hidden && node.ownerDocument.activeElement === activatedRadio)
+          query.focus({ preventScroll: true });
+      });
+    }, { signal });
   }
   const cancel = button('Cancel', () => access.dismiss(true));
   const submit = button('Create and Link', submitDraft);
@@ -777,30 +789,50 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
       else access.dismiss(true);
       return 'consume';
     }
+    const filterRadio = target instanceof HTMLInputElement && target.type === 'radio' && toolbar.contains(target);
     if (event.key === 'Enter' && event.repeat &&
-        (target === query || target === name || target instanceof HTMLButtonElement)) return 'suppress';
+        (target === query || target === name || filterRadio || target instanceof HTMLButtonElement)) return 'suppress';
+    if (filterRadio && event.key === 'Enter') {
+      query.focus({ preventScroll: true });
+      return 'consume';
+    }
     if (target === name && !draft.hidden && event.key === 'Enter') {
       if (!submit.disabled) submit.click();
       return 'consume';
     }
-    if (target === query && (event.key === 'ArrowDown' || event.key === 'ArrowUp') && displayedRows.length) {
+    // A result button's index belongs to the currently displayed page. Focus
+    // alone is not nomination, and an obsolete or loading page cannot admit
+    // an arrow or Enter effect. The query retains its focus during navigation.
+    const rowPosition = target instanceof HTMLButtonElement
+      ? Array.from(list.children).indexOf(target) : -1;
+    const inResults = rowPosition >= 0;
+    if ((target === query || inResults) && (event.key === 'ArrowDown' || event.key === 'ArrowUp') &&
+        displayedRows.length) {
+      if (loading || !draft.hidden) return 'consume';
       const step = event.key === 'ArrowDown' ? 1 : -1;
-      let position = chosen ? highlight + step : step === 1 ? 0 : displayedRows.length - 1;
+      let position = inResults ? rowPosition + step
+        : chosen ? highlight + step : step === 1 ? 0 : displayedRows.length - 1;
       while (position >= 0 && position < displayedRows.length) {
-        if (!(list.children[position] as HTMLButtonElement).disabled) {
+        const row = list.children[position] as HTMLButtonElement;
+        if (!row.disabled) {
           highlight = position;
           paintHighlight();
           nominateRecord(displayedRows[position]);
-          list.children[position]?.scrollIntoView({ block: 'nearest' });
+          if (inResults) row.focus({ preventScroll: true });
+          row.scrollIntoView({ block: 'nearest' });
           break;
         }
         position += step;
       }
       return 'consume';
     }
-    if (event.key === 'Enter' && (target === query || (list.contains(target) && target instanceof HTMLButtonElement))) {
-      if (target !== query && target.dataset.key !== entityReferenceKey(chosen)) return 'native';
-      if (!link.disabled) link.click();
+    if (event.key === 'Enter' && (target === query || inResults)) {
+      if (loading || !draft.hidden) return 'consume';
+      if (inResults && target.dataset.key !== entityReferenceKey(chosen)) {
+        // This explicit first Enter nominates the focused row only. A later
+        // Enter on that nominee invokes the existing exact Link admission.
+        if (!(target as HTMLButtonElement).disabled) target.click();
+      } else if (!link.disabled) link.click();
       else if (target === query && !directCreate.hidden && !directCreate.disabled) directCreate.click();
       else if (displayedRows.length && !chosen) message('Choose a result with ↑/↓ or click it to nominate.');
       return 'consume';

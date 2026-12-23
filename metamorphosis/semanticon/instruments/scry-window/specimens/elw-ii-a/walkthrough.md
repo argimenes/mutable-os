@@ -26,6 +26,24 @@ Toolbar/context captures source as prior ELW → field/scope choices alter query
 
 Evidence plan: rebuild the actual isolated browser host, seed the same prior correspondence plus small separate native linked-text fixture including duplicates, different targets, raw unlinked text, a boundary case and a second document. Exercise real current unsaved links and edits, Name/Alias separation, exact/contains, distinct target pagination, both date directions and legacy unknown, scope unsupported/partial and creation guard, radio focus, neutral work and compact layout. Reuse prior exact recovery, history and Save observations at their exact scope and spot-check real changed path. Previous ELW II counts and comparable timing from 3d239e5c; record new actual counts/timing samples without latency claims. Track the previous physical input, exact refusal/retry, JSDOM Cardex failure and source-location drift. Return for human authorial disposition and separate Transfiguration I entry decision.
 
+## Authorial keyboard correction, December 23
+
+The historical result key handler required the query to be focused. The original observations manually focused it after filter navigation; a focused candidate itself lacked Up/Down navigation. The independently published keyboard correction is scoped to the real historical specimen and its revised key mapping.
+
+| Focus or gesture | Key or action | Explicit outcome |
+| --- | --- | --- |
+| Filter radio, pointer activation | Click or tap | Select the filter using the native control, then return focus to Find Entity if focus is still on that radio. Search only. |
+| Filter radio, keyboard focus | Arrow keys or Space | Native exclusive group selection/focus. Search only. |
+| Filter radio, keyboard focus | Enter | Return focus to Find Entity. No nomination or effect. |
+| Find Entity | Up/Down | Move and explicitly nominate eligible result within the current page, first Down selects first, first Up selects last; retain query focus. |
+| Focused eligible result | Up/Down | Move to the adjacent eligible result, focus and explicitly nominate it. Stop at page edge. |
+| Find Entity | Enter | Link the current explicitly nominated Entity, or perform the existing eligible visible complete-zero Create and Link. Positive without nomination prompts. |
+| Focused eligible result | Enter | Nominate that row if it differs from the current nominee; a deliberate subsequent Enter on the nominee invokes ordinary Link. |
+| Preferred name / description | Enter | Explicit valid-name submission / native newline, respectively. |
+| All controls | Tab / Shift-Tab | Native focus traversal; focus alone never nominates. |
+
+Existing exact Link and creation admission, no key-repeat effects, composition, native filter arrows and consent survive. Loading results cannot be nominated through this keyboard route. Arrow navigation only touches the displayed page; no extra Knowledge read, native edit, snapshot or persistence is triggered. The corrected witness starts from real pointer filter activation, does not refocus the query to hide the failure, and exercises the keyboard radio and focused result paths separately. See [keyboard witness](keyboard-observe.mjs).
+
 ## Glossary
 
 - [Captured invocation](../../../../../ontology/glossary.md#term-captured-invocation) — original native source and version.
