@@ -51,7 +51,7 @@ async function seed() {
     id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null,
     fields: { name, type, description },
   }, () => {}, grant).record;
-  let painter, archivist, botanist;
+  let painter, archivist, botanist, density, plain;
   const cabinetId = graph.cabinet;
   const largeTargets = [];
   let orderFixture = [];
@@ -62,6 +62,10 @@ async function seed() {
     if (run !== '2') {
       for (let index = 1; index <= 20; index++)
         make('Leonardo folio ' + String(index).padStart(2, '0'), 'Manuscript', 'Cabinet paging fixture');
+    }
+    if (run === 'b') {
+      density = make('Density fixture ' + 'long preferred name '.repeat(19), 'Person','A long description '.repeat(25));
+      plain = make('Density fixture plain', 'Person', '');
     }
     graph.deliverAudit();
   } finally { graph.close(); }
@@ -110,6 +114,15 @@ async function seed() {
       segments:[{block:peerBlock,anchor:{kind:'range',start:scalarGap(peerText,peerText.indexOf(wording)),end:scalarGap(peerText,peerText.indexOf(wording)+wording.length)}}]},peer.revision);
   }
   if (run === 'b') {
+    const densityText = 'ZQ alpha ZQ gamma';
+    const densityDocument = await repository.create('Density.ink',{text:densityText});
+    for (const wording of ['ZQ alpha','ZQ gamma']) {
+      const start = densityText.indexOf(wording);
+      densityDocument.semantics.dispatch({kind:'createProperty',owner:{kind:'document'},type:editionProperties.entityReference,
+        value:density.target,segments:[{block:densityDocument.first.id,anchor:{kind:'range',start,end:start+wording.length}}]},densityDocument.revision);
+    }
+    await densityDocument.save();
+    densityDocument.close();
     // Distinct occurrence identities with repeated and distinct original text.
     for (const wording of ['unrelated passage', 'separate edition']) {
       const start = scalarGap(peerText, peerText.indexOf(wording));
@@ -123,7 +136,7 @@ async function seed() {
   await peer.save();
   edition.close();
   peer.close();
-  return { block, peerBlock, painter, archivist, botanist, actor, orderFixture, cabinetId };
+  return { block, peerBlock, painter, archivist, botanist, actor, orderFixture, cabinetId, density, plain };
 }
 
 /** Select one source extent by reconstructing actual browser direction on its
@@ -427,7 +440,26 @@ try {
     await query.fill('Léon');
     await candidate('Leonardo').waitFor();
     assert.deepEqual(await visibleIds(),[fixture.painter.id]);
+    await radio('Name').click();
+    await query.fill('Density fixture');
+    const longRow=scry.locator('.scry-candidate[data-id="'+fixture.density.id+'"]');
+    const plainRow=scry.locator('.scry-candidate[data-id="'+fixture.plain.id+'"]');
+    await longRow.waitFor();await plainRow.waitFor();
+    assert.equal(await plainRow.locator(':scope > *').count(),1);
+    assert.equal(await longRow.locator(':scope > *').count(),2);
+    assert.ok(await longRow.evaluate(row=>[...row.children].every(c=>c.scrollWidth>c.clientWidth && getComputedStyle(c).textOverflow==='ellipsis')));
     await radio('Linked Text').click();
+    await query.fill('ZQ');
+    await scry.getByText(/1 matching Entity · 2 matching saved ranges/).waitFor();
+    assert.deepEqual(await visibleIds(),[fixture.density.id]);
+    const originalWording=await longRow.locator('.scry-linked-wording').textContent();
+    assert.ok(originalWording.includes('ZQ alpha')&&originalWording.includes('ZQ gamma'));
+    assert.equal(await longRow.locator(':scope > *').count(),3);
+    await page.setViewportSize({width:550,height:680});
+    await longRow.scrollIntoViewIfNeeded();
+    assert.ok(await longRow.evaluate(row=>[...row.children].every(c=>getComputedStyle(c).whiteSpace==='nowrap')));
+    await screenshot('refinement-b-density-compact.png');
+    await page.setViewportSize({width:1440,height:950});
     await radio('Exact').click();
     await query.fill('the witness');
     await scry.getByText(/0 matching Entities · 0 matching saved ranges/).waitFor();
@@ -573,7 +605,7 @@ try {
     await cancel();
     await debuggerSession.send('Debugger.removeBreakpoint',{breakpointId:absent.breakpointId});
     results.refinementB={initialLinkedText:true,allEndpointControls:true,reset:true,canonicalName:fixture.botanist.id,canonicalAlias:fixture.painter.id,
-      closedSavedTarget:fixture.archivist.id,cabinet:fixture.cabinetId,rawExcluded:true,actualHostRestart:true,optionalReaderAbsentFixture:true,liveVersusSaved:true,detachedAndHeldConsentRefused:true,closedTypingKnowledgeRequests:0,threeLineRows:true,distinctExtentCount:3,oneDoubleClickEffect:true,undoRedo:true,
+      closedSavedTarget:fixture.archivist.id,cabinet:fixture.cabinetId,rawExcluded:true,actualHostRestart:true,optionalReaderAbsentFixture:true,liveVersusSaved:true,detachedAndHeldConsentRefused:true,closedTypingKnowledgeRequests:0,threeLineRows:true,longAndMissingDescriptionRows:true,distinctWordingExamples:true,distinctExtentCount:3,oneDoubleClickEffect:true,undoRedo:true,
       fieldReads,actualRequestCounts:requests.slice(before).reduce((counts,op)=>(counts[op]=(counts[op]??0)+1,counts),{})};
   }
   if (run === 'toolbar') {
