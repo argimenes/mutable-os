@@ -12,6 +12,9 @@
   <stx:declarations>
     <d:source role="singleton registration, Window and optional Edition access" href="../../../chrysalis-i/mutable/providers/instruments.mts"/>
     <d:source role="catalogue and record inspection" href="../../../chrysalis-i/mutable/cardex.mjs"/>
+    <d:source role="native contextual pickers and Entity nexus" href="../../../chrysalis-i/mutable/cardex-nexus.mjs"/>
+    <d:source role="bounded canonical owner pages" href="../../../chrysalis-i/host/cardex-nexus-read.mjs"/>
+    <d:source role="approved CRR-01–12 proposed presentation" href="../../../verification/cardex-mature-recovery-i/entity-nexus-presentation.stx"/>
     <d:source role="Claim inquiry and authoring" href="../../../chrysalis-i/mutable/claim-instrument.mjs"/>
     <d:source role="Saved Queries and recorded membership" href="../../../chrysalis-i/mutable/inquiry-view.mjs"/>
     <d:source role="stock Standoff presentation" href="../../../chrysalis-i/mutable/standoff-panel.mjs"/>
@@ -20,12 +23,14 @@
     <d:source role="layout" href="../../../chrysalis-i/mutable/style.css"/>
     <d:projection name="families" owner="reader" from="registered Knowledge record families; legacy entities, relationships, claims fallback"/>
     <d:projection name="view" owner="Cardex occurrence" from="selected family, Document, Standoff or Saved Queries; current search intent, bounded page, qualified record, local draft"/>
-    <d:projection name="ports" from="independently available reader, entity writer, session writer, Claim writer, inquiry reader and writer, Standoff and optional Edition access"/>
-    <d:projection name="recovery" owner="Cardex definition for the Desktop session" from="unconfirmed entity, Claim and Standoff submissions by durable Cabinet; exact original operation image"/>
+    <d:projection name="ports" from="independently available reader, entity writer, session writer, Claim writer, inquiry reader and writer, scoped Relationship writer, Standoff and optional Edition access"/>
+    <d:projection name="recovery" owner="Cardex definition for the Desktop session" from="unconfirmed entity, Claim, Relationship and Standoff submissions by durable Cabinet; exact original operation image"/>
   </stx:declarations>
   <stx:presentation>
-    <d:Window title="Cardex" d:host="Mutable Desktop" d:singleton="true" d:initialBounds="right aligned; width up to 375 CSS px; top 44; height up to 550 subject to available viewport">
+    <d:Window title="Cardex" d:host="Mutable Desktop" d:singleton="true" d:initialBounds="right aligned; native reader width up to 985 CSS px; legacy width up to 375 CSS px; top 44; height up to 550 subject to available viewport">
       <d:Panel class="instrument cardex">
+        <stx:when test="ports.readerHasCardexRead"><d:NativeCardex d:ref="#NativeCardex"/></stx:when>
+        <stx:when test="not(ports.readerHasCardexRead)">
         <d:TabBar class="card-tabs" aria-label="CARDex views">
           <stx:each source="families" as="family" key="key"><d:Button stx:bind-label="family.capitalisedName" stx:bind-current="family.active" stx:bind-onClick="family.select"/></stx:each>
           <d:Button label="Document" operation="selectFamily(document)"/>
@@ -133,9 +138,53 @@
           <d:Text stx:bind-text="recovery.operationLabel"/><d:Button label="Retry submitted operation"/><d:Button label="Abandon retry" d:confirmation="operation may already have committed"/>
         </d:Recovery>
         <d:StatusRegion stx:bind-text="view.notice" role="status"/>
+        </stx:when>
       </d:Panel>
     </d:Window>
   </stx:presentation>
+  <d:component id="NativeCardex" d:provider="mountCardex" d:scope="native reader exposing cardexRead">
+    <d:Navigation d:layout="left vertical, narrow wraps" d:order="Entities, Traits, Relations, Claims, Document, Standoff (admitted), Saved Queries (admitted)"/>
+    <stx:when test="view.isCatalogue">
+      <d:Input label="Find Entity" d:visibility="Entity catalogue" d:enter="read-only refresh; no Query command"/>
+      <d:RadioGroup label="Status" initial="Active" d:values="Active, Deleted, All"/>
+      <d:RadioGroup label="Sort by" initial="Name" d:values="Name, Type, Date Added"/>
+      <d:RadioGroup label="Direction" initial="Ascending" d:values="Ascending, Descending"/>
+      <d:Button label="New Entity" stx:bind-visible="view.isEntityCatalogueWithWriter"/>
+      <d:Button label="Record search" d:visibility="Entity catalogue with Inquiry writer" d:effect="explicit v1 Active/Deleted or v2 All Query"/>
+      <d:Button label="Refresh" d:effect="read current page only"/>
+      <d:RecordList d:pageSize="12" d:columns="Name, Type, Date Added, Description; identity retained in row target" d:unknownDates="last in either date order"/>
+      <d:Pager d:conditional="current page"/>
+    </stx:when>
+    <stx:when test="view.isEntityNexus">
+      <d:Button label="Back to Entities" d:effect="retain catalogue criteria, offset and row focus"/>
+      <d:Heading stx:bind-text="record.name"/><d:IdentityFields d:fields="type, aliases, description" d:protected="existing rich-field owner"/>
+      <d:Button label="Edit" stx:bind-visible="record.canEdit"/>
+      <stx:each source="nexus.sections" as="section" key="family">
+        <d:Section stx:bind-aria-label="section.title">
+          <d:Heading stx:bind-text="section.title"/><d:Button label="New" stx:bind-visible="section.canAuthor"/><d:Button label="Connect existing" stx:bind-visible="section.canAuthor"/>
+          <d:ConnectedSummaryList d:families="Traits, Relations, Claims excluding Traits" d:pageSize="8" d:context="exact qualifying roles or binary direction; bounded labels; no per-row exact read"/>
+          <d:StatusRegion d:states="Loading | No matching records | Unavailable"/><d:Button stx:bind-label="section.moreLabel" stx:bind-visible="section.hasNext"/>
+        </d:Section>
+      </stx:each>
+      <d:Disclosure label="Saved mentions and Documents" d:owner="existing saved-source observation; represented Documents grouped within returned page"/>
+      <d:Disclosure label="Recorded Query membership" d:owner="existing Inquiry reader"/>
+      <d:RetainedActions d:operations="Explore enrolled annotations; Use as Claim participant or qualifier"/>
+    </stx:when>
+    <d:PickerShell d:provider="createCardexPickers" d:lifetime="modal and nested parent signal; focus returns to invoking action"
+        d:keys="Up/Down result focus, Enter activates focused result, Escape closes top dialog">
+      <d:EntityPicker d:pageSize="12" d:predicate="native Name, Alias, Type; active, optional exact Concept or Time with extension"/>
+      <d:ClaimPicker d:pageSize="12" d:criteria="expression, exact conjunctive Role–Entity rows, recorded-year overlap, recorded documentary source" d:actions="Add criterion, Remove, Search, Browse all"/>
+      <d:TraitPicker d:fixedKind="Trait" d:initial="Subject, Characteristic, AccordingTo dormant until selected or edited"/>
+      <d:RelationshipPicker d:criteria="Source, type Contains, Target, optional relative direction" d:action="Search"/>
+      <d:RecordedSourcePicker d:predicate="recorded evidence key with available title or path" d:unknown="unavailable or ambiguous label"/>
+      <d:Pager d:cursor="current owner predicate; First page or Next"/><d:Button label="Cancel"/>
+    </d:PickerShell>
+    <d:ClaimConnection d:provider="connectExistingClaim" d:preview="actual exact Claim, current roles, evidence and chosen new role; Review connection then explicit Connect"/>
+    <d:RelationshipConnection d:provider="connectExistingRelation" d:preview="exact existing edge; inspect if connected, New connection using this type or Edit existing relation"/>
+    <d:ClaimDraft d:ref="#ClaimDraft" d:nativeValues="qualified nested Entity picker, existing evidence editor, initial Subject, fixed Trait kind where applicable"/>
+    <d:RelationshipDraft d:provider="mountRelationshipDraft" d:fields="Source, Target, type, original edge for edits" d:operations="Swap source and target; Create or Save; Cancel; exact Retry"/>
+    <d:RetainedViews d:operations="Document summary, Claim inquiry, exact record metadata, Standoff, Saved Queries" d:source="existing providers"/>
+  </d:component>
   <d:component id="IncidencePicker" d:provider="incidenceRows" d:parameters="Participant or Qualifier label">
     <stx:each source="picker.rows" as="row" key="id">
       <d:Input stx:bind-label="row.roleLabel"/><d:Input stx:bind-label="row.entityLabel"/>
@@ -211,7 +260,7 @@
       <d:Text stx:bind-text="query.issuance"/><d:Text stx:bind-text="query.definitionSummary"/>
       <stx:when test="ports.hasInquiryWriter">
         <d:Fieldset><d:Input label="Query name"/><d:Button label="Rename Query"/>
-          <d:Input label="Query search text"/><d:Select label="Query Entity status"><d:Option label="Active"/><d:Option label="Deleted"/></d:Select>
+          <d:Input label="Query search text"/><d:Select label="Query Entity status"><d:Option label="Active"/><d:Option label="Deleted"/><d:Option label="All"/></d:Select>
           <d:Button label="Apply definition"/><d:Button label="Run / Refresh Query"/>
         </d:Fieldset>
       </stx:when>

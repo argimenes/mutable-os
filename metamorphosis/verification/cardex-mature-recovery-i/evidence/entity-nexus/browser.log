@@ -1,0 +1,19 @@
+(node:82647) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82649) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82649) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "159.0.8154.113",
+  "ordinaryEnterQueryWrites": 0,
+  "explicitAllQueryWrites": 1,
+  "nestedSelection": true,
+  "traitAndClaimSeparated": true,
+  "relationshipWrites": 1,
+  "exactRelationship": true,
+  "unrelatedTypingGraphWrites": 0,
+  "unrelatedNativeSave": true,
+  "sharedTraitSubjects": 2,
+  "distinctTraitCreated": true
+}

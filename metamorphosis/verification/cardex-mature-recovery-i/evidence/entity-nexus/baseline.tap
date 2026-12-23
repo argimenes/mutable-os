@@ -1,0 +1,64 @@
+(node:80445) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:80446) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native All status, exact eligible kind and unknown date ordering share the recorded predicate
+not ok 1 - native All status, exact eligible kind and unknown date ordering share the recorded predicate
+  ---
+  duration_ms: 156.9145
+  location: '/Users/iianneill/Documents/GitHub/mutable-iel-i-integration-baseline/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        '599be324-aae4-4998-a7c0-175d97b4ecdc',
+    +   'd420fcfc-f48f-436c-9ade-9d11fe96de31'
+    -   '1a68efac-bbb2-4ab9-b1ad-8daa944ff38e'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '599be324-aae4-4998-a7c0-175d97b4ecdc'
+    1: '1a68efac-bbb2-4ab9-b1ad-8daa944ff38e'
+  actual:
+    0: '599be324-aae4-4998-a7c0-175d97b4ecdc'
+    1: 'd420fcfc-f48f-436c-9ade-9d11fe96de31'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-iel-i-integration-baseline/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:35:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Trait shared Subject and distinct attributed statement preserve independently meaningful identities
+not ok 2 - Trait shared Subject and distinct attributed statement preserve independently meaningful identities
+  ---
+  duration_ms: 93.14825
+  location: '/Users/iianneill/Documents/GitHub/mutable-iel-i-integration-baseline/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:45:1'
+  failureType: 'testCodeFailure'
+  error: 'store.cardexRead is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-iel-i-integration-baseline/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:58:26)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 754.8995
