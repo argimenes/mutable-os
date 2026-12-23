@@ -383,10 +383,11 @@
     <origin revision="6e6769364cef586cbc843af3270fbfb8f8b8f40e" path="metamorphosis/verification/semantic-invalidation-i/approval-iii.smp" fragment="CARDex-Refinement-I" decision="CARDex-ApprovedDirection"/>
     <ref role="proposed-design" revision="441079c8303a9da3359b61551d0409b0f5918600" path="metamorphosis/verification/cardex-mature-recovery-i/refinement-i-design.md"/>
     <ref role="proposed-presentation" revision="441079c8303a9da3359b61551d0409b0f5918600" path="metamorphosis/verification/cardex-mature-recovery-i/refinement-i-presentation.stx"/>
+    <ref role="superseded-design-approval-direction" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp"/>
     <delta classification="refined">
       <before>Existing stock horizontal CARDex family navigation, generic Entity forms and independently meaningful Claim, Relationship, Document, Standoff and Saved Queries workflows. Trait Claim semantics exist without a distinct section.</before>
       <after>Approved revised first-increment direction: left vertical navigation, dedicated real Trait section, compact Entity browse, inspection, intuitive new/edit and preserved actual capabilities. Subsequent screen-specific authoring refinements use independent approval.</after>
-      <disposition>Human Approval I granted. Concrete first design, including initial Trait route reusing Claim owner, is submitted for Human Approval II. Proposed order, sizing, current control set and scope require review. New persistent Entity deletion/restoration and Relationship writer capabilities need separate precise design disposition.</disposition>
+      <disposition>Human Approval I granted. The original first design at 441079c8 was submitted for Human Approval II without construction. CRR-01–12 supersede its changed catalogue, Entity nexus and connection/picker requirements under IMP-I-011. Retain this original authority and design evidence.</disposition>
     </delta>
     <materialisation status="not-started">
       <scope>Proposed first shell and Entity browse/inspection/new/edit, plus genuine initial Traits browse/inspect/create/edit through existing Claim owner. Existing other panels and authority preserved; no product construction.</scope>
@@ -397,6 +398,34 @@
     </authority>
     <qualification status="not-run">
       <evidence kind="documentary" revision="441079c8303a9da3359b61551d0409b0f5918600" path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/preview-check.json">Interactive illustrative presentation preview, not actual qualified production implementation evidence.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
+  <implementation id="IMP-I-011" readiness="design-pending" acceptedRevision="4e135a871b631f18d9b6eb37848f4252502dbf96">
+    <governing home="metamorphosis/verification/cardex-mature-recovery-i">
+      <ref path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="HumanDesignDirection"/>
+      <ref path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="EntityNexus"/>
+      <ref path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="ContextSpecificKnowledgePickers"/>
+    </governing>
+    <origin revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="HumanDesignDirection" decision="CARDex-Refinement-I-Entity-Nexus-and-Knowledge-Pickers"/>
+    <supersedes id="IMP-I-010" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-010"/>
+    <ref role="proposed-design" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-design.md"/>
+    <ref role="proposed-presentation" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-presentation.stx"/>
+    <related kind="deferred" id="DW-053" path="metamorphosis/semantica/deferred.md" fragment="dw-053-pivot-directional-relations"/>
+    <delta classification="refined">
+      <before>First proposal included Identifier sort, Enter recording, an Identity-led Entity detail, separate subsequent role/relationship refinement.</before>
+      <after>Approved refined catalogue read-only Enter, Name/Type/Date Added status/order, Entity-centred connected Trait/Relation/Claim sections and explicit New/Connect. Family-specific Knowledge Pickers use qualified selection and contextual Role–Entity criteria, time/source meaning; actual authority and bounded owner queries require concrete design approval.</after>
+      <disposition>CRR-01–12 approved design direction. Revised concrete production design and focused qualification plan await Human Approval II and explicit qualification authorisation. No broader writer authority inferred.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Proposal for scoped catalogue read/status/order, optional explicit All Query definition, bounded connected summaries, qualified family pickers, actual existing Claim/Trait role writer and separately approved narrow Relationship create/update path. Illustrative preview only.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="approved-refinement-direction" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="HumanDesignDirection"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/preview-check.json">Illustrative interactive preview only: catalogue, nested Entity selection, Claim conjunction, connection, Relation type reuse and new Trait. Actual runtime qualification pending.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
