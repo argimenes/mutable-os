@@ -269,6 +269,10 @@ Actual exact wording retention is keyed by qualified Block/scalar range within o
 
 No new per-author-keystroke acquisition, layout recalculation, serialisation, file scan, implicit Save or Graph mutation. Work counters and source correspondence in the [final review](../../../verification/ler-recovery-i/final-design-review.md) and [amended plan](../../../verification/ler-recovery-i/final-qualification-plan.md).
 
+## Refinement A Integration I · proposed Algorithmica delta
+
+See the [source-grounded algorithms and timeline](../../../verification/elw-refinement-a-integration-i/design-review.md#algorithmica-and-ownership-walkthrough) for the exact proposed current/proposed pathways, not yet implemented. Extend QueryIntent with effective sort (name, created, existing type capability) and independent direction, carry SQL stamp to settled observation, bind reuse/continuation to both options and clear nomination on changed intent. Date rank projects only canonical insertion UTC or unknown; merge ordered exact-member runs using unknown-last in both directions and ascending GUID ties. Summary acquisition follows exact global visible keys. On explicit effect, exact canonical identity read then one bounded singleton rank check at captured stamp, followed by synchronous native source/intent recheck. Complete zero direct creation checks an empty exact member observation at the settled stamp, or obtains a stamp if native empty membership required no Graph read, and uses the existing immutable recovery operation. Preserve native demand/cancellation, normalization and receipt owners.
+
 ## Glossary
 
 - [Text gap](../../../ontology/glossary.md#term-text-gap) — scalar boundary from exact Block start in half-open range.

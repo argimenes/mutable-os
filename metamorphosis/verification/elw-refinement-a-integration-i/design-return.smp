@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+  id="ELW-A-INTEGRATION-I-001-DesignReturn" protocol="Semanticate-IV-draft"
+  from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+  inResponseTo="ELW-A-INTEGRATION-I-001" phase="design-review">
+  <semanticate:baseline role="accepted-integration" revision="1b50cea3401fd99d38d89cec07e7754276cfe559" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="historical-refinement-A-executable" revision="2b96bd6258dded9c1a6aace6a194debd398697b9"/>
+  <semanticate:baseline role="historical-refinement-A-observations" revision="2abe7143651b99b37710ca9fe900a4de4db6d9bc"/>
+  <semanticate:artifact path="metamorphosis/verification/elw-refinement-a-integration-i/commission.smp"/>
+  <semanticate:artifact path="metamorphosis/verification/elw-refinement-a-integration-i/design-review.md"/>
+  <semanticate:artifact path="metamorphosis/verification/elw-refinement-a-integration-i/presentation.stx"/>
+  <semanticate:artifact path="metamorphosis/verification/elw-refinement-a-integration-i/qualification-plan.md"/>
+  <semanticate:artifact path="metamorphosis/verification/elw-refinement-a-integration-i/evidence/baseline-toolbar.png"/>
+  <semanticate:artifact path="metamorphosis/verification/elw-refinement-a-integration-i/evidence/design-sql-probe.json"/>
+  <semanticate:interpretation id="ELWAI-001-Design">
+    <semanticate:meaning>Restore the five radio groups, mature counts, compact comparison and explicit creation and nomination cadence, together with current source independence and LER demand-bounded retrieval. Extend the existing canonical ordering contract additively with nested effective sort and direction, canonical local insertion UTC date evidence only in date mode, unknown last in either direction and ascending GUID ties. Preserve rank-only bounded exact member partitions, ordered-run assembly and visible summaries.</semanticate:meaning>
+    <semanticate:record>Propose returning the existing SQL snapshot stamp on Cabinet canonical pages and one bounded singleton revalidation after explicit selected-row exact resolution, plus one empty-member stamp revalidation before direct settled complete zero creation. Preserve separate native source authority and same-operation creation recovery. Compact native disclosure retains selection adjustment; direct shortcut requires unmodified trimmed valid name and applicable settled complete zero, and optional details form remains deliberate independent authoring. See the design for exact owner boundaries, physical SQL, economic obligations, contract deltas and candidate structural notation.</semanticate:record>
+  </semanticate:interpretation>
+  <semanticate:record>Stock browser toolbar run passed, stock selectors witnessed, stock date ordering refused and direction ignored. Isolated SQL design probe establishes exact canonical UTC classification including historical 24:00 anomaly and key-addressed physical plan; no integrated construction or qualification yet. Review delivery is the published temporary branch containing this return. Current and historical authorial instances remain separate and reachable.</semanticate:record>
+  <semanticate:request>Human Approval II of the exact published design revision and explicit authorisation of the qualification plan. Following approval, construct and qualify under this same commission, publish tested executable and evidence, and request authorial play and Human Approval III before consolidation.</semanticate:request>
+  <!-- Glossary: ../../ontology/glossary.md#term-revision, #term-bounded-work, #term-qualification. -->
+</semanticate:response>

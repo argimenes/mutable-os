@@ -1,0 +1,215 @@
+{
+  "sqlite": "3.50.4",
+  "baseline": {
+    "stock": [
+      "a",
+      "b"
+    ],
+    "directionIgnored": [
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "a",
+      "b",
+      "j",
+      "k"
+    ],
+    "date": "Invalid canonical Entity search"
+  },
+  "values": [
+    {
+      "guid": "a",
+      "createdUtc": "2024-01-01T00:00:00.000Z",
+      "historic": "2024-01-01T00:00:00.000Z",
+      "proposed": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "guid": "b",
+      "createdUtc": "2024-01-01T00:00:00.000Z",
+      "historic": "2024-01-01T00:00:00.000Z",
+      "proposed": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "guid": "c",
+      "createdUtc": "2025-01-01T00:00:00.000Z",
+      "historic": "2025-01-01T00:00:00.000Z",
+      "proposed": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "guid": "d",
+      "createdUtc": null,
+      "historic": null,
+      "proposed": null
+    },
+    {
+      "guid": "e",
+      "createdUtc": "2024-01-01T24:00:00.000Z",
+      "historic": "2024-01-01T24:00:00.000Z",
+      "proposed": null
+    },
+    {
+      "guid": "f",
+      "createdUtc": "2023-02-29T00:00:00.000Z",
+      "historic": null,
+      "proposed": null
+    },
+    {
+      "guid": "g",
+      "createdUtc": "2024-02-29T00:00:00.000Z",
+      "historic": "2024-02-29T00:00:00.000Z",
+      "proposed": "2024-02-29T00:00:00.000Z"
+    },
+    {
+      "guid": "h",
+      "createdUtc": "2024-01-01T00:00:00Z",
+      "historic": null,
+      "proposed": null
+    },
+    {
+      "guid": "i",
+      "createdUtc": "2024-01-01T00:00:00.000+00:00",
+      "historic": null,
+      "proposed": null
+    },
+    {
+      "guid": "j",
+      "createdUtc": "2024-02-30T00:00:00.000Z",
+      "historic": null,
+      "proposed": null
+    },
+    {
+      "guid": "k",
+      "createdUtc": "0000-01-01T00:00:00.000Z",
+      "historic": "0000-01-01T00:00:00.000Z",
+      "proposed": "0000-01-01T00:00:00.000Z"
+    }
+  ],
+  "orders": {
+    "ASC": [
+      "k",
+      "a",
+      "b",
+      "g",
+      "c",
+      "d",
+      "e",
+      "f",
+      "h",
+      "i",
+      "j"
+    ],
+    "nameASC": [
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "a",
+      "b",
+      "j",
+      "k"
+    ],
+    "DESC": [
+      "c",
+      "g",
+      "a",
+      "b",
+      "k",
+      "d",
+      "e",
+      "f",
+      "h",
+      "i",
+      "j"
+    ],
+    "nameDESC": [
+      "k",
+      "j",
+      "a",
+      "b",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "c"
+    ]
+  },
+  "plans": {
+    "cabinetASC": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 216,
+        "detail": "SCAN e"
+      },
+      {
+        "id": 55,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "membersASC": [
+      {
+        "id": 5,
+        "parent": 0,
+        "notused": 0,
+        "detail": "SCAN m VIRTUAL TABLE INDEX 1:"
+      },
+      {
+        "id": 10,
+        "parent": 0,
+        "notused": 46,
+        "detail": "SEARCH e USING INDEX sqlite_autoindex_Entity_1 (guid=?)"
+      },
+      {
+        "id": 60,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "cabinetDESC": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 216,
+        "detail": "SCAN e"
+      },
+      {
+        "id": 55,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "membersDESC": [
+      {
+        "id": 5,
+        "parent": 0,
+        "notused": 0,
+        "detail": "SCAN m VIRTUAL TABLE INDEX 1:"
+      },
+      {
+        "id": 10,
+        "parent": 0,
+        "notused": 46,
+        "detail": "SEARCH e USING INDEX sqlite_autoindex_Entity_1 (guid=?)"
+      },
+      {
+        "id": 60,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ]
+  }
+}

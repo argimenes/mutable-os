@@ -19,6 +19,10 @@ Proposed review scenarios for IMP-I-004. These are design expectations for later
 
 A superficially successful search can return the correct name and report a successful write while borrowing the retrieved example's range as destination. With original selection “she” in Block B and prior “he” in Block A, output can contain the right Entity and same number of links but author the reference in A. Discriminate exact invoking owner, Block, scalar range, revision and new Property receipt, and verify source prose. After Save, verify the corresponding persisted source generation and actual Entity-addressed extent; a correct current live row alone proves neither new destination nor saved discovery.
 
+## Refinement A Integration I · proposed discriminating scenarios
+
+The [qualification plan](../../../verification/elw-refinement-a-integration-i/qualification-plan.md) adds historical compact radio/keyboard and count witnesses, full order across 22+ and 2,101-member multi-partition fixtures with unknown date/ties and scalar names, changed cursor and mid-batch stamp refusal, deliberate complete-zero creation vs partial/unavailable/stale/blank, composition, exact consent and independent native/Graph effect recovery. Compare full ordered qualified IDs with independent oracle and verify that one complete candidate and action are keyboard-reachable in compact view. Re-run actual source, Undo/Redo, Save and CARDex witnesses. Candidate qualification requires Human Approval II.
+
 ## Glossary
 
 - [Qualification](../../../ontology/glossary.md#term-qualification) — later reproducible evidence of an approved obligation.

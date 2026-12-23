@@ -20,6 +20,10 @@ Prior stock search reads canonical Name and Alias with optional membership by ow
 
 Counterexample: a repeated mounted view of “he” and an unlinked “he” can appear to give three matches while there is only one authored extent. A UI showing three rows and successfully writing a link to a different source would still violate ownership and query independence. The distinguishing checks are authored Property/Segment identity, captured native source at exact revision, and one actual writer receipt for the intended original range.
 
+## Refinement A Integration I · proposed contract delta
+
+[Design review](../../../verification/elw-refinement-a-integration-i/design-review.md) proposes five native exclusive control groups, distinct Name and Alias, independent sort/direction and canonical insertion date ordering with unknown last. All existing LER source, extent, qualified membership, cache, Graph and recovery obligations continue. Count and shortcut require actual complete settled observation, positive partial eligibility remains explicit; consent for a current nominated row adds a bounded exact-key SQL stamp check before native effect. Direct zero creation adds an empty-key stamp check after creator identification, with source/intent recheck; independently authored details creation retains separate explicit consent. This candidate is subject to Human Approval II and qualification.
+
 ## Glossary
 
 - [Identity qualification](../../../ontology/glossary.md#term-identity-qualification) — logical owner context of the record or native handle.
