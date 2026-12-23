@@ -397,16 +397,16 @@
   <file path="chrysalis-i/mutable/profile-controls.mjs" realisationBlob="d3ad2bbd5157d05d15f0179089f2105f5fa973b7" executableSourceSha256="7922043b79a11773a1b9d8c6707c619ad6b0bc501de8bfe689210138825d9018">
     <locator ref="anchor:identity.reconcile-selection-acknowledgement" annotationLine="81" followingLine="82" />
   </file>
-  <file path="chrysalis-i/mutable/providers/context-menu.mts" realisationBlob="e63bc323b1a0e74601eb89ac4e740b0dee38ddda" executableSourceSha256="ca204f730918c3b56fe5358bf327c6d3fa422957e5d258bf19806854487d7bbc">
-    <locator ref="anchor:context-menu.mount-bound-action" annotationLine="146" followingLine="147" />
-    <locator ref="anchor:context-menu.mount-caller-instrument" annotationLine="200" followingLine="201" />
+  <file path="chrysalis-i/mutable/providers/context-menu.mts" realisationBlob="6637f850d3af73a2a6b5a4c40d4a432532959052" executableSourceSha256="9ae50aa8e3925fd49adc5ffc6d7afc4728fb1184491d0d37e239eb3d921e7a0d">
+    <locator ref="anchor:context-menu.mount-bound-action" annotationLine="148" followingLine="149" />
+    <locator ref="anchor:context-menu.mount-caller-instrument" annotationLine="202" followingLine="203" />
   </file>
   <file path="chrysalis-i/mutable/providers/flint-block-bindings.mts" realisationBlob="65c5c07b42beaf2647ea3e2ccb0c8c07fbbf580d" executableSourceSha256="06cfb0ef8ca837df40c7c1a0a29539a2ffbd5b599010d0d340e458e5ad7c0490">
     <locator ref="anchor:realignment.borrow-live-source-block" annotationLine="59" followingLine="60" />
   </file>
-  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="bf079774583622c4e00e1c710779d23c94d36a42" executableSourceSha256="0b758a04f6dcf9b807da769dc83a93f773236632d2679f975951e43e1636f6ef">
+  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="8623a1c2750d1f721fceffaefc4541d7256a104a" executableSourceSha256="eb827822718099dedcddd2154942ea8323a52209819f2db52824b383209a1119">
     <locator ref="anchor:flint.prepare-text-palette" annotationLine="86" followingLine="87" />
-    <locator ref="anchor:flint.capture-context-invocation" annotationLine="143" followingLine="144" />
+    <locator ref="anchor:flint.capture-context-invocation" annotationLine="146" followingLine="147" />
   </file>
   <file path="chrysalis-i/mutable/providers/flint-files.mts" baselineBlob="11b67d60b5f3cb865f557f6a28c20d43c23a30e5" realisationBlob="33d20b88c89e9683486bf5db46343fa4fdb77b1e" executableSourceSha256="e03dd467ec7da6169cd310a0e5ce82245aa10763580a48cbba56f70063e6a1a9">
     <locator ref="anchor:flint.save-independent-document" annotationLine="24" followingLine="25" />
@@ -419,12 +419,12 @@
   <file path="chrysalis-i/mutable/providers/flint-panes.mts" realisationBlob="e175b51309f6fa21fe83166264032e32371f2aa5" executableSourceSha256="42bae01e278c7b8184bd2f5faf2d514b3221482bd3f49a17521fd172af253933">
     <locator ref="anchor:flint.pane-mount-lifetime" annotationLine="21" followingLine="22" />
   </file>
-  <file path="chrysalis-i/mutable/providers/flint-tabs.mts" baselineBlob="b463e7f286a91bb0f656ca1e7bf33dab74cdef90" realisationBlob="b84afe6dd4f2d1d3ab1526f4d600ddd9a71200f5" executableSourceSha256="0eb034ab6875bdd1e502e5a3275c096cde79cc649ea0a6b853c0b48545c2d973">
+  <file path="chrysalis-i/mutable/providers/flint-tabs.mts" baselineBlob="b463e7f286a91bb0f656ca1e7bf33dab74cdef90" realisationBlob="8f410eacf0047119d30b398099387168c3717337" executableSourceSha256="514e75554230410bdab25e911b1af48364566c9efdcf5a01eb1829400de4cf18">
     <locator ref="anchor:flint.close-revision" annotationLine="97" followingLine="98" />
-    <locator ref="anchor:flint.acquire-tab" annotationLine="146" followingLine="147" />
-    <locator ref="anchor:flint.mount-client" annotationLine="196" followingLine="197" />
-    <locator ref="anchor:flint.observe-admission" annotationLine="239" followingLine="240" />
-    <locator ref="anchor:flint.confirm-unavailable" annotationLine="380" followingLine="381" />
+    <locator ref="anchor:flint.acquire-tab" annotationLine="149" followingLine="150" />
+    <locator ref="anchor:flint.mount-client" annotationLine="203" followingLine="204" />
+    <locator ref="anchor:flint.observe-admission" annotationLine="246" followingLine="247" />
+    <locator ref="anchor:flint.confirm-unavailable" annotationLine="387" followingLine="388" />
   </file>
   <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="f3c157df1de217735f17bf58ec891a9a8def5413" executableSourceSha256="d948bd2bc463cc274164f3936c3f4d34754b0e65510a4277969de1d0cd75f3e9">
     <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="200" followingLine="201" />

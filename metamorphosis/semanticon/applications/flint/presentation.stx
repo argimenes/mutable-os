@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flint's maintained presentation mirrors the Chrysalis Window composition.
+     stx:presentation, stx:each, stx:when and stx:bind-* express Semantex I
+     structure. d:application and d:* controls, projections and source links
+     extend the structural notation for an Application page. They describe the
+     current imperative providers and await a registered compiler catalogue.
+     Glossary: ../../../ontology/glossary.md#concept-application (Flint instance),
+     #concept-document (authored logical resource), #concept-block (composition),
+     #term-occurrence (mounted view), #term-viewport (visible presentation area),
+     #term-text-gap (Block-local scalar boundary). -->
+<d:application xmlns:stx="urn:mutable:semantex:1"
+    xmlns:d="urn:mutable:semantex:design-candidate:flint"
+    id="Flint" registration="mutable/flint@1" lifetime="ApplicationInstance">
+  <stx:declarations>
+    <d:source role="composition and commands" href="../../../chrysalis-i/mutable/providers/flint.mts"/>
+    <d:source role="window and Cabinet tree" href="../../../chrysalis-i/mutable/providers/flint-window.mts"/>
+    <d:source role="document participation and tabs" href="../../../chrysalis-i/mutable/providers/flint-tabs.mts"/>
+    <d:source role="split layout" href="../../../chrysalis-i/mutable/providers/flint-panes.mts"/>
+    <d:source role="Ink authoring" href="../../../chrysalis-i/mutable/providers/flint-ink-authoring.mts"/>
+    <d:source role="mounted Edition and contextual source" href="../../../chrysalis-i/extensions/edition.mts"/>
+    <d:source role="Text context and Entity link admission" href="../../../chrysalis-i/mutable/providers/flint-context-menu.mts"/>
+    <d:source role="contextual Instrument host" href="../../../chrysalis-i/mutable/providers/context-menu.mts"/>
+    <d:projection name="tabs" owner="Flint instance" from="acquired client occurrences, current tab, client name, cheap native lease dirty state, route admission"/>
+    <d:projection name="activeEdition" owner="selected tab and pane" from="one mounted Edition; each folio retains its local selection and scroll position"/>
+    <d:projection name="cabinetTree" owner="Flint Window" from="one folder listing per expanded folder; late or detached requests discarded"/>
+    <d:projection name="typography" owner="installed presentation registry" from="discovered typography themes, ordered as installed"/>
+    <d:projection name="contextualLaunchers" owner="Application registry" from="definitions with required context and launcher enabled"/>
+    <d:projection name="hasContextualEntityLink" from="installed contextual Scry registration"/>
+    <d:projection name="Ink authoring" owner="open authoring panel" from="selected native lease and Block, admitted child kinds, optional properties and range or note marks"/>
+  </stx:declarations>
+  <stx:presentation>
+    <d:Window title="Flint" host="Mutable Desktop" d:initialBounds="flint-window.mts: viewport-clamped width up to 1140, height viewport minus 115; host-managed title and close">
+      <d:TabBar class="tabbar">
+        <stx:each source="tabs" as="tab" key="occurrence">
+          <d:Tab stx:bind-label="tab.clientName" stx:bind-active="tab.active" stx:bind-onClick="tab.select">
+            <stx:when test="tab.dirty"><d:DirtyMark label=" •"/></stx:when>
+            <stx:when test="tab.observesRouteAdmission">
+              <d:RouteMembership stx:bind-label="tab.membership" d:values="Session only | Awaiting route | Route assigned"/>
+            </stx:when>
+          </d:Tab>
+        </stx:each>
+      </d:TabBar>
+      <d:Toolbar class="toolbar" d:layout="wrapping row; mounted once per Flint Window">
+        <d:Button label="New" command="resource.new" glyph="new-file"/>
+        <stx:when test="registry.hasCabinet"><d:Button label="Open external" command="resource.external" glyph="open-folder"/></stx:when>
+        <d:Button label="Save" command="resource.save" glyph="save" gesture="Mod+s" d:effect="manual native Save of this active Document"/>
+        <d:Button label="Copy to Cabinet" command="resource.adopt" glyph="copy"/>
+        <d:Disclosure label="Block binding">
+          <d:Button label="Select source Block" operation="selectBindingSource(false)"/>
+          <d:Button label="Select source container" operation="selectBindingSource(true)"/>
+          <d:Button label="Insert live binding" operation="insertBinding"/>
+          <d:Button label="Duplicate source Block" operation="duplicateBlock"/>
+          <d:StatusRegion live="polite" stx:bind-text="binding.status"/>
+        </d:Disclosure>
+        <d:Disclosure label="Ink authoring" d:refresh="explicit open or authoring action">
+          <d:StatusRegion stx:bind-text="ink.status"/>
+          <d:Select label="Ink Block" stx:bind-items="ink.blocks" stx:bind-value="ink.target"/>
+          <d:Button label="Refresh Blocks"/>
+          <d:Fieldset label="Structure">
+            <stx:when test="ink.canInsert">
+              <d:Select label="New Block type" stx:bind-items="ink.allowedChildTypes"/>
+              <stx:when test="ink.insertingImage"><d:Input label="New image URL"/></stx:when>
+              <stx:when test="ink.insertingVideo"><d:Input label="New video URL"/></stx:when>
+              <stx:when test="ink.insertingResource"><d:Select label="New referenced player" stx:bind-items="ink.players"/></stx:when>
+              <d:Button label="Insert Block"/>
+            </stx:when>
+            <stx:when test="ink.hasParent"><d:Button label="Delete Block and owned content"/></stx:when>
+            <stx:when test="ink.hasPreviousSibling"><d:Button label="Move up"/></stx:when>
+            <stx:when test="ink.hasNextSibling"><d:Button label="Move down"/></stx:when>
+          </d:Fieldset>
+          <stx:when test="ink.isPage"><d:Select label="Note edge"/><d:Button label="Create edge note"/></stx:when>
+          <stx:when test="ink.isTab">
+            <d:Input label="Tab label"/><d:Checkbox label="Open this tab by default"/><d:Button label="Apply tab settings"/>
+          </stx:when>
+          <stx:when test="ink.isCell"><d:PropertyField label="Cell width"/></stx:when>
+          <stx:when test="ink.isImage"><d:PropertyField label="Image source"/></stx:when>
+          <stx:when test="ink.isVideo"><d:PropertyField label="Video source"/></stx:when>
+          <stx:when test="ink.isResource"><d:Select label="Referenced player"/><d:Button label="Apply referenced player"/></stx:when>
+          <stx:when test="ink.isListItem"><d:PropertyField label="Task state"/></stx:when>
+          <stx:when test="ink.isTextOrListItem">
+            <d:PropertyField label="Heading size"/><d:PropertyField label="Indent"/><d:PropertyField label="Alignment"/>
+            <d:Select label="New range mark" stx:bind-items="ink.markKinds"/>
+            <d:Input label="Foreground"/><d:Input label="Background"/><d:Input label="Reference URL"/>
+            <d:Button label="Mark selected text"/>
+            <stx:when test="ink.hasExistingMarks">
+              <d:Select label="Existing range mark" stx:bind-items="ink.marks"/>
+              <d:Button label="Remove range mark"/><d:Button label="Apply foreground to mark"/>
+              <d:Button label="Apply background or URL to mark"/>
+              <stx:when test="ink.hasAdmittedWebUrl"><d:Link label="Follow selected URL"/></stx:when>
+              <d:StatusRegion stx:bind-text="ink.anchorStatus"/>
+              <d:Button label="Move mark to selection"/>
+            </stx:when>
+            <stx:when test="ink.isNoteText">
+              <d:NoteAssociationControls d:source="renderNoteFields" d:actions="Associate note at caret; Unlink; Move link to caret"/>
+            </stx:when>
+          </stx:when>
+        </d:Disclosure>
+        <stx:when test="composition.hasBindingPanel">
+          <d:Disclosure label="Block Binding · Semantex"><d:RegisteredBindingPanel/></d:Disclosure>
+        </stx:when>
+        <d:Button label="Inspect annotation" command="edition.inspect" glyph="inspect" gesture="Alt+Enter"/>
+        <d:Button label="Annotations…" command="edition.annotations" glyph="annotations" gesture="Mod+/"/>
+        <stx:when test="hasContextualEntityLink">
+          <d:Button label="Link to Entity…" glyph="search" operation="openEntityLink" d:preservePointerSelection="true"
+              d:source="active tab / active reading pane / eligible mounted native Text selection"
+              d:opens="../../instruments/entity-linking/presentation.stx#EntityLinkingWindow"
+              d:refusal="Select text in this Flint document first."/>
+        </stx:when>
+        <d:Segment label="Formatting" role="group">
+          <d:Button label="Bold" glyph="bold" iconOnly="true"/><d:Button label="Italic" glyph="italic" iconOnly="true"/>
+          <d:Button label="Underline" glyph="underline" iconOnly="true"/>
+        </d:Segment>
+        <stx:each source="typography" as="theme" key="id">
+          <d:Button stx:bind-label="theme.title" stx:bind-onClick="theme.select"/>
+        </stx:each>
+        <d:Button label="125% text" command="reading.enlarge"/>
+        <d:Button label="Reading defaults" command="reading.defaults"/>
+        <d:Button label="Undo" command="history.undo" glyph="undo"/>
+        <d:Button label="Redo" command="history.redo" glyph="redo"/>
+        <d:Disclosure label="Split view">
+          <d:Button label="Split side by side" command="reading.split-columns" stx:bind-enabled="layout.canSplit"/>
+          <d:Button label="Split above and below" command="reading.split-rows" stx:bind-enabled="layout.canSplit"/>
+          <d:Button label="Focus next pane" command="reading.focus-next-pane" stx:bind-enabled="layout.hasPeers"/>
+          <d:Button label="Close pane" command="reading.close-pane" stx:bind-enabled="layout.hasPeers"/>
+        </d:Disclosure>
+        <stx:each source="contextualLaunchers" as="instrument" key="key">
+          <d:Button stx:bind-label="instrument.title" stx:bind-onClick="instrument.launch" d:preservePointerSelection="true"/>
+        </stx:each>
+        <d:Button label="New Window" command="occurrence.duplicate" glyph="window"/>
+        <d:Button label="Close tab" command="resource.close" glyph="close"/>
+      </d:Toolbar>
+      <d:SplitLayout class="flint-grid" direction="columns">
+        <d:Sidebar class="browser">
+          <d:Header label="Cabinet files"><d:Button label="↻" operation="loadFolders"/></d:Header>
+          <d:Tree class="tree" stx:bind-items="cabinetTree" d:folder="toggle nested tree and fetch on expansion"
+              d:document="open .ink or .json through document route" d:otherFile="Media file · filename dialog"/>
+        </d:Sidebar>
+        <d:Reader class="reader">
+          <d:Heading class="edition-title" stx:bind-text="activeTab.clientName" fallback="Flint"/>
+          <d:Status class="fidelity" stx:bind-text="activeTab.fidelity"/>
+          <stx:each source="tabs" as="tab" key="occurrence">
+            <d:ReadingLayout stx:bind-visible="tab.active" stx:bind-direction="tab.splitDirection" d:paneLimit="4">
+              <stx:each source="tab.panes" as="pane" key="occurrence">
+                <d:Folio class="folio" stx:bind-active="pane.active" stx:bind-label="pane.accessibleName">
+                  <d:Edition stx:bind-client="tab.client" d:ref="../../editor/presentation.stx#DocumentEditor"/>
+                </d:Folio>
+              </stx:each>
+            </d:ReadingLayout>
+          </stx:each>
+        </d:Reader>
+      </d:SplitLayout>
+    </d:Window>
+  </stx:presentation>
+  <d:interaction name="openEntityLink" source="flint.mts / flint-tabs.mts / flint-context-menu.mts / context-menu.mts"
+      d:sequence="restore the current pane position; resolve its mounted Text callback; capture directed selection and exact native revision; present the existing contextual Entity Linking Window directly"
+      d:ownership="Flint retains native write authority; ELW owns query and preview; successful link joins normal Undo/Redo and dirty tracking; Save remains manual"
+      d:retirement="withdraw with the source occurrence or revision; restore eligible selection on dismissal"
+      d:work="explicit activation only; one weak callback per mounted eligible Text; no editor input observer, Document scan or Cabinet discovery"/>
+</d:application>

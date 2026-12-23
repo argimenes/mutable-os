@@ -63,6 +63,8 @@ export interface ContextMenuRequest {
   readonly point: { readonly x: number; readonly y: number };
   /** Explicit controls preserve caller order. Absent discovery means zero catalogue queries. */
   readonly items?: readonly ContextControl[];
+  /** A caller may directly invoke one explicit instrument with this same source-bound presenter. */
+  readonly initialInstrument?: string;
   discover?(): readonly ContextControl[];
   restoreFocus(): void;
   reportFailure(reason: unknown): void;
@@ -76,8 +78,8 @@ export function isContextMenuKey(event: KeyboardEvent) {
 }
 
 /** Anchor at a pointer or at the eligible focused element for a keyboard invocation. */
-export function contextMenuPoint(event: MouseEvent | KeyboardEvent, element: HTMLElement) {
-  if ('clientX' in event) return { x: event.clientX, y: event.clientY };
+export function contextMenuPoint(event: MouseEvent | KeyboardEvent | undefined, element: HTMLElement) {
+  if (event && 'clientX' in event) return { x: event.clientX, y: event.clientY };
   const bounds = element.getBoundingClientRect();
   return { x: bounds.left, y: bounds.bottom };
 }
@@ -466,7 +468,19 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       event.preventDefault(); event.stopPropagation();
     }, { signal });
     document.body.append(root);
-    try { root.showPopover(); appendSurface(composed); }
+    try {
+      root.showPopover();
+      appendSurface(composed);
+      if (request.initialInstrument) {
+        const item = composed.find(control => control.id === request.initialInstrument);
+        const parent = layers[0];
+        const opener = Array.from(parent.node.querySelectorAll<HTMLButtonElement>('button[data-context-control]'))
+          .find(button => button.dataset.contextControl === request.initialInstrument);
+        if (item?.kind !== 'instrument' || !opener || opener.disabled)
+          throw Error('The requested contextual Instrument is unavailable.');
+        openContextInstrument(item, parent, opener);
+      }
+    }
     catch (error) { closeMenu(false); throw error; }
     return true;
   }

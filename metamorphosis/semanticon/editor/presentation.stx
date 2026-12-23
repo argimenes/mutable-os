@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maintained presentation of the mounted Document editor used by Flint and
+     other Edition consumers. d:* extends Semantex structural notation for
+     component composition and registered runtime views. This page describes
+     the current providers; the laboratory catalogue does not compile it.
+     Glossary: ../../ontology/glossary.md#concept-document, #concept-block,
+     #concept-character (logical character, Cell and DOM representation),
+     #term-text-gap (Block-local scalar boundary), #term-occurrence (one mounted
+     presentation), #term-viewport (visible CSS-pixel area), #term-ime. -->
+<d:component xmlns:stx="urn:mutable:semantex:1"
+    xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
+    id="DocumentEditor" lifetime="EditionOccurrence">
+  <stx:declarations>
+    <d:source role="Edition composition and native input binding" href="../../chrysalis-i/extensions/edition.mts"/>
+    <d:source role="Document and Text provider registration" href="../../chrysalis-i/extensions/foundation-html.ts"/>
+    <d:source role="Document child residency" href="../../chrysalis-i/html/block-viewport.ts"/>
+    <d:source role="native input surface, local mark controls and previews" href="../../chrysalis-i/html/text-view.ts"/>
+    <d:source role="native text runs and endpoints" href="../../chrysalis-i/html/text-projection.ts"/>
+    <d:source role="bounded local range captions" href="../../chrysalis-i/html/inspector.ts"/>
+    <d:source role="registered annotation runs and drawing" href="../../chrysalis-i/html/segment-presentation.ts"/>
+    <d:source role="Block and tab repertoire" href="../../chrysalis-i/extensions/ink-repertoire-html.mts"/>
+    <d:source role="rich Blocks and Page notes" href="../../chrysalis-i/extensions/ink-rich-views.mts"/>
+    <d:source role="reading typography" href="../../chrysalis-i/extensions/reading-typography.mts"/>
+    <d:source role="Flint presentation visibility and text selection style" href="../../chrysalis-i/mutable/style.css"/>
+    <d:source role="exact contextual source, Palette and ELW entry" href="../../chrysalis-i/mutable/providers/flint-context-menu.mts"/>
+    <d:source role="Annotation Dial" href="../../chrysalis-i/mutable/providers/annotation-dial.mts"/>
+    <d:source role="scholarly annotation inspection" href="../../chrysalis-i/extensions/edition-scholarly-inspection.mjs"/>
+    <d:projection name="edition" owner="mounted occurrence" from="authoritative native client, registered Block and Standoff providers, local active Text, local typography and selection"/>
+    <d:projection name="rows" owner="Document viewport" from="ordered direct Document content children, mounted visible/overscan rows and pinned editing/navigation rows; spacers preserve unmounted footprint"/>
+    <d:projection name="text" owner="mounted Text occurrence" from="native Block text and applied deltas; DOM UTF-16 endpoints bridged to Block-local scalar gaps"/>
+    <d:projection name="marks" owner="mounted Text occurrence" from="registered Standoff presentation effects at current exact segments; geometry shared by this occurrence"/>
+    <d:projection name="selection" owner="native Text input surface" from="directed anchor/head, retained pane position and exact current revision; only eligible native editing admits authored changes"/>
+  </stx:declarations>
+  <stx:presentation>
+    <d:Edition d:host="Flint folio or other registered Edition consumer" d:typography="occurrence-local installed theme and reading scale">
+      <d:DocumentRoot d:identity="native Document Block" d:role="content">
+        <stx:when test="edition.virtualizeDocument">
+          <d:ViewportFlow d:rows="direct Document children" d:mount="visible, overscan, requested and input-pinned rows" d:spacers="aria-hidden measured extents for unmounted intervals">
+            <stx:each source="rows.mounted" as="row" key="occurrence">
+              <d:ViewportRow stx:bind-block="row.block" d:presentation="RegisteredBlock"/>
+            </stx:each>
+          </d:ViewportFlow>
+        </stx:when>
+        <stx:when test="edition.fullMount">
+          <stx:each source="edition.children" as="child" key="placement">
+            <d:RegisteredBlock stx:bind-block="child.block"/>
+          </stx:each>
+        </stx:when>
+      </d:DocumentRoot>
+      <d:BlockPresentations d:dispatch="installed Block type and its registered presentation; children use authored roles">
+        <d:TextBlock id="NativeText" d:provider="mountText">
+          <d:Section>
+            <d:Toolbar class="tools" d:visibility="hidden in ordinary Flint folios; visible when populated in resident Text Echo or other admitting hosts">
+              <stx:each source="text.registeredMarkStyles" as="style" key="type"><d:Button stx:bind-label="style.markLabel" d:labelPattern="Mark + registered label"/></stx:each>
+              <stx:when test="text.unrestrictedEditing"><d:Button label="Undo"/><d:Button label="Redo"/></stx:when>
+            </d:Toolbar>
+            <d:Passage class="passage">
+              <d:TextSurface class="flow" role="textbox" aria-label="Passage" aria-multiline="true" spellcheck="false"
+                  d:contenteditable="plaintext-only when write admitted; false and aria-readonly when read only"
+                  d:input="native caret and directed selection, IME, clipboard, local edit and history gateway">
+                <stx:each source="text.runs" as="run" key="occurrence">
+                  <d:Span stx:bind-text="run.wording" stx:bind-style="run.registeredRunEffects"/>
+                </stx:each>
+              </d:TextSurface>
+              <d:StandoffPresentation d:registered="run declarations, CSS Highlights and retained SVG drawings"
+                  d:geometry="shared occurrence-local layout; invalidate on affected text, wrapping or typography; native scrolling preserves relative positions"/>
+            </d:Passage>
+            <d:Aside label="Standoff ranges" d:visibility="hidden in Flint folios">
+              <d:Select label="Range IDs" d:page="nonempty bands of twenty Property IDs"/>
+              <stx:each source="text.inspectorRanges" as="range" key="identity"><d:RangeRow stx:bind-range="range"><d:Button label="Remove" d:ariaLabel="Remove registered name range ID" d:effect="admitted unrestricted editing only"/></d:RangeRow></stx:each>
+            </d:Aside>
+            <d:StatusRegion live="polite" d:visibility="hidden in ordinary Flint folios; populated Text Echo output visible" d:text="revision/dirty indicator when admitted, or command outcome"/>
+          </d:Section>
+        </d:TextBlock>
+        <d:RetrievedText d:provider="mountRetrievedText" d:layout="read-only flow and registered annotation presentations over retrieved interval"/>
+        <d:Container d:types="Page, Tab, Grid, Grid row, Grid cell; foundation and installed container providers" d:children="authored content role">
+          <d:PageNotes d:roles="four independent Page note edges" d:visibility="empty edges have no label"/>
+          <d:GridRows d:layout="horizontal cells, admitted authored cell widths"/>
+        </d:Container>
+        <d:TabRow>
+          <d:TabList role="tablist" aria-label="Document sections">
+            <stx:each source="block.tabs" as="tab" key="id"><d:Tab role="tab" stx:bind-label="tab.name" stx:bind-selected="tab.active" d:fallback="Tab + ordinal"/></stx:each>
+          </d:TabList>
+          <d:TabPanel role="tabpanel" stx:bind-block="block.activeTab" d:mount="one selected child; local selection with authored initial default"/>
+        </d:TabRow>
+        <d:ListItem d:provider="ink rich views" role="listitem"><d:Checkbox aria-label="Task complete" d:visibility="boolean task property; hidden for retrieved text"/><d:TextBlock d:ref="#NativeText"/><d:RegisteredChildren role="content"/></d:ListItem>
+        <d:Surface d:mount="one front or back face per occurrence">
+          <d:Button label="Reverse face"/><d:Button label="Front face"/>
+          <d:RegisteredBlock stx:bind-block="block.activeFace"/>
+        </d:Surface>
+        <d:RetainedFragments><d:Disclosure label="Ghost Text retained. Authoring and restoration are deferred."><d:RegisteredChildren role="content"/></d:Disclosure></d:RetainedFragments>
+        <d:RetainedText><d:TextBlock d:ref="#NativeText" d:readOnly="true"/></d:RetainedText>
+        <d:Container d:types="Face, Table, Table row, Table cell, List, Notes" d:children="authored content role"/>
+        <d:Image d:provider="registered Ink image" d:locator="admitted remote image">
+          <d:ImageElement stx:bind-alt="block.alt" stx:bind-visible="block.loaded"/>
+          <d:Caption role="status" stx:bind-text="block.titleLoadStatusAndLocator"/>
+        </d:Image>
+        <d:Video d:provider="registered Ink video">
+          <d:Caption role="status" d:values="Video unavailable | Waiting for video player | Video unavailable or player response unconfirmed"/>
+          <stx:when test="block.hasAdmittedVideoLocator"><d:Link label="Open video at source"/><d:Frame title="YouTube video player" d:sandbox="allow-scripts allow-same-origin allow-presentation"/></stx:when>
+        </d:Video>
+        <d:ResourceInformation d:source="exact referenced video Block"><d:Text d:values="Resource Information | Referenced video unavailable"/><d:Link stx:bind-label="block.referencedVideoLocator"/></d:ResourceInformation>
+        <d:RegisteredBlocks d:providers="installed legacy media, scholarly and extension views"/>
+        <d:BlockBinding>
+          <d:StatusRegion d:text="Bound Block, Bound Block · read only, Text Echo, Text Echo · read only, or Bound Block unavailable with diagnostic"/>
+          <d:BindingBody class="block-binding-body" d:mount="qualified bound source with granted permission; independent lifetime"/>
+          <stx:when test="binding.hasAdmittedAddressAndService"><d:Button label="Unlink Block"/><d:Button label="Detach Block" stx:bind-enabled="binding.hasSource"/></stx:when>
+        </d:BlockBinding>
+      </d:BlockPresentations>
+      <d:OccurrenceInteraction d:scope="eligible current Text and host input route">
+        <d:ScholarlyInspection d:entry="Alt+click, Alt+Enter or Flint Inspect annotation" d:source="current eligible scholarly property at captured gap">
+          <d:Dialog aria-label="Scholarly annotation"><stx:each source="inspection.headers" as="header" key="id"><d:ScholarlyDetail stx:bind-header="header" d:render="registered date, canonical knowledge or relationship fields and diagnostics"/></stx:each><d:Button label="Close"/></d:Dialog>
+        </d:ScholarlyInspection>
+        <d:AnnotationDrawer d:entry="Flint Annotations… or Mod+/" d:ref="../../chrysalis-i/mutable/annotation-drawer/AnnotationDrawer.stx#AnnotationDrawer"/>
+        <d:ContextMenu d:entry="right click, Shift+F10 or ContextMenu key" d:scope="Flint's eligible mounted native Text">
+          <stx:when test="selection.nonempty">
+            <d:MenuGroup label="Palette">
+              <d:Segment label="Formatting"><d:Button label="Bold" iconOnly="true"/><d:Button label="Italic" iconOnly="true"/><d:Button label="Underline" iconOnly="true"/></d:Segment>
+              <d:Segment label="Alignment"><stx:each source="selection.alignmentChoices" as="alignment" key="value"><d:Button stx:bind-label="alignment.label" iconOnly="true"/></stx:each></d:Segment>
+            </d:MenuGroup>
+            <stx:when test="selection.canBorrowFormattingPreview"><d:MenuItem label="Annotation Dial…" d:opens="source-positioned Dial with formatting actions and temporary preview"/></stx:when>
+            <d:MenuGroup label="References">
+              <d:MenuItem label="Reference URL…"><d:Input label="URL"/><d:Button label="Apply"/></d:MenuItem>
+              <d:MenuItem label="Link to Entity…" d:opens="../instruments/entity-linking/presentation.stx#EntityLinkingWindow" d:fallback="candidate-only handoff when contextual Scry unavailable"/>
+            </d:MenuGroup>
+          </stx:when>
+          <stx:when test="selection.caretWithAdmittedNotes">
+            <d:MenuItem label="Link existing note…"><d:Select label="Note"/><d:Select label="Affinity"><d:Option label="After insertion"/><d:Option label="Before insertion"/></d:Select><d:Button label="Apply"/></d:MenuItem>
+          </stx:when>
+          <stx:when test="selection.canInsertStructure"><d:MenuGroup label="Insert"><d:MenuItem label="Grid…"/><d:MenuItem label="Tabs…"/></d:MenuGroup></stx:when>
+          <stx:when test="selection.offersSaveAs"><d:MenuItem label="Save As…" d:enabled="native Document already stored"/></stx:when>
+          <d:DiscoveredControls d:from="captured target and current admitted registrations"/>
+        </d:ContextMenu>
+        <d:DirectInvocation d:entry="Flint toolbar Link to Entity…" d:opens="../instruments/entity-linking/presentation.stx#EntityLinkingWindow" d:selection="selected active folio native Text; same capture and effect admission as contextual entry"/>
+      </d:OccurrenceInteraction>
+    </d:Edition>
+  </stx:presentation>
+  <d:interaction d:input="native Text proposals admitted through current source, standard Undo/Redo and cheap tab dirty state; manual Save in Flint"
+      d:residency="viewport retirement releases occurrence resources while native authored membership remains"
+      d:preview="text-view temporary CSS Highlight ranges; formatting previews use registered run and SVG drawing contribution; remove exact owned preview at release"
+      d:work="text deltas and affected registered effects; no full Document or Cabinet scan on ordinary typing"/>
+</d:component>

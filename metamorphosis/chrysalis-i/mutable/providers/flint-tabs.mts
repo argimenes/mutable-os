@@ -141,6 +141,9 @@ export function createFlintTabs(
   // delivered clients can retain their presenters during Gateway replacement.
   const registry = resources.media.registry;
   const showMenu = createContextMenu(reading.ownerDocument, ctx.signal);
+  /** One callback per eligible mounted native Text. Weak keys and surface
+   * withdrawal retire the toolbar route with the existing occurrence. */
+  const entityLinkInvocations = new WeakMap<HTMLElement, () => boolean>();
 
   /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
   /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
@@ -164,10 +167,14 @@ export function createFlintTabs(
             virtualizeDocument: true,
             retainPanePosition: true,
             annotationDrawer,
-            bindTextSurface: (surface, inspection) => bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
-              inspection,
-              legacyCabinetBound: () => !!client?.blockBindingScope,
-            }),
+            bindTextSurface: (surface, inspection) => {
+              const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
+                inspection,
+                legacyCabinetBound: () => !!client?.blockBindingScope,
+              });
+              entityLinkInvocations.set(surface.element, invoke);
+              surface.signal.addEventListener('abort', () => entityLinkInvocations.delete(surface.element), { once: true });
+            },
             registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
@@ -470,6 +477,15 @@ export function createFlintTabs(
 
   return {
     closeContextInstrument: showMenu.closeInstrument,
+    /** Restore the current pane's eligible selection before selecting the
+     * exact mounted Text callback. Keyboard toolbar focus is independent of the source. */
+    openEntityLink() {
+      const tab = active;
+      if (!tab || !tab.view.restorePanePosition()) return false;
+      const element = reading.ownerDocument.activeElement;
+      return element instanceof HTMLElement && tab.pane.contains(element)
+        ? entityLinkInvocations.get(element)?.() ?? false : false;
+    },
     instance,
     bindingControls,
     restoreTabs,

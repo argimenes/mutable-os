@@ -137,9 +137,12 @@ export function bindFlintTextPalette(
 
 type ShowMenu = (request: ContextMenuRequest, source: AbortSignal) => boolean;
 
-/** Bind only physical invocation to the mounted Text. Pointer selection is
- * captured before native secondary-pointer focus changes. Ordinary typing never
- * reads menu selections, providers, geometry or the Document here. */
+/** Bind physical context-menu gestures to one mounted native Text and return
+ * the explicit Entity Linking Window invocation for Flint's toolbar. Pointer
+ * selection is captured before secondary-pointer focus changes. The direct
+ * callback returns false for an unavailable or empty selection. Both routes
+ * capture the local scalar range and native revision on invocation only.
+ * Ordinary typing never reads menu selections, providers or geometry here. */
 /* <site id="flint.capture-context-invocation" contributes="assertion:ContextMenuInvocationIdentity assertion:ContextMenuScopedLifetime"/> */
 export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, surface: TextSurface,
   pane: HTMLElement, show: ShowMenu, presentation: {
@@ -156,83 +159,34 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     if (event.button === 2 && !surface.composing()) bookmark = { revision: lease.revision, pointer: event.pointerId, selection: surface.selection() };
   }, { signal, capture: true });
   /** Resolve one trusted local target before any transfer of focus. */
-  function openMenu(event: MouseEvent | KeyboardEvent) {
-    if (event.defaultPrevented || surface.composing() || pane.hidden || signal.aborted || !isFlintTextVisible(element) ||
-      event.target instanceof Element && event.target.closest('input,select,textarea,[data-native-context-menu]')) return;
-    const pointer = 'clientX' in event;
+  function openMenu(event?: MouseEvent | KeyboardEvent) {
+    const direct = event === undefined;
+    if (event?.defaultPrevented || surface.composing() || pane.hidden || signal.aborted || !isFlintTextVisible(element) ||
+      event?.target instanceof Element && event.target.closest('input,select,textarea,[data-native-context-menu]')) return false;
+    const pointer = event !== undefined && 'clientX' in event;
     const previous = bookmark;
     bookmark = undefined;
     const matches = pointer && previous && 'pointerId' in event && previous.pointer === event.pointerId && previous.revision === lease.revision;
     const selection = (matches ? previous.selection : surface.selection());
     const hit = pointer ? surface.hit(event.clientX, event.clientY) : selection?.head;
-    if (hit === undefined) return;
+    if (hit === undefined) return false;
     const start = Math.min(selection?.anchor ?? hit, selection?.head ?? hit);
     const end = Math.max(selection?.anchor ?? hit, selection?.head ?? hit);
     const inSelection = !!selection && start !== end && (!pointer || (hit >= start && hit < end));
     const input = inSelection ? { ...selection, hit } : { anchor: hit, head: hit, hit };
+    if (direct && !inSelection) return false;
     const source = surface.editor.target;
     try {
       const capture = captureInvocation(lease, source, input, signal);
       const revision = capture.expected.revision;
       let restorableRevision = revision;
       let restorableSelection = input;
-      const items: ContextControl[] = [];
-      if (inSelection) {
-        const range = { start, end };
-        items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
-          items: bindFlintTextPalette(lease, surface, input) });
-        if (inspection?.borrowFormattingPreview) {
-          items.push({ id: 'ink/annotation-dial', label: 'Annotation Dial…', kind: 'instrument',
-            open(host) {
-              // Retain the existing exact match and writer path. A character table
-              // is needed only once for an added preview at this same revision.
-              let checkedAddition = false;
-              const requireSource = () => {
-                host.signal.throwIfAborted();
-                if (signal.aborted || lease.closed || !isFlintTextVisible(element) || surface.composing())
-                  throw Error('The invoking text is no longer available.');
-                if (lease.epoch !== capture.expected.epoch || lease.revision !== revision)
-                  throw Error('Source changed. Reopen the interaction.');
-              };
-              const actions = formattingControls.map(control => {
-                const match = exactFormattingMark(lease, source, range, control.type);
-                const preview: FormattingPreview = match
-                  ? { kind: 'omit', segment: match.segment.id }
-                  : { kind: 'add', type: control.type, range };
-                return {
-                  ...control, kind: 'action' as const, iconOnly: true,
-                  state: { kind: 'toggle' as const, checked: !!match },
-                  preview() {
-                    requireSource();
-                    if (preview.kind === 'add' && !checkedAddition) {
-                      prepareCharacterPlacement(lease, source.id, { kind: 'range', ...range });
-                      checkedAddition = true;
-                    }
-                    return preview;
-                  },
-                  run(scope: AbortSignal) {
-                    requireSource();
-                    toggleInkFormatting(lease, source, range, control.type, revision, AbortSignal.any([scope, signal]));
-                  },
-                };
-              });
-              mountAnnotationDial(host, { surface, inspection, pane, head: input.head,
-                wordSide: input.head < input.anchor ? 'after' : 'before',
-                lease, revision, requireSource, actions });
-            },
-          });
-        }
-
-        items.push({ id: 'ink/references', label: 'References', kind: 'segment', direction: 'row', items: [
-          { id: 'ink/reference-url', label: 'Reference URL…', glyph: 'link', kind: 'panel', prepare(host, scope) {
-            const address = draftInput(host, 'URL', 'url');
-            return { label: 'Apply', apply() {
-              if (!isInkWebLocator(address.value.trim())) throw Error('Enter an admitted web URL');
-              writeInkRange(lease, source, range, { type: inkMarks.url, value: address.value.trim() }, revision, scope);
-            } };
-          } },
-          ...(inspection && ctx.discover().some(definition => definition.key === contextualScryKey)
-            ? [{ id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'instrument' as const,
+      const range = { start, end };
+      /** The menu and Flint toolbar use the same captured-source control,
+       * including native effect admission and the existing compact host. */
+      function entityLinkControl(): ContextControl {
+        return inspection && ctx.discover().some(definition => definition.key === contextualScryKey)
+          ? { id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'instrument' as const,
             open(host: import('./context-menu.mts').ContextInstrumentHost) {
               /** Only Flint holds the native lease. Capture stays exact while search owns focus.
                * A successful synchronous admission advances only the focus bookmark. */
@@ -292,7 +246,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                 },
               });
             },
-          }] : [{ id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'action' as const, run() {
+          } : { id: 'ink/link-entity', label: 'Link to Entity…', glyph: 'search', kind: 'action' as const, run() {
             // Independent Flint compositions can omit contextual authoring and
             // continue using the already supported candidate-only handoff.
             return ctx.open({ kind: 'mutable/entity-candidate@1', value: {
@@ -302,7 +256,74 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                 writeInkRange(lease, source, range, { type: editionProperties.entityReference, value: { ...record.target } }, revision, signal);
               },
             } });
-          } }]),
+          } };
+      }
+      function restoreFocus() {
+        if (signal.aborted || lease.closed || pane.hidden || !isFlintTextVisible(element)) return;
+        if (lease.revision === restorableRevision) surface.restore(restorableSelection.anchor, restorableSelection.head, true);
+        else element.focus({ preventScroll: true });
+      }
+      if (direct) {
+        const link = entityLinkControl();
+        if (link.kind !== 'instrument') return false;
+        return show({ point: contextMenuPoint(undefined, element), items: [link],
+          initialInstrument: link.id, restoreFocus, reportFailure: report }, signal);
+      }
+      const items: ContextControl[] = [];
+      if (inSelection) {
+        items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
+          items: bindFlintTextPalette(lease, surface, input) });
+        if (inspection?.borrowFormattingPreview) {
+          items.push({ id: 'ink/annotation-dial', label: 'Annotation Dial…', kind: 'instrument',
+            open(host) {
+              // Retain the existing exact match and writer path. A character table
+              // is needed only once for an added preview at this same revision.
+              let checkedAddition = false;
+              const requireSource = () => {
+                host.signal.throwIfAborted();
+                if (signal.aborted || lease.closed || !isFlintTextVisible(element) || surface.composing())
+                  throw Error('The invoking text is no longer available.');
+                if (lease.epoch !== capture.expected.epoch || lease.revision !== revision)
+                  throw Error('Source changed. Reopen the interaction.');
+              };
+              const actions = formattingControls.map(control => {
+                const match = exactFormattingMark(lease, source, range, control.type);
+                const preview: FormattingPreview = match
+                  ? { kind: 'omit', segment: match.segment.id }
+                  : { kind: 'add', type: control.type, range };
+                return {
+                  ...control, kind: 'action' as const, iconOnly: true,
+                  state: { kind: 'toggle' as const, checked: !!match },
+                  preview() {
+                    requireSource();
+                    if (preview.kind === 'add' && !checkedAddition) {
+                      prepareCharacterPlacement(lease, source.id, { kind: 'range', ...range });
+                      checkedAddition = true;
+                    }
+                    return preview;
+                  },
+                  run(scope: AbortSignal) {
+                    requireSource();
+                    toggleInkFormatting(lease, source, range, control.type, revision, AbortSignal.any([scope, signal]));
+                  },
+                };
+              });
+              mountAnnotationDial(host, { surface, inspection, pane, head: input.head,
+                wordSide: input.head < input.anchor ? 'after' : 'before',
+                lease, revision, requireSource, actions });
+            },
+          });
+        }
+
+        items.push({ id: 'ink/references', label: 'References', kind: 'segment', direction: 'row', items: [
+          { id: 'ink/reference-url', label: 'Reference URL…', glyph: 'link', kind: 'panel', prepare(host, scope) {
+            const address = draftInput(host, 'URL', 'url');
+            return { label: 'Apply', apply() {
+              if (!isInkWebLocator(address.value.trim())) throw Error('Enter an admitted web URL');
+              writeInkRange(lease, source, range, { type: inkMarks.url, value: address.value.trim() }, revision, scope);
+            } };
+          } },
+          entityLinkControl(),
         ] });
       } else {
         const notes = createInkDrawerProviders(ctx).anchors(lease, source);
@@ -349,15 +370,14 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
           return ctx.execute('resource.save-as');
         } });
       if (!show({ point: contextMenuPoint(event, element), items, discover: () => discoverContextControls(capture),
-        restoreFocus() {
-          if (signal.aborted || lease.closed || pane.hidden || !isFlintTextVisible(element)) return;
-          if (lease.revision === restorableRevision) surface.restore(restorableSelection.anchor, restorableSelection.head, true);
-          else element.focus({ preventScroll: true });
-        }, reportFailure: report }, signal)) return;
+        restoreFocus, reportFailure: report }, signal)) return false;
       event.preventDefault(); event.stopPropagation();
-    } catch (error) { report(error); }
+      return true;
+    } catch (error) { if (direct) throw error; report(error); return false; }
   }
   element.addEventListener('contextmenu', openMenu, { signal });
   element.addEventListener('keydown', event => { if (isContextMenuKey(event)) openMenu(event); }, { signal });
   element.setAttribute('aria-keyshortcuts', 'Alt+Enter Shift+F10 ContextMenu');
+  // Explicit action on this mounted Text; no observer or selection scan during typing.
+  return () => openMenu();
 }

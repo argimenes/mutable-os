@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Review candidate IMP-I-004. Semantex I structural profile: stx:instrument,
+<!-- Maintained Entity Linking Window presentation, originating in IMP-I-004.
+     Semantex I structural profile: stx:instrument,
      stx:realises, stx:declarations, stx:state, stx:presentation, stx:each,
-     stx:when and stx:bind-* paths. d:* elements and attributes are explicitly
-     proposed control catalogue/interaction notation for the existing provider,
-     not registered laboratory compiler elements. No compilation claimed.
+     stx:when and stx:bind-* paths. d:* elements and attributes describe the current provider using
+     structural control and interaction notation beyond the registered
+     laboratory compiler catalogue.
      Glossary: ../../../ontology/glossary.md#concept-entity (qualified record),
      #term-text-gap (Block-local scalar gap), #term-occurrence (invoking view). -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1"
@@ -13,6 +14,15 @@
   <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
   <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
   <stx:declarations>
+    <d:source role="workstation controls, paging, draft and recovery" href="../../../chrysalis-i/mutable/providers/scry-workstation.mts"/>
+    <d:source role="contextual registration and hosted presentation" href="../../../chrysalis-i/mutable/providers/scry-context.mts"/>
+    <d:source role="source-aware placement and dismissal" href="../../../chrysalis-i/mutable/providers/scry-window.mts"/>
+    <d:source role="exact source and native effect admission" href="../../../chrysalis-i/mutable/providers/flint-context-menu.mts"/>
+    <d:source role="direct toolbar invocation" href="../../../chrysalis-i/mutable/providers/flint-tabs.mts"/>
+    <d:source role="source highlight ownership" href="../../../chrysalis-i/html/text-view.ts"/>
+    <d:source role="live retrieval" href="../../../chrysalis-i/mutable/providers/scry-link-text.mts"/>
+    <d:source role="canonical authoring and recovery" href="../../../chrysalis-i/mutable/providers/scry-operations.mts"/>
+    <d:source role="scoped keyboard route" href="../../../chrysalis-i/mutable/providers/scry-input.mts"/>
     <stx:state name="scope" type="string" initial="cabinet" owner="InstrumentInstance"/>
     <stx:state name="field" type="string" initial="name" owner="InstrumentInstance"/>
     <stx:state name="match" type="string" initial="contains" owner="InstrumentInstance"/>
@@ -38,6 +48,10 @@
       <d:projection name="row.hasLinkedEvidence, row.observedMatchingExtentCount, row.examples" from="current Page.groups exact key; group count; up to two distinct wordings"/>
       <d:projection name="example.wording, example.sourceDescription, example.propertySegmentKey" from="ExtentExample bounded exact original preview and clipping, descriptor owner/revision/Block/Property/Segment/scalar gaps; qualified extent identity"/>
       <d:projection name="row.hasCanonicalForms, row.canonicalForms" from="current stock matchingForms in Name/Alias mode only"/>
+      <d:projection name="modeLabel, draftClosed" from="mode controls Query Mode / Command Mode; ordinary footer actions visible while creation draft hidden"/>
+      <d:projection name="canPrevious, canNext" from="settled continuation present and no current loading request"/>
+      <d:projection name="creationPending, creationUnconfirmed, creationConfirmedUnlinked" from="same-Cabinet receipt phase; retry and abandon preserve original operation scope"/>
+      <d:projection name="unconfirmedCreationLabel, createdButUnlinkedLabel" from="present original request name in recovery row"/>
       <d:projection name="canInspect, canLink" from="current eligible explicit nomination, current settled intent and source, no busy effect or open draft; separately check actual exact admission at action"/>
       <d:projection name="hasClippedExamples, readFullExample" from="exact nominated extent example clipping; explicit eligible range read, cancel on detail retirement"/>
       <d:projection name="detailsOpen, exactRecord, nominatedEvidence" from="current inspectCandidate exact outcome and nominated matched evidence; clear on nomination retirement"/>
@@ -67,26 +81,28 @@
     </d:controllerContract>
   </stx:declarations>
   <stx:presentation>
-    <d:Window title="Entity Linking Window" entry="Link to Entity…" stx:bind-status="controller.outcome"
+    <d:Window title="Entity Linking Window" entry="Link to Entity…"
+        d:entrySurface="Flint toolbar and Text context menu"
+        d:entryPresentation="../../applications/flint/presentation.stx#Flint"
+        d:sourcePresentation="../../editor/presentation.stx#DocumentEditor" stx:bind-status="controller.outcome"
         d:placement="existing source-aware scry-window host fit; no overlap with visible native source fragments"
-        d:bounds="252–850 CSS px wide; 180–540 CSS px high if admitted; compact below 570 width or 285 height"
+        d:bounds="source-aware hosted fit 252–850 CSS px wide and 180–540 CSS px high; compact below 570 width or 285 height; existing contextual compact fallback when needed"
         d:overflow="wrap controls; results independently scroll; compact stack; scroll entire interior if fixed content cannot fit; footer reachable">
       <d:Source label="Selected Text" stx:bind-wording="controller.captured.wording" readonly="true"
-          d:preview="existing temporary SVG range on invoking TextBlock; remove on dismissal"
-          d:wrap="wrap long captured wording; constrained own overflow">
-        <d:BoundaryControls label="Adjust selected text">
-          <d:Select label="Boundary unit" initial="grapheme">
-            <d:Option value="grapheme" label="Grapheme"/>
-            <d:Option value="word" label="Word"/>
-          </d:Select>
-          <d:Button label="Start ←" stx:bind-onClick="controller.moveStartPrevious"/>
-          <d:Button label="Start →" stx:bind-onClick="controller.moveStartNext"/>
-          <d:Button label="End ←" stx:bind-onClick="controller.moveEndPrevious"/>
-          <d:Button label="End →" stx:bind-onClick="controller.moveEndNext"/>
-          <d:Button label="Resume Follow" stx:bind-enabled="controller.canResumeFollow" stx:bind-onClick="controller.resumeFollow"/>
-          <d:Status stx:bind-text="controller.followStatus"/>
-        </d:BoundaryControls>
-      </d:Source>
+          d:preview="owned temporary CSS Highlight ranges through the invoking TextSurface.preview; removed on source retirement or dismissal"
+          d:wrap="wrap long captured wording; constrained own overflow"/>
+      <d:BoundaryControls label="Adjust selected text">
+        <d:Button label="start ←" aria-label="Move start previous" stx:bind-onClick="controller.moveStartPrevious"/>
+        <d:Button label="start →" aria-label="Move start next" stx:bind-onClick="controller.moveStartNext"/>
+        <d:Button label="end ←" aria-label="Move end previous" stx:bind-onClick="controller.moveEndPrevious"/>
+        <d:Button label="end →" aria-label="Move end next" stx:bind-onClick="controller.moveEndNext"/>
+        <d:Select label="Boundary unit" initial="grapheme">
+          <d:Option value="grapheme" label="Grapheme"/>
+          <d:Option value="word" label="Word"/>
+        </d:Select>
+        <d:Status stx:bind-text="controller.followStatus" d:values="Following source | Independent query"/>
+        <d:Button label="Resume Follow" stx:bind-enabled="controller.canResumeFollow" stx:bind-onClick="controller.resumeFollow"/>
+      </d:BoundaryControls>
       <d:SearchInput label="Find Entity" maxLength="1000" stx:bind-value="controller.query.wording"
           stx:bind-onInput="controller.setQuery" d:initialFocus="true"
           d:ime="native composition; search once on compositionend; ordinary input independent of selected source"/>
@@ -110,11 +126,11 @@
           <d:Option value="name" label="Name"/>
           <d:Option value="type" label="Kind"/>
         </d:Select>
-        <d:Button label="Command Mode" stx:bind-pressed="controller.commandMode" stx:bind-onClick="controller.toggleMode"/>
+        <d:Button stx:bind-label="controller.modeLabel" d:values="Command Mode | Query Mode" stx:bind-onClick="controller.toggleMode"/>
       </d:Toolbar>
       <stx:when test="controller.commandMode">
         <d:CommandBar>
-          <d:Select label="Command Enter" initial="" stx:bind-onSelect="controller.designate">
+          <d:Select label="Command Enter" aria-label="Designated command" initial="" stx:bind-onSelect="controller.designate">
             <d:Option value="" label="Choose action"/>
             <d:Option value="link" label="Link"/>
             <d:Option value="replace" label="Complete and Link"/>
@@ -137,66 +153,77 @@
         <d:Case when="retired" text="Source changed. Select the passage again."/>
       </d:StatusRegion>
       <d:Comparison d:layout="current stock single-column comparison; compact same DOM order with independent list scroll">
-        <d:ResultList aria-label="Entity candidates" d:overflow="scroll; row content wraps; distinguish highlight from nomination">
+        <d:ResultList aria-label="Entity candidates" pageSize="20" d:overflow="scroll; row content wraps; distinguish highlight from nomination">
           <stx:each source="controller.rows" as="row" key="qualifiedKey">
             <d:CandidateButton stx:bind-identity="row.qualifiedKey" stx:bind-pressed="row.nominated"
-                stx:bind-highlighted="row.highlighted" stx:bind-onClick="row.nominate">
+                stx:bind-highlighted="row.highlighted" stx:bind-onClick="row.nominate" d:disabled="deleted or outside qualified Cabinet Entity scope">
               <d:Name stx:bind-text="row.name"/>
-              <d:Identity stx:bind-kind="row.kind" stx:bind-suffix="row.idSuffix"/>
+              <d:Identity stx:bind-kind="row.kind" stx:bind-suffix="row.idSuffix">
+                <stx:when test="row.hasCanonicalForms"><d:Evidence stx:bind-matchingForms="row.canonicalForms" d:labels="Name: wording; Alias (origin): wording"/></stx:when>
+              </d:Identity>
               <d:Description stx:bind-text="row.description"/>
               <stx:when test="row.hasLinkedEvidence">
                 <d:Evidence label="Linked Text" stx:bind-count="row.observedMatchingExtentCount"
                     d:countMeaning="observed matching native extents; examples bounded">
                   <stx:each source="row.examples" as="example" key="propertySegmentKey">
-                    <d:Example stx:bind-wording="example.wording" stx:bind-provenance="example.sourceDescription"
-                        d:wrap="wrap; bounded original wording preview, visible clipping, exact provenance and explicit full wording via Details; no retargeting"/>
+                    <d:Example stx:bind-wording="example.wording"
+                        d:wrap="bounded original wording preview, visible clipping; exact provenance and explicit full wording in Details"/>
                   </stx:each>
                 </d:Evidence>
-              </stx:when>
-              <stx:when test="row.hasCanonicalForms">
-                <d:Evidence stx:bind-matchingForms="row.canonicalForms"/>
               </stx:when>
             </d:CandidateButton>
           </stx:each>
         </d:ResultList>
         <d:Paging>
-          <d:Button label="Previous page" stx:bind-enabled="controller.hasPrevious" stx:bind-onClick="controller.previous"/>
-          <d:Button label="Next page" stx:bind-enabled="controller.hasNext" stx:bind-onClick="controller.next"/>
+          <d:Button label="Previous page" stx:bind-visible="controller.hasPrevious" stx:bind-enabled="controller.canPrevious" stx:bind-onClick="controller.previous"/>
+          <d:Button label="Next page" stx:bind-visible="controller.hasNext" stx:bind-enabled="controller.canNext" stx:bind-onClick="controller.next"/>
           <d:Button label="Retry search" stx:bind-visible="controller.canRetry" stx:bind-onClick="controller.retry"/>
         </d:Paging>
-        <d:Nomination label="Selected Entity" stx:bind-record="controller.nomination" empty="hidden" d:summary="explicit name and qualified identity suffix">
-          <stx:when test="controller.detailsOpen">
-            <d:Details stx:bind-record="controller.exactRecord" stx:bind-linkedEvidence="controller.nominatedEvidence"
-                d:identity="full qualified canonical address; owner/revision/Property/Segment/Block/scalar gaps of exact examples">
-              <d:Button label="Read full linked wording" stx:bind-visible="controller.hasClippedExamples" stx:bind-onClick="controller.readFullExample" d:onePer="clipped exact linked extent"/>
-              <d:Button label="Close Details" stx:bind-onClick="controller.closeDetails"/>
-            </d:Details>
-          </stx:when>
-          <stx:when test="controller.completionOpen">
-            <d:CompletionReview stx:bind-old="controller.captured.wording" stx:bind-new="controller.approvedReplacement"
-                d:consent="exact current replacement; name drift requires new review">
-
-            </d:CompletionReview>
-          </stx:when>
-        </d:Nomination>
+        <d:Nomination label="Selected Entity" stx:bind-record="controller.nomination" empty="hidden" d:summary="explicit name and qualified identity suffix"/>
+        <stx:when test="controller.detailsOpen">
+          <d:Details stx:bind-record="controller.exactRecord" stx:bind-linkedEvidence="controller.nominatedEvidence"
+              d:identity="full qualified canonical address; owner/revision/Property/Segment/Block/scalar gaps of exact examples">
+            <stx:each source="controller.nominatedEvidence" as="example" key="propertySegmentKey">
+              <d:Text stx:bind-text="example.sourceDescription"/>
+              <d:Text stx:bind-text="example.wording" d:clipping="append ellipsis when clipped"/>
+              <stx:when test="example.clipped"><d:Button label="Read full linked wording" stx:bind-onClick="example.readFull" d:replacement="replace button with exact full wording"/></stx:when>
+            </stx:each>
+            <d:Button label="Close Details" stx:bind-onClick="controller.closeDetails"/>
+          </d:Details>
+        </stx:when>
+        <stx:when test="controller.completionOpen">
+          <d:CompletionReview stx:bind-old="controller.captured.wording" stx:bind-new="controller.approvedReplacement"
+              d:wording="Replace old wording with proposed canonical wording" d:consent="exact current replacement; name drift requires new review"/>
+        </stx:when>
       </d:Comparison>
+      <d:Recovery stx:bind-state="controller.creationRecovery" d:owner="same-Cabinet original creation request">
+        <stx:when test="controller.creationPending"><d:Text label="Entity creation submitted · awaiting acknowledgement"/></stx:when>
+        <stx:when test="controller.creationUnconfirmed">
+          <d:Text stx:bind-text="controller.unconfirmedCreationLabel"/>
+          <d:Button label="Retry submitted creation" d:effect="retry the same original operation and origin"/>
+          <d:Button label="Abandon retry…" d:confirmation="operation may already have committed"/>
+        </stx:when>
+        <stx:when test="controller.creationConfirmedUnlinked">
+          <d:Text stx:bind-text="controller.createdButUnlinkedLabel"/>
+          <d:Button label="Use created Entity" d:effect="nominate exact created target and await explicit Link"/>
+          <d:Button label="Dismiss creation receipt"/>
+        </stx:when>
+      </d:Recovery>
       <stx:when test="controller.draftOpen">
         <d:Draft label="New Entity">
-          <d:Input label="Preferred name" stx:bind-value="controller.draft.name"/>
-          <d:TextArea label="Description (optional)" stx:bind-value="controller.draft.description"/>
-          <d:Button label="Create and Link" stx:bind-enabled="controller.canSubmitDraft" stx:bind-onClick="controller.submitDraft"/>
+          <d:Input label="Preferred name" required="true" stx:bind-value="controller.draft.name"/>
+          <d:TextArea label="Description (optional)" rows="2" stx:bind-value="controller.draft.description"/>
           <d:Button label="Back to Entity search" stx:bind-onClick="controller.closeDraft"/>
+          <d:Button label="Create and Link" stx:bind-enabled="controller.canSubmitDraft" stx:bind-onClick="controller.submitDraft"/>
         </d:Draft>
       </stx:when>
       <d:StatusRegion stx:bind-status="controller.outcome" role="status"/>
-      <d:Recovery stx:bind-state="controller.creationRecovery" d:states="pending, unconfirmed, confirmed, created but not linked, refused"
-          stx:bind-onRecover="controller.recoverOriginal"/>
       <d:Footer d:placement="reachable after scroll; cancel left, explicit action right">
         <d:Button label="Cancel" stx:bind-onClick="controller.dismiss"/>
-        <d:Button label="Create Entity…" stx:bind-enabled="controller.canCreate" stx:bind-onClick="controller.openDraft"/>
-        <d:Button label="Details" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.details"/>
-        <d:Button label="Review Completion…" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.reviewCompletion"/>
-        <d:Button label="Link" stx:bind-enabled="controller.canLink" stx:bind-onClick="controller.link"/>
+        <d:Button label="Create Entity…" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canCreate" stx:bind-onClick="controller.openDraft"/>
+        <d:Button label="Details" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.details"/>
+        <d:Button label="Review Completion…" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canInspect" stx:bind-onClick="controller.reviewCompletion"/>
+        <d:Button label="Link" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canLink" stx:bind-onClick="controller.link"/>
         <d:Button label="Complete and Link" stx:bind-visible="controller.completionOpen" stx:bind-enabled="controller.canComplete" stx:bind-onClick="controller.complete"/>
       </d:Footer>
     </d:Window>

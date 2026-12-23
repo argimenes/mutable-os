@@ -27,6 +27,7 @@ import { createAnnotationDrawer } from '../annotation-drawer/controller.mts';
 import { createInkDrawerProviders } from '../annotation-drawer/providers.mts';
 import { formattingControls, toggleInkFormatting } from './flint-context-menu.mts';
 import { paintContextControl } from './context-menu.mts';
+import { contextualScryKey } from './scry-context.mts';
 // Visible labels remain the command names. The decoration is chosen once at
 // Window mount and never reacts to selection, typing or file state.
 const controlIcons: Readonly<Record<string, string | undefined>> = {
@@ -198,6 +199,14 @@ export function flintDefinition(
         },
       });
       toolbar.append(annotations);
+      if (ctx.discover().some(candidate => candidate.key === contextualScryKey)) {
+        const linkEntity = decorateControl(action('Link to Entity…', () => {
+          if (!tabs.openEntityLink()) shell.notice('Select text in this Flint document first.');
+        }), 'search');
+        // Pointer activation must preserve the native directed selection.
+        linkEntity.onpointerdown = event => event.preventDefault();
+        toolbar.append(linkEntity);
+      }
       const formatting = toolbar.ownerDocument.createElement('div');
       formatting.className = 'context-menu-segment embedded-formatting';
       formatting.setAttribute('role', 'group');

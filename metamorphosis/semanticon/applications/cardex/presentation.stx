@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maintained Cardex Application presentation. The d:* components extend
+     Semantex structural notation for the actual imperative providers. They
+     describe the current runtime rather than a registered compiler catalogue.
+     Glossary: ../../../ontology/glossary.md#concept-application,
+     #concept-entity (qualified canonical record), #concept-claim (statement),
+     #term-occurrence (mounted view), #term-uncertain-write (submitted operation
+     awaiting its outcome), #term-text-gap (native range scalar gap). -->
+<d:application xmlns:stx="urn:mutable:semantex:1"
+    xmlns:d="urn:mutable:semantex:design-candidate:cardex"
+    id="Cardex" registration="mutable/cardex@1" lifetime="ApplicationInstance">
+  <stx:declarations>
+    <d:source role="singleton registration, Window and optional Edition access" href="../../../chrysalis-i/mutable/providers/instruments.mts"/>
+    <d:source role="catalogue and record inspection" href="../../../chrysalis-i/mutable/cardex.mjs"/>
+    <d:source role="Claim inquiry and authoring" href="../../../chrysalis-i/mutable/claim-instrument.mjs"/>
+    <d:source role="Saved Queries and recorded membership" href="../../../chrysalis-i/mutable/inquiry-view.mjs"/>
+    <d:source role="stock Standoff presentation" href="../../../chrysalis-i/mutable/standoff-panel.mjs"/>
+    <d:source role="Standoff exploration controller" href="../../../chrysalis-i/mutable/standoff-explorer.mjs"/>
+    <d:source role="record context host" href="../../../chrysalis-i/mutable/providers/context-menu.mts"/>
+    <d:source role="layout" href="../../../chrysalis-i/mutable/style.css"/>
+    <d:projection name="families" owner="reader" from="registered Knowledge record families; legacy entities, relationships, claims fallback"/>
+    <d:projection name="view" owner="Cardex occurrence" from="selected family, Document, Standoff or Saved Queries; current search intent, bounded page, qualified record, local draft"/>
+    <d:projection name="ports" from="independently available reader, entity writer, session writer, Claim writer, inquiry reader and writer, Standoff and optional Edition access"/>
+    <d:projection name="recovery" owner="Cardex definition for the Desktop session" from="unconfirmed entity, Claim and Standoff submissions by durable Cabinet; exact original operation image"/>
+  </stx:declarations>
+  <stx:presentation>
+    <d:Window title="Cardex" d:host="Mutable Desktop" d:singleton="true" d:initialBounds="right aligned; width up to 375 CSS px; top 44; height up to 550 subject to available viewport">
+      <d:Panel class="instrument cardex">
+        <d:TabBar class="card-tabs" aria-label="CARDex views">
+          <stx:each source="families" as="family" key="key"><d:Button stx:bind-label="family.capitalisedName" stx:bind-current="family.active" stx:bind-onClick="family.select"/></stx:each>
+          <d:Button label="Document" operation="selectFamily(document)"/>
+          <stx:when test="ports.hasEditionStandoffAndReader"><d:Button label="Standoff" operation="exploreStandoff"/></stx:when>
+          <stx:when test="ports.hasInquiryReader"><d:Button label="Saved Queries" operation="openSavedQueries"/></stx:when>
+        </d:TabBar>
+        <d:Toolbar class="card-tools" stx:bind-visible="view.isRecordFamily">
+          <d:Input label="Search records" d:refresh="ordinary search on input; supersede prior read; reset page"/>
+          <stx:when test="view.hasRecordFilters">
+            <d:Select label="Record status"><d:Option label="Active"/><d:Option label="Deleted"/></d:Select>
+            <d:Select label="Sort records by"><d:Option label="name"/><d:Option label="type"/><d:Option label="id"/></d:Select>
+          </stx:when>
+          <stx:when test="view.canCreateRecord"><d:Button label="New record" glyph="new-file" stx:bind-enabled="ports.writerReady"/></stx:when>
+          <stx:when test="view.isEntityFamilyWithInquiryWriter">
+            <d:Button label="Search" glyph="search" operation="submitEntitySearch" d:effect="explicit Search may record a Query; ordinary typing issues reader lookup only"/>
+            <d:StatusRegion stx:bind-text="view.queryNotice"><stx:when test="view.recordedQuery"><d:Button label="Open recorded Query"/></stx:when></d:StatusRegion>
+          </stx:when>
+        </d:Toolbar>
+        <stx:when test="view.isClaimFamilyWithInquiry">
+          <d:Section aria-label="Qualified Claim inquiry">
+            <stx:when test="ports.canCaptureClaimPassage"><d:Button label="Draft Claim from passage"/></stx:when>
+            <stx:when test="ports.hasClaimWriter"><d:Button label="New Claim"/></stx:when>
+            <d:Heading label="Claim inquiry"/>
+            <d:IncidencePicker d:ref="#IncidencePicker" label="Participant"/>
+            <d:IncidencePicker d:ref="#IncidencePicker" label="Qualifier"/>
+            <d:Input label="Claim kind filter"/>
+            <d:Button label="Run inquiry"/><d:Button label="Previous inquiry page"/><d:Button label="Next inquiry page"/>
+            <d:StatusRegion stx:bind-text="claimInquiry.status"/>
+            <stx:each source="claimInquiry.rows" as="claim" key="qualifiedKey"><d:Button stx:bind-label="claim.name" stx:bind-onClick="claim.inspect"/></stx:each>
+          </d:Section>
+        </stx:when>
+        <d:RecordList class="records" d:visible="record family or Document summary">
+          <stx:when test="view.isRecordFamily">
+            <stx:each source="view.page.rows" as="record" key="qualifiedKey">
+              <d:RecordButton class="record-row" stx:bind-label="record.name" stx:bind-onClick="record.inspect">
+                <d:Small stx:bind-text="record.typeOrSessionLabel"/>
+                <d:ContextMenu d:entry="right click or Shift+F10 / ContextMenu key" d:scope="current captured result generation"><d:MenuItem label="Inspect record" glyph="inspect"/></d:ContextMenu>
+              </d:RecordButton>
+            </stx:each>
+          </stx:when>
+          <stx:when test="view.isDocument">
+            <d:Heading stx:bind-text="document.title" fallback="No open Document"/>
+            <stx:each source="document.references" as="reference" key="identity"><d:Text stx:bind-text="reference.idAndLocalMentionCount"/></stx:each>
+          </stx:when>
+        </d:RecordList>
+        <stx:when test="view.isRecordFamily">
+          <d:Pager class="pager" pageSize="12"><d:Button label="Previous"/><d:Small stx:bind-text="view.page.rangeAndTotal" fallback="0 records"/><d:Button label="Next"/></d:Pager>
+        </stx:when>
+        <d:Detail class="record-form">
+          <stx:when test="view.hasEditableRecord">
+            <d:Heading stx:bind-text="record.formTitle" d:values="Record details | New record"/>
+            <d:Input label="name" stx:bind-value="record.name"/>
+            <stx:when test="view.isEntityFamily">
+              <d:Input label="type"/>
+              <stx:when test="ports.hasSessionWriter"><d:Input label="aliases"/></stx:when>
+              <d:Input label="description"/>
+            </stx:when>
+            <stx:when test="view.isRelationshipFamily"><d:Input label="subject"/><d:Input label="object"/></stx:when>
+            <stx:when test="view.isClaimFamily"><d:Input label="type"/><d:Input label="qualifiers"/></stx:when>
+            <d:Small stx:bind-text="record.id"/>
+            <d:Button label="Apply changes" d:effect="revision-checked canonical Entity mutation or existing session writer; protected fields disabled"/>
+            <stx:when test="record.canSessionDelete"><d:Button stx:bind-label="record.deleteOrRestoreLabel" d:values="Soft delete | Restore record"/></stx:when>
+          </stx:when>
+          <stx:when test="view.hasDetachedInspection">
+            <d:Heading stx:bind-text="record.name"/><d:Small stx:bind-text="record.id"/>
+            <d:Text stx:bind-text="record.type"/><d:Text stx:bind-text="record.description"/><d:Text stx:bind-text="record.distinctExpression"/>
+            <stx:each source="record.incidences" as="incidence" key="identity">
+              <d:Incidence stx:bind-role="incidence.roleLabel" stx:bind-time="incidence.timeAndPrecision">
+                <stx:when test="incidence.canOpen"><d:Button stx:bind-label="incidence.entityLabel" stx:bind-onClick="incidence.openExactEntity"/></stx:when>
+                <stx:when test="incidence.unavailable"><d:Text stx:bind-text="incidence.nameStatusAndId"/></stx:when>
+                <stx:when test="incidence.hasAttributes"><d:Disclosure label="Incidence provenance"><d:Preformatted stx:bind-text="incidence.attributes"/></d:Disclosure></stx:when>
+              </d:Incidence>
+            </stx:each>
+            <stx:when test="record.incomplete"><d:Text label="Some attached records are outside this inspection window"/></stx:when>
+            <stx:when test="view.isNonEntityFamily"><d:Disclosure label="Attribution, source and evidence"><d:Preformatted stx:bind-text="record.metadata"/></d:Disclosure></stx:when>
+          </stx:when>
+          <stx:when test="record.hasSavedSources">
+            <d:Section aria-label="Saved mentions"><d:Heading label="Saved mentions"/>
+              <d:Text stx:bind-text="record.savedSourceCoverage" d:empty="No indexed saved mentions. only with current complete coverage"/>
+              <stx:each source="record.savedSourcePage" as="source" key="identity">
+                <d:Text stx:bind-text="source.titlePathBlocksRangeAndKind" d:coordinate="explicit native scalar gaps when available; historical Codex identity retained"/>
+              </stx:each>
+              <stx:when test="record.hasMoreSavedSources"><d:Button label="More saved mentions"/></stx:when>
+            </d:Section>
+          </stx:when>
+          <stx:when test="record.hasQueryMembership">
+            <d:Disclosure label="Recorded Query membership" d:load="on open or scope change">
+              <d:Select label="Show" aria-label="Recorded membership scope"><d:Option label="Latest for current definition"/><d:Option label="Historical"/></d:Select>
+              <d:StatusRegion stx:bind-text="membership.status"/>
+              <d:Heading stx:bind-text="membership.heading"/>
+              <stx:each source="membership.rows" as="query" key="executionId"><d:Button stx:bind-label="query.nameAndExecution" stx:bind-onClick="query.open"/></stx:each>
+              <d:Pager d:conditional="cursor availability"><d:Button label="Previous membership page"/><d:Button label="Next membership page"/></d:Pager>
+            </d:Disclosure>
+          </stx:when>
+          <stx:when test="record.canEditClaim"><d:Button label="Edit Claim"/></stx:when>
+          <stx:when test="record.canExploreStandoff"><d:Button label="Explore enrolled annotations"/></stx:when>
+          <stx:when test="record.canBeParticipant"><d:Button label="Use as Claim participant"/></stx:when>
+          <stx:when test="record.canBeQualifier"><d:Button label="Use as Claim qualifier"/></stx:when>
+          <stx:when test="view.claimDraftOpen"><d:ClaimDraft d:ref="#ClaimDraft"/></stx:when>
+          <stx:when test="view.claimCommittedFromPassage"><d:Text label="Claim committed in the Graph."/><d:Button label="Cite committed Claim in captured passage"/></stx:when>
+          <stx:when test="view.isStandoff"><d:StandoffExplorer d:ref="#StandoffExplorer" d:presenter="stock or supplied compatible presentation"/></stx:when>
+          <stx:when test="view.isSavedQueries"><d:SavedQueries d:ref="#SavedQueries"/></stx:when>
+        </d:Detail>
+        <d:Recovery class="operation-recovery" d:visible="unconfirmed Entity operation and not busy">
+          <d:Text stx:bind-text="recovery.operationLabel"/><d:Button label="Retry submitted operation"/><d:Button label="Abandon retry" d:confirmation="operation may already have committed"/>
+        </d:Recovery>
+        <d:StatusRegion stx:bind-text="view.notice" role="status"/>
+      </d:Panel>
+    </d:Window>
+  </stx:presentation>
+  <d:component id="IncidencePicker" d:provider="incidenceRows" d:parameters="Participant or Qualifier label">
+    <stx:each source="picker.rows" as="row" key="id">
+      <d:Input stx:bind-label="row.roleLabel"/><d:Input stx:bind-label="row.entityLabel"/>
+      <d:Small stx:bind-text="row.targetId" fallback="Choose an Entity"/>
+      <d:Button label="Find Entity"/><d:Button stx:bind-label="row.removeLabel"/>
+      <stx:each source="row.candidates" as="candidate" key="qualifiedKey"><d:Button stx:bind-label="candidate.name" stx:bind-onClick="candidate.choose"/></stx:each>
+    </stx:each>
+    <d:Button stx:bind-label="picker.addLabel" d:values="Add Participant | Add Qualifier"/>
+  </d:component>
+  <d:component id="ClaimDraft" d:provider="mountClaimDraft">
+    <d:Heading stx:bind-text="draft.title" d:values="New Claim | Edit Claim"/>
+    <d:Fieldset>
+      <d:Input label="Claim kind"/><d:Input label="Claim expression"/>
+      <d:IncidencePicker d:ref="#IncidencePicker" label="Participant"/><d:IncidencePicker d:ref="#IncidencePicker" label="Qualifier"/>
+      <d:Section aria-label="Optional Claim evidence"><d:Heading label="Optional evidence"/>
+        <stx:each source="draft.existingEvidence" as="evidence" key="id">
+          <d:Text stx:bind-text="evidence.excerptAndStatus"/>
+          <stx:when test="evidence.canReplace"><d:Button label="Replace evidence with saved passage"/></stx:when>
+          <d:Button label="Withdraw evidence"/>
+          <stx:when test="evidence.hasPatch"><d:Button label="Keep original evidence"/></stx:when>
+        </stx:each>
+        <stx:each source="draft.newEvidence" as="evidence" key="id"><d:Text stx:bind-text="evidence.quote"/><d:Button label="Discard captured evidence"/></stx:each>
+        <stx:when test="draft.canCaptureEvidence"><d:Button label="Attach saved passage as evidence"/></stx:when>
+      </d:Section>
+    </d:Fieldset>
+    <d:Button stx:bind-label="draft.commitOrRetryLabel" d:values="Commit Claim | Retry unchanged Claim commit"/>
+    <d:Button label="Cancel Claim draft"/><d:Button label="Abandon Claim retry"/>
+    <d:StatusRegion stx:bind-text="draft.status"/>
+  </d:component>
+  <d:component id="StandoffExplorer" d:provider="mountStandoffPanel">
+    <d:Heading label="Standoff exploration"/><d:StatusRegion stx:bind-text="standoff.status"/>
+    <d:Button label="Inspect selected Ink annotation"/>
+    <stx:each source="standoff.captureChoices" as="choice" key="identity"><d:Button stx:bind-label="choice.label" stx:bind-onClick="choice.select"/></stx:each>
+    <d:Section aria-label="Annotation source" stx:bind-observation="standoff.source">
+      <d:Text stx:bind-text="standoff.observationAddressExcerpt"/>
+      <stx:when test="standoff.hasAuthoredReferent"><d:Button stx:bind-label="standoff.openAuthoredReferentLabel"/></stx:when>
+    </d:Section>
+    <d:Button label="Make available in Graph"/>
+    <d:Section aria-label="Find enrolled annotations">
+      <d:StatusRegion stx:bind-text="standoff.inverseTarget"/>
+      <d:Select label="Enrolled annotation query"><d:Option label="Authored referent"/><d:Option label="Enrichment target"/></d:Select>
+      <d:Button label="Find enrolled annotations"/>
+    </d:Section>
+    <d:Section aria-label="Enrolled annotation results">
+      <stx:each source="standoff.inverseRows" as="row" key="identity"><d:Button stx:bind-label="row.labelAndStatus" stx:bind-onClick="row.select"/></stx:each>
+      <d:Pager d:conditional="cursor availability"><d:Button label="Previous enrolled page"/><d:Button label="Next enrolled page"/></d:Pager>
+    </d:Section>
+    <d:Section aria-label="Graph annotation and outgoing enrichments">
+      <d:Text stx:bind-text="standoff.graphAnnotationId"/>
+      <stx:each source="standoff.outgoingEnrichments" as="relation" key="id">
+        <d:Text stx:bind-text="relation.roleAndDirection"/><d:Button stx:bind-label="relation.targetLabel"/>
+        <stx:when test="relation.canEdit"><d:Button stx:bind-label="relation.editLabel"/></stx:when>
+      </stx:each>
+      <stx:when test="standoff.incompleteAssociations"><d:Text label="First 32 outgoing enrichments displayed."/></stx:when>
+    </d:Section>
+    <d:Button label="Refresh source observation"/><d:Button label="Navigate to exact current mark"/><d:Button label="Add enrichment"/>
+    <d:Fieldset label="Graph enrichment" stx:bind-visible="standoff.draftOpen">
+      <d:Input label="Enrichment role"/><d:Input label="Find Entity or Claim"/><d:Button label="Find enrichment target"/>
+      <stx:each source="standoff.candidates" as="candidate" key="qualifiedKey"><d:Button stx:bind-label="candidate.labelAndFamily"/></stx:each>
+      <d:Text stx:bind-text="standoff.chosenTarget"/><d:Text stx:bind-text="standoff.guidance"/>
+      <d:Button label="Commit enrichment"/><d:Button label="Withdraw selected enrichment"/><d:Button label="Cancel enrichment draft"/><d:Button label="Recover unchanged Standoff request"/>
+    </d:Fieldset>
+  </d:component>
+  <d:component id="SavedQueries" d:provider="mountSavedQueries">
+    <d:Heading label="Saved Queries"/><d:StatusRegion stx:bind-text="queries.status"/>
+    <stx:when test="queries.listOpen">
+      <d:Heading stx:bind-text="queries.listHeading" d:values="Recorded questions | No saved Queries in this scope."/>
+      <stx:each source="queries.page.rows" as="query" key="id"><d:Button stx:bind-label="query.name" stx:bind-onClick="query.open"/></stx:each>
+      <d:Pager d:conditional="cursor availability"><d:Button label="Previous Query list page"/><d:Button label="Next Query list page"/></d:Pager>
+    </stx:when>
+    <stx:when test="queries.detailOpen">
+      <d:Button label="All saved Queries"/><d:Heading stx:bind-text="query.name"/>
+      <d:Text stx:bind-text="query.issuance"/><d:Text stx:bind-text="query.definitionSummary"/>
+      <stx:when test="ports.hasInquiryWriter">
+        <d:Fieldset><d:Input label="Query name"/><d:Button label="Rename Query"/>
+          <d:Input label="Query search text"/><d:Select label="Query Entity status"><d:Option label="Active"/><d:Option label="Deleted"/></d:Select>
+          <d:Button label="Apply definition"/><d:Button label="Run / Refresh Query"/>
+        </d:Fieldset>
+      </stx:when>
+      <d:Text stx:bind-text="query.executionSummary" fallback="Unexecuted · no successful result"/>
+      <d:Section aria-label="Recorded Entity results">
+        <stx:each source="query.members" as="member" key="id"><d:MemberRow stx:bind-label="member.nameIdAndStatus" d:open="qualified Entity when available"/></stx:each>
+        <d:Pager d:conditional="cursor availability"><d:Button label="Previous result page"/><d:Button label="Next result page"/></d:Pager>
+      </d:Section>
+      <d:Section aria-label="Execution history"><d:Heading label="Execution history"/>
+        <stx:each source="query.history" as="execution" key="id"><d:Button stx:bind-label="execution.dateAndSummary" stx:bind-onClick="execution.open"/></stx:each>
+        <d:Pager d:conditional="cursor availability"><d:Button label="Previous history page"/><d:Button label="Next history page"/></d:Pager>
+      </d:Section>
+    </stx:when>
+  </d:component>
+  <d:interaction d:navigation="independent canonical inspection through current qualified reader; Document summary borrows optional Edition only on explicit view"
+      d:mutation="available writer and exact current record revision; unresolved submission retains original retry image and constrains navigation or ordinary close"
+      d:retirement="superseded page, detail, inquiry and source scopes stop late publication; Cabinet and Profile carry their own participation lifetimes"/>
+</d:application>

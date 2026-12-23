@@ -249,6 +249,45 @@ try {
     } finally { database.close(); }
   }
 
+  if (run === 'toolbar') {
+    const link = button('Link to Entity…', flint);
+    const beforeRefusal = requests.length;
+    await link.click();
+    await notice.getByText('Select text in this Flint document first.', { exact: true }).waitFor();
+    assert.equal(await scry.count(), 0);
+    assert.equal(requests.length, beforeRefusal);
+    await select(source, 'he waited');
+    await link.click();
+    await scry.waitFor();
+    assert.equal(await scry.locator('.scry-source').textContent(), 'he waited');
+    await query.fill('Leonardo');
+    await candidate('Florentine painter and inventor').click();
+    await screenshot('toolbar-entity-link.png');
+    await button('Link').click();
+    await notice.getByText('Passage linked to Leonardo', { exact: true }).waitFor();
+    await scry.waitFor({ state: 'hidden' });
+    await button('Undo', flint).click();
+    assert.ok(!references(await save()).some(mark => mark.value.id === fixture.painter.id));
+    await button('Redo', flint).click();
+    await select(source, 'the painter');
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await scry.waitFor();
+    assert.equal(await scry.locator('.scry-source').textContent(), 'the painter');
+    await cancel();
+    await flint.locator('summary').filter({ hasText: /^Split view$/ }).click();
+    await button('Split side by side', flint).click();
+    const secondPane = flint.locator('.folio:visible').nth(1);
+    await select(secondPane.locator('[data-block="' + fixture.block + '"] .flow'), 'the collector');
+    await link.click();
+    await scry.waitFor();
+    assert.equal(await scry.locator('.scry-source').textContent(), 'the collector');
+    await cancel();
+    const saved = await save();
+    assert.ok(references(saved).some(mark => mark.value.id === fixture.painter.id));
+    results.toolbar = { refusesEmptySelection: true, pointer: true, keyboard: true,
+      directWindow: true, activeSplitPane: true, undoRedo: true, savedMention: true, emptySelectionRequests: 0 };
+  }
   if (run === 'large') {
     await open('the painter');
     const started = performance.now();
@@ -379,7 +418,7 @@ try {
     await cancel();
     results.linked = { unsaved: true, editedWording: true, separateIdentities: true, independentSource: true, actualRepeatedPresentations: true, blankCabinetNoSearch: true, savedToken, journeyMs: performance.now() - journeyStart, memberReads };
   }
-  if (run !== '2' && run !== 'linked' && run !== 'large') {
+  if (run !== '2' && run !== 'linked' && run !== 'large' && run !== 'toolbar') {
     const beforeClosed = requests.length;
     await select(source, 'the witness');
     await page.keyboard.press('End');
@@ -480,7 +519,7 @@ try {
       liveMembers: 2, pinnedSavedMembers: 1, savedToken, liveObservationPasses: 1, closedKnowledgeRequests: 0 };
   }
 
-  if (run !== '1' && run !== 'linked' && run !== 'large') {
+  if (run !== '1' && run !== 'linked' && run !== 'large' && run !== 'toolbar') {
     const wrapped = await open('the donor and the recipient together across a long sentence that wraps in this edition.');
     assert.ok(wrapped.lines > 1);
     await scry.getByText('0 Cabinet matches').waitFor();
