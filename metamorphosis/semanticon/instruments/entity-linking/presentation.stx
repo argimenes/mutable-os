@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ELW-A-INTEGRATION-I-001 materialised presentation under approved design, accepted at Human Approval III.
+<!-- CLT-I-001 approved presentation adopted with actual saved-linked-text correspondence.
      Semantex I structural profile: stx:instrument,
      stx:realises, stx:declarations, stx:state, stx:presentation, stx:each,
      stx:when and stx:bind-* paths. d:* elements and attributes describe the current provider using
@@ -8,11 +8,12 @@
      Glossary: ../../../ontology/glossary.md#concept-entity (qualified record),
      #term-text-gap (Block-local scalar gap), #term-occurrence (invoking view). -->
 <stx:instrument xmlns:stx="urn:mutable:semantex:1"
-    xmlns:d="urn:mutable:semantex:design-candidate:elw-a-integration-i"
+    xmlns:d="urn:mutable:semantex:design-candidate:cabinet-linked-text-i"
     id="EntityLinkingWindow" controller="EntityLinkingController" lifetime="InstrumentInstance">
   <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
   <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
   <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
+  <stx:realises assertion="assertion:CabinetSavedLinkedWordingDiscovery"/>
   <stx:declarations>
     <d:source role="workstation controls, paging, draft and recovery" href="../../../chrysalis-i/mutable/providers/scry-workstation.mts"/>
     <d:source role="contextual registration and hosted presentation" href="../../../chrysalis-i/mutable/providers/scry-context.mts"/>
@@ -34,6 +35,9 @@
       <d:bind name="captured" type="CapturedTarget" owner="Flint" init="invocation"/>
       <d:bind name="query" type="QueryIntent" owner="InstrumentInstance" init="captured.wording"/>
       <d:bind name="result" type="Result" owner="InstrumentInstance" init="idle"/>
+      <d:bind name="savedSettlement" type="SavedSettlement or absent" owner="InstrumentInstance" init="absent"/>
+      <d:projection name="isSavedLinked" from="local.scope == cabinet and local.field == linked-text"/>
+      <d:projection name="savedCountAndCoverage" from="current SavedSettlement.activeEntityCount and activeExtentCount; saved scope; current complete/partial, withheld heads/omitted references/unresolved targets and unknown coverage; no absolute absence phrase for partial"/>
       <d:bind name="nomination" type="qualified current candidate or absent" init="absent"/>
       <d:bind name="rows" type="current canonical page with matching evidence" init="empty"/>
       <d:bind name="draft" type="existing immutable creator request and recovery" init="closed"/>
@@ -46,8 +50,9 @@
       <d:projection name="rows" from="current Page canonical records joined by exact qualified key; no rows for idle/loading/retired/failed modes"/>
       <d:projection name="row.qualifiedKey, row.name, row.kind, row.idSuffix, row.description" from="current canonical record address and fields"/>
       <d:projection name="row.nominated, row.highlighted" from="explicit key equality and separate local navigation index"/>
-      <d:projection name="row.hasLinkedEvidence, row.observedMatchingExtentCount, row.examples" from="current Page.groups exact key; group count; up to two distinct wordings"/>
-      <d:projection name="example.wording, example.sourceDescription, example.propertySegmentKey" from="ExtentExample bounded exact original preview and clipping, descriptor owner/revision/Block/Property/Segment/scalar gaps; qualified extent identity"/>
+      <d:projection name="row.hasLinkedEvidence, row.observedMatchingExtentCount, row.examples" from="current Page.groups exact key; group count; up to two distinct exact extent addresses in saved scope; existing live evidence"/>
+      <d:projection name="example.wording, example.sourceDescription, example.propertySegmentKey" from="ExtentExample bounded exact original preview and clipping, descriptor native owner/revision or saved generation/binding/root; Block/Property/Segment/scalar gaps; qualified extent identity"/>
+      <d:projection name="example.savedSourceLabel, example.isSaved" from="saved evidence true only; concise saved title and Cabinet-relative binding; exact source identity in Details"/>
       <d:projection name="row.hasCanonicalForms, row.canonicalForms" from="current stock matchingForms in Name/Alias mode only"/>
       <d:projection name="modeLabel, draftClosed" from="mode controls Query Mode / Command Mode; ordinary footer actions visible while creation draft hidden"/>
       <d:projection name="canPrevious, canNext" from="settled continuation present and no current loading request"/>
@@ -59,22 +64,23 @@
       <d:projection name="completionOpen, approvedReplacement, canComplete" from="current explicit review of exact canonical wording and current eligible nomination; busy/refusal disables"/>
       <d:projection name="draftOpen, canCreate, canSubmitDraft" from="existing creator/draft authority; active Cabinet and no pending receipt or busy action; submitted draft requires nonblank preferred name"/>
       <d:projection name="dateMode, row.addedUtc" from="effective sort created; canonical known UTC or null unknown projected in date mode"/>
-      <d:projection name="canDirectCreate, directCreationScope, directCreationLabel" from="current applicable settled complete zero; valid nonblank unchanged trimmed raw name; eligible source creator and no busy or receipt; visible scope-limited proposed name"/>
+      <d:projection name="canDirectCreate, directCreationScope, directCreationLabel" from="current applicable settled complete zero including verified complete saved coverage and current independent stamps for saved scope; valid nonblank unchanged trimmed raw name; eligible source creator and no busy or receipt; visible scope-limited proposed name"/>
       <d:projection name="outcome, creationRecovery" from="stock scoped creation/native outcome and independent original operation recovery"/>
-      <d:event name="setQuery" operation="beginQuery" transition="stop following; clear nomination; reset page"/>
-      <d:event name="setScope" operation="beginQuery" transition="clear nomination; reset page; release live observation on leaving live"/>
-      <d:event name="setField" operation="beginQuery" transition="explicit field; reset page and nomination"/>
+      <d:event name="setQuery" operation="beginQuery" transition="stop following; clear nomination; reset page; for saved Linked Text cancel immediately then coalesce committed typing 120ms initially"/>
+      <d:event name="setScope" operation="beginQuery" transition="clear nomination; reset page; release live observation on leaving live and saved observation/notice interest on leaving saved Linked Text"/>
+      <d:event name="setField" operation="beginQuery" transition="explicit field; reset page and nomination; retire saved demand on leaving saved Linked Text"/>
       <d:event name="setMatch" operation="beginQuery" transition="reset page and nomination"/>
       <d:event name="setSort, setDirection" operation="beginQuery" transition="reset page and nomination"/>
       <d:event name="previous" operation="beginQuery" transition="current intent previous cursor; clear nomination"/>
       <d:event name="next" operation="beginQuery" transition="current intent next cursor; clear nomination"/>
       <d:event name="retry" operation="beginQuery" transition="current intent first page; clear nomination"/>
+      <d:event name="savedObservationChanged" operation="onSavedObservationChanged" transition="withdraw saved settlement, nomination and Details; cancel current request; show Retry; keep eligible Selected Text"/>
       <d:event name="nominate" operation="nominateCandidate" transition="explicit row click, query or result-row Arrow navigation, or Enter on an eligible focused un-nominated row"/>
       <d:event name="details" operation="inspectCandidate" transition="details"/>
       <d:event name="reviewCompletion" operation="inspectCandidate" transition="completion"/>
-      <d:event name="link" operation="linkCapturedTarget" transition="direct; exact row and bounded singleton SQL stamp check before native source write"/>
-      <d:event name="complete" operation="linkCapturedTarget" transition="complete with current consent and bounded singleton SQL stamp check"/>
-      <d:event name="createDirect" operation="createAndLink" transition="current complete scoped zero; empty exact member stamp check; immutable scoped recovery request"/>
+      <d:event name="link" operation="linkCapturedTarget" transition="direct; exact row and bounded singleton SQL stamp check and saved observation check if applicable before native source write"/>
+      <d:event name="complete" operation="linkCapturedTarget" transition="complete with current consent and bounded singleton SQL stamp check and saved observation check if applicable"/>
+      <d:event name="createDirect" operation="createAndLink" transition="current complete scoped zero; empty exact member stamp check and saved observation check if applicable; immutable scoped recovery request"/>
       <d:event name="submitDraft" operation="createAndLink" transition="existing scoped creator/recovery"/>
       <d:event name="moveStartPrevious, moveStartNext, moveEndPrevious, moveEndNext" operation="existing ScrySource.adjust" transition="explicit endpoint/unit; update capture, native preview and followed query"/>
       <d:event name="toggleMode, designate, commandKey" operation="existing workstation selectMode and activation.route" transition="local native focus, explicit designation, applicable nomination or link/complete operation"/>
@@ -109,7 +115,7 @@
       </d:BoundaryControls>
       <d:SearchInput label="Find Entity" maxLength="1000" stx:bind-value="controller.query.wording"
           stx:bind-onInput="controller.setQuery" d:initialFocus="true"
-          d:ime="native composition; search once on compositionend; ordinary input independent of selected source"/>
+          d:ime="native composition; search once on compositionend; ordinary input independent of selected source; saved Linked Text committed free-text coalescence, immediate withdrawal"/>
       <d:Button label="Create with details…" stx:bind-visible="controller.draftClosed" stx:bind-enabled="controller.canCreate" stx:bind-onClick="controller.openDraft"/>
       <d:Toolbar d:wrap="native fieldsets, groups wrap as units when possible; labels wrap within narrow groups">
         <d:RadioGroup label="Scope" initial="cabinet" stx:bind-value="local.scope" stx:bind-onChange="controller.setScope">
@@ -118,8 +124,7 @@
         </d:RadioGroup>
         <d:RadioGroup label="Field" initial="name" stx:bind-value="local.field" stx:bind-onChange="controller.setField">
           <d:Radio value="name" label="Name"/>
-          <d:Radio value="linked-text" label="Linked Text" stx:bind-enabled="controller.isLive"
-              d:disabledReason="Linked Text is available in Opened Document"/>
+          <d:Radio value="linked-text" label="Linked Text" d:enabled="Opened Document or eligible saved reader"/>
           <d:Radio value="alias" label="Alias"/>
         </d:RadioGroup>
         <d:RadioGroup label="Match" initial="contains" stx:bind-value="local.match" stx:bind-onChange="controller.setMatch">
@@ -147,7 +152,10 @@
         </d:CommandBar>
       </stx:when>
       <d:StatusRegion role="status" stx:bind-status="controller.result" d:announce="polite; whole explicit coverage phrase">
-        <d:Case when="cabinet and linked-text" text="Linked Text is available in Opened Document. Choose that scope or another field."/>
+        <d:Case when="cabinet and linked-text and empty" text="Enter words to search saved linked wording."/>
+        <d:Case when="cabinet and linked-text and reading" text="Searching saved linked wording…"/>
+        <d:Case when="saved observation changed" text="Saved Linked Text changed · Retry search"/>
+        <d:Case when="saved settled complete or partial" stx:bind-text="controller.savedCountAndCoverage"/>
         <d:Case when="cabinet and empty and other field" text="Enter words to search Cabinet Entities."/>
         <d:Case when="live and empty" text="Opened Document Entities · Includes unsaved references"/>
         <d:Case when="acquiring live membership" text="Reading Opened Document references…"/>
@@ -155,8 +163,8 @@
         <d:Case when="ordering matched membership" text="Ordering observed Entities…"/>
         <d:Case when="loading canonical page" text="Searching Cabinet Entities…"/>
         <d:Case when="changed continuation" text="Entity results changed. Retry search."/>
-        <d:Case when="settled complete" stx:bind-text="controller.completeCountAndPage"/>
-        <d:Case when="settled partial" stx:bind-text="controller.observedCountAndOmissions"/>
+        <d:Case when="settled complete other mode" stx:bind-text="controller.completeCountAndPage"/>
+        <d:Case when="settled partial other mode" stx:bind-text="controller.observedCountAndOmissions"/>
         <d:Case when="unavailable or refused" stx:bind-text="controller.failureReason"/>
         <d:Case when="retired" text="Source changed. Select the passage again."/>
       </d:StatusRegion>
@@ -181,6 +189,7 @@
                   <stx:each source="row.examples" as="example" key="propertySegmentKey">
                     <d:Example stx:bind-wording="example.wording"
                         d:wrap="bounded original wording preview, visible clipping; exact provenance and explicit full wording in Details"/>
+                    <stx:when test="example.isSaved"><d:Text stx:bind-text="example.savedSourceLabel" d:wrap="short saved source title and binding"/></stx:when>
                   </stx:each>
                 </d:Evidence>
               </stx:when>
@@ -195,11 +204,11 @@
         <d:Nomination label="Selected Entity" stx:bind-record="controller.nomination" empty="hidden" d:summary="explicit name and qualified identity suffix"/>
         <stx:when test="controller.detailsOpen">
           <d:Details stx:bind-record="controller.exactRecord" stx:bind-linkedEvidence="controller.nominatedEvidence"
-              d:identity="full qualified canonical address; owner/revision/Property/Segment/Block/scalar gaps of exact examples">
+              d:identity="full qualified canonical address; owner/revision or saved root/binding/generation; Property/Segment/Block/scalar gaps of exact examples">
             <stx:each source="controller.nominatedEvidence" as="example" key="propertySegmentKey">
               <d:Text stx:bind-text="example.sourceDescription"/>
               <d:Text stx:bind-text="example.wording" d:clipping="append ellipsis when clipped"/>
-              <stx:when test="example.clipped"><d:Button label="Read full linked wording" stx:bind-onClick="example.readFull" d:replacement="replace button with exact full wording"/></stx:when>
+              <stx:when test="example.clipped"><d:Button label="Read full linked wording" d:savedLabel="Read more linked wording" stx:bind-onClick="example.readFull" d:replacement="live existing full wording; for saved exact original scalar intervals, bounded continuation and observation admission"/></stx:when>
             </stx:each>
             <d:Button label="Close Details" stx:bind-onClick="controller.closeDetails"/>
           </d:Details>

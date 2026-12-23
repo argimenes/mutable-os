@@ -37,6 +37,10 @@ The saved head identifies the exact published generation, owner, addressed bindi
 
 The accepted [I-006 persistence direction](../../../verification/exegesis-i/persistence-recovery/acceptance.md) governs current technology-independent obligations; SQLite is current implementation. [Current Native Index acceptance](../../../verification/native-index-persistence-i/acceptance.md) retains its original 50/51 and scoped DW-037/DW-038 dispositions. Original witness does not establish all production retry interleavings, arbitrary external changes or actual migration.
 
+## Cabinet saved linked wording
+
+[CabinetSavedLinkedWordingDiscovery](contract.xml#CabinetSavedLinkedWordingDiscovery) was approved for construction by [CLT-I-001-ApprovalII](../../../verification/cabinet-linked-text-i/approval-ii.smp). The Cabinet native corpus supplies actual saved linked wording from current admitted single nonempty native scalar extents. The derived normalized key retains Property identity and atomic head generation. The independent canonical reader resolves active qualified targets and ranks them. Known pending or global uncertainty withdraws stale evidence even where no matching rows exist. An entirely lost tracking path cannot be detected in the absence of evidence. Preserve eligible Save acknowledgement, and repair known paths through targeted authoritative re-observation. No routine physical file verification is implied by complete managed coverage.
+
 ## Glossary
 
 - [Position / Range](../../../ontology/glossary.md#concept-position) — zero-origin Unicode scalar boundary or half-open extent within saved TextBlock for this exact index scope.

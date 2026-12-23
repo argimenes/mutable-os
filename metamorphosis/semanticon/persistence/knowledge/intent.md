@@ -43,6 +43,10 @@ The current exact ledger, pending and delivered Audit receipt contract remains a
 
 [II-011 decision](../../../verification/anamnesis-ii/knowledge-persistence-direction.md), [IV Knowledge acceptance](../../../verification/anamnesis-iv/knowledge-acceptance.md) and [I-006 acceptance](../../../verification/exegesis-i/persistence-recovery/acceptance.md) govern current and future meaning. The [integration review](../../../verification/semanticon-integration-i-003/integration-review.md) records structural placement and selected source/evidence pins.
 
+## Cabinet Linked Text I · scoped source read
+
+The current Cabinet reader carries the optional saved linked-wording capability under the existing native corpus admission and Knowledge grant. It observes exact qualified source evidence, counts and coverage, separately from active canonical membership, ranking and effect. [CabinetSavedLinkedWordingDiscovery](../saved-source-index/contract.xml#CabinetSavedLinkedWordingDiscovery) governs this source observation. Native source and Graph identity retain their independent authority.
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — admitted authoritative installation.

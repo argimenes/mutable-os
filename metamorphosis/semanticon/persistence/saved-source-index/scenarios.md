@@ -26,6 +26,10 @@ An acknowledged file offers two tracked binding generations; one deadline is lat
 
 A current Entity query can return verified native and retained historical memberships while source Documents are not resident. An unsaved resident edit is independently authored and cannot establish saved coverage. A consumer requests the persisted head and its addressed fragment; eligible read avoids routine Cabinet traversal or Document reconstruction. When known gap affects coverage, disclose incomplete results independently of Graph record availability. [SavedEntityCorpusDiscovery](contract.xml#SavedEntityCorpusDiscovery), [NativeIndexPersistenceI.Reopen](../../../semantica/scenarios.xml#NativeIndexPersistenceI.Reopen), [StandoffPersistenceI.Discovery](../../../semantica/scenarios.xml#StandoffPersistenceI.Discovery). Existing witnessed scope is recorded in the [IV Native Save acceptance](../../../verification/anamnesis-iv/native-save-acceptance.md) and I-005 selected evidence. No new data access or qualification.
 
+## Cabinet Linked Text I · saved evidence boundary
+
+An admitted linked phrase crosses page boundaries or includes a combining scalar. Assemble the whole exact extent before normalization. An unlinked raw match does not supply a key. A new Save with unchanged gaps but changed source wording changes the affected key with the new head, while unrelated keys stay coherent. A legacy current profile without linked wording reports partial coverage until exact persisted pages establish the derivative. An installation or failed/superseded publication withholds known old keys; surviving intent restores the exact generation on reopen. If the acknowledged native Save has lost every tracking record and volatile attempt, the prior managed index is indistinguishable from the prior state. No guarantee of detecting that lost path is asserted. New targeted authoritative re-observation restores the affected scope. [Approved recovery disposition](../../../verification/cabinet-linked-text-i/approval-ii.smp#CLT-I-001-RecoveryDisposition).
+
 ## Glossary
 
 - [Witness](../../../ontology/glossary.md#term-witness) — attributed observation and revision.

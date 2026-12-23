@@ -26,6 +26,10 @@ Two eligible consumers request equivalent qualified Entity observations within t
 
 K-A1 established the stock Claim edit with actual original effect and durable receipt, but zero default Audit publication: 491-byte edit produced 1,151,423-byte receipt against 1,048,576-byte budget. The historical larger explicit maintenance budget recovered the original attributed receipt without duplication. The [II-011 acceptance](../../../verification/anamnesis-ii/knowledge-persistence-direction.md#semantic-delta-and-provenance) pins the disposable diagnostic at executable `3a6713e8707bed0589ae7d901d5377d47cb06a48`, archived evidence `b6c91bbedc67e78c640a51fc1198580dccd457b9`. No real-user event or future repair/design qualification follows. K-A1 unresolved; proposed publication repair, Human Approval II and qualification withdrawn. Preserve existing live exact receipt and Audit contracts pending separately authorised retirement, while future comprehensive history obligation has been superseded. Necessary operation-outcome recovery remains independently justified.
 
+## Cabinet saved linked wording
+
+An exact verified saved linked extent names the same qualified Entity through multiple independent source Properties. Count them separately but rank the canonical Entity once. A target retired after saved native discovery becomes unresolved; it does not invalidate the native file or confer zero-creation authority. A saved-generation change between canonical rank and explicit Link refuses the settled observation, irrespective of unchanged canonical identity. [Cabinet Linked Text I](../../../verification/cabinet-linked-text-i/qualification-plan.md).
+
 ## Glossary
 
 - [Witness](../../../ontology/glossary.md#term-witness) — attributed observation at actual revision.

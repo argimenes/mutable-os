@@ -135,6 +135,10 @@ Graph Gateway may restrict invalidation of this bounded exact-member read to its
 
 An explicit row Link or complete reviewed replacement checks a fresh singleton rank-only owner observation at the settled stamp after current exact resolution. A direct complete-zero creation checks an empty-member stamp after creator identification, with the original source and explicit intention rechecked. The narrow canonical consent marker is valid only for rank-only zero/one exact member, and Graph Gateway gives each such physical request a unique identity within its lifetime while preserving ordinary delivery/cancellation and affected-key invalidation. This prevents joining earlier in-flight work; it does not guarantee transactional uniqueness or cross-owner atomicity. Coarse SQL stamp can conservatively refuse after unrelated store writes (including derived indexing). Retry is explicit, and normal rank pages retain existing shared demand.
 
+## Cabinet Linked Text I · saved evidence and canonical rank
+
+The pinned reader's optional `savedLinkedText` capability issues saved native search, example and current-observation checks to the admitted Cabinet native corpus, and scoped native observation invalidation uses the existing session stream separately from Graph commit notices. Use existing `assembleScryRanks` with observed qualified keys at the canonical stamp, including explicit empty rank stamp on complete zero. Read only visible summaries; the saved read furnishes bounded original source evidence independently. Consent independently checks both owner observations before invoking the exact native source effect. [Approved design](../../../verification/cabinet-linked-text-i/design-review.md).
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — owner installs an admitted authoritative change.

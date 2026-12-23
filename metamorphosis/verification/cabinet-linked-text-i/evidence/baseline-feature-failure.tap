@@ -1,0 +1,32 @@
+(node:43315) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:43317) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:43317) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Cabinet Linked Text observes exact saved extents and withholds pending generations
+not ok 1 - Cabinet Linked Text observes exact saved extents and withholds pending generations
+  ---
+  duration_ms: 680.204125
+  location: '/Users/iianneill/Documents/GitHub/mutable-elw-refinement-a-integration-i/metamorphosis/chrysalis-i/test/cabinet-linked-text.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: 'Unknown Knowledge operation'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    dispatchKnowledgeRequest (file:///Users/iianneill/Documents/GitHub/mutable-elw-refinement-a-integration-i/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:394:51)
+    dispatchFileRequest (file:///Users/iianneill/Documents/GitHub/mutable-elw-refinement-a-integration-i/metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:552:45)
+    async eventually (file:///Users/iianneill/Documents/GitHub/mutable-elw-refinement-a-integration-i/metamorphosis/chrysalis-i/test/cabinet-linked-text.test.mjs:19:17)
+    async TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-elw-refinement-a-integration-i/metamorphosis/chrysalis-i/test/cabinet-linked-text.test.mjs:50:16)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1199.857375
