@@ -489,6 +489,11 @@ try {
     assert.deepEqual(await readFile(file),original);
     await pair('the collector','((');
     await inline.locator('.inline-scry-results button[aria-pressed="true"]').filter({hasText:'Milanese archivist and witness'}).waitFor();
+    if(process.env.SI_WITNESS==='1'){
+      const unrelatedEntity=new Database(join(cabinet,'.mutable','mutable.db'));
+      try{unrelatedEntity.prepare('UPDATE Entity SET description=?,revision=revision+1 WHERE guid=?').run('Updated independent fixture',fixture.botanist.id);}
+      finally{unrelatedEntity.close();}
+    }
     await page.keyboard.press('Enter');await inline.waitFor({state:'hidden'});
     assert.equal(await nativeText(),completed);
     const linked=await save();
@@ -498,7 +503,8 @@ try {
     const beforeCreate=writes();
     const nonmatching = process.env.SI_WITNESS === '1' ? {name:'Independent canonical change'} : undefined;
     beforeObservedCreation = nonmatching;
-    await enterWithRetry('0 matching Entities');
+    if(nonmatching){await page.keyboard.press('Enter');await inline.waitFor({state:'hidden'});}
+    else await enterWithRetry('0 matching Entities');
     if(nonmatching)assert.ok(nonmatching.record?.id);
     assert.equal(writes(),beforeCreate+1);assert.equal(await nativeText(),completed);
     const pendingRead={term:'Leonardo',entered:undefined,release:undefined};
@@ -632,6 +638,7 @@ try {
     await pair('Leonardo','((');
     await inline.locator('.inline-scry-results button').first().waitFor();
     const navWrites=writes();
+    const firstPageLabels=await inline.locator('.inline-scry-results button').allTextContents();
     await page.keyboard.press('Control+Digit2');
     assert.equal(await inline.locator('.inline-scry-results button').nth(1).getAttribute('aria-pressed'),'true');
     await page.keyboard.press('ArrowUp');
@@ -639,7 +646,7 @@ try {
     await page.keyboard.press('Control+ArrowRight');
     await inline.locator('.inline-scry-results button').first().filter({hasText:/folio/}).waitFor();
     await page.keyboard.press('Control+ArrowLeft');
-    await inline.locator('.inline-scry-results button').first().filter({hasText:'Florentine painter'}).waitFor();
+    await page.waitForFunction(expected=>JSON.stringify([...document.querySelectorAll('.inline-scry-results button')].map(row=>row.textContent))===JSON.stringify(expected),firstPageLabels);
     assert.equal(writes(),navWrites);
     await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
     // Owner failure and an explicit partial-zero fixture cannot dispatch Enter.
