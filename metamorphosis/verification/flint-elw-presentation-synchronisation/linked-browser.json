@@ -1,0 +1,82 @@
+{
+  "executable": "4958286255f11f3df338172496408075b9a1ec6c",
+  "browser": "159.0.8154.113",
+  "linked": {
+    "unsaved": true,
+    "editedWording": true,
+    "separateIdentities": true,
+    "independentSource": true,
+    "actualRepeatedPresentations": true,
+    "blankCabinetNoSearch": true,
+    "savedToken": "7b3dc76190aff5c6b23edabe2dd5de62cd375c6395b660129a6567cc08fccb4c",
+    "journeyMs": 1973.518458,
+    "memberReads": [
+      {
+        "keys": 1,
+        "bytes": 427,
+        "rankOnly": true
+      },
+      {
+        "keys": 1,
+        "bytes": 416,
+        "rankOnly": true
+      },
+      {
+        "keys": 1,
+        "bytes": 480,
+        "rankOnly": false
+      },
+      {
+        "keys": 2,
+        "bytes": 584,
+        "rankOnly": true
+      },
+      {
+        "keys": 2,
+        "bytes": 573,
+        "rankOnly": true
+      },
+      {
+        "keys": 2,
+        "bytes": 637,
+        "rankOnly": false
+      },
+      {
+        "keys": 2,
+        "bytes": 573,
+        "rankOnly": true
+      },
+      {
+        "keys": 2,
+        "bytes": 637,
+        "rankOnly": false
+      },
+      {
+        "keys": 2,
+        "bytes": 584,
+        "rankOnly": true
+      },
+      {
+        "keys": 1,
+        "bytes": 416,
+        "rankOnly": true
+      },
+      {
+        "keys": 1,
+        "bytes": 416,
+        "rankOnly": true
+      },
+      {
+        "keys": 2,
+        "bytes": 573,
+        "rankOnly": true
+      },
+      {
+        "keys": 2,
+        "bytes": 637,
+        "rankOnly": false
+      }
+    ]
+  },
+  "pageErrors": []
+}
