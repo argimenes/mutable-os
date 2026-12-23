@@ -20,6 +20,22 @@ const eligible = row => row.targetEntityGuid && row.profile===1 && row.type==='c
 const match = (wording,key,exact) => exact ? wording===key : wording.includes(key);
 const size = value => Buffer.byteLength(JSON.stringify(value));
 const elapsed = start => performance.now()-start;
+// Optional separate memory-sampling run, because collecting whole-process
+// heap values inside every physical page alters the latency measurement.
+const sampleHeap = process.env.CLT_HEAP_SAMPLES==='1';
+function heapObservation() {
+  const start=sampleHeap?process.memoryUsage().heapUsed:0;
+  let max=start;
+  let samples=0;
+  return {
+    sample(){if(sampleHeap){max=Math.max(max,process.memoryUsage().heapUsed);samples++;}},
+    finish(){
+      if(!sampleHeap)return undefined;
+      const end=process.memoryUsage().heapUsed;
+      return {startHeapBytes:start,maxSampledHeapBytes:Math.max(max,end),endHeapBytes:end,samples:samples+2};
+    },
+  };
+}
 const queries = [
   ['the emperor',true],['é',true],['fff',true],['never appears',true],
   ['the emperor',false],['emper',false],['raw only',false],['meter%_',false],['ffi',false],['ος',true],['a',false],
@@ -29,7 +45,7 @@ const queries = [
  * between queries. Only the oracle's matched addresses survive this stage. */
 function direct(db, query, exact) {
   const start=performance.now(), reader=headerReader(db), read=readPages(db), work=counters();
-  const matches=[],key=normalize(query);
+  const matches=[],key=normalize(query), heap=heapObservation();
   let after, rows, visited=0, omissions=0, maxBatchMs=0, batches=0;
   do {
     const batchStart=performance.now();
@@ -42,8 +58,9 @@ function direct(db, query, exact) {
         matches.push({doc:row.document,property:row.property,id:row.targetEntityGuid});
     }
     maxBatchMs=Math.max(maxBatchMs,elapsed(batchStart));
+    heap.sample();
   } while(rows.length===headerLimit);
-  return {matches, visited, omissions, batches, maxBatchMs, ...work, ms:elapsed(start)};
+  return {matches, visited, omissions, batches, maxBatchMs, ...work, ms:elapsed(start),heap:heap.finish()};
 }
 
 /** Materialise the narrower proposed variant. Head columns record the complete
@@ -88,7 +105,7 @@ function publishOwner(db, owner, differential=false) {
  * members. Contains evaluates every physical candidate row before advancing;
  * no LIMIT-after-filter scan. An owner known pending is withheld on admission. */
 function projected(db, query, exact, pending = new Set(), afterBatch = () => {}) {
-  const start=performance.now(), matches=[], key=normalize(query);
+  const start=performance.now(), matches=[], key=normalize(query),heap=heapObservation();
   const joinSql=' FROM ProbeLinkedExtent x JOIN NativeStandoffProperty p ON p.document=x.document AND p.property=x.property JOIN NativeStandoffSource h ON h.document=x.document ';
   const selected='SELECT x.document AS doc,x.property,p.targetEntityGuid AS id,h.generation,h.linkedProfile';
   const sql=exact ? selected+joinSql+'WHERE x.wordingKey=? AND (x.document,x.property)>(?,?) ORDER BY x.document,x.property LIMIT ?'
@@ -104,9 +121,10 @@ function projected(db, query, exact, pending = new Set(), afterBatch = () => {})
     }
     if(rows.length) {owner=rows.at(-1).doc;property=rows.at(-1).property;}
     maxBatchMs=Math.max(maxBatchMs,elapsed(batchStart));
+    heap.sample();
     afterBatch({batches,visited});
   } while(rows.length===headerLimit);
-  return {matches,visited,batches,maxBatchMs,ms:elapsed(start),plan:db.prepare('EXPLAIN QUERY PLAN '+sql).all(key,'','',headerLimit).map(row=>row.detail)};
+  return {matches,visited,batches,maxBatchMs,ms:elapsed(start),heap:heap.finish(),plan:db.prepare('EXPLAIN QUERY PLAN '+sql).all(key,'','',headerLimit).map(row=>row.detail)};
 }
 
 /** Bound coverage enumeration separately from matching. This design probe
@@ -127,19 +145,20 @@ function coverage(db,pending=new Set()) {
  * at most two actual 160-scalar examples for each visible active Entity.
  * Matched occurrence addresses reside only in the disposable oracle arrays. */
 function assemble(db,matches,sort='name',direction='asc') {
-  const start=performance.now(),groups=new Map();
+  const start=performance.now(),groups=new Map(),heap=heapObservation();
   for(const row of matches){
     let group=groups.get(row.id);
     if(!group){group={count:0,examples:[]};groups.set(row.id,group);}
     group.count++;
     if(group.examples.length<2)group.examples.push(row);
   }
+  heap.sample();
   const groupingMs=elapsed(start),rankStart=performance.now(),ranks=[];
   const ids=[...groups.keys()], request={term:'',field:'name',match:'contains',sort,direction,connection:'probe',limit:100,rankOnly:true};
   let consistency,unresolved=0,partitions=0,rankBytes=0;
   for(let i=0;i<ids.length||i===0;i+=100){
     const page=canonicalEntityPage(db,{...request,members:ids.slice(i,i+100),consistency});
-    consistency=page.consistency;unresolved+=page.unresolved;partitions++;ranks.push(...page.ranks);rankBytes+=size(page);
+    consistency=page.consistency;unresolved+=page.unresolved;partitions++;ranks.push(...page.ranks);rankBytes+=size(page);heap.sample();
   }
   const sqlRankMs=elapsed(rankStart),mergeStart=performance.now(),sign=direction==='asc'?1:-1;
   const compare=(a,b)=>Buffer.compare(Buffer.from(a),Buffer.from(b));
@@ -161,9 +180,10 @@ function assemble(db,matches,sort='name',direction='asc') {
       examples.push({id,owner:row.document,path:row.path,generation:row.generation,root:row.root,block:row.block,property:row.property,segment:segment.get(row.document,row.property).segment,start:row.startGap,end:row.endGap,wording:preview,clipped:row.endGap-row.startGap>160});
     }
   }
+  heap.sample();
   const activeOccurrences=ranks.reduce((sum,rank)=>sum+groups.get(rank.id).count,0);
   const output={activeOccurrences,entities:ranks.length,unresolved,ordered:ranks.map(r=>r.id),visible:page.rows,examples};
-  return {output,groupingMs,sqlRankMs,mergeMs,summaryMs,exampleMs:elapsed(exampleStart),partitions,rankBytes,visibleBytes:size({rows:page.rows,examples}),groupAddressBytes:size([...groups]),rankStateBytes:size(ranks),oracleAddressBytes:size(matches),examplePageReads:work.pageReads,examplePageBytes:work.pageBytes,totalMs:elapsed(start)};
+  return {output,groupingMs,sqlRankMs,mergeMs,summaryMs,exampleMs:elapsed(exampleStart),partitions,rankBytes,visibleBytes:size({rows:page.rows,examples}),groupAddressBytes:size([...groups]),rankStateBytes:size(ranks),oracleAddressBytes:size(matches),examplePageReads:work.pageReads,examplePageBytes:work.pageBytes,totalMs:elapsed(start),heap:heap.finish()};
 }
 
 /** Seed a canonical Graph independently of native authored reference identity.
@@ -180,13 +200,21 @@ function seedGraph(db) {
 }
 
 const root=mkdtempSync(join(tmpdir(),'clt-comparable-'));
-const evidence={environment:{node:process.version,arch:process.arch,os:release(),cpu:cpus()[0].model,memoryBytes:totalmem()},workloads:[]};
+const evidence={sampleHeap,environment:{node:process.version,arch:process.arch,os:release(),cpu:cpus()[0].model,memoryBytes:totalmem()},workloads:[]};
 try {
   for(const count of [2101,25000]){
     const filename=join(root,`${count}.db`),db=new Database(filename);
     try {
       db.pragma('journal_mode=WAL');db.pragma('synchronous=FULL');migrate(db,'mutable',{fresh:true});
       const {oracle,omissions}=fixture(db,count);seedGraph(db);
+      // SQLite literal predicate must agree with whole-string JS matching even
+      // after an embedded source NUL, and with normalized Unicode contents.
+      const compareLiteral=db.prepare('SELECT instr(?,?)>0 AS contains, ? = ? COLLATE BINARY AS exact');
+      for(const [word,query] of [['a\0b','b'],['a\0b','ab'],['e\u0301','é'],['ΟΣ','ος'],['𐀀','𐀀']]){
+        const x=normalize(word),y=normalize(query),actual=compareLiteral.get(x,y,x,y);
+        assert.equal(Boolean(actual.contains),x.includes(y));
+        assert.equal(Boolean(actual.exact),x===y);
+      }
       const sourceOracle=new Map(oracle.map(row=>[`${row.doc}\0${row.property}`,row]));
       db.pragma('wal_checkpoint(TRUNCATE)');const baselineBytes=bytes(db);
       const owners=db.prepare('SELECT document FROM NativeStandoffSource ORDER BY document').all().map(row=>row.document);
@@ -281,7 +309,7 @@ try {
       db.transaction(()=>{db.prepare('UPDATE NativeStandoffSource SET generation=? WHERE document=?').run('replacement-generation',ordinary);wholeGeneration=publishOwner(db,ordinary);})();
       wholeGeneration.atomicPublicationMs=elapsed(replaceStart);wholeGeneration.walBytes=statSync(filename+'-wal').size;
       assert.deepEqual(independentIds(projected(db,'z',false).matches),independentIds(direct(db,'z',false).matches));
-      evidence.workloads.push({count,baselineBytes,addedBytes,storage,buildMs,buildWalBytes,buildRows:build.reduce((sum,row)=>sum+row.inserted,0),buildPageReads:build.reduce((sum,row)=>sum+row.pageReads,0),buildPageBytes:build.reduce((sum,row)=>sum+row.pageBytes,0),coverage:cov,results,incremental:{...incremental,atomicPublicationMs,incrementalWalBytes,pendingWithheld:prior.length-whilePending.length,rollbackPreserved:true},shortEdit,wholeGeneration,cancelledVisited,graphStampRefused:true,globalOrderComparisons:4});
+      evidence.workloads.push({count,baselineBytes,addedBytes,storage,buildMs,buildWalBytes,buildRows:build.reduce((sum,row)=>sum+row.inserted,0),buildPageReads:build.reduce((sum,row)=>sum+row.pageReads,0),buildPageBytes:build.reduce((sum,row)=>sum+row.pageBytes,0),coverage:cov,results,incremental:{...incremental,atomicPublicationMs,incrementalWalBytes,pendingWithheld:prior.length-whilePending.length,rollbackPreserved:true},shortEdit,wholeGeneration,cancelledVisited,graphStampRefused:true,globalOrderComparisons:4,unicodeSqlControls:5});
       evidence.sqlite=db.prepare('SELECT sqlite_version() AS version').get().version;
     }finally{db.close();}
   }

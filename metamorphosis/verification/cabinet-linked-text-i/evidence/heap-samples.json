@@ -1,0 +1,644 @@
+{
+  "environment": {
+    "node": "v22.12.0",
+    "arch": "arm64",
+    "os": "27.2.0",
+    "cpu": "Apple M1",
+    "memoryBytes": 8589934592
+  },
+  "sqlite": "3.50.4",
+  "sampleHeap": true,
+  "interpretation": "whole-process V8 heapUsed point samples; not allocation totals, retained feature state, or true peaks; latency measurements come from the separate non-sampling run",
+  "workloads": [
+    {
+      "count": 2101,
+      "unicodeSqlControls": 5,
+      "cancelledVisited": 256,
+      "results": [
+        {
+          "query": "the emperor",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 18211912,
+            "maxSampledHeapBytes": 24913000,
+            "endHeapBytes": 18966656,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 18971784,
+            "maxSampledHeapBytes": 19184080,
+            "endHeapBytes": 19184080,
+            "samples": 5
+          },
+          "scanStages": {
+            "startHeapBytes": 19374048,
+            "maxSampledHeapBytes": 20383912,
+            "endHeapBytes": 20383912,
+            "samples": 8
+          },
+          "projectionStages": {
+            "startHeapBytes": 20384680,
+            "maxSampledHeapBytes": 21362624,
+            "endHeapBytes": 21362624,
+            "samples": 8
+          }
+        },
+        {
+          "query": "é",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 24333328,
+            "maxSampledHeapBytes": 25378616,
+            "endHeapBytes": 25378616,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 25379448,
+            "maxSampledHeapBytes": 25452936,
+            "endHeapBytes": 25452936,
+            "samples": 3
+          },
+          "scanStages": {
+            "startHeapBytes": 25509400,
+            "maxSampledHeapBytes": 25646864,
+            "endHeapBytes": 16902208,
+            "samples": 6
+          },
+          "projectionStages": {
+            "startHeapBytes": 16903256,
+            "maxSampledHeapBytes": 17392368,
+            "endHeapBytes": 17392368,
+            "samples": 6
+          }
+        },
+        {
+          "query": "fff",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 18156528,
+            "maxSampledHeapBytes": 25828640,
+            "endHeapBytes": 18711400,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 18712248,
+            "maxSampledHeapBytes": 18714160,
+            "endHeapBytes": 18714160,
+            "samples": 3
+          },
+          "scanStages": {
+            "startHeapBytes": 18717480,
+            "maxSampledHeapBytes": 18740544,
+            "endHeapBytes": 18740544,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 18741328,
+            "maxSampledHeapBytes": 18763920,
+            "endHeapBytes": 18763920,
+            "samples": 5
+          }
+        },
+        {
+          "query": "never appears",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 19277472,
+            "maxSampledHeapBytes": 25908480,
+            "endHeapBytes": 19507544,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 19508400,
+            "maxSampledHeapBytes": 19510256,
+            "endHeapBytes": 19510256,
+            "samples": 3
+          },
+          "scanStages": {
+            "startHeapBytes": 19513512,
+            "maxSampledHeapBytes": 19536104,
+            "endHeapBytes": 19536104,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 19536888,
+            "maxSampledHeapBytes": 19559480,
+            "endHeapBytes": 19559480,
+            "samples": 5
+          }
+        },
+        {
+          "query": "the emperor",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 19984792,
+            "maxSampledHeapBytes": 25997064,
+            "endHeapBytes": 20639336,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 20640192,
+            "maxSampledHeapBytes": 22099912,
+            "endHeapBytes": 22099912,
+            "samples": 18
+          },
+          "scanStages": {
+            "startHeapBytes": 22244400,
+            "maxSampledHeapBytes": 23188136,
+            "endHeapBytes": 23188136,
+            "samples": 8
+          },
+          "projectionStages": {
+            "startHeapBytes": 23188920,
+            "maxSampledHeapBytes": 24134632,
+            "endHeapBytes": 24134632,
+            "samples": 8
+          }
+        },
+        {
+          "query": "emper",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 19118688,
+            "maxSampledHeapBytes": 26177624,
+            "endHeapBytes": 19694216,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 19695064,
+            "maxSampledHeapBytes": 21155112,
+            "endHeapBytes": 21155112,
+            "samples": 18
+          },
+          "scanStages": {
+            "startHeapBytes": 21299592,
+            "maxSampledHeapBytes": 22287736,
+            "endHeapBytes": 22287736,
+            "samples": 8
+          },
+          "projectionStages": {
+            "startHeapBytes": 22288520,
+            "maxSampledHeapBytes": 23251232,
+            "endHeapBytes": 23251232,
+            "samples": 8
+          }
+        },
+        {
+          "query": "raw only",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 18055800,
+            "maxSampledHeapBytes": 26725680,
+            "endHeapBytes": 18573296,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 18574144,
+            "maxSampledHeapBytes": 20006752,
+            "endHeapBytes": 20006752,
+            "samples": 18
+          },
+          "scanStages": {
+            "startHeapBytes": 20009984,
+            "maxSampledHeapBytes": 20032576,
+            "endHeapBytes": 20032576,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 20033360,
+            "maxSampledHeapBytes": 20055952,
+            "endHeapBytes": 20055952,
+            "samples": 5
+          }
+        },
+        {
+          "query": "meter%_",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 31100320,
+            "maxSampledHeapBytes": 36076832,
+            "endHeapBytes": 22005952,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 22006800,
+            "maxSampledHeapBytes": 23445776,
+            "endHeapBytes": 23445776,
+            "samples": 18
+          },
+          "scanStages": {
+            "startHeapBytes": 23484976,
+            "maxSampledHeapBytes": 23872168,
+            "endHeapBytes": 23872168,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 23872952,
+            "maxSampledHeapBytes": 24261688,
+            "endHeapBytes": 24261688,
+            "samples": 5
+          }
+        },
+        {
+          "query": "ffi",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 17993944,
+            "maxSampledHeapBytes": 27400688,
+            "endHeapBytes": 27400688,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 27401536,
+            "maxSampledHeapBytes": 28839880,
+            "endHeapBytes": 28839880,
+            "samples": 18
+          },
+          "scanStages": {
+            "startHeapBytes": 28871016,
+            "maxSampledHeapBytes": 29226536,
+            "endHeapBytes": 29226536,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 29227320,
+            "maxSampledHeapBytes": 29583336,
+            "endHeapBytes": 29583336,
+            "samples": 5
+          }
+        },
+        {
+          "query": "ος",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 22345656,
+            "maxSampledHeapBytes": 31733944,
+            "endHeapBytes": 31733944,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 31734704,
+            "maxSampledHeapBytes": 31791960,
+            "endHeapBytes": 31791960,
+            "samples": 3
+          },
+          "scanStages": {
+            "startHeapBytes": 31840560,
+            "maxSampledHeapBytes": 32260576,
+            "endHeapBytes": 32260576,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 32261360,
+            "maxSampledHeapBytes": 32679072,
+            "endHeapBytes": 32679072,
+            "samples": 5
+          }
+        },
+        {
+          "query": "a",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 26073928,
+            "maxSampledHeapBytes": 35624288,
+            "endHeapBytes": 35624288,
+            "samples": 19
+          },
+          "projection": {
+            "startHeapBytes": 35625048,
+            "maxSampledHeapBytes": 36314888,
+            "endHeapBytes": 19113968,
+            "samples": 18
+          },
+          "scanStages": {
+            "startHeapBytes": 19695336,
+            "maxSampledHeapBytes": 22057904,
+            "endHeapBytes": 22057904,
+            "samples": 13
+          },
+          "projectionStages": {
+            "startHeapBytes": 22058688,
+            "maxSampledHeapBytes": 24445352,
+            "endHeapBytes": 24445352,
+            "samples": 13
+          }
+        }
+      ]
+    },
+    {
+      "count": 25000,
+      "unicodeSqlControls": 5,
+      "cancelledVisited": 256,
+      "results": [
+        {
+          "query": "the emperor",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 32731752,
+            "maxSampledHeapBytes": 47968032,
+            "endHeapBytes": 36649904,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 36650760,
+            "maxSampledHeapBytes": 39076088,
+            "endHeapBytes": 39076088,
+            "samples": 32
+          },
+          "scanStages": {
+            "startHeapBytes": 40776632,
+            "maxSampledHeapBytes": 44219968,
+            "endHeapBytes": 44219968,
+            "samples": 14
+          },
+          "projectionStages": {
+            "startHeapBytes": 44220752,
+            "maxSampledHeapBytes": 47665336,
+            "endHeapBytes": 47665336,
+            "samples": 14
+          }
+        },
+        {
+          "query": "é",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 41332136,
+            "maxSampledHeapBytes": 51007416,
+            "endHeapBytes": 44190280,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 44191128,
+            "maxSampledHeapBytes": 45270840,
+            "endHeapBytes": 45270840,
+            "samples": 13
+          },
+          "scanStages": {
+            "startHeapBytes": 45881312,
+            "maxSampledHeapBytes": 48813072,
+            "endHeapBytes": 48813072,
+            "samples": 14
+          },
+          "projectionStages": {
+            "startHeapBytes": 48813856,
+            "maxSampledHeapBytes": 50876064,
+            "endHeapBytes": 35633632,
+            "samples": 14
+          }
+        },
+        {
+          "query": "fff",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 39855592,
+            "maxSampledHeapBytes": 52547576,
+            "endHeapBytes": 42319184,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 42319944,
+            "maxSampledHeapBytes": 42320960,
+            "endHeapBytes": 42320960,
+            "samples": 3
+          },
+          "scanStages": {
+            "startHeapBytes": 42324184,
+            "maxSampledHeapBytes": 42346776,
+            "endHeapBytes": 42346776,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 42347560,
+            "maxSampledHeapBytes": 42370152,
+            "endHeapBytes": 42370152,
+            "samples": 5
+          }
+        },
+        {
+          "query": "never appears",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 45399448,
+            "maxSampledHeapBytes": 52738952,
+            "endHeapBytes": 47628984,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 47629752,
+            "maxSampledHeapBytes": 47630768,
+            "endHeapBytes": 47630768,
+            "samples": 3
+          },
+          "scanStages": {
+            "startHeapBytes": 47633992,
+            "maxSampledHeapBytes": 47656592,
+            "endHeapBytes": 47656592,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 47657376,
+            "maxSampledHeapBytes": 47679968,
+            "endHeapBytes": 47679968,
+            "samples": 5
+          }
+        },
+        {
+          "query": "the emperor",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 51651136,
+            "maxSampledHeapBytes": 52626472,
+            "endHeapBytes": 39364720,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 39365488,
+            "maxSampledHeapBytes": 52677608,
+            "endHeapBytes": 39913528,
+            "samples": 182
+          },
+          "scanStages": {
+            "startHeapBytes": 41614544,
+            "maxSampledHeapBytes": 45071544,
+            "endHeapBytes": 45071544,
+            "samples": 14
+          },
+          "projectionStages": {
+            "startHeapBytes": 45072328,
+            "maxSampledHeapBytes": 48518576,
+            "endHeapBytes": 48518576,
+            "samples": 14
+          }
+        },
+        {
+          "query": "emper",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 54541824,
+            "maxSampledHeapBytes": 55826184,
+            "endHeapBytes": 42568736,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 42569496,
+            "maxSampledHeapBytes": 55891920,
+            "endHeapBytes": 43118192,
+            "samples": 182
+          },
+          "scanStages": {
+            "startHeapBytes": 44819112,
+            "maxSampledHeapBytes": 48267312,
+            "endHeapBytes": 48267312,
+            "samples": 14
+          },
+          "projectionStages": {
+            "startHeapBytes": 48268096,
+            "maxSampledHeapBytes": 51713392,
+            "endHeapBytes": 51713392,
+            "samples": 14
+          }
+        },
+        {
+          "query": "raw only",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 56815432,
+            "maxSampledHeapBytes": 59004784,
+            "endHeapBytes": 43428624,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 43429384,
+            "maxSampledHeapBytes": 58102144,
+            "endHeapBytes": 43048344,
+            "samples": 182
+          },
+          "scanStages": {
+            "startHeapBytes": 43051544,
+            "maxSampledHeapBytes": 43074136,
+            "endHeapBytes": 43074136,
+            "samples": 5
+          },
+          "projectionStages": {
+            "startHeapBytes": 43074920,
+            "maxSampledHeapBytes": 43097512,
+            "endHeapBytes": 43097512,
+            "samples": 5
+          }
+        },
+        {
+          "query": "meter%_",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 45974608,
+            "maxSampledHeapBytes": 59028152,
+            "endHeapBytes": 48967568,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 48968328,
+            "maxSampledHeapBytes": 58399360,
+            "endHeapBytes": 48791176,
+            "samples": 182
+          },
+          "scanStages": {
+            "startHeapBytes": 49193272,
+            "maxSampledHeapBytes": 51542032,
+            "endHeapBytes": 51542032,
+            "samples": 13
+          },
+          "projectionStages": {
+            "startHeapBytes": 51542816,
+            "maxSampledHeapBytes": 53987744,
+            "endHeapBytes": 53987744,
+            "samples": 13
+          }
+        },
+        {
+          "query": "ffi",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 57563888,
+            "maxSampledHeapBytes": 59849424,
+            "endHeapBytes": 44578656,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 44579416,
+            "maxSampledHeapBytes": 59207832,
+            "endHeapBytes": 44394800,
+            "samples": 182
+          },
+          "scanStages": {
+            "startHeapBytes": 44700992,
+            "maxSampledHeapBytes": 46640904,
+            "endHeapBytes": 46640904,
+            "samples": 11
+          },
+          "projectionStages": {
+            "startHeapBytes": 46641688,
+            "maxSampledHeapBytes": 48664688,
+            "endHeapBytes": 48664688,
+            "samples": 11
+          }
+        },
+        {
+          "query": "ος",
+          "exact": true,
+          "scan": {
+            "startHeapBytes": 52610376,
+            "maxSampledHeapBytes": 60695056,
+            "endHeapBytes": 55546488,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 55547248,
+            "maxSampledHeapBytes": 56206752,
+            "endHeapBytes": 56206752,
+            "samples": 11
+          },
+          "scanStages": {
+            "startHeapBytes": 56720872,
+            "maxSampledHeapBytes": 59445424,
+            "endHeapBytes": 59445424,
+            "samples": 13
+          },
+          "projectionStages": {
+            "startHeapBytes": 59446208,
+            "maxSampledHeapBytes": 60343048,
+            "endHeapBytes": 46144544,
+            "samples": 13
+          }
+        },
+        {
+          "query": "a",
+          "exact": false,
+          "scan": {
+            "startHeapBytes": 55114192,
+            "maxSampledHeapBytes": 63779744,
+            "endHeapBytes": 63779744,
+            "samples": 198
+          },
+          "projection": {
+            "startHeapBytes": 63780592,
+            "maxSampledHeapBytes": 64468096,
+            "endHeapBytes": 53307816,
+            "samples": 182
+          },
+          "scanStages": {
+            "startHeapBytes": 60094784,
+            "maxSampledHeapBytes": 64796184,
+            "endHeapBytes": 64796184,
+            "samples": 14
+          },
+          "projectionStages": {
+            "startHeapBytes": 64796896,
+            "maxSampledHeapBytes": 66492424,
+            "endHeapBytes": 54437328,
+            "samples": 14
+          }
+        }
+      ]
+    }
+  ]
+}
