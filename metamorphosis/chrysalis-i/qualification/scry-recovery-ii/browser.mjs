@@ -211,7 +211,7 @@ try {
         memberReads.push({ keys: body.query.canonical.members.length, bytes: Buffer.byteLength(request.postData() ?? ''), rankOnly: Boolean(body.query.canonical.rankOnly), consent: Boolean(body.query.canonical.consent), sort: body.query.canonical.orderBy, direction: body.query.canonical.direction });
     }
   });
-  let creation, consentGate, inlineSearchGate, partialSearchTerm, failSearch = false;
+  let creation, consentGate, inlineSearchGate, partialSearchTerm, beforeObservedCreation, failSearch = false;
   await page.route('**/file', async route => {
     const request = route.request();
     if (request.method() !== 'POST') return route.continue();
@@ -242,6 +242,19 @@ try {
       gate.entered();
       await new Promise(resolve => { gate.release = resolve; });
       return route.fulfill({response}).catch(()=>undefined);
+    }
+    // Inject one authentic, independently attributed canonical write after
+    // the Inline observation, before its original write reaches the owner.
+    if (body.op === 'knowledge-write' && beforeObservedCreation && body.change?.zeroObservation) {
+      const intervene = beforeObservedCreation;
+      beforeObservedCreation = undefined;
+      const change = { id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null,
+        fields: { name: intervene.name } };
+      const response = await route.fetch({ postData: { ...body, change } });
+      assert.ok(response.ok(), await response.text());
+      intervene.record = await response.json();
+      intervene.originalId = body.change.id;
+      return route.continue();
     }
     if (body.op === 'knowledge-write' && creation) {
       const response = await route.fetch();
@@ -483,7 +496,10 @@ try {
     await pair('the donor','[[');
     await inline.getByText('0 matching Entities',{exact:true}).waitFor();
     const beforeCreate=writes();
+    const nonmatching = process.env.SI_WITNESS === '1' ? {name:'Independent canonical change'} : undefined;
+    beforeObservedCreation = nonmatching;
     await enterWithRetry('0 matching Entities');
+    if(nonmatching)assert.ok(nonmatching.record?.id);
     assert.equal(writes(),beforeCreate+1);assert.equal(await nativeText(),completed);
     const pendingRead={term:'Leonardo',entered:undefined,release:undefined};
     const readArrival=new Promise(resolve=>{pendingRead.entered=resolve;});
@@ -635,6 +651,22 @@ try {
     await inline.getByText(/0 matching Entities.*Partial coverage/).waitFor();
     await page.keyboard.press('Enter');assert.equal(writes(),navWrites);
     await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    let changedZero;
+    if(process.env.SI_WITNESS==='1'){
+      await pair('the recipient','((');
+      await inline.getByText('0 matching Entities',{exact:true}).waitFor();
+      changedZero={name:'the recipient'};beforeObservedCreation=changedZero;
+      await page.keyboard.press('Enter');
+      await inline.getByText('Entity matches changed. Choose the current result.',{exact:true}).waitFor();
+      const nominee=inline.locator('.inline-scry-results button[aria-pressed="true"]');
+      await nominee.filter({hasText:'the recipient'}).waitFor();
+      const actual=new Database(join(cabinet,'.mutable','mutable.db'));
+      try{assert.equal(actual.prepare('SELECT count(*) FROM Entity WHERE guid=?').pluck().get(changedZero.originalId),0);}
+      finally{actual.close();}
+      assert.equal(await nativeText(),completed);
+      await page.keyboard.press('Enter');await inline.waitFor({state:'hidden'});
+      assert.equal(await nativeText(),completed);
+    }
     // Actual canonical rename between displayed nomination and explicit action.
     await pair('the reader','[[');
     await inline.locator('.inline-scry-results button[aria-pressed="true"]').waitFor();
@@ -648,7 +680,7 @@ try {
     await page.keyboard.press('Enter');await inline.waitFor({state:'hidden'});
     assert.equal(await nativeText(),completed.replace('the reader','Leonardo Renamed'));
     await button('Undo',flint).click();assert.equal(await nativeText(),completed);
-    results.inline={closedWork,activeWork,freshWordSuffixEmpty:true,actualImeNoInvocation:true,physicalPendingMismatch:true,physicalCtrlPaging:true,pendingPlainEnterRefused:true,failedAndPartialZeroRefused:true,squareNameDriftRequiresFresh:true,retries,activeRebaseUndoRedo:true,invalidatedSelection,stableSelection,closedElapsed,activeElapsed,unrelated:Number(process.env.IEL_UNRELATED??0),nativePasteNoInvocation:true,pendingSaved:true,receiptRecovery:true,wordCharacterMotion:true,literalClose:true,physicalPendingEscape:true,positiveSquare:true,positiveRound:true,zeroEnter:true,forceEnter:true,cancelNative:true,actualGraphWrites:writes(),fieldReads};
+    results.inline={...(nonmatching&&{nonmatchingCanonicalCreation:true,matchingCreationRefused:!!changedZero?.record}),closedWork,activeWork,freshWordSuffixEmpty:true,actualImeNoInvocation:true,physicalPendingMismatch:true,physicalCtrlPaging:true,pendingPlainEnterRefused:true,failedAndPartialZeroRefused:true,squareNameDriftRequiresFresh:true,retries,activeRebaseUndoRedo:true,invalidatedSelection,stableSelection,closedElapsed,activeElapsed,unrelated:Number(process.env.IEL_UNRELATED??0),nativePasteNoInvocation:true,pendingSaved:true,receiptRecovery:true,wordCharacterMotion:true,literalClose:true,physicalPendingEscape:true,positiveSquare:true,positiveRound:true,zeroEnter:true,forceEnter:true,cancelNative:true,actualGraphWrites:writes(),fieldReads};
     }
   }
   if (run === 'b') {

@@ -21,6 +21,8 @@ export interface ScryCreationRequest {
   /** Independently authored plain canonical fields, captured once. */
   readonly name: string;
   readonly description?: string;
+  /** Original complete-zero predicate evidence, present only for observed Inline creation. */
+  readonly zeroObservation?: { readonly term: string; readonly proof: string };
 }
 export interface ScryEntityCreator {
   /** Resolve the durable Cabinet of the pinned acquisition before submission. */

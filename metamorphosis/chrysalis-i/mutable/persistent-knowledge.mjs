@@ -287,7 +287,8 @@ export function createCabinetKnowledgeAccess(
         const participation = readParticipation();
         return invoke('knowledge-write', {
           participation, origin: condition.origin ?? participation,
-          change: { id, fields, operationId: condition.operationId, expected: condition.expected },
+          change: { id, fields, operationId: condition.operationId, expected: condition.expected,
+            ...(condition.zeroObservation !== undefined && { zeroObservation: condition.zeroObservation }) },
         });
       },
     };

@@ -295,7 +295,11 @@ export function bindInlineEntityLinking(
           access.knowledge.observe(event => {
             if (event.kind !== 'entities' || active !== session) return;
             if (session.createdId === event.id) { session.request?.abort(); session.page = undefined; session.nominee = undefined; render(session); return; }
-            invalidate(session); refreshQuery(session, true);
+            // A commit notice is a change signal, not a determination that
+            // the current explicit selection or complete-zero intent changed.
+            // An outstanding initial page can be reacquired; admitted pages
+            // are checked by the actual owner on the next authorial gesture.
+            if (!session.page && !session.busy) refreshQuery(session, true);
           }, access.signal);
         }).catch(error => { if (active === session) { session.status = String(error.message ?? error); render(session); } });
       },
@@ -384,7 +388,7 @@ export function bindInlineEntityLinking(
     invalidate(session); session.nominee = record; render(session);
   }
   function zero(session: ActiveInline) {
-    return session.page?.total === 0 && session.page.unresolved === 0 && !!session.page.consistency && !session.page.rows.length;
+    return session.page?.total === 0 && session.page.unresolved === 0 && !!session.page.consistency && !!session.page.zeroObservation && !session.page.rows.length;
   }
   /** Move a single ACMS edge in native scalar gaps, applying the chosen existing word or grapheme segmentation. Logical motion never writes Text. */
   function moveEdge(session: ActiveInline, edge: 'start' | 'end', direction: 'previous' | 'next') {
@@ -414,28 +418,39 @@ export function bindInlineEntityLinking(
   }
   function toggleUnit(session: ActiveInline) { session.unit = session.unit === 'word' ? 'grapheme' : 'word'; render(session); }
 
-  /** Existing canonical exact singleton/zero observation operation, scoped to
-   * this commission's approved current search intent (D2). */
-  async function checkObservation(session: ActiveInline, page: Page, target?: KnowledgeTarget) {
+  /** Reassess only this deliberately selected Entity in the current canonical
+   * predicate. D2 retains its exact reference read plus singleton consent.
+   * The owner returns today's preferred wording from the same rank snapshot. */
+  async function checkObservation(session: ActiveInline, page: Page, target: KnowledgeTarget) {
     const access = session.access!;
     const filter = canonicalScryQuery({ term: session.query, field: 'name-or-alias', match: 'contains', sort: 'name', direction: 'asc' });
-    const result = await access.knowledge.search('entities', {
+    const query = {
       ...filter, limit: 100, canonical: {
-        ...filter.canonical!, rankOnly: true, consent: true, consistency: page.consistency, members: target ? [target] : [],
+        ...filter.canonical!, rankOnly: true, consent: true as const, reassess: true as const, consistency: page.consistency, members: [target],
       }
-    }, access.signal);
-    if (session.page !== page || result.consistency !== page.consistency || result.unresolved !== 0 ||
-      result.total !== (target ? 1 : 0) || result.rows.length || result.ranks?.length !== (target ? 1 : 0) ||
-      (target && entityReferenceKey(result.ranks?.[0]?.target) !== entityReferenceKey(target)))
-      throw Object.assign(Error('Entity results changed. Retry search.'), { code: 'changed' });
+    };
+    const gesture = session.intent;
+    let result;
+    try { result = await access.knowledge.search('entities', query, access.signal); }
+    catch (error) {
+      if ((error as { code?: string })?.code !== 'changed' || session.intent !== gesture || session.page !== page) throw error;
+      requireSource(session);
+      result = await access.knowledge.search('entities', query, access.signal);
+    }
+    const rank = result.ranks?.[0];
+    if (session.page !== page || !result.consistency || result.unresolved !== 0 || result.total !== 1 ||
+        result.rows.length || result.ranks?.length !== 1 ||
+        entityReferenceKey(rank?.target) !== entityReferenceKey(target) || typeof rank?.name !== 'string')
+      throw Object.assign(Error('Entity matches changed. Choose the current result.'), { code: 'changed' });
+    return rank.name;
   }
-  /** Withdraw a known obsolete page without substituting a new intent or
-   * retrying a previous authorial gesture. The user explicitly retries. */
+  /** Refresh materially changed results for a new explicit gesture; preserve
+   * unrelated error reporting and never substitute another intended target. */
   function refuseObservation(session: ActiveInline, page: Page | undefined, error: unknown) {
     if (page && session.page === page && (error as { code?: string })?.code === 'changed') {
-      session.request?.abort(); session.page = undefined; session.nominee = undefined; invalidate(session);
-    }
-    session.status = String((error as Error).message ?? error);
+      refreshQuery(session, true);
+      session.notice = 'Entity matches changed. Choose the current result.';
+    } else session.status = String((error as Error).message ?? error);
     render(session);
   }
   /** Install one typed native reference using the same admitted Link or replacement-with-annotation owner. Returns the actual native receipt. */
@@ -454,6 +469,19 @@ export function bindInlineEntityLinking(
       return receipt;
     } finally { session.committing = false; }
   }
+  /** Reacquire an exact, in-flight selected-record read once when the Graph
+   * broker reports a concurrent change signal. The same intent/source must
+   * still own the gesture; ordinary errors and repeated changes propagate. */
+  async function readSelectedEntity(session: ActiveInline, target: KnowledgeTarget, gesture: object) {
+    const access = session.access!;
+    const selected = { id: target.id, cabinet: target.cabinet, target };
+    try { return await resolveAuthoringEntity(access.knowledge, selected, access.signal); }
+    catch (error) {
+      if ((error as { code?: string })?.code !== 'changed' || session.intent !== gesture) throw error;
+      requireSource(session);
+      return resolveAuthoringEntity(access.knowledge, selected, access.signal);
+    }
+  }
   /** Reserve explicit existing-Entity consent, then perform IEL-I's specifically approved exact and canonical observation checks. */
   async function selectEntity(session: ActiveInline) {
     const access = session.access, page = session.page, record = session.nominee;
@@ -462,16 +490,20 @@ export function bindInlineEntityLinking(
     session.busy = true; render(session);
     try {
       requireSource(session);
-      const current = await resolveAuthoringEntity(access.knowledge, { id: target.id, cabinet: target.cabinet, target }, access.signal);
+      const current = await readSelectedEntity(session, target, gesture);
       requireSource(session); if (session.intent !== gesture) return;
       if (session.variant === 'square' && current.name !== record.name) {
         refreshQuery(session, true);
         session.notice = 'Preferred wording changed. Confirm the current result.'; render(session); return;
       }
-      await checkObservation(session, page, target);
+      const preferredName = await checkObservation(session, page, target);
       requireSource(session); if (session.intent !== gesture) return;
-      installLink(session, target, session.variant === 'square' ? current.name : undefined);
-      report('Passage linked to ' + current.name); retire(session);
+      if (session.variant === 'square' && preferredName !== record.name) {
+        refreshQuery(session, true);
+        session.notice = 'Preferred wording changed. Confirm the current result.'; render(session); return;
+      }
+      installLink(session, target, session.variant === 'square' ? preferredName : undefined);
+      report('Passage linked to ' + preferredName); retire(session);
     } catch (error) { if (active === session) refuseObservation(session, page, error); }
     finally { session.busy = false; if (active === session) render(session); }
   }
@@ -487,10 +519,12 @@ export function bindInlineEntityLinking(
       const creator = access.borrowCreator();
       if (await creator.identify() !== cabinet) throw Error('Creator belongs to another Cabinet');
       requireSource(session); if (session.intent !== gesture) return;
-      if (!force) { if (!page) return; await checkObservation(session, page); requireSource(session); if (session.intent !== gesture) return; }
+      const zeroObservation = !force ? page?.zeroObservation : undefined;
+      if (!force && (!zeroObservation || session.page !== page || !zero(session))) return;
       const origin = creator.captureOrigin();
       if (!origin) throw Error('Creation participation unavailable');
-      const request: ScryCreationRequest = Object.freeze({ cabinet, id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null, origin, name });
+      const request: ScryCreationRequest = Object.freeze({ cabinet, id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null, origin, name,
+        ...(zeroObservation && { zeroObservation: Object.freeze({ term: session.query, proof: zeroObservation }) }) });
       session.createdId = request.id;
       const state = await access.recovery.submit(request, operation => creator.create(operation, access.signal));
       if (state.phase === 'confirmed' && active === session && session.intent === gesture) {

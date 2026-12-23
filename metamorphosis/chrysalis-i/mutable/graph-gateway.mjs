@@ -206,7 +206,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
             captureOrigin: entityWriter.captureOrigin,
             /** Require absence and the same durable Cabinet before dispatching one
              * immutable operation through the existing participation checks. */
-            async create({ cabinet, id, expected, operationId, origin, name, description }, admission) {
+            async create({ cabinet, id, expected, operationId, origin, name, description, zeroObservation }, admission) {
               if (expected !== null) throw Error('Entity creation requires expected absence');
               if (!origin) throw Error('Originating writer participation unavailable');
               if (cabinet !== await entityWriter.identify()) throw Error('Creation belongs to a different Cabinet');
@@ -215,7 +215,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
               admission?.throwIfAborted();
               scope.throwIfAborted();
               return entityWriter.write('entities', { id, name, ...(description !== undefined && { description }) },
-                { expected: null, operationId, origin });
+                { expected: null, operationId, origin, ...(zeroObservation !== undefined && { zeroObservation }) });
             },
           });
         }
@@ -299,6 +299,8 @@ export function createGraphGateway(transport, current, participationFrom, allowM
             if (canonical?.consent !== undefined && (canonical.consent !== true || family !== 'entities' ||
                 !canonical.rankOnly || !Array.isArray(canonical.members) || canonical.members.length > 1))
               throw Error('Consent observation requires at most one exact member');
+            if (canonical?.reassess !== undefined && (canonical.reassess !== true || canonical.consent !== true || canonical.members?.length !== 1))
+              throw Error('Reassessment requires explicit singleton consent');
             const page = structuredClone(query);
             return readShared({
               method: 'search', family, args: worker => [family, page, worker],

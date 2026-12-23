@@ -153,6 +153,8 @@ export interface KnowledgeQuery {
     /** Effective canonical sort dimension. Omission preserves the outer legacy family sort. */ orderBy?: 'name' | 'created';
     /** Direction of primary sort keys. Identity tie and unknown-date partition remain ascending. */ direction?: 'asc' | 'desc';
     /** Require a new owner observation for explicit consent, only for rank-only zero/one-member reads. */ consent?: true;
+    /** IEL singleton consent may reassess the same selected record at a newer domain revision. */
+    reassess?: true;
     /** Optional complete set of admitted local canonical member keys, before count and pagination. */
     members?: readonly KnowledgeTarget[];
     /** Host-issued cursor bound to this query, Graph connection and data revision. */
@@ -251,10 +253,12 @@ export interface KnowledgeReader {
     previous?: string;
     /** Number of constrained member identities without a current canonical Entity. */
     unresolved?: number;
-    /** Exact connection and SQL observation of a canonical page or member partition. */
+    /** Exact connection and Entity-search observation of a canonical page or member partition. */
     consistency?: string;
+    /** Owner-issued evidence of complete zero for the unrestricted Inline Name-or-alias Contains predicate. */
+    zeroObservation?: string;
     /** Complete sort keys of one bounded explicitly addressed rank partition. */
-    ranks?: readonly { readonly id: string; readonly target: KnowledgeTarget; readonly nameKey: string; readonly kind: string | null; /** Date-mode canonical insertion UTC, or null for unknown. */ readonly addedUtc?: string | null }[];
+    ranks?: readonly { readonly id: string; readonly target: KnowledgeTarget; readonly nameKey: string; readonly kind: string | null; /** Current preferred wording for explicit singleton reassessment only. */ readonly name?: string; /** Date-mode canonical insertion UTC, or null for unknown. */ readonly addedUtc?: string | null }[];
     /** Detached records included in this requested page. */
     rows: readonly KnowledgeRecord[];
   }>;
@@ -302,6 +306,8 @@ export interface EntityWriter {
     expected: number | null;
     /** Original interval supplied on an equivalent retry after Profile selection. */
     origin?: string;
+    /** Narrow observed-zero creation condition; checked inside the canonical write transaction. */
+    zeroObservation?: { readonly term: string; readonly proof: string };
   }): Promise<KnowledgeRecord>;
 }
 /** A role predicate belongs to its named incidence family and exact Cabinet Entity. */
