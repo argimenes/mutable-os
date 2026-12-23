@@ -1,0 +1,425 @@
+(node:45735) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:45811) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Cardex SQLite measurements {"baseline":{"searchMs":0.5376669999999422,"openMs":0.13900000000001,"saveMs":1.3759999999999764},"unrelatedEntities":10000,"searchMs":4.776957999999922,"openMs":0.38629199999991215,"saveMs":1.762958000000026,"affectedRecords":1}
+# Pivot dense fixture {"edges":3000,"summaryMs":9.660624999999982,"firstTwoPagesMs":13.429249999999683}
+# Subtest: additive migration preserves existing Entity values and identities
+ok 1 - additive migration preserves existing Entity values and identities
+  ---
+  duration_ms: 173.599792
+  ...
+# Subtest: atomic fields/aliases, Unicode semantics, inline Description and receipt retry remain local
+ok 2 - atomic fields/aliases, Unicode semantics, inline Description and receipt retry remain local
+  ---
+  duration_ms: 103.157042
+  ...
+# Subtest: revision guards cover Entity and independent alias changes
+ok 3 - revision guards cover Entity and independent alias changes
+  ---
+  duration_ms: 70.174542
+  ...
+# Subtest: invalid graph annotations, structural Description, duplicate aliases and budget fail before writes
+ok 4 - invalid graph annotations, structural Description, duplicate aliases and budget fail before writes
+  ---
+  duration_ms: 61.494375
+  ...
+# Subtest: soft deletion preserves dependencies, uses revisions and receipts, and restores without changing the canonical name
+ok 5 - soft deletion preserves dependencies, uses revisions and receipts, and restores without changing the canonical name
+  ---
+  duration_ms: 79.165625
+  ...
+# Subtest: bounded search pages and a single-record save with 10,000 unrelated Entities
+ok 6 - bounded search pages and a single-record save with 10,000 unrelated Entities
+  ---
+  duration_ms: 857.961708
+  ...
+# Subtest: plain Entity writers invalidate only replaced rich values
+ok 7 - plain Entity writers invalidate only replaced rich values
+  ---
+  duration_ms: 82.377834
+  ...
+# Subtest: local rich Description links and superscripts persist without global rows; bad annotations roll back
+ok 8 - local rich Description links and superscripts persist without global rows; bad annotations roll back
+  ---
+  duration_ms: 69.292875
+  ...
+# Subtest: logical counts, qualifying Documents, distinct Claims and self-relationships; global sort before paging
+ok 9 - logical counts, qualifying Documents, distinct Claims and self-relationships; global sort before paging
+  ---
+  duration_ms: 101.565
+  ...
+# Subtest: plain Description projection, AND filters, partial bulk conflicts, and stale pages stay usable
+ok 10 - plain Description projection, AND filters, partial bulk conflicts, and stale pages stay usable
+  ---
+  duration_ms: 61.155917
+  ...
+# Subtest: Cardex semantic actions reuse canonical Claim and Relationship writers
+ok 11 - Cardex semantic actions reuse canonical Claim and Relationship writers
+  ---
+  duration_ms: 77.601292
+  ...
+# Subtest: legacy UTF-16 source ranges convert to verified scalar boundaries without changing text
+ok 12 - legacy UTF-16 source ranges convert to verified scalar boundaries without changing text
+  ---
+  duration_ms: 63.0255
+  ...
+# Subtest: mention filtering searches the displayed excerpt rather than invisible distant Block text
+ok 13 - mention filtering searches the displayed excerpt rather than invisible distant Block text
+  ---
+  duration_ms: 56.143583
+  ...
+# Subtest: canonical Entity and authority lookups expose the saved Cardex image without extra mutations
+ok 14 - canonical Entity and authority lookups expose the saved Cardex image without extra mutations
+  ---
+  duration_ms: 61.19475
+  ...
+# Subtest: an exact Pivot synopsis shares CARDex counts, including a self-link only once
+ok 15 - an exact Pivot synopsis shares CARDex counts, including a self-link only once
+  ---
+  duration_ms: 60.895583
+  ...
+# Subtest: unlink requires an exact revision, preserves endpoints and respects dependent records and retry receipts
+ok 16 - unlink requires an exact revision, preserves endpoints and respects dependent records and retry receipts
+  ---
+  duration_ms: 61.671458
+  ...
+# Subtest: Traits count only authored Trait claims and unlinking a participant retains claim and qualifiers
+ok 17 - Traits count only authored Trait claims and unlinking a participant retains claim and qualifiers
+  ---
+  duration_ms: 59.926833
+  ...
+# Subtest: a highly connected Pivot anchor returns one synopsis and bounded disjoint relationship pages
+ok 18 - a highly connected Pivot anchor returns one synopsis and bounded disjoint relationship pages
+  ---
+  duration_ms: 180.021833
+  ...
+# (node:45813) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preview is read-only; import is atomic, audited, idempotent and preserves Document identity
+ok 19 - preview is read-only; import is atomic, audited, idempotent and preserves Document identity
+  ---
+  duration_ms: 128.242292
+  ...
+# Subtest: separate runs cannot duplicate an already-associated source
+ok 20 - separate runs cannot duplicate an already-associated source
+  ---
+  duration_ms: 67.793041
+  ...
+# Subtest: reconciliation retains canonical values and rich fields, imports selected aliases, rejects stale target
+ok 21 - reconciliation retains canonical values and rich fields, imports selected aliases, rejects stale target
+  ---
+  duration_ms: 76.328041
+  ...
+# Subtest: alias revisions fence the preview independently of Entity revision
+ok 22 - alias revisions fence the preview independently of Entity revision
+  ---
+  duration_ms: 63.436334
+  ...
+# Subtest: late failure rolls back Entity, aliases and association together
+ok 23 - late failure rolls back Entity, aliases and association together
+  ---
+  duration_ms: 67.378334
+  ...
+# Subtest: migration upgrades the prior schema without altering existing Entity identities
+ok 24 - migration upgrades the prior schema without altering existing Entity identities
+  ---
+  duration_ms: 122.771125
+  ...
+# Subtest: unsupported enrichment is rejected before dispatch and unsupported semantic operations cannot sneak into choices
+ok 25 - unsupported enrichment is rejected before dispatch and unsupported semantic operations cannot sneak into choices
+  ---
+  duration_ms: 54.250583
+  ...
+# Subtest: keeping opaque canonical attributes permits a safe association without a generic property merge
+ok 26 - keeping opaque canonical attributes permits a safe association without a generic property merge
+  ---
+  duration_ms: 58.823125
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: worker init, bounded queue, graceful shutdown, restart and explicit read-only mode
+ok 27 - worker init, bounded queue, graceful shutdown, restart and explicit read-only mode
+  ---
+  duration_ms: 719.528542
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one writer, simultaneous read-only inspection, worker termination releases lock
+ok 28 - one writer, simultaneous read-only inspection, worker termination releases lock
+  ---
+  duration_ms: 435.182958
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: worker timeout fails explicitly and recreation is possible without automatic replay
+ok 29 - worker timeout fails explicitly and recreation is possible without automatic replay
+  ---
+  duration_ms: 175.258083
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent vault workers retain distinct identities and release their own leases
+ok 30 - independent vault workers retain distinct identities and release their own leases
+  ---
+  duration_ms: 279.802542
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bounded busy failure leaves canonical/derived rows intact and permits explicit retry
+ok 31 - bounded busy failure leaves canonical/derived rows intact and permits explicit retry
+  ---
+  duration_ms: 1230.082792
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: OS process death rolls back a transaction and WAL reopens with the committed state
+ok 32 - OS process death rolls back a transaction and WAL reopens with the committed state
+  ---
+  duration_ms: 272.571583
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit missing does not prevent current knowledge reads
+ok 33 - audit missing does not prevent current knowledge reads
+  ---
+  duration_ms: 149.64975
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit corrupt does not prevent current knowledge reads
+ok 34 - audit corrupt does not prevent current knowledge reads
+  ---
+  duration_ms: 146.248959
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit wrong-vault does not prevent current knowledge reads
+ok 35 - audit wrong-vault does not prevent current knowledge reads
+  ---
+  duration_ms: 150.935792
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: audit future-version does not prevent current knowledge reads
+ok 36 - audit future-version does not prevent current knowledge reads
+  ---
+  duration_ms: 149.776458
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current corrupt is rejected, never reset
+ok 37 - current corrupt is rejected, never reset
+  ---
+  duration_ms: 113.637
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current future-version is rejected, never reset
+ok 38 - current future-version is rejected, never reset
+  ---
+  duration_ms: 114.299542
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current schema-drift is rejected, never reset
+ok 39 - current schema-drift is rejected, never reset
+  ---
+  duration_ms: 131.380625
+  ...
+# Subtest: missing current database next to audit is not recreated, even by init
+ok 40 - missing current database next to audit is not recreated, even by init
+  ---
+  duration_ms: 56.724166
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: initialization is explicit and read-only cannot initialize or restore
+ok 41 - initialization is explicit and read-only cannot initialize or restore
+  ---
+  duration_ms: 146.745917
+  ...
+# Subtest: rejects symlink home before SQLite touches it
+ok 42 - rejects symlink home before SQLite touches it
+  ---
+  duration_ms: 57.9025
+  ...
+# Subtest: rejects symlink mutable.db before SQLite touches it
+ok 43 - rejects symlink mutable.db before SQLite touches it
+  ---
+  duration_ms: 58.876667
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rejects symlink mutable.db-wal before SQLite touches it
+ok 44 - rejects symlink mutable.db-wal before SQLite touches it
+  ---
+  duration_ms: 115.403084
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rejects symlink writer.lock before SQLite touches it
+ok 45 - rejects symlink writer.lock before SQLite touches it
+  ---
+  duration_ms: 111.730417
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: rejects hard-linked canonical databases
+ok 46 - rejects hard-linked canonical databases
+  ---
+  duration_ms: 110.696167
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: WAL-aware online backup restores current knowledge, independent audit and explicit stale derived rows
+ok 47 - WAL-aware online backup restores current knowledge, independent audit and explicit stale derived rows
+  ---
+  duration_ms: 326.69075
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: restore rejects corrupted snapshot bytes before publication
+ok 48 - restore rejects corrupted snapshot bytes before publication
+  ---
+  duration_ms: 167.299083
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a missing audit store cannot produce a writable recovery point
+ok 49 - a missing audit store cannot produce a writable recovery point
+  ---
+  duration_ms: 151.780959
+  ...
+# (node:45817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: CLI disposable reset is guarded against user files, ordinary vaults and active writers
+ok 50 - CLI disposable reset is guarded against user files, ordinary vaults and active writers
+  ---
+  duration_ms: 1438.299917
+  ...
+# (node:45842) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh/repeated migration preserves identities, checksums and independent databases
+ok 51 - fresh/repeated migration preserves identities, checksums and independent databases
+  ---
+  duration_ms: 73.526125
+  ...
+# Subtest: version 10 upgrades to the current schema and reopens without changing authored associations
+ok 52 - version 10 upgrades to the current schema and reopens without changing authored associations
+  ---
+  duration_ms: 49.159375
+  ...
+# Subtest: rejects future version without mutating database
+ok 53 - rejects future version without mutating database
+  ---
+  duration_ms: 28.792583
+  ...
+# Subtest: rejects version disagreement without mutating database
+ok 54 - rejects version disagreement without mutating database
+  ---
+  duration_ms: 29.892417
+  ...
+# Subtest: rejects checksum without mutating database
+ok 55 - rejects checksum without mutating database
+  ---
+  duration_ms: 30.566458
+  ...
+# Subtest: rejects kind without mutating database
+ok 56 - rejects kind without mutating database
+  ---
+  duration_ms: 29.42775
+  ...
+# Subtest: rejects value grammar without mutating database
+ok 57 - rejects value grammar without mutating database
+  ---
+  duration_ms: 29.882375
+  ...
+# Subtest: rejects application id without mutating database
+ok 58 - rejects application id without mutating database
+  ---
+  duration_ms: 29.009709
+  ...
+# Subtest: rejects missing index without mutating database
+ok 59 - rejects missing index without mutating database
+  ---
+  duration_ms: 33.548208
+  ...
+# Subtest: rejects extra schema without mutating database
+ok 60 - rejects extra schema without mutating database
+  ---
+  duration_ms: 31.2605
+  ...
+# Subtest: failed future migration rolls back DDL, data and migration metadata together
+ok 61 - failed future migration rolls back DDL, data and migration metadata together
+  ---
+  duration_ms: 32.097167
+  ...
+# Subtest: successful future migration is transactional and repeatable; old runner rejects it
+ok 62 - successful future migration is transactional and repeatable; old runner rejects it
+  ---
+  duration_ms: 59.217708
+  ...
+# Subtest: Entity identity, alias origins, relationship endpoints and strict authored-value storage
+ok 63 - Entity identity, alias origins, relationship endpoints and strict authored-value storage
+  ---
+  duration_ms: 30.579584
+  ...
+# Subtest: source consistency, unresolved targets, linked segments and half-open ranges
+ok 64 - source consistency, unresolved targets, linked segments and half-open ranges
+  ---
+  duration_ms: 30.621167
+  ...
+# Subtest: FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+ok 65 - FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+  ---
+  duration_ms: 30.683167
+  ...
+# Subtest: derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+ok 66 - derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+  ---
+  duration_ms: 30.50125
+  ...
+# Subtest: representative query plans have indexed access in both directions and for ranges
+ok 67 - representative query plans have indexed access in both directions and for ranges
+  ---
+  duration_ms: 31.333958
+  ...
+# Subtest: audit constraints and rollback are isolated from current state
+ok 68 - audit constraints and rollback are isolated from current state
+  ---
+  duration_ms: 31.882959
+  ...
+# Subtest: Standoff migration preserves every released checksum and independent Graph rows after derived clear
+ok 69 - Standoff migration preserves every released checksum and independent Graph rows after derived clear
+  ---
+  duration_ms: 50.6715
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11421.274833

@@ -1,0 +1,42 @@
+(node:46122) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:46131) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:46131) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Cabinet Linked Text observes exact saved extents and withholds pending generations
+ok 1 - Cabinet Linked Text observes exact saved extents and withholds pending generations
+  ---
+  duration_ms: 723.572042
+  ...
+# (node:46131) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"scenario":"saved-scale","count":25000,"ackMs":380.855,"readyMs":2004.206083,"stages":[{"stage":"enumeration","path":"","entries":0},{"stage":"admission","bytes":8438855,"milliseconds":264.7682500000001},{"stage":"predecessor","reads":0,"bytes":0},{"stage":"intent","milliseconds":14.554250000000138},{"stage":"file-receipt","milliseconds":84.69683299999997},{"stage":"preparation","milliseconds":873.9065,"workerMs":330.3919999999998,"comparisonRows":0,"resolvedContexts":2,"snapshotBytes":8438855,"workerHeapBytes":87285424,"linkedComparisonRows":25000,"linkedExtractedRanges":25000,"linkedExtractedScalars":249999},{"stage":"publication","linkedWrites":25000,"writes":111063,"ftsWrites":1,"blockWrites":2,"changedBlocks":["5242451a-7286-4d2a-94de-aa381ae95366","text"],"markWrites":25000,"milliseconds":725.065208}],"results":[{"term":"the emperor","exact":true,"matched":4999,"visited":4999,"examined":4999,"physicalPages":40,"maxBatchMs":0.7318329999998241,"windows":3,"wireBytes":2845,"elapsedMs":35.63441699999976},{"term":"the emperor","exact":false,"matched":5000,"visited":25000,"examined":25000,"physicalPages":196,"maxBatchMs":0.668416999999863,"windows":13,"wireBytes":12985,"elapsedMs":138.456416},{"term":"raw only","exact":false,"matched":0,"visited":25000,"examined":25000,"physicalPages":196,"maxBatchMs":0.7306249999996908,"windows":13,"wireBytes":6632,"elapsedMs":134.93316700000014},{"term":"é","exact":true,"matched":1,"visited":1,"examined":1,"physicalPages":1,"maxBatchMs":0.24570800000037707,"windows":1,"wireBytes":661,"elapsedMs":1.595166000000063},{"term":"meter%_","exact":false,"matched":5000,"visited":25000,"examined":25000,"physicalPages":196,"maxBatchMs":1.6515420000000631,"windows":13,"wireBytes":12991,"elapsedMs":145.55895800000008},{"term":"ος","exact":true,"matched":5000,"visited":5000,"examined":5000,"physicalPages":40,"maxBatchMs":0.621375000000171,"windows":3,"wireBytes":2848,"elapsedMs":32.216499999999996},{"term":"a","exact":false,"matched":5000,"visited":25000,"examined":25000,"physicalPages":196,"maxBatchMs":0.6771250000001601,"windows":13,"wireBytes":12992,"elapsedMs":132.11112500000036}],"admissionChecks":8,"allocated":[{"name":"IX_NativeLinkedExtent_Exact","bytes":1646592},{"name":"NativeLinkedExtent","bytes":1638400}],"walBytes":35477352,"longDisclosure":{"previewScalars":160,"continuationScalars":4096,"endScalars":11}}
+# Subtest: saved candidate windows preserve complete occurrence counts, exact Unicode and literal Contains
+ok 2 - saved candidate windows preserve complete occurrence counts, exact Unicode and literal Contains
+  ---
+  duration_ms: 2775.334042
+  ...
+# (node:46131) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"scenario":"legacy-linked-backfill","stages":[{"stage":"linked-backfill","owner":"989d7200-1879-4b94-a94c-95a950bd1c78","linkedWrites":1}],"scope":{"state":"complete","nativeEstablished":true,"observedHeads":1,"withheldHeads":0,"omittedReferences":0,"unknownLocations":0,"moreUnknown":false}}
+# Subtest: verified legacy heads backfill through the same admitted owner and recover without rereading files
+ok 3 - verified legacy heads backfill through the same admitted owner and recover without rereading files
+  ---
+  duration_ms: 400.472583
+  ...
+# Subtest: one native delta atomically rolls back linked keys and updates only the changed extent
+ok 4 - one native delta atomically rolls back linked keys and updates only the changed extent
+  ---
+  duration_ms: 49.83675
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4394.041625

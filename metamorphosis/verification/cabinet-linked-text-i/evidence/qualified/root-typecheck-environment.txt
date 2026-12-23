@@ -1,0 +1,5 @@
+
+> speedy-ts-reactive@0.0.0 typecheck
+> tsc --noEmit --project tsconfig.reactive.json && tsc --noEmit --project tsconfig.server.json
+
+server/cavern-lifecycle.ts(30,17): error TS2742: The inferred type of 'createCavernLifecycle' cannot be named without a reference to '../../speedy-ts-reactive/node_modules/@types/qs/index.js'. This is likely not portable. A type annotation is necessary.

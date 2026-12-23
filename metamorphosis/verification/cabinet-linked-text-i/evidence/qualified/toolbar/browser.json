@@ -1,0 +1,27 @@
+{
+  "executable": "fd1990018447808d0297d17f00e8b28de46c4b04",
+  "browser": "159.0.8154.113",
+  "toolbar": {
+    "refusesEmptySelection": true,
+    "pointer": true,
+    "keyboard": true,
+    "directWindow": true,
+    "activeSplitPane": true,
+    "undoRedo": true,
+    "savedMention": true,
+    "emptySelectionRequests": 0
+  },
+  "consentRetries": [],
+  "pageRetries": [],
+  "memberReads": [
+    {
+      "keys": 1,
+      "bytes": 555,
+      "rankOnly": true,
+      "consent": true,
+      "sort": "name",
+      "direction": "asc"
+    }
+  ],
+  "pageErrors": []
+}
