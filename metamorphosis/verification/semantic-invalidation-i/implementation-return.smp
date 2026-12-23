@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SI-I-ImplementationReturn" protocol="Semanticate-IV-draft" from="CodexAgent"
+ to="ArchitecturalAssistantAndHumanArchitect" phase="implementation-review" inResponseTo="SI-I-001-Commission">
+  <!-- Glossary: ../../ontology/glossary.md#term-revision, #term-qualification, #term-bounded-work. -->
+  <semanticate:baseline role="accepted-integration" revision="51a11f1c6f40eb68a5e0f9a580072fbbdce2577f" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="prior-IEL-executable" revision="04a83839c9005ee9d5a3b89ae0d86edbef3e061a"/>
+  <semanticate:baseline role="prior-IEL-review" revision="18dbc010ea567250b1e179eee4eb54f846121974"/>
+  <semanticate:baseline role="commission-and-baseline-witness" revision="c71479ffeb9c409ad7ba880d652bed9ffe7e8a53"/>
+  <semanticate:baseline role="corrected-tested-executable" revision="c67ea4e2b39bc81cf78b203d5e30b074003c04dc"/>
+  <semanticate:baseline role="stock-product-preservation-witness" revision="8dcd3390cb630d143823a352c1f7a7c68a5ce416"/>
+  <semanticate:baseline role="qualification-evidence" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465"/>
+  <semanticate:acknowledgement id="SI-I-Authority">
+    <semanticate:authority>SI-I-001 expressly authorises investigation, narrow design, construction, focused qualification and the principle. IEL I Human Approval III, consolidation and CARDex construction remain independent.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/semantic-invalidation-i/commission.smp" revision="c71479ffeb9c409ad7ba880d652bed9ffe7e8a53"/>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="SI-I-CorrectedReturn" inResponseTo="SI-I-001-Commission">
+    <semanticate:record>Controlled actual native index publication changed the former database-wide revision from 1:92 to 1:104 and refused a zero observation. The same owner publication now preserves the Entity revision and actual complete-zero canonical creation commits. The original interrupted browser chronology remains unestablished. Schema migration adds one transactionally updated metadata counter with Entity and curated/imported Alias triggers, projected field inventory and independent saved/native, Claim and Audit authority. Current canonical paging, rank and cursor use the owner-local stamp. Positive IEL D2 retains exact reference and singleton consent and material preferred-wording or match changes require fresh choice. Plain Enter carries owner-issued predicate-bound zero evidence. The original canonical ledger's immediate transaction recognises equivalent receipt first, then checks current revision and only if changed executes actual predicate existence before new write. Same reservation excludes competing writer. Nonmatching changes preserve the intention; newly matching record or alias refreshes results without original creation. Force and independent recovery retain their authority.</semanticate:record>
+    <semanticate:record>35 focused owner/schema/worker tests, two targeted native publication checks, TypeScript, production build, worker packaging and semantic validation passed. Actual corrected Inline full journey with 25 unrelated Documents passed with no manual Retry, including intervening authentic nonmatching and matching Entity creates, stale zero refusal, fresh explicit next Link, stable positive and preferred-name drift, native source withdrawal and receipt recovery. Mounted ELW and saved Linked Text preservation passed on identical stock product source; previous independently qualified strict Window consent and native/saved observation checks remain. Ordinary typing remained zero whole reads, ten range reads, ten replaces, zero Knowledge requests. D2 measured stable and invalidated requests and timings recorded; no new universal read rule. Original IEL full-plan instrumentation limits remain recorded. No further domain migration.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/semantic-invalidation-i/implementation-review.md" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465"/>
+    <semanticate:artifact path="metamorphosis/semantica/revisions/semantic-invalidation-i.xml" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465" fragment="SemanticLocalityOfInvalidation"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-invalidation-i/evidence/qualified/inline/browser.json" revision="9b26f76a864f21eb759b3f6cdc4263a2b6865465"/>
+    <semanticate:record>Corrected authorial specimen http://127.0.0.1:65431/#434b7e3e-5479-4f2e-bb7a-8f692ff4a319 serves identical tested bundle; prior ELW, CLT and IEL specimens preserved. Accepted integration, main and separate CARDex requirements remain preserved. IMP-I-009 records passed focused correction qualification; IMP-I-008 retains original evidence and pending implementation acceptance.</semanticate:record>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="SI-I-HumanApprovalIII" inResponseTo="SI-I-CorrectedReturn" state="independent-acceptance-pending">
+    <semanticate:scope>Independently review the corrected IEL I executable, causal evidence, admitted scope and preserved limitations for Human Approval III and explicit consolidation authority. No automatic implementation acceptance, integration or retirement.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
