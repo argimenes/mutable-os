@@ -1,0 +1,69 @@
+[
+  {
+    "branch": "review/semanticon-ii-inline-scry-ii",
+    "tip": "345410a91da67182234eaaaf89ff67ab6e26a2be",
+    "preview_exit": 0,
+    "conflict_markers": 2,
+    "conflict_sections": [
+      "added in both metamorphosis/semanticon/README.md",
+      "added in both metamorphosis/semanticon/conventions.md"
+    ]
+  },
+  {
+    "branch": "review/anamnesis-ii-audit-investigation",
+    "tip": "b6c91bbedc67e78c640a51fc1198580dccd457b9",
+    "preview_exit": 0,
+    "conflict_markers": 0,
+    "conflict_sections": []
+  },
+  {
+    "branch": "experiment/logos-i",
+    "tip": "8fbb64ef7dcbdc827546d0dad19b68c92baf222d",
+    "preview_exit": 0,
+    "conflict_markers": 1,
+    "conflict_sections": [
+      "changed in both metamorphosis/semantica/deferred.md"
+    ]
+  },
+  {
+    "branch": "review/scry-recovery-iii-requirements",
+    "tip": "c2b84499ef1790a992a568fbe98cab9f23383a49",
+    "preview_exit": 0,
+    "conflict_markers": 0,
+    "conflict_sections": []
+  },
+  {
+    "branch": "review/semantic-failure-counterfactual-i",
+    "tip": "61dc6f8142ee45e15a782161df40ec13f9aa21e0",
+    "preview_exit": 0,
+    "conflict_markers": 0,
+    "conflict_sections": []
+  },
+  {
+    "branch": "feature/context-menu-i",
+    "tip": "08ab3c948a69fd7108399d3ce69f210d08956c27",
+    "preview_exit": 0,
+    "conflict_markers": 32,
+    "conflict_sections": [
+      "changed in both AGENTS.md",
+      "changed in both metamorphosis/chrysalis-i/extensions/edition.mts",
+      "changed in both metamorphosis/chrysalis-i/extensions/ink-repertoire-commands.mts",
+      "changed in both metamorphosis/chrysalis-i/mutable/app.mjs",
+      "changed in both metamorphosis/chrysalis-i/mutable/cardex.mjs",
+      "added in both",
+      "added in both",
+      "changed in both metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts",
+      "changed in both metamorphosis/chrysalis-i/mutable/style.css",
+      "changed in both metamorphosis/chrysalis-i/package.json",
+      "added in both",
+      "changed in both metamorphosis/constitution/principles.md",
+      "changed in both metamorphosis/semantica/assertions.xml",
+      "changed in both metamorphosis/semantica/deferred.md",
+      "changed in both metamorphosis/semantica/evidence.xml",
+      "changed in both metamorphosis/semantica/locations.xml",
+      "changed in both metamorphosis/semantica/register-sources.xml",
+      "added in both",
+      "changed in both metamorphosis/semantica/scenarios.xml"
+    ]
+  }
+]
