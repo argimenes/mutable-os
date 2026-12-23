@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="IEL-I-ImplementationReturn" protocol="Semanticate-IV-draft" from="CodexAgent"
+ to="ArchitecturalAssistantAndHumanArchitect" phase="implementation-review" inResponseTo="IEL-I-ApprovalII">
+  <!-- Glossary: ../../ontology/glossary.md#term-qualification, #term-revision, #term-bounded-work. -->
+  <semanticate:baseline role="accepted-integration" revision="51a11f1c6f40eb68a5e0f9a580072fbbdce2577f" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="approved-design" revision="0dca6e1abc0d758299d8e21f0e62b3657c649f04"/>
+  <semanticate:baseline role="tested-executable" revision="04a83839c9005ee9d5a3b89ae0d86edbef3e061a"/>
+  <semanticate:baseline role="qualification-evidence" revision="f7fa973eff2faef6d4ffa0c2806d83f3514f69b5"/>
+  <semanticate:acknowledgement id="IEL-I-ConstructionAuthority">
+    <semanticate:authority>Human Approval II of the specified native occurrence and atomic two-seam additions, together with explicit qualification authority, as recorded at 217e80257ae76ffef72d85ca70ef8d54566712e3. IMP-I-008 remains pending implementation acceptance.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/approval-ii.smp" revision="217e80257ae76ffef72d85ca70ef8d54566712e3"/>
+  </semanticate:acknowledgement>
+  <semanticate:fulfilment id="IEL-I-ImplementationEvidence" inResponseTo="IEL-I-ApprovalII">
+    <semanticate:record>Actual stock Inline square Complete and Link, round Link, complete-zero Enter, explicit force, local capture/marker and pending physical input, narrow native atomic surround and existing independent creation recovery are implemented. Focused 76 owner checks, actual Inline, CLT and mature ELW journeys, typecheck, build and semantic validation passed. Closed typing at accepted baseline, current and 25 unrelated files used identical zero whole text reads, ten range reads, ten replaces and zero Knowledge requests. D2 actual stable and invalidated read counts, bytes and latency are recorded. Active growth reached correct positive links and Save but complete-zero creation did not settle within the three explicit Retries of that witness. Cause and eventual settlement remain unestablished for that journey. The Human Architect requested proportionate local-first testing; further permutations and measurements were limited. Full approved-plan qualification remains uncertain. Independent review must disposition that scope and the stated limitations before acceptance.</semanticate:record>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/implementation-review.md" revision="f7fa973eff2faef6d4ffa0c2806d83f3514f69b5"/>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/evidence/qualified/inline/browser.json" revision="f7fa973eff2faef6d4ffa0c2806d83f3514f69b5"/>
+    <semanticate:artifact path="metamorphosis/verification/inline-entity-linking-i/evidence/qualified/growth-interrupted.log" revision="f7fa973eff2faef6d4ffa0c2806d83f3514f69b5"/>
+    <semanticate:record>Disposable authorial specimen is running at http://127.0.0.1:65001/#ad5f976d-9df3-49a6-a55d-aad5b3a957d4, matching the tested bundle hash. Prior CLT and ELW B specimens remain running and accepted integration and main are preserved. CARDex requirements inquiry is separately published at 6c329e322bb964d7eca53bba09f32e933d3fba7e for Human Approval I.</semanticate:record>
+  </semanticate:fulfilment>
+  <semanticate:review-request id="IEL-I-HumanApprovalIII" inResponseTo="IEL-I-ImplementationEvidence" state="independent-acceptance-pending">
+    <semanticate:scope>Independently review the exact candidate, scoped evidence, agreed architecture and playable specimen; disposition the interrupted active-growth case and proportional qualification limit. Human Approval III and explicit consolidation authority remain pending. Preserve accepted integration, main and running specimens.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

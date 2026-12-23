@@ -307,30 +307,33 @@
       <ref role="approved-evidence" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c" path="metamorphosis/verification/elw-refinement-b/implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-008" readiness="design-pending" acceptedRevision="279093763ba18931a99109448c1b31bd986ef956">
+  <implementation id="IMP-I-008" readiness="ready-for-construction" acceptedRevision="279093763ba18931a99109448c1b31bd986ef956">
     <governing home="metamorphosis/verification/inline-entity-linking-i">
       <ref path="metamorphosis/verification/inline-entity-linking-i/requirements.md"/>
       <ref path="metamorphosis/verification/inline-entity-linking-i/intent.md"/>
       <ref path="metamorphosis/verification/inline-entity-linking-i/approval-i.smp" fragment="IEL-I-ApprovalI"/>
     </governing>
     <origin revision="279093763ba18931a99109448c1b31bd986ef956" path="metamorphosis/verification/inline-entity-linking-i/approval-i.smp" fragment="IEL-I-ApprovalI" decision="IEL-I-ApprovalI"/>
-    <ref role="proposed-design" revision="279093763ba18931a99109448c1b31bd986ef956" path="metamorphosis/verification/inline-entity-linking-i/design-return.smp"/>
+    <ref role="approved-design" revision="0dca6e1abc0d758299d8e21f0e62b3657c649f04" path="metamorphosis/verification/inline-entity-linking-i/design-return.smp"/>
     <related kind="deferred" id="DW-057" path="metamorphosis/semantica/deferred.md" fragment="dw-057-scry-source-and-reviewed-mentions"/>
     <related kind="implementation" id="IMP-I-006" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-006"/>
     <delta classification="refined">
       <before>Existing accepted Window and historical experimental Inline Scry have independent approval and evidence.</before>
       <after>Approved active square and round interaction requirements, scoped D2, actual complete-zero Enter and explicit force creation, required native preservation under current owner admission.</after>
-      <disposition>Design and qualification proposal awaits HII, particularly necessary occurrence SDK and atomic two-seam Core extension. No production implementation authority.</disposition>
+      <disposition>Human Approval II explicitly approved the occurrence SDK and atomic two-seam Core extension and qualification. Implemented meaning and scoped measurements submitted; full qualification coverage remains uncertain and acceptance pending.</disposition>
     </delta>
-    <materialisation status="not-started">
-      <scope>Proposed native input/receipt and presentation extension, checked atomic surround and shared contextual helper with existing canonical, native authoring and creator recovery. Proposed implementation review boundaries only.</scope>
+    <materialisation status="submitted" revision="04a83839c9005ee9d5a3b89ae0d86edbef3e061a">
+      <scope>Actual native occurrence input/receipt and sparse presentation, checked atomic surround, contextual canonical query and shared native authoring and creator recovery. See the scoped correspondence and limitations in the implementation review.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
-    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+    <schedule priority="unassigned" state="submitted" decision="IEL-I-ApprovalII" commission="IEL-I-ScopedDesign"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-I" revision="279093763ba18931a99109448c1b31bd986ef956" path="metamorphosis/verification/inline-entity-linking-i/approval-i.smp"/>
+      <ref role="Human-Approval-II" revision="217e80257ae76ffef72d85ca70ef8d54566712e3" path="metamorphosis/verification/inline-entity-linking-i/approval-ii.smp" fragment="IEL-I-ApprovalII"/>
+      <ref role="qualification-authorisation" revision="217e80257ae76ffef72d85ca70ef8d54566712e3" path="metamorphosis/verification/inline-entity-linking-i/approval-ii.smp" fragment="IEL-I-QualificationAuthority"/>
     </authority>
-    <qualification status="not-run">
-      <evidence kind="historical-witness" revision="8acf042886e084da93187bf5b1dc76f4664b1813" witnessRevision="09dbebf2f4002085f0626af4e29ea9e6825316a6" path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md">Historical experimental evidence only. Current requirements await scoped implementation and qualification.</evidence>
+    <qualification status="uncertain">
+      <evidence kind="historical-witness" revision="8acf042886e084da93187bf5b1dc76f4664b1813" witnessRevision="09dbebf2f4002085f0626af4e29ea9e6825316a6" path="metamorphosis/semanticon/instruments/inline-scry/specimens/inline-scry-ii/observations.md">Historical experimental evidence remains distinct from the current execution.</evidence>
+      <evidence kind="empirical" revision="f7fa973eff2faef6d4ffa0c2806d83f3514f69b5" witnessRevision="04a83839c9005ee9d5a3b89ae0d86edbef3e061a" path="metamorphosis/verification/inline-entity-linking-i/implementation-review.md">76 focused owner tests, actual Inline/ELW/Linked Text journeys and unaffected closed-tool growth work passed. Active creation during unrelated growth did not settle within the witness Retry bound. Further plan measurements were intentionally limited in response to the Human Architect’s local-first proportionality direction. Independent disposition pending.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
