@@ -273,4 +273,34 @@
       <ref role="approved-evidence" revision="5c672ebf79186186f18c979d2e6177986ac68489" path="metamorphosis/verification/cabinet-linked-text-i/implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-007" readiness="already-satisfied" acceptedRevision="272e7a888fc7c4b3e6721fd1f58f8fb11951796b">
+    <governing home="metamorphosis/verification/elw-refinement-b">
+      <ref path="metamorphosis/verification/elw-refinement-b/approval-ii.smp" fragment="ELW-B-ApprovalII"/>
+      <ref path="metamorphosis/verification/elw-refinement-b/design-review.md"/>
+      <ref path="metamorphosis/verification/elw-refinement-b/presentation.stx"/>
+      <ref path="metamorphosis/verification/elw-refinement-b/qualification-plan.md"/>
+    </governing>
+    <origin revision="272e7a888fc7c4b3e6721fd1f58f8fb11951796b" path="metamorphosis/verification/elw-refinement-b/approval-ii.smp" decision="ELW-B-ApprovalII"/>
+    <ref role="approved-design" revision="39ccafe0f320a50c29544b168a9c9f29b5d5ef15" path="metamorphosis/verification/elw-refinement-b/design-review.md"/>
+    <related kind="implementation" id="IMP-I-006" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-006"/>
+    <related kind="deferred" id="DW-058" path="metamorphosis/semantica/deferred.md" fragment="dw-058-scry-wider-functional-repertoire"/>
+    <delta classification="refined">
+      <before>Accepted ELW and CLT retrieval with the earlier default field, verbose result rows and controls, independently qualified authoring.</before>
+      <after>Default eligible Linked Text, compact rows and endpoint/unit/Reset/Create/Commands presentation, current-row explicit double-click using the same checked Link consent and native owner.</after>
+      <disposition>Approved presentation and authorial gesture realised within existing scoped qualified retrieval/effect/recovery. Targeted semantic reconciliation and pinned actual qualification returned. Independent architectural review and Human Approval III pending.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="c365f9e634e991257dafe30fc37a5d404ebf5efb">
+      <scope>Workstation and CSS only. Existing owner contracts, canonical/saved lookup, native admission, independent receipt and manual Save retained.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="submitted" decision="ELW-B-ApprovalII" commission="ELW-RefinementB"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II-and-qualification-authority" revision="272e7a888fc7c4b3e6721fd1f58f8fb11951796b" path="metamorphosis/verification/elw-refinement-b/approval-ii.smp"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c" witnessRevision="c365f9e634e991257dafe30fc37a5d404ebf5efb" path="metamorphosis/verification/elw-refinement-b/implementation-review.md">Actual mounted browser and preservation results, 59 owner and 69 SQLite checks, scoped source reconciliation, bundle and conditions.</evidence>
+      <evidence kind="empirical" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c" witnessRevision="dfee44d8530cb486cdd8653c0c84f1cb42f0164d" path="metamorphosis/verification/elw-refinement-b/evidence/qualified/additional-b/browser.json">Complete actual B journey, measured routes, restart, duplicate busy and source-withdrawal double-click.</evidence>
+      <evidence kind="empirical" revision="addec70e4d5783f55a8f81b3d3bdc230b1d8277c" witnessRevision="358fff5bb50a6fda651ac3931a3ae48b8b6225f9" path="metamorphosis/verification/elw-refinement-b/evidence/qualified/both/browser.json">Identical executable, full mounted native, keyboard, command and recovery journey using existing page Retry oracle.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
