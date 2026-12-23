@@ -1,0 +1,16 @@
+{
+  "executable": "66f75208b655976f94450ef5001aecbf7b658521",
+  "browser": "159.0.8154.113",
+  "bundleSha256": "7e3afc8e34419eed567db15d04c220767ab06b3119afb58f48d4b3b2042851e8",
+  "pointerFilterReturnsQuery": true,
+  "queryArrows": true,
+  "keyboardRadioNative": true,
+  "radioEnterReturnsQuery": true,
+  "unnominatedEnterRefused": true,
+  "rowArrowsKeepFocus": true,
+  "rowEnterNominatesThenLinks": true,
+  "navigationSearchRequests": 0,
+  "navigationGraphWrites": 0,
+  "linked": "Leonardo folio 01",
+  "errors": []
+}
