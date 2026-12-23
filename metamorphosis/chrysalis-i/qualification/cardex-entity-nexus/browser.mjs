@@ -60,7 +60,7 @@ try{
   const flow=flint.locator('.folio:visible .flow').filter({hasText:'Unrelated authored text.'});
   await flow.waitFor();
   await click(page.locator('#launcher'),'Cardex');
-  const cardex=page.locator('.pane').filter({has:page.locator('.titlebar strong',{hasText:/^Cardex$/})});
+  const cardex=page.locator('.pane').filter({has:page.locator('.titlebar strong',{hasText:/^cardex$/i})});
   await cardex.getByLabel('Find Entity').fill('Leonardo');
   await cardex.getByLabel('Find Entity').press('Enter');
   await cardex.getByRole('button',{name:/^Leonardo/}).waitFor();
@@ -99,7 +99,7 @@ try{
   assert.ok((await saved).ok());
   assert.match(await readFile(join(cabinet,'Independent.ink'),'utf8'),/Saved locally/);
   assert.equal(requests.filter(op=>op==='knowledge-write-relationship'||op==='knowledge-commit-claim').length,priorWrites);
-  await click(relations,'New');
+  await click(relations,'New Relation');
   const draft=page.locator('dialog.cardex-picker[open]').last();
   await draft.getByRole('button',{name:'Choose Entity',exact:true}).click();
   await page.locator('dialog.cardex-picker[open]').last().getByLabel('Find Entity',{exact:true}).fill('Peer');
@@ -122,7 +122,7 @@ try{
   await peerTraits.getByRole('button',{name:/Renaissance painting/}).waitFor();
   assert.equal(db.prepare('SELECT count(*) FROM Claim').pluck().get(),1);
   assert.equal(db.prepare("SELECT count(*) FROM ClaimParticipant WHERE claimGuid=? AND role='Subject'").pluck().get(claim.id),2);
-  await click(peerTraits,'New');
+  await click(peerTraits,'New Trait');
   const qualifier=cardex.getByRole('region',{name:'Qualifier',exact:true});
   await click(qualifier,'Choose Entity');
   await page.locator('dialog.cardex-picker[open]').last().getByLabel('Find Entity',{exact:true}).fill('Renaissance');

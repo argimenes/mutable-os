@@ -179,18 +179,25 @@ export function mountSavedQueries(host, { reader, writer, lifetime, openEntity, 
 
 /** Read reciprocal membership only when the Entity inspector is asked for
  * it. The exact target remains fixed until this inspector retires. */
-export function mountQueryMembership(host, { reader, lifetime, target, openQuery }) {
-  const section = el('details'), status = el('p'), results = el('div'), mode = el('select');
+export function mountQueryMembership(host, { reader, lifetime, target, openQuery, panelState, settled }) {
+  // The native Entity Queries tab is already an explicit demand. Legacy
+  // consumers retain the disclosure and its original lazy entry point.
+  const section = el(panelState ? 'section' : 'details'), status = el('p'), results = el('div'), mode = el('select');
   mode.setAttribute('aria-label', 'Recorded membership scope');
   mode.add(new Option('Latest for current definition', 'latest'));
   mode.add(new Option('Historical', 'historical'));
+  mode.value = panelState?.mode ?? 'latest';
   status.setAttribute('role', 'status');
-  section.append(el('summary', '', 'Recorded Query membership'), labelField('Show', mode), status, results);
+  section.append(el(panelState ? 'h4' : 'summary', '', 'Recorded Query membership'), labelField('Show', mode), status, results);
   host.append(section);
   const browse = scheduleInquiryRead(lifetime, status);
   lifetime.addEventListener('abort', () => section.remove(), { once: true });
-  section.ontoggle = () => { if (section.open) void show(); };
-  mode.onchange = () => show();
+  if (panelState) void show(panelState.cursors);
+  else section.ontoggle = () => { if (section.open) void show(); };
+  mode.onchange = () => {
+    if (panelState) { panelState.mode = mode.value; panelState.cursors = [undefined]; }
+    return show();
+  };
   function show(cursors = [undefined]) {
     if (lifetime.aborted) return;
     const selectedMode = mode.value;
@@ -198,11 +205,13 @@ export function mountQueryMembership(host, { reader, lifetime, target, openQuery
       kind: 'inverse', target, mode: selectedMode, after: cursors.at(-1),
     }, signal), page => {
       if (page.cabinet !== target.cabinet) { status.textContent = 'Recorded membership unavailable in this Cabinet.'; return; }
+      if (panelState) { panelState.mode = selectedMode; panelState.cursors = cursors; }
       listPage(results, page.rows.length ? 'Queries containing this Entity' : 'No recorded membership in this scope.',
         page.rows.map(row => action(row.name + ' · ' + describeExecution(row),
           () => openQuery({ id: row.queryId, executionId: row.executionId }))),
         { label: 'membership', next: page.next && (() => show([...cursors, page.next])),
           back: cursors.length > 1 && (() => show(cursors.slice(0, -1))) });
+      settled?.();
     });
   }
 }

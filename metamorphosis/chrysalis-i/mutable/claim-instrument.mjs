@@ -270,6 +270,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
     }
   }
   const commit = action(submitLabel, submit);
+  if (pickEntity) commit.classList.add('cardex-primary');
   const cancel = action('Cancel Claim draft', () => {
     if (busy || pending) return;
     draftScope.abort();

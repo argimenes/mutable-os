@@ -5,6 +5,7 @@
  */
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { action, el, input, latestQuery, mountKnowledgeAvailability, observeKnowledgeCommits } from './ui.mjs';
+import { mountLibraryEntityCard, newEntityCardState, sameEntityCardTarget, presentLibraryCardMasthead } from './cardex-entity-card.mjs';
 import { createCardexPickers, mountEntityNexus, mountRelationshipDraft } from './cardex-nexus.mjs';
 import { mountClaimDraft, mountClaimInquiry } from './claim-instrument.mjs';
 import { createStandoffExplorer } from './standoff-explorer.mjs';
@@ -30,6 +31,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   const nativeNexus = !!reader.cardexRead;
   const pickers = nativeNexus ? createCardexPickers(panel,reader,signal) : undefined;
   let nexus, entityContext, entityDetail, claimOrigin, traitPage, returnFocusId;
+  // Retained only while visiting this Entity's exact connected record or draft.
+  let entityCardState;
   const relationshipRecovery = service.relationshipRecovery ?? new Map();
   const tabs = el('nav', 'card-tabs'),
     tools = el('div', 'card-tools'),
@@ -140,6 +143,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     }
   }
   const submitSearch = decorateControl(action(nativeNexus?'Record search':'Search', submitEntitySearch), 'search');
+  if (nativeNexus) submitSearch.classList.add('cardex-primary');
   /** Open the scoped consumer and check recovery for its pinned Cabinet. */
   function exploreStandoff(start) {
     if (!service.editionStandoff || !reader.standoff || !mayNavigate()) return;
@@ -175,7 +179,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   }
 
   function closeNexus() {
-    nexus?.close(); nexus=undefined; entityDetail=false; entityContext=undefined;
+    nexus?.close(); nexus=undefined; entityDetail=false; entityContext=undefined; entityCardState=undefined;
   }
   function returnToCatalogue() {
     if(!mayNavigate())return;
@@ -309,37 +313,43 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         isCabinetKnowledgeTarget(record.target, 'entities') &&
         record.target.cabinet === cabinet && record.target.id === record.id &&
         /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.id);
-      if (nativeNexus && family==='entities') {
-        entityContext=record;
-        renderInspection(family,result);
-        detail.prepend(action('Back to Entities',returnToCatalogue));
-        if(editable)detail.append(action('Edit',()=>renderForm(record)));
-        if(record.aliases?.length)detail.append(el('p','','Aliases · '+record.aliases.join(', ')));
-        nexus=mountEntityNexus(detail,{reader,entity:record,lifetime:signal,open:inspectRecord,
-          newClaim:claimWriter?trait=>beginClaimDraft(undefined,false,{seed:record,fixedKind:trait?'Trait':undefined}):undefined,
-          connectClaim:trait=>pickers.pickClaims(trait,row=>connectExistingClaim(record,row)),
-          newRelation:relationshipWriter?()=>openRelationshipDraft(record):undefined,
-          connectRelation:()=>pickers.pickRelationships(record,row=>connectExistingRelation(record,row))});
-      } else if (editable) renderForm(record);
+      if (nativeNexus && family === 'entities') {
+        entityContext = record;
+        form = { id: record.id, target: record.target };
+        if (!sameEntityCardTarget(entityCardState, record.target)) entityCardState = newEntityCardState(record.target);
+        const lifetime = reader.lifetime ? AbortSignal.any([signal, reader.lifetime]) : signal;
+        nexus = mountLibraryEntityCard(detail, {
+          record, reader, lifetime, state: entityCardState, scrollHost: panel,
+          back: returnToCatalogue, edit: editable ? () => renderForm(record) : undefined,
+          mountOverview(container, tabLifetime, pages) {
+            const overview = mountEntityNexus(container, { reader, entity: record, lifetime: tabLifetime, pages,
+              open: inspectRecord,
+              newClaim: claimWriter ? trait => beginClaimDraft(undefined, false, { seed: record, fixedKind: trait ? 'Trait' : undefined }) : undefined,
+              connectClaim: trait => pickers.pickClaims(trait, row => connectExistingClaim(record, row)),
+              newRelation: relationshipWriter ? () => openRelationshipDraft(record) : undefined,
+              connectRelation: () => pickers.pickRelationships(record, row => connectExistingRelation(record, row)),
+            });
+            const actions = el('div', 'cardex-contextual-actions');
+            appendInspectionActions(actions, family, record, status);
+            container.append(actions);
+            return overview;
+          },
+          mountQueries: inquiryReader && isCabinetKnowledgeTarget(record.target, 'entities') ?
+            (container, tabScope, panelState, settled) => mountQueryMembership(container, {
+              reader: inquiryReader, lifetime: inquiryLifetime(tabScope), target: record.target,
+              openQuery: openSavedQueries, panelState, settled,
+            }) : undefined,
+        });
+        return;
+      }
+      if (editable) renderForm(record);
       else {
         renderInspection(family, result);
-        if(nativeNexus)detail.prepend(action(entityContext?'Back to Entity':'Back to catalogue',backToEntity));
+        if (nativeNexus) detail.prepend(action(entityContext ? 'Back to Entity' : 'Back to catalogue', backToEntity));
       }
-      if(nativeNexus && relationshipWriter && family==='relationships' && result.complete && isCabinetKnowledgeTarget(record.target,'relationships'))
-        detail.append(action('Edit Relationship',()=>openRelationshipDraft(entityContext,record)));
+      if (nativeNexus && relationshipWriter && family === 'relationships' && result.complete && isCabinetKnowledgeTarget(record.target,'relationships'))
+        detail.append(action('Edit Relationship', () => openRelationshipDraft(entityContext, record)));
       if (result.savedSources) mountSavedSources(key, result.savedSources);
-      if(nativeNexus&&family==='entities'){
-        const sources=el('details');sources.append(el('summary','','Saved mentions and Documents'));
-        let mounted=false;
-        sources.ontoggle=()=>{if(mounted||!sources.open)return;mounted=true;
-          const scope=new AbortController();signal.addEventListener('abort',()=>scope.abort(),{once:true});
-          reader.inspect('entities',key,scope.signal,undefined,0).then(result=>{
-            if(sources.isConnected&&result.savedSources)mountSavedSources(key,result.savedSources,sources);
-            else if(sources.isConnected)sources.append(el('p','','Saved source coverage unavailable.'));
-          }).catch(error=>{if(sources.isConnected)sources.append(el('p','',error.message));});
-        };
-        detail.append(sources);
-      }
       if (inquiryReader && family === 'entities' && isCabinetKnowledgeTarget(record.target, 'entities')) {
         membershipScope = new AbortController();
         mountQueryMembership(detail, { reader: inquiryReader, lifetime: inquiryLifetime(membershipScope),
@@ -347,20 +357,26 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       }
       if (claimWriter && family === 'claims' && status === 'resolved' && result.complete !== false)
         detail.append(action(record.type==='Trait'?'Edit Trait':'Edit Claim', () => beginClaimDraft(result,false,{fixedKind:record.type==='Trait'?'Trait':undefined})));
-      if (service.editionStandoff && reader.standoff && status === 'resolved' && record.target &&
-          (family === 'claims' || family === 'entities'))
-        detail.append(action('Explore enrolled annotations', () => exploreStandoff({ target: record.target, label: record.name })));
-      if (inquiry && family === 'entities' && record.target) {
-        detail.append(action('Use as Claim participant', () => {
-          selectFamily('claims');
-          inquiry.selectMember(record, 'participant');
-        }));
-        if (record.type === 'Concept') detail.append(action('Use as Claim qualifier', () => {
-          selectFamily('claims');
-          inquiry.selectMember(record, 'qualifier');
-        }));
-      }
+      appendInspectionActions(detail, family, record, status);
     });
+  }
+
+  /** Keep the previously admitted independent navigation actions available
+   * in the active Entity Overview or ordinary exact record inspection. */
+  function appendInspectionActions(container, family, record, status) {
+    if (service.editionStandoff && reader.standoff && status === 'resolved' && record.target &&
+        (family === 'claims' || family === 'entities'))
+      container.append(action('Explore enrolled annotations', () => exploreStandoff({ target: record.target, label: record.name })));
+    if (inquiry && family === 'entities' && record.target) {
+      container.append(action('Use as Claim participant', () => {
+        selectFamily('claims');
+        inquiry.selectMember(record, 'participant');
+      }));
+      if (record.type === 'Concept') container.append(action('Use as Claim qualifier', () => {
+        selectFamily('claims');
+        inquiry.selectMember(record, 'qualifier');
+      }));
+    }
   }
 
   /** Show the Entity's saved witnesses alongside its record. The existing
@@ -390,13 +406,6 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
           .filter(Boolean).join(' · ')));
       }
       if (rows.length) sources.append(list);
-      if(nativeNexus&&rows.length){
-        const documents=new Map();
-        for(const row of rows)documents.set(JSON.stringify([row.document??row.path,row.kind]),row);
-        const grouped=el('details');grouped.append(el('summary','','Documents represented on this page'));
-        for(const row of documents.values())grouped.append(el('p','',row.title??row.path));
-        sources.append(grouped);
-      }
       if (next !== null) sources.append(action('More saved mentions', () => {
         if (!sources.isConnected) return;
         return lookupDetail(scope => reader.inspect('entities', target, scope, undefined, next), result => {
@@ -639,16 +648,20 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     viewButtons.set(key, button);
     tabs.append(button);
   }
-  for (const family of (nativeNexus?['entities','traits','relationships','claims','document']:[...families,'document']))
-    appendViewButton(family, family==='relationships'&&nativeNexus?'Relations':family[0].toUpperCase() + family.slice(1), () => selectFamily(family));
+  for (const family of (nativeNexus ? ['entities','claims','relationships','traits','document'] : [...families,'document']))
+    appendViewButton(family, family[0].toUpperCase() + family.slice(1), () => selectFamily(family));
   if (service.editionStandoff && reader.standoff) appendViewButton('standoff', 'Standoff', () => exploreStandoff());
-  if (inquiryReader) appendViewButton('queries', 'Saved Queries', () => openSavedQueries());
+  if (inquiryReader) {
+    appendViewButton('queries', nativeNexus ? 'Queries' : 'Saved Queries', () => openSavedQueries());
+    if (nativeNexus) viewButtons.get('queries').setAttribute('aria-label', 'Saved Queries');
+  }
   selectCardexView(kind);
   const create = decorateControl(action(nativeNexus?'New Entity':'New record', () => { if (mayNavigate()) {
     if(nativeNexus&&kind==='traits')beginClaimDraft(undefined,false,{fixedKind:'Trait'});
     else if(nativeNexus&&kind==='relationships')openRelationshipDraft(undefined);
     else renderForm();
   } }), 'new-file');
+  if (nativeNexus) create.classList.add('cardex-primary');
   function beginClaimDraft(inspection, fromPassage = false, options = {}) {
     if (!['claims','traits','entities'].includes(kind) || !claimWriter || !mayNavigate()) return;
     let passage;
@@ -698,9 +711,9 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       if(signal.aborted||entityContext!==entity)return;
       if(inspection.status!=='resolved'||!inspection.complete)throw Error('Complete current Claim inspection required.');
       const preview=inspection.record;
+      nexus?.close(); nexus=undefined;
       detail.replaceChildren(action('Back to Entity',backToEntity),el('h3','','Connect existing '+(preview.type??'Claim')),
         el('p','',preview.expression??preview.type??'Claim'));
-      nexus?.close();nexus=undefined;
       for(const member of [...preview.participants,...preview.qualifiers])
         detail.append(el('p','',(member.role??'Unspecified')+' · '+(member.name??'Unavailable Entity')));
       detail.append(el('p','','Evidence: '+preview.evidence.length+' recorded association(s)'));
@@ -760,10 +773,19 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   else tools.append(term,filter,sort,direction,create);
   if(nativeNexus)tools.append(action('Refresh',()=>refresh()));
   if (inquiryWriter) tools.append(submitSearch, queryNotice);
-  if(nativeNexus){panel.classList.add('entity-nexus');const content=el('div','cardex-content');
-    content.append(tools,claimInquiry,rows,pager,detail,recover,notice);panel.append(tabs,content);}
-  else panel.append(tabs, tools, claimInquiry, rows, pager, detail, recover, notice);
-  mountKnowledgeAvailability(panel, reader, signal);
+  if (nativeNexus) {
+    panel.classList.add('entity-nexus', 'library-card');
+    const content = el('div', 'cardex-content');
+    content.append(tools, claimInquiry, rows, pager, detail, recover, notice);
+    panel.append(tabs, content);
+    const availability = el('div', 'cardex-availability');
+    content.append(availability);
+    mountKnowledgeAvailability(availability, reader, signal);
+    presentLibraryCardMasthead(panel, service.cabinetLabel, reader.lifetime ? AbortSignal.any([signal, reader.lifetime]) : signal);
+  } else {
+    panel.append(tabs, tools, claimInquiry, rows, pager, detail, recover, notice);
+    mountKnowledgeAvailability(panel, reader, signal);
+  }
   filter.onchange = sort.onchange = direction.onchange = term.oninput = () => {
     ++searchTurn;
     queryNotice.replaceChildren();

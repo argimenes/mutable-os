@@ -152,7 +152,7 @@ export function createCardexPickers(panel, reader, lifetime) {
         pager.replaceChildren(action('First page',()=>search()),action('Next',()=>{if(page.next)search(page.next);}));
       }).catch(error=>{if(!view.signal.aborted)view.status.textContent=error.message;});
     }
-    view.body.append(term,action('Search',()=>search()),results,pager);
+    view.body.append(term,action('Search',()=>search(),'cardex-primary'),results,pager);
     term.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();search();}};
     void search();
   }
@@ -230,7 +230,7 @@ export function createCardexPickers(panel, reader, lifetime) {
     view.body.append(criteria,action('Add criterion',()=>add()),field('Expression',expression),
       yearsFields,field('Documentary source',sourceButton),
       action('Clear source',()=>{source=undefined;sourceButton.textContent='Choose recorded source';}),
-      action('Search',()=>execute()),action('Browse all',()=>execute(true)),results,pager);
+      action('Search',()=>execute(),'cardex-primary'),action('Browse all',()=>execute(true)),results,pager);
   }
 
   function pickRelationships(anchor,receive) {
@@ -249,40 +249,113 @@ export function createCardexPickers(panel, reader, lifetime) {
     }
     view.body.append(field('Type contains',type),field('Direction relative to '+anchor.name,direction),
       action('Search',()=>{settled={kind:'relationships',source:source.value()?.target,target:target.value()?.target,type:type.value,
-        direction:direction.value,relativeTo:anchor.target};search();}),results,pager);
+        direction:direction.value,relativeTo:anchor.target};search();},'cardex-primary'),results,pager);
   }
   return {pickEntity,pickClaims,pickRelationships,appendEntityField};
 }
 
-/** Mount the three owner-backed independent inverse pages of the selected Entity.
- * A section never resolves each row separately; exact inspection follows a click. */
-export function mountEntityNexus(container,{reader,entity,lifetime,open,newClaim,connectClaim,newRelation,connectRelation}) {
-  const scope = new AbortController();
-  const signal = AbortSignal.any([lifetime,scope.signal]);
-  const refreshers=new Map();
-  for(const [family,title] of [['traits','Traits'],['relationships','Relations'],['claims','Claims']]) {
-    const section=el('section','nexus-section'),header=el('div','nexus-heading'),results=el('div','nexus-results');
-    section.setAttribute('aria-label',title);
-    const relation=family==='relationships';
-    header.append(el('h4','',title));
-    if(!entity.deleted && (relation?newRelation:newClaim)){
-      header.append(action('New',()=>relation?newRelation():newClaim(family==='traits')),
-        action('Connect existing',()=>relation?connectRelation():connectClaim(family==='traits')));
+/** Render the one qualified record as a single focusable destination. Tags
+ * express only actual projected roles matching the selected Entity, or actual
+ * binary direction. No extra record inspection is needed for this display. */
+function connectedRecordRow(row, entity, family, open) {
+  const relation = family === 'relationships';
+  const button = action('', () => open(relation ? 'relationships' : 'claims', row.target), 'record-row cardex-knowledge-row');
+  button.dataset.cardexFocus = family + ':' + row.id;
+  const text = el('span', 'cardex-knowledge-text');
+  let primary, secondary;
+  const tags = el('span', 'cardex-role-tags');
+  if (relation) {
+    const source = (row.sourceName ?? 'Unavailable Entity') + (row.sourceDeleted ? ' (retired)' : '');
+    const target = (row.targetName ?? 'Unavailable Entity') + (row.targetDeleted ? ' (retired)' : '');
+    primary = source + ' → ' + row.type + ' → ' + target;
+    secondary = 'Source: ' + source + ' · Target: ' + target;
+    const direction = { in: 'Incoming', out: 'Outgoing', both: 'Both' }[row.direction];
+    if (direction) tags.append(el('span', 'cardex-role-tag', direction));
+  } else {
+    const roles = row.roles ?? [];
+    const roleLabel = role => role.role === 'type-of' ? 'Characteristic' : role.role === 'at-time' ? 'At time' : role.role ?? 'Unspecified role';
+    const subject = roles.find(role => role.family === 'participant' && role.role === 'Subject');
+    const characteristic = roles.find(role => role.family === 'qualifier' && role.role === 'type-of');
+    // The qualified projection uses the kind as fallback when no expression
+    // exists. Retain the supplied name and use actual roles to enrich that label.
+    primary = row.name;
+    if (family === 'traits' && row.name === row.type && subject && characteristic) {
+      primary = row.name + ' · ' + subject.name + ' · ' + characteristic.name;
     }
-    section.append(header,results);container.append(section);
-    const read=pageQuery(signal,error=>{results.replaceChildren(el('p','','Unavailable · '+error.message));});
-    function refresh(after) {
-      results.replaceChildren(el('p','','Loading…'));
-      return read(interest=>reader.cardexRead({kind:'connected',entity:entity.target,family,after},interest),page=>{
-        presentResults(results,page.rows,relation?relationLabel:claimLabel,row=>open(relation?'relationships':'claims',row.target));
-        if(page.next)results.append(action('More '+title,()=>refresh(page.next)));
-        if(after)results.append(action('First page',()=>refresh()));
-      }).catch(error=>{if(!signal.aborted)results.replaceChildren(el('p','','Unavailable · '+error.message));});
+    secondary = roles.map(role => roleLabel(role) + ': ' + role.name +
+      (role.status !== 'resolved' ? ' (' + role.status + ')' : '')).join(' · ');
+    const actual = new Set();
+    for (const role of roles) {
+      if (role.target?.id === entity.target.id && role.target.cabinet === entity.target.cabinet &&
+          role.target.namespace === entity.target.namespace && role.target.family === entity.target.family) actual.add(roleLabel(role));
     }
-    refreshers.set(family,refresh);void refresh();
+    for (const role of actual) tags.append(el('span', 'cardex-role-tag', role));
   }
-  return { close:()=>scope.abort(), refresh(family){if(family==='claims'){refreshers.get('traits')();refreshers.get('claims')();}
-    else refreshers.get(family)?.();} };
+  text.append(el('strong', '', primary));
+  if (secondary) text.append(el('small', '', secondary));
+  if (row.moreContext) text.append(el('small', '', 'More context available'));
+  button.append(text, tags);
+  return button;
+}
+
+/** Mount the three owner-backed independent inverse pages of the selected
+ * Entity. Only one bounded page per section is resident. Its current cursor
+ * and selection focus can survive visiting an exact record or draft. */
+export function mountEntityNexus(container, { reader, entity, lifetime, open, newClaim, connectClaim,
+  newRelation, connectRelation, pages = {} }) {
+  const scope = new AbortController();
+  const signal = AbortSignal.any([lifetime, scope.signal]);
+  const refreshers = new Map();
+  const initialReads = [];
+  for (const [family, title] of [['traits', 'Traits'], ['relationships', 'Relations'], ['claims', 'Claims']]) {
+    const section = el('section', 'nexus-section'), header = el('div', 'nexus-heading'), results = el('div', 'nexus-results');
+    section.setAttribute('aria-label', title);
+    const relation = family === 'relationships';
+    header.append(el('h4', '', title));
+    if (!entity.deleted && (relation ? newRelation : newClaim)) {
+      const create = action('New ' + (relation ? 'Relation' : family === 'traits' ? 'Trait' : 'Claim'),
+        () => relation ? newRelation() : newClaim(family === 'traits'), 'cardex-secondary');
+      const connect = action(relation ? 'Find relation' : 'Connect existing',
+        () => relation ? connectRelation() : connectClaim(family === 'traits'), 'cardex-primary');
+      create.dataset.cardexFocus = 'new:' + family;
+      connect.dataset.cardexFocus = 'connect:' + family;
+      header.append(create, connect);
+    }
+    section.append(header, results);
+    container.append(section);
+    const showFailure = error => {
+      results.replaceChildren(el('p', '', 'Unavailable · ' + error.message),
+        action('First page', () => refresh()));
+    };
+    const read = pageQuery(signal, showFailure);
+    function refresh(after) {
+      results.replaceChildren(el('p', '', 'Loading…'));
+      return read(interest => reader.cardexRead({ kind: 'connected', entity: entity.target, family, after }, interest), page => {
+        pages[family] = after;
+        results.replaceChildren();
+        const buttons = page.rows.map(row => connectedRecordRow(row, entity, family, open));
+        results.append(...buttons);
+        if (!buttons.length) results.append(el('p', '', 'No connected ' + title));
+        results.onkeydown = event => {
+          if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+          event.preventDefault();
+          const index = buttons.indexOf(results.ownerDocument.activeElement);
+          const next = Math.max(0, Math.min(buttons.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
+          buttons[next]?.focus();
+        };
+        if (page.next) results.append(action('More ' + title, () => refresh(page.next)));
+        if (after) results.append(action('First page', () => refresh()));
+      });
+    }
+    refreshers.set(family, () => refresh(pages[family]));
+    initialReads.push(refresh(pages[family]));
+  }
+  return { ready: Promise.all(initialReads), close: () => scope.abort(),
+    refresh(family) {
+      if (family === 'claims') { refreshers.get('traits')(); refreshers.get('claims')(); }
+      else refreshers.get(family)?.();
+    },
+  };
 }
 
 /** Open a single explicit binary Relationship draft. Preserve original request
@@ -320,6 +393,7 @@ export function mountRelationshipDraft(panel,{reader,writer,entity,record,type,p
       view.status.textContent=pending?'Outcome unconfirmed. Retry the original operation.':error.message;
     }finally{busy=false;save.disabled=false;save.textContent=pending?'Retry unchanged Relationship':record?'Save':'Create';}
   });
+  save.classList.add('cardex-primary');
   const abandon=action('Abandon retry',()=>{if(!busy&&pending&&confirm('The submitted Relationship may already have committed. Abandon recovery?')){
     recovery.delete(cabinet);pending=undefined;view.close();}});
   view.guard(()=>!busy&&!pending);

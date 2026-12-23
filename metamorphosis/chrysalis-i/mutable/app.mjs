@@ -168,7 +168,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           standoffWriter: context.service(graphStandoffWrite),
           inquiryReader: context.service(graphInquiryRead), inquiryWriter: context.service(graphInquiryWrite),
           inquiryParticipation: () => context.service(localIdentification)?.participationSignal(),
-        })),
+        }), undefined, { cabinetLabel: () => resources.current?.name }),
       ];
     },
   });
