@@ -235,7 +235,7 @@
       <ref role="approved-evidence" revision="b4d9e02f51e4029b6f6cc37dc5744cf554174fcf" path="metamorphosis/verification/elw-refinement-a-integration-i/implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-006" readiness="ready-for-construction" acceptedRevision="a5b00d536db69236374485a010660a068ec90d45">
+  <implementation id="IMP-I-006" readiness="already-satisfied" acceptedRevision="a5b00d536db69236374485a010660a068ec90d45">
     <governing home="metamorphosis/semanticon/instruments/entity-linking">
       <ref path="metamorphosis/semanticon/instruments/entity-linking/intent.md"/>
       <ref path="metamorphosis/semanticon/instruments/entity-linking/contract.md"/>
@@ -255,8 +255,8 @@
       <after>Cabinet verified saved actual linked-wording discovery with independent saved/native and canonical observation, counts, evidence, coverage and consent.</after>
       <disposition>Approved additive native derivative and existing reader boundary. Evidence-bound recovery confirmed. Preserve live LER, exact effect, Graph and native Save independence.</disposition>
     </delta>
-    <materialisation status="submitted" revision="fd1990018447808d0297d17f00e8b28de46c4b04"><scope>Native index migration and affected-owner delta, shared worker backfill, scoped Cabinet read and ELW bounded display and current native/canonical observation checks. Accepted baseline behaviour remains independently governed.</scope></materialisation>
-    <schedule priority="unassigned" state="commissioned" decision="CLT-I-001-ApprovalII" commission="CLT-I-001"/>
+    <materialisation status="accepted" revision="fd1990018447808d0297d17f00e8b28de46c4b04"><scope>Native index migration and affected-owner delta, shared worker backfill, scoped Cabinet read and ELW bounded display and current native/canonical observation checks. Accepted baseline behaviour remains independently governed.</scope></materialisation>
+    <schedule priority="unassigned" state="completed" decision="CLT-I-ApprovalIII" commission="CLT-I-001"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II-and-qualification-authority" revision="a5b00d536db69236374485a010660a068ec90d45" path="metamorphosis/verification/cabinet-linked-text-i/approval-ii.smp"/>
     </authority>
@@ -267,6 +267,10 @@
       <evidence kind="empirical" revision="5c672ebf79186186f18c979d2e6177986ac68489" witnessRevision="59d89ea68e33d6f11978cdf543049fc53beeb3df" path="metamorphosis/verification/cabinet-linked-text-i/evidence/qualified/long-disclosure.tap">Actual bounded preview and continuation of long original saved wording.</evidence>
       <evidence kind="empirical" revision="5c672ebf79186186f18c979d2e6177986ac68489" witnessRevision="fd1990018447808d0297d17f00e8b28de46c4b04" path="metamorphosis/verification/cabinet-linked-text-i/implementation-review.md" fragment="qualification-results-and-economy">Seven actual browser journeys, scoped regression checks, actual owner economics, structural and TypeScript/build with documented symlink environment workaround.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="d5f97c56ec45b8c24b435f938a17ad3f5465a78b" path="metamorphosis/verification/cabinet-linked-text-i/approval-iii.smp" fragment="CLT-I-ApprovalIII"/>
+      <ref role="approved-review" revision="acdf6a06c430805513b5c5334bea5ff2a767180b" path="metamorphosis/verification/cabinet-linked-text-i/implementation-return.smp"/>
+      <ref role="approved-evidence" revision="5c672ebf79186186f18c979d2e6177986ac68489" path="metamorphosis/verification/cabinet-linked-text-i/implementation-review.md"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>
