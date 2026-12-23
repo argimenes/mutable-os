@@ -20,7 +20,8 @@
       <d:projection name="canSelect, canCreateZero, canForceCreate" from="eligible exact current source/action, qualified current nominee or applicable complete zero or explicit force; valid nonempty following source; narrow creator and available recovery slot for creation"/>
       <d:projection name="recovery" from="existing independent Cabinet slot; separately manual fresh link/retry"/>
       <d:event name="select" transition="explicit current nominee, scope-specific D2 admission, square Complete and Link or round Link"/>
-      <d:event name="enter" transition="current eligible nominee select; complete applicable zero create and link; otherwise consume no effect"/>
+      <d:event name="enter" transition="current eligible nominee select; complete applicable zero create and link under owner admission; changed material choice refreshes results with a fresh explicit gesture; otherwise consume no effect"/>
+      <d:event name="changedObservation" transition="retain active source; refresh material changed matches or preferred wording; display current-choice notice; no implicit selection effect"/>
       <d:event name="forceCreate" transition="explicit valid creation independent of result count or pending search"/>
       <d:event name="literalClose" transition="current physical matching closer; checked atomic surround transaction; retire on actual receipt"/>
       <d:event name="retire" transition="withdraw only active pair/interest; preserve physical pending recovery and native owner"/>

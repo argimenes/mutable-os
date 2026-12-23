@@ -1,0 +1,26 @@
+(node:64341) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:64342) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:64342) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Cabinet Linked Text observes exact saved extents and withholds pending generations
+ok 1 - Cabinet Linked Text observes exact saved extents and withholds pending generations
+  ---
+  duration_ms: 651.4685
+  ...
+# Subtest: one native delta atomically rolls back linked keys and updates only the changed extent
+ok 2 - one native delta atomically rolls back linked keys and updates only the changed extent
+  ---
+  duration_ms: 51.03325
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1085.98
