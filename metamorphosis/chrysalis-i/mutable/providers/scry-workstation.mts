@@ -214,7 +214,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   }
   const scope = choices('Scope', [['cabinet','Cabinet'],['live','Opened Document']]);
   const matchField = choices('Field', [['name','Name'],['linked-text','Linked Text'],['alias','Alias']]);
-  const fieldAvailability = el('p', 'scry-coverage');
+  const fieldAvailability = el('p', 'scry-field-availability');
   fieldAvailability.setAttribute('role', 'status');
   matchField.controls[1].checked = true;
 

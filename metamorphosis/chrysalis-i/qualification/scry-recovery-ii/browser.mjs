@@ -830,7 +830,7 @@ try {
     await open('the painter');
     await query.fill('Leonardo');
     await scry.getByText('22 matching entities found in the Cabinet', {exact:false}).waitFor();
-    const defaults = await scry.locator('.scry-choice').evaluateAll(groups=>groups.map(group=>({
+    const defaults = await scry.locator('.scry-toolbar .scry-choice').evaluateAll(groups=>groups.map(group=>({
       name:group.querySelector('legend').textContent, values:[...group.querySelectorAll('label')].map(label=>label.textContent),
       checked:group.querySelector('input:checked').parentElement.textContent,
     })));

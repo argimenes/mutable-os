@@ -927,7 +927,7 @@ footer {
 .scry-passage .scry-candidate[data-highlighted="true"] { border-color: #768970; }
 .scry-passage .scry-candidate > * { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .scry-passage .scry-candidate > strong { font-weight: 700; }
-.scry-passage .scry-linked-wording, .scry-passage .scry-coverage { font-size: 11px; }
+.scry-passage .scry-linked-wording, .scry-passage .scry-field-availability, .scry-passage .scry-coverage { font-size: 11px; }
 .scry-passage .scry-description { font-size: 12px; }
 .scry-passage :focus-visible { outline: 2px solid #7961a8; outline-offset: 1px; }
 .scry-passage .scry-actions { display: flex; flex-wrap: wrap; gap: 5px; }
