@@ -133,6 +133,12 @@ test('saved candidate windows preserve complete occurrence counts, exact Unicode
     if(!exact)assert.equal(visited,count);
     results.push({term,exact,matched,visited,examined,physicalPages,maxBatchMs,windows,wireBytes,elapsedMs:performance.now()-start});
   }
+  const longObservation=await service({op:'knowledge-saved-linked-text',root,ticket,cabinet,query:{kind:'search',term:'the emperor',exact:false,interest:'scale'}});
+  const address={owner:image.owner,property:'p1',generation:receipt.token};
+  const readExample=start=>service({op:'knowledge-saved-linked-text',root,ticket,cabinet,query:{kind:'example',term:'the emperor',exact:false,observation:longObservation.observation,target,address,...(start===undefined?{}:{start})}});
+  const preview=await readExample();assert.equal(preview.wording,'a'.repeat(160));assert.equal(preview.clipped,true);
+  const continuation=await readExample(preview.nextStart);assert.equal(continuation.wording,'a'.repeat(4096));assert.equal(continuation.clipped,true);
+  const ending=await readExample(preview.extent.end-11);assert.equal(ending.wording,'the Emperor');assert.equal(ending.clipped,false);
   let admissionChecks=0;
   await assert.rejects(service({op:'knowledge-saved-linked-text',root,ticket,cabinet,query:{kind:'search',term:'raw only',exact:false,interest:'scale'}},()=>{
     if(++admissionChecks===8)throw Object.assign(Error('Controlled request retirement'),{code:'unavailable'});
@@ -143,7 +149,7 @@ test('saved candidate windows preserve complete occurrence counts, exact Unicode
   let allocated;
   try{allocated=db.prepare("SELECT name,sum(pgsize) AS bytes FROM dbstat WHERE name IN ('NativeLinkedExtent','IX_NativeLinkedExtent_Exact') GROUP BY name").all();}finally{db.close();}
   const walBytes=(await fs.stat(path.join(folder,'.mutable','mutable.db-wal')).catch(()=>({size:0}))).size;
-  console.log(JSON.stringify({scenario:'saved-scale',count,ackMs,readyMs,stages,results,admissionChecks,allocated,walBytes}));
+  console.log(JSON.stringify({scenario:'saved-scale',count,ackMs,readyMs,stages,results,admissionChecks,allocated,walBytes,longDisclosure:{previewScalars:160,continuationScalars:4096,endScalars:11}}));
 });
 
 /** Migration 18 heads can establish linked keys from exact indexed scalar pages
