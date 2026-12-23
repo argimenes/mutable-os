@@ -12,14 +12,18 @@
     <semanticate:artifact path="metamorphosis/verification/cabinet-linked-text-i/approval-iii.smp" revision="35982d14edb7c12d93a95eeb0260155ce2127caa"/>
     <semanticate:artifact path="metamorphosis/verification/cabinet-linked-text-i/architectural-review-and-refinement-b-draft.smp" revision="35982d14edb7c12d93a95eeb0260155ce2127caa"/>
   </semanticate:acknowledgement>
-  <semanticate:interpretation id="ELW-B-Design">
+  <semanticate:proposal id="ELW-B-Design" inResponseTo="ELW-RefinementB-ApprovalI">
     <semanticate:meaning>Compact existing Window. Default eligible Linked Text with visible Name fallback. Candidate rows contain at most three visual lines, retaining exact Details and coverage. Use existing source adjustment, query following, creation, command and Link paths. Double-click is explicit current qualified Link consent. Maintain existing retrieval, native source and saved observation obligations. No Core or SDK additions proposed.</semanticate:meaning>
     <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/design-review.md"/>
     <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/presentation.stx"/>
     <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/qualification-plan.md"/>
     <semanticate:record>Both this candidate and the independent Inline Entity Linking requirements return originate from the exact accepted baseline. Neither review introduces executable changes or changes the other's requirements.</semanticate:record>
-  </semanticate:interpretation>
-  <semanticate:review-request id="ELW-B-HumanApprovalII" state="design-approval-pending">
+  </semanticate:proposal>
+  <semanticate:proposal id="ELW-B-QualificationPlan" inResponseTo="ELW-B-Design">
+    <semanticate:meaning>Qualify all approved controls and row presentation, current scoped effects, native and receipt preservation, actual Cabinet database routes, bounded work and legibility with existing real witnesses at pinned revisions.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/qualification-plan.md"/>
+  </semanticate:proposal>
+  <semanticate:review-request id="ELW-B-HumanApprovalII" inResponseTo="ELW-B-Design" state="independent-acceptance-pending">
     <semanticate:scope>Approve the proposed Semantex and Algorithmica design for construction and explicitly authorise the focused qualification plan. Construction and qualification await the respective approvals. Return any desired changes for review.</semanticate:scope>
     <semanticate:owner>HumanArchitect</semanticate:owner>
   </semanticate:review-request>

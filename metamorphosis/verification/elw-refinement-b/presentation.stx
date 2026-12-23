@@ -31,6 +31,7 @@
     <stx:state name="sort" type="string" initial="name" owner="InstrumentInstance"/>
     <stx:state name="direction" type="string" initial="asc" owner="InstrumentInstance"/>
     <stx:state name="mode" type="string" initial="query" owner="InstrumentInstance"/>
+    <stx:state name="boundaryUnit" type="string" initial="grapheme" owner="InstrumentInstance"/>
     <stx:state name="following" type="boolean" initial="true" owner="InstrumentInstance"/>
     <d:controllerContract algorithmica="design-review.md">
       <d:bind name="captured" type="CapturedTarget" owner="Flint" init="invocation"/>
@@ -42,7 +43,7 @@
       <d:bind name="nomination" type="qualified current candidate or absent" init="absent"/>
       <d:bind name="rows" type="current canonical page with matching evidence" init="empty"/>
       <d:bind name="draft" type="existing immutable creator request and recovery" init="closed"/>
-      <d:projection name="followStatus, canResumeFollow" from="query.following and current captured target; Following source or Independent query"/>
+      <d:projection name="canResumeFollow" from="independent query and current captured target"/>
       <d:projection name="isLive, commandMode" from="local.scope == live; local.mode == command"/>
       <d:projection name="completeCountAndPage" from="settled Page.total exact observed eligible Entity count; matching entities found in actual scope; current page count/total; includes unsaved references when live"/>
       <d:projection name="observedCountAndOmissions" from="Observed Page.total entities in actual scope · Partial or unknown coverage; explicit unsupported/unread and unresolved counts"/>
@@ -54,8 +55,9 @@
       <d:projection name="row.hasLinkedEvidence, row.observedMatchingExtentCount, row.examples" from="current Page.groups exact key; group count; up to two distinct exact extent addresses in saved scope; existing live evidence"/>
       <d:projection name="example.wording, example.sourceDescription, example.propertySegmentKey" from="ExtentExample bounded exact original preview and clipping, descriptor native owner/revision or saved generation/binding/root; Block/Property/Segment/scalar gaps; qualified extent identity"/>
       <d:projection name="example.savedSourceLabel, example.isSaved" from="saved evidence true only; concise saved title and Cabinet-relative binding; exact source identity in Details"/>
+      <d:projection name="row.hasDescription, row.distinctDisplayedWording" from="nonempty description; distinct bounded original example wording in existing order, clipping and continuation disclosed"/>
       <d:projection name="row.hasCanonicalForms, row.canonicalForms" from="current stock matchingForms in Name/Alias mode only"/>
-      <d:projection name="modeLabel, draftClosed" from="mode controls Query Mode / Command Mode; ordinary footer actions visible while creation draft hidden"/>
+      <d:projection name="commandMode, draftClosed" from="existing pressed mode toggle; ordinary footer actions visible while creation draft hidden"/>
       <d:projection name="canPrevious, canNext" from="settled continuation present and no current loading request"/>
       <d:projection name="creationPending, creationUnconfirmed, creationConfirmedUnlinked" from="same-Cabinet receipt phase; retry and abandon preserve original operation scope"/>
       <d:projection name="unconfirmedCreationLabel, createdButUnlinkedLabel" from="present original request name in recovery row"/>
@@ -68,7 +70,7 @@
       <d:projection name="canDirectCreate, directCreationScope, directCreationLabel" from="current applicable settled complete zero including verified complete saved coverage and current independent stamps for saved scope; valid nonblank unchanged trimmed raw name; eligible source creator and no busy or receipt; visible scope-limited proposed name"/>
       <d:projection name="outcome, creationRecovery" from="stock scoped creation/native outcome and independent original operation recovery"/>
       <d:event name="setQuery" operation="beginQuery" transition="stop following; clear nomination; reset page; for saved Linked Text cancel immediately then coalesce committed typing 120ms initially"/>
-      <d:event name="setScope" operation="beginQuery" transition="clear nomination; reset page; release live observation on leaving live and saved observation/notice interest on leaving saved Linked Text"/>
+      <d:event name="setScope" operation="beginQuery" transition="select and explain Name fallback when Linked Text unsupported; clear nomination; reset page; release live observation on leaving live and saved observation/notice interest on leaving saved Linked Text"/>
       <d:event name="setField" operation="beginQuery" transition="explicit field; reset page and nomination; retire saved demand on leaving saved Linked Text"/>
       <d:event name="setMatch" operation="beginQuery" transition="reset page and nomination"/>
       <d:event name="setSort, setDirection" operation="beginQuery" transition="reset page and nomination"/>
@@ -107,7 +109,7 @@
           <d:Button icon="compress-end" aria-label="Compress" title="Compress" stx:bind-onClick="controller.moveEndPrevious"/>
           <d:Button icon="move-start-left" aria-label="Move start left" title="Move start left" stx:bind-onClick="controller.moveStartPrevious"/>
           <d:Button icon="move-start-right" aria-label="Move start right" title="Move start right" stx:bind-onClick="controller.moveStartNext"/>
-          <d:RadioGroup label="Boundary unit" initial="grapheme">
+          <d:RadioGroup label="Boundary unit" initial="grapheme" stx:bind-value="local.boundaryUnit" d:onChange="local unit only; no search">
             <d:Radio value="word" label="Word"/>
             <d:Radio value="grapheme" label="Character" d:meaning="existing grapheme-boundary motion"/>
           </d:RadioGroup>
@@ -200,9 +202,11 @@
         <d:Nomination label="Selected Entity" stx:bind-record="controller.nomination" empty="hidden" d:summary="explicit name and qualified identity suffix"/>
         <stx:when test="controller.detailsOpen">
           <d:Details stx:bind-record="controller.exactRecord" stx:bind-linkedEvidence="controller.nominatedEvidence"
+              d:metadata="observed canonical matching forms and Alias origin; canonical type and added date or unknown; scoped matching extent count; saved title and binding"
               d:identity="full qualified canonical address; owner/revision or saved root/binding/generation; Property/Segment/Block/scalar gaps of exact examples">
             <stx:each source="controller.nominatedEvidence" as="example" key="propertySegmentKey">
               <d:Text stx:bind-text="example.sourceDescription"/>
+              <stx:when test="example.isSaved"><d:Text stx:bind-text="example.savedSourceLabel"/></stx:when>
               <d:Text stx:bind-text="example.wording" d:clipping="append ellipsis when clipped"/>
               <stx:when test="example.clipped"><d:Button label="Read full linked wording" d:savedLabel="Read more linked wording" stx:bind-onClick="example.readFull" d:replacement="live existing full wording; for saved exact original scalar intervals, bounded continuation and observation admission"/></stx:when>
             </stx:each>
