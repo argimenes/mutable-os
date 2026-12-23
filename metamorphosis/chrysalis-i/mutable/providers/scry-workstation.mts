@@ -574,19 +574,22 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     let clickIntent: object | undefined;
     const row = button('', () => {
       if (!isCurrentRow()) return;
+      // A different current row may still withdraw pending consent by
+      // nomination. Repeated clicks on the busy nominee leave its action intact.
+      if (busy && key === entityReferenceKey(chosen)) return;
       highlight = position;
       paintHighlight();
       nominateRecord(record);
       clickIntent = intent;
     });
     function isCurrentRow() {
-      return !signal.aborted && !busy && !loading && draft.hidden && Boolean(settlement) &&
+      return !signal.aborted && !loading && draft.hidden && Boolean(settlement) &&
         displayedRows[position] === record && list.children[position] === row && !row.disabled;
     }
     row.addEventListener('dblclick', () => {
-      if (!isCurrentRow() || clickIntent !== intent || link.disabled || !key || key !== entityReferenceKey(chosen) || recoveryTarget) return;
+      if (busy || !isCurrentRow() || clickIntent !== intent || link.disabled || !key || key !== entityReferenceKey(chosen) || recoveryTarget) return;
       link.click();
-    }, { signal });
+    });
     row.disabled = record.deleted === true || !isCabinetKnowledgeTarget(target, 'entities');
     row.dataset.id = record.id;
     row.dataset.key = key;
