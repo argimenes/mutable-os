@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, statSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import Database from 'better-sqlite3';
 import { projectAdmittedStandoff } from '../../../chrysalis-i/host/saved-standoff.mjs';
 import { editionProperties } from '../../../chrysalis-i/media/vocabulary.mjs';
@@ -130,7 +131,7 @@ function fixture(db,referenceCount) {
         if(i%41===0&&i!==0)segments=[{...first,anchor:{kind:'point',at:start}}];
         properties.push(make(property,value,segments));
         if(segments.length===1&&segments[0].anchor.kind==='range'&&value.cabinet===cabinet)
-          oracle.push({doc,property,id:value.id,normalized:normalize(word)});
+          oracle.push({doc,property,id:value.id,original:word,normalized:normalize(word)});
         else omissions++;
         for(let noise=0;noise<3;noise++){
           properties.push(make('noise-'+local+'-'+noise,'unrelated',[{...first,id:'noise-seg-'+local+'-'+noise}],'probe/unrelated'));
@@ -303,6 +304,10 @@ function projectionQuery(db,query,exact){
   return {matches,batches,elapsedMs:performance.now()-started};
 }
 
+// Export the original fixture and exact-range oracle for the equivalent-work study.
+export { fixture, headerReader, exactWords, normalize, independentIds, expectedMatches, bytes, cabinet, uuid, headerLimit, select, from, order };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const root=mkdtempSync(join(tmpdir(),'clt-design-probe-'));
 const result={sqlite:null,pageScalars:PAGE_SCALARS,headerLimit,workloads:[]};
 try{
@@ -383,4 +388,5 @@ try{
 }finally{
   // Only this probe-owned disposable directory is removed.
   rmSync(root,{recursive:true,force:true});
+}
 }
