@@ -25,8 +25,9 @@ import { editionProperties } from '../../media/vocabulary.mjs';
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))('playwright-core');
 const scratch = await mkdtemp(join(tmpdir(), 'scry-workstation-'));
 const cabinet = join(scratch, 'Cabinet');
-const entry = fileURLToPath(new URL('../../mutable/server.mjs', import.meta.url));
-const bundle = fileURLToPath(new URL('../../dist/mutable/app.js', import.meta.url));
+const baselineRoot=process.env.SCRY_BASELINE_ROOT;
+const entry = baselineRoot ? join(baselineRoot,'metamorphosis/chrysalis-i/mutable/server.mjs') : fileURLToPath(new URL('../../mutable/server.mjs', import.meta.url));
+const bundle = baselineRoot ? join(baselineRoot,'metamorphosis/chrysalis-i/dist/mutable/app.js') : fileURLToPath(new URL('../../dist/mutable/app.js', import.meta.url));
 const filename = 'Correspondence.ink';
 const file = join(cabinet, filename);
 const artifacts = process.env.SCRY_ARTIFACTS;
@@ -73,6 +74,12 @@ async function seed() {
   try {
     db.prepare('INSERT INTO EntityAlias(guid,entityGuid,alias,aliasKey,origin) VALUES (?,?,?,?,?)')
       .run(crypto.randomUUID(), painter.id, 'Léonard', 'léonard', 'imported');
+    if(run==='inline'){
+      const insert=db.prepare('INSERT INTO EntityAlias(guid,entityGuid,alias,aliasKey,origin) VALUES (?,?,?,?,?)');
+      insert.run(crypto.randomUUID(),painter.id,'the painter','the painter','imported');
+      insert.run(crypto.randomUUID(),archivist.id,'the collector','the collector','imported');
+      insert.run(crypto.randomUUID(),painter.id,'the reader','the reader','imported');
+    }
     if (run === 'large') {
       // Disposable qualification fixture only: create distinct canonical
       // records in one transaction before opening the actual host.
@@ -134,6 +141,13 @@ async function seed() {
   }
   await edition.save();
   await peer.save();
+  if(run==='inline'){
+    const unrelated=Number(process.env.IEL_UNRELATED??0);
+    for(let i=0;i<unrelated;i++){
+      const item=await repository.create('Unrelated '+i+'.ink',{text:'Unrelated document '+i+' has independent text and no Entity references.'});
+      await item.save();item.close();
+    }
+  }
   edition.close();
   peer.close();
   return { block, peerBlock, painter, archivist, botanist, actor, orderFixture, cabinetId, density, plain };
@@ -184,23 +198,34 @@ try {
   page.setDefaultTimeout(7000);
   results.browser = await browser.version();
   const errors = [], requests = [];
-  const memberReads = [], fieldReads = [];
+  const memberReads = [], fieldReads = [], requestSizes=[];
   page.on('pageerror', error => {errors.push(error.message);console.error(error.stack);});
   page.on('request', request => {
     if (request.method() === 'POST' && new URL(request.url()).pathname === '/file') {
       const body = request.postDataJSON();
       requests.push(body.op);
+      requestSizes.push({op:body.op,bytes:Buffer.byteLength(request.postData()??'')});
       if (body.op === 'knowledge-search' || body.op === 'knowledge-saved-linked-text')
         fieldReads.push({op:body.op,query:body.query??null,term:body.term??null,exact:body.exact??null});
       if (body.op === 'knowledge-search' && body.query?.canonical?.members)
         memberReads.push({ keys: body.query.canonical.members.length, bytes: Buffer.byteLength(request.postData() ?? ''), rankOnly: Boolean(body.query.canonical.rankOnly), consent: Boolean(body.query.canonical.consent), sort: body.query.canonical.orderBy, direction: body.query.canonical.direction });
     }
   });
-  let creation, consentGate, failSearch = false;
+  let creation, consentGate, inlineSearchGate, partialSearchTerm, failSearch = false;
   await page.route('**/file', async route => {
     const request = route.request();
     if (request.method() !== 'POST') return route.continue();
     const body = request.postDataJSON();
+    if(body.op==='knowledge-search'&&partialSearchTerm&&body.query?.term===partialSearchTerm&&!body.query?.canonical?.consent){
+      partialSearchTerm=undefined;
+      const response=await route.fetch(),result=await response.json();
+      return route.fulfill({response,json:{...result,unresolved:1}});
+    }
+    if (body.op==='knowledge-search'&&inlineSearchGate&&body.query?.term===inlineSearchGate.term&&!body.query?.canonical?.consent) {
+      const gate=inlineSearchGate;inlineSearchGate=undefined;
+      gate.entered();await new Promise(resolve=>{gate.release=resolve;});
+      return route.continue().catch(()=>undefined);
+    }
     if (body.op === 'knowledge-search' && failSearch) {
       failSearch = false;
       return route.abort('failed');
@@ -230,9 +255,17 @@ try {
   const bundleLines = (await readFile(bundle, 'utf8')).split('\n');
   const headerLine = bundleLines.findIndex(line => line.includes('const traversal = lease.semantics.openHeaderTraversal(type, revision)'));
   assert.ok(headerLine > 0);
-  await page.addInitScript(() => { window.scryHeaderPasses = 0; window.scryWordingPasses = 0; });
+  await page.addInitScript(() => { window.scryHeaderPasses = 0; window.scryWordingPasses = 0; window.ielWork={whole:0,range:0,replace:0,surround:0}; });
   const debuggerSession = await context.newCDPSession(page);
   await debuggerSession.send('Debugger.enable');
+  if(run==='inline'){
+    for(const [key,source] of [['whole','  readWholeText() {'],['range','  readScalarRange(start, end) {'],['replace','  prepareTextReplacement(start, end, inserted) {'],['surround','  prepareSurroundSplices(splices) {']]){
+      const lineNumber=bundleLines.findIndex(line=>line===source);
+      if(lineNumber>=0)await debuggerSession.send('Debugger.setBreakpointByUrl',{
+        lineNumber:lineNumber+1,url:new URL('/app.js',url).href,condition:'(globalThis.ielWork.'+key+'++,false)',
+      });
+    }
+  }
   // Same non-pausing conditional breakpoint seam as the residency witness.
   const membershipLine = bundleLines.findIndex(line => line.includes('async function acquireMembership('));
   assert.ok(membershipLine > 0);
@@ -387,6 +420,237 @@ try {
     assert.fail('Changed page did not settle after explicit retry');
   }
 
+  if (run === 'inline') {
+    const inline = page.getByRole('dialog',{name:'Inline Entity Linking'});
+    const nativeText=()=>source.evaluate(element=>[...element.childNodes].filter(node=>!(node instanceof HTMLElement&&node.classList.contains('inline-scry-marker'))).map(node=>node.textContent).join(''));
+    const writes=()=>requests.filter(op=>op==='knowledge-write').length;
+    async function pair(wording,opener) {
+      await select(source,wording);
+      await page.keyboard.type(opener);
+      await inline.waitFor();
+      assert.equal(await source.locator('.inline-scry-marker').count(),2);
+    }
+    const retries=[];
+    async function enterWithRetry(expected) {
+      for(let attempt=0;attempt<3;attempt++){
+        await page.keyboard.press('Enter');
+        const result=await Promise.race([
+          inline.waitFor({state:'hidden'}).then(()=>true),
+          inline.getByText(/changed.*Retry search/i).waitFor().then(()=>false),
+        ]);
+        if(result)return;
+        retries.push({expected,attempt:attempt+1});
+        await inline.getByRole('button',{name:'Retry search',exact:true}).click();
+        await inline.getByText(expected,{exact:true}).waitFor();
+      }
+      assert.fail('Inline action never settled after explicit Retry');
+    }
+    const original=await readFile(file);
+    // Actual ordinary closed-tool typing workload, with independent Cabinet
+    // growth. No saved/native search, snapshot or repository demand triggered.
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');
+    const closedBegin=requests.length,closedTime=performance.now();
+    const closedCounters=await page.evaluate(()=>({...window.ielWork}));
+    for(const char of 'abcdefghij')await page.keyboard.insertText(char);
+    assert.ok((await nativeText()).includes('the witnessabcdefghij'));
+    const closedElapsed=performance.now()-closedTime;
+    const closedAfter=await page.evaluate(()=>({...window.ielWork}));
+    const closedWork=Object.fromEntries(Object.keys(closedCounters).map(key=>[key,closedAfter[key]-closedCounters[key]]));
+    assert.deepEqual(requests.slice(closedBegin).filter(op=>op.startsWith('knowledge-')||op==='read-document-source'||op==='replace'),[]);
+    await page.keyboard.press('Meta+z');assert.equal(await nativeText(),prose);
+    if(process.env.IEL_CLOSED_ONLY==='1'){
+      results.inlineClosed={elapsedMs:closedElapsed,work:closedWork,unrelated:Number(process.env.IEL_UNRELATED??0),knowledgeRequests:0};
+    }else{
+    await pair('the painter','[[');
+    assert.equal(await nativeText(),prose);
+    const painterRow=inline.locator('.inline-scry-results button[aria-pressed="true"]');
+    await painterRow.filter({hasText:'Florentine painter and inventor'}).waitFor();
+    const positiveBegin=requestSizes.length,positiveTime=performance.now();
+    await page.keyboard.press('Enter');
+    await inline.waitFor({state:'hidden'});
+    const stableSelection={elapsedMs:performance.now()-positiveTime,requests:requestSizes.slice(positiveBegin)};
+    assert.equal(stableSelection.requests.filter(r=>r.op==='knowledge-references').length,1);
+    assert.equal(stableSelection.requests.filter(r=>r.op==='knowledge-search').length,1);
+    const completed=prose.replace('the painter','Leonardo');
+    assert.equal(await nativeText(),completed);
+    assert.deepEqual(await readFile(file),original);
+    await pair('the collector','((');
+    await inline.locator('.inline-scry-results button[aria-pressed="true"]').filter({hasText:'Milanese archivist and witness'}).waitFor();
+    await page.keyboard.press('Enter');await inline.waitFor({state:'hidden'});
+    assert.equal(await nativeText(),completed);
+    const linked=await save();
+    assert.deepEqual(references(linked).map(mark=>mark.value.id).sort(),[fixture.painter.id,fixture.archivist.id].sort());
+    await pair('the donor','[[');
+    await inline.getByText('0 matching Entities',{exact:true}).waitFor();
+    const beforeCreate=writes();
+    await enterWithRetry('0 matching Entities');
+    assert.equal(writes(),beforeCreate+1);assert.equal(await nativeText(),completed);
+    const pendingRead={term:'Leonardo',entered:undefined,release:undefined};
+    const readArrival=new Promise(resolve=>{pendingRead.entered=resolve;});
+    inlineSearchGate=pendingRead;
+    await pair('Leonardo','((');
+    await readArrival;
+    await page.keyboard.press('Enter');assert.equal(writes(),beforeCreate+1);assert.equal(await nativeText(),completed);
+    await inline.getByRole('button',{name:'Create and Link · ⌘Enter',exact:true}).waitFor();
+    await page.waitForFunction(()=>[...document.querySelectorAll('.inline-scry-drawer button')].some(button=>button.textContent==='Create and Link · ⌘Enter'&&!button.disabled));
+    await page.keyboard.press('Meta+Enter');await inline.waitFor({state:'hidden'});
+    pendingRead.release();
+    assert.equal(writes(),beforeCreate+2);
+    assert.equal(await nativeText(),completed);
+    await pair('the reader','[[');
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    assert.equal(await nativeText(),completed);
+    await pair('the reader','[[');
+    await source.locator('.inline-scry-marker').last().evaluate(marker=>{
+      const range=document.createRange();range.setStartBefore(marker);range.collapse(true);
+      getSelection().removeAllRanges();getSelection().addRange(range);
+    });
+    await page.keyboard.type(']]');await inline.waitFor({state:'hidden'});
+    const literal=completed.replace('the reader','[[the reader]]');
+    assert.equal(await nativeText(),literal);
+    await button('Undo',flint).click();assert.equal(await nativeText(),completed);
+    await button('Redo',flint).click();assert.equal(await nativeText(),literal);
+    assert.equal(await inline.count(),0);
+    await button('Undo',flint).click();assert.equal(await nativeText(),completed);
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');
+    await page.keyboard.type('[');await page.keyboard.press('Escape');
+    assert.equal(await nativeText(),completed.replace('the witness','the witness['));
+    await button('Undo',flint).click();assert.equal(await nativeText(),completed);
+    assert.equal(await inline.count(),0);
+    // Active source edits outside the captured wording must preserve the
+    // query and renew only the exact local occurrence.
+    await pair('the reader','[[');
+    await inline.locator('.inline-scry-results button[aria-pressed="true"]').waitFor();
+    const activeBegin=requests.length,activeTime=performance.now();
+    const activeBefore=await page.evaluate(()=>({...window.ielWork}));
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');
+    await page.keyboard.insertText('X');assert.equal(await inline.isVisible(),true);
+    await page.keyboard.press('Meta+z');assert.equal(await nativeText(),completed);
+    await page.keyboard.press('Meta+Shift+z');assert.ok((await nativeText()).includes('the witnessX'));
+    await page.keyboard.press('Meta+z');assert.equal(await nativeText(),completed);
+    const activeElapsed=performance.now()-activeTime;
+    const activeAfter=await page.evaluate(()=>({...window.ielWork}));
+    const activeWork=Object.fromEntries(Object.keys(activeBefore).map(key=>[key,activeAfter[key]-activeBefore[key]]));
+    assert.deepEqual(requests.slice(activeBegin).filter(op=>op.startsWith('knowledge-')),[]);
+    // Held exact action is withdrawn by a same-Block edit even when the
+    // query/page remains eligible and looks identical.
+    const inlineHeld={entered:undefined,release:undefined,beforeOwner:false};
+    const inlineArrival=new Promise(resolve=>{inlineHeld.entered=resolve;});
+    consentGate=inlineHeld;
+    const invalidateBegin=requestSizes.length,invalidateTime=performance.now();
+    await page.keyboard.press('Enter');await inlineArrival;
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');await page.keyboard.insertText('Y');
+    inlineHeld.release();await inline.waitFor();await page.keyboard.press('Meta+z');
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    assert.equal(await nativeText(),completed);
+    const invalidatedSelection={elapsedMs:performance.now()-invalidateTime,requests:requestSizes.slice(invalidateBegin)};
+    // Word/Character endpoint motion, native presentation and exact cancellation.
+    await pair('Caf','[[');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Shift+ArrowRight');
+    const capture=()=>source.evaluate(element=>{
+      const [open,close]=element.querySelectorAll('.inline-scry-marker');
+      const range=document.createRange();range.setStartAfter(open);range.setEndBefore(close);return range.toString();
+    });
+    assert.equal(await capture(),'Cafe\u0301');
+    await page.keyboard.press('Shift+ArrowLeft');assert.equal(await capture(),'Caf');
+    await page.keyboard.press('Meta+Shift+ArrowLeft');assert.equal(await capture(),' Caf');
+    await page.keyboard.press('Meta+Shift+ArrowRight');assert.equal(await capture(),'Caf');
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    assert.equal(await nativeText(),completed);
+    // Native punctuation input pasting as a string and undo do not invoke a pair.
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');
+    await source.evaluate(element=>{
+      const data=new DataTransfer();data.setData('text/plain','[[');
+      element.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:data}));
+    });
+    assert.equal(await inline.count(),0);assert.ok((await nativeText()).includes('the witness[['));
+    await page.keyboard.press('Meta+z');assert.equal(await nativeText(),completed);
+    // Physical lone punctuation is installed by the real manual Save path.
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');await page.keyboard.type('[');
+    const pendingSaved=await save();
+    const pendingText=pendingSaved.blocks.find(block=>block.id===fixture.block).data.text;
+    assert.ok(pendingText.includes('the witness['));assert.equal(await inline.count(),0);
+    await button('Undo',flint).click();
+    assert.equal(await nativeText(),completed);
+    // A completed creation receiver is independent of the canceled source.
+    await pair('the recipient','((');
+    await inline.getByText('0 matching Entities',{exact:true}).waitFor();
+    const ack=new Promise(resolve=>{creation=resolve;});
+    await page.keyboard.press('Enter');const createReceipt=await ack;assert.ok(createReceipt.id);
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    releaseHeld();
+    await pair('the witness','((');
+    await inline.getByRole('button',{name:'Link recovered Entity'}).waitFor();
+    await inline.getByRole('button',{name:'Link recovered Entity'}).click();
+    await inline.waitFor({state:'hidden'});
+    assert.equal(await nativeText(),completed);
+    const finalSaved=await save();
+    assert.ok(references(finalSaved).some(mark=>mark.value.id===createReceipt.id));
+    // Actual new physical opener at word start, mid-word suffix and empty
+    // point; plain Enter at empty capture and outward seam deletion.
+    await select(source,'the reader');await page.keyboard.press('ArrowLeft');await page.keyboard.type('[[');
+    await inline.waitFor();assert.equal(await capture(),'the');
+    await page.keyboard.press('Backspace');await inline.waitFor({state:'hidden'});
+    assert.equal(await nativeText(),completed);
+    await select(source,'reader');await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowRight');await page.keyboard.type('((');
+    await inline.waitFor();assert.equal(await capture(),'eader');
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    await select(source,'the witness');await page.keyboard.press('End');await page.keyboard.type('[[');
+    await inline.waitFor();assert.equal(await capture(),'');
+    const beforeEmpty=writes();
+    await page.keyboard.press('Enter');assert.equal(writes(),beforeEmpty);assert.equal(await nativeText(),completed);
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    // Browser delivered physical pending mismatch and actual IME composition.
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');await page.keyboard.type('[x');
+    assert.ok((await nativeText()).includes('the witness[x'));assert.equal(await inline.count(),0);
+    await page.keyboard.press('Meta+z');await page.keyboard.press('Meta+z');assert.equal(await nativeText(),completed);
+    const inlineIme=await context.newCDPSession(page);
+    await select(source,'the witness');await page.keyboard.press('ArrowRight');
+    await inlineIme.send('Input.imeSetComposition',{text:'[[',selectionStart:2,selectionEnd:2});
+    await inlineIme.send('Input.insertText',{text:'[['});
+    assert.equal(await inline.count(),0);assert.ok((await nativeText()).includes('the witness[['));
+    await page.keyboard.press('Meta+z');assert.equal(await nativeText(),completed);
+    // Actual current canonical page: automatic first nomination, physical
+    // digit/arrow and paging changes remain read-only.
+    await pair('Leonardo','((');
+    await inline.locator('.inline-scry-results button').first().waitFor();
+    const navWrites=writes();
+    await page.keyboard.press('Control+Digit2');
+    assert.equal(await inline.locator('.inline-scry-results button').nth(1).getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await inline.locator('.inline-scry-results button').first().getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('Control+ArrowRight');
+    await inline.locator('.inline-scry-results button').first().filter({hasText:/folio/}).waitFor();
+    await page.keyboard.press('Control+ArrowLeft');
+    await inline.locator('.inline-scry-results button').first().filter({hasText:'Florentine painter'}).waitFor();
+    assert.equal(writes(),navWrites);
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    // Owner failure and an explicit partial-zero fixture cannot dispatch Enter.
+    failSearch=true;await pair('the recipient','[[');
+    await page.waitForFunction(()=>{const t=document.querySelector('.inline-scry-drawer p');return t&&!/Searching|Opening/.test(t.textContent);});
+    await page.keyboard.press('Enter');assert.equal(writes(),navWrites);
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    partialSearchTerm='the witness';await pair('the witness','[[');
+    await inline.getByText(/0 matching Entities.*Partial coverage/).waitFor();
+    await page.keyboard.press('Enter');assert.equal(writes(),navWrites);
+    await page.keyboard.press('Escape');await inline.waitFor({state:'hidden'});
+    // Actual canonical rename between displayed nomination and explicit action.
+    await pair('the reader','[[');
+    await inline.locator('.inline-scry-results button[aria-pressed="true"]').waitFor();
+    const renameDb=new Database(join(cabinet,'.mutable','mutable.db'));
+    try{renameDb.prepare('UPDATE Entity SET name=?,nameKey=?,revision=revision+1 WHERE guid=?').run('Leonardo Renamed','leonardo renamed',fixture.painter.id);}
+    finally{renameDb.close();}
+    await page.keyboard.press('Enter');
+    await inline.getByText('Preferred wording changed. Confirm the current result.',{exact:true}).waitFor();
+    assert.equal(await nativeText(),completed);
+    await inline.locator('.inline-scry-results button[aria-pressed="true"]').filter({hasText:'Leonardo Renamed'}).waitFor();
+    await page.keyboard.press('Enter');await inline.waitFor({state:'hidden'});
+    assert.equal(await nativeText(),completed.replace('the reader','Leonardo Renamed'));
+    await button('Undo',flint).click();assert.equal(await nativeText(),completed);
+    results.inline={closedWork,activeWork,freshWordSuffixEmpty:true,actualImeNoInvocation:true,physicalPendingMismatch:true,physicalCtrlPaging:true,pendingPlainEnterRefused:true,failedAndPartialZeroRefused:true,squareNameDriftRequiresFresh:true,retries,activeRebaseUndoRedo:true,invalidatedSelection,stableSelection,closedElapsed,activeElapsed,unrelated:Number(process.env.IEL_UNRELATED??0),nativePasteNoInvocation:true,pendingSaved:true,receiptRecovery:true,wordCharacterMotion:true,literalClose:true,physicalPendingEscape:true,positiveSquare:true,positiveRound:true,zeroEnter:true,forceEnter:true,cancelNative:true,actualGraphWrites:writes(),fieldReads};
+    }
+  }
   if (run === 'b') {
     // Compare the mounted presentation and actual qualified routes using the
     // independent persisted fixture identities. The old default fails here.
@@ -1089,7 +1353,7 @@ try {
       radioKeyboard:true,heldConsentRetired:true,unrelatedMutationRefused:true,failedAndWhitespaceZeroRefused:true,staleWrites:0,
       directCreation:true,liveEmptyDirectCreation:true,queryEnterLink:true,rowEnterLink:true,partialZeroRefused:true,partialPositive:true,optionalDetails:true,compact:{compactBox,listBox,rowBox,linkBox,detailsReached,linkReached,tabSteps}};
   }
-  if (run !== '2' && run !== 'linked' && run !== 'large' && run !== 'toolbar' && run !== 'mature' && run !== 'b') {
+  if (run !== '2' && run !== 'linked' && run !== 'large' && run !== 'toolbar' && run !== 'mature' && run !== 'b' && run !== 'inline') {
     const beforeClosed = requests.length;
     await select(source, 'the witness');
     await page.keyboard.press('End');
@@ -1195,7 +1459,7 @@ try {
       liveMembers: 2, pinnedSavedMembers: 1, savedToken, liveObservationPasses: 1, closedKnowledgeRequests: 0 };
   }
 
-  if (run !== '1' && run !== 'linked' && run !== 'large' && run !== 'toolbar' && run !== 'mature' && run !== 'b') {
+  if (run !== '1' && run !== 'linked' && run !== 'large' && run !== 'toolbar' && run !== 'mature' && run !== 'b' && run !== 'inline') {
     const wrapped = await open('the donor and the recipient together across a long sentence that wraps in this edition.');
     assert.ok(wrapped.lines > 1);
     await scry.getByText('0 matching entities found in the Cabinet').waitFor();

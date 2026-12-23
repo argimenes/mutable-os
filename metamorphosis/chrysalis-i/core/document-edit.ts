@@ -55,6 +55,8 @@ export interface BlockEdit {
   /** Text replacement in pre-edit coordinates. Absent for edits that only change relationships or
    * Properties. */
   splice?: Splice;
+  /** Exclusive atomic surround pair, in actual application order. */
+  splices?: readonly [Splice, Splice];
   /** Exceptional creations, retirements or endpoint changes retained for publication and replay. May be empty for ordinary text edits. */
   properties: readonly PropertyChange[];
 }
@@ -142,16 +144,18 @@ export function invertEditForUndo(edit: Edit): Edit {
     notifyRelationshipListeners: original.notifyRelationshipListeners,
   };
   if (!edit.text) return { relationship: relationship! };
-  const invertBlock = ({ state, splice, properties, headers }: BlockEdit): BlockEdit => ({
+  const invertSplice = (splice: Splice): Splice => ({
+    ...splice,
+    removed: splice.inserted,
+    inserted: splice.removed,
+    removedScalars: splice.insertedScalars,
+    insertedScalars: splice.removedScalars,
+  });
+  const invertBlock = ({ state, splice, splices, properties, headers }: BlockEdit): BlockEdit => ({
     state,
     headers,
-    splice: splice && {
-      ...splice,
-      removed: splice.inserted,
-      inserted: splice.removed,
-      removedScalars: splice.insertedScalars,
-      insertedScalars: splice.removedScalars,
-    },
+    splice: splice && invertSplice(splice),
+    ...(splices && { splices: [invertSplice(splices[1]), invertSplice(splices[0])] as const }),
     properties: properties.map((change): PropertyChange => {
       if (change.kind === 'created') {
         return { kind: 'retired', before: change.after };

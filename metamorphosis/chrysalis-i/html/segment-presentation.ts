@@ -287,7 +287,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
   function nativePresentationPending() {
     if (installingNative || awaitingNativeMembership || pendingNative.size || source.provisional?.()) return true;
     const delta = editor?.publishing;
-    return !!delta && delta.revision !== appliedRevision && (!!delta.splice ||
+    return !!delta && delta.revision !== appliedRevision && (!!delta.splice || !!delta.splices ||
       delta.properties.length > 0 || !!delta.headers?.some(id => {
         const first = headerMembers.get(id)?.values().next().value;
         return first !== undefined && 'resolveRunStyle' in bindings.get(first)!.registration.provider;

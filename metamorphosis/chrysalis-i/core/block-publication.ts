@@ -53,7 +53,7 @@ export class BlockPublication {
       );
       this.#changesByPublication.set(delta, changes);
     }
-    return state.properties.describePropertyDuringPublication(id, delta.splice, changes.get(id));
+    return state.properties.describePropertyDuringPublication(id, delta.splice, changes.get(id), delta.splices);
   }
   /** Install every active participant's delta before the first listener can ask
    * for another Block's detail. Primary listeners precede additional participants.
@@ -71,7 +71,7 @@ export class BlockPublication {
     const revision = metadata.revision;
     /** Capture this target's immutable publication before any observer may request another target's detail. */
     const makeDelta = (block: BlockEdit): Delta<BlockAddress> => {
-      const { state, properties, splice, headers } = block;
+      const { state, properties, splice, splices, headers } = block;
       this.#work.changedSegments += properties.length;
       if (!Object.isFrozen(properties)) {
         for (const change of properties) Object.freeze(change);
@@ -83,6 +83,7 @@ export class BlockPublication {
         revision,
         dirty: metadata.dirty,
         splice: splice && Object.freeze(splice),
+        ...(splices && { splices: Object.freeze([Object.freeze(splices[0]), Object.freeze(splices[1])] as const) }),
         properties,
         ...(headers && { headers: Object.freeze(headers) }),
       });

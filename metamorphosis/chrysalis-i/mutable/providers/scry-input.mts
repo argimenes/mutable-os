@@ -6,7 +6,7 @@
 import { inputGateway } from '@metamorphosis/chrysalis-i1/application';
 import type { Disposition } from '../../application/input.ts';
 
-export type ScryMode = 'query' | 'command';
+export type ScryMode = 'query' | 'command' | 'inline';
 interface ScryPacket { readonly gesture: string; readonly event: KeyboardEvent }
 interface ScryActivation {
   /** Lifetime of the one eligible presentation and captured source. */

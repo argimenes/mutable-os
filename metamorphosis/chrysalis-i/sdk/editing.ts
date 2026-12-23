@@ -70,6 +70,10 @@ export interface Delta<Address extends BlockAddress = BlockReference> {
   readonly dirty: boolean;
   /** Text replacement for this revision. Omit for a Property-only change. */
   readonly splice?: Splice;
+  /** Atomic surround-range publication, or its inverse. Exactly two text
+   * splices in application order, each in the coordinates immediately before
+   * it applies. Exclusive with splice. Consumers apply both before observation. */
+  readonly splices?: readonly [Splice, Splice];
   /** Owner revision immediately before this change. */
   readonly baseRevision: number;
   /** Explicit Property creations, retirements and boundary rebindings. Consumers rebase ordinary surviving ranges from the splice. */
@@ -86,6 +90,16 @@ export type WriterPrimitive =
       end: BlockScalarGap;
       /** Well-formed replacement text. An empty string requests deletion. */
       text: string;
+    }
+  | {
+      /** Insert two literal strings at the ordered boundaries of one native range. */
+      kind: 'surroundRange';
+      /** Inclusive start and exclusive end in the Block's current scalar gaps. */
+      start: BlockScalarGap;
+      end: BlockScalarGap;
+      /** Nonempty well-formed native punctuation, or other explicit literal text. */
+      prefix: string;
+      suffix: string;
     }
   | {
       /** Selects the writer primitive and therefore the arguments admitted for this request. */

@@ -13,7 +13,7 @@ import { filename } from '../../host/window-controls.mjs';
 /** Bind file commands to one Window and its participant-level resources. The tab owner
  * guards final closure while work or an acknowledged copy awaits handover. */
 export function createFlintFileCommands(
-  tabs: Pick<FlintTabs, 'currentFile' | 'hasSelection' | 'selectStoredBinding' | 'openTab' | 'finishAdoption'>,
+  tabs: Pick<FlintTabs, 'currentFile' | 'hasSelection' | 'selectStoredBinding' | 'openTab' | 'finishAdoption'> & Partial<Pick<FlintTabs,'settleInlineInput'>>,
   resources: Pick<ParticipantResources, 'save' | 'saveAs' | 'adopt' | 'transport'>,
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
   signal: AbortSignal,
@@ -24,8 +24,9 @@ export function createFlintFileCommands(
   /* <site id="flint.save-independent-document" contributes="assertion:DocumentReferentialIndependence assertion:ReferenceMutabilityContinuity"/> */
   async function save() {
     const t = tabs.currentFile();
-    if (t.client.draft) return adopt();
     if (t.busy) return;
+    tabs.settleInlineInput?.();
+    if (t.client.draft) return adopt();
     t.busy = true;
     try {
       await resources.save(t.client);

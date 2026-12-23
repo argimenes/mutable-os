@@ -68,7 +68,58 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
    * be far apart, so its intervening unchanged runs must not trigger native Range repair. */
   let damageIntervals: [startUnit: number, endUnit: number][] = [];
 
+  // Sparse generated shells occupy no canonical UTF-16 units in RunDirectory.
+  // Only mounted occurrence effects are held here. Their participant owns nodes.
+  const generated = new Map<HTMLElement, number>();
   const length = () => runs.root.units;
+  function generatedBoundary(node: Node | null): number | undefined {
+    if (!node) return;
+    const element = node.nodeType === 1 ? node : node.parentElement;
+    if (element && generated.has(element as HTMLElement)) return generated.get(element as HTMLElement);
+  }
+  function clearGeneratedRuns(deferDamage = false) {
+    if (!generated.size) return;
+    const neighbours = new Set<TextRun>();
+    for (const marker of generated.keys()) {
+      const previous = marker.previousSibling && byNode.get(marker.previousSibling);
+      if (previous) neighbours.add(previous);
+      marker.remove();
+    }
+    generated.clear();
+    for (const run of neighbours) if (byNode.has(run.text)) joinNext(run);
+    if (!deferDamage) publishDamage();
+  }
+  function setGeneratedRuns(items: readonly {element: HTMLElement; unit: number}[]) {
+    keepDirectedSelection(() => {
+      clearGeneratedRuns();
+      for (const item of items) {
+        const following = splitAt(item.unit);
+        item.element.contentEditable = 'false';
+        surface.insertBefore(item.element, following?.shell ?? null);
+        generated.set(item.element, item.unit);
+      }
+    });
+    publishDamage();
+  }
+  function generatedSide(element: HTMLElement): 'before' | 'after' | undefined {
+    const selection = doc.getSelection();
+    if (!selection?.isCollapsed || !generated.has(element) || !selection.focusNode) return;
+    try {
+      if (offsetAt(selection.focusNode,selection.focusOffset) !== generated.get(element)) return;
+      const boundary = doc.createRange();
+      boundary.setStartBefore(element); boundary.collapse(true);
+      return boundary.comparePoint(selection.focusNode, selection.focusOffset) <= 0 ? 'before' : 'after';
+    } catch { return undefined; }
+  }
+  function placeGeneratedSide(element: HTMLElement, side: 'before' | 'after') {
+    if (!generated.has(element)) return;
+    const range = doc.createRange();
+    if (side === 'before') range.setStartBefore(element); else range.setStartAfter(element);
+    range.collapse(true);
+    const selection = doc.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }
   function boundaryAt(unit: number) {
     const { run, offset } = runs.locate(unit);
     return { node: run.text, offset };
@@ -80,18 +131,22 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       !Number.isInteger(offset) ||
       offset < 0 ||
       !container ||
-      surface.childNodes.length !== runs.count
+      surface.childNodes.length !== runs.count + generated.size
     ) {
       throw Error('native text shape changed');
     }
     if (container === surface) {
-      if (offset > runs.count) throw Error('selection outside the editor');
-      if (offset === runs.count) return length();
+      if (offset > surface.childNodes.length) throw Error('selection outside the editor');
+      if (offset === surface.childNodes.length) return length();
+      const generatedUnit = generatedBoundary(surface.childNodes[offset]);
+      if (generatedUnit !== undefined) return generatedUnit;
       const following = byNode.get(surface.childNodes[offset]);
       if (!following || following.shell !== surface.childNodes[offset])
         throw Error('native text shape changed');
       return runs.start(following);
     }
+    const generatedUnit = generatedBoundary(container);
+    if (generatedUnit !== undefined) return generatedUnit;
     const run = byNode.get(container);
     if (
       !run ||
@@ -108,11 +163,13 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     throw Error('selection outside the editor');
   }
   function nextRun(run: TextRun) {
-    const sibling = run.shell.nextSibling;
+    let sibling = run.shell.nextSibling;
+    while (sibling && generated.has(sibling as HTMLElement)) sibling = sibling.nextSibling;
     return sibling ? byNode.get(sibling) : undefined;
   }
   function previousRun(run: TextRun) {
-    const sibling = run.shell.previousSibling;
+    let sibling = run.shell.previousSibling;
+    while (sibling && generated.has(sibling as HTMLElement)) sibling = sibling.previousSibling;
     return sibling ? byNode.get(sibling) : undefined;
   }
   /** Queue only ranges whose backing Text moved or vanished. Pure interior replaceData
@@ -211,7 +268,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
    * preserve browser shaping. Repair native range endpoints previously held inside the right run. */
   function joinNext(left: TextRun) {
     const right = nextRun(left);
-    if (!right || !sameMembers(left, right)) return;
+    if (!right || left.shell.nextSibling !== right.shell || !sameMembers(left, right)) return;
     // Move the smaller piece. Prepending to a surviving suffix keeps that suffix's
     // native range endpoints attached; only the removed node and join gap need repair.
     const start = runs.start(left);
@@ -329,28 +386,32 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   function removeRunStyle(key: string) {
     reconcileRunStyles(new Map([[key, null]]));
   }
+  /** Move unpublished run damage through the same admitted UTF-16 splice. */
+  function rebaseDamage(at:number,removed:number,insertedLength:number) {
+    for (const interval of damageIntervals) {
+      const [start,end]=interval;
+      const delta=insertedLength-removed;
+      interval[0]=start<=at?start:start>=at+removed?start+delta:at;
+      interval[1]=end<at?end:end>=at+removed?end+delta:at+insertedLength;
+    }
+  }
   /** Patch the admitted UTF-16 replacement. Interior edits change one Text and one directory
    * path. At style boundaries preserve shared interior coverage, exclude inserted edge text,
    * and cover fully replaced extents. Admitted exceptional policies can then update their keys. */
-  function replaceData(at: number, removed: number, inserted: string) {
+  function replaceData(at: number, removed: number, inserted: string, deferDamage = false) {
     const { run, offset } = runs.locate(at);
     if (!Number.isInteger(removed) || removed < 0 || at + removed > length())
       throw Error('Invalid text projection cut');
     if ((runs.count === 1 && !run.styles.size) || (offset > 0 && offset + removed < run.width)) {
       run.text.replaceData(offset, removed, inserted);
       runs.resize(run);
+      rebaseDamage(at,removed,inserted.length);
+      if (!deferDamage) publishDamage();
       return;
     }
     const first = splitAt(at);
     const after = splitAt(at + removed);
-    // Splitting the old DOM can move a styled suffix. Express that damage in the
-    // post-splice frame before merging or publishing the new DOM's own damage.
-    for (const interval of damageIntervals) {
-      const [start, end] = interval;
-      const delta = inserted.length - removed;
-      interval[0] = start <= at ? start : start >= at + removed ? start + delta : at;
-      interval[1] = end < at ? end : end >= at + removed ? end + delta : at + inserted.length;
-    }
+    rebaseDamage(at, removed, inserted.length);
     const left = first ? previousRun(first) : runs.locate(length()).run;
     const deleted: TextRun[] = [];
     const counts = new Map<string, number>();
@@ -382,6 +443,11 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     if (replacement) joinNext(replacement);
     if (left) joinNext(left);
     if (deleted.length) damage(at, at + inserted.length);
+    if (!deferDamage) publishDamage();
+  }
+  /** Apply both native seam patches before any repartition observer receives damage. */
+  function replaceSurroundData(splices: readonly [import('../sdk.ts').Splice, import('../sdk.ts').Splice]) {
+    for (const splice of splices) replaceData(splice.unit, splice.removed.length, splice.inserted, true);
     publishDamage();
   }
   /** Return the selected UTF-16 slice for clipboard or input. Read only covering Text nodes. */
@@ -400,6 +466,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   /** Recover retained run identities after the browser provisionally changed the DOM.
    * The supplied source is the committed, pre-splice UTF-16 text for these run widths. */
   function recover(text: string) {
+    clearGeneratedRuns();
     if (text.length !== length())
       throw Error('Native recovery source does not match the committed projection');
     const fragment = doc.createDocumentFragment();
@@ -426,6 +493,12 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     offsetAt,
     substringData,
     replaceData,
+    replaceSurroundData,
+    setGeneratedRuns,
+    clearGeneratedRuns,
+    hasGeneratedRuns: () => generated.size > 0,
+    generatedSide,
+    placeGeneratedSide,
     recover,
     reconcileRunStyles,
     setRunStyle,
@@ -437,6 +510,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       return observers.registerListener(([start, end, styleOnly]) => listener(start, end, styleOnly));
     },
     dispose() {
+      clearGeneratedRuns();
       observers.withdrawAndCloseListeners(ignoreCounter);
       members.clear();
       deferred?.clear();

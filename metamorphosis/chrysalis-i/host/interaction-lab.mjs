@@ -417,7 +417,7 @@ export function interactionLab(notice) {
     let committing = false;
     let selectionValid = true;
     const releaseSelection = surfacePort.editor?.subscribe((delta) => {
-      if (delta.splice) {
+      if (delta.splice || delta.splices) {
         selectionValid = false;
       }
     });
