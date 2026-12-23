@@ -166,11 +166,15 @@ try {
         memberReads.push({ keys: body.query.canonical.members.length, bytes: Buffer.byteLength(request.postData() ?? ''), rankOnly: Boolean(body.query.canonical.rankOnly), consent: Boolean(body.query.canonical.consent), sort: body.query.canonical.orderBy, direction: body.query.canonical.direction });
     }
   });
-  let creation, consentGate;
+  let creation, consentGate, failSearch = false;
   await page.route('**/file', async route => {
     const request = route.request();
     if (request.method() !== 'POST') return route.continue();
     const body = request.postDataJSON();
+    if (body.op === 'knowledge-search' && failSearch) {
+      failSearch = false;
+      return route.abort('failed');
+    }
     if (body.op === 'knowledge-search' && body.query?.canonical?.consent && consentGate) {
       const gate = consentGate;
       consentGate = undefined;
@@ -577,6 +581,21 @@ try {
     await query.press('Enter');
     assert.equal(await nominee.count(),0);
     assert.equal(writeCount(),beforeWrites);
+    // A whitespace-edged zero must not silently trim into a creation, and
+    // failed queries have no trustworthy zero even with query Enter.
+    await query.fill('  Unrecorded whitespace  ');
+    await scry.getByText('0 matching entities found in the Cabinet',{exact:false}).waitFor();
+    assert.equal(await scry.getByRole('button',{name:/Create “/}).count(),0);
+    await query.press('Enter');
+    assert.equal(writeCount(),beforeWrites);
+    failSearch = true;
+    await query.fill('Unrecorded failed search');
+    await button('Retry search').waitFor();
+    assert.equal(await scry.getByRole('button',{name:/Create “/}).count(),0);
+    await query.press('Enter');
+    assert.equal(writeCount(),beforeWrites);
+    await query.fill('Leonardo');
+    await candidateRows.first().waitFor();
     // A fresh in-flight singleton response must not use a changed gesture.
     await candidateRows.first().click();
     const held = {entered:undefined,release:undefined,beforeOwner:false};
@@ -712,7 +731,7 @@ try {
     assert.equal(await nominee.getAttribute('data-id'),originalNominee);
     await cancel();
     results.mature={defaults,globalOrder:true,queryAndRowNavigation:true,navigationSearchRequests:0,
-      radioKeyboard:true,heldConsentRetired:true,unrelatedMutationRefused:true,staleWrites:0,
+      radioKeyboard:true,heldConsentRetired:true,unrelatedMutationRefused:true,failedAndWhitespaceZeroRefused:true,staleWrites:0,
       directCreation:true,liveEmptyDirectCreation:true,queryEnterLink:true,rowEnterLink:true,partialZeroRefused:true,partialPositive:true,optionalDetails:true,compact:{compactBox,listBox,rowBox,linkBox,detailsReached,linkReached,tabSteps}};
   }
   if (run !== '2' && run !== 'linked' && run !== 'large' && run !== 'toolbar' && run !== 'mature') {

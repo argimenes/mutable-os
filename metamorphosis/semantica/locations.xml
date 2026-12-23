@@ -354,7 +354,7 @@
     <locator ref="anchor:service.negotiate-document-lease" annotationLine="52" followingLine="53" />
     <locator ref="anchor:service.describe-admitted-document-routes" annotationLine="89" followingLine="90" />
   </file>
-  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="a10c0def0fb8ad9e48890e19f8b8d6a52e84e03f" executableSourceSha256="47e5d6b18b04cb19b8e7c8d28d50a1bb7a083de99f127da3c93f75de104bd3af">
+  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="183e3f9f544878ded9ee0e35fa39406920b52fe9" executableSourceSha256="bdfa0bc2f606bf92126715cc0208df197171ec57bf57a35ef7b54addae71d30a">
     <locator ref="anchor:graph.read-eligible-entity-observations" annotationLine="77" followingLine="78" />
     <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="173" followingLine="174" />
     <locator ref="anchor:graph.admit-mutation-role" annotationLine="195" followingLine="196" />

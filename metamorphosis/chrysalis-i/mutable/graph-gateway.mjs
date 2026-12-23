@@ -302,9 +302,9 @@ export function createGraphGateway(transport, current, participationFrom, allowM
             const page = structuredClone(query);
             return readShared({
               method: 'search', family, args: worker => [family, page, worker],
-              keyArgs: page.canonical?.consent ? [page, ++consentObservation] : page,
+              keyArgs: page?.canonical?.consent ? [page, ++consentObservation] : page,
               // A bounded exact-member partition cannot gain unrelated Entity keys.
-              ids: family === 'entities' && (page.canonical?.rankOnly || page.canonical?.consistency !== undefined) &&
+              ids: family === 'entities' && (page?.canonical?.rankOnly || page?.canonical?.consistency !== undefined) &&
                 Array.isArray(page.canonical.members) ? affectedIds(page.canonical.members) : undefined,
             }, request);
           },
