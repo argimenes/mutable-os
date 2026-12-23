@@ -1,0 +1,15 @@
+{
+  "executable": "a0a236c4185286ac159aa19bde0fe607e62a06ab",
+  "browser": "159.0.8154.113",
+  "toolbar": {
+    "refusesEmptySelection": true,
+    "pointer": true,
+    "keyboard": true,
+    "directWindow": true,
+    "activeSplitPane": true,
+    "undoRedo": true,
+    "savedMention": true,
+    "emptySelectionRequests": 0
+  },
+  "pageErrors": []
+}
