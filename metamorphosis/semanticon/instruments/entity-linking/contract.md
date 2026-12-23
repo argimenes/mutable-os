@@ -24,6 +24,8 @@ Counterexample: a repeated mounted view of “he” and an unlinked “he” can
 
 [Design review](../../../verification/elw-refinement-a-integration-i/design-review.md) proposes five native exclusive control groups, distinct Name and Alias, independent sort/direction and canonical insertion date ordering with unknown last. All existing LER source, extent, qualified membership, cache, Graph and recovery obligations continue. Count and shortcut require actual complete settled observation, positive partial eligibility remains explicit; consent for a current nominated row adds a bounded exact-key SQL stamp check before native effect. Direct zero creation adds an empty-key stamp check after creator identification, with source/intent recheck; independently authored details creation retains separate explicit consent. This candidate is subject to Human Approval II and qualification.
 
+For the proposed keyboard correction, native radio keyboard arrows select only a filter. Pointer filter activation or Enter on a focused radio returns Find Entity focus without nomination. Query or focused result-row Up/Down navigates and explicitly nominates; focus alone confers no nomination. Enter on the current nominee invokes ordinary Link at exact admission; Enter on another focused eligible row nominates only.
+
 ## Glossary
 
 - [Identity qualification](../../../ontology/glossary.md#term-identity-qualification) — logical owner context of the record or native handle.

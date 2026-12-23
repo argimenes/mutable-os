@@ -14,6 +14,8 @@ The control defaults, resumable acquisition and scoped cache mechanism were acce
 
 The forwarded [commission](../../../verification/elw-refinement-a-integration-i/commission.smp) authorises recovery of the mature five-group presentation and interaction on accepted LER retrieval. [Design review](../../../verification/elw-refinement-a-integration-i/design-review.md), [candidate Semantex](../../../verification/elw-refinement-a-integration-i/presentation.stx) and [qualification plan](../../../verification/elw-refinement-a-integration-i/qualification-plan.md) await Human Approval II. By date added is ordering by canonical local Entity insertion metadata, with unknown dates visible and always last. Query scope, observed coverage, explicit nomination and independently captured native Selected Text remain separate. The candidate direct Create and Link action is available only on a complete current applicable scoped zero.
 
+The authorial keyboard route includes query and result-list navigation, with explicit nomination by arrow navigation and Enter confirmation of the nominee. Native keyboard filters remain independent; a pointer filter action or Enter on a focused radio returns query focus without effect.
+
 ## Glossary
 
 - [Entity / Mention](../../../ontology/glossary.md#concept-entity) — independently addressed Entity and its actual authored reference extent.

@@ -69,7 +69,7 @@
       <d:event name="previous" operation="beginQuery" transition="current intent previous cursor; clear nomination"/>
       <d:event name="next" operation="beginQuery" transition="current intent next cursor; clear nomination"/>
       <d:event name="retry" operation="beginQuery" transition="current intent first page; clear nomination"/>
-      <d:event name="nominate" operation="nominateCandidate" transition="explicit row click or query Arrow navigation"/>
+      <d:event name="nominate" operation="nominateCandidate" transition="explicit row click, query or result-row Arrow navigation, or Enter on an eligible focused un-nominated row"/>
       <d:event name="details" operation="inspectCandidate" transition="details"/>
       <d:event name="reviewCompletion" operation="inspectCandidate" transition="completion"/>
       <d:event name="link" operation="linkCapturedTarget" transition="direct; exact row and bounded singleton SQL stamp check before native source write"/>
@@ -243,10 +243,14 @@
   <d:interaction>
     <d:availability rule="Cabinet + Linked Text retained if reached from live; disabled, explained; choose explicit other field or return to live; no hidden search"/>
     <d:availability rule="No Link, Details or Completion until explicit current eligible nomination; Direct creation requires settled complete applicable current zero, valid unchanged trimmed nonblank name, creator, current source and scope, no pending receipt; optional draft is independent explicit authoring"/>
-    <d:focus rule="Initial query; Tab/Shift-Tab actual DOM order; native radios, selects and editing own arrows; result navigation only in applicable query/command route; disabled/hidden controls skipped"/>
+    <d:focus rule="Initial query; Tab/Shift-Tab actual DOM order; native keyboard radio arrows stay within group; pointer filter activation and radio Enter return query focus without nomination or effect; query and focused candidate arrows navigate results; native selects and editing own arrows; disabled/hidden controls skipped"/>
     <d:key when="query composing or native control editing" key="Enter/Escape/Arrow" action="native IME/control routing; no implicit effect"/>
     <d:key when="query, not composing" key="Enter" action="Link explicitly nominated current row; else direct settled complete zero creation if eligible; else prompt explicit nomination"/>
-    <d:key when="query, not composing" key="ArrowUp/ArrowDown" action="move and explicitly nominate eligible candidate"/>
+    <d:key when="query, not composing" key="ArrowUp/ArrowDown" action="move and explicitly nominate eligible candidate, retain query focus"/>
+    <d:key when="focused eligible result row" key="ArrowUp/ArrowDown" action="focus and explicitly nominate adjacent eligible candidate within page"/>
+    <d:key when="focused eligible result row" key="Enter" action="nominate that row if not already nominated; otherwise explicit Link at current admission"/>
+    <d:key when="keyboard-focused native filter radio" key="Enter" action="return query focus only"/>
+    <d:focus rule="Pointer filter activation returns Find Entity focus after native selection; native keyboard filter navigation retains focus; focus alone never nominates"/>
     <d:key when="draft preferred name" key="Enter" action="submit explicit valid name, ignore repeats and composition"/>
     <d:key when="command navigation" key="ArrowUp/ArrowDown; Space" action="move highlight; explicitly nominate with Space"/>
     <d:key when="command navigation" key="Enter" action="designated current eligible explicit action; completion requires reviewed consent; repeats ignored"/>

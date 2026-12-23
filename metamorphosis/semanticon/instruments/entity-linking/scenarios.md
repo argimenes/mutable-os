@@ -23,6 +23,8 @@ A superficially successful search can return the correct name and report a succe
 
 The [qualification plan](../../../verification/elw-refinement-a-integration-i/qualification-plan.md) adds historical compact radio/keyboard and count witnesses, full order across 22+ and 2,101-member multi-partition fixtures with unknown date/ties and scalar names, changed cursor and mid-batch stamp refusal, deliberate complete-zero creation vs partial/unavailable/stale/blank, composition, exact consent and independent native/Graph effect recovery. Compare full ordered qualified IDs with independent oracle and verify that one complete candidate and action are keyboard-reachable in compact view. Re-run actual source, Undo/Redo, Save and CARDex witnesses. Candidate qualification requires Human Approval II.
 
+After a real pointer selection of a filter, use Up/Down and Enter without refocusing via the test harness. Tab to a candidate without nomination, use arrows to move result focus and explicitly nominate, then use Enter. Verify Enter on a focused radio or un-nominated row cannot link; radio Enter returns query focus and first row Enter nominates. Assert native keyboard radio arrows retain their semantics and navigation causes zero additional Knowledge requests.
+
 ## Glossary
 
 - [Qualification](../../../ontology/glossary.md#term-qualification) — later reproducible evidence of an approved obligation.
