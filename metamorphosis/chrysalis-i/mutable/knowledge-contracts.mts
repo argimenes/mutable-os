@@ -139,6 +139,12 @@ export interface KnowledgeRecord {
 export interface KnowledgeQuery {
   /** Case-insensitive literal fragment of an ID, type, name or alias. */ term?: string;
   /** Select soft-deleted records. */ deleted?: boolean;
+  /** Native CARDex catalogue status and presentation order. */
+  status?: 'active' | 'deleted' | 'all';
+  orderBy?: 'name' | 'type' | 'created';
+  direction?: 'asc' | 'desc';
+  /** Exact eligible Entity kind, with an actual Time extension for Time. */
+  eligibleKind?: string;
   /** Stable ordering within the selected family. */ sort?: 'name' | 'type' | 'id';
   /** Number of matching rows preceding the requested page. */ offset?: number;
   /** Maximum number of detached records in this page. */ limit?: number;
@@ -194,7 +200,34 @@ export interface HistoricalReferenceView {
     /** UTC commitment time. */ at: string;
   }[];
 }
+/** Compact owner-projected CARDex pages; cursors are bound to an opener and predicate. */
+export type CardexRead = { readonly after?: string } & (
+  | { readonly kind: 'connected'; readonly family: 'claims' | 'traits' | 'relationships'; readonly entity: KnowledgeTarget }
+  | { readonly kind: 'claims'; readonly claimKind?: string; readonly expression?: string;
+      readonly roles?: readonly { readonly family: 'participant' | 'qualifier'; readonly role: string; readonly entity: KnowledgeTarget }[];
+      readonly years?: { readonly from?: number; readonly to?: number }; readonly source?: { readonly cabinet: string; readonly document: string } }
+  | { readonly kind: 'relationships'; readonly source?: KnowledgeTarget; readonly target?: KnowledgeTarget;
+      readonly type?: string; readonly relativeTo?: KnowledgeTarget; readonly direction?: 'any' | 'out' | 'in' | 'both' }
+  | { readonly kind: 'sources'; readonly term?: string }
+);
+export type CardexSummary = { readonly id: string; readonly name: string; readonly type?: string;
+  readonly target?: KnowledgeTarget; readonly source?: string | { readonly cabinet: string; readonly document: string };
+  readonly destination?: string; readonly revision?: number; readonly sourceName?: string; readonly targetName?: string;
+  readonly roles?: readonly { readonly family: 'participant' | 'qualifier'; readonly role: string | null; readonly name: string; readonly target: KnowledgeTarget; readonly status: string }[];
+  readonly moreContext?: boolean; readonly direction?: 'in' | 'out' | 'both'; readonly status?: string;
+};
+export interface RelationshipWriter {
+  /** Identify the exact Cabinet of this scoped writer. */ identify(): Promise<string>;
+  /** Capture the original participation interval. */ captureOrigin(): string | undefined;
+  /** Create or edit only one identified binary edge under the canonical ledger. */
+  write(change: { readonly cabinet: string; readonly id: string; readonly operationId: string;
+    readonly expected: number | null; readonly source: KnowledgeTarget; readonly target: KnowledgeTarget; readonly type: string },
+    origin: string | undefined): Promise<{ readonly id: string; readonly target: KnowledgeTarget }>;
+}
+
 export interface KnowledgeReader {
+  /** Contextual, bounded native CARDex pages. */
+  cardexRead?(query: CardexRead, signal?: AbortSignal): Promise<{ readonly rows: readonly CardexSummary[]; readonly next?: string; readonly complete: boolean }>;
   /** Explicit enrolled mark inspection or bounded inverse discovery. */
   standoff?: {
     (query: import('./standoff-contracts.mts').StandoffRead, signal?: AbortSignal):
@@ -379,6 +412,7 @@ export interface ClaimAuthoringCapabilities {
   /** Query role. */ reader: KnowledgeReader;
   /** Optional revision-checked Entity writer. */ entityWriter?: EntityWriter;
   /** Optional independently acquired Claim writer. */ claimWriter?: ClaimWriter;
+  /** Private binary Relationship creator/updater. */ relationshipWriter?: RelationshipWriter;
   /** Optional dedicated authority for explicit Standoff Graph operations. */
   standoffWriter?: import('./standoff-contracts.mts').StandoffWriter;
   /** Optional independent Query read and writer grants. */

@@ -249,7 +249,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       } catch (error) { return { status: 'unavailable', message: error.message }; }
     }
     if (op === 'knowledge-acquire') {
-      if (!['writer', 'reader', 'reconciler', 'claim-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
+      if (!['writer', 'reader', 'reconciler', 'claim-writer', 'relationship-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
       if (!root.knowledge) await acquireCabinetKnowledge(root, eligible);
       eligible();
       if (!root.knowledgeReplayAttempted) {
@@ -282,6 +282,12 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     if (ticketRole === 'inquiry-reader' || ticketRole === 'inquiry-writer')
       throw Error('Inquiry ticket is scoped to Inquiry operations');
+    if (ticketRole === 'relationship-writer' && op !== 'knowledge-write-relationship')
+      throw Error('Relationship writer is scoped to Relationship authoring');
+    if (op === 'knowledge-cardex-read') {
+      if (ticketRole !== 'reader' && ticketRole !== 'writer') throw Error('Knowledge reader capability required');
+      return root.knowledge.cardexRead(query);
+    }
     if (op === 'knowledge-resolve') return root.knowledge.resolve(ids);
     if (op === 'knowledge-search') return root.knowledge.search(query, kind);
     if (op === 'knowledge-saved-linked-text') {
@@ -400,10 +406,11 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       return result.association;
     }
     const claim = op === 'knowledge-commit-claim';
-    if (!claim && op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
+    const relationship = op === 'knowledge-write-relationship';
+    if (!claim && !relationship && op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
 
     /* <site id="service.authorize-knowledge-write" contributes="assertion:GatewayParticipationAuthority assertion:VerticalArchitecturalRealisationTrace"/> */
-    if (root.knowledgeTickets.get(ticket) !== (claim ? 'claim-writer' : 'writer'))
+    if (root.knowledgeTickets.get(ticket) !== (claim ? 'claim-writer' : relationship ? 'relationship-writer' : 'writer'))
       throw Error('Knowledge writer capability required');
     let result;
     try {
@@ -426,6 +433,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       }
       result = claim
         ? root.knowledge.commitClaim(change, eligible, participation, verifyEvidence)
+        : relationship ? root.knowledge.writeRelationship(change, eligible, participation)
         : root.knowledge.write(change, eligible, participation);
     } catch (error) {
       if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))
@@ -437,7 +445,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       // Failure to deliver a notice cannot change the durable receipt.
       try {
         publishKnowledge({
-          root: id, kind: claim ? 'claims' : 'entities', id: result.record.id, target: result.record.target,
+          root: id, kind: claim ? 'claims' : relationship ? 'relationships' : 'entities', id: result.record.id, target: result.record.target,
           sequence: ++root.knowledgeNoticeSequence,
         });
       }

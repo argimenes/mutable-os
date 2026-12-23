@@ -6,7 +6,7 @@ import { action, el, input, latestQuery } from './ui.mjs';
 
 /** Build a bounded, explicit Entity picker. Only an admitted result sets the
  * qualified value. The mount owns pending search, and switching rows supersedes it. */
-function incidenceRows(lifetime, reader, initial, label) {
+function incidenceRows(lifetime, reader, initial, label, options = {}) {
   const rows = el('section');
   rows.setAttribute('aria-label', label);
   const read = latestQuery(lifetime);
@@ -16,7 +16,7 @@ function incidenceRows(lifetime, reader, initial, label) {
     const role = input(label + ' role', existing?.role ?? '');
     const term = input(label + ' Entity', existing?.name ?? '');
     const results = el('div');
-    const target = el('small', '', existing?.target?.id ?? 'Choose an Entity');
+    const target = el('small', '', options.pickEntity ? existing?.name ?? 'Choose an Entity' : existing?.target?.id ?? 'Choose an Entity');
     const record = { id: existing?.id ?? crypto.randomUUID(), target: existing?.target, role };
     records.push(record);
     const clear = () => {
@@ -25,6 +25,18 @@ function incidenceRows(lifetime, reader, initial, label) {
       results.replaceChildren();
     };
     term.oninput = clear;
+    if (options.pickEntity) {
+      const choose = action(existing?.name ?? 'Choose Entity', () => options.pickEntity(member => {
+        record.target = member.target;
+        choose.textContent = member.name;
+      }, label === 'Qualifier' && role.value === 'type-of' ? 'Concept' :
+        label === 'Qualifier' && role.value === 'at-time' ? 'Time' : undefined, lifetime));
+      row.append(role,choose,action('Remove ' + label, () => {
+        records.splice(records.indexOf(record),1); row.remove();
+      }));
+      rows.insertBefore(row,addButton);
+      return;
+    }
     row.append(role, term, target, action('Find Entity', () => {
       const expression = term.value;
       return read(async signal => {
@@ -141,17 +153,25 @@ export function mountClaimInquiry(panel, reader, lifetime, inspect) {
 
 /** Start an explicit Claim draft in a mounted panel. Ordinary edits never reach
  * the writer. An indeterminate submission retains its immutable request and origin. */
-export function mountClaimDraft(panel, { reader, writer, inspection, recovery, lifetime, finished, changed, passage, captureEvidence }) {
+export function mountClaimDraft(panel, { reader, writer, inspection, recovery, lifetime, finished, changed, passage, captureEvidence, seed, fixedKind, addition, pickEntity }) {
   const draftScope = new AbortController();
   const signal = AbortSignal.any([lifetime, draftScope.signal]);
   const record = inspection?.record;
-  const kind = input('Claim kind', record?.type ?? '');
+  const kind = input('Claim kind', record?.type ?? fixedKind ?? '');
+  if (fixedKind) kind.disabled = true;
   const expression = input('Claim expression', record?.expression ?? passage?.initial ?? '');
   let changedExpression = !!passage;
   expression.oninput = () => { changedExpression = true; };
   const withIdentity = rows => (rows ?? []).map(row => ({ ...row, id: row.incidence?.guid, role: row.role }));
-  const members = incidenceRows(signal, reader, withIdentity(record?.participants), 'Participant');
-  const qualifiers = incidenceRows(signal, reader, withIdentity(record?.qualifiers), 'Qualifier');
+  const originalMembers = withIdentity(record?.participants);
+  const originalQualifiers = withIdentity(record?.qualifiers);
+  const initialMembers = record ? originalMembers : seed ? [{ role: 'Subject', target: seed.target, name: seed.name }] : [];
+  if (addition?.family === 'participant') initialMembers.push(addition);
+  if (addition?.family === 'qualifier') originalQualifiers.push(addition);
+  const members = incidenceRows(signal, reader, initialMembers, 'Participant', {pickEntity});
+  const qualifiers = incidenceRows(signal, reader, originalQualifiers, 'Qualifier', {pickEntity});
+  if (!record && fixedKind === 'Trait') qualifiers.add({role:'type-of'});
+  const submitLabel = addition ? 'Connect' : fixedKind ? record ? 'Save Trait' : 'Create Trait' : 'Commit Claim';
   const status = el('p');
   status.setAttribute('role', 'status');
   const evidence = el('section');
@@ -174,7 +194,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
       const patch = evidenceChanges.get(old.guid);
       const row = el('div', '', (old.excerpt ?? old.resourceGuid) +
         (patch?.op === 'remove' ? ' · marked for withdrawal' : patch ? ' · replacement captured' : ''));
-      if (Number.isSafeInteger(old.revision)) {
+      if (!addition && Number.isSafeInteger(old.revision)) {
         if (captureEvidence) row.append(action('Replace evidence with saved passage', () => captureEvidenceEdit(old)));
         row.append(action('Withdraw evidence', () => {
           evidenceChanges.set(old.guid, { op: 'remove', id: old.guid, expected: old.revision });
@@ -194,7 +214,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
         }));
         evidence.append(row);
       }
-    if (captureEvidence) evidence.append(action('Attach saved passage as evidence', () => captureEvidenceEdit()));
+    if (captureEvidence && !addition) evidence.append(action('Attach saved passage as evidence', () => captureEvidenceEdit()));
   }
   renderEvidence();
   let pending;
@@ -204,8 +224,8 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
   function controls(enabled) {
     commit.disabled = !enabled;
     cancel.disabled = !enabled || !!pending;
-    fields.disabled = !enabled || !!pending;
-    commit.textContent = pending && enabled ? 'Retry unchanged Claim commit' : 'Commit Claim';
+    fields.disabled = !enabled || !!pending || !!addition;
+    commit.textContent = pending && enabled ? 'Retry unchanged Claim commit' : submitLabel;
     abandon.hidden = !pending || !enabled;
   }
   async function submit() {
@@ -249,7 +269,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
       if (!signal.aborted) controls(true);
     }
   }
-  const commit = action('Commit Claim', submit);
+  const commit = action(submitLabel, submit);
   const cancel = action('Cancel Claim draft', () => {
     if (busy || pending) return;
     draftScope.abort();
@@ -264,7 +284,9 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
   });
   const fields = el('fieldset');
   fields.append(kind, expression, members.rows, qualifiers.rows, evidence);
-  panel.replaceChildren(el('h3', '', record ? 'Edit Claim' : 'New Claim'), fields,
+  panel.replaceChildren(el('h3', '', addition ? 'Connect to existing ' + (record.type ?? 'Claim') :
+      record ? 'Edit ' + (record.type ?? 'Claim') : 'New ' + (fixedKind ?? 'Claim')),
+    ...(addition && record.type === 'Trait' ? [el('p','','Adding this Subject shares the existing Trait, including its attribution and evidence. Choose New Trait for a distinct statement.')] : []), fields,
     commit, cancel, abandon, status);
   controls(false);
   writer.identify().then(id => {

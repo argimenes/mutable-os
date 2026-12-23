@@ -16,6 +16,8 @@ export const graphRead = 'mutable/knowledge-reader@1';
 export const graphReconcile = 'mutable/reference-reconciler@1';
 export const graphWrite = 'mutable/entity-writer@1';
 export const graphCreateEntity = 'mutable/entity-creator@1';
+export const graphRelationshipWrite = 'mutable/relationship-writer@1';
+const relationshipWriter = defineServiceCapability(graphRelationshipWrite, value => typeof value?.write === 'function');
 export const graphClaimWrite = 'mutable/claim-writer@1';
 export const graphInquiryRead = 'mutable/inquiry-reader@1';
 export const graphInquiryWrite = 'mutable/inquiry-writer@1';
@@ -39,7 +41,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
   return {
     key: graphGatewayKey,
     title: 'Graph Gateway',
-    resident: { provides: [graphRead, graphReconcile, graphWrite, graphCreateEntity, graphClaimWrite, graphStandoffWrite, graphInquiryRead, graphInquiryWrite] },
+    resident: { provides: [graphRead, graphReconcile, graphWrite, graphCreateEntity, graphClaimWrite, graphRelationshipWrite, graphStandoffWrite, graphInquiryRead, graphInquiryWrite] },
     start(context) {
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
       const shared = createSharedKnowledgeReads(lifetime);
@@ -220,7 +222,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
           });
         }
         const direct = acquire(scope, role);
-        if (['claim-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) return Object.freeze(direct);
+        if (['claim-writer', 'relationship-writer', 'standoff-writer', 'inquiry-reader', 'inquiry-writer'].includes(role)) return Object.freeze(direct);
         if (!activation) return direct.reader
           ? Object.freeze({ ...direct, reader: Object.freeze({ ...direct.reader, lifetime: scope }) })
           : Object.freeze({ ...direct, lifetime: scope });
@@ -350,6 +352,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         graphWriter.provide(borrow => borrowGraph(borrow, 'writer'), scope),
         entityCreator.provide(borrow => borrowGraph(borrow, 'entity-creator'), scope),
         claimWriter.provide(borrow => borrowGraph(borrow, 'claim-writer'), scope),
+        relationshipWriter.provide(borrow => borrowGraph(borrow, 'relationship-writer'), scope),
         standoffWriter.provide(borrow => borrowGraph(borrow, 'standoff-writer'), scope),
         inquiryReader.provide(borrow => borrowGraph(borrow, 'inquiry-reader'), scope),
         inquiryWriter.provide(borrow => borrowGraph(borrow, 'inquiry-writer'), scope),

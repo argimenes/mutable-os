@@ -68,7 +68,7 @@ export function createCabinetKnowledgeAccess(
       check();
       signal?.throwIfAborted();
       /* <site id="knowledge.dispatch-pinned-mutation" contributes="assertion:VerticalArchitecturalRealisationTrace"/> */
-      const writes = ['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim',
+      const writes = ['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim', 'knowledge-write-relationship',
         'knowledge-standoff-write', 'knowledge-standoff-refresh', 'knowledge-inquiry-write'].includes(op);
       const readScope = signal ? AbortSignal.any([owner, signal]) : owner;
       let result;
@@ -202,6 +202,9 @@ export function createCabinetKnowledgeAccess(
         if (!families.includes(kind)) throw Error('Unsupported Knowledge family');
         return invoke('knowledge-search', { query, kind }, signal);
       },
+      cardexRead(query, signal) {
+        return invoke('knowledge-cardex-read', { query }, signal);
+      },
       inquireClaims(query, signal) {
         return invoke('knowledge-inquire-claims', { query }, signal);
       },
@@ -223,6 +226,13 @@ export function createCabinetKnowledgeAccess(
       },
     };
     if (role === 'reader') return reader;
+    if (role === 'relationship-writer') return {
+      async identify() { return (await acquireTicket()).cabinet; },
+      captureOrigin: readParticipation,
+      write(change, origin) {
+        return invoke('knowledge-write-relationship', { change, origin: origin ?? readParticipation(), participation: readParticipation() });
+      },
+    };
     if (role === 'claim-writer') return {
       async identify() { return (await acquireTicket()).cabinet; },
       captureOrigin: readParticipation,

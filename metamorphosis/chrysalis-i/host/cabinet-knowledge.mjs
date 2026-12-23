@@ -12,9 +12,10 @@ import { randomUUID } from 'node:crypto';
 import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.mjs';
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
-import { admitObservedZeroEntityCreation, canonicalEntityPage, compileNativeEntitySearch } from '../../../src/knowledge-sqlite/cardex-query.mjs';
+import { admitObservedZeroEntityCreation, canonicalEntityPage, compileNativeEntitySearch, nativeEntityAddedUtc } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
+import { readCardexNexus } from './cardex-nexus-read.mjs';
 import { qualifyStandoffRead } from './cardex-standoff.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
@@ -128,7 +129,7 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
       },
       /** Return at most 100 literal matches per page. SQL only projects Entity
        * summaries and optional contextual candidate details. It never consults passages, FTS, mention or relationship indexes. */
-      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false, candidateDetails = false, canonical } = {}, kind = 'entities') {
+      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false, candidateDetails = false, canonical, status, orderBy, direction = 'asc', eligibleKind } = {}, kind = 'entities') {
         verifyCurrentStore();
         if (kind !== 'entities') return foundation.readKnowledge(db => discoverSemanticRecords(db, cabinet, kind, { term, limit, offset }));
         const order = { name: 'e.nameKey', id: 'e.guid', type: 'e.typename' };
@@ -136,7 +137,7 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean' || typeof candidateDetails !== 'boolean')
           throw Error('Invalid Knowledge page');
         if (canonical !== undefined) {
-          if (!canonical || deleted || offset) throw Error('Invalid canonical Entity page');
+          if (!canonical || deleted || offset || status !== undefined || orderBy !== undefined || direction !== 'asc' || eligibleKind !== undefined) throw Error('Invalid canonical Entity page');
           const { field, match, after, rankOnly, consistency, orderBy, direction, consent, reassess } = canonical;
           if (orderBy !== undefined && !['name', 'created'].includes(orderBy)) throw Error('Invalid canonical Entity order');
           if (direction !== undefined && !['asc', 'desc'].includes(direction)) throw Error('Invalid canonical Entity direction');
@@ -159,10 +160,17 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })),
             ...(result.ranks && { ranks: result.ranks.map(rank => ({ ...rank, target: cabinetKnowledgeTarget(cabinet, 'entities', rank.id) })) }) };
         }
-        const { where: filter, args, aliasPattern } = compileNativeEntitySearch({ term, deleted });
-        const page = 'SELECT guid AS id,name,typename,revision,deletedUtc' +
+        if (orderBy !== undefined && !['name', 'type', 'created'].includes(orderBy) ||
+            !['asc', 'desc'].includes(direction) || eligibleKind !== undefined &&
+            (typeof eligibleKind !== 'string' || !eligibleKind.trim() || eligibleKind.length > 256))
+          throw Error('Invalid native Entity page options');
+        const { where: filter, args, aliasPattern } = compileNativeEntitySearch({ term, deleted, status, eligibleKind });
+        const directionSql = direction === 'asc' ? 'ASC' : 'DESC';
+        const primary = orderBy === 'created' ? '(addedUtc IS NULL), addedUtc ' + directionSql :
+          order[orderBy ?? sort] + ' ' + directionSql;
+        const page = 'SELECT guid AS id,name,typename,revision,deletedUtc,' + nativeEntityAddedUtc + ' AS addedUtc' +
           (candidateDetails ? ',substr(description,1,220) AS description' : '') +
-          ' FROM Entity e WHERE ' + filter + ' ORDER BY ' + order[sort] + ',e.guid LIMIT ? OFFSET ?';
+          ' FROM Entity e WHERE ' + filter + ' ORDER BY ' + primary + ',e.guid LIMIT ? OFFSET ?';
         return foundation.readKnowledge(db => db.transaction(() => {
           const total = db.prepare('SELECT count(*) AS n FROM Entity e WHERE ' + filter).get(...args).n;
           const rows = db.prepare(page).all(...args, limit, offset);
@@ -179,10 +187,46 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           }) };
         })());
       },
+      /** Read a current CARDex page under the same qualified store opening. */
+      cardexRead(query) {
+        verifyCurrentStore();
+        return foundation.readKnowledge(db => readCardexNexus(db, cabinet, connection, query));
+      },
       /** Read a bounded semantic page in this Cabinet. The lexical reader stays independent. */
       inquireClaims(query) {
         verifyCurrentStore();
         return inquireCabinetClaims(foundation, query);
+      },
+      /** Commit a binary Relationship with a private expected-revision grant.
+       * The exact durable receipt is recognised before new endpoint admission. */
+      writeRelationship(change, eligible, participation) {
+        if (change?.cabinet !== cabinet) throw Error('Choose the active Cabinet');
+        const { id, operationId, expected, source, target, type } = change;
+        guid(id);
+        guid(operationId);
+        if (expected !== null && (!Number.isSafeInteger(expected) || expected < 0)) throw Error('Expected Relationship revision required');
+        for (const endpoint of [source,target])
+          if (!isCabinetKnowledgeTarget(endpoint,'entities') || endpoint.cabinet !== cabinet)
+            throw Error('Choose qualified endpoints in this Cabinet');
+        if (typeof type !== 'string' || !type.trim() || type.length > 256) throw Error('Choose a Relationship type');
+        const prior = foundation.operationOutcome(operationId);
+        if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
+        const retry = prior.status === 'committed';
+        const actor = retry ? undefined : participation?.actor;
+        if (!retry && !actor) throw Error('Select a Profile with a declared Actor before committing.');
+        const check = () => {
+          eligible();
+          verifyCurrentStore();
+          participation?.check();
+          if (!retry) participation.checkOrigin();
+        };
+        const result = foundation.entities({
+          op: expected === null ? 'relationship-create' : 'relationship-update', id, operationId, expected,
+          source: source.id, target: target.id, type, requireActiveEndpoints: true,
+          actorGuid: retry ? prior.actorGuid : actor.id,
+        }, check, actor);
+        return { committed: !retry, record: { id: result.id, cabinet,
+          target: cabinetKnowledgeTarget(cabinet,'relationships',result.id) } };
       },
       /** Commit one explicit draft through the existing canonical ledger.
        * The captured participation supplies attribution, distinct from Subject or AccordingTo. */

@@ -133,8 +133,15 @@ export function canonicalEntities(db, request, check = () => {}, ledger = canoni
         db.prepare('DELETE FROM Relationship WHERE guid=? AND revision=?').run(id,old.revision);
         result={id,unlinked:true};
       }else{
-        if(!entity(db,request.source)||!entity(db,request.target))throw Error('Relationship endpoint missing');
+        const endpoint=db.prepare('SELECT deletedUtc FROM Entity WHERE guid=?');
+        const source=endpoint.get(string(request.source,512)), target=endpoint.get(string(request.target,512));
+        if(!source||!target)throw Error('Relationship endpoint missing');
         const old=db.prepare('SELECT * FROM Relationship WHERE guid=?').get(id),attrs=request.attributes===undefined?(old?.attributes??null):attributes(request.attributes);
+        // CARDex's narrow authoring route admits newly chosen active endpoints
+        // under the existing writer reservation, after durable receipt lookup.
+        if(request.requireActiveEndpoints && (
+          source.deletedUtc && old?.sourceEntityGuid!==request.source ||
+          target.deletedUtc && old?.targetEntityGuid!==request.target)) throw Error('New Relationship endpoint is retired');
         if(op==='relationship-update'){
           if(!db.prepare('UPDATE Relationship SET sourceEntityGuid=?,typename=?,targetEntityGuid=?,attributes=?,revision=revision+1,lastUpdatedByActorGuid=?,modifiedUtc=? WHERE guid=? AND revision=?').run(request.source,string(request.type,256),request.target,attrs,actorGuid,now,id,expected(request.expected)).changes)throw Error('Relationship revision changed or missing');
         }else{collision();db.prepare('INSERT INTO Relationship(guid,sourceEntityGuid,typename,targetEntityGuid,attributes,createdByActorGuid,createdUtc,lastUpdatedByActorGuid,modifiedUtc) VALUES(?,?,?,?,?,?,?,?,?)').run(id,request.source,string(request.type,256),request.target,attrs,actorGuid,now,actorGuid,now);}

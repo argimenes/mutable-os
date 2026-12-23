@@ -180,7 +180,7 @@ test('native Inquiry captures exact complete answers, scoped identities and dura
     assert.match(plan("SELECT executionGuid FROM QueryResultMember WHERE entityGuid='member' AND executionGuid>'' ORDER BY executionGuid LIMIT 12"), /IX_QueryResultMember_Entity/);
     assert.match(plan("SELECT entityGuid FROM QueryResultMember WHERE executionGuid='execution' AND entityGuid>'' ORDER BY entityGuid LIMIT 12"), /PRIMARY KEY/);
     assert.equal(db.pragma('foreign_key_check').length, 0);
-    assert.equal(db.pragma('user_version', { simple: true }), 16);
+    assert.equal(db.pragma('user_version', { simple: true }), migrations.mutable.at(-1).version);
     const checksum = db.prepare('SELECT value FROM SchemaInfo WHERE key=?').pluck();
     for (const step of migrations.mutable.slice(0, 15)) assert.equal(checksum.get('migration:' + step.version), step.checksum);
     t.diagnostic(JSON.stringify({ exactMembers: matches.length, ordinaryPage: normal.rows.length,
@@ -212,4 +212,24 @@ test('an over-budget Inquiry preserves the previous complete result and ordinary
   assert.equal(neverExecuted.status, 'unrecorded');
   assert.notEqual(neverExecuted.queryId, first.queryId);
   assert.equal((await f.read({ kind: 'inspect', id: neverExecuted.queryId })).execution, null);
+});
+
+test('explicit v2 All inquiry records the same active and retired identities as native search', async t => {
+  const f = await fixture(t);
+  await f.open();
+  const a = await f.entity('Shared wording'), b = await f.entity('Shared wording');
+  const db = new Database(f.filename);
+  try {
+    db.prepare('UPDATE Entity SET deletedUtc=? WHERE guid=?').run('2026-12-24T00:00:00.000Z', b.id);
+  } finally { db.close(); }
+  const definition = { profile: 'native-entity-search@2', term: 'shared', status: 'all' };
+  const live = await f.search({ term: definition.term, status: definition.status });
+  const recorded = await f.write(operation('issue', { definition }));
+  assert.deepEqual((await f.read({kind:'members',executionId:recorded.executionId})).rows.map(row=>row.id).sort(),
+    live.rows.map(row=>row.id).sort());
+  assert.equal(recorded.memberCount,2);
+  assert.equal((await f.write(operation('issue',{definition:searchDefinition('shared')}))).memberCount,1);
+  await f.reopen();
+  const reopened=await f.read({kind:'inspect',id:recorded.queryId});
+  assert.deepEqual(reopened.query.definition,definition);
 });

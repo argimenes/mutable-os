@@ -949,3 +949,35 @@ footer {
 .inline-scry-results button[aria-pressed="true"] { background: #dce6d5; border-color: #768970; }
 .inline-scry-drawer p { margin: 4px 0; }
 .inline-scry-drawer p:empty { display:none; }
+
+/* CARDex's wider native occurrence keeps section navigation separate from the
+ * current catalogue or detail. Narrow windows retain the same reachable views. */
+.cardex.entity-nexus { display: grid; grid-template-columns: 145px minmax(0,1fr); gap: 16px; align-items: start; }
+.cardex.entity-nexus .card-tabs { display: grid; width: 100%; position: sticky; top: 0; }
+.cardex.entity-nexus .card-tabs button { text-align: left; }
+.cardex-content { min-width: 0; }
+.cardex-content .card-tools { width: 100%; }
+.nexus-section { border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; padding: 10px; }
+.nexus-heading { display: flex; align-items: center; gap: 8px; }
+.nexus-heading h4 { margin: 0 auto 0 0; }
+.nexus-results .record-row,.picker-results .record-row { display: block; text-align: left; width: 100%; white-space: normal; }
+.cardex-picker { width: min(570px,calc(100vw - 32px)); max-height: 80vh; overflow: auto; padding: 16px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.cardex-picker::backdrop { background: #18231d55; }
+.cardex-picker .nexus-field { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.cardex-picker .criterion-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); }
+.cardex-picker .criterion-row input { width: 110px; }
+.cardex-picker .picker-results { max-height: 245px; overflow: auto; margin: 8px 0; }
+@media (max-width: 650px) {
+  .cardex.entity-nexus { grid-template-columns: minmax(0,1fr); }
+  .cardex.entity-nexus .card-tabs { position: static; display: flex; flex-wrap: wrap; }
+}
+.cardex .catalogue-radios { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; border: 0; }
+.cardex .catalogue-radios label { display: inline-flex; align-items: center; gap: 3px; }
+.cardex .catalogue-radios[hidden] { display: none; }
+.cardex-picker .nexus-field > input { flex: 1; min-width: 0; margin: 2px 0; }
+.cardex-picker .criterion-row .nexus-field { margin: 2px 0; }
+.cardex-picker .recorded-year-fields { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 8px; }
+.cardex-picker .recorded-year-fields input { width: 100%; }
+.nexus-results .record-row strong,.picker-results .record-row strong { display: block; font-weight: 600; }
+.nexus-results .record-row small,.picker-results .record-row small { margin-top: 2px; }

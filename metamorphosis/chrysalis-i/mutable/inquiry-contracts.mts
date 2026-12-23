@@ -7,11 +7,11 @@
  */
 import type { KnowledgeTarget } from './knowledge-contracts.mts';
 
-export interface InquiryDefinition {
-  /** Versioned stock Entity predicate. */ readonly profile: 'native-entity-search@1';
-  /** Literal text for native name, alias, type and GUID search. */ readonly term: string;
-  /** Select retired Entities instead of active Entities. */ readonly deleted: boolean;
-}
+/** Versioned stock Entity predicate, with tri-state status in v2. */
+export type InquiryDefinition = { readonly term: string } & (
+  | { readonly profile: 'native-entity-search@1'; readonly deleted: boolean }
+  | { readonly profile: 'native-entity-search@2'; readonly status: 'active' | 'deleted' | 'all' }
+);
 
 export type InquiryRead =
   | { readonly kind: 'list'; readonly after?: string }

@@ -32,8 +32,10 @@ export function compileEntityQuery(request,{omitText=false}={}){
 }
 /** Compile the exact stock Cabinet Entity predicate. The caller controls
  * pagination and sort separately from the filter's meaning. */
-export function compileNativeEntitySearch({ term, deleted }) {
- const {where,args}=compileEntityQuery({query:term,status:deleted?'deleted':'active'},{omitText:true});
+export function compileNativeEntitySearch({ term = '', deleted, status, eligibleKind }) {
+ const {where: base,args}=compileEntityQuery({query:term,status:status??(deleted?'deleted':'active'),
+   filters:{typename:eligibleKind}},{omitText:true});
+ const where=eligibleKind==='Time'?base+' AND EXISTS(SELECT 1 FROM Time t WHERE t.entityGuid=e.guid)':base;
  if(!term)return {where,args};
  const match=compileEntityQuery({query:term,status:'all'});
  const pattern=like(term);
@@ -105,6 +107,9 @@ export function admitObservedZeroEntityCreation(db, connection, {term,proof}) {
    throw Object.assign(Error('Entity matches changed. Choose the current result.'),{code:'changed'});
 }
 
+/** Valid canonical insertion UTC, shared by native and canonical date projections. */
+export const nativeEntityAddedUtc = "CASE WHEN typeof(e.createdUtc)='text' AND length(e.createdUtc)=24 AND substr(e.createdUtc,12,2) BETWEEN '00' AND '23' AND strftime('%Y-%m-%dT%H:%M:%fZ',e.createdUtc)=e.createdUtc COLLATE BINARY THEN e.createdUtc END";
+
 /** Search a canonical Entity page through the current Cabinet connection. The
  * host has checked local IDs. Count, coverage, forms, ordering and owner basis
  * share one read snapshot. Only explicit singleton consent can reassess an
@@ -128,9 +133,7 @@ export function canonicalEntityPage(db, request) {
  // Date added is local canonical insertion UTC. Preserve malformed legacy
  // bytes in storage, project unknown and always place it after known dates.
  // The hour guard excludes SQLite's accepted 24:00 from canonical UTC.
- const dateProjection = sort === 'created'
-   ? ", CASE WHEN typeof(e.createdUtc)='text' AND length(e.createdUtc)=24 AND substr(e.createdUtc,12,2) BETWEEN '00' AND '23' AND strftime('%Y-%m-%dT%H:%M:%fZ',e.createdUtc)=e.createdUtc COLLATE BINARY THEN e.createdUtc END AS addedUtc"
-   : '';
+ const dateProjection = sort === 'created' ? ', '+nativeEntityAddedUtc+' AS addedUtc' : '';
  const primaryDirection = direction === 'asc' ? 'ASC' : 'DESC';
  const nameOrder = 'e.nameKey COLLATE BINARY ' + primaryDirection;
  const primaryOrder = sort === 'created' ? '(addedUtc IS NULL) ASC, addedUtc COLLATE BINARY ' + primaryDirection

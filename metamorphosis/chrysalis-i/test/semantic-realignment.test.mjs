@@ -316,10 +316,20 @@ test('a late Claim commit notice leaves the exact CARDex Claim detail eligible',
   const { JSDOM } = await import('jsdom');
   const { mountCardex } = await import('../mutable/cardex.mjs');
   const graph = openDisposableCabinet(t);
+  const dom = new JSDOM('<body><main></main><div id="notice"></div></body>');
+  // JSDOM requires DOM listeners to receive signals from its own realm.
+  // This version lacks the platform's composite signal constructor.
+  dom.window.AbortSignal.any = signals => {
+    const scope = new dom.window.AbortController();
+    for (const signal of signals) {
+      if (signal.aborted) scope.abort(signal.reason);
+      else signal.addEventListener('abort', () => scope.abort(signal.reason), { once: true });
+    }
+    return scope.signal;
+  };
+  const previous = { document: globalThis.document, Option: globalThis.Option, AbortController: globalThis.AbortController, AbortSignal: globalThis.AbortSignal };
+  Object.assign(globalThis, { document: dom.window.document, Option: dom.window.Option, AbortController: dom.window.AbortController, AbortSignal: dom.window.AbortSignal });
   const lifetime = new AbortController();
-  const dom = new JSDOM('<body><main></main></body>');
-  const previous = { document: globalThis.document, Option: globalThis.Option };
-  Object.assign(globalThis, { document: dom.window.document, Option: dom.window.Option });
   t.after(() => {
     lifetime.abort();
     dom.window.close();
@@ -342,7 +352,7 @@ test('a late Claim commit notice leaves the exact CARDex Claim detail eligible',
   const panel = dom.window.document.querySelector('main');
   mountCardex(panel, { reader, entityWriter: { identify: async () => graph.cabinet },
     claimWriter: {} }, lifetime.signal);
-  const clickLabel = name => [...panel.querySelectorAll('button')].find(node => node.textContent === name).click();
+  const clickLabel = name => { const button=[...panel.querySelectorAll('button')].find(node => node.textContent === name); assert.ok(button, 'Missing '+name+' among '+panel.textContent+' diagnostic '+dom.window.document.querySelector('#notice').textContent); button.click(); };
   const turn = () => new Promise(resolve => setImmediate(resolve));
   clickLabel('Claims');
   await turn();

@@ -106,7 +106,7 @@ export function mountSavedQueries(host, { reader, writer, lifetime, openEntity, 
     const title = el('h4', '', query.name);
     view.append(action('All saved Queries', () => { local.abort(); return showList(); }), title,
       el('p', '', 'First issued ' + age(query.firstIssuedAt) + ' · latest issuance ' + age(query.lastIssuedAt)),
-      el('p', '', (query.definition.term || 'All Entities') + ' · ' + (query.definition.deleted ? 'Deleted' : 'Active')));
+      el('p', '', (query.definition.term || 'All Entities') + ' · ' + (query.definition.status === 'all' ? 'All' : query.definition.deleted || query.definition.status === 'deleted' ? 'Deleted' : 'Active')));
     if (writer) {
       const name = input('Query name');
       name.value = query.name;
@@ -116,14 +116,16 @@ export function mountSavedQueries(host, { reader, writer, lifetime, openEntity, 
       deleted.setAttribute('aria-label', 'Query Entity status');
       deleted.add(new Option('Active', 'false'));
       deleted.add(new Option('Deleted', 'true'));
-      deleted.value = String(query.definition.deleted);
+      deleted.add(new Option('All', 'all'));
+      deleted.value = query.definition.status === 'all' ? 'all' : String(query.definition.deleted || query.definition.status === 'deleted');
       const controls = el('fieldset');
       controls.append(labelField('Query name', name), action('Rename Query', () => write({
         kind: 'rename', name: name.value, expectedName: query.name,
       })), labelField('Query search text', term), labelField('Query Entity status', deleted),
       action('Apply definition', () => write({
         kind: 'revise', revision: query.definitionRevision,
-        definition: { ...query.definition, term: term.value, deleted: deleted.value === 'true' },
+        definition: deleted.value === 'all' ? { profile: 'native-entity-search@2', term: term.value, status: 'all' } :
+          { profile: 'native-entity-search@1', term: term.value, deleted: deleted.value === 'true' },
       })), action('Run / Refresh Query', () => write({ kind: 'run', revision: query.definitionRevision })));
       view.append(controls);
     }

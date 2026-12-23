@@ -171,6 +171,7 @@ export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabil
   const recovery = new Map();
   const claimRecovery = new Map();
   const standoffRecovery = new Map();
+  const relationshipRecovery = new Map();
   return {
     key: 'mutable/cardex@1',
     title: 'Cardex',
@@ -179,8 +180,8 @@ export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabil
     handles: [entityInspectionKind],
     start(context) {
       const port = acquireInstrumentRole(knowledge, context);
-      const catalogue = mountCardex(instrumentPanel(context), {
-        ...port, presentStandoff, standoffRecovery,
+      const catalogue = mountCardex(instrumentPanel(context, port.reader.cardexRead ? 985 : 375), {
+        ...port, presentStandoff, standoffRecovery, relationshipRecovery,
         editionStandoff: () => editionPorts.standoff.read(context),
         captureClaimPassage: port.claimWriter ? (lifetime: AbortSignal) => {
           const source = editionPorts.passages.read(context);

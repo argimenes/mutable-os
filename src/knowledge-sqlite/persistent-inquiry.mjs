@@ -25,12 +25,14 @@ const latestSequence = '(SELECT newest.sequence FROM QueryExecution newest WHERE
 /** Capture the admitted lexical filter and drop presentation parameters.
  * NFKC and lowercase are the native literal predicate transformations. */
 export function canonicalInquiryDefinition(input) {
-  if (input?.profile !== profile || typeof input.deleted !== 'boolean' ||
+  const v1 = input?.profile === profile && typeof input.deleted === 'boolean';
+  const v2 = input?.profile === 'native-entity-search@2' && ['active', 'deleted', 'all'].includes(input.status);
+  if ((!v1 && !v2) ||
       typeof input.term !== 'string' || input.term.length > 1000 || input.term.includes('\0'))
     throw Error('Choose a supported native Entity search');
   const term = input.term.normalize('NFKC').toLowerCase();
   if (term.length > 1000) throw Error('Canonical search text exceeds the supported length');
-  return JSON.stringify({ profile, term, deleted: input.deleted });
+  return JSON.stringify(v1 ? { profile, term, deleted: input.deleted } : { profile: input.profile, term, status: input.status });
 }
 
 /** Capture canonical command content before it reaches the receipt ledger.
