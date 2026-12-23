@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CARDex-Mature-Recovery-I-RequirementsReturn" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" phase="requirements-review" inResponseTo="CARDex-Mature-Recovery-Commission">
+  <!-- Glossary: ../../ontology/glossary.md#concept-entity, #concept-claim, #concept-cabinet. -->
+  <semanticate:baseline role="accepted-integration" revision="51a11f1c6f40eb68a5e0f9a580072fbbdce2577f" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="historical-increment2-qualification" revision="cb47fb72b6e22ed298297833bedb7fa474d78c1e"/>
+  <semanticate:baseline role="historical-graphical-evidence" revision="24325ca3a5bb14232376d1d275bd99aa18e56129"/>
+  <semanticate:acknowledgement id="CARDex-I-Inquiry">
+    <semanticate:authority>Human Architect prioritises mature CARDex recovery requirements inquiry independently after ELW B acceptance. Detailed design, implementation and qualification await existing gates.</semanticate:authority>
+    <semanticate:artifact path="metamorphosis/verification/elw-refinement-b/approval-iii.smp" revision="51a11f1c6f40eb68a5e0f9a580072fbbdce2577f"/>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="CARDex-I-RecoveredMeaning">
+    <semanticate:meaning>Preserve current maintained CARDex Semantex and current real Claims, Relationships inspection, Document summary, Standoff and Saved Queries. Recover compact mature Entity browse and detail navigation and prioritise Entity-bound Documents and Mentions. Historical top-level Claims, Relationships and Facts were placeholders, while mature Entity-bound tabs contained actual functionality; current Claims, Standoff and Saved Queries have substantial scoped independent capability. Explicitly distinguish legacy storage and generic session mutations from currently admitted persistent Cabinet authoring.</semanticate:meaning>
+    <semanticate:artifact path="metamorphosis/verification/cardex-mature-recovery-i/requirements.md"/>
+    <semanticate:artifact path="metamorphosis/semanticon/applications/cardex/presentation.stx" revision="51a11f1c6f40eb68a5e0f9a580072fbbdce2577f"/>
+  </semanticate:interpretation>
+  <semanticate:review-request id="CARDex-I-HumanApprovalI" state="requirements-approval-pending" inResponseTo="CARDex-I-RecoveredMeaning">
+    <semanticate:scope>Review tab-by-tab parity, approve first browse/detail increment and scope/sequence of Entity-bound Documents and Mentions; disposition other Identity fields, relationship authoring, advanced search/count/bulk actions as actual priorities. Preserve current qualified non-Entity workflows and stage other retained repertoire. Approval permits subsequent design and qualification proposal under Human Approval II.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
