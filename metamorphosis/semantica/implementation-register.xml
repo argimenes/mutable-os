@@ -401,7 +401,7 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
-  <implementation id="IMP-I-011" readiness="design-pending" acceptedRevision="4e135a871b631f18d9b6eb37848f4252502dbf96">
+  <implementation id="IMP-I-011" readiness="ready-for-construction" acceptedRevision="4e135a871b631f18d9b6eb37848f4252502dbf96">
     <governing home="metamorphosis/verification/cardex-mature-recovery-i">
       <ref path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="HumanDesignDirection"/>
       <ref path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="EntityNexus"/>
@@ -415,17 +415,19 @@
     <delta classification="refined">
       <before>First proposal included Identifier sort, Enter recording, an Identity-led Entity detail, separate subsequent role/relationship refinement.</before>
       <after>Approved refined catalogue read-only Enter, Name/Type/Date Added status/order, Entity-centred connected Trait/Relation/Claim sections and explicit New/Connect. Family-specific Knowledge Pickers use qualified selection and contextual Role–Entity criteria, time/source meaning; actual authority and bounded owner queries require concrete design approval.</after>
-      <disposition>CRR-01–12 approved design direction. Revised concrete production design and focused qualification plan await Human Approval II and explicit qualification authorisation. No broader writer authority inferred.</disposition>
+      <disposition>CRR-01–12 approved design direction and Human Approval II of the pinned revised design. Focused qualification authorised, including shared Trait versus separately authored Trait. Independent Human Approval III remains pending.</disposition>
     </delta>
-    <materialisation status="not-started">
-      <scope>Proposal for scoped catalogue read/status/order, optional explicit All Query definition, bounded connected summaries, qualified family pickers, actual existing Claim/Trait role writer and separately approved narrow Relationship create/update path. Illustrative preview only.</scope>
+    <materialisation status="submitted" revision="2749f828459ab2a72c562570f0a22142fa40fbdf">
+      <scope>Native catalogue read/status/order, deliberate All Query v2, bounded connected summaries and family inquiry, qualified contextual pickers, existing Claim/Trait role writer and private canonical Relationship create/update. Human Approval III pending.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
-    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+    <schedule priority="unassigned" state="submitted" decision="CARDex-Entity-Nexus-ApprovalII" commission="CARDex-Refinement-I-Entity-Nexus-and-Knowledge-Pickers"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="approved-refinement-direction" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="HumanDesignDirection"/>
+      <ref role="human-approval-ii-and-qualification" revision="d0b7be001380d9ce31e7ffe2d72d2c57f293902a" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-approval-ii.smp"/>
     </authority>
-    <qualification status="not-run">
-      <evidence kind="documentary" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/preview-check.json">Illustrative interactive preview only: catalogue, nested Entity selection, Claim conjunction, connection, Relation type reuse and new Trait. Actual runtime qualification pending.</evidence>
+    <qualification status="passed">
+      <evidence kind="documentary" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/preview-check.json">Illustrative interactive preview only: catalogue, nested Entity selection, Claim conjunction, connection, Relation type reuse and new Trait. Historical illustrative qualification only.</evidence>
+      <evidence kind="empirical" revision="4164aad294d930f9da148c845bfa332180f2e3a0" witnessRevision="2749f828459ab2a72c562570f0a22142fa40fbdf" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-implementation-review.md">Fifteen focused actual owner/preservation passes, one historical fixture unavailable, mounted Cabinet journey and build/typecheck. Scope and limits in review.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
