@@ -1,4 +1,6 @@
-# CARDex Refinement I · focused qualification proposal
+# CARDex Refinement I · prior focused qualification proposal
+
+The [revised Entity nexus qualification proposal](entity-nexus-qualification.md) governs CRR-01–12 review; this earlier proposal is retained at `55edcc3b61b316e18e7785725c48f6e4bfc32646`.
 
 Request explicit authorisation with Human Approval II of [first screen design](refinement-i-design.md). Use disposable stock Cabinet and present actual browser to the author; no qualification or production construction is authorised by this proposal. Reuse existing focused CARDex, Claim, saved-source and persistent-inquiry witness paths. One compact mounted sequence and owner checks for any genuinely modified transaction, not a new historical suite.
 

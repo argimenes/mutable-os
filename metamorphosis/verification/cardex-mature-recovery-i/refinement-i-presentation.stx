@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Proposed CARDex Refinement I Semantex. Human Approval II pending.
+<!-- Prior proposed CARDex Refinement I Semantex; composed by entity-nexus-presentation.stx for preserved shell and editor. CRR-01–12 supersede catalogue, Entity inspection and creation/connection picker states. Human Approval II pending.
      d:* is the maintained design notation, not a compiler catalogue.
      Glossary: ../../ontology/glossary.md#concept-entity, #concept-trait,
      #concept-claim, #term-uncertain-write. -->

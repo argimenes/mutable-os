@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CRR-01–12 proposed CARDex refinement; Human Approval II pending.
+     Composes retained proposed shell and basic Entity editor at the prior review.
+     Glossary: ../../ontology/glossary.md#concept-entity, #concept-trait, #concept-claim. -->
+<d:application xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:cardex"
+ id="CARDexEntityNexus" registration="mutable/cardex@1" lifetime="ApplicationInstance">
+  <stx:declarations>
+    <d:source role="prior shell, identity editor and retained independent views" href="refinement-i-presentation.stx"/>
+    <d:source role="actual current owner inquiry and inspection" href="../../chrysalis-i/host/cabinet-semantic-read.mjs"/>
+    <d:source role="existing Claim draft" href="../../chrysalis-i/mutable/claim-instrument.mjs"/>
+    <d:source role="proposed constructive journey and authority" href="entity-nexus-design.md"/>
+    <d:source role="illustrative design preview" href="design-specimen/cardex-refinement-i.html"/>
+    <d:projection name="catalogue" owner="CARDex occurrence" from="term, status active/deleted/all, order name/type/created, direction, bounded page, selection and focus; intact on inspection return"/>
+    <d:projection name="nexus" owner="selected Entity context" from="exact qualified Identity, bounded independent Traits, Relations, Claims summary pages; independent saved/native and Query membership disclosures"/>
+    <d:projection name="picker" owner="current invoking context" from="family, locally editable criteria, independently cancellable settled page, nominee and selection; nested invocation preserves parent criteria, scroll and focus"/>
+    <d:projection name="RoleCriterion" from="participant or qualifier exact role string and optional exact qualified Entity target; labelled Role and Entity cells; unfinished criterion not a predicate"/>
+    <d:projection name="selectionResult" from="qualified record identity and genuinely needed detached display label; no write authority"/>
+    <d:projection name="connectionDraft" from="current exact Entity target plus exact selected Claim/Relationship revision and complete inspected applicable structure, explicit proposed role or edge operation, local recovery interest"/>
+    <d:event name="find" transition="read-only lookup on effective edit or Enter; no Query recording, no semantic mutation"/>
+    <d:event name="recordSearch" transition="deliberate existing inquiry writer; v1 status or proposed v2 All definition; matching owner membership independently of order"/>
+    <d:event name="inspectNexus" transition="preserve catalogue, read exact Identity and three independent first pages, selected Entity remains context"/>
+    <d:event name="openPicker" transition="family-specific contextual popup, selected Entity is prospective target, not implicit criterion"/>
+    <d:event name="nestedSelect" transition="return exact qualified Entity/source value to same invoking cell; keep parent draft, other criteria, page, focus; no mutation"/>
+    <d:event name="selectRecord" transition="choose exact nominated family identity, then open receiving context's exact inspect and connection proposal; no mutation"/>
+    <d:event name="connectClaim" transition="explicit family/role choice and proposed incidence preview; existing aggregate Claim writer expected revision, original participation and immutable request; retain unedited roles, expression and evidence"/>
+    <d:event name="connectRelation" transition="inspect existing exact binary edge; if already connected, inspect; otherwise explicitly New connection using type or Edit existing edge in distinct own route; no third endpoint insertion"/>
+    <d:event name="cancel" transition="dismiss only top popup or local draft; restore invoking cell/action and preserve Entity context; no effect"/>
+  </stx:declarations>
+  <stx:presentation>
+    <d:RetainedShell d:source="refinement-i-presentation.stx" d:retain="vertical ordered sections and existing independent panels, active navigation, keyboard and narrow resizing"/>
+    <d:Catalogue>
+      <d:Heading label="Entities"/><d:Button label="New Entity" intent="primary" stx:bind-enabled="ports.entityWriterReady"/>
+      <d:Input label="Find Entity" placeholder="Name, alias or type" stx:bind-value="catalogue.term" stx:bind-onInput="find" d:enter="read-only find"/>
+      <stx:when test="ports.hasInquiryWriter"><d:Button label="Record search" operation="recordSearch"/></stx:when><d:Button label="Refresh" operation="refreshPage"/>
+      <d:RadioGroup label="Status" stx:bind-value="catalogue.status"><d:Radio label="Active" value="active"/><d:Radio label="Deleted" value="deleted"/><d:Radio label="All" value="all"/></d:RadioGroup>
+      <d:RadioGroup label="Sort by" stx:bind-value="catalogue.order"><d:Radio label="Name" value="name"/><d:Radio label="Type" value="type"/><d:Radio label="Date Added" value="created"/></d:RadioGroup>
+      <d:RadioGroup label="Order" stx:bind-value="catalogue.direction"><d:Radio label="Ascending" value="asc"/><d:Radio label="Descending" value="desc"/></d:RadioGroup>
+      <d:Table d:columns="Preferred name, Type, Date Added, Description (narrow shows Name and Type)" d:pageSize="12" d:date="actual insertion UTC or Unknown; unknown always last" d:identity="qualified Entity address, not displayed GUID"/>
+      <d:RetainedEntityEditor d:source="refinement-i-presentation.stx"/>
+    </d:Catalogue>
+    <d:EntityNexus>
+      <d:Button label="Back to Entities" operation="restoreCatalogue"/><d:Button label="Edit Entity" stx:bind-visible="nexus.eligibleEditor"/>
+      <d:Heading stx:bind-text="nexus.name"/><d:IdentityFields fields="type, aliases, description" d:protected="preserve existing richer fields"/>
+      <d:Section name="Traits" d:predicate="exact Entity in participant OR qualifier, Claim typename Trait">
+        <d:Button label="New Trait" operation="newTraitSeedSubject" stx:bind-enabled="ports.claimWriterReady"/>
+        <d:Button label="Connect existing" operation="openTraitPicker" intent="primary" stx:bind-enabled="ports.claimWriterReady"/>
+        <d:ConnectedSummaryList family="Trait" d:pageSize="8" d:fields="real Subject/Characteristic/other actual roles and selected Entity role, expression if authored"/><d:StatusRegion d:states="No connected Traits | Loading | Partial | Unavailable"/>
+      </d:Section>
+      <d:Section name="Relations" d:predicate="exact Entity source or target, distinct edge identity">
+        <d:Button label="New Relation" operation="newRelationSeedSource" stx:bind-enabled="ports.relationshipWriterReady"/>
+        <d:Button label="Connect existing" operation="openRelationshipPicker" intent="primary"/>
+        <d:ConnectedSummaryList family="Relationship" d:pageSize="8" d:fields="source name → actual type → target name; Incoming / Outgoing / Both"/><d:StatusRegion d:states="No connected Relations | Loading | Partial | Unavailable"/>
+      </d:Section>
+      <d:Section name="Claims" d:predicate="exact Entity in participant OR qualifier; exclude Trait in this view">
+        <d:Button label="New Claim" operation="newClaimSeedSubject" stx:bind-enabled="ports.claimWriterReady"/>
+        <d:Button label="Connect existing" operation="openClaimPicker" intent="primary" stx:bind-enabled="ports.claimWriterReady"/>
+        <d:ConnectedSummaryList family="Claim" d:pageSize="8" d:fields="authored expression or actual structured label, distinguishing roles/context, selected Entity role(s)"/><d:StatusRegion d:states="No connected Claims | Loading | Partial | Unavailable"/>
+      </d:Section>
+      <d:Disclosure label="Saved mentions" d:retain="current separately qualified source scope, page and coverage"/>
+      <d:Disclosure label="Documents" d:scope="group exact document+format identities represented by the same admitted saved-source page; honest page-local scope and coverage; deeper Documents/Mentions detail follows"/>
+      <d:Disclosure label="Saved Queries" d:retain="existing exact recorded membership"/>
+      <d:RetainedActions d:source="refinement-i-presentation.stx"/>
+    </d:EntityNexus>
+    <d:PickerShell d:anchor="invoking CARDex action or role cell; keep parent state" d:keys="Tab scope; Up/Down nominate; Enter select current nominated result; Escape dismiss top popup; Enter in compound search field submits read only" d:result="qualified selected address and display projection only">
+      <d:Heading stx:bind-text="picker.familyHeading"/><d:ContextLabel stx:bind-text="picker.invokingContext"/>
+      <d:StatusRegion d:states="Pending | Settled scope | Partial/restricted | Unavailable"/>
+      <d:ResultList d:pageSize="12" d:fields="actual authored labels, role/direction and bounded context; no expression invented"/>
+      <d:Pager><d:Button label="Previous"/><d:Button label="Next"/><d:Button label="Select" operation="selectRecord" intent="primary"/></d:Pager>
+    </d:PickerShell>
+    <d:EntityPicker d:shell="PickerShell" d:pageSize="8" d:return="same invoking cell or draft field">
+      <d:Input label="Find Entity" placeholder="Name, alias or type" d:effect="bounded current read"/><d:Eligibility d:values="Active Entity | Concept | Time with actual Time extension"/>
+      <d:EntityResults d:fields="preferred name, type, matched alias and bounded description"/><d:Button label="Clear" operation="clearSelectedValue"/>
+    </d:EntityPicker>
+    <d:RoleCriterionTable d:columns="Role, Entity" d:rowLimit="owner supported bounded conditions; one initially editable Claim row">
+      <stx:each source="picker.roleCriteria" as="criterion" key="criterion.localIdentity">
+        <d:RoleControl label="Role" d:common="Subject, AccordingTo, Object, Participant, Characteristic(type-of qualifier), At time(at-time qualifier)" d:custom="typed participant or qualifier exact role; searchable common labels; preserve family"/>
+        <d:Button label="Choose Entity…" d:role="Entity cell" operation="openEntityPicker(criterion)"/><d:Button label="Clear Entity"/><d:Button label="Remove criterion"/>
+      </stx:each><d:Button label="Add criterion"/>
+      <d:Validation d:rule="blank row ignored; incomplete row blocks Search; every completed condition conjunctive on one Claim"/>
+    </d:RoleCriterionTable>
+    <d:ClaimFilters>
+      <d:Input label="Expression (optional)" placeholder="Words in expression"/>
+      <d:RoleCriterionTable d:ref="RoleCriterionTable"/>
+      <d:YearRange label="Associated years" d:inputs="From, To (inclusive)" d:predicate="eligible recorded Time at-time overlap, excludes uncertain/open/relative, no insertion date"/>
+      <d:Button label="Documentary source" operation="openRecordedSourcePicker"/><d:Button label="Clear source"/>
+      <d:Button label="Browse all" stx:bind-enabled="picker.criteriaEmpty"/><d:Button label="Search" stx:bind-enabled="picker.validCriteria" operation="submitCompoundInquiry" intent="primary"/>
+    </d:ClaimFilters>
+    <d:ClaimPicker d:shell="PickerShell" d:filters="ClaimFilters" d:initial="one empty role/entity row; no current Entity predicate"/>
+    <d:TraitPicker d:shell="PickerShell" d:filters="ClaimFilters" d:fixedKind="Trait" d:initialRows="Subject | empty Entity; Characteristic | empty Concept Entity; AccordingTo | empty Entity; suggested roles dormant until selected or deliberately edited"/>
+    <d:RelationshipPicker d:shell="PickerShell">
+      <d:Button label="Source" operation="openEntityPicker(source)"/><d:Input label="Relationship type" placeholder="Find relationship type"/><d:Button label="Target" operation="openEntityPicker(target)"/>
+      <d:RadioGroup label="Direction relative to current Entity" initial="Any"><d:Radio label="Any"/><d:Radio label="Outgoing"/><d:Radio label="Incoming"/></d:RadioGroup>
+      <d:Validation d:rule="explicit relative direction must agree with selected endpoint"/>
+      <d:Button label="Browse all" stx:bind-enabled="picker.criteriaEmpty"/><d:Button label="Search" operation="submitRelationshipInquiry" intent="primary"/>
+    </d:RelationshipPicker>
+    <d:RecordedSourcePicker d:shell="PickerShell" d:return="qualified Cabinet recorded documentary resource key; no asserted current file access">
+      <d:Input label="Find recorded source" placeholder="Title or path"/><d:RecordedSourceResults d:fields="title/path or unavailable/ambiguous recorded identity; historical association retained"/>
+    </d:RecordedSourcePicker>
+    <d:ClaimConnectionPreview>
+      <d:Heading stx:bind-text="connectionDraft.familyHeading"/><d:ExactSelectedRecord d:fields="expression or structured roles, evidence and attribution context"/>
+      <d:RoleControl label="Role for current Entity"/><d:ChangePreview d:states="add role → Entity; already connected; ineligible; shared Trait meaning"/>
+      <d:Button label="Cancel"/><d:Button label="Connect" intent="primary" stx:bind-enabled="connectionDraft.admissible" operation="connectClaim"/>
+    </d:ClaimConnectionPreview>
+    <d:RelationshipConnectionPreview>
+      <d:ExactSelectedRelationship d:fields="source, type, target, direction and identity"/><d:StatusRegion d:states="Already connected | This Relation already has two endpoints"/>
+      <d:Button label="Inspect relation"/><stx:when test="not(alreadyConnected)"><d:Button label="New connection using this type" operation="newRelationWithSelectedType" intent="primary"/></stx:when>
+      <d:ExistingRelationEdit d:entry="separate exact inspection and deliberate edit; show old and proposed endpoint, revision-checked Save"/>
+    </d:RelationshipConnectionPreview>
+    <d:NewOrEditClaimDraft d:owner="existing ClaimWriter" d:kind="Claim or fixed Trait; new current Entity seeded Subject; Trait required Subject and characteristic Concept">
+      <d:Input label="Claim kind" d:visible="ordinary Claim"/><d:Textarea label="Expression (optional)"/><d:RoleCriterionTable d:purpose="editable authored incidence rows, qualified Entity Picker; preserve existing incidence IDs and evidence"/>
+      <d:RetainedEvidenceEditor d:source="refinement-i-presentation.stx" d:contract="saved passage capture; documentary search choice alone does not create evidence"/>
+      <d:Button label="Cancel"/><d:Button stx:bind-label="draft.createOrSaveLabel" intent="primary"/>
+    </d:NewOrEditClaimDraft>
+    <d:NewOrEditRelationshipDraft d:owner="proposed narrow persistent RelationshipWriter only if approved">
+      <d:Button label="Source" operation="openEntityPicker(source)"/><d:Input label="Relationship type"/><d:Button label="Target" operation="openEntityPicker(target)"/><d:Button label="Swap source and target"/><d:Button label="Cancel"/><d:Button stx:bind-label="draft.createOrSaveRelation" intent="primary"/>
+    </d:NewOrEditRelationshipDraft>
+    <d:Recovery d:retain="existing independent Entity/Claim receipts and proposed narrow Relationship receipt; original operation and participation, meaningful retry/dismissal"/>
+  </stx:presentation>
+</d:application>

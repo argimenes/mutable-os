@@ -1,4 +1,6 @@
-# CARDex Refinement I · first screen design for Human Approval II
+# CARDex Refinement I · prior first screen design
+
+The [Entity nexus and Knowledge Picker refinements](entity-nexus-design.md) supersede this proposal where CRR-01–12 change the catalogue, Entity inspection, picker or connection interactions. The exact earlier presentation and preview are preserved at `55edcc3b61b316e18e7785725c48f6e4bfc32646`; current preview files show the revised design.
 
 [Human Approval I](../semantic-invalidation-i/approval-iii.smp#CARDex-Refinement-I) approves CR-01–08 and the screen-by-screen direction. Accepted integration `eb8bb150771e75d02d1662cd58326f0ba314738e`; prior [tab parity inquiry](requirements.md) at `6c329e322bb964d7eca53bba09f32e933d3fba7e` reconciled at `48ca65daf1e59e5814d9528a8ff8ec4c2594bd74`. The user requires a stable vertical section strip and intuitive authoring. The first design proposes the common shell, full basic Entity browse/inspect/new/edit, and an initial functional Traits route using admitted Claim operations. It leaves the detail redesign of the subsequent screens to their own reviews. Construction and qualification await approval.
 

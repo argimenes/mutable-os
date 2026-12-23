@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CARDex Refinement I — design specimen</title>
+<title>CARDex Refinement I — Entity nexus and pickers</title>
 <!-- Design-only specimen. Glossary: ../../../ontology/glossary.md#concept-entity,
      #concept-trait, #concept-claim. The fixture is held in memory, never sent to a Cabinet. -->
 <style>
@@ -566,10 +566,318 @@ form {
     justify-content: flex-start;
   }
 }
+.identity-compact {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 9px 20px;
+  font-size: 13px;
+}
+.identity-compact > div span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+.identity-compact strong {
+  font-weight: 500;
+}
+.identity-description {
+  grid-column: 1/-1;
+}
+.nexus-section {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.nexus-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.nexus-head h2 {
+  font-size: 15px;
+  margin: 0;
+}
+.nexus-head > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.nexus-head button {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.nexus-list button {
+  width: 100%;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  padding: 9px 11px;
+  text-align: left;
+  white-space: normal;
+}
+.nexus-list button:last-child {
+  border-bottom: 0;
+}
+.nexus-list button:hover {
+  background: var(--selected);
+}
+.nexus-list strong,
+.picker-row strong {
+  display: block;
+  color: #35584f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.nexus-list small,
+.picker-row small,
+.chosen-record small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.role-pill {
+  display: block;
+  flex: none;
+  color: #52675b;
+  font-size: 11px;
+  background: #e7ece3;
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+.empty-section {
+  padding: 11px;
+  font-size: 13px;
+}
+.knowledge-popup {
+  width: min(640px, calc(100vw - 28px));
+  max-height: calc(100vh - 42px);
+  border: 1px solid #9aa89b;
+  border-radius: 9px;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 14px 45px #25382f44;
+}
+.knowledge-popup.compact {
+  width: min(450px, calc(100vw - 26px));
+}
+.knowledge-popup::backdrop {
+  background: #25372f45;
+}
+.popup-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.popup-head h2 {
+  font-size: 18px;
+}
+.popup-head small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.popup-body {
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.popup-body .field-label {
+  margin: 2px 0 0;
+}
+.popup-body textarea {
+  min-height: 55px;
+}
+.role-head,
+.role-row {
+  display: grid;
+  grid-template-columns: minmax(115px, .75fr) minmax(0, 1.2fr) 28px;
+  gap: 7px;
+  align-items: center;
+}
+.role-head {
+  font-size: 12px;
+  font-weight: 600;
+  color: #53665b;
+  padding-bottom: 4px;
+}
+.role-row {
+  margin-bottom: 6px;
+}
+.role-row select {
+  width: 100%;
+  padding: 8px 7px;
+}
+.role-row .custom-role {
+  margin-top: 4px;
+}
+.entity-cell {
+  display: flex;
+  min-width: 0;
+  gap: 4px;
+  align-items: stretch;
+}
+.entity-value {
+  flex: 1;
+  white-space: normal;
+  text-align: left;
+  background: #fffefa;
+  font-size: 13px;
+  min-width: 0;
+}
+.entity-value.chosen {
+  background: var(--selected);
+  font-weight: 550;
+  color: #294b3f;
+}
+.clear-cell {
+  padding: 4px 7px;
+  min-width: 26px;
+  font-size: 15px;
+  line-height: 1.2;
+  background: none;
+  border-color: var(--rule);
+}
+.picker-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+.source-row {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+.source-row > div {
+  flex: 1;
+}
+.source-row .entity-value {
+  width: 100%;
+}
+.picker-actions,
+.picker-pager {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.picker-pager {
+  padding-top: 10px;
+}
+.picker-pager small {
+  color: var(--muted);
+}
+.picker-result-list {
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.picker-row {
+  display: block;
+  text-align: left;
+  width: 100%;
+  white-space: normal;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 0;
+  padding: 9px 11px;
+}
+.picker-row[aria-selected=true] {
+  background: var(--selected);
+}
+.picker-empty {
+  padding: 10px;
+  font-size: 13px;
+}
+.chosen-record,
+.change-preview {
+  border: 1px solid var(--rule);
+  padding: 13px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.change-preview {
+  background: #ebf1e8;
+}
+.change-preview small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.direction {
+  flex-wrap: wrap;
+}
+.table-wrap th.name {
+  width: 30%;
+}
+.table-wrap th.type {
+  width: 16%;
+}
+.table-wrap th.date {
+  width: 18%;
+}
+.table-wrap td.date {
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width:760px) {
+  .table-wrap th.date,
+  .table-wrap td.date {
+    display: none;
+  }
+  .identity-compact {
+    grid-template-columns: 1fr;
+  }
+  .nexus-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .nexus-list button {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .role-head,
+  .role-row {
+    grid-template-columns: minmax(90px, .8fr) minmax(0, 1fr) 25px;
+  }
+  .popup-body {
+    padding: 12px;
+  }
+  .picker-two {
+    gap: 6px;
+  }
+}
 </style>
 </head>
 <body>
-<div class="review"><div><strong>CARDex Refinement I — design preview</strong><small> · Illustrative data · changes remain in this preview</small></div><div><button id="preview-empty">Empty Cabinet</button> <button id="reset">Reset preview</button></div></div>
+<div class="review"><div><strong>CARDex Refinement I — Entity nexus design</strong><small> · Illustrative data · changes remain in this preview</small></div><div><button id="preview-empty">Empty Cabinet</button> <button id="reset">Reset preview</button></div></div>
 <div class="window" aria-label="CARDex proposed instrument">
   <header class="titlebar"><strong>CARDex</strong><small>Florentine correspondence</small></header>
   <div class="shell">
@@ -581,7 +889,6 @@ form {
 </div>
 <p id="preview-note" class="review" role="status" style="margin-top:9px"></p>
 <script>
-// Illustrative records and screen-local state. No network, Cabinet or native persistence.
 const seed = [
   ["Ada Lovelace", "Person", "Mathematician and writer.", ["Augusta Ada King"]],
   ["Andrea del Verrocchio", "Person", "Florentine sculptor, painter and goldsmith.", []],
@@ -594,29 +901,26 @@ const seed = [
   ["Luca Landucci", "Person", "Apothecary and diarist.", []],
   ["Medici", "Family", "Florentine family.", []],
   ["Patronage", "Concept", "Support for artists or other practitioners.", []],
-  ["Renaissance painting", "Concept", "Painting of the Renaissance period.", []],
+  ["Renaissance painter", "Concept", "A painter of the Renaissance period.", []],
   ["Trustworthiness", "Concept", "A contextual characteristic of being trustworthy.", []],
   ["Venice", "Place", "City in the Venetian lagoon.", ["Venezia"]],
   ["Vespasiano da Bisticci", "Person", "Bookseller and biographer.", []],
-  ["Old catalogue entry", "Person", "Illustrative retired record.", [], true]
+  ["Old catalogue entry", "Person", "Illustrative retired record.", [], true],
+  ["1490\u20131494", "Time", "Illustrative recorded years.", []]
 ];
-const makeRecords = () => seed.map(([name, type, description, aliases, deleted = false], index) => ({ id: String(index + 1), name, type, description, aliases, deleted }));
-// Preview records and Trait fixtures live only until Reset or closing the file.
-// state owns the current section, search, page, selected fixture and screen.
-let records = makeRecords(), state, traits, formDirty = false;
+const makeRecords = () => seed.map(([name, type, description, aliases, deleted = false], index) => ({ id: String(index + 1), name, type, description, aliases, deleted, added: index === 3 || index === 15 ? void 0 : `2026-12-${String(1 + index).padStart(2, "0")}` }));
+let records = makeRecords(), state, formDirty = false;
 const content = document.querySelector("#content"), previewNote = document.querySelector("#preview-note");
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const record = (id) => records.find((item) => item.id === id);
-// Restore the initial fixture and the populated catalogue view.
 function reset() {
   records = makeRecords();
-  traits = [{ id: "t1", subject: "8", characteristic: "12", expression: "Leonardo \u2014 Renaissance painting" }, { id: "t2", subject: "7", characteristic: "11", expression: "Isabella \u2014 Patronage" }];
-  state = { section: "Entities", screen: "browse", term: "", status: "Active", sort: "Name", page: 0, selected: "8", notice: "" };
+  seedKnowledge();
+  state = { section: "Entities", screen: "browse", term: "", status: "Active", sort: "Name", direction: "Ascending", page: 0, selected: "8", notice: "" };
   formDirty = false;
   previewNote.textContent = "";
   render();
 }
-// Navigate the two proposed preview journeys; other real panels are reviewed separately.
 function chooseSection(section) {
   if (formDirty && !confirm("Discard the preview draft?"))
     return;
@@ -649,7 +953,8 @@ document.querySelector("#preview-empty").addEventListener("click", () => {
     return;
   reset();
   records = [];
-  traits = [];
+  claims = [];
+  relations = [];
   state.selected = void 0;
   render();
 });
@@ -679,18 +984,25 @@ function goBrowse() {
   const last = content.querySelector(`[data-record="${state.selected}"]`);
   last?.focus();
 }
-// Filter illustrative records by displayed local status/search and order.
 function browseRows() {
   let term = state.term.toLocaleLowerCase();
-  const eligible = records.filter((row) => row.deleted === (state.status === "Deleted") && (!term || [row.name, row.type, ...row.aliases, row.id].some((v) => v.toLocaleLowerCase().includes(term))));
-  eligible.sort((a, b) => state.sort === "Identifier" ? Number(a.id) - Number(b.id) : state.sort === "Type" ? a.type.localeCompare(b.type) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+  const eligible = records.filter((row) => (state.status === "All" || row.deleted === (state.status === "Deleted")) && (!term || [row.name, row.type, ...row.aliases, row.id].some((v) => v.toLocaleLowerCase().includes(term))));
+  eligible.sort((a, b) => {
+    const sign = state.direction === "Ascending" ? 1 : -1;
+    if (state.sort === "Date Added") {
+      if (!a.added || !b.added)
+        return a.added ? -1 : b.added ? 1 : a.name.localeCompare(b.name);
+      return sign * a.added.localeCompare(b.added) || a.name.localeCompare(b.name);
+    }
+    return sign * (state.sort === "Type" ? a.type.localeCompare(b.type) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name)) || Number(a.id) - Number(b.id);
+  });
   return eligible;
 }
 function radio(name, labels, selected) {
   return labels.map((label) => `<label><input type="radio" name="${name}" value="${label}" ${selected === label ? "checked" : ""}>${label}</label>`).join("");
 }
 function renderBrowse() {
-  content.innerHTML = `<div class="screen-head"><h1>Entities</h1><button class="primary" id="new">New Entity</button></div><div class="toolbar"><label class="find"><span class="field-label">Find Entity</span><input id="find" value="${escapeHtml(state.term)}" placeholder="Name, alias or type" autocomplete="off"></label><button id="record-search">Record search</button><button id="refresh">Refresh</button></div><div class="filters"><fieldset><legend>Status</legend>${radio("status", ["Active", "Deleted"], state.status)}</fieldset><fieldset><legend>Sort by</legend>${radio("sort", ["Name", "Type", "Identifier"], state.sort)}</fieldset></div><div id="results"></div><p class="notice" role="status" id="notice">${escapeHtml(state.notice)}</p>`;
+  content.innerHTML = `<div class="screen-head"><h1>Entities</h1><button class="primary" id="new">New Entity</button></div><div class="toolbar"><label class="find"><span class="field-label">Find Entity</span><input id="find" value="${escapeHtml(state.term)}" placeholder="Name, alias or type" autocomplete="off"></label><button id="record-search">Record search</button><button id="refresh">Refresh</button></div><div class="filters"><fieldset><legend>Status</legend>${radio("status", ["Active", "Deleted", "All"], state.status)}</fieldset><fieldset><legend>Sort by</legend>${radio("sort", ["Name", "Type", "Date Added"], state.sort)}</fieldset><fieldset><legend>Order</legend>${radio("direction", ["Ascending", "Descending"], state.direction)}</fieldset></div><div id="results"></div><p class="notice" role="status" id="notice">${escapeHtml(state.notice)}</p>`;
   const find = content.querySelector("#find");
   find.addEventListener("input", () => {
     state.term = find.value;
@@ -701,7 +1013,9 @@ function renderBrowse() {
   find.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
-      recordSearch();
+      state.page = 0;
+      state.notice = "Search refreshed";
+      updateResults();
     }
   });
   content.querySelectorAll("input[type=radio]").forEach((input) => input.addEventListener("change", () => {
@@ -726,7 +1040,6 @@ function recordSearch() {
   state.notice = "Search recorded in preview";
   updateResults();
 }
-// Render the current bounded fixture page without replacing the search input or focus.
 function updateResults() {
   const list = browseRows();
   const pageSize = 12;
@@ -737,12 +1050,13 @@ function updateResults() {
   const notice = content.querySelector("#notice");
   notice.textContent = state.notice;
   const term = state.term.toLocaleLowerCase();
-  target.innerHTML = `<div class="result-head"><span>${list.length} ${list.length === 1 ? "Entity" : "Entities"}</span></div>${page.length ? `<div class="table-wrap"><table><thead><tr><th class="name">Preferred name</th><th class="type">Type</th><th class="desc">Description</th></tr></thead><tbody>${page.map((r) => {
+  target.innerHTML = `<div class="result-head"><span>${list.length} ${list.length === 1 ? "Entity" : "Entities"}</span></div>${page.length ? `<div class="table-wrap"><table><thead><tr><th class="name">Preferred name</th><th class="type">Type</th><th class="date">Date added</th><th class="desc">Description</th></tr></thead><tbody>${page.map((r) => {
     const matching = term && r.aliases.find((alias) => alias.toLocaleLowerCase().includes(term));
-    return `<tr class="${r.id === state.selected ? "selected" : ""}"><td><button class="name-button" data-record="${r.id}">${escapeHtml(r.name)}</button>${matching ? `<small>${escapeHtml(matching)}</small>` : ""}</td><td>${escapeHtml(r.type || "\u2014")}</td><td class="desc">${escapeHtml(r.description)}</td></tr>`;
+    return `<tr class="${r.id === state.selected ? "selected" : ""}"><td><button class="name-button" data-record="${r.id}">${escapeHtml(r.name)}</button>${matching ? `<small>${escapeHtml(matching)}</small>` : ""}</td><td>${escapeHtml(r.type || "\u2014")}</td><td class="date">${escapeHtml(r.added || "Unknown")}</td><td class="desc">${escapeHtml(r.description)}</td></tr>`;
   }).join("")}</tbody></table></div><div class="pager"><button id="prev" ${first === 0 ? "disabled" : ""}>Previous</button><span>${first + 1}\u2013${first + page.length} of ${list.length}</span><button id="next" ${first + page.length >= list.length ? "disabled" : ""}>Next</button></div>` : `<div class="empty"><strong>${state.term ? "No matching Entities" : state.status === "Deleted" ? "No retired Entities" : "No Entities yet"}</strong><p>${state.term ? "Try a different search or change the status." : state.status === "Deleted" ? "Retired Entities will appear here." : "Create an Entity to begin the catalogue."}</p>${state.term ? '<button id="empty-action">Clear search</button>' : ""}</div>`}`;
   target.querySelectorAll("[data-record]").forEach((b) => b.addEventListener("click", () => {
     state.selected = b.dataset.record;
+    state.nexusPages = {};
     state.screen = "inspect";
     state.notice = "";
     render();
@@ -767,14 +1081,20 @@ function updateResults() {
     }
   });
 }
-// Render one selected fixture and preserve the browse context for Back.
 function renderInspect() {
   const r = record(state.selected);
   if (!r) {
     goBrowse();
     return;
   }
-  content.innerHTML = `<div class="back"><button class="quiet" id="back">\u2190 Back to Entities</button>${r.deleted ? "Retired Entity" : '<button id="edit" class="primary">Edit Entity</button>'}</div><div class="detail-head"><div><h1>${escapeHtml(r.name)}</h1></div></div><div class="details"><div class="datum"><span>Type</span><span class="value">${escapeHtml(r.type || "\u2014")}</span></div><div class="datum"><span>Description</span><span class="value">${escapeHtml(r.description || "\u2014")}</span></div><div class="datum"><span>Aliases</span><span class="value">${r.aliases.length ? r.aliases.map(escapeHtml).join(" \xB7 ") : "No aliases"}</span></div></div><div class="related"><details><summary>Saved mentions</summary><p>Preview: no saved mention fixtures.</p></details><details><summary>Saved Queries</summary><p>Preview: no recorded Query membership fixtures.</p></details><button class="quiet" id="participant">Use as Claim participant</button><button class="quiet" id="annotations">Explore enrolled annotations</button></div><p class="notice" role="status">${escapeHtml(state.notice)}</p>`;
+  const renderSection = (family) => {
+    const items = connected(family, r.id);
+    state.nexusPages ??= {};
+    const page = Math.min(state.nexusPages[family] || 0, Math.max(0,Math.ceil(items.length/8)-1));
+    state.nexusPages[family] = page;
+    return `<section class="nexus-section" aria-label="${familySpecs[family].plural}"><div class="nexus-head"><h2>${familySpecs[family].plural}</h2><div>${r.deleted ? "" : `<button data-new="${family}">New ${family}</button><button class="primary" data-connect="${family}">Connect existing</button>`}</div></div>${items.length ? `<div class="nexus-list">${items.slice(page*8, page*8+8).map((item) => `<button data-family="${family}" data-item="${item.id}"><div><strong>${escapeHtml(resultHeading(family, item))}</strong><small>${escapeHtml(resultContext(family, item))}</small></div><span class="role-pill">${escapeHtml(connectedContext(family, item, r.id))}</span></button>`).join("")}</div>` : `<p class="empty-section">No connected ${familySpecs[family].plural.toLowerCase()}.</p>`}${page>0 || items.length>(page+1)*8 ? `<div class="picker-pager"><button data-less="${family}" ${page===0?'disabled':''}>Previous</button><button data-more="${family}" ${items.length<=(page+1)*8?'disabled':''}>Next</button></div>` : ""}</section>`;
+  };
+  content.innerHTML = `<div class="back"><button class="quiet" id="back">\u2190 Back to Entities</button>${r.deleted ? "Retired Entity" : '<button id="edit" class="primary">Edit Entity</button>'}</div><div class="detail-head"><h1>${escapeHtml(r.name)}</h1></div><div class="identity-compact"><div><span>Type</span><strong>${escapeHtml(r.type || "\u2014")}</strong></div><div><span>Aliases</span><strong>${escapeHtml(r.aliases.join(" \xB7 ") || "\u2014")}</strong></div><div class="identity-description"><span>Description</span><strong>${escapeHtml(r.description || "\u2014")}</strong></div></div><p class="notice" role="status">${escapeHtml(state.notice)}</p>${["Trait", "Relation", "Claim"].map(renderSection).join("")}<div class="related"><details><summary>Saved mentions</summary><p>${r.id==='8'?'Illustrative notebook · page 1 · “Leonardo”':'No saved mention fixtures.'}</p></details><details><summary>Documents</summary><p>${r.id==='8'?'Documents represented in this saved-source page: Illustrative notebook':'No represented Document fixtures.'}</p></details><details><summary>Saved Queries</summary><p>Preview: no recorded Query membership fixtures.</p></details><button class="quiet" id="participant">Use as Claim participant</button><button class="quiet" id="annotations">Explore enrolled annotations</button></div>`;
   content.querySelector("#back").onclick = goBrowse;
   content.querySelector("#edit")?.addEventListener("click", () => {
     state.screen = "edit";
@@ -782,14 +1102,16 @@ function renderInspect() {
     render();
     content.querySelector("#preferred").focus();
   });
-  content.querySelector("#participant").onclick = () => {
-    previewNote.textContent = "The real instrument opens its existing qualified Claim participant inquiry.";
-  };
+  content.querySelectorAll("[data-connect]").forEach((button) => button.onclick = () => knowledgePicker(button.dataset.connect, button));
+  content.querySelectorAll("[data-new]").forEach((button) => button.onclick = () => openDraft(button.dataset.new, button));
+  content.querySelectorAll("[data-item]").forEach((button) => button.onclick = () => inspectKnowledge(button.dataset.family, familyItems(button.dataset.family).find((item) => item.id === button.dataset.item)));
+  content.querySelectorAll("[data-more]").forEach(button=>button.onclick=()=>{state.nexusPages[button.dataset.more]++;renderInspect();});
+  content.querySelectorAll("[data-less]").forEach(button=>button.onclick=()=>{state.nexusPages[button.dataset.less]--;renderInspect();});
+  content.querySelector("#participant").onclick = () => openDraft("Claim", content.querySelector("#participant"));
   content.querySelector("#annotations").onclick = () => {
-    previewNote.textContent = "The real instrument opens the existing enrolled Standoff explorer.";
+    previewNote.textContent = "The production instrument opens the existing enrolled Standoff explorer.";
   };
 }
-// Edit the selected or new in-memory fixture only on explicit Create/Save.
 function renderForm() {
   const isNew = state.screen === "new";
   const r = isNew ? { name: "", type: "", description: "", aliases: [] } : record(state.selected);
@@ -814,7 +1136,7 @@ function renderForm() {
       content.querySelector("#preferred").focus();
       return;
     }
-    const next = { ...r, id: isNew ? String(Math.max(0, ...records.map((r2) => Number(r2.id))) + 1) : r.id, name, type: content.querySelector("#type").value.trim(), description: content.querySelector("#description").value.trim(), deleted: false };
+    const next = { ...r, id: isNew ? String(Math.max(0, ...records.map((r2) => Number(r2.id))) + 1) : r.id, name, type: content.querySelector("#type").value.trim(), description: content.querySelector("#description").value.trim(), deleted: false, added: isNew ? (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) : r.added };
     if (isNew)
       records.push(next);
     else
@@ -827,95 +1149,495 @@ function renderForm() {
   };
 }
 function renderTraits() {
-  if (state.screen === "trait-form") {
-    renderTraitForm();
-    return;
-  }
-  if (state.screen === "trait-inspect") {
-    const r = traits.find((t) => t.id === state.traitId);
-    content.innerHTML = `<div class="back"><button class="quiet" id="trait-back">\u2190 Back to Traits</button><button class="primary" id="trait-edit">Edit Trait</button></div><h1>Trait</h1><div class="details"><div class="datum"><span>Subject</span><span>${escapeHtml(record(r.subject).name)}</span></div><div class="datum"><span>Characteristic</span><span>${escapeHtml(record(r.characteristic).name)}</span></div><div class="datum"><span>Expression</span><span>${escapeHtml(r.expression || "\u2014")}</span></div></div>`;
-    content.querySelector("#trait-back").onclick = () => {
-      state.screen = "traits";
-      render();
+  content.innerHTML = `<div class="screen-head"><h1>Traits</h1><button class="primary" id="new-trait">New Trait</button></div><div class="trait-list">${familyItems("Trait").map((item) => `<button data-trait="${item.id}">${escapeHtml(claimHeading(item))}<small>${escapeHtml(claimContext(item))}</small></button>`).join("")}</div>`;
+  content.querySelector("#new-trait").onclick = (event) => openDraft("Trait", event.currentTarget);
+  content.querySelectorAll("[data-trait]").forEach((button) => button.onclick = () => inspectKnowledge("Trait", claims.find((item) => item.id === button.dataset.trait)));
+}
+const roles = [["p:Subject", "Subject"], ["p:AccordingTo", "AccordingTo"], ["p:Object", "Object"], ["p:Participant", "Participant"], ["q:type-of", "Characteristic"], ["q:at-time", "At time"]];
+const makeRole = (role, id) => ({ role, entity: id });
+const sources = [["s1", "Florentine letters \u2014 notebook"], ["s2", "Correspondence \u2014 collected notes"]];
+let claims, relations;
+// Restore the illustrative canonical graph with distinct role records and separate source/time fixtures.
+function seedKnowledge() {
+  claims = [
+    { id: "c1", kind: "Trait", expression: "", roles: [makeRole("p:Subject", "8"), makeRole("q:type-of", "12"), makeRole("p:AccordingTo", "9")], years: [1490, 1494], source: "s1" },
+    { id: "c2", kind: "Trait", expression: "", roles: [makeRole("p:Subject", "7"), makeRole("q:type-of", "11")], years: null, source: null },
+    { id: "c3", kind: "Claim", expression: "The painter began work on a study in Florence.", roles: [makeRole("p:Subject", "8"), makeRole("p:AccordingTo", "9"), makeRole("p:Object", "4")], years: [1492, 1492], source: "s1" },
+    { id: "c4", kind: "Claim", expression: "A patron commissioned a portrait.", roles: [makeRole("p:Subject", "7"), makeRole("p:AccordingTo", "9")], years: [1493, 1495], source: "s2" },
+    { id: "c5", kind: "Claim", expression: "The painter began work on a study in Florence.", roles: [makeRole("p:Subject", "8"), makeRole("p:AccordingTo", "5")], years: null, source: null }
+  ];
+  relations = [{ id: "r1", source: "8", type: "studied with", target: "2" }, { id: "r2", source: "7", type: "patron of", target: "3" }, { id: "r3", source: "8", type: "worked in", target: "4" }];
+}
+const roleLabel = (role) => roles.find((row) => row[0] === role)?.[1] ?? role.slice(2);
+const entityName = (id) => record(id)?.name ?? "Unavailable Entity";
+const entityType = (id) => record(id)?.type ?? "";
+const sourceName = (id) => sources.find((source) => source[0] === id)?.[1] ?? "Unavailable recorded source";
+const roleNames = (item, kind) => item.roles.filter((entry) => entry.role === kind).map((entry) => entityName(entry.entity)).join(", ");
+function claimHeading(item) {
+  return item.expression || [roleNames(item, "p:Subject"), roleNames(item, "q:type-of")].filter(Boolean).join(" \xB7 ") || item.kind;
+}
+function claimContext(item) {
+  const list = item.roles.slice(0, 4).map((entry) => `${roleLabel(entry.role)}: ${entityName(entry.entity)}`);
+  if (item.roles.length > 4)
+    list.push("More roles");
+  if (item.years)
+    list.push(item.years[0]===item.years[1]?String(item.years[0]):item.years.join("\u2013"));
+  if (item.source)
+    list.push(sourceName(item.source));
+  return list.join(" \xB7 ");
+}
+function relationHeading(item) {
+  return `${entityName(item.source)} \u2192 ${item.type} \u2192 ${entityName(item.target)}`;
+}
+const familySpecs = { Trait: { plural: "Traits", items: () => claims.filter((item) => item.kind === "Trait") }, Claim: { plural: "Claims", items: () => claims.filter((item) => item.kind === "Claim") }, Relation: { plural: "Relations", items: () => relations } };
+function familyItems(family) {
+  return familySpecs[family].items();
+}
+function connected(family, id) {
+  return familyItems(family).filter((item) => family === "Relation" ? item.source === id || item.target === id : item.roles.some((entry) => entry.entity === id));
+}
+function connectedContext(family, item, id) {
+  if (family === "Relation")
+    return item.source === id && item.target === id ? "Incoming and outgoing" : item.source === id ? "Outgoing" : "Incoming";
+  return item.roles.filter((entry) => entry.entity === id).map((entry) => roleLabel(entry.role)).join(", ");
+}
+function resultHeading(family, item) {
+  return family === "Relation" ? relationHeading(item) : claimHeading(item);
+}
+function resultContext(family, item) {
+  return family === "Relation" ? `Source: ${entityName(item.source)} \xB7 Target: ${entityName(item.target)}` : claimContext(item);
+}
+// Mount a confined dialog; on close restore invoking focus without mutating the parent draft.
+function popup(title, context, invoking, body, compact = false) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "knowledge-popup" + (compact ? " compact" : "");
+  dialog.innerHTML = `<header class="popup-head"><div><h2>${escapeHtml(title)}</h2>${context ? `<small>${escapeHtml(context)}</small>` : ""}</div><button class="quiet close-popup" aria-label="Close ${escapeHtml(title)}">\u2715</button></header><div class="popup-body">${body}</div>`;
+  document.body.append(dialog);
+  dialog.querySelector(".close-popup").onclick = () => dialog.close("cancel");
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    if (invoking?.isConnected)
+      invoking.focus();
+  }, { once: true });
+  dialog.showModal();
+  return dialog;
+}
+// Show one bounded preview page, support independent nomination and explicit selection.
+function bindResults(container, items, heading, context, onSelect, pageSize = 8) {
+  let page = 0, nominee = 0;
+  const paint = () => {
+    const start = page * pageSize;
+    const rows = items.slice(start, start + pageSize);
+    nominee = Math.min(nominee, Math.max(0, rows.length - 1));
+    container.innerHTML = rows.length ? `<div class="picker-result-list" role="listbox">${rows.map((item, i) => `<button role="option" aria-selected="${i === nominee}" class="picker-row" data-index="${i}"><strong>${escapeHtml(heading(item))}</strong><small>${escapeHtml(context(item))}</small></button>`).join("")}</div><div class="picker-pager"><button data-prev ${page === 0 ? "disabled" : ""}>Previous</button><small>${start + 1}\u2013${start + rows.length} of ${items.length}</small><button data-next ${start + rows.length >= items.length ? "disabled" : ""}>Next</button><button class="primary" data-select>Select</button></div>` : '<p class="picker-empty">No matching records in this preview.</p>';
+    const select = () => {
+      if (rows[nominee])
+        onSelect(rows[nominee]);
     };
-    content.querySelector("#trait-edit").onclick = () => {
-      state.screen = "trait-form";
-      state.traitEdit = r.id;
-      render();
+    const highlight = () => container.querySelectorAll("[data-index]").forEach((button, i) => button.setAttribute("aria-selected", String(i === nominee)));
+    container.querySelectorAll("[data-index]").forEach((button, i) => {
+      button.onclick = () => {
+        nominee = i;
+        highlight();
+      };
+      button.ondblclick = select;
+      button.onkeydown = (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          select();
+        }
+      };
+    });
+    container.querySelector("[data-prev]")?.addEventListener("click", () => {
+      page--;
+      nominee = 0;
+      paint();
+    });
+    container.querySelector("[data-next]")?.addEventListener("click", () => {
+      page++;
+      nominee = 0;
+      paint();
+    });
+    container.querySelector("[data-select]")?.addEventListener("click", select);
+    container.keyHandler = (event) => {
+      if (!rows.length)
+        return;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        nominee = Math.max(0, Math.min(rows.length - 1, nominee + (event.key === "ArrowDown" ? 1 : -1)));
+        highlight();
+        const nominated = container.querySelectorAll("[data-index]")[nominee];
+        nominated?.focus();
+        nominated?.scrollIntoView({ block: "nearest" });
+      }
     };
-    return;
-  }
-  content.innerHTML = `<div class="screen-head"><h1>Traits</h1><button class="primary" id="new-trait">New Trait</button></div><div class="result-head"><span>${traits.length} illustrative Traits</span></div><div class="trait-list">${traits.map((t) => `<button data-trait="${t.id}">${escapeHtml(t.expression || "Trait")}</button>`).join("")}</div>`;
-  content.querySelector("#new-trait").onclick = () => {
-    state.screen = "trait-form";
-    state.traitEdit = void 0;
-    render();
   };
-  content.querySelectorAll("[data-trait]").forEach((b) => b.onclick = () => {
-    state.traitId = b.dataset.trait;
-    state.screen = "trait-inspect";
-    render();
+  paint();
+  return () => {
+    const row = items[page * pageSize + nominee];
+    if (row)
+      onSelect(row);
+  };
+}
+function entityPicker(invoking, accept, kind) {
+  const dialog = popup("Entity Picker", kind ? `Choose a ${kind}` : "Choose an Entity", invoking, `<label class="field-label" for="entity-find">Find ${kind || "Entity"}</label><input id="entity-find" placeholder="Name, alias or type" autocomplete="off"><div id="entity-results" class="popup-results"></div>`, true);
+  const input = dialog.querySelector("#entity-find"), results = dialog.querySelector("#entity-results");
+  let choose;
+  function find() {
+    const term = input.value.toLowerCase();
+    const found = records.filter((record2) => !record2.deleted && (!kind || record2.type === kind) && [record2.name, record2.type, ...record2.aliases].some((value) => value.toLowerCase().includes(term))).sort((a, b) => a.name.localeCompare(b.name));
+    choose = bindResults(results, found, (item) => item.name, (item) => [item.type, item.aliases.join(" \xB7 "), item.description].filter(Boolean).join(" \xB7 "), (item) => {
+      dialog.close("selected");
+      accept(item.id);
+    }, 8);
+  }
+  input.oninput = find;
+  input.onkeydown = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      choose?.();
+    }
+  };
+  dialog.addEventListener("keydown", (event) => results.keyHandler?.(event));
+  find();
+  input.focus();
+}
+function documentPicker(invoking, accept) {
+  const dialog = popup("Documentary source", "Recorded evidence sources", invoking, `<label class="field-label" for="source-find">Find recorded source</label><input id="source-find" placeholder="Title or path" autocomplete="off"><div id="source-results" class="popup-results"></div>`, true);
+  const input = dialog.querySelector("#source-find"), results = dialog.querySelector("#source-results");
+  let select;
+  const find = () => {
+    select = bindResults(results, sources.filter((source) => source[1].toLowerCase().includes(input.value.toLowerCase())), (source) => source[1], () => "Recorded documentary association", (source) => {
+      dialog.close("selected");
+      accept(source[0]);
+    });
+  };
+  input.oninput = find;
+  input.onkeydown = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      select();
+    }
+  };
+  dialog.onkeydown = (event) => results.keyHandler?.(event);
+  find();
+  input.focus();
+}
+function roleSelect(selected) {
+  return `<select aria-label="Role"><option value="">Choose role</option>${roles.map(([key, label]) => `<option value="${key}" ${selected === key ? "selected" : ""}>${label}${key.startsWith("q:") ? " \xB7 qualifier" : ""}</option>`).join("")}<option value="custom-p">Other participant role\u2026</option><option value="custom-q">Other qualifier role\u2026</option></select>`;
+}
+function roleKind(role) {
+  return role === "q:type-of" ? "Concept" : role === "q:at-time" ? "Time" : void 0;
+}
+// Render scoped Role–Entity criterion rows; nested selector returns only a fixture identity.
+function renderRoleRows(host, rows, changed, { minimum = 1, fixed = false } = {}) {
+  host.innerHTML = `<div class="role-head"><span>Role</span><span>Entity</span><span></span></div><div class="role-rows"></div><button class="quiet add-criterion" type="button">+ Add ${fixed ? "role" : "criterion"}</button>`;
+  const holder = host.querySelector(".role-rows");
+  function draw() {
+    holder.replaceChildren();
+    rows.forEach((entry, index) => {
+      const row = document.createElement("div");
+      row.className = "role-row";
+      row.innerHTML = `<div>${roleSelect(entry.role)}${entry.custom !== void 0 ? `<input class="custom-role" aria-label="Exact custom role" value="${escapeHtml(entry.custom)}" placeholder="Exact role">` : ""}</div><div class="entity-cell"><button type="button" class="entity-value ${entry.entity ? "chosen" : ""}">${entry.entity ? escapeHtml(entityName(entry.entity)) : "Choose Entity\u2026"}</button>${entry.entity ? '<button type="button" class="clear-cell" aria-label="Clear Entity">\xD7</button>' : ""}</div><button type="button" class="clear-cell" aria-label="Remove criterion" ${rows.length <= minimum ? "disabled" : ""}>\u2212</button>`;
+      const select = row.querySelector("select");
+      if (entry.custom !== void 0)
+        select.value = entry.role.startsWith("q:") ? "custom-q" : "custom-p";
+      select.onchange = () => {
+        const next = select.value;
+        entry.preset = false;
+        if (next.startsWith("custom")) {
+          entry.role = next === "custom-q" ? "q:" : "p:";
+          entry.custom = "";
+        } else {
+          entry.role = next;
+          delete entry.custom;
+        }
+        if (roleKind(entry.role) && entry.entity && entityType(entry.entity) !== roleKind(entry.role))
+          entry.entity = void 0;
+        changed();
+        draw();
+      };
+      row.querySelector(".custom-role")?.addEventListener("input", (event) => {
+        entry.custom = event.target.value;
+        changed();
+      });
+      const button = row.querySelector(".entity-value");
+      button.onclick = () => entityPicker(button, (value) => {
+        entry.entity = value;
+        changed();
+        draw();
+        holder.children[index]?.querySelector(".entity-value")?.focus();
+      }, roleKind(entry.role));
+      row.querySelector('[aria-label="Clear Entity"]')?.addEventListener("click", () => {
+        entry.entity = void 0;
+        changed();
+        draw();
+      });
+      row.querySelector('[aria-label="Remove criterion"]').onclick = () => {
+        rows.splice(index, 1);
+        changed();
+        draw();
+      };
+      holder.append(row);
+    });
+  }
+  host.querySelector(".add-criterion").onclick = () => {
+    rows.push({ role: "", entity: void 0 });
+    changed();
+    draw();
+  };
+  draw();
+}
+const effectiveRole = (row) => row.custom !== void 0 ? row.role + row.custom.trim() : row.role;
+function classifyCriteria(rows) {
+  const complete = [];
+  for (const row of rows) {
+    const role = effectiveRole(row);
+    if ((!role || row.preset) && !row.entity)
+      continue;
+    if (!role || role === "p:" || role === "q:" || !row.entity)
+      return void 0;
+    complete.push({ role, entity: row.entity });
+  }
+  return complete;
+}
+function entityValue(container, caption, kind, get, set, changed) {
+  container.innerHTML = `<label class="field-label">${caption}</label><div class="entity-cell"><button type="button" class="entity-value ${get() ? "chosen" : ""}">${get() ? escapeHtml(entityName(get())) : "Choose Entity\u2026"}</button>${get() ? '<button type="button" class="clear-cell" aria-label="Clear ' + caption + '">\xD7</button>' : ""}</div>`;
+  const button = container.querySelector(".entity-value");
+  button.onclick = () => entityPicker(button, (id) => {
+    set(id);
+    changed();
+    entityValue(container, caption, kind, get, set, changed);
+    container.querySelector(".entity-value").focus();
+  }, kind);
+  container.querySelector(".clear-cell")?.addEventListener("click", () => {
+    set(void 0);
+    changed();
+    entityValue(container, caption, kind, get, set, changed);
   });
 }
-// Demonstrate qualified-choice presentation with fixture IDs and a Concept-only characteristic.
-function renderTraitForm() {
-  const prior = traits.find((t) => t.id === state.traitEdit);
-  const values = { subject: prior?.subject, characteristic: prior?.characteristic };
-  content.innerHTML = `<button class="quiet" id="trait-back" style="align-self:flex-start">\u2190 Back to Traits</button><h1>${prior ? "Edit Trait" : "New Trait"}</h1><form id="trait-form"><div class="form-row"><label for="subject">Subject</label><div id="subject-picker"></div></div><div class="form-row"><label for="characteristic">Characteristic</label><div id="characteristic-picker"></div></div><div class="form-row"><label for="expression">Expression <small>(optional)</small></label><textarea id="expression" placeholder="Optional authorial wording">${escapeHtml(prior?.expression || "")}</textarea></div><div class="actions"><button type="button" id="trait-cancel">Cancel</button><button class="primary" id="save-trait" type="submit">${prior ? "Save Trait" : "Create Trait"}</button></div><p class="notice" id="trait-notice"></p></form>`;
-  const renderPicker = (field) => {
-    const box = content.querySelector("#" + field + "-picker");
-    if (values[field]) {
-      box.innerHTML = `<div class="picked"><span>${escapeHtml(record(values[field]).name)} <small>\xB7 ${escapeHtml(record(values[field]).type)}</small></span><button type="button">Change</button></div>`;
-      box.querySelector("button").onclick = () => {
-        values[field] = void 0;
-        formDirty = true;
-        renderPicker(field);
-        box.querySelector("input").focus();
-      };
-      return;
-    }
-    box.innerHTML = `<input id="${field}" placeholder="${field === "characteristic" ? "Find a Concept" : "Find an Entity"}" autocomplete="off"><div class="picker-results"></div>`;
-    const input = box.querySelector("input"), results = box.querySelector(".picker-results");
-    input.oninput = () => {
-      const q = input.value.toLowerCase();
-      const candidates = records.filter((r) => !r.deleted && (field !== "characteristic" || r.type === "Concept") && [r.name, ...r.aliases].some((v) => v.toLowerCase().includes(q))).slice(0, 5);
-      results.innerHTML = q ? candidates.map((r) => `<button type="button" data-pick="${r.id}">${escapeHtml(r.name)}<small>${escapeHtml(r.type)}</small></button>`).join("") : "";
-      results.querySelectorAll("button").forEach((b) => b.onclick = () => {
-        values[field] = b.dataset.pick;
-        formDirty = true;
-        renderPicker(field);
-      });
+// Own the family-specific inquiry state; apply multiple conditions only when Search is explicit.
+function knowledgePicker(family, invoking) {
+  const id = state.selected;
+  const rows = family === "Trait" ? [{ role: "p:Subject", preset:true }, { role: "q:type-of", preset:true }, { role: "p:AccordingTo", preset:true }] : [{ role: "" }];
+  let source, sourceId, targetId;
+  const claimFields = `<label class="field-label" for="expression-find">Expression (optional)</label><input id="expression-find" placeholder="Words in expression"><div id="criteria" class="criteria"></div><div class="picker-two"><label><span class="field-label">Associated years from</span><input id="from-year" type="number" placeholder="e.g. 1490"></label><label><span class="field-label">to (inclusive)</span><input id="to-year" type="number" placeholder="e.g. 1495"></label></div><small class="muted">Recorded structured years overlap; uncertain or open dates are outside this filter.</small><div class="source-row"><div><span class="field-label">Documentary source</span><button class="entity-value" id="choose-source">Choose recorded source\u2026</button></div><button class="quiet" id="clear-source" hidden>Clear</button></div>`;
+  const relationFields = `<div id="source-cell"></div><label class="field-label" for="relation-type">Relationship type</label><input id="relation-type" placeholder="Find relationship type"><div id="target-cell"></div><fieldset class="direction"><legend>Direction relative to ${escapeHtml(entityName(id))}</legend>${radio("relative-direction", ["Any", "Outgoing", "Incoming"], "Any")}</fieldset>`;
+  const dialog = popup(`${family === "Relation" ? "Relationship" : family} Picker`, `Connect existing \xB7 ${entityName(id)}`, invoking || document.activeElement, `${family === "Relation" ? relationFields : claimFields}<div class="picker-actions"><button type="button" id="browse-all">Browse all</button><button type="button" class="primary" id="compound-search">Search</button></div><p class="notice" id="picker-status" role="status">Choose criteria or Browse all.</p><div id="knowledge-results" class="popup-results"></div>`);
+  const status = dialog.querySelector("#picker-status"), results = dialog.querySelector("#knowledge-results");
+  let selection;
+  function updateBrowseAll() {
+    const criteria = classifyCriteria(rows);
+    const relationTerm = dialog.querySelector('#relation-type')?.value.trim();
+    const direction = dialog.querySelector('[name="relative-direction"]:checked')?.value;
+    const expression = dialog.querySelector('#expression-find')?.value.trim();
+    const from = dialog.querySelector('#from-year')?.value;
+    const to = dialog.querySelector('#to-year')?.value;
+    dialog.querySelector('#browse-all').disabled = family === 'Relation'
+      ? !!(sourceId || targetId || relationTerm || direction !== 'Any')
+      : !criteria || !!(criteria.length || expression || from || to || source);
+  }
+  const invalidate = () => {
+    updateBrowseAll();
+    status.textContent = "Criteria changed \xB7 Search again.";
+    results.replaceChildren();
+    selection = void 0;
+  };
+  if (family === "Relation") {
+    entityValue(dialog.querySelector("#source-cell"), "Source", void 0, () => sourceId, (v) => sourceId = v, invalidate);
+    entityValue(dialog.querySelector("#target-cell"), "Target", void 0, () => targetId, (v) => targetId = v, invalidate);
+  } else {
+    renderRoleRows(dialog.querySelector("#criteria"), rows, invalidate);
+    const sourceButton = dialog.querySelector("#choose-source");
+    sourceButton.onclick = () => documentPicker(sourceButton, (value) => {
+      source = value;
+      sourceButton.textContent = sourceName(value);
+      dialog.querySelector("#clear-source").hidden = false;
+      invalidate();
+    });
+    dialog.querySelector("#clear-source").onclick = () => {
+      source = void 0;
+      sourceButton.textContent = "Choose recorded source\u2026";
+      dialog.querySelector("#clear-source").hidden = true;
+      invalidate();
     };
-  };
-  renderPicker("subject");
-  renderPicker("characteristic");
-  const exit = () => {
-    if (formDirty && !confirm("Discard the preview draft?"))
-      return;
-    formDirty = false;
-    state.screen = "traits";
-    render();
-  };
-  content.querySelector("#trait-back").onclick = exit;
-  content.querySelector("#trait-cancel").onclick = exit;
-  content.querySelector("#expression").oninput = () => {
-    formDirty = true;
-  };
-  content.querySelector("form").onsubmit = (event) => {
-    event.preventDefault();
-    if (!values.subject || !values.characteristic) {
-      content.querySelector("#trait-notice").textContent = "Choose a Subject and a Characteristic Concept.";
-      return;
+  }
+  dialog.querySelectorAll("input").forEach((input) => {
+    input.addEventListener("input", invalidate);
+    input.addEventListener("change", invalidate);
+  });
+  function search(browseAll = false) {
+    let items = familyItems(family);
+    if (family === "Relation") {
+      const term = dialog.querySelector("#relation-type").value.trim().toLowerCase(), direction = dialog.querySelector('[name="relative-direction"]:checked').value;
+      if (browseAll && (sourceId || targetId || term || direction !== "Any")) {
+        status.textContent = "Clear criteria to Browse all.";
+        return;
+      }
+      if (!browseAll && !sourceId && !targetId && !term && direction === "Any") {
+        status.textContent = "Choose criteria or Browse all.";
+        return;
+      }
+      if (direction === "Outgoing" && sourceId && sourceId !== id || direction === "Incoming" && targetId && targetId !== id) {
+        status.textContent = "Direction conflicts with the selected endpoint.";
+        return;
+      }
+      if (!browseAll)
+        items = items.filter((item) => (!sourceId || item.source === sourceId) && (!targetId || item.target === targetId) && (!term || item.type.toLowerCase().includes(term)) && (direction === "Any" || (direction === "Outgoing" ? item.source === id : item.target === id)));
+    } else {
+      const conditions = classifyCriteria(rows), term = dialog.querySelector("#expression-find").value.trim().toLowerCase();
+      const fromText = dialog.querySelector("#from-year").value, toText = dialog.querySelector("#to-year").value, from = fromText ? Number(fromText) : void 0, to = toText ? Number(toText) : void 0;
+      if (!conditions) {
+        status.textContent = "Complete or clear each criterion.";
+        return;
+      }
+      if (browseAll && (conditions.length || term || from !== void 0 || to !== void 0 || source)) {
+        status.textContent = "Clear criteria to Browse all.";
+        return;
+      }
+      if (!browseAll && from !== void 0 && to !== void 0 && from > to) {
+        status.textContent = "From year must not be after To year.";
+        return;
+      }
+      if (!browseAll && !conditions.length && !term && from === void 0 && to === void 0 && !source) {
+        status.textContent = "Choose criteria or Browse all.";
+        return;
+      }
+      if (!browseAll)
+        items = items.filter((item) => conditions.every((condition) => item.roles.some((role) => role.role === condition.role && role.entity === condition.entity)) && (!term || item.expression.toLowerCase().includes(term)) && (!source || item.source === source) && (from === void 0 && to === void 0 || item.years && (from === void 0 || item.years[1] >= from) && (to === void 0 || item.years[0] <= to)));
     }
-    const r = { id: prior?.id || "new" + Date.now(), ...values, expression: content.querySelector("#expression").value };
-    if (prior)
-      traits.splice(traits.indexOf(prior), 1, r);
+    status.textContent = `${items.length} matching ${familySpecs[family].plural.toLowerCase()}`;
+    selection = bindResults(results, items, (item) => resultHeading(family, item), (item) => resultContext(family, item), (item) => {
+      dialog.close("selected");
+      connectionPreview(family, item, invoking);
+    });
+  }
+  updateBrowseAll();
+  dialog.querySelector("#compound-search").onclick = () => search(false);
+  dialog.querySelector("#browse-all").onclick = () => search(true);
+  dialog.addEventListener("keydown", (event) => {
+    if (event.target.matches("input") && event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      search(false);
+    } else if (event.target === results && event.key === "Enter")
+      selection?.();
     else
-      traits.push(r);
-    formDirty = false;
-    state.traitId = r.id;
-    state.screen = "trait-inspect";
-    render();
+      results.keyHandler?.(event);
+  });
+  dialog.querySelector("input,select,button")?.focus();
+}
+// Show exact selected fixture and proposed role or edge before any local mutation.
+function connectionPreview(family, item, invoking) {
+  const id = state.selected;
+  if (family === "Relation") {
+    const already = item.source === id || item.target === id;
+    const dialog2 = popup("Selected Relationship", `Current Entity \xB7 ${entityName(id)}`, invoking, `<div class="chosen-record"><strong>${escapeHtml(relationHeading(item))}</strong><small>${already ? "Already connected to this Entity." : "This relation already has two endpoints."}</small></div><div class="picker-actions"><button id="inspect-rel">Inspect relation</button>${already ? "" : `<button id="reuse-type" class="primary">New connection using this type</button>`}</div>`);
+    dialog2.querySelector("#inspect-rel").onclick = () => {
+      dialog2.close();
+      inspectKnowledge(family, item);
+    };
+    dialog2.querySelector("#reuse-type")?.addEventListener("click", () => {
+      dialog2.close();
+      openDraft("Relation", invoking, void 0, item.type);
+    });
+    return;
+  }
+  const initial = family === "Trait" ? "p:Subject" : "p:Object";
+  const dialog = popup(`Connect existing ${family}`, `Current Entity \xB7 ${entityName(id)}`, invoking, `<div class="chosen-record"><strong>${escapeHtml(claimHeading(item))}</strong><small>${escapeHtml(claimContext(item))}</small></div><label class="field-label">Role for ${escapeHtml(entityName(id))}</label><div id="connect-role">${roleSelect(initial)}<input id="connect-custom" placeholder="Exact role" aria-label="Exact custom role" hidden></div><div class="change-preview" id="change-preview"></div>${family === "Trait" ? '<p class="muted">Connecting a Subject shares this exact characteristic statement and context. Choose New Trait if you intend a separate statement.</p>' : ""}<div class="picker-actions"><button id="cancel-connect">Cancel</button><button class="primary" id="commit-connect">Connect</button></div>`);
+  const select = dialog.querySelector("select"), custom = dialog.querySelector("#connect-custom"), message = dialog.querySelector("#change-preview"), commit = dialog.querySelector("#commit-connect");
+  const chosenRole = () => select.value === "custom-p" ? "p:" + custom.value.trim() : select.value === "custom-q" ? "q:" + custom.value.trim() : select.value;
+  function roleChanged() {
+    custom.hidden = !select.value.startsWith("custom");
+    const role = chosenRole(), duplicate = item.roles.some((entry) => entry.role === role && entry.entity === id), eligible = !!role && role !== "p:" && role !== "q:" && (!roleKind(role) || roleKind(role) === entityType(id));
+    message.innerHTML = duplicate ? "Already connected in this role." : eligible ? `Add <strong>${escapeHtml(roleLabel(role))}</strong> \u2192 <strong>${escapeHtml(entityName(id))}</strong><br><small>Existing statement and other roles are retained.</small>` : "Choose a role eligible for this Entity.";
+    commit.disabled = duplicate || !eligible;
+  }
+  select.onchange = roleChanged;
+  custom.oninput = roleChanged;
+  roleChanged();
+  dialog.querySelector("#cancel-connect").onclick = () => dialog.close();
+  commit.onclick = () => {
+    item.roles.push(makeRole(chosenRole(), id));
+    dialog.close();
+    state.notice = `${family} connected in preview`;
+    renderInspect();
+    document.querySelector(`[data-connect="${family}"]`)?.focus();
+  };
+}
+function inspectKnowledge(family, item) {
+  const anchor = state.selected, fromTraits = state.section === "Traits";
+  state.screen = "knowledge-inspect";
+  content.innerHTML = `<div class="back"><button class="quiet" id="back-nexus">\u2190 ${fromTraits ? "Back to Traits" : escapeHtml(entityName(anchor))}</button><button class="primary" id="edit-knowledge">Edit ${family}</button></div><div class="screen-head"><h1>${escapeHtml(family === "Relation" ? "Relationship" : family)}</h1></div><div class="chosen-record"><strong>${escapeHtml(resultHeading(family, item))}</strong><small>${escapeHtml(resultContext(family, item))}</small></div>${family === "Relation" ? "" : `<div class="details">${item.roles.map((entry) => `<div class="datum"><span>${escapeHtml(roleLabel(entry.role))}</span><span>${escapeHtml(entityName(entry.entity))}</span></div>`).join("")}${item.source ? `<div class="datum"><span>Documentary source</span><span>${escapeHtml(sourceName(item.source))}</span></div>` : ""}</div>`}`;
+  content.querySelector("#back-nexus").onclick = () => {
+    state.screen = fromTraits ? "traits" : "inspect";
+    if (fromTraits)
+      renderTraits();
+    else
+      renderInspect();
+  };
+  content.querySelector("#edit-knowledge").onclick = (event) => openDraft(family, event.currentTarget, item);
+}
+// Prepare local illustrative new/edit values; only explicit Create/Save changes fixture records.
+function openDraft(family, invoking, prior, typeSeed = "") {
+  const id = state.section === "Traits" && !prior ? void 0 : state.selected, editing = !!prior;
+  const rows = prior && family !== "Relation" ? prior.roles.map((role) => ({ ...role })) : family === "Trait" ? [{ role: "p:Subject", entity: id }, { role: "q:type-of" }] : [{ role: "p:Subject", entity: id }, { role: "" }];
+  let sourceId = prior?.source ?? id, targetId = prior?.target, source = prior?.source;
+  const body = family === "Relation" ? `<div id="draft-source"></div><label class="field-label" for="new-relation-type">Relationship type</label><input id="new-relation-type" value="${escapeHtml(prior?.type || typeSeed)}"><div id="draft-target"></div><button class="quiet" id="swap">Swap source and target</button>` : ` ${family==='Claim'?`<label class="field-label" for="draft-kind">Claim kind (optional)</label><input id="draft-kind" value="${escapeHtml(prior?.claimKind||'')}">`:''}<label class="field-label" for="draft-expression">Expression (optional)</label><textarea id="draft-expression" rows="2">${escapeHtml(prior?.expression || "")}</textarea><div id="draft-roles" class="criteria"></div>${source ? `<div class="chosen-record"><small>Recorded documentary source</small>${escapeHtml(sourceName(source))}</div>` : ""}`;
+  const dialog = popup(`${editing ? "Edit" : "New"} ${family === "Relation" ? "Relationship" : family}`, id ? `Entity \xB7 ${entityName(id)}` : "", invoking, `${body}<p class="notice" id="draft-status" role="status"></p><div class="picker-actions"><button id="cancel-draft">Cancel</button><button class="primary" id="save-draft">${editing ? "Save" : "Create"} ${family}</button></div>`);
+  const status = dialog.querySelector("#draft-status");
+  const changed = () => status.textContent = "";
+  function renderEndpoints() {
+    entityValue(dialog.querySelector("#draft-source"), "Source", void 0, () => sourceId, (value) => sourceId = value, changed);
+    entityValue(dialog.querySelector("#draft-target"), "Target", void 0, () => targetId, (value) => targetId = value, changed);
+  }
+  if (family === "Relation") {
+    renderEndpoints();
+    dialog.querySelector("#swap").onclick = () => {
+      [sourceId, targetId] = [targetId, sourceId];
+      renderEndpoints();
+    };
+  } else {
+    renderRoleRows(dialog.querySelector("#draft-roles"), rows, changed, { fixed: true });
+  }
+  dialog.querySelector("#cancel-draft").onclick = () => dialog.close();
+  dialog.querySelector("#save-draft").onclick = () => {
+    let item;
+    if (family === "Relation") {
+      const type = dialog.querySelector("#new-relation-type").value.trim();
+      if (!sourceId || !targetId || !type) {
+        status.textContent = "Choose source, target and type.";
+        return;
+      }
+      item = { id: prior?.id || crypto.randomUUID(), source: sourceId, target: targetId, type };
+      if (prior)
+        relations.splice(relations.indexOf(prior), 1, item);
+      else
+        relations.push(item);
+    } else {
+      const completed = classifyCriteria(rows);
+      if (!completed) {
+        status.textContent = "Complete or remove unfinished roles.";
+        return;
+      }
+      if (family === "Trait" && (!completed.some((row) => row.role === "p:Subject") || !completed.some((row) => row.role === "q:type-of" && entityType(row.entity) === "Concept"))) {
+        status.textContent = "Choose a Subject and Characteristic Concept.";
+        return;
+      }
+      item = { id: prior?.id || crypto.randomUUID(), kind: family, claimKind: dialog.querySelector("#draft-kind")?.value.trim()||undefined, expression: dialog.querySelector("#draft-expression").value.trim(), roles: completed, source, years: prior?.years || null };
+      if (prior)
+        claims.splice(claims.indexOf(prior), 1, item);
+      else
+        claims.push(item);
+    }
+    dialog.close();
+    state.notice = `${family} ${editing ? "saved" : "created"} in preview`;
+    if (state.section === "Traits") {
+      state.screen = "traits";
+      renderTraits();
+    } else {
+      state.screen = "inspect";
+      renderInspect();
+    }
   };
 }
 reset();
