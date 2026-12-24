@@ -140,6 +140,8 @@ function preserveHeaderTemplate(template: WireProperty | undefined, upgrading: b
 export function captureWireStandoff(
   properties: readonly StandoffProperty[],
   identity: WireIdentity,
+  // A partial graph projection has already resolved the complete envelope.
+  projectedSchema?: 1|2,
 ) {
   const needsExplicitOwnershipOrRank = properties.some(
     (property, index) =>
@@ -149,7 +151,7 @@ export function captureWireStandoff(
       property.segments[0].order !== 0 ||
       property.segments[0].anchor.kind === 'point',
   );
-  const schema = identity.schema === 2 || needsExplicitOwnershipOrRank ? 2 : 1;
+  const schema = projectedSchema ?? (identity.schema === 2 || needsExplicitOwnershipOrRank ? 2 : 1);
   const standoff = properties.map((property): WireProperty => {
     const template = preserveHeaderTemplate(
       identity.headers.get(property.id),

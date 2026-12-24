@@ -5,7 +5,8 @@
  * Glossary: ../../../ontology/glossary.md#concept-document, #concept-block,
  * #term-text-gap, #term-checkpoint.
  */
-import { randomUUID } from 'node:crypto';
+import { bindCheckpoint } from './checkpoint.mjs';
+import { checkpointProviders } from '../../application/checkpoint-route.mts';
 import { parseFile } from '../../application/profile.mts';
 import { createResolver } from '@metamorphosis/chrysalis-i1/application';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
@@ -24,7 +25,7 @@ const nativeAddress=(cabinet,kind,owner,id)=>factaAddress(cabinet,kind,id,owner)
 
 /** Split a checked native image by actual authored constituents. Wire ranks
  * preserve reconstruction order; text exists once in its TextBlock record. */
-export function captureNativeRecords(cabinet,key,file,token,encoding='compact'){
+export function captureNativeRecords(cabinet,key,file,token,encoding='compact',priorText=new Map()){
   const owner=file.owner;
   const blockAddress=id=>nativeAddress(cabinet,'block',owner,id);
   const headerAddress=id=>nativeAddress(cabinet,'standoff-property',owner,id);
@@ -67,7 +68,7 @@ export function captureNativeRecords(cabinet,key,file,token,encoding='compact'){
       const {anchor,block,...segmentWire}=segment;
       records.push(makeRecord(nativeAddress(cabinet,'standoff-segment',owner,JSON.stringify([property.id,segment.id])),
         'standoff-segment',{wire:wireValue(segmentWire),wireKeys:wireValue(Object.keys(segment)),anchor:wireValue(anchor),
-          wireIndex:integer(rank),generation:string(blockGenerations.get(block)??'nontext')},[
+          wireIndex:integer(rank),generation:string(blockGenerations.get(block)??priorText.get(block)??'nontext')},[
           incidence('header','segment','header',headerAddress(property.id)),
           incidence('target','segment','target',blockAddress(block)),
         ]));
@@ -114,70 +115,45 @@ export function reconstructNative(records){
   }));
   return orderedObject(toJSON(binding.fields.wireKeys),{...recordWire(binding),blocks,relations,standoff});
 }
-const bodyKey=record=>serializeRecord({...record,revision:0,attribution:{}});
+// A read can transfer its already verified basis to exactly that cold
+// admission. Export-only results do not keep an owner cache in the provider.
+const coldRecords=new WeakMap();
 
-/** Existing asynchronous native binding contract, with exact conditional
- * token and successful acknowledgement. The caller is a trusted native
- * owner; each write gets one actual owner-local grant. No direct mutation
- * port for native records is given to Knowledge consumers. */
+/** Private graph binding. Complete wire is demanded only by restoration
+ * or explicit inspection. A generic file caller cannot replace this owner. */
 export function factaNativeStorage(store,actor){
   function binding(key){
-    return store.prepare("SELECT record_key FROM facta_node_index WHERE record_kind='document-binding' AND label=? AND state='active'").get(fileKey(key));
+    store.live();
+    const row=store.prepare("SELECT record_key FROM facta_node_index WHERE record_kind='document-binding' AND label=?").get(fileKey(key));
+    const head=row&&store.getKey(row.record_key);
+    if(row&&(!head||field(head,'name')!==key||head.kind!=='document-binding'))throw Error('Corrupt checkpoint head');
+    return head;
   }
-  return {
+  const storage={
     async read(key){
-      store.live();
-      const row=binding(key);
-      if(!row)return;
-      const record=store.getKey(row.record_key);
-      const file=reconstructNative(store.readOwner(record.address.owner));
-      const bytes=field(record,'encoding')==='pretty2-newline'?JSON.stringify(file,null,2)+'\n':JSON.stringify(file);
-      if(digest(bytes)!==field(record,'token'))throw Error('Captured native checkpoint digest differs');
-      return {bytes,token:field(record,'token')};
+      return store.db.transaction(()=>{
+        const head=binding(key);
+        if(!head)return;
+        const records=store.readOwner(head.address.owner);
+        if(records.length!==Number(field(head,'recordCount')))throw Error('Checkpoint membership differs');
+        const file=reconstructNative(records);
+        const bytes=JSON.stringify(file,null,2)+'\n';
+        parseFile(bytes,'document');
+        if(file.owner!==head.address.owner||field(head,'encoding')!=='pretty2-newline')throw Error('Checkpoint owner or format differs');
+        const result={bytes,token:field(head,'token')};
+        coldRecords.set(result,records);
+        return result;
+      })();
     },
-    async replace(key,expected,bytes){
-      store.live();fileKey(key);
-      const trace={inputBytes:Buffer.byteLength(bytes),visitedRecords:0,capturedRecords:0,changedRecords:0,parseMs:0,ownerReadMs:0,splitMs:0,reconstructMs:0,compareMs:0,admissionMs:0,commitMs:0};
-      const start=performance.now();
-      let phase=performance.now();
-      const file=parseFile(bytes,'document');trace.parseMs=performance.now()-phase;
-      phase=performance.now();
-      const installed=binding(key);
-      const previous=installed&&store.getKey(installed.record_key);
-      if((previous?field(previous,'token'):null)!==expected)throw Object.assign(Error('Native binding changed'),{code:'conflict'});
-      if(previous&&previous.address.owner!==file.owner)throw Error('Native owner substituted');
-      const existing=store.readOwner(file.owner);trace.visitedRecords=existing.length;trace.ownerReadMs=performance.now()-phase;phase=performance.now();
-      if(!previous&&existing.length)throw Error('Owner already bound; explicit derivation required');
-      const encoding=bytes===JSON.stringify(file,null,2)+'\n'?'pretty2-newline':'compact';
-      const records=captureNativeRecords(store.cabinetId,key,file,digest(bytes),encoding);trace.capturedRecords=records.length;trace.splitMs=performance.now()-phase;phase=performance.now();
-      const restored=reconstructNative(records);
-      const reconstructed=encoding==='pretty2-newline'?JSON.stringify(restored,null,2)+'\n':JSON.stringify(restored);
-      if(reconstructed!==bytes)throw Error('Wire profile cannot be restored byte-exactly; explicit import conversion needed');
-      trace.reconstructMs=performance.now()-phase;phase=performance.now();
-      const old=new Map(existing.map(r=>[addressKey(r.address),r]));
-      const changes=[];
-      for(const record of records){
-        const key=addressKey(record.address),current=old.get(key);old.delete(key);
-        if(current&&bodyKey(current)===bodyKey(record))continue;
-        changes.push({address:record.address,expected:current?.revision??null,kind:record.kind,fields:record.fields,
-          incidences:record.incidences,status:record.status});
-      }
-      for(const record of old.values())changes.push({address:record.address,expected:record.revision,delete:true});
-      trace.changedRecords=changes.length;trace.compareMs=performance.now()-phase;
-      if(!changes.length){store.metrics.nativeLast={...trace,totalMs:performance.now()-start};return {token:expected,durability:'facta-sqlite-full'};}
-      phase=performance.now();
-      const grant=store.roleGrant('native',actor,file.owner);
-      try{
-        store.commit(grant,{operationId:randomUUID(),origin:grant.origin,changes},()=>{
-          // The actual native runtime captured this complete admitted image.
-          // Wire parser checks the graph/anchors; exact reconstruction proves
-          // the split has preserved all authored data and identities.
-          const admissionStart=performance.now();parseFile(reconstructed,'document');trace.admissionMs=performance.now()-admissionStart;
-        });
-      }finally{store.revoke(grant);trace.commitMs=performance.now()-phase;store.metrics.nativeLast={...trace,totalMs:performance.now()-start};}
-      return {token:digest(bytes),durability:'facta-sqlite-full'};
-    },
+    async replace(){throw Error('Native binding changed to graph-only admission');},
   };
+  checkpointProviders.set(storage,(resident,key,record)=>{
+    const records=record?coldRecords.get(record):[];
+    if(!records)throw Error('Missing verified capture basis');
+    if(record)coldRecords.delete(record);
+    return bindCheckpoint({store,actor,resident,key,records,binding});
+  });
+  return storage;
 }
 export function createFactaNativeResolver(store,actor){
   return createResolver({...mediaServices(),storage:factaNativeStorage(store,actor)});

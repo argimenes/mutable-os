@@ -43,6 +43,7 @@ import { prepareSplitSegmentEdits } from './semantic-split.ts';
 import { segmentLogicalCharacters } from '../sdk/character-standoff.ts';
 
 import type { DocumentAuthority, Receipt } from '../sdk.ts';
+import { recordInstalledEffects } from './checkpoint-effects.ts';
 import { HistoryJournal } from './history-journal.ts';
 import {
   invertEditForUndo,
@@ -1079,6 +1080,7 @@ export class DocumentWriter<Scope extends string | null = string> {
       if (edit.semantics) this.#catalogue.installSemanticPatch(edit.semantics);
       edit.relationship?.establishRelationshipRevision(revision);
       this.#journal.recordCommit(edit, kind, revision, origin);
+      recordInstalledEffects(this.authority,edit,revision);
       this.#revision = revision;
       this.#work.transactions++;
     } catch (cause) {

@@ -107,7 +107,7 @@ test('E02/E03 exact packed codec bounds, corruption and immutable receipt replay
   next.revoke(fresh);assert.throws(()=>next.commit(fresh,request),/grant/);
 });
 
-test('E04 actual full-capture boundary: newer edit stays dirty, uncertain acknowledgement is exact and no second effect',async t=>{
+test('E04 adapted graph boundary: newer edit stays dirty, uncertain acknowledgement is exact and no second effect',async t=>{
   let inject;
   const f=newFixture(t,'combined',stage=>{if(stage===inject)throw Error('lost ack');}),s=f.store;
   const services=mediaServices();installMoveCommand(services.commands);
@@ -130,7 +130,7 @@ test('E04 actual full-capture boundary: newer edit stays dirty, uncertain acknow
   editor.dispatch({kind:'replace',start:0,end:0,text:'Y'},doc.revision);
   await pending;assert.equal(doc.dirty,true);assert.equal(JSON.parse((await storage.read('native.ink')).bytes).blocks[1].data.text,'XA😀é text');
   const before=s.revision();inject='after-commit';const acknowledged=await doc.save();inject=undefined;
-  assert.equal(acknowledged.durability,'verified-content');assert.equal(doc.dirty,false);assert.equal(s.revision(),before+1);
+  assert.equal(acknowledged.durability,'verified-receipt');assert.equal(doc.dirty,false);assert.equal(s.revision(),before+1);
   await assert.rejects(storage.replace('native.ink',old.token,old.bytes),/changed/);
   const captured=await storage.read('native.ink');assert.equal(JSON.parse(captured.bytes).blocks[1].data.text,'YXA😀é text');
   // Reorder an actual nested Block using the resident owner's operation.

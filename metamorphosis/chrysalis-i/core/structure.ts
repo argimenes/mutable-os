@@ -277,6 +277,11 @@ function createAssemblyReplay(
     }
   }
   const edit: RelationshipEdit = {
+    checkpointEffects: {
+      blocks:[...memberships.keys(),...created.values(),...retired].map(node=>node.ref.id),
+      members:[...created.values(),...retired].map(node=>node.ref.id),
+      orders:[...affected].flatMap(([node,roles])=>[...roles].map((role):[string,string]=>[node.ref.id,role])),
+    },
     installMembershipChange: () => installMemberships('forward'),
     restorePreviousMembership: () => installMemberships('reverse'),
     /** Establish all touched revisions before the earliest Block, graph or owner observer. */

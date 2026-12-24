@@ -11,6 +11,7 @@
  * [Epoch](../../ontology/glossary.md#term-epoch) — identity renewed on reconstruction.
  * [Owner](../../ontology/glossary.md#term-owner) — semantic Document identity retained across openings.
  */
+import { checkpointProviders } from './checkpoint-route.mts';
 import { parseFile, newDocument, requireValue } from './profile.mts';
 import { reconstruct as reconstructResidentDocument } from './document.mts';
 import {
@@ -108,6 +109,8 @@ interface ResidentSlot {
   key: string;
   /** Cabinet selection captured when this slot was reserved. */
   activation?: AbortSignal;
+  /** Experiment-only cleanup after the last lease and queued Save release. */
+  retireCheckpoint?: () => void;
   /** Most recently queued Save attempt, used to fence optional wire offers. */
   saveOffer?: object;
   /** Count pending acquisitions, active leases and asynchronous saves. */
@@ -206,6 +209,8 @@ export function createResolver({
   }>();
   // Shared by leases in this resolver. The registry supplies Block capabilities, commands
   // mediate writer admission and authorize supplies this host's policy for the calling actor.
+  const graphProvider = checkpointProviders.get(storage);
+  if(graphProvider && readDocumentSource)throw Error('Graph generations cannot verify checked files');
   const commandServices = { registry, commands: commandAdmission(commands), authorize };
   /** Drop one acquisition or save pin. Unpublish the final slot synchronously so reopening
    * gets a fresh epoch, then release its runtime and large retained wire records in a
@@ -221,6 +226,8 @@ export function createResolver({
     const resident = slot.resident;
     if (resident) {
       closedWire.retireWriter(slot.key, resident.epoch);
+      slot.retireCheckpoint?.();
+      slot.retireCheckpoint = undefined;
       if (slotByOwner.get(resident.owner) === slot) slotByOwner.delete(resident.owner);
       queueMicrotask(() => {
         try {
@@ -320,7 +327,9 @@ export function createResolver({
     slot.observation = source?.kind === 'native' ? source.observation : undefined;
     /** Compare-and-replace token and save queue attached to this filename. */
     const binding = bindFileForConditionalSave(storage, slot.key, record?.token ?? null);
-    slot.acknowledgedToken = () => binding.acknowledgedToken;
+    let graph = graphProvider?.(resident,slot.key,record);
+    if(graph)slot.retireCheckpoint = () => { graph?.retire(); graph=undefined; };
+    slot.acknowledgedToken = () => graph ? graph.acknowledgedToken : binding.acknowledgedToken;
     borrow?.release();
     if (source?.kind === 'native' && slot.activation)
       closedWire.stageSavedWire(slot.key, resident.epoch, slot.activation, source);
@@ -331,13 +340,25 @@ export function createResolver({
       /** Filename reserved by the enclosing slot for the entire lease lifetime. */
       key: slot.key,
       /** Has an earlier Save or open established an acknowledged binding? */
-      stored: () => binding.stored,
-      acknowledgedToken: () => binding.acknowledgedToken,
+      stored: () => slot.acknowledgedToken!() !== null,
+      acknowledgedToken: slot.acknowledgedToken,
       /** Only live clients participate in the decision to discard dirty content. */
       isFinalClient: () => slot.clients === 1,
       /** Capture the current checkpoint and hold a separate pin during the queued write. */
       /* <site id="resolver.acknowledge-queued-save" contributes="assertion:ConditionalReplacementAcknowledgement"/> */
       save() {
+        if(graph){
+          // A graph receipt has no verified file observation to stage.
+          slot.pins++;
+          slot.observation=undefined;
+          closedWire.removeBinding(slot.key);
+          try {
+            return graph.save().finally(()=>releaseResidentPin(slot));
+          } catch(error) {
+            releaseResidentPin(slot);
+            throw error;
+          }
+        }
         const { acknowledge, bytes, revision } = resident.wire!.capture();
         // The storage receipt proves content, but carries no observation of
         // the installed file's metadata. Renew only on a later exact match.

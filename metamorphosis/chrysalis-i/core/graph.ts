@@ -73,6 +73,7 @@ function prepareDescriptorReplay(
     node.propertyRevision = revision;
   }
   return {
+    blockId:node.ref.id,
     retainedUnits: JSON.stringify(before).length + JSON.stringify(after).length,
     install: (revision) => installDescriptors(after, revision),
     restore: (revision) => installDescriptors(before, revision),

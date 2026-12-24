@@ -197,31 +197,9 @@ export function admitDocumentImage(
     requireValue(position, 'Missing owned membership');
     return createWireRelation(id, 'owned', position.role, position.parent.id, owner, ref.id);
   }
-  // Manual save boundary. Merge current membership, text and ranges into the
-  // admitted wire records so authored IDs and opaque payload fields survive.
-  // Full traversal and serialisation belong here, outside writer notification.
-  function captureDocumentForSave() {
-    const semanticFile = captureWireStandoff(authority.semantics.properties(), wireIdentity);
-    const siblingOrderByRole = new Map<string, Map<string, number> | null>();
-    const members = new Map(runtime.members(owner).map((ref) => [ref.id, ref]));
-    const relations = file.relations
-      .filter((edge) => edge.kind !== 'owned' || members.has(edge.object.id))
-      .map((edge) => projectCurrentWireRelation(edge, siblingOrderByRole));
-    const records = file.blocks.filter((block) => members.has(block.id));
-    for (const ref of members.values()) {
-      if (!wireBlockById.has(ref.id)) {
-        records.push(makeBlock(ref.id, runtime.type(ref), runtime.settings(ref)));
-      }
-      if (ref.id !== file.root && !wireMembershipByChild.has(ref.id)) {
-        relations.push(
-          projectCurrentWireRelation(createOwnedWireRelation(ref), siblingOrderByRole),
-        );
-      }
-    }
-    /** Refresh each surviving wire record. Preserve opaque authored fields, choose the latest
-     * relevant revision and rebuild Text Block payloads from the current editor. Semantic ownership and segments
-     * were captured from the same owner revision above. */
-    const currentBlocks = records.map((block) => {
+  /** Reuse admitted provider slots and revision floors for one current Block.
+   * File capture enumerates all members. Graph capture calls this by identity. */
+  function projectWireBlock(block: DocumentFile['blocks'][number]) {
       const ref = { owner, id: block.id };
       const relationshipRevision = runtime.relationshipRevision(ref);
       const properties = blockPropertiesEnabled
@@ -248,7 +226,34 @@ export function admitDocumentImage(
         properties,
         data: { ...block.data, text: editor.read() },
       };
-    });
+    }
+  let fullCaptures=0;
+  // Manual save boundary. Merge current membership, text and ranges into the
+  // admitted wire records so authored IDs and opaque payload fields survive.
+  // Full traversal and serialisation belong here, outside writer notification.
+  function captureDocumentForSave() {
+    fullCaptures++;
+    const semanticFile = captureWireStandoff(authority.semantics.properties(), wireIdentity);
+    const siblingOrderByRole = new Map<string, Map<string, number> | null>();
+    const members = new Map(runtime.members(owner).map((ref) => [ref.id, ref]));
+    const relations = file.relations
+      .filter((edge) => edge.kind !== 'owned' || members.has(edge.object.id))
+      .map((edge) => projectCurrentWireRelation(edge, siblingOrderByRole));
+    const records = file.blocks.filter((block) => members.has(block.id));
+    for (const ref of members.values()) {
+      if (!wireBlockById.has(ref.id)) {
+        records.push(makeBlock(ref.id, runtime.type(ref), runtime.settings(ref)));
+      }
+      if (ref.id !== file.root && !wireMembershipByChild.has(ref.id)) {
+        relations.push(
+          projectCurrentWireRelation(createOwnedWireRelation(ref), siblingOrderByRole),
+        );
+      }
+    }
+    /** Refresh each surviving wire record. Preserve opaque authored fields, choose the latest
+     * relevant revision and rebuild Text Block payloads from the current editor. Semantic ownership and segments
+     * were captured from the same owner revision above. */
+    const currentBlocks = records.map(projectWireBlock);
     return {
       bytes:
         JSON.stringify(
@@ -318,6 +323,23 @@ export function admitDocumentImage(
   }
   const wire = {
     capture: captureDocumentForSave,
+    // Private projection used only by the isolated graph resolver. Keep
+    // object key order and wire IDs identical to the complete file oracle.
+    checkpoint: {
+      get fullCaptures(){return fullCaptures;},
+      envelope: () => ({...file, rev:authority.revision,blocks:[],relations:[],standoff:[]}),
+      block(id:string){
+        const ref={owner,id};
+        return projectWireBlock(wireBlockById.get(id)??makeBlock(id,runtime.type(ref),runtime.settings(ref)));
+      },
+      relation(id:string,orders:Map<string,Map<string,number>|null>){
+        const edge=wireMembershipByChild.get(id)??createOwnedWireRelation({owner,id});
+        return projectCurrentWireRelation(edge,orders);
+      },
+      membershipId:(id:string)=>wireMembershipByChild.get(id)?.id??wirePrefix+id,
+      marks:(properties:Parameters<typeof captureWireStandoff>[0],schema:1|2)=>
+        captureWireStandoff(properties,wireIdentity,schema),
+    },
     standoffId(handle: number) {
       return wireIdentity.headers.get(handle)?.id ?? 'p' + handle;
     },

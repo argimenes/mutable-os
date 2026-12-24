@@ -107,6 +107,10 @@ export function prepareOwnershipMove(
     }
   }
   return {
+    checkpointEffects: {
+      blocks:[source.ref.id,destination.ref.id,child.ref.id], members:[],
+      orders:[[source.ref.id,oldRole],[destination.ref.id,destinationRole]],
+    },
     installMembershipChange: () => installMoveDirection(true),
     restorePreviousMembership: () => installMoveDirection(false),
     /** Stamp all reciprocal participants before the owner publishes to any observer. */

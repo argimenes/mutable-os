@@ -32,6 +32,15 @@ export interface TextState {
 }
 // Only the graph owner constructs these validated, reversible relationship edits.
 export interface RelationshipEdit {
+  /** Private experimental journal material. Both directions stamp the same identities. */
+  readonly checkpointEffects?: {
+    /** All nodes receiving relationship revision stamps. */
+    blocks: string[];
+    /** Activation-changing members whose local marks disappear or return. */
+    members: string[];
+    /** Changed parent/role order domains. */
+    orders: [string,string][];
+  };
   /** Install the graph-owned relationship state for the forward history direction. Notification is
    * a later operation. */
   installMembershipChange(): void;
@@ -64,6 +73,8 @@ export interface BlockEdit {
  * directions before handing it to the journal. Installation and replay only
  * assign admitted state. Notification waits for a coherent owner revision. */
 export interface OwnerComponentEdit {
+  /** Local target for descriptor installation in either history direction. */
+  readonly blockId?: string;
   /** Install previously prepared forward state and stamp the affected component. */
   install(revision: number): void;
   /** Restore the admitted prior image under the new replay revision. */
@@ -134,10 +145,11 @@ export type Entry = Edit & {
 export function invertEditForUndo(edit: Edit): Edit {
   if (edit.component) {
     const { install, restore, publish, retainedUnits } = edit.component;
-    return { component: { install: restore, restore: install, publish, retainedUnits } };
+    return { component: { blockId:edit.component.blockId, install: restore, restore: install, publish, retainedUnits } };
   }
   const original = edit.relationship;
   const relationship = original && {
+    checkpointEffects: original.checkpointEffects,
     installMembershipChange: original.restorePreviousMembership,
     restorePreviousMembership: original.installMembershipChange,
     establishRelationshipRevision: original.establishRelationshipRevision,
