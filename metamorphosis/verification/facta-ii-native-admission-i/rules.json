@@ -1,0 +1,28 @@
+{
+  "version": "FNA/1",
+  "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+  "reviewer": "Codex source review, independent disposition pending",
+  "scenario": "OrdinaryColdGraphLoad",
+  "obligations": {
+    "Snapshot": "A01 • name, Cabinet, owner, coherent read transaction",
+    "Decode": "A01 • packing, exact digest, canonical envelope and bounds",
+    "Members": "A02 • identities, complete membership, rank and incidence",
+    "Descriptor": "A02 • lossless values, source binding and opaque slots",
+    "Profile": "A02 • schema, revisions, connectivity, role position",
+    "Resident": "A02 • registry, references, scalar bounds, affinity, history",
+    "Basis": "A04 • distinct body and text domains, revisions and order",
+    "Publish": "A03 • generation, activation, owner reservation",
+    "Lease": "A03 • caller, grant, target, cancellation, lifetime",
+    "Consumers": "A05 • file/export isolation, saved evidence, no hidden conversion",
+    "Save": "FNA-04 • affected journal, conditional receipt and recovery"
+  },
+  "forbidden": ["FullExternalWireRoundTrip","ExternalSerialise","ExternalParse"],
+  "reuseKeys": ["cabinet","binding","owner","target","snapshot","generation","provenance","fidelity","value","trust","validation","authority","caller","scope","consumer","lifetime","mutability"],
+  "conditions": ["cold","export","file","warm"],
+  "review": {
+    "alternatives": "Use the already decoded head from the same transaction or select its metadata only. Pass the one validated descriptor to the same resolver.",
+    "boundaries": "Synchronous private immutable input within the same admitted read, no new caller, mutation, grant, wire transport or independent recovery.",
+    "properties": "Compare identical digest, canonical syntax and envelope only on identical bytes. Separate identity, role, registry, segment, text and body proofs are required.",
+    "locator": "design.md#reuse"
+  }
+}

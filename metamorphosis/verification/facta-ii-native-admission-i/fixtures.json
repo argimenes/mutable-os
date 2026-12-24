@@ -1,0 +1,21 @@
+{
+ "directWire":{"edge":["Load","ExternalSerialise","cold","cold"]},
+ "viaBridge":{"edge":["Descriptor","Bridge","cold","cold"],"next":["Bridge","FullExternalWireRoundTrip","cold","cold"]},
+ "reconstruct":{"repeat":"representation"},
+ "revalidate":{"repeat":"canonical"},
+ "generation":{"repeat":"canonical","changed":"generation"},
+ "snapshot":{"repeat":"canonical","changed":"snapshot"},
+ "authority":{"repeat":"canonical","changed":"authority"},
+ "lifetime":{"repeat":"canonical","changed":"lifetime"},
+ "late":{"repeat":"canonical","before":false},
+ "unverified":{"repeat":"canonical","verified":[]},
+ "body":{"repeat":"body","verified":["canonical"]},
+ "unreviewed":{"repeat":"canonical","reason":"unsettled"},
+ "distinct":{"distinct":["record-integrity","body-equivalence","target-text"]},
+ "export":{"optional":["Lease","ExternalSerialise","cold","export"]},
+ "file":{"edge":["Load","ExternalParse","file","file"]},
+ "cycle":{"edge":["Lease","Members","cold","cold"]},
+ "observed":{"observation":"ExternalParse","phase":"qualification"},
+ "incomplete":{"observation":"ExternalSerialise","phase":"qualification","gap":"Basis"},
+ "applicability":{"applicable":null}
+}
