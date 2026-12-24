@@ -1,0 +1,4 @@
+not ok 1 - Only current records, independent equal files, registered vocabulary and one lost native response
+  failureType: 'testCodeFailure'
+  error: |-
+  operator: 'doesNotMatch'

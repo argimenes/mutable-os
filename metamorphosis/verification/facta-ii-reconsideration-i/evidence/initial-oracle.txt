@@ -1,0 +1,16 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  Map(17) {
+    '78000000-0000-4000-8000-000000000001' => {
+      data: {},
+      id: '78000000-0000-4000-8000-000000000001',
+      properties: [],
+...
+      properties: [],
++     rev: 3,
+-     rev: 0,
+      type: 'core/text@1'
+    }
+  }
