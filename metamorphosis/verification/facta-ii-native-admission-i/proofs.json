@@ -1,0 +1,54 @@
+{
+  "candidate": "PrivateNativeAdmission@3",
+  "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+  "phase": "qualification",
+  "path": "design.md#candidate",
+  "locator": "proofs.json",
+  "provenance": "Codex execution on disposable generated owners. Independent review pending. Native save and consumers are separate preservation obligations, never required cold effects.",
+  "proofs": {
+    "Snapshot": "admission.mjs/loadCheckpoint + direct.json/runs/*/{generation,baseline,first,diagnostic/plans}",
+    "Decode": "store.mjs/readCheckpointOwner + codec.mjs/parseCheckpointRecord + qualification.tap/FNA W02 packed canonical",
+    "Members": "admission.mjs/joinOwner + qualification.tap/FNA W02 missing count root duplicate wrong-order disconnected rank",
+    "Descriptor": "admission.mjs/nativeValue + qualification.tap/FNA W01 opaque and qualified source + FNA W02 signed-zero unsafe-integer wrong-source",
+    "Profile": "application/profile.mts/validateDecodedProfile + direct.json/runs/*/diagnostic/phases/profiles",
+    "Resident": "application/document.mts/admitDocumentImage + qualification.tap/FNA W02 unsupported segment + direct.json/runs/*/diagnostic/phases/residents",
+    "Basis": "checkpoint.mjs/bindCheckpoint + qualification.tap/FNA W01 body proof + FNA W02 text-generation + direct.json/runs/*/diagnostic/phases",
+    "Publish": "application/resolver.mts/registerAdmittedResident + qualification.tap/FNA W03 and token",
+    "Lease": "application/resolver.mts/acquireLease + qualification.tap/FNA W01 and W03 + direct.json/runs/*/diagnostic/total",
+    "Consumers": "mounted.json/operations + file-provider.tap + qualification.tap/W06 saved scalar + marks.json/facta/rows + roles.json/runs/*/comparisons",
+    "Save": "checkpoint.mjs/installCapture + direct.json/runs/*/traces + qualification.tap/W03 queued and W04 required rollback"
+  },
+  "edges": [
+    [
+      "Consumers",
+      "ExternalSerialise",
+      "export",
+      "export"
+    ],
+    [
+      "Load",
+      "ExternalParse",
+      "file",
+      "file"
+    ]
+  ],
+  "files": {
+    "baseline.tap": "0b5303fe76fec2bc27e6003f7f62802fbc665c5268c112d3cfce7a68f34ebbc1",
+    "build.log": "387ff97352392aca135c190139f110989e32fbea1f3024a6b94e6d6c2803e73c",
+    "cancellation-before.tap": "7073b1799276a5a9b7bee7ba3a235fa656e51e7359a5e31ac842e3e81e11d425",
+    "checkpoint.json": "3f1cf51b65fe4aaacbe1240ced88feee76f9119be6dbf790dbf2e2e232b9c331",
+    "creation.json": "2df7d67911bdea91fbcc314aecc33c2efd9336a2f3c87db095275fb714229ad1",
+    "direct.json": "526dba8c24705e14afb56418018be7d58d846fb5980b87b533d4c932ed5e49c3",
+    "economy.json": "8fe131deeb2c748d9aec6e9d21374af377381fb3523815a9da8b47563b4b0b20",
+    "file-provider.tap": "199a4d4cd7b3b47c2f30b3aafbc5430a2a324cadc4849dde7dc92db6836dae8a",
+    "file.json": "b4f782a9ae152a304d031639592680f759dcdb68e9a269ce19b13c787e2b54a6",
+    "locality.json": "ecb61c6480453b56b7a707525a0ae7e655e2ca0aab3cd5efaac3d8dbc97b1f85",
+    "marks.json": "78bd7ad7a14bb6aaf983777b87ec0971b75e5bb7496dad2cd9b4c11bb0d5dff2",
+    "mounted.json": "e1ce7b1b8d778a6ad91a92b202c92459eb55afce0b5e765efdc0da56d63b04fe",
+    "mounted.png": "239dae71b88052ef6b42b0fa3c0b707d772900a0420efc4c455a8a8c7cb4cd89",
+    "pre-cancellation.json": "42e282f2021acc4f23e70eceb3daa4162456f1fa4883136dcb4daaddbc593b52",
+    "qualification.tap": "9a1346946d76806ddb9e0af7a006b42df2d93c381f7c4b3011b8c664361aa3e1",
+    "roles.json": "f13342a63dd12178ad246bbf6e30dfc67df63e452e15505300f0fd8deb194ae7",
+    "typecheck.log": "cacced4996c1f7a3dc41668d64b7b45f6eafc4abcb668066dce2ce613561eaaf"
+  }
+}
