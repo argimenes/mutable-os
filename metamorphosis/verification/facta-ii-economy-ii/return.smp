@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="Facta-II-Economy-II-Return" protocol="Semanticate-IV-draft" from="CodexAgent" to="ArchitecturalAssistant" phase="isolated-experimental-review">
+  <semanticate:baseline role="prior-experiment" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430"/>
+  <semanticate:baseline role="commission" revision="f8c80db75023ed19e78c74ec2886a13b407acc20"/>
+  <semanticate:baseline role="design" revision="4460159c12e6feb6c517f3c19866af3b15862df7"/>
+  <semanticate:baseline role="design-gate" revision="75ab082032fc6f549ef99bd26e581d4b031bcb49"/>
+  <semanticate:baseline role="tested-executable" revision="2cb9b4854937b4c857a743bdf5d141d71e090047"/>
+  <semanticate:baseline role="raw-evidence" revision="6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d"/>
+  <semanticate:baseline role="review" revision="b9592b1661b8c8dba92cba3cce0fc964b60e4566"/>
+  <semanticate:record>Publication is the unique commit introducing this return on spike/facta-ii-economy-ii. Its exact hash accompanies the Human Architect delivery. The live specimen on port 59915 has a private activation fragment.</semanticate:record>
+  <semanticate:artifact role="review" path="metamorphosis/verification/facta-ii-economy-ii/review.md" revision="b9592b1661b8c8dba92cba3cce0fc964b60e4566"/>
+  <semanticate:artifact role="measurements" path="metamorphosis/verification/facta-ii-economy-ii/benchmark.md" revision="b9592b1661b8c8dba92cba3cce0fc964b60e4566"/>
+  <semanticate:artifact role="qualification" path="metamorphosis/verification/facta-ii-economy-ii/qualification-results.json" revision="b9592b1661b8c8dba92cba3cce0fc964b60e4566"/>
+  <semanticate:record>Format 4 removes incidental ordinals, preserves explicit fields, derives composition and uses scoped integer joins and a unique checked commit lookup. IMP-I-017 remains submitted and DW-066 remains open. Historical evidence and all ten preceding endpoints are preserved. No migration, promotion, constitutional change, consolidation, acceptance or retirement.</semanticate:record>
+  <semanticate:review-request id="FE2-Human-Review" status="pending">
+    <semanticate:scope>Request independent and Human Architect review of the graph representation, index costs and IJ4 UNKNOWN findings on reverse Blob lookup and metadata uniqueness. No authority follows from a finite result.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+  <!-- Glossary: ../../ontology/glossary.md#concept-cabinet, #term-checkpoint. -->
+</semanticate:response>

@@ -566,4 +566,31 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
+  <implementation id="IMP-I-017" readiness="held-investigate" acceptedRevision="f8c80db75023ed19e78c74ec2886a13b407acc20">
+    <governing home="metamorphosis/verification/facta-ii-economy-ii">
+      <ref path="metamorphosis/verification/facta-ii-economy-ii/commission.smp"/>
+      <ref path="metamorphosis/verification/facta-ii-economy-ii/design.md"/>
+    </governing>
+    <origin revision="f8c80db75023ed19e78c74ec2886a13b407acc20" path="metamorphosis/verification/facta-ii-economy-ii/commission.smp" decision="Facta-II-Economy-II"/>
+    <related kind="implementation" id="IMP-I-016" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-016"/>
+    <related kind="deferred" id="DW-066" path="metamorphosis/semantica/deferred.md" fragment="dw-066-facta-ii-economic-and-coverage-review"/>
+    <delta classification="refined">
+      <before>Native Admission I retained collection ordinals, structural scalar projections and implicit physical receipt location.</before>
+      <after>Derive graph enumeration from qualified identities and actual composition. Narrow index maintenance and verify explicit commit lookup.</after>
+      <disposition>Isolated authority only. Retain file semantics. Separate review required for two unresolved index decisions and wider adoption.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="2cb9b4854937b4c857a743bdf5d141d71e090047">
+      <scope>Format 4 isolated graph, native permutations, projection and receipt economy.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="submitted" decision="Facta-II-Economy-II" commission="Facta-II-Economy-II"/>
+    <authority requirements="accepted" design="not-applicable" construction="authorised" qualification="authorised">
+      <ref role="explicit-spike-continuation-authority" revision="f8c80db75023ed19e78c74ec2886a13b407acc20" path="metamorphosis/verification/facta-ii-economy-ii/commission.smp"/>
+    </authority>
+    <qualification status="uncertain">
+      <scope>Scoped observations recorded. Overall UNKNOWN for reverse Blob lookup and metadata uniqueness. No general transition or adoption.</scope>
+      <evidence kind="empirical" revision="b9592b1661b8c8dba92cba3cce0fc964b60e4566" witnessRevision="2cb9b4854937b4c857a743bdf5d141d71e090047" path="metamorphosis/verification/facta-ii-economy-ii/review.md">Graph and file controls, cross-format comparison, actual mounted journey and finite evidence holds.</evidence>
+      <evidence kind="empirical" revision="b9592b1661b8c8dba92cba3cce0fc964b60e4566" witnessRevision="2cb9b4854937b4c857a743bdf5d141d71e090047" path="metamorphosis/verification/facta-ii-economy-ii/benchmark.md">Marked profiles, nine native cases, 140 subsequent Saves, role and scalar comparisons.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
