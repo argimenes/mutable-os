@@ -604,12 +604,12 @@
     <delta classification="refined">
       <before>Economy II retained receipts, database media and numeric offset paging.</before>
       <after>Retain current Knowledge in SQLite, independent Cabinet-relative media references and adjacent paging by scoped continuations.</after>
-      <disposition>Isolated correction under R1–R5. Wider adoption and RI/1 reuse require separate review.</disposition>
+      <disposition>RI-Human-Review accepts only the isolated exploratory result. SQLite remains the sole structured datastore and format 5 the preferred Facta reference. Production transition and wider RI/1 adoption remain outside this decision.</disposition>
     </delta>
-    <materialisation status="submitted" revision="a5a543a5736c448fdd1ee289f3d3d6db1cd63ef9">
+    <materialisation status="accepted" revision="a5a543a5736c448fdd1ee289f3d3d6db1cd63ef9">
       <scope>Format 5 isolated SQLite store, current-state acknowledgement, media references and scoped retrieval.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="submitted" decision="Facta-II-Reconsideration-I" commission="Facta-II-Reconsideration-I"/>
+    <schedule priority="unassigned" state="completed" decision="Facta-II-Reconsideration-I-Acceptance" commission="Facta-II-Reconsideration-I"/>
     <authority requirements="accepted" design="not-applicable" construction="authorised" qualification="authorised">
       <ref role="explicit-spike-continuation-authority" revision="1f64da723928a44410437942f12e415d383da803" path="metamorphosis/verification/facta-ii-reconsideration-i/commission.smp"/>
     </authority>
@@ -619,6 +619,10 @@
       <evidence kind="empirical" revision="a670e74f6c916a8f039e0fcc4024d31fe28c263b" witnessRevision="684094e2797ff16863c450077b5a758712b4002e" path="metamorphosis/verification/facta-ii-reconsideration-i/benchmark.md">Matched 25000-mark comparison and repeated small Saves.</evidence>
       <evidence kind="empirical" revision="152ec5bbc6635913e92f406887b3ef61fc1e41f5" witnessRevision="a5a543a5736c448fdd1ee289f3d3d6db1cd63ef9" path="metamorphosis/verification/facta-ii-reconsideration-i/evidence/inquiry.json">Three Claim identities and selected role target lookup plan.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="isolated-experimental-acceptance" revision="38f372bf2be555b3729ef354c6378cb11467f1c9" path="metamorphosis/verification/facta-ii-reconsideration-i/acceptance.smp" fragment="RI-Human-Review"/>
+      <ref role="reviewed-return" revision="76501c5eee3caa78094ce0a5942abe124e8de196" path="metamorphosis/verification/facta-ii-reconsideration-i/return.smp"/>
+      <ref role="accepted-exploratory-evidence" revision="76501c5eee3caa78094ce0a5942abe124e8de196" path="metamorphosis/verification/facta-ii-reconsideration-i/benchmark.md"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>
