@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="CARDex-Refinement-I-Consolidation"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="human-approval-iii-and-integration"
+  date="2026-12-25">
+  <semanticate:title>CARDex Refinement I — Entity Nexus and Library Card Consolidation</semanticate:title>
+
+  <semanticate:baseline role="accepted-integration" revision="eb8bb150771e75d02d1662cd58326f0ba314738e" branch="semantica-chrysalis"/>
+  <semanticate:baseline role="entity-nexus-qualified-executable" revision="2749f828459ab2a72c562570f0a22142fa40fbdf"/>
+  <semanticate:baseline role="entity-nexus-evidence" revision="4164aad294d930f9da148c845bfa332180f2e3a0"/>
+  <semanticate:baseline role="entity-nexus-published-review" revision="d4634c11374ede8db813d4e4c6365179952e8e0f"/>
+  <semanticate:baseline role="library-card-approved-design" revision="1c6e1f8e29ea63971d7979860c23ea53c10da28c"/>
+  <semanticate:baseline role="library-card-qualified-executable" revision="07ba02744d6e9f09c5575dcd15f2d73603337e41"/>
+  <semanticate:baseline role="library-card-evidence" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3"/>
+  <semanticate:baseline role="dependent-published-review" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74" branch="review/cardex-library-card-nexus"/>
+  <semanticate:baseline role="separate-facta-experimental-acceptance" revision="b7f020f77acae1a4f0fee34dd5353f973b505802"/>
+  <semanticate:artifact role="entity-nexus-reviewed-return" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-implementation-return.smp" revision="d4634c11374ede8db813d4e4c6365179952e8e0f"/>
+  <semanticate:artifact role="entity-nexus-review" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-implementation-review.md" revision="4164aad294d930f9da148c845bfa332180f2e3a0"/>
+  <semanticate:artifact role="library-card-reviewed-return" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-return.smp" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+  <semanticate:artifact role="library-card-review" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3"/>
+  <semanticate:artifact role="reviewed-implementation-register" path="metamorphosis/semantica/implementation-register.xml" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+  <semanticate:artifact role="approved-library-card-presentation" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-presentation.stx" revision="1c6e1f8e29ea63971d7979860c23ea53c10da28c"/>
+
+  <semanticate:authority>
+    The Architectural Assistant recommended joint acceptance and consolidation of the two qualified CARDex increments, followed by authorial play with integrated Flint, Scry and CARDex. The Human Architect replied “OK, let's go!” This authorises Human Approval III of IMP-I-011 and IMP-I-012 within their reviewed scope and their documentary acceptance and consolidation onto semantica-chrysalis. It does not authorise further feature development, qualification programmes, publication onto main, a Facta production transition or retirement of existing authorial specimens.
+  </semanticate:authority>
+
+  <semanticate:section id="Entity-Nexus-Acceptance" title="IMP-I-011 — accept the qualified Entity Nexus and Knowledge Pickers">
+    <semanticate:record>
+      Accept the reviewed CRR-01–12 implementation: read-only catalogue input and Enter; deliberate All Inquiry recording; actual Name, Type and Date Added presentation; explicit Entity-centred Traits, Relations and Claims with exact identities; bounded connected summaries; contextual role-aware and family-specific pickers; and explicit New/Connect authoring using the admitted owners. Preserve the distinction between adding a Subject to a shared existing Trait and independently authoring a distinct Trait of the same Characteristic. Equivalent binary Relationship endpoints or type do not collapse distinct Relationship identities. Preserve historical Query definition identity, actual source and Time meaning, independent native Document Save and recorded scope limits.
+    </semanticate:record>
+    <semanticate:record>
+      The accepted evidence comprises fifteen focused owner/preservation tests, one actual mounted Cabinet journey, TypeScript and stock browser build; one historical W09 fixture was unavailable. Accept these witnesses within their stated limits, not as universal imported-Cabinet, chronological, scale or all-interaction qualification.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:section id="Library-Card-Acceptance" title="IMP-I-012 — accept the dependent library-card refinement">
+    <semanticate:record>
+      Accept the supplemental native paper/forest library-card presentation, vertical shell, Entity identity, four selected-Entity tabs (Overview, Mentions, Documents, Queries), actual role and direction tags, same admitted bounded source observation shared by Mentions and Documents, exact connected-record inspection, and context-appropriate return navigation. Preserve page-local Document grouping and coverage disclosure: Documents is not an assertion of the entire Cabinet's matching Documents. Query membership is a reader and does not execute or record a Query merely by tab activation. Navigation and picker cancellation do not author Graph, Query or Document changes.
+    </semanticate:record>
+    <semanticate:record>
+      The actual-Cabinet mounted witness exercised wide and narrow views, all four tabs, actual roles, a shared source-page read, exact connected-record return with second-page and scroll restoration, roving keyboard focus, empty sections and zero incidental writes. Existing underlying owner qualification retains its actual IMP-I-011 pin. The scoped visual refinement did not require a second owner qualification or large-Cabinet benchmark. Accept the submitted product and documented visual/functional correspondence within that scope.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:section id="Intentionality-and-Scope" title="Maintain actual authorial authority">
+    <semanticate:record>
+      No new normative obligation follows from accepting the current implementation merely because it contains inherited machinery. In particular, the current CARDex writes use the already established stock owner and operation-recovery contracts; this acceptance does not license permanent mutation receipts as a new or enduring requirement. The Facta Reconsideration I current-state-only correction and format 5 decision are separately accepted exploratory evidence. Neither their product transition nor restoration of withdrawn Facta obligations is authorised here. Do not merge the Facta branches, change providers, migrate data or introduce a new persistence structure.
+    </semanticate:record>
+    <semanticate:record>
+      The evidence sources and reviewed branch establish the scoped presentation and authoring design. The Architectural Assistant reviewed the published reviews, returns and implementation-register entries and compared the Git revisions, but did not independently rerun the browser or product tests. Preserve the original actual evidence and distinguish its qualified executable revisions from later integration and documentary revisions.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:mandate id="C1" title="Verify pins and consolidate the unchanged qualified product">
+    The GitHub comparison at commission time shows review/cardex-library-card-nexus at d76d405d49ab6b07adfabfcca7628f2e89cfca74 exactly nineteen commits ahead of semantica-chrysalis at eb8bb150771e75d02d1662cd58326f0ba314738e, zero behind; the mature-recovery review at d4634c11374ede8db813d4e4c6365179952e8e0f is its ancestor. The latest two commits after the qualified library-card executable change only Semanticon/documentary material, implementation registration and evidence. Confirm those conditions locally and remotely, including clean worktree state and exact product-tree correspondence, before publishing. Stop and surface any unexpected divergence, changed executable, lost evidence or normative choice; no unilateral conflict resolution. Record the two explicit Human Approval III dispositions, mark IMP-I-011 and IMP-I-012 accepted and completed in their implementation-register entries with exact evidence and acceptance references, and retain the supersession correspondence of IMP-I-010. Update only necessary documentary acceptance/status correspondence; preserve the reviewed native CARDex Semantex and source. With acceptance recorded, fast-forward semantica-chrysalis to the resulting descendant and publish only that branch and any necessary documentary publication on the existing review branch. Do not merge or modify main or any Facta experiment.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="C2" title="Proportionate verification">
+    Use minimal revision, structural and documentary checks sufficient to establish that the published product is byte-identical to the qualified 07ba02744d6e9f09c5575dcd15f2d73603337e41 source, with reviewed evidence and correspondence preserved. Existing focused qualification is the basis of this acceptance. Do not repeat product suites, performance matrices, browser journeys or historical fixture searches simply to consolidate an unchanged executable. If a material new code change or actual defect would be required, stop and present it as a separate issue rather than silently broadening the commission.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="C3" title="Return to authorial play">
+    Preserve existing checkouts, branches, authorial specimens and historical evidence; do not delete, migrate, reset or overwrite their Cabinets. Make the integrated current product available for the Human Architect's authorial play through an existing safe disposable authorial specimen or a new isolated disposable Cabinet only if needed, reusing available dependencies. Return a short confirmation of the published integration revision, the two accepted entries, exact source-preservation and verification results, and the local integrated specimen access if available. Stop for the Architect's observations. No new annotation, knowledge-authoring or CARDex feature is commissioned yet.
+  </semanticate:mandate>
+
+  <semanticate:review-request id="CARDex-Entity-Nexus-HumanApprovalIII" status="accepted">
+    <semanticate:scope>IMP-I-011, exact qualified executable and recorded evidence within the reviewed CRR-01–12 scope.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+  <semanticate:review-request id="CARDex-Library-Card-Nexus-HumanApprovalIII" status="accepted">
+    <semanticate:scope>IMP-I-012, dependent library-card presentation and local-state refinement within the reviewed qualified scope. Consolidation of both reviewed increments onto semantica-chrysalis is authorised.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:commission>
