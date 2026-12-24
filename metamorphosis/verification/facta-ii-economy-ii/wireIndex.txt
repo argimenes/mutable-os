@@ -1,0 +1,18 @@
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/admission.mjs:152:    const rank = kind === 'source-binding' || r === binding ? null : toJSON(fields.wireIndex);
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/admission.mjs:154:      check(Number.isSafeInteger(rank) && rank >= 0 && fields.wireIndex.t === 'integer', 'rank');
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/admission.mjs:157:      const names = ['wire', ...extra, ...(rank === null ? [] : ['wireIndex'])];
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/admission.test.mjs:283:        r.fields.wireIndex = integer(0);
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/candidate-0.2.sexp:47:    (block wire wireKeys dataKeys wireIndex text-if-text-block)
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/candidate-0.2.sexp:48:    (block-relation wire wireKeys wireIndex composition-incidences)
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/candidate-0.2.sexp:49:    (block-property wire wireIndex owning-block-incidence)
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/candidate-0.2.sexp:50:    (standoff-property wire wireKeys wireIndex)
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/candidate-0.2.sexp:51:    (standoff-segment wire wireKeys wireIndex anchor generation header-and-target-incidences)
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/checkpoint.mjs:109:        const rank = Number(field(record, 'wireIndex'));
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/checkpoint.mjs:275:      row.fields.wireIndex = integer(basis.rank(name, capture.generatedRanks.get(name)));
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/gateway.mjs:260:    const records=store.readRecords(ids).sort((a,b)=>Number(field(a,'wireIndex'))-Number(field(b,'wireIndex')));
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs:21:const ordering = records=>records.sort((a,b)=>Number(field(a,'wireIndex'))-Number(field(b,'wireIndex')));
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs:47:    const fields={wire:wireValue({...wire,data}),wireKeys:wireValue(Object.keys(block)),dataKeys:wireValue(Object.keys(block.data)),wireIndex:integer(index)};
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs:52:        'block-property',{wire:wireValue(property),wireIndex:integer(rank)},[incidence('owner','property','block',blockAddress(block.id))]));
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs:58:      {wire:wireValue(wire),wireKeys:wireValue(Object.keys(edge)),wireIndex:integer(index)},[
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs:66:      {wire:wireValue(wire),wireKeys:wireValue(Object.keys(property)),wireIndex:integer(index)}));
+5b2d64c5:metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs:73:          wireIndex:integer(rank),generation:string(generation)},[

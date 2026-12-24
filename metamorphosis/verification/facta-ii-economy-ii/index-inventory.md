@@ -1,0 +1,38 @@
+# Index and table disposition
+
+[Baseline SQL, actual plans, field counts, index cells and allocation](evidence/prior-50.json) give the measured inventory at 8ab3cb36. The selected run supplies the corresponding format-4 inventory. Names below omit facta_. Each ordinary UNIQUE or PRIMARY KEY includes its SQLite autoindex where present. WITHOUT ROWID and INTEGER PRIMARY KEY use their own table tree. Owner is the store transaction for authority and required projections, or the secondary publisher for FTS. Maintenance is one entry per applicable live row unless stated otherwise. Deletes and replaces remove old entries. Every required derived structure is rebuilt from canonical rows in a writer reservation. Exact page and payload costs include empty roots. Physical index maintenance is estimated by applicable cell counts, not presented as per-index isolated elapsed time.
+
+| Structure | Contract, caller and alternative | Decision |
+|---|---|---|
+| meta singleton and cabinet_id unique, format singleton | Store establishment and reopen bind one version and Cabinet. The format table constrains profile and codec. Retaining the declared uniqueness constraint avoids weakening establishment for one root page. | Keep constraints |
+| record and key | Canonical qualified envelope, commit, exact bytes and digest. getRow, record replacement, ordered rebuild and explicit export require distinct address lookup. A numeric token alone loses identity. | Preserve unique textual key and expose INTEGER PRIMARY KEY for stable local joins |
+| blob and digest key | Immutable asset bytes, exact digest lookup and collision check at import/read. No scan or digest-only content. | Keep |
+| receipt operation key | Retry and original immutable request/result after amendment need the exact operation. Revision does not identify the caller's operation. | Keep. Add unique commit revision for verified cold lookup independent of physical allocation. |
+| node_index and key | One classification per canonical subject, cascading FK and exact batched labels for gateway and variable joins. A dictionary-only classification loses the subject FK. | Keep |
+| node_by_kind | Query by record kind, state and qualified continuation, status and Entity search. A global scan visits unrelated native rows. | Replace middle statement key by separate selective statement-kind path. Keep qualified ordering. |
+| node_by_type | query.mjs typed classification requires exact type kind and key. NULL means no classification. | Partial on non-null types |
+| node_by_owner | No consumer of namespace plus local ID outside an owner. Owner candidate already has exact key, namespace-checked address and owner scope. | Remove. Full key and scope lookup preserve capability. |
+| node_by_owner_scope | readCheckpointOwner, collision and source-to-binding lookup require owner prefix and record kind. | Narrow trailing long record key. Order is derived locally for cold Load. Explicit export may sort within that owner. |
+| node_by_label | Gateway substring filtering cannot use a leading equality probe. Active registration equality is reachable in validateRecord. | Replace with partial non-null label lookup, binary equality for registration. Preserve scoped Entity filtering. |
+| native_binding | Exact filename resolution, writer collision and publication. Unique label for Document binding prevents double claims. | Keep unique partial |
+| value_index and record/path key | Typed values, aliases, exact units and bracket subpaths. Preserve exact tags and non-orderable decimals. Closed native fields have no generic numeric meaning except the independently queryable recordCount. Other installed inquiry operands include dynamic extension numeric paths. | Keep pair and use explicit capability gate |
+| value_exact, value_integer, value_float | Exact expression and range inquiry, both recorded endpoints. Existing correlated pair lookup cannot independently seed a selective query. | Supply path-leading lookup for free value predicates. Partial numeric trees by exact profile and non-null numeric value. Eliminate unused unit prefix, no inferred conversion. |
+| value_order | No producer ever writes order_key and no comparison profile consumes it. | Remove all-null index. Retain inert column for descriptor compatibility. |
+| incidence_index view, address_token unique and integer key | Reverse and forward qualification of references including foreign and missing targets. Typed targets survive canonical printing. | Keep dictionary for targets. Use record physical key as subject with FK instead of a second dictionary copy. |
+| incidence_compact clustered record/incidence key | Per-subject unique incidence, repeated equal role/target allowed. Bounded context and erase require subject prefix. | Keep |
+| compact_inverse and compact_role | Related target without role versus explicit role/variable predicates. Different leading keys. query.mjs and dataset membership use exact qualified joins. | Keep both |
+| compact_forward | Actual context ranks per selected subject in a window. The clustered key already finds all of that subject. Required order includes family, role, authored position and identity. | Remove if subject probe preserved. Sort only the selected incidences as the existing window requires. |
+| compact_source_order | sourceHeaderSql must stop at 31 in textual key order for one referent. Dictionary insertion order fails after rebuild. | Keep native-only partial covering key |
+| standoff_index and segment key | Required current anchor per canonical Segment, FK, exact source generation and point constraints. | Replace repeated addresses by local segment FK and checked header/target dictionary joins. Keep logical read view. |
+| standoff_start and standoff_end | Independent left and right endpoint windows within one target and generation. A start-only probe for an end window can inspect all earlier starts. | Keep two directions, compact target prefix |
+| standoff_header | Evidence expansion and exact saved segments of each bounded header page. | Narrow to header token. Sort segment identities only in selected groups. |
+| coverage_index pair and coverage_by_state | Exact generation and honest partial result in executeQuery and FTS publisher. | Keep pair. Restrict state tree to outstanding entries for stale detection. |
+| text_index, data, idx, content, docsize, config | FTS5 owns posting, term, content, row size and configuration B-trees. Exact phrase match and rebuild, same tokenizer and secondary failure boundary. | Keep as one SQLite-managed capability. No manipulation of shadow tables. |
+| blob_ref_index pair and blob_ref_inverse | Integrity inventory and reverse reference check before any future explicit collection. Retained assets must remain independently addressable. | Keep pair and reverse probe. No collection authorised. |
+| sqlite_schema | SQLite catalogue and mandatory schema/constraint declarations. | Engine-owned |
+
+The fresh 50-owner trace observed 25,000 header, 25,000 segment, 50 relation, 50 root and 50 text wireIndex integers, 50 binding recordCount integers and one Entity typename string. No floating or order keys. Compare [source audit](source-audit.md). Counterfactual profiles use the same seed and transaction limits. An absent tree must preserve the narrower obligation through its alternative. Presence in a diagnostic fixture supplies no adoption authority.
+
+## Glossary
+
+[Projection](../../ontology/glossary.md#concept-projection) is a rebuildable interpretation. [Cabinet](../../ontology/glossary.md#concept-cabinet) scopes keys. FK denotes a SQLite foreign key.
