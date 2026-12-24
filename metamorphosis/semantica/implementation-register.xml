@@ -593,4 +593,32 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
+  <implementation id="IMP-I-018" readiness="held-investigate" acceptedRevision="1f64da723928a44410437942f12e415d383da803">
+    <governing home="metamorphosis/verification/facta-ii-reconsideration-i">
+      <ref path="metamorphosis/verification/facta-ii-reconsideration-i/commission.smp"/>
+      <ref path="metamorphosis/verification/facta-ii-reconsideration-i/design.md"/>
+    </governing>
+    <origin revision="1f64da723928a44410437942f12e415d383da803" path="metamorphosis/verification/facta-ii-reconsideration-i/commission.smp" decision="Facta-II-Reconsideration-I"/>
+    <related kind="implementation" id="IMP-I-017" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-017"/>
+    <related kind="deferred" id="DW-066" path="metamorphosis/semantica/deferred.md" fragment="dw-066-facta-ii-economic-and-coverage-review"/>
+    <delta classification="refined">
+      <before>Economy II retained receipts, database media and numeric offset paging.</before>
+      <after>Retain current Knowledge in SQLite, independent Cabinet-relative media references and adjacent paging by scoped continuations.</after>
+      <disposition>Isolated correction under R1–R5. Wider adoption and RI/1 reuse require separate review.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="a5a543a5736c448fdd1ee289f3d3d6db1cd63ef9">
+      <scope>Format 5 isolated SQLite store, current-state acknowledgement, media references and scoped retrieval.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="submitted" decision="Facta-II-Reconsideration-I" commission="Facta-II-Reconsideration-I"/>
+    <authority requirements="accepted" design="not-applicable" construction="authorised" qualification="authorised">
+      <ref role="explicit-spike-continuation-authority" revision="1f64da723928a44410437942f12e415d383da803" path="metamorphosis/verification/facta-ii-reconsideration-i/commission.smp"/>
+    </authority>
+    <qualification status="uncertain">
+      <scope>Finite exploratory evidence only. The final inquiry fix received a targeted recheck.</scope>
+      <evidence kind="empirical" revision="a670e74f6c916a8f039e0fcc4024d31fe28c263b" witnessRevision="684094e2797ff16863c450077b5a758712b4002e" path="metamorphosis/verification/facta-ii-reconsideration-i/review.md">Permutations, current Knowledge, native editing and one mounted journey.</evidence>
+      <evidence kind="empirical" revision="a670e74f6c916a8f039e0fcc4024d31fe28c263b" witnessRevision="684094e2797ff16863c450077b5a758712b4002e" path="metamorphosis/verification/facta-ii-reconsideration-i/benchmark.md">Matched 25000-mark comparison and repeated small Saves.</evidence>
+      <evidence kind="empirical" revision="152ec5bbc6635913e92f406887b3ef61fc1e41f5" witnessRevision="a5a543a5736c448fdd1ee289f3d3d6db1cd63ef9" path="metamorphosis/verification/facta-ii-reconsideration-i/evidence/inquiry.json">Three Claim identities and selected role target lookup plan.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

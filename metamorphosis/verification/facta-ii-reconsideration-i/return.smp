@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="Facta-II-Reconsideration-I-Return" protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant" phase="isolated-experimental-review">
+  <semanticate:baseline role="prior-experiment" revision="00892b3b5acc7a686b4040768b67377e3631400d"/>
+  <semanticate:baseline role="commission" revision="1f64da723928a44410437942f12e415d383da803"/>
+  <semanticate:baseline role="design" revision="ee9eb852218b02091812824ec6efc58bccbf545f"/>
+  <semanticate:baseline role="comparison-and-mounted-executable" revision="684094e2797ff16863c450077b5a758712b4002e"/>
+  <semanticate:baseline role="corrected-inquiry-executable" revision="a5a543a5736c448fdd1ee289f3d3d6db1cd63ef9"/>
+  <semanticate:baseline role="raw-evidence" revision="152ec5bbc6635913e92f406887b3ef61fc1e41f5"/>
+  <semanticate:baseline role="review" revision="a670e74f6c916a8f039e0fcc4024d31fe28c263b"/>
+  <semanticate:artifact role="assumptions-and-algorithmica" path="metamorphosis/verification/facta-ii-reconsideration-i/design.md" revision="ee9eb852218b02091812824ec6efc58bccbf545f"/>
+  <semanticate:artifact role="review" path="metamorphosis/verification/facta-ii-reconsideration-i/review.md" revision="a670e74f6c916a8f039e0fcc4024d31fe28c263b"/>
+  <semanticate:artifact role="measurements" path="metamorphosis/verification/facta-ii-reconsideration-i/benchmark.md" revision="a670e74f6c916a8f039e0fcc4024d31fe28c263b"/>
+  <semanticate:record>Human Architect — “Keep the visible navigation and use scoped continuations. No arbitrary jumps required.”</semanticate:record>
+  <semanticate:record>Human Architect — “You are not authorised to abandon SQL Lite at this stage.”</semanticate:record>
+  <semanticate:record>Retain SQLite format 5 for isolated review. Current Knowledge survives independently of discarded operation history. Distinct relative media references remain distinct. Stable bytes fell from 134168576 to 66584576 for the matched 25000 marks. The last page used a scoped seek. Only the corrected typed inquiry was remeasured. No larger run warranted.</semanticate:record>
+  <semanticate:record>Publication is the commit introducing this return on spike/facta-ii-reconsideration-i. Port 60753 uses private activation. All eleven previous specimens, main and integration are preserved. No migration, acceptance, consolidation or retirement.</semanticate:record>
+  <semanticate:review-request id="RI-Human-Review" status="pending">
+    <semanticate:scope>Review IMP-I-018 as exploratory evidence. Consider RI/1 separately for wider use. DW-066 remains open. No further authority follows.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+  <!-- Glossary: ../../ontology/glossary.md#concept-cabinet, #term-bounded-work. -->
+</semanticate:response>
