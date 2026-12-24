@@ -1,0 +1,920 @@
+{
+  "documents": 50,
+  "marks": 25000,
+  "pageSize": 30,
+  "sourcePlan": [
+    "SEARCH i USING COVERING INDEX facta_incidence_role (family=? AND role_key=? AND target_key=?)",
+    "SEARCH h USING INDEX sqlite_autoindex_facta_node_index_1 (record_key=?)",
+    "SEARCH b USING INDEX facta_node_by_owner_scope (logical_owner_key=? AND record_kind=?)"
+  ],
+  "totals": {
+    "legacySaveMs": 1316.9472509999996,
+    "legacyProjectionMs": 733.1719160000044,
+    "factaSaveMs": 20041.846834
+  },
+  "legacy": {
+    "rows": [
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000000",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 0,
+        "endGap": 1,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000001",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 2,
+        "endGap": 3,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000002",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 4,
+        "endGap": 5,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000003",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 6,
+        "endGap": 7,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000004",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 8,
+        "endGap": 9,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000005",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 10,
+        "endGap": 11,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000006",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 12,
+        "endGap": 13,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000007",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 14,
+        "endGap": 15,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000008",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 16,
+        "endGap": 17,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000009",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 18,
+        "endGap": 19,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000010",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 20,
+        "endGap": 21,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000011",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 22,
+        "endGap": 23,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000012",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 24,
+        "endGap": 25,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000013",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 26,
+        "endGap": 27,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000014",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 28,
+        "endGap": 29,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000015",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 30,
+        "endGap": 31,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000016",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 32,
+        "endGap": 33,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000017",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 34,
+        "endGap": 35,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000018",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 36,
+        "endGap": 37,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000019",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 38,
+        "endGap": 39,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000020",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 40,
+        "endGap": 41,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000021",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 42,
+        "endGap": 43,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000022",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 44,
+        "endGap": 45,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000023",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 46,
+        "endGap": 47,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000024",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 48,
+        "endGap": 49,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000025",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 50,
+        "endGap": 51,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000026",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 52,
+        "endGap": 53,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000027",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 54,
+        "endGap": 55,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000028",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 56,
+        "endGap": 57,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000029",
+        "typename": "mutable/entity-reference@1",
+        "block": "text",
+        "startGap": 58,
+        "endGap": 59,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "7f9d8bba87940fbba5a8748c1791a4e4105fa21a46a7bcca134a20f081854bb6",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open"
+      }
+    ],
+    "firstMs": 2.1369999999988067,
+    "medianMs": 0.40199999999822467,
+    "p95Ms": 0.6925830000000133,
+    "minMs": 0.36349999999947613,
+    "maxMs": 1.1673750000009022,
+    "repetitions": 25
+  },
+  "facta": {
+    "rows": [
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000000",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 0,
+        "endGap": 1
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000001",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 2,
+        "endGap": 3
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000002",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 4,
+        "endGap": 5
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000003",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 6,
+        "endGap": 7
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000004",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 8,
+        "endGap": 9
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000005",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 10,
+        "endGap": 11
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000006",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 12,
+        "endGap": 13
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000007",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 14,
+        "endGap": 15
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000008",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 16,
+        "endGap": 17
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000009",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 18,
+        "endGap": 19
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000010",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 20,
+        "endGap": 21
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000011",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 22,
+        "endGap": 23
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000012",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 24,
+        "endGap": 25
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000013",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 26,
+        "endGap": 27
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000014",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 28,
+        "endGap": 29
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000015",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 30,
+        "endGap": 31
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000016",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 32,
+        "endGap": 33
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000017",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 34,
+        "endGap": 35
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000018",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 36,
+        "endGap": 37
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000019",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 38,
+        "endGap": 39
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000020",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 40,
+        "endGap": 41
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000021",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 42,
+        "endGap": 43
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000022",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 44,
+        "endGap": 45
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000023",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 46,
+        "endGap": 47
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000024",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 48,
+        "endGap": 49
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000025",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 50,
+        "endGap": 51
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000026",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 52,
+        "endGap": 53
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000027",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 54,
+        "endGap": 55
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000028",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 56,
+        "endGap": 57
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000029",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ],
+        "coordinate": "scalar-half-open",
+        "startGap": 58,
+        "endGap": 59
+      }
+    ],
+    "firstMs": 4.620834000001196,
+    "medianMs": 0.3850830000010319,
+    "p95Ms": 0.4891250000000582,
+    "minMs": 0.25516699999934644,
+    "maxMs": 0.5711249999985739,
+    "repetitions": 25
+  },
+  "bytes": {
+    "legacy": 40334623,
+    "facta": 569611888
+  },
+  "factaMetrics": {
+    "canonicalReads": 102,
+    "canonicalWrites": 50202,
+    "canonicalBytesWritten": 67675724,
+    "requiredRows": 200503,
+    "ftsRows": 51,
+    "commits": 52,
+    "codecMs": 1212.281370999663,
+    "projectionMs": 3161.0115459999183
+  },
+  "scope": "Existing saved-source projection read versus Facta canonical-derived source read. Exact native owner Save in both paths; legacy current-generation inventory/reassessment outside timed scope."
+}

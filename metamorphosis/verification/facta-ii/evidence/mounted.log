@@ -1,0 +1,45 @@
+(node:94771) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:94772) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "browser": "159.0.8154.113",
+  "actualStockCardex": true,
+  "actualNativeOwner": true,
+  "sourceTab": true,
+  "manualSave": true,
+  "readOnlyQuery": true,
+  "recordedQuery": true,
+  "files": [
+    "facta.db",
+    "facta.db-shm",
+    "facta.db-wal"
+  ],
+  "operations": [
+    "knowledge-status",
+    "knowledge-acquire",
+    "native",
+    "knowledge-search",
+    "knowledge-search",
+    "knowledge-inspect",
+    "knowledge-cardex-read",
+    "knowledge-cardex-read",
+    "knowledge-cardex-read",
+    "knowledge-inspect",
+    "knowledge-inspect",
+    "knowledge-cardex-read",
+    "knowledge-cardex-read",
+    "knowledge-cardex-read",
+    "knowledge-inspect",
+    "knowledge-cardex-read",
+    "knowledge-cardex-read",
+    "knowledge-cardex-read",
+    "native",
+    "native",
+    "native",
+    "native",
+    "native",
+    "query",
+    "record-query"
+  ]
+}
