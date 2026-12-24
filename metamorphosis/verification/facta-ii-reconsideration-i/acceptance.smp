@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Facta-II-Reconsideration-I-Acceptance"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="isolated-experimental-acceptance" date="2026-12-25">
+  <semanticate:title>Facta II · Reconsideration I — Scoped Experimental Acceptance</semanticate:title>
+
+  <semanticate:baseline role="published-reconsideration-return" revision="76501c5eee3caa78094ce0a5942abe124e8de196"/>
+  <semanticate:baseline role="matched-comparison-and-mounted-executable" revision="684094e2797ff16863c450077b5a758712b4002e"/>
+  <semanticate:baseline role="corrected-inquiry-executable" revision="a5a543a5736c448fdd1ee289f3d3d6db1cd63ef9"/>
+  <semanticate:baseline role="economy-ii-published-return" revision="00892b3b5acc7a686b4040768b67377e3631400d"/>
+  <semanticate:artifact role="original-commission" path="metamorphosis/verification/facta-ii-reconsideration-i/commission.smp" revision="76501c5eee3caa78094ce0a5942abe124e8de196"/>
+  <semanticate:artifact role="architectural-review" path="metamorphosis/verification/facta-ii-reconsideration-i/review.md" revision="76501c5eee3caa78094ce0a5942abe124e8de196"/>
+  <semanticate:artifact role="economic-evidence" path="metamorphosis/verification/facta-ii-reconsideration-i/benchmark.md" revision="76501c5eee3caa78094ce0a5942abe124e8de196"/>
+  <semanticate:artifact role="assumption-ledger" path="metamorphosis/verification/facta-ii-reconsideration-i/design.md" revision="76501c5eee3caa78094ce0a5942abe124e8de196"/>
+  <semanticate:artifact role="return" path="metamorphosis/verification/facta-ii-reconsideration-i/return.smp" revision="76501c5eee3caa78094ce0a5942abe124e8de196"/>
+  <semanticate:artifact role="ordinary-retirement-authority" path="metamorphosis/verification/exegesis-i/persistence-recovery/acceptance.md" revision="76501c5eee3caa78094ce0a5942abe124e8de196"/>
+
+  <semanticate:authority>
+    Following the Architectural Assistant's review and explicit recommendation to accept Reconsideration I within its experimental scope, the Human Architect replied: “Agreed. Please generate the semantication.” Record this as the disposition of RI-Human-Review for the isolated Facta experiment, not as Human Approval III of a production transition. Documentary recording is authorised; no additional engineering initiative follows from this acceptance.
+  </semanticate:authority>
+
+  <semanticate:record>
+    Retain SQLite as the sole structured datastore and experimental format 5 as the preferred Facta candidate for reference and possible future separately commissioned work. This decision does not establish that the physical layout is globally optimal. The S-expression logical model remains independent of its compact physical encoding.
+  </semanticate:record>
+
+  <semanticate:section id="Economic-Disposition" title="Accept the decisive exploratory comparison">
+    <semanticate:record>
+      At 25,000 Standoff Properties, stable matched allocation fell from 134,168,576 to 66,584,576 bytes (50.4%). Median last-page retrieval improved from 37.388 ms by offset to 0.125 ms using a known scoped continuation; native reopening from 13.604 to 7.994 ms; small Save from 6.862 to 4.096 ms; and representative typed inquiry from 1.048 to 0.884 ms after its targeted correction. These are the published exploratory measurements, not independently reproduced results, universal latency bounds or a production qualification.
+    </semanticate:record>
+    <semanticate:record>
+      Accept the deliberately limited evidence and the decision to stop at 25,000 marks. The deep-page witness does not implement arbitrary unvisited jumps. Reopening uses a fresh resolver but does not establish a genuinely cold engine or operating-system cache. The final query correction was rechecked only for the affected inquiry. Do not repeat the benchmark, mount additional journeys, extend the fixture, or commission broader qualification merely to formalise this acceptance.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:section id="Intentionality-Disposition" title="Retain the scoped normative corrections">
+    <semanticate:record>
+      The experiment's removal of permanent mutation receipts, operation-history persistence and database media is accepted within the authorised scope of Reconsideration I. Retain independently authored current and historical Knowledge, ordinary atomic effect, honest indication of uncertain acknowledgement, relative Cabinet media paths, distinct authored identities even for equal bytes, genuine composition and authored ordering. Ordinary soft retirement remains governed by the explicitly authorised EXEGESIS-I-006 Q3 decision; no new deletion or retention policy is implied. Do not restore withdrawn obligations under alternative names.
+    </semanticate:record>
+    <semanticate:record>
+      Preserve visible adjacent navigation through scoped continuations; the Human Architect has explicitly declined the requirement for arbitrary jumps. The decision was surfaced before construction and constitutes an actual Intentionality witness. The reviewed design and sampled implementation disclosed no further material normative premise clearly requiring authorial disposition. This is a bounded review finding, not a proof that all assumptions are licensed.
+    </semanticate:record>
+    <semanticate:record>
+      Retain RI/1 and its witnessed application as experimental evidence and a proposal for separately considered wider adoption. Do not ratify, promulgate or implement a general-purpose RI/1 mechanism, revise the Constitution, or undertake a wider Semanticon reconciliation on the authority of this acceptance.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:section id="Future-Work-Boundary" title="Separate authorisation for further work">
+    <semanticate:record>
+      Compact reversible address encoding is the next identifiable candidate for storage investigation: qualified-address token storage and uniqueness together occupy 20,271,104 bytes (30.4% of the stable candidate allocation). No saving from that alternative is measured. Note it as a possible later investigation, not as an approved development task, adoption criterion or reason to postpone acceptance. Do not implement, prototype or benchmark it without a separate commission. Do not reopen the choice of structured datastore.
+    </semanticate:record>
+    <semanticate:record>
+      DW-066 remains open with respect to production transition and unqualified broader adoption. Do not treat this disposition as acceptance of migration, production integration, CARDex uplift, general Semantica changes, or permanent withdrawal of established live contracts outside the isolated successor. All eleven earlier specimens, the accepted experimental candidate, main and semantica-chrysalis are to remain preserved. No branch, worktree or specimen retirement or consolidation is authorised.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:mandate id="A1" title="Record acceptance and stop">
+    On receipt, confirm the cited publication and preserve its reviewed executable and evidence. Record this commission and its disposition on the existing isolated review branch without changing product code, schema, tests, canonical contracts or other branches. Use only the minimal documentary checks needed to verify the recorded acceptance and its revision references; no product test rerun. Return a concise confirmation containing the documentary publication revision and confirmation that no further engineering or testing was initiated. Stop.
+  </semanticate:mandate>
+
+  <semanticate:review-request id="RI-Human-Review" status="accepted">
+    <semanticate:scope>IMP-I-018, Facta II Reconsideration I, accepted as isolated exploratory evidence and the preferred retained Facta SQLite candidate. No further engineering or general ratification authority follows.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:commission>
