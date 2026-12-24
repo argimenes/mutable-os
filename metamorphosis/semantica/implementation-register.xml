@@ -412,6 +412,7 @@
     <ref role="proposed-design" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-design.md"/>
     <ref role="proposed-presentation" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-presentation.stx"/>
     <related kind="deferred" id="DW-053" path="metamorphosis/semantica/deferred.md" fragment="dw-053-pivot-directional-relations"/>
+    <ref role="shared-reader-correction-review" revision="f7d176679feba722c3e8519e58779fede7bd7ffb" path="metamorphosis/verification/elw-cabinet-search-fix/review.md"/>
     <delta classification="refined">
       <before>First proposal included Identifier sort, Enter recording, an Identity-led Entity detail, separate subsequent role/relationship refinement.</before>
       <after>Approved refined catalogue read-only Enter, Name/Type/Date Added status/order, Entity-centred connected Trait/Relation/Claim sections and explicit New/Connect. Family-specific Knowledge Pickers use qualified selection and contextual Role–Entity criteria, time/source meaning; actual authority and bounded owner queries require concrete design approval.</after>
