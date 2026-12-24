@@ -518,6 +518,10 @@ export function createResolver({
     }
     if (readOnly) slot.pendingReaders++;
     if (verifyOffer) slot.pendingOffers++;
+    // A synchronous graph snapshot may already have queued registration.
+    // Release a cancelled waiter's own pin immediately, before that microtask
+    // can publish an owner solely for a revoked request. Other pins survive.
+    let releasedOnAbort = false;
     let abort: (() => void) | undefined;
     try {
       const ready = slot.ready!;
@@ -531,7 +535,13 @@ export function createResolver({
         ? Promise.race([
             admitted,
             new Promise<never>((_, reject) => {
-              abort = () => reject(signal.reason);
+              abort = () => {
+                if (graphProvider && !releasedOnAbort) {
+                  releasedOnAbort = true;
+                  releaseResidentPin(checkedSlot);
+                }
+                reject(signal.reason);
+              };
               signal.addEventListener('abort', abort, { once: true });
             }),
           ])
@@ -568,7 +578,7 @@ export function createResolver({
       slot.clients++;
       return lease;
     } catch (e) {
-      releaseResidentPin(slot);
+      if (!releasedOnAbort) releaseResidentPin(slot);
       throw e;
     } finally {
       if (readOnly) slot.pendingReaders--;

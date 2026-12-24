@@ -45,7 +45,22 @@ function newFixture(t, profile = 'combined', fault) {
 import { digest, serializeRecord, parseRecord, fromJSON, toJSON, integer } from './codec.mjs';
 import { unpackText, maxRecordBytes } from './economy-format.mjs';
 import { checkpointProviders } from '../../application/checkpoint-route.mts';
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
 const key = 'admission.ink';
+/** Optional baseline comparison uses the pinned resolver and wire provider
+ * on this same disposable transaction. No earlier Cabinet is ever opened. */
+async function checkpointControl(store, actor) {
+  const root = process.env.FNA_CHECKPOINT;
+  if (!root) return;
+  assert.equal(
+    execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+    '99ac950b30eae0b324245669950f0dd8321a50f5',
+  );
+  const old = await import(resolve(root, 'metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs'));
+  return old.createFactaNativeResolver(store, actor);
+}
+
 /** Establish an exact checkpoint with opaque provider data, two different
  * scalar affinities, and a qualified external binding. Return no live lease. */
 async function establish(t) {
@@ -88,7 +103,14 @@ async function establish(t) {
   return { s, storage, resolver, bytes, owner: seed.owner, actor: f.actor };
 }
 test('FNA W01 one owner decode, exact opaque export and cold first Save', async (t) => {
-  const { s, storage, resolver, bytes, owner } = await establish(t);
+  const { s, storage, resolver, bytes, owner, actor } = await establish(t);
+  const old = await checkpointControl(s, actor);
+  if (old) {
+    const baseline = await old.open(key);
+    assert.equal(baseline.captureForDerivation().bytes, bytes);
+    baseline.close();
+    t.diagnostic('Checkpoint opaque and qualified source bytes equal');
+  }
   const before = s.metrics.canonicalReads,
     original = storage.read;
   storage.read = () => assert.fail('whole external read');
@@ -124,9 +146,18 @@ test('FNA W03 revoked, cancelled and competing leases never revive a stale obser
   const controller = new AbortController(),
     cancelled = resolver.openReadOnlyResource(key, { owner, id: 'text' }, controller.signal);
   controller.abort();
+  await Promise.resolve();
+  const duringHandoff = resolver.currentResidentLocation(owner);
   await assert.rejects(cancelled);
+  assert.equal(duringHandoff, undefined, 'cancelled waiter must not publish an owner');
   assert.equal(resolver.currentResidentLocation(owner), undefined);
-  const first = await resolver.open(key);
+  const joined = new AbortController();
+  const cancelledJoin = resolver.openReadOnlyResource(key, { owner, id: 'text' }, joined.signal);
+  const surviving = resolver.open(key);
+  joined.abort();
+  await assert.rejects(cancelledJoin);
+  const first = await surviving;
+  assert.equal(resolver.currentResidentLocation(owner), key);
   const writer = await createFactaNativeResolver(s, actor).open(key);
   writer
     .editor(writer.first)
@@ -161,7 +192,8 @@ test('FNA W03 revoked, cancelled and competing leases never revive a stale obser
 /** Damage a disposable row only. Re-sign logical damage to distinguish
  * storage integrity from independent semantic checks. Roll back each trial. */
 test('FNA W02 reject damaged graph before publication without repair', async (t) => {
-  const { s, resolver, owner } = await establish(t);
+  const { s, resolver, owner, actor } = await establish(t);
+  const old = await checkpointControl(s, actor);
   const damage = [
     ['packed', 'text-block', () => Buffer.from('broken')],
     ['canonical', 'text-block', (r) => serializeRecord(r) + ' '],
@@ -292,6 +324,11 @@ test('FNA W02 reject damaged graph before publication without repair', async (t)
       assert.equal(resolver.currentResidentLocation(owner), undefined);
       assert.equal(s.prepare('SELECT total_changes()').pluck().get(), before);
       t.diagnostic('refused ' + name);
+      if (old) {
+        const baseline = await old.open(key).catch(() => undefined);
+        t.diagnostic('Checkpoint ' + name + ' ' + (baseline ? 'admitted' : 'refused'));
+        baseline?.close();
+      }
     } finally {
       s.db.exec('ROLLBACK TO damage; RELEASE damage');
     }
