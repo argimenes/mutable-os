@@ -12,6 +12,7 @@
  * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
+import { checkpointEffects } from './checkpoint-effects.ts';
 import type {
   BlockAddress,
   BlockAdmissionRecord,
@@ -426,6 +427,11 @@ export function createRuntime(
     if (active) {
       bindNodeContent(node, writer);
       activateNodeIdentity(node);
+      const pending=checkpointEffects.get(writer.authority);
+      if(pending && !pending.admissionRank){
+        const owner=node.ref.owner;
+        pending.admissionRank=id=>admittedIds.get(encodeBlockIdentity(owner,id));
+      }
     } else {
       nodes.delete(encodeBlockIdentity(node.ref.owner, node.ref.id));
     }

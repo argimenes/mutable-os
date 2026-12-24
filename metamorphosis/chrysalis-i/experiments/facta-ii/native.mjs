@@ -1,6 +1,6 @@
-/** Facta implementation of the existing native StorageProvider boundary.
+/** Facta private graph checkpoint route and explicit restoration codec.
  * The actual Chrysalis Document owner edits and validates in memory. Manual
- * Save installs the captured wire as independent canonical graph records.
+ * Save installs changed native groups as independent canonical graph records.
  * No native JSON file or second authoritative image is written.
  * Glossary: ../../../ontology/glossary.md#concept-document, #concept-block,
  * #term-text-gap, #term-checkpoint.
@@ -12,11 +12,10 @@ import { createResolver } from '@metamorphosis/chrysalis-i1/application';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { qualifyEntityReference } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { factaAddress } from './store.mjs';
-import { addressKey, digest, field, fromJSON, toJSON, makeRecord, incidence, string, integer, serializeRecord } from './codec.mjs';
+import { digest, field, fromJSON, toJSON, makeRecord, incidence, string, integer } from './codec.mjs';
 
 const wireValue = value=>fromJSON(value,true);
 const installedRegistry=mediaServices().registry;
-const fieldsOf = object=>Object.fromEntries(Object.entries(object).map(([key,value])=>[key,wireValue(value)]));
 const recordWire = record=>toJSON(record.fields.wire);
 const ordering = records=>records.sort((a,b)=>Number(field(a,'wireIndex'))-Number(field(b,'wireIndex')));
 function orderedObject(keys,values){return Object.fromEntries(keys.map(key=>[key,values[key]]));}
@@ -66,9 +65,11 @@ export function captureNativeRecords(cabinet,key,file,token,encoding='compact',p
       {wire:wireValue(wire),wireKeys:wireValue(Object.keys(property)),wireIndex:integer(index)}));
     for(const [rank,segment] of segments.entries()){
       const {anchor,block,...segmentWire}=segment;
+      const generation=blockGenerations.get(block)??priorText.get(block);
+      if(!generation)throw Error('Missing exact native target generation');
       records.push(makeRecord(nativeAddress(cabinet,'standoff-segment',owner,JSON.stringify([property.id,segment.id])),
         'standoff-segment',{wire:wireValue(segmentWire),wireKeys:wireValue(Object.keys(segment)),anchor:wireValue(anchor),
-          wireIndex:integer(rank),generation:string(blockGenerations.get(block)??priorText.get(block)??'nontext')},[
+          wireIndex:integer(rank),generation:string(generation)},[
           incidence('header','segment','header',headerAddress(property.id)),
           incidence('target','segment','target',blockAddress(block)),
         ]));
@@ -147,12 +148,12 @@ export function factaNativeStorage(store,actor){
     },
     async replace(){throw Error('Native binding changed to graph-only admission');},
   };
-  checkpointProviders.set(storage,(resident,key,record)=>{
+  checkpointProviders.set(storage,Object.assign((resident,key,record)=>{
     const records=record?coldRecords.get(record):[];
     if(!records)throw Error('Missing verified capture basis');
     if(record)coldRecords.delete(record);
     return bindCheckpoint({store,actor,resident,key,records,binding});
-  });
+  },{requireLive:store.live}));
   return storage;
 }
 export function createFactaNativeResolver(store,actor){

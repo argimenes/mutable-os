@@ -453,6 +453,8 @@ export function createResolver({
     readOnly = false,
     offeredSource?: ReadCheckedDocumentSource,
   ) {
+    if(graphProvider && offeredSource)throw Error('Graph bindings cannot accept file observations');
+    if(graphProvider)graphProvider.requireLive();
     validateStorageKey(key);
     signal?.throwIfAborted();
     let slot = slotsByFile.get(key);
@@ -549,6 +551,7 @@ export function createResolver({
     openOfferedResource: (key: string, readSource: ReadCheckedDocumentSource, signal: AbortSignal, fresh = false) =>
       acquireLease(key, { signal, fresh }, false, readSource),
     selectClosedWireActivation(signal: AbortSignal) {
+      if(graphProvider)throw Error('Closed file wire is unavailable on a graph binding');
       if (wireActivation === signal) return;
       wireActivation = signal;
       signal.addEventListener('abort', closedWire.withdraw, { once: true });
@@ -566,7 +569,7 @@ export function createResolver({
     },
     readAcknowledgedGeneration(key: string, epoch: string) {
       const slot = slotsByFile.get(key);
-      if (!slot || slot.resident?.epoch !== epoch) return;
+      if (graphProvider || !slot || slot.resident?.epoch !== epoch) return;
       return slot.acknowledgedToken?.() ?? undefined;
     },
     captureForAdoption(key: string) {
