@@ -16,8 +16,8 @@ import {mediaServices} from '@metamorphosis/chrysalis-i1/media';
 import {cabinetKnowledgeTarget} from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import {openFactaCabinet,factaAddress} from './store.mjs';
 import {createFactaNativeResolver} from './native.mjs';
-import {makeRecord,string} from './codec.mjs';
-import {sourcePage} from './gateway.mjs';
+import {makeRecord,string,addressKey} from './codec.mjs';
+import {sourcePage,savedSourceHeaderSql} from './gateway.mjs';
 import Database from 'better-sqlite3';
 
 const root=mkdtempSync(join(tmpdir(),'facta-native-marks-')),legacyRoot=join(root,'legacy'),factaRoot=join(root,'facta');
@@ -63,9 +63,10 @@ try{
     for(let i=0;i<26;i++){const start=performance.now();rows=run();const ms=performance.now()-start;if(i===0)firstMs=ms;else times.push(ms);}
     times.sort((a,b)=>a-b);return {rows,firstMs,medianMs:times[12],p95Ms:times[23],minMs:times[0],maxMs:times[24],repetitions:25};
   };
+  const sourcePlan=facta.prepare('EXPLAIN QUERY PLAN '+savedSourceHeaderSql).all(addressKey(target),0).map(row=>row.detail);
   const page=0,old=metric(()=>legacy.readEntityStandoffSources(targetId,page).native),next=metric(()=>sourcePage(facta,target,page).rows);
   const shape=rows=>rows.map(r=>[r.document,r.property,r.startGap,r.endGap]);
   assert.deepEqual(shape(next.rows),shape(old.rows));
-  console.log('FACTA_MARK_JSON '+JSON.stringify({documents,marks:documents*marks,pageSize:30,totals,legacy:old,facta:next,bytes:{legacy:bytes(legacyRoot),facta:bytes(factaRoot)},factaMetrics:facta.metrics,
+  console.log('FACTA_MARK_JSON '+JSON.stringify({documents,marks:documents*marks,pageSize:30,sourcePlan,totals,legacy:old,facta:next,bytes:{legacy:bytes(legacyRoot),facta:bytes(factaRoot)},factaMetrics:facta.metrics,
     scope:'Existing saved-source projection read versus Facta canonical-derived source read. Exact native owner Save in both paths; legacy current-generation inventory/reassessment outside timed scope.'}));
 }finally{legacy?.close();facta?.close();rmSync(root,{recursive:true,force:true});}

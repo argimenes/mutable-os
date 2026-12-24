@@ -46,13 +46,16 @@ function details(store,record){
   else {result.participants=ordered(described.filter(i=>i.family==='participant'));result.qualifiers=ordered(described.filter(i=>i.family==='qualifier'));}
   return result;
 }
-export function sourcePage(store,entity,page){
-  if(!Number.isSafeInteger(page)||page<0||page>33333)throw Error('Invalid saved-source page');
-  const headers=store.prepare(`SELECT h.record_key AS key,h.logical_owner_key AS owner,h.local_id AS mark,b.label AS path
+// Order by the incidence's identical record key so the qualified role index
+// supplies ordering. Sorting by the joined header key forced SQLite to visit
+// and sort the matching collection before returning the first bounded page.
+export const savedSourceHeaderSql=`SELECT h.record_key AS key,h.logical_owner_key AS owner,h.local_id AS mark,b.label AS path
     FROM facta_incidence_index i JOIN facta_node_index h ON h.record_key=i.record_key AND h.state='active'
     JOIN facta_node_index b ON b.logical_owner_key=h.logical_owner_key AND b.record_kind='document-binding'
-    WHERE i.family='native-mark' AND i.role_key='referent' AND i.target_key=? ORDER BY h.record_key LIMIT 31 OFFSET ?`)
-    .all(addressKey(entity),page*30);
+    WHERE i.family='native-mark' AND i.role_key='referent' AND i.target_key=? ORDER BY i.record_key LIMIT 31 OFFSET ?`;
+export function sourcePage(store,entity,page){
+  if(!Number.isSafeInteger(page)||page<0||page>33333)throw Error('Invalid saved-source page');
+  const headers=store.prepare(savedSourceHeaderSql).all(addressKey(entity),page*30);
   const current=headers.slice(0,30),segments=store.prepare(`SELECT s.* FROM json_each(?) p JOIN facta_standoff_index s ON s.header_key=p.value ORDER BY s.header_key,s.segment_key`)
     .all(JSON.stringify(current.map(h=>h.key)));
   const byHeader=new Map(current.map(h=>[h.key,[]]));
