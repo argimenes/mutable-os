@@ -34,12 +34,12 @@ test('W01 exact export despite edit, two local rows, zero full-image work',async
   const seed=newDocument(fixed(9),'A😀é');
   seed.blocks.push(makeBlock('other','core/text@1',{text:'Unrelated'}));
   seed.relations.push(relation('other','owned','content',seed.root,seed.owner,'other',1));
-  const doc=await resolver.create('one',{seed});
+  const doc=await resolver.create('one.ink',{seed});
   await doc.save();
   doc.editor(doc.first).dispatch({kind:'replace',start:1,end:1,text:'x'},doc.revision);
   await doc.save();
   const trace=s.metrics.nativeLast;
-  const exported=await factaNativeStorage(s,f.actor).read('one');
+  const exported=await factaNativeStorage(s,f.actor).read('one.ink');
   assert.equal(exported.bytes,doc.captureForDerivation().bytes);
   t.diagnostic(JSON.stringify(trace));
   assert.equal(trace.changedRecords,2);

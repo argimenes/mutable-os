@@ -1,24 +1,27 @@
 TAP version 13
-# (node:2257) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:2277) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: W01 exact export despite edit, two local rows, zero full-image work
 not ok 1 - W01 exact export despite edit, two local rows, zero full-image work
   ---
-  duration_ms: 64.490791
+  duration_ms: 155.487625
   location: '/Users/iianneill/Documents/GitHub/mutable-facta-ii-checkpoint-i/metamorphosis/chrysalis-i/experiments/facta-ii/checkpoint.test.mjs:32:1'
   failureType: 'testCodeFailure'
-  error: 'Choose a relative .ink or .json filename within the application folder'
-  code: 'ERR_TEST_FAILURE'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  operator: 'strictEqual'
   stack: |-
-    fileKey (file:///Users/iianneill/Documents/GitHub/mutable-facta-ii-checkpoint-i/metamorphosis/chrysalis-i/application/storage.mjs:22:11)
-    acquireLease (file:///Users/iianneill/Documents/GitHub/mutable-facta-ii-checkpoint-i/metamorphosis/chrysalis-i/application/resolver.mts:435:5)
-    Object.create (file:///Users/iianneill/Documents/GitHub/mutable-facta-ii-checkpoint-i/metamorphosis/chrysalis-i/application/resolver.mts:558:7)
-    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-facta-ii-checkpoint-i/metamorphosis/chrysalis-i/experiments/facta-ii/checkpoint.test.mjs:37:28)
-    Test.runInAsyncScope (node:async_hooks:211:14)
-    Test.run (node:internal/test_runner/test:934:25)
-    Test.start (node:internal/test_runner/test:833:17)
-    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-facta-ii-checkpoint-i/metamorphosis/chrysalis-i/experiments/facta-ii/checkpoint.test.mjs:46:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
   ...
+# {"inputBytes":1246,"visitedRecords":6,"capturedRecords":6,"changedRecords":2,"parseMs":0.9581249999998818,"ownerReadMs":8.161249999999882,"splitMs":0.23749999999995453,"reconstructMs":0.1283330000001115,"compareMs":1.689292000000023,"admissionMs":0.5519580000000133,"commitMs":10.071333999999979,"totalMs":21.257041999999956}
 1..1
 # tests 1
 # suites 0
@@ -27,4 +30,4 @@ not ok 1 - W01 exact export despite edit, two local rows, zero full-image work
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 728.109459
+# duration_ms 2177.147875
