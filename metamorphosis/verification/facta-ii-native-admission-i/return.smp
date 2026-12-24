@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Facta-II-Native-Admission-I-Return" protocol="Semanticate-IV-draft"
+ from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+ phase="isolated-spike-review" inResponseTo="Facta-II-Native-Admission-I">
+  <!-- Glossary. ../../ontology/glossary.md#term-checkpoint and #term-qualification -->
+  <semanticate:baseline role="checkpoint-return" revision="99ac950b30eae0b324245669950f0dd8321a50f5"/>
+  <semanticate:baseline role="commission" revision="f4c3289baff9a140ea97766d57969a1b39e4b1ec"/>
+  <semanticate:baseline role="design" revision="65c397bca6c4de48e0614f1c4bd8c48c697cec9e"/>
+  <semanticate:baseline role="design-gate" revision="d26bcdd9ff8fefa998e72fe3d48f3d71ce586218"/>
+  <semanticate:baseline role="baseline-counterexamples" revision="1f0db858ee9e250118ba000b271146380936b96b"/>
+  <semanticate:baseline role="tested-executable" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+  <semanticate:baseline role="raw-evidence" revision="f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5"/>
+  <semanticate:baseline role="review-evidence" revision="4047c71f7e009ec7729194ba136a25227c7a0a01"/>
+  <semanticate:record>IMP-I-016 submits a private format-3 route. Ordinary native cold admission decoded each constituent once, performed zero complete external wire conversions, constructed one resident and established a matching checkpoint basis. A cancellation counterexample was corrected before final qualification. All 16 damaged fixtures refused. The file and explicit export paths remain separate.</semanticate:record>
+  <semanticate:record>The inherited bridge conflicts. Direct design and tested qualification are COMPATIBLE-IN-DECLARED-SCOPE. All 26 retained locality cases and 28 reuse cases reproduced their expected verdicts. No automatic acceptance, waiver or generalisation follows.</semanticate:record>
+  <semanticate:record>21 graph and two file controls, mounted stock CARDex and native commands, build and typecheck passed. All 140 measured subsequent Saves matched independent export. Large single and partitioned cold medians fell to 90.80 and 118.55 ms. Save timing was mixed. Large TextBlock and marked storage economics, receipt locator conditions and wider recovery remain open under DW-066.</semanticate:record>
+  <semanticate:record>All nine prior endpoints and the fresh disposable authorial specimen bf013682-7309-436b-97e3-75cc3867d4bd on loopback 59204 returned HTTP 200. Activation supplied separately. Integration and main preserved.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-native-admission-i/review.md" revision="4047c71f7e009ec7729194ba136a25227c7a0a01"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-native-admission-i/benchmark.md" revision="4047c71f7e009ec7729194ba136a25227c7a0a01"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-native-admission-i/qualification-results.json" revision="4047c71f7e009ec7729194ba136a25227c7a0a01"/>
+  <semanticate:review-request id="FNA-Human-Review" status="pending">
+    <semanticate:scope>Review the direct restoration contract, scoped work reuse, evidence and economic limitations. Production adoption, migration, wider instrumentation, consolidation, retirement and CARDex acceptance remain outside this commission.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
