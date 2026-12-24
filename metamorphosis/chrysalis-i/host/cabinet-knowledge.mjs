@@ -127,8 +127,12 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
         }
         return foundation.readKnowledge(db => inspectSemanticRecord(foundation, db, kind, id, source));
       },
-      /** Return at most 100 literal matches per page. SQL only projects Entity
-       * summaries and optional contextual candidate details. It never consults passages, FTS, mention or relationship indexes. */
+      /** Return up to 100 Entity summaries or rank keys for one Cabinet read.
+       * CARDex supplies list options at the top level. ELW supplies canonical
+       * ordering inside its predicate, including for previously matched Linked
+       * Text targets. Reject mixed options before reading the Entity page.
+       * Wording and source evidence stay with the separate native reader. */
+      /* <site id="persistence.search-cabinet-entities" contributes="assertion:CabinetSavedLinkedWordingDiscovery assertion:BoundedRetrievalByDefault"/> */
       search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false, candidateDetails = false, canonical, status, orderBy, direction = 'asc', eligibleKind } = {}, kind = 'entities') {
         verifyCurrentStore();
         if (kind !== 'entities') return foundation.readKnowledge(db => discoverSemanticRecords(db, cabinet, kind, { term, limit, offset }));
@@ -137,10 +141,15 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
           !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean' || typeof candidateDetails !== 'boolean')
           throw Error('Invalid Knowledge page');
         if (canonical !== undefined) {
-          if (!canonical || deleted || offset || status !== undefined || orderBy !== undefined || direction !== 'asc' || eligibleKind !== undefined) throw Error('Invalid canonical Entity page');
-          const { field, match, after, rankOnly, consistency, orderBy, direction, consent, reassess } = canonical;
-          if (orderBy !== undefined && !['name', 'created'].includes(orderBy)) throw Error('Invalid canonical Entity order');
-          if (direction !== undefined && !['asc', 'desc'].includes(direction)) throw Error('Invalid canonical Entity direction');
+          if (!canonical || deleted || offset || status !== undefined || orderBy !== undefined ||
+              direction !== 'asc' || eligibleKind !== undefined)
+            throw Error('Invalid canonical Entity page');
+          const { field, match, after, rankOnly, consistency, consent, reassess,
+            orderBy: canonicalOrder, direction: canonicalDirection } = canonical;
+          if (canonicalOrder !== undefined && !['name', 'created'].includes(canonicalOrder))
+            throw Error('Invalid canonical Entity order');
+          if (canonicalDirection !== undefined && !['asc', 'desc'].includes(canonicalDirection))
+            throw Error('Invalid canonical Entity direction');
           const constraint = canonical.members;
           if (consent !== undefined && (consent !== true || !rankOnly || !Array.isArray(constraint) || constraint.length > 1))
             throw Error('Consent observation requires at most one exact member');
@@ -155,7 +164,8 @@ export function openCabinetKnowledge(root, { managed = false } = {}) {
             return historicalGuid(target.id);
           }))].sort();
           const result = foundation.readKnowledge(db => canonicalEntityPage(db, {
-            term, field, match, sort: orderBy ?? sort, direction, limit, members, after, connection, rankOnly, consistency, reassess,
+            term, field, match, sort: canonicalOrder ?? sort, direction: canonicalDirection,
+            limit, members, after, connection, rankOnly, consistency, reassess,
           }));
           return { ...result, rows: result.rows.map(row => ({ ...asRecord(row), matchingForms: row.forms })),
             ...(result.ranks && { ranks: result.ranks.map(rank => ({ ...rank, target: cabinetKnowledgeTarget(cabinet, 'entities', rank.id) })) }) };
