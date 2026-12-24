@@ -136,9 +136,11 @@ export function reconstruct(
   file: DocumentFile,
   unsaved: boolean,
   blockPropertiesEnabled = true,
+  // Only the experiment supplies this policy. Stock files retain source order.
+  enumerateGraph?: (file: DocumentFile) => DocumentFile,
 ): ResidentDocument {
   return {
-    ...admitDocumentImage(registry, file, unsaved, blockPropertiesEnabled),
+    ...admitDocumentImage(registry, enumerateGraph ? enumerateGraph(file) : file, unsaved, blockPropertiesEnabled, enumerateGraph),
     epoch: crypto.randomUUID(),
   };
 }
@@ -158,6 +160,8 @@ export function admitDocumentImage(
   file: DocumentFile,
   unsaved: boolean,
   blockPropertiesEnabled = true,
+  // Only the experiment supplies this policy. Stock files retain source order.
+  enumerateGraph?: (file: DocumentFile) => DocumentFile,
 ): AdmittedDocumentImage {
   const { owner } = file;
   const { blocks, edges, standoff, admittedPropertyIds, opaqueTypesByBlock } = decodeDocumentGraph(
@@ -227,13 +231,29 @@ export function admitDocumentImage(
         data: { ...block.data, text: editor.read() },
       };
     }
+  /** Carry explicit schema-2 values through the private graph route. The
+   * runtime also generates fallback ranks for older files and new handles.
+   * Those positions must never turn into graph facts. Look only at the
+   * touched headers and their own segments on a partial checkpoint. */
+  function captureMarks(properties: Parameters<typeof captureWireStandoff>[0], schema?: 1 | 2) {
+    const output = captureWireStandoff(properties, wireIdentity, schema);
+    if (!enumerateGraph || output.schema !== 2) return output;
+    for (const header of output.standoff) {
+      const handle = wireIdentity.headerHandles.get(header.id);
+      const prior = file.schema === 2 && handle !== undefined ? wireIdentity.headers.get(handle) : undefined;
+      if (prior?.order === undefined) delete header.order;
+      const explicit = new Set(prior?.segments.filter(s => s.order !== undefined).map(s => s.id));
+      for (const segment of header.segments) if (!explicit.has(segment.id)) delete segment.order;
+    }
+    return output;
+  }
   let fullCaptures=0;
   // Manual save boundary. Merge current membership, text and ranges into the
   // admitted wire records so authored IDs and opaque payload fields survive.
   // Full traversal and serialisation belong here, outside writer notification.
   function captureDocumentForSave() {
     fullCaptures++;
-    const semanticFile = captureWireStandoff(authority.semantics.properties(), wireIdentity);
+    const semanticFile = captureMarks(authority.semantics.properties());
     const siblingOrderByRole = new Map<string, Map<string, number> | null>();
     const members = new Map(runtime.members(owner).map((ref) => [ref.id, ref]));
     const relations = file.relations
@@ -254,10 +274,12 @@ export function admitDocumentImage(
      * relevant revision and rebuild Text Block payloads from the current editor. Semantic ownership and segments
      * were captured from the same owner revision above. */
     const currentBlocks = records.map(projectWireBlock);
+    if (enumerateGraph && relations.some(edge => !edge)) throw Error('Missing graph relation');
+    const image = { ...file, rev: authority.revision, blocks: currentBlocks, relations: relations as WireRelation[], ...semanticFile };
     return {
       bytes:
         JSON.stringify(
-          { ...file, rev: authority.revision, blocks: currentBlocks, relations, ...semanticFile },
+          enumerateGraph ? enumerateGraph(image) : image,
           null,
           2,
         ) + '\n',
@@ -338,7 +360,7 @@ export function admitDocumentImage(
       },
       membershipId:(id:string)=>wireMembershipByChild.get(id)?.id??wirePrefix+id,
       marks:(properties:Parameters<typeof captureWireStandoff>[0],schema:1|2)=>
-        captureWireStandoff(properties,wireIdentity,schema),
+        captureMarks(properties,schema),
     },
     standoffId(handle: number) {
       return wireIdentity.headers.get(handle)?.id ?? 'p' + handle;

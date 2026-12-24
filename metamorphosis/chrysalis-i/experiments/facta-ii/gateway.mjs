@@ -257,7 +257,7 @@ export function readSavedExtents(store,ticket,mark){
     if(!head)throw Error('Unavailable saved owner');
     const ids=store.prepare('SELECT segment_key FROM facta_standoff_index WHERE header_key=? LIMIT 1025').pluck().all(addressKey(mark));
     if(!ids.length)throw Error('Unavailable saved extents');
-    const records=store.readRecords(ids).sort((a,b)=>Number(field(a,'wireIndex'))-Number(field(b,'wireIndex')));
+    const records=store.readRecords(ids).sort((a,b)=>a.address.id<b.address.id?-1:a.address.id>b.address.id?1:0);
     if(records.length!==ids.length)throw Error('Incomplete extent records');
     const targetOf=row=>row.incidences.find(i=>i.role==='target').target.v;
     const keys=[...new Set(records.map(row=>addressKey(targetOf(row))))];

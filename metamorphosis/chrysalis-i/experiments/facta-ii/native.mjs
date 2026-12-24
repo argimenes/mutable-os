@@ -5,6 +5,7 @@
  * Glossary: ../../../ontology/glossary.md#concept-document, #concept-block,
  * #term-text-gap, #term-checkpoint.
  */
+import {enumerateGraph} from './enumeration.mjs';
 import {loadCheckpoint} from './admission.mjs';
 import { bindCheckpoint } from './checkpoint.mjs';
 import { checkpointProviders } from '../../application/checkpoint-route.mts';
@@ -13,25 +14,24 @@ import { createResolver } from '@metamorphosis/chrysalis-i1/application';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { qualifyEntityReference } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { factaAddress } from './store.mjs';
-import { digest, field, fromJSON, toJSON, makeRecord, incidence, string, integer } from './codec.mjs';
+import { digest, field, fromJSON, toJSON, makeRecord, incidence, string } from './codec.mjs';
 
 const wireValue = value=>fromJSON(value,true);
 const installedRegistry=mediaServices().registry;
 const recordWire = record=>toJSON(record.fields.wire);
-const ordering = records=>records.sort((a,b)=>Number(field(a,'wireIndex'))-Number(field(b,'wireIndex')));
 function orderedObject(keys,values){return Object.fromEntries(keys.map(key=>[key,values[key]]));}
 function fileKey(key){if(typeof key!=='string'||!key.length||key.length>512||key.includes('\0')||key.startsWith('/')||key.split('/').some(part=>part==='..'||!part))throw Error('Invalid virtual Document binding');return key;}
 const nativeAddress=(cabinet,kind,owner,id)=>factaAddress(cabinet,kind,id,owner);
 
-/** Split a checked native image by actual authored constituents. Wire ranks
- * preserve reconstruction order; text exists once in its TextBlock record. */
+/** Split a checked native image by actual authored constituents. No array position
+ * is a graph field; text exists once in its TextBlock record. */
 export function captureNativeRecords(cabinet,key,file,token,encoding='compact',priorText=new Map()){
   const owner=file.owner;
   const blockAddress=id=>nativeAddress(cabinet,'block',owner,id);
   const headerAddress=id=>nativeAddress(cabinet,'standoff-property',owner,id);
   const records=[];
   const blockGenerations=new Map();
-  for(const [index,block] of file.blocks.entries()){
+  for(const block of file.blocks){
     const {properties,...wire}=block;
     const data={...wire.data};
     const isText=installedRegistry.block(block.type).capabilities.includes('standoff.text');
@@ -44,33 +44,33 @@ export function captureNativeRecords(cabinet,key,file,token,encoding='compact',p
       for(const key of Object.keys(data))delete data[key];
     }
     const kind=block.id===file.root?'document-block':isText?'text-block':'block';
-    const fields={wire:wireValue({...wire,data}),wireKeys:wireValue(Object.keys(block)),dataKeys:wireValue(Object.keys(block.data)),wireIndex:integer(index)};
+    const fields={wire:wireValue({...wire,data}),wireKeys:wireValue(Object.keys(block)),dataKeys:wireValue(Object.keys(block.data))};
     if(isText){fields.text=string(text);blockGenerations.set(block.id,digest(text));}
     records.push(makeRecord(blockAddress(block.id),kind,fields));
-    for(const [rank,property] of properties.entries()){
+    for(const property of properties){
       records.push(makeRecord(nativeAddress(cabinet,'block-property',owner,JSON.stringify([block.id,property.id])),
-        'block-property',{wire:wireValue(property),wireIndex:integer(rank)},[incidence('owner','property','block',blockAddress(block.id))]));
+        'block-property',{wire:wireValue(property)},[incidence('owner','property','block',blockAddress(block.id))]));
     }
   }
-  for(const [index,edge] of file.relations.entries()){
+  for(const edge of file.relations){
     const {subject,object,...wire}=edge;
     records.push(makeRecord(nativeAddress(cabinet,'block-relation',owner,edge.id),'block-relation',
-      {wire:wireValue(wire),wireKeys:wireValue(Object.keys(edge)),wireIndex:integer(index)},[
+      {wire:wireValue(wire),wireKeys:wireValue(Object.keys(edge))},[
         incidence('subject','composition','subject',blockAddress(subject)),
         incidence('object','composition','object',nativeAddress(cabinet,'block',object.owner,object.id),edge.order),
       ]));
   }
-  for(const [index,property] of file.standoff.entries()){
+  for(const property of file.standoff){
     const {segments,...wire}=property;
     records.push(makeRecord(headerAddress(property.id),'standoff-property',
-      {wire:wireValue(wire),wireKeys:wireValue(Object.keys(property)),wireIndex:integer(index)}));
-    for(const [rank,segment] of segments.entries()){
+      {wire:wireValue(wire),wireKeys:wireValue(Object.keys(property))}));
+    for(const segment of segments){
       const {anchor,block,...segmentWire}=segment;
       const generation=blockGenerations.get(block)??priorText.get(block);
       if(!generation)throw Error('Missing exact native target generation');
       records.push(makeRecord(nativeAddress(cabinet,'standoff-segment',owner,JSON.stringify([property.id,segment.id])),
         'standoff-segment',{wire:wireValue(segmentWire),wireKeys:wireValue(Object.keys(segment)),anchor:wireValue(anchor),
-          wireIndex:integer(rank),generation:string(generation)},[
+          generation:string(generation)},[
           incidence('header','segment','header',headerAddress(property.id)),
           incidence('target','segment','target',blockAddress(block)),
         ]));
@@ -84,11 +84,11 @@ export function captureNativeRecords(cabinet,key,file,token,encoding='compact',p
 }
 
 /** Reconstruct the native owner image from its canonical graph only. Original
- * wire object key and array order are retained for conditional read-back. */
+ * object fields and explicit order values survive canonical enumeration. */
 export function reconstructNative(records){
   const binding=records.find(r=>r.kind==='document-binding');
   if(!binding)throw Error('Missing Document binding');
-  const kinds=kind=>ordering(records.filter(r=>r.kind===kind));
+  const kinds=kind=>records.filter(r=>r.kind===kind);
   const linked=(record,role)=>record.incidences.find(i=>i.role===role)?.target.v;
   const properties=new Map();
   for(const row of kinds('block-property')){
@@ -97,7 +97,7 @@ export function reconstructNative(records){
     properties.get(id).push(recordWire(row));
   }
   const bindings=new Map(kinds('source-binding').map(row=>[linked(row,'receiving').id,recordWire(row)]));
-  const blocks=ordering(records.filter(r=>['document-block','text-block','block'].includes(r.kind))).map(row=>{
+  const blocks=records.filter(r=>['document-block','text-block','block'].includes(r.kind)).map(row=>{
     const base=recordWire(row),data={...(bindings.get(row.address.id)??base.data)};
     if(row.fields.text)data.text=field(row,'text');
     return orderedObject(toJSON(row.fields.wireKeys),{...base,data:orderedObject(toJSON(row.fields.dataKeys),data),properties:properties.get(row.address.id)??[]});
@@ -115,7 +115,7 @@ export function reconstructNative(records){
   const standoff=kinds('standoff-property').map(row=>orderedObject(toJSON(row.fields.wireKeys),{
     ...recordWire(row),segments:segments.get(row.address.id)??[],
   }));
-  return orderedObject(toJSON(binding.fields.wireKeys),{...recordWire(binding),blocks,relations,standoff});
+  return enumerateGraph(orderedObject(toJSON(binding.fields.wireKeys),{...recordWire(binding),blocks,relations,standoff}));
 }
 /** Private graph binding. Full bytes are for explicit export. Resolver
  * acquisition borrows a detached typed snapshot for one admission only. */
@@ -147,7 +147,7 @@ export function factaNativeStorage(store,actor){
   };
   checkpointProviders.set(storage,Object.assign((resident,key,snapshot)=>{
     return bindCheckpoint({store,actor,resident,key,snapshot,binding});
-  },{requireLive:store.live,async load(key){return loadCheckpoint(store,fileKey(key),installedRegistry)}}));
+  },{requireLive:store.live,enumerate:enumerateGraph,async load(key){return loadCheckpoint(store,fileKey(key),installedRegistry)}}));
   return storage;
 }
 export function createFactaNativeResolver(store,actor){

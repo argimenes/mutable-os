@@ -57,7 +57,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
   const db = new Database(join(root, 'facta.db'), { fileMustExist: !create });
   if (create) {
     db.exec(economySchema(profile));
-    db.prepare('INSERT INTO facta_meta VALUES (1,?,3,0)').run(cabinetId);
+    db.prepare('INSERT INTO facta_meta VALUES (1,?,4,0)').run(cabinetId);
   }
   try {
     const tables = db.prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'").pluck().all();
@@ -71,7 +71,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     if(expectedTables.some(name=>!tables.includes(name))||tables.some(name=>!expectedTables.includes(name)&&!extensionTables.includes(name)))
       throw Error('Refused non-Facta canonical tables');
     const meta = db.prepare('SELECT * FROM facta_meta WHERE singleton=1').get();
-    if (!meta || meta.format_version !== 3 || !isUUID(meta.cabinet_id)) throw Error('Checkpoint I requires fresh format 3 metadata');
+    if (!meta || meta.format_version !== 4 || !isUUID(meta.cabinet_id)) throw Error('Economy II requires fresh format 4 metadata');
     cabinetId = meta.cabinet_id;
   } catch (cause) { db.close(); throw cause; }
   db.pragma('foreign_keys = ON');

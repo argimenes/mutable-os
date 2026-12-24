@@ -14,7 +14,12 @@ export const profiles=Object.freeze({
   addresses:{addresses:true,receipts:false,records:false},
   receipts:{addresses:false,receipts:true,records:false},
   records:{addresses:false,receipts:false,records:true},
-  combined:{addresses:true,receipts:true,records:true},
+  // Disposable diagnostic stages. All use the same format-4 logical graph.
+  orders:{addresses:true,receipts:true,records:true},
+  values:{addresses:true,receipts:true,records:true,values:true},
+  policy:{addresses:true,receipts:true,records:true,values:true,policy:true},
+  compact:{addresses:true,receipts:true,records:true,values:true,policy:true,compact:true},
+  combined:{addresses:true,receipts:true,records:true,values:true,policy:true,compact:true,commitKey:true},
 });
 const compactIncidences=`
 -- Exact tokens are indexed once, including missing/foreign targets and typed
@@ -52,14 +57,14 @@ CREATE VIEW facta_incidence_index AS
 export function economySchema(profile){
   const flags=profiles[profile];
   if(!flags)throw Error('Unknown Economy I profile');
-  let sql=original.replace('CHECK(format_version = 1)','CHECK(format_version = 3)');
+  let sql=original.replace('CHECK(format_version = 1)','CHECK(format_version = 4)');
   if(flags.records)sql=sql.replace('sexp TEXT NOT NULL CHECK(length(sexp) > 0)','sexp ANY NOT NULL CHECK(length(sexp) > 0)');
   if(flags.receipts)sql=sql.replace('request_sexp TEXT NOT NULL','request_sexp ANY NOT NULL').replace('result_sexp TEXT NOT NULL','result_sexp ANY NOT NULL,\n  result_digest TEXT NOT NULL CHECK(length(result_digest)=64)');
   if(flags.addresses)sql=sql.replace(/CREATE TABLE facta_incidence_index \([\s\S]*?CREATE INDEX facta_incidence_forward[^;]*;/,compactIncidences);
   return sql.replace('COMMIT;',`CREATE UNIQUE INDEX facta_native_binding ON facta_node_index(label) WHERE record_kind='document-binding';
   CREATE TABLE facta_format (
     singleton INTEGER PRIMARY KEY CHECK(singleton=1),
-    profile TEXT NOT NULL CHECK(profile IN ('trace','addresses','receipts','records','combined')),
+    profile TEXT NOT NULL CHECK(profile IN ('trace','addresses','receipts','records','orders','values','policy','compact','combined')),
     codec TEXT NOT NULL CHECK(codec='utf8-deflate-raw-sha256@1')
   ) STRICT;
   INSERT INTO facta_format VALUES (1,'${profile}','utf8-deflate-raw-sha256@1');

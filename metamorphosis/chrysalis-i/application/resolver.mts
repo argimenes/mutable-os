@@ -333,7 +333,7 @@ export function createResolver({
     try {
       slot.fidelity = seed ? undefined : describeFidelity?.(file);
       const started = snapshot && performance.now();
-      resident = reconstructResidentDocument(registry, file, !!seed, blockProperties);
+      resident = reconstructResidentDocument(registry, file, !!seed, blockProperties, graphProvider?.enumerate);
       if (snapshot) {
         snapshot.trace.residentMs = performance.now() - started!;
         snapshot.trace.residents++;

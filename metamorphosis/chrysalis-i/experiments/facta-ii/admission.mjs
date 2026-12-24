@@ -112,18 +112,18 @@ function endpoint(record, role, family, namespace = 'block', source) {
   );
   return target.id;
 }
-/** Keep ranks sparse after deletion, while requiring uniqueness within
- * each independent authored array. A child group must be consumed once. */
-function append(groups, id, rank, value) {
+/** Group by exact local identity within one checked owner. The resolver
+ * enumerates each completed collection only after topology validation. */
+function append(groups, id, value) {
   if (!groups.has(id)) groups.set(id, new Map());
   const group = groups.get(id);
-  check(!group.has(rank), 'duplicate rank');
-  group.set(rank, value);
+  check(!group.has(value.id), 'duplicate member identity');
+  group.set(value.id, value);
 }
 function take(groups, id) {
   const rows = groups.get(id);
   groups.delete(id);
-  return rows ? [...rows].sort(([a], [b]) => a - b).map(([, value]) => value) : [];
+  return rows ? [...rows.values()] : [];
 }
 /** Join authenticated constituents once into the native template. Prove
  * each redundant address/slot against its owning incidence, including fields
@@ -149,12 +149,9 @@ function joinOwner(proofs, binding, registry) {
     const wire = r === binding ? descriptor : nativeValue(fields.wire);
     // Transient joined header reused by basis.update without a second conversion.
     proof.wire = wire;
-    const rank = kind === 'source-binding' || r === binding ? null : toJSON(fields.wireIndex);
-    if (rank !== null)
-      check(Number.isSafeInteger(rank) && rank >= 0 && fields.wireIndex.t === 'integer', 'rank');
     const keys = fields.wireKeys && nativeValue(fields.wireKeys);
     const shape = (edges, extra = []) => {
-      const names = ['wire', ...extra, ...(rank === null ? [] : ['wireIndex'])];
+      const names = ['wire', ...extra];
       check(
         fields.wire.t === 'ordered-map' &&
           r.incidences.length === edges &&
@@ -180,7 +177,7 @@ function joinOwner(proofs, binding, registry) {
       shape(1);
       const parent = endpoint(r, 'block', 'property');
       check(id === JSON.stringify([parent, wire.id]), 'property address');
-      append(properties, parent, rank, wire);
+      append(properties, parent, wire);
     } else if (kind === 'standoff-segment') {
       shape(2, ['anchor', 'generation', 'wireKeys']);
       const parent = endpoint(r, 'header', 'segment', 'standoff-property'),
@@ -194,7 +191,6 @@ function joinOwner(proofs, binding, registry) {
       append(
         segments,
         parent,
-        rank,
         ordered(keys, { ...wire, block, anchor: nativeValue(fields.anchor) }),
       );
     } else {
@@ -211,13 +207,12 @@ function joinOwner(proofs, binding, registry) {
         append(
           groups,
           'relations',
-          rank,
           ordered(keys, { ...wire, subject, object: { owner, id: object } }),
         );
       } else if (kind === 'standoff-property') {
         shape(0, ['wireKeys']);
         check(!('segments' in wire), 'nested segments');
-        headers.push({ wire, keys, rank });
+        headers.push({ wire, keys });
       } else {
         const text = registry.block(wire.type).capabilities.includes('standoff.text');
         check(
@@ -226,11 +221,11 @@ function joinOwner(proofs, binding, registry) {
           'block kind',
         );
         shape(0, ['dataKeys', 'wireKeys', ...(text ? ['text'] : [])]);
-        blocks.push({ wire, keys, rank, fields, text });
+        blocks.push({ wire, keys, fields, text });
       }
     }
   }
-  for (const { wire, keys, rank, fields, text } of blocks) {
+  for (const { wire, keys, fields, text } of blocks) {
     const id = wire.id,
       source = sources.get(id);
     check(
@@ -245,10 +240,10 @@ function joinOwner(proofs, binding, registry) {
       values.text = fields.text.v;
     }
     const data = ordered(nativeValue(fields.dataKeys), values);
-    append(groups, 'blocks', rank, ordered(keys, { ...wire, data, properties: take(properties, id) }));
+    append(groups, 'blocks', ordered(keys, { ...wire, data, properties: take(properties, id) }));
   }
-  for (const { wire, keys, rank } of headers)
-    append(groups, 'standoff', rank, ordered(keys, { ...wire, segments: take(segments, wire.id) }));
+  for (const { wire, keys } of headers)
+    append(groups, 'standoff', ordered(keys, { ...wire, segments: take(segments, wire.id) }));
   check(!properties.size && !segments.size && !sources.size, 'orphan member');
   check(
     !['blocks', 'relations', 'standoff'].some((k) => Object.hasOwn(descriptor, k)),

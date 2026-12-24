@@ -37,16 +37,14 @@ function projectionGroup(record) {
 }
 
 /** Compact retained metadata for the active epoch. No complete text or
- * payload is held here. Stable wire ranks survive deletion and history
- * replay. The reverse target index finds even withdrawn local marks. */
+ * payload is held here. The reverse target index finds even withdrawn local marks. */
 function createBasis() {
   // Active group -> canonical key -> {kind,address,revision,hash,target?}.
   // The revision guards replacement. The body hash excludes attribution.
   const groups = new Map();
-  // Rank reservations survive Undo until eviction. Text hashes and reverse
+  // Text hashes and reverse
   // memberships cover only active records of this confirmed owner.
-  const ranks = new Map(),
-    texts = new Map(),
+  const texts = new Map(),
     targets = new Map(),
     headers = new Set();
   // References cannot be rewritten by withdrawing an endpoint. Document
@@ -55,8 +53,7 @@ function createBasis() {
     explicit = new Set();
   let count = 0,
     token = null,
-    schema,
-    nextRank = 0;
+    schema;
   /** Replace one confirmed group and its exact reverse memberships.
    * Cold installation and durable acknowledgement are the only callers. */
   function update(name, rows, trace) {
@@ -93,7 +90,9 @@ function createBasis() {
       if (kind === 'standoff-property') {
         headers.add(id);
         const header = wire ?? toJSON(record.fields.wire);
-        if (header.owner?.kind === 'document' && typeof header.order === 'number') explicit.add(id);
+        // Explicit Document ownership alone requires schema 2. Graph capture
+        // no longer manufactures array positions as compatibility ranks.
+        if (header.owner?.kind === 'document') explicit.add(id);
       }
       if (kind === 'block-relation' && (wire ?? toJSON(record.fields.wire)).kind === 'reference') {
         references.add(endpoint(record, 'object'));
@@ -102,13 +101,6 @@ function createBasis() {
       if (kind === 'document-binding') {
         token = field(record, 'token');
         schema = (wire ?? toJSON(record.fields.wire)).schema;
-      }
-      if (
-        ['block', 'document-block', 'text-block', 'block-relation', 'standoff-property'].includes(kind)
-      ) {
-        const rank = Number(field(record, 'wireIndex'));
-        ranks.set(name, rank);
-        nextRank = Math.max(nextRank, rank + 1);
       }
       current.set(key, item);
     }
@@ -131,11 +123,6 @@ function createBasis() {
     },
     get schema() {
       return schema;
-    },
-    rank(name, admission) {
-      // Keep generated positions disjoint from the bounded initial batch.
-      if (!ranks.has(name)) ranks.set(name, admission === undefined ? nextRank++ : 1024 + admission);
-      return ranks.get(name);
     },
   };
 }
@@ -160,17 +147,7 @@ function projectAffected({ resident, basis, pending, trace }) {
   const touched = new Set(),
     handles = new Set(pending.headers.keys());
   const siblings = new Set(),
-    orders = new Map(),
-    generatedRanks = new Map();
-  // Generated relation array order follows child first admission, even if
-  // the author changes sibling position before the first Save of that child.
-  for (const id of pending.targets.keys()) {
-    const rank = pending.admissionRank?.(id);
-    if (rank !== undefined) {
-      generatedRanks.set(group('block', id), rank);
-      generatedRanks.set(group('edge', view.membershipId(id)), rank);
-    }
-  }
+    orders = new Map();
   for (const segment of pending.segments.keys()) {
     const hit = authority.semantics.segment(segment);
     if (hit) handles.add(hit.header.id);
@@ -247,7 +224,7 @@ function projectAffected({ resident, basis, pending, trace }) {
   // wire codec would. Never pass a mutable runtime view to the queue.
   const snapshot = JSON.stringify(file);
   trace.snapshotBytes = Buffer.byteLength(snapshot);
-  return { file: JSON.parse(snapshot), touched, generatedRanks };
+  return { file: JSON.parse(snapshot), touched };
 }
 
 /** Encode the immutable invocation and compute its delta relative to the
@@ -268,11 +245,6 @@ function prepareChanges({ store, key, basis, capture }) {
     throw Error('Initial graph projection differs from approved wire');
   for (const row of rows) {
     const name = projectionGroup(row);
-    if (
-      !capture.initial &&
-      ['block', 'document-block', 'text-block', 'block-relation', 'standoff-property'].includes(row.kind)
-    )
-      row.fields.wireIndex = integer(basis.rank(name, capture.generatedRanks.get(name)));
     if (!groups.has(name)) groups.set(name, []);
     groups.get(name).push(row);
   }

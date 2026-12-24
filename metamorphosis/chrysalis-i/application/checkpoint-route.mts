@@ -2,6 +2,7 @@
  * ambient default or substitute for the checked-file route.
  * Glossary: ../../ontology/glossary.md#term-checkpoint, #term-epoch.
  */
+import type { DocumentFile } from './wire.mts';
 import type { ResidentDocument } from './document.mts';
 /** Resolver borrows this private snapshot until binding, never as a file
  * observation. Provider-owned proof material remains opaque to the resolver. */
@@ -31,6 +32,8 @@ export const checkpointProviders = new WeakMap<
   }) & {
     /** Refuse new acquisitions even when a retired Cabinet still has a resident. */
     requireLive(): void;
+    /** Canonical graph enumeration, never applied to an external file. */
+    enumerate(file: DocumentFile): DocumentFile;
     /** Resolve a single binding inside a coherent SQLite read snapshot. */
     load(key: string): Promise<CheckpointSource | undefined>;
   }
