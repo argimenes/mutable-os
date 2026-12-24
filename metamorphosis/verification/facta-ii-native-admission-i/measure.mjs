@@ -209,7 +209,7 @@ try {
         ]);
         storage = factaNativeStorage(store, author);
       }
-      if (shape.knowledge) {
+      if (shape.knowledge && store) {
         const grant = store.roleGrant('knowledge', author);
         store.write(
           grant,
