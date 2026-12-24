@@ -1,0 +1,6 @@
+{
+ "compatible":["blocks","relations","headers","properties","edge","text","chronology","role","export","file","unique","overlap-distinct","conditional","cycle","design"],
+ "conflict":["segments","duplicate-time","redundant","no-purpose","range-loss","role-loss","source-loss","scan","reject-ordinal","conflict-gap"],
+ "unknown":["missing","render","numeric"],
+ "challenges":["owner","generation","candidate","authority","contract","phase","evidence","revision","reviewer","tamper","exception","malformed"]
+}
