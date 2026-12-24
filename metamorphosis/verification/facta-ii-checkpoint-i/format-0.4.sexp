@@ -1,0 +1,23 @@
+; Glossary: ../../ontology/glossary.md#term-checkpoint, #term-owner
+; Documentary correspondence only. See evidence/format-3.sql for actual DDL.
+(checkpoint-profile "0.4"
+ (cabinet (format 3) (physical combined) (codec utf8-deflate-raw-sha256@1)
+          (legacy refuse) (migration absent))
+ (authority (native cabinet owner epoch binding actor participation)
+            (separate knowledge arrangement inquiry))
+ (canonical record-v1 (address cabinet namespace owner local-id)
+    (verification sha256-decoded-expression exact-key exact-revision))
+ (binding (unique-exact label) (generation opaque-uuid) (recordCount includes-binding)
+          (wire authored-envelope) (wireKeys original-order) (encoding pretty2-newline))
+ (group block block-property source-binding)
+ (group standoff-property standoff-segment)
+ (group block-relation)
+ (segment (target accepted-block) (generation sha256-text) (anchor scalar-gaps))
+ (conditional (expected acknowledged-generation-or-absence) (affected expected-revision-or-absence))
+ (receipt (original operation actor origin request)
+          (checkpoint key owner epoch sequence revision expected generation)
+          (result commit-revision installed-record-revisions generation))
+ (atomic canonical required-projections coverage-head receipt)
+ (secondary synchronous-fts stale-if-failed)
+ (full creation cold-restore explicit-verification export)
+ (limits (batch-changes 1024) (decoded-cell-bytes 16777216)))

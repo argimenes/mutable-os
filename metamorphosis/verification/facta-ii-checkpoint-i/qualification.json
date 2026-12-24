@@ -1,0 +1,56 @@
+{
+  "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+  "revision": "9a64a5373671c257a52bb7c962834ebc91b99a78",
+  "route": "chrysalis-i/application/resolver.mts:350 -> experiments/facta-ii/checkpoint.mjs:413,152,333 -> store.mjs:418 -> checkpoint.mjs:384",
+  "cases": {
+    "W01": {
+      "file": "qualification.tap",
+      "sha256": "cff3608562e8516cfa28c3ccf4a2dd8bda0565da7bb10de03879d7a3dffbbff1",
+      "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+      "locator": "evidence/qualification.tap / 1 and canonical exports in native-final.json",
+      "result": "passed"
+    },
+    "W02": {
+      "file": "qualification.tap",
+      "sha256": "cff3608562e8516cfa28c3ccf4a2dd8bda0565da7bb10de03879d7a3dffbbff1",
+      "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+      "locator": "evidence/qualification.tap / 2, 10, 13, 15",
+      "result": "passed"
+    },
+    "W03": {
+      "file": "qualification.tap",
+      "sha256": "cff3608562e8516cfa28c3ccf4a2dd8bda0565da7bb10de03879d7a3dffbbff1",
+      "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+      "locator": "evidence/qualification.tap / 3\u20135 and 8",
+      "result": "passed"
+    },
+    "W04": {
+      "file": "qualification.tap",
+      "sha256": "cff3608562e8516cfa28c3ccf4a2dd8bda0565da7bb10de03879d7a3dffbbff1",
+      "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+      "locator": "evidence/qualification.tap / 6, 9, 12, 15",
+      "result": "passed"
+    },
+    "W05": {
+      "file": "file-provider.tap",
+      "sha256": "e5353327d37f4a178fa98da88ed0ad3695bdccc41c32acb714151e6574dd249a",
+      "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+      "locator": "evidence/file-provider.tap / 1\u20132 plus qualification.tap 11, 14\u201317",
+      "result": "passed"
+    },
+    "W06": {
+      "file": "mounted.log",
+      "sha256": "e1ce7b1b8d778a6ad91a92b202c92459eb55afce0b5e765efdc0da56d63b04fe",
+      "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+      "locator": "evidence/mounted.log / actual stock Mentions/Documents plus qualification.tap 7 and 16",
+      "result": "passed"
+    },
+    "B01": {
+      "file": "native-final.json",
+      "sha256": "82c4e2df592d51d50dc8c9a56c4d71db9c3a8f6ae85d7a53d227ebaf89bf8aa1",
+      "executable": "373d7a3a369ae0ee39b412e36c11d9d569b51434",
+      "locator": "evidence/native-final.json / 9 runs, 140 real subsequent captures",
+      "result": "passed"
+    }
+  }
+}
