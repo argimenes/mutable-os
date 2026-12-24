@@ -1,0 +1,132 @@
+(node:26198) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:26202) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ELW Name and Linked Text ranks keep canonical ordering separate from CARDex options
+ok 1 - ELW Name and Linked Text ranks keep canonical ordering separate from CARDex options
+  ---
+  duration_ms: 207.985333
+  ...
+# Subtest: native All status, exact eligible kind and unknown date ordering share the recorded predicate
+not ok 2 - native All status, exact eligible kind and unknown date ordering share the recorded predicate
+  ---
+  duration_ms: 3.669583
+  location: '/Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: 'Another Vault establishment is in progress; retry'
+  code: 'unavailable'
+  stack: |-
+    authorityError (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:23:24)
+    openCabinetKnowledge (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:552:11)
+    cabinet (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:16:17)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:51:35)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Trait shared Subject and distinct attributed statement preserve independently meaningful identities
+not ok 3 - Trait shared Subject and distinct attributed statement preserve independently meaningful identities
+  ---
+  duration_ms: 1.147916
+  location: '/Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:69:1'
+  failureType: 'testCodeFailure'
+  error: 'Another Vault establishment is in progress; retry'
+  code: 'unavailable'
+  stack: |-
+    authorityError (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:23:24)
+    openCabinetKnowledge (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:552:11)
+    cabinet (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:16:17)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:70:29)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: binary Relationship receipt, multiplicity and endpoint admission preserve exact edge
+not ok 4 - binary Relationship receipt, multiplicity and endpoint admission preserve exact edge
+  ---
+  duration_ms: 0.631
+  location: '/Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:93:1'
+  failureType: 'testCodeFailure'
+  error: 'Another Vault establishment is in progress; retry'
+  code: 'unavailable'
+  stack: |-
+    authorityError (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:23:24)
+    openCabinetKnowledge (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:552:11)
+    cabinet (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:16:17)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:94:35)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: recorded-year overlap uses actual Time and documentary evidence survives unavailable source
+not ok 5 - recorded-year overlap uses actual Time and documentary evidence survives unavailable source
+  ---
+  duration_ms: 0.531833
+  location: '/Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:131:1'
+  failureType: 'testCodeFailure'
+  error: 'Another Vault establishment is in progress; retry'
+  code: 'unavailable'
+  stack: |-
+    authorityError (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:23:24)
+    openCabinetKnowledge (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:552:11)
+    cabinet (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:16:17)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/cardex-entity-nexus.test.mjs:132:29)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: Relationship ticket admits only binary authoring through the Cabinet service
+ok 6 - Relationship ticket admits only binary authoring through the Cabinet service
+  ---
+  duration_ms: 583.096417
+  ...
+# (node:26203) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"beforeDatabase":"1:97","afterDatabase":"1:109","actualNativeGeneration":"generation-1"}
+# Subtest: native index publication does not invalidate an unchanged canonical Entity observation
+ok 7 - native index publication does not invalidate an unchanged canonical Entity observation
+  ---
+  duration_ms: 167.816791
+  ...
+# Subtest: observed-zero creation is admitted under the same write reservation and immutable receipt
+not ok 8 - observed-zero creation is admitted under the same write reservation and immutable receipt
+  ---
+  duration_ms: 404.553708
+  location: '/Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/semantic-invalidation.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: 'Another Vault establishment is in progress; retry'
+  code: 'unavailable'
+  stack: |-
+    authorityError (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:23:24)
+    openCabinetKnowledge (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:552:11)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-elw-cabinet-search-fix/metamorphosis/chrysalis-i/test/semantic-invalidation.test.mjs:118:44)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: Entity revision migration is additive and covers returned fields and alias eligibility
+ok 9 - Entity revision migration is additive and covers returned fields and alias eligibility
+  ---
+  duration_ms: 195.014834
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 4
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1475.699709

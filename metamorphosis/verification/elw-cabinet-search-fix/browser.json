@@ -1,0 +1,31 @@
+{
+  "revision": "7b163a0e7da811a6eb781a5504628757e35ba7db",
+  "chrome": "159.0.8154.113",
+  "errors": [],
+  "results": [
+    {
+      "field": "Linked Text",
+      "term": "Andrea",
+      "expected": "Andrea del Verrocchio",
+      "coverage": "1 matching Entity · 1 matching saved range"
+    },
+    {
+      "field": "Linked Text",
+      "term": "Leonardo",
+      "expected": "Leonardo da Vinci",
+      "coverage": "1 matching Entity · 1 matching saved range"
+    },
+    {
+      "field": "Name",
+      "term": "Leonardo",
+      "expected": "Leonardo da Vinci",
+      "coverage": "1 matching entity found in the Cabinet"
+    },
+    {
+      "field": "Name",
+      "term": "Andrea",
+      "expected": "Andrea del Verrocchio",
+      "coverage": "1 matching entity found in the Cabinet"
+    }
+  ]
+}
