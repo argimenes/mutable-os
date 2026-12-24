@@ -144,10 +144,22 @@ export function executeQuery(store,ticket,source,{explain=false}={}){
     const keys=matches.slice(0,compiled.limit).map(r=>r.key);
     const json=JSON.stringify(keys);
     const nodes=store.prepare('SELECT n.* FROM json_each(?) p JOIN facta_node_index n ON n.record_key=p.value ORDER BY p.key').all(json);
-    const incidences=store.prepare(`WITH ranked AS (SELECT i.*,n.label AS target_label,n.state AS target_state,
-      row_number() OVER (PARTITION BY i.record_key ORDER BY i.family,i.role_key,i.authored_order,i.incidence_key) AS rank
-      FROM json_each(?) p JOIN facta_incidence_index i ON i.record_key=p.value LEFT JOIN facta_node_index n ON n.record_key=i.target_key)
-      SELECT * FROM ranked WHERE rank<=17 ORDER BY record_key,rank`).all(json);
+    // Resolve roles only for the selected page. Joining the full node
+    // view on the nullable side made SQLite materialise every current
+    // record for even a single Claim. The target ID already selects its
+    // current label directly. Keep missing targets through the left join.
+    const contextSql=`WITH ranked AS (
+      SELECT p.value AS record_key,i.incidence_key,i.family,i.role_key,t.token AS target_key,
+        i.authored_order,i.source_revision,n.label AS target_label,n.state AS target_state,
+        row_number() OVER (PARTITION BY p.value ORDER BY i.family,i.role_key,i.authored_order,i.incidence_key) AS rank
+      FROM json_each(?) p
+      CROSS JOIN facta_address_token r ON r.token=p.value
+      CROSS JOIN facta_incidence_compact i ON i.record_id=r.id
+      CROSS JOIN facta_address_token t ON t.id=i.target_id
+      LEFT JOIN facta_current n ON n.physical_id=i.target_id)
+      SELECT * FROM ranked WHERE rank<=17 ORDER BY record_key,rank`;
+    const incidences=store.prepare(contextSql).all(json);
+    const contextPlan=explain?store.prepare('EXPLAIN QUERY PLAN '+contextSql).all(json):undefined;
     const byKey=new Map(nodes.map(row=>[row.record_key,{...row,roles:[]}]));
     for(const role of incidences){
       const target=byKey.get(role.record_key);
@@ -155,7 +167,7 @@ export function executeQuery(store,ticket,source,{explain=false}={}){
     }
     const next=matches.length>compiled.limit?Buffer.from(JSON.stringify({signature:compiled.signature,key:keys.at(-1)})).toString('base64url'):undefined;
     const stale=compiled.usesFts&&store.prepare("SELECT 1 FROM facta_coverage_index WHERE projection_key='text' AND state<>'current' LIMIT 1").get();
-    return {rows:[...byKey.values()],next,complete:!next,coverage:stale?'partial':'current',readUnits:{candidatePages:1,nodeBatches:1,incidenceBatches:1},plan};
+    return {rows:[...byKey.values()],next,complete:!next,coverage:stale?'partial':'current',readUnits:{candidatePages:1,nodeBatches:1,incidenceBatches:1},plan,contextPlan};
   })();
 }
 export function queryText(predicates,limit=12,after){

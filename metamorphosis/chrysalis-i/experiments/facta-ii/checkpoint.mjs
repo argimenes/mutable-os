@@ -323,7 +323,7 @@ export function bindCheckpoint({ store, actor, resident, key, snapshot, binding 
     active = true;
 
   /** Verify the installed binding inside the same reservation as the rows.
-   * Recovery never issues a new mutation for an lost response. */
+   * Recovery never issues a new mutation for a lost response. */
   function installCapture(capture) {
     const { trace, operationId, generation, revision, acknowledge } = capture;
     trace.queueMs = performance.now() - capture.queued;

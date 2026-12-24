@@ -117,50 +117,53 @@ try {
   output.kinds = kinds();
   s.close();
   s = openFactaCabinet(dir);
-  const early = samples(),
-    deep = samples();
-  let cursor = 0,
-    count = 0,
-    last;
-  const before = s.revision();
-  // Only the candidate needs one traversal to check every logical result.
-  // Economy II jumps straight to its numeric last page for the timed comparison.
-  if (!old) {
-    do {
-      last = cursor;
-      const page = sourcePage(s, target, cursor);
-      for (const row of page.rows) {
-        assert.equal(row.property, id('73', count));
-        assert.equal(row.document, id('72', Math.floor(count / 500)));
-        assert.equal(row.startGap, 2 * (count % 500));
-        assert.equal(row.endGap, row.startGap + 1);
-        count++;
-      }
-      cursor = page.next;
-    } while (cursor !== null);
-    assert.equal(count, 25000);
-    output.visited = count;
-  } else last = 833;
-  for (let i = 0; i < 3; i++) {
-    const first = await time(early, () => sourcePage(s, target, 0));
-    const end = await time(deep, () => sourcePage(s, target, last));
-    assert.equal(first.rows[0].property, id('73', 0));
-    assert.equal(end.rows.length, 10);
-    assert.equal(end.next, null);
-    assert.equal(end.rows.at(-1).property, id('73', 24999));
-    assert.equal(end.rows.at(-1).startGap, 998);
+  const inquiryOnly = process.argv[3] === 'inquiry';
+  if (!inquiryOnly) {
+    const early = samples(),
+      deep = samples();
+    let cursor = 0,
+      count = 0,
+      last;
+    const before = s.revision();
+    // Only the candidate needs one traversal to check every logical result.
+    // Economy II jumps straight to its numeric last page for the timed comparison.
+    if (!old) {
+      do {
+        last = cursor;
+        const page = sourcePage(s, target, cursor);
+        for (const row of page.rows) {
+          assert.equal(row.property, id('73', count));
+          assert.equal(row.document, id('72', Math.floor(count / 500)));
+          assert.equal(row.startGap, 2 * (count % 500));
+          assert.equal(row.endGap, row.startGap + 1);
+          count++;
+        }
+        cursor = page.next;
+      } while (cursor !== null);
+      assert.equal(count, 25000);
+      output.visited = count;
+    } else last = 833;
+    for (let i = 0; i < 3; i++) {
+      const first = await time(early, () => sourcePage(s, target, 0));
+      const end = await time(deep, () => sourcePage(s, target, last));
+      assert.equal(first.rows[0].property, id('73', 0));
+      assert.equal(end.rows.length, 10);
+      assert.equal(end.next, null);
+      assert.equal(end.rows.at(-1).property, id('73', 24999));
+      assert.equal(end.rows.at(-1).startGap, 998);
+    }
+    assert.equal(before, s.revision());
+    const sql = sourceHeaderSql(s);
+    output.pages = {
+      early,
+      deep,
+      sql,
+      plan: s
+        .prepare('EXPLAIN QUERY PLAN ' + sql)
+        .all(addressKey(target), old ? 24990 : last.key)
+        .map((r) => r.detail),
+    };
   }
-  assert.equal(before, s.revision());
-  const sql = sourceHeaderSql(s);
-  output.pages = {
-    early,
-    deep,
-    sql,
-    plan: s
-      .prepare('EXPLAIN QUERY PLAN ' + sql)
-      .all(addressKey(target), old ? 24990 : last.key)
-      .map((r) => r.detail),
-  };
   const grant = s.roleGrant('knowledge', actor),
     reader = s.roleGrant('reader', actor);
   const others = [1, 2].map((n) => factaAddress(cabinetId, 'entity', id('76', n)));
@@ -195,62 +198,70 @@ try {
       [97, 98, 99].map((n) => id('75', n)),
     );
   }
-  output.query.plan = executeQuery(s, reader, query, { explain: true }).plan;
-  const seed = newDocument(id('78', 1), 'a'.repeat(4096));
-  for (let i = 1; i < 16; i++) {
-    const block = 'block-' + i;
-    seed.blocks.push(makeBlock(block, 'core/text@1', { text: 'a'.repeat(4096) }));
-    seed.relations.push(relation('m' + i, 'owned', 'content', seed.root, seed.owner, block, i));
+  const diagnostic = executeQuery(s, reader, query, { explain: true });
+  output.query.plan = diagnostic.plan;
+  if (diagnostic.contextPlan) {
+    output.query.context = diagnostic.contextPlan.map((row) => row.detail);
+    assert.ok(output.query.context.some((line) => line.includes('SEARCH n USING INTEGER PRIMARY KEY')));
+    assert.ok(!output.query.context.some((line) => line.includes('MATERIALIZE facta_record')));
   }
-  const key = 'edit.ink';
-  let doc = await createFactaNativeResolver(s, actor).create(key, { seed });
-  await doc.save();
-  doc.close();
-  output.initial = allocation();
-  output.cold = samples();
-  output.save = samples();
-  output.work = [];
-  output.after = [];
-  for (const letter of 'XYZ') {
-    const fresh = createFactaNativeResolver(s, actor);
-    doc = await time(output.cold, () => fresh.open(key));
-    const editor = doc.editor(doc.first),
-      before = doc.work(),
-      owner = s.metrics.ownerScans;
-    editor.dispatch({ kind: 'replace', start: 10, end: 11, text: letter }, doc.revision);
-    const afterEdit = doc.work();
-    await time(output.save, () => doc.save());
-    const trace = s.metrics.nativeLast;
-    const work = {
-      reads: doc.work().textReads - afterEdit.textReads,
-      ownerScans: s.metrics.ownerScans - owner,
-      changed: trace.changedRecords,
-      full: trace.fullCaptures,
-      inventory: trace.semanticInventories,
-      edited: trace.blocks,
-    };
-    assert.deepEqual(work, {
-      reads: 1,
-      ownerScans: 0,
-      changed: 2,
-      full: 0,
-      inventory: 0,
-      edited: ['text'],
-    });
-    assert.equal(doc.dirty, false);
-    output.work.push(work);
+  if (!inquiryOnly) {
+    const seed = newDocument(id('78', 1), 'a'.repeat(4096));
+    for (let i = 1; i < 16; i++) {
+      const block = 'block-' + i;
+      seed.blocks.push(makeBlock(block, 'core/text@1', { text: 'a'.repeat(4096) }));
+      seed.relations.push(relation('m' + i, 'owned', 'content', seed.root, seed.owner, block, i));
+    }
+    const key = 'edit.ink';
+    let doc = await createFactaNativeResolver(s, actor).create(key, { seed });
+    await doc.save();
     doc.close();
-    output.after.push(allocation());
+    output.initial = allocation();
+    output.cold = samples();
+    output.save = samples();
+    output.work = [];
+    output.after = [];
+    for (const letter of 'XYZ') {
+      const fresh = createFactaNativeResolver(s, actor);
+      doc = await time(output.cold, () => fresh.open(key));
+      const editor = doc.editor(doc.first),
+        before = doc.work(),
+        owner = s.metrics.ownerScans;
+      editor.dispatch({ kind: 'replace', start: 10, end: 11, text: letter }, doc.revision);
+      const afterEdit = doc.work();
+      await time(output.save, () => doc.save());
+      const trace = s.metrics.nativeLast;
+      const work = {
+        reads: doc.work().textReads - afterEdit.textReads,
+        ownerScans: s.metrics.ownerScans - owner,
+        changed: trace.changedRecords,
+        full: trace.fullCaptures,
+        inventory: trace.semanticInventories,
+        edited: trace.blocks,
+      };
+      assert.deepEqual(work, {
+        reads: 1,
+        ownerScans: 0,
+        changed: 2,
+        full: 0,
+        inventory: 0,
+        edited: ['text'],
+      });
+      assert.equal(doc.dirty, false);
+      output.work.push(work);
+      doc.close();
+      output.after.push(allocation());
+    }
+    const restored = JSON.parse((await factaNativeStorage(s, actor).read(key)).bytes);
+    seed.blocks.find((b) => b.id === 'text').data.text = 'a'.repeat(10) + 'Z' + 'a'.repeat(4085);
+    seed.blocks.find((b) => b.id === 'text').rev = 3;
+    const byId = (rows) => new Map(rows.map((r) => [r.id, r]));
+    assert.deepEqual(byId(restored.blocks), byId(seed.blocks));
+    assert.deepEqual(byId(restored.relations), byId(seed.relations));
+    output.text = kinds()['text-block'];
+    output.currentTextConfirmed = true;
+    output.tables = s.prepare("SELECT name FROM sqlite_schema WHERE type='table'").pluck().all();
   }
-  const restored = JSON.parse((await factaNativeStorage(s, actor).read(key)).bytes);
-  seed.blocks.find((b) => b.id === 'text').data.text = 'a'.repeat(10) + 'Z' + 'a'.repeat(4085);
-  seed.blocks.find(b => b.id === 'text').rev = 3;
-  const byId = (rows) => new Map(rows.map((r) => [r.id, r]));
-  assert.deepEqual(byId(restored.blocks), byId(seed.blocks));
-  assert.deepEqual(byId(restored.relations), byId(seed.relations));
-  output.text = kinds()['text-block'];
-  output.currentTextConfirmed = true;
-  output.tables = s.prepare("SELECT name FROM sqlite_schema WHERE type='table'").pluck().all();
   console.log(JSON.stringify(output));
 } finally {
   s?.close();

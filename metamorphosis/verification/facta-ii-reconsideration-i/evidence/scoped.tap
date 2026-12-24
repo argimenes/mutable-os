@@ -1,0 +1,32 @@
+(node:21359) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:21360) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FE2 identified memberships survive permutations and composition remains ordered
+ok 1 - FE2 identified memberships survive permutations and composition remains ordered
+  ---
+  duration_ms: 527.195417
+  ...
+# five permutations including identical extents, two affinities, replay, saved page and cold lease
+# Subtest: FE2 comparator rejects changes to actual constituents
+ok 2 - FE2 comparator rejects changes to actual constituents
+  ---
+  duration_ms: 1.356541
+  ...
+# (node:21361) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only current records, independent equal files, registered vocabulary and one lost native response
+ok 3 - Only current records, independent equal files, registered vocabulary and one lost native response
+  ---
+  duration_ms: 142.328334
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1212.3205

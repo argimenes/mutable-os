@@ -1,0 +1,16 @@
+[
+  'CO-ROUTINE ranked',
+  'CO-ROUTINE (subquery-6)',
+  'MATERIALIZE facta_record',
+  'SCAN c',
+  'SEARCH t USING INTEGER PRIMARY KEY (rowid=?)',
+  'SCAN p VIRTUAL TABLE INDEX 1:',
+  'SEARCH r USING COVERING INDEX sqlite_autoindex_facta_address_token_1 (token=?)',
+  'SEARCH i USING PRIMARY KEY (record_id=?)',
+  'SEARCH t USING INTEGER PRIMARY KEY (rowid=?)',
+  'SEARCH facta_record USING AUTOMATIC COVERING INDEX (record_key=?) LEFT-JOIN',
+  'USE TEMP B-TREE FOR ORDER BY',
+  'SCAN (subquery-6)',
+  'SCAN ranked',
+  'USE TEMP B-TREE FOR ORDER BY'
+]
