@@ -1,0 +1,13 @@
+# Compatibility pilot 1
+
+Let C be the exact tuple of scenario, context version, owner, basis generation, phase, authority, candidate, materialisation, obligation revision and proof pin. R(C) contains applicable governing obligations. I(M,C) contains implementations conforming to M with required behaviour on an admitted nonempty scenario. Permissible(M,C) iff ∃i∈I(M,C) ∀r∈R(C) r(i,C). Inherent conflict requires proven infeasibility. A violating run refutes only that implementation. This finite instrument recognises a sufficient contradiction fragment, with no existential search.
+
+For ordinary subsequent graph Save on a known basis forbid Whole. Let A be changed constituents, D the justified closure of A and W the actual causal visits from installation through acknowledgement including cache and scheduled work. Require W ⊆ D. For one text edit D includes its Block, changed target-generation extents and header/dependency checks, plus the binding. Structural changes additionally justify affected order groups. Metadata, grant, indexed lookups, B-tree maintenance and independent secondary work are accounted separately. No universal wall bound. Full creation, explicit export and independent recovery have separate predicates.
+
+JSON relations use exact tuple equality, versioned closed vocabularies and an admitted inventory. Each row carries the context key, pinned proof and locator. Effect rows have input and output conditions. Only mandatory edges from reachable (effect,condition) pairs compose. Optional edges require a distinct excluded scenario. Unknown conditions hold. Reachable observations can prove violations separately. Only trusted source-linked declarations for design or pinned executable witness results for qualification discharge requirements. A fact author owns the truth of the supplied correspondence. The engine checks declared proof identity, scope and joins, it cannot infer truth from a path. No self-issued exception or authority transfer.
+
+Validate finite input (256 rows, 1 MiB), sort rows lexically, visit each reachable pair once, store first paths and all findings. Conflicts outweigh unrelated gaps. Otherwise gaps, unsupported declarations and bad provenance yield UNKNOWN. Only complete discharges return COMPATIBLE-IN-DECLARED-SCOPE. All decisions apply only to the finite model at that phase. Admission still requires the commission. Re-evaluate an alternative while retaining the old result. No constitutional effect.
+
+## Glossary
+
+[Witness](../../ontology/glossary.md#term-witness) supplies scoped observations. [Revision](../../ontology/glossary.md#term-revision) pins a declaration or executable.
