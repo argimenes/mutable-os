@@ -35,7 +35,7 @@
   "files": {
     "baseline.tap": "0b5303fe76fec2bc27e6003f7f62802fbc665c5268c112d3cfce7a68f34ebbc1",
     "build.log": "387ff97352392aca135c190139f110989e32fbea1f3024a6b94e6d6c2803e73c",
-    "cancellation-before.tap": "7073b1799276a5a9b7bee7ba3a235fa656e51e7359a5e31ac842e3e81e11d425",
+    "cancellation-before.tap": "0a343c26e06b6da79d9dc627759f661f89bfcc2ac841992681bbaf1a7605df9c",
     "checkpoint.json": "3f1cf51b65fe4aaacbe1240ced88feee76f9119be6dbf790dbf2e2e232b9c331",
     "creation.json": "2df7d67911bdea91fbcc314aecc33c2efd9336a2f3c87db095275fb714229ad1",
     "direct.json": "526dba8c24705e14afb56418018be7d58d846fb5980b87b533d4c932ed5e49c3",

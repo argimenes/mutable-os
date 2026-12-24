@@ -12,10 +12,10 @@ not ok 1 - FNA W03 revoked, cancelled and competing leases never revive a stale 
   error: |-
     cancelled waiter must not publish an owner
     + actual - expected
-    
+
     + 'admission.ink'
     - undefined
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   actual: 'admission.ink'
