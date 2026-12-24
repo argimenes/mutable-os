@@ -517,7 +517,9 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     if (!db.inTransaction) throw Error('Checkpoint requires a read snapshot');
     metrics.ownerScans++;
     const started = performance.now();
-    const rows = prepare("SELECT r.*,n.record_kind,n.source_revision FROM facta_node_index n JOIN facta_record r USING(record_key) WHERE n.logical_owner_key=? AND n.state='active' ORDER BY n.record_key").all(owner);
+    // Descriptor ranks alone determine authored order. Sorting packed rows
+    // by unrelated canonical keys would materialise a temporary B-tree.
+    const rows = prepare("SELECT r.*,n.record_kind,n.source_revision FROM facta_node_index n JOIN facta_record r USING(record_key) WHERE n.logical_owner_key=? AND n.state='active'").all(owner);
     trace.ownerSqlMs = performance.now() - started;
     trace.bufferMemory = process.memoryUsage();
     return rows.map(row => {
