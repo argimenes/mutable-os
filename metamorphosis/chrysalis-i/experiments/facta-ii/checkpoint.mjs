@@ -289,7 +289,10 @@ export function bindCheckpoint({store,actor,resident,key,records,binding}){
       const started=performance.now(),fullBefore=resident.wire.checkpoint.fullCaptures;
       store.live();
       const revision=authority.revision;
-      const trace={revision,sequence:++sequence,blocks:[],installs:pending.installs};
+      const diagnostics=resident.runtime.diagnostics();
+      const trace={revision,sequence:++sequence,blocks:[],installs:pending.installs,
+        historyUnits:diagnostics.historyUnits,semanticHistoryUnits:diagnostics.semanticHistoryUnits,
+        inventoriesBefore:diagnostics.semanticInventories};
       const keys=maps.map(map=>[...map.keys()]);
       trace.journalKeys=keys.reduce((sum,list)=>sum+list.length,0);
       trace.journalKeyBytes=Buffer.byteLength(JSON.stringify(keys));
@@ -304,6 +307,7 @@ export function bindCheckpoint({store,actor,resident,key,records,binding}){
       }
       const capture={...snapshot,revision,sequence,keys,started,fullBefore,trace,operationId:randomUUID(),generation:randomUUID(),queued:performance.now()};
       trace.captureMs=capture.queued-started;
+      trace.semanticInventories=resident.runtime.diagnostics().semanticInventories-trace.inventoriesBefore;
       const outcome=queue.then(()=>installCapture(capture));
       queue=outcome.catch(()=>{});
       return outcome;

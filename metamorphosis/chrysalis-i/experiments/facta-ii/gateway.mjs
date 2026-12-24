@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { createCabinetKnowledgeAccess } from '../../mutable/persistent-knowledge.mjs';
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { factaAddress } from './store.mjs';
-import { addressKey,parseAddressKey,field,string,reference,makeRecord,incidence,fromJSON,toJSON,val,list,print,valueAst,decodeValue,parse,integer } from './codec.mjs';
+import { addressKey,parseAddressKey,digest,field,string,reference,makeRecord,incidence,fromJSON,toJSON,val,list,print,valueAst,decodeValue,parse,integer } from './codec.mjs';
 import { executeQuery, queryText, rolePredicate } from './query.mjs';
 
 function entityAddress(store,id){return factaAddress(store.cabinetId,'entity',id);}
@@ -240,4 +240,39 @@ export function createFactaTransport(store,actor,allowed=['reader','writer','cla
   const transport={signal:life.signal,call,observeKnowledge(listener){listeners.add(listener);return ()=>listeners.delete(listener);}};
   const acquire=createCabinetKnowledgeAccess(transport,()=>activate,()=>participation);
   return { transport,activate,participation,acquire, close(){life.abort();for(const ticket of tickets.values()){store.revoke(ticket.read);if(ticket.write)store.revoke(ticket.write);}tickets.clear();listeners.clear();} };
+}
+
+/** Inspect one saved native mark under a current reader. Join the head and
+ * exact scalar extents in one SQLite snapshot. Read only distinct targets
+ * of this header. Large text is decoded once per demanded target, never on
+ * behalf of the CARDex summary page or Save. Unknown sources stay missing. */
+export function readSavedExtents(store,ticket,mark){
+  store.admit(ticket,'reader');
+  if(mark.cabinet!==store.cabinetId||mark.namespace!=='facta/standoff-property@1'||!mark.owner)
+    throw Error('Expected a local owner-qualified native header');
+  return store.db.transaction(()=>{
+    const header=store.get(mark);
+    if(!header)return {status:'missing'};
+    const head=store.get(factaAddress(store.cabinetId,'document-binding','binding',mark.owner));
+    if(!head)throw Error('Unavailable saved owner');
+    const ids=store.prepare('SELECT segment_key FROM facta_standoff_index WHERE header_key=? LIMIT 1025').pluck().all(addressKey(mark));
+    if(!ids.length)throw Error('Unavailable saved extents');
+    const records=store.readRecords(ids).sort((a,b)=>Number(field(a,'wireIndex'))-Number(field(b,'wireIndex')));
+    if(records.length!==ids.length)throw Error('Incomplete extent records');
+    const targetOf=row=>row.incidences.find(i=>i.role==='target').target.v;
+    const keys=[...new Set(records.map(row=>addressKey(targetOf(row))))];
+    const texts=new Map(store.readRecords(keys).map(row=>{
+      const text=field(row,'text');
+      return [addressKey(row.address),{hash:digest(text),scalars:Array.from(text)}];
+    }));
+    const segments=records.map(row=>{
+      const block=targetOf(row),text=texts.get(addressKey(block)),anchor=toJSON(row.fields.anchor);
+      if(block.owner!==mark.owner||addressKey(row.incidences.find(i=>i.role==='header').target.v)!==addressKey(mark)||
+        !text||field(row,'generation')!==text.hash)throw Error('Stale saved evidence');
+      const start=anchor.start??anchor.at,end=anchor.end??anchor.at;
+      if(start<0||end<start||end>text.scalars.length)throw Error('Invalid saved extent');
+      return {id:toJSON(row.fields.wire).id,block,anchor,text:text.scalars.slice(start,end).join('')};
+    });
+    return {status:'resolved',path:field(head,'name'),generation:field(head,'token'),header:header.address,segments};
+  })();
 }

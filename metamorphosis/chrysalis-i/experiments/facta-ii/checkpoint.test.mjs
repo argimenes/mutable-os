@@ -1,19 +1,17 @@
-/** Economy-specific discriminators for exact canonical encoding, derived
- * interning, receipt integrity and actual resident checkpoint acknowledgement.
+/** Checkpoint I discriminators for authoritative resident actions,
+ * graph receipt recovery, saved evidence and exact wire reconstruction.
  * Glossary: ../../../ontology/glossary.md#term-qualification,
  * #concept-projection, #term-checkpoint.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync,readdirSync} from 'node:fs';
+import {mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {randomUUID} from 'node:crypto';
 import {openFactaCabinet,factaAddress} from './store.mjs';
-import {makeRecord,string,integer,incidence,val,serializeRecord,field,addressKey,digest,list} from './codec.mjs';
-import {packText,unpackText,maxRecordBytes,profiles} from './economy-format.mjs';
-import {canonicalExportFingerprint} from './comparison-accounting.mjs';
-import {executeQuery,queryText,rolePredicate} from './query.mjs';
+import {makeRecord,string,list} from './codec.mjs';
+import {executeQuery,queryText} from './query.mjs';
 import {createFactaNativeResolver,factaNativeStorage} from './native.mjs';
 import {newDocument,makeBlock,relation,createResolver,installMoveCommand} from '@metamorphosis/chrysalis-i1/application';
 
@@ -46,4 +44,158 @@ test('W01 exact export despite edit, two local rows, zero full-image work',async
   assert.equal(trace.fullCaptures,0);
   assert.deepEqual(trace.blocks,['text']);
   doc.close();
+});
+
+import {sourcePage,readSavedExtents} from './gateway.mjs';
+import {cabinetKnowledgeTarget} from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import {parse,decodeValue,toJSON} from './codec.mjs';
+
+/** Compare independent stock full projection against canonical export after
+ * the queue has settled. Neither operation participates in installation. */
+async function verifyCommitted(f,doc){
+  const result=await factaNativeStorage(f.store,f.actor).read(doc.key);
+  assert.equal(result.bytes,doc.captureForDerivation().bytes);
+  assert.equal(doc.dirty,false);
+  assert.equal(f.store.metrics.nativeLast.remaining,0);
+  return result;
+}
+
+test('W02 component and opaque slots, actual creation, structural undo/redo and deletion',async t=>{
+  const f=newFixture(t),s=f.store,storage=factaNativeStorage(s,f.actor);
+  const services=mediaServices();installMoveCommand(services.commands);
+  const seed=newDocument(fixed(34),'Élan');
+  seed.blocks[1].properties.push({id:'opaque',type:'sample/opaque@1',meta:{keep:1},value:{nested:'exact'}});
+  const doc=await createResolver({...services,storage}).create('slots.ink',{seed});
+  const save=async()=>{await doc.save();return verifyCommitted(f,doc);};
+  await save();
+  doc.changeBlockProperty(doc.first,{kind:'set',type:'core/heading@1',value:2},doc.revision);
+  await save();
+  const editor=doc.editor(doc.first);
+  const id=fixed(35),foreign=fixed(36);
+  doc.dispatch(doc.root,'mutable/insert-block-binding@1',{id,source:{scope:foreign,owner:fixed(37),block:'text'}},{epoch:doc.epoch,revision:doc.revision});
+  await save();
+  const address=factaAddress(s.cabinetId,'source-binding',id,doc.owner);
+  assert.equal(s.get(address).incidences[1].target.v.cabinet,foreign);
+  editor.dispatch({kind:'undo'},doc.revision);
+  await save();assert.equal(s.get(address),undefined);
+  editor.dispatch({kind:'redo'},doc.revision);await save();
+  doc.moveChild(doc.root,'content',{owner:doc.owner,id},0);
+  await save();
+  const before=doc.revision;
+  editor.dispatch({kind:'replace',start:0,end:1,text:'É'},doc.revision);
+  assert.equal(doc.revision,before);
+  await save();assert.deepEqual(s.metrics.nativeLast.blocks,[]);
+  doc.close();
+});
+
+for(const fault of ['success','before-receipt','after-commit']){
+  test('W03 queued immutable A then B under '+fault,async t=>{
+    let stage,first;
+    const f=newFixture(t,'combined',name=>{
+      if(name===stage){stage=undefined;throw Error('lost '+name);}
+    }),s=f.store;
+    const doc=await createFactaNativeResolver(s,f.actor).create('queue.ink',{text:'base'});
+    await doc.save();
+    const editor=doc.editor(doc.first),before=s.revision();
+    editor.dispatch({kind:'replace',start:0,end:0,text:'A'},doc.revision);
+    const expectedA=doc.captureForDerivation().bytes;
+    stage=fault;
+    const a=doc.save();
+    editor.dispatch({kind:'replace',start:0,end:0,text:'B'},doc.revision);
+    const b=doc.save();
+    await Promise.resolve();
+    first={...s.metrics.nativeLast};
+    assert.equal(doc.dirty,true);
+    const stateA=factaNativeStorage(s,f.actor).read(doc.key);
+    if(fault==='before-receipt')await assert.rejects(a,/lost/);
+    else {
+      assert.equal((await a).durability,fault==='success'?'facta-sqlite-full':'verified-receipt');
+      assert.equal((await stateA).bytes,expectedA);
+    }
+    await b;await verifyCommitted(f,doc);
+    assert.equal(s.revision()-before,fault==='before-receipt'?1:2);
+    assert.equal(editor.read(),'BAbase');
+    t.diagnostic(JSON.stringify({fault,first,second:s.metrics.nativeLast}));
+    editor.dispatch({kind:'undo'},doc.revision);assert.equal(doc.dirty,true);
+    editor.dispatch({kind:'redo'},doc.revision);assert.equal(doc.dirty,false);
+    await doc.save();await verifyCommitted(f,doc);
+    doc.close();
+  });
+}
+
+test('W04 required rollback, receipt equivalence after amendment and restart, stale writer and activation',async t=>{
+  let inject;
+  const f=newFixture(t,'combined',stage=>{if(stage===inject)throw Error(stage);}),s=f.store;
+  const doc=await createFactaNativeResolver(s,f.actor).create('fault.ink',{text:'base'});
+  await doc.save();
+  const other=await createFactaNativeResolver(s,f.actor).open(doc.key);
+  const captured=await verifyCommitted(f,doc);
+  const op=s.prepare('SELECT operation_id FROM facta_receipt ORDER BY rowid DESC LIMIT 1').pluck().get();
+  const request=toJSON(decodeValue(parse(s.receiptRequest(op))));
+  const editor=doc.editor(doc.first);
+  editor.dispatch({kind:'replace',start:0,end:0,text:'next'},doc.revision);
+  for(inject of ['before-install','required','before-receipt','after-receipt']){
+    const before=s.revision();
+    await assert.rejects(doc.save(),new RegExp(inject));
+    assert.equal(s.revision(),before);assert.equal(doc.dirty,true);
+    assert.deepEqual(await factaNativeStorage(s,f.actor).read(doc.key),captured);
+  }
+  inject=undefined;await doc.save();const newer=await verifyCommitted(f,doc);
+  other.editor(other.first).dispatch({kind:'replace',start:0,end:0,text:'stale'},other.revision);
+  await assert.rejects(other.save(),/revision|generation/);
+  assert.equal(other.dirty,true);
+  other.close({discard:true});
+  const next=f.reopen();
+  assert.throws(()=>doc.save(),/retired|unavailable/);
+  doc.close();
+  const grant=next.roleGrant('native',f.actor,request.checkpoint.owner),n=next.revision();
+  const retry=next.commit(grant,request);
+  assert.ok(retry.replay);assert.equal(retry.generation,captured.token);
+  assert.notEqual(newer.token,retry.generation);
+  assert.throws(()=>next.commit(grant,{...request,origin:randomUUID()}),/differs/);
+  assert.throws(()=>next.commit(grant,{...request,checkpoint:{...request.checkpoint,sequence:9}}),/differs/);
+  assert.equal(next.revision(),n);
+  const otherActor=factaAddress(next.cabinetId,'actor',fixed(7));
+  next.write(next.roleGrant('identification',null),[makeRecord(otherActor,'actor',{name:string('Other')})]);
+  assert.throws(()=>next.commit(next.roleGrant('native',otherActor,request.checkpoint.owner),request),/differs/);
+  next.revoke(grant);assert.throws(()=>next.commit(grant,request),/grant/);
+  assert.deepEqual(await factaNativeStorage(next,f.actor).read('fault.ink'),newer);
+});
+
+test('W06 saved scalar evidence stays detached through live edits, stale search, reopen and withdrawal',async t=>{
+  let fail=false;
+  const f=newFixture(t,'combined',stage=>{if(fail&&stage==='secondary')throw Error('secondary');});
+  let s=f.store;
+  const entity=factaAddress(s.cabinetId,'entity',fixed(8));
+  s.write(s.roleGrant('knowledge',f.actor),[makeRecord(entity,'entity',{name:string('Target')})]);
+  const seed=newDocument(fixed(9),'😀é Florence');seed.schema=2;
+  const doc=await createFactaNativeResolver(s,f.actor).create('source.ink',{seed});
+  await doc.save();
+  const handle=doc.semantics.dispatch({kind:'createProperty',type:'mutable/entity-reference@1',owner:{kind:'document'},
+    value:cabinetKnowledgeTarget(s.cabinetId,'entities',entity.id),
+    segments:[{block:'text',anchor:{kind:'range',start:1,end:3}},{block:'text',anchor:{kind:'point',at:2,affinity:'before'}}]},doc.revision).property;
+  await doc.save();await verifyCommitted(f,doc);
+  const id=doc.semantics.authoredId(handle),mark=factaAddress(s.cabinetId,'standoff-property',id,doc.owner);
+  const reader=s.roleGrant('reader',f.actor);
+  const saved=()=>readSavedExtents(s,reader,mark);
+  const original=saved();assert.equal(original.segments[0].text,'é');
+  assert.equal(original.segments[1].anchor.at,2);
+  doc.editor(doc.first).dispatch({kind:'replace',start:2,end:2,text:'Z'},doc.revision);
+  assert.deepEqual(saved(),original);
+  fail=true;await doc.save();await verifyCommitted(f,doc);
+  assert.equal(saved().segments[0].text,'eŹ');
+  assert.equal(sourcePage(s,entity,0).rows[0].property,id);
+  const search=executeQuery(s,reader,queryText([list('fts','absent')]));
+  assert.equal(search.rows.length,0);assert.equal(search.coverage,'partial');
+  fail=false;const verified=saved();doc.close();s=f.reopen();
+  assert.throws(()=>readSavedExtents(s,reader,mark),/grant/);
+  const fresh=s.roleGrant('reader',f.actor);
+  assert.deepEqual(readSavedExtents(s,fresh,mark),verified);
+  const restored=await createFactaNativeResolver(s,f.actor).open(verified.path);
+  assert.equal(restored.owner,mark.owner);assert.equal(restored.editor(restored.first).read(),'😀eŹ Florence');
+  restored.semantics.dispatch({kind:'removeProperty',property:restored.semantics.handleForAuthoredId(id)},restored.revision);
+  await restored.save();await verifyCommitted(f,restored);
+  s.rebuild();assert.equal(readSavedExtents(s,fresh,mark).status,'missing');
+  assert.equal(executeQuery(s,fresh,queryText([list('fts','absent')])).coverage,'current');
+  assert.equal(sourcePage(s,entity,0).rows.length,0);restored.close();
 });

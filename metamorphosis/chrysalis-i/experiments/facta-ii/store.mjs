@@ -83,7 +83,9 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
   const activation = randomUUID();
   const grants = new WeakMap();
   const participation = new Map();
-  const metrics = { canonicalReads: 0, canonicalWrites: 0, canonicalBytesWritten: 0, requiredRows: 0,
+  // Cumulative counts for this store activation. Owner enumerations include
+  // explicit restore/export. Point lookups count only verified existing rows.
+  const metrics = { ownerScans:0, decodedBytes:0, validationMs:0, requestMs:0, canonicalReads: 0, canonicalWrites: 0, canonicalBytesWritten: 0, requiredRows: 0,
     ftsRows: 0, commits: 0, codecMs: 0, projectionMs: 0, packMs:0, unpackMs:0, receiptMs:0, reservationMs:0, secondaryMs:0, dictionaryAdds:0, dictionaryLookups:0, encodedRecordBytes:0, encodedReceiptBytes:0 };
   const statements = new Map();
   const prepare = sql => {
@@ -102,6 +104,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     metrics.canonicalReads++;
     const started=performance.now(),sexp=unpackText(row.sexp,maxRecordBytes);
     metrics.unpackMs+=performance.now()-started;
+    metrics.decodedBytes+=Buffer.byteLength(sexp);
     if (digest(sexp) !== row.digest) throw Error('Canonical digest mismatch');
     const before = performance.now();
     const record = parseRecord(sexp);
@@ -417,9 +420,11 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     if (!isUUID(request.operationId) || typeof request.origin!=='string' || !Array.isArray(request.changes) ||
         !request.changes.length || request.changes.length>maxChanges) throw Error('Invalid bounded operation');
     // Immutable record request excludes installed timestamps/revisions.
+    const requestStart=performance.now();
     const payload = print(valueAst(fromJSON(request)));
     if (Buffer.byteLength(payload)>maxRequestBytes) throw Error('Operation payload limit');
     const hash = digest(payload), actorKey = grant.actor?addressKey(grant.actor):null;
+    metrics.requestMs+=performance.now()-requestStart;
     const reservationStart=performance.now();
     const outcome = db.transaction(()=>{
       admit(ticket);
@@ -434,6 +439,8 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
       }
       if (request.origin!==grant.origin || participation.get(grant.origin)!==grant) throw Error('Original participation retired');
       if(grant.actor && get(grant.actor)?.status!=='active')throw Error('Actor no longer active');
+      fault?.('before-install');
+      const validationStart=performance.now();
       const candidates = new Map(), before = new Map(), rowids=new Map(), changed = [];
       const now = new Date().toISOString();
       for (const change of request.changes) {
@@ -459,6 +466,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
         nativeAdmission(candidates,before);
       }
       for (const [key,record] of candidates) if (record) validateRecord(record,before.get(key),grant,candidates);
+      metrics.validationMs+=performance.now()-validationStart;
       const revision = prepare('UPDATE facta_meta SET commit_revision=commit_revision+1 WHERE singleton=1 RETURNING commit_revision').pluck().get();
       for (const [key,record] of candidates) {
         eraseProjection(key);
@@ -502,6 +510,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     return commit(ticket,{operationId:options.operationId??randomUUID(),origin:options.origin??ticket.origin,changes:changesFor(records)},options.nativeAdmission);
   }
   function readOwner(owner) {
+    metrics.ownerScans++;
     live();
     return prepare("SELECT r.* FROM facta_node_index n JOIN facta_record r USING(record_key) WHERE n.logical_owner_key=? AND n.state='active' ORDER BY n.record_key").all(owner).map(readRow);
   }
