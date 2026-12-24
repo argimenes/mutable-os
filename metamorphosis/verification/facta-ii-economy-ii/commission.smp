@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Facta-II-Economy-II" protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAgent"
+  phase="isolated-spike-continuation-commission" date="2026-12-24">
+  <semanticate:title>Facta II · Economy II — Semantic Economy, Ordering Justification and Index Justification</semanticate:title>
+
+  <semanticate:baseline role="native-admission-i-published-return" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430"/>
+  <semanticate:baseline role="native-admission-i-tested-executable" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+  <semanticate:baseline role="native-admission-i-raw-evidence" revision="f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5"/>
+  <semanticate:baseline role="native-admission-i-review-evidence" revision="4047c71f7e009ec7729194ba136a25227c7a0a01"/>
+  <semanticate:baseline role="native-admission-i-commission" revision="f4c3289baff9a140ea97766d57969a1b39e4b1ec"/>
+  <semanticate:baseline role="native-admission-i-design" revision="65c397bca6c4de48e0614f1c4bd8c48c697cec9e"/>
+  <semanticate:baseline role="native-admission-i-design-gate" revision="d26bcdd9ff8fefa998e72fe3d48f3d71ce586218"/>
+  <semanticate:baseline role="checkpoint-i-published-return" revision="99ac950b30eae0b324245669950f0dd8321a50f5"/>
+  <semanticate:baseline role="checkpoint-i-tested-executable" revision="373d7a3a369ae0ee39b412e36c11d9d569b51434"/>
+  <semanticate:baseline role="economy-i-published-return" revision="64908c564fa4bf55828315c49f6c89f20f831f90"/>
+  <semanticate:baseline role="first-facta-ii-published-return" revision="801795979af1ab6076f57a4608ce218ed3b5b385"/>
+  <semanticate:baseline role="legacy-application-and-semantic-source-pin" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+  <semanticate:baseline role="observed-integration-at-native-admission-return" revision="eb8bb150771e75d02d1662cd58326f0ba314738e"/>
+  <semanticate:baseline role="observed-main-at-native-admission-return" revision="e56b118b4cd74aeba5d781dfe76d833f6dc0eb6d"/>
+
+  <semanticate:artifact role="prior-commission" path="metamorphosis/verification/facta-ii-native-admission-i/commission.smp" revision="f4c3289baff9a140ea97766d57969a1b39e4b1ec"/>
+  <semanticate:artifact role="prior-review" path="metamorphosis/verification/facta-ii-native-admission-i/review.md" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430"/>
+  <semanticate:artifact role="prior-benchmark" path="metamorphosis/verification/facta-ii-native-admission-i/benchmark.md" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430"/>
+  <semanticate:artifact role="prior-return" path="metamorphosis/verification/facta-ii-native-admission-i/return.smp" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430"/>
+  <semanticate:artifact role="marked-corpus-inventory" path="metamorphosis/verification/facta-ii-native-admission-i/evidence/marks.json" revision="f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5" sha256="78bd7ad7a14bb6aaf983777b87ec0971b75e5bb7496dad2cd9b4c11bb0d5dff2"/>
+  <semanticate:artifact role="native-work-and-timing" path="metamorphosis/verification/facta-ii-native-admission-i/evidence/direct.json" revision="f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5" sha256="526dba8c24705e14afb56418018be7d58d846fb5980b87b533d4c932ed5e49c3"/>
+  <semanticate:artifact role="prior-formal-pilot" path="metamorphosis/verification/facta-ii-native-admission-i/pilot.mjs" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430" sha256="3d9f2a0c998be46621c3131266bc632cf9a1bb826fc06b6b99225d2efc970d17"/>
+  <semanticate:artifact role="prior-formal-rules" path="metamorphosis/verification/facta-ii-native-admission-i/rules.json" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430" sha256="20aefe6edd2cc8d77d6fc45b94b5687e76375dc6790f8bd79cce22df41baea84"/>
+  <semanticate:artifact role="prior-formal-results" path="metamorphosis/verification/facta-ii-native-admission-i/qualification-results.json" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430"/>
+  <semanticate:artifact role="prior-proof-catalogue" path="metamorphosis/verification/facta-ii-native-admission-i/proofs.json" revision="f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5"/>
+
+  <semanticate:authority>
+    The Human Architect commissioned the next isolated Facta II revision, Economy II. Its principal problem is marked-corpus storage economy, not the latency of saving an exceptionally large individual TextBlock. The Human Architect expressly directed that any claimed significance of an array's materialised order must be justified beyond the significance of its elements, and expressly determined that the order of Standoff Property segments in an array has no bearing on their semantic significance. The presentation of a Document's constituent Blocks is determined by its Block Relations, not the position of a Block record in an array. The use of wireIndex is NOT presumed justified. Codex Agent must establish its justification to the reviewing authorities. An inherited implementation cannot confer semantic significance upon its own representational decisions.
+    This commission is prepared for dispatch with explicit execution direction. It authorises only an isolated experiment and its review deliverables upon dispatch. Human review of Native Admission I and Economy II, production adoption, constitutional or general SDK changes, migration, integration, retirement of specimens and CARDex Human Approval III are distinct and remain pending. Retain Native Admission I as the experimental starting point without recording a broader acceptance that the Human Architect has not given.
+    The Architectural Assistant reviewed the pinned Native Admission I source and raw results, independently compared all nine matched case identities and 140 Save traces and reran the finite evaluator logic on its 28 case declarations and four negative controls. The verdicts were five compatible, seven conflict, sixteen unknown, with the actual candidate compatible within its declared scope and no grant of authority. This was an independent evaluator and evidence review, not an execution of the native application, browser journey or hardware benchmark. The actual qualified product is unchanged between the tested executable and published review according to the repository comparison.
+  </semanticate:authority>
+
+  <semanticate:interpretation>
+    Semantic Economy joins four propositions: locality of work, reuse of eligible work, justified persistence of ordering information, and justified maintenance of retrieval projections. Physical datatypes and programmatic containers do not determine meaning. A numeric ordinal is not necessarily a semantic numeric value. A logical S-expression graph does not require long qualified addresses to be copied into every physical JOIN key. A canonical representation may use a deterministic enumeration without treating enumeration position as knowledge. Rebuildable SQLite projections may support genuine integrity, reconstruction, bound, and inquiry obligations; they do not acquire independent truth by being indexed. In this prototype one SQLite database remains the sole authoritative persistent datastore. A new experimental physical format is permissible if versioned and justified, not a migration or parallel store.
+    An old external file format's explicit lexical, exact-byte, or round-trip obligations remain independently governed. They must be distinguished from claims about the logical graph. Do not silently trade an actual compatibility contract for more economical storage. For graph-owned Documents, the newly declared semantics permit permutation-invariant collections to be compared and exported using a documented deterministic representation, subject to separate demonstration of all remaining fidelity contracts. Where exact external reproduction and an economical graph representation conflict, surface the conflict before proceeding; never smuggle external representation order back into canonical authored knowledge.
+  </semanticate:interpretation>
+
+  <semanticate:mandate id="FE2-00-Isolation-and-baselines">
+    <semanticate:execution>
+      Verify the pins above, the branch lineage and tested/published product identity. Create spike/facta-ii-economy-ii from verified Native Admission I, separate worktree, dependencies and disposable Cabinet. Preserve Native Admission I and its nine predecessors (ten specimens), earlier evidence, integration, main, branches and actual research Cabinets. Record current refs and specimen HTTP/activation health before and after, distinguish an unavailable earlier specimen rather than claiming preservation without observation. No consolidation, deletion or migration. Use independent disposable fixtures for baseline and candidates; never mutate an earlier specimen or rely on earlier databases as a second authority. SQLite authoritative canonical records, necessary receipts, assets and derived indexes remain in one database and its ordinary sidecars; no persistent external Document image, alternate authoritative schema or imported research corpus. Explain every new format boundary, compatibility/refusal, with a fresh prototype store. Format 3 can remain its own specimen. No production transition.
+    </semanticate:execution>
+    <semanticate:outcome>Separate reproducible branch, qualified candidate with exact executable/evidence pins and preserved previous specimens.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="FE2-01-Evidence-and-semantic-audit">
+    <semanticate:source path="metamorphosis/constitution/principles.md" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/ontology/domain-foundations.md" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/semanticon/blocks/typology-and-composition/behaviour.alg.md" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/semanticon/editor/authoring-and-history/behaviour.alg.md" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/semanticon/persistence/native-save/intent.md" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/semanticon/persistence/native-save/behaviour.alg.md" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/semanticon/persistence/native-save/contract.xml" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/semanticon/persistence/saved-source-index/contract.xml" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/semanticon/persistence/knowledge/intent.md" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/application/document.mts" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/application/profile.mts" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/experiments/facta-ii/native.mjs" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/experiments/facta-ii/admission.mjs" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/experiments/facta-ii/checkpoint.mjs" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/experiments/facta-ii/store.mjs" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/experiments/facta-ii/substrate.sql" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:source path="metamorphosis/chrysalis-i/experiments/facta-ii/economy-format.mjs" revision="5b2d64c5da7421647f45193b6213bf50ba2451ea"/>
+    <semanticate:execution>
+      A01. Reconcile exact governing loci, current semantic owners, implementation locators, actual callers, data lifetimes and required operations. Include runtime Standoff and Block composition, source/target binding, file admission and export, Gateway and registered extension contracts, conditional Save, Knowledge and saved-source inquiry. Read applicable project instructions and red-flag policy. If sources conflict or are stale, state the conflict, scope and reviewer decision; do not quietly adjust meaning to fit an existing implementation. Carry previous IMP and DW references, including IMP-I-016 and DW-066, without closure by implication.
+      A02. Use raw marks.json to reproduce the economic problem. 25,000 marks mean native Entity-reference Standoff Properties with one segment each, 50 Documents, a matched saved-source query, not Statement Properties. 50,202 canonical records, 50,201 address tokens, 75,150 compact incidences, 50,201 value projection rows and 25,000 Standoff projection rows. Total stable Facta allocation 294,010,880 bytes; legacy 36,269,655 bytes (legacy database plus native files in the comparator's scope). Legacy and Facta query medians 0.362 and 0.381 ms. Facta allocated page groups approximately: canonical row table plus primary index 51.68 MB; node projection and indexes 82.89 MB; value projection and indexes 71.57 MB; Standoff projection and indexes 46.89 MB; address dictionary/incidences and their indexes 37.45 MB; receipts and primary index 3.29 MB; other 0.21 MB. Grouped page allocation sums 293,978,112 bytes, not exactly the full measured stable total; report both definitions. These are decimal MB and rounded, not independent marginal cost estimates. Most of the marked-corpus cost is projection/index and key structure, not receipt payload. The separate repeated one-million-scalar single-Block Save fixture recorded 23,178,882 receipt stored bytes against 30,560,256 stable bytes. Do not extrapolate that ratio to marked corpora. The mark fixture's 52 receipts contain about 3.20 MB packed request/result payloads, no whole-component duplicate detected by that existing measurement.
+      A03. Inspect all physical schema, actual query plans, projection maintenance and registration, record/address serialization and all wireIndex readers/writers. For each table/index (including automatic indexes and constraint-supporting keys), document the owner, logical meaning if any, storage and maintenance cost, exact required capability or integrity obligation, actual callers and plans, alternative already available structure, and effect of removing/replacing it. Document extension/API-reachable retrieval even if rare, not merely frequency in the benchmark. A mandatory unique constraint, foreign-key enforcement aid or deterministic reconstruction lookup may be a valid independent purpose; an unobserved index is not necessarily redundant. Identify physical duplicate keys, NULL-bearing indexes, exact/integer/float/order projections, scalar-type rules, sparse wire ranks, and value indexing of structural fields. Inspect the generic putProjection scalar gate in store.mjs. Distinguish observed wireIndex indexing from effective access-plan needs. Measure counts by record kind, field path, datatype, index and index coverage; do not assume every one of 50,201 values is wireIndex.
+    </semanticate:execution>
+    <semanticate:outcome>Published source-grounded inventory and auditable baseline, including an explicit justification or unresolved status for every ordering field and index.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="FE2-02-Formal-Semantic-Economy">
+    <semanticate:execution>
+      F01. Extend the experimental Checkpoint I locality and Native Admission I work-reuse compatibility calculus with Ordering Justification (OJ) and Index Justification (IJ). Treat the following rules as formal obligations, not advisory prose. Preserve prior conditioned mandatory-effect closure, exact context binding, conflict precedence, proven reuse key/property requirements, trusted source/case catalogue, and grantsAuthority=false. The proposed S-expression rule notation is a specification; a finite deterministic evaluator in the existing pilot's syntax is acceptable with explicit correspondence. Do not assume an unknown fact is false. A design may not install or retain a contested ordering or index on the authority of its own implementation. An UNKNOWN blocks admission of the affected decision pending explicit review, not an automatic deletion or a silent waiver. The admitted set semantics of Standoff Segment membership is an authorial decision, not a hypothesis awaiting justification.
+    </semanticate:execution>
+    <semanticate:formal><![CDATA[
+(semantic-economy-calculus FE2/1
+  (context
+    (keys authority contract-revision candidate executable-revision
+          evidence-revision phase scenario cabinet owner collection
+          consumer scope generation reviewer)
+    (match exact)
+    (evidence admitted-source-locators pinned-bytes
+              declared-applicability independently-inspectable-witness)
+    (no-inference-from absent-evidence inherited-implementation
+                       array-datatype scalar-datatype index-existence
+                       test-count equal-looking-rendering))
+
+  ;; OJ: mathematical semantics, not an assertion that all arrays are sets.
+  ;; M is the multiset of independently identified elements, including
+  ;; their full typed values and relations. In set contracts IDs are unique.
+  ;; A permutation changes ONLY enumeration, never values or memberships.
+  (definition (Permutation(C,P))
+    (and (same-identities C P) (same-membership C P)
+         (same-element-values C P) (same-authoritative-relations C P)
+         (bijection-of-enumeration C P)))
+  (definition (Obs_K(C))
+    (all-declared-semantic-observations K C))
+  (definition (PermutationInvariant(K,C))
+    (forall P (implies (Permutation C P)
+                       (= (Obs_K C) (Obs_K P)))))
+  (definition (OrderDistinguishes(K,C))
+    (exists P (and (Permutation C P)
+                   (!= (Obs_K C) (Obs_K P)))))
+  (definition (AuthoredOrderJustified(K,C))
+    (and (AdmittedOrderContract K C)
+         (OrderDistinguishes K C)
+         (WitnessAdmitted K C)))
+
+  ;; A legitimate ordered composition may express independent order
+  ;; on relations; enumeration of the relation collection still does not
+  ;; become meaningful by virtue of the order field on each relation.
+  (rule OJ1
+    (implies (and (DeclaredSetMembership StandoffSegment K)
+                  (Permutation C P) (SegmentsOfSameProperty C P))
+             (= (Obs_K C) (Obs_K P))))
+  (rule OJ2
+    (implies (and (Permutation C P)
+                  (or (BlockRecordCollection C) (BlockRelationCollection C))
+                  (SameCompositionRelations C P))
+             (= (CompositionObservation_K C)
+                (CompositionObservation_K P))))
+  (rule OJ3
+    (implies (and (PersistentEnumerationOrdinal C)
+                  (Proved PInvariant_K_C)
+                  (Proved NoIndependentRepresentationObligation_K_C))
+             (Conflict UnjustifiedOrdering C)))
+  (rule OJ4
+    (implies (and (PersistentEnumerationOrdinal C)
+                  (Proved (OrderingDerivableFromAuthority K C))
+                  (Proved NoIndependentRepresentationObligation_K_C))
+             (Conflict DuplicatedOrdering C)))
+  (rule OJ5
+    (implies (and (ProposedPersistentEnumerationOrdinal C)
+                  (AuthoredOrderJustified K C)
+                  (Proved (IndependentOrderInformation K C))
+                  (AdmittedPurposeAndLifetime K C))
+             (EligibleAsAuthoredOrder C)))
+  (rule OJ6
+    (implies (and (Proved (OrderingDerivableFromAuthority K C))
+                  (FaithfulDerivation K C))
+             (DeriveOrdering C)))
+  (rule OJ7
+    (implies (and (Proved (PermutationInvariant K C))
+                  (DeterministicRepresentationRequired K C)
+                  (CanonicalEnumerationRule K C)
+                  (NoPersistentEnumerationRequired K C))
+             (EligibleCanonicalEnumeration C)))
+  (rule OJ8
+    (implies (and (IndependentRepresentationObligation K C)
+                  (AdmittedPurposeAndLifetime K C)
+                  (ProofNoEquivalentCheaperRepresentation K C))
+             (EligibleAsRepresentationOnly C)))
+  ;; Representation-only approval is scoped and never asserts authored
+  ;; significance; exact file bytes are not a semantic invariant of every
+  ;; graph-owned collection. An explicit byte contract still binds its path.
+  (rule OJ9
+    (implies (and (PositiveOrderingJustificationRequired C)
+                  (NotEstablished (or (EligibleAsAuthoredOrder C)
+                                      (EligibleAsRepresentationOnly C))))
+             (Unknown UnprovedOrdering C)))
+
+  ;; IJ: a maintained physical structure must serve a proven capability,
+  ;; integrity constraint, or bounded operational requirement. Measure
+  ;; both write and read sides; an index is not justified by its name/type.
+  (definition (IndexJustified(K,I))
+    (exists R
+      (and (AdmittedRetrievalOrIntegrityObligation K R)
+           (AdmittedActualOrContractReachableConsumer K R)
+           (Coverage I R)
+           (AdmittedPlanOrConstraintWitness I R)
+           (AlternativesReviewed I R)
+           (ScopeAndLifetimeBounded I R)
+           (MeasuredStorageReadWriteCost I)
+           (AdmittedEconomicDisposition I R))))
+  (rule IJ1
+    (implies (and (MaintainedIndex I) (Proved (IndexJustified K I)))
+             (EligibleIndex I)))
+  (rule IJ2
+    (implies (and (MandatoryMaintainedIndex I)
+                  (Proved (NoIndependentObligation K I)))
+             (Conflict UnjustifiedIndex I)))
+  (rule IJ3
+    (implies (and (MandatoryMaintainedIndex I)
+                  (Proved (EquivalentSufficientAlternative K I))
+                  (Proved (NoIndependentJustification K I)))
+             (Conflict RedundantIndex I)))
+  (rule IJ4
+    (implies (and (MaintainedIndex I)
+                  (NotEstablished (IndexJustified K I))
+                  (NotEstablished (ConflictFor I)))
+             (Unknown UnprovedIndex I)))
+  (rule IJ5
+    (implies (and (ProposedRemoval I)
+                  (AffectedObligationsAccountedFor I)
+                  (ReplacementPlansAndIntegrityQualified I)
+                  (NoHiddenBroaderScanOrAuthorityChange I))
+             (EligibleRemoval I)))
+  (rule IJ6
+    (implies (and (ProposedRemoval I)
+                  (WitnessedRequiredObservationLost I))
+             (Conflict LostCapability I)))
+
+  (disposition
+    (if (AdmittedConflictInDeclaredScope)
+        CONFLICT
+        (if (or MissingProof MissingCoverage InvalidContext UnboundDecision)
+            UNKNOWN
+            COMPATIBLE-IN-DECLARED-SCOPE))
+    (requires-positive-eligibility for-order-retention for-index-retention
+                                    for-removal for-replacement)
+    (grants-authority false)))
+
+;; Source-authorised decisions in this commission:
+;; - The set of identified Standoff Segments has no semantic enumeration order.
+;; - Block and Relation record array positions do not determine composition.
+;; - A composition Relation's own order must be preserved when its role is ordered.
+;; - Text scalar sequence is significant. Temporal sorting may be derived from
+;;   temporal values; explicitly ordered semantic relations remain ordered.
+;; - Same datatype does not imply same semantic purpose.
+;; PInvariant_K_C and NoIndependentRepresentationObligation_K_C denote
+;; separately admitted findings, not the evaluation of missing evidence as null.
+;; A finite pilot checks admitted facts and implications, not a universal
+;; proof over all possible software behavior or a machine-derived waiver.
+    ]]></semanticate:formal>
+    <semanticate:execution>
+      F02. Publish a pre-construction finite decision instrument and a separate post-construction qualification input. Define the finite domain and provenance of every predicate used (including explicit negative findings), exact contexts, completeness bounds, applicability, trust catalogue and witness locators. Use positive proof of permutation invariance or contract-backed argument with a discriminating counterfactual; a few permutations alone are not a mathematical proof over arbitrary values. For an asserted independent authored order, require the semantic contract AND a concrete case whose intended meaning actually changes under permutation of the collection, not an argument that the renderer or serializer currently behaves differently. For a representational obligation, name the external consumer, fidelity requirement, scope, lifetime, alternatives and why an otherwise derivable key or deterministic sort is insufficient. Old array position, byte-sensitive hash of an accidental enumeration, equality against an old implementation, or the presence of wireIndex in a schema are not governing sources.
+      F03. Reproduce and pin exact prior 26 locality and 28 reuse cases and the four exact qualification negative controls. Preserve the original evaluator bytes and evidence; extend in a separate experimental instrument. New declared cases at minimum: unordered segment ordinals; Block array permutation; Relation array permutation; changed composition edge order with unchanged array order; string permutation; time-derived chronology; an explicitly ordered collection; deterministic external enumeration without persisted ordinal; an explicit scoped exact-byte file contract; missing justification; fabricated/stale/wrong-owner/incorrect-generation facts; order-dependent existing render alone; datatype-only index; unused-but-legitimately-required uniqueness; duplicate/overlapping index with proved independent or absent independent purpose; loss of a real range/role/source query after removal; changed plan causing inappropriate full scan; observed contradiction of declared permutation invariance. Include condition-specific reachability, conflict precedence with other unknown obligations, and evidence tampering. Report precise proof chains, no waiver by default. Distinguish structural contradiction of contract from a candidate's observed violation, and from UNKNOWN. Actual structural/operational assertions must come from source-grounded review and measured discriminators, not a fixture's predetermined verdict.
+    </semanticate:execution>
+    <semanticate:outcome>Reproducible scope-limited Formal Semantic Economy gate and evidence catalogue. New rules proposed experimentally; no global adoption or approval by the instrument.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="FE2-03-Ordering-Justification-and-Lossless-Graph-Economy">
+    <semanticate:execution>
+      O01. Inventory every wireIndex occurrence, producer, consumer, grouping, validation, ordering, journal capture, export, comparison, hash and index. Include binding metadata, blocks, block properties, block relations, Standoff headers, Standoff segments, source binding, and any extension-owned arrays or registration definitions encountered. Also examine other ordinal fields and related deterministic key-order conventions; do not automatically remove every field named order, rank, or index. For each inventory row give exact source location, governing contract, logical identity/membership, permutation witness, whether order is intrinsic/authored/derived/incidental, distinct external representation obligation if any, and disposition: keep-authored, derive, canonicalise-representation, eliminate, or UNKNOWN. Codex Agent owes affirmative justification for retaining each persisted enumeration ordinal; no grandfathering. Classify object-field/key-order fidelity separately and leave uncommissioned changes held unless necessary and explicitly justified.
+      O02. The segment collection is a set of uniquely identified constituents. Eliminate incidental segment array ordinals from the graph's semantic record, normal derived indexes, checkpoints and comparison once the external fidelity audit has located any legitimate representation obligations. Preserve segment IDs (including independent distinct segments with identical anchor values), owning Property, target qualified Block, scalar boundary, point affinity, source/binding identity, generation and all genuine typed/opaque values. Detect malformed duplicate identities, orphan memberships, invalid coordinates, scopes, missing required role links and inconsistent generations. Eliminating a duplicate-rank check for a no-longer-represented enumeration must not weaken those identity and admission checks. No collapsing of multiple segments, changes in anchors, text, authorial Properties or provenance. Keep Standoff entirely distinct from Entity-centred Property Statements.
+      O03. Document Block and Relation arrays are collections of independently identified records. In application/document.mts the admitted graph sorts the Relation's own order (line 110 and following at the tested pin), and profile.mts requires unique subject/role/order (around line 149). Preserve the actual ordered composition under governing role semantics; do not delete meaningful edge order because array position is irrelevant. Verify that permutation of both arrays is semantically invariant without changing any relation's order, role, subject, object, owner or binding. Extend the same reasoning to Property, annotation and other record collections where justified. Preserve genuinely ordered element values such as text sequences and explicitly ordered semantic roles. An array of chronologically sortable elements is not itself proof of authored sequence. A current dependency on wireIndex is a candidate architecture to be explained or corrected, not proof of significance.
+      O04. Define and implement a deterministic canonical graph export and independent semantic comparison for graph-owned unordered collections based on stable qualified identities and actual declared order relationships. Preserve all existing opaque data and independently required isomorphism, history, source affinities and exact authorial values. The semantic comparator must not use the candidate serializer as its only oracle or canonicalise away meaningful relation order, text sequence, dates, membership, IDs or changes. Discriminating controls must fail for each changed semantic constituent. Compare prior format-3 export and new candidate after only independently approved representation normalization; explicitly enumerate every allowed difference. Preserve the exact-byte controls for unchanged file-provider paths, explicit compatibility modes, receipts and any independent file interoperability contracts. If an external contract requires original lexical ordering and cannot be satisfied without additional representation information, present the smallest scoped design, cost and conflict to the reviewer; do not silently relax contract or preserve all array ordinals as a universal solution. Distinct Blob/file content bytes remain authoritative where their own contracts require them.
+    </semanticate:execution>
+    <semanticate:outcome>Auditable disposition for every inherited wireIndex; new graph format without proven incidental ordinal persistence, qualified semantic permutation invariants and independent representation interoperability.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="FE2-04-Index-Justification-and-Physical-Economy">
+    <semanticate:execution>
+      I01. Prioritise projection and index economy using the marked-corpus inventory. Replace datatype-only indexing policies with semantically directed capability requirements. A numeric structural rank, an administrative revision, a positional text boundary and a semantic scalar are not interchangeable merely because each is represented numerically. Retain necessary owner-local ordering, target range and overlap, referent and source ordering, exact typed value, unit/range, conjunction and inverse roles, coverage, revision, unique identity and registration queries as proved by actual contracts and plans. Investigate separating scalar-value inquiry projections from administrative and structural fields, selective/partial indexes with correct null/selectivity semantics, overlapping composite indexes, narrow integer-address keys, compact incidence and node projection joins and repeated key storage. Do not introduce dynamic DDL per knowledge extension or new Statement type as a required registration mechanism. Extensibility and scoped authority remain first-class. A physical identifier (rowid, integer dictionary token) is not logical identity, cannot replace qualified address semantics, and cannot confer authority. Enforce epoch, Cabinet, namespace, owner, role and generation boundaries. Canonical logical S-expressions remain authoritative and lossless; no substitution of parallel legacy tables or external file persistence.
+      I02. Establish ablations: unchanged Native Admission I; justified order removal alone; justified value/node/index policy changes in separable stages; compact address and incidence representation alternatives; optional combined selected candidate; explicitly isolate receipt changes if attempted. Each stage gets separately measured storage, actual plans/rows visited or other relevant work counters, mutation and query timings, exact scopes and witness results. Use same generated seeds/identities and corpus semantics, report unavoidable different formats. Do not confuse database allocation with encoded canonical bytes, page compression with duplicate elimination, or live WAL with stable main file. Report full per-table/per-index and group page allocations/payload/freelist/sidecar bytes plus logical/canonical and packed bytes, indexed field-path/kind counts and physical join key lengths; verify source/destination queries and rebuild exactness. A schema/index change chosen for measured tradeoffs may be justified even if not smallest. Reject replacing an index by an unbounded unrelated scan or a hidden materialisation that violates locality. Retain prior qualified role/source query bounds and native affected Save. If an index is unproved, hold its new adoption/retention decision as UNKNOWN and seek specific architectural review; do not delete a constraint or required rare operation simply because the benchmark does not use it.
+      I03. Investigate receipt economy secondarily. In large repeated Save receipts the complete canonical request is retained for exact immutable replay/uncertainty/recovery, whereas a marked corpus has only about 3.29 MB of receipt table/index allocation. Separate acknowledged current state, immutable retry contract, historical evidence and optional history. No digest-only substitution for exact request equivalence without separately approved collision/fidelity/authority contract. No receipt expiry, deletion, weakened replay after amendment/reopen, or unapproved change to history retention. Lossless shared physical components or smaller representation may be tested if justified, but never a second authority. Prior source verifyReceipt locates by rowid equal to commit revision and then independently verifies scope, revision, generation and affected binding; the locator is not itself trusted. Investigate explicit commit identity (e.g. a proved unique commit-revision key, not a physical allocation convention) with exact lookup, mutation/receipt atomicity and maintenance/reopen witnesses. If not safe within this scope, retain prior behavior with documented limitations, proposal and pending decision. No broad migration or receipt redesign at expense of the principal marked-corpus investigation.
+    </semanticate:execution>
+    <semanticate:outcome>Measured and semantically justified selected physical format; independent counterfactuals for removed or replaced indexes and preserved receipt/graph authority.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="FE2-05-Preservation-and-Discriminating-Qualification">
+    <semanticate:execution>
+      W01. Permutation witnesses: randomly permute segment enumeration (single and discontinuous multi-segment, overlapping and same-coordinate distinct IDs, zero-width point both affinities), Block records, Relation records, and only those other collections whose contract admits invariance. Compare independent semantic export, native admission, presentation/rendering/resident relation sequence, selection and edit, Undo/Redo, Save/reopen, canonical deterministic export, saved reference retrieval, role and bounds queries. A permuted seed should not itself manufacture a change to authored meaning or gratuitous canonical mutation of an existing unchanged owner where the operation is declared permutation-only. Distinguish initial establishments with independently allocated IDs from identical semantic input. Change genuine target coordinates, point affinity, relation order and role, text order, scalar value, identity or segment membership, and prove discriminating differences or refusal. A visible screenshot alone is insufficient. For exact external file fidelity, rerun the unchanged native file controls with their original oracle; qualify canonical graph export separately. Verify collision/disconnected topology constraints and extension registration. No original lexical input reconstruction fabrication.
+      W02. Preserve Checkpoint I: single affected Block, dependent Standoff only, exactly scoped journal, no full-Document normal Save capture or unrelated owner inventory/scan, no prior wire round trip. Fixed 4K edit across 16/128/480 Blocks and independent Entity/mark growth must retain one text read, two canonical record writes where membership/format requires exactly those two, zero full captures; if justified physical representation changes alter write counts, report affected semantic record writes and physical/index writes independently and prove scope, not a cosmetic reported count. Include structural edits/undo/redo, property/source binding, stale writer and conditional exact acknowledgement, newer edit remains dirty, failure before/after commit, exact retry, original receipt after amendment/reopen, required projection rollback, secondary publication failure/recovery, stale FTS honest coverage, graph enrichment independence. Demonstrate index rebuild equivalence and no accidental new authorial writes on read.
+      W03. Preserve Native Admission I: coherent owner snapshot, one decode of each canonical constituent, no external whole-Document serialize/parse round trip, one independent profile and one resident validation/construction, correct generation/head checks, separate body/text/canonical integrity domains, exact currentness and lifecycle/activation/cancellation, warm lease reuse only on eligible current resident, grant/target checks, competing writer refusal and conditional Save. No trust by physical token or omitted validation in the name of economy. First subsequent Save must be correct and affected-local. Corruption and missing projection/receipt, mismatched owner/generation/scope, invalid typed payload, duplicate identity, orphan role, wrong binding, lost activation, cancellation, and unproven format refuse. Do not discard baseline refusals whose underlying semantic violation still exists; obsolete rank-only violation changes require explicit semantic justification.
+      W04. Re-run retained graph suites (prior 21 focused cases and any modified cases with clear correspondence), two file-provider controls, typecheck/build and mounted stock CARDex and native owner journey. Confirm Entity Nexus, Mentions/Documents, saved reference query, recorded Inquiry, Relationship and Claim/Traits semantics remain unchanged; five Statement kinds and novel vocabulary still admit and round-trip without required DDL changes. No CARDex uplift. Native graph only, honest coverage, no incidental authored mutation. Distinguish actual tool/test runs from review-only findings. Any unavailable dependency or prior test gets a specific gap, not a pass. Tests and plan evidence must exercise real gateways/callers and SQLite operations, not only fixture-side generated expected answers.
+    </semanticate:execution>
+    <semanticate:outcome>Independent semantic and representation oracles, positive and negative witnesses, full scoped preservation of native and Knowledge capabilities.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="FE2-06-Comparative-Benchmarks">
+    <semanticate:execution>
+      B01. Use independently generated matched disposable corpora at 25,000 and 100,000 Entity-reference Standoff Properties, with one-segment baseline matching previous 50-Document/25k fixture and explicit multi-segment and overlapping fanout controls. Scale Document count or batches under actual mutation limits; do not turn bulk fixtures into a falsely equivalent authoring comparison. Separately measure 25k and 100k role incidences with entity inverse, 2/3/5-role conjunction, typed literal/range comparisons and saved reference ordered page queries. Include realistic distribution of annotation/header types, role multiplicity, unrelated Knowledge and owner growth. Compare ordered result identities, exact coordinates, membership, source scope, pagination and canonical semantic digests; query plans, selected indexes, visited work and mutation cost. Mark storage, stable/sidecar and component allocation and per-mark/per-segment scaling are primary outcomes, not only query latency.
+      B02. Remeasure the nine Native Admission I cases (including 1,048,576 Unicode scalars in one Block and 128 Blocks, 4K/16, 128, 480 Blocks, shifted marks and unrelated marks/Entities), cold new resolver on open store, warm join, fresh child first acquisition and establish; first and repeated Save with independent semantic export outside timing. Distinguish device-cache cold from fresh resolver. Retain prior comparative metrics, p50/p95, sample sizes, range, hardware/browser/runtime version, PRAGMAs, SQLite page size, fixture seed/identity, methodology, phases/counters and comparison limits. Use paired fixtures and randomised/interleaved or justified run order where feasible; disclose environmental noise, repeated-run variance, GC and OS caching. Report both semantic work and physical bytes/rows. No numerical acceptance budget invented. The prior one-million-scalar single-Block Save median of 296.22 ms is not a priority failure (Human Architect regards it as acceptable for that unusually large TextBlock); the roughly 8.1x marked-corpus storage remains priority. Investigate variance with unrelated Knowledge without claiming fixed work guarantees fixed time. Do not implement intra-TextBlock chunking, lazy loading or broad application optimisation.
+      B03. Provide attributable ablation results and choose or reject combinations based on preservation obligations, storage and query/write/read tradeoffs. Benchmark retained provider against Native Admission I and prior legacy controls with explicitly honest comparative scope; no promise of matching legacy bytes, no claimed general performance from a single workload. Record any regressions and unsupported sizes. No migration or adoption follows from smaller files.
+    </semanticate:execution>
+    <semanticate:outcome>Reproducible benchmark packet identifying causal contributors to storage reduction and residual economic risks, without conflating scope or fidelity.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="FE2-07-Review-and-return">
+    <semanticate:execution>
+      Publish under metamorphosis/verification/facta-ii-economy-ii/: commission.smp, source-audit.md, ordering-inventory with one decision per wireIndex and other relevant ordinal, index-inventory with justified/derived/replaced/removed/unknown status, design and Algorithmica, rules and finite evaluator, immutable trusted catalogue, pre-implementation design gate, qualification inputs/results/proof chains, baseline and ablation raw evidence, test transcripts, query plans, per-index allocation and benchmark harness, benchmark.md, review.md, return.smp, exact revision pins for authority/design/tested executable/evidence/publication, reproducible commands and fresh specimen activation URL. Record implementation-register and scoped DW correspondence without implying human closure. State every unjustified inherited choice, every unresolved independent fidelity or index purpose, every scope exception and consequence, proposed follow-up and whether human decision is necessary before a disputed change. Report actual preservation of all ten preceding specimens and unchanged integration/main, no consolidation/migration or production acceptance. Request independent review and Human Architect review before promotion, wider governance changes or branch retirement. A compatible experimental verdict is not approval.
+    </semanticate:execution>
+    <semanticate:outcome>Independent review-ready packet and live disposable Economy II specimen, not a consolidated production change.</semanticate:outcome>
+  </semanticate:mandate>
+
+  <semanticate:review-request id="FE2-Human-Review" status="pending">
+    <semanticate:scope>Review the Ordering Justification and Index Justification rules, all wireIndex dispositions (especially any continued representation-only ordinal), semantic and external fidelity separation, actual index capabilities and storage tradeoffs, scoped experiment preservation and remaining uncertainties. No production adoption, migration, consolidation, universal constitutional acceptance or CARDex approval follows.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:commission>
