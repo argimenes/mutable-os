@@ -1,0 +1,19 @@
+{
+ "checkpoint":{
+   "candidate":"FileMediatedGraphLoad@3",
+   "revision":"373d7a3a369ae0ee39b412e36c11d9d569b51434",
+   "evidence":"65c397bca6c4de48e0614f1c4bd8c48c697cec9e",
+   "path":"design.md#trace",
+   "locator":"evidence/checkpoint.json#runs[*].diagnostic.wire",
+   "edges":[["Descriptor","Bridge","cold","cold"],["Bridge","FullExternalWireRoundTrip","cold","cold"]],
+   "repeat":"canonical"
+ },
+ "candidate":{
+   "candidate":"PrivateNativeAdmission@3",
+   "revision":"65c397bca6c4de48e0614f1c4bd8c48c697cec9e",
+   "evidence":"65c397bca6c4de48e0614f1c4bd8c48c697cec9e",
+   "path":"design.md#candidate",
+   "locator":"design.md#discriminators",
+   "edges":[["Consumers","ExternalSerialise","export","export"],["Load","ExternalParse","file","file"]]
+ }
+}
