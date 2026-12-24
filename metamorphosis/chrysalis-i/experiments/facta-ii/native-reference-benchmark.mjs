@@ -26,6 +26,7 @@ const root=mkdtempSync(join(tmpdir(),'facta-native-marks-')),legacyRoot=join(roo
 mkdirSync(legacyRoot);
 const guid=(prefix,index)=>prefix+'000000-0000-4000-8000-'+String(index).padStart(12,'0');
 const targetId=guid('70',1),actorId=guid('71',1),fanout=process.env.FACTA_HIGH_FANOUT?16:1,documents=Number(process.env.FACTA_MARK_DOCUMENTS??(fanout===1?50:1)),marks=fanout===1?500:30;
+const files=directory=>Object.fromEntries(readdirSync(directory,{withFileTypes:true}).filter(entry=>entry.isFile()).map(entry=>[entry.name,statSync(join(directory,entry.name)).size]));
 const bytes=directory=>readdirSync(directory,{withFileTypes:true}).reduce((sum,file)=>sum+(file.isDirectory()?bytes(join(directory,file.name)):statSync(join(directory,file.name)).size),0);
 let legacy,facta;
 try{
@@ -40,8 +41,9 @@ try{
   const totals={legacySaveMs:0,legacyProjectionMs:0,factaSaveMs:0};
   function seed(cabinet,index){
     const file=newDocument(guid('72',index),'x '.repeat(marks));
-    file.standoff=Array.from({length:marks},(_,j)=>({id:guid('73',index*marks+j),type:'mutable/entity-reference@1',meta:{},value:cabinetKnowledgeTarget(cabinet,'entities',targetId),
-      segments:Array.from({length:fanout},(_,segment)=>({id:guid('74',(index*marks+j)*fanout+segment),block:'text',anchor:{kind:'range',start:j*2,end:j*2+1}}))}));
+    if(fanout>1)file.schema=2;
+    file.standoff=Array.from({length:marks},(_,j)=>({id:guid('73',index*marks+j),...(fanout>1?{owner:{kind:'document'}}:{}),type:'mutable/entity-reference@1',meta:{},value:cabinetKnowledgeTarget(cabinet,'entities',targetId),
+      segments:Array.from({length:fanout},(_,segment)=>({id:guid('74',(index*marks+j)*fanout+segment),block:'text',anchor:{kind:'range',start:(j*2+segment)%(marks*2),end:(j*2+segment)%(marks*2)+1}}))}));
     return file;
   }
   for(let index=0;index<documents;index++){
@@ -60,6 +62,7 @@ try{
     totals.factaSaveMs+=performance.now()-started;
   }
   assert.equal(facta.prepare('SELECT count(*) FROM facta_standoff_index').pluck().get(),documents*marks*fanout);
+  const beforeReopen={legacy:bytes(legacyRoot),facta:bytes(factaRoot),factaFiles:files(factaRoot),legacyDbFiles:files(join(legacyRoot,'.mutable'))};
   facta.close();legacy.close();facta=openFactaCabinet(factaRoot,comparisonProfile==='baseline'?{}:{profile:comparisonProfile});legacy=openCabinetKnowledge(legacyRoot);
   const metric=run=>{
     const times=[];let rows,firstMs;
@@ -72,6 +75,6 @@ try{
   assert.deepEqual(shape(next.rows),shape(old.rows));
   const liveBytes={legacy:bytes(legacyRoot),facta:bytes(factaRoot)};
   const oldDb=new Database(join(legacyRoot,'.mutable','mutable.db'));oldDb.pragma('wal_checkpoint(TRUNCATE)');const legacyLayout=allocation(oldDb);oldDb.close();facta.db.pragma('wal_checkpoint(TRUNCATE)');
-  console.log('FACTA_MARK_JSON '+JSON.stringify({profile:comparisonProfile,liveBytes,legacyLayout,factaLayout:allocation(facta.db),receiptComponents:receiptAccounting(facta.db),canonical:canonicalExportFingerprint(facta.db),fanout,documents,marks:documents*marks,pageSize:30,sourcePlan,totals,legacy:old,facta:next,bytes:{legacy:bytes(legacyRoot),facta:bytes(factaRoot)},factaMetrics:facta.metrics,
+  console.log('FACTA_MARK_JSON '+JSON.stringify({profile:comparisonProfile,beforeReopen,liveBytes,legacyLayout,factaLayout:allocation(facta.db),receiptComponents:receiptAccounting(facta.db),canonical:canonicalExportFingerprint(facta.db),fanout,documents,marks:documents*marks,pageSize:30,sourcePlan,totals,legacy:old,facta:next,bytes:{legacy:bytes(legacyRoot),facta:bytes(factaRoot)},factaMetrics:facta.metrics,
     scope:'Existing saved-source projection read versus Facta canonical-derived source read. Exact native owner Save in both paths; legacy current-generation inventory/reassessment outside timed scope.'}));
 }finally{legacy?.close();facta?.close();rmSync(root,{recursive:true,force:true});}

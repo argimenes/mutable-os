@@ -10,6 +10,7 @@ import {readFileSync} from 'node:fs';
 
 const original=readFileSync(new URL('./substrate.sql',import.meta.url),'utf8');
 export const profiles=Object.freeze({
+  trace:{addresses:false,receipts:false,records:false},
   addresses:{addresses:true,receipts:false,records:false},
   receipts:{addresses:false,receipts:true,records:false},
   records:{addresses:false,receipts:false,records:true},
@@ -57,7 +58,7 @@ export function economySchema(profile){
   if(flags.addresses)sql=sql.replace(/CREATE TABLE facta_incidence_index \([\s\S]*?CREATE INDEX facta_incidence_forward[^;]*;/,compactIncidences);
   return sql.replace('COMMIT;',`CREATE TABLE facta_format (
     singleton INTEGER PRIMARY KEY CHECK(singleton=1),
-    profile TEXT NOT NULL CHECK(profile IN ('addresses','receipts','records','combined')),
+    profile TEXT NOT NULL CHECK(profile IN ('trace','addresses','receipts','records','combined')),
     codec TEXT NOT NULL CHECK(codec='utf8-deflate-raw-sha256@1')
   ) STRICT;
   INSERT INTO facta_format VALUES (1,'${profile}','utf8-deflate-raw-sha256@1');

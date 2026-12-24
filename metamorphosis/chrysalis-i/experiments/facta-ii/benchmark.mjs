@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
 import {comparisonProfile,comparisonStore,comparisonNative,comparisonQuery} from './comparison-runtime.mjs';
-import {allocation,canonicalExportFingerprint,receiptAccounting} from './comparison-accounting.mjs';
+import {allocation,canonicalExportFingerprint,receiptAccounting,receiptDedupTrial} from './comparison-accounting.mjs';
 const {openFactaCabinet,factaAddress}=comparisonStore;
 const {createFactaNativeResolver}=comparisonNative;
 const {executeQuery,queryText,rolePredicate}=comparisonQuery;
@@ -116,10 +116,12 @@ try{
     const canonicalAfter=canonicalExportFingerprint(facta.db);assert.equal(canonicalBefore.digest,canonicalAfter.digest);
     const receiptComponents=receiptAccounting(facta.db);
     const preCheckpointBytes={legacy:bytes(join(legacyRoot,'.mutable')),facta:bytes(factaRoot)};
-    const oldDb=new Database(join(legacyRoot,'.mutable','mutable.db'));oldDb.pragma('wal_checkpoint(TRUNCATE)');oldDb.close();
+    const oldDb=new Database(join(legacyRoot,'.mutable','mutable.db'));oldDb.pragma('wal_checkpoint(TRUNCATE)');const legacyLayout=allocation(oldDb);oldDb.close();
     facta.db.pragma('wal_checkpoint(TRUNCATE)');
     const factaAllocation=facta.prepare('SELECT name,sum(pgsize) AS bytes FROM dbstat GROUP BY name ORDER BY bytes DESC').all();
-    const run={incidenceCount,canonicalBefore,canonicalAfter,receiptComponents,factaLayout:allocation(facta.db),preCheckpointBytes,factaAllocation,claimCount:count,entityCount,establishmentMs:{legacy:establishLegacy.ms,facta:establishFacta.ms},
+    const dedup=process.env.FACTA_RECEIPT_DEDUP_PROBE?receiptDedupTrial(facta.db):undefined;
+    const roleVocabulary=facta.prepare('SELECT count(*) AS incidences, sum(length(family)+length(role_key)) AS tokenCharacters,count(DISTINCT family) AS families,count(DISTINCT role_key) AS roles FROM facta_incidence_index').get();
+    const run={incidenceCount,dedup,roleVocabulary,legacyLayout,canonicalBefore,canonicalAfter,receiptComponents,factaLayout:allocation(facta.db),preCheckpointBytes,factaAllocation,claimCount:count,entityCount,establishmentMs:{legacy:establishLegacy.ms,facta:establishFacta.ms},
       bulkFixtureMs:{legacyRawSql:legacySeed.ms,factaOwnerLedger:factaSeed.ms},reopenMs:{legacy:reopenLegacy.ms,facta:reopenFacta.ms},
       bytes:{legacy:bytes(join(legacyRoot,'.mutable')),facta:bytes(factaRoot)},comparisons,scopedUpdateMs:{legacy:scopedLegacy,facta:scopedFacta},
       plans:{legacyRepresentative:legacyPlan,factaActual:p.plan.map(r=>r.detail)},factaOnlyFts:fts,factaRebuildMs:rebuild.ms,

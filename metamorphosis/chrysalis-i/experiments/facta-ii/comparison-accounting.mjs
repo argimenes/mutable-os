@@ -42,3 +42,57 @@ export function receiptAccounting(db){
   return {operations,requestLogical,resultLogical,requestPhysical,resultPhysical,uniqueComponents:seen.size,
     duplicateLogical,duplicatePhysical};
 }
+
+/** Compare a real alternative physical layout on this disposable fixture.
+ * Insert original immutable request/result components into content-addressed
+ * payload rows with exact collision comparison, verify reconstruction, inspect
+ * dbstat, then roll back all trial tables. No trial becomes store authority.
+ */
+export function receiptDedupTrial(db){
+  const started=performance.now();
+  db.exec('BEGIN IMMEDIATE');
+  try{
+    db.exec(`CREATE TABLE fei_receipt_trial_payload(digest TEXT PRIMARY KEY,bytes TEXT NOT NULL) STRICT;
+      CREATE TABLE fei_receipt_trial(operation_id TEXT PRIMARY KEY,authority_key TEXT NOT NULL,origin_key TEXT NOT NULL,actor_key TEXT,
+        request_digest TEXT NOT NULL REFERENCES fei_receipt_trial_payload(digest),
+        result_digest TEXT NOT NULL REFERENCES fei_receipt_trial_payload(digest),
+        commit_revision INTEGER NOT NULL) STRICT;`);
+    const add=db.prepare('INSERT OR IGNORE INTO fei_receipt_trial_payload VALUES (?,?)');
+    const read=db.prepare('SELECT bytes FROM fei_receipt_trial_payload WHERE digest=?').pluck();
+    const install=db.prepare('INSERT INTO fei_receipt_trial VALUES (?,?,?,?,?,?,?)');
+    const source=db.prepare('SELECT * FROM facta_receipt WHERE operation_id>? ORDER BY operation_id LIMIT 4');
+    // Materialise one small page before writing on the same connection.
+    // better-sqlite3 forbids overlapping writes with a streaming iterator.
+    function* sourceRows(){
+      let after='';
+      for(;;){const page=source.all(after);if(!page.length)return;
+        yield* page;after=page.at(-1).operation_id;}
+    }
+    let components=0,unique=0;
+    for(const row of sourceRows()){
+      const request=unpackText(row.request_sexp,maxReceiptBytes),result=unpackText(row.result_sexp,maxReceiptBytes);
+      const keys=[digest(request),digest(result)];assert.equal(keys[0],row.request_digest);
+      for(const [index,text] of [request,result].entries()){
+        const inserted=add.run(keys[index],text).changes;unique+=inserted;
+        if(!inserted)assert.equal(read.get(keys[index]),text,'Digest never establishes identity alone');
+        components++;
+      }
+      install.run(row.operation_id,row.authority_key,row.origin_key,row.actor_key,...keys,row.commit_revision);
+    }
+    const installMs=performance.now()-started,verifyStarted=performance.now();
+    const joined=db.prepare(`SELECT r.operation_id,r.authority_key,r.origin_key,r.actor_key,r.commit_revision,
+      p.bytes AS request,q.bytes AS result FROM fei_receipt_trial r
+      JOIN fei_receipt_trial_payload p ON p.digest=r.request_digest
+      JOIN fei_receipt_trial_payload q ON q.digest=r.result_digest WHERE r.operation_id=?`);
+    for(const row of sourceRows()){
+      const actual=joined.get(row.operation_id);
+      assert.equal(actual.request,unpackText(row.request_sexp,maxReceiptBytes));
+      assert.equal(actual.result,unpackText(row.result_sexp,maxReceiptBytes));
+      for(const name of ['authority_key','origin_key','actor_key','commit_revision'])assert.equal(actual[name],row[name]);
+    }
+    const allocations=db.prepare("SELECT name,sum(pgsize) AS bytes FROM dbstat WHERE name LIKE '%fei_receipt_trial%' GROUP BY name ORDER BY name").all();
+    const original=db.prepare("SELECT name,sum(pgsize) AS bytes FROM dbstat WHERE name LIKE '%facta_receipt%' GROUP BY name ORDER BY name").all();
+    return {components,unique,installMs,verifyMs:performance.now()-verifyStarted,allocations,original,
+      candidateBytes:allocations.reduce((sum,row)=>sum+row.bytes,0),originalBytes:original.reduce((sum,row)=>sum+row.bytes,0)};
+  }finally{db.exec('ROLLBACK');}
+}
