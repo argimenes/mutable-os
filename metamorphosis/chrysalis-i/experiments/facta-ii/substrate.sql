@@ -71,6 +71,7 @@ CREATE TABLE facta_node_index (
 CREATE INDEX facta_node_by_kind ON facta_node_index(record_kind, statement_kind, state, record_key);
 CREATE INDEX facta_node_by_type ON facta_node_index(type_kind, type_key, record_key);
 CREATE INDEX facta_node_by_owner ON facta_node_index(namespace, logical_owner_key, local_id);
+CREATE INDEX facta_node_by_owner_scope ON facta_node_index(logical_owner_key, record_kind, state, record_key);
 CREATE INDEX facta_node_by_label ON facta_node_index(record_kind, label COLLATE NOCASE, record_key);
 
 -- Repeated same-role/target incidences are deliberately not deduplicated.
@@ -161,6 +162,8 @@ CREATE TABLE facta_coverage_index (
   diagnostic TEXT,
   PRIMARY KEY(projection_key, scope_key)
 ) STRICT;
+
+CREATE INDEX facta_coverage_by_state ON facta_coverage_index(projection_key, state, scope_key);
 
 -- Derived asset-reference index enables GC analysis. Do not garbage-collect
 -- an asset just because one current occurrence was closed. Removal is explicit
