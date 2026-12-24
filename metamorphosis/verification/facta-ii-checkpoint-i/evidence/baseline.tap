@@ -9,9 +9,9 @@ not ok 1 - W01 exact export despite edit, two local rows, zero full-image work
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     undefined !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
