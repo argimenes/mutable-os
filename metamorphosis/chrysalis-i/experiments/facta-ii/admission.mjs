@@ -1,4 +1,4 @@
-/** Private format-3 admission. Only the provider calls this module. SQL
+/** Private format-4 admission. Only the provider calls this module. SQL
  * projections locate candidates, never authorise a resident. All records,
  * joins and receipt values expire at handoff. No read performs a write.
  * Glossary: ../../../ontology/glossary.md#term-checkpoint, #concept-cabinet,
@@ -13,15 +13,16 @@ const locate =
   "SELECT n.record_key,n.logical_owner_key,r.revision,r.commit_revision,r.digest FROM facta_node_index n JOIN facta_record r USING(record_key) WHERE n.record_kind='document-binding' AND n.label=?";
 const head = (store, key) => store.prepare(locate).get(key);
 
-/** Verify the last binding mutation against its independent result. Format
- * 3 inserts exactly one retained receipt per commit. Rowid is a locator only.
+/** Verify the last binding mutation against its independent result. The selected
+ * profile locates by explicit unique commit. Diagnostic controls retain the
+ * old rowid hint and the same independent checks.
  * Require matching revision, scope, generation and exact affected binding. */
 function verifyReceipt(store, row, binding) {
   const receipt = store
     .prepare(
       'SELECT authority_key,commit_revision,result_sexp,' +
         (store.flags.receipts ? 'result_digest' : 'NULL AS result_digest') +
-        ' FROM facta_receipt WHERE rowid=?',
+        ' FROM facta_receipt WHERE '+(store.flags.commitKey?'commit_revision':'rowid')+'=?',
     )
     .get(row.commit_revision);
   check(

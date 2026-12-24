@@ -4,6 +4,7 @@
  * authoritative. Glossary: ../../../ontology/glossary.md#concept-projection,
  * #concept-cabinet, #term-revision.
  */
+import {applyPhysicalPolicy} from './physical-policy.mjs';
 import {deflateRawSync,inflateRawSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -61,14 +62,14 @@ export function economySchema(profile){
   if(flags.records)sql=sql.replace('sexp TEXT NOT NULL CHECK(length(sexp) > 0)','sexp ANY NOT NULL CHECK(length(sexp) > 0)');
   if(flags.receipts)sql=sql.replace('request_sexp TEXT NOT NULL','request_sexp ANY NOT NULL').replace('result_sexp TEXT NOT NULL','result_sexp ANY NOT NULL,\n  result_digest TEXT NOT NULL CHECK(length(result_digest)=64)');
   if(flags.addresses)sql=sql.replace(/CREATE TABLE facta_incidence_index \([\s\S]*?CREATE INDEX facta_incidence_forward[^;]*;/,compactIncidences);
-  return sql.replace('COMMIT;',`CREATE UNIQUE INDEX facta_native_binding ON facta_node_index(label) WHERE record_kind='document-binding';
+  return applyPhysicalPolicy(sql.replace('COMMIT;',`CREATE UNIQUE INDEX facta_native_binding ON facta_node_index(label) WHERE record_kind='document-binding';
   CREATE TABLE facta_format (
     singleton INTEGER PRIMARY KEY CHECK(singleton=1),
     profile TEXT NOT NULL CHECK(profile IN ('trace','addresses','receipts','records','orders','values','policy','compact','combined')),
     codec TEXT NOT NULL CHECK(codec='utf8-deflate-raw-sha256@1')
   ) STRICT;
   INSERT INTO facta_format VALUES (1,'${profile}','utf8-deflate-raw-sha256@1');
-  COMMIT;`);
+  COMMIT;`),flags);
 }
 
 const headerBytes=4+4+32;

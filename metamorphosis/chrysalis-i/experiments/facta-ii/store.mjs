@@ -66,7 +66,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     if(!format||!profiles[format.profile]||format.codec!=='utf8-deflate-raw-sha256@1'||(profile&&profile!==format.profile))
       throw Error('Unknown or substituted Economy I format');
     profile=format.profile;
-    const expectedTables=[...requiredTables.filter(name=>!profiles[profile].addresses||name!=='facta_incidence_index'),'facta_format',
+    const expectedTables=[...requiredTables.filter(name=>!profiles[profile].addresses||name!=='facta_incidence_index').map(name=>profiles[profile].compact && name==='facta_standoff_index'?'facta_extent':name),'facta_format',
       ...(profiles[profile].addresses?['facta_incidence_compact','facta_address_token']:[])];
     if(expectedTables.some(name=>!tables.includes(name))||tables.some(name=>!expectedTables.includes(name)&&!extensionTables.includes(name)))
       throw Error('Refused non-Facta canonical tables');
@@ -300,16 +300,26 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     metrics.dictionaryAdds++;
     return Number(prepare('INSERT INTO facta_address_token(token) VALUES (?)').run(token).lastInsertRowid);
   }
+  /** Resolve the already installed canonical subject. The signed SQL
+   * identity is private and never accepted from a caller or a receipt. */
+  function physicalSubject(key) {
+    const id=prepare('SELECT physical_id FROM facta_record WHERE record_key=?').pluck().get(key);
+    if(!Number.isSafeInteger(id))throw Error('Missing or unsafe physical record key');
+    return id;
+  }
   function putIncidence(key,id,family,role,target,order,revision) {
     if(flags.addresses){
-      const recordId=internIncidenceToken(key),targetId=internIncidenceToken(target);
+      const recordId=flags.compact?physicalSubject(key):internIncidenceToken(key),targetId=internIncidenceToken(target);
       prepare('INSERT INTO facta_incidence_compact VALUES (?,?,?,?,?,?,?,?)').run(recordId,id,family,role,targetId,order,revision,
         family==='native-mark'&&role==='referent'?key:null);
     }else prepare('INSERT INTO facta_incidence_index VALUES (?,?,?,?,?,?,?)').run(key,id,family,role,target,order,revision);
   }
   function eraseProjection(key) {
-    if(flags.addresses)prepare('DELETE FROM facta_incidence_compact WHERE record_id=(SELECT id FROM facta_address_token WHERE token=?)').run(key);
-    for (const table of ['facta_node_index',...(!flags.addresses?['facta_incidence_index']:[]),'facta_value_index','facta_standoff_index','facta_blob_ref_index'])
+    if(flags.compact){
+      prepare('DELETE FROM facta_incidence_compact WHERE record_id=(SELECT physical_id FROM facta_record WHERE record_key=?)').run(key);
+      prepare('DELETE FROM facta_extent WHERE segment_id=(SELECT physical_id FROM facta_record WHERE record_key=?)').run(key);
+    }else if(flags.addresses)prepare('DELETE FROM facta_incidence_compact WHERE record_id=(SELECT id FROM facta_address_token WHERE token=?)').run(key);
+    for (const table of ['facta_node_index',...(!flags.addresses?['facta_incidence_index']:[]),'facta_value_index',...(flags.compact?[]:['facta_standoff_index']),'facta_blob_ref_index'])
       prepare('DELETE FROM '+table+' WHERE '+(table==='facta_standoff_index'?'segment_key':'record_key')+'=?').run(key);
   }
   function putValue(key, path, value, revision) {
@@ -357,16 +367,27 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     if (record.kind==='entity'||record.kind==='time') for(const alias of record.fields.aliases?.v??[]){
       const item=toJSON(alias);if(typeof item.name==='string')putValue(key,'alias:'+item.id,string(item.name),record.revision);
     }
-    // Only declared comparison fields and scalar values are indexed. Large
-    // text and opaque native wire payloads are not copied into value tokens.
-    for (const [name,value] of Object.entries(record.fields)) if (['value','semanticType','typename','blob','definitionKey','relationshipMode'].includes(name) || ['integer','decimal','binary64','range','quantity','blob-ref'].includes(value.t))
-      putValue(key,name,value,record.revision);
+    // Native shapes are closed. Preserve explicit count inquiry without
+    // treating positions, ordering or other administrative numbers as
+    // semantic values. Open extension fields retain the existing typed path
+    // contract, including non-orderable exact magnitudes and unit payloads.
+    for (const [name,value] of Object.entries(record.fields)) {
+      const named=['value','semanticType','typename','blob','definitionKey','relationshipMode'].includes(name);
+      const comparable=['integer','decimal','binary64','range','quantity','blob-ref'].includes(value.t);
+      const native=authorities.native.has(record.kind);
+      const count=record.kind==='document-binding' && name==='recordCount';
+      if (flags.values && native ? count : named || comparable) putValue(key,name,value,record.revision);
+    }
     if (record.kind==='standoff-segment' && record.status==='active') {
       const anchor = toJSON(record.fields.anchor);
       if (['range','point'].includes(anchor.kind)) {
         const start = anchor.kind==='range'?anchor.start:anchor.at, end = anchor.kind==='range'?anchor.end:anchor.at;
-        prepare('INSERT INTO facta_standoff_index VALUES (?,?,?,?,?,?,?,?,?)').run(key,
-          addressKey(findInc(record,'segment','header')[0].target.v),addressKey(findInc(record,'segment','target')[0].target.v),
+        const header=addressKey(findInc(record,'segment','header')[0].target.v);
+        const target=addressKey(findInc(record,'segment','target')[0].target.v);
+        // The corresponding incidence targets already exist in this
+        // reservation. Reuse their dictionary entries, even during rebuild.
+        const joins=flags.compact?[physicalSubject(key),internIncidenceToken(header),internIncidenceToken(target)]:[key,header,target];
+        prepare('INSERT INTO '+(flags.compact?'facta_extent':'facta_standoff_index')+' VALUES (?,?,?,?,?,?,?,?,?)').run(...joins,
           field(record,'generation'),anchor.kind,start,end,anchor.kind==='point'?anchor.affinity:null,record.revision);
         metrics.requiredRows++;
       }
@@ -474,7 +495,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
         else {
           const started=performance.now(), sexp=serializeRecord(record);
           metrics.codecMs+=performance.now()-started;
-          prepare('INSERT INTO facta_record VALUES (?,?,?,?,?) ON CONFLICT(record_key) DO UPDATE SET revision=excluded.revision,sexp=excluded.sexp,digest=excluded.digest,commit_revision=excluded.commit_revision')
+          prepare('INSERT INTO facta_record(record_key,revision,sexp,digest,commit_revision) VALUES (?,?,?,?,?) ON CONFLICT(record_key) DO UPDATE SET revision=excluded.revision,sexp=excluded.sexp,digest=excluded.digest,commit_revision=excluded.commit_revision')
             .run(key,record.revision,encodeCell(sexp,flags.records,'encodedRecordBytes'),digest(sexp),revision);
           metrics.canonicalBytesWritten+=Buffer.byteLength(sexp);
           const start=performance.now(); putProjection(record); metrics.projectionMs+=performance.now()-start;
@@ -557,7 +578,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     live();
     const page=after=>prepare('SELECT rowid AS physical_row,* FROM facta_record WHERE record_key>? ORDER BY record_key LIMIT 256').all(after);
     db.transaction(()=>{
-      for (const table of ['facta_node_index',...(flags.addresses?['facta_incidence_compact','facta_address_token']:['facta_incidence_index']),'facta_value_index','facta_standoff_index','facta_blob_ref_index','facta_coverage_index'])
+      for (const table of [flags.compact?'facta_extent':'facta_standoff_index','facta_node_index',...(flags.addresses?['facta_incidence_compact','facta_address_token']:['facta_incidence_index']),'facta_value_index','facta_blob_ref_index','facta_coverage_index'])
         prepare('DELETE FROM '+table).run();
       let after='';
       while(true){

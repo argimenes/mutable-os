@@ -94,12 +94,18 @@ export function compileQuery(source, activation) {
       }else if(kind==='value'){
         if(args.length!==3)throw Error('Field, comparison, typed value required');
         const path=checkString(args[0],'value path'), operator=atom(args[1]), value=decodeValue(args[2]);
-        if(operator==='eq')add('EXISTS(SELECT 1 FROM facta_value_index v WHERE v.record_key='+alias+'.record_key AND v.value_key=? AND v.value_kind=? AND v.exact_token=?)',
+        // Anchor a free scalar query at the selective field index. Once
+        // an ID or another predicate fixes the candidates, check just the
+        // per-record field pair rather than materialising a second corpus.
+        const scalarPrefix=node.length===3
+          ? alias+'.record_key IN (SELECT v.record_key FROM facta_value_index v WHERE '
+          : 'EXISTS(SELECT 1 FROM facta_value_index v WHERE v.record_key='+alias+'.record_key AND ';
+        if(operator==='eq')add(scalarPrefix+'v.value_key=? AND v.value_kind=? AND v.exact_token=?)',
           path,value.t,print(valueAst(value)));
         else{
           const op={lt:'<',le:'<=',gt:'>',ge:'>='}[operator];if(!op)throw Error('Unsupported comparison');
           const comparison=comparable(value);
-          add('EXISTS(SELECT 1 FROM facta_value_index v WHERE v.record_key='+alias+'.record_key AND v.value_key=? AND v.comparison_profile=? AND v.'+comparison.column+op+'?)',
+          add(scalarPrefix+'v.value_key=? AND v.comparison_profile=? AND v.'+comparison.column+op+'?)',
             path,comparison.profile,comparison.value);
         }
       }else if(kind==='overlap'){
