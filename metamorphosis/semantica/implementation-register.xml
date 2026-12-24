@@ -415,12 +415,12 @@
     <delta classification="refined">
       <before>First proposal included Identifier sort, Enter recording, an Identity-led Entity detail, separate subsequent role/relationship refinement.</before>
       <after>Approved refined catalogue read-only Enter, Name/Type/Date Added status/order, Entity-centred connected Trait/Relation/Claim sections and explicit New/Connect. Family-specific Knowledge Pickers use qualified selection and contextual Role–Entity criteria, time/source meaning; actual authority and bounded owner queries require concrete design approval.</after>
-      <disposition>CRR-01–12 approved design direction and Human Approval II of the pinned revised design. Focused qualification authorised, including shared Trait versus separately authored Trait. Independent Human Approval III remains pending.</disposition>
+      <disposition>CRR-01–12 approved design direction and Human Approval II of the pinned revised design. Focused qualification authorised, including shared Trait versus separately authored Trait. Human Approval III accepts the qualified CRR-01–12 scope with the recorded W09 fixture limitation.</disposition>
     </delta>
-    <materialisation status="submitted" revision="2749f828459ab2a72c562570f0a22142fa40fbdf">
-      <scope>Native catalogue read/status/order, deliberate All Query v2, bounded connected summaries and family inquiry, qualified contextual pickers, existing Claim/Trait role writer and private canonical Relationship create/update. Human Approval III pending.</scope>
+    <materialisation status="accepted" revision="2749f828459ab2a72c562570f0a22142fa40fbdf">
+      <scope>Native catalogue read/status/order, deliberate All Query v2, bounded connected summaries and family inquiry, qualified contextual pickers, existing Claim/Trait role writer and private canonical Relationship create/update.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="submitted" decision="CARDex-Entity-Nexus-ApprovalII" commission="CARDex-Refinement-I-Entity-Nexus-and-Knowledge-Pickers"/>
+    <schedule priority="unassigned" state="completed" decision="CARDex-Entity-Nexus-HumanApprovalIII" commission="CARDex-Refinement-I-Entity-Nexus-and-Knowledge-Pickers"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="approved-refinement-direction" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-commission.smp" fragment="HumanDesignDirection"/>
       <ref role="human-approval-ii-and-qualification" revision="d0b7be001380d9ce31e7ffe2d72d2c57f293902a" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-approval-ii.smp"/>
@@ -429,7 +429,11 @@
       <evidence kind="documentary" revision="4e135a871b631f18d9b6eb37848f4252502dbf96" path="metamorphosis/verification/cardex-mature-recovery-i/design-specimen/preview-check.json">Illustrative interactive preview only: catalogue, nested Entity selection, Claim conjunction, connection, Relation type reuse and new Trait. Historical illustrative qualification only.</evidence>
       <evidence kind="empirical" revision="4164aad294d930f9da148c845bfa332180f2e3a0" witnessRevision="2749f828459ab2a72c562570f0a22142fa40fbdf" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-implementation-review.md">Fifteen focused actual owner/preservation passes, one historical fixture unavailable, mounted Cabinet journey and build/typecheck. Scope and limits in review.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="812bb9821933af27032c9c2b9141cdbf334f0070" path="metamorphosis/verification/cardex-mature-recovery-i/consolidation.smp" fragment="CARDex-Entity-Nexus-HumanApprovalIII"/>
+      <ref role="approved-review" revision="d4634c11374ede8db813d4e4c6365179952e8e0f" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-implementation-return.smp"/>
+      <ref role="approved-evidence" revision="4164aad294d930f9da148c845bfa332180f2e3a0" path="metamorphosis/verification/cardex-mature-recovery-i/entity-nexus-implementation-review.md"/>
+    </implementationAcceptance>
   </implementation>
   <implementation id="IMP-I-012" readiness="ready-for-construction" acceptedRevision="1c6e1f8e29ea63971d7979860c23ea53c10da28c">
     <governing home="metamorphosis/verification/cardex-mature-recovery-i">
@@ -442,18 +446,22 @@
     <delta classification="refined">
       <before>Qualified Entity Nexus used the native vertical shell, combined saved-source disclosure and independent recorded Query membership disclosure.</before>
       <after>Approved library-card native presentation, actual Entity roles and direction tags, and four selected-Entity tabs. Mentions and Documents share one admitted bounded saved-source page; return from a connected record restores tab, page and scroll.</after>
-      <disposition>Supplemental scoped presentation and local-state refinement. Prior IMP-I-011 underlying meaning and qualification remain at their actual pins. Construction and focused qualification explicitly approved; independent Human Approval III pending.</disposition>
+      <disposition>Supplemental scoped presentation and local-state refinement. Prior IMP-I-011 underlying meaning and qualification remain at their actual pins. Human Approval III accepts the qualified presentation and local interaction scope. Document grouping covers only the admitted page.</disposition>
     </delta>
-    <materialisation status="submitted" revision="07ba02744d6e9f09c5575dcd15f2d73603337e41">
+    <materialisation status="accepted" revision="07ba02744d6e9f09c5575dcd15f2d73603337e41">
       <scope>Scope-local paper and forest style, stock titlebar, Entity identity, local tabs, bounded source observation and exact record presentation. Existing Cabinet, Query, Claim and Relationship authority paths preserved.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="submitted" decision="CARDex-Library-Card-Nexus-Approval" commission="CARDexEntityNexusLibraryCard"/>
+    <schedule priority="unassigned" state="completed" decision="CARDex-Library-Card-Nexus-HumanApprovalIII" commission="CARDexEntityNexusLibraryCard"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="human-approval-and-qualification" revision="1c6e1f8e29ea63971d7979860c23ea53c10da28c" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-approval.smp"/>
     </authority>
     <qualification status="passed">
       <evidence kind="empirical" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3" witnessRevision="07ba02744d6e9f09c5575dcd15f2d73603337e41" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md">Actual mounted wide and narrow views, real bounded shared saved-source observation, exact connected-record return with second page and scroll, keyboard tabs, no incidental authored writes, and stock build/typecheck.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="812bb9821933af27032c9c2b9141cdbf334f0070" path="metamorphosis/verification/cardex-mature-recovery-i/consolidation.smp" fragment="CARDex-Library-Card-Nexus-HumanApprovalIII"/>
+      <ref role="approved-review" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-return.smp"/>
+      <ref role="approved-evidence" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>
