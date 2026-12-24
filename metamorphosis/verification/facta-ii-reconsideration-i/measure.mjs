@@ -244,6 +244,7 @@ try {
   }
   const restored = JSON.parse((await factaNativeStorage(s, actor).read(key)).bytes);
   seed.blocks.find((b) => b.id === 'text').data.text = 'a'.repeat(10) + 'Z' + 'a'.repeat(4085);
+  seed.blocks.find(b => b.id === 'text').rev = 3;
   const byId = (rows) => new Map(rows.map((r) => [r.id, r]));
   assert.deepEqual(byId(restored.blocks), byId(seed.blocks));
   assert.deepEqual(byId(restored.relations), byId(seed.relations));
