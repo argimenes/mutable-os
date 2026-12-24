@@ -2,3 +2,4 @@
 > check
 > tsc -p tsconfig.json
 
+exit 0
