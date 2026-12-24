@@ -11,10 +11,12 @@ import os from 'node:os';
 import assert from 'node:assert/strict';
 import Database from 'better-sqlite3';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
-import { openFactaCabinet,factaAddress } from './store.mjs';
+import {comparisonProfile,comparisonStore,comparisonNative,comparisonQuery} from './comparison-runtime.mjs';
+import {allocation,canonicalExportFingerprint,receiptAccounting} from './comparison-accounting.mjs';
+const {openFactaCabinet,factaAddress}=comparisonStore;
+const {createFactaNativeResolver}=comparisonNative;
+const {executeQuery,queryText,rolePredicate}=comparisonQuery;
 import { makeRecord,string,incidence,list,field } from './codec.mjs';
-import { executeQuery,queryText,rolePredicate } from './query.mjs';
-import { createFactaNativeResolver } from './native.mjs';
 import { createResolver } from '@metamorphosis/chrysalis-i1/application';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { localFolder } from '../../host/folder.mjs';
@@ -35,10 +37,10 @@ function elapsed(run){const start=performance.now(),value=run();return {ms:perfo
 function distribution(run,repetitions=25){
   const cold=elapsed(run);const times=[];
   for(let i=0;i<repetitions;i++)times.push(elapsed(run).ms);
-  times.sort((a,b)=>a-b);
-  return {coldFirstMs:cold.ms,minMs:times[0],medianMs:times[Math.floor(times.length/2)],p95Ms:times[Math.ceil(times.length*.95)-1],maxMs:times.at(-1),repetitions,rows:cold.value.rows?.length,ids:cold.value.rows?.map(row=>row.id??row.local_id)};
+  const samples=[...times];times.sort((a,b)=>a-b);
+  return {samples,coldFirstMs:cold.ms,minMs:times[0],medianMs:times[Math.floor(times.length/2)],p95Ms:times[Math.ceil(times.length*.95)-1],maxMs:times.at(-1),repetitions,rows:cold.value.rows?.length,ids:cold.value.rows?.map(row=>row.id??row.local_id)};
 }
-const output={runtime:process.version,sqlite:new Database(':memory:').prepare('SELECT sqlite_version()').pluck().get(),platform:os.platform(),cpu:os.cpus()[0]?.model,
+const output={profile:comparisonProfile,runtime:process.version,sqlite:new Database(':memory:').prepare('SELECT sqlite_version()').pluck().get(),platform:os.platform(),cpu:os.cpus()[0]?.model,
   memoryBytes:os.totalmem(),seed:'deterministic sequence 20261224; five independent roles per Claim; same logical IDs',pageSizes:[8,12],runs:[],native:[]};
 let facta,legacy;
 try{
@@ -47,7 +49,7 @@ try{
     const factaRoot=join(workspace,'facta-'+incidenceCount),legacyRoot=join(workspace,'legacy-'+incidenceCount);
     mkdirSync(legacyRoot);
     const establishLegacy=elapsed(()=>openCabinetKnowledge(legacyRoot));legacy=establishLegacy.value;
-    const establishFacta=elapsed(()=>openFactaCabinet(factaRoot,{create:true}));facta=establishFacta.value;
+    const establishFacta=elapsed(()=>openFactaCabinet(factaRoot,{create:true,profile:process.env.FACTA_PROFILE??'combined'}));facta=establishFacta.value;
     const actorAddress=factaAddress(facta.cabinetId,'actor',actorId);
     facta.write(facta.roleGrant('identification',null),[makeRecord(actorAddress,'actor',{name:string(actor.name)})]);
     const knowledge=facta.roleGrant('knowledge',actorAddress);
@@ -109,12 +111,15 @@ try{
       const record=facta.get(factaAddress(facta.cabinetId,'statement',id));
       scopedFacta.push(elapsed(()=>facta.write(fw,[{...record,fields:{...record.fields,expression:string(expression)}}])).ms);
     }
+    const canonicalBefore=canonicalExportFingerprint(facta.db);
     const rebuild=elapsed(()=>facta.rebuild());
+    const canonicalAfter=canonicalExportFingerprint(facta.db);assert.equal(canonicalBefore.digest,canonicalAfter.digest);
+    const receiptComponents=receiptAccounting(facta.db);
     const preCheckpointBytes={legacy:bytes(join(legacyRoot,'.mutable')),facta:bytes(factaRoot)};
     const oldDb=new Database(join(legacyRoot,'.mutable','mutable.db'));oldDb.pragma('wal_checkpoint(TRUNCATE)');oldDb.close();
     facta.db.pragma('wal_checkpoint(TRUNCATE)');
     const factaAllocation=facta.prepare('SELECT name,sum(pgsize) AS bytes FROM dbstat GROUP BY name ORDER BY bytes DESC').all();
-    const run={incidenceCount,preCheckpointBytes,factaAllocation,claimCount:count,entityCount,establishmentMs:{legacy:establishLegacy.ms,facta:establishFacta.ms},
+    const run={incidenceCount,canonicalBefore,canonicalAfter,receiptComponents,factaLayout:allocation(facta.db),preCheckpointBytes,factaAllocation,claimCount:count,entityCount,establishmentMs:{legacy:establishLegacy.ms,facta:establishFacta.ms},
       bulkFixtureMs:{legacyRawSql:legacySeed.ms,factaOwnerLedger:factaSeed.ms},reopenMs:{legacy:reopenLegacy.ms,facta:reopenFacta.ms},
       bytes:{legacy:bytes(join(legacyRoot,'.mutable')),facta:bytes(factaRoot)},comparisons,scopedUpdateMs:{legacy:scopedLegacy,facta:scopedFacta},
       plans:{legacyRepresentative:legacyPlan,factaActual:p.plan.map(r=>r.detail)},factaOnlyFts:fts,factaRebuildMs:rebuild.ms,
@@ -123,9 +128,9 @@ try{
     facta.close();legacy.close();facta=legacy=undefined;
     rmSync(factaRoot,{recursive:true,force:true});rmSync(legacyRoot,{recursive:true,force:true});
   }
-  for(const size of [4096,1024*1024]){
+  for(const size of process.env.FACTA_SKIP_NATIVE_SINGLE?[]:[4096,1024*1024]){
     const nativeFacta=join(workspace,'native-facta-'+size),nativeLegacy=join(workspace,'native-legacy-'+size);mkdirSync(nativeLegacy);
-    facta=openFactaCabinet(nativeFacta,{create:true});const author=factaAddress(facta.cabinetId,'actor',actorId);
+    facta=openFactaCabinet(nativeFacta,{create:true,profile:process.env.FACTA_PROFILE??'combined'});const author=factaAddress(facta.cabinetId,'actor',actorId);
     facta.write(facta.roleGrant('identification',null),[makeRecord(author,'actor',{name:string(actor.name)})]);
     const text='word '.repeat(Math.ceil(size/5)).slice(0,size);
     const contexts=[['legacy-file',()=>createResolver({...mediaServices(),storage:localStorage})],['facta',()=>createFactaNativeResolver(facta,author)]];

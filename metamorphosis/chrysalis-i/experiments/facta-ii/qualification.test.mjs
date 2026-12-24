@@ -21,7 +21,7 @@ import {cabinetKnowledgeTarget} from '@metamorphosis/chrysalis-i1/knowledge/iden
 
 function fixture(t,updateFault){
   const root=mkdtempSync(join(tmpdir(),'facta-qual-'));
-  let store=openFactaCabinet(root,{create:true,fault:updateFault});
+  let store=openFactaCabinet(root,{create:true,fault:updateFault,profile:process.env.FACTA_PROFILE??'combined'});
   const actor=factaAddress(store.cabinetId,'actor',randomUUID());
   store.write(store.roleGrant('identification',null),[makeRecord(actor,'actor',{name:string('Researcher')})]);
   t.after(()=>{store.close();rmSync(root,{recursive:true,force:true});});

@@ -11,13 +11,13 @@ import {executeQuery,compileQuery} from './query.mjs';
  * explicitly marked incomplete. Inspection/run of a DataSet is never implicit. */
 export function recordInquiry(store,grant,reader,{definition,queryId=randomUUID(),name='Recorded Facta inquiry',operationId=randomUUID()}){
   store.admit(grant,'inquiry');
-  const prior=store.prepare('SELECT request_sexp FROM facta_receipt WHERE operation_id=?').get(operationId);
+  const prior=store.receiptRequest(operationId);
   const canonical=print(parse(definition));
   compileQuery(canonical,store.activation);
   const query=factaAddress(store.cabinetId,'query',queryId);
   const intent={definition:canonical,queryId,name};
   if(prior){
-    const saved=toJSON(decodeValue(parse(prior.request_sexp)));
+    const saved=toJSON(decodeValue(parse(prior)));
     if(print(valueAst(fromJSON(saved.inquiryIntent)))!==print(valueAst(fromJSON(intent))))throw Error('Original Inquiry request differs');
     const receipt=store.commit(grant,saved);
     return {...saved.inquiryResult,receipt};

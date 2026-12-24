@@ -137,18 +137,23 @@ export function factaNativeStorage(store,actor){
     },
     async replace(key,expected,bytes){
       store.live();fileKey(key);
-      const file=parseFile(bytes,'document');
+      const trace={inputBytes:Buffer.byteLength(bytes),visitedRecords:0,capturedRecords:0,changedRecords:0,parseMs:0,ownerReadMs:0,splitMs:0,reconstructMs:0,compareMs:0,admissionMs:0,commitMs:0};
+      const start=performance.now();
+      let phase=performance.now();
+      const file=parseFile(bytes,'document');trace.parseMs=performance.now()-phase;
+      phase=performance.now();
       const installed=binding(key);
       const previous=installed&&store.getKey(installed.record_key);
       if((previous?field(previous,'token'):null)!==expected)throw Object.assign(Error('Native binding changed'),{code:'conflict'});
       if(previous&&previous.address.owner!==file.owner)throw Error('Native owner substituted');
-      const existing=store.readOwner(file.owner);
+      const existing=store.readOwner(file.owner);trace.visitedRecords=existing.length;trace.ownerReadMs=performance.now()-phase;phase=performance.now();
       if(!previous&&existing.length)throw Error('Owner already bound; explicit derivation required');
       const encoding=bytes===JSON.stringify(file,null,2)+'\n'?'pretty2-newline':'compact';
-      const records=captureNativeRecords(store.cabinetId,key,file,digest(bytes),encoding);
+      const records=captureNativeRecords(store.cabinetId,key,file,digest(bytes),encoding);trace.capturedRecords=records.length;trace.splitMs=performance.now()-phase;phase=performance.now();
       const restored=reconstructNative(records);
       const reconstructed=encoding==='pretty2-newline'?JSON.stringify(restored,null,2)+'\n':JSON.stringify(restored);
       if(reconstructed!==bytes)throw Error('Wire profile cannot be restored byte-exactly; explicit import conversion needed');
+      trace.reconstructMs=performance.now()-phase;phase=performance.now();
       const old=new Map(existing.map(r=>[addressKey(r.address),r]));
       const changes=[];
       for(const record of records){
@@ -158,16 +163,18 @@ export function factaNativeStorage(store,actor){
           incidences:record.incidences,status:record.status});
       }
       for(const record of old.values())changes.push({address:record.address,expected:record.revision,delete:true});
-      if(!changes.length)return {token:expected,durability:'facta-sqlite-full'};
+      trace.changedRecords=changes.length;trace.compareMs=performance.now()-phase;
+      if(!changes.length){store.metrics.nativeLast={...trace,totalMs:performance.now()-start};return {token:expected,durability:'facta-sqlite-full'};}
+      phase=performance.now();
       const grant=store.roleGrant('native',actor,file.owner);
       try{
         store.commit(grant,{operationId:randomUUID(),origin:grant.origin,changes},()=>{
           // The actual native runtime captured this complete admitted image.
           // Wire parser checks the graph/anchors; exact reconstruction proves
           // the split has preserved all authored data and identities.
-          parseFile(reconstructed,'document');
+          const admissionStart=performance.now();parseFile(reconstructed,'document');trace.admissionMs=performance.now()-admissionStart;
         });
-      }finally{store.revoke(grant);}
+      }finally{store.revoke(grant);trace.commitMs=performance.now()-phase;store.metrics.nativeLast={...trace,totalMs:performance.now()-start};}
       return {token:digest(bytes),durability:'facta-sqlite-full'};
     },
   };

@@ -6,7 +6,7 @@
  */
 import Database from 'better-sqlite3';
 import { qualifyEntityReference } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { readFileSync, mkdirSync, readdirSync, lstatSync, existsSync } from 'node:fs';
+import { mkdirSync, readdirSync, lstatSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import {
@@ -14,7 +14,7 @@ import {
   fromJSON, toJSON, field, digest, isUUID, decodeValue, parse, string,
 } from './codec.mjs';
 
-export const schema = readFileSync(new URL('./substrate.sql', import.meta.url), 'utf8');
+import {economySchema,profiles,packText,unpackText,maxRecordBytes,maxReceiptBytes} from './economy-format.mjs';
 const requiredTables = ['facta_meta','facta_record','facta_blob','facta_receipt','facta_node_index','facta_incidence_index',
   'facta_value_index','facta_text_index','facta_standoff_index','facta_coverage_index','facta_blob_ref_index'];
 const extensionTables = ['facta_text_index_data','facta_text_index_idx','facta_text_index_content','facta_text_index_docsize','facta_text_index_config'];
@@ -29,7 +29,7 @@ const authorities = {
 };
 const statementKinds = new Set(['claim','trait','relationship','property','datapoint']);
 const maxChanges = 1024; // Experimental bounded batch count, not a production tuning claim.
-const maxRequestBytes = 32 * 1024 * 1024;
+const maxRequestBytes = maxReceiptBytes;
 
 function error(code, message) { return Object.assign(Error(message), { code }); }
 export function factaAddress(cabinet, kind, id, owner = null) {
@@ -52,31 +52,39 @@ function checkedDirectory(directory, create) {
 /** Open one fresh or already established experimental Cabinet. The returned
  * composition authority is trusted server-side; only its narrow grants cross
  * into consumers. A legacy SQLite or native file cannot enter this opener. */
-export function openFactaCabinet(directory, { create = false, cabinetId = randomUUID(), fault } = {}) {
+export function openFactaCabinet(directory, { create = false, cabinetId = randomUUID(), fault, profile = create?'combined':undefined } = {}) {
   const root = checkedDirectory(directory, create);
   const db = new Database(join(root, 'facta.db'), { fileMustExist: !create });
   if (create) {
-    db.exec(schema);
-    db.prepare('INSERT INTO facta_meta VALUES (1,?,1,0)').run(cabinetId);
+    db.exec(economySchema(profile));
+    db.prepare('INSERT INTO facta_meta VALUES (1,?,2,0)').run(cabinetId);
   }
   try {
     const tables = db.prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'").pluck().all();
-    if (requiredTables.some(name => !tables.includes(name)) || tables.some(name => !requiredTables.includes(name) && !extensionTables.includes(name)))
+    if(!tables.includes('facta_format'))throw Error('Refused non-Economy Cabinet; establish a fresh disposable store');
+    const format=db.prepare('SELECT * FROM facta_format WHERE singleton=1').get();
+    if(!format||!profiles[format.profile]||format.codec!=='utf8-deflate-raw-sha256@1'||(profile&&profile!==format.profile))
+      throw Error('Unknown or substituted Economy I format');
+    profile=format.profile;
+    const expectedTables=[...requiredTables.filter(name=>!profiles[profile].addresses||name!=='facta_incidence_index'),'facta_format',
+      ...(profiles[profile].addresses?['facta_incidence_compact','facta_address_token']:[])];
+    if(expectedTables.some(name=>!tables.includes(name))||tables.some(name=>!expectedTables.includes(name)&&!extensionTables.includes(name)))
       throw Error('Refused non-Facta canonical tables');
     const meta = db.prepare('SELECT * FROM facta_meta WHERE singleton=1').get();
-    if (!meta || meta.format_version !== 1 || !isUUID(meta.cabinet_id)) throw Error('Invalid Facta Cabinet metadata');
+    if (!meta || meta.format_version !== 2 || !isUUID(meta.cabinet_id)) throw Error('Invalid Facta Cabinet metadata');
     cabinetId = meta.cabinet_id;
   } catch (cause) { db.close(); throw cause; }
   db.pragma('foreign_keys = ON');
   db.pragma('journal_mode = WAL');
   db.pragma('synchronous = FULL');
 
+  const flags=profiles[profile];
   let active = true;
   const activation = randomUUID();
   const grants = new WeakMap();
   const participation = new Map();
   const metrics = { canonicalReads: 0, canonicalWrites: 0, canonicalBytesWritten: 0, requiredRows: 0,
-    ftsRows: 0, commits: 0, codecMs: 0, projectionMs: 0 };
+    ftsRows: 0, commits: 0, codecMs: 0, projectionMs: 0, packMs:0, unpackMs:0, receiptMs:0, reservationMs:0, secondaryMs:0, dictionaryAdds:0, dictionaryLookups:0, encodedRecordBytes:0, encodedReceiptBytes:0 };
   const statements = new Map();
   const prepare = sql => {
     let statement = statements.get(sql);
@@ -92,9 +100,11 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
   function readRow(row) {
     if (!row) return;
     metrics.canonicalReads++;
-    if (digest(row.sexp) !== row.digest) throw Error('Canonical digest mismatch');
+    const started=performance.now(),sexp=unpackText(row.sexp,maxRecordBytes);
+    metrics.unpackMs+=performance.now()-started;
+    if (digest(sexp) !== row.digest) throw Error('Canonical digest mismatch');
     const before = performance.now();
-    const record = parseRecord(row.sexp);
+    const record = parseRecord(sexp);
     metrics.codecMs += performance.now() - before;
     if (addressKey(record.address) !== row.record_key || record.revision !== row.revision) throw Error('Canonical envelope mismatch');
     return record;
@@ -278,8 +288,25 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     // native image owner adapter, not the independent Knowledge writer.
   }
 
+  /** Allocate a dictionary token only within projection installation. The
+   * dictionary is derived and has no public identity or read-side allocation. */
+  function internIncidenceToken(token) {
+    metrics.dictionaryLookups++;
+    const existing=prepare('SELECT id FROM facta_address_token WHERE token=?').pluck().get(token);
+    if(existing!==undefined)return existing;
+    metrics.dictionaryAdds++;
+    return Number(prepare('INSERT INTO facta_address_token(token) VALUES (?)').run(token).lastInsertRowid);
+  }
+  function putIncidence(key,id,family,role,target,order,revision) {
+    if(flags.addresses){
+      const recordId=internIncidenceToken(key),targetId=internIncidenceToken(target);
+      prepare('INSERT INTO facta_incidence_compact VALUES (?,?,?,?,?,?,?,?)').run(recordId,id,family,role,targetId,order,revision,
+        family==='native-mark'&&role==='referent'?key:null);
+    }else prepare('INSERT INTO facta_incidence_index VALUES (?,?,?,?,?,?,?)').run(key,id,family,role,target,order,revision);
+  }
   function eraseProjection(key) {
-    for (const table of ['facta_node_index','facta_incidence_index','facta_value_index','facta_standoff_index','facta_blob_ref_index'])
+    if(flags.addresses)prepare('DELETE FROM facta_incidence_compact WHERE record_id=(SELECT id FROM facta_address_token WHERE token=?)').run(key);
+    for (const table of ['facta_node_index',...(!flags.addresses?['facta_incidence_index']:[]),'facta_value_index','facta_standoff_index','facta_blob_ref_index'])
       prepare('DELETE FROM '+table+' WHERE '+(table==='facta_standoff_index'?'segment_key':'record_key')+'=?').run(key);
   }
   function putValue(key, path, value, revision) {
@@ -314,14 +341,14 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     metrics.requiredRows++;
     for (const row of record.incidences) {
       const target = row.target.t==='reference'?addressKey(row.target.v):print(valueAst(row.target));
-      prepare('INSERT INTO facta_incidence_index VALUES (?,?,?,?,?,?,?)').run(key,row.id,row.family,row.role,target,row.order??null,record.revision);
+      putIncidence(key,row.id,row.family,row.role,target,row.order??null,record.revision);
       metrics.requiredRows++;
       if (row.target.t!=='reference') putValue(key,'incidence:'+row.id,row.target,record.revision);
     }
     if(record.kind==='standoff-property'&&record.status==='active'){
       const header=toJSON(record.fields.wire);
       const target=['mutable/entity-reference@1','codex/entity-reference'].includes(header.type)&&qualifyEntityReference(header.value,cabinetId);
-      if(target){prepare('INSERT INTO facta_incidence_index VALUES (?,?,?,?,?,?,?)').run(key,'derived:value','native-mark','referent',
+      if(target){putIncidence(key,'derived:value','native-mark','referent',
         addressKey(factaAddress(target.cabinet,'entity',target.id)),null,record.revision);metrics.requiredRows++;}
     }
     if (record.kind==='entity'||record.kind==='time') for(const alias of record.fields.aliases?.v??[]){
@@ -372,6 +399,19 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
    * inside the writer reservation. The entire bounded affected record set is
    * validated before installation. Native delete means the authored record
    * is absent; independent Knowledge may still refer to its exact address. */
+  function receiptRequest(operationId) {
+    const row=prepare('SELECT request_sexp,request_digest FROM facta_receipt WHERE operation_id=?').get(operationId);
+    if(!row)return;
+    const text=unpackText(row.request_sexp,maxReceiptBytes);
+    if(digest(text)!==row.request_digest)throw Error('Receipt request integrity mismatch');
+    return text;
+  }
+  function encodeCell(text,enabled,metric){
+    const started=performance.now(),encoded=packText(text,enabled);
+    metrics.packMs+=performance.now()-started;
+    metrics[metric]+=Buffer.byteLength(encoded);
+    return encoded;
+  }
   function commit(ticket, request, nativeAdmission) {
     const grant = admit(ticket);
     if (!isUUID(request.operationId) || typeof request.origin!=='string' || !Array.isArray(request.changes) ||
@@ -380,14 +420,17 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     const payload = print(valueAst(fromJSON(request)));
     if (Buffer.byteLength(payload)>maxRequestBytes) throw Error('Operation payload limit');
     const hash = digest(payload), actorKey = grant.actor?addressKey(grant.actor):null;
+    const reservationStart=performance.now();
     const outcome = db.transaction(()=>{
       admit(ticket);
       const prior = prepare('SELECT * FROM facta_receipt WHERE operation_id=?').get(request.operationId);
       if (prior) {
         if (prior.authority_key!==grant.role+':'+(grant.scope??'') || prior.actor_key!==actorKey ||
-            prior.origin_key!==request.origin || prior.request_digest!==hash || prior.request_sexp!==payload)
+            prior.origin_key!==request.origin || prior.request_digest!==hash || unpackText(prior.request_sexp,maxReceiptBytes)!==payload)
           throw Error('Original immutable receipt differs');
-        return { replay:true, result:toJSON(decodeValue(parse(prior.result_sexp))) };
+        const resultText=unpackText(prior.result_sexp,maxReceiptBytes);
+        if(flags.receipts&&digest(resultText)!==prior.result_digest)throw Error('Receipt result integrity mismatch');
+        return { replay:true, result:toJSON(decodeValue(parse(resultText))) };
       }
       if (request.origin!==grant.origin || participation.get(grant.origin)!==grant) throw Error('Original participation retired');
       if(grant.actor && get(grant.actor)?.status!=='active')throw Error('Actor no longer active');
@@ -424,7 +467,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
           const started=performance.now(), sexp=serializeRecord(record);
           metrics.codecMs+=performance.now()-started;
           prepare('INSERT INTO facta_record VALUES (?,?,?,?,?) ON CONFLICT(record_key) DO UPDATE SET revision=excluded.revision,sexp=excluded.sexp,digest=excluded.digest,commit_revision=excluded.commit_revision')
-            .run(key,record.revision,sexp,digest(sexp),revision);
+            .run(key,record.revision,encodeCell(sexp,flags.records,'encodedRecordBytes'),digest(sexp),revision);
           metrics.canonicalBytesWritten+=Buffer.byteLength(sexp);
           const start=performance.now(); putProjection(record); metrics.projectionMs+=performance.now()-start;
         }
@@ -434,12 +477,22 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
         }
       }
       fault?.('required');
+      fault?.('before-receipt');
+      const receiptStarted=performance.now();
       const result = { revision, records:[...candidates].map(([key,record])=>({key,revision:record?.revision??null})) };
-      prepare('INSERT INTO facta_receipt VALUES (?,?,?,?,?,?,?,?)').run(request.operationId,grant.role+':'+(grant.scope??''),request.origin,
-        actorKey,payload,hash,print(valueAst(fromJSON(result))),revision);
+      const resultText=print(valueAst(fromJSON(result)));
+      if(Buffer.byteLength(resultText)>maxReceiptBytes)throw Error('Receipt result size limit');
+      const components=[request.operationId,grant.role+':'+(grant.scope??''),request.origin,actorKey,
+        encodeCell(payload,flags.receipts,'encodedReceiptBytes'),hash,encodeCell(resultText,flags.receipts,'encodedReceiptBytes')];
+      if(flags.receipts)prepare('INSERT INTO facta_receipt VALUES (?,?,?,?,?,?,?,?,?)').run(...components,digest(resultText),revision);
+      else prepare('INSERT INTO facta_receipt VALUES (?,?,?,?,?,?,?,?)').run(...components,revision);
+      metrics.receiptMs+=performance.now()-receiptStarted;
+      fault?.('after-receipt');
       return {result,changed};
     }).immediate();
-    if (!outcome.replay) { metrics.commits++; publishSecondary(outcome.changed); }
+    metrics.reservationMs+=performance.now()-reservationStart;
+    if (!outcome.replay) { metrics.commits++; const secondaryStarted=performance.now();publishSecondary(outcome.changed);metrics.secondaryMs+=performance.now()-secondaryStarted;
+      try{fault?.('after-commit');}catch(cause){throw Object.assign(Error('Committed result acknowledgement unavailable'),{code:'uncertain',cause});} }
     return { ...outcome.result, replay:!!outcome.replay };
   }
   function changesFor(records) { return records.map(record=>({address:record.address,expected:get(record.address)?.revision??null,
@@ -464,7 +517,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     live();
     const page=after=>prepare('SELECT rowid AS physical_row,* FROM facta_record WHERE record_key>? ORDER BY record_key LIMIT 256').all(after);
     db.transaction(()=>{
-      for (const table of ['facta_node_index','facta_incidence_index','facta_value_index','facta_standoff_index','facta_blob_ref_index','facta_coverage_index'])
+      for (const table of ['facta_node_index',...(flags.addresses?['facta_incidence_compact','facta_address_token']:['facta_incidence_index']),'facta_value_index','facta_standoff_index','facta_blob_ref_index','facta_coverage_index'])
         prepare('DELETE FROM '+table).run();
       let after='';
       while(true){
@@ -502,7 +555,9 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     admit(ticket);const row=prepare('SELECT bytes FROM facta_blob WHERE digest=?').get(key);
     if(row&&digest(row.bytes)!==key)throw Error('Blob digest mismatch');return row?.bytes;
   }
-  return { cabinetId, root, activation, db, metrics, prepare, live, roleGrant, revoke, admit,
+  return { cabinetId, root, activation, profile, flags, db, metrics, prepare, live, roleGrant, revoke, admit,receiptRequest,
+    /** Explicit canonical export reads authoritative cells independently of all projections. */
+    exportCanonical(key){const row=getRow(key);if(!row)return;readRow(row);return unpackText(row.sexp,maxRecordBytes);},
     get,getKey,readRecords,readOwner,commit,write,changesFor,rebuild,importAsset,readBlob,
     revision:()=>prepare('SELECT commit_revision FROM facta_meta').pluck().get(),
     canonicalDigests:()=>prepare('SELECT record_key,digest FROM facta_record ORDER BY record_key').all(),

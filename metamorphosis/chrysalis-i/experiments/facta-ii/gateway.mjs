@@ -53,9 +53,20 @@ export const savedSourceHeaderSql=`SELECT h.record_key AS key,h.logical_owner_ke
     FROM facta_incidence_index i JOIN facta_node_index h ON h.record_key=i.record_key AND h.state='active'
     JOIN facta_node_index b ON b.logical_owner_key=h.logical_owner_key AND b.record_kind='document-binding'
     WHERE i.family='native-mark' AND i.role_key='referent' AND i.target_key=? ORDER BY i.record_key LIMIT 31 OFFSET ?`;
+/** Compact source lookup keeps exact lexical ordering from the native-only
+ * partial index. External output remains qualified text, never integer IDs. */
+export function sourceHeaderSql(store){
+  if(!store.flags.addresses)return savedSourceHeaderSql;
+  return `SELECT h.record_key AS key,h.logical_owner_key AS owner,h.local_id AS mark,b.label AS path
+    FROM facta_incidence_compact i JOIN facta_node_index h ON h.record_key=i.native_sort_key AND h.state='active'
+    JOIN facta_node_index b ON b.logical_owner_key=h.logical_owner_key AND b.record_kind='document-binding'
+    WHERE i.family='native-mark' AND i.role_key='referent'
+    AND i.target_id=(SELECT id FROM facta_address_token WHERE token=?)
+    ORDER BY i.native_sort_key LIMIT 31 OFFSET ?`;
+}
 export function sourcePage(store,entity,page){
   if(!Number.isSafeInteger(page)||page<0||page>33333)throw Error('Invalid saved-source page');
-  const headers=store.prepare(savedSourceHeaderSql).all(addressKey(entity),page*30);
+  const headers=store.prepare(sourceHeaderSql(store)).all(addressKey(entity),page*30);
   const current=headers.slice(0,30),segments=store.prepare(`SELECT s.* FROM json_each(?) p JOIN facta_standoff_index s ON s.header_key=p.value ORDER BY s.header_key,s.segment_key`)
     .all(JSON.stringify(current.map(h=>h.key)));
   const byHeader=new Map(current.map(h=>[h.key,[]]));
@@ -135,9 +146,9 @@ export function createFactaTransport(store,actor,allowed=['reader','writer','cla
   const publish=(kind,id)=>{const event={root:activate.root,kind,id,target:cabinetKnowledgeTarget(store.cabinetId,kind,id),sequence:++sequence};for(const listener of listeners)listener(event);};
   function apply(grant,change,origin,build){
     const sdkRequest={change,origin};
-    const prior=store.prepare('SELECT request_sexp FROM facta_receipt WHERE operation_id=?').get(change.operationId);
+    const prior=store.receiptRequest(change.operationId);
     if(prior){
-      const saved=toJSON(decodeValue(parse(prior.request_sexp)));
+      const saved=toJSON(decodeValue(parse(prior)));
       if(print(valueAst(fromJSON(saved.sdkRequest)))!==print(valueAst(fromJSON(sdkRequest))))throw Error('Original SDK request differs');
       return store.commit(grant,saved);
     }
