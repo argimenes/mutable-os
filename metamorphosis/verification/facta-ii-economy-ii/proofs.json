@@ -1,0 +1,371 @@
+{
+  "tested": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+  "context": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse"
+  },
+  "decisions": [
+    [
+      "blocks",
+      "enumerate",
+      "set",
+      "ordering-inventory.md • blocks / cross.json old and current / qualification.tap 18–19"
+    ],
+    [
+      "properties",
+      "enumerate",
+      "set",
+      "ordering-inventory.md • properties / cross.json old and current / qualification.tap 18–19"
+    ],
+    [
+      "relations",
+      "enumerate",
+      "set",
+      "ordering-inventory.md • relations / cross.json old and current / qualification.tap 18–19"
+    ],
+    [
+      "headers",
+      "enumerate",
+      "set",
+      "ordering-inventory.md • headers / cross.json old and current / qualification.tap 18–19"
+    ],
+    [
+      "segments",
+      "enumerate",
+      "set",
+      "ordering-inventory.md • segments / cross.json old and current / qualification.tap 18–19"
+    ],
+    [
+      "role-order",
+      "persist",
+      "sequence",
+      "ordering-inventory.md • role-order / qualification.tap 18–19 / cross.json current"
+    ],
+    [
+      "scalar-text",
+      "persist",
+      "sequence",
+      "ordering-inventory.md • scalar-text / qualification.tap 18–19 / cross.json current"
+    ],
+    [
+      "editor-target",
+      "derive",
+      "derived",
+      "enumeration.mjs enumerateGraph / before.tap 1 / qualification.tap 18"
+    ],
+    [
+      "file-bytes",
+      "persist",
+      "external",
+      "source-audit.md file fidelity / file-provider.tap 1–2"
+    ],
+    [
+      "supplied-schema2-order",
+      "persist",
+      "external",
+      "cross.json tied orders / ordering-inventory.md • preserve supplied fields only"
+    ],
+    [
+      "facta_blob_ref_inverse",
+      "maintain",
+      "unresolved",
+      "index-inventory.md / combined-50.json indexes.facta_blob_ref_inverse / unproved collection or current reverse read"
+    ],
+    [
+      "facta_compact_inverse",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_compact_inverse / probes.tap 3"
+    ],
+    [
+      "facta_compact_role",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_compact_role / roles.json runs.plans.factaActual"
+    ],
+    [
+      "facta_compact_source_order",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_compact_source_order / combined-50.json plans.source / pages"
+    ],
+    [
+      "facta_coverage_by_state",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_coverage_by_state / probes.tap 3"
+    ],
+    [
+      "facta_native_binding",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_native_binding / combined-50.json plans.binding / qualification.tap 1–4"
+    ],
+    [
+      "facta_node_by_kind",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_node_by_kind / probes.tap 3"
+    ],
+    [
+      "facta_node_by_label",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_node_by_label / probes.tap 3"
+    ],
+    [
+      "facta_node_by_owner_scope",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_node_by_owner_scope / combined-50.json plans.owner / native.json diagnostic.plans"
+    ],
+    [
+      "facta_node_by_type",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_node_by_type / probes.tap 3"
+    ],
+    [
+      "facta_receipt_commit",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_receipt_commit / probes.tap 1 and 3 / native.json diagnostic.plans"
+    ],
+    [
+      "facta_standoff_end",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_standoff_end / combined-50.json plans.end"
+    ],
+    [
+      "facta_standoff_header",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_standoff_header / probes.tap actual header batch + dropped-index scan"
+    ],
+    [
+      "facta_standoff_start",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_standoff_start / combined-50.json plans.start"
+    ],
+    [
+      "facta_statement_kind",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_statement_kind / roles.json runs.plans.factaActual"
+    ],
+    [
+      "facta_value_exact",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_value_exact / probes.tap 2 / range.json eq"
+    ],
+    [
+      "facta_value_float",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_value_float / probes.tap 2 float ge"
+    ],
+    [
+      "facta_value_integer",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.facta_value_integer / probes.tap 2 / range.json ge"
+    ],
+    [
+      "sqlite_autoindex_facta_address_token_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_address_token_1 / combined-50.json plans.segments and plans.source"
+    ],
+    [
+      "sqlite_autoindex_facta_blob_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_blob_1 / substrate.sql digest PK / store.mjs importAsset and readBlob"
+    ],
+    [
+      "sqlite_autoindex_facta_blob_ref_index_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_blob_ref_index_1 / substrate.sql unique record and value path / store.mjs putValue, eraseProjection"
+    ],
+    [
+      "sqlite_autoindex_facta_coverage_index_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_coverage_index_1 / substrate.sql projection and subject key / qualification.tap 11,21"
+    ],
+    [
+      "sqlite_autoindex_facta_meta_1",
+      "maintain",
+      "unresolved",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_meta_1 / unproved independent uniqueness beyond constrained singleton"
+    ],
+    [
+      "sqlite_autoindex_facta_node_index_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_node_index_1 / combined-50.json plans.source / probes.tap 2"
+    ],
+    [
+      "sqlite_autoindex_facta_receipt_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_receipt_1 / substrate.sql operation key / qualification.tap 10,16"
+    ],
+    [
+      "sqlite_autoindex_facta_record_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_record_1 / combined-50.json plans.owner / native.json diagnostic.plans"
+    ],
+    [
+      "sqlite_autoindex_facta_value_index_1",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_value_index_1 / substrate.sql unique field path / qualification.tap 20"
+    ],
+    [
+      "facta_record",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json schema and layout / plans.segments"
+    ],
+    [
+      "facta_address_token",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json schema and layout / plans.start"
+    ],
+    [
+      "facta_extent",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json schema and layout / plans.end"
+    ],
+    [
+      "facta_incidence_compact",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json schema and layout / probes.tap 3 subject PK"
+    ],
+    [
+      "facta_text_index",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json schema and layout / roles.json factaOnlyFts / qualification.tap 11"
+    ],
+    [
+      "facta_format",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json schema and layout / probes.tap 1"
+    ],
+    [
+      "facta_meta",
+      "maintain",
+      "index",
+      "index-inventory.md / combined-50.json schema and layout / probes.tap 1"
+    ],
+    [
+      "replace-facta_node_by_owner",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / plans.owner and plans.binding"
+    ],
+    [
+      "replace-facta_compact_forward",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3 subject PK"
+    ],
+    [
+      "replace-facta_value_order",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / prior-50.json values ordered=0 / probes.tap 2"
+    ],
+    [
+      "replace-long-extent-key",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / plans.segments, plans.start and plans.end"
+    ],
+    [
+      "replace-dictionary-subject-copy",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / roles.json plans and probes.tap 3"
+    ],
+    [
+      "replace-unfiltered-coverage",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3 and qualification.tap 11"
+    ],
+    [
+      "replace-wide-owner-suffix",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / plans.owner / native.json diagnostic"
+    ],
+    [
+      "replace-unfiltered-node-type-label",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3"
+    ],
+    [
+      "replace-unfiltered-numeric",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / range.json / probes.tap 2"
+    ],
+    [
+      "replace-combined-kind-prefix",
+      "remove",
+      "remove",
+      "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3 / roles.json plans"
+    ]
+  ],
+  "files": {
+    "cross.mjs": "fe529ddcbedceb0f37685c0fa67d5578c415550c28c09c2c597348acf00b624a",
+    "evidence/before.tap": "d6d53c5d6d745b480201fdb944beb2bc4a0986ab8c03d56d5979e1981de773c8",
+    "evidence/build.log": "387ff97352392aca135c190139f110989e32fbea1f3024a6b94e6d6c2803e73c",
+    "evidence/combined-2.json": "0dd6e52f64e6744c5f3c53420290571b01730d9fba2522a35f8234ad835b00cd",
+    "evidence/combined-200.json": "097f67c9da2c7d15be6631af714c391b55a10701e3831c1b273850cb50969fe4",
+    "evidence/combined-5.json": "6c9021d7603638467588f5feb6a137d49468e1292220c3b6935940e96ce1c206",
+    "evidence/combined-50.json": "5e1dc91eb98f8fc54a020b1a47b174e79a94abc2553eba86dde89f7663079c16",
+    "evidence/compact-5.json": "4a4b0d82651625d68bba69aa5167cf8ec3e74cd73ac62113594d37f119562d0e",
+    "evidence/cross.json": "681babc59a98211405347dec28a9f90aca82a049087f9eecf398f58f9c585dd3",
+    "evidence/file-provider.tap": "b77f896ca256b8724d1b222461346aee97fb415aac0f3eae728fbe024d6fdee6",
+    "evidence/mounted.json": "e1ce7b1b8d778a6ad91a92b202c92459eb55afce0b5e765efdc0da56d63b04fe",
+    "evidence/mounted.png": "75b0e732e303ceba5777e7f9396a86c9e8b92ddc41e866200f589c7a139ce1c5",
+    "evidence/native.json": "95af4e6a7214e3f10e019e0cc65417461dbc42b73d42937e2b7c96b5306cd23f",
+    "evidence/orders-5.json": "a0b301298dda430474e4dcd580c4c184080ef2dc1b7dceab75da91ac8223bb9a",
+    "evidence/orders-50.json": "f3612fdcddba1a3ed3913f032776e1bac852af9856c5b9b3158b57841d882b22",
+    "evidence/policy-5.json": "c0f686ff01053635e66e58c39f08ad768c1f2b2764b5b2cb1f4e12186afb92db",
+    "evidence/prior-2.json": "f1f0f776b683a1753f3740781c67341115e60fdda274f0a8d7285bf928568740",
+    "evidence/prior-200.json": "8df24570de793f6f381f1446f04d3af66ee8a31840d142f05840358d956ef52f",
+    "evidence/prior-50.json": "a6b06f09a7896157e16d6b37397a03823936966fd3b1a51ca57c2ca6a67ed8e8",
+    "evidence/probes.tap": "249b370bdc3fc1260f5701708b2851e6d927d113222bacf7b5535e1d4c6747fb",
+    "evidence/qualification.tap": "c856e2bfdfaaaf0831426f534cb19349e1237e803d15a3ab88f5ee198eaa1daf",
+    "evidence/range.json": "cb3a05e322232c7a8b8d68a1f8beb864f33e0eba06ba3d9b81e38325d56015d7",
+    "evidence/roles.json": "6f170852a3b1b7038fd68a06272ca1b8b02f8296a2279b18bd410cfac27124fb",
+    "evidence/typecheck.log": "b735e2ea83ed0c7e0082b6d971dfe8e29613468abbce1511718fe164b881836d",
+    "evidence/values-5.json": "1db1738e25b178b2391219d8443ed3a98cef25cc9cdf1420a59b5e849a84976a",
+    "marks.mjs": "e31c8cc4867ebf50f63e0e889aff60f108362323b88487b5672c243f3f64c1f8",
+    "measure.mjs": "877f6b96ff2381835c0b4cec761e4e59d3354f68ccedadfb56797dc8c897197f",
+    "probes.test.mjs": "c03066b3cc6987626f53e01d6fec1d5619dccd3904fc1f10db557f04c35f90b5",
+    "range.mjs": "d276e612d9ae3cb8bb5eaccc04b5c360e99f63048db1166dca88f1d03a4a2ab3",
+    "reconciliation.md": "bd743d9cc6dc6a9a4e372806bd170c93080a07601a3660f938a0e16a1621f865"
+  }
+}

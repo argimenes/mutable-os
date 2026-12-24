@@ -1,0 +1,163 @@
+(node:12994) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12995) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FNA W01 one owner decode, exact opaque export and cold first Save
+ok 1 - FNA W01 one owner decode, exact opaque export and cold first Save
+  ---
+  duration_ms: 678.322542
+  ...
+# Subtest: FNA W03 revoked, cancelled and competing leases never revive a stale observation
+ok 2 - FNA W03 revoked, cancelled and competing leases never revive a stale observation
+  ---
+  duration_ms: 502.837333
+  ...
+# Subtest: FNA W02 reject damaged graph before publication without repair
+ok 3 - FNA W02 reject damaged graph before publication without repair
+  ---
+  duration_ms: 391.956167
+  ...
+# refused packed
+# refused canonical
+# refused missing
+# refused count
+# refused token
+# refused root
+# refused unsupported
+# refused duplicate
+# refused wrong-source
+# refused wrong-order
+# refused disconnected
+# refused segment
+# refused text-generation
+# refused rank
+# refused signed-zero
+# refused unsafe-integer
+# Subtest: FNA W01 body proof equals independent normalized codec for every kind present
+ok 4 - FNA W01 body proof equals independent normalized codec for every kind present
+  ---
+  duration_ms: 209.861042
+  ...
+# independent body proofs 12
+# (node:12996) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: W01 exact export despite edit, two local rows, zero full-image work
+ok 5 - W01 exact export despite edit, two local rows, zero full-image work
+  ---
+  duration_ms: 477.750083
+  ...
+# {"bindingPlan":[{"id":3,"parent":0,"notused":45,"detail":"SEARCH facta_node_index USING INDEX facta_native_binding (label=?)"}]}
+# {"revision":1,"sequence":2,"blocks":["text"],"installs":1,"historyUnits":1,"semanticHistoryUnits":0,"inventoriesBefore":1,"journalKeys":2,"journalKeyBytes":28,"headers":0,"orderMembers":0,"snapshotBytes":287,"captureMs":1.5254580000000715,"semanticInventories":0,"queueMs":0.06116699999984121,"capturedRecords":2,"changedRecords":2,"encodeMs":5.920458000000053,"commitMs":21.456041999999798,"ackMs":0.20191600000043763,"remaining":0,"dirty":false,"fullCaptures":0,"totalMs":38.8215409999998}
+# Subtest: W02 component and opaque slots, actual creation, structural undo/redo and deletion
+ok 6 - W02 component and opaque slots, actual creation, structural undo/redo and deletion
+  ---
+  duration_ms: 560.381416
+  ...
+# Subtest: W03 queued immutable A then B under success
+ok 7 - W03 queued immutable A then B under success
+  ---
+  duration_ms: 199.531667
+  ...
+# {"fault":"success","first":{"revision":1,"sequence":2,"blocks":["text"],"installs":1,"historyUnits":1,"semanticHistoryUnits":0,"inventoriesBefore":2,"journalKeys":2,"journalKeyBytes":28,"headers":0,"orderMembers":0,"snapshotBytes":283,"captureMs":0.16508299999986775,"semanticInventories":0,"queueMs":0.30470900000000256,"capturedRecords":2,"changedRecords":2,"encodeMs":0.2827500000003056,"commitMs":5.5222499999999854,"ackMs":0.09349999999994907,"remaining":2,"dirty":true,"fullCaptures":0,"totalMs":6.76845800000001},"second":{"revision":2,"sequence":3,"blocks":["text"],"installs":2,"historyUnits":2,"semanticHistoryUnits":0,"inventoriesBefore":2,"journalKeys":2,"journalKeyBytes":28,"headers":0,"orderMembers":0,"snapshotBytes":284,"captureMs":0.08187500000030923,"semanticInventories":0,"queueMs":10.370082999999795,"capturedRecords":2,"changedRecords":2,"encodeMs":0.20941700000003038,"commitMs":5.791916000000128,"ackMs":0.2205420000000231,"remaining":0,"dirty":false,"fullCaptures":0,"totalMs":16.935667000000194}}
+# Subtest: W03 queued immutable A then B under before-receipt
+ok 8 - W03 queued immutable A then B under before-receipt
+  ---
+  duration_ms: 230.722
+  ...
+# {"fault":"before-receipt","first":{"revision":1,"sequence":2,"blocks":["text"],"installs":1,"historyUnits":1,"semanticHistoryUnits":0,"inventoriesBefore":2,"journalKeys":2,"journalKeyBytes":28,"headers":0,"orderMembers":0,"snapshotBytes":283,"captureMs":0.09137500000042564,"semanticInventories":0,"queueMs":0.21995799999967858,"capturedRecords":2,"changedRecords":2,"encodeMs":0.24083299999983865,"fullCaptures":0,"totalMs":3.7267910000000484},"second":{"revision":2,"sequence":3,"blocks":["text"],"installs":2,"historyUnits":2,"semanticHistoryUnits":0,"inventoriesBefore":2,"journalKeys":2,"journalKeyBytes":28,"headers":0,"orderMembers":0,"snapshotBytes":284,"captureMs":0.057624999999916326,"semanticInventories":0,"queueMs":6.726583000000119,"capturedRecords":2,"changedRecords":2,"encodeMs":0.2178750000002765,"commitMs":17.61833400000023,"ackMs":0.10904200000004494,"remaining":0,"dirty":false,"fullCaptures":0,"totalMs":25.00774999999976}}
+# Subtest: W03 queued immutable A then B under after-commit
+ok 9 - W03 queued immutable A then B under after-commit
+  ---
+  duration_ms: 233.794834
+  ...
+# {"fault":"after-commit","first":{"revision":1,"sequence":2,"blocks":["text"],"installs":1,"historyUnits":1,"semanticHistoryUnits":0,"inventoriesBefore":2,"journalKeys":2,"journalKeyBytes":28,"headers":0,"orderMembers":0,"snapshotBytes":283,"captureMs":0.09695800000008603,"semanticInventories":0,"queueMs":0.4070000000001528,"capturedRecords":2,"changedRecords":2,"encodeMs":0.22158300000000963,"recoveryMs":2.319833000000017,"commitMs":12.409040999999888,"ackMs":0.0621249999999236,"remaining":2,"dirty":true,"fullCaptures":0,"totalMs":13.53433300000006},"second":{"revision":2,"sequence":3,"blocks":["text"],"installs":2,"historyUnits":2,"semanticHistoryUnits":0,"inventoriesBefore":2,"journalKeys":2,"journalKeyBytes":28,"headers":0,"orderMembers":0,"snapshotBytes":284,"captureMs":0.2672090000000935,"semanticInventories":0,"queueMs":16.055582999999842,"capturedRecords":2,"changedRecords":2,"encodeMs":0.1906250000001819,"commitMs":5.714167000000089,"ackMs":0.2119590000002063,"remaining":0,"dirty":false,"fullCaptures":0,"totalMs":23.08791700000029}}
+# Subtest: W04 required rollback, receipt equivalence after amendment and restart, stale writer and activation
+ok 10 - W04 required rollback, receipt equivalence after amendment and restart, stale writer and activation
+  ---
+  duration_ms: 279.346167
+  ...
+# Subtest: W06 saved scalar evidence stays detached through live edits, stale search, reopen and withdrawal
+ok 11 - W06 saved scalar evidence stays detached through live edits, stale search, reopen and withdrawal
+  ---
+  duration_ms: 339.025458
+  ...
+# Subtest: W03 pin survives closing its last client without reviving checked offers or retired epochs
+ok 12 - W03 pin survives closing its last client without reviving checked offers or retired epochs
+  ---
+  duration_ms: 132.135708
+  ...
+# Subtest: W04 damage cannot establish acknowledgement or overwrite a changed constituent
+ok 13 - W04 damage cannot establish acknowledgement or overwrite a changed constituent
+  ---
+  duration_ms: 108.434375
+  ...
+# Subtest: W02 unproven partial schema transition refuses with journal and durable generation intact
+ok 14 - W02 unproven partial schema transition refuses with journal and durable generation intact
+  ---
+  duration_ms: 116.805958
+  ...
+# (node:12997) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12997) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: E01/E03 exact canonical export across encoding and allocation histories; dictionary rebuilt and read-only
+ok 15 - E01/E03 exact canonical export across encoding and allocation histories; dictionary rebuilt and read-only
+  ---
+  duration_ms: 1443.489125
+  ...
+# Subtest: E02/E03 exact packed codec bounds, corruption and immutable receipt replay after later amendment and restart
+ok 16 - E02/E03 exact packed codec bounds, corruption and immutable receipt replay after later amendment and restart
+  ---
+  duration_ms: 67.130917
+  ...
+# Subtest: E04 adapted graph boundary: newer edit stays dirty, uncertain acknowledgement is exact and no second effect
+ok 17 - E04 adapted graph boundary: newer edit stays dirty, uncertain acknowledgement is exact and no second effect
+  ---
+  duration_ms: 476.61025
+  ...
+# (node:12998) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FE2 identified memberships survive permutations and composition remains ordered
+ok 18 - FE2 identified memberships survive permutations and composition remains ordered
+  ---
+  duration_ms: 2660.721584
+  ...
+# five permutations including identical extents, two affinities, replay, saved page and cold lease
+# Subtest: FE2 comparator rejects changes to actual constituents
+ok 19 - FE2 comparator rejects changes to actual constituents
+  ---
+  duration_ms: 4.802208
+  ...
+# (node:12999) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: W01–03, W06: exact records, five Statement kinds, typed inquiry, datasets and new registration, sole-store reopen
+ok 20 - W01–03, W06: exact records, five Statement kinds, typed inquiry, datasets and new registration, sole-store reopen
+  ---
+  duration_ms: 563.612417
+  ...
+# {"recordCount":32,"page":{"candidatePages":1,"nodeBatches":1,"incidenceBatches":1},"plan":["SEARCH n0 USING INDEX facta_statement_kind (statement_kind=? AND state=? AND record_key=?)","LIST SUBQUERY 1","SEARCH t USING COVERING INDEX sqlite_autoindex_facta_address_token_1 (token=?)","SEARCH i USING COVERING INDEX facta_compact_role (family=? AND role_key=? AND target_id=?)","SEARCH r USING INTEGER PRIMARY KEY (rowid=?)","CREATE BLOOM FILTER","CORRELATED SCALAR SUBQUERY 2","SEARCH v USING INDEX sqlite_autoindex_facta_value_index_1 (record_key=? AND value_key=?)"],"files":["facta.db","facta.db-shm","facta.db-wal"]}
+# Subtest: W04–05: real native owner, manual Save, overlap, reference binding and independent enrichment; required/secondary failures and receipt
+ok 21 - W04–05: real native owner, manual Save, overlap, reference binding and independent enrichment; required/secondary failures and receipt
+  ---
+  duration_ms: 1103.871041
+  ...
+# {"nativeOwner":"2ae05f4e-c4cc-4be3-8faa-b49670c78466","remainingMarks":1,"canonicalRecords":36,"files":["facta.db","facta.db-shm","facta.db-wal"],"work":{"ownerScans":2,"decodedBytes":143707,"validationMs":92.04883300000029,"requestMs":32.775873000000956,"canonicalReads":144,"canonicalWrites":59,"canonicalBytesWritten":63768,"requiredRows":218,"ftsRows":16,"commits":13,"codecMs":121.05929900000001,"projectionMs":7.082421000000068,"packMs":18.962417999999616,"unpackMs":54.59086700000171,"receiptMs":6.750002000000677,"reservationMs":128.79333499999984,"secondaryMs":8.05637600000091,"dictionaryAdds":33,"dictionaryLookups":130,"encodedRecordBytes":26210,"encodedReceiptBytes":15713,"nativeLast":{"revision":0,"sequence":1,"blocks":[],"installs":0,"historyUnits":0,"semanticHistoryUnits":0,"inventoriesBefore":0,"journalKeys":0,"journalKeyBytes":16,"snapshotBytes":1677,"captureMs":0.6713330000002316,"semanticInventories":1,"queueMs":0.04016700000011042,"capturedRecords":8,"changedRecords":8,"encodeMs":0.9890000000000327,"commitMs":21.54975000000013,"ackMs":0.18833300000005693,"remaining":0,"dirty":false,"fullCaptures":1,"totalMs":23.87970800000039},"admission":{"physicalBytes":3611,"inflates":8,"profiles":1,"residents":1,"bodies":8,"textDigests":2,"segments":0,"ownerSqlMs":0.3285000000000764,"bufferMemory":{"rss":105955328,"heapTotal":38977536,"heapUsed":29003536,"external":9889562,"arrayBuffers":1113314},"unique":8,"receiptMs":1.614582999999584,"joinMs":4.487958000000162,"joinMemory":{"rss":106037248,"heapTotal":38977536,"heapUsed":21954504,"external":9144076,"arrayBuffers":367788},"profileMs":1.8151659999998628,"residentMs":0.7867089999999735,"basisMs":0.16558400000030815}}}
+# Subtest: W07: actual existing SDK bridge Entity/Claim/Relationship admission and exact reads
+ok 22 - W07: actual existing SDK bridge Entity/Claim/Relationship admission and exact reads
+  ---
+  duration_ms: 49.392458
+  ...
+# Subtest: Parser canonical exact values and legacy directory refusal
+ok 23 - Parser canonical exact values and legacy directory refusal
+  ---
+  duration_ms: 9.848583
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5486.189583
