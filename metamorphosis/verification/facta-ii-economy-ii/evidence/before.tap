@@ -1,0 +1,1937 @@
+(node:12372) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12375) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FE2 identified memberships survive permutations and composition remains ordered
+not ok 1 - FE2 identified memberships survive permutations and composition remains ordered
+  ---
+  duration_ms: 323.05225
+  location: '/Users/iianneill/Documents/GitHub/mutable-facta-ii-economy-ii/metamorphosis/chrysalis-i/experiments/facta-ii/permutation.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+
+      {
+        after: '{\n' +
+          '  "format": "mutable.chrysalis",\n' +
+          '  "schema": 2,\n' +
+          '  "kind": "document",\n' +
+    ...
+          '    {\n' +
+    +     '      "id": "b",\n' +
+    +     '      "type": "core/text@1",\n' +
+    -     '      "id": "abcd1234-0000-4000-8000-000000000001",\n' +
+    -     '      "type": "core/document@1",\n' +
+          '      "rev": 0,\n' +
+    +     '      "data": {\n' +
+    +     '        "text": "b"\n' +
+    +     '      },\n' +
+    -     '      "data": {},\n' +
+          '      "properties": []\n' +
+          '    },\n' +
+          '    {\n' +
+    +     '      "id": "a",\n' +
+    +     '      "type": "core/text@1",\n' +
+    +     '      "rev": 0,\n' +
+    +     '      "data": {\n' +
+    +     '        "text": "a"\n' +
+    +     '      },\n' +
+    +     '      "properties": []\n' +
+    +     '    },\n' +
+    +     '    {\n' +
+          '      "id": "text",\n' +
+          '      "type": "core/text@1",\n' +
+          '      "rev": 3,\n' +
+          '      "data": {\n' +
+          '        "text": "A😀xBC"\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "a",\n' +
+    -     '          "id": "z",\n' +
+          '          "type": "sample/opaque@1",\n' +
+          '          "meta": {},\n' +
+          '          "value": {\n' +
+          '            "fields": [\n' +
+          '              2,\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "z",\n' +
+    -     '          "id": "a",\n' +
+          '          "type": "sample/opaque@1",\n' +
+          '          "meta": {},\n' +
+          '          "value": {\n' +
+          '            "fields": [\n' +
+          '              2,\n' +
+    ...
+          '    {\n' +
+    +     '      "id": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '      "type": "core/document@1",\n' +
+    -     '      "id": "b",\n' +
+    -     '      "type": "core/text@1",\n' +
+          '      "rev": 0,\n' +
+    +     '      "data": {},\n' +
+    -     '      "data": {\n' +
+    -     '        "text": "b"\n' +
+    -     '      },\n' +
+          '      "properties": []\n' +
+    -     '    },\n' +
+    -     '    {\n' +
+    -     '      "id": "a",\n' +
+    -     '      "type": "core/text@1",\n' +
+    -     '      "rev": 0,\n' +
+    -     '      "data": {\n' +
+    -     '        "text": "a"\n' +
+    -     '      },\n' +
+    -     '      "properties": []\n' +
+          '    }\n' +
+          '  ],\n' +
+          '  "relations": [\n' +
+          '    {\n' +
+    +     '      "id": "rb",\n' +
+    -     '      "id": "content",\n' +
+          '      "kind": "owned",\n' +
+          '      "role": "core/content@1",\n' +
+          '      "subject": "abcd1234-0000-4000-8000-000000000001",\n' +
+          '      "object": {\n' +
+          '        "owner": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '        "id": "b"\n' +
+    -     '        "id": "text"\n' +
+          '      },\n' +
+    +     '      "order": 1\n' +
+    -     '      "order": 0\n' +
+          '    },\n' +
+          '    {\n' +
+    +     '      "id": "ra",\n' +
+    -     '      "id": "rb",\n' +
+          '      "kind": "owned",\n' +
+          '      "role": "core/content@1",\n' +
+          '      "subject": "abcd1234-0000-4000-8000-000000000001",\n' +
+          '      "object": {\n' +
+          '        "owner": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '        "id": "a"\n' +
+    -     '        "id": "b"\n' +
+          '      },\n' +
+    +     '      "order": 2\n' +
+    -     '      "order": 1\n' +
+          '    },\n' +
+          '    {\n' +
+    +     '      "id": "content",\n' +
+    -     '      "id": "ra",\n' +
+          '      "kind": "owned",\n' +
+          '      "role": "core/content@1",\n' +
+          '      "subject": "abcd1234-0000-4000-8000-000000000001",\n' +
+          '      "object": {\n' +
+          '        "owner": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '        "id": "text"\n' +
+    -     '        "id": "a"\n' +
+          '      },\n' +
+    +     '      "order": 0\n' +
+    -     '      "order": 2\n' +
+          '    }\n' +
+          '  ],\n' +
+          '  "standoff": [\n' +
+          '    {\n' +
+          '      "id": "z",\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "z2",\n' +
+    -     '          "id": "z1",\n' +
+          '          "block": "text",\n' +
+          '          "order": 1,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "range",\n' +
+    +     '            "start": 0,\n' +
+    +     '            "end": 2\n' +
+    -     '            "kind": "point",\n' +
+    -     '            "at": 3,\n' +
+    -     '            "affinity": "after"\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "z4",\n' +
+    -     '          "id": "z2",\n' +
+          '          "block": "text",\n' +
+          '          "order": 2,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 1,\n' +
+    +     '            "end": 4\n' +
+    -     '            "start": 0,\n' +
+    -     '            "end": 2\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+          '          "id": "z3",\n' +
+          '          "block": "text",\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "z5",\n' +
+    -     '          "id": "z4",\n' +
+          '          "block": "text",\n' +
+          '          "order": 4,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 4,\n' +
+    +     '            "end": 5\n' +
+    -     '            "start": 1,\n' +
+    -     '            "end": 4\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "z1",\n' +
+    -     '          "id": "z5",\n' +
+          '          "block": "text",\n' +
+          '          "order": 5,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "point",\n' +
+    +     '            "at": 3,\n' +
+    +     '            "affinity": "after"\n' +
+    -     '            "kind": "range",\n' +
+    -     '            "start": 4,\n' +
+    -     '            "end": 5\n' +
+          '          }\n' +
+          '        }\n' +
+          '      ],\n' +
+          '      "order": 0\n' +
+          '    },\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "a1",\n' +
+    -     '          "id": "a0",\n' +
+          '          "block": "text",\n' +
+          '          "order": 0,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "point",\n' +
+    +     '            "at": 3,\n' +
+    +     '            "affinity": "after"\n' +
+    -     '            "at": 2,\n' +
+    -     '            "affinity": "before"\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a4",\n' +
+    -     '          "id": "a1",\n' +
+          '          "block": "text",\n' +
+          '          "order": 1,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "range",\n' +
+    +     '            "start": 1,\n' +
+    +     '            "end": 4\n' +
+    -     '            "kind": "point",\n' +
+    -     '            "at": 3,\n' +
+    -     '            "affinity": "after"\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a5",\n' +
+    -     '          "id": "a2",\n' +
+          '          "block": "text",\n' +
+          '          "order": 2,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 4,\n' +
+    +     '            "end": 5\n' +
+    -     '            "start": 0,\n' +
+    -     '            "end": 2\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a2",\n' +
+    -     '          "id": "a3",\n' +
+          '          "block": "text",\n' +
+          '          "order": 3,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+          '            "start": 0,\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "a3",\n' +
+    -     '          "id": "a4",\n' +
+          '          "block": "text",\n' +
+          '          "order": 4,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 0,\n' +
+    +     '            "end": 2\n' +
+    -     '            "start": 1,\n' +
+    -     '            "end": 4\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a0",\n' +
+    -     '          "id": "a5",\n' +
+          '          "block": "text",\n' +
+          '          "order": 5,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "point",\n' +
+    +     '            "at": 2,\n' +
+    +     '            "affinity": "before"\n' +
+    -     '            "kind": "range",\n' +
+    -     '            "start": 4,\n' +
+    -     '            "end": 5\n' +
+          '          }\n' +
+          '        }\n' +
+          '      ],\n' +
+          '      "order": 1\n' +
+          '    }\n' +
+    ...
+          '    {\n' +
+    +     '      "id": "b",\n' +
+    +     '      "type": "core/text@1",\n' +
+    -     '      "id": "abcd1234-0000-4000-8000-000000000001",\n' +
+    -     '      "type": "core/document@1",\n' +
+          '      "rev": 0,\n' +
+    +     '      "data": {\n' +
+    +     '        "text": "b"\n' +
+    +     '      },\n' +
+    -     '      "data": {},\n' +
+          '      "properties": []\n' +
+          '    },\n' +
+          '    {\n' +
+    +     '      "id": "a",\n' +
+    +     '      "type": "core/text@1",\n' +
+    +     '      "rev": 0,\n' +
+    +     '      "data": {\n' +
+    +     '        "text": "a"\n' +
+    +     '      },\n' +
+    +     '      "properties": []\n' +
+    +     '    },\n' +
+    +     '    {\n' +
+          '      "id": "text",\n' +
+          '      "type": "core/text@1",\n' +
+          '      "rev": 0,\n' +
+          '      "data": {\n' +
+          '        "text": "A😀BC"\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "a",\n' +
+    -     '          "id": "z",\n' +
+          '          "type": "sample/opaque@1",\n' +
+          '          "meta": {},\n' +
+          '          "value": {\n' +
+          '            "fields": [\n' +
+          '              2,\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "z",\n' +
+    -     '          "id": "a",\n' +
+          '          "type": "sample/opaque@1",\n' +
+          '          "meta": {},\n' +
+          '          "value": {\n' +
+          '            "fields": [\n' +
+          '              2,\n' +
+    ...
+          '    {\n' +
+    +     '      "id": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '      "type": "core/document@1",\n' +
+    -     '      "id": "b",\n' +
+    -     '      "type": "core/text@1",\n' +
+          '      "rev": 0,\n' +
+    +     '      "data": {},\n' +
+    -     '      "data": {\n' +
+    -     '        "text": "b"\n' +
+    -     '      },\n' +
+          '      "properties": []\n' +
+    -     '    },\n' +
+    -     '    {\n' +
+    -     '      "id": "a",\n' +
+    -     '      "type": "core/text@1",\n' +
+    -     '      "rev": 0,\n' +
+    -     '      "data": {\n' +
+    -     '        "text": "a"\n' +
+    -     '      },\n' +
+    -     '      "properties": []\n' +
+          '    }\n' +
+          '  ],\n' +
+          '  "relations": [\n' +
+          '    {\n' +
+    +     '      "id": "rb",\n' +
+    -     '      "id": "content",\n' +
+          '      "kind": "owned",\n' +
+          '      "role": "core/content@1",\n' +
+          '      "subject": "abcd1234-0000-4000-8000-000000000001",\n' +
+          '      "object": {\n' +
+          '        "owner": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '        "id": "b"\n' +
+    -     '        "id": "text"\n' +
+          '      },\n' +
+    +     '      "order": 1\n' +
+    -     '      "order": 0\n' +
+          '    },\n' +
+          '    {\n' +
+    +     '      "id": "ra",\n' +
+    -     '      "id": "rb",\n' +
+          '      "kind": "owned",\n' +
+          '      "role": "core/content@1",\n' +
+          '      "subject": "abcd1234-0000-4000-8000-000000000001",\n' +
+          '      "object": {\n' +
+          '        "owner": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '        "id": "a"\n' +
+    -     '        "id": "b"\n' +
+          '      },\n' +
+    +     '      "order": 2\n' +
+    -     '      "order": 1\n' +
+          '    },\n' +
+          '    {\n' +
+    +     '      "id": "content",\n' +
+    -     '      "id": "ra",\n' +
+          '      "kind": "owned",\n' +
+          '      "role": "core/content@1",\n' +
+          '      "subject": "abcd1234-0000-4000-8000-000000000001",\n' +
+          '      "object": {\n' +
+          '        "owner": "abcd1234-0000-4000-8000-000000000001",\n' +
+    +     '        "id": "text"\n' +
+    -     '        "id": "a"\n' +
+          '      },\n' +
+    +     '      "order": 0\n' +
+    -     '      "order": 2\n' +
+          '    }\n' +
+          '  ],\n' +
+          '  "standoff": [\n' +
+          '    {\n' +
+          '      "id": "z",\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "z2",\n' +
+    -     '          "id": "z1",\n' +
+          '          "block": "text",\n' +
+          '          "order": 1,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "range",\n' +
+    +     '            "start": 0,\n' +
+    +     '            "end": 2\n' +
+    -     '            "kind": "point",\n' +
+    -     '            "at": 2,\n' +
+    -     '            "affinity": "after"\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "z4",\n' +
+    -     '          "id": "z2",\n' +
+          '          "block": "text",\n' +
+          '          "order": 2,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 1,\n' +
+    +     '            "end": 3\n' +
+    -     '            "start": 0,\n' +
+    -     '            "end": 2\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+          '          "id": "z3",\n' +
+          '          "block": "text",\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "z5",\n' +
+    -     '          "id": "z4",\n' +
+          '          "block": "text",\n' +
+          '          "order": 4,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 3,\n' +
+    +     '            "end": 4\n' +
+    -     '            "start": 1,\n' +
+    -     '            "end": 3\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "z1",\n' +
+    -     '          "id": "z5",\n' +
+          '          "block": "text",\n' +
+          '          "order": 5,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "point",\n' +
+    +     '            "at": 2,\n' +
+    +     '            "affinity": "after"\n' +
+    -     '            "kind": "range",\n' +
+    -     '            "start": 3,\n' +
+    -     '            "end": 4\n' +
+          '          }\n' +
+          '        }\n' +
+          '      ],\n' +
+          '      "order": 0\n' +
+          '    },\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "a1",\n' +
+    -     '          "id": "a0",\n' +
+          '          "block": "text",\n' +
+          '          "order": 0,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "point",\n' +
+          '            "at": 2,\n' +
+    +     '            "affinity": "after"\n' +
+    -     '            "affinity": "before"\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a4",\n' +
+    -     '          "id": "a1",\n' +
+          '          "block": "text",\n' +
+          '          "order": 1,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "range",\n' +
+    +     '            "start": 1,\n' +
+    +     '            "end": 3\n' +
+    -     '            "kind": "point",\n' +
+    -     '            "at": 2,\n' +
+    -     '            "affinity": "after"\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a5",\n' +
+    -     '          "id": "a2",\n' +
+          '          "block": "text",\n' +
+          '          "order": 2,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 3,\n' +
+    +     '            "end": 4\n' +
+    -     '            "start": 0,\n' +
+    -     '            "end": 2\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a2",\n' +
+    -     '          "id": "a3",\n' +
+          '          "block": "text",\n' +
+          '          "order": 3,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+          '            "start": 0,\n' +
+    ...
+          '        {\n' +
+    +     '          "id": "a3",\n' +
+    -     '          "id": "a4",\n' +
+          '          "block": "text",\n' +
+          '          "order": 4,\n' +
+          '          "anchor": {\n' +
+          '            "kind": "range",\n' +
+    +     '            "start": 0,\n' +
+    +     '            "end": 2\n' +
+    -     '            "start": 1,\n' +
+    -     '            "end": 3\n' +
+          '          }\n' +
+          '        },\n' +
+          '        {\n' +
+    +     '          "id": "a0",\n' +
+    -     '          "id": "a5",\n' +
+          '          "block": "text",\n' +
+          '          "order": 5,\n' +
+          '          "anchor": {\n' +
+    +     '            "kind": "point",\n' +
+    +     '            "at": 2,\n' +
+    +     '            "affinity": "before"\n' +
+    -     '            "kind": "range",\n' +
+    -     '            "start": 3,\n' +
+    -     '            "end": 4\n' +
+          '          }\n' +
+          '        }\n' +
+          '      ],\n' +
+          '      "order": 1\n' +
+          '    }\n' +
+    ...
+        ],
+    +   first: 'b',
+    -   first: 'text',
+        page: {
+          coverage: 'current',
+          next: null,
+          rows: [
+            {
+    ...
+            anchor: {
+    +         affinity: 'after',
+    +         at: 3,
+    -         affinity: 'before',
+    -         at: 2,
+              kind: 'point'
+            },
+            block: {
+              cabinet: 'abcd1234-0000-4000-8000-000000000000',
+              id: 'text',
+    ...
+            },
+    +       id: 'a1',
+    -       id: 'a0',
+            text: ''
+          },
+          {
+            anchor: {
+    +         end: 4,
+    +         kind: 'range',
+    +         start: 1
+    -         affinity: 'after',
+    -         at: 3,
+    -         kind: 'point'
+            },
+            block: {
+              cabinet: 'abcd1234-0000-4000-8000-000000000000',
+              id: 'text',
+              namespace: 'facta/block@1',
+              owner: 'abcd1234-0000-4000-8000-000000000001'
+            },
+    +       id: 'a4',
+    +       text: '😀xB'
+    -       id: 'a1',
+    -       text: ''
+          },
+          {
+            anchor: {
+    +         end: 5,
+    -         end: 2,
+              kind: 'range',
+    +         start: 4
+    -         start: 0
+            },
+            block: {
+              cabinet: 'abcd1234-0000-4000-8000-000000000000',
+              id: 'text',
+              namespace: 'facta/block@1',
+              owner: 'abcd1234-0000-4000-8000-000000000001'
+            },
+    +       id: 'a5',
+    +       text: 'C'
+    -       id: 'a2',
+    -       text: 'A😀'
+          },
+          {
+            anchor: {
+              end: 2,
+              kind: 'range',
+    ...
+            },
+    +       id: 'a2',
+    -       id: 'a3',
+            text: 'A😀'
+          },
+          {
+            anchor: {
+    +         end: 2,
+    -         end: 4,
+              kind: 'range',
+    +         start: 0
+    -         start: 1
+            },
+            block: {
+              cabinet: 'abcd1234-0000-4000-8000-000000000000',
+              id: 'text',
+              namespace: 'facta/block@1',
+              owner: 'abcd1234-0000-4000-8000-000000000001'
+            },
+    +       id: 'a3',
+    +       text: 'A😀'
+    -       id: 'a4',
+    -       text: '😀xB'
+          },
+          {
+            anchor: {
+    +         affinity: 'before',
+    +         at: 2,
+    +         kind: 'point'
+    -         end: 5,
+    -         kind: 'range',
+    -         start: 4
+            },
+            block: {
+              cabinet: 'abcd1234-0000-4000-8000-000000000000',
+              id: 'text',
+              namespace: 'facta/block@1',
+              owner: 'abcd1234-0000-4000-8000-000000000001'
+            },
+    +       id: 'a0',
+    +       text: ''
+    -       id: 'a5',
+    -       text: 'C'
+          }
+        ]
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    first: 'text'
+    children:
+      0: 'text'
+      1: 'b'
+      2: 'a'
+    bytes: |-
+      {
+        "format": "mutable.chrysalis",
+        "schema": 2,
+        "kind": "document",
+        "owner": "abcd1234-0000-4000-8000-000000000001",
+        "root": "abcd1234-0000-4000-8000-000000000001",
+        "rev": 0,
+        "blocks": [
+          {
+            "id": "abcd1234-0000-4000-8000-000000000001",
+            "type": "core/document@1",
+            "rev": 0,
+            "data": {},
+            "properties": []
+          },
+          {
+            "id": "text",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "A😀BC"
+            },
+            "properties": [
+              {
+                "id": "z",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              },
+              {
+                "id": "a",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "b"
+            },
+            "properties": []
+          },
+          {
+            "id": "a",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "a"
+            },
+            "properties": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "content",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "text"
+            },
+            "order": 0
+          },
+          {
+            "id": "rb",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "b"
+            },
+            "order": 1
+          },
+          {
+            "id": "ra",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "a"
+            },
+            "order": 2
+          }
+        ],
+        "standoff": [
+          {
+            "id": "z",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "z0",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              },
+              {
+                "id": "z1",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "after"
+                }
+              },
+              {
+                "id": "z2",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z3",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z4",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 3
+                }
+              },
+              {
+                "id": "z5",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "range",
+                  "start": 3,
+                  "end": 4
+                }
+              }
+            ],
+            "order": 0
+          },
+          {
+            "id": "a",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "a0",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              },
+              {
+                "id": "a1",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "after"
+                }
+              },
+              {
+                "id": "a2",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a3",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a4",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 3
+                }
+              },
+              {
+                "id": "a5",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "range",
+                  "start": 3,
+                  "end": 4
+                }
+              }
+            ],
+            "order": 1
+          }
+        ]
+      }
+
+    after: |-
+      {
+        "format": "mutable.chrysalis",
+        "schema": 2,
+        "kind": "document",
+        "owner": "abcd1234-0000-4000-8000-000000000001",
+        "root": "abcd1234-0000-4000-8000-000000000001",
+        "rev": 3,
+        "blocks": [
+          {
+            "id": "abcd1234-0000-4000-8000-000000000001",
+            "type": "core/document@1",
+            "rev": 0,
+            "data": {},
+            "properties": []
+          },
+          {
+            "id": "text",
+            "type": "core/text@1",
+            "rev": 3,
+            "data": {
+              "text": "A😀xBC"
+            },
+            "properties": [
+              {
+                "id": "z",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              },
+              {
+                "id": "a",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "b"
+            },
+            "properties": []
+          },
+          {
+            "id": "a",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "a"
+            },
+            "properties": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "content",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "text"
+            },
+            "order": 0
+          },
+          {
+            "id": "rb",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "b"
+            },
+            "order": 1
+          },
+          {
+            "id": "ra",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "a"
+            },
+            "order": 2
+          }
+        ],
+        "standoff": [
+          {
+            "id": "z",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "z0",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              },
+              {
+                "id": "z1",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "point",
+                  "at": 3,
+                  "affinity": "after"
+                }
+              },
+              {
+                "id": "z2",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z3",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z4",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 4
+                }
+              },
+              {
+                "id": "z5",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "range",
+                  "start": 4,
+                  "end": 5
+                }
+              }
+            ],
+            "order": 0
+          },
+          {
+            "id": "a",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "a0",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              },
+              {
+                "id": "a1",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "point",
+                  "at": 3,
+                  "affinity": "after"
+                }
+              },
+              {
+                "id": "a2",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a3",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a4",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 4
+                }
+              },
+              {
+                "id": "a5",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "range",
+                  "start": 4,
+                  "end": 5
+                }
+              }
+            ],
+            "order": 1
+          }
+        ]
+      }
+
+    segments:
+      0:
+        id: 'a0'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'point'
+          at: 2
+          affinity: 'before'
+        text: ''
+      1:
+        id: 'a1'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'point'
+          at: 3
+          affinity: 'after'
+        text: ''
+      2:
+        id: 'a2'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 0
+          end: 2
+        text: 'A😀'
+      3:
+        id: 'a3'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 0
+          end: 2
+        text: 'A😀'
+      4:
+        id: 'a4'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 1
+          end: 4
+        text: '😀xB'
+      5:
+        id: 'a5'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 4
+          end: 5
+        text: 'C'
+    page:
+      rows:
+        0:
+          kind: 'native'
+          document: 'abcd1234-0000-4000-8000-000000000001'
+          property: 'a'
+          path: 'permutation.ink'
+          title: ~
+          blocks:
+            0: 'text'
+        1:
+          kind: 'native'
+          document: 'abcd1234-0000-4000-8000-000000000001'
+          property: 'z'
+          path: 'permutation.ink'
+          title: ~
+          blocks:
+            0: 'text'
+      coverage: 'current'
+      next: ~
+  actual:
+    first: 'b'
+    children:
+      0: 'text'
+      1: 'b'
+      2: 'a'
+    bytes: |-
+      {
+        "format": "mutable.chrysalis",
+        "schema": 2,
+        "kind": "document",
+        "owner": "abcd1234-0000-4000-8000-000000000001",
+        "root": "abcd1234-0000-4000-8000-000000000001",
+        "rev": 0,
+        "blocks": [
+          {
+            "id": "b",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "b"
+            },
+            "properties": []
+          },
+          {
+            "id": "a",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "a"
+            },
+            "properties": []
+          },
+          {
+            "id": "text",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "A😀BC"
+            },
+            "properties": [
+              {
+                "id": "a",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              },
+              {
+                "id": "z",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              }
+            ]
+          },
+          {
+            "id": "abcd1234-0000-4000-8000-000000000001",
+            "type": "core/document@1",
+            "rev": 0,
+            "data": {},
+            "properties": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "rb",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "b"
+            },
+            "order": 1
+          },
+          {
+            "id": "ra",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "a"
+            },
+            "order": 2
+          },
+          {
+            "id": "content",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "text"
+            },
+            "order": 0
+          }
+        ],
+        "standoff": [
+          {
+            "id": "z",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "z0",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              },
+              {
+                "id": "z2",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z4",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 3
+                }
+              },
+              {
+                "id": "z3",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z5",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 3,
+                  "end": 4
+                }
+              },
+              {
+                "id": "z1",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "after"
+                }
+              }
+            ],
+            "order": 0
+          },
+          {
+            "id": "a",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "a1",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "after"
+                }
+              },
+              {
+                "id": "a4",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 3
+                }
+              },
+              {
+                "id": "a5",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 3,
+                  "end": 4
+                }
+              },
+              {
+                "id": "a2",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a3",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a0",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              }
+            ],
+            "order": 1
+          }
+        ]
+      }
+
+    after: |-
+      {
+        "format": "mutable.chrysalis",
+        "schema": 2,
+        "kind": "document",
+        "owner": "abcd1234-0000-4000-8000-000000000001",
+        "root": "abcd1234-0000-4000-8000-000000000001",
+        "rev": 3,
+        "blocks": [
+          {
+            "id": "b",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "b"
+            },
+            "properties": []
+          },
+          {
+            "id": "a",
+            "type": "core/text@1",
+            "rev": 0,
+            "data": {
+              "text": "a"
+            },
+            "properties": []
+          },
+          {
+            "id": "text",
+            "type": "core/text@1",
+            "rev": 3,
+            "data": {
+              "text": "A😀xBC"
+            },
+            "properties": [
+              {
+                "id": "a",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              },
+              {
+                "id": "z",
+                "type": "sample/opaque@1",
+                "meta": {},
+                "value": {
+                  "fields": [
+                    2,
+                    1
+                  ],
+                  "date": "1492-01-01"
+                }
+              }
+            ]
+          },
+          {
+            "id": "abcd1234-0000-4000-8000-000000000001",
+            "type": "core/document@1",
+            "rev": 0,
+            "data": {},
+            "properties": []
+          }
+        ],
+        "relations": [
+          {
+            "id": "rb",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "b"
+            },
+            "order": 1
+          },
+          {
+            "id": "ra",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "a"
+            },
+            "order": 2
+          },
+          {
+            "id": "content",
+            "kind": "owned",
+            "role": "core/content@1",
+            "subject": "abcd1234-0000-4000-8000-000000000001",
+            "object": {
+              "owner": "abcd1234-0000-4000-8000-000000000001",
+              "id": "text"
+            },
+            "order": 0
+          }
+        ],
+        "standoff": [
+          {
+            "id": "z",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "z0",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              },
+              {
+                "id": "z2",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z4",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 4
+                }
+              },
+              {
+                "id": "z3",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "z5",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 4,
+                  "end": 5
+                }
+              },
+              {
+                "id": "z1",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "point",
+                  "at": 3,
+                  "affinity": "after"
+                }
+              }
+            ],
+            "order": 0
+          },
+          {
+            "id": "a",
+            "owner": {
+              "kind": "document"
+            },
+            "type": "mutable/entity-reference@1",
+            "meta": {
+              "typed": 0.25
+            },
+            "value": {
+              "cabinet": "abcd1234-0000-4000-8000-000000000000",
+              "namespace": "mutable/cabinet-knowledge@1",
+              "family": "entities",
+              "id": "abcd1234-0000-4000-8000-000000000003"
+            },
+            "segments": [
+              {
+                "id": "a1",
+                "block": "text",
+                "order": 0,
+                "anchor": {
+                  "kind": "point",
+                  "at": 3,
+                  "affinity": "after"
+                }
+              },
+              {
+                "id": "a4",
+                "block": "text",
+                "order": 1,
+                "anchor": {
+                  "kind": "range",
+                  "start": 1,
+                  "end": 4
+                }
+              },
+              {
+                "id": "a5",
+                "block": "text",
+                "order": 2,
+                "anchor": {
+                  "kind": "range",
+                  "start": 4,
+                  "end": 5
+                }
+              },
+              {
+                "id": "a2",
+                "block": "text",
+                "order": 3,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a3",
+                "block": "text",
+                "order": 4,
+                "anchor": {
+                  "kind": "range",
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "id": "a0",
+                "block": "text",
+                "order": 5,
+                "anchor": {
+                  "kind": "point",
+                  "at": 2,
+                  "affinity": "before"
+                }
+              }
+            ],
+            "order": 1
+          }
+        ]
+      }
+
+    segments:
+      0:
+        id: 'a1'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'point'
+          at: 3
+          affinity: 'after'
+        text: ''
+      1:
+        id: 'a4'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 1
+          end: 4
+        text: '😀xB'
+      2:
+        id: 'a5'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 4
+          end: 5
+        text: 'C'
+      3:
+        id: 'a2'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 0
+          end: 2
+        text: 'A😀'
+      4:
+        id: 'a3'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'range'
+          start: 0
+          end: 2
+        text: 'A😀'
+      5:
+        id: 'a0'
+        block:
+          cabinet: 'abcd1234-0000-4000-8000-000000000000'
+          namespace: 'facta/block@1'
+          owner: 'abcd1234-0000-4000-8000-000000000001'
+          id: 'text'
+        anchor:
+          kind: 'point'
+          at: 2
+          affinity: 'before'
+        text: ''
+    page:
+      rows:
+        0:
+          kind: 'native'
+          document: 'abcd1234-0000-4000-8000-000000000001'
+          property: 'a'
+          path: 'permutation.ink'
+          title: ~
+          blocks:
+            0: 'text'
+        1:
+          kind: 'native'
+          document: 'abcd1234-0000-4000-8000-000000000001'
+          property: 'z'
+          path: 'permutation.ink'
+          title: ~
+          blocks:
+            0: 'text'
+      coverage: 'current'
+      next: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-facta-ii-economy-ii/metamorphosis/chrysalis-i/experiments/facta-ii/permutation.test.mjs:72:67)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: FE2 comparator rejects changes to actual constituents
+ok 2 - FE2 comparator rejects changes to actual constituents
+  ---
+  duration_ms: 2.320708
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1339.899667
