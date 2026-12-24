@@ -1,0 +1,2026 @@
+{
+ "context": {
+  "candidate": "FE2/1 combined format 4",
+  "scenario": "fresh disposable series in evidence, no migration",
+  "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+  "owner": "only generated owners at recorded bindings",
+  "collection": "individual closed decisions below",
+  "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+  "scope": "named witnesses only, see reconciliation.md",
+  "generation": "exact captured sample, no cross-run generation reuse",
+  "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+  "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+  "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+  "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+  "phase": "qualification",
+  "reviewer": "Codex supplied facts • independent disposition pending"
+ },
+ "rows": [
+  {
+   "id": "blocks",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "enumerate",
+   "locator": "ordering-inventory.md • blocks / cross.json old and current / qualification.tap 18–19",
+   "facts": [
+    "invariant",
+    "canonical",
+    "no-persistent-need",
+    "no-representation",
+    "deterministic"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "properties",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "enumerate",
+   "locator": "ordering-inventory.md • properties / cross.json old and current / qualification.tap 18–19",
+   "facts": [
+    "invariant",
+    "canonical",
+    "no-persistent-need",
+    "no-representation",
+    "deterministic"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "relations",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "enumerate",
+   "locator": "ordering-inventory.md • relations / cross.json old and current / qualification.tap 18–19",
+   "facts": [
+    "invariant",
+    "canonical",
+    "no-persistent-need",
+    "no-representation",
+    "deterministic"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "headers",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "enumerate",
+   "locator": "ordering-inventory.md • headers / cross.json old and current / qualification.tap 18–19",
+   "facts": [
+    "invariant",
+    "canonical",
+    "no-persistent-need",
+    "no-representation",
+    "deterministic"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "segments",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "enumerate",
+   "locator": "ordering-inventory.md • segments / cross.json old and current / qualification.tap 18–19",
+   "facts": [
+    "invariant",
+    "canonical",
+    "no-persistent-need",
+    "no-representation",
+    "deterministic"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "role-order",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "persist",
+   "locator": "ordering-inventory.md • role-order / qualification.tap 18–19 / cross.json current",
+   "facts": [
+    "contract",
+    "distinguishes",
+    "witness",
+    "independent",
+    "purpose",
+    "lifetime"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "scalar-text",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "persist",
+   "locator": "ordering-inventory.md • scalar-text / qualification.tap 18–19 / cross.json current",
+   "facts": [
+    "contract",
+    "distinguishes",
+    "witness",
+    "independent",
+    "purpose",
+    "lifetime"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "editor-target",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "derive",
+   "locator": "enumeration.mjs enumerateGraph / before.tap 1 / qualification.tap 18",
+   "facts": [
+    "derivable",
+    "faithful",
+    "no-representation"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "file-bytes",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "persist",
+   "locator": "source-audit.md file fidelity / file-provider.tap 1–2",
+   "facts": [
+    "representation",
+    "purpose",
+    "lifetime",
+    "no-cheaper"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "supplied-schema2-order",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "persist",
+   "locator": "cross.json tied orders / ordering-inventory.md • preserve supplied fields only",
+   "facts": [
+    "representation",
+    "purpose",
+    "lifetime",
+    "no-cheaper"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_blob_ref_inverse",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_blob_ref_inverse / unproved collection or current reverse read",
+   "facts": [],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_compact_inverse",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_compact_inverse / probes.tap 3",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_compact_role",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_compact_role / roles.json runs.plans.factaActual",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_compact_source_order",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_compact_source_order / combined-50.json plans.source / pages",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_coverage_by_state",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_coverage_by_state / probes.tap 3",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_native_binding",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_native_binding / combined-50.json plans.binding / qualification.tap 1–4",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_node_by_kind",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_node_by_kind / probes.tap 3",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_node_by_label",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_node_by_label / probes.tap 3",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_node_by_owner_scope",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_node_by_owner_scope / combined-50.json plans.owner / native.json diagnostic.plans",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_node_by_type",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_node_by_type / probes.tap 3",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_receipt_commit",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_receipt_commit / probes.tap 1 and 3 / native.json diagnostic.plans",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_standoff_end",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_standoff_end / combined-50.json plans.end",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_standoff_header",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_standoff_header / probes.tap actual header batch + dropped-index scan",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_standoff_start",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_standoff_start / combined-50.json plans.start",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_statement_kind",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_statement_kind / roles.json runs.plans.factaActual",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_value_exact",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_value_exact / probes.tap 2 / range.json eq",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_value_float",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_value_float / probes.tap 2 float ge",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_value_integer",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.facta_value_integer / probes.tap 2 / range.json ge",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_address_token_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_address_token_1 / combined-50.json plans.segments and plans.source",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_blob_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_blob_1 / substrate.sql digest PK / store.mjs importAsset and readBlob",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_blob_ref_index_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_blob_ref_index_1 / substrate.sql unique record and value path / store.mjs putValue, eraseProjection",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_coverage_index_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_coverage_index_1 / substrate.sql projection and subject key / qualification.tap 11,21",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_meta_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_meta_1 / unproved independent uniqueness beyond constrained singleton",
+   "facts": [],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_node_index_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_node_index_1 / combined-50.json plans.source / probes.tap 2",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_receipt_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_receipt_1 / substrate.sql operation key / qualification.tap 10,16",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_record_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_record_1 / combined-50.json plans.owner / native.json diagnostic.plans",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "sqlite_autoindex_facta_value_index_1",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json indexes.sqlite_autoindex_facta_value_index_1 / substrate.sql unique field path / qualification.tap 20",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_record",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json schema and layout / plans.segments",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_address_token",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json schema and layout / plans.start",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_extent",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json schema and layout / plans.end",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_incidence_compact",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json schema and layout / probes.tap 3 subject PK",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_text_index",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json schema and layout / roles.json factaOnlyFts / qualification.tap 11",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_format",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json schema and layout / probes.tap 1",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "facta_meta",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "maintain",
+   "locator": "index-inventory.md / combined-50.json schema and layout / probes.tap 1",
+   "facts": [
+    "obligation",
+    "consumer",
+    "coverage",
+    "plan",
+    "alternatives",
+    "bounded",
+    "measured",
+    "disposition"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-facta_node_by_owner",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / plans.owner and plans.binding",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-facta_compact_forward",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3 subject PK",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-facta_value_order",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / prior-50.json values ordered=0 / probes.tap 2",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-long-extent-key",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / plans.segments, plans.start and plans.end",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-dictionary-subject-copy",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / roles.json plans and probes.tap 3",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-unfiltered-coverage",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3 and qualification.tap 11",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-wide-owner-suffix",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / plans.owner / native.json diagnostic",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-unfiltered-node-type-label",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-unfiltered-numeric",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / range.json / probes.tap 2",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  },
+  {
+   "id": "replace-combined-kind-prefix",
+   "key": {
+    "candidate": "FE2/1 combined format 4",
+    "scenario": "fresh disposable series in evidence, no migration",
+    "cabinet": "exact fixture identities in marks.mjs, cross.mjs, measure.mjs, range.mjs and roles.json",
+    "owner": "only generated owners at recorded bindings",
+    "collection": "individual closed decisions below",
+    "consumer": "native resolver, Knowledge gateway, saved page and explicit export",
+    "scope": "named witnesses only, see reconciliation.md",
+    "generation": "exact captured sample, no cross-run generation reuse",
+    "authority": "f8c80db75023ed19e78c74ec2886a13b407acc20",
+    "contract": "4460159c12e6feb6c517f3c19866af3b15862df7",
+    "revision": "2cb9b4854937b4c857a743bdf5d141d71e090047",
+    "evidence": "6f8fc29dc51cdae1c1fe4c5dd4b6be517c980a7d",
+    "phase": "qualification",
+    "reviewer": "Codex supplied facts • independent disposition pending"
+   },
+   "action": "remove",
+   "locator": "index-inventory.md / prior-50.json schema → combined-50.json schema / probes.tap 3 / roles.json plans",
+   "facts": [
+    "accounted",
+    "replacement",
+    "local"
+   ],
+   "edges": [
+    [
+     "entry",
+     "local",
+     "effect",
+     "local"
+    ]
+   ]
+  }
+ ]
+}
