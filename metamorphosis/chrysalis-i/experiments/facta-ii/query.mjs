@@ -3,7 +3,7 @@
  * returns record identity and detached labels using two batch projections.
  * Glossary: ../../../ontology/glossary.md#concept-claim, #term-bounded-work.
  */
-import { parse, print, form, atom, list, addressAst, decodeAddress, addressKey, valueAst, decodeValue, digest } from './codec.mjs';
+import { parse, print, form, atom, list, addressAst, decodeAddress, addressKey, valueAst, decodeValue } from './codec.mjs';
 
 const maxNodes = 3, maxPredicates = 16, maxPage = 100;
 function checkString(value, label) {
@@ -43,7 +43,7 @@ export function compileQuery(source, activation) {
     throw Error('Unsupported query form');
   const limit=limitForm.length?Number(form(limitForm[0],'limit',1)[0]):12;
   if(!Number.isSafeInteger(limit)||limit<1||limit>maxPage)throw Error('Invalid bounded page');
-  const signature=digest(print([expression[0],...parts.filter(p=>atom(p[0])!=='after')])+'|'+activation);
+  const signature=print([expression[0],...parts.filter(p=>atom(p[0])!=='after')])+'|'+activation;
   const from=nodes.map((_,i)=>'facta_node_index n'+i);
   const joins=[], conditions=[], params=[], variables=new Map();
   let predicateCount=0, usesFts=false;

@@ -9,10 +9,12 @@ import { randomUUID } from 'node:crypto';
 import { checkpointEffects } from '../../core/checkpoint-effects.ts';
 import { parseFile } from '../../application/profile.mts';
 import { captureNativeRecords, reconstructNative } from './native.mjs';
-import { addressKey, digest, field, integer, serializeRecord, toJSON } from './codec.mjs';
+import { addressKey, field, integer, serializeRecord, toJSON } from './codec.mjs';
 
 const conflict = (message) => Object.assign(Error(message), { code: 'conflict' });
-const fingerprint = (record) => digest(serializeRecord({ ...record, revision: 0, attribution: {} }));
+// Compare only touched current members. Revision and attribution are
+// assigned by the writer and cannot by themselves make an edit.
+const bodyOf = record => serializeRecord({...record,revision:0,attribution:{}});
 const group = (family, id) => JSON.stringify([family, id]);
 const endpoint = (record, role) => record.incidences.find((i) => i.role === role).target.v.id;
 
@@ -39,10 +41,10 @@ function projectionGroup(record) {
 /** Compact retained metadata for the active epoch. No complete text or
  * payload is held here. The reverse target index finds even withdrawn local marks. */
 function createBasis() {
-  // Active group -> canonical key -> {kind,address,revision,hash,target?}.
-  // The revision guards replacement. The body hash excludes attribution.
+  // Active group -> canonical key -> {kind,address,revision,target?}.
+  // The revision guards replacement.
   const groups = new Map();
-  // Text hashes and reverse
+  // Text generations and reverse
   // memberships cover only active records of this confirmed owner.
   const texts = new Map(),
     targets = new Map(),
@@ -72,15 +74,14 @@ function createBasis() {
       }
     }
     const current = new Map();
-    for (const { record, revision, hash, wire } of rows) {
+    for (const { record, revision, wire } of rows) {
       const { kind, address } = record,
         key = addressKey(address),
         id = address.id;
-      const item = { key, kind, address, revision, hash };
+      const item = { key, kind, address, revision };
       count++;
       if (kind === 'text-block') {
-        texts.set(id, digest(field(record, 'text')));
-        if (trace) trace.textDigests++;
+        texts.set(id, field(record, 'textGeneration'));
       }
       if (kind === 'standoff-segment') {
         item.target = endpoint(record, 'target');
@@ -261,13 +262,14 @@ function prepareChanges({ store, key, basis, capture }) {
       const key = addressKey(address),
         prior = old.get(key);
       old.delete(key);
-      const hash = fingerprint(record);
+      const current=prior && store.get(address);
+      if(prior && current?.revision!==prior.revision)throw conflict('Affected record diverged');
       let revision = prior?.revision;
-      if (hash !== prior?.hash) {
+      if (!current || bodyOf(record)!==bodyOf(current)) {
         changes.push({ address, kind, fields, incidences, status, expected: revision ?? null });
         revision = (revision ?? -1) + 1;
       }
-      installed.push({ record, revision, hash });
+      installed.push({ record, revision });
     }
     for (const { address, revision } of old.values())
       changes.push({ address, expected: revision, delete: true });
@@ -292,14 +294,14 @@ export function bindCheckpoint({ store, actor, resident, key, snapshot, binding 
   };
   const maps = [pending.blocks, pending.targets, pending.headers, pending.segments, pending.orders];
   // Only the small binding version survives the handoff. Body proofs were
-  // computed from verified canonical fragments in the read transaction.
+  // admitted in the coherent read transaction without a content scan.
   let version = snapshot?.version;
   const started = performance.now();
   const initialGroups = new Map();
-  for (const {record,body,wire} of snapshot?.proofs ?? []) {
+  for (const {record,wire} of snapshot?.proofs ?? []) {
     const name = projectionGroup(record);
     if (!initialGroups.has(name)) initialGroups.set(name, []);
-    initialGroups.get(name).push({ record, revision: record.revision, hash: body, wire });
+    initialGroups.get(name).push({ record, revision: record.revision, wire });
     snapshot.trace.bodies++;
   }
   for (const [name, rows] of initialGroups) basis.update(name, rows, snapshot.trace);
@@ -321,7 +323,7 @@ export function bindCheckpoint({ store, actor, resident, key, snapshot, binding 
     active = true;
 
   /** Verify the installed binding inside the same reservation as the rows.
-   * Recovery never issues a new mutation for an absent receipt. */
+   * Recovery never issues a new mutation for an lost response. */
   function installCapture(capture) {
     const { trace, operationId, generation, revision, acknowledge } = capture;
     trace.queueMs = performance.now() - capture.queued;
@@ -360,22 +362,27 @@ export function bindCheckpoint({ store, actor, resident, key, snapshot, binding 
           for (const [key, current] of previous) {
             if (!current) continue;
             const prior = basis.groups.get(projectionGroup(current))?.get(key);
-            if (!prior || prior.hash !== fingerprint(current))
+            if (!prior || prior.revision !== current.revision)
               throw conflict('Affected record diverged');
           }
         });
       } catch (error) {
         if (error.code !== 'uncertain') throw error;
         const recovery = performance.now();
-        result = store.commit(grant, request, () => {
-          throw Error('Unconfirmed checkpoint receipt');
-        });
-        if (!result.replay || field(binding(key), 'token') !== generation)
-          throw conflict('Prior outcome lost current basis');
-        trace.recoveryMs = performance.now() - recovery;
-        durability = 'verified-receipt';
+        // The generation is fresh for this capture. Its presence on the
+        // same current binding proves that the atomic write is still current.
+        // An intervening edit loses that proof. Never issue a second effect.
+        const current=store.db.transaction(()=>{
+          const head=binding(key);
+          if(!head || head.address.owner!==owner || field(head,'token')!==generation)throw error;
+          return store.prepare('SELECT commit_revision FROM facta_record WHERE record_key=?').pluck().get(addressKey(head.address));
+        })();
+        if(!current)throw error;
+        result={revision:current,generation};
+        trace.recoveryMs=performance.now()-recovery;
+        durability='verified-current-generation';
       }
-      if (result.generation !== generation) throw conflict('Wrong receipt generation');
+      if(result.generation!==generation)throw conflict('Unexpected current generation');
       trace.commitMs = performance.now() - beforeCommit;
       const ack = performance.now();
       for (const [name, rows] of updates) basis.update(name, rows);

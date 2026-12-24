@@ -1,50 +1,17 @@
-/** Private format-4 admission. Only the provider calls this module. SQL
- * projections locate candidates, never authorise a resident. All records,
- * joins and receipt values expire at handoff. No read performs a write.
+/** Private format-5 admission. Only the provider calls this module. SQL
+ * projections locate candidates, never authorise a resident. All records
+ * and joins expire at handoff. No read performs a write.
  * Glossary: ../../../ontology/glossary.md#term-checkpoint, #concept-cabinet,
  * #concept-document, #term-text-gap. */
-import { field, toJSON, parseReceiptResult, isUUID } from './codec.mjs';
-import { unpackText, maxReceiptBytes } from './economy-format.mjs';
+import { field, toJSON, isUUID } from './codec.mjs';
 import { factaAddress } from './store.mjs';
 const check = (ok, reason) => {
   if (!ok) throw Error('Unsupported or damaged graph checkpoint: ' + reason);
 };
 const locate =
-  "SELECT n.record_key,n.logical_owner_key,r.revision,r.commit_revision,r.digest FROM facta_node_index n JOIN facta_record r USING(record_key) WHERE n.record_kind='document-binding' AND n.label=?";
+  "SELECT record_key,logical_owner_key,revision,commit_revision FROM facta_record WHERE record_kind='document-binding' AND label=?";
 const head = (store, key) => store.prepare(locate).get(key);
 
-/** Verify the last binding mutation against its independent result. The selected
- * profile locates by explicit unique commit. Diagnostic controls retain the
- * old rowid hint and the same independent checks.
- * Require matching revision, scope, generation and exact affected binding. */
-function verifyReceipt(store, row, binding) {
-  const receipt = store
-    .prepare(
-      'SELECT authority_key,commit_revision,result_sexp,' +
-        (store.flags.receipts ? 'result_digest' : 'NULL AS result_digest') +
-        ' FROM facta_receipt WHERE '+(store.flags.commitKey?'commit_revision':'rowid')+'=?',
-    )
-    .get(row.commit_revision);
-  check(
-    receipt &&
-      (!store.flags.receipts || typeof receipt.result_digest === 'string') &&
-      receipt.commit_revision === row.commit_revision &&
-      receipt.authority_key === 'native:' + row.logical_owner_key,
-    'receipt scope',
-  );
-  const result = parseReceiptResult(
-    unpackText(receipt.result_sexp, maxReceiptBytes, receipt.result_digest ?? undefined),
-  );
-  const matches = result.records.filter((item) => item.key === row.record_key);
-  check(
-    matches.length === 1 &&
-      matches[0].revision === binding.revision &&
-      result.revision === row.commit_revision &&
-      isUUID(result.generation) &&
-      result.generation === field(binding, 'token'),
-    'receipt generation',
-  );
-}
 /** Return the current binding version or refuse stale authority. Call at
  * publication and at every delivery, including warm joins. No payload read. */
 export function requireCurrentHead(store, key, expected) {
@@ -54,8 +21,7 @@ export function requireCurrentHead(store, key, expected) {
     expected
       ? row?.record_key !== expected.key ||
         row.commit_revision !== expected.commit ||
-        row.revision !== expected.revision ||
-        (expected.digest && expected.digest !== row.digest)
+        row.revision !== expected.revision
       : row
   )
     throw Object.assign(Error('Competing native generation'), { code: 'conflict' });
@@ -221,7 +187,7 @@ function joinOwner(proofs, binding, registry) {
             !('properties' in wire),
           'block kind',
         );
-        shape(0, ['dataKeys', 'wireKeys', ...(text ? ['text'] : [])]);
+        shape(0, ['dataKeys', 'wireKeys', ...(text ? ['text','textGeneration'] : [])]);
         blocks.push({ wire, keys, fields, text });
       }
     }
@@ -237,7 +203,7 @@ function joinOwner(proofs, binding, registry) {
     sources.delete(id);
     const values = source ?? wire.data;
     if (text) {
-      check(fields.text.t === 'string' && !Object.hasOwn(values, 'text'), 'text slot');
+      check(fields.textGeneration.t==='string' && fields.textGeneration.v.length>0 && fields.text.t === 'string' && !Object.hasOwn(values, 'text'), 'text slot');
       values.text = fields.text.v;
     }
     const data = ordered(nativeValue(fields.dataKeys), values);
@@ -267,14 +233,13 @@ export function loadCheckpoint(store, key, registry) {
     const row = head(store, key);
     if (!row) return;
     // Per acquisition. Counts exclude initial creation, separate exports,
-    // receipt metadata, warm visits and SQL pages. Timings are milliseconds.
+    // warm visits and SQL pages. Timings are milliseconds.
     const trace = {
       physicalBytes: 0,
       inflates: 0,
       profiles: 0,
       residents: 0,
       bodies: 0,
-      textDigests: 0,
       segments: 0,
     };
     const proofs = store.readCheckpointOwner(row.logical_owner_key, trace);
@@ -290,9 +255,8 @@ export function loadCheckpoint(store, key, registry) {
     );
     trace.unique = new Set(proofs.map((item) => item.key)).size;
     check(trace.unique === proofs.length, 'duplicate member');
-    const start = performance.now();
-    verifyReceipt(store, row, binding);
-    trace.receiptMs = performance.now() - start;
+    check(isUUID(field(binding,'token')) && binding.revision===row.revision && entry.commit===row.commit_revision,
+      'current binding generation');
     const join = performance.now();
     const descriptor = joinOwner(proofs, binding, registry);
     trace.joinMs = performance.now() - join;
@@ -306,7 +270,6 @@ export function loadCheckpoint(store, key, registry) {
         key: entry.key,
         revision: row.revision,
         commit: row.commit_revision,
-        digest: row.digest,
       },
     };
   })();

@@ -199,16 +199,8 @@ export function valueAst(value) {
       return list(t,...v.map(([key,item])=>list('entry',key,valueAst(item))));
     case 'map': return list(t, ...Object.keys(v).sort().map(key => list('entry', key, valueAst(v[key]))));
     case 'opaque': return list(t, text(v.provider, 'opaque provider'), parse(print(v.payload)));
-    case 'blob-ref': if (!/^[0-9a-f]{64}$/.test(v)) throw Error('Invalid blob digest'); return list(t, v);
     default: throw Error('Unsupported typed value ' + t);
   }
-}
-/** Decode a canonical receipt value. One whole-value comparison covers all
- * nested tags after the same bounded parse and duplicate-key checks. */
-export function parseReceiptResult(source) {
-  const value = decodeTypedTree(parse(source), true);
-  if (print(valueAst(value)) !== source) throw Error('Noncanonical checkpoint receipt');
-  return toJSON(value);
 }
 export function decodeValue(node) { return decodeTypedTree(node, false); }
 /** Decode a bounded typed tree. Only the checkpoint record reader can defer
@@ -222,7 +214,7 @@ function decodeTypedTree(node, enclosingCheck) {
   switch (t) {
     case 'null': v = null; break;
     case 'boolean': v = atom(args[0]) === 'true'; break;
-    case 'string': case 'symbol': case 'integer': case 'binary64': case 'blob-ref': v = args[0]; break;
+    case 'string': case 'symbol': case 'integer': case 'binary64': v = args[0]; break;
     case 'decimal': v = { coefficient: args[0], scale: Number(args[1]) }; break;
     case 'reference': case 'temporal-reference': v = decodeAddress(args[0]); break;
     case 'quantity': v = { magnitude: descend(args[0]), unit: decodeAddress(args[1]) }; break;
@@ -276,10 +268,8 @@ export function parseRecord(source) {
   if (serializeRecord(record) !== source) throw Error('Noncanonical record encoding');
   return record;
 }
-/** Admit one cold checkpoint constituent and derive the exact body proof.
- * The bounded parser already charged every node. Compare ALL top-level
- * canonical fragments together before returning. Only revision and attribution
- * differ in the body domain. No trust is inferred from the row checksum. */
+/* Admit a native record through the typed grammar. One enclosing exact
+ * comparison covers its subtrees. Retain no payload or hash in the lease. */
 export function parseCheckpointRecord(source) {
   const [key, kind, revision, status, attribution, fields, incidences] = form(parse(source), 'record-v1', 7);
   const record = { address: decodeAddress(key), kind, revision: natural(Number(revision)), status,
@@ -287,9 +277,7 @@ export function parseCheckpointRecord(source) {
     incidences: form(incidences, 'incidences').map(node => decodeIncidence(node, true)) };
   const fragments = recordAst(record).map(print);
   if ('(' + fragments.join(' ') + ')' !== source) throw Error('Noncanonical record encoding');
-  fragments[3] = '"0"';
-  fragments[5] = '(map)';
-  return { record, key: fragments[1], body: digest('(' + fragments.join(' ') + ')') };
+  return { record, key:fragments[1] };
 }
 export function field(record, key) { return record?.fields?.[key]?.v; }
 export function makeRecord(a, kind, fields = {}, incidences = [], status = 'active') {

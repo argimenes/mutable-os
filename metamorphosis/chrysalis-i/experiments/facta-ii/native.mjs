@@ -45,7 +45,13 @@ export function captureNativeRecords(cabinet,key,file,token,encoding='compact',p
     }
     const kind=block.id===file.root?'document-block':isText?'text-block':'block';
     const fields={wire:wireValue({...wire,data}),wireKeys:wireValue(Object.keys(block)),dataKeys:wireValue(Object.keys(block.data))};
-    if(isText){fields.text=string(text);blockGenerations.set(block.id,digest(text));}
+    // Compute this generation once on affected Save. Reopening and
+    // saved extent lookup compare the stored current generations directly.
+    if(isText){
+      fields.text=string(text);
+      fields.textGeneration=string(digest(text));
+      blockGenerations.set(block.id,fields.textGeneration.v);
+    }
     records.push(makeRecord(blockAddress(block.id),kind,fields));
     for(const property of properties){
       records.push(makeRecord(nativeAddress(cabinet,'block-property',owner,JSON.stringify([block.id,property.id])),
