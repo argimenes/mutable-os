@@ -484,4 +484,32 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
+  <implementation id="IMP-I-014" readiness="held-investigate" acceptedRevision="ef9b7c094e8b34220d5e9b1bf3a0b90753f12170">
+    <governing home="metamorphosis/verification/facta-ii-economy-i">
+      <ref path="metamorphosis/verification/facta-ii-economy-i/commission.smp"/>
+      <ref path="metamorphosis/verification/facta-ii-economy-i/design.md"/>
+    </governing>
+    <origin revision="ef9b7c094e8b34220d5e9b1bf3a0b90753f12170" path="metamorphosis/verification/facta-ii-economy-i/commission.smp" decision="Facta-II-Economy-I"/>
+    <related kind="implementation" id="IMP-I-013" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-013"/>
+    <related kind="deferred" id="DW-066" path="metamorphosis/semantica/deferred.md" fragment="dw-066-facta-ii-economic-and-coverage-review"/>
+    <delta classification="preserved">
+      <before>Authorised isolated first Facta II canonical logical graph and native whole-wire checkpoint experiment; wider qualification uncertain.</before>
+      <after>Same logical graph and scoped authority with an experimental compact derived incidence projection and reversible canonical/receipt encoding in fresh format 2. Real native whole-wire capture remains, with measured cost and a private owner delta-boundary proposal.</after>
+      <disposition>Accepted revision pins direct experimental permission, not normative architecture. E01–E03 witnessed within the combined profile and isolated comparisons. E04 genuine delta held at evidenced owner capture/token boundary. Preceding implementation acceptance and qualification retain their actual uncertainties.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="bb1b590919fbe9c9c6220573d6aaf75e24948762">
+      <scope>Isolated sole-store Economy experimental profile with exact external logical/export identity, derived address dictionary, conditional reversible record/receipt packing, actual native checkpoint, scoped owner/Gateway reads/writes, and live authorial Cabinet.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="submitted" decision="Facta-II-Economy-I" commission="Facta-II-Economy-I"/>
+    <authority requirements="accepted" design="not-applicable" construction="authorised" qualification="authorised">
+      <ref role="explicit-spike-continuation-authority" revision="ef9b7c094e8b34220d5e9b1bf3a0b90753f12170" path="metamorphosis/verification/facta-ii-economy-i/commission.smp"/>
+    </authority>
+    <qualification status="uncertain">
+      <scope>Qualified named preservation and physical experiments; complete commissioned envelope uncertain due to genuine native delta boundary and residual prior coverage. Comparative costs and limits explicit.</scope>
+      <evidence kind="empirical" revision="f6a554eb73124645770bd4b6e1073939b31665d5" witnessRevision="3028748e4c622e0dc31af9e867b66598cbac5135" path="metamorphosis/verification/facta-ii-economy-i/review.md">Inherited four cases per isolated/combined profile, three focused Economy discriminators, actual external source, mounted actual CARDex/native checkpoint and typecheck/build.</evidence>
+      <evidence kind="empirical" revision="f6a554eb73124645770bd4b6e1073939b31665d5" witnessRevision="5bae66a1b5d972bf3b411d911083d6bdd561ac30" path="metamorphosis/verification/facta-ii-economy-i/benchmark.md">Principal matched roles, native repeated Save and selected/ablated physical factors. Supplementary effective dedup, trace and marked reference comparison at bb1b5909. Economic gains and native cost regression recorded.</evidence>
+      <evidence kind="documentary" revision="f6a554eb73124645770bd4b6e1073939b31665d5" path="metamorphosis/verification/facta-ii-economy-i/native-delta-boundary.md">Actual production owner capture and conditional acknowledgement source correspondence, full-capture work measures, proposed private delta protocol and unresolved token decision.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

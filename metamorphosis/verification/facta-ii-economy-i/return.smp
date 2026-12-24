@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Facta-II-Economy-I-Return" protocol="Semanticate-IV-draft"
+ from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" phase="isolated-spike-review"
+ inResponseTo="Facta-II-Economy-I">
+  <!-- Glossary: ../../ontology/glossary.md#concept-cabinet, #concept-projection, #term-qualification. -->
+  <semanticate:baseline role="first-spike-published-return" revision="801795979af1ab6076f57a4608ce218ed3b5b385"/>
+  <semanticate:baseline role="first-spike-final-tested-executable" revision="59595e60ba8514f74d6eed58fa1ac3a137c13931"/>
+  <semanticate:baseline role="first-spike-evidence" revision="1427efa4a0de41d11dce78148e2252ac3cbc9e53"/>
+  <semanticate:baseline role="legacy-published-CARDex-review" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+  <semanticate:baseline role="accepted-integration" revision="eb8bb150771e75d02d1662cd58326f0ba314738e"/>
+  <semanticate:baseline role="stable-publication" revision="e56b118b4cd74aeba5d781dfe76d833f6dc0eb6d"/>
+  <semanticate:baseline role="commission-and-design" revision="ef9b7c094e8b34220d5e9b1bf3a0b90753f12170"/>
+  <semanticate:baseline role="principal-matrix-executable" revision="5bae66a1b5d972bf3b411d911083d6bdd561ac30"/>
+  <semanticate:baseline role="final-selected-executable" revision="bb1b590919fbe9c9c6220573d6aaf75e24948762"/>
+  <semanticate:baseline role="additional-test-only-source-witness" revision="3028748e4c622e0dc31af9e867b66598cbac5135"/>
+  <semanticate:baseline role="evidence" revision="f6a554eb73124645770bd4b6e1073939b31665d5"/>
+  <semanticate:record>IMP-I-014 submits the authorised isolated Economy I profile and preserves IMP-I-013 uncertainty. E01 compact incidence address projection derives integer tokens independently of canonical authority; exact lexical source ordering, role incidence identity and native foreign/local distinctions survive. E02 retains exact original receipt request, original result and authority with bounded reversible packing; actual same-database full-component dedup trial found 74 unique of 74 and increased measured allocation. Reject that alternative. E03 retains canonical logical S-expression and exact export/digest with bounded UTF-8 packing and recorded result integrity. All four inherited cases pass against the three individual and combined profiles; three extra Economy discriminators pass, with actual mounted stock CARDex and native Save/restore. Preserve unresolved prior coverage.</semanticate:record>
+  <semanticate:record>At 100,000 incidences, measured stable storage: legacy 55.64 MB, first Facta 294.61 MB, Economy 112.29 MB. Exact inverse/role/literal returned IDs and page results retained. At 25,000 marks, repeated matched stable storage: legacy 36.27 MB, first Facta 549.61 MB, Economy 293.94 MB. The combined native-sort partial index retains exact ordered source result with sub-millisecond warm median. Repeated varied-text 1,048,576-scalar native Save medians: legacy 32.79 ms, first Facta 296.10 ms, Economy 368.86 ms. The 128-Block owner comparison visits 258 canonical records for two changes; mark rebasing legitimately changes 102. Raw timings, allocations, phase costs, write proxies, limits and process samples retained.</semanticate:record>
+  <semanticate:record>E04 is an evidenced boundary blocker and design proposal. Actual resident wire capture emits complete bytes and captured history acknowledgement; it does not expose an admitted affected-constituent journal. Existing binding token is exact complete-wire hash. Economy retains full capture with actual newer dirty edit, stale token, atomic rollback, secondary coverage, verified-content lost acknowledgement and cold reopen witnesses. Proposed private owner checkpoint journal, conditional generation and exact token decision require separate review and authorisation. No delta qualification is claimed.</semanticate:record>
+  <semanticate:record>Separate live Economy Cabinet e5128c72-eca9-49a5-a30e-1c2adb74d35c, /tmp/facta-ii-economy-i-authorial-A0WdGY, PID 97862 on loopback port 62259, format 2 combined. Sole file facta.db plus WAL and SHM sidecars. Token communicated locally to Human Architect. The first Facta specimen and six earlier processes remain running; exact remote integration, main and preceding review verified.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-economy-i/review.md" revision="f6a554eb73124645770bd4b6e1073939b31665d5"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-economy-i/benchmark.md" revision="f6a554eb73124645770bd4b6e1073939b31665d5"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-economy-i/native-delta-boundary.md" revision="f6a554eb73124645770bd4b6e1073939b31665d5"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-economy-i/format-0.3.sexp" revision="f6a554eb73124645770bd4b6e1073939b31665d5"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-economy-i/evidence/mounted-owner-journey.png" revision="f6a554eb73124645770bd4b6e1073939b31665d5"/>
+  <semanticate:review-request id="FEI-Human-Review" status="pending">
+    <semanticate:scope>Review experimentally retained E01–E03, rejected complete-component dedup alternative, native economic and owner-boundary deficit, and preserved semantic/authority evidence. Recommend retaining the experimental graph candidate, revising native owner delta and token protocol through separately authorised design, then proportionately qualifying residual scope. Qualification remains uncertain for complete commission and prior Facta envelope. No adoption, production migration, consolidation, branch retirement or CARDex Human Approval III is authorised.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
