@@ -5,6 +5,7 @@
  * Glossary: ../../../ontology/glossary.md#concept-document, #concept-block,
  * #term-text-gap, #term-checkpoint.
  */
+import {loadCheckpoint} from './admission.mjs';
 import { bindCheckpoint } from './checkpoint.mjs';
 import { checkpointProviders } from '../../application/checkpoint-route.mts';
 import { parseFile } from '../../application/profile.mts';
@@ -116,12 +117,8 @@ export function reconstructNative(records){
   }));
   return orderedObject(toJSON(binding.fields.wireKeys),{...recordWire(binding),blocks,relations,standoff});
 }
-// A read can transfer its already verified basis to exactly that cold
-// admission. Export-only results do not keep an owner cache in the provider.
-const coldRecords=new WeakMap();
-
-/** Private graph binding. Complete wire is demanded only by restoration
- * or explicit inspection. A generic file caller cannot replace this owner. */
+/** Private graph binding. Full bytes are for explicit export. Resolver
+ * acquisition borrows a detached typed snapshot for one admission only. */
 export function factaNativeStorage(store,actor){
   function binding(key){
     store.live();
@@ -142,18 +139,15 @@ export function factaNativeStorage(store,actor){
         parseFile(bytes,'document');
         if(file.owner!==head.address.owner||field(head,'encoding')!=='pretty2-newline')throw Error('Checkpoint owner or format differs');
         const result={bytes,token:field(head,'token')};
-        coldRecords.set(result,records);
+
         return result;
       })();
     },
     async replace(){throw Error('Native binding changed to graph-only admission');},
   };
-  checkpointProviders.set(storage,Object.assign((resident,key,record)=>{
-    const records=record?coldRecords.get(record):[];
-    if(!records)throw Error('Missing verified capture basis');
-    if(record)coldRecords.delete(record);
-    return bindCheckpoint({store,actor,resident,key,records,binding});
-  },{requireLive:store.live}));
+  checkpointProviders.set(storage,Object.assign((resident,key,snapshot)=>{
+    return bindCheckpoint({store,actor,resident,key,snapshot,binding});
+  },{requireLive:store.live,async load(key){return loadCheckpoint(store,fileKey(key),installedRegistry)}}));
   return storage;
 }
 export function createFactaNativeResolver(store,actor){

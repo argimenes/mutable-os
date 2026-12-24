@@ -25,12 +25,12 @@ const filename='Illustrative notes.ink';
 let document=await resolver.open(filename);
 let nativeQueue=Promise.resolve();
 const token=randomUUID();
-const html=`<!doctype html><html><head><meta charset="utf-8"><title>Facta II · Checkpoint I specimen</title><link rel="stylesheet" href="/stock.css"><style>
+const html=`<!doctype html><html><head><meta charset="utf-8"><title>Facta II · Native Admission I specimen</title><link rel="stylesheet" href="/stock.css"><style>
 body{display:block;height:auto;background:#eee7d7;margin:0;color:#24241c}header.specimen{background:#204735;color:#f8f3e8;padding:12px 20px;font:700 23px Georgia,serif}
 main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:16px;padding:16px;align-items:start}
 #cardex{container-type:inline-size;max-height:90vh;overflow:auto;border:1px solid #a49f8d;border-radius:10px}aside section{background:#f8f3e8;border:1px solid #a49f8d;border-radius:8px;padding:14px;margin-bottom:12px}
 aside input{display:block;margin:5px 0;width:100%}aside textarea{width:100%;min-height:80px}aside pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}aside button{border:1px solid #a49f8d;margin:3px}h2{font-family:Georgia,serif} @media(max-width:850px){main{grid-template-columns:1fr}}
-</style></head><body><header class="specimen">Facta II · Checkpoint I experimental Cabinet</header><main><div id="cardex" class="instrument"></div><aside><section id="native"></section><section id="inquiry"></section></aside></main><p id="notice" role="status"></p><script type="module" src="/browser.js"></script></body></html>`;
+</style></head><body><header class="specimen">Facta II · Native Admission I experimental Cabinet</header><main><div id="cardex" class="instrument"></div><aside><section id="native"></section><section id="inquiry"></section></aside></main><p id="notice" role="status"></p><script type="module" src="/browser.js"></script></body></html>`;
 const bundle=readFileSync(new URL('../../dist/facta-ii/browser.js',import.meta.url));
 const css=readFileSync(new URL('../../mutable/style.css',import.meta.url));
 function send(res,status,value,type='application/json'){

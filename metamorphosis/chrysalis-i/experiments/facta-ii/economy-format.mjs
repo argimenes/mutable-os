@@ -89,9 +89,13 @@ export function packText(text,enabled){
 /** Decode a versioned canonical cell within its owner-specific byte ceiling.
  * Check declared length and original content hash before admitting syntax.
  * Unknown binary forms, corruption, and invalid UTF-8 refuse. */
-export function unpackText(cell,maxBytes){
+/** When checking an authoritative row, the packed checksum and SQL digest
+ * cover identical UTF-8 bytes. Compare both against one computed SHA. Reject
+ * a BOM rather than silently dropping it during fatal UTF-8 decoding. */
+export function unpackText(cell,maxBytes,expectedDigest){
   if(typeof cell==='string'){
     if(Buffer.byteLength(cell)>maxBytes)throw Error('Canonical text size limit');
+    if(expectedDigest!==undefined && checksum(Buffer.from(cell)).toString('hex')!==expectedDigest)throw Error('Canonical digest mismatch');
     return cell;
   }
   if(!Buffer.isBuffer(cell)||cell.length<=headerBytes||!cell.subarray(0,4).equals(magic))
@@ -99,6 +103,8 @@ export function unpackText(cell,maxBytes){
   const length=cell.readUInt32BE(4);
   if(!length||length>maxBytes)throw Error('Packed canonical size limit');
   const bytes=inflateRawSync(cell.subarray(headerBytes),{maxOutputLength:length});
-  if(bytes.length!==length||!checksum(bytes).equals(cell.subarray(8,headerBytes)))throw Error('Packed canonical integrity mismatch');
+  const actual=checksum(bytes);
+  if(bytes.length!==length||!actual.equals(cell.subarray(8,headerBytes)))throw Error('Packed canonical integrity mismatch');
+  if(expectedDigest!==undefined && (actual.toString('hex')!==expectedDigest || bytes.subarray(0,3).equals(Buffer.from([239,187,191]))))throw Error('Canonical digest mismatch');
   return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
 }

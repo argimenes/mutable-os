@@ -12,7 +12,7 @@
  * [Owner](../../ontology/glossary.md#term-owner) — semantic Document identity retained across openings.
  */
 import { checkpointProviders } from './checkpoint-route.mts';
-import { parseFile, newDocument, requireValue } from './profile.mts';
+import { validateDecodedProfile, parseFile, newDocument, requireValue } from './profile.mts';
 import { reconstruct as reconstructResidentDocument } from './document.mts';
 import {
   fileKey as validateStorageKey,
@@ -111,6 +111,8 @@ interface ResidentSlot {
   activation?: AbortSignal;
   /** Experiment-only cleanup after the last lease and queued Save release. */
   retireCheckpoint?: () => void;
+  /** Validate activation and the current graph head before lease delivery. */
+  requireCurrent?: () => void;
   /** Most recently queued Save attempt, used to fence optional wire offers. */
   saveOffer?: object;
   /** Count pending acquisitions, active leases and asynchronous saves. */
@@ -286,7 +288,11 @@ export function createResolver({
     slot: ResidentSlot, seed: object | undefined, source: CheckedDocumentSource | undefined,
     borrow: ClosedWireBorrow | undefined,
   ) {
-    const record = source === undefined ? await storage.read(slot.key)
+    // Graph storage is selected by provider identity alone. Never fall back
+    // to file bytes after refusal or treat a generation as a file token.
+    const snapshot = graphProvider ? await graphProvider.load(slot.key) : undefined;
+    graphProvider?.requireLive();
+    const record = graphProvider ? undefined : source === undefined ? await storage.read(slot.key)
       : source.kind === 'native' ? source : null;
     if (slotsByFile.get(slot.key) !== slot || !slot.pins) {
       throw refusal('disposed', 'All acquisitions were cancelled');
@@ -294,10 +300,10 @@ export function createResolver({
     slot.activation?.throwIfAborted();
     if (source?.kind === 'selection') throw refusal('selection-required', 'Expected a native Document');
     if (source?.kind === 'unchanged' || source?.kind === 'exact-wire') throw Error('A cold acquisition requires exact Document bytes');
-    if (seed && record) {
+    if (seed && (record || snapshot)) {
       throw refusal('conflict', 'Document filename already exists');
     }
-    if (!seed && !record) {
+    if (!seed && !record && !snapshot) {
       throw refusal('missing', 'Document file is missing');
     }
     /** Preserve Flint's protected native refusal for failures of browser admission. */
@@ -307,8 +313,14 @@ export function createResolver({
     }
     let file: DocumentFile;
     try {
-      file = parseFile(seed ? JSON.stringify(seed) : record!.bytes, 'document',
+      const started = snapshot && performance.now();
+      file = snapshot ? validateDecodedProfile(snapshot.descriptor, 'document') as DocumentFile
+        : parseFile(seed ? JSON.stringify(seed) : record!.bytes, 'document',
         source?.kind === 'native' ? { rejectSignedZero: true } : undefined);
+      if (snapshot) {
+        snapshot.trace.profileMs = performance.now() - started!;
+        snapshot.trace.profiles++;
+      }
     } catch (failure) {
       refuseInvalidNativeImage(failure);
     }
@@ -320,15 +332,36 @@ export function createResolver({
     let resident: ResidentDocument;
     try {
       slot.fidelity = seed ? undefined : describeFidelity?.(file);
+      const started = snapshot && performance.now();
       resident = reconstructResidentDocument(registry, file, !!seed, blockProperties);
+      if (snapshot) {
+        snapshot.trace.residentMs = performance.now() - started!;
+        snapshot.trace.residents++;
+      }
     } catch (failure) {
       refuseInvalidNativeImage(failure);
     }
     slot.observation = source?.kind === 'native' ? source.observation : undefined;
     /** Compare-and-replace token and save queue attached to this filename. */
     const binding = bindFileForConditionalSave(storage, slot.key, record?.token ?? null);
-    let graph = graphProvider?.(resident,slot.key,record);
-    if(graph)slot.retireCheckpoint = () => { graph?.retire(); graph=undefined; };
+    let graph: ReturnType<NonNullable<typeof graphProvider>> | undefined;
+    try {
+      graph = graphProvider?.(resident,slot.key,snapshot);
+      graph?.requireCurrent();
+    } catch (failure) {
+      graph?.retire();
+      resident.runtime.dispose();
+      resident.wire = undefined;
+      throw failure;
+    }
+    if (graph) {
+      slot.requireCurrent = graph.requireCurrent;
+      slot.retireCheckpoint = () => {
+        slot.requireCurrent = undefined;
+        graph?.retire();
+        graph = undefined;
+      };
+    }
     slot.acknowledgedToken = () => graph ? graph.acknowledgedToken : binding.acknowledgedToken;
     borrow?.release();
     if (source?.kind === 'native' && slot.activation)
@@ -506,6 +539,7 @@ export function createResolver({
       signal?.throwIfAborted();
       if (slot.discarded || slotsByFile.get(key) !== slot || slotByOwner.get(resident.owner) !== slot)
         throw refusal('disposed', 'The source writer retired this generation; open it again');
+      slot.requireCurrent?.();
       if (verifyOffer && verifiedToken !== slot.acknowledgedToken?.())
         throw refusal('conflict', 'The native binding changed during verification. Open it again.');
       const target = Object.freeze(ref ? { ...ref } : { owner: resident.owner, id: resident.root });

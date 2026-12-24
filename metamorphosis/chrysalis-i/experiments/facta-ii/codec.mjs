@@ -203,7 +203,19 @@ export function valueAst(value) {
     default: throw Error('Unsupported typed value ' + t);
   }
 }
-export function decodeValue(node) {
+/** Decode a canonical receipt value. One whole-value comparison covers all
+ * nested tags after the same bounded parse and duplicate-key checks. */
+export function parseReceiptResult(source) {
+  const value = decodeTypedTree(parse(source), true);
+  if (print(valueAst(value)) !== source) throw Error('Noncanonical checkpoint receipt');
+  return toJSON(value);
+}
+export function decodeValue(node) { return decodeTypedTree(node, false); }
+/** Decode a bounded typed tree. Only the checkpoint record reader can defer
+ * subtree printing to its mandatory, lossless enclosing canonical comparison.
+ * Duplicate map keys and unknown tags still fail during descent. */
+function decodeTypedTree(node, enclosingCheck) {
+  const descend = child => decodeTypedTree(child, enclosingCheck);
   if (!Array.isArray(node)) throw Error('Expected typed value');
   const t = atom(node[0]), args = node.slice(1);
   let v;
@@ -213,15 +225,15 @@ export function decodeValue(node) {
     case 'string': case 'symbol': case 'integer': case 'binary64': case 'blob-ref': v = args[0]; break;
     case 'decimal': v = { coefficient: args[0], scale: Number(args[1]) }; break;
     case 'reference': case 'temporal-reference': v = decodeAddress(args[0]); break;
-    case 'quantity': v = { magnitude: decodeValue(args[0]), unit: decodeAddress(args[1]) }; break;
+    case 'quantity': v = { magnitude: descend(args[0]), unit: decodeAddress(args[1]) }; break;
     case 'range': {
-      const endpoint = item => Array.isArray(item) && atom(item[0]) === 'unbounded' ? null : decodeValue(item);
+      const endpoint = item => Array.isArray(item) && atom(item[0]) === 'unbounded' ? null : descend(item);
       v = { lower: endpoint(args[0]), upper: endpoint(args[1]), lowerInclusive: atom(args[2]) === 'inclusive',
         upperInclusive: atom(args[3]) === 'inclusive' }; break;
     }
-    case 'list': v = args.map(decodeValue); break;
+    case 'list': v = args.map(descend); break;
     case 'ordered-map': case 'map': {
-      const entries = args.map(item => { const [key, value] = form(item, 'entry', 2); return [key, decodeValue(value)]; });
+      const entries = args.map(item => { const [key, value] = form(item, 'entry', 2); return [key, descend(value)]; });
       if (new Set(entries.map(([key]) => key)).size !== entries.length) throw Error('Duplicate map key');
       v = t==='ordered-map'?entries:Object.fromEntries(entries); break;
     }
@@ -229,7 +241,7 @@ export function decodeValue(node) {
     default: throw Error('Unsupported typed value');
   }
   const value = val(t, v);
-  if (print(valueAst(value)) !== print(node)) throw Error('Noncanonical or malformed typed value');
+  if (!enclosingCheck && print(valueAst(value)) !== print(node)) throw Error('Noncanonical or malformed typed value');
   return value;
 }
 function incidenceAst(i) {
@@ -237,9 +249,9 @@ function incidenceAst(i) {
   if (i.order != null) natural(i.order);
   return list('incidence', i.id, i.family, i.role, valueAst(i.target), i.order == null ? symbol('null') : String(i.order));
 }
-function decodeIncidence(node) {
+function decodeIncidence(node, enclosingCheck = false) {
   const [id, family, role, target, order] = form(node, 'incidence', 5);
-  return { id, family, role, target: decodeValue(target), order: typeof order === 'string' ? natural(Number(order)) : null };
+  return { id, family, role, target: decodeTypedTree(target, enclosingCheck), order: typeof order === 'string' ? natural(Number(order)) : null };
 }
 
 /** Canonical record body includes no derived classification or live state.
@@ -260,9 +272,24 @@ export function parseRecord(source) {
   const [key, kind, revision, status, attribution, fields, incidences] = form(parse(source), 'record-v1', 7);
   const record = { address: decodeAddress(key), kind, revision: natural(Number(revision)), status,
     attribution: toJSON(decodeValue(attribution)), fields: decodeValue(fields).v,
-    incidences: form(incidences, 'incidences').map(decodeIncidence) };
+    incidences: form(incidences, 'incidences').map(node => decodeIncidence(node)) };
   if (serializeRecord(record) !== source) throw Error('Noncanonical record encoding');
   return record;
+}
+/** Admit one cold checkpoint constituent and derive the exact body proof.
+ * The bounded parser already charged every node. Compare ALL top-level
+ * canonical fragments together before returning. Only revision and attribution
+ * differ in the body domain. No trust is inferred from the row checksum. */
+export function parseCheckpointRecord(source) {
+  const [key, kind, revision, status, attribution, fields, incidences] = form(parse(source), 'record-v1', 7);
+  const record = { address: decodeAddress(key), kind, revision: natural(Number(revision)), status,
+    attribution: toJSON(decodeTypedTree(attribution, true)), fields: decodeTypedTree(fields, true).v,
+    incidences: form(incidences, 'incidences').map(node => decodeIncidence(node, true)) };
+  const fragments = recordAst(record).map(print);
+  if ('(' + fragments.join(' ') + ')' !== source) throw Error('Noncanonical record encoding');
+  fragments[3] = '"0"';
+  fragments[5] = '(map)';
+  return { record, key: fragments[1], body: digest('(' + fragments.join(' ') + ')') };
 }
 export function field(record, key) { return record?.fields?.[key]?.v; }
 export function makeRecord(a, kind, fields = {}, incidences = [], status = 'active') {

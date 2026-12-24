@@ -1,4 +1,4 @@
-/** Checkpoint I discriminators for authoritative resident actions,
+/** Native Admission I discriminators for authoritative resident actions,
  * graph receipt recovery, saved evidence and exact wire reconstruction.
  * Glossary: ../../../ontology/glossary.md#term-qualification,
  * #concept-projection, #term-checkpoint.
@@ -10,16 +10,10 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { openFactaCabinet, factaAddress } from './store.mjs';
-import { makeRecord, string, list } from './codec.mjs';
-import { executeQuery, queryText } from './query.mjs';
+import { makeRecord, string } from './codec.mjs';
+
 import { createFactaNativeResolver, factaNativeStorage } from './native.mjs';
-import {
-  newDocument,
-  makeBlock,
-  relation,
-  createResolver,
-  installMoveCommand,
-} from '@metamorphosis/chrysalis-i1/application';
+import { newDocument, createResolver } from '@metamorphosis/chrysalis-i1/application';
 
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 
@@ -108,7 +102,7 @@ test('FNA W01 one owner decode, exact opaque export and cold first Save', async 
   );
   const reader = await resolver.openReadOnlyResource(key, doc.first);
   assert.equal(reader.epoch, doc.epoch);
-  assert.equal(typeof reader.save, 'undefined');
+  await assert.rejects(async () => reader.save());
   reader.close();
   assert.equal(bytes, doc.captureForDerivation().bytes);
   await assert.rejects(resolver.create('collision.ink', { seed: newDocument(owner) }), /already bound/);
@@ -170,6 +164,7 @@ test('FNA W02 reject damaged graph before publication without repair', async (t)
   const { s, resolver, owner } = await establish(t);
   const damage = [
     ['packed', 'text-block', () => Buffer.from('broken')],
+    ['canonical', 'text-block', (r) => serializeRecord(r) + ' '],
     ['missing', 'text-block', () => null],
     [
       'count',
@@ -303,4 +298,19 @@ test('FNA W02 reject damaged graph before publication without repair', async (t)
   }
   const valid = await resolver.open(key);
   valid.close();
+});
+
+import { parseCheckpointRecord } from './codec.mjs';
+test('FNA W01 body proof equals independent normalized codec for every kind present', async (t) => {
+  const { s } = await establish(t);
+  let checked = 0;
+  for (const row of s.prepare('SELECT sexp FROM facta_record').all()) {
+    const source = unpackText(row.sexp, maxRecordBytes);
+    const proof = parseCheckpointRecord(source);
+    const original = parseRecord(source);
+    assert.deepEqual(proof.record, original);
+    assert.equal(proof.body, digest(serializeRecord({ ...original, revision: 0, attribution: {} })));
+    checked++;
+  }
+  t.diagnostic('independent body proofs ' + checked);
 });

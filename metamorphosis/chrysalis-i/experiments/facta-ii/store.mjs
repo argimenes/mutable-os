@@ -10,7 +10,7 @@ import { mkdirSync, readdirSync, lstatSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import {
-  address, addressKey, parseAddressKey, parseRecord, serializeRecord, print, valueAst,
+  address, addressKey, parseAddressKey, parseCheckpointRecord, parseRecord, serializeRecord, print, valueAst,
   fromJSON, toJSON, field, digest, isUUID, decodeValue, parse, string,
 } from './codec.mjs';
 
@@ -509,6 +509,35 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
     admit(ticket);
     return commit(ticket,{operationId:options.operationId??randomUUID(),origin:options.origin??ticket.origin,changes:changesFor(records)},options.nativeAdmission);
   }
+  /** Read exactly the active owner projection inside the caller's snapshot.
+   * Charge one decode per physical row. Return detached proofs and metadata,
+   * never keep row buffers or payloads on a store or resident cache. */
+  function readCheckpointOwner(owner, trace) {
+    live();
+    if (!db.inTransaction) throw Error('Checkpoint requires a read snapshot');
+    metrics.ownerScans++;
+    const started = performance.now();
+    const rows = prepare("SELECT r.*,n.record_kind,n.source_revision FROM facta_node_index n JOIN facta_record r USING(record_key) WHERE n.logical_owner_key=? AND n.state='active' ORDER BY n.record_key").all(owner);
+    trace.ownerSqlMs = performance.now() - started;
+    trace.bufferMemory = process.memoryUsage();
+    return rows.map(row => {
+      const before = performance.now();
+      const source = unpackText(row.sexp,maxRecordBytes,row.digest);
+      metrics.unpackMs += performance.now()-before;
+      metrics.decodedBytes += Buffer.byteLength(source);
+      trace.physicalBytes += Buffer.byteLength(row.sexp);
+      if (Buffer.isBuffer(row.sexp)) trace.inflates++;
+      const decoding = performance.now();
+      const proof = parseCheckpointRecord(source);
+      metrics.codecMs += performance.now()-decoding;
+      metrics.canonicalReads++;
+      if (proof.key !== row.record_key || proof.record.address.owner !== owner ||
+          proof.record.address.cabinet !== cabinetId || proof.record.status !== 'active' ||
+          proof.record.revision !== row.revision || row.source_revision !== row.revision ||
+          proof.record.kind !== row.record_kind) throw Error('Checkpoint envelope mismatch');
+      return {...proof, commit:row.commit_revision};
+    });
+  }
   function readOwner(owner) {
     metrics.ownerScans++;
     live();
@@ -567,7 +596,7 @@ export function openFactaCabinet(directory, { create = false, cabinetId = random
   return { cabinetId, root, activation, profile, flags, db, metrics, prepare, live, roleGrant, revoke, admit,receiptRequest,
     /** Explicit canonical export reads authoritative cells independently of all projections. */
     exportCanonical(key){const row=getRow(key);if(!row)return;readRow(row);return unpackText(row.sexp,maxRecordBytes);},
-    get,getKey,readRecords,readOwner,commit,write,changesFor,rebuild,importAsset,readBlob,
+    get,getKey,readCheckpointOwner,readRecords,readOwner,commit,write,changesFor,rebuild,importAsset,readBlob,
     revision:()=>prepare('SELECT commit_revision FROM facta_meta').pluck().get(),
     canonicalDigests:()=>prepare('SELECT record_key,digest FROM facta_record ORDER BY record_key').all(),
     close(){if(active){active=false;participation.clear();db.close();}},

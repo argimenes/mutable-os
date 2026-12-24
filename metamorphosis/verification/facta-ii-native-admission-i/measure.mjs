@@ -17,7 +17,7 @@ const isFile = profile === 'file';
 const reference =
   profile === 'economy'
     ? '../mutable-facta-ii-economy-i'
-    : profile === 'direct'
+    : ['direct', 'creation'].includes(profile)
       ? '.'
       : '../mutable-facta-ii-checkpoint-i';
 const revision = execFileSync('git', ['-C', reference, 'rev-parse', 'HEAD'], {
@@ -139,6 +139,22 @@ if (process.env.FNA_CHILD) {
 /** Diagnostic only. Identify complete Documents by their native top-level
  * profile. Each hook delegates exactly once and is removed before export. */
 async function observeAdmission(resolver, store) {
+  // Count actual SQL executions and capture their plans outside the sample.
+  const calls = [],
+    restore = [];
+  if (store) {
+    const prototype = Object.getPrototypeOf(store.db.prepare('SELECT 1'));
+    for (const method of ['get', 'all', 'iterate', 'run']) {
+      const execute = prototype[method];
+      prototype[method] = function (...params) {
+        if (this.source.includes('facta_')) calls.push({ sql: this.source, params });
+        return execute.apply(this, params);
+      };
+      restore.push(() => {
+        prototype[method] = execute;
+      });
+    }
+  }
   const { parse, stringify } = JSON,
     wire = [],
     before = { ...store?.metrics };
@@ -163,6 +179,7 @@ async function observeAdmission(resolver, store) {
       cold = now() - start;
     const counters = diff(store?.metrics, before),
       phases = store?.metrics.admission;
+    const coldCalls = calls.length;
     const startWarm = now(),
       other = await resolver.open(title),
       warm = now() - startWarm;
@@ -172,8 +189,24 @@ async function observeAdmission(resolver, store) {
     if (profile === 'direct') assert.deepEqual(wire, []);
     other.close();
     doc.close();
-    return { cold, warm, counters, total, phases, wire };
+    for (const undo of restore) undo();
+    const plans = calls.map(({ sql, params }) => ({
+      sql,
+      plan: store.db.prepare('EXPLAIN QUERY PLAN ' + sql).all(...params),
+    }));
+    return {
+      cold,
+      warm,
+      counters,
+      total,
+      phases,
+      wire,
+      coldCalls,
+      warmCalls: calls.length - coldCalls,
+      plans,
+    };
   } finally {
+    for (const undo of restore) undo();
     Object.assign(JSON, { parse, stringify });
   }
 }
@@ -306,6 +339,16 @@ try {
       ? shape.samples
       : Math.min(5, shape.samples);
     const diagnostic = await observeAdmission(makeResolver(), store);
+    if (profile === 'direct') {
+      const { counters, phases } = diagnostic;
+      assert.equal(counters.canonicalReads, phases.unique);
+      assert.equal(phases.unique, phases.bodies);
+      assert.equal(phases.profiles, 1);
+      assert.equal(phases.residents, 1);
+      assert.equal(phases.textDigests, shape.blocks);
+      assert.equal(phases.segments, shape.marks + 2 * (shape.remoteMarks ?? 0));
+      assert.equal(counters.dictionaryAdds + counters.commits, 0);
+    }
     const baseline = store && canonicalExportFingerprint(store.db);
     const acknowledged = await storage.read(title);
     assert.equal(hash(acknowledged.bytes), first.bytes);
@@ -387,6 +430,20 @@ try {
       exports.push(performance.now() - exportStart);
       assert.equal(exported.bytes, doc.captureForDerivation().bytes);
     }
+    // Optional GC samples outside timed work. Shared process and fixture
+    // roots remain. Differences cannot be attributed solely to one owner.
+    const residency = {};
+    if (global.gc) {
+      global.gc();
+      residency.live = process.memoryUsage();
+    }
+    doc.close();
+    doc = undefined;
+    await new Promise((resolve) => setImmediate(resolve));
+    if (global.gc) {
+      global.gc();
+      residency.closed = process.memoryUsage();
+    }
     const liveInventory = fileSizes(directory),
       liveBytes = bytes(directory);
     let stable, layout, receipt, canonical;
@@ -404,6 +461,7 @@ try {
       seed,
       first,
       diagnostic,
+      residency,
       baseline,
       generation: acknowledged.token,
       initialMs,

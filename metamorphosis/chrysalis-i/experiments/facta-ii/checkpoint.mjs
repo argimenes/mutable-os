@@ -4,6 +4,7 @@
  * Glossary: ../../../ontology/glossary.md#term-checkpoint, #term-owner,
  * #term-epoch, #term-text-gap.
  */
+import { requireCurrentHead } from './admission.mjs';
 import { randomUUID } from 'node:crypto';
 import { checkpointEffects } from '../../core/checkpoint-effects.ts';
 import { parseFile } from '../../application/profile.mts';
@@ -58,7 +59,7 @@ function createBasis() {
     nextRank = 0;
   /** Replace one confirmed group and its exact reverse memberships.
    * Cold installation and durable acknowledgement are the only callers. */
-  function update(name, rows) {
+  function update(name, rows, trace) {
     const old = groups.get(name);
     for (const item of old?.values() ?? []) {
       count--;
@@ -74,13 +75,16 @@ function createBasis() {
       }
     }
     const current = new Map();
-    for (const { record, revision, hash } of rows) {
+    for (const { record, revision, hash, wire } of rows) {
       const { kind, address } = record,
         key = addressKey(address),
         id = address.id;
       const item = { key, kind, address, revision, hash };
       count++;
-      if (kind === 'text-block') texts.set(id, digest(field(record, 'text')));
+      if (kind === 'text-block') {
+        texts.set(id, digest(field(record, 'text')));
+        if (trace) trace.textDigests++;
+      }
       if (kind === 'standoff-segment') {
         item.target = endpoint(record, 'target');
         if (!targets.has(item.target)) targets.set(item.target, new Map());
@@ -88,16 +92,16 @@ function createBasis() {
       }
       if (kind === 'standoff-property') {
         headers.add(id);
-        const header = toJSON(record.fields.wire);
+        const header = wire ?? toJSON(record.fields.wire);
         if (header.owner?.kind === 'document' && typeof header.order === 'number') explicit.add(id);
       }
-      if (kind === 'block-relation' && toJSON(record.fields.wire).kind === 'reference') {
+      if (kind === 'block-relation' && (wire ?? toJSON(record.fields.wire)).kind === 'reference') {
         references.add(endpoint(record, 'object'));
         references.add(endpoint(record, 'subject'));
       }
       if (kind === 'document-binding') {
         token = field(record, 'token');
-        schema = toJSON(record.fields.wire).schema;
+        schema = (wire ?? toJSON(record.fields.wire)).schema;
       }
       if (
         ['block', 'document-block', 'text-block', 'block-relation', 'standoff-property'].includes(kind)
@@ -303,7 +307,7 @@ function prepareChanges({ store, key, basis, capture }) {
 
 /** Attach one private journal to a resolver epoch. The queue serialises
  * claims on the binding, while local edits may advance after capture. */
-export function bindCheckpoint({ store, actor, resident, key, records, binding }) {
+export function bindCheckpoint({ store, actor, resident, key, snapshot, binding }) {
   const { authority, owner, epoch } = resident;
   const basis = createBasis();
   const pending = {
@@ -315,14 +319,30 @@ export function bindCheckpoint({ store, actor, resident, key, records, binding }
     installs: 0,
   };
   const maps = [pending.blocks, pending.targets, pending.headers, pending.segments, pending.orders];
+  // Only the small binding version survives the handoff. Body proofs were
+  // computed from verified canonical fragments in the read transaction.
+  let version = snapshot?.version;
+  const started = performance.now();
   const initialGroups = new Map();
-  for (const record of records) {
+  for (const {record,body,wire} of snapshot?.proofs ?? []) {
     const name = projectionGroup(record);
     if (!initialGroups.has(name)) initialGroups.set(name, []);
-    initialGroups.get(name).push({ record, revision: record.revision, hash: fingerprint(record) });
+    initialGroups.get(name).push({ record, revision: record.revision, hash: body, wire });
+    snapshot.trace.bodies++;
   }
-  for (const [name, rows] of initialGroups) basis.update(name, rows);
+  for (const [name, rows] of initialGroups) basis.update(name, rows, snapshot.trace);
   initialGroups.clear();
+  if (snapshot) {
+    for (const {record} of snapshot.proofs) {
+      if (record.kind !== 'standoff-segment') continue;
+      snapshot.trace.segments++;
+      if (basis.texts.get(endpoint(record, 'target')) !== field(record, 'generation'))
+        throw Error('Invalid native segment target generation');
+    }
+    snapshot.trace.basisMs = performance.now() - started;
+    snapshot.proofs.length = 0;
+    snapshot = undefined;
+  }
   checkpointEffects.set(authority, pending);
   let queue = Promise.resolve(),
     sequence = 0,
@@ -391,6 +411,8 @@ export function bindCheckpoint({ store, actor, resident, key, records, binding }
         const map = maps[index];
         for (const id of keys) if (map.get(id) <= revision) map.delete(id);
       }
+      const head = basis.groups.get(group('binding', 'binding')).values().next().value;
+      version = { key: head.key, revision: head.revision, commit: result.revision };
       acknowledge();
       trace.ackMs = performance.now() - ack;
       trace.remaining = maps.reduce((sum, map) => sum + map.size, 0);
@@ -404,6 +426,10 @@ export function bindCheckpoint({ store, actor, resident, key, records, binding }
     }
   }
   return {
+    requireCurrent() {
+      if (!active) throw conflict('Retired graph epoch');
+      requireCurrentHead(store,key,version);
+    },
     get acknowledgedToken() {
       return basis.token;
     },

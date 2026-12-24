@@ -119,6 +119,13 @@ function admitDecodedFile(
   options?: { rejectSignedZero?: boolean },
 ) {
   requireLosslessJson(bytes, options?.rejectSignedZero);
+  return validateDecodedProfile(fileRecord, kind);
+}
+
+/** Check decoded shape and ownership independently of the transport.
+ * Internal graph callers must already have proved lossless typed values.
+ * Native registry and scalar admission still belong to the constructor. */
+export function validateDecodedProfile(fileRecord: unknown, kind: 'document' | 'workspace') {
   requireValue(
     fileRecord &&
       typeof fileRecord === 'object' &&
