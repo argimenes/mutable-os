@@ -464,4 +464,34 @@
       <ref role="approved-evidence" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-019" readiness="design-pending" acceptedRevision="c199bbd2dc1dd930fa43a314675a7404f8a63fbd">
+    <governing home="metamorphosis/verification/scry-phase-iv-reviewed-mentions">
+      <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/commission.smp" fragment="Product-Intent"/>
+      <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/commission.smp" fragment="RM2"/>
+      <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/commission.smp" fragment="RM3"/>
+    </governing>
+    <origin revision="c199bbd2dc1dd930fa43a314675a7404f8a63fbd" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/commission.smp" fragment="SCRY-IV-Human-Approval-I" decision="SCRY-IV-Human-Approval-I"/>
+    <related kind="implementation" id="IMP-I-007" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-007"/>
+    <related kind="implementation" id="IMP-I-009" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-009"/>
+    <related kind="deferred" id="DW-057" path="metamorphosis/semantica/deferred.md" fragment="dw-057-scry-source-and-reviewed-mentions"/>
+    <ref role="proposed-design" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/design.md"/>
+    <ref role="proposed-presentation" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/presentation.stx"/>
+    <ref role="assumption-ledger" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/decisions.md"/>
+    <delta classification="refined">
+      <before>One captured passage can become a linked Mention. Multiple segments of one Property share a single identity.</before>
+      <after>Explicitly review further occurrences and bind only approved exact targets as independent Mentions in one reversible Document action.</after>
+      <disposition>Requirements accepted. Scope choices, native admission and qualification await Human Approval II. Pivot follows acceptance and consolidation.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Review in the existing Entity Linking Window, current Document discovery and one grouped native edit. No Cabinet-wide mutation or Graph creation.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="Human-Approval-I" revision="c199bbd2dc1dd930fa43a314675a7404f8a63fbd" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/commission.smp" fragment="SCRY-IV-Human-Approval-I"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/index.html">Interactive design illustration with synthetic excerpts. No product qualification.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

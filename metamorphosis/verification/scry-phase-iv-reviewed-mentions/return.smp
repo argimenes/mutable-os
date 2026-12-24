@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="SCRY-IV-Reviewed-Mentions-Design"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistantAndHumanArchitect"
+ phase="design-review" inResponseTo="SCRY-PHASE-IV-REVIEWED-MENTIONS-I">
+  <!-- Glossary: ../../ontology/glossary.md#concept-entity, #concept-standoff-property, #term-qualification. -->
+  <semanticate:baseline role="accepted-integration" revision="e9d08378dd179f31d607216e0a8ea6a9e1132caa"/>
+  <semanticate:baseline role="submitted-elw-correction-excluded" revision="ae8e5c94e4b752ecf5df1bfe7a976a74a68c03af"/>
+  <semanticate:baseline role="requirements" revision="c199bbd2dc1dd930fa43a314675a7404f8a63fbd"/>
+  <semanticate:baseline role="design" revision="dcb17683bec1b2254438c9354d9f24c738d39780"/>
+  <semanticate:record>Human Approval I is recorded for DW-057 and IMP-I-019. Pivot resumes as the next substantive increment following Phase IV acceptance and consolidation. Prior approvals, Facta and live Cabinets remain separate.</semanticate:record>
+  <semanticate:record>Edition supplies the private logical walk over SDK topology. Flint retains source authority. Scry owns review state. A proposed SDK and Core extension stages separate range Properties for active Blocks in one Document history action.</semanticate:record>
+  <semanticate:artifact role="algorithmica-and-qualification-proposal" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/design.md"/>
+  <semanticate:artifact role="semantex" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/presentation.stx"/>
+  <semanticate:artifact role="assumptions" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/decisions.md"/>
+  <semanticate:artifact role="interactive-illustration" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/index.html"/>
+  <semanticate:artifact role="layout" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/review.png"/>
+  <semanticate:review-request id="SCRY-IV-Human-Approval-II" status="pending">
+    <semanticate:scope>Decide the selected-passage review, Page default with disclosed Document fallback, scope and consent rules and staged omissions. Explicitly decide the narrow SDK and Core addition for simultaneous independent range creation. Separately authorise or revise the focused owner controls and single mounted journey in the qualification proposal. Construction awaits a separate commission.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
