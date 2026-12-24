@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Facta-II-Unified-SExpression-Graph-Spike-Return" protocol="Semanticate-IV-draft"
+ from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect" phase="isolated-spike-review"
+ inResponseTo="Facta-II-Unified-SExpression-Graph-Spike">
+  <!-- Glossary: ../../ontology/glossary.md#concept-cabinet, #concept-block, #term-qualification. -->
+  <semanticate:baseline role="published-CARDex-library-card-review" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74"/>
+  <semanticate:baseline role="accepted-integration" revision="eb8bb150771e75d02d1662cd58326f0ba314738e"/>
+  <semanticate:baseline role="stable-publication" revision="e56b118b4cd74aeba5d781dfe76d833f6dc0eb6d"/>
+  <semanticate:baseline role="commission-and-initial-design" revision="69d12d91aaab283025adc31985d645d04d4f4d73"/>
+  <semanticate:baseline role="tested-role-checkpoint-executable" revision="ea3d3e0109aa1f4354aa54a1be9c5b060c26c1b7"/>
+  <semanticate:baseline role="final-tested-experimental-executable" revision="59595e60ba8514f74d6eed58fa1ac3a137c13931"/>
+  <semanticate:baseline role="evidence" revision="1427efa4a0de41d11dce78148e2252ac3cbc9e53"/>
+  <semanticate:record>IMP-I-013 records the direct human-authorised isolated experiment. The actual sole-store profile preserves qualified native identities, separate Blocks, Standoff headers and extents and independent Knowledge. Five Statement kinds and a sixth registered kind without DDL change, actual native owner edit/Undo/Redo/manual Save/restore, explicit Inquiry record, immutable receipt replay, scoped failure behavior, managed Asset and representative durable arrangement, and actual mounted stock CARDex reader were witnessed. Qualification is uncertain for the full requested envelope; omitted and unsupported paths are explicitly recorded. Existing product authority and prior qualifications retain their scope.</semanticate:record>
+  <semanticate:record>Measurements: 100,000 role incidences yielded 55.64 MB legacy and 294.61 MB Facta after WAL checkpoint, 55.92 MB and 485.75 MB before. One 1 MiB native subsequent manual Save took 16.78 ms legacy and 150.17 ms Facta. A 25,000-mark source query initially took 42.343 ms median; using index order of the identical incidence key reduced it to 0.385 ms with matching exact 30 results and confirmed query plan. The legacy corrected-run median is 0.402 ms. The same mark corpus retained 40.33 MB legacy and 569.61 MB Facta including sidecars. Facta mark Save construction remained materially more expensive. No numerical performance ratio was a precondition of the commissioned witness.</semanticate:record>
+  <semanticate:record>The disposable specimen remains on loopback port 57384 and its database directory is /tmp/facta-ii-authorial-SXRcYx. Process 94817 reopened the same Cabinet at the final executable. Cabinet inventory consists of facta.db and SQLite WAL/SHM sidecars. All six earlier authorial specimen processes remain running. Raw token is communicated privately to the Human Architect.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii/review.md" revision="1427efa4a0de41d11dce78148e2252ac3cbc9e53"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii/benchmark.md" revision="1427efa4a0de41d11dce78148e2252ac3cbc9e53"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii/evidence/mounted-owner-journey.png" revision="1427efa4a0de41d11dce78148e2252ac3cbc9e53"/>
+  <semanticate:artifact path="metamorphosis/chrysalis-i/experiments/facta-ii/candidate-0.2.sexp" revision="59595e60ba8514f74d6eed58fa1ac3a137c13931"/>
+  <semanticate:artifact path="metamorphosis/chrysalis-i/experiments/facta-ii/substrate.sql" revision="59595e60ba8514f74d6eed58fa1ac3a137c13931"/>
+  <semanticate:review-request id="FII-Human-Review" status="pending">
+    <semanticate:scope>Review the exact isolated materialisation, empirical limitations and authorial specimen. Recommendation: revise and further probe. A separate commission would be required for compact persistence representation, native delta/checkpoint boundary, full Gateway/Workspace/extension qualification, historical transition or production migration. No existing research Cabinet conversion, consolidation or retirement is authorised.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

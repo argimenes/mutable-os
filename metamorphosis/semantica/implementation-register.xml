@@ -456,4 +456,32 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
+  <implementation id="IMP-I-013" readiness="held-investigate" acceptedRevision="69d12d91aaab283025adc31985d645d04d4f4d73">
+    <governing home="metamorphosis/verification/facta-ii">
+      <ref path="metamorphosis/verification/facta-ii/inputs/Facta-II-Unified-SExpression-Graph-Spike.smp"/>
+      <ref path="metamorphosis/verification/facta-ii/design.md"/>
+    </governing>
+    <origin revision="69d12d91aaab283025adc31985d645d04d4f4d73" path="metamorphosis/verification/facta-ii/inputs/Facta-II-Unified-SExpression-Graph-Spike.smp" decision="Facta-II-Unified-SExpression-Graph-Spike"/>
+    <ref role="published-source-baseline" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74" path="metamorphosis/semanticon/knowledge/facta-and-roles/intent.md"/>
+    <ref role="native-save-meaning" revision="d76d405d49ab6b07adfabfcca7628f2e89cfca74" path="metamorphosis/semanticon/persistence/native-save/intent.md"/>
+    <related kind="deferred" id="DW-066" path="metamorphosis/semantica/deferred.md" fragment="dw-066-facta-ii-economic-and-coverage-review"/>
+    <delta classification="introduced">
+      <before>Current qualified native file and Knowledge owner paths, with independent exact semantic identities.</before>
+      <after>Isolated authorised experimental materialisation of a sole S-expression SQLite graph, preserving named native and Knowledge distinctions in a bounded witness profile.</after>
+      <disposition>Accepted revision pins the scope of the human-authorised experiment only. No replacement of production persistence or accepted normative Semanticon. Qualification is uncertain for the complete commissioned envelope; successful scoped witnesses, red flags and proposed decisions returned for independent review.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="59595e60ba8514f74d6eed58fa1ac3a137c13931">
+      <scope>Isolated Facta-only Cabinet, typed canonical graph, actual native resolver checkpoint, scoped existing Knowledge SDK adapter, representative arrangement/media, recorded inquiry and bounded indexed projections. Retained baseline and new experimental materialisation have separate authority.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="submitted" decision="Facta-II-Unified-SExpression-Graph-Spike" commission="Facta-II-Unified-SExpression-Graph-Spike"/>
+    <authority requirements="accepted" design="not-applicable" construction="authorised" qualification="authorised">
+      <ref role="explicit-spike-construction-and-qualification-authority" revision="69d12d91aaab283025adc31985d645d04d4f4d73" path="metamorphosis/verification/facta-ii/inputs/Facta-II-Unified-SExpression-Graph-Spike.smp"/>
+    </authority>
+    <qualification status="uncertain">
+      <scope>Direct commissioned spike qualification, with witnessed subset and explicit unsupported cases; no production migration qualification.</scope>
+      <evidence kind="empirical" revision="1427efa4a0de41d11dce78148e2252ac3cbc9e53" witnessRevision="59595e60ba8514f74d6eed58fa1ac3a137c13931" path="metamorphosis/verification/facta-ii/review.md">Four actual headless cases, mounted CARDex/native owner and inquiry, cold reopen, source page correction, typecheck and bundle. Unsupported cases and actual scope recorded.</evidence>
+      <evidence kind="empirical" revision="1427efa4a0de41d11dce78148e2252ac3cbc9e53" witnessRevision="ea3d3e0109aa1f4354aa54a1be9c5b060c26c1b7" path="metamorphosis/verification/facta-ii/benchmark.md">Equivalent comparative role workloads, native checkpoints, original saved-mark path; independent corrected saved-mark evidence at final executable. Footprint and native Save costs materially increased.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
