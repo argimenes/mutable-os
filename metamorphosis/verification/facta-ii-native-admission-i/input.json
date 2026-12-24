@@ -1,0 +1,554 @@
+{
+  "context": {
+    "version": "FNA/1",
+    "scenario": "OrdinaryColdGraphLoad",
+    "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+    "candidate": "PrivateNativeAdmission@3",
+    "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+    "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+    "phase": "qualification",
+    "owner": "binding.owner",
+    "generation": "snapshot.head",
+    "reviewer": "Codex source review, independent disposition pending"
+  },
+  "rows": [
+    {
+      "id": "tested/0",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "applicable",
+        true
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/1",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Load",
+        "Snapshot",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/2",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Snapshot",
+        "A01 \u2022 name, Cabinet, owner, coherent read transaction",
+        "admission.mjs/loadCheckpoint + direct.json/runs/*/{generation,baseline,first,diagnostic/plans}"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/3",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Snapshot",
+        "Decode",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/4",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Decode",
+        "A01 \u2022 packing, exact digest, canonical envelope and bounds",
+        "store.mjs/readCheckpointOwner + codec.mjs/parseCheckpointRecord + qualification.tap/FNA W02 packed canonical"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/5",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Decode",
+        "Members",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/6",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Members",
+        "A02 \u2022 identities, complete membership, rank and incidence",
+        "admission.mjs/joinOwner + qualification.tap/FNA W02 missing count root duplicate wrong-order disconnected rank"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/7",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Members",
+        "Descriptor",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/8",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Descriptor",
+        "A02 \u2022 lossless values, source binding and opaque slots",
+        "admission.mjs/nativeValue + qualification.tap/FNA W01 opaque and qualified source + FNA W02 signed-zero unsafe-integer wrong-source"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/9",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Descriptor",
+        "Profile",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/10",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Profile",
+        "A02 \u2022 schema, revisions, connectivity, role position",
+        "application/profile.mts/validateDecodedProfile + direct.json/runs/*/diagnostic/phases/profiles"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/11",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Profile",
+        "Resident",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/12",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Resident",
+        "A02 \u2022 registry, references, scalar bounds, affinity, history",
+        "application/document.mts/admitDocumentImage + qualification.tap/FNA W02 unsupported segment + direct.json/runs/*/diagnostic/phases/residents"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/13",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Resident",
+        "Basis",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/14",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Basis",
+        "A04 \u2022 distinct body and text domains, revisions and order",
+        "checkpoint.mjs/bindCheckpoint + qualification.tap/FNA W01 body proof + FNA W02 text-generation + direct.json/runs/*/diagnostic/phases"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/15",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Basis",
+        "Publish",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/16",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Publish",
+        "A03 \u2022 generation, activation, owner reservation",
+        "application/resolver.mts/registerAdmittedResident + qualification.tap/FNA W03 and token"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/17",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Publish",
+        "Lease",
+        "cold",
+        "cold"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/18",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Lease",
+        "A03 \u2022 caller, grant, target, cancellation, lifetime",
+        "application/resolver.mts/acquireLease + qualification.tap/FNA W01 and W03 + direct.json/runs/*/diagnostic/total"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/19",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Consumers",
+        "A05 \u2022 file/export isolation, saved evidence, no hidden conversion",
+        "mounted.json/operations + file-provider.tap + qualification.tap/W06 saved scalar + marks.json/facta/rows + roles.json/runs/*/comparisons"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/20",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "proof",
+        "Save",
+        "FNA-04 \u2022 affected journal, conditional receipt and recovery",
+        "checkpoint.mjs/installCapture + direct.json/runs/*/traces + qualification.tap/W03 queued and W04 required rollback"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/21",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Consumers",
+        "ExternalSerialise",
+        "export",
+        "export"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    },
+    {
+      "id": "tested/22",
+      "key": {
+        "version": "FNA/1",
+        "scenario": "OrdinaryColdGraphLoad",
+        "authority": "f4c3289baff9a140ea97766d57969a1b39e4b1ec",
+        "candidate": "PrivateNativeAdmission@3",
+        "revision": "5b2d64c5da7421647f45193b6213bf50ba2451ea",
+        "evidence": "f2e489f5460174f417b6244dcbcb1b4b3b9bc1d5",
+        "phase": "qualification",
+        "owner": "binding.owner",
+        "generation": "snapshot.head",
+        "reviewer": "Codex source review, independent disposition pending"
+      },
+      "fact": [
+        "must",
+        "Load",
+        "ExternalParse",
+        "file",
+        "file"
+      ],
+      "source": "design.md#candidate",
+      "witness": "proofs.json"
+    }
+  ]
+}

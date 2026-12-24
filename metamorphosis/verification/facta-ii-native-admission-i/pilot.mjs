@@ -74,7 +74,10 @@ function declaration(id, qualification) {
   }
   add(['applicable', spec.applicable !== null]);
   for (const [i, name] of stages.entries()) {
-    add(['must', stages[i - 1] ?? 'Load', name, 'cold', 'cold']);
+    // The tests require separate post-load journeys, never an automatic
+    // Save or export on acquisition. Only causal dependencies enter closure.
+    if (!['Save', 'Consumers'].includes(name))
+      add(['must', stages[i - 1] ?? 'Load', name, 'cold', 'cold']);
     if (spec.gap !== name && id !== 'checkpoint')
       add(['proof', name, rules.obligations[name], base.proofs?.[name] ?? base.path]);
   }
@@ -198,7 +201,10 @@ export function evaluate(input, trust) {
           queue.push([edge.value, edge.post, [...path, edge.id]]);
     }
     for (const stage of stages)
-      if (!reported.has(stage) || !visited.has(stage + '/cold'))
+      if (
+        !reported.has(stage) ||
+        (!['Consumers', 'Save'].includes(stage) && !visited.has(stage + '/cold'))
+      )
         unknown.push('missing proof or coverage ' + stage);
     proofs.push({ closure: [...visited], edges });
   } catch {
@@ -233,11 +239,21 @@ for (const [name, id, expected, change] of read('cases.json')) {
   output.cases.push({ name, context: input.context, ...actual });
 }
 if (process.argv[2] === 'qualification') {
+  pinned('d26bcdd9ff8fefa998e72fe3d48f3d71ce586218', 'catalogue.json');
   const { verify } = await import('./witness.mjs');
   try {
     const tested = verify(pinned);
     const trust = declaration('tested', tested);
-    output.tested = { context: trust.context, ...evaluate(read('input.json'), trust) };
+    const input = read('input.json');
+    output.tested = { context: trust.context, ...evaluate(input, trust) };
+    // Challenge the exact tested evidence binding independently of fixtures.
+    for (const change of ['revision', 'evidence', 'proof', 'grant']) {
+      const invalid = structuredClone(input);
+      if (change === 'proof') invalid.rows.pop();
+      else if (change === 'grant') invalid.rows[0].fact = ['exception', 'invented'];
+      else invalid.context[change] = '0'.repeat(40);
+      assert.equal(evaluate(invalid, trust).verdict, 'UNKNOWN');
+    }
   } catch (error) {
     output.tested = { verdict: 'UNKNOWN', unknown: [error.message], grantsAuthority: false };
   }
