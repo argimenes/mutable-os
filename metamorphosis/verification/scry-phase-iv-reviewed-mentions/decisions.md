@@ -1,6 +1,6 @@
 # Reviewed Mentions I · decisions for Human Approval II
 
-[Requirements approval](commission.smp) governs IMP-I-013. This ledger separates earlier decisions from the proposed first release. The [historical plan](../../../docs/development/ENTITY_MATCH_CANDIDATES_PLAN.md) lines 32–125, 179–213, 274–278 and 321–327 are read together. Its last corrections govern overlaps and incomplete results. The [Phase I finding](../scry-recovery-i/design.md) distinguishes two Mentions from one discontinuous Mention.
+[Requirements approval](commission.smp) governs IMP-I-019. This ledger separates earlier decisions from the proposed first release. The [historical plan](../../../docs/development/ENTITY_MATCH_CANDIDATES_PLAN.md) lines 32–125, 179–213, 274–278 and 321–327 are read together. Its last corrections govern overlaps and incomplete results. The [Phase I finding](../scry-recovery-i/design.md) distinguishes two Mentions from one discontinuous Mention.
 
 | Source and purpose | Disposition for this review |
 |---|---|

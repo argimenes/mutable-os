@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<!-- Design specimen only. Glossary: ../../ontology/glossary.md#concept-entity
+     identifies a referent, #concept-standoff-property identifies one independent mark. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scry · Review other mentions</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 system-ui,sans-serif;color:#20372f;background:#eeeae0;accent-color:#245941}
+body{margin:0;padding:clamp(8px,3vh,32px) 2vw}
+main,aside{max-width:1120px;margin:auto}
+aside,header,footer,.row,.actions,.head,.query{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+aside,header,footer,.head{justify-content:space-between}
+aside{font-size:13px;color:#505d55;padding:0 4px 14px}
+main{border-radius:13px;overflow:hidden;background:#fffdf7;border:1px solid #afa998;box-shadow:0 9px 32px #40362014}
+header{background:#1b4134;color:white;padding:14px 22px}
+header span{color:#e4deca;font-size:14px}
+h1,h2,p{margin:0}
+h1,h2,blockquote{font-family:Georgia,serif}
+h1{font-size:24px;font-weight:normal} h2{font-size:19px}
+.grid{display:grid;grid-template-columns:34% 1fr}
+section{padding:20px;min-width:0;max-height:calc(100vh - 221px);min-height:465px;overflow:auto}
+section:first-child{background:#f6f3e9;border-right:1px solid #d6d0be}
+small,.sub{color:#61665c;font-size:13px}
+.cap{font-size:11px;font-weight:720;letter-spacing:.12em;text-transform:uppercase;color:#56675f}
+blockquote{font-size:20px;margin:6px 0 20px;line-height:1.45}
+input,button,select{font:inherit;color:inherit}
+input[type=search],button,select{border:1px solid #aea998;border-radius:6px;padding:6px 10px;background:#fffefa}
+input[type=search]{width:100%;min-width:0;flex:1;background:white}
+input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin:0}
+label{display:flex;align-items:center;gap:6px}
+button,select,label{cursor:pointer}
+button{font-size:14px}
+button:disabled{opacity:.48;cursor:default}
+button:enabled:hover{box-shadow:inset 0 0 0 1px #26674a}
+:focus-visible{outline:3px solid #b97726;outline-offset:2px}
+.primary{color:white;background:#20523c;border-color:#20523c;font-weight:600}
+#bind{padding:10px 16px}
+.query{margin:6px 0 10px}
+#person{margin:12px 0 25px;width:100%;text-align:left;padding:12px;background:#e4ecdd;border:1px solid #718b71;display:grid;gap:3px}
+#person strong{font: bold 19px Georgia,serif}
+#person[aria-pressed=false]{background:white}
+#excerpt{margin:8px 0;font-size:18px}
+mark{background:#ffe19d;color:inherit;padding:1px 2px;border-radius:3px}
+.actions{padding:12px 0;font-size:14px}
+.actions label{margin-left:auto}
+#coverage{padding:9px 12px;background:#edf1e6;font-size:14px;border-radius:6px}
+#coverage.warn{background:#f9e7ce;color:#753d18}
+.row{border-top:1px solid #dfdbce;flex-wrap:nowrap;gap:13px;padding:12px 3px}
+.row label{gap:12px;flex:1}
+.row span{display:block}
+.row button{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:#275c44}
+.row b{font-size:13px;color:#385f47}
+.row.off b{color:#8c4825}
+.row .words{font:17px/1.4 Georgia,serif}
+.row.off .words{color:#695e51}
+footer{border-top:1px solid #cdc7b8;padding:14px 20px}
+#note{font-size:13px;max-width:360px;color:#714321}
+#outcome{padding:50px 22px;text-align:center}
+#outcome p{margin:15px auto}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{display:block}section{min-height:0;max-height:none;padding:15px}#person{margin-bottom:12px}.actions label{margin:0}.query input{flex-basis:55%}footer button{width:100%}.row{gap:4px}.row button{padding:5px}}
+</style>
+<aside><strong>SCRY &nbsp; / &nbsp; DESIGN PREVIEW</strong><span>Illustrative data · No changes are saved</span>
+<label><input type="checkbox" id="partial">Show partial coverage</label><button id="reset">Reset example</button></aside>
+<main>
+<header><h1>Review other mentions</h1><span>Florentine notes.ink &nbsp; / &nbsp; Entity Linking Window</span></header>
+<div id="review">
+<div class="grid">
+<section>
+<div class="cap">Selected text</div><blockquote>“Leonardo”</blockquote>
+<label for="entity"><b>Find Entity</b></label>
+<div class="query"><input id="entity" type="search" value="Leonardo"></div>
+<p class="sub">Cabinet · Name · Contains</p>
+<button id="person" aria-pressed="true"><small id="nomination">✓ Nominated · E-024</small><strong>Leonardo da Vinci</strong><span>Florentine painter and engineer</span></button>
+<p class="cap">Passage preview</p>
+<blockquote id="excerpt"></blockquote>
+<p class="sub" id="location"></p>
+</section>
+<section>
+<div class="head"><h2>Mentions</h2><small>Workshop letters &nbsp; / &nbsp; Page 3</small></div>
+<div class="query"><label for="word">Mention text</label><input id="word" type="search" value="Leonardo"><button id="find">Find</button></div>
+<div class="row" style="flex-wrap:wrap;border:0;padding:0 0 12px">
+<label>Scope <select id="scope"><option>Page</option><option>Container</option><option>Document</option></select></label>
+<label><input id="whole" type="checkbox" checked>Whole words</label>
+<label><input id="sensitive" type="checkbox">Match case</label></div>
+<p id="coverage" role="status"></p>
+<div class="actions"><button id="all">Select all eligible</button><button id="none">Select none</button><label><input id="light" type="checkbox" checked>Show highlight</label></div>
+<div id="rows"></div>
+</section></div>
+<footer><button id="cancel">Cancel</button><span role="status" id="note"></span><button class="primary" id="bind"></button></footer>
+</div>
+<div id="outcome" hidden><h2 id="summary"></h2><p id="explain"></p><button id="return">Return to review</button></div>
+</main>
+<script>
+// Fixed excerpts illustrate a review already in progress. No Document or Graph is connected.
+const $=id=>document.getElementById(id);
+const passages=[
+ ['3 · ¶ 1','I sent the drawing to Leonardo yesterday.','Original selection'],
+ ['3 · ¶ 2','Leonardo prepared a study for the workshop.',''],
+ ['3 · ¶ 3','Leonardo the notary witnessed the deed.',''],
+ ['3 · ¶ 4','The master entrusted the panel to Leonardo.',''],
+ ['3 · ¶ 5','Leonardo da Vinci returned to Florence.','Already linked · longer range'],
+ ['3 · ¶ 6','A letter from Leonardo arrived from Pisa.','Linked to another Entity'],
+ ['4 · ¶ 1','Leonardo brought the silverpoint studies.','']
+];
+const checked=new Set([0,1,3]);
+let nominated=true, hits=[0,1,2,3,4,5], active=2, ready=true;
+const eligible=i=>i<4||i===6;
+function excerpt(parent,i,highlight){
+ const text=passages[i][1], term=i===0?'Leonardo':$('word').value;
+ const start=text.toLowerCase().indexOf(term.toLowerCase());
+ parent.replaceChildren();
+ if(!highlight||!term||start<0){parent.textContent=text;return}
+ const mark=document.createElement('mark');
+ mark.textContent=text.slice(start,start+term.length);
+ parent.append(text.slice(0,start),mark,text.slice(start+term.length));
+}
+function showPreview(i){
+ active=i;excerpt($('excerpt'),i,$('light').checked);
+ $('location').textContent='Page '+passages[i][0]+' · '+(checked.has(i)?'Included':eligible(i)?'Excluded':passages[i][2]);
+}
+function update(){
+ const n=checked.size,partial=$('partial').checked;
+ $('coverage').classList.toggle('warn',partial||!ready);
+ $('coverage').textContent=ready?(partial?'Partial · one unsupported Block. Check individually.':'Complete · '+$('scope').value)+'   ·   '+hits.length+' passages   ·   '+hits.filter(i=>!eligible(i)).length+' linked':'Choose Find to refresh the passages.';
+ $('all').disabled=partial||!ready||!nominated;
+ $('none').disabled=!n;
+ $('bind').disabled=!ready||!nominated||!n;
+ $('bind').textContent='Bind '+n+' mention'+(n===1?'':'s')+(nominated?' to Leonardo da Vinci':'');
+ $('note').textContent=!nominated?'Nominate an Entity to continue.':!ready?'Search again before binding.':!n?'Check at least one passage.':partial?'Partial coverage · only your individual checks will be used.':'One Undo reverses this group.';
+ $('person').setAttribute('aria-pressed',String(nominated));
+ $('nomination').textContent=nominated?'✓ Nominated · E-024':'Nominate · E-024';
+ showPreview(active);
+}
+function draw(){
+ $('rows').replaceChildren();
+ for(const i of hits){
+  const row=document.createElement('div'), label=document.createElement('label'), box=document.createElement('input');
+  const body=document.createElement('span'), words=document.createElement('span'), info=document.createElement('small');
+  const status=document.createElement('b'), reveal=document.createElement('button');
+  row.className=eligible(i)?'row':'row off';
+  box.type='checkbox';box.checked=checked.has(i);box.disabled=!eligible(i)||!nominated;
+  info.textContent='Page '+passages[i][0]+'   ';
+  function refreshStatus(){status.textContent=passages[i][2]||(box.checked?'':' · Excluded')}
+  refreshStatus();info.append(status);words.className='words';excerpt(words,i,true);
+  box.onchange=()=>{if(box.checked)checked.add(i);else checked.delete(i);refreshStatus();active=i;update()};
+  body.append(info,words);label.append(box,body);reveal.textContent='Reveal';
+  reveal.setAttribute('aria-label','Reveal page '+passages[i][0]);
+  reveal.onclick=()=>{showPreview(i);if(innerWidth<=800)$('excerpt').scrollIntoView({block:'center'})};
+  row.append(label,reveal);$('rows').append(row);
+ }
+ update();
+}
+function retire(){ready=false;hits=[0];active=0;for(const i of checked)if(i!==0)checked.delete(i);draw()}
+function find(){
+ retire();
+ const term=$('word').value;
+ if(!term.trim())return;
+ const fold=s=>$('sensitive').checked?s:s.toLowerCase();
+ const end={Page:6,Container:4,Document:7}[$('scope').value];
+ for(let i=1;i<end;i++){
+  const text=fold(passages[i][1]),at=text.indexOf(fold(term));
+  if(at<0)continue;
+  if($('whole').checked&&(/[a-z]/i.test(text.charAt(at-1))||/[a-z]/i.test(text.charAt(at+term.length))))continue;
+  hits.push(i);
+ }
+ ready=true;draw();
+}
+$('word').oninput=retire;
+$('word').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};
+for(const id of ['whole','sensitive','scope'])$(id).onchange=retire;
+$('partial').onchange=find;
+$('find').onclick=find;
+$('entity').oninput=()=>{checked.clear();nominated=false;$('person').hidden=!'leonardo da vinci'.includes($('entity').value.toLowerCase());draw()};
+$('person').onclick=()=>{nominated=true;draw()};
+$('light').onchange=()=>showPreview(active);
+$('all').onclick=()=>{for(const i of hits)if(i&&eligible(i))checked.add(i);draw()};
+$('none').onclick=()=>{checked.clear();draw()};
+function outcome(confirm){
+ $('review').hidden=true;$('outcome').hidden=false;
+ $('summary').textContent=confirm?'Preview · '+checked.size+' independent Mention'+(checked.size===1?'':'s'):'Review cancelled';
+ $('explain').textContent=confirm?'One native Undo would remove this group. This preview wrote nothing.':'No changes were made.';
+ $('return').focus();
+}
+$('bind').onclick=()=>outcome(true);
+$('cancel').onclick=()=>outcome(false);
+$('return').onclick=()=>{$('review').hidden=false;$('outcome').hidden=true;$('word').focus()};
+$('reset').onclick=()=>location.reload();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)outcome(false)});
+draw();
+</script>
+</html>

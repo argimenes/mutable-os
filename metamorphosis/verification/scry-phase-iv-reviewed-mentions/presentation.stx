@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantex I proposal. d:* describes interactions beyond the laboratory compiler.
+     Glossary: ../../ontology/glossary.md#concept-entity (referent),
+     #term-occurrence (mounted view), #term-text-gap (zero-based scalar boundary). -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:reviewed-mentions"
+ id="ReviewedIndependentMentions" controller="ScryReviewProposal" lifetime="InstrumentInstance">
+ <stx:realises assertion="assertion:ScryQuerySelectionIndependence"/>
+ <stx:realises assertion="assertion:FaithfulReferenceAuthorship"/>
+ <stx:realises assertion="assertion:CharacterBoundaryCoherence"/>
+ <stx:declarations>
+  <d:extends href="../../semanticon/instruments/entity-linking/presentation.stx" mode="explicit-review-only"/>
+  <d:algorithm href="design.md" operations="Enter Find Compare Classify Review Nominate Reveal Bind"/>
+  <d:entry label="Review other mentions" requires="live selected passage and nominated existing Entity" effect="Enter"/>
+  <d:borrow owner="Flint" supplies="source capture, scope walk, active preview and proposed batch admission"/>
+  <d:borrow owner="KnowledgeReader" supplies="qualified nomination and exact observation checks"/>
+ </stx:declarations>
+ <stx:state>
+  <d:fixed name="original" key="owner epoch revision occurrence Block scalar-gaps direction wording"/>
+  <d:local name="intent" key="nominee observation generation selection-version"/>
+  <d:local name="generation" key="source scope literal options serial" coverage="idle searching complete partial failed cancelled stale"/>
+  <d:local name="checked" key="generation exact-target" excludes="presentation identity"/>
+  <d:local name="originalChecked" initial="eligible" retain="same original and nominee only"/>
+  <d:local name="page" size="20" independent="checked"/>
+  <d:local name="preview" cardinality="zero-or-one" visible="true"/>
+ </stx:state>
+ <stx:presentation>
+  <d:dialog label="Review other mentions" host="current ELW" focus="Mention text" escape="Cancel" layout="two independently scrolling panes, stack when narrow, persistent actions">
+   <d:pane label="Entity" order="1">
+    <d:fixed label="Selected Text" bind="original.wording" adjustment="return to single Link"/>
+    <d:reuse label="Find Entity" controls="scope field match sort order results paging" edit="retire nomination and approvals, preserve mention text"/>
+    <d:results activate="click double-click Enter nominate only" hide="Create, Link, Replace and Link, automatic confirmation"/>
+    <d:nomination bind="qualified name and ID" change="invalidate all checks, reclassify exact targets"/>
+    <d:excerpt bind="active context and location" reveal="borrow eligible surface preview or explain unavailable"/>
+   </d:pane>
+   <d:pane label="Mentions" order="2">
+    <d:input label="Mention text" seed="original wording" edit="retire additional results" enter="Find" composition="wait for commit"/>
+    <d:choice label="Scope" values="Page Container Document" initial="nearest Ink Page else explicit Document fallback" unavailable="omit absent ancestor"/>
+    <d:toggle label="Whole words" initial="true"/>
+    <d:toggle label="Match case" initial="false"/>
+    <d:action label="Find" effect="Find without checking additions"/>
+    <d:action label="Find &amp; select all eligible" visible="before first search" effect="Find then check only on complete conflict-free result"/>
+    <d:status live="polite" bind="coverage exclusions scope breadcrumb counts and refusal reason"/>
+    <d:action label="Select all eligible" extent="all pages except manually excluded original" requires="complete, no mutual conflict"/>
+    <d:action label="Select none" effect="clear original and additions"/>
+    <d:toggle label="Show highlight" effect="change preview only"/>
+    <d:row label="Original" pinned="true" checkbox="originalChecked" duplicate="merge exact additional target"/>
+    <stx:each items="page.rows" as="candidate">
+     <d:row key="candidate.exactTarget">
+      <d:checkbox bind="checked" accessibleName="location and wording" disabled="ineligible or overlaps a checked target" describedBy="reason"/>
+      <d:text bind="location contextual wording status and reason"/>
+      <d:action label="Reveal" effect="Reveal" focus="retain row"/>
+     </d:row>
+    </stx:each>
+    <d:paging controls="Previous Next" change="retain checks, replace page only"/>
+   </d:pane>
+   <d:footer>
+    <d:action label="Back to single Link" effect="discard review and previews, no write"/>
+    <d:action label="Cancel" effect="withdraw and restore eligible focus"/>
+    <d:action label="Bind {count} mentions to {nominee}" activation="click or focused Enter or Space"
+     requires="current eligible nonempty selection, complete or manually reviewed partial, no conflict, current nominee, no pending effect"
+     effect="Bind" success="close and restore" refusal="no subset, explain and retain current choices"/>
+   </d:footer>
+   <d:keyboard order="entity lookup, mention options, original, rows, paging, footer" navigation="native Tab Shift+Tab Space, visible focus, no global Bind"/>
+   <d:withdraw on="source revision, occurrence retirement, lost lease or dismissal" effect="abort requests, release own SVG range, discard checked set"/>
+  </d:dialog>
+ </stx:presentation>
+</stx:instrument>
