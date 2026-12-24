@@ -114,7 +114,16 @@ test('E04 actual full-capture boundary: newer edit stays dirty, uncertain acknow
   const resolver=createResolver({...services,storage:factaNativeStorage(s,f.actor)}),seed=newDocument(fixed(30),'A😀é text');
   seed.blocks.push(makeBlock('container','core/container@1',{label:'Container'}),makeBlock('second','core/text@1',{text:'Second'}));
   seed.relations.push(relation('container-edge','owned','content',seed.root,seed.owner,'container',1),relation('second-edge','owned','content','container',seed.owner,'second',0));
-  const doc=await resolver.create('native.ink',{seed});await doc.save();
+  const doc=await resolver.create('native.ink',{seed});
+  // An authored external source binding retains its exact unavailable address.
+  const externalScope=fixed(99),externalOwner=fixed(98),bindingId=fixed(97);
+  doc.dispatch(doc.root,'mutable/insert-block-binding@1',{id:bindingId,source:{scope:externalScope,owner:externalOwner,block:'text'}},
+    {epoch:doc.epoch,revision:doc.revision});
+  await doc.save();
+  const source=s.get(factaAddress(s.cabinetId,'source-binding',bindingId,doc.owner));
+  const external=source.incidences.find(i=>i.role==='source').target.v;
+  assert.deepEqual(external,factaAddress(externalScope,'block','text',externalOwner));
+  assert.ok(s.prepare('SELECT id FROM facta_address_token WHERE token=?').get(addressKey(external)));
   const storage=factaNativeStorage(s,f.actor),old=await storage.read('native.ink'),editor=doc.editor(doc.first);
   editor.dispatch({kind:'replace',start:0,end:0,text:'X'},doc.revision);
   const pending=doc.save();
