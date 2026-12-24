@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Facta-II-Checkpoint-I-Return" protocol="Semanticate-IV-draft"
+ from="CodexAgent" to="ArchitecturalAssistantAndHumanArchitect"
+ phase="isolated-spike-review" inResponseTo="Facta-II-Checkpoint-I">
+  <!-- Glossary. ../../ontology/glossary.md#term-checkpoint and #term-qualification -->
+  <semanticate:baseline role="economy-return" revision="64908c564fa4bf55828315c49f6c89f20f831f90"/>
+  <semanticate:baseline role="commission" revision="eecb95ab6316e22f1e085fbe29526119732d3071"/>
+  <semanticate:baseline role="design" revision="374061e2fe449cf93eb909ecc24ccc8c0cd11867"/>
+  <semanticate:baseline role="design-gate" revision="5351d98e28707cceb3f9fe8186ec3cb9a3119976"/>
+  <semanticate:baseline role="baseline-counterexample" revision="09dcd365cfe5e40da347851d3da2f24bf5e7ccdd"/>
+  <semanticate:baseline role="role-and-source-comparisons" revision="6309db60a4fd337bb31b014edc20b8156123138f"/>
+  <semanticate:baseline role="initial-native-matrix" revision="bc09c2832b977e6b6474ecd0999773c7da9a5df3"/>
+  <semanticate:baseline role="tested-executable" revision="373d7a3a369ae0ee39b412e36c11d9d569b51434"/>
+  <semanticate:baseline role="raw-evidence-and-final-pilot" revision="9a64a5373671c257a52bb7c962834ebc91b99a78"/>
+  <semanticate:baseline role="review-evidence" revision="82ec13618ac5fb200a95291fb5b4401028ec89d0"/>
+  <semanticate:record>IMP-I-015 submits a fresh experimental format 3 Cabinet and private native owner checkpoint path. A resident installation journal captures exact affected identities. Queued explicit Saves carry detached group images and retain later edits. Conditional installation and original receipts guard the opaque generation. Existing combined physical economy and independent Knowledge are preserved. Stock file controls remain separate. The full-wire graph candidate has a mandatory locality conflict. OwnerGroups@3 is COMPATIBLE-IN-DECLARED-SCOPE in this finite design and qualification model. No general constitutional rule is adopted.</semanticate:record>
+  <semanticate:record>17 focused cases, two stock file-provider cases, mounted CARDex and native commands, typecheck and browser build passed. All 140 final measured subsequent Saves matched full export outside measurement. The 128-Block large median was 5.48 ms against 175.38 ms in the matched Economy control. The single large Block median remained 317.12 ms. Cold resolver reopening regressed. Fixed changed text through 480 TextBlocks stayed at one text read and two canonical writes. A 100-extent shift required 102 writes. Partial legacy schema conversion can refuse with dirty state retained. See review for exact scope.</semanticate:record>
+  <semanticate:record>Private specimen 250d7ce7-4303-4c10-8f23-3dcfd97f00d1 on loopback 55699. Activation supplied separately. All eight prior specimens returned HTTP 200. Stable publication, accepted integration and prior reviews remain unchanged. No production change, adoption, migration, retirement, consolidation, CARDex approval or broader graph permission.</semanticate:record>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-checkpoint-i/review.md" revision="82ec13618ac5fb200a95291fb5b4401028ec89d0"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-checkpoint-i/benchmark.md" revision="82ec13618ac5fb200a95291fb5b4401028ec89d0"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-checkpoint-i/qualification-results.json" revision="82ec13618ac5fb200a95291fb5b4401028ec89d0"/>
+  <semanticate:artifact path="metamorphosis/verification/facta-ii-checkpoint-i/format-0.4.sexp" revision="82ec13618ac5fb200a95291fb5b4401028ec89d0"/>
+  <semanticate:review-request id="FCI-Human-Review" status="pending">
+    <semanticate:scope>Review the experimental checkpoint contract, private owner journal, receipt recovery, saved source correspondence and observed economic tradeoffs. Independently assess the finite compatibility pilot before any proposed wider use. Retain all unqualified paths and prior dispositions.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

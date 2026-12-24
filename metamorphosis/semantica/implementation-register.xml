@@ -512,4 +512,31 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
+  <implementation id="IMP-I-015" readiness="held-investigate" acceptedRevision="eecb95ab6316e22f1e085fbe29526119732d3071">
+    <governing home="metamorphosis/verification/facta-ii-checkpoint-i">
+      <ref path="metamorphosis/verification/facta-ii-checkpoint-i/commission.smp"/>
+      <ref path="metamorphosis/verification/facta-ii-checkpoint-i/design.md"/>
+    </governing>
+    <origin revision="eecb95ab6316e22f1e085fbe29526119732d3071" path="metamorphosis/verification/facta-ii-checkpoint-i/commission.smp" decision="Facta-II-Checkpoint-I"/>
+    <related kind="implementation" id="IMP-I-014" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-014"/>
+    <related kind="deferred" id="DW-066" path="metamorphosis/semantica/deferred.md" fragment="dw-066-facta-ii-economic-and-coverage-review"/>
+    <delta classification="refined">
+      <before>Economy I full-wire graph route retained a mandatory complete capture for subsequent Save.</before>
+      <after>Private experimental native checkpoint with authoritative affected groups, ordered content acknowledgement and an opaque generation under exact receipt recovery.</after>
+      <disposition>Commission revision pins explicit isolated permission. The approved file contract remains intact. Review the proposed graph contract and bounded compatibility instrument independently.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="373d7a3a369ae0ee39b412e36c11d9d569b51434">
+      <scope>Format 3 disposable combined Cabinet and actual resolver, journal, graph admission, source evidence and authorial specimen.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="submitted" decision="Facta-II-Checkpoint-I" commission="Facta-II-Checkpoint-I"/>
+    <authority requirements="accepted" design="not-applicable" construction="authorised" qualification="authorised">
+      <ref role="explicit-spike-continuation-authority" revision="eecb95ab6316e22f1e085fbe29526119732d3071" path="metamorphosis/verification/facta-ii-checkpoint-i/commission.smp"/>
+    </authority>
+    <qualification status="uncertain">
+      <scope>Named graph, file, source and locality witnesses pass. Wider product, provider and historical transition remain unqualified.</scope>
+      <evidence kind="empirical" revision="82ec13618ac5fb200a95291fb5b4401028ec89d0" witnessRevision="373d7a3a369ae0ee39b412e36c11d9d569b51434" path="metamorphosis/verification/facta-ii-checkpoint-i/review.md">Exact evidence and pins for resident captures, recovery, real browser journey and declared compatibility.</evidence>
+      <evidence kind="empirical" revision="82ec13618ac5fb200a95291fb5b4401028ec89d0" witnessRevision="373d7a3a369ae0ee39b412e36c11d9d569b51434" path="metamorphosis/verification/facta-ii-checkpoint-i/benchmark.md">140 subsequent captures on the selected profile, separate Economy and legacy controls and earlier scoped query comparisons.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
