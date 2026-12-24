@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Facta-II-Reconsideration-I" protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="isolated-exploratory-spike-commission" date="2026-12-25">
+  <semanticate:title>Facta II · Reconsideration I — Intentionality and Persistence Economy</semanticate:title>
+  <semanticate:baseline role="economy-ii-published-return" revision="00892b3b5acc7a686b4040768b67377e3631400d"/>
+  <semanticate:baseline role="economy-ii-tested-executable" revision="2cb9b4854937b4c857a743bdf5d141d71e090047"/>
+  <semanticate:baseline role="native-admission-i-published-return" revision="8ab3cb361ab51d4248b55565ac625c1131d2d430"/>
+  <semanticate:baseline role="checkpoint-i-published-return" revision="99ac950b30eae0b324245669950f0dd8321a50f5"/>
+  <semanticate:baseline role="initial-facta-ii-published-return" revision="801795979af1ab6076f57a4608ce218ed3b5b385"/>
+  <semanticate:artifact role="economy-ii-review" path="metamorphosis/verification/facta-ii-economy-ii/review.md" revision="00892b3b5acc7a686b4040768b67377e3631400d"/>
+  <semanticate:artifact role="economy-ii-benchmark" path="metamorphosis/verification/facta-ii-economy-ii/benchmark.md" revision="00892b3b5acc7a686b4040768b67377e3631400d"/>
+
+  <semanticate:authority>
+    The Human Architect commissions a lean, isolated reconsideration of the S-expression persistence experiment. The aim is substantially lower database allocation and better performance at realistic local-PKM scales, not another exhaustive qualification programme. Begin from the corrected intentions below rather than treating the present Facta II schema, existing tests, earlier assistant-authored proposals or familiar industry practices as authoritative. The Human Architect decides normative questions; the Architectural Assistant and Astra are responsible for surfacing their assumptions BEFORE consequential decisions are made. Do not make the Architect discover those assumptions through a benchmark or after implementation. Returning a short, specific assumption question is preferable to silently introducing an obligation. The Architect has already settled the matters expressly stated below; do not seek confirmation of them again. Ordinary reversible implementation choices within these intentions are delegated.
+    Execute only after dispatch. Use an isolated branch/worktree (suggested spike/facta-ii-reconsideration-i) and disposable Cabinets. Preserve Economy II and all ten preceding authorial specimens, current integration and main. No production migration, consolidation, specimen retirement, CARDex uplift, or Human Approval III is authorised. Confirm current pins, do not reset other branches. Findings are exploratory rather than production qualification.
+  </semanticate:authority>
+
+  <semanticate:interpretation>
+    Mutable is a local-first personal knowledge manager on a local file system, not a multi-tenant hosted service. The purpose of persistence is to retain and retrieve the user's authored current state faithfully, economically and quickly. A canonical S-expression logical graph is a semantic model; it is not an instruction to store verbose repeated textual serialisations, generic indexes over every value, content-addressed Blobs, or permanent evidence of database activity. A familiar pattern is a candidate technique, never a source of purpose. Earlier assistant-authored requirements for persistent mutation receipts and content-addressed media are expressly corrected by the Human Architect. Reconcile the scoped Semanticon, Gateway contracts and qualification predicates instead of silently satisfying obsolete assertions or weakening unrelated authorial obligations.
+  </semanticate:interpretation>
+
+  <semanticate:mandate id="R1" title="Current state, not operation history">
+    Retain current authored Graph Knowledge and Document Knowledge only. No audit history. No persistent receipts. No operation ledger, superseded request/result payloads, historical document or graph snapshots, replay history, or renamed equivalents maintained by the persistence layer. If the user wants version history they may manage their Cabinet through Git. Explicitly authored historical Statements, documentary evidence and recorded Queries are knowledge, not audit, and remain intact. Ordinary database transaction atomicity and transient engine recovery artefacts are not application-level historical retention. Keep existing ordinary save acknowledgement, owner-local checkpoint, current generation binding and resident editing semantics insofar as compatible; an exact durable replay of a superseded response after uncertainty cannot be promised without retaining history. Withdraw that incompatible receipt requirement explicitly for this prototype; report uncertain outcomes honestly, infer the current state only when sufficient, and do not blindly repeat non-idempotent writes. No new persistent acknowledgement surrogate. Measure repeated saves and distinguish current live allocation from freed pages and WAL, not just immediate file length.
+  </semanticate:mandate>
+  <semanticate:mandate id="R2" title="Media belongs to the Cabinet file system">
+    Store all managed media as ordinary Cabinet files referenced by paths relative to the Cabinet. Facta is the sole authoritative structured datastore, not the sole container of every byte of managed content. Remove Facta's binary-payload storage, Blob-content primary hash, reverse Blob lookup and associated content projections. No automatic content deduplication, content-derived identity or uniqueness just because bytes are equal; the persistence layer has no authority to collapse distinct authored constituents. Two equal-byte independently authored imports must retain distinct semantic identities. Do not invent a directory layout, lifecycle or copying policy beyond the existing authorised Cabinet contract. Preserve Graph Knowledge and Document Knowledge as distinct semantic authorities on a shared substrate. No legacy tables or native full wire shadow serving as a parallel authoritative store. A standalone candidate may have derived rebuildable indexes and normal engine files.
+  </semanticate:mandate>
+  <semanticate:mandate id="R3" title="Semantics before representation">
+    Keep extensible, identity-bearing n-ary Statements, entities, roles, typed values, Blocks, Block Relations, TextBlocks, Standoff Properties and their ranges/anchors expressible in the S-expression model. Native Standoff Properties and semantic Property Statements remain different things. Preserve independent authored identities, values, incidence, ownership, relationships, references, range boundaries and genuine composition. Array position is not itself meaning: a permutation of a Block/Block Relation collection or Standoff Property/segment enumeration must not affect semantic state merely by enumeration. Block composition/presentation follows the Block Relations, not array position. Text sequence itself is semantic. A derived deterministic serialisation order may exist without a persisted position or numeric inquiry index. Do not reinstate wireIndex, infer authored order from an array, or remove genuine authored values merely because they happen to be numerical. Audit any explicit legacy order field for meaning; report unresolved cases rather than discarding knowledge. Preserve prior owner-local Save and direct native admission: no whole-document JSON capture, reparse or digest on an ordinary small edit. Loading a resident document is not DOM materialising it; retain the viewport. Do not introduce speculative progressive admission or TextBlock chunking merely because these are common architectural techniques.
+  </semanticate:mandate>
+  <semanticate:mandate id="R4" title="Necessary persistence and retrieval projections">
+    Every material persistent projection or index must have a real consumer or an authorised invariant; generic indexing because a field exists is not a reason. Prefer evidence of a significant actual query, reconstruction, constraint or bounded retrieval need. State its cost and the alternative without it. Resolve the two Economy II held indexes in the corrected model: the reverse Blob index is obsolete with its subsystem; independent Cabinet-ID uniqueness over a one-row metadata relation has no purpose if the singleton invariant already entails it. Retain the binding to the correct Cabinet, not redundant uniqueness; demonstrate the implication in the actual representation before removal. No routine read-side cryptographic verification or speculative corruption machinery; once per Save verification of the affected material is sufficient. Retain semantic admission, ordinary engine error handling, transactional durability and actual necessary integrity. Do not impose a new checksum or integrity protocol simply to fulfil this language.
+    Pagination is a retrieval viewport. For Standoff inquiry and comparable supported deep collections, use seek/continuation or an equally bounded design, not work proportional to the number of preceding results. Preserve actual filter semantics, stable declared sort, identity tie-breaks where needed, scope, and supported navigation. If a required arbitrary page jump conflicts with efficient seeking, surface that specific question. Bounded page retrieval does not imply all possible query shapes have constant cost.
+  </semanticate:mandate>
+  <semanticate:mandate id="R5" title="Reconsider physical substrate, not the S-expression idea">
+    First inspect the allocation profile and sketch a lean corrected SQLite representation. Consider compact lossless typed encoding, economical keys and incidence/address representation, purpose-selected indexes and engine layout. A human-readable deterministic S-expression export and S-expression inquiry contract do not require literal verbose repeated strings in all physical records. Preserve semantic roundtrip and extension introduction without new DDL per Statement kind; never merge authored identities to save space. Treat structural vocabulary tokenisation as representation, not semantic deduplication. Distinguish an actual implementation alternative from an improvement promised by a design.
+    Briefly survey one plausible embedded alternative (LMDB with a suitable native binding is an initial candidate, not an instruction to adopt it); consider Datalevin or Cozo only if a concrete local deployment and query fit justifies it. Prefer a minimal same-data proof of concept for at most ONE non-SQLite contender, if the short feasibility assessment justifies the effort. Consider local OS deployment, transaction guarantees, typed/role and range query capability, extension registration, integration cost and current-state footprint. No hosted server requirement, no exhaustive database bake-off, no full application port to each engine, no multiple authoritative stores inside one Cabinet. Compare the corrected SQLite profile rather than assuming that its inherited bloated representation proves SQLite is unsuitable. Keep the best viable candidate; SQLite winning is a valid outcome. If no alternative is credible within the spike, say why and stop comparing.
+  </semanticate:mandate>
+
+  <semanticate:section id="Intentionality-I" title="Correction to Semantica: the agent must surface assumptions">
+    <semanticate:record>
+      The underlying recurrent error is substituting an agent's familiar normative assumptions for the Architect's intentions. It is not merely failure to comply with an escalation rule. A design convention, an earlier assistant's commission, a passing test, existing code, or absence of objection cannot establish an unstated normative obligation. Identify the reason for an implementation in terms of Mutable's authorised purposes, not its resemblance to other systems. The Architect need not spot the hidden premise to trigger a discussion. Maintain a concise assumption ledger DURING design, naming the proposition, its origin, the affected user semantics or economic trade-off, and the actual alternatives. Before irreversible or consequential choices not implied by the settled intentions, put the unresolved question to the Architect in plain language. If none remain, state that and proceed with delegated decisions. Do not interrupt for arbitrary physical details that have no material consequences. If uncertainty affects only one strand, continue independent authorised work.
+      Reconcile the scoped Semanticon with the settled corrections and carry forward the earlier semantic/materialisation and ordering/physical-economy checks; do not build a new general-purpose rule engine or undertake a constitutional rewrite during this spike. Return the proposed reusable intentionality clauses and actual application witness; general adoption beyond Facta requires review.
+    </semanticate:record>
+    <semanticate:formal><![CDATA[
+(intentionality-calculus RI/1
+  ;; Normative propositions are facts about purposes, permissions,
+  ;; obligations or user-visible semantics, not merely candidate techniques.
+  (definition (Licensed p)
+    (or (ExplicitArchitectDecision p)
+        (DerivableFromAcceptedIntent p))) ;; cite premises + derivation
+  (rule (and (Normative p) (not (Licensed p)))
+        (NeedsDisposition p))
+  (rule (and (NeedsDisposition p) (MaterialConsequence p))
+        (SurfaceBeforeCommit p))
+  (rule (and (ReversibleImplementationChoice c)
+             (ConformsToLicensedIntent c)
+             (not (IntroducesUnlicensedNorm c)))
+        (Delegated c))
+  (non-entailment
+    (or (FamiliarPattern p) (InheritedCode p) (AgentProposal p)
+        (TestPass p) (NoObjection p))
+    (Licensed p))
+  (verdict
+    (COMPATIBLE (EvidenceOfConformance candidate applicable-intent))
+    (CONFLICT (EvidenceOfContradiction candidate applicable-intent))
+    (UNKNOWN (MissingOrUnresolvedMaterialPremise candidate)))
+  ;; UNKNOWN is neither acceptance nor a reason to stop unrelated work.
+  ;; Classification requires evidence; absence of evidence is UNKNOWN,
+  ;; not a proof that a proposition or its negation holds.
+
+  (invariant CurrentStateOnly
+    (forall (r (ApplicationPersistentRecord r))
+      (implies (ExistsOnlyForSupersededOperationHistory r)
+               (not (RetainedAfterResolution r)))))
+  (invariant NoPermanentReceipts
+    (not (ApplicationPersistentReceiptLedger)))
+  (invariant MediaOnFileSystem
+    (forall (m (ManagedMedia m))
+      (and (CabinetRelativePathReference m)
+           (not (StoredAsDatabaseBinaryPayload m)))))
+  (invariant NoImplicitIdentityMerge
+    (forall (a b)
+      (implies (and (DistinctAuthoredIdentities a b)
+                    (EqualPayload a b))
+               (DistinctPersistedIdentities a b))))
+  (invariant RepresentationPermutation
+    (forall (c p)
+      (implies (and (SemanticallyUnorderedCollection c)
+                    (EnumerationOnlyPermutation c p))
+               (EquivalentAuthoredState c p))))
+  (invariant ProjectionPurpose
+    (forall (i (MaintainedProjection i))
+      (exists (u (AuthorisedUseOrInvariant u))
+        (and (Serves i u) (JustifiedCost i u)))))
+  (invariant BoundedPage
+    (forall (q cursor k)
+      (implies (SupportedIndexedContinuation q cursor k)
+               (not (WalksAllPriorResults q cursor)))))
+  (invariant SaveLocality
+    (forall (s (OrdinaryAffectedConstituentSave s))
+      (and (not (WholeDocumentCapture s))
+           (not (VerifyAllUnchangedContent s)))))
+  (non-entailment (ExactWireEquality x y) (SoleCriterionOfFidelity x y))
+  (principle
+    (SemanticallyEquivalent source restored)
+    ;; equality includes authored identities, typed values, incidence,
+    ;; text and range semantics, composition and provenance.
+    (IndependentOfIncidentalEnumeration source restored)))
+    ]]></semanticate:formal>
+    <semanticate:record>
+      Apply these clauses as small, inspectable predicates/witnesses to this design. In particular the prior receipt and Blob policies have an explicit negative disposition now, not UNKNOWN; an unresolved alternative introduces UNKNOWN only for that alternative. Semantic fidelity is not the same as identical bytes. A deterministic canonical export remains useful for comparison, but normal saving does not need to calculate its full hash.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:mandate id="R6" title="Lean and decisive economic measurement">
+    Baseline figures already reported: 25,000 Standoff Properties allocated 134,168,576 bytes after Economy II (about 5,367 bytes per property inclusive of the whole fixture); 100,000 allocated 536,363,008 bytes (about 5,364 per property). The earlier legacy 25,000 corpus occupied about 36.3 MB including native files; it is context, not necessarily an equivalent layout or obligation set. Economy II 25,000 corpus canonical packed bodies averaged roughly 456 bytes per canonical record, but total stable bytes per canonical record were about 2.67 KB; the excess must be explained. Deep retrieval at the 100,000 scale took about 35 seconds for the last page. Economy II reported regressions in direct admission and Save against Native Admission I; remeasure a small matched sample, do not infer causality from differently loaded runs. A million-character single Block Save near 296 ms was not judged intolerable by the Architect; prioritise ordinary local edits and marked-corpus cost over optimising this unusual case.
+    For every candidate actually measured, report live encoded payload and actual persistent allocation separately. Attribute bytes to record bodies/keys, indexes and projections, metadata, free/reserved pages and relevant engine sidecars; separate file-system media. Report counts plus mean bytes per semantic Standoff Property including its segments, per header and segment, per Statement/incidence and per common Block or TextBlock, with authored large payload and structural overhead separated where possible. Include mean physical amortised bytes, and sample median and tail encoded costs when inexpensive. Explain shared costs and avoid pretending a whole-corpus ratio is exact individual record size. A normally small persisted record or Standoff Property above 1 KB merits a concrete explanation, not a silent allocation or a hard rejection of legitimately large authored content. Do not merely report file totals. If a cost cannot be attributed precisely, label the estimate and show method.
+    Use ONE matched 25,000-mark fixture for the economical before/after comparison (published Economy II executable and corrected candidate, same input, equivalent current-state semantics), with brief serial runs on the same machine and no concurrent benchmark jobs. Measure stable bytes after normal checkpoint, initial and repeated-save allocation, early and deep page retrieval, a fixed small edit in a multi-Block Document, cold native reopening, and one representative n-ary/typed inquiry. Three timing samples per ordinary case are enough for this exploration; show the raw samples and median, not spurious p95 estimates. Include work/query-plan evidence for deep seek and small Save. One 100,000-mark confirmation of storage and deep page on the chosen candidate, with comparable historical or targeted baseline clearly labelled, only if the 25,000 result is promising and the run is economical. No exhaustive factorial matrix, repeated 140-Save qualification run, large fixture proliferation, full cross-platform matrix or broad performance suite. If the comparison is already decisive, stop. If evidence is noisy or a probe expensive, qualify the limitation rather than rerunning indefinitely. The objective is demonstrably substantial storage reduction and better practical performance; no invented numerical adoption threshold and no assurance from synthetic benchmarks alone.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="R7" title="Minimal correctness witnesses, not full product qualification">
+    Reuse the smallest relevant existing tests; one short combined scenario is preferable to numerous near-duplicates. Check: semantic Save/reopen with Blocks, text, Standoff anchors and n-ary Statements; a fixed owner-local edit with an explicit current-state comparison after successive saves; absence of permanent receipts and database media, distinct equal-byte authored identities and relative media references; enumeration-permutation counterfactual; bounded deep-page traversal, no duplicate/missing identities in a stable snapshot, and actual query results; one extension registration without DDL for the retained candidate if affected. Preserve appropriate existing file-provider control if a shared boundary is changed. Exercise a single mounted CARDex/native editing journey for the runnable selected candidate if materially affected; no multi-browser, full regression or historical fixture hunt. Use one independent semantic export/equality witness for the representative scenario, not exhaustive full exports on each measured operation. If no credible runnable candidate yet, report that honestly. A change invalidating an existing receipt/history or wire-order assertion requires an explicit semantic explanation; do not delete failing tests merely to manufacture a pass. Ordinary Save atomicity is preserved; no need for new comprehensive failure-injection campaign unless the changed implementation creates a concrete defect. Report what was not tested. Existing prior qualifications cannot confer blanket approval on this candidate.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="R8" title="Return a decision, not a research programme">
+    Provide a short review, a single compact benchmark table with raw byte counts and per-kind cost attribution, the concise assumption ledger, actual code/contract locator(s) and a Semanticate return. Include the formal predicates' consequential dispositions (compatible/conflict/unknown, evidence, limits) without producing a giant proof catalogue. Explain why the major remaining allocations exist and which costs should not be ours. Distinguish measured result, hypothesis, authorial decision and delegated physical decision; explicitly list any remaining proposition requiring the Architect's judgement. Recommend retaining, revising or rejecting the candidate, and identify which bottleneck merits further work only if any. Preserve prior specimens and if appropriate publish one new separately runnable specimen in the isolated branch. Stop for review: no migration, integration, constitutional adoption or consolidation. Time and testing economy are part of the commission, not reasons to hide uncertainty.
+  </semanticate:mandate>
+  <semanticate:review-request id="RI-Human-Review" status="pending">
+    <semanticate:scope>Review the surfaced normative premises before consequential commitments, the corrected persistence semantics, the measured physical economy and selected substrate, and the limited exploratory evidence. Production adoption and broader Semantica ratification remain separate.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:commission>
