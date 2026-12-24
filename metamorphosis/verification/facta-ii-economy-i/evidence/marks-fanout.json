@@ -1,0 +1,2199 @@
+{
+  "profile": "combined",
+  "beforeReopen": {
+    "legacy": 1201734,
+    "facta": 4213424,
+    "factaFiles": {
+      "facta.db": 200704,
+      "facta.db-shm": 32768,
+      "facta.db-wal": 3979952
+    },
+    "legacyDbFiles": {
+      "audit.db": 45056,
+      "knowledge-id": 37,
+      "mutable.db": 831488,
+      "mutable.db-shm": 32768,
+      "mutable.db-wal": 164832,
+      "writer.lock": 0
+    }
+  },
+  "liveBytes": {
+    "legacy": 1208934,
+    "facta": 3866624
+  },
+  "legacyLayout": {
+    "pageSize": 4096,
+    "pages": 237,
+    "freePages": 0,
+    "allocations": [
+      {
+        "name": "NativeStandoffProperty",
+        "bytes": 143360,
+        "payload": 69886
+      },
+      {
+        "name": "sqlite_schema",
+        "bytes": 69632,
+        "payload": 53709
+      },
+      {
+        "name": "sqlite_autoindex_Time_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_StandoffProperty_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_SourceSnapshot_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_SourceSnapshot_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_SourceClaimReview_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_SourceClaimReview_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_SchemaInfo_1",
+        "bytes": 4096,
+        "payload": 447
+      },
+      {
+        "name": "sqlite_autoindex_Resource_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Resource_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Relationship_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ReferenceReconciliation_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ReferenceReconciliation_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Query_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_QueryExecution_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_PendingAuditMutation_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_NativeStandoffSource_1",
+        "bytes": 4096,
+        "payload": 39
+      },
+      {
+        "name": "sqlite_autoindex_NativeBlock_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_IndexIssue_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ExternalIdentity_3",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ExternalIdentity_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ExternalIdentity_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Entity_1",
+        "bytes": 4096,
+        "payload": 39
+      },
+      {
+        "name": "sqlite_autoindex_EntityAlias_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_EntityAlias_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DocumentEntityAssociation_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DocumentEntityAssociation_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DataSet_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DataSetMembership_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DataSetMembership_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DataPoint_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DataPointDimension_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_DataPointDimension_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Claim_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ClaimQualifier_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ClaimQualifier_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ClaimParticipant_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ClaimParticipant_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_ClaimEvidence_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_CardexStandoffWitness_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_CardexStandoffRelation_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_CardexStandoffMark_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_CardexStandoffMark_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Cache_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Block_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Block_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_BlockTextRun_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_BlockRelation_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_BlockProperty_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_AnnotationDefinition_2",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_AnnotationDefinition_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_Actor_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "UX_Block_PropositionEntity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Time",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "StandoffProperty",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "SourceSnapshot",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "SourceClaimReview",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "SchemaInfo",
+        "bytes": 4096,
+        "payload": 1792
+      },
+      {
+        "name": "ResourceTag",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Resource",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Relationship",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "ReferenceReconciliation",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "QueryResultMember",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "QueryExecution",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Query",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "PendingAuditMutation",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "NativeTextPage",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "NativeStandoffSource",
+        "bytes": 4096,
+        "payload": 125
+      },
+      {
+        "name": "NativeRelation",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "NativePagePosting",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "NativeLinkedExtent",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "NativeCorpusCoverage",
+        "bytes": 4096,
+        "payload": 4
+      },
+      {
+        "name": "NativeBlockSearch_idx",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "NativeBlockSearch_docsize",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "NativeBlockSearch_data",
+        "bytes": 4096,
+        "payload": 17
+      },
+      {
+        "name": "NativeBlockSearch_config",
+        "bytes": 4096,
+        "payload": 11
+      },
+      {
+        "name": "NativeBlock",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IndexIssue",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Time_Components",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Time_Bounds",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Resource",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Logical",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Entity_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Entity_Document_Logical",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Document",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Definition",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Block_Type_Range",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Standoff_Block_Range",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_SourceSnapshot_Identity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_SourceSnapshot_IIIFParent",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_SourceClaimReview_Claim",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Resource_TypeName",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Resource_Format",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ResourceTag_Tag",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Relationship_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Relationship_Target_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Relationship_Source_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Relationship_Source_Target",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ReferenceReconciliation_Source",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Query_Definition",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Query_Actor",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_QueryResultMember_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_QueryExecution_History",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_NativeStandoff_Entity",
+        "bytes": 4096,
+        "payload": 3360
+      },
+      {
+        "name": "IX_NativeStandoff_Block_Range",
+        "bytes": 4096,
+        "payload": 2340
+      },
+      {
+        "name": "IX_NativeSource_Path",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_NativeRelation_Originator",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_NativeRelation_Children",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_NativeLinkedExtent_Exact",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_NativeBlock_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_IndexIssue_Resource",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ExternalIdentity_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Entity_Type_Name",
+        "bytes": 4096,
+        "payload": 53
+      },
+      {
+        "name": "IX_Entity_Type",
+        "bytes": 4096,
+        "payload": 9
+      },
+      {
+        "name": "IX_Entity_Name",
+        "bytes": 4096,
+        "payload": 46
+      },
+      {
+        "name": "IX_Entity_Deleted_Name",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Entity_Created",
+        "bytes": 4096,
+        "payload": 40
+      },
+      {
+        "name": "IX_Entity_Active_Name",
+        "bytes": 4096,
+        "payload": 46
+      },
+      {
+        "name": "IX_EntityAlias_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_EntityAlias_Alias",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_DocumentEntityAssociation_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_DataSet_Name",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_DataSetMembership_Point_Set",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_DataPoint_Number",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_DataPointDimension_Order",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_DataPointDimension_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Claim_Kind",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimQualifier_Order",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimQualifier_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimParticipant_Role",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimParticipant_Order",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimParticipant_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimEvidence_Source",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimEvidence_Generation",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_ClaimEvidence_Claim",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_CardexStandoffWitness_Target",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_CardexStandoffRelation_Mark",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_CardexStandoffRelation_Entity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_CardexStandoffRelation_Claim",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Cache_ExpiresAt",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Block_TypeName",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockRelation_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockRelation_Target_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockRelation_TargetResource",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockRelation_Source_Type_Ordinal",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockRelation_Resource",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockProperty_Type_Value",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockProperty_EntityReference",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_BlockProperty_Block_Type",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Actor_TypeName",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "IX_Actor_Name",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "ExternalIdentity",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "EntitySearch_idx",
+        "bytes": 4096,
+        "payload": 5
+      },
+      {
+        "name": "EntitySearch_docsize",
+        "bytes": 4096,
+        "payload": 5
+      },
+      {
+        "name": "EntitySearch_data",
+        "bytes": 4096,
+        "payload": 59
+      },
+      {
+        "name": "EntitySearch_config",
+        "bytes": 4096,
+        "payload": 11
+      },
+      {
+        "name": "EntityAliasSearch_idx",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "EntityAliasSearch_docsize",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "EntityAliasSearch_data",
+        "bytes": 4096,
+        "payload": 13
+      },
+      {
+        "name": "EntityAliasSearch_config",
+        "bytes": 4096,
+        "payload": 11
+      },
+      {
+        "name": "EntityAlias",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Entity",
+        "bytes": 4096,
+        "payload": 80
+      },
+      {
+        "name": "DocumentEntityAssociation",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "DataSetMembership",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "DataSet",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "DataPointDimension",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "DataPoint",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "ClaimQualifier",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "ClaimParticipant",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "ClaimEvidence",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Claim",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "CardexStandoffWitness",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "CardexStandoffRelation",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "CardexStandoffMark",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Cache",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "BlockTextRun",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "BlockSearch_idx",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "BlockSearch_docsize",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "BlockSearch_data",
+        "bytes": 4096,
+        "payload": 13
+      },
+      {
+        "name": "BlockSearch_config",
+        "bytes": 4096,
+        "payload": 11
+      },
+      {
+        "name": "BlockRelation",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "BlockProperty",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Block",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "AnnotationDefinition",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "Actor",
+        "bytes": 4096,
+        "payload": 0
+      }
+    ],
+    "counts": {
+      "SchemaInfo": 26,
+      "Actor": 0,
+      "Entity": 1,
+      "EntityAlias": 0,
+      "Relationship": 0,
+      "Resource": 0,
+      "ResourceTag": 0,
+      "IndexIssue": 0,
+      "BlockProperty": 0,
+      "BlockRelation": 0,
+      "AnnotationDefinition": 0,
+      "BlockTextRun": 0,
+      "BlockSearch": 0,
+      "BlockSearch_data": 2,
+      "BlockSearch_idx": 0,
+      "BlockSearch_docsize": 0,
+      "BlockSearch_config": 1,
+      "EntitySearch": 1,
+      "EntitySearch_data": 3,
+      "EntitySearch_idx": 1,
+      "EntitySearch_docsize": 1,
+      "EntitySearch_config": 1,
+      "EntityAliasSearch": 0,
+      "EntityAliasSearch_data": 2,
+      "EntityAliasSearch_idx": 0,
+      "EntityAliasSearch_docsize": 0,
+      "EntityAliasSearch_config": 1,
+      "PendingAuditMutation": 0,
+      "Time": 0,
+      "Claim": 0,
+      "ClaimParticipant": 0,
+      "ClaimQualifier": 0,
+      "ClaimEvidence": 0,
+      "DataSet": 0,
+      "DataPoint": 0,
+      "DataPointDimension": 0,
+      "DataSetMembership": 0,
+      "ExternalIdentity": 0,
+      "SourceSnapshot": 0,
+      "SourceClaimReview": 0,
+      "Block": 0,
+      "StandoffProperty": 0,
+      "Cache": 0,
+      "DocumentEntityAssociation": 0,
+      "ReferenceReconciliation": 0,
+      "CardexStandoffMark": 0,
+      "CardexStandoffWitness": 0,
+      "CardexStandoffRelation": 0,
+      "Query": 0,
+      "QueryExecution": 0,
+      "QueryResultMember": 0,
+      "NativeStandoffSource": 1,
+      "NativeStandoffProperty": 30,
+      "NativeBlock": 0,
+      "NativeTextPage": 0,
+      "NativePagePosting": 0,
+      "NativeBlockSearch": 0,
+      "NativeBlockSearch_data": 2,
+      "NativeBlockSearch_idx": 0,
+      "NativeBlockSearch_docsize": 0,
+      "NativeBlockSearch_config": 1,
+      "NativeRelation": 0,
+      "NativeCorpusCoverage": 1,
+      "NativeLinkedExtent": 0
+    }
+  },
+  "factaLayout": {
+    "pageSize": 4096,
+    "pages": 936,
+    "freePages": 0,
+    "allocations": [
+      {
+        "name": "facta_record",
+        "bytes": 425984,
+        "payload": 411913
+      },
+      {
+        "name": "facta_standoff_index",
+        "bytes": 286720,
+        "payload": 263496
+      },
+      {
+        "name": "facta_node_index",
+        "bytes": 217088,
+        "payload": 189918
+      },
+      {
+        "name": "facta_standoff_header",
+        "bytes": 200704,
+        "payload": 173632
+      },
+      {
+        "name": "facta_node_by_owner_scope",
+        "bytes": 163840,
+        "payload": 135706
+      },
+      {
+        "name": "facta_value_exact",
+        "bytes": 147456,
+        "payload": 120709
+      },
+      {
+        "name": "facta_value_order",
+        "bytes": 143360,
+        "payload": 114331
+      },
+      {
+        "name": "facta_value_integer",
+        "bytes": 143360,
+        "payload": 114779
+      },
+      {
+        "name": "facta_value_float",
+        "bytes": 143360,
+        "payload": 114331
+      },
+      {
+        "name": "facta_node_by_label",
+        "bytes": 143360,
+        "payload": 113616
+      },
+      {
+        "name": "facta_node_by_kind",
+        "bytes": 143360,
+        "payload": 117202
+      },
+      {
+        "name": "sqlite_autoindex_facta_value_index_1",
+        "bytes": 139264,
+        "payload": 109198
+      },
+      {
+        "name": "facta_value_index",
+        "bytes": 139264,
+        "payload": 126418
+      },
+      {
+        "name": "sqlite_autoindex_facta_record_1",
+        "bytes": 131072,
+        "payload": 104303
+      },
+      {
+        "name": "sqlite_autoindex_facta_node_index_1",
+        "bytes": 131072,
+        "payload": 104303
+      },
+      {
+        "name": "sqlite_autoindex_facta_address_token_1",
+        "bytes": 131072,
+        "payload": 104189
+      },
+      {
+        "name": "facta_node_by_type",
+        "bytes": 131072,
+        "payload": 105354
+      },
+      {
+        "name": "sqlite_autoindex_facta_standoff_index_1",
+        "bytes": 122880,
+        "payload": 98752
+      },
+      {
+        "name": "facta_standoff_start",
+        "bytes": 114688,
+        "payload": 89128
+      },
+      {
+        "name": "facta_standoff_end",
+        "bytes": 114688,
+        "payload": 89128
+      },
+      {
+        "name": "facta_address_token",
+        "bytes": 114688,
+        "payload": 103287
+      },
+      {
+        "name": "facta_node_by_owner",
+        "bytes": 86016,
+        "payload": 73963
+      },
+      {
+        "name": "facta_receipt",
+        "bytes": 53248,
+        "payload": 46505
+      },
+      {
+        "name": "facta_incidence_compact",
+        "bytes": 49152,
+        "payload": 35947
+      },
+      {
+        "name": "facta_compact_role",
+        "bytes": 40960,
+        "payload": 28318
+      },
+      {
+        "name": "facta_compact_inverse",
+        "bytes": 40960,
+        "payload": 28318
+      },
+      {
+        "name": "facta_compact_forward",
+        "bytes": 36864,
+        "payload": 26973
+      },
+      {
+        "name": "sqlite_schema",
+        "bytes": 16384,
+        "payload": 9430
+      },
+      {
+        "name": "facta_compact_source_order",
+        "bytes": 12288,
+        "payload": 5272
+      },
+      {
+        "name": "sqlite_autoindex_facta_receipt_1",
+        "bytes": 4096,
+        "payload": 119
+      },
+      {
+        "name": "sqlite_autoindex_facta_meta_1",
+        "bytes": 4096,
+        "payload": 39
+      },
+      {
+        "name": "sqlite_autoindex_facta_coverage_index_1",
+        "bytes": 4096,
+        "payload": 238
+      },
+      {
+        "name": "sqlite_autoindex_facta_blob_ref_index_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "sqlite_autoindex_facta_blob_1",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "facta_text_index_idx",
+        "bytes": 4096,
+        "payload": 11
+      },
+      {
+        "name": "facta_text_index_docsize",
+        "bytes": 4096,
+        "payload": 14
+      },
+      {
+        "name": "facta_text_index_data",
+        "bytes": 4096,
+        "payload": 92
+      },
+      {
+        "name": "facta_text_index_content",
+        "bytes": 4096,
+        "payload": 318
+      },
+      {
+        "name": "facta_text_index_config",
+        "bytes": 4096,
+        "payload": 11
+      },
+      {
+        "name": "facta_meta",
+        "bytes": 4096,
+        "payload": 43
+      },
+      {
+        "name": "facta_format",
+        "bytes": 4096,
+        "payload": 37
+      },
+      {
+        "name": "facta_coverage_index",
+        "bytes": 4096,
+        "payload": 257
+      },
+      {
+        "name": "facta_coverage_by_state",
+        "bytes": 4096,
+        "payload": 254
+      },
+      {
+        "name": "facta_blob_ref_inverse",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "facta_blob_ref_index",
+        "bytes": 4096,
+        "payload": 0
+      },
+      {
+        "name": "facta_blob",
+        "bytes": 4096,
+        "payload": 0
+      }
+    ],
+    "counts": {
+      "facta_meta": 1,
+      "facta_record": 516,
+      "facta_blob": 0,
+      "facta_receipt": 3,
+      "facta_node_index": 516,
+      "facta_address_token": 515,
+      "facta_incidence_compact": 993,
+      "facta_value_index": 514,
+      "facta_text_index": 2,
+      "facta_text_index_data": 4,
+      "facta_text_index_idx": 2,
+      "facta_text_index_content": 2,
+      "facta_text_index_docsize": 2,
+      "facta_text_index_config": 1,
+      "facta_standoff_index": 480,
+      "facta_coverage_index": 2,
+      "facta_blob_ref_index": 0,
+      "facta_format": 1
+    }
+  },
+  "receiptComponents": {
+    "operations": 3,
+    "requestLogical": 1280285,
+    "resultLogical": 143028,
+    "requestPhysical": 42024,
+    "resultPhysical": 3550,
+    "uniqueComponents": 6,
+    "duplicateLogical": 0,
+    "duplicatePhysical": 0
+  },
+  "canonical": {
+    "digest": "51d115f96aa347b8b9b0f3ac66cea2454005444225fd4cf74413a30fab0a9ab2",
+    "records": 516,
+    "bytes": 781045,
+    "ms": 64.32704100000001
+  },
+  "fanout": 16,
+  "documents": 1,
+  "marks": 30,
+  "pageSize": 30,
+  "sourcePlan": [
+    "SEARCH i USING COVERING INDEX facta_compact_source_order (target_id=?)",
+    "SCALAR SUBQUERY 1",
+    "SEARCH facta_address_token USING COVERING INDEX sqlite_autoindex_facta_address_token_1 (token=?)",
+    "SEARCH h USING INDEX sqlite_autoindex_facta_node_index_1 (record_key=?)",
+    "SEARCH b USING INDEX facta_node_by_owner_scope (logical_owner_key=? AND record_kind=?)"
+  ],
+  "totals": {
+    "legacySaveMs": 35.18204199999997,
+    "legacyProjectionMs": 10.72158300000001,
+    "factaSaveMs": 152.77091700000005
+  },
+  "legacy": {
+    "samples": [
+      0.5697499999999991,
+      0.7252500000000737,
+      0.6505840000000944,
+      0.5968749999999545,
+      0.5719579999999951,
+      1.819166999999993,
+      0.6749999999999545,
+      0.6072920000000295,
+      0.5494580000000724,
+      0.530208000000016,
+      0.5294170000000804,
+      0.5392500000000382,
+      0.5289579999999887,
+      0.5552079999999933,
+      0.5554579999999305,
+      0.5457499999999982,
+      0.5267079999999851,
+      0.5291670000000295,
+      0.5261250000000928,
+      0.5389999999999873,
+      0.5254999999999654,
+      0.5256249999999909,
+      0.5322909999999865,
+      0.532709000000068,
+      0.5247910000000502
+    ],
+    "rows": [
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000000",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000001",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000002",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000003",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000004",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000005",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000006",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000007",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000008",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000009",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000010",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000011",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000012",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000013",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000014",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000015",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000016",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000017",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000018",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000019",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000020",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000021",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000022",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000023",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000024",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000025",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000026",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000027",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000028",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      },
+      {
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000029",
+        "typename": "mutable/entity-reference@1",
+        "block": null,
+        "startGap": null,
+        "endGap": null,
+        "path": "notes-0.ink",
+        "title": null,
+        "generation": "952b899cc0897637dbc3af131bdfbd2087314c4f724b95f00f46d3bc996d568a",
+        "kind": "native",
+        "blocks": [
+          "text"
+        ],
+        "coordinate": null
+      }
+    ],
+    "firstMs": 0.7793340000000626,
+    "medianMs": 0.5392500000000382,
+    "p95Ms": 0.7252500000000737,
+    "minMs": 0.5247910000000502,
+    "maxMs": 1.819166999999993,
+    "repetitions": 25
+  },
+  "facta": {
+    "samples": [
+      2.714125000000081,
+      1.464749999999981,
+      1.4035409999999047,
+      1.414792000000034,
+      2.1307090000000244,
+      1.5002079999999296,
+      1.4704160000000002,
+      1.40949999999998,
+      1.3762499999999136,
+      1.423208000000045,
+      1.4460000000000264,
+      1.303541999999993,
+      1.2822499999999764,
+      1.6277909999998883,
+      1.3255829999999378,
+      1.3333750000000464,
+      1.2939580000000888,
+      1.2963330000000042,
+      1.293875000000071,
+      1.2951249999999845,
+      1.30012499999998,
+      1.3654169999999795,
+      1.6592500000000427,
+      1.3166249999999309,
+      1.2730420000000322
+    ],
+    "rows": [
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000000",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000001",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000002",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000003",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000004",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000005",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000006",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000007",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000008",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000009",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000010",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000011",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000012",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000013",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000014",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000015",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000016",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000017",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000018",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000019",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000020",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000021",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000022",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000023",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000024",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000025",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000026",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000027",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000028",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      },
+      {
+        "kind": "native",
+        "document": "72000000-0000-4000-8000-000000000000",
+        "property": "73000000-0000-4000-8000-000000000029",
+        "path": "notes-0.ink",
+        "title": null,
+        "blocks": [
+          "text"
+        ]
+      }
+    ],
+    "firstMs": 3.5682500000000346,
+    "medianMs": 1.3762499999999136,
+    "p95Ms": 2.1307090000000244,
+    "minMs": 1.2730420000000322,
+    "maxMs": 2.714125000000081,
+    "repetitions": 25
+  },
+  "bytes": {
+    "legacy": 1208934,
+    "facta": 3866624
+  },
+  "factaMetrics": {
+    "canonicalReads": 0,
+    "canonicalWrites": 0,
+    "canonicalBytesWritten": 0,
+    "requiredRows": 0,
+    "ftsRows": 0,
+    "commits": 0,
+    "codecMs": 0,
+    "projectionMs": 0,
+    "packMs": 0,
+    "unpackMs": 0,
+    "receiptMs": 0,
+    "reservationMs": 0,
+    "secondaryMs": 0,
+    "dictionaryAdds": 0,
+    "dictionaryLookups": 0,
+    "encodedRecordBytes": 0,
+    "encodedReceiptBytes": 0
+  },
+  "scope": "Existing saved-source projection read versus Facta canonical-derived source read. Exact native owner Save in both paths; legacy current-generation inventory/reassessment outside timed scope."
+}

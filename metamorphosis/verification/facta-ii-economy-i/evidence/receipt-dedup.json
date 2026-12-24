@@ -1,0 +1,2158 @@
+{
+  "profile": "baseline",
+  "runtime": "v22.12.0",
+  "sqlite": "3.50.4",
+  "platform": "darwin",
+  "cpu": "Apple M1",
+  "memoryBytes": 8589934592,
+  "seed": "deterministic sequence 20261224; five independent roles per Claim; same logical IDs",
+  "pageSizes": [
+    8,
+    12
+  ],
+  "runs": [
+    {
+      "incidenceCount": 25000,
+      "dedup": {
+        "components": 74,
+        "unique": 74,
+        "installMs": 22.817125000000487,
+        "verifyMs": 62.34837499999958,
+        "allocations": [
+          {
+            "name": "fei_receipt_trial",
+            "bytes": 20480
+          },
+          {
+            "name": "fei_receipt_trial_payload",
+            "bytes": 15593472
+          },
+          {
+            "name": "sqlite_autoindex_fei_receipt_trial_1",
+            "bytes": 4096
+          },
+          {
+            "name": "sqlite_autoindex_fei_receipt_trial_payload_1",
+            "bytes": 12288
+          }
+        ],
+        "original": [
+          {
+            "name": "facta_receipt",
+            "bytes": 15593472
+          },
+          {
+            "name": "sqlite_autoindex_facta_receipt_1",
+            "bytes": 4096
+          }
+        ],
+        "candidateBytes": 15630336,
+        "originalBytes": 15597568
+      },
+      "roleVocabulary": {
+        "incidences": 25000,
+        "tokenCharacters": 465000,
+        "families": 1,
+        "roles": 5
+      },
+      "legacyLayout": {
+        "pageSize": 4096,
+        "pages": 3494,
+        "freePages": 0,
+        "allocations": [
+          {
+            "name": "ClaimParticipant",
+            "bytes": 3428352,
+            "payload": 3230000
+          },
+          {
+            "name": "IX_ClaimParticipant_Role",
+            "bytes": 2523136,
+            "payload": 2164872
+          },
+          {
+            "name": "IX_ClaimParticipant_Entity",
+            "bytes": 2523136,
+            "payload": 2164872
+          },
+          {
+            "name": "sqlite_autoindex_ClaimParticipant_2",
+            "bytes": 1302528,
+            "payload": 1064872
+          },
+          {
+            "name": "IX_ClaimParticipant_Order",
+            "bytes": 1302528,
+            "payload": 1064872
+          },
+          {
+            "name": "sqlite_autoindex_ClaimParticipant_1",
+            "bytes": 1269760,
+            "payload": 1024872
+          },
+          {
+            "name": "Claim",
+            "bytes": 475136,
+            "payload": 435330
+          },
+          {
+            "name": "IX_Claim_Kind",
+            "bytes": 286720,
+            "payload": 234872
+          },
+          {
+            "name": "sqlite_autoindex_Claim_1",
+            "bytes": 253952,
+            "payload": 204872
+          },
+          {
+            "name": "sqlite_schema",
+            "bytes": 69632,
+            "payload": 53709
+          },
+          {
+            "name": "PendingAuditMutation",
+            "bytes": 45056,
+            "payload": 21878
+          },
+          {
+            "name": "Entity",
+            "bytes": 28672,
+            "payload": 22308
+          },
+          {
+            "name": "IX_Entity_Type_Name",
+            "bytes": 20480,
+            "payload": 14866
+          },
+          {
+            "name": "IX_Entity_Name",
+            "bytes": 20480,
+            "payload": 13074
+          },
+          {
+            "name": "IX_Entity_Active_Name",
+            "bytes": 20480,
+            "payload": 13074
+          },
+          {
+            "name": "sqlite_autoindex_Entity_1",
+            "bytes": 16384,
+            "payload": 10368
+          },
+          {
+            "name": "IX_Entity_Created",
+            "bytes": 16384,
+            "payload": 10624
+          },
+          {
+            "name": "EntitySearch_data",
+            "bytes": 16384,
+            "payload": 6738
+          },
+          {
+            "name": "sqlite_autoindex_Time_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_StandoffProperty_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_SourceSnapshot_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_SourceSnapshot_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_SourceClaimReview_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_SourceClaimReview_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_SchemaInfo_1",
+            "bytes": 4096,
+            "payload": 447
+          },
+          {
+            "name": "sqlite_autoindex_Resource_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_Resource_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_Relationship_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ReferenceReconciliation_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ReferenceReconciliation_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_Query_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_QueryExecution_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_PendingAuditMutation_1",
+            "bytes": 4096,
+            "payload": 399
+          },
+          {
+            "name": "sqlite_autoindex_NativeStandoffSource_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_NativeBlock_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_IndexIssue_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ExternalIdentity_3",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ExternalIdentity_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ExternalIdentity_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_EntityAlias_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_EntityAlias_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DocumentEntityAssociation_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DocumentEntityAssociation_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DataSet_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DataSetMembership_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DataSetMembership_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DataPoint_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DataPointDimension_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_DataPointDimension_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ClaimQualifier_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ClaimQualifier_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_ClaimEvidence_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_CardexStandoffWitness_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_CardexStandoffRelation_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_CardexStandoffMark_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_CardexStandoffMark_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_Cache_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_Block_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_Block_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_BlockTextRun_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_BlockRelation_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_BlockProperty_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_AnnotationDefinition_2",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_AnnotationDefinition_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_Actor_1",
+            "bytes": 4096,
+            "payload": 39
+          },
+          {
+            "name": "UX_Block_PropositionEntity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "Time",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "StandoffProperty",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "SourceSnapshot",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "SourceClaimReview",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "SchemaInfo",
+            "bytes": 4096,
+            "payload": 1798
+          },
+          {
+            "name": "ResourceTag",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "Resource",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "Relationship",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "ReferenceReconciliation",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "QueryResultMember",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "QueryExecution",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "Query",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeTextPage",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeStandoffSource",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeStandoffProperty",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeRelation",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativePagePosting",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeLinkedExtent",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeCorpusCoverage",
+            "bytes": 4096,
+            "payload": 4
+          },
+          {
+            "name": "NativeBlockSearch_idx",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeBlockSearch_docsize",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "NativeBlockSearch_data",
+            "bytes": 4096,
+            "payload": 17
+          },
+          {
+            "name": "NativeBlockSearch_config",
+            "bytes": 4096,
+            "payload": 11
+          },
+          {
+            "name": "NativeBlock",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IndexIssue",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Time_Components",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Time_Bounds",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Resource",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Logical",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Entity_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Entity_Document_Logical",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Document",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Definition",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Block_Type_Range",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Standoff_Block_Range",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_SourceSnapshot_Identity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_SourceSnapshot_IIIFParent",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_SourceClaimReview_Claim",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Resource_TypeName",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Resource_Format",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ResourceTag_Tag",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Relationship_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Relationship_Target_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Relationship_Source_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Relationship_Source_Target",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ReferenceReconciliation_Source",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Query_Definition",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Query_Actor",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_QueryResultMember_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_QueryExecution_History",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_NativeStandoff_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_NativeStandoff_Block_Range",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_NativeSource_Path",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_NativeRelation_Originator",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_NativeRelation_Children",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_NativeLinkedExtent_Exact",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_NativeBlock_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_IndexIssue_Resource",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ExternalIdentity_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Entity_Type",
+            "bytes": 4096,
+            "payload": 2688
+          },
+          {
+            "name": "IX_Entity_Deleted_Name",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_EntityAlias_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_EntityAlias_Alias",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_DocumentEntityAssociation_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_DataSet_Name",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_DataSetMembership_Point_Set",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_DataPoint_Number",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_DataPointDimension_Order",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_DataPointDimension_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ClaimQualifier_Order",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ClaimQualifier_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ClaimEvidence_Source",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ClaimEvidence_Generation",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_ClaimEvidence_Claim",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_CardexStandoffWitness_Target",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_CardexStandoffRelation_Mark",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_CardexStandoffRelation_Entity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_CardexStandoffRelation_Claim",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Cache_ExpiresAt",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Block_TypeName",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockRelation_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockRelation_Target_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockRelation_TargetResource",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockRelation_Source_Type_Ordinal",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockRelation_Resource",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockProperty_Type_Value",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockProperty_EntityReference",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_BlockProperty_Block_Type",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "IX_Actor_TypeName",
+            "bytes": 4096,
+            "payload": 20
+          },
+          {
+            "name": "IX_Actor_Name",
+            "bytes": 4096,
+            "payload": 12
+          },
+          {
+            "name": "ExternalIdentity",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "EntitySearch_idx",
+            "bytes": 4096,
+            "payload": 12
+          },
+          {
+            "name": "EntitySearch_docsize",
+            "bytes": 4096,
+            "payload": 1280
+          },
+          {
+            "name": "EntitySearch_config",
+            "bytes": 4096,
+            "payload": 11
+          },
+          {
+            "name": "EntityAliasSearch_idx",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "EntityAliasSearch_docsize",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "EntityAliasSearch_data",
+            "bytes": 4096,
+            "payload": 13
+          },
+          {
+            "name": "EntityAliasSearch_config",
+            "bytes": 4096,
+            "payload": 11
+          },
+          {
+            "name": "EntityAlias",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "DocumentEntityAssociation",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "DataSetMembership",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "DataSet",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "DataPointDimension",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "DataPoint",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "ClaimQualifier",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "ClaimEvidence",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "CardexStandoffWitness",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "CardexStandoffRelation",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "CardexStandoffMark",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "Cache",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "BlockTextRun",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "BlockSearch_idx",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "BlockSearch_docsize",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "BlockSearch_data",
+            "bytes": 4096,
+            "payload": 13
+          },
+          {
+            "name": "BlockSearch_config",
+            "bytes": 4096,
+            "payload": 11
+          },
+          {
+            "name": "BlockRelation",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "BlockProperty",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "Block",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "AnnotationDefinition",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "Actor",
+            "bytes": 4096,
+            "payload": 125
+          }
+        ],
+        "counts": {
+          "SchemaInfo": 26,
+          "Actor": 1,
+          "Entity": 256,
+          "EntityAlias": 0,
+          "Relationship": 0,
+          "Resource": 0,
+          "ResourceTag": 0,
+          "IndexIssue": 0,
+          "BlockProperty": 0,
+          "BlockRelation": 0,
+          "AnnotationDefinition": 0,
+          "BlockTextRun": 0,
+          "BlockSearch": 0,
+          "BlockSearch_data": 2,
+          "BlockSearch_idx": 0,
+          "BlockSearch_docsize": 0,
+          "BlockSearch_config": 1,
+          "EntitySearch": 256,
+          "EntitySearch_data": 5,
+          "EntitySearch_idx": 2,
+          "EntitySearch_docsize": 256,
+          "EntitySearch_config": 1,
+          "EntityAliasSearch": 0,
+          "EntityAliasSearch_data": 2,
+          "EntityAliasSearch_idx": 0,
+          "EntityAliasSearch_docsize": 0,
+          "EntityAliasSearch_config": 1,
+          "PendingAuditMutation": 10,
+          "Time": 0,
+          "Claim": 5000,
+          "ClaimParticipant": 25000,
+          "ClaimQualifier": 0,
+          "ClaimEvidence": 0,
+          "DataSet": 0,
+          "DataPoint": 0,
+          "DataPointDimension": 0,
+          "DataSetMembership": 0,
+          "ExternalIdentity": 0,
+          "SourceSnapshot": 0,
+          "SourceClaimReview": 0,
+          "Block": 0,
+          "StandoffProperty": 0,
+          "Cache": 0,
+          "DocumentEntityAssociation": 0,
+          "ReferenceReconciliation": 0,
+          "CardexStandoffMark": 0,
+          "CardexStandoffWitness": 0,
+          "CardexStandoffRelation": 0,
+          "Query": 0,
+          "QueryExecution": 0,
+          "QueryResultMember": 0,
+          "NativeStandoffSource": 0,
+          "NativeStandoffProperty": 0,
+          "NativeBlock": 0,
+          "NativeTextPage": 0,
+          "NativePagePosting": 0,
+          "NativeBlockSearch": 0,
+          "NativeBlockSearch_data": 2,
+          "NativeBlockSearch_idx": 0,
+          "NativeBlockSearch_docsize": 0,
+          "NativeBlockSearch_config": 1,
+          "NativeRelation": 0,
+          "NativeCorpusCoverage": 1,
+          "NativeLinkedExtent": 0
+        }
+      },
+      "canonicalBefore": {
+        "digest": "6e2bffd5fb783c182475257b5891a38afd1d3e26189c7e186d1d40b6b214d9d9",
+        "records": 5257,
+        "bytes": 8903448,
+        "ms": 387.9051669999999
+      },
+      "canonicalAfter": {
+        "digest": "6e2bffd5fb783c182475257b5891a38afd1d3e26189c7e186d1d40b6b214d9d9",
+        "records": 5257,
+        "bytes": 8903448,
+        "ms": 365.0208339999999
+      },
+      "receiptComponents": {
+        "operations": 37,
+        "requestLogical": 14563524,
+        "resultLogical": 965448,
+        "requestPhysical": 14563524,
+        "resultPhysical": 965448,
+        "uniqueComponents": 74,
+        "duplicateLogical": 0,
+        "duplicatePhysical": 0
+      },
+      "factaLayout": {
+        "pageSize": 4096,
+        "pages": 18095,
+        "freePages": 0,
+        "allocations": [
+          {
+            "name": "facta_receipt",
+            "bytes": 15593472,
+            "payload": 15538835
+          },
+          {
+            "name": "facta_record",
+            "bytes": 10530816,
+            "payload": 9880477
+          },
+          {
+            "name": "facta_incidence_index",
+            "bytes": 7770112,
+            "payload": 7155000
+          },
+          {
+            "name": "facta_incidence_inverse",
+            "bytes": 7340032,
+            "payload": 6239872
+          },
+          {
+            "name": "facta_incidence_role",
+            "bytes": 7266304,
+            "payload": 6239872
+          },
+          {
+            "name": "facta_incidence_forward",
+            "bytes": 5128192,
+            "payload": 4429872
+          },
+          {
+            "name": "sqlite_autoindex_facta_incidence_index_1",
+            "bytes": 4657152,
+            "payload": 3874872
+          },
+          {
+            "name": "facta_node_index",
+            "bytes": 1429504,
+            "payload": 1309338
+          },
+          {
+            "name": "facta_node_by_label",
+            "bytes": 1015808,
+            "payload": 853670
+          },
+          {
+            "name": "facta_value_exact",
+            "bytes": 987136,
+            "payload": 813016
+          },
+          {
+            "name": "facta_value_index",
+            "bytes": 901120,
+            "payload": 828912
+          },
+          {
+            "name": "facta_text_index_content",
+            "bytes": 897024,
+            "payload": 849180
+          },
+          {
+            "name": "facta_node_by_type",
+            "bytes": 872448,
+            "payload": 724804
+          },
+          {
+            "name": "facta_node_by_kind",
+            "bytes": 864256,
+            "payload": 738280
+          },
+          {
+            "name": "facta_value_order",
+            "bytes": 839680,
+            "payload": 702384
+          },
+          {
+            "name": "facta_value_integer",
+            "bytes": 839680,
+            "payload": 702384
+          },
+          {
+            "name": "facta_value_float",
+            "bytes": 839680,
+            "payload": 702384
+          },
+          {
+            "name": "facta_node_by_owner_scope",
+            "bytes": 835584,
+            "payload": 713280
+          },
+          {
+            "name": "facta_coverage_index",
+            "bytes": 811008,
+            "payload": 687768
+          },
+          {
+            "name": "facta_coverage_by_state",
+            "bytes": 802816,
+            "payload": 687640
+          },
+          {
+            "name": "sqlite_autoindex_facta_value_index_1",
+            "bytes": 798720,
+            "payload": 686616
+          },
+          {
+            "name": "sqlite_autoindex_facta_coverage_index_1",
+            "bytes": 770048,
+            "payload": 645592
+          },
+          {
+            "name": "sqlite_autoindex_facta_record_1",
+            "bytes": 745472,
+            "payload": 619426
+          },
+          {
+            "name": "sqlite_autoindex_facta_node_index_1",
+            "bytes": 745472,
+            "payload": 619426
+          },
+          {
+            "name": "facta_node_by_owner",
+            "bytes": 389120,
+            "payload": 314520
+          },
+          {
+            "name": "facta_text_index_data",
+            "bytes": 299008,
+            "payload": 277215
+          },
+          {
+            "name": "facta_text_index_docsize",
+            "bytes": 69632,
+            "payload": 36792
+          },
+          {
+            "name": "sqlite_schema",
+            "bytes": 16384,
+            "payload": 8352
+          },
+          {
+            "name": "sqlite_autoindex_facta_standoff_index_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_facta_receipt_1",
+            "bytes": 4096,
+            "payload": 1479
+          },
+          {
+            "name": "sqlite_autoindex_facta_meta_1",
+            "bytes": 4096,
+            "payload": 39
+          },
+          {
+            "name": "sqlite_autoindex_facta_blob_ref_index_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_facta_blob_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_text_index_idx",
+            "bytes": 4096,
+            "payload": 527
+          },
+          {
+            "name": "facta_text_index_config",
+            "bytes": 4096,
+            "payload": 11
+          },
+          {
+            "name": "facta_standoff_start",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_index",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_header",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_end",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_meta",
+            "bytes": 4096,
+            "payload": 42
+          },
+          {
+            "name": "facta_blob_ref_inverse",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_blob_ref_index",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_blob",
+            "bytes": 4096,
+            "payload": 0
+          }
+        ],
+        "counts": {
+          "facta_meta": 1,
+          "facta_record": 5257,
+          "facta_blob": 0,
+          "facta_receipt": 37,
+          "facta_node_index": 5257,
+          "facta_incidence_index": 25000,
+          "facta_value_index": 5256,
+          "facta_text_index": 5256,
+          "facta_text_index_data": 76,
+          "facta_text_index_idx": 47,
+          "facta_text_index_content": 5256,
+          "facta_text_index_docsize": 5256,
+          "facta_text_index_config": 1,
+          "facta_standoff_index": 0,
+          "facta_coverage_index": 5256,
+          "facta_blob_ref_index": 0
+        }
+      },
+      "preCheckpointBytes": {
+        "legacy": 14694269,
+        "facta": 123878104
+      },
+      "factaAllocation": [
+        {
+          "name": "facta_receipt",
+          "bytes": 15593472
+        },
+        {
+          "name": "facta_record",
+          "bytes": 10530816
+        },
+        {
+          "name": "facta_incidence_index",
+          "bytes": 7770112
+        },
+        {
+          "name": "facta_incidence_inverse",
+          "bytes": 7340032
+        },
+        {
+          "name": "facta_incidence_role",
+          "bytes": 7266304
+        },
+        {
+          "name": "facta_incidence_forward",
+          "bytes": 5128192
+        },
+        {
+          "name": "sqlite_autoindex_facta_incidence_index_1",
+          "bytes": 4657152
+        },
+        {
+          "name": "facta_node_index",
+          "bytes": 1429504
+        },
+        {
+          "name": "facta_node_by_label",
+          "bytes": 1015808
+        },
+        {
+          "name": "facta_value_exact",
+          "bytes": 987136
+        },
+        {
+          "name": "facta_value_index",
+          "bytes": 901120
+        },
+        {
+          "name": "facta_text_index_content",
+          "bytes": 897024
+        },
+        {
+          "name": "facta_node_by_type",
+          "bytes": 872448
+        },
+        {
+          "name": "facta_node_by_kind",
+          "bytes": 864256
+        },
+        {
+          "name": "facta_value_order",
+          "bytes": 839680
+        },
+        {
+          "name": "facta_value_integer",
+          "bytes": 839680
+        },
+        {
+          "name": "facta_value_float",
+          "bytes": 839680
+        },
+        {
+          "name": "facta_node_by_owner_scope",
+          "bytes": 835584
+        },
+        {
+          "name": "facta_coverage_index",
+          "bytes": 811008
+        },
+        {
+          "name": "facta_coverage_by_state",
+          "bytes": 802816
+        },
+        {
+          "name": "sqlite_autoindex_facta_value_index_1",
+          "bytes": 798720
+        },
+        {
+          "name": "sqlite_autoindex_facta_coverage_index_1",
+          "bytes": 770048
+        },
+        {
+          "name": "sqlite_autoindex_facta_record_1",
+          "bytes": 745472
+        },
+        {
+          "name": "sqlite_autoindex_facta_node_index_1",
+          "bytes": 745472
+        },
+        {
+          "name": "facta_node_by_owner",
+          "bytes": 389120
+        },
+        {
+          "name": "facta_text_index_data",
+          "bytes": 299008
+        },
+        {
+          "name": "facta_text_index_docsize",
+          "bytes": 69632
+        },
+        {
+          "name": "sqlite_schema",
+          "bytes": 16384
+        },
+        {
+          "name": "sqlite_autoindex_facta_standoff_index_1",
+          "bytes": 4096
+        },
+        {
+          "name": "sqlite_autoindex_facta_receipt_1",
+          "bytes": 4096
+        },
+        {
+          "name": "sqlite_autoindex_facta_meta_1",
+          "bytes": 4096
+        },
+        {
+          "name": "sqlite_autoindex_facta_blob_ref_index_1",
+          "bytes": 4096
+        },
+        {
+          "name": "sqlite_autoindex_facta_blob_1",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_text_index_idx",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_text_index_config",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_standoff_start",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_standoff_index",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_standoff_header",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_standoff_end",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_meta",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_blob_ref_inverse",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_blob_ref_index",
+          "bytes": 4096
+        },
+        {
+          "name": "facta_blob",
+          "bytes": 4096
+        }
+      ],
+      "claimCount": 5000,
+      "entityCount": 256,
+      "establishmentMs": {
+        "legacy": 68.77912499999996,
+        "facta": 2.869000000000028
+      },
+      "bulkFixtureMs": {
+        "legacyRawSql": 1381.610666,
+        "factaOwnerLedger": 2838.5053749999997
+      },
+      "reopenMs": {
+        "legacy": 67.73825000000033,
+        "facta": 0.5884579999992638
+      },
+      "bytes": {
+        "legacy": 14422053,
+        "facta": 75612136
+      },
+      "comparisons": {
+        "Entity inverse 8": {
+          "legacy": {
+            "samples": [
+              0.6204999999999927,
+              0.47162500000013097,
+              0.44929099999990285,
+              0.4390829999993002,
+              0.4977500000004511,
+              0.4313750000001164,
+              0.4880830000001879,
+              0.5180839999993623,
+              0.8135000000002037,
+              0.7192500000001019,
+              0.5067499999995562,
+              0.4423749999996289,
+              0.6357920000000377,
+              0.4453749999993306,
+              0.4310829999994894,
+              0.41779200000019046,
+              0.4137080000000424,
+              0.40837500000088767,
+              0.4084999999995489,
+              0.40016600000035396,
+              0.4078330000002097,
+              0.40483300000050804,
+              0.3990829999993366,
+              0.3998329999994894,
+              0.503458000000137
+            ],
+            "coldFirstMs": 1.727083999999195,
+            "minMs": 0.3990829999993366,
+            "medianMs": 0.4423749999996289,
+            "p95Ms": 0.7192500000001019,
+            "maxMs": 0.8135000000002037,
+            "repetitions": 25,
+            "rows": 8,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000017",
+              "20000000-0000-4000-8000-000000000205",
+              "20000000-0000-4000-8000-000000000222",
+              "20000000-0000-4000-8000-000000000239",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000273",
+              "20000000-0000-4000-8000-000000000461"
+            ]
+          },
+          "facta": {
+            "samples": [
+              0.37212499999986903,
+              0.4747090000000753,
+              0.2547920000006343,
+              0.2211250000000291,
+              0.2169579999999769,
+              0.20725000000038563,
+              0.20545799999945302,
+              0.20770900000024994,
+              0.20995899999979883,
+              0.20562499999959982,
+              0.20499999999992724,
+              0.2507500000001528,
+              0.21358300000065356,
+              0.2022500000002765,
+              0.19991599999957543,
+              0.201666999999361,
+              0.19995800000015151,
+              0.1992919999993319,
+              0.19995800000015151,
+              0.2003340000001117,
+              0.20079200000054698,
+              0.20004100000005565,
+              0.20504199999959383,
+              0.20908299999973678,
+              0.20591700000022684
+            ],
+            "coldFirstMs": 1.1770830000004935,
+            "minMs": 0.1992919999993319,
+            "medianMs": 0.20562499999959982,
+            "p95Ms": 0.37212499999986903,
+            "maxMs": 0.4747090000000753,
+            "repetitions": 25,
+            "rows": 8,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000017",
+              "20000000-0000-4000-8000-000000000205",
+              "20000000-0000-4000-8000-000000000222",
+              "20000000-0000-4000-8000-000000000239",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000273",
+              "20000000-0000-4000-8000-000000000461"
+            ]
+          }
+        },
+        "Conjunction 2": {
+          "legacy": {
+            "samples": [
+              0.4828749999996944,
+              0.4461250000003929,
+              0.45450000000073487,
+              0.44195899999976973,
+              0.43583399999988615,
+              0.4390419999999722,
+              0.43683300000066083,
+              0.4362090000004173,
+              0.4349999999994907,
+              0.42704199999934644,
+              0.4756250000000364,
+              0.41512500000044383,
+              0.39804199999980483,
+              0.40633400000024267,
+              0.4110000000000582,
+              0.42541699999947014,
+              0.45024999999986903,
+              0.5615000000007058,
+              0.6232920000002196,
+              0.5024169999996957,
+              0.44679100000030303,
+              0.44233299999996234,
+              0.4523750000007567,
+              0.4600829999999405,
+              0.44187499999952706
+            ],
+            "coldFirstMs": 0.7875830000002679,
+            "minMs": 0.39804199999980483,
+            "medianMs": 0.44195899999976973,
+            "p95Ms": 0.5615000000007058,
+            "maxMs": 0.6232920000002196,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000512",
+              "20000000-0000-4000-8000-000000000768",
+              "20000000-0000-4000-8000-000000001024",
+              "20000000-0000-4000-8000-000000001280",
+              "20000000-0000-4000-8000-000000001536",
+              "20000000-0000-4000-8000-000000001792",
+              "20000000-0000-4000-8000-000000002048",
+              "20000000-0000-4000-8000-000000002304",
+              "20000000-0000-4000-8000-000000002560",
+              "20000000-0000-4000-8000-000000002816"
+            ]
+          },
+          "facta": {
+            "samples": [
+              0.32583299999987503,
+              0.3005829999992784,
+              0.29162499999983993,
+              1.0272919999997612,
+              0.3829999999998108,
+              0.32774999999946886,
+              0.30158399999982066,
+              0.29358400000000984,
+              0.28804200000013225,
+              0.2861249999996289,
+              0.2797500000006039,
+              0.27762499999971624,
+              0.2719999999999345,
+              0.2732080000005226,
+              0.2743749999999636,
+              0.2804579999992711,
+              0.27524999999968713,
+              0.26691699999992125,
+              0.2663329999995767,
+              0.26891599999999016,
+              0.2717499999998836,
+              0.2718750000003638,
+              0.27208299999983865,
+              0.2724999999991269,
+              0.2703750000000582
+            ],
+            "coldFirstMs": 0.6189589999994496,
+            "minMs": 0.2663329999995767,
+            "medianMs": 0.27762499999971624,
+            "p95Ms": 0.3829999999998108,
+            "maxMs": 1.0272919999997612,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000512",
+              "20000000-0000-4000-8000-000000000768",
+              "20000000-0000-4000-8000-000000001024",
+              "20000000-0000-4000-8000-000000001280",
+              "20000000-0000-4000-8000-000000001536",
+              "20000000-0000-4000-8000-000000001792",
+              "20000000-0000-4000-8000-000000002048",
+              "20000000-0000-4000-8000-000000002304",
+              "20000000-0000-4000-8000-000000002560",
+              "20000000-0000-4000-8000-000000002816"
+            ]
+          }
+        },
+        "Conjunction 3": {
+          "legacy": {
+            "samples": [
+              0.46733299999959854,
+              0.426499999999578,
+              0.41970799999944575,
+              0.4237910000001648,
+              0.40108299999974406,
+              0.4129579999998896,
+              0.4070830000000569,
+              0.48370799999975134,
+              0.6637909999999465,
+              0.5180840000002718,
+              0.4489579999999478,
+              0.47254099999918253,
+              0.4437079999997877,
+              0.423624999999447,
+              0.39724999999998545,
+              0.4187080000001515,
+              0.3974160000007032,
+              0.3915839999999662,
+              0.3983749999997599,
+              0.39220899999963876,
+              0.3946249999999054,
+              0.3983749999997599,
+              0.39383400000042457,
+              0.4025840000003882,
+              0.39804199999980483
+            ],
+            "coldFirstMs": 0.7147500000000946,
+            "minMs": 0.3915839999999662,
+            "medianMs": 0.4129579999998896,
+            "p95Ms": 0.5180840000002718,
+            "maxMs": 0.6637909999999465,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000512",
+              "20000000-0000-4000-8000-000000000768",
+              "20000000-0000-4000-8000-000000001024",
+              "20000000-0000-4000-8000-000000001280",
+              "20000000-0000-4000-8000-000000001536",
+              "20000000-0000-4000-8000-000000001792",
+              "20000000-0000-4000-8000-000000002048",
+              "20000000-0000-4000-8000-000000002304",
+              "20000000-0000-4000-8000-000000002560",
+              "20000000-0000-4000-8000-000000002816"
+            ]
+          },
+          "facta": {
+            "samples": [
+              0.31258299999990413,
+              0.302082999999584,
+              0.291667000000416,
+              0.2894589999996242,
+              0.2874579999997877,
+              0.292833000000428,
+              0.3046669999994265,
+              0.28833299999951123,
+              0.2876249999999345,
+              0.2834579999998823,
+              0.28504199999952107,
+              0.2837920000001759,
+              0.2827500000003056,
+              0.2831660000001648,
+              0.2847910000000411,
+              0.285874999999578,
+              0.28725000000031287,
+              0.28862500000013824,
+              0.2864999999992506,
+              0.2830000000003565,
+              0.28474999999980355,
+              0.2830840000005992,
+              0.28716699999949924,
+              0.28491699999995035,
+              0.28337499999997817
+            ],
+            "coldFirstMs": 0.4493750000001455,
+            "minMs": 0.2827500000003056,
+            "medianMs": 0.2864999999992506,
+            "p95Ms": 0.3046669999994265,
+            "maxMs": 0.31258299999990413,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000512",
+              "20000000-0000-4000-8000-000000000768",
+              "20000000-0000-4000-8000-000000001024",
+              "20000000-0000-4000-8000-000000001280",
+              "20000000-0000-4000-8000-000000001536",
+              "20000000-0000-4000-8000-000000001792",
+              "20000000-0000-4000-8000-000000002048",
+              "20000000-0000-4000-8000-000000002304",
+              "20000000-0000-4000-8000-000000002560",
+              "20000000-0000-4000-8000-000000002816"
+            ]
+          }
+        },
+        "Conjunction 5": {
+          "legacy": {
+            "samples": [
+              0.4562079999996058,
+              0.4741249999997308,
+              0.5714159999997719,
+              0.5069579999999405,
+              0.4632080000001224,
+              0.4449580000000424,
+              0.4358750000001237,
+              0.44545800000014424,
+              0.4428750000006403,
+              0.44941599999947357,
+              0.4492500000005748,
+              0.446458999999777,
+              0.4434160000000702,
+              0.444166000000223,
+              0.4416670000000522,
+              0.44104200000037963,
+              0.4983329999995476,
+              0.48937500000010914,
+              0.4708330000003116,
+              0.4414999999999054,
+              0.43604099999993196,
+              0.4373750000004293,
+              0.4364999999997963,
+              0.43804200000067794,
+              0.43191699999988487
+            ],
+            "coldFirstMs": 0.5345409999999902,
+            "minMs": 0.43191699999988487,
+            "medianMs": 0.4449580000000424,
+            "p95Ms": 0.5069579999999405,
+            "maxMs": 0.5714159999997719,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000512",
+              "20000000-0000-4000-8000-000000000768",
+              "20000000-0000-4000-8000-000000001024",
+              "20000000-0000-4000-8000-000000001280",
+              "20000000-0000-4000-8000-000000001536",
+              "20000000-0000-4000-8000-000000001792",
+              "20000000-0000-4000-8000-000000002048",
+              "20000000-0000-4000-8000-000000002304",
+              "20000000-0000-4000-8000-000000002560",
+              "20000000-0000-4000-8000-000000002816"
+            ]
+          },
+          "facta": {
+            "samples": [
+              0.34737500000028376,
+              0.33354200000030687,
+              0.3257919999996375,
+              0.3226670000003651,
+              0.32283300000017334,
+              0.32062500000029104,
+              0.31983299999956216,
+              0.3219170000002123,
+              0.32212500000059663,
+              0.31808300000011513,
+              0.3169579999994312,
+              0.31866700000045967,
+              0.3156669999998485,
+              0.33145799999965675,
+              0.3228340000005119,
+              0.3160410000000411,
+              0.31604199999947014,
+              1.109415999999328,
+              0.48583400000006804,
+              0.4307090000002063,
+              0.3887089999998352,
+              0.3587090000000899,
+              0.35570800000004965,
+              0.3468329999996058,
+              0.33950000000004366
+            ],
+            "coldFirstMs": 0.5044589999997697,
+            "minMs": 0.3156669999998485,
+            "medianMs": 0.3228340000005119,
+            "p95Ms": 0.48583400000006804,
+            "maxMs": 1.109415999999328,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000256",
+              "20000000-0000-4000-8000-000000000512",
+              "20000000-0000-4000-8000-000000000768",
+              "20000000-0000-4000-8000-000000001024",
+              "20000000-0000-4000-8000-000000001280",
+              "20000000-0000-4000-8000-000000001536",
+              "20000000-0000-4000-8000-000000001792",
+              "20000000-0000-4000-8000-000000002048",
+              "20000000-0000-4000-8000-000000002304",
+              "20000000-0000-4000-8000-000000002560",
+              "20000000-0000-4000-8000-000000002816"
+            ]
+          }
+        },
+        "Literal expression": {
+          "legacy": {
+            "samples": [
+              1.0998749999998836,
+              1.0459579999997004,
+              1.020542000000205,
+              1.0276250000006257,
+              1.0362080000004426,
+              1.0019579999998314,
+              0.9897089999994932,
+              1.0698750000001382,
+              1.0930419999995138,
+              1.0520409999999174,
+              1.1685830000005808,
+              1.0877499999996871,
+              1.0275830000000497,
+              1.0087499999999636,
+              1.0071249999991778,
+              1.0047500000000582,
+              1.0091659999998228,
+              1.0008749999997235,
+              1.0056670000003578,
+              1.078125,
+              1.0911669999995866,
+              1.0788750000001528,
+              1.0434999999997672,
+              1.0885410000000775,
+              1.1317920000001322
+            ],
+            "coldFirstMs": 1.7999999999992724,
+            "minMs": 0.9897089999994932,
+            "medianMs": 1.0434999999997672,
+            "p95Ms": 1.1317920000001322,
+            "maxMs": 1.1685830000005808,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000001",
+              "20000000-0000-4000-8000-000000000002",
+              "20000000-0000-4000-8000-000000000003",
+              "20000000-0000-4000-8000-000000000004",
+              "20000000-0000-4000-8000-000000000005",
+              "20000000-0000-4000-8000-000000000006",
+              "20000000-0000-4000-8000-000000000007",
+              "20000000-0000-4000-8000-000000000008",
+              "20000000-0000-4000-8000-000000000009",
+              "20000000-0000-4000-8000-000000000010",
+              "20000000-0000-4000-8000-000000000011"
+            ]
+          },
+          "facta": {
+            "samples": [
+              0.2976250000001528,
+              0.293083999999908,
+              0.3615410000002157,
+              0.3696250000002692,
+              0.3124580000003334,
+              0.317707999999584,
+              0.2894169999999576,
+              0.2805840000000899,
+              0.2762080000002243,
+              0.26995800000076997,
+              0.2654999999995198,
+              0.26987499999995634,
+              0.26541700000052515,
+              0.26441699999941193,
+              0.2641670000002705,
+              0.2581659999996191,
+              0.26537499999994907,
+              0.2614579999999478,
+              0.25858400000015536,
+              0.26658299999962765,
+              0.2584999999999127,
+              0.2572920000002341,
+              0.2590829999999187,
+              0.26166599999942264,
+              0.25737500000013824
+            ],
+            "coldFirstMs": 0.4956670000001395,
+            "minMs": 0.2572920000002341,
+            "medianMs": 0.2654999999995198,
+            "p95Ms": 0.3615410000002157,
+            "maxMs": 0.3696250000002692,
+            "repetitions": 25,
+            "rows": 12,
+            "ids": [
+              "20000000-0000-4000-8000-000000000000",
+              "20000000-0000-4000-8000-000000000001",
+              "20000000-0000-4000-8000-000000000002",
+              "20000000-0000-4000-8000-000000000003",
+              "20000000-0000-4000-8000-000000000004",
+              "20000000-0000-4000-8000-000000000005",
+              "20000000-0000-4000-8000-000000000006",
+              "20000000-0000-4000-8000-000000000007",
+              "20000000-0000-4000-8000-000000000008",
+              "20000000-0000-4000-8000-000000000009",
+              "20000000-0000-4000-8000-000000000010",
+              "20000000-0000-4000-8000-000000000011"
+            ]
+          }
+        }
+      },
+      "scopedUpdateMs": {
+        "legacy": [
+          2.3609999999998763,
+          0.7784999999994398,
+          0.9138339999999516,
+          0.7078750000000582,
+          1.0683329999992566,
+          0.7010000000000218,
+          0.7541670000000522,
+          1.0453330000000278,
+          1.4165419999999358,
+          0.9424579999995331
+        ],
+        "facta": [
+          2.412083000000166,
+          1.204541000000063,
+          1.8648339999999735,
+          3.1300839999994423,
+          3.676416999999674,
+          6.579749999999876,
+          2.1317079999998896,
+          1.5536670000001322,
+          1.7637910000003103,
+          3.6820830000006026
+        ]
+      },
+      "plans": {
+        "legacyRepresentative": [
+          "SEARCH c USING INDEX sqlite_autoindex_Claim_1 (guid=?)",
+          "LIST SUBQUERY 1",
+          "SEARCH ClaimParticipant USING COVERING INDEX IX_ClaimParticipant_Role (role=? AND entityGuid=?)",
+          "CREATE BLOOM FILTER",
+          "LIST SUBQUERY 2",
+          "SEARCH ClaimParticipant USING COVERING INDEX IX_ClaimParticipant_Role (role=? AND entityGuid=?)",
+          "CREATE BLOOM FILTER",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "factaActual": [
+          "SEARCH n0 USING INDEX sqlite_autoindex_facta_node_index_1 (record_key=?)",
+          "LIST SUBQUERY 1",
+          "SEARCH i USING COVERING INDEX facta_incidence_role (family=? AND role_key=? AND target_key=?)",
+          "CREATE BLOOM FILTER",
+          "LIST SUBQUERY 2",
+          "SEARCH i USING COVERING INDEX facta_incidence_role (family=? AND role_key=? AND target_key=?)",
+          "CREATE BLOOM FILTER"
+        ]
+      },
+      "factaOnlyFts": {
+        "samples": [
+          5.74370799999997,
+          5.669125000000349,
+          5.503375000000233,
+          5.6119589999998425,
+          5.933915999999954,
+          5.413250000000517,
+          5.737583000000086,
+          5.627540999999837,
+          5.706709000000046,
+          5.764291999999841,
+          5.538125000000036,
+          5.5503749999998035,
+          5.700708000000304,
+          5.526290999999219,
+          5.42541700000038,
+          5.806542000000263,
+          5.608583000000181,
+          5.4337500000001455,
+          6.023250000000189,
+          5.642124999999396,
+          5.560875000000124,
+          6.020207999999911,
+          5.539708000000246,
+          5.280542000000423,
+          5.289999999999964
+        ],
+        "coldFirstMs": 6.367624999999862,
+        "minMs": 5.280542000000423,
+        "medianMs": 5.6119589999998425,
+        "p95Ms": 6.020207999999911,
+        "maxMs": 6.023250000000189,
+        "repetitions": 25,
+        "rows": 12,
+        "ids": [
+          "20000000-0000-4000-8000-000000000000",
+          "20000000-0000-4000-8000-000000000001",
+          "20000000-0000-4000-8000-000000000002",
+          "20000000-0000-4000-8000-000000000003",
+          "20000000-0000-4000-8000-000000000004",
+          "20000000-0000-4000-8000-000000000005",
+          "20000000-0000-4000-8000-000000000006",
+          "20000000-0000-4000-8000-000000000007",
+          "20000000-0000-4000-8000-000000000008",
+          "20000000-0000-4000-8000-000000000009",
+          "20000000-0000-4000-8000-000000000010",
+          "20000000-0000-4000-8000-000000000011"
+        ]
+      },
+      "factaRebuildMs": 1583.1806660000002,
+      "factaSeedMetrics": {
+        "canonicalReads": 25027,
+        "canonicalWrites": 5257,
+        "canonicalBytesWritten": 8903718,
+        "requiredRows": 35513,
+        "ftsRows": 5256,
+        "commits": 27,
+        "codecMs": 822.3818240000468,
+        "projectionMs": 242.12990600001535
+      },
+      "factaReadUpdateRebuildMetrics": {
+        "canonicalReads": 10556,
+        "canonicalWrites": 10,
+        "canonicalBytesWritten": 17200,
+        "requiredRows": 35583,
+        "ftsRows": 5266,
+        "commits": 10,
+        "codecMs": 680.5521019999996,
+        "projectionMs": 1.8212919999996302
+      },
+      "rssBytes": 283213824
+    }
+  ],
+  "native": [],
+  "limits": [
+    "Legacy fixture bulk SQL has no per-record receipt/attribution; compare bulk generation separately, not as equivalent authoring throughput.",
+    "Recorded numeric profile is unavailable in legacy semantic query; Facta numeric/range are qualified headless, timing not equivalent.",
+    "Full-text Claim FTS is new Facta profile; legacy literal inquiry compared separately.",
+    "25,000 here refers to role incidences. Native 25,000-mark corpus measured by native-reference-benchmark.mjs; no million-scale probe.",
+    "Facta rebuild is full derived rebuild; legacy schema has no equivalent unified projection rebuild. No claimed comparison.",
+    "Measurements are single-machine disposable fixtures; warm distributions and first read after owner reopen, OS disk cache not purged."
+  ]
+}

@@ -1,0 +1,36 @@
+(node:97626) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:97627) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: W01–03, W06: exact records, five Statement kinds, typed inquiry, datasets and new registration, sole-store reopen
+ok 1 - W01–03, W06: exact records, five Statement kinds, typed inquiry, datasets and new registration, sole-store reopen
+  ---
+  duration_ms: 57.440583
+  ...
+# {"recordCount":32,"page":{"candidatePages":1,"nodeBatches":1,"incidenceBatches":1},"plan":["SEARCH n0 USING COVERING INDEX facta_node_by_kind (record_kind=? AND statement_kind=? AND state=? AND record_key=?)","LIST SUBQUERY 1","SEARCH t USING COVERING INDEX sqlite_autoindex_facta_address_token_1 (token=?)","SEARCH i USING COVERING INDEX facta_compact_role (family=? AND role_key=? AND target_id=?)","SEARCH r USING INTEGER PRIMARY KEY (rowid=?)","CREATE BLOOM FILTER","CORRELATED SCALAR SUBQUERY 2","SEARCH v USING INDEX sqlite_autoindex_facta_value_index_1 (record_key=? AND value_key=?)"],"files":["facta.db","facta.db-shm","facta.db-wal"]}
+# Subtest: W04–05: real native owner, manual Save, overlap, reference binding and independent enrichment; required/secondary failures and receipt
+ok 2 - W04–05: real native owner, manual Save, overlap, reference binding and independent enrichment; required/secondary failures and receipt
+  ---
+  duration_ms: 100.394333
+  ...
+# {"nativeOwner":"65c3f755-a51e-4374-b420-75386360680b","remainingMarks":1,"canonicalRecords":36,"files":["facta.db","facta.db-shm","facta.db-wal"],"work":{"canonicalReads":188,"canonicalWrites":60,"canonicalBytesWritten":67068,"requiredRows":270,"ftsRows":16,"commits":13,"codecMs":18.79491900000005,"projectionMs":1.5117860000001997,"packMs":3.257245000000239,"unpackMs":3.7193239999998013,"receiptMs":1.3010399999999436,"reservationMs":17.97633499999978,"secondaryMs":2.252164999999991,"dictionaryAdds":69,"dictionaryLookups":190,"encodedRecordBytes":27372,"encodedReceiptBytes":15342,"nativeLast":{"inputBytes":1677,"visitedRecords":0,"capturedRecords":8,"changedRecords":8,"parseMs":0.11899999999997135,"ownerReadMs":0.012165999999979249,"splitMs":0.053999999999973625,"reconstructMs":0.03462500000000546,"compareMs":0.012084000000015749,"admissionMs":0.1143329999999878,"commitMs":3.2855409999999665,"totalMs":3.518624999999986}}}
+# Subtest: W07: actual existing SDK bridge Entity/Claim/Relationship admission and exact reads
+ok 3 - W07: actual existing SDK bridge Entity/Claim/Relationship admission and exact reads
+  ---
+  duration_ms: 11.9715
+  ...
+# Subtest: Parser canonical exact values and legacy directory refusal
+ok 4 - Parser canonical exact values and legacy directory refusal
+  ---
+  duration_ms: 0.818042
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 446.568084

@@ -1,0 +1,20 @@
+(node:97836) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+       40.55 real        19.20 user         5.87 sys
+           426950656  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              110783  page reclaims
+                 870  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   0  signals received
+              174481  voluntary context switches
+               84142  involuntary context switches
+        256538956643  instructions retired
+         75171209267  cycles elapsed
+           440172016  peak memory footprint

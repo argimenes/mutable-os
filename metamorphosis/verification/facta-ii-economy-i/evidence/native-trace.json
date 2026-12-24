@@ -1,0 +1,1186 @@
+{
+  "profile": "trace",
+  "runs": [
+    {
+      "shape": {
+        "scalars": 4096,
+        "blocks": 1,
+        "marks": 0,
+        "samples": 5
+      },
+      "seed": 12345,
+      "textUtf16": 4152,
+      "textUtf8": 4734,
+      "initialMs": 8.710082999999997,
+      "initialTrace": {
+        "bytes": 5547,
+        "ms": 3.7222919999999817,
+        "phase": {
+          "inputBytes": 5547,
+          "visitedRecords": 0,
+          "capturedRecords": 4,
+          "changedRecords": 4,
+          "parseMs": 0.25470900000004804,
+          "ownerReadMs": 0.07508300000000645,
+          "splitMs": 0.30254200000001674,
+          "reconstructMs": 0.2453750000000241,
+          "compareMs": 0.019708000000036918,
+          "admissionMs": 0.12924999999995634,
+          "commitMs": 2.6597909999999843,
+          "totalMs": 3.579250000000002
+        }
+      },
+      "edits": {
+        "samples": [
+          1.0734170000000063,
+          0.180041000000017,
+          0.11829099999999926,
+          0.10166700000002038,
+          0.5050840000000107
+        ],
+        "count": 5,
+        "min": 0.10166700000002038,
+        "median": 0.180041000000017,
+        "p95": 1.0734170000000063,
+        "max": 1.0734170000000063
+      },
+      "saves": {
+        "samples": [
+          5.7646669999999745,
+          5.233666000000028,
+          3.2295420000000377,
+          3.749582999999973,
+          3.081542000000013
+        ],
+        "count": 5,
+        "min": 3.081542000000013,
+        "median": 3.749582999999973,
+        "p95": 5.7646669999999745,
+        "max": 5.7646669999999745
+      },
+      "syncSaveEntry": {
+        "samples": [
+          0.08045800000002146,
+          0.08891599999998334,
+          0.08408400000001848,
+          0.2272909999999797,
+          0.09954199999998536
+        ],
+        "count": 5,
+        "min": 0.08045800000002146,
+        "median": 0.08891599999998334,
+        "p95": 0.2272909999999797,
+        "max": 0.2272909999999797
+      },
+      "storageMs": {
+        "samples": [
+          5.659041000000002,
+          5.1229999999999905,
+          3.1297500000000014,
+          3.4990829999999846,
+          2.9638329999999655
+        ],
+        "count": 5,
+        "min": 2.9638329999999655,
+        "median": 3.4990829999999846,
+        "p95": 5.659041000000002,
+        "max": 5.659041000000002
+      },
+      "traces": [
+        {
+          "storage": {
+            "bytes": 5547,
+            "ms": 5.659041000000002,
+            "phase": {
+              "inputBytes": 5547,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 0.25583299999999554,
+              "ownerReadMs": 1.961749999999995,
+              "splitMs": 0.1510409999999638,
+              "reconstructMs": 0.04970799999995279,
+              "compareMs": 0.3065000000000282,
+              "admissionMs": 0.3305829999999901,
+              "commitMs": 2.897041999999999,
+              "totalMs": 5.625249999999994
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 7157,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 2.710375000000056,
+            "projectionMs": 0.05658299999998917,
+            "packMs": 0.001707999999950971,
+            "unpackMs": 0.019043000000067423,
+            "receiptMs": 0.056040999999993346,
+            "reservationMs": 2.1453329999999937,
+            "secondaryMs": 0.3539169999999672,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 7157,
+            "encodedReceiptBytes": 9354
+          },
+          "files": {
+            "facta.db": 192512,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 515032
+          }
+        },
+        {
+          "storage": {
+            "bytes": 5547,
+            "ms": 5.1229999999999905,
+            "phase": {
+              "inputBytes": 5547,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 0.23308399999996254,
+              "ownerReadMs": 1.1232499999999845,
+              "splitMs": 0.0993750000000091,
+              "reconstructMs": 0.041917000000012195,
+              "compareMs": 0.5806249999999977,
+              "admissionMs": 0.5547909999999661,
+              "commitMs": 3.0032079999999723,
+              "totalMs": 5.085291999999981
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 7157,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 1.568125000000009,
+            "projectionMs": 0.039707999999961885,
+            "packMs": 0.001125000000001819,
+            "unpackMs": 0.01691699999997809,
+            "receiptMs": 0.05841699999996308,
+            "reservationMs": 2.2886250000000246,
+            "secondaryMs": 0.34491700000000947,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 7157,
+            "encodedReceiptBytes": 9354
+          },
+          "files": {
+            "facta.db": 192512,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 679832
+          }
+        },
+        {
+          "storage": {
+            "bytes": 5547,
+            "ms": 3.1297500000000014,
+            "phase": {
+              "inputBytes": 5547,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 0.19762500000001637,
+              "ownerReadMs": 0.7168749999999591,
+              "splitMs": 0.07395800000000463,
+              "reconstructMs": 0.040083999999978914,
+              "compareMs": 0.17195800000001782,
+              "admissionMs": 0.23475000000001955,
+              "commitMs": 1.8906670000000076,
+              "totalMs": 3.094167000000027
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 7157,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 1.031248000000005,
+            "projectionMs": 0.03512499999993679,
+            "packMs": 0.00100000000009004,
+            "unpackMs": 0.016248000000075535,
+            "receiptMs": 0.042665999999996984,
+            "reservationMs": 1.3272499999999923,
+            "secondaryMs": 0.3167500000000132,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 7157,
+            "encodedReceiptBytes": 9354
+          },
+          "files": {
+            "facta.db": 192512,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 848752
+          }
+        },
+        {
+          "storage": {
+            "bytes": 5547,
+            "ms": 3.4990829999999846,
+            "phase": {
+              "inputBytes": 5547,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 0.11704200000002629,
+              "ownerReadMs": 0.681459000000018,
+              "splitMs": 0.26304199999998445,
+              "reconstructMs": 0.04083399999996118,
+              "compareMs": 0.15079199999996717,
+              "admissionMs": 0.12654200000002902,
+              "commitMs": 2.1927500000000464,
+              "totalMs": 3.4500830000000065
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 7157,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 1.3681649999999195,
+            "projectionMs": 0.03474900000003345,
+            "packMs": 0.0009159999999042157,
+            "unpackMs": 0.017001999999990858,
+            "receiptMs": 0.044375000000002274,
+            "reservationMs": 1.5941660000000297,
+            "secondaryMs": 0.3725000000000023,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 7157,
+            "encodedReceiptBytes": 9354
+          },
+          "files": {
+            "facta.db": 192512,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 1013552
+          }
+        },
+        {
+          "storage": {
+            "bytes": 5547,
+            "ms": 2.9638329999999655,
+            "phase": {
+              "inputBytes": 5547,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 0.12145800000001827,
+              "ownerReadMs": 0.6876669999999763,
+              "splitMs": 0.07566700000000992,
+              "reconstructMs": 0.03658300000000736,
+              "compareMs": 0.1472919999999931,
+              "admissionMs": 0.12374999999997272,
+              "commitMs": 1.7339580000000296,
+              "totalMs": 2.806041999999991
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 7157,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 0.9951670000000377,
+            "projectionMs": 0.03808400000002621,
+            "packMs": 0.001082999999994172,
+            "unpackMs": 0.016126000000156182,
+            "receiptMs": 0.051415999999960604,
+            "reservationMs": 1.1825830000000224,
+            "secondaryMs": 0.3297089999999798,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 7157,
+            "encodedReceiptBytes": 9354
+          },
+          "files": {
+            "facta.db": 192512,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 1182472
+          }
+        }
+      ],
+      "reopens": {
+        "samples": [
+          8.383208000000025,
+          8.491624999999999,
+          8.531458999999984
+        ],
+        "count": 3,
+        "min": 8.383208000000025,
+        "median": 8.491624999999999,
+        "p95": 8.531458999999984,
+        "max": 8.531458999999984
+      },
+      "liveInventory": {
+        "facta.db": 192512,
+        "facta.db-shm": 32768,
+        "facta.db-wal": 1182472
+      },
+      "liveBytes": 1407752,
+      "stableBytes": 364544,
+      "layout": {
+        "pageSize": 4096,
+        "pages": 81,
+        "freePages": 0,
+        "allocations": [
+          {
+            "name": "facta_receipt",
+            "bytes": 73728,
+            "payload": 64238
+          },
+          {
+            "name": "facta_text_index_data",
+            "bytes": 53248,
+            "payload": 29288
+          },
+          {
+            "name": "facta_record",
+            "bytes": 20480,
+            "payload": 11647
+          },
+          {
+            "name": "sqlite_schema",
+            "bytes": 16384,
+            "payload": 8645
+          },
+          {
+            "name": "facta_text_index_content",
+            "bytes": 8192,
+            "payload": 4992
+          },
+          {
+            "name": "sqlite_autoindex_facta_value_index_1",
+            "bytes": 4096,
+            "payload": 541
+          },
+          {
+            "name": "sqlite_autoindex_facta_standoff_index_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_facta_record_1",
+            "bytes": 4096,
+            "payload": 744
+          },
+          {
+            "name": "sqlite_autoindex_facta_receipt_1",
+            "bytes": 4096,
+            "payload": 319
+          },
+          {
+            "name": "sqlite_autoindex_facta_node_index_1",
+            "bytes": 4096,
+            "payload": 744
+          },
+          {
+            "name": "sqlite_autoindex_facta_meta_1",
+            "bytes": 4096,
+            "payload": 39
+          },
+          {
+            "name": "sqlite_autoindex_facta_incidence_index_1",
+            "bytes": 4096,
+            "payload": 406
+          },
+          {
+            "name": "sqlite_autoindex_facta_coverage_index_1",
+            "bytes": 4096,
+            "payload": 238
+          },
+          {
+            "name": "sqlite_autoindex_facta_blob_ref_index_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_facta_blob_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_value_order",
+            "bytes": 4096,
+            "payload": 574
+          },
+          {
+            "name": "facta_value_integer",
+            "bytes": 4096,
+            "payload": 574
+          },
+          {
+            "name": "facta_value_index",
+            "bytes": 4096,
+            "payload": 671
+          },
+          {
+            "name": "facta_value_float",
+            "bytes": 4096,
+            "payload": 574
+          },
+          {
+            "name": "facta_value_exact",
+            "bytes": 4096,
+            "payload": 632
+          },
+          {
+            "name": "facta_text_index_idx",
+            "bytes": 4096,
+            "payload": 94
+          },
+          {
+            "name": "facta_text_index_docsize",
+            "bytes": 4096,
+            "payload": 14
+          },
+          {
+            "name": "facta_text_index_config",
+            "bytes": 4096,
+            "payload": 11
+          },
+          {
+            "name": "facta_standoff_start",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_index",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_header",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_end",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_node_index",
+            "bytes": 4096,
+            "payload": 1316
+          },
+          {
+            "name": "facta_node_by_type",
+            "bytes": 4096,
+            "payload": 775
+          },
+          {
+            "name": "facta_node_by_owner_scope",
+            "bytes": 4096,
+            "payload": 1007
+          },
+          {
+            "name": "facta_node_by_owner",
+            "bytes": 4096,
+            "payload": 404
+          },
+          {
+            "name": "facta_node_by_label",
+            "bytes": 4096,
+            "payload": 853
+          },
+          {
+            "name": "facta_node_by_kind",
+            "bytes": 4096,
+            "payload": 863
+          },
+          {
+            "name": "facta_meta",
+            "bytes": 4096,
+            "payload": 43
+          },
+          {
+            "name": "facta_incidence_role",
+            "bytes": 4096,
+            "payload": 838
+          },
+          {
+            "name": "facta_incidence_inverse",
+            "bytes": 4096,
+            "payload": 838
+          },
+          {
+            "name": "facta_incidence_index",
+            "bytes": 4096,
+            "payload": 864
+          },
+          {
+            "name": "facta_incidence_forward",
+            "bytes": 4096,
+            "payload": 465
+          },
+          {
+            "name": "facta_format",
+            "bytes": 4096,
+            "payload": 34
+          },
+          {
+            "name": "facta_coverage_index",
+            "bytes": 4096,
+            "payload": 257
+          },
+          {
+            "name": "facta_coverage_by_state",
+            "bytes": 4096,
+            "payload": 254
+          },
+          {
+            "name": "facta_blob_ref_inverse",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_blob_ref_index",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_blob",
+            "bytes": 4096,
+            "payload": 0
+          }
+        ],
+        "counts": {
+          "facta_meta": 1,
+          "facta_record": 6,
+          "facta_blob": 0,
+          "facta_receipt": 8,
+          "facta_node_index": 6,
+          "facta_incidence_index": 3,
+          "facta_value_index": 4,
+          "facta_text_index": 2,
+          "facta_text_index_data": 15,
+          "facta_text_index_idx": 13,
+          "facta_text_index_content": 2,
+          "facta_text_index_docsize": 2,
+          "facta_text_index_config": 1,
+          "facta_standoff_index": 0,
+          "facta_coverage_index": 2,
+          "facta_blob_ref_index": 0,
+          "facta_format": 1
+        }
+      },
+      "receipt": {
+        "operations": 8,
+        "requestLogical": 58442,
+        "resultLogical": 3553,
+        "requestPhysical": 58442,
+        "resultPhysical": 3553,
+        "uniqueComponents": 16,
+        "duplicateLogical": 0,
+        "duplicatePhysical": 0
+      },
+      "canonical": {
+        "digest": "722a823105835a1bcdcbcc76de9e5803812b3f8a06344d4a263fe92836a8ffc5",
+        "records": 6,
+        "bytes": 10487,
+        "ms": 0.7457499999999868
+      },
+      "rss": 145588224
+    },
+    {
+      "shape": {
+        "scalars": 1048576,
+        "blocks": 1,
+        "marks": 0,
+        "samples": 5
+      },
+      "seed": 12346,
+      "textUtf16": 1063662,
+      "textUtf8": 1212868,
+      "initialMs": 145.701167,
+      "initialTrace": {
+        "bytes": 1213681,
+        "ms": 101.21625,
+        "phase": {
+          "inputBytes": 1213681,
+          "visitedRecords": 0,
+          "capturedRecords": 4,
+          "changedRecords": 4,
+          "parseMs": 4.8344169999999735,
+          "ownerReadMs": 0.1031250000000341,
+          "splitMs": 7.053958000000023,
+          "reconstructMs": 2.892166999999972,
+          "compareMs": 0.04862500000001546,
+          "admissionMs": 3.891124999999988,
+          "commitMs": 81.90979099999998,
+          "totalMs": 96.85674999999998
+        }
+      },
+      "edits": {
+        "samples": [
+          0.34362499999997453,
+          0.09591699999998582,
+          0.09391700000003311,
+          0.5990410000001702,
+          0.14329099999986283
+        ],
+        "count": 5,
+        "min": 0.09391700000003311,
+        "median": 0.14329099999986283,
+        "p95": 0.5990410000001702,
+        "max": 0.5990410000001702
+      },
+      "saves": {
+        "samples": [
+          225.371625,
+          201.55037500000003,
+          211.16112500000008,
+          203.6139999999998,
+          194.42820800000004
+        ],
+        "count": 5,
+        "min": 194.42820800000004,
+        "median": 203.6139999999998,
+        "p95": 225.371625,
+        "max": 225.371625
+      },
+      "syncSaveEntry": {
+        "samples": [
+          3.694665999999984,
+          3.3984590000000026,
+          3.6300830000000133,
+          3.1352499999998145,
+          3.634958000000097
+        ],
+        "count": 5,
+        "min": 3.1352499999998145,
+        "median": 3.6300830000000133,
+        "p95": 3.694665999999984,
+        "max": 3.694665999999984
+      },
+      "storageMs": {
+        "samples": [
+          221.64262499999995,
+          198.03375000000005,
+          207.47504100000003,
+          200.4373750000002,
+          190.7623329999999
+        ],
+        "count": 5,
+        "min": 190.7623329999999,
+        "median": 200.4373750000002,
+        "p95": 221.64262499999995,
+        "max": 221.64262499999995
+      },
+      "traces": [
+        {
+          "storage": {
+            "bytes": 1213681,
+            "ms": 221.64262499999995,
+            "phase": {
+              "inputBytes": 1213681,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 4.787374999999997,
+              "ownerReadMs": 40.19504099999995,
+              "splitMs": 7.746250000000032,
+              "reconstructMs": 2.893041999999923,
+              "compareMs": 10.440457999999921,
+              "admissionMs": 3.915707999999995,
+              "commitMs": 151.21458299999995,
+              "totalMs": 217.28029200000003
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 1215291,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 68.60550100000023,
+            "projectionMs": 0.09791599999994105,
+            "packMs": 0.0032089999999698193,
+            "unpackMs": 1.9721660000001293,
+            "receiptMs": 3.9348750000000337,
+            "reservationMs": 68.81504199999995,
+            "secondaryMs": 73.18108300000006,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 1215291,
+            "encodedReceiptBytes": 1217488
+          },
+          "files": {
+            "facta.db": 10084352,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 6707392
+          }
+        },
+        {
+          "storage": {
+            "bytes": 1213681,
+            "ms": 198.03375000000005,
+            "phase": {
+              "inputBytes": 1213681,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 4.882249999999999,
+              "ownerReadMs": 40.01870800000006,
+              "splitMs": 7.6988340000000335,
+              "reconstructMs": 3.2284590000000435,
+              "compareMs": 10.196374999999989,
+              "admissionMs": 3.9447079999999914,
+              "commitMs": 127.664042,
+              "totalMs": 193.69270800000004
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 1215291,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 66.98916599999973,
+            "projectionMs": 0.062167000000044936,
+            "packMs": 0.00412400000004709,
+            "unpackMs": 1.9866670000000113,
+            "receiptMs": 4.141624999999976,
+            "reservationMs": 70.92833399999995,
+            "secondaryMs": 45.96379200000001,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 1215291,
+            "encodedReceiptBytes": 1217488
+          },
+          "files": {
+            "facta.db": 10084352,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 6707392
+          }
+        },
+        {
+          "storage": {
+            "bytes": 1213681,
+            "ms": 207.47504100000003,
+            "phase": {
+              "inputBytes": 1213681,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 5.1431669999999485,
+              "ownerReadMs": 41.05537500000014,
+              "splitMs": 7.99308300000007,
+              "reconstructMs": 2.942250000000058,
+              "compareMs": 10.466625000000022,
+              "admissionMs": 4.988916999999901,
+              "commitMs": 135.54658300000006,
+              "totalMs": 203.15020800000013
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 1215291,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 74.60445599999969,
+            "projectionMs": 0.07866699999999582,
+            "packMs": 0.06833299999993869,
+            "unpackMs": 2.023457000000235,
+            "receiptMs": 3.852707999999893,
+            "reservationMs": 75.46245799999997,
+            "secondaryMs": 49.215124999999944,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 1215291,
+            "encodedReceiptBytes": 1217488
+          },
+          "files": {
+            "facta.db": 12460032,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 6707392
+          }
+        },
+        {
+          "storage": {
+            "bytes": 1213681,
+            "ms": 200.4373750000002,
+            "phase": {
+              "inputBytes": 1213681,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 4.77216599999997,
+              "ownerReadMs": 38.26958300000001,
+              "splitMs": 7.353333999999904,
+              "reconstructMs": 2.9927499999998872,
+              "compareMs": 10.921083999999837,
+              "admissionMs": 4.061541000000034,
+              "commitMs": 131.76483299999995,
+              "totalMs": 196.07716600000003
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 1215291,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 64.85020899999972,
+            "projectionMs": 0.06779200000005403,
+            "packMs": 0.0018339999999170686,
+            "unpackMs": 1.9842490000000907,
+            "receiptMs": 3.8479999999999563,
+            "reservationMs": 66.80550000000017,
+            "secondaryMs": 54.83591699999988,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 1215291,
+            "encodedReceiptBytes": 1217488
+          },
+          "files": {
+            "facta.db": 13746176,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 6760952
+          }
+        },
+        {
+          "storage": {
+            "bytes": 1213681,
+            "ms": 190.7623329999999,
+            "phase": {
+              "inputBytes": 1213681,
+              "visitedRecords": 4,
+              "capturedRecords": 4,
+              "changedRecords": 2,
+              "parseMs": 4.847999999999956,
+              "ownerReadMs": 37.688083000000006,
+              "splitMs": 7.891334000000143,
+              "reconstructMs": 3.135874999999942,
+              "compareMs": 10.480207999999948,
+              "admissionMs": 3.9470420000000104,
+              "commitMs": 122.34437500000013,
+              "totalMs": 186.39200000000005
+            }
+          },
+          "metrics": {
+            "canonicalReads": 9,
+            "canonicalWrites": 2,
+            "canonicalBytesWritten": 1215291,
+            "requiredRows": 4,
+            "ftsRows": 1,
+            "commits": 1,
+            "codecMs": 67.03025100000059,
+            "projectionMs": 0.059625999999980195,
+            "packMs": 0.0024580000001606095,
+            "unpackMs": 1.9670839999998861,
+            "receiptMs": 4.023875000000089,
+            "reservationMs": 69.31183299999998,
+            "secondaryMs": 41.371083,
+            "dictionaryAdds": 0,
+            "dictionaryLookups": 0,
+            "encodedRecordBytes": 1215291,
+            "encodedReceiptBytes": 1217488
+          },
+          "files": {
+            "facta.db": 13746176,
+            "facta.db-shm": 32768,
+            "facta.db-wal": 6760952
+          }
+        }
+      ],
+      "reopens": {
+        "samples": [
+          91.323083,
+          84.06054099999983,
+          87.97241699999995
+        ],
+        "count": 3,
+        "min": 84.06054099999983,
+        "median": 87.97241699999995,
+        "p95": 91.323083,
+        "max": 91.323083
+      },
+      "liveInventory": {
+        "facta.db": 13746176,
+        "facta.db-shm": 32768,
+        "facta.db-wal": 6760952
+      },
+      "liveBytes": 20539896,
+      "stableBytes": 13778944,
+      "layout": {
+        "pageSize": 4096,
+        "pages": 3356,
+        "freePages": 11,
+        "allocations": [
+          {
+            "name": "facta_receipt",
+            "bytes": 7335936,
+            "payload": 7313048
+          },
+          {
+            "name": "facta_text_index_data",
+            "bytes": 3727360,
+            "payload": 3587774
+          },
+          {
+            "name": "facta_record",
+            "bytes": 1228800,
+            "payload": 1219783
+          },
+          {
+            "name": "facta_text_index_content",
+            "bytes": 1216512,
+            "payload": 1213128
+          },
+          {
+            "name": "facta_text_index_idx",
+            "bytes": 20480,
+            "payload": 9677
+          },
+          {
+            "name": "sqlite_schema",
+            "bytes": 16384,
+            "payload": 8645
+          },
+          {
+            "name": "sqlite_autoindex_facta_value_index_1",
+            "bytes": 4096,
+            "payload": 541
+          },
+          {
+            "name": "sqlite_autoindex_facta_standoff_index_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_facta_record_1",
+            "bytes": 4096,
+            "payload": 744
+          },
+          {
+            "name": "sqlite_autoindex_facta_receipt_1",
+            "bytes": 4096,
+            "payload": 319
+          },
+          {
+            "name": "sqlite_autoindex_facta_node_index_1",
+            "bytes": 4096,
+            "payload": 744
+          },
+          {
+            "name": "sqlite_autoindex_facta_meta_1",
+            "bytes": 4096,
+            "payload": 39
+          },
+          {
+            "name": "sqlite_autoindex_facta_incidence_index_1",
+            "bytes": 4096,
+            "payload": 406
+          },
+          {
+            "name": "sqlite_autoindex_facta_coverage_index_1",
+            "bytes": 4096,
+            "payload": 238
+          },
+          {
+            "name": "sqlite_autoindex_facta_blob_ref_index_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "sqlite_autoindex_facta_blob_1",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_value_order",
+            "bytes": 4096,
+            "payload": 574
+          },
+          {
+            "name": "facta_value_integer",
+            "bytes": 4096,
+            "payload": 574
+          },
+          {
+            "name": "facta_value_index",
+            "bytes": 4096,
+            "payload": 671
+          },
+          {
+            "name": "facta_value_float",
+            "bytes": 4096,
+            "payload": 574
+          },
+          {
+            "name": "facta_value_exact",
+            "bytes": 4096,
+            "payload": 632
+          },
+          {
+            "name": "facta_text_index_docsize",
+            "bytes": 4096,
+            "payload": 15
+          },
+          {
+            "name": "facta_text_index_config",
+            "bytes": 4096,
+            "payload": 11
+          },
+          {
+            "name": "facta_standoff_start",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_index",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_header",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_standoff_end",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_node_index",
+            "bytes": 4096,
+            "payload": 1316
+          },
+          {
+            "name": "facta_node_by_type",
+            "bytes": 4096,
+            "payload": 775
+          },
+          {
+            "name": "facta_node_by_owner_scope",
+            "bytes": 4096,
+            "payload": 1007
+          },
+          {
+            "name": "facta_node_by_owner",
+            "bytes": 4096,
+            "payload": 404
+          },
+          {
+            "name": "facta_node_by_label",
+            "bytes": 4096,
+            "payload": 853
+          },
+          {
+            "name": "facta_node_by_kind",
+            "bytes": 4096,
+            "payload": 863
+          },
+          {
+            "name": "facta_meta",
+            "bytes": 4096,
+            "payload": 43
+          },
+          {
+            "name": "facta_incidence_role",
+            "bytes": 4096,
+            "payload": 838
+          },
+          {
+            "name": "facta_incidence_inverse",
+            "bytes": 4096,
+            "payload": 838
+          },
+          {
+            "name": "facta_incidence_index",
+            "bytes": 4096,
+            "payload": 864
+          },
+          {
+            "name": "facta_incidence_forward",
+            "bytes": 4096,
+            "payload": 465
+          },
+          {
+            "name": "facta_format",
+            "bytes": 4096,
+            "payload": 34
+          },
+          {
+            "name": "facta_coverage_index",
+            "bytes": 4096,
+            "payload": 257
+          },
+          {
+            "name": "facta_coverage_by_state",
+            "bytes": 4096,
+            "payload": 254
+          },
+          {
+            "name": "facta_blob_ref_inverse",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_blob_ref_index",
+            "bytes": 4096,
+            "payload": 0
+          },
+          {
+            "name": "facta_blob",
+            "bytes": 4096,
+            "payload": 0
+          }
+        ],
+        "counts": {
+          "facta_meta": 1,
+          "facta_record": 6,
+          "facta_blob": 0,
+          "facta_receipt": 8,
+          "facta_node_index": 6,
+          "facta_incidence_index": 3,
+          "facta_value_index": 4,
+          "facta_text_index": 2,
+          "facta_text_index_data": 907,
+          "facta_text_index_idx": 905,
+          "facta_text_index_content": 2,
+          "facta_text_index_docsize": 2,
+          "facta_text_index_config": 1,
+          "facta_standoff_index": 0,
+          "facta_coverage_index": 2,
+          "facta_blob_ref_index": 0,
+          "facta_format": 1
+        }
+      },
+      "receipt": {
+        "operations": 8,
+        "requestLogical": 7307246,
+        "resultLogical": 3553,
+        "requestPhysical": 7307246,
+        "resultPhysical": 3553,
+        "uniqueComponents": 16,
+        "duplicateLogical": 0,
+        "duplicatePhysical": 0
+      },
+      "canonical": {
+        "digest": "c8d305668bf9edee841faf29103d9f7ab85990b3a88dae1debc8cbe2bd4517cb",
+        "records": 6,
+        "bytes": 1218621,
+        "ms": 42.46641700000009
+      },
+      "rss": 289619968
+    }
+  ],
+  "scope": "One fresh actual owner per shape; repeated manual Save; synchronous Save entry is capture/scheduling proxy, storage wall is separate; no fsync claim. Reopen three times; OS cache retained."
+}
