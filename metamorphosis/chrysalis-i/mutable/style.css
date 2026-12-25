@@ -1409,6 +1409,7 @@ footer {
 .folio-band { display:flex; flex:none; }
 .folio-lane { display:flex; flex:none; flex-direction:column; }
 .folio-frame { flex:none; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }
+.folio-empty-slice::before { content:"Empty placement · Check current text in Flint."; color:#87481e; font:14px/1.4 sans-serif; }
 .folio-frame img { max-width:100%; }
 .folio-heading { font-size:1.42em; font-weight:bold; }
 .folio-status,.folio-warning,.folio-cue { padding:9px 14px; color:#2d5344; background:#faf7ee; font-size:14px; overflow-wrap:anywhere; }

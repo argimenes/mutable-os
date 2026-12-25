@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { newDocument, makeBlock, relation } from '../application/profile.mts';
 import { spreadType, leafType, sourceType, figureType, inspectFrameCoverage,
   readFolioComposition, wireTree } from '../extensions/folio-profile.mjs';
+import { requireInitialCuts } from '../extensions/folio-cuts.mjs';
 import { digest } from './cabinet-files.mjs';
 
 /** Allocate a fresh semantic owner and a relative media directory. Each
@@ -54,8 +55,18 @@ export function composePublication(pdf, surfaces) {
       frames.push({id:randomUUID(),block,range:'whole',heading:!!item.heading,...item.box,...item.typography});
     }
   }
-  const tree = wireTree(file);
-  if (inspectFrameCoverage(tree,readFolioComposition(tree)).attention)
-    throw Error('Incomplete native coverage');
+  validateInitialPlacement(file);
   return {file,assets};
+}
+
+/** Check one newly prepared publication before exposing or writing it.
+ * A shortened saved Document uses live display resolution on Open. */
+export function validateInitialPlacement(file) {
+  const tree = wireTree(file);
+  const publication = readFolioComposition(tree);
+  for (const [block,{preferences}] of publication.placements) {
+    if (preferences.length) requireInitialCuts(tree.data(block).text,preferences);
+  }
+  if (inspectFrameCoverage(tree,publication).attention)
+    throw Error('Incomplete native coverage');
 }

@@ -2,8 +2,8 @@
  * the filename. The host and the two manifestations read the same identities.
  * Glossary. [Spread](../../ontology/glossary.md#term-spread) composes two
  * [Leaves](../../ontology/glossary.md#term-folio-leaf) in this first profile.
- * A [frame](../../ontology/glossary.md#term-layout-frame) addresses an entire
- * native Block, from scalar gap zero to its current exclusive end. */
+ * A [frame](../../ontology/glossary.md#term-layout-frame) addresses a whole
+ * Block or one interval between shared scalar cuts in that Block. */
 import { membership, owned, sequence } from './topology.ts';
 
 export const spreadType = 'folio/spread@1';
@@ -72,20 +72,46 @@ export function readFolioComposition(tree) {
     source.id === sources[0] && source.mime === 'application/pdf' &&
     typeof source.path === 'string' && /^[a-f0-9]{64}$/.test(domain));
   const seen = new Set();
+  // One entry per native child, in first placement order. Only consecutive
+  // text occurrences may share that child's identity.
+  const placements = new Map();
+  let previous;
   for (const page of pages) {
     requireProfile(page.units === 'pt' && typeof page.id === 'string' && page.id && !seen.has(page.id) &&
       [page.width,page.height].every(n => Number.isFinite(n) && n > 0) && Array.isArray(page.frames));
     seen.add(page.id);
     for (const f of page.frames) {
       requireProfile(typeof f.id === 'string' && f.id && !seen.has(f.id) && typeof f.block === 'string' &&
-        f.range === 'whole' && [f.x,f.y,f.width,f.height].every(Number.isFinite) && f.width > 0 && f.height > 0);
+        ['whole','slice'].includes(f.range) && !('start' in f) && !('end' in f) && [f.x,f.y,f.width,f.height].every(Number.isFinite) && f.width > 0 && f.height > 0);
       requireProfile([f.size,f.leading].every(n=>n===undefined || (Number.isFinite(n) && n>0)) &&
         [undefined,'serif','sans-serif','monospace'].includes(f.family) &&
         [undefined,'left','center'].includes(f.align));
       seen.add(f.id);
+      if (previous !== f.block) {
+        requireProfile(!placements.has(f.block));
+        placements.set(f.block,{frames:[],preferences:[]});
+      }
+      previous = f.block;
+      placements.get(f.block).frames.push(f);
     }
   }
-  return {owner,spread,original,reconstruction,source,pages};
+  let sliced = false;
+  for (const [id,{frames,preferences}] of placements) {
+    if (frames.length === 1) {
+      requireProfile(frames[0].range==='whole' && !('cut' in frames[0]));
+      continue;
+    }
+    sliced = true;
+    requireProfile(type(id)==='core/text@1' && frames.every(f=>f.range==='slice') &&
+      !('cut' in frames.at(-1)));
+    for (const {cut} of frames.slice(0,-1)) {
+      requireProfile(Number.isSafeInteger(cut) && cut>(preferences.at(-1) ?? 0));
+      preferences.push(cut);
+    }
+  }
+  const publication = {owner,spread,original,reconstruction,source,pages,placements};
+  if (sliced) requireProfile(!inspectFrameCoverage(tree,publication).attention);
+  return publication;
 }
 
 /** Index one selected wire image for the duration of host inspection or
@@ -108,7 +134,7 @@ export function wireTree(file) {
  * occurrence to show. The native edition remains reachable for repair. */
 export function inspectFrameCoverage(tree, publication) {
   const ids = tree.children(publication.reconstruction);
-  const expected = publication.pages.flatMap(page => page.frames.map(f => f.block));
+  const expected = [...publication.placements.keys()];
   const remaining = new Set(ids);
   const unsafe = new Set();
   for (const id of expected) {

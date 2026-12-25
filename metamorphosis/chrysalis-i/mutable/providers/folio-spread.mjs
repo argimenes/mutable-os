@@ -1,8 +1,9 @@
 /** One mounted Folio Spread owns two independent scrollports and the visible
  * reconstruction subscriptions. Closing a page releases only its own observers.
  * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) is a
- * whole-Block placement. [Scalar gaps](../../../ontology/glossary.md#term-text-gap)
+ * whole or sliced placement. [Scalar gaps](../../../ontology/glossary.md#term-text-gap)
  * are zero based, half-open and local to the current native TextBlock. */
+import { displayCuts } from '../../extensions/folio-cuts.mjs';
 import { arrangeReading, paintEmphasis, emphasis } from './folio-layout.mjs';
 import { action, el } from '../ui.mjs';
 import { figureType, inspectFrameCoverage, pixelLimit, readFolioComposition } from '../../extensions/folio-profile.mjs';
@@ -12,16 +13,16 @@ const graphemes = new Intl.Segmenter(undefined,{granularity:'grapheme'});
 /** Resolve a single mounted page selection against the text actually painted.
  * DOM endpoints count UTF-16 units. Reject partial characters and retain
  * independent Block addresses even when neighbouring words are identical. */
-function selectedRanges(sheet,selection,reading) {
+function selectedRanges(sheet,selection,painted) {
   if (!selection.rangeCount || selection.isCollapsed) return [];
   const range = selection.getRangeAt(0);
   if (!sheet.contains(range.commonAncestorContainer)) return [];
   const ranges = [];
   for (const node of sheet.querySelectorAll('[data-passage]')) {
     if (!range.intersectsNode(node)) continue;
-    const block = node.dataset.passage;
-    const text = reading.text(block);
-    if (text !== node.textContent) return [];
+    const view = painted.get(node);
+    if (!view || !view.current()) return [];
+    const {block,origin,text,editor} = view;
     const boundary = (container,offset,edge) => {
       if (!node.contains(container)) return edge;
       const prefix = document.createRange();
@@ -35,8 +36,16 @@ function selectedRanges(sheet,selection,reading) {
     const segments = graphemes.segment(text);
     for (const gap of [start,end])
       if (gap !== text.length && segments.containing(gap)?.index !== gap) return [];
-    const scalar = gap => Array.from(text.slice(0,gap)).length;
-    ranges.push({block,frame:node.dataset.frame,start:scalar(start),end:scalar(end)});
+    const scalar = gap => editor ? editor.scalarAt(editor.unitAt(origin)+gap)
+      : origin+Array.from(text.slice(0,gap)).length;
+    const first = scalar(start), last = scalar(end);
+    const previous = ranges.at(-1);
+    if (previous?.block===block && previous.end>first) return [];
+    if (previous?.block===block && previous.end===first) {
+      previous.end = last;
+      previous.frames ??= [previous.frame];
+      previous.frames.push(view.frame);
+    } else ranges.push({block,frame:view.frame,start:first,end:last});
   }
   return ranges;
 }
@@ -72,7 +81,9 @@ function makeLeaf(label, move, scale) {
  * to the caller's publication only. Late results cannot populate a new page. */
 export function mountFolioSpread(container,reading,link) {
   const {tree,lease,media} = reading;
-  const book = readFolioComposition(tree);
+  let book = readFolioComposition(tree);
+  // Live page occurrences only. Aborted generations cannot supply addresses.
+  const painted = new WeakMap();
   const life = new AbortController();
   const count = book.pages.length;
   const spread = el('div','folio-spread');
@@ -225,7 +236,7 @@ export function mountFolioSpread(container,reading,link) {
       if (cue.dataset.capture) clearSelection();
       return;
     }
-    const ranges = selectedRanges(sheet,selection,reading);
+    const ranges = selectedRanges(sheet,selection,painted);
     if (!ranges.length) return clearSelection();
     cue.dataset.capture = JSON.stringify({owner:book.owner,epoch:lease?.epoch,revision:lease?.revision,
       page:book.pages[copy.number-1].id,ranges});
@@ -233,7 +244,7 @@ export function mountFolioSpread(container,reading,link) {
   }
   document.addEventListener('selectionchange',captureSelection,{signal:life.signal});
   sheet.addEventListener('copy',event=>{
-    if (!selectedRanges(sheet,document.getSelection(),reading).length) event.preventDefault();
+    if (!selectedRanges(sheet,document.getSelection(),painted).length) event.preventDefault();
   });
 
   function scaleReading() {
@@ -242,26 +253,47 @@ export function mountFolioSpread(container,reading,link) {
     sheet.style.zoom = fit*Number(copy.zoom.value)/100;
   }
 
-  /** Bind only a visible whole passage. Each edit updates one text node
-   * from its own editor. Native CSS flow keeps downstream content readable
-   * without measuring, repaginating or reading unrelated text. */
-  function placeText(frame,node,signal) {
-    node.dataset.passage = frame.block;
-    node.dataset.frame = frame.id;
-    const editor = lease?.editor({owner:book.owner,id:frame.block});
-    function refreshText() {
-      const text = reading.text(frame.block);
-      const marks = editor ? editor.intersect(0,editor.length) : reading.styles?.get(frame.block) ?? [];
-      paintEmphasis(node,text,0,marks);
-      node.dataset.end = String(Array.from(text).length);
+  /** Subscribe once per visible Block. Resolve shared cuts once per text
+   * publication. Only replace runs whose actual wording or styling changed.
+   * Other occurrences, pages and the native writer are untouched. */
+  function bindPassages(block,nodes,signal) {
+    const {frames,preferences} = book.placements.get(block);
+    const editor = lease?.editor({owner:book.owner,id:block});
+    const epoch = lease?.epoch;
+    let cuts;
+    function refresh(textChanged) {
+      if (textChanged) {
+        if (preferences.length) cuts = displayCuts(reading.text(block),preferences);
+        else cuts = [0,editor?.length ?? Array.from(reading.text(block)).length];
+      }
+      for (const [i,frame] of frames.entries()) {
+        const node = nodes.get(frame.id);
+        if (!node) continue;
+        const origin = cuts[i], end = cuts[i+1];
+        const text = editor ? editor.readRange(origin,end) : reading.text(block);
+        const styles = editor ? (origin<end ? editor.intersect(origin,end) : [])
+          : reading.styles?.get(block) ?? [];
+        const marks = styles.filter(m=>emphasis(m.type));
+        const signature = marks.map(m=>[m.type,Math.max(0,m.start-origin),Math.min(end,m.end)-origin].join('/')).join(',');
+        const old = painted.get(node);
+        if (!old || text!==old.text || signature!==old.signature) paintEmphasis(node,text,origin,marks);
+        node.dataset.start = String(origin);
+        node.dataset.end = String(end);
+        node.classList.toggle('folio-empty-slice',!!preferences.length && origin===end);
+        painted.set(node,{block,frame:frame.id,origin,text,editor,signature,current:()=>
+          !signal.aborted && epoch===lease?.epoch && !coverage.attention &&
+          node.dataset.frame===frame.id && node.dataset.passage===block &&
+          node.textContent===text && (!editor || editor.readRange(origin,end)===text)});
+      }
     }
-    refreshText();
-    if (!lease) return;
+    refresh(true);
+    if (!editor) return;
     const stop = editor.subscribe(delta=>{
-      if (signal.aborted || !(delta.splice || delta.splices?.length ||
-          delta.properties.some(change=>emphasis((change.after ?? change.before).type)))) return;
+      if (signal.aborted) return;
+      const textChanged = !!(delta.splice || delta.splices?.length);
+      if (!textChanged && !delta.properties.some(c=>emphasis((c.after ?? c.before).type))) return;
       clearSelection();
-      refreshText();
+      refresh(textChanged);
     });
     signal.addEventListener('abort',stop,{once:true});
   }
@@ -287,6 +319,7 @@ export function mountFolioSpread(container,reading,link) {
     sheet.style.width = measured ? page.width+'px' : '';
     sheet.style.minHeight = measured ? page.height+'px' : '';
     const frames = page.frames.filter(f=>!coverage.unsafe.has(f.block));
+    const visible = new Map();
     function mount(frame,box) {
       if (tree.type(frame.block) === figureType) {
         const picture = el('img');
@@ -298,7 +331,10 @@ export function mountFolioSpread(container,reading,link) {
         }).catch(()=>{ if (!signal.aborted) box.textContent = 'Figure unavailable. See Original.'; });
       } else {
         if (!measured && frame.heading) box.classList.add('folio-heading');
-        placeText(frame,box,signal);
+        box.dataset.passage = frame.block;
+        box.dataset.frame = frame.id;
+        if (!visible.has(frame.block)) visible.set(frame.block,new Map());
+        visible.get(frame.block).set(frame.id,box);
       }
     }
     if (measured) {
@@ -319,6 +355,7 @@ export function mountFolioSpread(container,reading,link) {
         mount(frame,box);
       }
     }
+    for (const [block,nodes] of visible) bindPassages(block,nodes,signal);
     if (!page.frames.length) sheet.append(el('p','','No reconstructed content on this page.'));
     scaleReading();
   }
@@ -329,6 +366,7 @@ export function mountFolioSpread(container,reading,link) {
       if (current.spread !== book.spread || current.reconstruction !== book.reconstruction ||
           current.original !== book.original || current.source.id !== book.source.id)
         throw Error('The mounted composition was replaced');
+      book = current;
       coverage = inspectFrameCoverage(tree,book);
       setLink(linked);
       paintReading();
