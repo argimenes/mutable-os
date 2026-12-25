@@ -24,6 +24,8 @@ Before supplying deliberately incomplete or simulated functionality in place of 
 
 ## Review and definition of done
 
+Include the [Algorithmica balance assessment](../semanticate/README.md#algorithmica-balance) alongside normative assumptions in the ordinary review, from design through reconciliation of the delivered change. Record the Human Architect's disposition at the applicable gate.
+
 Raise a **blocking architectural violation** prominently when the change breaches Application Sovereignty, extension-first construction, platform independence, capability boundaries or canonical authority. Identify the principle, the decision site and the consequence even if the tests pass. Classify other findings by what they require of the author. An implementation defect has a known contract to restore. An unresolved architectural decision needs an owner and a choice. A maintainability concern should identify the future change or diagnosis it makes harder. A stylistic preference carries no architectural gate. Record a **green flag** when a specific, evidenced design decision deserves reuse. [Application Sovereignty](application-sovereignty.md) · [Translation III review](../semantica/RESOURCE_SERVICE_COHESION.md)
 
 Independent review compares the actual code with approved meaning and the undertaken engineering strategy. Functional evidence establishes observed behaviour. Economic obligations also need evidence of work and granularity. Record material departures for a human decision and obtain Human Approval III before authorised consolidation.
