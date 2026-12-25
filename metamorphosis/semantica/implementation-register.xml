@@ -507,7 +507,7 @@
       <ref role="approved-evidence" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/qualification.md"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-020" readiness="ready-for-construction" acceptedRevision="1095074a708670e5567860fab8f8105f84c2f111">
+  <implementation id="IMP-I-020" readiness="already-satisfied" acceptedRevision="1095074a708670e5567860fab8f8105f84c2f111">
     <governing home="metamorphosis/verification/pivot-recovery-assessment-i">
       <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
       <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="P1"/>
@@ -534,12 +534,12 @@
     <delta classification="refined">
       <before>Functional Mentions and Any role Claims shared a shelf even around a short mark with sufficient clearance.</before>
       <after>Unfold Mentions north and Claims west from their own headings. The grouped shelf remains conditional on constrained space.</after>
-      <disposition>Approved D1–D7 and revised D8, N1–N5 and the A1–A5 presentation refinement. Renewed Human Approval III pending.</disposition>
+      <disposition>Approved D1–D7 and revised D8, N1–N5 and the A1–A5 presentation refinement. Human Approval III accepts this witnessed two-view slice. Invoked-line opening and four panel titles belong to Pivot II.</disposition>
     </delta>
-    <materialisation status="submitted" revision="7e1da68522b72f0ea63f2491c5c0a81daa6949c1">
+    <materialisation status="accepted" revision="7e1da68522b72f0ea63f2491c5c0a81daa6949c1">
       <scope>One active contextual Flint publication, independent graphRead and visible native Text. No new writer.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="Pivot-Articulation-Authorial-Disposition" commission="PIVOT-Articulation-Refinement-I-CARDex-Navigation-Acceptance"/>
+    <schedule priority="unassigned" state="completed" decision="PIVOT-I-Human-Approval-III" commission="PIVOT-I-Approval-III-PIVOT-II-Relations-Provenance"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="7d6e283b5d77894f3313941d7531ff6cd55078c3" path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="PIVOT-I-Human-Approval-II"/>
       <ref role="qualification-authority" revision="7d6e283b5d77894f3313941d7531ff6cd55078c3" path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="Q1"/>
@@ -552,7 +552,10 @@
       <evidence kind="empirical" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" witnessRevision="003e63f1b632ae41aaa6247eb158e148fc78c709" path="metamorphosis/verification/pivot-i/qualification.md">Exact overlapping invocation, live edits and Undo, Pin, clipping and return, role and detail checks and late response at retirement.</evidence>
       <evidence kind="empirical" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" witnessRevision="7e1da68522b72f0ea63f2491c5c0a81daa6949c1" path="metamorphosis/verification/pivot-articulation-i/review.md">Short native Mention, independently opened north and west workspaces, prefix edit, fold and constrained wrapped fallback. Presentation only.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="PIVOT-I-Human-Approval-III"/>
+      <ref role="approved-review" revision="f14db354188a97ef32187b58d3b90ff91a45ea08" path="metamorphosis/verification/pivot-articulation-i/return.smp"/>
+    </implementationAcceptance>
   </implementation>
   <implementation id="IMP-I-021" readiness="already-satisfied" acceptedRevision="7d6e283b5d77894f3313941d7531ff6cd55078c3">
     <governing home="metamorphosis/verification/pivot-i">
@@ -567,7 +570,7 @@
     <delta classification="refined">
       <before>Represented Documents and saved Mentions display metadata and page controls only.</before>
       <after>Deliberately request the Document or exact live Mention from the destination Application.</after>
-      <disposition>Preserve coverage, local unsaved state and destination authority. Offer Document only when no exact location is established. Human Approval III granted for the witnessed native scope. Hold the combined lineage pending Pivot.</disposition>
+      <disposition>Preserve coverage, local unsaved state and destination authority. Offer Document only when no exact location is established. Human Approval III granted for the witnessed native scope. Combined consolidation granted by Pivot I C1.</disposition>
     </delta>
     <materialisation status="accepted" revision="003e63f1b632ae41aaa6247eb158e148fc78c709">
       <scope>CARDex Entity tabs and Pivot saved rows to stock Flint. No inferred grant or first-Segment fallback.</scope>
@@ -583,6 +586,7 @@
     <implementationAcceptance status="accepted">
       <ref role="Human-Approval-III" revision="1095074a708670e5567860fab8f8105f84c2f111" path="metamorphosis/verification/pivot-articulation-i/commission.smp" fragment="C1"/>
       <ref role="approved-review" revision="ab73bce530578f503fe1d386fe33299d08aa844a" path="metamorphosis/verification/pivot-i/construction-return.smp"/>
+      <ref role="consolidation" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="C1"/>
     </implementationAcceptance>
   </implementation>
 </implementationRegister>

@@ -22,7 +22,7 @@
 
 ## Articulation Refinement I
 
-The Architect observed “the panels are promising but not laid out in the Pivot formation.” [Express A1–A5 dispositions](../pivot-articulation-i/commission.smp) supersede the shelf as the primary layout. A1 restores north Mentions and west Claims. A2 leaves east and south empty. A3 makes grouped placement conditional on insufficient clearance. A4 requires separate headings that retain each workspace's edge. A5 calls for actual short and wrapped witnesses. [Mounted comparison](../pivot-articulation-i/review.md) records the result. Earlier functional approval to construct and qualify continues. Final Pivot acceptance remains with the Human Architect.
+The Architect observed “the panels are promising but not laid out in the Pivot formation.” [Express A1–A5 dispositions](../pivot-articulation-i/commission.smp) supersede the shelf as the primary layout. A1 restores north Mentions and west Claims. A2 leaves east and south empty. A3 makes grouped placement conditional on insufficient clearance. A4 requires separate headings that retain each workspace's edge. A5 calls for actual short and wrapped witnesses. [Mounted comparison](../pivot-articulation-i/review.md) records the result. Earlier functional approval to construct and qualify continues. [Human Approval III](acceptance.md) accepts this slice. The whole visible range remains the protected opening here. N1–N3 of the next commission refine that policy and panel titles for Pivot II.
 
 ## Glossary
 

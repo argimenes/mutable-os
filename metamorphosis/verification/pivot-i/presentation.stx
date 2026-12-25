@@ -8,6 +8,7 @@
  <stx:realises assertion="assertion:SavedEntityCorpusDiscovery"/>
  <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
  <stx:declarations>
+  <d:disposition href="acceptance.md" status="accepted within witnessed scope" spatialScope="whole visible range, two headings" future="invoked line fragment and four attached title bars belong to Pivot II"/>
   <d:algorithm href="walkthrough.md" decisions="decisions.md" status="constructed" authority="approval-ii.smp"/>
   <d:algorithm href="../pivot-articulation-i/design.md" authority="../pivot-articulation-i/commission.smp" status="constructed" scope="A1–A5 spatial refinement"/>
   <d:entry label="Unfold Pivot" via="secondary pointer hit or Shift+F10 selection head" range="start &lt;= hit &lt; end" multiple="choose one Property and Segment explicitly"/>

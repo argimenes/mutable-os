@@ -4,7 +4,7 @@
 
 ## Scoped acceptance
 
-[Human Approval III](../pivot-articulation-i/commission.smp#C1) accepts the native journey at `003e63f1b632ae41aaa6247eb158e148fc78c709`, [evidence](https://github.com/argimenes/mutable-os/blob/9b9e57954a0575c7bb3da7b105871d8a64089376/metamorphosis/verification/pivot-i/qualification.md), submitted at `ab73bce530578f503fe1d386fe33299d08aa844a`. The explicit Document action, refusal of ambiguous precision, live gap 10 after an unsaved prefix and second Document handover retain their original limits. Historical conversion and arbitrary multiple-Window dispatch remain unqualified. The combined review contains Pivot. Preserve the accepted scope here until separate consolidation authority.
+[Human Approval III](../pivot-articulation-i/commission.smp#C1) accepts the native journey at `003e63f1b632ae41aaa6247eb158e148fc78c709`, [evidence](https://github.com/argimenes/mutable-os/blob/9b9e57954a0575c7bb3da7b105871d8a64089376/metamorphosis/verification/pivot-i/qualification.md), submitted at `ab73bce530578f503fe1d386fe33299d08aa844a`. The explicit Document action, refusal of ambiguous precision, live gap 10 after an unsaved prefix and second Document handover retain their original limits. Historical conversion and arbitrary multiple-Window dispatch remain unqualified. The combined review contains Pivot. [C1](../pivot-i/acceptance.md) consolidates the qualified scope with Pivot I.
 
 ## Walkthrough and cost
 

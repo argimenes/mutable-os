@@ -1,6 +1,6 @@
 # Pivot I · Read around a Mention
 
-**Constructed under [Human Approval II](approval-ii.smp) · IMP-I-020 · awaiting Approval III**
+**Constructed under [Human Approval II](approval-ii.smp) · IMP-I-020 · [accepted within scope](acceptance.md)**
 [Mounted articulation](../pivot-articulation-i/review.md) · [Earlier illustrative interaction](index.html) · [Semantex](presentation.stx) · [decisions](decisions.md) · [source and Algorithmica](walkthrough.md) · [mounted evidence](qualification.md)
 
 ## The first minute
@@ -27,9 +27,9 @@ Use Classic typography, high-contrast text on lightly translucent paper, thin ru
 
 Each heading is a labelled button with an expansion state and controlled region. Keyboard order follows the Mentions heading, shared controls, open Mentions body, Claims heading and open Claims body. Arrow keys, typing, selection, composition and Undo in Text remain native. Focus stays on the invoking control during asynchronous updates. Escape inside detail returns to its row, then to the perspective heading, then dismisses Pivot. Never intercept an editor or input method Escape. Announce coverage and changed or unavailable states without reading every row. Honour reduced motion.
 
-## Human Approval III requested
+## Human Approval III granted
 
-Review the [articulation witness](../pivot-articulation-i/review.md), [original native witness](qualification.md), [decision ledger](decisions.md) and [constructed interaction](presentation.stx). The fictional design page retains its original Subject illustration. The executable follows the approved Any role delta. No consolidation authority is implied.
+Review the [articulation witness](../pivot-articulation-i/review.md), [original native witness](qualification.md), [decision ledger](decisions.md) and [constructed interaction](presentation.stx). The fictional design page retains its original Subject illustration. The executable follows the approved Any role delta. The [acceptance record](acceptance.md) distinguishes the outstanding Pivot II layout work.
 
 ## Glossary
 
