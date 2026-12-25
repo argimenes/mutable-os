@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Pivot-III-Traits-Design-And-Facta-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="design-review"
+ inResponseTo="PIVOT-III-Traits-Facta-Workspace-Reclamation">
+ <!-- Glossary. ../../ontology/glossary.md#concept-trait describes characterisation.
+      ../../ontology/glossary.md#term-qualification describes a scoped witness. -->
+ <semanticate:acknowledgement id="Facta-Retirement-Complete" inResponseTo="R1">
+  <semanticate:authority>“Agreed. LFG!” and “No, retire all six disposable specimens”.</semanticate:authority>
+  <semanticate:record>F1 through F6 retired locally. Six servers, fixtures, worktrees and matching local branches removed safely. No exception. All six published experiment refs and evidence pins verified. Estimated checkout allocation 2,824,508 KiB. Free space rose from 6,915,072 to 9,738,652 KiB, a gain of 2.69 GiB. No merge, product run, adoption or format change. DW-066 remains open.</semanticate:record>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="previous-integration" revision="e53e0e45ea521f3e98a5beb2c61411af1884915b"/>
+ <semanticate:baseline role="published-housekeeping-and-design-baseline" revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0"/>
+ <semanticate:artifact role="dispositions-and-recovery" revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0" path="metamorphosis/verification/facta-ii-workspace-reclamation/retirement.md"/>
+ <semanticate:artifact role="standing-rule" revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0" path="AGENTS.md" fragment="historical-milestones-and-branch-economy"/>
+ <semanticate:interpretation id="Pivot-III-Traits" inResponseTo="T1">
+  <semanticate:meaning>Read characterisations involving the invoked Entity without imposing a single Subject or mistaking speaker, characteristic and recording Actor. Equal expression does not establish identity. Existing connected and exact inspection reads suffice for this stage.</semanticate:meaning>
+ </semanticate:interpretation>
+ <semanticate:proposal id="IMP-I-023-Traits" inResponseTo="T2">
+  <semanticate:outcome>P1 proposes mutually exclusive attached Claims and Traits disclosures on the existing west edge. Switching releases the departing results and preserves sibling perspectives. P2 proposes any actual participant or qualifier connection and exact typed inspection. P3 proposes an explicit invoked Entity handoff through the registered CARDex receiver. Direct Trait launch lacks a receiver.</semanticate:outcome>
+  <semanticate:record>Review branch review/pivot-iii uses the existing idle integration checkout for documentary preparation. No additional materialisation or dependency installation. Preserve current Pivot II play, exact totals disposition and DW-054. No product construction or fresh qualification.</semanticate:record>
+ </semanticate:proposal>
+ <semanticate:artifact role="design" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/design.md"/>
+ <semanticate:artifact role="semantex" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/presentation.stx"/>
+ <semanticate:artifact role="algorithmica-and-proposed-Q1" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/walkthrough.md"/>
+ <semanticate:review-request id="Pivot-III-Human-Approval-II" status="pending">
+  <semanticate:scope>Decide P1 through P3 and scoped construction. Separately authorise Q1, one focused mounted journey after a missing-disclosure baseline. No changed owner boundary or owner rerun proposed. Folio awaits its own commission.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>

@@ -634,4 +634,35 @@
       <ref role="approved-review" revision="7b4c7143b85b8babaf9bfee7d2aceb0187c8a05e" path="metamorphosis/verification/pivot-ii/construction-return.smp"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-023" readiness="design-pending" acceptedRevision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0">
+    <governing home="metamorphosis/verification/pivot-iii">
+      <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
+      <ref path="metamorphosis/semanticon/knowledge/facta-and-roles/contract.xml" fragment="StatementAndTraitEpistemicHospitality"/>
+      <ref path="metamorphosis/verification/pivot-ii/acceptance.md"/>
+    </governing>
+    <origin revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0" path="metamorphosis/verification/facta-ii-workspace-reclamation/commission.smp" fragment="T1" decision="PIVOT-III-Traits-Facta-Workspace-Reclamation"/>
+    <related kind="implementation" id="IMP-I-022" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-022"/>
+    <related kind="implementation" id="IMP-I-011" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-011"/>
+    <related kind="deferred" id="DW-054" path="metamorphosis/semantica/deferred.md" fragment="dw-054-pivot-historical-authoring"/>
+    <ref role="proposed-design" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/design.md"/>
+    <ref role="proposed-presentation" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/presentation.stx"/>
+    <ref role="proposed-qualification" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/walkthrough.md" fragment="q1--separate-qualification-authority-requested"/>
+    <delta classification="refined">
+      <before>Pivot excludes Traits from Claims. CARDex already reads connected Traits and inspects exact Claim-family records.</before>
+      <after>Propose distinct contextual Trait discovery and inspection around the same live Mention. Preserve actual incidence and independent statement identity.</after>
+      <disposition>P1 through P3 require authorial review. Preserve the four physical positions and existing Graph authority.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Design only. No new persistence or authoring boundary.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="approved-meaning" revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0" path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
+      <ref role="design-only" revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0" path="metamorphosis/verification/facta-ii-workspace-reclamation/commission.smp" fragment="T2"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/walkthrough.md">Caller and owner comparison, proposed mounted Q1 only.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
