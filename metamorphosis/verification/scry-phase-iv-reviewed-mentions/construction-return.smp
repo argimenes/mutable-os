@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="SCRY-IV-Reviewed-Mentions-Construction"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistantAndHumanArchitect"
+ phase="implementation-review" inResponseTo="SCRY-IV-Reviewed-Mentions-Approval-II">
+  <!-- Glossary. ../../ontology/glossary.md#concept-entity and #term-qualification. -->
+  <semanticate:baseline role="accepted-corrected-integration" revision="57ee0a30e555de4d24eb74f0f5a5ba7419be8992"/>
+  <semanticate:baseline role="reviewed-design" revision="340d561e22e81f5b5362925e83a1beac81d38c46"/>
+  <semanticate:baseline role="design-deltas-and-authority" revision="e4b4042aaae1bbfc16456f9d67f08504cd9c596a"/>
+  <semanticate:baseline role="tested-executable" revision="3b0c3dca895010c47d352ec116e389b4a7c0a167"/>
+  <semanticate:artifact role="qualification" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/qualification.md"/>
+  <semanticate:artifact role="mounted-review" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/mounted.png"/>
+  <semanticate:record>IMP-I-019 and DW-057 are submitted for independent review. D1 uses Link. D2 retained all 502 targets in one complete selection control. In two views of one Document the author linked three independent Mentions in one reversible action. Cold reopening and subsequent CARDex disclosure succeeded. Page and Container did not receive separate mounted trials.</semanticate:record>
+  <semanticate:review-request id="SCRY-IV-Human-Approval-III" status="pending">
+    <semanticate:scope>Accept the scoped Reviewed Mentions I executable and evidence, including the leased independent range operation, subject to independent review. Consolidation requires explicit authority. Pivot remains subsequent.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
