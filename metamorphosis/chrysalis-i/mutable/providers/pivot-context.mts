@@ -191,8 +191,7 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
   }
   const panel = createPivotPerspectives({ reader, target, signal, current,
     follow: async offer => { if (current() && !root.hidden) await requestSource(context, offer); } });
-  const bar = el('header');
-  const shelf = el('div', 'pivot-shelf');
+  const tools = el('div', 'pivot-tools');
   const pin = action('Pin', () => {
     pinned = !pinned;
     pin.setAttribute('aria-pressed', String(pinned));
@@ -213,11 +212,24 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
     else mount.element.focus({ preventScroll: true });
   }
   const dismiss = () => { if (root.contains(document.activeElement)) restore(); close(); };
-  bar.append(el('span', 'pivot-clip', 'Start offscreen'), panel.heading, panel.retry,
-    pin, ...panel.views.map(view => view.toggle), collapse,
-    compact('Return to text', '↩', restore), compact('Close', '×', dismiss));
-  shelf.append(...panel.views.map(view => view.body));
-  root.append(bar, shelf, el('small', 'pivot-tight', 'Make more room to unfold'));
+  tools.append(el('span', 'pivot-clip', 'Start offscreen'), panel.heading, panel.retry,
+    pin, collapse, compact('Return to text', '↩', restore), compact('Close', '×', dismiss));
+
+  // The same focusable headings own the same live bodies across a change
+  // of fit. CSS changes their positions without reparenting a focused input
+  // or recreating an observation, draft or scrollport.
+  const [mentions, claims] = panel.views;
+  const north = el('div', 'pivot-edge pivot-north');
+  const west = el('div', 'pivot-edge pivot-west');
+  const northRow = el('header');
+  // Keep the accessible names independent of the decorative disclosure signs.
+  for (const view of panel.views) view.toggle.setAttribute('aria-label', view.toggle.textContent!);
+  mentions.toggle.className = 'pivot-heading pivot-heading-mentions';
+  claims.toggle.className = 'pivot-heading pivot-heading-claims';
+  northRow.append(mentions.toggle, tools);
+  north.append(northRow, mentions.body);
+  west.append(claims.toggle, claims.body);
+  root.append(north, west, el('small', 'pivot-tight', 'Make more room to unfold'));
   root.title = property + ' / ' + segment;
   shell.append(root);
   root.addEventListener('keydown', event => {

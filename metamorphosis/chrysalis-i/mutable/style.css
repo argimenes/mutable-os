@@ -1304,52 +1304,147 @@ footer {
 }
 .cardex-source-list button + button { margin-inline-start: .5em; }
 
-/* Pivot belongs to the invoking Window. Leave unused shelf and passage
-   transparent to native input. Both scrollable leaves share the free band. */
+/* Pivot uses the Window's CSS pixels. Only controls and scrolling bodies
+   take input. The native Text remains visible through the central opening. */
 .pivot {
   position: absolute; z-index: 6; pointer-events: none; color: #20372d;
-  font: 13px/1.4 system-ui, sans-serif; display: flex; flex-direction: column;
-  align-items: flex-start; gap: 5px; min-height: 1px; container-type: inline-size;
+  font: 13px/1.4 system-ui, sans-serif; min-height: 1px;
+  --pivot-line: #a2aa94;
+  --pivot-paper: rgba(254, 251, 242, .965);
+  --pivot-shadow: 0 4px 14px #20372d22;
 }
-.pivot[hidden], .pivot [hidden], .pivot:not([data-clipped="true"]) .pivot-clip { display: none; }
-.pivot[data-upward="true"] { flex-direction: column-reverse; }
-.pivot::after { content: ''; position: absolute; left: var(--tip); top: -6px; height: 6px; border-left: 2px solid #256346; }
-.pivot[data-upward="true"]::after { top: 100%; }
-.pivot header, .pivot-body {
-  pointer-events: auto; background: rgba(253,250,239,.96);
-  border: 1px solid #a8a28c; border-radius: 10px;
-  box-shadow: 0 4px 14px #20372d22; overflow: auto; overscroll-behavior: contain;
+.pivot[hidden], .pivot [hidden], .pivot:not([data-clipped="true"]) .pivot-clip,
+.pivot-tight { display: none; }
+.pivot button, .pivot input, .pivot select {
+  font: inherit; padding: 4px 6px; min-height: 26px; border-radius: 6px;
 }
-.pivot header {
-  display: flex; align-items: center; max-width: 100%; flex-shrink: 0;
-  gap: 3px; padding: 2px; white-space: nowrap; background: #ebefe3f5; height: 30px;
+.pivot .pivot-heading, .pivot-tools, .pivot-body {
+  pointer-events: auto; border: 1px solid var(--pivot-line);
+  background: var(--pivot-paper); box-shadow: var(--pivot-shadow);
 }
-.pivot-name { padding-inline: 6px; font: bold 16px Georgia; overflow: hidden; text-overflow: ellipsis; min-width: 75px; }
-.pivot-clip { font-size: 11px; padding-left: 4px; color: #864922; }
-.pivot button, .pivot input, .pivot select { font: inherit; padding: 4px 6px; min-height: 26px; border-radius: 6px; }
-.pivot button[aria-expanded=true], .pivot button[aria-pressed=true] { background: #174c37; color: white; }
-.pivot-shelf { width: 100%; display: flex; gap: 6px; min-height: 0; }
+.pivot .pivot-heading {
+  flex: none; height: 32px; padding-inline: 12px;
+  background: #e9efdf; color: #204d38; font: bold 16px Georgia, serif;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.pivot .pivot-heading::after { content: '+'; font: 16px system-ui; }
+.pivot .pivot-heading[aria-expanded=true]::after { content: '−'; }
+.pivot .pivot-heading:hover { background: #d5e3cb; }
+.pivot .pivot-heading[aria-expanded=true], .pivot button[aria-pressed=true] {
+  background: #174c37; color: white; border-color: #174c37;
+}
+.pivot-tools {
+  height: 32px; display: flex; align-items: center; min-width: 0;
+  gap: 2px; padding: 2px 4px; border-radius: 7px; white-space: nowrap; overflow: auto;
+  overscroll-behavior: contain; scrollbar-width: thin;
+}
+.pivot-tools button { font-size: 12px; padding: 2px 5px; min-height: 22px; }
+.pivot-name {
+  padding-inline: 5px; font: bold 15px Georgia, serif; min-width: 58px;
+  overflow: hidden; text-overflow: ellipsis; margin-right: auto;
+}
+.pivot-clip { font-size: 11px; padding-left: 3px; color: #864922; }
 .pivot-body {
-  flex: 1; min-width: 0; max-height: min(335px,var(--room)); padding: 10px;
-  overflow-wrap: anywhere; scrollbar-width: thin;
+  padding: 11px 13px; min-width: 0; border-radius: 9px;
+  overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain; scrollbar-width: thin;
+  max-height: min(335px,var(--room));
 }
-.pivot-shelf:not(:has(.pivot-body:nth-child(2):not([hidden]))) { max-width: 400px; }
-.pivot header button { min-height: 22px; font-size: 12px; padding: 2px 5px; }
-.pivot[data-split="true"] header { position: absolute; bottom: calc(100% + var(--distance)); }
-.pivot[data-split="true"]::after { top: auto; bottom: calc(100% + var(--distance) - 6px); }
-.pivot-tight { display: none; background: #fff9e9; padding: 2px 6px; }
-.pivot[data-tight="true"] .pivot-shelf { display: none; }
-.pivot[data-tight="true"]:has([aria-expanded=true]) .pivot-tight { display: block; }
+
+/* The north heading stays at the bottom of its leaf. West normally grows
+   down from its right-aligned heading. In a low opening it grows up. */
+.pivot[data-formation=cardinal] .pivot-edge {
+  position: absolute; display: flex; flex-direction: column;
+}
+.pivot[data-formation=cardinal] .pivot-north {
+  bottom: 100%; left: 0; width: 100%; flex-direction: column-reverse; --room: var(--north-room);
+}
+.pivot[data-formation=cardinal] .pivot-north header {
+  display: flex; gap: 5px; width: 100%; align-items: center;
+}
+.pivot[data-formation=cardinal][data-reverse=true] .pivot-north header { flex-direction: row-reverse; }
+.pivot[data-formation=cardinal] .pivot-tools { flex: 1; }
+.pivot[data-formation=cardinal][data-reverse=false] .pivot-north .pivot-body { border-bottom-left-radius: 0; }
+.pivot[data-formation=cardinal][data-reverse=true] .pivot-north .pivot-body { border-bottom-right-radius: 0; }
+.pivot[data-formation=cardinal] .pivot-heading-mentions[aria-expanded=true] { border-radius: 0 0 7px 7px; }
+.pivot[data-formation=cardinal] .pivot-west {
+  left: calc(var(--west-end) - var(--west-width)); top: calc(var(--west-center) - 16px);
+  width: var(--west-width); --room: var(--west-room);
+}
+.pivot[data-formation=cardinal] .pivot-heading-claims { align-self: flex-end; position: relative; }
+.pivot[data-formation=cardinal][data-rise=false] .pivot-heading-claims[aria-expanded=true] { border-radius: 7px 7px 0 0; }
+.pivot[data-formation=cardinal][data-rise=false] .pivot-west .pivot-body { border-top-right-radius: 0; }
+.pivot[data-formation=cardinal][data-rise=true] .pivot-west {
+  top: auto; bottom: calc(100% - var(--west-center) - 16px); flex-direction: column-reverse;
+}
+.pivot[data-formation=cardinal][data-rise=true] .pivot-heading-claims[aria-expanded=true] { border-radius: 0 0 7px 7px; }
+.pivot[data-formation=cardinal][data-rise=true] .pivot-west .pivot-body { border-bottom-right-radius: 0; }
+.pivot[data-formation=cardinal] .pivot-north::after,
+.pivot[data-formation=cardinal] .pivot-heading-claims::before {
+  content: ''; position: absolute; pointer-events: none; background: #346047;
+}
+.pivot[data-formation=cardinal] .pivot-north::after {
+  height: 8px; width: 2px; top: 100%; left: var(--tip);
+}
+.pivot[data-formation=cardinal] .pivot-heading-claims::before {
+  width: 8px; height: 2px; top: 50%; left: 100%;
+}
+
+/* Constrained fallback only. Keep the same headings and bodies together
+   in the available band. A spare top strip can host the session controls. */
+.pivot[data-formation=shelf] {
+  display: grid; gap: 3px 6px; grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-areas: 'tools tools' 'mentions claims' 'sources statements';
+}
+.pivot[data-formation=shelf] .pivot-edge, .pivot[data-formation=shelf] header { display: contents; }
+.pivot[data-formation=shelf] .pivot-tools { grid-area: tools; }
+.pivot[data-formation=shelf] .pivot-heading-mentions { grid-area: mentions; }
+.pivot[data-formation=shelf] .pivot-heading-claims { grid-area: claims; }
+.pivot[data-formation=shelf] .pivot-north .pivot-body { grid-area: sources; }
+.pivot[data-formation=shelf] .pivot-west .pivot-body { grid-area: statements; }
+.pivot[data-formation=shelf] .pivot-edge:has(.pivot-body[hidden]) + .pivot-edge .pivot-body,
+.pivot[data-formation=shelf]:has(.pivot-west .pivot-body[hidden]) .pivot-north .pivot-body { grid-column: 1 / -1; }
+.pivot[data-formation=shelf][data-upward=true] {
+  transform: translateY(-100%); grid-template-areas: 'sources statements' 'mentions claims' 'tools tools';
+}
+.pivot[data-formation=shelf][data-split=true] {
+  grid-template-areas: 'mentions claims' 'sources statements';
+}
+.pivot[data-formation=shelf][data-stacked=true] {
+  grid-template-areas: 'tools tools' 'mentions claims' 'sources sources' 'statements statements';
+}
+.pivot[data-formation=shelf][data-stacked=true][data-upward=true] {
+  grid-template-areas: 'sources sources' 'statements statements' 'mentions claims' 'tools tools';
+}
+.pivot[data-formation=shelf][data-stacked=true][data-split=true] {
+  grid-template-areas: 'mentions claims' 'sources sources' 'statements statements';
+}
+.pivot[data-formation=shelf][data-stacked=true] .pivot-heading {
+  font-size: 13px; padding-inline: 3px; gap: 3px;
+}
+.pivot[data-formation=shelf][data-stacked=true]:not(:has(.pivot-body[hidden])) .pivot-body {
+  max-height: min(220px, calc((var(--room) - 4px) / 2));
+}
+.pivot[data-formation=shelf][data-split=true] .pivot-tools {
+  position: absolute; bottom: calc(100% + var(--distance)); left: 0; width: 100%; grid-area: auto;
+}
+.pivot[data-formation=shelf]::after {
+  content: ''; position: absolute; left: var(--tip); top: -6px; height: 6px; border-left: 2px solid #256346;
+}
+.pivot[data-formation=shelf][data-upward=true]::after { top: 100%; }
+.pivot[data-formation=shelf][data-split=true]::after { top: auto; bottom: calc(100% + var(--distance) - 6px); }
+.pivot[data-formation=shelf][data-tight=true] .pivot-body { display: none; }
+.pivot[data-formation=shelf][data-tight=true]:has([aria-expanded=true]) .pivot-tight {
+  display: block; grid-column: 1 / -1; background: #fff9e9; padding-inline: 6px;
+}
+
 .pivot-body form, .pivot-pages { display: flex; flex-wrap: wrap; gap: 4px; margin-block: 4px 8px; }
-.pivot input { width: 100px; flex: 1; min-width: 68px; }
+.pivot input { width: 100px; flex: 1; min-width: 86px; }
 .pivot-body article { border-top: 1px solid #ccc6b7; margin-top: 7px; padding-top: 6px; }
-.pivot-body article button { text-align: left; margin: 2px; }
+.pivot-body article button { text-align: left; margin: 2px; background: #eaf0e6; }
 .pivot-body article b, .pivot-body article small { display: block; }
-.pivot-page article button:first-child { font: bold 15px Georgia; color: #124830; text-decoration: underline; }
+.pivot-body article small { color: #59675f; }
+.pivot-page article button:first-child {
+  font: bold 15px Georgia; color: #124830; text-decoration: underline; background: transparent;
+}
 .pivot-here { margin: 0 0 8px; padding-left: 8px; border-left: 2px solid #54835b; }
 .pivot-detail:not(:empty) { margin-top: 8px; border-top: 2px solid #54835b; padding-top: 8px; }
-@container (max-width: 390px) {
-  .pivot-shelf { flex-direction: column; max-height: var(--room); }
-  .pivot-body { flex: 1 1 auto; }
-  .pivot header { font-size: 12px; }
-}

@@ -110,9 +110,13 @@ export async function witnessFormation(page, flint, {filename, second, passage, 
   assert.ok((await measurePassage(flow,[start,start+8])).editable);
   await capture('formation');
   const prior = reads.length;
+  // Home is a deliberate caret departure, so pin before the prefix edit.
+  await button('Pin').click();
   await page.mouse.click(short.box.left+11, short.box.top+10);
+  assert.ok(await flow.evaluate(node => node.contains(document.activeElement)));
   await page.keyboard.press('Home');
   await page.keyboard.type('Now ');
+  await north.getByText(/live · unsaved .*43, 51/).waitFor();
   await page.waitForFunction(x => document.querySelector('.pivot .pivot-heading-claims')?.getBoundingClientRect().right > x+3,
     headings[1].x + headings[1].width);
   const moved = await measurePassage(flow,[start+4,start+12]);
@@ -125,10 +129,12 @@ export async function witnessFormation(page, flint, {filename, second, passage, 
   await button('Close').click();
   await openFile(filename);
   const long = flint.locator('.folio:visible [data-block="text"] .flow');
-  await long.waitFor();
+  await long.filter({hasText:'Note. Leonardo'}).waitFor();
   const extent = [6,6+passage.length];
   const wrapped = await measurePassage(long,extent);
-  await openMenu(wrapped.box,true);
+  // A wrapped bounding box begins at the leftmost subsequent line.
+  // Invoke inside the first word of the first line.
+  await openMenu((await measurePassage(long,[6,14])).box,true);
   await button('Mentions').click();
   await north.getByText(/Saved · /).waitFor();
   await button('Claims').click();
