@@ -36,8 +36,10 @@ export function displayCuts(text,preferences) {
     const upper = Math.max(lower,gaps.length-1-(preferences.length-i));
     index = lower;
     while (index<upper && gaps[index+1]<=preferred) index++;
+    // Keep both search limits fixed while the winning candidate moves.
+    const centre = index;
     let distance = 9;
-    for (let j=Math.max(lower,index-8); j<=Math.min(upper,index+8); j++) {
+    for (let j=Math.max(lower,centre-8); j<=Math.min(upper,centre+8); j++) {
       const delta = Math.abs(gaps[j]-preferred);
       if (delta<distance && breaks.has(gaps[j])) {
         distance = delta;

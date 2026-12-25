@@ -17,7 +17,11 @@ function readingBands(frames) {
   const runs = [];
   for (const frame of frames) {
     const last = runs.at(-1);
-    if (!last || frame.heading || last.frames[0].heading || frame.y < last.top ||
+    // A parser heading label alone cannot sever a lane. Isolate a
+    // larger spanning title when it overhangs the following measure.
+    const title = last?.frames[0];
+    if (!last || (title.heading && title.size>frame.size && title.width>frame.width) ||
+        frame.y < last.top ||
         frame.x >= last.right || frame.x+frame.width <= last.left ||
         last.frames.at(-1).y >= frame.y) {
       runs.push(laneFor(frame));
