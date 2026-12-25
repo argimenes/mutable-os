@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="SCRY-IV-Reviewed-Mentions-Approval-II"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="human-approval-ii-and-focused-construction"
+  date="2026-12-25">
+  <semanticate:title>Scry Phase IV — Reviewed Mentions I: Approval II and Construction</semanticate:title>
+
+  <semanticate:baseline role="reviewed-design-publication" revision="340d561e22e81f5b5362925e83a1beac81d38c46"/>
+  <semanticate:baseline role="observed-integration" revision="e9d08378dd179f31d607216e0a8ea6a9e1132caa"/>
+  <semanticate:baseline role="separately-qualified-elw-correction" revision="7b163a0e7da811a6eb781a5504628757e35ba7db"/>
+  <semanticate:baseline role="elw-correction-publication" revision="ae8e5c94e4b752ecf5df1bfe7a976a74a68c03af"/>
+  <semanticate:artifact role="approved-design" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/design.md" revision="340d561e22e81f5b5362925e83a1beac81d38c46"/>
+  <semanticate:artifact role="approved-presentation-subject-to-express-delta" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/presentation.stx" revision="340d561e22e81f5b5362925e83a1beac81d38c46"/>
+  <semanticate:artifact role="reviewed-decision-ledger" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/decisions.md" revision="340d561e22e81f5b5362925e83a1beac81d38c46"/>
+  <semanticate:artifact role="illustrative-preview" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/review.png" revision="340d561e22e81f5b5362925e83a1beac81d38c46"/>
+  <semanticate:artifact role="implementation-register" path="metamorphosis/semantica/implementation-register.xml" revision="340d561e22e81f5b5362925e83a1beac81d38c46" fragment="IMP-I-019"/>
+
+  <semanticate:authority>
+    The Architectural Assistant reviewed the published design, Semantex, screenshot and decision ledger and recommended Human Approval II including two express refinements. The Human Architect enthusiastically approved the Link wording and agreed to the recommendation to retain ordinary pagination but dispense with the unsubstantiated 500-candidate ceiling. The Architect then requested the next step. Dispatch of this commission conveys Human Approval II of the pinned design as refined below, and authorisation for focused construction and qualification of IMP-I-019. The illustrative preview is not production evidence. No independent interactive run or product qualification was conducted in the architectural review.
+  </semanticate:authority>
+
+  <semanticate:mandate id="A1" title="Adopt the reviewed interaction and two express corrections">
+    Approve the proposed explicit review from a selected passage and existing Entity; preservation of ordinary single Link and inline cadence; Page, Container and live Document scopes with the disclosed nearest-Page-or-Document fallback; independent mention-text and Entity inputs; visible matching options; initial original target and explicit subsequent candidate selection; observed coverage, eligibility and conflict disclosure; explicit confirmation; exact target and nominee lifetime; existing owner and transclusion restrictions. Preserve the historical overlap exclusion for reviewed bulk authoring, distinct from ordinary direct Link semantics. Complete coverage is required for Select all eligible; exact manually approved eligible targets may be linked from genuinely partial coverage. Restore no unapproved consent on query change, loss of nomination or stale source. Preserve all other approved decisions in decisions.md except the two express deltas.
+    <semanticate:record>
+      D1 — Label the final user action “Link {count} mentions to {nominee}”, not “Bind”. The established ELW authoring vocabulary is Link. Apply the same intended terminology to affected user-facing instructions, status and accessibility labels. An internal function name is not a user-facing requirement.
+    </semanticate:record>
+    <semanticate:record>
+      D2 — Remove the proposed fixed 500-unique-candidate collection ceiling. Retain the proposed 20-row pagination as an economical presentation choice, independently of the cardinality of a candidate result or selected intellectual operation. Collect compact exact target keys, eligibility and selection state on explicit demand; materialise short excerpts for the visible page and only the required preview geometry. Complete traversal of the eligible scope may establish a result larger than 500 and enable Select all eligible over it. Do not substitute an arbitrary larger fixed ceiling, mistake viewport/page size for result coverage, or claim unbounded computational capacity. Cancellation, supersession, genuinely inaccessible text and actual resource refusal retain honest outcomes. If a demonstrated practical constraint requires a new material user-visible limit, surface its evidence and consequence for a separate authorial decision, rather than silently adding it. Do not undertake a resource-limit benchmarking programme.
+    </semanticate:record>
+    Record these precise dispositions against the immutable reviewed revision and revise its applicable design/decision and Semantex correspondence on the construction branch without erasing the original review evidence. No further approval gate is needed for these settled decisions.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="A2" title="Start on the corrected accepted product">
+    The observed semantica-chrysalis tip is e9d08378, which still contains the diagnosed ELW canonical search regression. The qualified repair was separately authorised for acceptance and consolidation in ELW-Correction-and-Flint-Feedback-I. Check that disposition and the actual accepted integration tip before construction. If still pending, complete the already-authorised correction consolidation under its own commission first; otherwise use the current accepted corrected descendant. Do not reconstruct that fix, substitute a new search path, merge an unaccepted Flint Feedback candidate, or create a competing accepted integration. Coordinate the two isolated product increments without entangling their scope or evidence. Preserve main, Facta branches, earlier reviews, specimens and actual authorial Cabinets.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="A3" title="Authorise the narrow generic Core and SDK extension">
+    Approve the reviewed createRangeProperties proposal: one leased, typed authorial operation for creating independently identified registered Standoff Properties at several admitted exact range placements for a shared type/value. The current owner, revision, applicable participant grants and live authority govern the entire action. It stages one semantic plan, prepares one coherent patch with affected participants, installs once, publishes one revision/history action, and returns the new independent Property handles with their actual correspondence. Existing single and multi-segment authoring remain unchanged. Input ordering may express procedural correspondence; it does not introduce a new normative persisted wire order.
+    Core must remain ignorant of Entity identities, search strings, candidate exclusion and Scry's consent policies. Flint's eligible source review adapter validates the captured source, exact targets, current wording/boundaries, nominated Entity and current authority. The generic writer enforces its own native admission, authorization and revision guard; no structural assembly or restoration privilege, broader generic Graph writer or bypass. No sequential single-Link loop, collective multi-segment substitute, whole-owner clone or new schema. Preserve independent identity through Undo/Redo and native Save/reopen; ordinary pre-install refusal must not publish a subset or history entry. Preserve existing owner failure containment for unexpected installation faults. Report a material departure or unexpected new normative premise before implementing it.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="A4" title="Construct the reviewed first increment">
+    Reuse Edition's logical owned-text traversal and shared text/geometry facilities through eligible Flint composition; do not confuse mounted view membership with actual live Document coverage or use saved-index hits in place of live source. Keep source review private and cancellable. Preserve the reviewed scope, independent searches, candidate classification, exact matching boundaries, duplicate and overlap treatment, grouped selection, nomination-only behaviour in review mode, owned preview and explicit confirmation. Existing direct and inline Scry operations must remain independently meaningful. A newly approved native link is a working-state authorial result, not a claim of already saved Cabinet-wide visibility. Native manual Save and independent indexed discovery remain with their established owners. No Facta transition, durable receipt addition, general framework, new persistence, automatic linking or wider historical repertoire.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="A5" title="Focused qualification and review">
+    Authorise the one mounted disposable Flint/ELW journey and narrowly targeted native controls specified in the approved design. Prefer one integrated trajectory: repeated wording in more than one Block including an initially unmounted eligible Block, explicit rejection of ambiguous wording, already-linked/conflicting ranges, ordinary style preservation, exact deduplication, independent query and nomination, cancellation/no premature writes, a confirmed selected batch with separate identities, one Undo/Redo, manual Save/reopen, actual CARDex visibility after published coverage. Use the smallest relevant owner controls for stale or invalid selections, granted bounds, atomic refusal, partial manual review versus complete select-all and absence of closed-typing demand. Include one inexpensive functional counterexample to the removed 500-target ceiling (a complete result with more than 500 eligible matches, checking select-all scope across pages); no scale matrix or repeated performance probes. Retain evidence limitations and reuse prior accepted witnesses for unaffected paths. Run only necessary build/type/structural checks; no full legacy retesting or unrelated historical fixture hunt.
+    Update IMP-I-019, DW-057, relevant Semanticon/Semantex, actual source mappings and focused evidence. Publish a separate review candidate and a disposable authorial specimen with its exact executable and review revisions. Return what changed, what was observed, any material assumption/limit, and the precise scope of acceptance requested. Stop for Human Approval III; no automatic consolidation or branch retirement.
+  </semanticate:mandate>
+
+  <semanticate:section id="Next-Product-Increment" title="Resume Pivot after Reviewed Mentions acceptance">
+    <semanticate:record>
+      The Human Architect has expressly selected Pivot as the next substantive product increment after Phase IV. Once Reviewed Mentions is accepted and consolidated, resume Pivot design from its earlier accepted contextual-on-a-Mention meaning and actual CARDex Entity Nexus, role/direction and saved-source capabilities. The first usable read-oriented mounted Pivot should enable contextual exploration around an eligible authored Mention on still-usable Text. Bring forward Mentions and Claims first, with Relations, Provenance and Traits staged under their previously clarified meanings. Do not re-excavate the full historical programme or assume CARDex's private authority transfers to Pivot. Preserve the established product sequencing; construction of Pivot is a separate commission.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:review-request id="SCRY-IV-Human-Approval-II" status="accepted">
+    <semanticate:scope>Reviewed design at 340d561e with D1 and D2, narrow native Core/SDK operation, first increment construction and focused qualification authority upon dispatch.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+  <semanticate:review-request id="SCRY-IV-Human-Approval-III" status="pending">
+    <semanticate:scope>Actual Reviewed Mentions executable and scoped construction evidence, including the implemented decision corrections.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:commission>
