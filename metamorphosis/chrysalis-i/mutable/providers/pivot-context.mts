@@ -316,7 +316,7 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
       const control = refitFocus;
       refitFocus = undefined;
       if (active === doc.body && doc.hasFocus() && root.contains(control) &&
-          shell.dataset.active === 'true' && !mount?.composing() && current())
+          shell?.dataset.active === 'true' && !mount?.composing() && current())
         control.focus({ preventScroll: true });
     }
   }
