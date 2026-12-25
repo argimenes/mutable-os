@@ -589,10 +589,14 @@
       <ref role="consolidation" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="C1"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-022" readiness="design-pending" acceptedRevision="0412c591cc7542db4dcde438f852f79120f4d037">
+  <implementation id="IMP-I-022" readiness="ready-for-construction" acceptedRevision="e37c3e84ca2fb468e531795ea3ba762b206330a9">
     <governing home="metamorphosis/verification/pivot-i">
       <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
       <ref path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="Approved-Normative-Assumptions"/>
+      <ref path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="Approved-Normative-Assumptions"/>
+      <ref path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="C1"/>
+      <ref path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="C2"/>
+      <ref path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="C3"/>
     </governing>
     <origin revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="P2-Articulation" decision="PIVOT-I-Approval-III-PIVOT-II-Relations-Provenance"/>
     <related kind="implementation" id="IMP-I-020" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-020"/>
@@ -602,20 +606,27 @@
     <ref role="proposed-design" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/design.md"/>
     <ref role="proposed-presentation" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/presentation.stx"/>
     <ref role="proposed-qualification" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/qualification.md"/>
+    <ref role="reviewed-design" revision="c77b635a5d0233aca4ba592481767627bbd3b8e0" path="metamorphosis/verification/pivot-ii/design.md"/>
+    <ref role="constructed-presentation" revision="3223db601b9195c29001fd1d34e76e20b19faf0d" path="metamorphosis/verification/pivot-ii/presentation.stx"/>
+    <ref role="source-correspondence" revision="3223db601b9195c29001fd1d34e76e20b19faf0d" path="metamorphosis/verification/pivot-ii/walkthrough.md"/>
     <delta classification="refined">
       <before>Pivot I protects the whole visible range with Mentions north and Claims west. Saved Mention pages can repeat Documents.</before>
       <after>Protect the invoked line of a multiline reference and the whole single-line reference. Attach four independent perspective titles. Add directional Relations east and distinct saved Document Provenance south.</after>
-      <disposition>Authorial N1 through N4 govern. Tracking, navigation and the proposed distinct read await P1 through P5 review.</disposition>
+      <disposition>Authorial N1 through N4 govern. P1 through P5 approved. Mounted behaviour and the changed-owner read await Human Approval III.</disposition>
     </delta>
-    <materialisation status="not-started">
-      <scope>Read-first Pivot II proposal. No new contract adopted, construction or qualification.</scope>
+    <materialisation status="submitted" revision="6f4925a09af46bd011ebdd493726591ce03c8dd6">
+      <scope>Four attached read-first perspectives in Flint. Existing independent reader with one additional private saved Document projection and a narrowed Document-only offer.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
-    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+    <schedule priority="unassigned" state="scheduled" decision="PIVOT-II-Human-Approval-II" commission="PIVOT-II-Human-Approval-II-Construction"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="e37c3e84ca2fb468e531795ea3ba762b206330a9" path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="PIVOT-II-Human-Approval-II"/>
+      <ref role="qualification-authority" revision="e37c3e84ca2fb468e531795ea3ba762b206330a9" path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="Q1"/>
       <ref role="approved-meaning" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="Approved-Normative-Assumptions"/>
       <ref role="design-only" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="Q2"/>
     </authority>
-    <qualification status="not-run">
+    <qualification status="passed">
+      <evidence kind="empirical" revision="3223db601b9195c29001fd1d34e76e20b19faf0d" witnessRevision="6f4925a09af46bd011ebdd493726591ce03c8dd6" path="metamorphosis/verification/pivot-ii/review.md">One focused mounted journey including normal and constrained fit, later-line tracking, counterpart and Document follows and live-only exclusion.</evidence>
+      <evidence kind="empirical" revision="3223db601b9195c29001fd1d34e76e20b19faf0d" witnessRevision="6f4925a09af46bd011ebdd493726591ce03c8dd6" path="metamorphosis/verification/pivot-ii/evidence/owner.json">SQLite seeks, rejected physical ties, partial continuation and scoped identities. No exact totals.</evidence>
       <evidence kind="documentary" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/walkthrough.md">Comparison at accepted integration and proposed owner changes only. The illustration provides no product evidence.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>
