@@ -292,10 +292,33 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
   pane.addEventListener('keyup', event => {
     if (!event.isComposing && /^(Arrow|Home|End|Page)/.test(event.key)) departure(event);
   }, { signal });
+  // During refit a pending geometry frame briefly hides the same controls.
+  // Chromium drops their focus to the document body. Remember the exact
+  // node for one intervening paint only. A longer suspension, replacement,
+  // native input or application change must never recover old focus.
+  let refitFocus: HTMLElement | undefined;
   function show(shown: boolean) {
+    const doc = root.ownerDocument;
+    const active = doc.activeElement;
+    if (concealed || !mount) refitFocus = undefined;
+    else if (!shown && !root.hidden && active instanceof HTMLElement && root.contains(active)) {
+      refitFocus = active;
+      // Expire after the next frame's read/paint callbacks regardless of
+      // scheduling order. Neither callback reads geometry or the Graph.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (refitFocus === active) refitFocus = undefined;
+      }));
+    }
     visible = shown;
     root.hidden = concealed || !visible;
     panel.visibility(!root.hidden);
+    if (!root.hidden && refitFocus) {
+      const control = refitFocus;
+      refitFocus = undefined;
+      if (active === doc.body && doc.hasFocus() && root.contains(control) &&
+          shell.dataset.active === 'true' && !mount?.composing() && current())
+        control.focus({ preventScroll: true });
+    }
   }
   function refresh() {
     const range = liveRange();
