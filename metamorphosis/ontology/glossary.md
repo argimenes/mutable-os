@@ -385,7 +385,13 @@ In the archaeology records, a witness states what a cited artifact demonstrates 
 
 ### Folio
 
-A series of source-reading experiments. The editions test different ways to connect transcriptions, facsimiles, spatial annotations and semantic evidence.
+A scholarly Application for opening Folio Documents and importing PDFs. The historical experiments inform the [recovery design](../semanticon/applications/folio/intent.md). A Spread composes the source and the editable publication. Their available manifestations appear side by side by default.
+
+<a id="term-marginality"></a>
+
+### Marginality
+
+An [authored topology](../semanticon/blocks/typology-and-composition/marginality.md) placing a Block or composition in relation to a principal context. Marginal Blocks can themselves have marginalia. A Gloss target, a physical margin and a temporary visual connection have independent meanings.
 
 <a id="term-iiif"></a>
 

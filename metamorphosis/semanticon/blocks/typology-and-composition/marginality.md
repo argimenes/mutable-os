@@ -1,0 +1,32 @@
+# Marginality · authored Block topology
+
+**Approved meaning** · [FR6](../../../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#FR6). A marginal Block or composition stands in an authored placement relative to a principal context. Like nested lists this is a general compositional primitive. A host can change its manifestation while preserving its meaning. This applies outside Folio.
+
+| Distinction | Example and discriminator |
+| --- | --- |
+| Block and content | A drawing remains the same drawing after changing placement. |
+| Marginal placement | A drawing belongs alongside a paragraph. A list beside that drawing has its own principal. Removing the margin display must preserve both relations. |
+| Independent semantics | A Gloss targets a particular phrase. It can be inline, marginal or elsewhere. A marginal drawing need not interpret the phrase. Moving the Gloss cannot silently retarget it. |
+| Current manifestation | A wide view shows a side lane. A narrow one presents “Margin of …” immediately after its principal. A Thread can connect two eligible semantic endpoints irrespective of either placement. No new Graph entity follows. |
+
+A blank margin has no constituent. A printed marginal licence or a handwritten correction visible in a scan is evidence about source layout. Keep text or image and observed region where available, distinguish uncertain reading order and require explicit editorial establishment before giving the native Block a marginal role. [Folio I](https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/FOLIO_SPATIAL_STANDOFF_INVESTIGATION.md#L19-L23) includes the licence. [Scrollspace III](https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/SCROLLSPACE_PHASE_3_SPATIAL_MARGINALIA_REPORT.md#L11-L20) distinguishes the owned note and an independently authored Space occurrence. Neither proves a general native principal relation.
+
+## AS-IS · what the existing roles can say
+
+[Topology](../../../chrysalis-i/extensions/topology.ts#L15-L43) already admits an identified margin composite as content or as another lane member. Left, center and right are ordered owned roles with compatible opposite ends. [Text](../../../chrysalis-i/extensions/foundation.ts#L112-L115) opts in. [Registration](../../../chrysalis-i/extensions/topology.ts#L132-L155) allows multiple children, center entry and independent lane navigation. Only the container advertises movable content. [Lab](../../../chrysalis-i/host/topology-lab.mjs#L141-L160) places text and a nested list. [HTML](../../../chrysalis-i/extensions/topology-html.ts#L23-L39) supplies lane labels and entry. [Stock media](../../../chrysalis-i/media/convert.mjs#L525-L536) installs only container from this family. Its [continuous view](../../../chrysalis-i/extensions/edition.mts#L483-L485) does not install the lab margin. Page-specific [Ink notes](../../../chrysalis-i/extensions/ink-repertoire.mts#L55-L69) have different roles.
+
+Two central paragraphs with one note on their right are compatible with the lane evidence. Is its principal the first, second or entire group? No screen position or lane ordinal settles this. An explicit single central composition could supply the missing scope, but obliging every author to choose left or right still conflates side and relation. This is a refinement of the governing composition interpretation. No automatic reinterpretation of existing lanes.
+
+## M · D8 proposal for separate review
+
+- Prefer a shared extension-defined composition with exactly one **principal** and zero or more ordered **marginal** children. A composite principal expresses a group. Either child may be a further such composition, allowing finite nested contexts and heterogeneous admitted Blocks. A child has one owned parent in the same Document. No cycles or implicit copies. A separate semantic reference may have several targets under its own authority.
+- Persist the composition identity, owned relation IDs, role and sibling order through [wire relations](../../../chrysalis-i/application/wire.mts#L37-L54). The author chooses the principal and placement rank. Order survives re-render and is independent of physical side or pixels. Preserve a deliberately authored side only as a separately decided placement preference, never silently discard legacy side data. Order does not imply a passage target. A finer phrase anchor belongs to a separate semantic act.
+- A direct new role needs matching receiving declarations under [SDK registration](../../../chrysalis-i/sdk/registration.ts#L14-L28). Compare an extension-local pair of labelled content containers using existing content endpoints with adding principal/marginal endpoints to every admitted type. Recommend the former for M design to avoid changing all participants. Give the enclosing composition and its two slots declared types and constrained counts, with ordinary content inside each slot. This costs wrapper identities and requires validation of slot contents. No new type or endpoint is authorised today.
+- The Document writer must admit the complete placement and validate peer capabilities, one principal, rank, no duplicate ownership and acyclic ancestry before one undoable commit. Reparent by identity. Refuse an orphaning delete until the author explicitly moves the dependent children or chooses to remove the composition. No cascade from deleting a visual Thread or presentation. Confirm atomic writer support against [structural commands](../../../chrysalis-i/sdk/records.ts#L121) before construction. A missing capability returns for discussion.
+- Fallback reads principal first then labelled marginal children in order, recursively, with explicit navigation back. Preserve inaccessible content and report unsupported providers. Test later by moving the note with its nested list, hiding the lane, reopening elsewhere and confirming identities, order and independent Gloss target. One changed ancestry and affected sibling sets govern work. Never scan margins on ordinary text input.
+
+[Timing and alternatives](../../../verification/folio-recovery-i/design.md) require Human Approval II. M is a shared design stage independent of initial Folio ingestion.
+
+## Glossary
+
+A [Block](../../../ontology/glossary.md#concept-block) is a compositional unit. A [role](../../../ontology/glossary.md#term-role) names a constrained relationship end. A [Thread](../../../ontology/glossary.md#term-thread) is a transient connector.

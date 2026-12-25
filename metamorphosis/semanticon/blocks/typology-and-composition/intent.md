@@ -26,6 +26,10 @@ The approved [B1 clarification](../../../verification/exegesis-i/extensions-inst
 
 The [I-013 source references](../../../verification/exegesis-i/extensions-instruments-block-typology/selected-source-references.tsv) T01–T04/T06/T07 T10/T11/T15–T19 T21–T25 T28–T35/T38 and ANI.RC01–04 trace current registered roles, wire profile and native graph/owner, admission, adoption, staged structural plan and replay. The generic graph admits qualified endpoints through installed definitions; current native Document decoder refuses external relation endpoints (E25), and the separately governed Workspace/reference and native Block Binding paths (T26/T39/W17) have their own permitted contracts. Cold admission processes the actual supplied graph, role counts and ancestry; explicit native Save projects authored membership and order. Incremental structural edits charge affected role arrays, touched endpoints, ancestry dependencies and retained replay images. No general constant-time, deletion-cascade, universal seed or recursive composition policy follows. The [historical Loom and Identity Realignment II evidence](../../../verification/exegesis-i/extensions-instruments-block-typology/selected-evidence-references.tsv) preserves selected headless restoration, refusal and same-individual transfer controls. DW-021/DW-022 remain distinct missing unowned presentation and standalone realised Block reconstitution; DW-065 pending actual transition.
 
+## Marginality
+
+[FR6 and actual placement support](marginality.md) distinguish authored marginal topology from independent passage targets and mutable presentation. A marginal composition can itself be a principal. The representation and writer are under review separately from Folio opening and import.
+
 ## Glossary
 
 - [Role](../../../ontology/glossary.md#term-role) — Named relationship endpoint under its declared bounds.

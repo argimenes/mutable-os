@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio · Design review</title>
+<!-- Isolated design illustration of ../../semanticon/applications/folio/presentation.stx.
+     Glossary. ../../ontology/glossary.md#term-spread groups two Leaves.
+     ../../ontology/glossary.md#term-thread names a temporary visual connection.
+     All states are local illustrations. No files, storage, network or product imports. -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8e3d8;color:#1f302a;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1330px,96%);margin:20px auto}header,nav,.bar,footer,.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{margin-bottom:12px}header b,.cap{font:bold 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#685634}
+button,select{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #afa894;background:#fffdf6;color:#173f33;border-radius:5px;cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true],.major{background:#164633;color:#fffefa;border-color:#164633}
+button:disabled,select:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #bd6c22;outline-offset:3px}
+.window{border:1px solid #afa690;box-shadow:0 7px 23px #36260819;border-radius:9px;overflow:hidden;background:#faf8f0}
+.line{background:#183e31;color:#fdf9ea;padding:10px 21px;gap:20px}.line strong{font: bold 29px Georgia}.line span{font:19px Georgia}
+.end{margin-left:auto}nav,footer{padding:12px 18px}footer{font-size:14px;color:#4f594c}nav{border-bottom:1px solid #c4bca7}
+#spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:#a89f88;border-bottom:1px solid #c4bca7}
+#spread.folded{grid-template-columns:auto minmax(0,1fr)}section{background:#e4e0d6;min-width:0}.bar{background:#f3efe3;padding:10px 15px;gap:5px;min-height:56px}
+h2{font:bold 20px Georgia;margin:0 auto 0 0}.bar button,.bar select{padding:4px 8px}.bar span{font-size:13px;min-width:43px;text-align:center}
+.desk{padding:18px;min-height:480px;max-height:65vh;overflow:auto}.paper{width:min(100%,500px);margin:auto;background:#fffef8;
+border:1px solid #c9c1ac;box-shadow:0 3px 9px #40301214;min-height:525px;padding:8% 9%;font:18px/1.6 Georgia,serif;color:#282722}
+.paper h3{font:normal 30px/1.14 Georgia;margin:30px 0 15px}.paper p{margin:13px 0}.paper small{font-size:13px;letter-spacing:.09em}
+.paper hr{border:0;border-top:1px solid #958569}#original .paper{background:linear-gradient(103deg,#e1c89b52,transparent 17%,#d2b57618 75%,#c6ac6d42),#f5e9ce;color:#57412a;transform:rotate(-.45deg);font-style:italic}
+#original h3{font-style:italic}mark{background:#f2dc96;padding:1px 3px;border-bottom:2px solid #ba8231}.cue{font:14px/1.5 system-ui;color:#295744;border-top:1px solid #ccc4b1;margin-top:26px;padding-top:13px}
+.warning{background:#fff1cc;border-bottom:1px solid #ceb475;padding:10px 20px;color:#634214}.note{max-width:720px;margin:20px auto;padding:26px;background:#fffdf5;border:1px solid #bcaf93;border-radius:6px}
+.note h2{font-size:26px}.margin{margin:15px 0 10px 22px;border-left:3px solid #b08852;background:#f6edd9;padding:12px 16px}
+.thread{display:inline-block;width:66px;border-top:2px dashed #1c6648;vertical-align:middle;margin:0 8px}
+[hidden]{display:none!important}aside{font-size:13px;color:#504f45;margin:12px 0}a{color:#194e3a}
+@media(max-width:960px){#spread,#spread.folded{grid-template-columns:minmax(0,1fr)}.desk{min-height:0;max-height:54vh}.line span{font-size:16px}.end{margin-left:0}.bar{padding:8px}.paper{font-size:16px}.bar h2{font-size:17px}main{margin:10px auto}}
+</style>
+<main>
+<header><b>Design illustration · no live files</b>
+<button data-view="entry">Entry</button><button data-view="read">Spread</button><button data-view="missing">Missing source</button><button data-view="changed">After an edit</button><button data-view="later">Later stages</button></header>
+<div class="window">
+<div class="line"><strong>Folio</strong><span id="title">Workshop letter</span><small class="end">Florentine correspondence</small></div>
+<nav aria-label="Illustrative Folio commands">
+<button data-view="read">Open Folio Document</button><button data-view="import">Import PDF</button>
+<button id="link" class="end" aria-pressed="false">Link pages</button><button id="edit" class="major">Edit in Flint</button><button id="save">Save</button>
+</nav>
+<div id="notice" class="warning" hidden></div>
+<div id="spread"><section id="original" aria-label="Original"></section><section id="reading" aria-label="Reconstruction"></section></div>
+<div id="other" class="note" hidden></div>
+<footer id="feedback" role="status"></footer>
+</div>
+<aside>Illustrative A+B states · The sample letter and typeset source are invented. No PDF is opened, no application is launched and no work is saved. <a href="design.md">Decision ledger</a></aside>
+</main>
+<script>
+/* Window-local design controls. A page index addresses one of two invented sheets.
+   No real acquisition, semantic command or persistence is represented by a click. */
+const get = id => document.getElementById(id);
+const pages = [
+ ['Florence, 12 May 1476','The drawings arrived this morning, tied in a roll with a strip of green silk. I took them across the river before the light began to fail.',
+ 'Landucci left a list of colours on the table. We paused beside the easel while the apprentices put the brushes away. At the far end of the workshop'],
+ ['A visit to the workshop','I heard Landucci describe the two painters. Andrea worked with great care. Both Andrea and Leonardo were meticulous.',
+ 'I wrote down the two accounts on separate leaves. The following morning I sent a copy to my brother in Florence.']
+];
+let view='read', folded=false, linked=false, page=[1,1], zoom=[100,100];
+const available=()=>['read','import','missing'].includes(view);
+function showState(next){
+ view=next;folded=false;linked=false;page=[1,1];zoom=[100,100];paint();
+}
+function leaf(index){
+ const id=index?'reading':'original', number=page[index], words=pages[number], root=get(id);
+ const label=index?'Reconstruction':'Original';
+ if(!index && folded){root.innerHTML='<div class="bar"><button id="fold">Reveal original</button></div>';return}
+ if(!index && view==='missing'){
+  root.innerHTML='<div class="bar"><h2>Original</h2></div><div class="desk"><div class="note"><h2>Original unavailable</h2><p>The referenced PDF could not be found. The reconstruction remains readable.</p><button data-view="read">Retry</button></div></div>';return
+ }
+ const outdated=index && view==='changed';
+ const bar='<div class="bar"><h2>'+label+'</h2>'+(outdated?'Continuous reading':
+ '<button id="'+id+'prev" aria-label="Previous '+label+' page" '+(number?'':'disabled')+'>‹</button><span>'+(number+1)+' / 2</span><button id="'+id+'next" aria-label="Next '+label+' page" '+(number?'disabled':'')+'>›</button>'+
+ '<select aria-label="'+label+' zoom" id="'+id+'zoom">'+[85,100,125].map(n=>'<option '+(zoom[index]===n?'selected':'')+' value="'+n+'">'+n+'%</option>').join('')+'</select>')+
+ (index?'':'<button id="fold">Fold original</button>')+'</div>';
+ const passage=outdated?pages[0][2]+' '+words[1].replace('two painters','two Florentine painters'):words[1];
+ const text=index && number ? passage.replace('I heard Landucci','I heard <mark>Landucci</mark>'):passage;
+ const cue=index?'<div class="cue">'+(number?'Selected passage · Landucci<br>':'Paragraph continues on the next sheet.<br>')+(view==='import'?'Save to enable native editing.':'Reselect in Flint for Scry and formatting. Pivot opens on an eligible linked Mention.')+'</div>':'';
+ root.innerHTML=bar+'<div class="desk"><article class="paper" style="zoom:'+zoom[index]+'%"><small>FLORENCE &nbsp; · &nbsp; '+(outdated?'CONTINUOUS':'LETTER VII &nbsp; / &nbsp; '+(number+1))+'</small><hr><h3>'+words[0]+'</h3><p>'+text+'</p><p>'+words[2]+'</p>'+cue+'</article></div>';
+}
+function paint(){
+ const visible=available()||view==='changed';
+ document.querySelectorAll('header button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ get('spread').hidden=!visible;get('spread').classList.toggle('folded',folded);get('other').hidden=visible;
+ get('title').textContent=view==='entry'?'Choose a publication':view==='import'?'Workshop letter *':view==='later'?'Staged repertoire':'Workshop letter';
+ get('link').disabled=folded||!['read','import'].includes(view);
+ get('link').setAttribute('aria-pressed',String(linked));get('edit').disabled=!visible||view==='import';get('save').disabled=view!=='import';
+ get('notice').hidden=!['import','changed'].includes(view);
+ get('notice').textContent=view==='import'?'B · Review extraction before Save. Check the paragraph break across pages 1 and 2. No file has been created.':'Layout out of date · A correction changed the passage. Read continuously until the composition is reviewed.';
+ if(visible){leaf(0);leaf(1)}
+ else get('other').innerHTML=view==='entry'?'<h2>Read a publication</h2><p>Open a saved Folio publication or reconstruct a PDF. Other native Documents remain available in Flint.</p><button data-view="read" class="major">Open Folio Document</button> <button data-view="import">Import PDF</button>':
+ '<div class="cap">C and M · proposed later stages</div><h2>One passage, three distinct relations</h2><p><b>Luca Landucci</b><span class="thread"></span>I heard <mark>Landucci</mark> describe the painters.</p><p>The dashed Thread can appear while this Entity and its linked Mention are visible. Hiding it preserves the reference.</p><div class="margin"><b>Margin of the passage</b><br>Drawing of a workbench<div class="margin"><b>Margin of the drawing</b><br>List of tools · silver point, stylus</div></div><p><b>Gloss on “silver point”</b> · A drawing tool. Its target survives even when displayed away from the margin.</p>';
+ get('feedback').textContent=visible?(linked?'Page steps linked · Zoom and scroll remain independent.':'Each Leaf has its own position. Page agreement does not establish passage correspondence.'):'Review illustration only';
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.view){showState(b.dataset.view);return}
+ if(b.id==='edit'){get('feedback').textContent='Handoff illustration · Flint opens the same stored Document in continuous form. Reselect the intended Landucci, use Scry, then save with ⌘S or Ctrl+S.';return}
+ if(b.id==='save'){get('feedback').textContent='First Save illustration · Choose an unused Cabinet filename, verify source installation and reopen. Nothing was written.';return}
+ if(b.id==='fold'){folded=!folded;linked=false}
+ if(b.id==='link'){linked=!linked;if(linked)page[0]=page[1]}
+ if(/prev$|next$/.test(b.id)){const i=Number(b.id.startsWith('reading'));page[i]=Number(b.id.endsWith('next'));if(linked)page[1-i]=page[i]}
+ paint();const active=get(b.id);if(active)(active.disabled?get(b.id.replace(/prev|next$/,page[Number(b.id.startsWith('reading'))]?'prev':'next')):active)?.focus()
+});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){const id=e.target.id;zoom[Number(id.startsWith('reading'))]=Number(e.target.value);paint();get(id).focus()}});
+paint();
+</script>
+</html>

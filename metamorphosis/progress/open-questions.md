@@ -80,6 +80,8 @@ The human decisions on local authority, the scope of the workspace graph, Mutabi
 
 ### Folio source fidelity and correspondence
 
+Q43–44 remain open under [FR9](../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#FR9). [Folio Recovery I](../verification/folio-recovery-i/design.md) proposes page comparison without durable alignment or automatic re-extraction. Reconsider these questions in stage S before introducing either.
+
 | ID | Decision | Discriminating case |
 |---|---|---|
 | <a id="q43"></a>Q43 | Which authority should own a reusable alignment, and how should it travel with an excerpt? | Compare a Document-owned alignment with an independently versioned alignment resource when two transcriptions, a translation and an external Claim depend on it. Fork a translation, redact one source region and open the shared Claim without Folio. Compare referential survival, attribution and disclosure. [Contract](../specifications/folio-source-correspondence.md#contract) |

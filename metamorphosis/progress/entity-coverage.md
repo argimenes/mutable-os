@@ -115,6 +115,8 @@ Submission records the scope reviewed in source. Architectural approval and meas
 <a id="folio"></a>
 ### Folio source correspondence
 
+[FR1–FR9](../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#Approved-Folio-Normative-Decisions) govern [Folio Recovery I](../verification/folio-recovery-i/design.md). Distinguish the approved Spread, default comparison, general marginal topology and retained Threads from proposed materialisation. The following entries concern the separate earlier investigation. Snapshot and storage proposals do not override Cabinet-relative file media policy.
+
 | Constituent | Scope and maturity | Discriminating evidence |
 |---|---|---|
 | Source acquisition / REF / DOC | I · digest-addressed PDF capture, IIIF snapshot/Canvas selectors, PDF runs and OCR derivatives. Existing publication import preserves a different subset. | [Source paths and limits](../specifications/folio-source-correspondence.md#evidence) |
