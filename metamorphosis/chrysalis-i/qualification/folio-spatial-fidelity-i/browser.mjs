@@ -30,7 +30,10 @@ try {
   await identity.request({op:'identity-select', profileId:result.profiles[0].id});
   identity.close();
   const selected = join(base,'Letter.pdf');
-  const bytes = await makeSource(base);
+  // An isolated replay can use the exact previous input bytes. The
+  // range-only phase never invokes the importer.
+  const bytes = process.env.FOLIO_SOURCE ? await readFile(process.env.FOLIO_SOURCE) : await makeSource(base);
+  if (process.env.FOLIO_SOURCE) await writeFile(selected,bytes);
   const known = await prepareKnown(cabinet,bytes);
   await writeFile(join(base,'initial.ink'),JSON.stringify(known));
   const args = ['--experimental-strip-types','mutable/server.mjs','--cabinet',cabinet,'--external',selected];
@@ -94,39 +97,42 @@ async function witness(known,bytes) {
     await app.locator('canvas[aria-label="Original page 2"]').waitFor();
   }
   await launch();
-  await button('Import PDF').click();
-  await button('Letter.pdf').click();
-  await status(/Unsaved preview/);
-  await app.locator('canvas').waitFor();
-  report({browser:browser.version(),warnings:await app.locator('.folio-status').innerText()});
-  await app.screenshot({path:join(folder,'unedited.png')});
-  const geometry = await app.evaluate(node=>{
-    const sheet = node.querySelector('.folio-paper').getBoundingClientRect();
-    const scale = sheet.width/480;
-    const boxes = Array.from(node.querySelectorAll('[data-passage]'),frame=>{
-      const rect = frame.getBoundingClientRect();
-      return [rect.x-sheet.x,rect.y-sheet.y,rect.width,rect.height].map(n=>+(n/scale).toFixed(2));
+  if (!process.argv.includes('--ranges-only')) {
+    await button('Import PDF').click();
+    await button('Letter.pdf').click();
+    await status(/Unsaved preview/);
+    await app.locator('canvas').waitFor();
+    report({browser:browser.version(),warnings:await app.locator('.folio-status').innerText()});
+    await app.screenshot({path:join(folder,'unedited.png')});
+    const geometry = await app.evaluate(node=>{
+      const sheet = node.querySelector('.folio-paper').getBoundingClientRect();
+      const scale = sheet.width/480;
+      const boxes = Array.from(node.querySelectorAll('[data-passage]'),frame=>{
+        const rect = frame.getBoundingClientRect();
+        return [rect.x-sheet.x,rect.y-sheet.y,rect.width,rect.height].map(n=>+(n/scale).toFixed(2));
+      });
+      return {boxes,original:node.querySelector('canvas').getBoundingClientRect().width,reading:sheet.width};
     });
-    return {boxes,original:node.querySelector('canvas').getBoundingClientRect().width,reading:sheet.width};
-  });
-  report({geometry});
-  page.once('dialog',dialog=>dialog.accept('Letter.ink'));
-  await button('Save').click();
-  await status(/Independent page/);
-  const imported = JSON.parse(await readFile(join(cabinet,'Letter.ink'),'utf8'));
-  const source = imported.blocks.find(b=>b.type==='folio/source@1').data;
-  assert.deepEqual(await readFile(join(cabinet,source.path)),bytes);
-  const native = imported.blocks.filter(b=>b.type==='core/text@1');
-  const frames = imported.blocks.find(b=>b.data.pages).data.pages.flatMap(p=>p.frames);
-  report({order:native.map(b=>b.data.text),styles:imported.standoff.map(s=>s.type)});
-  assert.deepEqual(frames.map(f=>f.block),native.map(b=>b.id));
-  assert.ok(frames.every(f=>f.range==='whole'));
-  assert.equal(native.map(b=>b.data.text).join(' '),recipe.map(r=>r[0]).join(' '));
-  assert.equal(operations.filter(op=>op==='folio-import').length,1);
-  for (const [i,type] of [[1,'core/bold@1'],[2,'core/italic@1']]) {
-    assert.equal(native[i].data.text,recipe[i][0]);
-    assert.ok(imported.standoff.some(p=>p.type===type && p.segments[0].block===native[i].id));
+    report({geometry});
+    page.once('dialog',dialog=>dialog.accept('Letter.ink'));
+    await button('Save').click();
+    await status(/Independent page/);
+    const imported = JSON.parse(await readFile(join(cabinet,'Letter.ink'),'utf8'));
+    const source = imported.blocks.find(b=>b.type==='folio/source@1').data;
+    assert.deepEqual(await readFile(join(cabinet,source.path)),bytes);
+    const native = imported.blocks.filter(b=>b.type==='core/text@1');
+    const frames = imported.blocks.find(b=>b.data.pages).data.pages.flatMap(p=>p.frames);
+    report({order:native.map(b=>b.data.text),styles:imported.standoff.map(s=>s.type)});
+    assert.deepEqual(frames.map(f=>f.block),native.map(b=>b.id));
+    assert.ok(frames.every(f=>f.range==='whole'));
+    assert.equal(native.map(b=>b.data.text).join(' '),recipe.map(r=>r[0]).join(' '));
+    assert.equal(operations.filter(op=>op==='folio-import').length,1);
+    for (const [i,type] of [[1,'core/bold@1'],[2,'core/italic@1']]) {
+      assert.equal(native[i].data.text,recipe[i][0]);
+      assert.ok(imported.standoff.some(p=>p.type===type && p.segments[0].block===native[i].id));
+    }
   }
+  if (process.argv.includes('--import-only')) return;
   await open('Known.ink');
   await status(/Independent page/);
   const pages = known.blocks.find(b=>b.data.pages).data.pages;
