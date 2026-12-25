@@ -154,6 +154,8 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     surfaceFor(block: string): TextSurface | undefined;
     /** Legacy lexical references inherit a Cabinet only from a verified bound client. */
     legacyCabinetBound(): boolean;
+    /** Explicit gestures alone request local Entity hits. */
+    pivotControls?(hit: number): ContextControl[];
   },
 ) {
   const { element, signal } = surface;
@@ -295,7 +297,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
         return show({ point: contextMenuPoint(undefined, element), items: [link],
           initialInstrument: link.id, restoreFocus, reportFailure: report }, signal);
       }
-      const items: ContextControl[] = [];
+      const items: ContextControl[] = presentation.pivotControls?.(hit) ?? [];
       if (inSelection) {
         items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
           items: bindFlintTextPalette(lease, surface, input) });

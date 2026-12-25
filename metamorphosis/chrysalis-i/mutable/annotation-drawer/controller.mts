@@ -30,6 +30,7 @@ interface Draft {
 export function createAnnotationDrawer(source: DrawerEditionSource, providers: AnnotationDrawerProviders) {
   let closeSession: (() => void) | undefined;
   return {
+    get isOpen() { return !!closeSession; },
     toggle() {
       if (closeSession) {
         if (source.selected()?.composing() || source.scroll.ownerDocument.activeElement?.closest('.annotation-fields'))

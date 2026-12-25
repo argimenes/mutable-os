@@ -195,6 +195,7 @@ export function flintDefinition(
         gesture: 'Mod+/',
         available: () => !!tabs.currentEdition()?.annotationDrawer,
         run: () => {
+          tabs.closePivot();
           tabs.closeContextInstrument();
           if (!tabs.currentEdition()?.annotationDrawer?.toggle()) shell.notice('Place the caret in editable Text first.');
         },

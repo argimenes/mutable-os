@@ -200,7 +200,7 @@ export function composeContextControls(explicit: readonly ContextControl[], disc
 /** Compose one independently retireable Instrument per calling Application. A
  * later gesture replaces only this presenter's active surface. */
 /* <site id="context-menu.mount-caller-instrument" contributes="assertion:ContextMenuComposition assertion:InstrumentPresentationIndependence assertion:ContextMenuScopedLifetime"/> */
-export function createContextMenu(document: Document, owner: AbortSignal) {
+export function createContextMenu(document: Document, owner: AbortSignal, visibility?: (shown: boolean) => void) {
   type Input = { gesture: string; event: KeyboardEvent };
   const gateway = inputGateway<Input, symbol>();
   const inputScope = Symbol('context menu');
@@ -223,6 +223,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
     root.className = 'context-menu-root';
     root.popover = 'manual';
     const layers: Surface[] = [];
+    visibility?.(true);
     retire = () => closeMenu(false);
 
     /** One open frame and its viewport surface. Child release resumes its parent. */
@@ -240,6 +241,7 @@ export function createContextMenu(document: Document, owner: AbortSignal) {
       layers[0]?.close('menu retired');
       root.remove();
       active.abort();
+      visibility?.(false);
       retire = undefined;
       retireInstrument = undefined;
       if (restore && held && !source.aborted && !owner.aborted) request.restoreFocus();

@@ -30,6 +30,7 @@ import { action, el, report } from '../ui.mjs';
 import type { FlintWindow } from './flint-window.mts';
 import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block-bindings.mts';
 import { readFlintState, readResourceOffer } from './flint-state.mts';
+import { createFlintPivot } from './pivot-context.mts';
 import { createContextMenu } from './context-menu.mts';
 import { bindFlintContextMenu } from './flint-context-menu.mts';
 import { bindInlineEntityLinking } from './inline-scry.mts';
@@ -142,7 +143,8 @@ export function createFlintTabs(
   // Installed vocabulary belongs to the resource composition. Existing
   // delivered clients can retain their presenters during Gateway replacement.
   const registry = resources.media.registry;
-  const showMenu = createContextMenu(reading.ownerDocument, ctx.signal);
+  const pivot = createFlintPivot(ctx);
+  const showMenu = createContextMenu(reading.ownerDocument, ctx.signal, pivot.conceal);
   /** One callback per eligible mounted native Text. Weak keys and surface
    * withdrawal retire the toolbar route with the existing occurrence. */
   const entityLinkInvocations = new WeakMap<HTMLElement, () => boolean>();
@@ -174,8 +176,17 @@ export function createFlintTabs(
             retainPanePosition: true,
             annotationDrawer,
             bindTextSurface: (surface, inspection) => {
+              if (inspection) pivot.remount(element, surface, inspection);
               const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
                 inspection,
+                pivotControls: hit => inspection && ctx.discover().some(item => item.key === 'mutable/pivot@1')
+                  ? pivot.controls({ lease, pane: element, bound: () => !!client?.blockBindingScope,
+                      active: () => active?.view === mounted,
+                      drawerOpen: () => {
+                        const drawer = mounted.annotationDrawer;
+                        return !!drawer && 'isOpen' in drawer && !!drawer.isOpen;
+                      },
+                    }, surface, inspection, hit) : [],
                 walk: root => walkOwnedEditionBlocks(lease, registry, root),
                 surfaceFor: block => mounted.surfaceFor(block),
                 legacyCabinetBound: () => !!client?.blockBindingScope,
@@ -522,6 +533,7 @@ export function createFlintTabs(
   };
 
   return {
+    closePivot: pivot.close,
     closeContextInstrument: showMenu.closeInstrument,
     settleInlineInput() {
       if(!active)return;

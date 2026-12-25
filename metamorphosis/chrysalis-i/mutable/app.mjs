@@ -18,6 +18,7 @@ import { relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/id
 import { createDocumentGateway, requireDocumentGateway } from './document-gateway.mts';
 import { createIdentificationGateway, localIdentification, writeParticipation } from './identification-gateway.mjs';
 import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition, createRelationshipCitationDefinition } from './providers/instruments.mts';
+import { createPivotDefinition } from './providers/pivot-context.mts';
 import { createContextualScryDefinition, contextualScryKey } from './providers/scry-context.mts';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
@@ -145,6 +146,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           authoringLifetime: context => context.service(localIdentification)?.participationSignal() ?? AbortSignal.abort(),
         }),
         createScryDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
+        createPivotDefinition((context, signal) => requireKnowledge(context, graphRead, signal), shell.lifetime),
         createContextualScryDefinition(
           (context, signal) => requireKnowledge(context, graphRead, signal),
           (context, signal) => requireKnowledge(context, graphCreateEntity, signal),
