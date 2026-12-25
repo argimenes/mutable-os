@@ -48,9 +48,9 @@ try {
     await page.goto(line.match(/http:\/\/\S+/)[0]);
     await page.locator('.pane .titlebar strong').filter({hasText:/^Flint$/}).waitFor();
     await witness(known,bytes);
+  }
 } catch(error) {
   if(page) console.error((await page.locator('body').innerText()).slice(-600));
-  if(page && process.env.PIVOT_SCREEN) await page.screenshot({path:process.env.PIVOT_SCREEN});
   throw error;
 } finally {
   await browser?.close();
