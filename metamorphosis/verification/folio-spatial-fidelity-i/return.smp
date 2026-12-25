@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-Spatial-Fidelity-I-Review" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="design-review"
+ inResponseTo="FOLIO-Spatial-Fidelity-I-Semantica-Recovery">
+ <!-- Glossary. ../../ontology/glossary.md#term-layout-frame places one native interval.
+      ../../ontology/glossary.md#term-source-run identifies an observed item. -->
+ <semanticate:acknowledgement id="Folio-Spatial-Fidelity-I-Receipt" inResponseTo="FOLIO-Spatial-Fidelity-I-Semantica-Recovery">
+  <semanticate:authority>The recorded “Approved” covers SF1–SF4 and the documentary recovery for IMP-I-025. This response proposes P1–P5 without adopting them.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="historical-source" revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d"/>
+ <semanticate:baseline role="accepted-integration" revision="3826dfc1e935c47c8b9bb0caf135391a9b95795c"/>
+ <semanticate:baseline role="prior-executable-only" revision="b452b528c2da1f6c034a2e8bdba3770bb02dd0eb"/>
+ <semanticate:baseline role="prior-evidence-only" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce"/>
+ <semanticate:baseline role="pending-AB-review" branch="review/folio-recovery-i" revision="d75ca93380ee3caa4918a85818f52a0fc8744ab3"/>
+ <semanticate:baseline role="design-authority" revision="e044bc17004ec22f9f3712acf3b54631af111e41"/>
+ <semanticate:baseline role="proposed-design" branch="review/folio-spatial-fidelity-i" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af"/>
+ <semanticate:artifact role="review" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/README.md"/>
+ <semanticate:artifact role="historicalSemantica" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/history.xml"/>
+ <semanticate:artifact role="reconstruction" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/history.alg.md"/>
+ <semanticate:artifact role="viewports" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/viewports.alg.md"/>
+ <semanticate:artifact role="comparison" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/comparison.md"/>
+ <semanticate:artifact role="illustration" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/comparison.svg"/>
+ <semanticate:artifact role="proposedQualification" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/qualification.md"/>
+ <semanticate:artifact role="proposedSemantica" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/semanticon/applications/folio/spatial-fidelity.proposal.xml"/>
+ <semanticate:artifact role="proposedAlgorithmica" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/semanticon/applications/folio/spatial-fidelity.alg.md"/>
+ <semanticate:artifact role="Semantex" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+ <semanticate:record id="Historical">JOSS item 10 maps to [0,86) with a synthetic space at 86. Items 14 and 20 meet at 173 after removal of a printed hyphen. The II BERT publication has a reviewed 882-scalar child cut at 465 across two pages. Generic III starts new frames at zero, retains hyphens and removes temporary source runs. Historical item coverage cannot attest to correct order, typography or continued alignment.</semanticate:record>
+ <semanticate:record id="Current">A/B preserves the independent PDF and native authoring. The actual Workshop reading grouped three body lines. Frame dimensions survive, yet the sheet uses remaining text width and fixed typography. Whole-Block capture lacks a nonzero origin. No change to A/B qualification or acceptance.</semanticate:record>
+ <semanticate:record id="Proposal">F1 recovers paragraph distinctions, supported typography, observed geometry and column-aware flow. F2 represents an evidenced continuation with ordered placements of one native Block. Review classification, whitespace and line heuristics, placement, optional persisted typography, style admission, shared cuts and edit policy separately. Display preferences cannot guarantee word affinity. No proposed authority for persistent item history or a new Core, SDK or host facility.</semanticate:record>
+ <semanticate:record id="H1">Separate documentary review branch in the same checkout. Prior review, live specimen and evidence preserved. No runtime build, new test run, installation, new checkout, integration or retirement. One later witness proposed. C follows qualified fidelity with independent approval. Preserve B2, M, R and S.</semanticate:record>
+ <semanticate:review-request id="Folio-Spatial-Fidelity-I-Human-Approval-II" status="pending">
+  <semanticate:scope>Review the recovered observations and decide P1–P5 including compatibility and persistence. Separately state any construction and qualification authority. IMP-I-024 still requires independent Human Approval III and consolidation authority.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>

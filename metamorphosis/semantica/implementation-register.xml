@@ -717,4 +717,37 @@
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
+  <implementation id="IMP-I-025" readiness="design-pending" acceptedRevision="e044bc17004ec22f9f3712acf3b54631af111e41">
+    <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Approved-Authorial-Direction"/>
+      <ref path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml" fragment="AccountForHistoricalInstrumentRepertoire"/>
+    </governing>
+    <origin revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Folio-Spatial-Fidelity-Recovery-Authority" decision="FOLIO-Spatial-Fidelity-I-Semantica-Recovery"/>
+    <related kind="implementation" id="IMP-I-024" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-024"/>
+    <related kind="deferred" id="DW-067" path="metamorphosis/semantica/deferred.md" fragment="dw-067-folio-pagination"/>
+    <related kind="deferred" id="DW-068" path="metamorphosis/semantica/deferred.md" fragment="dw-068-folio-spatial-reading"/>
+    <related kind="deferred" id="DW-069" path="metamorphosis/semantica/deferred.md" fragment="dw-069-marginal-topology"/>
+    <related kind="deferred" id="DW-070" path="metamorphosis/semantica/deferred.md" fragment="dw-070-folio-acquisition"/>
+    <ref role="proposed-design" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/README.md"/>
+    <ref role="proposed-presentation" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+    <ref role="proposed-qualification" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/qualification.md"/>
+    <ref role="source-correspondence" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/comparison.md"/>
+    <delta classification="refined">
+      <before>The submitted A/B profile places whole children and approximates one vertical sequence. It cannot display a known continuation of a single logical TextBlock in two frames.</before>
+      <after>SF1–SF4 require source-grounded spatial approximation and logical continuity independent of page boundaries. Keep authored meaning, source observations and presentation distinct.</after>
+      <disposition>Proposal P1–P5 awaits Human Approval II. Preserve D3 and D6. No adoption of historical heuristics, durable source mapping or new frame representation. IMP-I-024 remains separately submitted.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Historical algorithm recovery and proposed F1 and F2 design only. No product changes.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="approved-meaning" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Approved-Authorial-Direction"/>
+      <ref role="design-only" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="A3"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/history.xml">Eight historical observations with pinned Algorithmica. Prior experimental and A/B results establish no new qualification.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
