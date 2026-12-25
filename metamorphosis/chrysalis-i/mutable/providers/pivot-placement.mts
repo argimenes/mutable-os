@@ -67,12 +67,16 @@ export function followPivotRange(source: Placement, initial: Interval) {
     }
     if (fallback === undefined || right <= left) return;
     const above = high - top, below = bottom - low;
+    // A separate control rail fits above the first line when there are
+    // 30 CSS px for its buttons and 6 px for the pointer. The two bodies
+    // may then unfold below even a long wrapped Mention.
     const upward = above > below && below < 260;
+    const split = !upward && above >= 36;
     const space = Math.max(0, (upward ? above : below) - 10);
     const width = Math.min(630, right - left - 8);
     const x = anchor ?? fallback;
     const start = Math.max(left + 4, Math.min(x - 20, right - width - 4));
-    return { left: start - origin.left - shell.clientLeft, tip: x - start, width, space, upward,
+    return { split, distance: low - high + 12, left: start - origin.left - shell.clientLeft, tip: x - start, width, space, upward,
       y: (upward ? high - 6 : low + 6) - origin.top - shell.clientTop, clipped: anchor === undefined };
   }
   function schedule() {
@@ -85,13 +89,16 @@ export function followPivotRange(source: Placement, initial: Interval) {
         if (signal.aborted) return;
         if (!layout) return source.show(false);
         const { left, width, space, y, upward, clipped, tip } = layout;
+        root.dataset.split = String(layout.split);
+        root.dataset.tight = String(space < (layout.split ? 78 : 110));
+        root.style.setProperty('--distance', layout.distance + 'px');
         root.dataset.clipped = String(clipped);
         root.dataset.upward = String(upward);
         root.style.setProperty('--tip', tip + 'px');
-        root.style.setProperty('--room', Math.max(0, space - 44) + 'px');
+        root.style.setProperty('--room', Math.max(0, space - (layout.split ? 0 : 38)) + 'px');
         Object.assign(root.style, { left: left + 'px', top: y + 'px', width: width + 'px',
           maxHeight: space + 'px', transform: upward ? 'translateY(-100%)' : '' });
-        source.show(space >= 28);
+        source.show(layout.split || space >= 30);
       });
     });
   }

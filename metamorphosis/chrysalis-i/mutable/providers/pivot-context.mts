@@ -76,9 +76,22 @@ interface Origin {
 
 /** Own one deployment per Flint instance. Dormant surface registration does
  * no reads. Only the invoking pane can reconnect a recycled Text mount. */
+/* <site id="flint.offer-pivot" contributes="assertion:ContextMenuInvocationIdentity assertion:ContextMenuScopedLifetime"/> */
 export function createFlintPivot(context: ApplicationContext) {
   let session: Session | undefined;
-  let concealed = false;
+  let menu = false;
+  // Each hosted ELW holds the space only during its own active presentation.
+  const windows = new Set<AbortSignal>();
+  const concealed = () => menu || windows.size > 0;
+  function hold(lifetime: AbortSignal) {
+    if (lifetime.aborted) return;
+    windows.add(lifetime);
+    session?.conceal(true);
+    lifetime.addEventListener('abort', () => {
+      windows.delete(lifetime);
+      session?.conceal(concealed());
+    }, { once: true });
+  }
   function close() { session?.close(); }
   function remount(pane: HTMLElement, surface: TextSurface, inspection: PresentationInspection) {
     if (session?.pane === pane && session.block === surface.editor.target.id) session.attach(surface, inspection);
@@ -110,7 +123,7 @@ export function createFlintPivot(context: ApplicationContext) {
               const binding = { target, block, property, type: header.type, handle: header.id, segment: segment.id };
               const next = deployPivot(origin, binding, access);
               next.attach(surface, inspection);
-              next.conceal(concealed);
+              next.conceal(concealed());
               close();
               session = next;
               access.signal.addEventListener('abort', () => { if (session === next) session = undefined; }, { once: true });
@@ -130,7 +143,10 @@ export function createFlintPivot(context: ApplicationContext) {
     return [choices.length === 1 ? { ...choices[0], label } :
       { id: 'pivot/choose', label, kind: 'children', items: () => choices }];
   }
-  return { controls, remount, close, conceal(hidden: boolean) { concealed = hidden; session?.conceal(hidden); } };
+  return { controls, remount, close, hold, conceal(hidden: boolean) {
+    menu = hidden;
+    session?.conceal(concealed());
+  } };
 }
 
 interface Binding {
@@ -183,7 +199,13 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
     if (!pinned && outside) close();
   });
   pin.setAttribute('aria-pressed', 'false');
-  const collapse = action('Collapse', () => panel.views.forEach(view => view.fold()));
+  function compact(label: string, glyph: string, run: () => void) {
+    const control = action(glyph, run);
+    control.setAttribute('aria-label', label);
+    control.title = label;
+    return control;
+  }
+  const collapse = compact('Collapse', '−', () => panel.views.forEach(view => view.fold()));
   function restore() {
     if (!current() || !mount || mount.composing()) return;
     const selection = mount.selection();
@@ -192,9 +214,11 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
   }
   const dismiss = () => { if (root.contains(document.activeElement)) restore(); close(); };
   bar.append(el('span', 'pivot-clip', 'Start offscreen'), panel.heading, panel.retry,
-    ...panel.views.map(view => view.toggle), pin, collapse, action('Return to text', restore), action('Close', dismiss));
+    pin, ...panel.views.map(view => view.toggle), collapse,
+    compact('Return to text', '↩', restore), compact('Close', '×', dismiss));
   shelf.append(...panel.views.map(view => view.body));
-  root.append(bar, shelf);
+  root.append(bar, shelf, el('small', 'pivot-tight', 'Make more room to unfold'));
+  root.title = property + ' / ' + segment;
   shell.append(root);
   root.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.isComposing) return;
@@ -240,7 +264,7 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
     const range = refresh();
     if (range) placement?.update(range);
   });
-  const stopDirty = lease.subscribeOwner('dirty', refresh);
+  const stopDirty = lease.subscribeOwner('dirty', () => { refresh(); });
   signal.addEventListener('abort', () => {
     stopRevision();
     stopDirty();

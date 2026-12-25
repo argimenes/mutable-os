@@ -179,6 +179,7 @@ export function createFlintTabs(
               if (inspection) pivot.remount(element, surface, inspection);
               const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
                 inspection,
+                holdContextSpace: pivot.hold,
                 pivotControls: hit => inspection && ctx.discover().some(item => item.key === 'mutable/pivot@1')
                   ? pivot.controls({ lease, pane: element, bound: () => !!client?.blockBindingScope,
                       active: () => active?.view === mounted,
@@ -402,6 +403,7 @@ export function createFlintTabs(
   /** Activate a matching live tab, or negotiate the observed key through
    * Flint's existing grant. Publishing the new tab can itself retire Pivot.
    * Only the destination owner resolves selection after that handover. */
+  /* <site id="flint.follow-saved-source" contributes="assertion:SavedEntityCorpusDiscovery"/> */
   async function followSavedSource(source: SourceOffer) {
     const { row, target, locate } = source;
     const serial = ++selectionRequest;

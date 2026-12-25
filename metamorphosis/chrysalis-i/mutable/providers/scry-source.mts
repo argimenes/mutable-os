@@ -70,6 +70,8 @@ export function adjustScryPassage(editor: Editor, source: ScryPassage, motion: S
 export interface ScrySource {
   /** Contextual offer and compact presenter, independent of an admitted Window. */
   readonly host: ContextInstrumentHost;
+  /** Carry the issuing pane's temporary concealment across a menu-to-Window handoff. */
+  holdContextSpace?(lifetime: AbortSignal): void;
   /** Invoking occurrence's clipping pane and geometry inspection. */
   readonly pane: HTMLElement;
   readonly inspection: PresentationInspection;

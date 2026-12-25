@@ -151,6 +151,7 @@ export function createContextualScryDefinition(
           }, { signal });
           // Mount first, then consume the contextual presentation. The
           // independent source borrow remains pinned after the menu retires.
+          source.holdContextSpace?.(signal);
           source.host.close(false);
           window.activate();
           return window;

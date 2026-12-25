@@ -26,6 +26,7 @@ function incidence(family: string, party: KnowledgeParticipant | NonNullable<Car
 
 /** Build one session without loading either page. Local controls stay mounted
  * across folding so draft text cannot accidentally become the applied filter. */
+/* <site id="pivot.read-perspectives" contributes="assertion:SavedEntityCorpusDiscovery assertion:DemandAndEffectiveOutcomeEconomy"/> */
 export function createPivotPerspectives(access: PivotReads) {
   const { reader, target, signal, current } = access;
   const heading = el('strong', 'pivot-name', 'Reading Entity…');
@@ -42,11 +43,15 @@ export function createPivotPerspectives(access: PivotReads) {
     const page = el('div', 'pivot-page');
     const detail = el('div', 'pivot-detail');
     const toggle = action(name, () => body.hidden ? expand() : fold());
+    body.id = 'pivot-' + crypto.randomUUID();
+    toggle.setAttribute('aria-controls', body.id);
+    toggle.title = name === 'Mentions' ? 'Here · saved sources on demand' : 'Any role';
     body.setAttribute('aria-label', name);
     page.setAttribute('aria-live', 'polite');
     body.append(page, detail);
     let interest: AbortController | undefined;
     let inspection: AbortController | undefined;
+    let returnTo: HTMLElement | undefined;
     let pending = false;
     let position: string | number | undefined;
 
@@ -54,6 +59,7 @@ export function createPivotPerspectives(access: PivotReads) {
       inspection?.abort();
       inspection = undefined;
       detail.replaceChildren();
+      returnTo = undefined;
     }
     function invalidate(message: string) {
       interest?.abort();
@@ -96,23 +102,29 @@ export function createPivotPerspectives(access: PivotReads) {
     async function inspect(render: (scope: AbortSignal) => Promise<HTMLElement>) {
       if (!interest || !current() || !visible) return;
       clearDetail();
+      returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
       inspection = new AbortController();
       const scope = AbortSignal.any([signal, interest.signal, inspection.signal]);
       detail.textContent = 'Inspecting…';
       try {
         const content = await render(scope);
         if (scope.aborted || !current()) return;
-        detail.replaceChildren(action('Close detail', clearDetail), content);
+        detail.replaceChildren(action('Close detail', dismissDetail), content);
         detail.scrollIntoView({ block: 'nearest' });
       } catch (error) {
         if (!scope.aborted && current()) detail.textContent = String(error);
       } finally { if (!scope.aborted) inspection = undefined; }
     }
+    function dismissDetail() {
+      const row = returnTo;
+      clearDetail();
+      if (row?.isConnected) row.focus();
+    }
     fold();
     toggle.disabled = true;
     return { body, page, toggle, fold, load, inspect, controls, invalidate,
       escape() {
-        if (detail.hasChildNodes()) clearDetail();
+        if (detail.hasChildNodes()) { dismissDetail(); return true; }
         else if (!body.hidden) fold();
         else return false;
         toggle.focus({ preventScroll: true });
@@ -178,6 +190,7 @@ export function createPivotPerspectives(access: PivotReads) {
     if (scope.aborted || !current()) return;
     const rows = result.rows.filter(row => row.type !== 'Trait');
     const label = applied ? applied.family + ' · ' + applied.role : 'Any role';
+    claims.toggle.title = label;
     const { page } = claims;
     page.replaceChildren(el('strong', '', label + ' · ' + rows.length + ' on this page' +
       (rows.length < result.rows.length ? ' · Traits omitted' : '') + (result.complete ? '' : ' · partial')));

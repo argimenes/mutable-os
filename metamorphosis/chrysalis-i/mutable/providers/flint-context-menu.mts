@@ -156,6 +156,8 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     legacyCabinetBound(): boolean;
     /** Explicit gestures alone request local Entity hits. */
     pivotControls?(hit: number): ContextControl[];
+    /** Temporary ELW Window can outlive its menu. */
+    holdContextSpace?(lifetime: AbortSignal): void;
   },
 ) {
   const { element, signal } = surface;
@@ -205,7 +207,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
               };
               requireSource();
               openSelectedPassageScry(ctx, {
-                host, pane, inspection, lifetime: signal,
+                host, pane, inspection, lifetime: signal, holdContextSpace: presentation.holdContextSpace,
                 passage: readScryPassage(surface.editor, input.anchor, input.head),
                 requireSource,
                 preview: passage => { requireSource(); return surface.preview([passage]); },
