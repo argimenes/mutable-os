@@ -1,6 +1,6 @@
 # Folio · comparing a source with an editable publication
 
-**IMP-I-024 · [submitted for Human Approval III](../../../verification/folio-recovery-i/review.md) · [D1–D9 approved with D3 and D6 refinements](../../../verification/folio-recovery-i/approval-ii.smp), A and B constructed.** [Authority](../../../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#Folio-Authorial-Clarifications) · [Decisions](../../../verification/folio-recovery-i/design.md) · [Semantex](presentation.stx) · [Algorithmica](behaviour.alg.md) · [Repertoire](../../../verification/folio-recovery-i/repertoire.md)
+**IMP-I-024 · [accepted within Q1](../../../verification/folio-recovery-i/acceptance.md) · [D1–D9 approved with D3 and D6 refinements](../../../verification/folio-recovery-i/approval-ii.smp), A and B constructed.** [Authority](../../../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#Folio-Authorial-Clarifications) · [Decisions](../../../verification/folio-recovery-i/design.md) · [Semantex](presentation.stx) · [Algorithmica](behaviour.alg.md) · [Repertoire](../../../verification/folio-recovery-i/repertoire.md)
 
 A scholar wants to read a page against its original, correct the reading and return to the same passage with its annotations intact. Folio owns that comparison. The Document owns the editable work. A second manifestation of it must not duplicate the author’s text, history or annotations.
 

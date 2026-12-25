@@ -678,7 +678,7 @@
       <ref role="approved-review" revision="bf43907f02baa1befe3d3e36bab3a0c329f85e1a" path="metamorphosis/verification/pivot-iii/construction-return.smp"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-024" readiness="ready-for-construction" acceptedRevision="16aca712e78d57dd0ae9594a95c2e4fc0c1fc840">
+  <implementation id="IMP-I-024" readiness="already-satisfied" acceptedRevision="16aca712e78d57dd0ae9594a95c2e4fc0c1fc840">
     <governing home="metamorphosis/semanticon/applications/folio">
       <ref path="metamorphosis/verification/pivot-iii/approval-iii-and-folio-recovery-i.smp" fragment="Approved-Folio-Normative-Decisions"/>
       <ref path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml" fragment="AccountForHistoricalInstrumentRepertoire"/>
@@ -698,12 +698,12 @@
     <delta classification="refined">
       <before>Historic Folio studies and separate correspondence investigation. The accepted Desktop has no Folio Application.</before>
       <after>Open Folio Documents and import PDFs. Show available original and reconstruction side by side in a Spread. Retain Threads and general authored marginal topology.</after>
-      <disposition>FR1–FR9 govern. D1–D9 approved with automatic conservative paragraph recovery and tolerant spatial composition. A and B submitted for Human Approval III. M implementation remains open. Q43–44 remain open.</disposition>
+      <disposition>FR1–FR9 govern. D1–D9 approved with automatic conservative paragraph recovery and tolerant spatial composition. Human Approval III accepts A and B within Q1 only. Whole-Block placement and approximate typography await Fidelity I. M implementation remains open. Q43–44 remain open.</disposition>
     </delta>
-    <materialisation status="submitted" revision="b452b528c2da1f6c034a2e8bdba3770bb02dd0eb">
+    <materialisation status="accepted" revision="b452b528c2da1f6c034a2e8bdba3770bb02dd0eb">
       <scope>Stock Folio native comparison, shared continuous Flint authoring and local born-digital PDF import through explicit first publication. No later stages.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="Folio-Human-Approval-II" commission="FOLIO-Recovery-I-Human-Approval-II-Construction"/>
+    <schedule priority="unassigned" state="completed" decision="Human-Architect-Dispositions" commission="FOLIO-Recovery-I-Approval-III-and-Spatial-Fidelity-I-Construction"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="16aca712e78d57dd0ae9594a95c2e4fc0c1fc840" path="metamorphosis/verification/folio-recovery-i/approval-ii.smp" fragment="Folio-Human-Approval-II"/>
       <ref role="qualification-authority" revision="16aca712e78d57dd0ae9594a95c2e4fc0c1fc840" path="metamorphosis/verification/folio-recovery-i/approval-ii.smp" fragment="Q1"/>
@@ -715,7 +715,10 @@
       <evidence kind="empirical" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" witnessRevision="b452b528c2da1f6c034a2e8bdba3770bb02dd0eb" path="metamorphosis/verification/folio-recovery-i/review.md">Q1 actual two-page local import with conservative split, explicit publication, native Open, second occurrence through Scry, tolerant correction, Undo and exact saved identity after cold reopen.</evidence>
       <evidence kind="documentary" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/repertoire.md">Historical studies and later desktop sources only. The review illustration has no runtime authority.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12" path="metamorphosis/verification/folio-recovery-i/approval-iii-and-fidelity-i.smp" fragment="Folio-Recovery-I-Acceptance"/>
+      <ref role="approved-review" revision="d75ca93380ee3caa4918a85818f52a0fc8744ab3" path="metamorphosis/verification/folio-recovery-i/construction-return.smp"/>
+    </implementationAcceptance>
   </implementation>
   <implementation id="IMP-I-025" readiness="design-pending" acceptedRevision="e044bc17004ec22f9f3712acf3b54631af111e41">
     <governing home="metamorphosis/semanticon/applications/folio">

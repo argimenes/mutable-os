@@ -1,6 +1,6 @@
 # Folio · Algorithmica and source correspondence
 
-**IMP-I-024 · A and B submitted.** [Settled integration](../../../verification/pivot-iii/closure.md) at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` supplies the existing owners. [Approved amendments](../../../verification/folio-recovery-i/approval-ii.smp) and [host disposition](../../../verification/folio-recovery-i/host.smp) govern the steps below. [Presentation](presentation.stx) · [Q1 and source pins](../../../verification/folio-recovery-i/review.md).
+**IMP-I-024 · A and B accepted within Q1.** [Settled integration](../../../verification/pivot-iii/closure.md) at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` supplies the existing owners. [Approved amendments](../../../verification/folio-recovery-i/approval-ii.smp) and [host disposition](../../../verification/folio-recovery-i/host.smp) govern the steps below. [Presentation](presentation.stx) · [Q1 and source pins](../../../verification/folio-recovery-i/review.md).
 
 **Follow-on design only.** The [historical reconstruction](../../../verification/folio-spatial-fidelity-i/history.alg.md), [range reader](../../../verification/folio-spatial-fidelity-i/viewports.alg.md) and [current comparison](../../../verification/folio-spatial-fidelity-i/comparison.md) motivate [the proposed fidelity algorithm](spatial-fidelity.alg.md). The A/B caller below remains the submitted implementation. Whole-Block coverage is provisional. No source-run archive or automatic pagination follows.
 
