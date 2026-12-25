@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Candidate requirements, pending Human Approval II. See spatial-fidelity.alg.md and the independent approval gates. No adoption or product claim.
+<!-- Approved P1–P5 under 743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12. See spatial-fidelity.alg.md and the independent approval gates. Historical filename retained.
      Glossary. ../../../ontology/glossary.md#term-layout-frame places a native interval.
      ../../../ontology/glossary.md#term-text-gap counts Block-local Unicode scalars.
      ../../../ontology/glossary.md#term-source-run identifies an observed item. -->
@@ -19,7 +19,7 @@
   <assertion id="FolioKnownContinuation" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="requirement">
     <scope>P4 · One owner, one identified logical TextBlock with established continuation evidence.</scope>
     <when>The Block has more than one ordered placement.</when>
-    <ensures>Resolve shared half-open boundaries once per affected Block. Their ordered concatenation covers current text exactly once. Each occurrence refers to the same native identity. Continuous authoring and history remain shared.</ensures>
+    <ensures>Resolve shared half-open boundaries once per affected Block, preferring a nearby word boundary when practical and falling back to a complete grapheme. A cut is a display preference only. Their ordered concatenation covers current text exactly once. Each occurrence refers to the same native identity. Continuous authoring and history remain shared.</ensures>
     <exception>Retain separate paragraphs automatically when extraction cannot establish a join. Never request confirmation or infer a join from adjacency.</exception>
   </assertion>
   <assertion id="FolioViewportCapture" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">

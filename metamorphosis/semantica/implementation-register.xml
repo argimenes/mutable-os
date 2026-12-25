@@ -720,7 +720,7 @@
       <ref role="approved-review" revision="d75ca93380ee3caa4918a85818f52a0fc8744ab3" path="metamorphosis/verification/folio-recovery-i/construction-return.smp"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-025" readiness="design-pending" acceptedRevision="e044bc17004ec22f9f3712acf3b54631af111e41">
+  <implementation id="IMP-I-025" readiness="ready-for-construction" acceptedRevision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12">
     <governing home="metamorphosis/semanticon/applications/folio">
       <ref path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Approved-Authorial-Direction"/>
       <ref path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml" fragment="AccountForHistoricalInstrumentRepertoire"/>
@@ -738,13 +738,15 @@
     <delta classification="refined">
       <before>The submitted A/B profile places whole children and approximates one vertical sequence. It cannot display a known continuation of a single logical TextBlock in two frames.</before>
       <after>SF1–SF4 require source-grounded spatial approximation and logical continuity independent of page boundaries. Keep authored meaning, source observations and presentation distinct.</after>
-      <disposition>Proposal P1–P5 awaits Human Approval II. Preserve D3 and D6. No adoption of historical heuristics, durable source mapping or new frame representation. IMP-I-024 remains separately submitted.</disposition>
+      <disposition>Human Approval II approves P1–P4 and display-only cuts with nearby word preference under P5. Preserve D3 and D6. A/B accepted separately.</disposition>
     </delta>
     <materialisation status="not-started">
-      <scope>Historical algorithm recovery and proposed F1 and F2 design only. No product changes.</scope>
+      <scope>Sequential F1 then F2, with one scoped Q1.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
-    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+    <schedule priority="unassigned" state="scheduled" decision="Human-Architect-Dispositions" commission="FOLIO-Recovery-I-Approval-III-and-Spatial-Fidelity-I-Construction"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12" path="metamorphosis/verification/folio-recovery-i/approval-iii-and-fidelity-i.smp" fragment="Spatial-Fidelity-Approvals"/>
+      <ref role="qualification-authority" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12" path="metamorphosis/verification/folio-recovery-i/approval-iii-and-fidelity-i.smp" fragment="Q1"/>
       <ref role="approved-meaning" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Approved-Authorial-Direction"/>
       <ref role="design-only" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="A3"/>
     </authority>
