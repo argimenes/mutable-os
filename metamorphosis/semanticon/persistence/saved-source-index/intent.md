@@ -41,9 +41,9 @@ The accepted [I-006 persistence direction](../../../verification/exegesis-i/pers
 
 [CabinetSavedLinkedWordingDiscovery](contract.xml#CabinetSavedLinkedWordingDiscovery) was approved for construction by [CLT-I-001-ApprovalII](../../../verification/cabinet-linked-text-i/approval-ii.smp). The Cabinet native corpus supplies actual saved linked wording from current admitted single nonempty native scalar extents. The derived normalized key retains Property identity and atomic head generation. The independent canonical reader resolves active qualified targets and ranks them. Known pending or global uncertainty withdraws stale evidence even where no matching rows exist. An entirely lost tracking path cannot be detected in the absence of evidence. Preserve eligible Save acknowledgement, and repair known paths through targeted authoritative re-observation. No routine physical file verification is implied by complete managed coverage.
 
-## Pivot II · IMP-I-022 submitted correspondence
+## Pivot II · IMP-I-022 accepted correspondence
 
-[Approved P4–P5](../../../verification/pivot-ii/approval-ii.smp) reuse the managed saved-source boundary for distinct Documents. The private reader qualifies the active Entity and Cabinet before seeking native then historical Document identities. Current observations can change between steps. Known gaps remain partial even across an empty resumable step. The destination owner separately admits a Document-only request. [Owner trace](../../../verification/pivot-ii/walkthrough.md#constructed-correspondence) and [scoped evidence](../../../verification/pivot-ii/review.md) await Approval III. Exact totals remain staged.
+[Approved P4–P5](../../../verification/pivot-ii/approval-ii.smp) reuse the managed saved-source boundary for distinct Documents. The private reader qualifies the active Entity and Cabinet before seeking native then historical Document identities. Current observations can change between steps. Known gaps remain partial even across an empty resumable step. The destination owner separately admits a Document-only request. [Owner trace](../../../verification/pivot-ii/walkthrough.md#constructed-correspondence) and [scoped evidence](../../../verification/pivot-ii/review.md) are [accepted in scope](../../../verification/pivot-ii/acceptance.md). Exact totals remain staged.
 
 ## Glossary
 

@@ -47,7 +47,7 @@ Explicit native Property withdrawal removes the Property/reference itself under 
 
 ## Pivot II · implementation review
 
-[Approved P1–P5](../../../verification/pivot-ii/approval-ii.smp) govern IMP-I-022. Keep the live binding and true start independent of the physical line. Add independently disclosed Relations east and saved Document Provenance south. A known hidden line suspends placement. Uncertain tracking requires safe complete coverage or a fresh invocation. Explicit independent CARDex inspection cannot re-anchor native Text. [Constructed Semantex](../../../verification/pivot-ii/presentation.stx) and [scoped evidence](../../../verification/pivot-ii/review.md) await Human Approval III.
+[Approved P1–P5](../../../verification/pivot-ii/approval-ii.smp) govern IMP-I-022. Keep the live binding and true start independent of the physical line. Add independently disclosed Relations east and saved Document Provenance south. A known hidden line suspends placement. Uncertain tracking requires safe complete coverage or a fresh invocation. Explicit independent CARDex inspection cannot re-anchor native Text. [Constructed Semantex](../../../verification/pivot-ii/presentation.stx) and [scoped evidence](../../../verification/pivot-ii/review.md) are [accepted within those limits](../../../verification/pivot-ii/acceptance.md).
 
 ## Glossary
 

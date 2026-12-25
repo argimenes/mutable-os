@@ -7,7 +7,7 @@
  <stx:realises assertion="assertion:SavedEntityCorpusDiscovery"/>
  <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
  <stx:declarations>
-  <d:disposition status="constructed, pending Human Approval III" authority="approval-ii.smp" evidence="review.md" decisions="design.md" illustration="index.html"/>
+  <d:disposition status="accepted in witnessed scope" acceptance="acceptance.md" authority="approval-ii.smp" evidence="review.md" decisions="design.md" illustration="index.html"/>
   <d:algorithm href="walkthrough.md" status="constructed" review="P1 P2 P3 P4 P5"/>
   <d:preserve href="../pivot-i/presentation.stx" scope="entry, native editing, actions, perspective semantics and retirement" refine="opening, titles, four-way fit, shared controls"/>
  </stx:declarations>

@@ -589,7 +589,7 @@
       <ref role="consolidation" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="C1"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-022" readiness="ready-for-construction" acceptedRevision="e37c3e84ca2fb468e531795ea3ba762b206330a9">
+  <implementation id="IMP-I-022" readiness="already-satisfied" acceptedRevision="e37c3e84ca2fb468e531795ea3ba762b206330a9">
     <governing home="metamorphosis/verification/pivot-i">
       <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
       <ref path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="Approved-Normative-Assumptions"/>
@@ -612,12 +612,12 @@
     <delta classification="refined">
       <before>Pivot I protects the whole visible range with Mentions north and Claims west. Saved Mention pages can repeat Documents.</before>
       <after>Protect the invoked line of a multiline reference and the whole single-line reference. Attach four independent perspective titles. Add directional Relations east and distinct saved Document Provenance south.</after>
-      <disposition>Authorial N1 through N4 govern. P1 through P5 approved. Mounted behaviour and the changed-owner read await Human Approval III.</disposition>
+      <disposition>Authorial N1 through N4 govern. P1 through P5 approved. Human Approval III accepts only the mounted and changed-owner witnesses. DW-052 retains exact totals.</disposition>
     </delta>
-    <materialisation status="submitted" revision="6f4925a09af46bd011ebdd493726591ce03c8dd6">
+    <materialisation status="accepted" revision="6f4925a09af46bd011ebdd493726591ce03c8dd6">
       <scope>Four attached read-first perspectives in Flint. Existing independent reader with one additional private saved Document projection and a narrowed Document-only offer.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="PIVOT-II-Human-Approval-II" commission="PIVOT-II-Human-Approval-II-Construction"/>
+    <schedule priority="unassigned" state="completed" decision="Pivot-II-Recommended-Human-Approval-III" commission="PIVOT-II-Approval-III-Workspace-Reclamation-I"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="e37c3e84ca2fb468e531795ea3ba762b206330a9" path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="PIVOT-II-Human-Approval-II"/>
       <ref role="qualification-authority" revision="e37c3e84ca2fb468e531795ea3ba762b206330a9" path="metamorphosis/verification/pivot-ii/approval-ii.smp" fragment="Q1"/>
@@ -629,6 +629,9 @@
       <evidence kind="empirical" revision="3223db601b9195c29001fd1d34e76e20b19faf0d" witnessRevision="6f4925a09af46bd011ebdd493726591ce03c8dd6" path="metamorphosis/verification/pivot-ii/evidence/owner.json">SQLite seeks, rejected physical ties, partial continuation and scoped identities. No exact totals.</evidence>
       <evidence kind="documentary" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/walkthrough.md">Comparison at accepted integration and proposed owner changes only. The illustration provides no product evidence.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="95f7ebedf1acc0555cdd6771a5f6f7a058a1acf9" path="metamorphosis/verification/pivot-ii/approval-iii-and-workspace-reclamation-i.smp" fragment="C1"/>
+      <ref role="approved-review" revision="7b4c7143b85b8babaf9bfee7d2aceb0187c8a05e" path="metamorphosis/verification/pivot-ii/construction-return.smp"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>
