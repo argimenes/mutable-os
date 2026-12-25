@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Pivot-I-CARDex-Source-Navigation-I-Review" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="implementation-review"
+ inResponseTo="PIVOT-I-Approval-II-CARDex-Source-Navigation-I">
+ <!-- Glossary. ../../ontology/glossary.md#term-qualification concerns this native witness.
+      ../../ontology/glossary.md#term-segment names one placement. -->
+ <semanticate:acknowledgement id="Pivot-II-Receipt" inResponseTo="PIVOT-I-Approval-II-CARDex-Source-Navigation-I">
+  <semanticate:authority>Human Approval II including N1–N5 and Q1, with separate construction and qualification authority for the CARDex correction. Clean design tip two ahead and zero behind integration at dispatch.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="accepted-integration" revision="3eb2856b81a25552567e031ff8ce686e06df47fe"/>
+ <semanticate:baseline role="reviewed-design" revision="ed5bdd08c4054c066c9a044caeade293ed159ef2"/>
+ <semanticate:baseline role="construction-and-qualification-authority" revision="7d6e283b5d77894f3313941d7531ff6cd55078c3"/>
+ <semanticate:baseline role="evaluated-executable" revision="003e63f1b632ae41aaa6247eb158e148fc78c709"/>
+ <semanticate:baseline role="evidence" revision="9b9e57954a0575c7bb3da7b105871d8a64089376"/>
+ <semanticate:artifact role="CARDex-correspondence" revision="852c2bf264355fef4e1859ad2d47f4384be6a194" path="metamorphosis/verification/cardex-source-navigation-i/review.md"/>
+ <semanticate:artifact role="CARDex-Semantex" revision="852c2bf264355fef4e1859ad2d47f4384be6a194" path="metamorphosis/semanticon/applications/cardex/presentation.stx"/>
+ <semanticate:artifact role="assumptions" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/decisions.md"/>
+ <semanticate:artifact role="design" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/design.md"/>
+ <semanticate:artifact role="Semantex" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/presentation.stx"/>
+ <semanticate:artifact role="Algorithmica" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/walkthrough.md"/>
+ <semanticate:artifact role="qualification" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/qualification.md"/>
+ <semanticate:artifact role="observations" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/mounted.json"/>
+ <semanticate:artifact role="mounted-screen" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/mounted.png"/>
+ <semanticate:record id="IMP-I-020">P1–P3 realised in the stock mounted host. The chosen range remained editable beside a sibling pane. A connected Object and qualifier appeared under Any role. Two same-expression Claims retained distinct identities. Subject narrowing disclosed Trait omission. A held response could not restore a retired Pivot. Compact leaves scroll and can need more room. No follow-on perspective or mutation.</semanticate:record>
+ <semanticate:record id="IMP-I-021">NAVI realised by a one-use explicit request through Desktop open. Flint verified native authority, followed an unsaved offset shift, preserved the dirty Document and refused ambiguous precision. A pinned Pivot followed the other Document and retired. Historical conversion, arbitrary multi-Window arbitration and guaranteed physical recycling remain unwitnessed.</semanticate:record>
+ <semanticate:record id="Disposition">The mounted journey replaces the design illustration as implementation evidence. No unresolved normative premise identified. SQLite and existing grants retained. DW-052–055, DW-057 and DW-066 remain staged. The fresh launch link is delivered directly to the Human Architect.</semanticate:record>
+ <semanticate:review-request id="Pivot-and-CARDex-Human-Approval-III" status="pending">
+  <semanticate:scope>Independent authorial play and disposition of IMP-I-020 and IMP-I-021 on review/pivot-i. No consolidation, promotion or subsequent recovery without authority.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>

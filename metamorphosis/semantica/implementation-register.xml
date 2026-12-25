@@ -507,10 +507,14 @@
       <ref role="approved-evidence" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/qualification.md"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-020" readiness="design-pending" acceptedRevision="4c515af770daaf9f367c49caad12eda1089b10da">
+  <implementation id="IMP-I-020" readiness="ready-for-construction" acceptedRevision="7d6e283b5d77894f3313941d7531ff6cd55078c3">
     <governing home="metamorphosis/verification/pivot-recovery-assessment-i">
       <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
       <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="P1"/>
+      <ref path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="P1"/>
+      <ref path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="P2"/>
+      <ref path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="P3"/>
+      <ref path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="NAVI"/>
     </governing>
     <origin revision="4c515af770daaf9f367c49caad12eda1089b10da" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="P2" decision="SCRY-IV-Approval-III-Pivot-I-Resumption"/>
     <related kind="deferred" id="DW-052" path="metamorphosis/semantica/deferred.md" fragment="dw-052-pivot-synopsis-and-provenance"/>
@@ -519,21 +523,53 @@
     <ref role="proposed-design" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/design.md"/>
     <ref role="proposed-presentation" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/presentation.stx"/>
     <ref role="proposed-qualification" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/qualification.md"/>
+    <ref role="constructed-presentation" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/presentation.stx"/>
+    <ref role="source-correspondence" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" path="metamorphosis/verification/pivot-i/walkthrough.md"/>
     <delta classification="refined">
-      <before>Flint and CARDex separately provide editable text, annotation inspection, saved pages and exact Graph inspection. No qualified mounted Pivot.</before>
-      <after>Invoke on an exact eligible Mention, keep native Text editable and unfold live and saved Mention context and role-scoped Claims independently.</after>
-      <disposition>Approved contextual requirements resumed. Review D1 through D8 and the proposed qualification separately before construction.</disposition>
+      <before>Separate contextual inspection and saved reads. The reviewed Pivot proposal begins with Subject.</before>
+      <after>Unfold Mentions and Claims independently around one live extent. Begin with Any role and permit explicit follow.</after>
+      <disposition>Approved D1–D7 and revised D8, P3 placement and N1–N5. Implementation pending Approval III.</disposition>
     </delta>
-    <materialisation status="not-started">
-      <scope>Proposed Flint contextual Instrument with read-only perspectives. No Core or new Graph authority.</scope>
+    <materialisation status="submitted" revision="003e63f1b632ae41aaa6247eb158e148fc78c709">
+      <scope>One active contextual Flint publication, independent graphRead and visible native Text. No new writer.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
-    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+    <schedule priority="unassigned" state="scheduled" decision="PIVOT-I-Human-Approval-II" commission="PIVOT-I-Approval-II-CARDex-Source-Navigation-I"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="7d6e283b5d77894f3313941d7531ff6cd55078c3" path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="PIVOT-I-Human-Approval-II"/>
+      <ref role="qualification-authority" revision="7d6e283b5d77894f3313941d7531ff6cd55078c3" path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="Q1"/>
       <ref role="approved-meaning" revision="7dd5b67d14f2f83b7f58505f17d1734fde3999ba" path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
       <ref role="design-only" revision="4c515af770daaf9f367c49caad12eda1089b10da" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="P2"/>
     </authority>
-    <qualification status="not-run">
-      <evidence kind="documentary" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/walkthrough.md">Current source comparison and proposed joins only. The illustrative page supplies no mounted evidence.</evidence>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" witnessRevision="003e63f1b632ae41aaa6247eb158e148fc78c709" path="metamorphosis/verification/pivot-i/qualification.md">Exact overlapping invocation, live edits and Undo, Pin, clipping and return, role and detail checks and late response at retirement.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
+  <implementation id="IMP-I-021" readiness="ready-for-construction" acceptedRevision="7d6e283b5d77894f3313941d7531ff6cd55078c3">
+    <governing home="metamorphosis/verification/pivot-i">
+      <ref path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="NAVI"/>
+      <ref path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="Approved-Normative-Assumptions"/>
+    </governing>
+    <origin revision="7d6e283b5d77894f3313941d7531ff6cd55078c3" path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="NAVI" decision="PIVOT-I-Approval-II-CARDex-Source-Navigation-I"/>
+    <related kind="implementation" id="IMP-I-012" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-012"/>
+    <related kind="implementation" id="IMP-I-020" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-020"/>
+    <ref role="constructed-presentation" revision="852c2bf264355fef4e1859ad2d47f4384be6a194" path="metamorphosis/semanticon/applications/cardex/presentation.stx"/>
+    <ref role="source-correspondence" revision="852c2bf264355fef4e1859ad2d47f4384be6a194" path="metamorphosis/verification/cardex-source-navigation-i/review.md"/>
+    <delta classification="refined">
+      <before>Represented Documents and saved Mentions display metadata and page controls only.</before>
+      <after>Deliberately request the Document or exact live Mention from the destination Application.</after>
+      <disposition>Preserve coverage, local unsaved state and destination authority. Offer Document only when no exact location is established. Pending Approval III.</disposition>
+    </delta>
+    <materialisation status="submitted" revision="003e63f1b632ae41aaa6247eb158e148fc78c709">
+      <scope>CARDex Entity tabs and Pivot saved rows to stock Flint. No inferred grant or first-Segment fallback.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="PIVOT-I-Human-Approval-II" commission="PIVOT-I-Approval-II-CARDex-Source-Navigation-I"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="7d6e283b5d77894f3313941d7531ff6cd55078c3" path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="PIVOT-I-Human-Approval-II"/>
+      <ref role="qualification-authority" revision="7d6e283b5d77894f3313941d7531ff6cd55078c3" path="metamorphosis/verification/pivot-i/approval-ii.smp" fragment="Q1"/>
+    </authority>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="9b9e57954a0575c7bb3da7b105871d8a64089376" witnessRevision="003e63f1b632ae41aaa6247eb158e148fc78c709" path="metamorphosis/verification/pivot-i/qualification.md">Documents entry, live offset shift, discontinuous refusal and explicit Document alternative, then Pivot to the other native file.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
