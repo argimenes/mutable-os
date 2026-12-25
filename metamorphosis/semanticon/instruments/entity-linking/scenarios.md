@@ -41,6 +41,10 @@ Two saved Documents contain overlapping or identical wording linked to distinct 
 
 See [approved qualification](../../../verification/elw-refinement-b/qualification-plan.md).
 
+## Scry IV · Reviewed Mentions I · IMP-I-019
+
+Select Leonardo in one of two presentations. Search owned text, including an unmounted paragraph. Exclude the notary, a longer existing reference and another Entity. Check the styled occurrence. Changing the nominee and returning to it must restore no approval. On fresh explicit review link three targets, undo once, redo and save. Reopen separate IDs and observe saved CARDex coverage. A complete 501-addition result crosses page boundaries. With an inaccessible peer, permit exact individual choices only. See [scoped observations](../../../verification/scry-phase-iv-reviewed-mentions/qualification.md).
+
 ## Glossary
 
 - [Qualification](../../../ontology/glossary.md#term-qualification) — later reproducible evidence of an approved obligation.

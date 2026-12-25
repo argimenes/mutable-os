@@ -24,6 +24,10 @@ The authorial keyboard route includes query and result-list navigation, with exp
 
 [Human Approval II](../../../verification/elw-refinement-b/approval-ii.smp) approves default eligible Linked Text with visible canonical fallback when unavailable, compact candidate rows of at most three visible lines (bold name, optional description, optional distinct observed wording), four independent endpoint controls, Word/Character (grapheme), Reset following, adjacent Create, Commands and explicit current-row double-click Link. Details retains qualified identity, date, actual matching forms, count and exact source provenance. The five search groups, scoped-zero Enter creation, separate creation details, keyboard, native writer and observation/receipt safeguards retain established meaning. See [constructed design](../../../verification/elw-refinement-b/design-review.md) and [presentation](presentation.stx). Human Approval III is recorded in the [Refinement B acceptance](../../../verification/elw-refinement-b/acceptance.md).
 
+## Scry IV · Reviewed Mentions I · IMP-I-019
+
+The author can use an existing Entity and a selected passage to review other occurrences in the live source. Each checked occurrence becomes an independent Mention. A single Undo reverses that decision. [Approval II](../../../verification/scry-phase-iv-reviewed-mentions/approval-ii.smp) governs this extension. Human Approval III is pending.
+
 ## Glossary
 
 - [Entity / Mention](../../../ontology/glossary.md#concept-entity) — independently addressed Entity and its actual authored reference extent.

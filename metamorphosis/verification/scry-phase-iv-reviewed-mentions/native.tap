@@ -1,0 +1,27 @@
+TAP version 13
+# (node:31187) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+ok 1 - last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+  ---
+  duration_ms: 64.454083
+  ...
+# Subtest: 501 additional matches across 26 pages remain one complete selection, with stale consent refused
+ok 2 - 501 additional matches across 26 pages remain one complete selection, with stale consent refused
+  ---
+  duration_ms: 56.844833
+  ...
+# Subtest: verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+ok 3 - verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+  ---
+  duration_ms: 16.964458
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 885.649625

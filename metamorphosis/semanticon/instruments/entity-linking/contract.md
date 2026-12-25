@@ -34,6 +34,12 @@ For the keyboard correction, native radio keyboard arrows select only a filter. 
 
 The mounted Workstation selects Linked Text when the admitted saved reader exposes that capability, else visibly selects Name and explains availability in Opened Document. Real failure of the admitted reader remains a Linked Text result with the existing refusal. Each candidate projects at most three single visual lines from the same qualified bounded record/examples. Distinct displayed wording preserves distinct exact occurrence evidence and count in Details. Endpoint motions invoke the existing source owner at the existing word or grapheme boundaries, and Reset renews query correspondence with the current captured range while preserving scope/filter/range. A double-click on the still-mounted exact current nominated result is explicit consent for the same admitted Link path; page/intent/nomination and busy state are checked, with no added writer or reader. Creation details, current complete scoped-zero Enter, keyboard/IME and receipt recovery are independently preserved. Approved at [HII](../../../verification/elw-refinement-b/approval-ii.smp), accepted at [HIII](../../../verification/elw-refinement-b/acceptance.md).
 
+## Scry IV · Reviewed Mentions I · IMP-I-019
+
+[Review other mentions](../../../verification/scry-phase-iv-reviewed-mentions/presentation.stx) freezes the adjusted original and its invoking owner. Nomination gestures, including double-click, only nominate in this mode. Review preserves independent Entity and literal queries. Retire additional checks on re-search and all checks on a changed or lost nominee. Withdrawing the source closes the session. Keep direct Link and inline gestures independent.
+
+The original is separately removable and occurs once. Exclude intersecting Entity references, split Characters and conflicting checked intervals. Preserve unrelated styles. Complete conflict-free review permits explicit select-all across all pages. Partial coverage permits only individually reviewed verified targets. Failure, cancellation and zero selection confer no write. Only explicit Link creates independent native Properties in one revision. Save and later Cabinet discovery remain separate.
+
 ## Glossary
 
 - [Identity qualification](../../../ontology/glossary.md#term-identity-qualification) — logical owner context of the record or native handle.

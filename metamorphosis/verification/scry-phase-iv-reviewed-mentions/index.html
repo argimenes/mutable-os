@@ -128,8 +128,8 @@ function update(){
  $('all').disabled=partial||!ready||!nominated;
  $('none').disabled=!n;
  $('bind').disabled=!ready||!nominated||!n;
- $('bind').textContent='Bind '+n+' mention'+(n===1?'':'s')+(nominated?' to Leonardo da Vinci':'');
- $('note').textContent=!nominated?'Nominate an Entity to continue.':!ready?'Search again before binding.':!n?'Check at least one passage.':partial?'Partial coverage · only your individual checks will be used.':'One Undo reverses this group.';
+ $('bind').textContent='Link '+n+' mentions'+(nominated?' to Leonardo da Vinci':'');
+ $('note').textContent=!nominated?'Nominate an Entity to continue.':!ready?'Search again before linking.':!n?'Check at least one passage.':partial?'Partial coverage · only your individual checks will be used.':'One Undo reverses this group.';
  $('person').setAttribute('aria-pressed',String(nominated));
  $('nomination').textContent=nominated?'✓ Nominated · E-024':'Nominate · E-024';
  showPreview(active);

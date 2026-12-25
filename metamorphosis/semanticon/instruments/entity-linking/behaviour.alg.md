@@ -294,6 +294,12 @@ The actual implementation entry is `scry-workstation.mts`, `scry-saved-linked-te
 
 For each delivered qualified record, render name, nonempty description and one compact line of distinct displayed bounded example wording. Keep the example records and counts untouched. Details uses the current page record's matched forms and date alongside the existing checked exact record and linked extent evidence. CSS caps each row child to one visual line at normal and compact fits. On an eligible row click, verify mounted row identity against the current settled page position, then nominate and remember the resulting local intent. On native double-click, verify that row still belongs to the same page and current intent, that chosen identity matches and Link is eligible. Invoke the existing Link control, which reserves busy before current exact/canonical and saved observation checks. Refusal and successful native receipt use existing handling. A detached row, superseded intent or repeated busy gesture does not authorise another effect. A different current row can still withdraw pending consent by changing nomination. Row event handlers expire with the row; they need no session-owned listener retention. No additional retrieval or persistence. See [purpose-first design](../../../verification/elw-refinement-b/design-review.md).
 
+## Scry IV · Reviewed Mentions I · IMP-I-019
+
+Follow the [approved caller timeline](../../../verification/scry-phase-iv-reviewed-mentions/design.md) and [source reconciliation](../../../verification/scry-phase-iv-reviewed-mentions/qualification.md). Flint borrows Edition’s ordered ownership walk and reads exact TextBlocks on demand. Each capture pins identity, revision, scope and scalar intervals. Search exclusions are application policy. One active preview borrows existing geometry. An unmounted result gets an excerpt without hoisting.
+
+Scry retains compact keys across pages, with 20 additional rows per page and no fixed result ceiling. Confirmation checks the chosen Entity and current observation through confirmScryMention, then Flint checks selected ranges by Block. The leased createRangeProperties guards one prepared semantic plan, all participant grants and request lifetime. Handle order conveys placement correspondence only. The writer has no nominee or search policy.
+
 ## Glossary
 
 - [Text gap](../../../ontology/glossary.md#term-text-gap) — scalar boundary from exact Block start in half-open range.

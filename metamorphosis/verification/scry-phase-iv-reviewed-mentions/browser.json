@@ -1,0 +1,32 @@
+{
+  "chrome": "159.0.8154.113",
+  "sourceViews": 2,
+  "initiallyUnmounted": "closing",
+  "matches": 6,
+  "approved": [
+    [
+      "closing",
+      0,
+      8
+    ],
+    [
+      "text",
+      0,
+      8
+    ],
+    [
+      "text",
+      104,
+      112
+    ]
+  ],
+  "independent": 3,
+  "existingPreserved": 3,
+  "cancelledClean": true,
+  "undoClean": true,
+  "redoDirty": true,
+  "reopened": 3,
+  "indexed": 5,
+  "cardexArtistMentions": 4,
+  "errors": []
+}
