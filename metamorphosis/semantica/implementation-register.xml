@@ -678,4 +678,36 @@
       <ref role="approved-review" revision="bf43907f02baa1befe3d3e36bab3a0c329f85e1a" path="metamorphosis/verification/pivot-iii/construction-return.smp"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-024" readiness="design-pending" acceptedRevision="5deaf03f8de8f2e88ed38a28d8ff736fb1ad6ed2">
+    <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/pivot-iii/approval-iii-and-folio-recovery-i.smp" fragment="Approved-Folio-Normative-Decisions"/>
+      <ref path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml" fragment="AccountForHistoricalInstrumentRepertoire"/>
+    </governing>
+    <origin revision="5deaf03f8de8f2e88ed38a28d8ff736fb1ad6ed2" path="metamorphosis/verification/pivot-iii/approval-iii-and-folio-recovery-i.smp" fragment="Folio-Authorial-Clarifications" decision="PIVOT-III-Approval-III-Folio-Recovery-I"/>
+    <related kind="implementation" id="IMP-I-023" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-023"/>
+    <related kind="deferred" id="DW-067" path="metamorphosis/semantica/deferred.md" fragment="dw-067-folio-pagination"/>
+    <related kind="deferred" id="DW-068" path="metamorphosis/semantica/deferred.md" fragment="dw-068-folio-spatial-reading"/>
+    <related kind="deferred" id="DW-069" path="metamorphosis/semantica/deferred.md" fragment="dw-069-marginal-topology"/>
+    <related kind="deferred" id="DW-070" path="metamorphosis/semantica/deferred.md" fragment="dw-070-folio-acquisition"/>
+    <ref role="proposed-design" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/design.md"/>
+    <ref role="proposed-presentation" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+    <ref role="proposed-qualification" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/qualification.md"/>
+    <delta classification="refined">
+      <before>Historic Folio studies and separate correspondence investigation. The accepted Desktop has no Folio Application.</before>
+      <after>Open Folio Documents and import PDFs. Show available original and reconstruction side by side in a Spread. Retain Threads and general authored marginal topology.</after>
+      <disposition>FR1–FR9 govern. D1–D9, staging, representation and host permissions await approval. Q43–44 remain open.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Requirements and design only. No product implementation or qualification.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="approved-meaning" revision="5deaf03f8de8f2e88ed38a28d8ff736fb1ad6ed2" path="metamorphosis/verification/pivot-iii/approval-iii-and-folio-recovery-i.smp" fragment="Approved-Folio-Normative-Decisions"/>
+      <ref role="design-only" revision="5deaf03f8de8f2e88ed38a28d8ff736fb1ad6ed2" path="metamorphosis/verification/pivot-iii/approval-iii-and-folio-recovery-i.smp" fragment="F3"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/repertoire.md">Historical studies and later desktop sources only. The review illustration has no runtime authority.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

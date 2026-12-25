@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Pivot-III-Acceptance-Folio-Recovery-I-Review" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="design-review"
+ inResponseTo="PIVOT-III-Approval-III-Folio-Recovery-I">
+ <!-- Glossary. ../../ontology/glossary.md#term-folio describes the scholarly Application.
+      ../../ontology/glossary.md#term-marginality describes authored placement.
+      ../../ontology/glossary.md#term-qualification names scoped observations. -->
+ <semanticate:acknowledgement id="IMP-I-023-Closure" inResponseTo="A1">
+  <semanticate:authority>“Agreed! Please prepare the Semantication. LFG with Folio!” Human Approval III and consolidation apply to the reported Q1 scope. Independent documentary review did not exercise the running specimen.</semanticate:authority>
+  <semanticate:record>Accepted P1–P3 and the local focus correction. Shared west, distinct Trait identities and roles, explicit original Entity handoff. One page and one refit. No universal layout, continuation, writer or performance determination. Eight commits ahead and zero behind through the executable. The two commits to submission changed only documentation and evidence. Closed IMP-I-023 and fast-forwarded the unchanged qualified product. No product rerun. DW-052 and DW-054 open, DW-053 fulfilled within accepted read scope. DW-055, DW-057 and DW-066 unchanged.</semanticate:record>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="previous-integration" revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0"/>
+ <semanticate:baseline role="qualified-executable" revision="815c774dcf8e9ebec807cea2824cd8da29d170b9"/>
+ <semanticate:baseline role="qualification-evidence" revision="3728969045efcf93b7945bc6cbb748b096b86464"/>
+ <semanticate:baseline role="reviewed-submission" revision="bf43907f02baa1befe3d3e36bab3a0c329f85e1a"/>
+ <semanticate:baseline role="approval-iii-and-folio-requirements" revision="5deaf03f8de8f2e88ed38a28d8ff736fb1ad6ed2"/>
+ <semanticate:baseline role="published-acceptance-pivot-iii-traits" revision="ac32e6672ed456ab2a1a90590b35c6f1ef58d70d"/>
+ <semanticate:baseline role="published-integration-and-design-base" branch="semantica-chrysalis" revision="3826dfc1e935c47c8b9bb0caf135391a9b95795c"/>
+ <semanticate:artifact role="acceptance" revision="ac32e6672ed456ab2a1a90590b35c6f1ef58d70d" path="metamorphosis/verification/pivot-iii/acceptance.md"/>
+ <semanticate:artifact role="retirement" revision="3826dfc1e935c47c8b9bb0caf135391a9b95795c" path="metamorphosis/verification/pivot-iii/closure.md"/>
+ <semanticate:record id="H1">“Yes, retire the old Pivot II specimen”. Stopped the idle Pivot II play and illustration servers. Removed the reproducible fixture, profile, clean linked checkout, generated build and superseded local refs. Free space rose from 11,897,120 to 12,391,920 KiB. Retained remote branches, main, active Pivot III play, dependencies and independent experiments. Reused mutable-accepted-integration on the source-identical documentary review. The temporary illustration reads only review documents and can retire after review.</semanticate:record>
+ <semanticate:baseline role="historical-folio" revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d"/>
+ <semanticate:baseline role="proposed-design" branch="review/folio-recovery-i" revision="e624cd509eb06486723346a54bfd4c271729d5b7"/>
+ <semanticate:interpretation id="IMP-I-024" inResponseTo="Folio-Authorial-Clarifications">
+  <semanticate:meaning>FR1–FR9 govern. Folio opens Folio Documents and imports PDFs. Available original and editable reconstruction appear side by side in an authored Spread. Preserve identified Leaves and logical text independently of physical frames. Defer dynamic pagination. Retain transient Threads. General marginality can nest and carries authored placement independent of Gloss targets or visual lines. Maintain Semantex and discuss every Core or SDK extension before adoption.</semanticate:meaning>
+  <semanticate:record>The desktop supplemented the studies with local and HTTPS paths. Separate desktop and URL drivers were found without matching result logs. Historical experiments and the illustrative letter supply no current qualification. The investigation does not settle Q43–44 or permit technical retention. SQLite remains the sole structured store. No new product, dependency, data, schema or public contract was introduced.</semanticate:record>
+ </semanticate:interpretation>
+ <semanticate:proposal id="Folio-Recovery-I-D1-D9" inResponseTo="F3">
+  <semanticate:outcome>D1–D3 propose one checked provider composition in the native profile. A opens prepared publications. B reaches the same profile by reviewed local PDF extraction and explicit first Save with relative source files. Both are required for recovery. B2 stages HTTPS. Approve or revise supersession of page-owned narrative, filename pairs, historical managed storage and iframe admission. No retirement proposed.</semanticate:outcome>
+  <semanticate:record>D4–D6 propose original left, narrow stacking, explicit fold and retry, independent controls and opt-in page linking for an identical domain. Capture exact scalar fragments for reading. Edit by explicit Flint handoff and native reselection. Check per-passage text and membership for layout drift and fall back continuously. No automatic source correspondence or repagination.</semanticate:record>
+  <semanticate:record>D7–D9 propose continuous Scry and eligible Pivot, independent CARDex and later C spatial semantics and live Entity–Mention Threads. M separately considers one principal and ordered recursive marginal placements through shared extension slots. R retains pagination and S scholarly correspondence. Native-only Open filtering, binary source read, importer, resource limits, continuation evidence and checked first publication require host review. No generic gateway, public SDK or Core change proposed.</semanticate:record>
+ </semanticate:proposal>
+ <semanticate:artifact role="design" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/design.md"/>
+ <semanticate:artifact role="repertoire" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/repertoire.md"/>
+ <semanticate:artifact role="illustration" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/index.html"/>
+ <semanticate:artifact role="spread" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/spread.png"/>
+ <semanticate:artifact role="qualification" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/verification/folio-recovery-i/qualification.md"/>
+ <semanticate:artifact role="requirements" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/semanticon/applications/folio/intent.md"/>
+ <semanticate:artifact role="Semantex" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+ <semanticate:artifact role="Algorithmica" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/semanticon/applications/folio/behaviour.alg.md"/>
+ <semanticate:artifact role="marginality" revision="e624cd509eb06486723346a54bfd4c271729d5b7" path="metamorphosis/semanticon/blocks/typology-and-composition/marginality.md"/>
+ <semanticate:review-request id="Folio-Recovery-I-Human-Approval-II" status="pending">
+  <semanticate:scope>Decide D1–D9 including Semantex, supersessions and staging. State any separate construction scope and host authority explicitly. Q1 separately proposes a baseline and one later mounted journey after A and B, comparing a real imported original, shared continuation and exact second occurrence after explicit Scry binding, Undo, manual Save and cold reopen. No construction or qualification has been authorised.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
