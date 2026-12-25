@@ -4,7 +4,7 @@
      ../../../ontology/glossary.md#term-thread displays a relation during a mount.
      ../../../ontology/glossary.md#term-text-gap is a native Block-local scalar boundary. -->
 <d:application xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:folio"
- id="Folio" lifetime="ApplicationInstance" status="A and B accepted within Q1" registration="mutable/folio@1">
+ id="Folio" lifetime="ApplicationInstance" status="A and B accepted within Q1, F1 and F2 constructed for review" registration="mutable/folio@1">
  <stx:declarations>
   <d:source role="approved requirements" href="intent.md"/>
   <d:source role="approved choices and staged work" href="../../../verification/folio-recovery-i/design.md"/>
@@ -19,8 +19,11 @@
   <d:source role="existing independent document receiver" href="../flint/presentation.stx"/>
   <d:source role="continuous Entity actions only" href="../../../verification/pivot-iii/presentation.stx"/>
   <d:source role="shared margin meaning" href="../../blocks/typology-and-composition/marginality.md"/>
-  <d:source role="proposed fidelity obligations" href="spatial-fidelity.proposal.xml"/>
-  <d:source role="proposed fidelity caller" href="spatial-fidelity.alg.md"/>
+  <d:source role="approved fidelity obligations" href="spatial-fidelity.proposal.xml"/>
+  <d:source role="approved fidelity caller" href="spatial-fidelity.alg.md"/>
+  <d:source role="point plane and native runs" href="../../../chrysalis-i/mutable/providers/folio-layout.mjs"/>
+  <d:source role="shared display preferences" href="../../../chrysalis-i/extensions/folio-cuts.mjs"/>
+  <d:source role="current evidence" href="../../../verification/folio-spatial-fidelity-i/review.md"/>
   <d:source role="historical observations only" href="../../../verification/folio-spatial-fidelity-i/history.xml"/>
   <d:source role="fidelity illustration only" href="../../../verification/folio-spatial-fidelity-i/comparison.svg"/>
   <d:projection name="publication" from="one eligible Cabinet Document owner, epoch, revision, Spread and distinct Leaf identities" authority="Resource client"/>
@@ -56,7 +59,7 @@
      <d:leaf id="reconstruction" label="Reconstruction" mode="native reading" visible="true">
       <d:bar order="Previous, page number and total, Next, zoom" bounds="positive page, disable steps at ends"/>
       <d:flow correction="preserve frames, allow natural wrapping and visible bottom overflow" pagination="unchanged"/>
-      <d:surface from="ordered current frames" selection="same mounted page, complete graphemes, distinct whole-Block frames" invalid="discard capture, invite reselection"/>
+      <d:surface from="ordered current frames" selection="same mounted page, complete graphemes, whole or sliced current occurrences" invalid="discard capture, invite reselection"/>
       <d:selection label="Selected passage" feedback="visible text and page cue" action="Edit in Flint" help="Reselect in Flint to use Scry, formatting or Pivot on an eligible Mention"/>
       <stx:when test="significant address or layout failure"><d:notice label="Layout needs attention" effect="withdraw unsafe fragments only, preserve source and access to unplaced content in Flint"/></stx:when>
      </d:leaf>
@@ -68,17 +71,18 @@
    <d:withdraw on="close, replacement, Cabinet change" guard="resolve dirty last client or unsaved candidate through Save, Discard or Cancel" effect="withdraw captures, release mounts, renders, media and leases"/>
   </d:window>
  </stx:presentation>
- <d:staged authority="separate review, absent from A and B">
-  <d:stage id="F1" status="IMP-I-025 proposed" entry="Import PDF and Open" preserves="existing comparison, original slot, independent navigation, explicit Save">
+ <d:staged authority="F1 and F2 constructed, later stages require separate review">
+  <d:stage id="F1" status="IMP-I-025 constructed" entry="Import PDF and Open" preserves="existing comparison, original slot, independent navigation, explicit Save">
    <d:surface from="supported source regions and physical lines" units="top-left PDF points, common display scale" placement="observed x, y, measure, minimum height and positive gaps within supported lanes">
     <d:flow order="native reading sequence" bands="observed spans and lanes" typography="supported size, leading, family, alignment and clipped native emphasis" overflow="grow locally and scroll without clipping or automatic repagination"/>
     <d:notice label="Approximate reading order" when="unresolved local region" effect="preserve separate readable text and original, no mandatory joins"/>
    </d:surface>
   </d:stage>
-  <d:stage id="F2" status="IMP-I-025 proposed" gate="supported known continuation and approved provider representation" precedes="C">
-   <d:surface from="one owned logical Block, ordered distinct frame IDs" range="current half-open Block scalar gaps, one resolved cut per shared boundary, final live remainder" lifetime="owner, lease epoch, current revision, page, occurrence generation">
+  <d:stage id="F2" status="IMP-I-025 constructed" gate="supported known continuation and approved provider representation" precedes="C">
+   <d:surface from="one owned logical Block, ordered distinct frame IDs" range="current half-open Block scalar gaps, one resolved cut per shared boundary, nearby word preference then complete grapheme, final live remainder" lifetime="owner, lease epoch, current revision, page, occurrence generation">
     <d:selection label="Selected passage" capture="one sheet, complete graphemes, add resolved frame start, verify current slice, merge only touching same-Block spans" action="Edit in Flint" help="Reselect there"/>
     <d:flow correction="retain frame identities and revalidate affected slices after edits and Undo" invalidation="withdraw stale cue and unsafe capture"/>
+    <d:notice label="Empty placement · Check current text in Flint." when="collapsed slice after shortening"/>
     <d:notice label="Layout needs attention" when="unresolved address or significant layout failure" effect="isolate affected view, keep safe neighbours, original and continuous Flint access"/>
    </d:surface>
   </d:stage>

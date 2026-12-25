@@ -1,6 +1,8 @@
-# Folio Spatial Fidelity I · design review
+# Folio Spatial Fidelity I · construction record
 
-**IMP-I-025 · Human Approval II requested.** [Commission](commission.smp) · [Historical Semantica](history.xml) · [Reconstruction algorithm](history.alg.md) · [Viewports and publication](viewports.alg.md) · [Fidelity gaps](comparison.md) · [Proposed assertions](../../semanticon/applications/folio/spatial-fidelity.proposal.xml) · [Proposed Algorithmica](../../semanticon/applications/folio/spatial-fidelity.alg.md) · [Canonical Semantex](../../semanticon/applications/folio/presentation.stx) · [One later witness](qualification.md)
+**IMP-I-025 · [Construction and Q1 result](review.md) · [Decisions and workspace manifest](construction.md) · [Return](construction-return.smp).** Human Approval II granted P1–P4 and refined P5. The design below records the earlier request. The current caller map and qualification record supersede proposed choices.
+
+ [Commission](commission.smp) · [Historical Semantica](history.xml) · [Reconstruction algorithm](history.alg.md) · [Viewports and publication](viewports.alg.md) · [Fidelity gaps](comparison.md) · [Approved assertions](../../semanticon/applications/folio/spatial-fidelity.proposal.xml) · [Current Algorithmica](../../semanticon/applications/folio/spatial-fidelity.alg.md) · [Canonical Semantex](../../semanticon/applications/folio/presentation.stx) · [Witness plan](qualification.md)
 
 **The original algorithm is recoverable.** Folio I assigned each observed item to a reconstructed interval and retained separate source evidence. II deliberately rebuilt the publication so a logical paragraph could occupy several frames. III reused reviewed frames on known material and also had a generic path that discarded the temporary source runs. Those are three different capabilities. The submitted A/B reader preserves one native narrative and the original PDF, but its import can lose paragraph boundaries before display. The reader then stretches text to the remaining width of one vertical flow.
 

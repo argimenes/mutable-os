@@ -4,7 +4,7 @@
 
 A scholar wants to read a page against its original, correct the reading and return to the same passage with its annotations intact. Folio owns that comparison. The Document owns the editable work. A second manifestation of it must not duplicate the author’s text, history or annotations.
 
-[Spatial Fidelity I](../../../verification/folio-spatial-fidelity-i/README.md) records SF1–SF4 as the follow-on direction. A logical passage can span several page viewports. Recover approximate source position and dimensions, preserve meaningful paragraph and typographic distinctions and keep extraction observations separate from authored semantics. Whole-Block frames remain a provisional A/B restriction. [Proposed assertions](spatial-fidelity.proposal.xml) await design approval under IMP-I-025.
+[Spatial Fidelity I](../../../verification/folio-spatial-fidelity-i/README.md) applies SF1–SF4 to the accepted A/B reading. A logical passage can span several page viewports. Recover approximate source position and dimensions, preserve meaningful paragraph and typographic distinctions and keep extraction observations separate from authored semantics. [Approved assertions](spatial-fidelity.proposal.xml) govern IMP-I-025. Local imports split at page breaks. Known continuations can use one shared preferred scalar cut between occurrences, resolved near a word break or at a complete grapheme. [Current evidence](../../../verification/folio-spatial-fidelity-i/review.md) distinguishes both paths. [Page-range observations](native-spatial-semantics.md) preserve the separate question of annotation.
 
 ## Approved requirements
 

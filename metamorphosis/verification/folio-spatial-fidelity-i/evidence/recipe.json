@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "text": "A letter from the Florentine workshop",
+      "x": 36,
+      "y": 44,
+      "size": 24,
+      "baseline": 69.32,
+      "advance": 390.81600000000003
+    },
+    {
+      "text": "Pigments for the workshop",
+      "x": 36,
+      "y": 126,
+      "size": 16,
+      "baseline": 142.88,
+      "advance": 183.52
+    },
+    {
+      "text": "A study in silverpoint",
+      "x": 36,
+      "y": 190,
+      "size": 16,
+      "baseline": 206.88,
+      "advance": 136.096
+    },
+    {
+      "text": "The colours arrived at noon.",
+      "x": 294,
+      "y": 126,
+      "size": 12,
+      "baseline": 138.66,
+      "advance": 135.888
+    },
+    {
+      "text": "I opened the parcel.",
+      "x": 308,
+      "y": 190,
+      "size": 12,
+      "baseline": 202.66,
+      "advance": 94.70400000000001
+    },
+    {
+      "text": "Landucci noted the colours",
+      "x": 294,
+      "y": 286,
+      "size": 12,
+      "baseline": 298.66,
+      "advance": 130.308
+    },
+    {
+      "text": "in his journal.",
+      "x": 294,
+      "y": 302,
+      "size": 12,
+      "baseline": 314.66,
+      "advance": 66.58800000000001
+    },
+    {
+      "text": "On 𐌰 Landucci added a date.",
+      "x": 36,
+      "y": 62,
+      "size": 12,
+      "baseline": 74.66,
+      "advance": 134.292
+    }
+  ],
+  "ink": [
+    [
+      36,
+      52.5,
+      390,
+      22
+    ],
+    [
+      36,
+      132,
+      183,
+      14
+    ],
+    [
+      35,
+      196,
+      137.5,
+      14
+    ],
+    [
+      294,
+      130.5,
+      135,
+      8.5
+    ],
+    [
+      308.5,
+      194.5,
+      93.5,
+      11
+    ],
+    [
+      294,
+      290.5,
+      130,
+      27
+    ]
+  ]
+}
