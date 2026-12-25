@@ -507,4 +507,34 @@
       <ref role="approved-evidence" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/qualification.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-020" readiness="design-pending" acceptedRevision="4c515af770daaf9f367c49caad12eda1089b10da">
+    <governing home="metamorphosis/verification/pivot-recovery-assessment-i">
+      <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
+      <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="P1"/>
+    </governing>
+    <origin revision="4c515af770daaf9f367c49caad12eda1089b10da" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="P2" decision="SCRY-IV-Approval-III-Pivot-I-Resumption"/>
+    <related kind="deferred" id="DW-052" path="metamorphosis/semantica/deferred.md" fragment="dw-052-pivot-synopsis-and-provenance"/>
+    <related kind="deferred" id="DW-053" path="metamorphosis/semantica/deferred.md" fragment="dw-053-pivot-directional-relations"/>
+    <related kind="deferred" id="DW-054" path="metamorphosis/semantica/deferred.md" fragment="dw-054-pivot-historical-authoring"/>
+    <ref role="proposed-design" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/design.md"/>
+    <ref role="proposed-presentation" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/presentation.stx"/>
+    <ref role="proposed-qualification" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/qualification.md"/>
+    <delta classification="refined">
+      <before>Flint and CARDex separately provide editable text, annotation inspection, saved pages and exact Graph inspection. No qualified mounted Pivot.</before>
+      <after>Invoke on an exact eligible Mention, keep native Text editable and unfold live and saved Mention context and role-scoped Claims independently.</after>
+      <disposition>Approved contextual requirements resumed. Review D1 through D8 and the proposed qualification separately before construction.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Proposed Flint contextual Instrument with read-only perspectives. No Core or new Graph authority.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="approved-meaning" revision="7dd5b67d14f2f83b7f58505f17d1734fde3999ba" path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
+      <ref role="design-only" revision="4c515af770daaf9f367c49caad12eda1089b10da" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="P2"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/walkthrough.md">Current source comparison and proposed joins only. The illustrative page supplies no mounted evidence.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

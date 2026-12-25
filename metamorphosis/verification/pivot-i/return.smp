@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Pivot-I-Design-Review" protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="design-review" inResponseTo="SCRY-IV-Approval-III-Pivot-I-Resumption">
+  <!-- Glossary. ../../ontology/glossary.md#concept-entity and #term-qualification. -->
+  <semanticate:acknowledgement id="Pivot-I-Receipt" inResponseTo="SCRY-IV-Approval-III-Pivot-I-Resumption">
+    <semanticate:authority>Scoped Scry Human Approval III, authorised consolidation and design-only resumption of Pivot I.</semanticate:authority>
+    <semanticate:record>IMP-I-019 accepted. DW-057 retains the Architect's feedback. Product source equals the tested tree. The Document journey created three independent Mentions. The 502 selection calculation and source-only Page and Container evidence retain their original limits. No repeat product qualification.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:baseline role="scry-tested" revision="3b0c3dca895010c47d352ec116e389b4a7c0a167"/>
+  <semanticate:baseline role="scry-evidence" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed"/>
+  <semanticate:baseline role="scry-review" revision="7dd5b67d14f2f83b7f58505f17d1734fde3999ba"/>
+  <semanticate:baseline role="authority" revision="4c515af770daaf9f367c49caad12eda1089b10da"/>
+  <semanticate:baseline role="published-semantica-chrysalis-and-pivot-source" revision="3eb2856b81a25552567e031ff8ce686e06df47fe"/>
+  <semanticate:artifact role="acceptance" revision="3eb2856b81a25552567e031ff8ce686e06df47fe" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/acceptance-return.smp"/>
+  <semanticate:baseline role="pivot-documentary-assessment" revision="383df38a7888ad04d9831fa0d845e44f40099636"/>
+  <semanticate:baseline role="proposed-design" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a"/>
+  <semanticate:proposal id="Pivot-I-First-Host" inResponseTo="P1">
+    <semanticate:outcome>One exact active Flint Mention, native text continuity, independent live and saved Mentions and role-filtered Claims. Conditional ordinary reader use under the Instrument's own lifetime. No new Core contract, writer, migration or storage.</semanticate:outcome>
+    <semanticate:record>Review exact hit choice, clipping, pin and deliberate caret departure, viewport continuity, reciprocal coexistence, filter retention, read scope and staged omissions. Relations, distinct saved Provenance and Traits remain subsequent.</semanticate:record>
+  </semanticate:proposal>
+  <semanticate:artifact role="design" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/design.md"/>
+  <semanticate:artifact role="semantex" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/presentation.stx"/>
+  <semanticate:artifact role="decision-ledger" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/decisions.md"/>
+  <semanticate:artifact role="source-correspondence-and-algorithmica" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/walkthrough.md"/>
+  <semanticate:artifact role="proposed-qualification" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/qualification.md"/>
+  <semanticate:artifact role="illustration-only" revision="a4405b6443bdacf9746ed9fa35e0a3bc2a67621a" path="metamorphosis/verification/pivot-i/index.html"/>
+  <semanticate:review-request id="Pivot-I-Human-Approval-II" status="pending">
+    <semanticate:scope>Decide the scoped proposal D1–D8 for IMP-I-020 and its Flint-local authority and lifecycle joins. Separately authorise one mounted journey and one conditional delayed-result control if needed. No construction or qualification has begun.</semanticate:scope>
+    <semanticate:owner>HumanArchitect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>
