@@ -1321,7 +1321,7 @@ footer {
   box-shadow: 0 5px 14px #25332325; border-radius: 9px; overflow: hidden;
 }
 .pivot-edge[data-rise=true] { transform: translateY(-100%); }
-.pivot-edge[data-rise=true] .pivot-heading { order: 2; }
+.pivot-edge[data-rise=true] > :is(.pivot-heading, .pivot-statements) { order: 2; }
 .pivot .pivot-heading {
   flex: none; height: 34px; padding-inline: 12px; border: none; border-radius: 0;
   background: linear-gradient(#f1f1df,#e4e6d6); color: #183f30; font: bold 18px Georgia, serif;
@@ -1332,6 +1332,26 @@ footer {
 .pivot .pivot-heading[aria-expanded=true]::after { content: '−'; }
 .pivot .pivot-heading:hover { background: #d5e3cb; }
 .pivot .pivot-heading:focus-visible { outline: 2px solid #a46d1a; outline-offset: -3px; }
+/* Keep the single attached bar at the existing height even in the
+   folded 132px west box. Give the longer Claims label a little more room. */
+.pivot-statements { display: grid; grid-template-columns: 53fr 47fr; }
+.pivot .pivot-statements button {
+  min-width: 0; justify-content: center; gap: 2px; padding: 0 2px; font-size: 14px;
+}
+.pivot .pivot-statements button::after { font-size: 14px; }
+.pivot-statements button + button { border-inline-start: 1px solid var(--pivot-line); }
+.pivot .pivot-statements [aria-expanded=true] { background: #204735; color: #fffdf6; }
+.pivot-west-body { min-width: 0; }
+.pivot .pivot-open-entity { color: #164e3c; background: #eaf0e6; margin-bottom: 6px; }
+.pivot [data-trait] button { max-width: 100%; overflow-wrap: anywhere; }
+.pivot-trait-role { margin-block: 3px; }
+.pivot-here-tag {
+  font-size: 11px; padding: 1px 4px; margin-inline-start: 4px;
+  background: #e2ebd8; color: #254733; border-radius: 4px;
+}
+.pivot-trait-detail h4 { margin: 8px 0 2px; color: #164e3c; }
+.pivot-trait-detail summary { cursor: pointer; color: #164e3c; }
+.pivot-trait-detail code { font-size: 11px; white-space: pre-wrap; }
 .pivot-tools {
   height: 34px; display: flex; align-items: center; min-width: 0; box-sizing: border-box;
   gap: 2px; padding: 2px 6px; white-space: nowrap; overflow: auto; background: #164e3c; color: white;

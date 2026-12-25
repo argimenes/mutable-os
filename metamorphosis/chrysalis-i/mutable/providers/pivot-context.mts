@@ -232,17 +232,33 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
   const warning = el('small', 'pivot-warning');
   warning.setAttribute('role', 'status');
   root.append(startCue, warning);
-  const edges = panel.views.map((view, index) => {
-    const edge = el('section', 'pivot-edge pivot-' + ['north', 'west', 'east', 'south'][index]);
+  // Five focusable disclosures share four physical boxes. The west bar
+  // changes neither edge order nor the fit calculation on a shelf refit.
+  for (const view of panel.views) {
     const title = view.toggle.textContent!;
     view.toggle.setAttribute('aria-label', title);
     view.toggle.className = 'pivot-heading pivot-heading-' + title.toLowerCase();
-    if (!index) edge.append(tools);
-    edge.append(view.toggle, view.body);
     view.toggle.addEventListener('click', () => placement?.schedule(), { signal });
+  }
+  const statements = el('div', 'pivot-statements');
+  statements.setAttribute('role', 'group');
+  statements.setAttribute('aria-label', 'Statements');
+  statements.append(panel.claims.toggle, panel.traits.toggle);
+
+  /** Mount each edge once. Placement observes only the outer body’s fold. */
+  function mountEdge(direction: string, heading: HTMLElement, body: HTMLElement) {
+    const edge = el('section', 'pivot-edge pivot-' + direction);
+    if (direction === 'north') edge.append(tools);
+    edge.append(heading, body);
     root.append(edge);
-    return { edge, body: view.body };
-  });
+    return { edge, body };
+  }
+  const edges = [
+    mountEdge('north', panel.mentions.toggle, panel.mentions.body),
+    mountEdge('west', statements, panel.westBody),
+    mountEdge('east', panel.relations.toggle, panel.relations.body),
+    mountEdge('south', panel.provenance.toggle, panel.provenance.body),
+  ];
   root.title = property + ' / ' + segment;
   shell.append(root);
   root.addEventListener('keydown', event => {
