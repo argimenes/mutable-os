@@ -20,6 +20,10 @@
 - **Traits · DW-054.** Retain a named perspective. Existing Trait-typed Claims and Characteristic / type-of pickers are evidence about today's representation. Later decide the representation, subject, characteristic, attribution and any authoring under the Trait purpose.
 - **Other boundaries.** Keep DW-055 Palette transfer, DW-057 Scry refinement and DW-066 Facta separate. SQLite remains the structured store. Folio is the intended next application recovery following Pivot. No Folio prerequisite emerged in this scoped reading. No Folio or Morphogenesis action is proposed.
 
+## Articulation Refinement I
+
+The Architect observed “the panels are promising but not laid out in the Pivot formation.” [Express A1–A5 dispositions](../pivot-articulation-i/commission.smp) supersede the shelf as the primary layout. A1 restores north Mentions and west Claims. A2 leaves east and south empty. A3 makes grouped placement conditional on insufficient clearance. A4 requires separate headings that retain each workspace's edge. A5 calls for actual short and wrapped witnesses. [Mounted comparison](../pivot-articulation-i/review.md) records the result. Earlier functional approval to construct and qualify continues. Final Pivot acceptance remains with the Human Architect.
+
 ## Glossary
 
 [Property](../../ontology/glossary.md#concept-standoff-property) names the authored mark. A [Segment](../../ontology/glossary.md#term-segment) is one placement. [Text gaps](../../ontology/glossary.md#term-text-gap) count Unicode scalars from the beginning of one live Block, with exclusive range end. [Trait](../../ontology/glossary.md#concept-trait) denotes a characterisation.

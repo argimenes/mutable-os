@@ -43,6 +43,8 @@ Explicit native Property withdrawal removes the Property/reference itself under 
 
 [Approval II](../../../verification/pivot-i/approval-ii.smp) applies the contextual lifetime to a precise editable Mention. [Semantex](../../../verification/pivot-i/presentation.stx) and [binding and response timeline](../../../verification/pivot-i/walkthrough.md) describe IMP-I-020. Keep the invoking pane, native owner, Segment and qualified target together. Explicit source follow uses [IMP-I-021](../../../verification/cardex-source-navigation-i/review.md). A destination publication ends this lifetime even for the same Entity. Pin relaxes only deliberate caret departure. Independent read perspectives grant no mutation authority.
 
+[Articulation Refinement I](../../../verification/pivot-articulation-i/commission.smp) binds placement to the rendered opening around the exact range. The independent Mentions heading and workspace occupy its north edge and Claims its west edge. Leave east and south unoccupied. When both usable workspaces cannot clear the passage and each other, group the same controls and bodies in a free band. Preserve the real editable surface, the start anchor, clipping and suspension. No switch of spatial arrangement changes semantic identity or reader ownership. [Mounted evidence](../../../verification/pivot-articulation-i/review.md) awaits renewed Human Approval III.
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Independent mounted view and eligible scope.

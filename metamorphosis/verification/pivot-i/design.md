@@ -1,7 +1,7 @@
 # Pivot I · Read around a Mention
 
 **Constructed under [Human Approval II](approval-ii.smp) · IMP-I-020 · awaiting Approval III**
-[Illustrative interaction](index.html) · [Semantex](presentation.stx) · [decisions](decisions.md) · [source and Algorithmica](walkthrough.md) · [mounted evidence](qualification.md)
+[Mounted articulation](../pivot-articulation-i/review.md) · [Earlier illustrative interaction](index.html) · [Semantex](presentation.stx) · [decisions](decisions.md) · [source and Algorithmica](walkthrough.md) · [mounted evidence](qualification.md)
 
 ## The first minute
 
@@ -23,13 +23,13 @@ The first host is a writable, local Flint Edition with a qualified Entity-refere
 
 ## Shape and access
 
-Use Classic typography, high-contrast text on lightly translucent paper, thin rules and a sage selection cue. Place compact controls near the projected start. The two bodies have independent scroll and expansion. Protect the visible Mention fragments and a working band of real Text. Only controls and panels take pointer events. The opening has no invisible hit surface. Keep the heading stable as results arrive. On a tight pane, stack both disclosures in one bounded shelf above or below the protected text, keeping separate headings and expansion. If no usable opening fits, offer compact controls and an explicit request for more space. Never cover the source to force a panel open.
+Use Classic typography, high-contrast text on lightly translucent paper, thin rules and a sage selection cue. Under [A1–A5](../pivot-articulation-i/commission.smp), keep the native opening at the projected range. Mentions unfolds north from its heading. Claims unfolds west from its own heading. East and south remain empty. The two bodies have independent scroll and expansion. Protect the visible Mention fragments and a working band of real Text. Only controls and panels take pointer events. The opening has no invisible hit surface. Keep the heading stable as results arrive. Use a shelf above or below the protected band only if the edge workspaces cannot both fit. Stack bodies in a narrow shelf. If no usable opening fits, offer compact controls and an explicit request for more space. Never cover the source to force a panel open.
 
-Each heading is a labelled button with an expansion state and controlled region. Keyboard order follows heading, Pin, Mentions, Claims, Return to text and Close. Arrow keys, typing, selection, composition and Undo in Text remain native. Focus stays on the invoking control during asynchronous updates. Escape inside detail returns to its row, then to the perspective heading, then dismisses Pivot. Never intercept an editor or input method Escape. Announce coverage and changed or unavailable states without reading every row. Honour reduced motion.
+Each heading is a labelled button with an expansion state and controlled region. Keyboard order follows the Mentions heading, shared controls, open Mentions body, Claims heading and open Claims body. Arrow keys, typing, selection, composition and Undo in Text remain native. Focus stays on the invoking control during asynchronous updates. Escape inside detail returns to its row, then to the perspective heading, then dismisses Pivot. Never intercept an editor or input method Escape. Announce coverage and changed or unavailable states without reading every row. Honour reduced motion.
 
 ## Human Approval III requested
 
-Review the [mounted native witness](qualification.md), [decision ledger](decisions.md) and [constructed interaction](presentation.stx). The fictional design page retains its original Subject illustration. The executable follows the approved Any role delta. No consolidation authority is implied.
+Review the [articulation witness](../pivot-articulation-i/review.md), [original native witness](qualification.md), [decision ledger](decisions.md) and [constructed interaction](presentation.stx). The fictional design page retains its original Subject illustration. The executable follows the approved Any role delta. No consolidation authority is implied.
 
 ## Glossary
 

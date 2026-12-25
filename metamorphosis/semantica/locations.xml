@@ -440,11 +440,14 @@
   <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="175740a75fda6cb995f6a80da8c037b482433b69" executableSourceSha256="322bbffd4d0484c7e0ffa3f65f60e006a5b96b806d25ab91749e264ef8b19ab8">
     <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="204" followingLine="205" />
   </file>
-  <file path="chrysalis-i/mutable/providers/pivot-context.mts" realisationBlob="7fa3a918b40a6404cec1e39d2fb56b2dddd61271" executableSourceSha256="8dc97ccb127ec40930bb2b4af3ba12d36596696765f172791bc4b50627990ac6">
+  <file path="chrysalis-i/mutable/providers/pivot-context.mts" realisationBlob="9ceeb16d2b27b1eaee8a39fa537d35e3a3c73243" executableSourceSha256="4f60dffa42cc3e7aebd211dde2c159fdeb7bb6e05963b4f943bddb46d13e576f">
     <locator ref="anchor:flint.offer-pivot" annotationLine="79" followingLine="80" />
   </file>
   <file path="chrysalis-i/mutable/providers/pivot-perspectives.mts" realisationBlob="3c53704d5a882e7af20bf58f56cb703bc461cf87" executableSourceSha256="f208e5844d42a0dfb08db66396f44ae499532499de606d7e15b2983cf314e368">
     <locator ref="anchor:pivot.read-perspectives" annotationLine="29" followingLine="30" />
+  </file>
+  <file path="chrysalis-i/mutable/providers/pivot-placement.mts" realisationBlob="53c58586f92c70cafb286b9fad424a64531d1020" executableSourceSha256="68edd34c2d6d00fb4f0d6bc01f852e22fe78559737f0f13f050e1791a13fd63e">
+    <locator ref="anchor:pivot.position-perspectives" annotationLine="20" followingLine="21" />
   </file>
   <file path="chrysalis-i/mutable/providers/research-review-controller.mts" realisationBlob="ca47ff9a95ae4325636e29113c19d86960e3d48f" executableSourceSha256="566ddf08d924d06874b6282ff6a43bec4c3dfe634051f686c22db39a5d0a8af5">
     <locator ref="anchor:agents.preview-detached-proposal" annotationLine="88" followingLine="89" />

@@ -9,6 +9,7 @@
  <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
  <stx:declarations>
   <d:algorithm href="walkthrough.md" decisions="decisions.md" status="constructed" authority="approval-ii.smp"/>
+  <d:algorithm href="../pivot-articulation-i/design.md" authority="../pivot-articulation-i/commission.smp" status="constructed" scope="A1–A5 spatial refinement"/>
   <d:entry label="Unfold Pivot" via="secondary pointer hit or Shift+F10 selection head" range="start &lt;= hit &lt; end" multiple="choose one Property and Segment explicitly"/>
   <d:borrow from="Flint" supplies="one-use exact offer, local text, projected geometry, return focus, withdrawal"/>
   <d:borrow from="Graph Gateway" supplies="own reader under activation" optional="inspect cardexRead" effects="read only"/>
@@ -23,10 +24,16 @@
  <stx:presentation>
   <d:harness anchor="current range start" clipped="first visible fragment with Start offscreen cue" absent="suspend"
    material="Classic translucent paper, readable contrast" opening="exposed native Text and selection" pointer="controls only"
-   narrow="30px controls above if space, independent bodies in free band, stacked below 390px width" constrained="compact and request space">
+   primary="cardinal" constrained="group only if cardinal workspaces cannot fit around the protected range">
+   <d:opening logical="current exact Property and Segment" physical="envelope of all visible projected fragments in invoking pane" owner="native Flint Text" overlayHit="none"/>
+   <d:formation kind="cardinal" north="mentions" west="claims" empty="east south"
+     edge="own heading stays at opening, body scrolls independently" collision="yield north overhang when west expands upward"/>
+   <d:formation kind="shelf" when="insufficient north or west clearance for disjoint usable bodies"
+     placement="above or below protected band, optional separate session strip" narrow="stack scrolling bodies" insufficient="space cue or suspend"
+     preserve="same headings, controlled regions, filter, selected detail and reader lifetimes"/>
    <d:heading bind="qualified Entity name or resolution status" identity="full ID available"/>
    <d:toggle label="Pin" effect="permit deliberate caret departure in the same context"/>
-   <d:perspective id="mentions" label="Mentions" synopsis="Here · saved sources on demand (title)" expanded="false">
+   <d:perspective id="mentions" edge="north" disclosure="own heading below body" label="Mentions" synopsis="Here · saved sources on demand (title)" expanded="false">
     <d:here label="Here · live" fields="wording Block range Document dirty status" inventory="invoked extent alone"/>
     <d:group label="Saved" status="page count, observed coverage, continuation" controls="First More Refresh">
      <stx:each items="mentions.rows" as="mention">
@@ -36,7 +43,7 @@
      </stx:each>
     </d:group>
    </d:perspective>
-   <d:perspective id="claims" label="Claims" synopsis="Any role (title), updated after applied page" expanded="false">
+   <d:perspective id="claims" edge="west" disclosure="own right-aligned heading, body below or above" label="Claims" synopsis="Any role (title), updated after applied page" expanded="false">
     <d:filter initial="Any role" options="participant qualifier" return="Any role" pages="connected 8 or exact 12" input="exact role" entity="binding target" apply="Apply" reset="First"/>
     <d:group status="actual scope, page count, Trait omissions, more context and continuation" controls="First More Refresh">
      <stx:each items="claims.rows" as="claim">
@@ -44,7 +51,7 @@
      </stx:each>
     </d:group>
    </d:perspective>
-   <d:ordering controls="Pin, Mentions, Claims, Collapse, Return to text, Close" compactGlyphs="− ↩ ×"/>
+   <d:ordering controls="Mentions heading, shared session controls, Mentions body, Claims heading, Claims body" compactGlyphs="− ↩ ×"/>
    <d:action label="Collapse" effect="fold both bodies and release page interests"/>
    <d:action label="Return to text" effect="restore eligible current native selection"/>
    <d:action label="Close" effect="retire session and restore eligible focus only if held"/>
