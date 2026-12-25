@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate only. Human disposition pending. See native-spatial.alg.md. No authority to install.
+     Glossary. ../../../ontology/glossary.md#term-property identifies a native annotation.
+     ../../../ontology/glossary.md#term-layout-frame identifies a placement.
+     ../../../ontology/glossary.md#term-thread denotes a temporary visible connection. -->
+<revision id="FolioNativeSpatialProposal" language="Semantica" version="0.3.1-experimental" baseline="7fb3a735e26c987ca3e74fd6414778ca98600229">
+  <assertion id="FolioCandidateCapture" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>A · Stored native reconstruction.</scope>
+    <when>A reader invokes Scry on one complete positive interval inside one live frame.</when>
+    <ensures>Pin owner, lease epoch, revision, page, frame generation, Block, directed scalar endpoints and exact wording before focus moves. Query changes never retarget it.</ensures>
+    <exception>Refuse unsupported, stale or ambiguous invocations. Preserve ordinary reading and Edit in Flint.</exception>
+  </assertion>
+  <assertion id="FolioCandidateBinding" concerns="concept:DocumentSessionAuthority concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>A · Explicit Link or reviewed group.</scope>
+    <when>A current qualified Entity and eligible ranges are confirmed.</when>
+    <ensures>Recheck target, exact source and conflicts. Install independent native Properties through one writer action. Projection in either host shares those authored identities and history.</ensures>
+    <exception>Any invalid checked placement refuses the batch. No substitution, text replacement, automatic Save or Graph mutation.</exception>
+  </assertion>
+  <assertion id="FolioCandidateMembership" concerns="concept:DocumentIdentity concept:ConservationOfIdentity" bearer="concept:DocumentIdentity" modality="requirement">
+    <scope>B · Live native references.</scope>
+    <when>Inventory is requested.</when>
+    <ensures>Group by scoped Entity and count distinct active reference Properties. Project a separate set per page through current cuts.</ensures>
+    <exception>A repeated occurrence adds no semantic identity. Missing coverage must be explicit.</exception>
+  </assertion>
+  <assertion id="FolioCandidateNavigation" concerns="concept:OccurrencePresentation concept:ConservationOfIdentity" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>B · Focus, reveal and explicit removal.</scope>
+    <when>An exact current Property and Segment resolve.</when>
+    <ensures>Reveal by native extent and current frame. Keep previews transient. Recheck before removing one named eligible reference.</ensures>
+    <exception>A stale ID, text match or approximate marker cannot authorise a jump or removal.</exception>
+  </assertion>
+  <assertion id="FolioCandidateConnector" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>C · Optional visible Threads.</scope>
+    <when>A focused Entity and visible native Segment have a current binding.</when>
+    <ensures>Project only eligible clipped occurrence pairs. Withdraw stale paths and release connector work when disabled.</ensures>
+    <exception>Neither co-occurrence nor geometry creates a connection. No persisted relation or retrieval.</exception>
+  </assertion>
+  <assertion id="FolioCandidateGloss" concerns="concept:DocumentSessionAuthority concept:SemanticNonEntailment" bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>D · Separately gated Gloss proposal.</scope>
+    <when>A reader accepts an explanatory draft on an eligible extent.</when>
+    <ensures>Preserve an identified typed explanation, intended native target and reversible edit separately from display.</ensures>
+    <exception>No creation without approved semantics and writer support. A margin, generic note or Highlight is insufficient.</exception>
+  </assertion>
+</revision>

@@ -1,5 +1,7 @@
 # Folio · functional repertoire and source record
 
+[Folio C · IMP-I-026](../folio-c-native-spatial-semantics/README.md) traces the spatial reading rows to [historical callers and evidence](../folio-c-native-spatial-semantics/history.alg.md) and separates each proposed adaptation from accepted Fidelity.
+
 **AS-IS history** pinned to `0638e3e20d3d0059bd2e7da9347b388e75ccf68d` throughout. **Integration baseline** at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` in the [owner map](../../semanticon/applications/folio/behaviour.alg.md). Historical dispositions follow [repertoire continuity](../../semantica/revisions/functional-repertoire-continuity.xml#AccountForHistoricalInstrumentRepertoire) and [D1–D9](design.md). Historical qualification belongs to those editions only. No product was exercised for the historical review. [Approval II](approval-ii.smp) accepts D1–D9, including the listed supersessions, with automatic conservative splits and tolerant local layout. The stages below retain the historical comparison. A/B now have a [mounted result](review.md). Their scope is whole-Block frames, independent source media, local PDF preview and explicit publication. This does not qualify every historical variation.
 
 ## Spatial Fidelity I · current disposition

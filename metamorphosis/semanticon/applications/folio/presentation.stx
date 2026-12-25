@@ -26,6 +26,9 @@
   <d:source role="current evidence" href="../../../verification/folio-spatial-fidelity-i/review.md"/>
   <d:source role="historical observations only" href="../../../verification/folio-spatial-fidelity-i/history.xml"/>
   <d:source role="fidelity illustration only" href="../../../verification/folio-spatial-fidelity-i/comparison.svg"/>
+  <d:source role="proposed C assertions" href="native-spatial.proposal.xml"/>
+  <d:source role="proposed C caller" href="native-spatial.alg.md"/>
+  <d:source role="C review illustration only" href="../../../verification/folio-c-native-spatial-semantics/illustration.html"/>
   <d:projection name="publication" from="one eligible Cabinet Document owner, epoch, revision, Spread and distinct Leaf identities" authority="Resource client"/>
   <d:projection name="view" from="occurrence-local page, zoom, scroll, folds, link state, selection and source availability" persistence="none"/>
   <d:projection name="candidate" from="B only, one scoped preview with source, unresolved warnings and proposed name" persistence="explicit first Save only"/>
@@ -87,8 +90,40 @@
    </d:surface>
   </d:stage>
   <d:stage id="B2" entry="Import PDF" extension="explicit HTTPS acquisition"/>
-  <d:stage id="C" after="qualified fidelity foundation, separate authority" controls="Bind entity, Scry, Gloss, Highlight, linked references, previous and next, Clear focus, Remove reference, spine, minimap, filtered gallery, Spotlight, Threads, exchange Leaves" gate="eligible capture and actual independent command authority"/>
-  <d:threads initial="off" first="focused Entity to visible exact Mention" invalid="hide stale or clipped endpoints, stop work when disabled" persistence="none"/>
+  <d:stage id="C" status="IMP-I-026 proposal only" after="accepted IMP-I-025" scope="stored native reconstruction, read-only original and preview unchanged">
+   <d:bar order="Scry, References, Undo, Redo" location="Reconstruction command area following page and zoom" history="shared Document writer, disabled without current admission, never intercept input Undo"/>
+   <d:surface from="current Folio selection" order="native order, run boundaries preserve one text stream" invalid="withdraw obsolete capture and previews">
+    <d:action id="spatial-scry" label="Scry" aliases="Bind entity, Link to Entity…" gate="one positive native interval in one visible occurrence, complete graphemes and verified writer" route="one-use scoped offer to restricted Scry presenter"/>
+    <d:notice when="unavailable or multiple intervals" label="Select one passage in the reconstruction" alternative="Keep reading or Edit in Flint and reselect"/>
+    <d:notice when="ambiguous, detached or stale" label="The passage changed. Select it again." effect="cancel outstanding reads and confirmation"/>
+   </d:surface>
+   <d:window label="Entity Linking Window" entry="A1–A4" placement="beside visible selection without covering it, compact disclosure if needed" narrow="dock below reconstruction, retain source quote and controls, refuse if no safe space" focus="Find Entity">
+    <d:projection name="Selected Text" from="original native passage or explicit adjustment" persistence="until withdrawal" controls="Expand, Compress, Move start left, Move start right, Boundary unit, Reset" units="Word or Character, Character initially, complete graphemes only" limit="stay inside current slice"/>
+    <d:bar order="Find Entity, Scope, Field, Match, Sort, Order, Commands" defaults="Cabinet, Linked Text, Contains, By name, Ascending" scope="Cabinet or Opened Document" fields="Name, Alias, Linked Text" fallback="explain missing saved Linked Text capability, offer Name" input="query edits preserve captured passage, Reset follows selection"/>
+    <d:surface from="current search observation" row="bold name, optional description and distinct wording" states="Loading, No matching Entities, partial coverage, Search unavailable, Retry search" paging="Previous page, Next page" select="nominate only" confirm="Link or guarded direct double-click on the same observed result" command="explicitly designate Link before command Enter, preserve query typing and IME"/>
+    <d:action label="Details" effect="inspect nominee without mutation"/>
+    <d:action label="Review other mentions" gate="eligible captured text and local target" effect="freeze adjusted quote, open review pane beside results"/>
+    <d:surface from="current review generation" narrow="stack with sticky checked count and action, Back returns to single Link" order="Entity, pinned original, Mention text, Mention scope, Whole words, Match case, Find, results, coverage, actions">
+     <d:bar order="Find, Find &amp; select all eligible, Select all eligible, Clear, Show highlight" defaults="Document, Whole words on, Match case off, Show highlight on, eligible original checked, additions unchecked" bulk="first search shortcut, no incomplete or conflicting bulk claim, across result pages"/>
+     <d:selection label="Mention" feedback="checkbox, wording in context, Block and page when known, Reveal or off-page excerpt, explicit exclusion reason" invalid="unresolved, already linked, conflicting, checked overlap or partial character" focus="preserve checked position through rerender"/>
+     <d:action label="Link {count} mentions to {Entity}" gate="current generation, same confirmed Entity and nonempty eligible checked set" effect="confirm all again, one history action, independent Properties or none"/>
+     <d:notice when="changed nominee" label="Review your choices again" effect="clear all approvals, preserve text, reclassify rows"/>
+    </d:surface>
+    <d:interaction keyboard="native Tab order, Commands outside query, Escape cancels active layer, no commands during composition" focus="back to current source when eligible, otherwise reader heading" success="announce count and Save to publish, keep active Document dirty" absent="Create, completion, replacement, inline typing and disabled command shortcuts for them"/>
+   </d:window>
+   <d:surface from="B1 live References" placement="independently disclosed trailing drawer, initially closed" narrow="drawer below native page, preserve both Leaf positions" lifetime="current client and demand">
+    <d:bar order="Filter entities, Name, Mentions, Previous, Next, Clear focus, Close" defaults="Name ascending, no filter or focus" sort="toggle direction, Mentions first descending, ties by name then identity"/>
+    <d:selection label="Focus Entity" feedback="qualified name or unresolved identity, live Document count, announced active position and exact text" action="row or explicit native mark activation" effect="focus current visible occurrences only, do not navigate or write on hover"/>
+    <d:action label="Reveal" effect="choose part when needed, resolve latest exact address, navigate reconstruction, centre and preview" failure="explain unplaced, stale or ambiguous reference and keep independent Flint access"/>
+    <d:action label="Remove reference" gate="one eligible active simple Property" effect="show target, location and wording, confirm Remove or Cancel, remove that identity only"/>
+    <d:notice when="empty or unresolved" label="No linked references, No matches, or Names unavailable" effect="distinguish empty filter, loading and incomplete membership, keep Clear focus and Close reachable"/>
+    <d:interaction keyboard="Tab to rows and actions, Enter activates, Escape dismisses a preview then drawer" focus="Clear focus leaves drawer open, Close returns to References" filtering="hide excluded rows and withdraw their Threads, retain focus with explicit hidden indicator"/>
+   </d:surface>
+   <d:action label="Highlight" stage="B3 proposed" gate="one eligible range" effect="show swatch and text, explicitly Apply or Cancel, exact Remove highlight, separate from focus"/>
+   <d:surface from="C1 focused page sets" controls="Spine, Minimap, Gallery, With mentions, Spotlight" defaults="all off" selection="page counts use distinct Properties per page, provide text equivalents" narrow="one disclosure at a time, no obscured endpoints" effect="page diagrams approximate, explicit actions re-resolve exact native locations, dim only unrelated frames"/>
+   <d:threads initial="off" stage="C2 proposal" first="visible focused References row to exact visible bound Mention fragments" style="thin solid muted green curve, noninteractive, stage-local SVG, never identified by colour" invalid="withdraw disconnected, stale, clipped-away, collapsed and hidden endpoints" persistence="none" disabled="no connector-specific observation or work"/>
+   <d:surface from="D1 Gloss, separate contract pending" entry="one explicit native target" controls="Gloss, target quote, type and explanation, Accept, Cancel" keyboard="Enter accepts a suggestion first or commits, Shift Enter newline, Escape cancels, respect composition" read="activate identified marker, choose among overlaps, inspect or Edit, confirm Delete with impact" failure="retain copyable draft and explain changed target" availability="absent until separate approval"/>
+  </d:stage>
   <d:stage id="M" presentation="principal plus ordered marginal compositions, recursively labelled inline fallback" semantics="Gloss target independent of placement, connection optional"/>
   <d:stage id="R" concern="native repagination after edits"/>
   <d:stage id="S" concern="source witnesses and editorial comparison under Q43 and Q44"/>

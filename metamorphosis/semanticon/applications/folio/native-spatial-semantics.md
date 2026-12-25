@@ -1,6 +1,6 @@
 # Folio · Native Spatial Semantics
 
-[PR1–PR3](../../../verification/folio-recovery-i/approval-iii-and-fidelity-i.smp#Page-Range-Annotation-Observation) record an observation for later recovery. C needs separate authority after accepted Spatial Fidelity. No new authoring, Graph, Property type or page-range qualification follows.
+[PR1–PR3](../../../verification/folio-recovery-i/approval-iii-and-fidelity-i.smp#Page-Range-Annotation-Observation) record an observation for later recovery. After accepted Spatial Fidelity, [IMP-I-026](../../../verification/folio-c-native-spatial-semantics/README.md) has documentary authority only. Its [candidate assertions](native-spatial.proposal.xml) and [proposed algorithms](native-spatial.alg.md) defer page-range authoring. No new authoring, Graph, Property type or page-range qualification follows.
 
 ## Can one annotation cover pages of text?
 
