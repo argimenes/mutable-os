@@ -1,6 +1,6 @@
 # Pivot II · proposed construction and qualification
 
-**Pending separate authority.** Neither construction nor qualification has begun. [Decisions P1–P5](design.md) and [caller timeline](walkthrough.md) identify the affected owners.
+**[Q1 authorised](approval-ii.smp#Q1) and [results submitted](review.md).** The original proposal follows. [Decisions P1–P5](design.md) and [caller timeline](walkthrough.md) identify the affected owners.
 
 ## Construction requested after Approval II
 

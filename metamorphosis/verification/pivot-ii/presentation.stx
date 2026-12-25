@@ -7,8 +7,8 @@
  <stx:realises assertion="assertion:SavedEntityCorpusDiscovery"/>
  <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
  <stx:declarations>
-  <d:disposition status="proposal only" authority="../pivot-i/approval-iii-and-pivot-ii.smp" decisions="design.md" illustration="index.html"/>
-  <d:algorithm href="walkthrough.md" status="proposed" review="P1 P2 P3 P4 P5"/>
+  <d:disposition status="constructed, pending Human Approval III" authority="approval-ii.smp" evidence="review.md" decisions="design.md" illustration="index.html"/>
+  <d:algorithm href="walkthrough.md" status="constructed" review="P1 P2 P3 P4 P5"/>
   <d:preserve href="../pivot-i/presentation.stx" scope="entry, native editing, actions, perspective semantics and retirement" refine="opening, titles, four-way fit, shared controls"/>
  </stx:declarations>
  <stx:state>
@@ -18,9 +18,9 @@
  </stx:state>
  <stx:presentation>
   <d:harness material="Classic paper, continuous edge and border per leaf" pointer="controls only" anchor="true range start" clipped="Start offscreen at first visible fragment">
-   <d:opening owner="Flint native editable Text" single="entire range" multiline="invoked line including split runs" missing="suspend" ambiguous="safe whole envelope or request fresh invocation"/>
+   <d:opening owner="Flint native editable Text" single="entire range" multiline="invoked line including split runs, scalar follows ordered edits" missing="suspend" ambiguous="safe whole envelope or request fresh invocation"/>
    <d:formation kind="cardinal" north="mentions" west="claims" east="relations" south="provenance" collision="yield corners, reverse side growth, preserve full usable opening"/>
-   <d:formation kind="shelf" when="no usable cardinal placement" placement="free band with stack if needed" insufficient="suspend" preserve="same nodes, focus, scroll, predicates, page and selection"/>
+   <d:formation kind="shelf" when="no usable cardinal placement" placement="free band, four, two or one columns, north session strip attached" insufficient="suspend" preserve="same nodes, focus, scroll, predicates, page and selection"/>
    <d:session position="attached above north" identity="Entity name or status, full address available" actions="Pin · Collapse · Return to text · Close"/>
    <d:disclosure control="whole attached title bar" glyph="− or +" semantics="button aria-expanded aria-controls named region" body="independent scrolling" fold="abort and release own page and detail only"/>
    <d:perspective id="mentions" label="Mentions" edge="north" bar="bottom" expanded="false">
@@ -34,7 +34,7 @@
    <d:perspective id="relations" label="Relations" edge="east" bar="faces left" expanded="false">
     <d:group controls="First More Refresh" scope="connected relationships">
      <d:inspect label="Inspect Relationship" key="qualified Relationship and revision" fields="Source → type → Target, Incoming, Outgoing or Both · self, endpoint status"/>
-     <d:action label="Inspect in CARDex" when="distinct resolved current counterpart and admitted handler" effect="explicit independent Entity inspection"/>
+     <d:action label="Inspect in CARDex" when="distinct resolved current counterpart and admitted handler" effect="recheck exact directed record then request independent Entity inspection"/>
     </d:group>
    </d:perspective>
    <d:perspective id="provenance" label="Provenance" edge="south" bar="top" expanded="false">

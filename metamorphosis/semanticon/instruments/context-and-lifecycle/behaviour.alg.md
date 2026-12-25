@@ -94,6 +94,10 @@ Consume the viewport home's [LogicalOverview and revealLogicalTarget](../../pres
 
 Economic work follows actual registered contributions, active controls, changed source/query scope, affected observed geometry and admitted owner operation. Closed Instrument introduces no unconditional Drawer lookup, segmentation or geometry work. Historical DW-012 counts retain fixture scope; DW-013 remains separate. Reuse existing frame coordinator via offerFrameReaction for eligible affected scopes and valid geometry; release subscriptions and reject stale delivery on actual withdrawal.
 
+## Pivot II · IMP-I-022 submitted correspondence
+
+Capture the exact admitted hit with the Segment. Rebase its surviving scalar on ordered committed splices, recheck the full binding and project the corresponding line from shared geometry. Preserve the range-start cue. If the scalar disappears, protect the whole range where safe or invite re-invocation. Refit the existing four leaves without new Graph reads. Demand directional rows or distinct saved Documents only under the open perspective's own activation. Retire page, detail and navigation interests with their actual scopes. [Caller trace and approved decisions](../../../verification/pivot-ii/walkthrough.md#constructed-correspondence).
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Independent mounted presentation scope and local coordinates.

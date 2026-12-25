@@ -1,0 +1,49 @@
+{
+  "sqlite": "3.50.4",
+  "plans": {
+    "first": "SEARCH NativeStandoffProperty USING COVERING INDEX IX_NativeStandoff_Entity (targetEntityGuid=?)",
+    "next": "SEARCH NativeStandoffProperty USING COVERING INDEX IX_NativeStandoff_Entity (targetEntityGuid=? AND document>?)",
+    "historical": "SEARCH StandoffProperty USING INDEX IX_Standoff_Entity_Document_Logical (targetEntityGuid=? AND resourceGuid>?)",
+    "resource": "SEARCH StandoffProperty USING INDEX IX_Standoff_Entity_Document_Logical (targetEntityGuid=? AND resourceGuid>?)",
+    "mark": "SEARCH StandoffProperty USING INDEX IX_Standoff_Entity_Document_Logical (targetEntityGuid=? AND resourceGuid=? AND logicalGuid>?)",
+    "tie": "SEARCH StandoffProperty USING INDEX IX_Standoff_Entity_Document_Logical (targetEntityGuid=? AND resourceGuid=? AND logicalGuid=? AND rowid>?)"
+  },
+  "ties": [
+    "9007199254741022",
+    "9007199254741054"
+  ],
+  "steps": [
+    {
+      "rows": [
+        {
+          "cabinet": "test",
+          "kind": "native",
+          "document": "a",
+          "path": "a",
+          "title": null
+        }
+      ],
+      "coverage": "partial",
+      "more": true
+    },
+    {
+      "rows": [],
+      "coverage": "partial",
+      "more": true
+    },
+    {
+      "rows": [
+        {
+          "cabinet": "test",
+          "kind": "historical",
+          "document": "a",
+          "path": "a",
+          "title": "Letter"
+        }
+      ],
+      "coverage": "partial",
+      "more": false
+    }
+  ],
+  "scopeRefusals": 3
+}

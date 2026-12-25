@@ -20,6 +20,10 @@ A provider-owned meaningful instance description can survive closure in its appr
 
 I03/I06/I17/I18/I22–I25, E14/E15/E41/E42, P66–P68, I27–30/I40–42/I51–52 in the [original/current source table](../../../verification/exegesis-i/extensions-instruments-block-typology/selected-source-references.tsv) trace actual registered host/borrow, Palette, Drawer, overview and state. PaletteI-StockAndIndependent, ContextMenuStockBold, AnnotationDialRefinedStock, AEIStockDrawer/ProviderPresentation/DrawerDemand, Viewport and Split View reports preserve selected current source, draft/retirement, independent pane and probe scopes; old SovereigntyAlternativeMinimap and EarlierIBMinimap preserve their nonvirtualized archive/outcome restrictions. [Historical table](../../../verification/exegesis-i/extensions-instruments-block-typology/selected-evidence-references.tsv). J6 and logical coverage are paper composition and approved direction respectively. I-Q1 engineering and DW-012/DW-013 retain actual limits. No new qualification or research execution accompanies this placement.
 
+## Pivot II · IMP-I-022 submitted correspondence
+
+Invoke line three while line one contains the true start. Scroll past line three while line four remains. Suspend until the invoked line returns. A self-edge produces one Both row without counterpart inspection. A letter with 31 Mentions can span two Mention pages but contributes one saved Document. An unsaved-only link contributes none. [Witness and limits](../../../verification/pivot-ii/review.md).
+
 ## Glossary
 
 - [Architectural scenario](../../../ontology/glossary.md#term-architectural-scenario) — Conditions, trigger and expected behaviour.

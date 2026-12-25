@@ -1,6 +1,6 @@
 # Pivot II · four perspectives on one Mention
 
-**IMP-I-022 · design for Human Approval II** · [Illustration](index.html) · [Semantex](presentation.stx) · [Owner walkthrough](walkthrough.md) · [Proposed qualification](qualification.md)
+**IMP-I-022 · [Human Approval II granted](approval-ii.smp) · [Implementation submitted](review.md)** · [Illustration](index.html) · [Semantex](presentation.stx) · [Owner walkthrough](walkthrough.md) · [Proposed qualification](qualification.md)
 
 ## AS-IS and approved change
 
@@ -27,9 +27,9 @@ If no fit exists, group the same titled regions in the larger usable free band a
 
 ## Decisions for human disposition
 
-The first column gives proposals. The other columns separate observed premises from their consequences. Only the outcomes in N1–N4 and earlier approvals are settled.
+The first column gives proposals. The other columns separate observed premises from their consequences. The Architect subsequently approved all five decisions under [P1–P5](approval-ii.smp#Approved-Normative-Assumptions). [Construction and limits](walkthrough.md#constructed-correspondence) record their actual disposition.
 
-| Decision requested | Independent facts | Inference and counterexample |
+| Approved decision | Independent facts | Inference and counterexample |
 | --- | --- | --- |
 | **P1** Track the invoked text by an adjacent surviving scalar with explicit affinity. Keep a separate start cue. Suspend when the invoked line alone scrolls away. | The menu supplies a gap. The renderer supplies boxes and a true start. [D3](../pivot-i/decisions.md) cues a clipped start. | A fixed line number drifts after wrapping. A first-visible fallback might expose a different line. This proposal can hide Pivot while another part of the same mark remains visible. |
 | **P2** Preserve a safe whole-range opening during ambiguity if possible. Otherwise withhold placement and invite re-invocation. | A soft wrap has two sides. A surviving Segment can outlive deletion of the clicked word. | A nearest surviving gap can land on an unintended line. This choice can require another gesture after deletion. No guessed rebinding. |
