@@ -232,7 +232,12 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
    * Control focus, selection restoration and ordinary input never do. */
   let outside = false;
   function departure(event: Event) {
-    if (!mount || mount.composing()) return;
+    if (mount?.composing()) return;
+    if (!mount) {
+      outside = true;
+      if (!pinned) close();
+      return;
+    }
     const range = liveRange();
     if (!range) return close();
     const head = mount.selection()?.head;

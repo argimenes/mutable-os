@@ -175,6 +175,8 @@ try {
     await clicks(ambiguous, 'Locate mention');
     await page.locator('#notice').filter({hasText:'location unavailable'}).waitFor();
     assert.equal(await ambiguous.getByRole('button',{name:'Open document'}).count(),1);
+    await clicks(ambiguous, 'Open document');
+    await dirty.waitFor();
     await card.locator('.titlebar').evaluate(node => node.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})));
     await clicks(rows.filter({hasText:'[6, 14)'}), 'Locate mention');
     const selection = await flow.evaluate(node => {
@@ -256,9 +258,10 @@ try {
     await pivot.getByText(new RegExp('live .*' + (11 + passage.length))).waitFor();
     await page.keyboard.press('Meta+z');
     assert.match(await flow.textContent(),/^New Note. Leonardo/);
-    await page.keyboard.press('Home');
+    await caret(flow, 0);
     await page.keyboard.press('ArrowRight');
     await pivot.waitFor();
+    assert.ok(await dirty.isVisible());
     await sample('deployed edit and Undo');
     const first = panes.first();
     await first.evaluate(pane => pane.scrollTop = 60);

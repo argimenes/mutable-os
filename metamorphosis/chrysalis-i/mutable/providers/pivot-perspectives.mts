@@ -149,6 +149,8 @@ export function createPivotPerspectives(access: PivotReads) {
       const item = el('article');
       const follow = (locate: boolean) => access.follow({ row, target, locate, signal: scope });
       item.append(el('b', '', row.title || row.path),
+        el('small', '', row.coordinate ? row.blocks.join(', ') + ' · [' + row.startGap + ', ' + row.endGap + ')' :
+          'Document only · no unique saved range'),
         action('Inspect saved Mention', () => mentions.inspect(async () => el('p', '',
           [target.cabinet, row.kind, row.document, row.path, row.property, row.blocks.join(', '),
             row.coordinate ? '[' + row.startGap + ', ' + row.endGap + ')' : 'No unique saved range'].join(' · ')))),
