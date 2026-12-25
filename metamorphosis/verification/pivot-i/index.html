@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<!-- Glossary. ../../ontology/glossary.md#concept-entity identifies a referent.
+     #concept-claim is an independent statement. #term-text-gap is a scalar boundary.
+     Design illustration only. All records and controls are local to this page. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivot I · Florentine correspondence · Design illustration</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#252e28;background:#eae8de;font:15px/1.5 system-ui,sans-serif}
+header,nav,.bar,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+header{padding:16px 4%;background:#193e32;color:#fffaf1}header strong{font:600 24px Georgia}header span,small,footer,.meta{font-size:13px}
+nav{border-bottom:1px solid #c9cbbe;padding:11px 4%;background:#fbfaf5}
+button,select{font:inherit;font-size:14px;color:inherit;border:1px solid #b9beb2;border-radius:6px;background:#fffdf8;padding:6px 11px;cursor:pointer}
+button:hover,summary:hover,button[aria-pressed=true]{background:#dcebdc;color:#143b2c}
+button.primary{background:#244d3b;color:white;border-color:#244d3b}button.primary:hover{background:#39664f}
+:focus-visible{outline:3px solid #956327;outline-offset:3px}
+main{max-width:1490px;margin:3vh auto 0;padding:0 3%;display:grid;grid-template-columns:minmax(230px,1fr) minmax(320px,1.8fr) minmax(255px,1.1fr);align-items:start;gap:1.3vw}
+article{grid-column:2;grid-row:1;padding:clamp(25px,3vw,58px);background:#fffdf7;border:1px solid #d9d5c6;min-height:71vh;box-shadow:0 5px 14px #49381f09}
+h1{font:normal clamp(29px,3vw,46px)/1.1 Georgia;margin:.5em 0 .65em;color:#243c32}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:650;color:#536755}
+.prose{font:clamp(19px,1.55vw,24px)/1.65 Georgia;color:#32312b}.prose p{margin:1em 0}
+.anchor{border-bottom:2px solid #3b7152;background:#e0ebda;cursor:pointer}.anchor:hover{background:#caddc3}
+.bar{border:1px solid #a7b8a6;border-radius:10px;padding:9px;background:#edf3e9;margin:1em 0 0;box-shadow:0 3px 10px #1a492010;position:relative}
+.bar:after{position:absolute;bottom:-8px;left:19px;content:"";width:13px;height:13px;transform:rotate(45deg);background:#edf3e9;border-right:1px solid #a7b8a6;border-bottom:1px solid #a7b8a6}
+.bar strong{font:600 18px Georgia;color:#1f4936}.bar button{padding:4px 7px;font-size:13px}
+aside{margin-top:clamp(60px,15vh,170px);min-width:0}
+#mentions{grid-column:1;grid-row:1}#claims{grid-column:3;grid-row:1}
+.wing{border:1px solid #b7bdae;background:#fffef9eb;border-radius:13px;box-shadow:0 10px 30px #363b2d0d;overflow:hidden}
+summary{cursor:pointer;padding:13px;color:#1a4432;font-weight:560}summary small{display:block;margin:3px 0 0 17px;font:13px/1.4 system-ui;color:#526252}
+.wing>summary{font:600 23px Georgia;background:#f1f5ed}
+.body{border-top:1px solid #cfd6c8;padding:15px;max-height:54vh;overflow:auto;scrollbar-width:thin}
+.body p{margin:.45em 0 1em}.live{border-left:3px solid #558664;padding-left:12px;margin-bottom:20px}
+.body details{border-top:1px solid #d8dcd2}.body summary{padding:12px 2px;font-size:14px}
+.body details[open]{background:#f6f7ef}.detail{padding:0 10px 12px;overflow-wrap:anywhere;font-size:14px}
+.meta,footer{color:#536052}.meta{margin:4px 0 12px}
+label{display:grid;gap:.3em;font-size:13px;flex:1}select{min-width:0;width:100%}form .row{align-items:end}
+form button{margin-top:.6em;width:100%}dl{display:grid;grid-template-columns:auto 1fr;gap:.4em .7em}dt{color:#536755}dd{margin:0}
+footer{padding:22px 4%;max-width:1500px;margin:auto}.return{margin-top:1.2em}
+[hidden]{display:none!important}@media(max-width:940px){main{grid-template-columns:1fr 1fr;gap:14px}article{grid-row:1;grid-column:1/-1;min-height:0}aside{margin-top:0}#mentions{grid-row:2;grid-column:1}#claims{grid-row:2;grid-column:2}}
+@media(max-width:590px){main{display:flex;flex-direction:column}main>*{width:100%}article{padding:22px}.bar{gap:5px}}
+</style>
+<header><strong>Flint &nbsp; / &nbsp; Pivot I</strong><span>Design illustration &nbsp; · &nbsp; Fictional data &nbsp; · &nbsp; Nothing is saved</span></header>
+<nav><span>Florentine correspondence &nbsp; / &nbsp; <b>Workshop notes.ink</b></span>
+<div class="row"><button id="unfold">Unfold Pivot</button><button id="reset">Reset example</button></div></nav>
+<main>
+<article>
+<div class="kicker">Notebook &nbsp; · &nbsp; Florence &nbsp; / &nbsp; 1492</div>
+<h1>In the workshop</h1>
+<div class="prose" contenteditable="true" spellcheck="false" aria-label="Scratch paragraph before the Mention"><p>The drawings had been laid out by the window. There was still some doubt about the order of the studies.</p></div>
+<div class="bar" id="bar"><strong>Leonardo da Vinci</strong><div class="row"><button id="pin" aria-pressed="false">Pin</button><button id="fold">Collapse</button><button id="close">Close</button></div></div>
+<div class="prose"><p><span id="word" class="anchor" tabindex="0" role="button" aria-label="Unfold Pivot on Leonardo">Leonardo</span><span id="scratch" contenteditable="true" spellcheck="false" aria-label="Scratch text after Leonardo"> returned to Florence. A study for the painting lay among the workshop papers, still unfinished.</span></p></div>
+<div class="prose" contenteditable="true" spellcheck="false" aria-label="Closing scratch paragraph"><p>The ledger gives no name for the apprentice who brought it there.</p></div>
+<button id="back" class="return">Return to text</button>
+</article>
+<aside id="mentions"><details class="wing" open><summary>Mentions<small>Here · 2 saved on this page</small></summary><div class="body">
+<div class="live"><div class="kicker">Here · live</div><p>“Leonardo returned to Florence.”</p><small>Paragraph 2 · M17 · S1<br>Document has unsaved changes</small></div>
+<div class="kicker">Saved · index current</div><div class="meta">2 on this page · End of results</div>
+<details><summary>Florentine letters<small>Letter 4 · Paragraph 3 · M04</small></summary><div class="detail">Native · D08 / M04<br>Letters/Florence.ink<br>Block B03 · scalar gaps [12, 20)</div></details>
+<details><summary>Florentine letters<small>Letter 4 · Paragraph 5 · M11</small></summary><div class="detail">Native · D08 / M11<br>Letters/Florence.ink<br>Block B05 · scalar gaps [0, 8)</div></details>
+</div></details></aside>
+<aside id="claims"><details class="wing" open><summary>Claims<small id="scope">Subject · 2 on this page</small></summary><div class="body">
+<form><div class="row"><label>Family<select id="family"><option>Participant</option><option>Qualifier</option></select></label><label>Role<select id="role"><option>Subject</option><option>AccordingTo</option><option>Object</option></select></label></div><button class="primary">Apply</button></form>
+<p class="meta" id="status" role="status">Leonardo da Vinci as Subject · End of results</p>
+<div id="subject">
+<details open><summary>The painter began a study in Florence.<small>C14 · Event</small></summary>
+<div class="detail"><dl><dt>Subject</dt><dd>Leonardo da Vinci</dd><dt>According to</dt><dd>Luca Landucci</dd><dt>Object</dt><dd>Florence</dd><dt>At time</dt><dd>1492</dd></dl><small>Evidence · Workshop journal, leaf 6</small></div></details>
+<details><summary>The painter began a study in Florence.<small>C27 · Event</small></summary><div class="detail"><dl><dt>Subject</dt><dd>Leonardo da Vinci</dd><dt>Object</dt><dd>Florence</dd></dl><small>No attribution recorded</small></div></details>
+</div>
+<details hidden id="according"><summary>The sketch belonged to the workshop.<small>C31 · Attribution</small></summary><div class="detail"><dl><dt>Subject</dt><dd>Workshop sketch</dd><dt>According to</dt><dd>Leonardo da Vinci</dd></dl></div></details>
+</div></details></aside>
+</main>
+<footer><span>Try folding either heading, comparing C14 and C27, or applying AccordingTo.</span><span>Scratch text only · Fixed anchor and examples · No Cabinet connected</span></footer>
+<script>
+// Local disclosure states illustrate the proposal. No production bindings or storage.
+const byId = id => document.getElementById(id);
+const wings = [...document.querySelectorAll('.wing')];
+function showPivot(visible) {
+  for (const part of ['bar','mentions','claims','back']) byId(part).hidden = !visible;
+  byId('word').setAttribute('aria-expanded', String(visible));
+  if (!visible) byId('word').focus();
+}
+function unfold() {
+  if (byId('bar').hidden) for (const wing of wings) wing.open = false;
+  showPivot(true);
+  byId('pin').focus();
+}
+byId('word').onclick = byId('unfold').onclick = unfold;
+byId('word').onkeydown = event => {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); unfold(); }
+};
+byId('reset').onclick = () => location.reload();
+byId('close').onclick = () => showPivot(false);
+byId('fold').onclick = () => { for (const wing of wings) wing.open = false; };
+byId('pin').onclick = event => {
+  const pressed = event.target.getAttribute('aria-pressed') !== 'true';
+  event.target.setAttribute('aria-pressed', String(pressed));
+  event.target.textContent = pressed ? 'Pinned' : 'Pin';
+};
+byId('back').onclick = () => byId('scratch').focus();
+byId('family').onchange = () => {
+  const options = byId('family').value === 'Qualifier' ? ['at-time','type-of'] : ['Subject','AccordingTo','Object'];
+  byId('role').replaceChildren(...options.map(label => new Option(label,label)));
+};
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  const role = byId('role').value;
+  const count = role === 'Subject' ? 2 : role === 'AccordingTo' ? 1 : 0;
+  byId('subject').hidden = role !== 'Subject';
+  byId('according').hidden = role !== 'AccordingTo';
+  byId('scope').textContent = role + ' · ' + count + ' on this page';
+  byId('status').textContent = 'Leonardo da Vinci as ' + role + (count ? ' · End of results' : ' · No matches in this example');
+};
+</script></html>

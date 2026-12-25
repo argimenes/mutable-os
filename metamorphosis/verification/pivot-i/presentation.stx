@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantex I design. d:* records proposed semantics outside the laboratory catalogue.
+     Glossary. ../../ontology/glossary.md#term-occurrence is the invoking mount.
+     #term-text-gap counts Block-local scalar gaps. #concept-claim names a statement. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:pivot-i"
+ id="PivotI" controller="ProposedContextualPivot" lifetime="InstrumentInstance">
+ <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
+ <stx:realises assertion="assertion:SavedEntityCorpusDiscovery"/>
+ <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
+ <stx:declarations>
+  <d:algorithm href="walkthrough.md" decisions="decisions.md" status="proposed"/>
+  <d:entry label="Unfold Pivot" via="secondary pointer hit or Shift+F10 selection head" range="start &lt;= hit &lt; end" multiple="choose one Property and Segment explicitly"/>
+  <d:borrow from="Flint" supplies="one-use exact offer, local text, projected geometry, return focus, withdrawal"/>
+  <d:borrow from="Graph Gateway" supplies="own reader under activation" optional="inspect cardexRead" effects="read only"/>
+ </stx:declarations>
+ <stx:state>
+  <d:fixed name="binding" key="publication pane owner epoch block Property Segment reference-type qualified-target"/>
+  <d:local name="geometry" key="current eligible surface and revision" update="exact Segment, original pane only"/>
+  <d:local name="pin" initial="false" authority="none"/>
+  <d:local name="perspectives" independent="mentions claims" initial="both compact" retain="filter input and applied scope within this session"/>
+  <d:local name="page" per="perspective" key="binding activation serial predicate continuation" extent="one page and one detail"/>
+ </stx:state>
+ <stx:presentation>
+  <d:harness anchor="current range start" clipped="first visible fragment with Start offscreen cue" absent="suspend"
+   material="Classic translucent paper, readable contrast" opening="exposed native Text and selection" pointer="controls only"
+   narrow="independent disclosures on a shared shelf clear of passage" constrained="compact and request space">
+   <d:heading bind="qualified Entity name or resolution status" identity="full ID available"/>
+   <d:toggle label="Pin" effect="permit deliberate caret departure in the same context"/>
+   <d:perspective id="mentions" label="Mentions" synopsis="Here · saved sources unopened" expanded="false">
+    <d:here label="Here · live" fields="wording Block range Document dirty status" inventory="invoked extent alone"/>
+    <d:group label="Saved" status="page count, observed coverage, continuation" controls="First More Refresh">
+     <stx:each items="mentions.rows" as="mention">
+      <d:inspect label="Inspect saved Mention" key="Cabinet format Document Property" fields="title path Blocks exact scalar interval if supplied"/>
+     </stx:each>
+    </d:group>
+   </d:perspective>
+   <d:perspective id="claims" label="Claims" synopsis="Subject · unopened" expanded="false">
+    <d:filter initial="participant Subject" options="participant qualifier" input="exact role" entity="binding target" apply="Apply" reset="First"/>
+    <d:group status="actual scope, page count, Trait omissions, more context and continuation" controls="First More Refresh">
+     <stx:each items="claims.rows" as="claim">
+      <d:inspect label="Inspect Claim" key="qualified Claim and revision" fields="statement actual participants qualifiers attribution evidence and completeness"/>
+     </stx:each>
+    </d:group>
+   </d:perspective>
+   <d:action label="Collapse" effect="fold both bodies and release page interests"/>
+   <d:action label="Return to text" effect="restore eligible current native selection"/>
+   <d:action label="Close" effect="retire session and restore eligible focus only if held"/>
+   <d:keyboard activation="Enter Space" escape="detail then fold then close while owned" native="Text, input method and editing shortcuts"/>
+   <d:feedback live="polite" states="pending current partial unavailable changed failed" incompleteEmpty="no absence claim" retry="explicit"/>
+   <d:withdraw on="source, Cabinet or binding loss, close, minimise, active Document or pane change, stock Annotations…, explicit dismissal or unpinned deliberate departure" effect="abort both interests, drop values, release geometry and presentation"/>
+  </d:harness>
+ </stx:presentation>
+</stx:instrument>
