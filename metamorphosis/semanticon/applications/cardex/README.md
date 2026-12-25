@@ -10,6 +10,8 @@ The separately approved [library-card refinement](../../../verification/cardex-m
 
 [Human Approval III](../../../verification/cardex-mature-recovery-i/consolidation.smp) accepts IMP-I-011 and the dependent IMP-I-012 within their respective evidence limits. The earlier IMP-I-010 proposal remains superseded where CRR-01–12 changed its requirements. Documents groups the current saved-source page only. Opening Queries reads membership without executing or recording a Query.
 
+[Source Navigation I](../../../verification/cardex-source-navigation-i/review.md) adds deliberate Document and Mention actions to that page. The selected destination owns admission and exact live resolution. The original grouping, coverage and page limits remain. IMP-I-021 awaits implementation acceptance.
+
 ## Glossary
 
 - [Entity](../../../ontology/glossary.md#concept-entity) — independently addressed canonical record.

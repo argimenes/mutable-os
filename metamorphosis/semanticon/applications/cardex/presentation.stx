@@ -182,8 +182,13 @@
           </stx:each>
           <d:RetainedActions d:operations="Explore enrolled annotations; Use as Claim participant or qualifier"/>
         </stx:when>
-        <stx:when test="entityTab.mentions"><d:SavedMentions d:owner="existing exact saved-source observation" d:scope="one admitted page; range and coverage retained"/></stx:when>
-        <stx:when test="entityTab.documents"><d:RepresentedDocuments d:owner="same saved-source page" d:scope="exact Document plus format, page-local counts and coverage"/></stx:when>
+        <stx:when test="entityTab.mentions"><d:SavedMentions d:owner="existing exact saved-source observation" d:scope="one admitted page; range and coverage retained">
+          <d:Button label="Locate mention" d:effect="explicit exact follow through Flint, refusal when location unproven"/>
+          <d:Button label="Open document" d:effect="separate Document-only choice"/>
+        </d:SavedMentions></stx:when>
+        <stx:when test="entityTab.documents"><d:RepresentedDocuments d:owner="same saved-source page" d:scope="exact Document plus format, page-local counts and coverage">
+          <d:Button stx:bind-label="row.titleOrPath" d:effect="explicit request to installed Document handler"/>
+        </d:RepresentedDocuments></stx:when>
         <stx:when test="entityTab.queries"><d:RecordedMembership d:owner="existing Inquiry reader" d:demand="only tab activation; preserve mode and page cursor"/></stx:when>
       </d:TabPanel>
     </stx:when>

@@ -12,6 +12,8 @@
     xmlns:d="urn:mutable:semantex:design-candidate:flint"
     id="Flint" registration="mutable/flint@1" lifetime="ApplicationInstance">
   <stx:declarations>
+    <d:source role="Explicit saved Document and Mention requests" href="../../../verification/cardex-source-navigation-i/review.md"/>
+    <d:source role="One-use source offer and exact live resolution" href="../../../chrysalis-i/mutable/providers/source-navigation.mts"/>
     <d:source role="composition and commands" href="../../../chrysalis-i/mutable/providers/flint.mts"/>
     <d:source role="window and Cabinet tree" href="../../../chrysalis-i/mutable/providers/flint-window.mts"/>
     <d:source role="document participation and tabs" href="../../../chrysalis-i/mutable/providers/flint-tabs.mts"/>
