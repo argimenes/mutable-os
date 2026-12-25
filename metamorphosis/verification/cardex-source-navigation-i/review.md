@@ -2,6 +2,10 @@
 
 [Authorial decision NAVI and N1–N5](../pivot-i/approval-ii.smp) · [CARDex presentation](../../semanticon/applications/cardex/presentation.stx) · [Flint presentation](../../semanticon/applications/flint/presentation.stx) · [shared mounted evidence](../pivot-i/qualification.md)
 
+## Scoped acceptance
+
+[Human Approval III](../pivot-articulation-i/commission.smp#C1) accepts the native journey at `003e63f1b632ae41aaa6247eb158e148fc78c709`, [evidence](https://github.com/argimenes/mutable-os/blob/9b9e57954a0575c7bb3da7b105871d8a64089376/metamorphosis/verification/pivot-i/qualification.md), submitted at `ab73bce530578f503fe1d386fe33299d08aa844a`. The explicit Document action, refusal of ambiguous precision, live gap 10 after an unsaved prefix and second Document handover retain their original limits. Historical conversion and arbitrary multiple-Window dispatch remain unqualified. The combined review contains Pivot. Preserve the accepted scope here until separate consolidation authority.
+
 ## Walkthrough and cost
 
 **Before.** Documents grouped each observed page by format and Document. Mentions reported saved membership and, where proven, half-open Block scalar ranges. The only navigation argument paged through observations. An address or an exposed filename conveys no admission.
