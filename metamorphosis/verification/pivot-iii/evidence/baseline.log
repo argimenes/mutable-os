@@ -1,0 +1,28 @@
+(node:46551) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46552) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46552) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"chrome":"159.0.8154.113","west":["Claims"],"first":{"x":686.7734375,"y":643.78125,"glyph":"n","editable":true}}
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The west bar must disclose both perspectives
++ actual - expected
+
+  [
+    'Claims',
+-   'Traits'
+  ]
+
+    at file:///Users/iianneill/Documents/GitHub/mutable-accepted-integration/metamorphosis/chrysalis-i/qualification/pivot-iii/browser.mjs:154:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Claims' ],
+  expected: [ 'Claims', 'Traits' ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.12.0
