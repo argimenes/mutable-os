@@ -224,7 +224,7 @@ export function mountMentionReview(host: ReviewHost) {
       const offset = rows.scrollTop;
       render();
       rows.scrollTop = offset;
-      pane.querySelectorAll('.scry-mention input')[visible.indexOf(hit)]?.focus({ preventScroll: true });
+      pane.querySelectorAll<HTMLInputElement>('.scry-mention input')[visible.indexOf(hit)]?.focus({ preventScroll: true });
     });
     choice.input.disabled = !!reason;
     choice.input.setAttribute('aria-label', location(hit) + ' · ' + wording);

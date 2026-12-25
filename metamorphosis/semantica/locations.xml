@@ -452,7 +452,7 @@
   <file path="chrysalis-i/mutable/providers/scry-link-text.mts" realisationBlob="f0154c801421be674d7cac950221efb09de6d62f" executableSourceSha256="09c5f9bbe47e9ecb0d3658082178bb50115e65bdca0ba41997de57376ee765f0">
     <locator ref="anchor:scry.observe-live-linked-wording" annotationLine="40" followingLine="41" />
   </file>
-  <file path="chrysalis-i/mutable/providers/scry-reviewed-mentions.mts" realisationBlob="8b97168979118b6fbacc9226a7e8c43189967d16" executableSourceSha256="c37d390bc9c77105a61a2ee9fcd4af0e1bffd9fb2b0b75db79b91fe1d81979bf">
+  <file path="chrysalis-i/mutable/providers/scry-reviewed-mentions.mts" realisationBlob="504a2ff689bdaeacec643446f80c0579fb0cf049" executableSourceSha256="aa53087e5a31ebaa70f2d37c241b74d5ef49a192b9f2d8e6aeba436b6267608b">
     <locator ref="anchor:scry.review-independent-mentions" annotationLine="43" followingLine="44" />
   </file>
   <file path="chrysalis-i/mutable/providers/scry-saved-linked-text.mts" realisationBlob="5583c1291845f17c7a5763dba4380830870e6126" executableSourceSha256="91199dc559bc7efee0c4de048619fcc1eb7ab0e419d1bbcf050db7cd5387f14a">
