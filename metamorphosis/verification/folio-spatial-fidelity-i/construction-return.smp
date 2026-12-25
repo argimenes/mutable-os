@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-Spatial-Fidelity-I-Construction-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="implementation-review"
+ inResponseTo="FOLIO-Recovery-I-Approval-III-and-Spatial-Fidelity-I-Construction">
+ <!-- Glossary. ../../ontology/glossary.md#term-layout-frame identifies a placement.
+      ../../ontology/glossary.md#term-text-gap counts Block-local scalars. -->
+ <semanticate:acknowledgement id="Folio-AB-III-Fidelity-II-Receipt" inResponseTo="FOLIO-Recovery-I-Approval-III-and-Spatial-Fidelity-I-Construction">
+  <semanticate:authority>Human Approval III closes IMP-I-024 for the actual A/B result. Human Approval II covers P1–P4, refined P5 and sequential F1 then F2 under IMP-I-025. Q1 permits one actual PDF import.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="AB-tested" revision="b452b528c2da1f6c034a2e8bdba3770bb02dd0eb"/>
+ <semanticate:baseline role="AB-reviewed" revision="d75ca93380ee3caa4918a85818f52a0fc8744ab3"/>
+ <semanticate:baseline role="AB-integration" branch="semantica-chrysalis" revision="45febb79a4e406a22a8b707c0e7cd401fb1c06f6"/>
+ <semanticate:baseline role="design" revision="9e219343afa5ecd9cddcde7e02818e275bc8f7af"/>
+ <semanticate:baseline role="approval" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12"/>
+ <semanticate:baseline role="initial-import-failed" revision="c99c59e7e4ab5a9c094bd80062cdad2d2c03d04b"/>
+ <semanticate:baseline role="corrected-executable-tested-ranges" revision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1"/>
+ <semanticate:artifact role="reconciliation" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/verification/folio-spatial-fidelity-i/review.md"/>
+ <semanticate:artifact role="manifest" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/verification/folio-spatial-fidelity-i/construction.md"/>
+ <semanticate:artifact role="actual-first-import" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/initial-import.png"/>
+ <semanticate:artifact role="prepared-edited" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/edited.png"/>
+ <semanticate:artifact role="Semantex" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+ <semanticate:artifact role="Algorithmica" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/semanticon/applications/folio/spatial-fidelity.alg.md"/>
+ <semanticate:record id="Closure">Verified A/B product equality through integration. Published folio-recovery-i tag. Removed one eligible local ref and five duplicate files. Observed 60 KiB increase in free space. Retained active A/B, unique local material, main and all remote histories.</semanticate:record>
+ <semanticate:record id="Q1">Unedited F1 merged rows across a gutter. Corrected repeated-gutter grouping passes a structural calculation only. The older reader safely refused slice descriptors. Prepared F2 passed [48,56), local growth, Undo, prefix, [52,60), Save and cold Open. Neither specimen establishes automatic cross-page extraction. A fresh local reader remains available.</semanticate:record>
+ <semanticate:record id="Later">PR1–PR3 recorded as a distinction between textual Segments, physical pages and presentation cuts. No C work, detailed correspondence, pagination or consolidation authorised here.</semanticate:record>
+ <semanticate:review-request id="Folio-Spatial-Fidelity-I-Human-Approval-III" status="pending">
+  <semanticate:scope>Review the bounded result on review/folio-spatial-fidelity-i. Withhold Human Approval III pending disposition of the failed import. Request permission for one corrected import of the same bytes only. Preserve independent acceptance and consolidation gates.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>

@@ -735,13 +735,15 @@
     <ref role="proposed-presentation" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
     <ref role="proposed-qualification" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/qualification.md"/>
     <ref role="source-correspondence" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/comparison.md"/>
+    <ref role="construction-review" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/verification/folio-spatial-fidelity-i/review.md"/>
+    <ref role="caller-map" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/semanticon/applications/folio/spatial-fidelity.alg.md"/>
     <delta classification="refined">
       <before>The submitted A/B profile places whole children and approximates one vertical sequence. It cannot display a known continuation of a single logical TextBlock in two frames.</before>
       <after>SF1–SF4 require source-grounded spatial approximation and logical continuity independent of page boundaries. Keep authored meaning, source observations and presentation distinct.</after>
       <disposition>Human Approval II approves P1–P4 and display-only cuts with nearby word preference under P5. Preserve D3 and D6. A/B accepted separately.</disposition>
     </delta>
-    <materialisation status="not-started">
-      <scope>Sequential F1 then F2, with one scoped Q1.</scope>
+    <materialisation status="submitted" revision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1">
+      <scope>F1 measured passages and F2 known continuations. Corrected grouping awaits mounted verification. Withhold acceptance.</scope>
     </materialisation>
     <schedule priority="unassigned" state="scheduled" decision="Human-Architect-Dispositions" commission="FOLIO-Recovery-I-Approval-III-and-Spatial-Fidelity-I-Construction"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
@@ -750,7 +752,9 @@
       <ref role="approved-meaning" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Approved-Authorial-Direction"/>
       <ref role="design-only" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="A3"/>
     </authority>
-    <qualification status="not-run">
+    <qualification status="uncertain">
+      <evidence kind="empirical" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" witnessRevision="c99c59e7e4ab5a9c094bd80062cdad2d2c03d04b" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/initial-import.jsonl">First actual import failed independent reading order. The subsequent correction has a structural check only.</evidence>
+      <evidence kind="empirical" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" witnessRevision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/ranges.jsonl">Prepared F2 continuation, capture, local correction, Undo, prefix, manual Save and cold Open passed. No automatic continuation.</evidence>
       <evidence kind="documentary" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/history.xml">Eight historical observations with pinned Algorithmica. Prior experimental and A/B results establish no new qualification.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>
