@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivot II · Four perspectives | Design illustration</title>
+<!-- Glossary. ../../ontology/glossary.md#term-fragment is part of one rendered line.
+     ../../ontology/glossary.md#concept-entity is the shared subject of the panels.
+     Fictional design plates only. No reader, editor, application or Cabinet. -->
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202f28;--green:#164f3c;--line:#c8bfab;--paper:#fffdf6;--muted:#65675b;--gold:#b4782b}
+body{margin:0;background:#e9e8e0;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1250px;margin:auto;padding:24px}
+h1,h2,p{margin:0}h1,h2,.serif{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.2}
+header,.toolbar,.cluster,.session,.title,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.toolbar,footer{flex-wrap:wrap}header{margin-bottom:18px}
+.kicker{font-weight:700;letter-spacing:.16em;font-size:11px;color:var(--green);margin-bottom:5px}
+.note,footer{color:#505b52;font-size:13px}
+.toolbar{margin-bottom:13px}.cluster{gap:4px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.toolbar button{border-radius:6px;padding:7px 13px;background:#f7f7f2;border:1px solid #c7cec5;font-size:14px}
+.toolbar [aria-pressed=true],.session{color:white;background:var(--green);border-color:var(--green)}
+button:hover{filter:brightness(.94)}button:focus-visible{outline:3px solid #bf7719;outline-offset:2px}
+.scroll{overflow:auto;border-radius:12px;border:1px solid #b8bbaf;box-shadow:0 6px 20px #2535250d}
+.scene{position:relative;min-width:990px;height:628px;background:linear-gradient(95deg,#f4efe1,#fffdf5 48%,#f5efe3);isolation:isolate}
+.folio{position:absolute;inset:0 0 auto;padding:13px 28px;color:#eaece3;background:#203d33;font:17px Georgia;display:flex;justify-content:space-between;align-items:center}
+.folio small{font:12px system-ui;letter-spacing:.04em}.folio strong{padding-right:17px;margin-right:17px;border-right:1px solid #ffffff50}
+.letter{position:absolute;inset:75px 6% 20px;font:20px/32px Georgia,serif;color:#544e43;overflow:hidden}
+.letter h2{font-size:32px;margin:10px 0 19px;letter-spacing:-.02em;color:#322f25}
+.letter p{margin:12px 0}.letter .date{font:italic 17px Georgia;margin-top:4px}
+.passage{position:absolute;left:0;right:0;top:285px;font:21px/36px Georgia,serif;color:#302f25;text-align:center;white-space:nowrap}
+.passage span{display:inline-block;position:relative}
+.passage .start{background:#eee0b4;border-bottom:2px solid #ae8e54}
+.passage .hit{background:#d6ebda;box-shadow:inset 0 -3px #337856;padding:0 7px;color:#183327;font-weight:bold}
+.hit:after{content:"";height:23px;position:absolute;left:53%;top:6px;border-left:2px solid #17462e}
+.passage .start:before{content:"";position:absolute;top:3px;left:0;border-left:3px solid var(--gold);height:30px}
+.prior{position:absolute;right:calc(50% + 113px);top:0}
+.later{position:absolute;left:calc(50% + 143px);top:37px}
+.scene[data-case=short] .wrapped,.scene:not([data-case=short]) .short{display:none}
+.letter .end{position:absolute;inset:334px 0 0}
+.leaf{position:absolute;width:320px;z-index:2;border-radius:10px;border:1px solid #988f78;overflow:hidden;background:var(--paper);box-shadow:0 7px 17px #3d331b23,0 1px 2px #302e2621}
+.title{width:100%;font: bold 20px Georgia,serif;line-height:24px;border:none;padding:10px 15px;text-align:left;color:#153e30;background:linear-gradient(#f0efdf,#e6e6d7)}
+.title:focus-visible{outline-offset:-4px}.title:after{content:"+";font:23px/22px system-ui}.title[aria-expanded=true]:after{content:"−"}
+.body{padding:11px 15px;font-size:14px;border-top:1px solid var(--line);overflow:auto;max-height:201px}
+.body small,.muted{display:block;color:var(--muted);font-size:12px}.body b{font-weight:620}
+.body .record{padding:8px 0;border-bottom:1px solid #e6dfd1}.body .record:last-child{border:0;padding-bottom:3px}
+.action{color:#185641;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.session{padding:10px 13px;gap:5px;font-size:13px}.session b{font: bold 17px Georgia}
+.session span{display:flex;gap:11px;font-size:13px}.north,.south{width:340px;left:calc(50% - 170px)}
+.north{bottom:calc(100% - 312px);display:flex;flex-direction:column}
+.north .title{order:2}.north .body{border-top:0;border-bottom:1px solid var(--line)}
+.south{top:369px}.west,.east{width:min(30%,320px);top:318px}
+.west{right:calc(50% + 180px)}.east{left:calc(50% + 180px)}
+.west .title{flex-direction:row-reverse}
+.direction{color:#526c51;font-size:12px;font-weight:600}
+.startTick{position:absolute;z-index:4;right:100%;top:6px;line-height:16px;color:#896022;font-size:11px;background:#fff6d7;border-right:3px solid var(--gold);padding:3px 7px;pointer-events:none}
+.scene[data-case=short] .passage{top:322px}
+.scene[data-case=shelf] .leaf{top:390px;width:23.6%;bottom:auto}
+.scene[data-case=shelf] .north{left:1.6%}.scene[data-case=shelf] .west{left:26%}
+.scene[data-case=shelf] .east{left:50.4%}.scene[data-case=shelf] .south{left:74.8%}
+.scene[data-case=shelf] .session{position:absolute;bottom:100%;width:100%;border-radius:8px 8px 0 0}
+.scene[data-case=shelf] .north{overflow:visible;border-radius:0 0 9px 9px}
+.scene[data-case=shelf] .north .title{order:0}
+.scene[data-case=shelf] .body{max-height:167px}
+.scene[data-case=shelf] .passage{top:244px}
+.scene[data-case=shelf] .letter{bottom:400px}
+.scene[data-case=shelf] .letter .end{display:none}
+.scene[data-case=shelf] .passage .hit{transform:translateX(-320px)}
+.scene[data-case=shelf] .prior{right:calc(50% + 113px)}
+.scene[data-case=shelf] .later{left:calc(50% - 194px)}
+footer{padding:13px 2px;align-items:baseline}footer strong{color:var(--green)}
+.key{display:inline-flex;align-items:center;gap:6px}.key:before{content:"";width:18px;height:10px;background:#d6ebda;border-bottom:2px solid #337856}
+.key.other:before{background:#eee0b4;border-color:#ae8e54}
+#caption{flex-basis:100%;max-width:95ch}
+@media(max-width:700px){main{padding:14px}.toolbar button{padding:7px 9px}.note:after{content:" Scroll sideways to see the full plate."}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="kicker">FLINT &nbsp; / &nbsp; PIVOT II &nbsp; · &nbsp; DESIGN REVIEW</div><h1>Four perspectives on one Mention</h1></div>
+<p class="note">Illustration only · Fictional records · No mounted evidence</p></header>
+<div class="toolbar">
+<div class="cluster" role="group" aria-label="Illustrated arrangement">
+<button data-scene="short" aria-pressed="false">Single line</button>
+<button data-scene="wrapped" aria-pressed="true">Multiline</button>
+<button data-scene="shelf" aria-pressed="false">Constrained shelf</button></div>
+<div class="cluster"><button id="fold">Fold all</button><button id="open">Open all</button></div></div>
+<div class="scroll" tabindex="0" aria-label="Scrollable design plate">
+<div class="scene" data-case="wrapped">
+<div class="folio"><span><strong>Flint</strong> Workshop letter.ink</span><small>Florentine correspondence &nbsp; / &nbsp; 12</small></div>
+<article class="letter">
+<div class="date">Florence, 14 May</div><h2>From the workshop</h2>
+<p>Dear friend, the drawings arrived before noon. We spread them out on the table beside the courtyard and examined the smallest study in the light from the open door. A note in the margin records the colour of the ground.</p>
+<p>On the reverse, a later hand added a brief dedication.</p>
+<div class="end"><p>In the evening the apprentices put away the brushes and laid the sheets beneath a cloth. The figures will need another sitting before the study can be sent to the workshop across the river.</p><p>When next you write, tell me whether the small panel has reached you safely.</p></div>
+</article>
+<div class="passage wrapped"><div class="prior"><span class="start"><small class="startTick">Start</small>Leonardo da Vinci,</span></div><br><span class="hit">painter of the workshop</span><div class="later">in Florence.</div></div>
+<div class="passage short">For &nbsp; <span class="hit start">Leonardo da Vinci</span> &nbsp; in Florence.</div>
+
+<section class="leaf north">
+<div class="session"><b>Leonardo da Vinci</b><span>Pin &nbsp; − &nbsp; ↩ &nbsp; ×</span></div>
+<button class="title" id="m" aria-controls="mentions" aria-expanded="true">Mentions</button>
+<div class="body" id="mentions" role="region" aria-labelledby="m">
+<small>Here · live · unsaved</small>
+<div class="record"><b>Workshop letter</b> · paragraph 3</div>
+<div class="record"><small>Saved · 5 Mentions on this page</small>Florentine notes · folio 12<br><span class="action">Inspect saved Mention</span></div>
+</div></section>
+<section class="leaf west">
+<button class="title" id="c" aria-controls="claims" aria-expanded="true">Claims</button>
+<div class="body" id="claims" role="region" aria-labelledby="c">
+<div class="row"><b>Any role ▾</b><small>2 on this page</small></div>
+<div class="record">The painter studied the figure by the courtyard door.<small>Subject · Leonardo da Vinci</small></div>
+<div class="record">The drawings arrived before noon.<small>Witness · Leonardo da Vinci</small></div>
+</div></section>
+<section class="leaf east">
+<button class="title" id="r" aria-controls="relations" aria-expanded="true">Relations</button>
+<div class="body" id="relations" role="region" aria-labelledby="r">
+<div class="record"><div class="direction">Outgoing · R17</div><b>Leonardo da Vinci</b> → studied with → Andrea del Verrocchio<br><span class="action">Inspect in CARDex</span></div>
+<div class="record"><div class="direction">Incoming · R32</div>Andrea del Verrocchio → taught → <b>Leonardo da Vinci</b></div>
+</div></section>
+<section class="leaf south">
+<button class="title" id="p" aria-controls="provenance" aria-expanded="true">Provenance</button>
+<div class="body" id="provenance" role="region" aria-labelledby="p">
+<small>2 saved Documents on this page · Partial</small>
+<div class="record"><b>Florentine notes</b><small>Native · letters/notes.ink</small><span class="action">Open document</span></div>
+<div class="record"><b>Workshop letter</b><small>Native · letters/workshop.ink</small><span class="action">Open document</span></div>
+</div></section>
+</div></div>
+<footer><span class="key">Protected text</span><span class="key other">Other text in the same Mention</span><span>Use the four title bars to fold each panel. Record actions and editing are illustrative.</span>
+<p id="caption" aria-live="polite"></p></footer>
+</main>
+<script>
+// Switch between fixed illustration plates. No native geometry or reader is simulated.
+const scene = document.querySelector('.scene');
+const choices = document.querySelectorAll('[data-scene]');
+const titles = document.querySelectorAll('.title');
+const captions = {
+  short: 'The entire reference remains exposed. Its leading edge is the logical start.',
+  wrapped: 'The reader invoked the second line. The first line retains its start cue even where the north panel overlaps it. Fold Mentions to reveal more of the letter.',
+  shelf: 'The invoked line lies too near the left edge for Claims. The same four panels share the free band below it.'
+};
+function showIllustratedArrangement(name) {
+  scene.dataset.case = name;
+  choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scene === name)));
+  document.querySelector('#caption').textContent = captions[name];
+}
+function discloseIllustratedPanel(button, expanded) {
+  button.setAttribute('aria-expanded', String(expanded));
+  document.getElementById(button.getAttribute('aria-controls')).hidden = !expanded;
+}
+choices.forEach(button => button.onclick = () => showIllustratedArrangement(button.dataset.scene));
+titles.forEach(button => button.onclick = () => discloseIllustratedPanel(button, button.getAttribute('aria-expanded') !== 'true'));
+document.querySelector('#fold').onclick = () => titles.forEach(button => discloseIllustratedPanel(button, false));
+document.querySelector('#open').onclick = () => titles.forEach(button => discloseIllustratedPanel(button, true));
+showIllustratedArrangement('wrapped');
+</script>
+</body>
+</html>

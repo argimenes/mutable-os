@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#term-occurrence identifies the invocation mount.
+     ../../ontology/glossary.md#term-fragment describes a current line rectangle. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:pivot-ii"
+ id="PivotII" controller="mutable/pivot@1" lifetime="InstrumentInstance">
+ <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
+ <stx:realises assertion="assertion:SavedEntityCorpusDiscovery"/>
+ <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
+ <stx:declarations>
+  <d:disposition status="proposal only" authority="../pivot-i/approval-iii-and-pivot-ii.smp" decisions="design.md" illustration="index.html"/>
+  <d:algorithm href="walkthrough.md" status="proposed" review="P1 P2 P3 P4 P5"/>
+  <d:preserve href="../pivot-i/presentation.stx" scope="entry, native editing, actions, perspective semantics and retirement" refine="opening, titles, four-way fit, shared controls"/>
+ </stx:declarations>
+ <stx:state>
+  <d:fixed name="binding" key="publication pane owner epoch Block Property handle Segment type qualified Entity"/>
+  <d:local name="opening" key="occurrence revision tracked scalar gap" authority="geometry only"/>
+  <d:local name="perspectives" independent="mentions claims relations provenance" initial="folded" resident="one page and optional detail each while open"/>
+ </stx:state>
+ <stx:presentation>
+  <d:harness material="Classic paper, continuous edge and border per leaf" pointer="controls only" anchor="true range start" clipped="Start offscreen at first visible fragment">
+   <d:opening owner="Flint native editable Text" single="entire range" multiline="invoked line including split runs" missing="suspend" ambiguous="safe whole envelope or request fresh invocation"/>
+   <d:formation kind="cardinal" north="mentions" west="claims" east="relations" south="provenance" collision="yield corners, reverse side growth, preserve full usable opening"/>
+   <d:formation kind="shelf" when="no usable cardinal placement" placement="free band with stack if needed" insufficient="suspend" preserve="same nodes, focus, scroll, predicates, page and selection"/>
+   <d:session position="attached above north" identity="Entity name or status, full address available" actions="Pin · Collapse · Return to text · Close"/>
+   <d:disclosure control="whole attached title bar" glyph="− or +" semantics="button aria-expanded aria-controls named region" body="independent scrolling" fold="abort and release own page and detail only"/>
+   <d:perspective id="mentions" label="Mentions" edge="north" bar="bottom" expanded="false">
+    <d:here label="Here · live" scope="invoked extent with dirty state"/>
+    <d:group label="Saved" controls="First More Refresh" actions="Inspect saved Mention · Locate mention · Open document"/>
+   </d:perspective>
+   <d:perspective id="claims" label="Claims" edge="west" bar="faces right" expanded="false">
+    <d:filter initial="Any role" options="participant qualifier" input="exact role" controls="Apply First More Refresh"/>
+    <d:inspect label="Inspect Claim" fields="actual roles, statement, evidence, attribution, Trait omissions"/>
+   </d:perspective>
+   <d:perspective id="relations" label="Relations" edge="east" bar="faces left" expanded="false">
+    <d:group controls="First More Refresh" scope="connected relationships">
+     <d:inspect label="Inspect Relationship" key="qualified Relationship and revision" fields="Source → type → Target, Incoming, Outgoing or Both · self, endpoint status"/>
+     <d:action label="Inspect in CARDex" when="distinct resolved current counterpart and admitted handler" effect="explicit independent Entity inspection"/>
+    </d:group>
+   </d:perspective>
+   <d:perspective id="provenance" label="Provenance" edge="south" bar="top" expanded="false">
+    <d:group controls="First More Refresh" scope="observed distinct saved Documents with qualifying Mentions" key="Cabinet format Document" status="rows on page, coverage and continuation even when empty">
+     <d:action label="Open document" effect="explicit Document-only request to owner, no saved location"/>
+    </d:group>
+   </d:perspective>
+   <d:keyboard activation="Enter Space" order="session north west east south" escape="detail then fold then dismiss" native="editing, selection, IME and Undo"/>
+   <d:feedback live="polite" states="pending current partial unavailable changed failed interrupted" retry="explicit"/>
+   <d:withdraw on="Pivot I retirement conditions" effect="release all four scopes, geometry and local state"/>
+  </d:harness>
+ </stx:presentation>
+</stx:instrument>
