@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Document-Instantiation-II" protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra" phase="construction-and-focused-qualification">
+  <semanticate:title>Document Instantiation II — Independent Editors and Single-Author Save</semanticate:title>
+  <semanticate:authority>The Human Architect has reviewed Document Instantiation and Authorial Authority I and amended its authorial authority proposal: “For now the algorithm should allow for the possibility of checking authorial precedence/permission BUT it is not required to do so right now. For now we will assume a sole human author with a last-write policy.” The Human Architect subsequently stated: “Excellent! I agree with your other recommendations. Please prepare the Semantication for Document Instantiation II, keeping multi-author permission machinery deferred and the qualification scope proportionate. LFG!” Record Human Approval II for the reviewed design as amended by this commission. Construction and the bounded qualification below are authorised; Human Approval III, closure, consolidation and Folio C construction are not. Do not interpret the deferred authorial authority design as a requirement to build its infrastructure now.</semanticate:authority>
+  <semanticate:baseline role="accepted-integration" revision="7fb3a735e26c987ca3e74fd6414778ca98600229"/>
+  <semanticate:baseline role="approved-design-as-amended" revision="34420308a1b513623f8d29d25b6a7829ccc0bace"/>
+  <semanticate:baseline role="pending-Folio-C-review" revision="49d9d6d7b3c4566022eb32aabac62093b7f5c28c"/>
+  <semanticate:baseline role="pending-Algorithmica-balance-review" revision="c3aa4373976b6f21f9af5a482dd18b87428f93d8"/>
+
+  <semanticate:section id="Approved-Disposition" title="Human disposition and limits">
+    <semanticate:record id="Policy-Before-Constraint">Adopt the approved general principle at its appropriate constitutional home: default to expressing an authoring choice as policy in the operation that offers it. Constrain the underlying model for that choice only as a carefully reviewed exception with specific domain justification. Preserve genuine identity, representational validity and authority obligations. Do not treat this as a licence for indiscriminate removal of constraints. Identify exact canonical correspondence.</semanticate:record>
+    <semanticate:record id="Independent-Instances">Independent Open of the same saved Document produces distinct editable instances, with unchanged logical Document and authored constituent identities, separate working state, Document Editor, local Undo/Redo, writer/session, epoch, dirty checkpoint and lifetime. Another presentation of the same intentionally selected instance shares that instance's editing state and history, with its own local presentation. Selecting an existing tab or resuming an admitted live route is not an independent Open. Flint manages Documents; the self-sufficient Document Editor owns authoring and history. Folio may host or use the admitted editor capabilities. No implicit synchronisation, automatic reload, shared history or Echo follows from equal authored identity. Preserve Save As, Adoption and genuine logical ownership/collision rules.</semanticate:record>
+    <semanticate:record id="Single-Author">For this construction, managed independent Document Opens operate under the sole-human-author assumption. The last successful explicit native installation at the same eligible binding determines the saved image. Local revisions, capture order, request arrival and response delivery order do not determine publication order. A known intervening managed Save is not itself grounds for refusing another instance's Save. This is an authoring/Save policy, not a new property of the Document data model. No implicit merge, synchronisation, divergence prompt or auto-Save is authorised. Existing external/unexplained change, wrong binding, integrity, current capability admission and uncertain outcome protections remain. A file token does not establish authorship.</semanticate:record>
+    <semanticate:record id="Future-Authority">Retain the approved future distinction between human permission for a concurrent AI author's authoring and for its publication; one explicit commission may grant both. Keep scope, precedence, permission and lifetime review available for future Algorithmica decisions at effect admission. For II, neither establish evidence of common authorship nor implement any new multi-author machinery: no actor identification service, authentication, grants/roles/ACLs, permissions UI, author attribution store, persistent receipts, empty policy service or invented capabilities. Do not commission a proof that existing participation can distinguish human-originated from delegated-agent operations. Record that as a deferred prerequisite of a future multi-author design. The current assumption is not that all present or future operations have been proven human-originated. Continue to enforce existing authority boundaries; no additional agent authority follows. Q01 implementation remains pending and P01 held.</semanticate:record>
+    <semanticate:record id="Live-Consumers">Exact live-instance delivery and deliberate continued participation remain distinct from saved-resource discovery. Do not substitute a sibling merely because it has equal Document or Block identity. Preserve explicit Echo source/receiver participation; independently opening the same file neither creates nor subscribes an Echo. Where multiple eligible live instances exist and exact source cannot be established, withhold ambiguous delivery and preserve existing explicit selection mechanisms. Do not invent general Echo reacquisition or new route/identity schemes. For restored routes, distinguish genuine live restoration from fresh Open; do not add a persisted grouping scheme.</semanticate:record>
+  </semanticate:section>
+
+  <semanticate:section id="Algorithmica" title="Operative semantic discriminators — not prescribed implementation APIs">
+    <semanticate:record id="Instantiation"><![CDATA[
+      IndependentOpen(binding K):
+        I := ReadCurrentSavedImage(K) through existing admitted read
+        return fresh Instance(
+          binding = K, logicalIdentity = I.documentIdentity,
+          image = I, history = fresh local history,
+          checkpoint = initial image, epoch = fresh lifetime)
+
+      AdditionalView(instance i):
+        require exact live instance and existing admission
+        attach presentation to i
+        // same authored state/history; separate presentation state
+
+      Author / Undo / Redo(instance i, operation):
+        require exact active instance, epoch and existing authority
+        dispatch to i's Document Editor
+        update i's authored state/history/checkpoint-relative dirty state
+        deliver only to admitted consumers of i
+        // no implicit effect upon independently opened sibling j
+
+      Close(client c attached to i):
+        apply existing client retirement semantics to exact i
+        if last editing client of i and i is dirty:
+          apply existing dirty-close disposition (including cancel)
+        retire i when appropriate, preserving required outstanding Save pin
+        // existence of sibling j cannot suppress disposition or retain i
+
+      Invariants:
+        IndependentOpen(K).instance != any other independent instance
+        Equality of logical identity at K does not imply equality of instance
+        AdditionalView(i).editor == i.editor
+        Dirty(i) is relative to i's own opened/acknowledged checkpoint,
+          not the current saved image of K
+        LiveSource(identity) resolves only with unambiguous admitted instance
+    ]]></semanticate:record>
+    <semanticate:record id="Save"><![CDATA[
+      ExplicitNativeSave(instance i):
+        require existing native Save admission and correct binding K
+        capture := immutable capture(i.image, i.localCheckpointSequence)
+        retain exact instance's necessary Save pin
+
+        coordinate through the existing single file-writing authority at K:
+          resolve outstanding uncertain installation by existing recovery
+          head := known eligible managed binding head
+          require TargetStillMatchesEligibleBindingAndHead(K, head)
+            else existing refusal / verification / uncertainty path
+
+          // FUTURE AUTHORIAL PRECEDENCE / PERMISSION DECISION SITE:
+          // When multi-author semantics are commissioned, determine whether
+          // this author may publish against the actual predecessor here.
+          // II assumes a sole human author of managed independent opens.
+          // No new runtime permission check, identity proof or grant machinery.
+
+          result := ConditionalNativeInstall(K, head, capture.image)
+          if durably installed:
+            advance managed head to actual installed generation
+              in installation order
+            acknowledge the originating capture to i only
+              (never advance checkpoint past that capture)
+            admit derived saved discovery work for installed generation
+              under actual current-binding / generation fences
+          else if uncertain:
+            use established recovery; no blind second installation
+          else:
+            preserve local edits and checkpoint; report existing failure
+        release pin in accordance with existing lifetime obligations
+
+      Required distinctions:
+        capture sequence != file publication order
+        known managed binding head != proof of author identity
+        successful native Save != successful derived indexing
+        acknowledgement of i != acknowledgement of every instance at K
+        old local revision may be the last successfully installed image
+        delayed older completion must not regress the managed head
+        no automatic peer reload, peer checkpoint advancement or implicit Save
+    ]]></semanticate:record>
+    <semanticate:record id="Live-versus-Saved"><![CDATA[
+      ResolveLiveSource(request):
+        use exact admitted instance/epoch/route/client where available
+        if unresolved or ambiguous:
+          withhold ambiguous live delivery
+          use established explicit selection where appropriate
+        never infer a substitute instance from logical identity alone
+
+      ResolveSavedResource(binding):
+        use current saved-resource navigation authority
+        an independent Open reads that saved image
+        selecting an existing instance is not a guarantee of newest saved state
+
+      Echo:
+        explicit admitted source and receiver participation
+        retire or withhold according to existing lifetime semantics
+        no implicit source substitution or subscription upon IndependentOpen
+    ]]></semanticate:record>
+  </semanticate:section>
+
+  <semanticate:mandate id="Amend-Candidate" title="Record approval and align the normative sources">
+    Inspect actual repository and branch heads, the exact approved review, its README, proposed Semantica, Algorithmica, Semantex, correspondence and reciprocal Semanticate. Confirm the accepted integration baseline and that no intervening material change invalidates the reviewed design. Preserve the earlier review as evidence. Publish a separately identified II candidate rooted in compatible accepted integration; incorporate the approved documentary portions with the explicit single-author amendment before construction. Update the canonical affected Semanticon, ADR/constitutional correspondence, relevant Algorithmica and Semantex and implementation register using governing structures; not an unrelated rewrite. Clearly distinguish adopted behaviour, current assumption, approved future meaning and deferred implementation. Remove any operative requirement to prove human/common authorship now. Record the future permission decision site in Algorithmica, not as mandatory speculative runtime abstraction. Carry out the approved Policy Before Constraint refinement. The Algorithmica balance gate applies to the commission and to the return; do not silently consolidate the separate pending governance or Folio C packages.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Construct" title="Construct the smallest coherent runtime slice">
+    Realise the reviewed independent-instantiation design using actual instance-qualified acquisition, writer, command and editor history, with binding-level protection and existing issued-client/route authority. Distinguish legitimate multiple instances of one logical owner at one eligible binding from genuine identity or binding collision. Prevent pending acquisition, retirement, route navigation or delivery from accidentally unifying sibling instances. Reuse current resolver, editor, host and file authority where feasible; only make the necessary reviewed changes and identify their actual source correspondences. Preserve the lifetime of outstanding admitted operations, exact last-client dirty-close disposition, and instance-local history across intentional additional views. Do not grant Save merely because a clean instance diverges from the saved file. Preserve existing manual Save/Save As/Adoption and capability semantics; do not invent new application controls or unrelated reload features. Apply single-author last successful native installation policy at the existing actual file authority; use verified managed head ordering and retain conditional integrity at the actual installation, including external/unexplained changes and uncertain completion. Keep derived SQLite discovery truthful and generation-fenced, independent from Save acknowledgement. Treat any required material beyond the reviewed owner/resolver/editor/Save/live-consumer corrections as a red flag for disposition before widening construction. No new public identifier scheme is required by this commission.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Folio-Handback" title="Reconcile Folio C documentation only">
+    Carry the approved A1–A4 implications forward as handback, without constructing Folio C or rewriting its pending review history. Correct Workspace-versus-Document history correspondence; Folio uses the designated Document Editor's history and instance-qualified native effects. Retain single-frame staging, reviewed selection, revision-based withdrawal against the same instance, private investigation versus authoring admission, and off-page preview retaining the original. A separate Flint Open after explicit Folio Save may witness saved identities; an earlier independent Open cannot witness unsaved propagation. Restore spatial Scry Entity creation before its recovery is declared complete, separately from the initial linking slice. Preserve standoff overlap, including same extent with different Entities; it is not inherently a conflict. Encode default suppression of accidental exact duplicate Entity Links as shared Scry authoring policy, not model uniqueness. Candidate design: per invocation, “Do not duplicate Links” initially checked; when enabled, skip an already-existing exact qualified Entity/whole-native-extent match (not a partial segment match); with it disabled allow intentional duplicates subject to the ordinary native validity and admission rules. Treat unresolved duplicate classification as such only when the default policy is enabled; do not disqualify reviewed overlaps wholesale. Preserve reviewed explicit member identities/count, no silent substitution, and existing exact native action semantics. Express material behaviour as Algorithmica for review; no runtime Scry changes in II.
+  </semanticate:mandate>
+
+  <semanticate:section id="Qualification" title="Small discriminating qualification, not programme-wide requalification">
+    <semanticate:record id="Witness"><![CDATA[
+      Setup: one disposable Cabinet, one small native saved Document D at K
+             with distinguishable editable content and a native authored identity.
+      A := actual IndependentOpen(K)
+      B := actual IndependentOpen(K)
+      observe A != B; same logical identity and initial saved image I0
+      Author(A, edit a); observe B unchanged
+      Author(B, edit b); observe A unaffected
+      Undo(A); Redo(A); observe B image and history unaffected
+      if readily supported, additional view of A:
+        observe common state/history within A, independent of B
+      exercise dirty last-client close/cancel of A while B remains live
+        observe exact disposition, no implicit Save or state substitution
+      Save(A); observe durable image a and A's own acknowledged checkpoint
+      observe B still holds its independent authored image b
+      Save(B) from its earlier opened image
+        observe durable image b, B's own checkpoint and no merge or stale-base refusal
+      observe A remains unchanged, with its own checkpoint/history
+      C := fresh IndependentOpen(K)
+      observe C begins from b, retaining appropriate native identities
+      observe derived discovery corresponds to the saved head or honestly
+        reports incomplete coverage according to existing recovery semantics
+    ]]></semanticate:record>
+    <semanticate:record id="Focused-Guards">Use the smallest number of focused existing owner/storage-level tests or narrowly extended checks needed to witness changed paths. Cover actual installation ordering versus delayed acknowledgement/capture (including a newer local edit where existing controls permit), last-client/Save pin or exact-instance targeting if modified, and continued refusal/recovery for external/unexplained changes and uncertain native completion. Reuse existing fault injection and regression coverage instead of duplicating it. Where live route or Echo resolution has changed, include one focused ambiguous-source/explicit-instance guard per distinct affected mechanism if not already adequately witnessed by an existing test. Do not use absence of evidence as a passing result; state any actual gap and its impact. No new multi-author test or permissions qualification.</semanticate:record>
+    <semanticate:record id="Economy">One primary authorial journey through suitable real current application Open/editor/Save paths, preferably two independent Flint opens if supported, plus the limited relevant targeted checks and normal structural, type/build validation. Use existing disposable fixtures and witness tooling. An already prepared Folio specimen can be reused only if readily useful and without Folio construction; no new PDF import or repeated Fidelity qualification. Do not invent UI merely to create a witness. If an essential discriminator cannot be exercised, return the limitation instead of expanding into a new programme. No full historical suite repetition merely for assurance, corpus-scale/performance probes, browser matrix, exhaustive combinatorial testing, or repeated expensive builds. Retain earlier evidence at its original scope. A genuine unresolved architectural failure requires disposition, not progressively widening the commission. Report the checks actually run, outcomes and scope of qualification; do not claim untested behaviours are newly qualified.</semanticate:record>
+  </semanticate:section>
+
+  <semanticate:section id="Review-Gates" title="Normative assumptions and Algorithmica balance">
+    <semanticate:record id="Normative-Assumptions">The authorised operative assumptions are the single-human-author managed-open scope, independent editor state/history, intentional same-instance sharing, last successful managed Save, existing conditional integrity protection, and policy before model constraint. Economical qualification is intentionally bounded rather than exhaustive. Identify all further consequential normative assumptions, especially interpretations of live participation, owner collision, installation order, external change, route restoration and authority. Separate assumptions from observations and implementation choices. If the reviewed source contradicts a material assumption or construction needs a new normative rule, flag immediately and request disposition; do not silently fill gaps using conventional collaboration or editor designs. Human disposition remains mandatory before recommending acceptance.</semanticate:record>
+    <semanticate:record id="Balance-Self-Assessment">This commission uses natural language to record human dispositions, rationales, authority limits, scope and deferrals, and Algorithmica to express instance creation and distinctions, authorial dispatch, close/lifetime, native Save ordering, future policy decision site, live-source admission and the discriminating qualification sequence. The operative branches and comparisons admit more precise review than prose alone. Natural language remains appropriate for future unresolved authority design and proportionality; turning those into invented runtime procedures would over-specify them. The pseudo-operations are semantic names, not a dictated API, grammar or new service. The Architect recommends this balance without a numeric ratio and submits it for human review.</semanticate:record>
+    <semanticate:record id="Implementer-Balance">Astra must independently assess the balance of Algorithmica and natural language in its communications, changed Semanticon, and reciprocal Semanticate. Identify operational prose that has been translated, specific locations, what remains prose and why, plus any unnecessarily formal or implementation-specific passages. Prefer compact explicit states, identities, conditions, effects, failure outcomes and observable discriminators over prose repeating intended behaviour. In particular show actual Save predecessor/installation/acknowledgement ordering and the deferred decision site without simulating authorship checks. Do not optimise a line count or require a new formal grammar. Return the assessment for the Human Architect's disposition alongside normative assumptions.</semanticate:record>
+  </semanticate:section>
+
+  <semanticate:reservation id="Standing-Boundaries">Preserve extension-first, Application Sovereignty, platform independence, existing capability boundaries, native file authority, exact authored identities, SQLite as sole structured datastore, filesystem media and truthful derived coverage. No persistent mutation receipts/audit or author logs, new datastore, persistent edit history, model-level dedup, CRDT/OT, inter-instance synchronisation, multi-author permission machinery, generalised gateway or broad refactor. Existing Q01/P01 status is untouched. No Folio C construction, new PDF qualification, integration or main changes, retirement of pending review branches, or closure based on this commission.</semanticate:reservation>
+
+  <semanticate:reply-contract>Return one exact published II review revision and reciprocal Semanticate for Human Approval III: record Human Approval II and the amendment, precise construction scope and actual source/semantic correspondence, implementation register status, amended Semanticon and Algorithmica, compact evidence and qualification bounds, outstanding red flags or gaps, deferred authorial authority design, Folio C documentary handback, normative assumptions and Algorithmica balance findings. State whether the runtime conforms within the witnessed scope, and distinguish any unqualified inference. Supply the usable authorial-play path if available without additional construction. Report branch and baseline, exact tested revision, and candidate cleanliness. Stop for human disposition before acceptance, consolidation, closure, or next Folio construction commission.</semanticate:reply-contract>
+</semanticate:commission>
