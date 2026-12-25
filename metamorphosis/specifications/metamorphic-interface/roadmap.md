@@ -56,7 +56,7 @@ Articulation stays with Pivot. The reviewed production Palette detachment and re
 
 **Scry Phase III accepted.** [Inline Entity Linking I and Semantic Invalidation I](../../verification/semantic-invalidation-i/acceptance.md) preserve the square-bracket Complete and Link and round-bracket Link cadences within the reviewed scope.
 
-**Next product increment · Scry Phase IV · 25 December 2026.** Following [CARDex Refinement I](../../verification/cardex-mature-recovery-i/consolidation.smp), the [Human Architect approved requirements](../../verification/scry-phase-iv-reviewed-mentions/commission.smp) for Reviewed Independent Mentions. DW-057 and IMP-I-019 track the [design awaiting Human Approval II](../../verification/scry-phase-iv-reviewed-mentions/design.md). Authors explicitly find, examine and select passages in one live Document. One action creates independent Mentions and one native Undo reverses the group. Construction and qualification require separate authority. [Functional Repertoire Continuity](../../semantica/revisions/functional-repertoire-continuity.xml#AccountForHistoricalInstrumentRepertoire)
+**Scry Phase IV · 25 December 2026.** [Human Approval III](../../verification/scry-phase-iv-reviewed-mentions/acceptance.md) accepts IMP-I-019, the Document journey and scoped safeguards. One explicit Link creates independent Mentions in one reversible action. DW-057 retains authorial feedback on multiple binding and staged repertoire. [Functional Repertoire Continuity](../../semantica/revisions/functional-repertoire-continuity.xml#AccountForHistoricalInstrumentRepertoire)
 
 ## IV. The Pivot I — The articulation of meaning
 

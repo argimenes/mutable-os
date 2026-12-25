@@ -465,7 +465,7 @@
       <ref role="approved-evidence" revision="44912df139e0376e0c10084e9e8a8d4758cc18d3" path="metamorphosis/verification/cardex-mature-recovery-i/library-card-nexus-implementation-review.md"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-019" readiness="ready-for-construction" acceptedRevision="e4b4042aaae1bbfc16456f9d67f08504cd9c596a">
+  <implementation id="IMP-I-019" readiness="already-satisfied" acceptedRevision="e4b4042aaae1bbfc16456f9d67f08504cd9c596a">
     <governing home="metamorphosis/verification/scry-phase-iv-reviewed-mentions">
       <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/commission.smp" fragment="Product-Intent"/>
       <ref path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/commission.smp" fragment="RM2"/>
@@ -486,12 +486,12 @@
     <delta classification="refined">
       <before>One captured passage can become a linked Mention. Multiple segments of one Property share a single identity.</before>
       <after>Explicitly review further occurrences and link only approved exact targets as independent Mentions in one reversible Document action.</after>
-      <disposition>Approval II grants D1 Link wording, D2 complete selection across pages without a fixed collection ceiling, generic native admission and focused qualification. Submitted for Approval III. Pivot follows acceptance and consolidation.</disposition>
+      <disposition>Approval II grants D1 Link wording, D2 complete selection across pages without a fixed collection ceiling, generic native admission and focused qualification. Human Approval III accepts the qualified Document journey and scoped controls. Page and Container received source inspection only. DW-057 remains open. Pivot follows acceptance and consolidation.</disposition>
     </delta>
-    <materialisation status="submitted" revision="3b0c3dca895010c47d352ec116e389b4a7c0a167">
+    <materialisation status="accepted" revision="3b0c3dca895010c47d352ec116e389b4a7c0a167">
       <scope>Review in the existing Entity Linking Window, current Document discovery and one grouped native edit. No Cabinet-wide mutation or Graph creation.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="SCRY-IV-Human-Approval-II" commission="SCRY-IV-Reviewed-Mentions-Approval-II"/>
+    <schedule priority="unassigned" state="completed" decision="SCRY-IV-Human-Approval-III" commission="SCRY-IV-Approval-III-Pivot-I-Resumption"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="e4b4042aaae1bbfc16456f9d67f08504cd9c596a" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-ii.smp" fragment="SCRY-IV-Human-Approval-II"/>
       <ref role="qualification-authority" revision="e4b4042aaae1bbfc16456f9d67f08504cd9c596a" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-ii.smp" fragment="A5"/>
@@ -501,6 +501,10 @@
       <evidence kind="empirical" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed" witnessRevision="3b0c3dca895010c47d352ec116e389b4a7c0a167" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/qualification.md">Mounted two-pane Flint review, grouped native history, manual Save, cold reopen and indexed CARDex. Focused refusal, eligibility and 502-target selection controls with documented limits.</evidence>
       <evidence kind="documentary" revision="dcb17683bec1b2254438c9354d9f24c738d39780" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/index.html">Interactive design illustration with synthetic excerpts. No product qualification.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="4c515af770daaf9f367c49caad12eda1089b10da" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/approval-iii-and-pivot.smp" fragment="SCRY-IV-Human-Approval-III"/>
+      <ref role="approved-review" revision="7dd5b67d14f2f83b7f58505f17d1734fde3999ba" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/construction-return.smp"/>
+      <ref role="approved-evidence" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed" path="metamorphosis/verification/scry-phase-iv-reviewed-mentions/qualification.md"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>

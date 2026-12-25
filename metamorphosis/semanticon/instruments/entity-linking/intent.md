@@ -26,7 +26,7 @@ The authorial keyboard route includes query and result-list navigation, with exp
 
 ## Scry IV · Reviewed Mentions I · IMP-I-019
 
-The author can use an existing Entity and a selected passage to review other occurrences in the live source. Each checked occurrence becomes an independent Mention. A single Undo reverses that decision. [Approval II](../../../verification/scry-phase-iv-reviewed-mentions/approval-ii.smp) governs this extension. Human Approval III is pending.
+The author can use an existing Entity and a selected passage to review other occurrences in the live source. Each checked occurrence becomes an independent Mention. A single Undo reverses that decision. [Approval II](../../../verification/scry-phase-iv-reviewed-mentions/approval-ii.smp) governs this extension. [Human Approval III](../../../verification/scry-phase-iv-reviewed-mentions/acceptance.md) accepts the Document journey and focused controls. Page and Container remain source-inspected only.
 
 ## Glossary
 

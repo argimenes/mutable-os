@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="SCRY-IV-Scoped-Acceptance" protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant" phase="acceptance" inResponseTo="SCRY-IV-Approval-III-Pivot-I-Resumption">
+  <!-- Glossary. ../../ontology/glossary.md#term-qualification defines scoped evidence. -->
+  <semanticate:baseline role="earlier-integration" revision="57ee0a30e555de4d24eb74f0f5a5ba7419be8992"/>
+  <semanticate:baseline role="tested-executable" revision="3b0c3dca895010c47d352ec116e389b4a7c0a167"/>
+  <semanticate:baseline role="accepted-evidence" revision="dfc12e9192e100fc6f3893a929c22143cc6393ed"/>
+  <semanticate:baseline role="accepted-review" revision="7dd5b67d14f2f83b7f58505f17d1734fde3999ba"/>
+  <semanticate:baseline role="approval-iii" revision="4c515af770daaf9f367c49caad12eda1089b10da"/>
+  <semanticate:record>Human Approval III acknowledged. IMP-I-019 accepted within the documented evidence. Eleven commits ahead, zero behind. Product source equality verified. DW-057 preserves binding feedback. The mounted Document journey created three Mentions. 502 was a separate logical selection. Page and Container received source inspection only.</semanticate:record>
+  <semanticate:record>Preserve existing specimens and refs. Publish documentary consolidation first, then resume approved Pivot meaning for design review alone.</semanticate:record>
+</semanticate:response>
