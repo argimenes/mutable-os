@@ -23,3 +23,17 @@
 ## Glossary
 
 [Property](../../ontology/glossary.md#concept-standoff-property) names the authored mark. A [Segment](../../ontology/glossary.md#term-segment) is one placement. [Text gaps](../../ontology/glossary.md#term-text-gap) count Unicode scalars from the beginning of one live Block, with exclusive range end. [Trait](../../ontology/glossary.md#concept-trait) denotes a characterisation.
+
+## Approved construction delta · 25 December
+
+[Dispatch and verbatim dispositions](approval-ii.smp). D1–D7 stand, including deliberate follow as an explicit D7 action. D8 begins with **Any role**. The articulated controls unfold at the passage with a constrained shelf for narrow panes. CARDex and Pivot share the explicit destination request.
+
+| Authorial decision | Discriminator |
+| --- | --- |
+| N1 · live authority | Prefix insertion moves a live mark while its indexed start stays fixed. |
+| N2 · truthful fallback | A missing location leaves a separate Open document choice. |
+| N3 · discontinuity | A logical row without unique extent evidence cannot select the first segment. |
+| N4 · actual incidence | Include Object and qualifier even without wording, exclude Traits. |
+| N5 · sovereignty | Only Flint admits an observed source through its own resource grant. |
+
+Existing principles preserve manual Save, application ownership, locality and SQLite. Reversible choices include single-use in-process offers and local CSS placement. No further normative decision proposed. Qualification is limited to the disposable native specimen. Baseline at 7d6e283b5d77894f3313941d7531ff6cd55078c3 lacked both Unfold Pivot in flint-context-menu.mts and Locate mention in cardex-entity-card.mjs (literal git grep returned no match). The [mounted discriminators](qualification.md) and Q1 extension precede construction.
