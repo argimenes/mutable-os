@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Pivot-Articulation-Refinement-I-Review" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="implementation-review"
+ inResponseTo="PIVOT-Articulation-Refinement-I-CARDex-Navigation-Acceptance">
+ <!-- Glossary. ../../ontology/glossary.md#term-qualification is scoped to the named executable.
+      ../../ontology/glossary.md#term-occurrence names the invoking mounted view. -->
+ <semanticate:acknowledgement id="Articulation-Receipt" inResponseTo="PIVOT-Articulation-Refinement-I-CARDex-Navigation-Acceptance">
+  <semanticate:authority>C1 accepts IMP-I-021 within native evidence. A1–A5 grant spatial refinement and focused Q1 for IMP-I-020. The submission was thirteen ahead, zero behind integration, with three documentary commits after the executable.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="integration-unchanged" revision="3eb2856b81a25552567e031ff8ce686e06df47fe"/>
+ <semanticate:baseline role="original-functional-executable" revision="003e63f1b632ae41aaa6247eb158e148fc78c709"/>
+ <semanticate:baseline role="original-evidence" revision="9b9e57954a0575c7bb3da7b105871d8a64089376"/>
+ <semanticate:baseline role="original-submission" revision="ab73bce530578f503fe1d386fe33299d08aa844a"/>
+ <semanticate:baseline role="refinement-and-acceptance-authority" revision="1095074a708670e5567860fab8f8105f84c2f111"/>
+ <semanticate:baseline role="articulation-tested" revision="7e1da68522b72f0ea63f2491c5c0a81daa6949c1"/>
+ <semanticate:baseline role="articulation-evidence" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63"/>
+ <semanticate:artifact role="CARDex-acceptance" revision="7ec1c570914b5c7b69a2205fa0e06311bb11511c" path="metamorphosis/verification/cardex-source-navigation-i/review.md"/>
+ <semanticate:artifact role="Semantex" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-i/presentation.stx"/>
+ <semanticate:artifact role="decisions" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-i/decisions.md"/>
+ <semanticate:artifact role="correspondence-and-qualification" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-articulation-i/review.md"/>
+ <semanticate:artifact role="prior-short-layout" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-articulation-i/evidence/baseline.png"/>
+ <semanticate:artifact role="independent-headings" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-articulation-i/evidence/folded.png"/>
+ <semanticate:artifact role="cardinal" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-articulation-i/evidence/formation.png"/>
+ <semanticate:artifact role="constrained" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-articulation-i/evidence/constrained.png"/>
+ <semanticate:artifact role="observations" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63" path="metamorphosis/verification/pivot-articulation-i/evidence/placement.jsonl"/>
+ <semanticate:record id="C1">Accepted on review lineage only. Original native admission, ambiguity refusal, live unsaved shift and cross-Document retirement retain their original pins and limits. No historical or arbitrary multi-Window qualification. No integration or carve-out.</semanticate:record>
+ <semanticate:record id="P1">The submitted shelf failed the short west-heading discriminator. The changed composition and existing fragment frame place Mentions north and Claims west around real Text. East and south remain vacant. No change to reader logic, routing, authoring or SQLite.</semanticate:record>
+ <semanticate:record id="Q1">The short native opening remained directly usable with both workspaces active. Movement and independent fold produced zero additional monitored reads. The long mark had 59 CSS pixels to its west and used the constrained shelf. Surrounding prose can be covered. Tight fits can require more space. The two measured cases do not establish every layout. Fresh local link delivered directly to the Human Architect.</semanticate:record>
+ <semanticate:review-request id="Pivot-Articulation-Human-Approval-III" status="pending">
+  <semanticate:scope>Review IMP-I-020 on review/pivot-articulation-i. No further normative disposition identified. Await independent authorial play and express acceptance. No consolidation, remaining perspectives or Folio.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
