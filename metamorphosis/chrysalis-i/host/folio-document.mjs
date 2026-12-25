@@ -44,8 +44,14 @@ export function composePublication(pdf, surfaces) {
         addChild(reconstruction,block,figureType,figure,order++);
       } else {
         addChild(reconstruction,block,'core/text@1',{text:item.text},order++);
+        // Each emphasis run has its own native identity. Layout carries
+        // no duplicate copy of the wording or authored annotation.
+        for (const {type,start,end} of item.styles ?? []) {
+          file.standoff.push({id:randomUUID(),type,value:true,meta:{},
+            segments:[{id:randomUUID(),block,anchor:{kind:'range',start,end}}]});
+        }
       }
-      frames.push({id:randomUUID(),block,range:'whole',heading:!!item.heading,...item.box});
+      frames.push({id:randomUUID(),block,range:'whole',heading:!!item.heading,...item.box,...item.typography});
     }
   }
   const tree = wireTree(file);

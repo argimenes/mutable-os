@@ -1,0 +1,121 @@
+/** Transient geometry for one visible reconstruction. DOM order always
+ * follows native reading order. No measurement of live text is needed.
+ * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) boxes
+ * are in [PDF points](../../../ontology/glossary.md#term-pdf-point) from
+ * the displayed page's top left, before the single sheet zoom. */
+import { el } from '../ui.mjs';
+
+function laneFor(frame) {
+  return {left:frame.x,right:frame.x+frame.width,top:frame.y,
+    bottom:frame.y+frame.height,frames:[frame]};
+}
+
+/** Detect runs of vertically progressing, horizontally overlapping frames.
+ * Separate headings and wide bands before looking for repeated extents
+ * on both sides of a gutter. An isolated label gives no column evidence. */
+function readingBands(frames) {
+  const runs = [];
+  for (const frame of frames) {
+    const last = runs.at(-1);
+    if (!last || frame.heading || last.frames[0].heading || frame.y < last.top ||
+        frame.x >= last.right || frame.x+frame.width <= last.left ||
+        last.frames.at(-1).y >= frame.y) {
+      runs.push(laneFor(frame));
+    } else {
+      last.left = Math.min(last.left,frame.x);
+      last.right = Math.max(last.right,frame.x+frame.width);
+      last.bottom = Math.max(last.bottom,frame.y+frame.height);
+      last.frames.push(frame);
+    }
+  }
+  const bands = [];
+  for (const lane of runs) {
+    const previous = bands.at(-1);
+    const neighbour = previous?.lanes.at(-1);
+    if (neighbour && neighbour.frames.length>=2 && lane.frames.length>=2 &&
+        lane.left>neighbour.right && lane.top<neighbour.bottom && lane.bottom>neighbour.top) {
+      previous.lanes.push(lane);
+      previous.top = Math.min(previous.top,lane.top);
+      previous.bottom = Math.max(previous.bottom,lane.bottom);
+    } else bands.push({top:lane.top,bottom:lane.bottom,lanes:[lane]});
+  }
+  return bands;
+}
+
+/** Reserve source minima and positive gaps. Flex columns expand independently
+ * and push later bands down. Ambiguous overlaps fall through to ordered
+ * flow. Return whether the reader should check local placement. */
+export function arrangeReading(sheet,page,frames,mount) {
+  let bottom = 0, uncertain = false;
+  for (const band of readingBands(frames)) {
+    const row = el('div','folio-band');
+    row.style.paddingTop = Math.max(0,band.top-bottom)+'px';
+    if (band.top<bottom) uncertain = true;
+    sheet.append(row);
+    let right = 0;
+    for (const lane of band.lanes) {
+      const column = el('div','folio-lane');
+      column.style.marginLeft = Math.max(0,lane.left-right)+'px';
+      column.style.width = (lane.right-lane.left)+'px';
+      right = lane.right;
+      row.append(column);
+      let occupied = band.top;
+      for (const frame of lane.frames) {
+        const box = el('div','folio-frame');
+        const style = box.style;
+        if (frame.x<0 || frame.y<occupied || frame.x+frame.width>page.width)
+          uncertain = true;
+        style.marginLeft = (frame.x-lane.left)+'px';
+        style.marginTop = Math.max(0,frame.y-occupied)+'px';
+        style.width = frame.width+'px';
+        style.minHeight = frame.height+'px';
+        if (frame.size) style.fontSize = frame.size+'px';
+        if (frame.leading) style.lineHeight = frame.leading+'px';
+        style.fontFamily = frame.family ?? 'serif';
+        style.textAlign = frame.align ?? 'left';
+        column.append(box);
+        mount(frame,box);
+        occupied = Math.max(occupied,frame.y+frame.height);
+      }
+    }
+    bottom = Math.max(bottom,band.bottom);
+  }
+  return uncertain;
+}
+
+export function emphasis(type) {
+  return type === 'core/bold@1' || type === 'core/italic@1';
+}
+
+/** Paint the intersection of native styles with one interval. Sweep events
+ * in scalar order so overlapping ranges never duplicate characters. */
+export function paintEmphasis(node,text,start,ranges) {
+  const scalars = Array.from(text);
+  const events = [];
+  for (const mark of ranges) {
+    if (!emphasis(mark.type)) continue;
+    const from = Math.max(0,mark.start-start), to = Math.min(scalars.length,mark.end-start);
+    if (from>=to) continue;
+    const face = mark.type === 'core/bold@1' ? 'bold' : 'italic';
+    events.push({at:from,face,step:1},{at:to,face,step:-1});
+  }
+  if (!events.length) {
+    node.textContent = text;
+    return;
+  }
+  const depth = {bold:0,italic:0};
+  const content = document.createDocumentFragment();
+  let cursor = 0;
+  events.push({at:scalars.length,face:'bold',step:0});
+  for (const {at,face,step} of events.sort((a,b)=>a.at-b.at)) {
+    if (at>cursor) {
+      const run = el('span','',scalars.slice(cursor,at).join(''));
+      if (depth.bold) run.style.fontWeight = 'bold';
+      if (depth.italic) run.style.fontStyle = 'italic';
+      content.append(run);
+      cursor = at;
+    }
+    depth[face] += step;
+  }
+  node.replaceChildren(content);
+}

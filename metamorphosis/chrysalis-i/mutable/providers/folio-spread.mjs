@@ -3,6 +3,7 @@
  * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) is a
  * whole-Block placement. [Scalar gaps](../../../ontology/glossary.md#term-text-gap)
  * are zero based, half-open and local to the current native TextBlock. */
+import { arrangeReading, paintEmphasis, emphasis } from './folio-layout.mjs';
 import { action, el } from '../ui.mjs';
 import { figureType, inspectFrameCoverage, pixelLimit, readFolioComposition } from '../../extensions/folio-profile.mjs';
 
@@ -236,7 +237,9 @@ export function mountFolioSpread(container,reading,link) {
   });
 
   function scaleReading() {
-    sheet.style.zoom = Number(copy.zoom.value)/100;
+    const width = Math.min(550,Math.max(240,copy.desk.clientWidth-38));
+    const fit = sheet.classList.contains('folio-plane') ? width/book.pages[copy.number-1].width : 1;
+    sheet.style.zoom = fit*Number(copy.zoom.value)/100;
   }
 
   /** Bind only a visible whole passage. Each edit updates one text node
@@ -245,16 +248,18 @@ export function mountFolioSpread(container,reading,link) {
   function placeText(frame,node,signal) {
     node.dataset.passage = frame.block;
     node.dataset.frame = frame.id;
+    const editor = lease?.editor({owner:book.owner,id:frame.block});
     function refreshText() {
       const text = reading.text(frame.block);
-      node.textContent = text;
+      const marks = editor ? editor.intersect(0,editor.length) : reading.styles?.get(frame.block) ?? [];
+      paintEmphasis(node,text,0,marks);
       node.dataset.end = String(Array.from(text).length);
     }
     refreshText();
     if (!lease) return;
-    const editor = lease.editor({owner:book.owner,id:frame.block});
     const stop = editor.subscribe(delta=>{
-      if (signal.aborted || !(delta.splice || delta.splices?.length)) return;
+      if (signal.aborted || !(delta.splice || delta.splices?.length ||
+          delta.properties.some(change=>emphasis((change.after ?? change.before).type)))) return;
       clearSelection();
       refreshText();
     });
@@ -276,27 +281,42 @@ export function mountFolioSpread(container,reading,link) {
     sheet.style.aspectRatio = page.width+' / '+page.height;
     warning.hidden = !coverage.attention;
     warning.textContent = coverage.attention ? 'Layout needs attention. Read the full current text in Flint.' : '';
-    let bottom = 0;
-    for (const frame of page.frames) {
-      if (coverage.unsafe.has(frame.block)) continue;
-      const box = el('div','folio-frame');
-      const inset = Math.max(0,Math.min(frame.x,page.width-frame.width));
-      box.style.marginInlineStart = 100*inset/page.width+'%';
-      box.style.marginTop = Math.max(0,frame.y-bottom)*100/page.width+'%';
-      box.style.width = 100-100*inset/page.width+'%';
-      bottom = frame.y+frame.height;
-      sheet.append(box);
+    // Untyped A/B pages retain their original relative-inset reading.
+    const measured = page.frames.some(f=>f.size);
+    sheet.classList.toggle('folio-plane',measured);
+    sheet.style.width = measured ? page.width+'px' : '';
+    sheet.style.minHeight = measured ? page.height+'px' : '';
+    const frames = page.frames.filter(f=>!coverage.unsafe.has(f.block));
+    function mount(frame,box) {
       if (tree.type(frame.block) === figureType) {
         const picture = el('img');
         picture.alt = 'Imported figure';
-        picture.style.width = Math.min(100,frame.width/page.width*100)+'%';
+        picture.style.width = measured ? '100%' : Math.min(100,frame.width/page.width*100)+'%';
         box.append(picture);
         media(frame.block,signal).then(file=>{
           if (!signal.aborted) picture.src = 'data:'+file.mime+';base64,'+file.base64;
         }).catch(()=>{ if (!signal.aborted) box.textContent = 'Figure unavailable. See Original.'; });
       } else {
-        if (frame.heading) box.classList.add('folio-heading');
+        if (!measured && frame.heading) box.classList.add('folio-heading');
         placeText(frame,box,signal);
+      }
+    }
+    if (measured) {
+      if (arrangeReading(sheet,page,frames,mount)) {
+        warning.hidden = false;
+        warning.textContent += ' Check approximate placement against Original.';
+      }
+    } else {
+      let bottom = 0;
+      for (const frame of frames) {
+        const box = el('div','folio-frame');
+        const inset = Math.max(0,Math.min(frame.x,page.width-frame.width));
+        box.style.marginInlineStart = 100*inset/page.width+'%';
+        box.style.marginTop = Math.max(0,frame.y-bottom)*100/page.width+'%';
+        box.style.width = 100-100*inset/page.width+'%';
+        bottom = frame.y+frame.height;
+        sheet.append(box);
+        mount(frame,box);
       }
     }
     if (!page.frames.length) sheet.append(el('p','','No reconstructed content on this page.'));
@@ -329,6 +349,20 @@ export function mountFolioSpread(container,reading,link) {
   }
   paintReading();
   container.replaceChildren(spread);
+  // Detached preview surfaces acquire a real width on adoption. Only a
+  // change of fitted width, never text reflow or scrolling, needs rescaling.
+  const widths = new Map();
+  const resize = new ResizeObserver(entries=>{
+    for (const {target,contentRect} of entries) {
+      if (widths.get(target) === contentRect.width) continue;
+      widths.set(target,contentRect.width);
+      if (target === copy.desk) scaleReading();
+      else if (pdf && !folded) paintSource();
+    }
+  });
+  resize.observe(copy.desk);
+  resize.observe(original.desk);
+  life.signal.addEventListener('abort',()=>resize.disconnect(),{once:true});
   original.update(count);
   loadSource();
   return () => {

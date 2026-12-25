@@ -2,6 +2,7 @@
  * path or transport handle crosses into the parser. Exit after one result.
  * Glossary. [Frame](../../ontology/glossary.md#term-layout-frame) coordinates
  * are displayed PDF points measured from page top left. */
+import { recoverPassages } from './folio-passages.mjs';
 import { LiteParse } from '@llamaindex/liteparse';
 import { pageLimit, figureLimit, pixelLimit } from '../extensions/folio-profile.mjs';
 
@@ -9,45 +10,7 @@ import { pageLimit, figureLimit, pixelLimit } from '../extensions/folio-profile.
  * native item once. Keep lexical hyphens. The page-local layout interface
  * has no cross-page paragraph ID, so continuation is conservatively split. */
 function reconstructPage(page, images, warnings) {
-  const claimed = new Set();
-  const items = [];
-  function placePassage(indices,heading) {
-    const words = [];
-    for (const index of indices) {
-      const item = page.textItems[index];
-      if (!item) throw Error('Invalid PDF text group');
-      if (claimed.has(index)) continue;
-      claimed.add(index);
-      if (item.text.trim()) words.push(item);
-    }
-    if (!words.length) return;
-    let text = '', x = Infinity, y = Infinity, right = 0, bottom = 0;
-    for (const word of words) {
-      if (text && !/\s$/u.test(text) && !/^\s/u.test(word.text)) text += ' ';
-      text += word.text;
-      x = Math.min(x,word.x);
-      y = Math.min(y,word.y);
-      right = Math.max(right,word.x+word.width);
-      bottom = Math.max(bottom,word.y+word.height);
-      if (word.rotation) warnings.add('Rotated text is shown horizontally.');
-    }
-    const box = {x,y,width:Math.max(1,right-x),height:Math.max(1,bottom-y)};
-    items.push({text:text.trim(),box,heading});
-  }
-  for (const block of page.blocks ?? []) {
-    placePassage(block.textItemIndices,block.kind === 'heading');
-    if (block.kind === 'table' || block.kind === 'grid_fallback')
-      warnings.add('Table structure is approximate. Check the original.');
-  }
-  // Unclassified source items retain their text and approximate vertical
-  // position without collapsing a second occurrence of the same wording.
-  for (const [index,item] of page.textItems.entries()) {
-    if (claimed.has(index) || !item.text.trim()) continue;
-    warnings.add('Some reading order is uncertain.');
-    placePassage([index],false);
-    const fragment = items.pop();
-    insertByHeight(items,fragment);
-  }
+  const items = recoverPassages(page,warnings);
   for (const image of images) {
     const mime = {png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg'}[image.format.toLowerCase()];
     if (!mime || !image.bytes.length || image.width*image.height > pixelLimit || image.rotation) {

@@ -79,6 +79,9 @@ export function readFolioComposition(tree) {
     for (const f of page.frames) {
       requireProfile(typeof f.id === 'string' && f.id && !seen.has(f.id) && typeof f.block === 'string' &&
         f.range === 'whole' && [f.x,f.y,f.width,f.height].every(Number.isFinite) && f.width > 0 && f.height > 0);
+      requireProfile([f.size,f.leading].every(n=>n===undefined || (Number.isFinite(n) && n>0)) &&
+        [undefined,'serif','sans-serif','monospace'].includes(f.family) &&
+        [undefined,'left','center'].includes(f.align));
       seen.add(f.id);
     }
   }

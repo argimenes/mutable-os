@@ -1405,6 +1405,9 @@ footer {
 .folio-desk { flex:1; min-height:0; padding:17px; overflow:auto; overscroll-behavior:contain; }
 .folio-desk canvas,.folio-paper { display:block; margin:0 auto; box-shadow:0 2px 7px #36250736; background:#fffefa; }
 .folio-paper { width:min(550px,100%); display:flex; flex-direction:column; min-height:min-content; padding:0 2% 6%; color:#2a251f; font:18px/1.45 Georgia,serif; }
+.folio-paper.folio-plane { padding:0; }
+.folio-band { display:flex; flex:none; }
+.folio-lane { display:flex; flex:none; flex-direction:column; }
 .folio-frame { flex:none; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }
 .folio-frame img { max-width:100%; }
 .folio-heading { font-size:1.42em; font-weight:bold; }

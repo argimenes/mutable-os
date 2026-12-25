@@ -150,7 +150,13 @@ export function folioDefinition(borrow, host, transport) {
         }
         const tree = wireTree(file);
         const surface = el('div');
-        const stop = mountFolioSpread(surface,{tree,text:id=>tree.data(id).text,
+        // Index only the selected unsaved preview's native style segments.
+        const styles = new Map();
+        for (const property of file.standoff) for (const {block,anchor} of property.segments) {
+          if (!styles.has(block)) styles.set(block,[]);
+          styles.get(block).push({type:property.type,...anchor});
+        }
+        const stop = mountFolioSpread(surface,{tree,styles,text:id=>tree.data(id).text,
           media:(asset,scope)=>request('folio-preview',{ticket,asset},scope)},link);
         release();
         candidate = {ticket,name:name.replace(/\.pdf$/i,'')+'.ink',owner:file.owner};
