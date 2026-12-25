@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Pivot-III-Construction-Review" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="implementation-review"
+ inResponseTo="PIVOT-III-Human-Approval-II-Construction">
+ <!-- Glossary. ../../ontology/glossary.md#concept-trait denotes an identified characterisation.
+      ../../ontology/glossary.md#term-qualification denotes a scoped observation. -->
+ <semanticate:acknowledgement id="Pivot-III-Construction-Receipt" inResponseTo="PIVOT-III-Human-Approval-II-Construction">
+  <semanticate:authority>The Human Architect replied “Agreed on all three decisions. Let's go!” Human Approval II covers P1–P3 for IMP-I-023. Q1 separately authorised one focused mounted journey and ordinary checks.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="accepted-integration" revision="f566bc8344427d0b4c86d796ad4a4e15440ae0f0"/>
+ <semanticate:baseline role="reviewed-design" branch="review/pivot-iii" revision="a2e6b69a7ea49576a38c30a0c27f21a9a346f27d"/>
+ <semanticate:baseline role="approval-ii-and-q1" revision="fbc496582b9b2bf885ed8dc911b5817d7de5714f"/>
+ <semanticate:baseline role="baseline-discriminator" revision="727baaca18b4c68f66667552dc55180d0a19f80b"/>
+ <semanticate:baseline role="evaluated-executable" revision="815c774dcf8e9ebec807cea2824cd8da29d170b9"/>
+ <semanticate:baseline role="evidence" revision="3728969045efcf93b7945bc6cbb748b096b86464"/>
+ <semanticate:artifact role="review" revision="3728969045efcf93b7945bc6cbb748b096b86464" path="metamorphosis/verification/pivot-iii/review.md"/>
+ <semanticate:artifact role="Semantex" revision="3728969045efcf93b7945bc6cbb748b096b86464" path="metamorphosis/verification/pivot-iii/presentation.stx"/>
+ <semanticate:artifact role="Algorithmica" revision="3728969045efcf93b7945bc6cbb748b096b86464" path="metamorphosis/verification/pivot-iii/walkthrough.md"/>
+ <semanticate:artifact role="mounted" revision="3728969045efcf93b7945bc6cbb748b096b86464" path="metamorphosis/verification/pivot-iii/evidence/mounted.jsonl"/>
+ <semanticate:artifact role="cardinal" revision="3728969045efcf93b7945bc6cbb748b096b86464" path="metamorphosis/verification/pivot-iii/evidence/cardinal.png"/>
+ <semanticate:artifact role="constrained" revision="3728969045efcf93b7945bc6cbb748b096b86464" path="metamorphosis/verification/pivot-iii/evidence/shelf.png"/>
+ <semanticate:record id="C1">The baseline exposed Claims alone. Both west headings now fit the observed cardinal and shelf layouts. Switching releases the outgoing page and detail, preserving the separate Claims form and applied filter. The Mentions observation and editable opening survived refit. The same journey exposed transient focus loss at 750 px after 865 px still allowed cardinal fit. Immediate eligible focus recovery passed with zero monitored Graph demand on resize.</semanticate:record>
+ <semanticate:record id="C2">The scoped reader returned two distinct equal-expression Traits. Landucci supplied attribution and one additional qualifier. The shared statement appeared once with both artist Subjects. Explicit inspection recovered each actual quotation and separate recording Actor. Claims excluded Traits.</semanticate:record>
+ <semanticate:record id="C3">CARDex independently admitted the invoked Luca Landucci Entity. No automatic Trait inspection or monitored Graph mutation occurred at handoff. Pivot dismissed.</semanticate:record>
+ <semanticate:record id="H1">The six prior local Facta retirements reported 2.69 GiB reclaimed. Recovery refs and experimental status stand. Reused the idle integration checkout and shared dependencies. The fresh disposable specimen and earlier Pivot II session remain protected until safe supersession. No further reclamation.</semanticate:record>
+ <semanticate:record id="Reconciliation">No new normative decision or unresolved deviation identified. The page budget, label split and immediate focus recovery are implementation choices. Q1 excludes further layouts, multiple pages, refusal paths, IME and stress testing. SQLite remains the sole structured store. DW-052 and DW-054 stay open, DW-053 retains its scoped fulfilment and DW-055, DW-057 and DW-066 are unchanged. Recommend separately commissioned Folio recovery only after acceptance and authorised consolidation.</semanticate:record>
+ <semanticate:review-request id="Pivot-III-Human-Approval-III" status="pending">
+  <semanticate:scope>Independently review the executable, evidence and source correspondence on review/pivot-iii. Decide Human Approval III for IMP-I-023 within Q1 scope and separately state any consolidation authority.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
