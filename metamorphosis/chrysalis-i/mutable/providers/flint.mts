@@ -6,6 +6,7 @@
  * [Occurrence](../../../ontology/glossary.md#term-occurrence) — independent mounted edition.
  * [Workspace](../../../ontology/glossary.md#term-workspace-layout) — authoritative route references across providers.
  */
+import { sourceKind } from './source-navigation.mts';
 import type { ParticipantResources } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import type { ApplicationDefinition, ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
@@ -52,7 +53,7 @@ export function flintDefinition(
     key: definition,
     title: 'Flint',
     icon: 'flint',
-    handles: ['document'],
+    handles: ['document', sourceKind],
     suppliesContext: true,
     async start(ctx, input) {
       const resources = typeof documentAccess === 'function' ? documentAccess(ctx) : documentAccess;

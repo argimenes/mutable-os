@@ -14,6 +14,7 @@ import type { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/ht
 import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
 import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
 import { lerStylesheet } from '../ler.mjs';
+import { requestSource, type SourceOffer } from './source-navigation.mts';
 import { mountCardex } from '../cardex.mjs';
 import { mountRelationshipCitation } from '../relationship-citation.mjs';
 import { createKnowledgeService } from '../knowledge.mjs';
@@ -182,7 +183,7 @@ export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabil
     start(context) {
       const port = acquireInstrumentRole(knowledge, context);
       const catalogue = mountCardex(instrumentPanel(context, port.reader.cardexRead ? 985 : 375), {
-        ...port, presentStandoff, standoffRecovery, relationshipRecovery,
+        ...port, followSource: (offer: SourceOffer) => requestSource(context, offer), presentStandoff, standoffRecovery, relationshipRecovery,
         cabinetLabel: presentation?.cabinetLabel?.(),
         editionStandoff: () => editionPorts.standoff.read(context),
         captureClaimPassage: port.claimWriter ? (lifetime: AbortSignal) => {

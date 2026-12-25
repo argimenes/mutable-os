@@ -1297,3 +1297,9 @@ footer {
 .scry-review-actions .scry-coverage:empty { display: none; }
 .scry-passage[data-compact=true] .scry-mentions { flex: none; overflow: visible; }
 .scry-passage[data-compact=true] .scry-mention-rows { max-height: 240px; }
+
+.cardex.library-card .cardex-source-list .cardex-source-link {
+  border: 0; background: transparent; text-decoration: underline; color: #15472f;
+  font-weight: bold; text-align: left; padding-inline: 0;
+}
+.cardex-source-list button + button { margin-inline-start: .5em; }

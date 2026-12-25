@@ -43,7 +43,7 @@ export function presentLibraryCardMasthead(panel, cabinetLabel, lifetime) {
 /** Present a saved source page using only its existing admitted rows. The
  * Documents view deduplicates by exact Document identity and source format
  * within that page. Coverage and counts never claim wider completeness. */
-function renderSourcePage(host, page, tab, index, navigate, refresh) {
+function renderSourcePage(host, page, tab, index, navigate, refresh, follow) {
   const title = tab === 'mentions' ? 'Saved mentions' : 'Documents represented on this page';
   host.replaceChildren(el('h4', '', title));
   if (page.coverage !== 'current') host.append(el('p', '', 'Saved mention coverage is ' + page.coverage + '.'));
@@ -59,6 +59,8 @@ function renderSourcePage(host, page, tab, index, navigate, refresh) {
       item.append(el('strong', '', sourceName), el('small', '', [
         row.blocks.join(', ') + range, row.kind === 'historical' ? 'Codex' : 'Native',
       ].filter(Boolean).join(' · ')));
+      if (follow) item.append(action('Locate mention', () => follow(row, true)),
+        action('Open document', () => follow(row, false)));
       list.append(item);
     }
     if (page.rows.length) host.append(list);
@@ -73,7 +75,8 @@ function renderSourcePage(host, page, tab, index, navigate, refresh) {
     const list = el('ul', 'cardex-source-list');
     for (const { row, count } of documents.values()) {
       const item = el('li');
-      item.append(el('strong', '', row.title ?? row.path),
+      item.append(follow ? action(row.title || row.path, () => follow(row, false), 'cardex-source-link')
+        : el('strong', '', row.title ?? row.path),
         el('small', '', [row.title && row.title !== row.path ? row.path : '',
           row.kind === 'historical' ? 'Codex' : 'Native', count + ' mention(s) on this page'].filter(Boolean).join(' · ')));
       list.append(item);
@@ -93,7 +96,7 @@ function renderSourcePage(host, page, tab, index, navigate, refresh) {
  * A settled page is retained only within that pair's current observation.
  * Returning from another record retains the page number and reacquires it. */
 export function mountLibraryEntityCard(host, {
-  record, reader, lifetime, state, scrollHost, back, edit, mountOverview, mountQueries,
+  record, reader, lifetime, followSource, state, scrollHost, back, edit, mountOverview, mountQueries,
 }) {
   const scope = new AbortController();
   const signal = AbortSignal.any([lifetime, scope.signal]);
@@ -167,7 +170,10 @@ export function mountLibraryEntityCard(host, {
       tabPanel.replaceChildren(el('p', '', 'Loading saved source page…'));
       return;
     }
-    renderSourcePage(tabPanel, sourcePage, active, sourceIndex, loadSourcePage, () => loadSourcePage(sourceIndex));
+    const interest = AbortSignal.any([signal, tabScope.signal, sourceRequest?.signal ?? signal]);
+    renderSourcePage(tabPanel, sourcePage, active, sourceIndex, loadSourcePage, () => loadSourcePage(sourceIndex),
+      followSource && ((row, locate) => followSource({ row, locate, target: record.target,
+        signal: interest })));
   }
 
   /** Load one existing saved-source page through the exact Entity reader.

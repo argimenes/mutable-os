@@ -24,6 +24,7 @@ import {
   type MountedEdition,
   type EditionPresentationServices,
 } from '@metamorphosis/chrysalis-i1/edition';
+import { sourceKind, takeSource, matchesDocument, locationFailure, type SourceOffer } from './source-navigation.mts';
 import { dialog } from '../../host/window-controls.mjs';
 import { action, el, report } from '../ui.mjs';
 import type { FlintWindow } from './flint-window.mts';
@@ -152,7 +153,7 @@ export function createFlintTabs(
 
   /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
   /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
-  async function acquireTab(request: ResourceRequest, scroll: number, requestedSelection: number) {
+  async function acquireTab(request: ResourceRequest, scroll: number, requestedSelection: number, source?: SourceOffer) {
     let client: ResourceClient | undefined;
     let constructing: FlintTab | undefined;
     let priorSelection: FlintTab | undefined;
@@ -162,7 +163,7 @@ export function createFlintTabs(
     layout.hidden = true;
     try {
       client = await resources.acquire({
-        grant: ctx.grant,
+        grant: ctx.grant, negotiation: source?.signal,
         request,
 
         present(lease, ref, element) {
@@ -220,6 +221,12 @@ export function createFlintTabs(
         },
       });
       ctx.signal.throwIfAborted();
+      if (source) {
+        source.signal.throwIfAborted();
+        if (requestedSelection !== selectionRequest) throw Error('A newer tab selection superseded this request.');
+        if (!matchesDocument(client, source.row))
+          throw Error('The opened resource cannot establish the indexed Document identity and format.');
+      }
       reading.append(layout);
       /* <site id="flint.mount-client" contributes="concept:PresentationIndependentAcquisition"/> */
       const acquired = client;
@@ -381,8 +388,26 @@ export function createFlintTabs(
     if (existing) select(existing);
     return !!existing;
   }
+  /** Activate a matching live tab, or negotiate the observed key through
+   * Flint's existing grant. Publishing the new tab can itself retire Pivot.
+   * Only the destination owner resolves selection after that handover. */
+  async function followSavedSource(source: SourceOffer) {
+    const { row, target, locate } = source;
+    const serial = ++selectionRequest;
+    let tab = [...tabs].find(candidate => matchesDocument(candidate.file.client, row));
+    if (!tab) {
+      tab = await performFileWork(() => acquireTab({ key: row.path }, 0, serial, source));
+    } else if (tab !== active) select(tab);
+    if (!tab || active !== tab || serial !== selectionRequest) return;
+    ctx.selectContext();
+    if (!locate) return;
+    const failure = locationFailure(tab.file.client, source);
+    if (failure) throw Error('Document open · location unavailable. ' + failure);
+    tab.view.standoff.navigate({ document: row.document, property: row.property }, target.cabinet);
+  }
   const instance: ApplicationInstance = {
     open: async (request) => {
+      if (request.kind === sourceKind) return followSavedSource(takeSource(request.value));
       await openTab(readResourceOffer(request.value));
     },
     routes: () => [

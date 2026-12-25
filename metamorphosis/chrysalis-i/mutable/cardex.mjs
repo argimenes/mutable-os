@@ -319,7 +319,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
         if (!sameEntityCardTarget(entityCardState, record.target)) entityCardState = newEntityCardState(record.target);
         const lifetime = reader.lifetime ? AbortSignal.any([signal, reader.lifetime]) : signal;
         nexus = mountLibraryEntityCard(detail, {
-          record, reader, lifetime, state: entityCardState, scrollHost: panel,
+          record, reader, lifetime, followSource: service.followSource, state: entityCardState, scrollHost: panel,
           back: returnToCatalogue, edit: editable ? () => renderForm(record) : undefined,
           mountOverview(container, tabLifetime, pages) {
             const overview = mountEntityNexus(container, { reader, entity: record, lifetime: tabLifetime, pages,
