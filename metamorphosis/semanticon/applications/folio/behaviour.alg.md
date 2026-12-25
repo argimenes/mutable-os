@@ -1,6 +1,6 @@
 # Folio · Algorithmica and source correspondence
 
-**IMP-I-024 · A and B submitted.** [Settled integration](../../../verification/pivot-iii/closure.md) at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` supplies the existing owners. [Approved amendments](../../../verification/folio-recovery-i/approval-ii.smp) and [host disposition](../../../verification/folio-recovery-i/host.smp) govern the steps below. [Presentation](presentation.stx) · [Q1 and source pins](../../../verification/folio-recovery-i/review.md).
+**IMP-I-024 · A and B accepted within Q1.** [Settled integration](../../../verification/pivot-iii/closure.md) at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` supplies the existing owners. [Approved amendments](../../../verification/folio-recovery-i/approval-ii.smp) and [host disposition](../../../verification/folio-recovery-i/host.smp) govern the steps below. [Presentation](presentation.stx) · [Q1 and source pins](../../../verification/folio-recovery-i/review.md).
 
 ## A · Open exactly one publication
 
