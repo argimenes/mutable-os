@@ -1,0 +1,2 @@
+{"short":{"x":661.078125,"y":633.28125,"width":80.640625,"height":21,"top":633.28125,"right":741.71875,"bottom":654.28125,"left":661.078125},"headings":[{"x":784.875,"y":601.28125,"width":62.046875,"height":22},{"x":849.921875,"y":601.28125,"width":47.9375,"height":22}]}
+AssertionError [ERR_ASSERTION]: Claims must face west at the passage, independently of the north heading

@@ -22,6 +22,8 @@ const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.jso
 const base = await mkdtemp(join(tmpdir(), 'pivot-i-'));
 const cabinet = join(base, 'Florentine correspondence'), settings = join(base, 'settings');
 const filename = 'Florentine notes.ink';
+// The opt-in placement witness reuses this Cabinet and skips the functional journey.
+const articulation = process.argv.includes('--articulation') ? await import('./articulation.mjs') : undefined;
 const serve = process.argv.includes('--serve');
 const second = 'Workshop letter.ink';
 const passage = 'Leonardo drew a study of the horses at the gate. ' +
@@ -80,8 +82,10 @@ async function prepareCabinet() {
   mark(doc, artist.target, [22,27], [31,34]);
   await doc.save();
   doc.close();
-  const letter = await (await storage()).create(second, {seed:newDocument(crypto.randomUUID(),'For Leonardo in Florence.')});
-  mark(letter, artist.target, [4,12]);
+  const letter = await (await storage()).create(second, {seed:articulation?.letter() ??
+    newDocument(crypto.randomUUID(),'For Leonardo in Florence.')});
+  if (articulation) articulation.markLetter(letter, artist.target);
+  else mark(letter, artist.target, [4,12]);
   await letter.save();
   letter.close();
   // Let the stock owner observe exactly these two fixture files. No rebuild.
@@ -129,6 +133,10 @@ try {
     await page.goto(line.match(/http:\/\/\S+/)[0]);
     const flint = page.locator('.pane').filter({ has:page.locator('.titlebar strong',{hasText:/^Flint$/}) });
 
+    if (articulation) {
+      await articulation.witnessFormation(page, flint, { filename, second, passage, artist });
+      assert.deepEqual(errors, []);
+    } else {
     const requests = [];
     page.on('request', request => {
       if (request.method() === 'POST') requests.push(request.postDataJSON()?.op);
@@ -312,6 +320,7 @@ try {
     assert.deepEqual(await file(),before);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({chrome:browser.version(),selection,binding,counts,errors},null,2));
+    }
   }
 } catch (error) {
   if (page) {
