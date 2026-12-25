@@ -12,6 +12,14 @@ For example, if two adjacent viewports show [0,43) and [43,70) of T, the include
 
 A reference to original physical pages 12–14 needs source identity and separate decisions for nontext extents. An annotation over the text seen there follows the native text under its own tracking rules. The current page break merely partitions a display. Editing can move the words to different pages. Never use a hidden annotation as the display preference. Evaluate ordinary multi-Segment reuse first if the authorial use case arises. [Q43–44](../../../progress/open-questions.md#q43) and [DW-067–070](../../../semantica/deferred.md#dw-067-folio-pagination) remain independent.
 
+## How should a gutter or column be represented?
+
+[Spatial representation disposition](../../../verification/folio-spatial-fidelity-i/corrected-import-authority.smp#Spatial-Representation) · [Measured two-column result](../../../verification/folio-spatial-fidelity-i/corrected-import.md)
+
+A recurring region of empty space is evidence for a reading layout. Explicit source structure, where supported, carries more weight. In this reading, Folio derives column placement from frames. Persisting column membership on a whole TextBlock would give the wrong answer for a passage that starts in the right column and continues in the next page’s left column.
+
+A Standoff Property can associate spatial information with an intended range of text across Blocks. A Block Property can describe presentation of an entire Block. An author may also intend a composition expressed through Block topology. Those intentions need separate evidence. This observation leaves the gutter unannotated and introduces no relation, new Property type, duplicated placement store or decision on authored topology. Detailed source correspondence stays deferred.
+
 ## Glossary
 
 A [scalar gap](../../../ontology/glossary.md#term-text-gap) counts from one Block's start. A [viewport](../../../ontology/glossary.md#term-viewport) shows one current half-open interval. A [Property](../../../ontology/glossary.md#term-property) carries the annotation identity across its Segments.

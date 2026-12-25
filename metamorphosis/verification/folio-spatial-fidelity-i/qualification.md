@@ -2,6 +2,8 @@
 
 **[Q1 authority](../folio-recovery-i/approval-iii-and-fidelity-i.smp#Q1) · [Actual result](review.md).** Retain the original oracle below. P5 now includes the nearest practical word break, a grapheme fallback and live coverage after the prefix insertion. It adds a discriminator for geometry and continuation to the [existing Q1 evidence](https://github.com/argimenes/mutable-os/blob/d75ca93380ee3caa4918a85818f52a0fc8744ab3/metamorphosis/verification/folio-recovery-i/review.md). Reuse Q1 for ordinary refusal, consent, binding, first publication and reopening. No repeat Scry campaign.
 
+[Supplementary Q1a–d](corrected-import-authority.smp#Q1-Corrected-Import) allowed exactly one more actual import of the identical archived bytes. [Both pages and the result](corrected-import.md) complete F1 for this fixture. Preserve the original failure and previous F2 and compatibility observations. No repeat attempt is authorised.
+
 ## Independent example and oracle
 
 Use one disposable two-page born-digital letter. Before import, retain its composing instructions, scalar strings, boxes, order and a rendering of the unedited original. Use 480 × 550 pt pages with a 24 pt heading spanning both columns, a 180 pt left text measure starting at x=36 and a 150 pt right measure at x=294. Include equal-height starts across lanes, two vertically separated left paragraphs, an indented right paragraph, smaller 12 pt text beside 16 pt body type, a bold word and an italic phrase. These are example values only. Measure actual ink, baselines and visual gaps independently of the candidate output. A maximum typesetting width need not equal ink width.
