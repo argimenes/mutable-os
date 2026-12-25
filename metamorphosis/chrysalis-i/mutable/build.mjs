@@ -42,3 +42,8 @@ for (const file of ['index.html', 'style.css'])
   await copyFile(root + 'mutable/' + file, out + file);
 for (const icon of ['flint', 'cardex', 'browse', 'search'])
   await copyFile(root + '../../src/assets/desktop-icons/' + icon + '.png', out + icon + '.png');
+
+// Copy installed PDF.js modules as separate same-origin assets. Ordinary
+// startup and continuous Flint reading load neither the parser nor its worker.
+for (const [file, target] of [['pdf.mjs','folio-pdf.js'],['pdf.worker.mjs','folio-worker.js']])
+  await copyFile(require.resolve('pdfjs-dist/build/' + file), out + target);

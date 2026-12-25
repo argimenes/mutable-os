@@ -20,6 +20,7 @@ import { createIdentificationGateway, localIdentification, writeParticipation } 
 import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition, createRelationshipCitationDefinition } from './providers/instruments.mts';
 import { createPivotDefinition } from './providers/pivot-context.mts';
 import { createContextualScryDefinition, contextualScryKey } from './providers/scry-context.mts';
+import { folioDefinition } from './providers/folio.mjs';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
@@ -76,6 +77,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
       const approvedCaptureEffects = Object.freeze(agentExtensions.flatMap(entry => entry.effect ? [entry.effect] : []));
       return [
         documents,
+        folioDefinition(requireDocumentGateway, shell.host, transport),
         createAgentsGateway(
           agentExtensions.map(extension => extension.provider),
           grant => shell.host.authenticate(grant)?.definition === 'mutable/research-agent@1',

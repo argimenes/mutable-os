@@ -1,0 +1,115 @@
+/** Shared Folio repertoire. Admission concerns the owned composition, never
+ * the filename. The host and the two manifestations read the same identities.
+ * Glossary. [Spread](../../ontology/glossary.md#term-spread) composes two
+ * [Leaves](../../ontology/glossary.md#term-folio-leaf) in this first profile.
+ * A [frame](../../ontology/glossary.md#term-layout-frame) addresses an entire
+ * native Block, from scalar gap zero to its current exclusive end. */
+import { membership, owned, sequence } from './topology.ts';
+
+export const spreadType = 'folio/spread@1';
+export const leafType = 'folio/leaf@1';
+export const sourceType = 'folio/source@1';
+export const figureType = 'folio/figure@1';
+// Provisional import/render ceilings approved in verification/folio-recovery-i/host.smp.
+export const pageLimit = 200;
+export const pixelLimit = 16_000_000;
+export const pdfLimit = 32 * 1024 * 1024;
+export const figureLimit = 64 * 1024 * 1024;
+
+/** Install ordinary composition and leaf providers. Only reconstruction
+ * descendants contribute text. No PDF text or selection is imported twice. */
+export function installFolio(registry) {
+  registry.install({blocks:[spreadType, leafType, sourceType, figureType].map(key => {
+    const composite = key === spreadType || key === leafType;
+    return {
+      key,
+      capabilities:['document.content','visual.surface',...(composite ? ['composition.host','text.composite'] : [])],
+      roles:[...membership(), ...(composite ? [owned('content','document.content','subject')] : [])],
+      ...(composite ? {navigation:sequence('content')} : {}),
+    };
+  })});
+}
+
+/** Supply the continuous host with the actual native children once. A
+ * description remains available there even without a spatial media grant. */
+export function installFolioViews(views) {
+  for (const key of [spreadType, leafType]) views.register(key, port => {
+    const sheet = port.host.ownerDocument.createElement('section');
+    sheet.dataset.folioPart = port.settings().purpose || 'spread';
+    port.host.append(sheet);
+    port.children('content',sheet);
+  });
+  for (const key of [sourceType,figureType]) views.register(key, port => {
+    const caption = port.host.ownerDocument.createElement('small');
+    caption.textContent = key === sourceType ? 'Original PDF · View in Folio' : 'Imported figure · View in Folio';
+    port.host.append(caption);
+  });
+}
+
+function requireProfile(condition) {
+  if (!condition) throw Error('Not a supported Folio Document. Check the Spread, Leaves and source.');
+}
+
+/** Resolve typed placement and page data once at entry. Geometry is in
+ * displayed PDF points, top left. Layout drift is recoverable separately
+ * from malformed structure. A missing PDF file never fails this check. */
+export function readFolioComposition(tree) {
+  const {owner,root,children,type,data} = tree;
+  requireProfile(root === owner && type(root) === 'core/document@1');
+  const direct = children(root);
+  const spread = direct[0];
+  requireProfile(direct.length === 1 && type(spread) === spreadType);
+  const {original, reconstruction, version} = data(spread);
+  const leaves = children(spread);
+  requireProfile(version === 1 && original !== reconstruction && leaves.length === 2 &&
+    [original,reconstruction].every(id => leaves.includes(id) && type(id) === leafType));
+  const sources = children(original);
+  requireProfile(data(original).purpose === 'original' && sources.length === 1 && type(sources[0]) === sourceType);
+  const source = data(sources[0]);
+  const {purpose,pages,domain} = data(reconstruction);
+  requireProfile(purpose === 'reconstruction' && Array.isArray(pages) && pages.length &&
+    pages.length <= pageLimit && source.count === pages.length && source.domain === domain &&
+    typeof source.id === 'string' && source.id && source.mime === 'application/pdf' &&
+    typeof source.path === 'string' && /^[a-f0-9]{64}$/.test(domain));
+  const seen = new Set();
+  for (const page of pages) {
+    requireProfile(page.units === 'pt' && typeof page.id === 'string' && page.id && !seen.has(page.id) &&
+      [page.width,page.height].every(n => Number.isFinite(n) && n > 0) && Array.isArray(page.frames));
+    seen.add(page.id);
+    for (const f of page.frames) {
+      requireProfile(typeof f.id === 'string' && f.id && !seen.has(f.id) && typeof f.block === 'string' &&
+        f.range === 'whole' && [f.x,f.y,f.width,f.height].every(Number.isFinite) && f.width > 0 && f.height > 0);
+      seen.add(f.id);
+    }
+  }
+  return {owner,spread,original,reconstruction,source,pages};
+}
+
+/** Index one selected wire image for the duration of host inspection or
+ * candidate preview. Validated native order is independent of array order. */
+export function wireTree(file) {
+  const blocks = new Map(file.blocks.map(b => [b.id,b]));
+  const byParent = new Map();
+  for (const edge of file.relations.filter(e => e.kind === 'owned').sort((a,b)=>a.order-b.order)) {
+    requireProfile(edge.object.owner === file.owner && edge.role === 'core/content@1');
+    if (!byParent.has(edge.subject)) byParent.set(edge.subject,[]);
+    byParent.get(edge.subject).push(edge.object.id);
+  }
+  return {owner:file.owner,root:file.root,children:id=>byParent.get(id) ?? [],
+    type:id=>blocks.get(id)?.type,data:id=>blocks.get(id)?.data};
+}
+
+/** Reconcile frame membership only at admission or structural change.
+ * A repeated target has no unambiguous whole-Block frame. Never guess which
+ * occurrence to show. The native edition remains reachable for repair. */
+export function inspectFrameCoverage(tree, publication) {
+  const ids = tree.children(publication.reconstruction);
+  const expected = publication.pages.flatMap(page => page.frames.map(f => f.block));
+  const remaining = new Set(ids);
+  const unsafe = new Set();
+  for (const id of expected) {
+    if (!remaining.delete(id) || !['core/text@1',figureType].includes(tree.type(id))) unsafe.add(id);
+  }
+  const outOfOrder = expected.some((id,i)=>id!==ids[i]);
+  return {unsafe, attention:outOfOrder || remaining.size > 0 || unsafe.size > 0};
+}

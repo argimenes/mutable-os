@@ -47,6 +47,7 @@ import {
 import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
+import { installFolioViews } from './folio-profile.mjs';
 import { installContainerView } from './container-html.ts';
 import { installInkRepertoireViews } from './ink-repertoire-html.mts';
 import { installInkRichViews } from './ink-rich-views.mts';
@@ -482,6 +483,7 @@ export function mountEditionOccurrence(
   };
   installFoundationViews(views, context.registry, textOptions);
   installContainerView(views);
+  installFolioViews(views);
   views.register(blockBindingType, port => {
     const address = port.settings();
     const status = port.host.ownerDocument.createElement('p');

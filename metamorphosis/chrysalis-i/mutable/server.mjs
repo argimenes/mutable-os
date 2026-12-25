@@ -64,6 +64,8 @@ const server = http.createServer(async (req, res) => {
     const asset = {
       '/': 'index.html',
       '/app.js': 'app.js',
+      '/folio-pdf.js': 'folio-pdf.js',
+      '/folio-worker.js': 'folio-worker.js',
       '/style.css': 'style.css',
       '/flint.png': 'flint.png',
       '/cardex.png': 'cardex.png',

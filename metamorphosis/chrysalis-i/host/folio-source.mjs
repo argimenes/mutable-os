@@ -1,0 +1,49 @@
+/** Resolve only the original or a named figure of an admitted publication.
+ * The browser supplies the Document binding and resource ID, never an asset path.
+ * Glossary. [Cabinet](../../ontology/glossary.md#concept-cabinet) owns the files.
+ * [Leaf](../../ontology/glossary.md#term-folio-leaf) identifies a reading surface. */
+import path from 'node:path';
+import { parseFile } from '../application/profile.mts';
+import { relativeMediaName, readCheckedLocalSource } from './cabinet-files.mjs';
+import { readFolioComposition, wireTree, figureType, pdfLimit, figureLimit } from '../extensions/folio-profile.mjs';
+
+/** Reject foreign native profiles before generic file acquisition could
+ * convert one into a working image. For media recheck the saved generation
+ * and resolve its own typed dependency under the same live Cabinet grant. */
+export async function readFolioSource(root, request, current) {
+  const key = relativeMediaName(request.key);
+  const stored = await root.disk.read(key);
+  current();
+  if (!stored) throw Error('Publication unavailable');
+  let tree, publication;
+  try {
+    tree = wireTree(parseFile(stored.bytes,'document',{rejectSignedZero:true}));
+    publication = readFolioComposition(tree);
+  } catch {
+    throw Error('Not a supported Folio Document. Use Import PDF for local PDFs.');
+  }
+  if (request.op === 'folio-check') return {owner:publication.owner,token:stored.token};
+  if (request.owner !== publication.owner || request.token !== stored.token)
+    throw Error('Saved publication changed. Reopen to verify the original.');
+  const original = request.asset === publication.source.id;
+  const figure = !original && tree.children(publication.reconstruction).find(id =>
+    tree.type(id) === figureType && id === request.asset);
+  if (!original && !figure) throw Error('Unknown Folio dependency');
+  const asset = original ? publication.source : tree.data(figure);
+  const locator = relativeMediaName(asset.path);
+  const location = await root.folder.resolve(path.posix.join(path.posix.dirname(key),locator));
+  const file = await readCheckedLocalSource(location,{maxBytes:original ? pdfLimit : figureLimit});
+  current();
+  if (file.token !== asset.domain) throw Error('Source file changed');
+  return encodeFolioAsset(file.bytes,asset.mime);
+}
+
+/** Keep the existing JSON envelope. Validate the display type before sending
+ * any bytes. The page renderer receives only a PDF or a raster image. */
+export function encodeFolioAsset(bytes,mime) {
+  const valid = mime === 'application/pdf' ? bytes.subarray(0,1024).includes('%PDF-') :
+    mime === 'image/png' ? bytes.subarray(0,8).toString('hex') === '89504e470d0a1a0a' :
+    mime === 'image/jpeg' && bytes[0] === 255 && bytes[1] === 216;
+  if (!valid) throw Error('Unsupported Folio media');
+  return {mime,base64:bytes.toString('base64')};
+}

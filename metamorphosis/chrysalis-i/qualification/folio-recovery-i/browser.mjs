@@ -11,9 +11,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { createResolver, newDocument } from '../../application/index.mjs';
-import { mediaServices } from '../../media/convert.mjs';
-import { localFolder } from '../../host/folder.mjs';
+import { prepareLetter, lines } from './letter.mjs';
 import { createLocalIdentity } from '../../host/local-identity.mjs';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
 
@@ -35,12 +33,8 @@ try {
   store.deliverAudit();
   store.close();
   identity.close();
-  const storage = await localFolder(cabinet);
-  const seed = newDocument(crypto.randomUUID(), 'An ordinary letter referring to Workshop.pdf');
-  const ordinary = await createResolver({...mediaServices(),storage}).create('Ordinary.ink',{seed});
-  await ordinary.save();
-  ordinary.close();
-  const args = ['--experimental-strip-types','mutable/server.mjs','--cabinet',cabinet];
+  const selected = await prepareLetter(base,cabinet);
+  const args = ['--experimental-strip-types','mutable/server.mjs','--cabinet',cabinet,'--external',selected];
   server = spawn(process.execPath,args,{env:{...process.env,MUTABLE_PORT:'0',MUTABLE_SETTINGS_DIR:settings},stdio:['ignore','pipe','inherit']});
   const [line] = await once(createInterface({input:server.stdout}),'line');
   if (serve) {

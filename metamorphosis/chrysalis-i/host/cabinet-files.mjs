@@ -54,7 +54,7 @@ export async function selectLocalFile(filename) {
  * A matched observation supplies only live eligibility. Otherwise return one
  * buffer, its content token and observation. Refuse indirect/unstable bindings
  * and close the handle before returning. Native binding also excludes hard links. */
-export async function readCheckedLocalSource(filename, { observation, nativeBinding = false } = {}) {
+export async function readCheckedLocalSource(filename, { observation, nativeBinding = false, maxBytes = undefined } = {}) {
   const requested = path.resolve(filename);
   const parent = await fs.realpath(path.dirname(requested));
   const location = path.join(parent, path.basename(requested));
@@ -65,6 +65,10 @@ export async function readCheckedLocalSource(filename, { observation, nativeBind
   try {
     const before = await handle.stat({ bigint: true });
     if (!before.isFile()) throw Error('Select a regular media file');
+    // Folio charges this selected regular file before allocating the buffer.
+    // Unchanged callers keep their own admission policies.
+    if (maxBytes !== undefined && before.size > BigInt(maxBytes))
+      throw Error('Selected file exceeds the permitted size');
     if (nativeBinding && before.nlink !== 1n) throw Error('Ambiguous write binding');
     const observed = bindingObservation(before);
     // Pseudocode: skip content on a metadata match. Check the actual path and

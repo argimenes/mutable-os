@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { readFolioSource } from '../host/folio-source.mjs';
 import { localFolder } from '../host/folder.mjs';
 import {
   digest,
@@ -630,6 +631,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       catch { return { edition: { status: 'unavailable' } }; }
       return corpus.readBlock(store, ref, body.annotated === true, { expectedToken, interval });
     }
+    if (op === 'folio-check' || op === 'folio-source') return readFolioSource(root, body, requireRoute);
     if (op === 'list') return folder.enumerate(key ?? '');
     if (op === 'reveal') {
       if (process.platform !== 'darwin') throw Error('Reveal requires Finder on this host');

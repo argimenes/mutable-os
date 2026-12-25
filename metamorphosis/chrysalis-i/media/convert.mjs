@@ -523,9 +523,11 @@ function recordDateInterpretation(header, report) {
 /** Build a standard headless extension environment. The returned resolver services
  * have no browser, filesystem or knowledge-service dependency. */
 export function mediaServices() {
+  // Shared stock providers keep Folio content available in continuous Flint.
   const registry = createRegistry(),
     commands = commandRegistry();
   installFoundation(registry);
+  installFolio(registry);
   installInkRepertoire(registry);
   installLegacyMediaProviders(registry);
   installCommands(commands);
@@ -628,3 +630,5 @@ function hasTaggedValue(node) {
     (Object.hasOwn(node, '$codexHistoryValue') || Object.values(node).some(hasTaggedValue))
   );
 }
+
+import { installFolio } from '../extensions/folio-profile.mjs';

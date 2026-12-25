@@ -1,0 +1,326 @@
+/** One mounted Folio Spread owns two independent scrollports and the visible
+ * reconstruction subscriptions. Closing a page releases only its own observers.
+ * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) is a
+ * whole-Block placement. [Scalar gaps](../../../ontology/glossary.md#term-text-gap)
+ * are zero based, half-open and local to the current native TextBlock. */
+import { action, el } from '../ui.mjs';
+import { figureType, inspectFrameCoverage, pixelLimit, readFolioComposition } from '../../extensions/folio-profile.mjs';
+
+const graphemes = new Intl.Segmenter(undefined,{granularity:'grapheme'});
+
+/** Resolve a single mounted page selection against the text actually painted.
+ * DOM endpoints count UTF-16 units. Reject partial characters and retain
+ * independent Block addresses even when neighbouring words are identical. */
+function selectedRanges(sheet,selection,reading) {
+  if (!selection.rangeCount || selection.isCollapsed) return [];
+  const range = selection.getRangeAt(0);
+  if (!sheet.contains(range.commonAncestorContainer)) return [];
+  const ranges = [];
+  for (const node of sheet.querySelectorAll('[data-passage]')) {
+    if (!range.intersectsNode(node)) continue;
+    const block = node.dataset.passage;
+    const text = reading.text(block);
+    if (text !== node.textContent) return [];
+    const boundary = (container,offset,edge) => {
+      if (!node.contains(container)) return edge;
+      const prefix = document.createRange();
+      prefix.selectNodeContents(node);
+      prefix.setEnd(container,offset);
+      return prefix.toString().length;
+    };
+    const start = boundary(range.startContainer,range.startOffset,0);
+    const end = boundary(range.endContainer,range.endOffset,text.length);
+    if (start === end) continue;
+    const segments = graphemes.segment(text);
+    for (const gap of [start,end])
+      if (gap !== text.length && segments.containing(gap)?.index !== gap) return [];
+    const scalar = gap => Array.from(text.slice(0,gap)).length;
+    ranges.push({block,frame:node.dataset.frame,start:scalar(start),end:scalar(end)});
+  }
+  return ranges;
+}
+
+/** Build a controller whose stored page number is one-based. Zoom is
+ * local to the Leaf. Relayed moves never call the publisher recursively. */
+function makeLeaf(label, move, scale) {
+  const root = el('section','folio-leaf');
+  root.setAttribute('aria-label',label);
+  const bar = el('div','folio-bar');
+  const desk = el('div','folio-desk');
+  const count = el('span');
+  const previous = action('‹',()=>move(-1));
+  const next = action('›',()=>move(1));
+  previous.setAttribute('aria-label','Previous '+label+' page');
+  next.setAttribute('aria-label','Next '+label+' page');
+  const zoom = el('select');
+  zoom.setAttribute('aria-label',label+' zoom');
+  for (const n of [60,85,100,125,150,200]) zoom.add(new Option(n+'%',String(n),n===100,n===100));
+  zoom.onchange = ()=>scale();
+  bar.append(el('h3','',label),previous,count,next,zoom);
+  root.append(bar,desk);
+  return {root,bar,desk,zoom,previous,next,number:1,update(total) {
+    previous.disabled = this.number <= 1;
+    next.disabled = this.number >= total;
+    count.textContent = this.number+' / '+total;
+  }};
+}
+
+/** Display a checked lease or a read-only import preview. Media reads belong
+ * to the caller's publication only. Late results cannot populate a new page. */
+export function mountFolioSpread(container,reading,link) {
+  const {tree,lease,media} = reading;
+  const book = readFolioComposition(tree);
+  const life = new AbortController();
+  const count = book.pages.length;
+  const spread = el('div','folio-spread');
+  spread.dataset.owner = book.owner;
+  spread.dataset.spread = book.spread;
+  const original = makeLeaf('Original',step=>turn(original,step),paintSource);
+  const copy = makeLeaf('Reconstruction',step=>turn(copy,step),scaleReading);
+  original.root.dataset.leaf = book.original;
+  copy.root.dataset.leaf = book.reconstruction;
+  const warning = el('div','folio-warning');
+  const cue = el('div','folio-cue','Select a passage here. Reselect in Flint to edit or use Scry.');
+  cue.setAttribute('role','status');
+  const sheet = el('article','folio-paper');
+  copy.desk.append(sheet);
+  copy.root.insertBefore(warning,copy.desk);
+  copy.root.append(cue);
+  spread.append(original.root,copy.root);
+  let coverage = inspectFrameCoverage(tree,book);
+  let pageLife;
+  let linked = false;
+  let folded = false;
+  // A single PDF loading task and render belong to this Leaf generation.
+  let loading, render, pdf, sourceLife;
+  let lastScroll = {top:0,left:0};
+
+  function setLink(value) {
+    linked = value && !!pdf && !folded && !coverage.attention;
+    link.disabled = !pdf || folded || coverage.attention;
+    link.setAttribute('aria-pressed',String(linked));
+    link.title = link.disabled ? 'Both Leaves need the same verified page domain.' : 'Follow page steps only';
+  }
+  link.onclick = () => {
+    setLink(!linked);
+    if (linked) {
+      original.number = copy.number;
+      paintSource();
+    }
+  };
+
+  function turn(leaf,step) {
+    const number = leaf.number + step;
+    if (number < 1 || number > count) return;
+    if (linked || leaf === original) {
+      original.number = number;
+      original.desk.scrollTo(0,0);
+      paintSource();
+    }
+    if (linked || leaf === copy) {
+      copy.number = number;
+      copy.desk.scrollTo(0,0);
+      paintReading();
+    }
+  }
+
+  function releaseSource() {
+    sourceLife?.abort();
+    render?.cancel();
+    loading?.destroy().catch(()=>{});
+    loading = render = pdf = undefined;
+    original.desk.replaceChildren();
+    setLink(false);
+  }
+  function unavailable() {
+    releaseSource();
+    original.desk.append(el('p','','Original unavailable. Check the referenced PDF and reopen if it changed.'),
+      action('Retry',loadSource));
+  }
+
+  /** Recreate the PDF.js worker only on first reveal or explicit retry.
+   * Domain verification combines host-checked bytes and actual page count. */
+  async function loadSource() {
+    releaseSource();
+    sourceLife = new AbortController();
+    const {signal} = sourceLife;
+    original.desk.append(el('p','','Reading original…'));
+    try {
+      const [engine,file] = await Promise.all([import('/folio-pdf.js'),media(book.source.id,signal)]);
+      if (signal.aborted) return;
+      engine.GlobalWorkerOptions.workerSrc = '/folio-worker.js';
+      const data = Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0));
+      loading = engine.getDocument({data,isEvalSupported:false,enableXfa:false,maxImageSize:pixelLimit});
+      const ready = await loading.promise;
+      if (signal.aborted) return;
+      if (ready.numPages !== count) throw Error('Page domain mismatch');
+      pdf = ready;
+      setLink(false);
+      await paintSource();
+    } catch {
+      if (!signal.aborted) unavailable();
+    }
+  }
+
+  /** Project only the requested PDF page. The approved pixel ceiling
+   * limits backing-store cost independently of editorial overflow. */
+  async function paintSource() {
+    original.update(count);
+    if (!pdf || folded) return;
+    const current = pdf;
+    const number = original.number;
+    const zoom = Number(original.zoom.value)/100;
+    render?.cancel();
+    try {
+      const page = await current.getPage(number);
+      if (current !== pdf || original.number !== number || Number(original.zoom.value)/100 !== zoom) return;
+      const base = page.getViewport({scale:1});
+      const width = Math.min(550,Math.max(240,original.desk.clientWidth-38))*zoom;
+      const scale = Math.min(width/base.width*devicePixelRatio,Math.sqrt(pixelLimit/(base.width*base.height)));
+      const viewport = page.getViewport({scale});
+      const canvas = el('canvas');
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = width+'px';
+      canvas.setAttribute('aria-label','Original page '+number);
+      const active = render = page.render({canvas,viewport});
+      await active.promise;
+      if (active !== render || current !== pdf || original.number !== number) return;
+      original.desk.replaceChildren(canvas);
+      if (lastScroll) {
+        original.desk.scrollTo(lastScroll.left,lastScroll.top);
+        lastScroll = undefined;
+      }
+      page.cleanup();
+    } catch (error) {
+      if (current === pdf && original.number === number && error.name !== 'RenderingCancelledException') unavailable();
+    }
+  }
+  const fold = action('Fold original',()=>{
+    folded = !folded;
+    spread.classList.toggle('folded',folded);
+    fold.textContent = folded ? 'Reveal original' : 'Fold original';
+    if (folded) {
+      lastScroll = {top:original.desk.scrollTop,left:original.desk.scrollLeft};
+      releaseSource();
+    } else loadSource();
+  });
+  original.bar.append(fold);
+
+  function clearSelection() {
+    delete cue.dataset.capture;
+    cue.textContent = 'Select a passage here. Reselect in Flint to edit or use Scry.';
+  }
+  function captureSelection() {
+    const selection = document.getSelection();
+    if (!selection?.anchorNode || !sheet.contains(selection.anchorNode)) return;
+    const ranges = selectedRanges(sheet,selection,reading);
+    if (!ranges.length) return clearSelection();
+    cue.dataset.capture = JSON.stringify({owner:book.owner,epoch:lease?.epoch,revision:lease?.revision,
+      page:book.pages[copy.number-1].id,ranges});
+    cue.textContent = 'Selected passage · '+selection.toString().slice(0,100)+' · Reselect in Flint to use Scry.';
+  }
+  document.addEventListener('selectionchange',captureSelection,{signal:life.signal});
+  sheet.addEventListener('copy',event=>{
+    if (!selectedRanges(sheet,document.getSelection(),reading).length) event.preventDefault();
+  });
+
+  function scaleReading() {
+    sheet.style.zoom = Number(copy.zoom.value)/100;
+  }
+
+  /** Bind only a visible whole passage. Each edit updates one text node
+   * from its own editor. Native CSS flow keeps downstream content readable
+   * without measuring, repaginating or reading unrelated text. */
+  function placeText(frame,node,signal) {
+    node.dataset.passage = frame.block;
+    node.dataset.frame = frame.id;
+    function refreshText() {
+      const text = reading.text(frame.block);
+      node.textContent = text;
+      node.dataset.end = String(Array.from(text).length);
+    }
+    refreshText();
+    if (!lease) return;
+    const editor = lease.editor({owner:book.owner,id:frame.block});
+    const stop = editor.subscribe(delta=>{
+      if (signal.aborted || !(delta.splice || delta.splices?.length)) return;
+      clearSelection();
+      refreshText();
+    });
+    signal.addEventListener('abort',stop,{once:true});
+  }
+
+  /** Rebuild a page only on navigation or actual topology change. Ordered
+   * frames use page-relative insets and vertical gaps, never absolute overlap.
+   * The page bottom is a minimum. A missing frame cannot hide other text. */
+  function paintReading() {
+    pageLife?.abort();
+    pageLife = new AbortController();
+    const {signal} = pageLife;
+    copy.update(count);
+    clearSelection();
+    sheet.replaceChildren();
+    const page = book.pages[copy.number-1];
+    sheet.dataset.page = page.id;
+    sheet.style.aspectRatio = page.width+' / '+page.height;
+    warning.hidden = !coverage.attention;
+    warning.textContent = coverage.attention ? 'Layout needs attention. Read the full current text in Flint.' : '';
+    let bottom = 0;
+    for (const frame of page.frames) {
+      if (coverage.unsafe.has(frame.block)) continue;
+      const box = el('div','folio-frame');
+      const inset = Math.max(0,Math.min(frame.x,page.width-frame.width));
+      box.style.marginInlineStart = 100*inset/page.width+'%';
+      box.style.marginTop = Math.max(0,frame.y-bottom)*100/page.width+'%';
+      box.style.width = Math.min(100,Math.max(100*frame.width/page.width,Math.min(100,100-100*inset/page.width)))+'%';
+      bottom = frame.y+frame.height;
+      sheet.append(box);
+      if (tree.type(frame.block) === figureType) {
+        const picture = el('img');
+        picture.alt = 'Imported figure';
+        picture.style.width = Math.min(100,frame.width/page.width*100)+'%';
+        box.append(picture);
+        media(frame.block,signal).then(file=>{
+          if (!signal.aborted) picture.src = 'data:'+file.mime+';base64,'+file.base64;
+        }).catch(()=>{ if (!signal.aborted) box.textContent = 'Figure unavailable. See Original.'; });
+      } else {
+        if (frame.heading) box.classList.add('folio-heading');
+        placeText(frame,box,signal);
+      }
+    }
+    if (!page.frames.length) sheet.append(el('p','','No reconstructed content on this page.'));
+    scaleReading();
+  }
+  function reconcileStructure() {
+    if (life.signal.aborted) return;
+    try {
+      readFolioComposition(tree);
+      coverage = inspectFrameCoverage(tree,book);
+      setLink(linked);
+      paintReading();
+    } catch {
+      pageLife?.abort();
+      sheet.replaceChildren();
+      clearSelection();
+      warning.hidden = false;
+      warning.textContent = 'Layout needs attention. Open the current native text in Flint.';
+      setLink(false);
+    }
+  }
+  if (lease) for (const id of [book.owner,book.spread,book.original,book.reconstruction]) {
+    const stop = lease.subscribeStructure({owner:book.owner,id},reconcileStructure);
+    life.signal.addEventListener('abort',stop,{once:true});
+  }
+  paintReading();
+  container.replaceChildren(spread);
+  original.update(count);
+  loadSource();
+  return () => {
+    life.abort();
+    pageLife?.abort();
+    releaseSource();
+    link.onclick = null;
+    spread.remove();
+  };
+}
