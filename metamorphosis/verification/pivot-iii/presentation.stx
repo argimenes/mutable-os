@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#concept-trait describes a characterisation.
+     ../../ontology/glossary.md#term-occurrence identifies the live invocation mount. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:pivot-iii"
+ id="PivotIII" controller="mutable/pivot@1" lifetime="InstrumentInstance">
+ <stx:realises assertion="assertion:StatementAndTraitEpistemicHospitality"/>
+ <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
+ <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
+ <stx:declarations>
+  <d:disposition status="proposed only" decisions="design.md" review="P1 P2 P3"/>
+  <d:algorithm href="walkthrough.md" witness="Q1"/>
+  <d:preserve href="../pivot-ii/presentation.stx" scope="session, native editable opening, tracking, Pin, geometry, four positions, shelf, suspension and navigation" refine="west disclosures only"/>
+ </stx:declarations>
+ <stx:state>
+  <d:fixed name="binding" key="same publication pane owner epoch Block Property handle Segment type qualified Entity"/>
+  <d:local name="west" initial="folded" values="folded claims traits" reset="retirement"/>
+  <d:local name="claimsFilter" preserve="existing unapplied form and applied predicate remain separate within invocation"/>
+  <d:local name="traits" resident="one observed page and optional exact detail only while expanded" key="Cabinet namespace claims id revision"/>
+ </stx:state>
+ <stx:presentation>
+  <d:edge id="west" shelf="second cell" material="one attached Classic paper bar facing the opening, follows existing rise and shelf order">
+   <d:group label="Statements" layout="two adjacent equal-height buttons with dividing rule, compact in narrow widths" height="34 CSS px inside existing borders">
+    <d:button label="Claims" controls="existing Claims region" expanded="west is claims"/>
+    <d:button label="Traits" controls="Traits region" expanded="west is traits"/>
+    <d:interaction activate="pointer Enter Space" disclosure="aria-expanded and aria-controls, visible plus or minus, selected ink and focus ring" closed="open chosen body on first page" active="fold" other="fold old before opening new, keep focus on activated button"/>
+   </d:group>
+   <d:perspective id="traits" label="Traits" expanded="false" scroll="independent">
+    <d:group label="Connected Traits" status="count on this page, more available when supplied" controls="First More Refresh">
+     <d:row order="owner order" identity="short visible ID, extend through collisions, full qualified target available" action="Inspect Trait">
+      <d:lead text="expression preview when distinguishable, otherwise structured roles or Trait with ID"/>
+      <d:roles fields="actual participant and qualifier labels with endpoint status" highlight="here only on exact invoked Entity" omitted="More roles in detail"/>
+     </d:row>
+     <d:detail label="Trait" fields="full qualified identity, revision, supplied expression, actual incidences, recording attribution and evidence" incomplete="Incomplete inspection">
+      <d:action label="Close detail" focus="originating row if still current"/>
+     </d:detail>
+    </d:group>
+    <d:action label="Open this Entity in CARDex" target="invoked Entity only" when="current resolved Entity and admitted handler" intent="mutable/knowledge-entity@1" effect="independent Entity inspection"/>
+    <d:feedback live="polite" states="Reading… | No connected Traits on this page | More available | Changed | Incomplete | Unavailable | Interrupted | Failed" recovery="explicit Refresh or Retry as applicable"/>
+   </d:perspective>
+  </d:edge>
+  <d:keyboard order="session north Claims Traits visible west body east south" escape="focused detail then fold then existing dismissal order" native="do not intercept Text or composition"/>
+  <d:withdraw on="switch or fold" effect="abort departing page and detail, remove their actions and continuation, reset departing scroll only"/>
+  <d:withdraw on="Collapse" effect="fold all five"/>
+  <d:withdraw on="Pivot II retirement" effect="release all interests and invocation-local state"/>
+ </stx:presentation>
+</stx:instrument>
