@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TO-BE Semantex design fragments for disposition only. Existing descriptive d:* convention.
+     Glossary. ../../ontology/glossary.md#term-occurrence is a mounted view.
+     ../../ontology/glossary.md#term-checkpoint is the instance's acknowledged content.
+     ../../ontology/glossary.md#concept-entity identifies the qualified referent. -->
+<d:component id="DocumentInstanceReview" status="illustrative fragments only" xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:folio">
+ <stx:presentation id="DocumentEditorInstance" status="proposed" lifetime="one admitted editor instance">
+  <d:projection name="working state" from="exact issued instance" fields="content, current revision, local dirty checkpoint, available history"/>
+  <d:surface from="one mounted occurrence" owns="selection, scroll, geometry, composing input and temporary previews" observes="eligible deltas from this editor only"/>
+  <d:bar order="Undo, Redo, Save" placement="existing host controls for the active instance">
+   <d:action label="Undo" gate="eligible history in this editor" effect="replay one editor action"/>
+   <d:action label="Redo" gate="eligible history in this editor" effect="reapply one editor action"/>
+   <d:action label="Save" gesture="Mod+s" gate="current active native binding and Save permission" effect="submit explicit captured image, retain subsequent dirty edits"/>
+  </d:bar>
+  <d:interaction keyboard="leave input history and IME with current field" focus="return to eligible invoking occurrence"/>
+  <d:status live="polite" states="saved, saved with incomplete coverage, permission withdrawn, conflicting publication, outcome uncertain, storage refused" recovery="keep working state, verify uncertainty before another replacement"/>
+ </stx:presentation>
+ <stx:presentation id="Flint" status="proposed refinement" lifetime="ApplicationInstance">
+  <d:projection name="tabs" from="admitted clients" label="Document name and local dirty state" selection="current tab focuses its existing client"/>
+  <d:action label="Open" effect="independent saved instance for an independent request"/>
+  <d:surface from="DocumentEditorInstance" gate="current tab" history="route commands to its Document Editor"/>
+  <d:notice when="last writable participation in dirty instance closes" actions="existing close disposition" exclude="independent peers at the same filename"/>
+ </stx:presentation>
+ <stx:presentation id="Folio" status="proposed A handback" lifetime="ApplicationInstance">
+  <d:action label="Open Folio Document" effect="independent verified saved instance"/>
+  <d:action label="Edit in Flint" help="Open the saved Document separately and reselect there" scope="key offer only"/>
+  <d:surface from="DocumentEditorInstance" placement="active stored reconstruction" exclude="PDF and uncommitted import preview">
+   <d:action label="Scry" gate="current single visible native frame and exact complete selection" effect="investigate with eligible reader, keep original in view"/>
+   <d:notice when="investigation only" label="Read only" effect="retain permitted search and details, disable writing and shortcuts"/>
+   <d:notice when="source instance revision changed" label="The passage changed. Select it again." effect="withdraw pending consent for this instance"/>
+  </d:surface>
+ </stx:presentation>
+ <stx:presentation id="Scry" status="proposed shared Link policy" lifetime="one invocation">
+  <d:bar placement="with Link options before direct and reviewed confirmation">
+   <d:Checkbox label="Do not duplicate Links" checked="true" change="invalidate pending confirmation and reclassify direct and reviewed extents"/>
+  </d:bar>
+  <d:notice when="exact duplicate excluded" label="Already linked to this Entity" effect="skip, report separately from the eligible count"/>
+  <d:action label="Link" gate="current exact eligible range, nomination and authoring permission" effect="one native Property in the source editor"/>
+  <d:surface from="current reviewed generation" narrow="stack below query with count visible" preview="off-page excerpt without page turn">
+   <d:selection label="Mention" feedback="checked state, wording, location or exclusion reason"/>
+   <d:action label="Link {count} mentions to {Entity}" gate="nonempty exact checked eligible set, current consent and writer" effect="one action, independent Properties, refuse changed group"/>
+  </d:surface>
+  <d:interaction keyboard="Tab to toggle, Space changes it, no implicit submission or commands during composition" focus="retain current review position" success="announce actual count and manual Save"/>
+ </stx:presentation>
+ <stx:presentation id="AgentPermission" status="illustrative choice only" lifetime="one pending human decision">
+  <d:surface from="trusted request" fields="agent, intended work, Document, instance, destination, scope and duration">
+   <d:Checkbox label="Allow authoring" checked="false"/>
+   <d:Checkbox label="Allow Save" checked="false"/>
+   <d:bar order="Grant selected, Decline" gate="explicit human decision, no preselection"/>
+   <d:action label="Withdraw permission" gate="active human decision" effect="withdraw only the selected scope before the next effect"/>
+   <d:notice when="intervening conflicting publication" label="Replacement requires a separate decision"/>
+  </d:surface>
+  <d:interaction keyboard="Tab follows displayed order, Escape dismisses without a grant" focus="return to requester status" withdrawal="invalidate pending effects in the withdrawn scope"/>
+ </stx:presentation>
+</d:component>

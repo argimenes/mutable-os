@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documentary candidate for human disposition. No register transfer.
+     Glossary. ../../ontology/glossary.md#concept-document identifies the logical Document.
+     ../../ontology/glossary.md#term-epoch identifies a load.
+     ../../ontology/glossary.md#term-binding identifies a conditional file target. -->
+<revision id="DocumentInstantiationAndAuthorialAuthorityI" language="Semantica" version="0.3.1-experimental" baseline="7fb3a735e26c987ca3e74fd6414778ca98600229">
+  <assertion id="IndependentDocumentInstantiation" concerns="concept:DocumentIdentity concept:SharedDocumentSession concept:OwnerQualifiedIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Independent opening of an existing saved native Document.</scope>
+    <when>A caller requests an independent Open even if the same logical Document is already open.</when>
+    <ensures>Retain logical and constituent authored identities from the admitted saved image. Give each independent instance its own working state, self-sufficient Document Editor, native writer authority, Undo and Redo, checkpoint and lifetime. Authorial effects do not propagate by identity alone.</ensures>
+    <ensures>Additional presentations of an explicitly shared instance may follow its state and history with independent occurrence lifetimes. Intentional Echo retains source authority and separate receiver eligibility.</ensures>
+  </assertion>
+  <assertion id="SameAuthorNativePublicationOrder" concerns="concept:DocumentIdentity concept:ConditionalFileBinding concept:CommittedOutcomeIntegrity" bearer="concept:DocumentPersistenceAccess" modality="requirement">
+    <scope>Independently opened instances knowingly operated by the same author at one verified native binding.</scope>
+    <when>Successive eligible explicit Saves establish successful native installations.</when>
+    <ensures>The last successful installation governs the saved image. A known intervening Save by that same author alone cannot veto replacement. Preserve conditional safety, separate writer checkpoints and actual publication order despite delayed delivery.</ensures>
+    <exception>Unknown or competing provenance supplies no overwrite authority. Preserve actual refusals and uncertain-outcome recovery.</exception>
+  </assertion>
+  <assertion id="ConcurrentAgentAuthorialConsent" concerns="concept:ResourceOwnership concept:LifetimeScopedObservation concept:DocumentPersistenceAccess" bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>An AI author acting concurrently with a human author of the Document.</scope>
+    <when>The AI seeks to author or explicitly Save.</when>
+    <ensures>Request permission from the human author. Require applicable current authoring permission at the native authorial effect and applicable current Save permission at the file effect. One explicit commission may grant both independently.</ensures>
+    <exception>Neither permission follows from the other, a source address, an open instance or the human's own authority. A conflicting publication requires its applicable disposition.</exception>
+  </assertion>
+  <assertion id="ScryExactDuplicateDefault" concerns="concept:DocumentSemanticAuthoring concept:OwnerQualifiedIdentity" bearer="concept:DocumentSemanticAuthoring" modality="requirement">
+    <scope>Default Scry authoring policy for Entity Links.</scope>
+    <when>The same qualified Entity is already bound to the identical native extent.</when>
+    <ensures>Skip duplicate creation by default. Mere Standoff overlap does not establish semantic conflict. Preserve existing representational validity and distinct authored identities.</ensures>
+  </assertion>
+</revision>
