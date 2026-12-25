@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Pivot-I-Consolidation-and-Pivot-II-Design" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="design-review"
+ inResponseTo="PIVOT-I-Approval-III-PIVOT-II-Relations-Provenance">
+ <!-- Glossary. ../../ontology/glossary.md#term-qualification describes scoped review.
+      ../../ontology/glossary.md#term-fragment names a rendered line rectangle. -->
+ <semanticate:acknowledgement id="Pivot-I-Consolidated" inResponseTo="C1">
+  <semanticate:authority>Scoped Pivot I Human Approval III and consolidation with accepted native CARDex Source Navigation I.</semanticate:authority>
+  <semanticate:record>IMP-I-020 closed in its two witnessed scopes. IMP-I-021 preserves the accepted native scope. Nineteen ahead and zero behind before documentary closure. Published fast-forward through the reviewed tip. Chrysalis tree b629049e3540e69098387f13957afa1a72d8c670 agrees at articulation executable, submission and integration. No repeated product qualification.</semanticate:record>
+  <semanticate:record>Preserved review/pivot-i and review/pivot-articulation-i, both active specimens, main, Facta and previous evidence. Annotated milestone pivot-i-cardex-source-navigation-i points to accepted integration. No retirement.</semanticate:record>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="previous-integration" revision="3eb2856b81a25552567e031ff8ce686e06df47fe"/>
+ <semanticate:baseline role="functional-executable" revision="003e63f1b632ae41aaa6247eb158e148fc78c709"/>
+ <semanticate:baseline role="functional-evidence" revision="9b9e57954a0575c7bb3da7b105871d8a64089376"/>
+ <semanticate:baseline role="functional-review" revision="ab73bce530578f503fe1d386fe33299d08aa844a"/>
+ <semanticate:baseline role="articulation-executable" revision="7e1da68522b72f0ea63f2491c5c0a81daa6949c1"/>
+ <semanticate:baseline role="articulation-evidence" revision="3338fe272ad18a2759adc9c8ab8a75338be59b63"/>
+ <semanticate:baseline role="articulation-review" revision="f14db354188a97ef32187b58d3b90ff91a45ea08"/>
+ <semanticate:baseline role="authority" revision="0412c591cc7542db4dcde438f852f79120f4d037"/>
+ <semanticate:baseline role="published-semantica-chrysalis-and-design-base" revision="a96e4a727f04fae4949608009b6cfd29c9d124ae"/>
+ <semanticate:artifact role="acceptance" revision="a96e4a727f04fae4949608009b6cfd29c9d124ae" path="metamorphosis/verification/pivot-i/acceptance.md"/>
+ <semanticate:proposal id="Pivot-II-Four-Perspectives" inResponseTo="Q2">
+  <semanticate:outcome>IMP-I-022 proposes four attached panel titles and an editable native opening. Use exact endpoint reads east and distinct saved Documents south. N1 through N4 govern the intended outcome. P1 through P5 remain proposals.</semanticate:outcome>
+  <semanticate:record>Track an adjacent scalar separately from the logical start. Suspend on loss of the known line and avoid guessed reattachment. Explicit CARDex inspection requires a resolved distinct counterpart. Request one bounded private SQLite projection and a Document-only source offer. Preserve DW-052 and DW-053. No new storage or writer.</semanticate:record>
+  <semanticate:record>Codex owns review/pivot-ii at /Users/iianneill/Documents/GitHub/mutable-pivot-ii for isolated design review while preserving the accepted checkout and earlier specimens. Only the tracked illustration is served locally. No dependency installation. Retain through review and check safety at authorised consolidation.</semanticate:record>
+ </semanticate:proposal>
+ <semanticate:artifact role="design" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/design.md"/>
+ <semanticate:artifact role="semantex" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/presentation.stx"/>
+ <semanticate:artifact role="source-correspondence-and-algorithmica" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/walkthrough.md"/>
+ <semanticate:artifact role="proposed-qualification" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/qualification.md"/>
+ <semanticate:artifact role="illustration-only" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/index.html"/>
+ <semanticate:review-request id="Pivot-II-Human-Approval-II" status="pending">
+  <semanticate:scope>Decide P1 through P5 and scoped construction. Separately authorise one mounted journey and one changed-owner check for P4. No product construction or qualification undertaken.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>

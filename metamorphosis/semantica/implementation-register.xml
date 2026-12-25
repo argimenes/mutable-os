@@ -589,4 +589,35 @@
       <ref role="consolidation" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="C1"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-022" readiness="design-pending" acceptedRevision="0412c591cc7542db4dcde438f852f79120f4d037">
+    <governing home="metamorphosis/verification/pivot-i">
+      <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
+      <ref path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="Approved-Normative-Assumptions"/>
+    </governing>
+    <origin revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="P2-Articulation" decision="PIVOT-I-Approval-III-PIVOT-II-Relations-Provenance"/>
+    <related kind="implementation" id="IMP-I-020" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-020"/>
+    <related kind="implementation" id="IMP-I-021" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-021"/>
+    <related kind="deferred" id="DW-052" path="metamorphosis/semantica/deferred.md" fragment="dw-052-pivot-synopsis-and-provenance"/>
+    <related kind="deferred" id="DW-053" path="metamorphosis/semantica/deferred.md" fragment="dw-053-pivot-directional-relations"/>
+    <ref role="proposed-design" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/design.md"/>
+    <ref role="proposed-presentation" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/presentation.stx"/>
+    <ref role="proposed-qualification" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/qualification.md"/>
+    <delta classification="refined">
+      <before>Pivot I protects the whole visible range with Mentions north and Claims west. Saved Mention pages can repeat Documents.</before>
+      <after>Protect the invoked line of a multiline reference and the whole single-line reference. Attach four independent perspective titles. Add directional Relations east and distinct saved Document Provenance south.</after>
+      <disposition>Authorial N1 through N4 govern. Tracking, navigation and the proposed distinct read await P1 through P5 review.</disposition>
+    </delta>
+    <materialisation status="not-started">
+      <scope>Read-first Pivot II proposal. No new contract adopted, construction or qualification.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="approved-meaning" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="Approved-Normative-Assumptions"/>
+      <ref role="design-only" revision="0412c591cc7542db4dcde438f852f79120f4d037" path="metamorphosis/verification/pivot-i/approval-iii-and-pivot-ii.smp" fragment="Q2"/>
+    </authority>
+    <qualification status="not-run">
+      <evidence kind="documentary" revision="2f7b0c74b5a94a976836fb95bac552fb60cdfef9" path="metamorphosis/verification/pivot-ii/walkthrough.md">Comparison at accepted integration and proposed owner changes only. The illustration provides no product evidence.</evidence>
+    </qualification>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
