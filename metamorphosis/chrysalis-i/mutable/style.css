@@ -1264,3 +1264,36 @@ footer {
   .cardex.library-card .card-tabs button[aria-current='true'] { border-color: var(--cardex-forest); }
   .cardex.library-card .cardex-identity-field:nth-child(2) { border-left: 0; padding-left: 0; }
 }
+
+/* Scry IV. Two independent scroll owners keep the final gesture outside
+   the result page. Narrow presentations borrow the existing compact layout. */
+.scry-passage[data-review]:not([data-compact=true]) .scry-workspace {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-rows: minmax(0, 1fr);
+  border: none; padding: 0; flex: 1 1 auto;
+}
+.scry-passage[data-review] .scry-query-heading { grid-template-columns: minmax(0, 1fr); }
+.scry-passage[data-review] :is(.scry-nominee, .scry-context) { font-size: 12px; }
+.scry-passage[data-review] mark { background: #f9e8ad; color: #392e16; font-weight: 600; }
+.scry-passage[data-review] .scry-sharing { margin-block: 2px; }
+.scry-passage[data-review] .scry-mentions { padding-inline-start: 8px; border-inline-start: 1px solid var(--line); }
+.scry-passage[data-review] .scry-original { border: 1px solid var(--line); }
+.scry-passage[data-review] .scry-original .scry-mention { border: 0; }
+.scry-passage[data-review] .scry-results { overflow: auto; overflow-wrap: anywhere; }
+.scry-passage[data-review] .scry-results .scry-candidates { min-height: 86px; }
+.scry-mentions { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: auto; gap: 5px; font-size: 12px; }
+.scry-mentions > * { flex: none; }
+.scry-mentions :is(.scry-actions, label) { align-items: center; }
+.scry-mentions input[type=checkbox] { width: auto; accent-color: #3b674e; margin-inline: 0 5px; }
+.scry-mentions select { max-width: 100%; }
+.scry-mentions :is(button, select) { font-size: 12px; padding: 3px 5px; }
+.scry-mention-rows { flex: 1 0 128px; overflow: auto; }
+.scry-mention { display: grid; grid-template-columns: 1fr auto; gap: 3px; border-top: 1px solid var(--line); padding: 6px; overflow-wrap: anywhere; }
+.scry-mention:has(input:checked) { background: #e4eddf; color: #20362b; }
+.scry-mention small { grid-column: 1 / -1; }
+.scry-mention label { display: flex; }
+.scry-mention button { align-self: center; }
+.scry-context { padding: 6px; background: var(--paper, var(--surface)); }
+.scry-review-actions { align-items: center; overflow-wrap: anywhere; }
+.scry-review-actions .scry-coverage:empty { display: none; }
+.scry-passage[data-compact=true] .scry-mentions { flex: none; overflow: visible; }
+.scry-passage[data-compact=true] .scry-mention-rows { max-height: 240px; }

@@ -138,6 +138,8 @@ export interface BoundEditionPresentation {
   /** Source's acknowledged saved location when its publisher has one. */ savedSource?: EditionOptions['savedReferenceSource'];
 }
 export interface MountedEdition {
+  /** Borrow a mounted local surface for a preview without hoisting or moving focus. */
+  surfaceFor(block: string): TextSurface | undefined;
   /** Switch or retire the optional Drawer owned by this mount. */
   annotationDrawer?: ReturnType<NonNullable<EditionOptions['annotationDrawer']>>;
   /** Contracts offered by this source to independent applications. */
@@ -188,6 +190,24 @@ export interface DrawerEditionSource {
   /** Existing narrow input borrower for eligible Text focus. */
   borrowInput: EditionSource['borrowInput'];
 }
+/** Visit live owned Blocks in authored order, starting at the requested subtree.
+ * Consumers can pause between visits. They own revision checks across any yield.
+ * Reference edges and dependent Editions never lend additional participants. */
+/* <site id="edition.walk-owned-blocks" contributes="concept:DocumentIdentity"/> */
+export function* walkOwnedEditionBlocks(lease: Resource, registry: InstalledVocabulary, root: Ref) {
+  const pending = [root];
+  while (pending.length) {
+    const ref = pending.pop()!;
+    if (ref.owner !== lease.owner) throw Error('Owned Block outside this Document');
+    const key = lease.type(ref);
+    const type = registry.block(key);
+    const roles = type.roles.filter(role => role.kind === 'owned' && role.end === 'subject');
+    yield { ref, key, text: type.capabilities.includes('standoff.text'), parent: roles.length > 0 };
+    for (const role of roles.reverse())
+      for (const child of [...lease.targets(ref, role.name)].reverse()) pending.push(child);
+  }
+}
+
 /** Mount the edition into an application's own scrolling surface and issue its
  * public cooperation contracts. Failed mount and close retire owned scopes. */
 export function mountEditionOccurrence(
@@ -229,15 +249,9 @@ export function mountEditionOccurrence(
   function readLogicalTextTree() {
     if (!viewport) return;
     const text: Ref[] = [], parents: Ref[] = [];
-    const pending = [lease.root];
-    while (pending.length) {
-      const ref = pending.pop()!;
-      const type = context.registry.block(lease.type(ref));
-      if (type.capabilities.includes('standoff.text')) text.push(ref);
-      const roles = type.roles.filter(role => role.kind === 'owned' && role.end === 'subject');
-      if (roles.length) parents.push(ref);
-      for (const role of roles.reverse())
-        for (const child of [...lease.targets(ref, role.name)].reverse()) pending.push(child);
+    for (const block of walkOwnedEditionBlocks(lease, context.registry, lease.root)) {
+      if (block.text) text.push(block.ref);
+      if (block.parent) parents.push(block.ref);
     }
     return { text, parents };
   }
@@ -592,6 +606,7 @@ export function mountEditionOccurrence(
     typography.close();
   }
   return {
+    surfaceFor: block => surfaces.get(block),
     capabilities: editionCapabilities(view),
     annotationDrawer: !context.readOnly && !context.nativeReadOnly ? context.annotationDrawer?.({
       selected: () => selected,

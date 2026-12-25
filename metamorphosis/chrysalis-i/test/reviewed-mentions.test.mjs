@@ -40,7 +40,7 @@ test('last placement, participant grant, expiry and stale revision refuse everyt
   assert.equal(doc.revision, 0);
   assert.deepEqual(doc.semantics.properties(), []);
   const editor = doc.editor(doc.first);
-  assert.equal(editor.dispatch({kind:'undo'}, 0).changed, false);
+  assert.throws(() => editor.dispatch({kind:'undo'}, 0), { code: 'inapplicable' });
   grants.length = 0;
   const receipt = create();
   assert.deepEqual(grants, ['text', 'other']);
@@ -53,5 +53,88 @@ test('last placement, participant grant, expiry and stale revision refuse everyt
   assert.deepEqual(doc.semantics.properties(), []);
   editor.dispatch({kind:'redo'}, 2);
   assert.deepEqual(identities(), ids);
+  await doc.save();
+  doc.close();
+});
+
+import { openMentionReview, hasOverlap, exclusion } from '../mutable/providers/flint-reviewed-mentions.mts';
+import { bulkChoices } from '../mutable/providers/scry-reviewed-mentions.mts';
+import { cabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
+
+/** Borrow a real native editor. A controlled unreadable peer distinguishes
+ * coverage failure from the mere absence of viewport geometry. */
+function reviewFixture(doc, denyOther = false) {
+  const target = cabinetKnowledgeTarget(crypto.randomUUID(), 'entities', crypto.randomUUID());
+  const revision = doc.revision;
+  const work = { walks:0, installs:0 };
+  const source = doc.first;
+  const review = openMentionReview({
+    source, lease:doc, cabinet:target.cabinet, legacyBound:false,
+    passage:{ start:0, end:8, wording:'Leonardo', anchor:8, head:0 },
+    requireSource() { if (doc.revision !== revision) throw Error('Changed source'); },
+    *walk() {
+      work.walks++;
+      yield {ref:source,text:true};
+      yield {ref:{owner:doc.owner,id:denyOther ? 'inaccessible' : 'other'},text:true};
+    },
+    install(entity, ranges, lifetime) {
+      doc.semantics.createRangeProperties({type:'mutable/entity-reference@1',value:entity,ranges},revision,lifetime);
+      work.installs++;
+    },
+  });
+  return { review, target, work };
+}
+const filter = { literal:'Leonardo', sensitive:false, whole:true, scope:0 };
+
+test('501 additional matches across 26 pages remain one complete selection, with stale consent refused', async () => {
+  const doc = await openFixture(() => true, 'Leonardo '.repeat(501));
+  const { review, target, work } = reviewFixture(doc);
+  const signal = new AbortController().signal;
+  const found = await review.find(filter, signal);
+  assert.equal(found.unreadable, 0);
+  assert.equal(found.rows.length, 501);
+  const all = bulkChoices(found,review.original,true,target);
+  assert.equal(all.length,502);
+  assert.equal(all.at(-1).block,'other');
+  assert.equal(work.walks,1);
+  const editor = doc.editor(doc.first);
+  editor.dispatch({kind:'replace',start:0,end:1,text:'X'}, doc.revision);
+  assert.throws(() => review.link(all,target,signal),/Changed source/);
+  assert.equal(work.installs,0);
+  assert.equal(work.walks,1);
+  await doc.save();
+  doc.close();
+});
+
+test('verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through', async () => {
+  const doc = await openFixture(() => true,'Leonardo aaa e\u0301 leonardo Leonardos');
+  const { review, target, work } = reviewFixture(doc,true);
+  const signal = new AbortController().signal;
+  const find = literal => review.find({...filter, literal, whole:false},signal);
+  const split = (await find('e')).rows.find(hit => hit.split);
+  assert.match(exclusion(split,target),/Character/);
+  assert.throws(() => review.link([split],target,signal),/Character/);
+  const overlapping = await find('aa');
+  assert.equal(overlapping.rows.length,2);
+  assert.ok(hasOverlap(overlapping.rows));
+  assert.throws(() => review.link(overlapping.rows,target,signal));
+  const cancelled = new AbortController();
+  cancelled.abort();
+  await assert.rejects(review.find(filter,cancelled.signal), {name:'AbortError'});
+  assert.throws(() => review.link([review.original],target,signal));
+  const found = await review.find(filter,signal);
+  assert.equal(found.unreadable,1);
+  assert.equal(found.rows.length,1);
+  assert.equal(bulkChoices(found,review.original,true,target),undefined);
+  assert.throws(() => review.link([overlapping.rows[0]],target,signal));
+  assert.throws(() => review.link([],target,signal));
+  assert.throws(() => review.link([review.original,review.original],target,signal));
+  review.link(found.rows,target,signal);
+  assert.equal(work.installs,1);
+  assert.equal(doc.semantics.properties().length,1);
+  const closed = reviewFixture(doc);
+  doc.editor(doc.first).dispatch({kind:'replace',start:0,end:0,text:'x'},doc.revision);
+  assert.equal(closed.work.walks,0);
+  await doc.save();
   doc.close();
 });

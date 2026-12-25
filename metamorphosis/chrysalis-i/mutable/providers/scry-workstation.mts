@@ -10,6 +10,7 @@ import type { ScryEdgeMotion, ScryPassage, ScrySource } from './scry-source.mts'
 import { assembleScryRanks, canonicalScryQuery, readScryRankPage, sameRankDemand, type CanonicalFilter, type LinkedGroup, type LiveLinkedTextDemand, type ScryRankAssembly } from './scry-link-text.mts';
 import { SavedLinkedDemand, type SavedEvidenceGroup } from './scry-saved-linked-text.mts';
 import type { installScryInputProvider, ScryMode } from './scry-input.mts';
+import { mountMentionReview } from './scry-reviewed-mentions.mts';
 import { placeScryPanel, type ScryWindowAccess } from './scry-window.mts';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
 import { confirmScryMention, type ScryCreationRequest, type ScryEntityCreator, type ScryRecovery } from './scry-operations.mts';
@@ -158,6 +159,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const link = button('Link', () => {
     if (chosen) return linkTarget(chosen, chosenLabel, intent, recoveryTarget);
   });
+  let mentions: ReturnType<typeof mountMentionReview> | undefined;
+  const reviewOthers = button('Review other mentions', beginMentionReview);
   const create = button('Create', openDraft);
   const directCreate = button('', createDirect);
   directCreate.classList.add('scry-confirm');
@@ -317,7 +320,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   draftButtons.append(closeDraft, submit);
   draft.append(el('strong', '', 'New Entity'), field('Preferred name', name), field('Description (optional)', description), draftButtons);
   paging.append(previous, next, retrySearch);
-  buttons.append(cancel, link, replace);
+  buttons.append(cancel, reviewOthers, link, replace);
   replace.classList.add('scry-confirm');
   const queryHeading = el('div', 'scry-query-heading');
   query.id = 'scry-query-' + crypto.randomUUID();
@@ -339,6 +342,43 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   sourceRegion.append(selectedSource);
   node.append(el('strong', 'scry-heading', 'Entity Linking Window'), sourceRegion, queryRegion,
     comparison, recoveryView, draft, outcome, buttons);
+
+  /** Freeze adjusted Selected Text only on explicit entry. Entity lookup stays
+   * live on the left. Review never inherits a creation or replacement gesture. */
+  /* <site id="scry.enter-mention-review" contributes="assertion:ScryQuerySelectionIndependence assertion:FaithfulReferenceAuthorship"/> */
+  function beginMentionReview() {
+    if (mentions || busy || !chosen || !cabinet || recoveryTarget || !settlement) return;
+    const reviewSource = source.reviewMentions(passage, cabinet);
+    replaceIntent();
+    clearPreview();
+    detailView.hidden = true;
+    selectMode('query');
+    mentions = mountMentionReview({
+      source: reviewSource, signal, wording: passage.wording, target: chosen, label: chosenLabel,
+      changed: replaceIntent,
+      back() {
+        replaceIntent();
+        node.insertBefore(sourceRegion, comparison);
+        node.insertBefore(queryRegion, comparison);
+        mentions?.close();
+        mentions = undefined;
+        renderActions();
+        refit(passage);
+        query.focus();
+      },
+      async confirm(write, count) {
+        if (!chosen || !mentions || !settlement || busy) return;
+        await linkTarget(chosen, chosenLabel, intent, undefined, { write, count });
+      },
+    });
+    results.prepend(sourceRegion, queryRegion, mentions.nominee, mentions.context,
+      el('small', 'scry-sharing', 'Shared text changes in every view. Only owned text is searched.'));
+    comparison.append(mentions.pane);
+    buttons.append(mentions.footer);
+    renderActions();
+    refit(passage);
+    mentions.text.focus();
+  }
 
   /** Update control eligibility from the active invocation and its same-Cabinet recovery.
    * Existing-Entity linking remains available while a detached operation is incomplete. */
@@ -366,6 +406,14 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     next.hidden = !nextCursor;
     paging.hidden = !previousCursor && !nextCursor && retrySearch.hidden;
     node.dataset.drafting = String(!draft.hidden);
+    node.toggleAttribute('data-review', !!mentions);
+    inspector.hidden = sourceControls.hidden = modeControl.hidden = recoveryView.hidden = !!mentions;
+    reviewOthers.hidden = !!mentions || !draft.hidden;
+    reviewOthers.disabled = link.disabled || !!recoveryTarget || !settlement;
+    if (mentions) {
+      create.hidden = directCreate.hidden = link.hidden = replace.hidden = true;
+      link.disabled = replace.disabled = directCreate.disabled = create.disabled = true;
+    } else results.querySelector('.scry-sharing')?.remove();
   }
 
   function nominate(target: KnowledgeTarget | undefined, label = '') {
@@ -374,6 +422,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     detailView.hidden = true;
     chosen = target;
     chosenLabel = label;
+    mentions?.nominate(target, label);
     selectedEntity.hidden = !target;
     selectedEntity.textContent = target ? `Selected Entity · ${label} · ${target.id.slice(-8)}` : '';
     recoveryTarget = undefined;
@@ -797,7 +846,9 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   }
 
   /** Only an explicit eligible confirmation enters the shared exact referent path. */
-  async function linkTarget(target: KnowledgeTarget, label: string, gesture: object, receipt?: typeof recoveryTarget) {
+  async function linkTarget(target: KnowledgeTarget, label: string, gesture: object, receipt?: typeof recoveryTarget,
+    batch?: { write(target: KnowledgeTarget): void; count: number }) {
+    if (!!batch !== !!mentions) return;
     if (busy || signal.aborted) return;
     const captured = passage, observed = settlement;
     busy = true;
@@ -810,10 +861,11 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
           if (!observed?.consistency) throw Error('Entity results changed. Retry search.');
           await checkConsentObservation(observed, target);
         },
-        write: target => source.write(target, captured, signal) });
+        write: batch?.write ?? (target => source.write(target, captured, signal)) });
       if (receipt) recovery.dismissReceipt(receipt);
       if (!signal.aborted) {
-        report(receipt ? 'Entity created and passage linked' : 'Passage linked to ' + label);
+        report(batch ? batch.count + ' mentions linked to ' + label + ' · Save to publish' :
+          receipt ? 'Entity created and passage linked' : 'Passage linked to ' + label);
         access.dismiss(true);
       }
     } catch (error) {

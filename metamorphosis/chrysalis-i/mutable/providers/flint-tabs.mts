@@ -18,7 +18,7 @@ import type {
   ApplicationInstance,
 } from '@metamorphosis/chrysalis-i1/desktop';
 import {
-  mountEditionOccurrence, blockCopyReaderForLease, captureBlockCopy, commitBlockCopy,
+  mountEditionOccurrence, walkOwnedEditionBlocks, blockCopyReaderForLease, captureBlockCopy, commitBlockCopy,
   blockBindingType, isBlockBindingAddress, readCopySourceBlocks,
   type BlockBindingPanelPort,
   type MountedEdition,
@@ -175,6 +175,8 @@ export function createFlintTabs(
             bindTextSurface: (surface, inspection) => {
               const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
                 inspection,
+                walk: root => walkOwnedEditionBlocks(lease, registry, root),
+                surfaceFor: block => mounted.surfaceFor(block),
                 legacyCabinetBound: () => !!client?.blockBindingScope,
               });
               entityLinkInvocations.set(surface.element, invoke);

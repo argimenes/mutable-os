@@ -183,7 +183,8 @@ export function placeScryPanel(source: ScrySource, access: ScryWindowAccess, ui:
     if (next) {
       passage = next;
       clearPreview?.();
-      clearPreview = presented ? source.preview(passage) : undefined;
+      // Review lends highlight ownership to its active row until Back.
+      clearPreview = presented && !ui.node.hasAttribute('data-review') ? source.preview(passage) : undefined;
       demand.update(passage);
     }
     schedulePlacement();

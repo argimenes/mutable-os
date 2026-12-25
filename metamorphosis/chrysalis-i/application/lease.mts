@@ -167,13 +167,8 @@ export function createResidentLease(
    * new target. Header changes check every active target sharing the meaning. An external
    * authorizer can expire the lease or a captured tool even on the last successful grant. */
   /* <site id="lease.admit-standoff-participants" contributes="concept:DocumentSessionAuthority"/> */
-  function dispatchLeasedStandoff(
-    command: SemanticCommand | ReplacementAnnotationCommand,
-    revision: number,
-    revalidate?: () => void,
-  ) {
-    requireLiveLease();
-    return resident.authority.semantics.dispatch(command, revision, (participants) => {
+  function admitSemanticParticipants(revalidate?: () => void) {
+    return (participants: readonly string[]) => {
       requireLiveLease();
       for (const id of participants) {
         const allowed = authorize({ actor, action: 'edit', target: { owner: resident.owner, id } });
@@ -181,7 +176,18 @@ export function createResidentLease(
         if (!allowed) throw refusal('forbidden', 'Semantic editing authority required on ' + id);
       }
       revalidate?.();
-    });
+      requireLiveLease();
+    };
+  }
+
+  /** Submit an ordinary semantic command through the same last-grant check. */
+  function dispatchLeasedStandoff(
+    command: SemanticCommand | ReplacementAnnotationCommand,
+    revision: number,
+    revalidate?: () => void,
+  ) {
+    requireLiveLease();
+    return resident.authority.semantics.dispatch(command, revision, admitSemanticParticipants(revalidate));
   }
 
   // Keep this allow-list independent of the owner writer. A future authority method gains
@@ -244,6 +250,14 @@ export function createResidentLease(
       const detached = structuredClone(query);
       requireLiveLease();
       return resident.authority.semantics.query(block, detached);
+    },
+    createRangeProperties(batch, revision, lifetime) {
+      requireLiveLease();
+      lifetime?.throwIfAborted();
+      const detached = structuredClone(batch);
+      requireLiveLease();
+      return resident.authority.semantics.createRangeProperties(detached, revision,
+        admitSemanticParticipants(() => lifetime?.throwIfAborted()));
     },
     dispatch(command, revision, lifetime) {
       requireLiveLease();

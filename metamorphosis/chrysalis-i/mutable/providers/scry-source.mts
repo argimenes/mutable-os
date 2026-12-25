@@ -82,6 +82,8 @@ export interface ScrySource {
   preview(passage: ScryPassage): () => void;
   /** Read and renew one legal edge without a native edit. */
   adjust(passage: ScryPassage, motion: ScryEdgeMotion): ScryPassage | undefined;
+  /** Explicit review borrows a private exact-source reader, never the owning lease. */
+  reviewMentions(passage: ScryPassage, cabinet: string): import('./flint-reviewed-mentions.mts').MentionReview;
   /** One demand for the current Document's authored reference membership. */
   liveDemand(cabinet: string, lifetime: AbortSignal): LiveLinkedTextDemand;
   /** Withdraw obsolete native authority after an unrelated owner edit. */

@@ -91,6 +91,11 @@ export type ReplacementProperty = Pick<StandoffHeader, 'type' | 'value'> & {
   /** Optional authored metadata, admitted under the ordinary semantic policy. */
   readonly meta?: StandoffHeader['meta'];
 };
+/** Shared meaning for independent, single-segment Properties in one owner edit. */
+export type RangePropertyBatch = ReplacementProperty & {
+  /** Active local Blocks and nonempty half-open scalar intervals in receipt order. */
+  readonly ranges: readonly { readonly block: string; readonly start: number; readonly end: number }[];
+};
 /** New IDs and authored order are assigned by the writer. Restoration has its own admission record. */
 export type SemanticCommand =
   | (Pick<StandoffHeader, 'owner' | 'type' | 'value'> & {
@@ -199,6 +204,12 @@ export interface StandoffAuthority<Scope extends string | null = string> {
   properties(type?: string): readonly StandoffProperty<Scope>[];
   /** Read local matches with their headers, in Property and Segment authored order. */
   query(block: string, query: SegmentQuery): readonly SegmentHit<number, Scope>[];
+  /** Install all placements once after participant admission. Refusal publishes nothing. */
+  createRangeProperties(batch: RangePropertyBatch, revision: number,
+    admitTargets?: (blocks: readonly string[]) => void): Receipt & {
+    /** Independent handles corresponding to the input placements, without prescribing wire order. */
+    readonly properties: readonly number[];
+  };
   /** Commit once against the expected owner revision. An actor adapter may check the complete
    * participant list under the writer guard as its final admission step. Throwing refuses
    * the entire change. The receipt identifies the affected Property. */

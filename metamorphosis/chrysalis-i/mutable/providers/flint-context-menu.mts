@@ -11,6 +11,7 @@ import { prepareCharacterPlacement } from './flint-ink-authoring.mts';
 import { inkBlocks, inkMarks, isInkWebLocator } from '../../extensions/ink-repertoire.mts';
 import { inkChildrenAllowed, inkComposeGrid, inkComposeTabs } from '../../extensions/ink-repertoire-commands.mts';
 import { types } from '../../extensions/foundation.ts';
+import { openMentionReview } from './flint-reviewed-mentions.mts';
 import { editionProperties } from '../../media/vocabulary.mjs';
 import { createInkDrawerProviders, mayAssociateInkNote } from '../annotation-drawer/providers.mts';
 import {
@@ -148,6 +149,9 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
   pane: HTMLElement, show: ShowMenu, presentation: {
     /** Geometry and formatting preview from this mounted occurrence. */
     inspection?: PresentationInspection;
+    /** Edition's logical scope and already mounted preview surface. */
+    walk(root: Ref): ReturnType<typeof import('../../extensions/edition.mts').walkOwnedEditionBlocks>;
+    surfaceFor(block: string): TextSurface | undefined;
     /** Legacy lexical references inherit a Cabinet only from a verified bound client. */
     legacyCabinetBound(): boolean;
   },
@@ -208,6 +212,28 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
                   const moved = adjustScryPassage(surface.editor, passage, motion);
                   if (moved) restorableSelection = { ...input, anchor: moved.anchor, head: moved.head };
                   return moved;
+                },
+                reviewMentions(passage, cabinet) {
+                  requireSource();
+                  return openMentionReview({
+                    lease, source, passage, cabinet, legacyBound: legacyCabinetBound(), requireSource,
+                    walk: presentation.walk,
+                    preview(range) {
+                      const view = source.id === range.block ? surface : presentation.surfaceFor(range.block);
+                      if (view && !view.signal.aborted && isFlintTextVisible(view.element) &&
+                          view.editor.target.owner === lease.owner) return view.preview([range]);
+                    },
+                    install(target, ranges, lifetime) {
+                      requireSource();
+                      admittingMention = true;
+                      try {
+                        const receipt = lease.semantics.createRangeProperties({
+                          type: editionProperties.entityReference, value: { ...target }, ranges,
+                        }, revision, AbortSignal.any([signal, lifetime]));
+                        restorableRevision = receipt.revision;
+                      } finally { admittingMention = false; }
+                    },
+                  });
                 },
                 liveDemand(cabinet, lifetime) {
                   requireSource();

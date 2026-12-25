@@ -340,6 +340,17 @@ export class DocumentWriter<Scope extends string | null = string> {
           this.assertReadable();
           return this.#catalogue.query(block, query);
         },
+        // The complete candidate stays detached until every participant has passed admission.
+        /* <site id="document.commit-independent-ranges" contributes="assertion:StandoffPluralityAndDomainSovereignty concept:DocumentSessionAuthority"/> */
+        createRangeProperties: (batch, revision, admitTargets) =>
+          this.#atRevision(revision, () => {
+            if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');
+            const { edit, properties } = this.#catalogue.prepareRangeProperties(batch);
+            admitTargets?.(Object.freeze([edit.text!.state.ref.id,
+              ...(edit.participants ?? []).map(p => p.state.ref.id)]));
+            this.#installAndPublishEdit(edit, 'semantic');
+            return { revision: this.#revision, changed: true, properties };
+          }),
         dispatch: (command, revision, admitTargets) =>
           this.#atRevision(revision, () => {
             if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');

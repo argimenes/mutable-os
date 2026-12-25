@@ -14,6 +14,7 @@ import type {
   AnnotationType,
   Mark,
   PropertyChange,
+  RangePropertyBatch,
   ReplacementProperty,
   SegmentHit as SDKSegmentHit,
   SegmentPlacement,
@@ -572,6 +573,28 @@ export class StandoffCatalogue {
         anchor: { kind: 'range', start: range.start, end: range.end } }],
     }, 'authoring', this.#host.requireActiveTextBlock, { block, scalarLength: range.scalarLength });
     return { property, edit: plan.prepareOwnerEdit(), changed: true };
+  }
+  /** Stage independent headers for existing text without touching live indexes.
+   * The first segment shares its header handle. Failed reservations may leave ID gaps.
+   * SemanticPlan groups repeated Blocks into one history participant. */
+  /* <site id="standoff.stage-independent-ranges" contributes="assertion:StandoffPluralityAndDomainSovereignty"/> */
+  prepareRangeProperties(batch: RangePropertyBatch) {
+    if (!Array.isArray(batch.ranges) || !batch.ranges.length) throw Error('Missing range placements');
+    const plan = new SemanticPlan();
+    const properties: number[] = [];
+    for (const { block, start, end } of batch.ranges) {
+      if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= end)
+        throw Error('Expected a nonempty scalar range');
+      const id = this.#host.allocateSemanticId();
+      this.#stagePropertyCreation(plan, {
+        id, document: this.document, owner: { kind: 'block', block },
+        type: batch.type, value: batch.value, meta: batch.meta === undefined ? {} : batch.meta,
+        order: this.#nextOrder + properties.length,
+        segments: [{ id, block, order: 0, anchor: { kind: 'range', start, end } }],
+      }, 'authoring', this.#host.requireActiveTextBlock);
+      properties.push(id);
+    }
+    return { properties: Object.freeze(properties), edit: plan.prepareOwnerEdit() };
   }
   /** Prepare one patch for an authored structural assembly. Only the provided
    * staged Block resolver may supply text. Header identities and ranks advance

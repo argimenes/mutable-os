@@ -23,6 +23,7 @@ import type {
   Editor,
   Receipt,
   Ref,
+  RangePropertyBatch,
   ReplacementProperty,
   ReplacementSource,
   RelationshipChange,
@@ -88,6 +89,9 @@ export interface LeasedStandoff
     revision: number,
     lifetime?: AbortSignal,
   ): ReturnType<StandoffAuthority['dispatch']>;
+  /** Create independent local ranges under one revision and every participant's edit grant. */
+  createRangeProperties(batch: RangePropertyBatch, revision: number,
+    lifetime?: AbortSignal): ReturnType<StandoffAuthority['createRangeProperties']>;
   /** Install one revision containing a replacement and its typed range. The lease
    * checks owner, residency and target grant; ordinary refusal leaves both effects absent. */
   replaceAndAnnotate(
