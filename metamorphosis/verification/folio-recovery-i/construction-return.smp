@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-Recovery-I-Construction-Review" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="implementation-review"
+ inResponseTo="FOLIO-Recovery-I-Human-Approval-II-Construction">
+ <!-- Glossary. ../../ontology/glossary.md#term-spread composes identified Leaves.
+      ../../ontology/glossary.md#term-text-gap counts Unicode scalars within one Block. -->
+ <semanticate:acknowledgement id="Folio-Recovery-I-Construction-Receipt" inResponseTo="FOLIO-Recovery-I-Human-Approval-II-Construction">
+  <semanticate:authority>Human Approval II covers IMP-I-024 D1–D9 with D3 automatic reconstruction and D6 tolerant layout. Q1 separately authorises one focused journey after A then B. The Human Architect answered the D9 host question “Approve these scoped operations and provisional limits”.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="accepted-integration" revision="3826dfc1e935c47c8b9bb0caf135391a9b95795c"/>
+ <semanticate:baseline role="reviewed-design" branch="review/folio-recovery-i" revision="11c42dca3309ab83b900598824200c8074ace889"/>
+ <semanticate:baseline role="approval-ii-and-q1" revision="16aca712e78d57dd0ae9594a95c2e4fc0c1fc840"/>
+ <semanticate:artifact role="host-approval" revision="67a9d9f947aed6342608248c6541831b10bb05ae" path="metamorphosis/verification/folio-recovery-i/host.smp"/>
+ <semanticate:baseline role="baseline-discriminator" revision="83dbe103cd08762e698caf546256191ae7156600"/>
+ <semanticate:baseline role="reader-stage-a" revision="379250cf8e2579dfdf1e67e54bcc5f424f8eac21"/>
+ <semanticate:baseline role="evaluated-executable" revision="b452b528c2da1f6c034a2e8bdba3770bb02dd0eb"/>
+ <semanticate:baseline role="evidence" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce"/>
+ <semanticate:artifact role="review" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/verification/folio-recovery-i/review.md"/>
+ <semanticate:artifact role="mounted" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/verification/folio-recovery-i/evidence/mounted.jsonl"/>
+ <semanticate:artifact role="spread" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/verification/folio-recovery-i/evidence/spread.png"/>
+ <semanticate:artifact role="edited" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/verification/folio-recovery-i/evidence/edited.png"/>
+ <semanticate:artifact role="native" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/verification/folio-recovery-i/evidence/Workshop.ink"/>
+ <semanticate:artifact role="original" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/verification/folio-recovery-i/evidence/Folio-bcfe1581-44e0-4087-8e4f-fb61d766286c/original.pdf"/>
+ <semanticate:artifact role="repertoire" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/verification/folio-recovery-i/repertoire.md"/>
+ <semanticate:artifact role="Semantex" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+ <semanticate:artifact role="Algorithmica" revision="5c5de9fde9537e44d0aa576b588b0cb21e52c4ce" path="metamorphosis/semanticon/applications/folio/behaviour.alg.md"/>
+ <semanticate:record id="AB">A recognises native composition and shares one owner with continuous Flint. B imports an explicitly selected local PDF to that profile. The private Node host verifies native and source bindings, isolates the parser job and publishes dependencies through existing Cabinet adoption before the exclusive native Save. Installed PDF.js 5.4.624 and LiteParse 2.21.3, no installation or Core, public SDK or SQLite change.</semanticate:record>
+ <semanticate:record id="Q1">The ordinary PDF-bearing Document was refused. The real PDF produced two page-local bodies and headings, one retained original and no compulsory join approval. Manual Save and Open preserved owner, Spread and Leaves. The second Landucci resolved to [18,26) after a supplementary character. Explicit Flint Scry binding survived correction, Undo, manual Save and cold reopen as p1 and s1. The first occurrence remained unbound. One mounted passage changed with zero observed POSTs during the correction. The original remained readable.</semanticate:record>
+ <semanticate:record id="Limits">The parser normalised mathematical italic x in an earlier run. The authored witness uses a stable Gothic character and preview warns of normalisation. Whole-Block frames preserve the present page-local reading. No single-Block continuation, forced overflow, significant layout failure, admission safety matrix, derived coverage or general extraction guarantee. Review records fixes, costs and limits. B2, C including Threads, M, R and S remain staged.</semanticate:record>
+ <semanticate:record id="H1">Preserved accepted Pivot III and its reported 483 MiB prior retirement, the active specimens, original integration and main. The temporary Folio checkout shares existing dependencies and isolates the live build. Fresh disposable authorial session is available locally. No further retirement.</semanticate:record>
+ <semanticate:review-request id="Folio-Recovery-I-Human-Approval-III" status="pending">
+  <semanticate:scope>Independently review the executable and evidence at review/folio-recovery-i. Decide Human Approval III for IMP-I-024 within Q1 scope and state any consolidation authority separately. No automatic advancement.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
