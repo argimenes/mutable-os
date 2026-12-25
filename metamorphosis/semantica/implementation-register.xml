@@ -634,7 +634,7 @@
       <ref role="approved-review" revision="7b4c7143b85b8babaf9bfee7d2aceb0187c8a05e" path="metamorphosis/verification/pivot-ii/construction-return.smp"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-023" readiness="ready-for-construction" acceptedRevision="fbc496582b9b2bf885ed8dc911b5817d7de5714f">
+  <implementation id="IMP-I-023" readiness="already-satisfied" acceptedRevision="fbc496582b9b2bf885ed8dc911b5817d7de5714f">
     <governing home="metamorphosis/verification/pivot-iii">
       <ref path="metamorphosis/verification/pivot-recovery-assessment-i/acceptance.md" fragment="approved-pivot-meaning"/>
       <ref path="metamorphosis/semanticon/knowledge/facta-and-roles/contract.xml" fragment="StatementAndTraitEpistemicHospitality"/>
@@ -657,12 +657,12 @@
     <delta classification="refined">
       <before>Pivot excludes Traits from Claims. CARDex already reads connected Traits and inspects exact Claim-family records.</before>
       <after>Offer distinct contextual Trait discovery and inspection around the same live Mention. Preserve actual incidence and independent statement identity.</after>
-      <disposition>P1 through P3 approved. The focused mounted result awaits Human Approval III. Preserve the four physical positions and existing Graph authority.</disposition>
+      <disposition>P1 through P3 approved. Human Approval III accepts the focused mounted result only. Preserve the four physical positions and existing Graph authority.</disposition>
     </delta>
-    <materialisation status="submitted" revision="815c774dcf8e9ebec807cea2824cd8da29d170b9">
+    <materialisation status="accepted" revision="815c774dcf8e9ebec807cea2824cd8da29d170b9">
       <scope>Flint Pivot shares west between Claims and Traits. Exact statement inspection and explicit original Entity navigation use existing readers and receiver.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="PIVOT-III-Human-Approval-II" commission="PIVOT-III-Human-Approval-II-Construction"/>
+    <schedule priority="unassigned" state="completed" decision="Human-Approval-III-and-Next-Recovery" commission="PIVOT-III-Approval-III-Folio-Recovery-I"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="fbc496582b9b2bf885ed8dc911b5817d7de5714f" path="metamorphosis/verification/pivot-iii/approval-ii.smp" fragment="PIVOT-III-Human-Approval-II"/>
       <ref role="qualification-authority" revision="fbc496582b9b2bf885ed8dc911b5817d7de5714f" path="metamorphosis/verification/pivot-iii/approval-ii.smp" fragment="Q1"/>
@@ -673,6 +673,9 @@
       <evidence kind="empirical" revision="3728969045efcf93b7945bc6cbb748b096b86464" witnessRevision="815c774dcf8e9ebec807cea2824cd8da29d170b9" path="metamorphosis/verification/pivot-iii/review.md">One mounted Q1 journey through speaker and shared Trait roles, distinct evidence, west switching, shelf refit and original Entity admission in CARDex.</evidence>
       <evidence kind="documentary" revision="1214dfe742c4abb5fb42828da5a70062eb25213d" path="metamorphosis/verification/pivot-iii/walkthrough.md">Caller and owner comparison, proposed mounted Q1 only.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="5deaf03f8de8f2e88ed38a28d8ff736fb1ad6ed2" path="metamorphosis/verification/pivot-iii/approval-iii-and-folio-recovery-i.smp" fragment="A1"/>
+      <ref role="approved-review" revision="bf43907f02baa1befe3d3e36bab3a0c329f85e1a" path="metamorphosis/verification/pivot-iii/construction-return.smp"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>

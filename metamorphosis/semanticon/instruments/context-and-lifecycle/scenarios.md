@@ -24,7 +24,7 @@ I03/I06/I17/I18/I22–I25, E14/E15/E41/E42, P66–P68, I27–30/I40–42/I51–5
 
 Invoke line three while line one contains the true start. Scroll past line three while line four remains. Suspend until the invoked line returns. A self-edge produces one Both row without counterpart inspection. A letter with 31 Mentions can span two Mention pages but contributes one saved Document. An unsaved-only link contributes none. [Witness and limits](../../../verification/pivot-ii/review.md).
 
-## Pivot III · IMP-I-023 implementation review
+## Pivot III · IMP-I-023 accepted correspondence
 
 Invoke Landucci as speaker on two equally worded Traits. One characterises Andrea alone. The other characterises Andrea and Leonardo together and also cites Landucci in a qualifier. Show two identities, two speaker incidences and the additional qualifier. Neither makes Landucci a Subject. Inspect separate excerpts, refit with Mentions still open, switch back to the applied Claims filter, reopen Traits at First and explicitly follow Landucci to CARDex. [Q1 observations and limits](../../../verification/pivot-iii/review.md).
 
