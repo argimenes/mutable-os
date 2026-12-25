@@ -98,6 +98,10 @@ Economic work follows actual registered contributions, active controls, changed 
 
 Capture the exact admitted hit with the Segment. Rebase its surviving scalar on ordered committed splices, recheck the full binding and project the corresponding line from shared geometry. Preserve the range-start cue. If the scalar disappears, protect the whole range where safe or invite re-invocation. Refit the existing four leaves without new Graph reads. Demand directional rows or distinct saved Documents only under the open perspective's own activation. Retire page, detail and navigation interests with their actual scopes. [Caller trace and approved decisions](../../../verification/pivot-ii/walkthrough.md#constructed-correspondence).
 
+## Pivot III · IMP-I-023 implementation review
+
+Keep five named disclosures on four attached edges. On a deliberate west switch, fold the outgoing view, abort its work and discard page, cursor, scroll and detail. Retain the Claims form and applied predicate separately. Read the incoming First page only. Use the scoped connected Traits union and inspect one chosen qualified statement at its observed revision. Mark actual invoked incidences. Refit preserves the active choice without Graph demand. Only the explicit Entity action passes the original qualified target to CARDex. [Caller and lifetime](../../../verification/pivot-iii/walkthrough.md).
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Independent mounted presentation scope and local coordinates.

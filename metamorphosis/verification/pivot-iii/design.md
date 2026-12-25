@@ -1,6 +1,6 @@
 # Pivot III · Traits
 
-**IMP-I-023 · Proposed for Human Approval II** · [Semantex](presentation.stx) · [Algorithmica and witness](walkthrough.md) · [Commission T1–T2](../facta-ii-workspace-reclamation/commission.smp#T1)
+**IMP-I-023 · [P1–P3 approved](approval-ii.smp#Approved-Normative-Assumptions) · [Construction review](review.md)** · [Semantex](presentation.stx) · [Algorithmica and witness](walkthrough.md) · [Commission T1–T2](../facta-ii-workspace-reclamation/commission.smp#T1)
 
 ## The reader’s question
 
@@ -34,13 +34,13 @@ Inspect either row to see its own expression, actual roles, recorded attribution
 
 ## Decisions for approval
 
-| Proposal | Consequence and alternative |
+| Approved decision | Consequence and alternative |
 | --- | --- |
 | **P1 · Share the west title bar.** Two adjacent disclosure buttons, **Claims** then **Traits**, both initially folded, in both cardinal and shelf layouts. Only one west body at a time. | Five names remain visible with at most four bodies. Opening one folds the other, cancels its work and discards its page, scroll position and detail. Preserve the existing Claims form and last applied filter separately for this invocation. Reopen on its first page. Other edges retain their states. A menu would give Claims its full width but hide discovery and add a gesture. A fifth concurrent body would require a new fit decision. |
 | **P2 · Show all actual connections.** One row per exact connected Trait, labelled with the invoked Entity’s real roles. No implicit Subject filter, eager totals or new search. | A subject-only view loses Landucci and characteristic-only matches. Show summary omissions and exact inspection independently. Keep Claims filtering and directional Relations intact. |
 | **P3 · Inspect here, author in CARDex.** Offer **Open this Entity in CARDex** only through the admitted Entity handler for the invoked Entity. | This opens its Entity card. The reader can use Traits there, including New Trait and Connect existing when permitted. It neither selects a Trait nor promises a writable draft. A direct exact Trait launch would require a new receiver contract. Omit that expansion. |
 
-**Semantic delta.** Proposed refinement of [contextual presentation](../../semanticon/instruments/context-and-lifecycle/intent.md#pivot-ii--implementation-review) only. The deliberate west switch is the sole new displacement rule. No geometry-driven switch, stored preference, new draft, hidden subscription or detached Pivot. [DW-054](../../semantica/deferred.md#dw-054-pivot-historical-authoring) stays open for fuller authoring. DW-052 retains totals. DW-053 retains its accepted read scope. DW-055, DW-057 and experimental DW-066 are unchanged. Folio requires separate direction.
+**Semantic delta.** Approved design refinement of [contextual presentation](../../semanticon/instruments/context-and-lifecycle/intent.md#pivot-ii--implementation-review) only. The deliberate west switch is the sole new displacement rule. No geometry-driven switch, stored preference, new draft, hidden subscription or detached Pivot. [DW-054](../../semantica/deferred.md#dw-054-pivot-historical-authoring) stays open for fuller authoring. DW-052 retains totals. DW-053 retains its accepted read scope. DW-055, DW-057 and experimental DW-066 are unchanged. Folio requires separate direction.
 
 ## Glossary
 

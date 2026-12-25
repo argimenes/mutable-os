@@ -441,14 +441,14 @@
   <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="175740a75fda6cb995f6a80da8c037b482433b69" executableSourceSha256="322bbffd4d0484c7e0ffa3f65f60e006a5b96b806d25ab91749e264ef8b19ab8">
     <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="204" followingLine="205" />
   </file>
-  <file path="chrysalis-i/mutable/providers/pivot-context.mts" realisationBlob="8f39bd054669072c8b181a157d5f7c235bce21a7" executableSourceSha256="d62fedf28df5c38e0993fe232080c7b1714a9674b62faeb26ad48911b2e9ec17">
+  <file path="chrysalis-i/mutable/providers/pivot-context.mts" realisationBlob="c61ff0f7b99b3142078e89d0716b0c3c6d06a57e" executableSourceSha256="6da6820a567576cb5addc684082d2cdedd21dc3d9fcd3fd047e0afadee721318">
     <locator ref="anchor:flint.offer-pivot" annotationLine="79" followingLine="80" />
   </file>
   <file path="chrysalis-i/mutable/providers/pivot-fit.mts" realisationBlob="71e5997e80cef3e7937c2eed12bcc5834598f609" executableSourceSha256="bb7fd5b5d52b50f90bed3c56918d85dbb5edfb09419f7d85a6dc8458aeb86f97">
     <locator ref="anchor:pivot.fit-leaves" annotationLine="21" followingLine="22" />
   </file>
-  <file path="chrysalis-i/mutable/providers/pivot-perspectives.mts" realisationBlob="67b676f1c05ef404f4770030a4685b51f217fb74" executableSourceSha256="b82c9ebc204cd4b18da40c7e57f51df8647c13206af7f02962030d9cf9332d3f">
-    <locator ref="anchor:pivot.read-perspectives" annotationLine="31" followingLine="32" />
+  <file path="chrysalis-i/mutable/providers/pivot-perspectives.mts" realisationBlob="c1ed186812e7d42acbd680b1279c71ad9eaad2ed" executableSourceSha256="12a4afca0a8a03159a47c536b7979c87b3e79ae65ddefc50136390dbeb7ac68a">
+    <locator ref="anchor:pivot.read-perspectives" annotationLine="97" followingLine="98" />
   </file>
   <file path="chrysalis-i/mutable/providers/pivot-placement.mts" realisationBlob="5a67d85fbb1f9a3d14153e707da2f0df046ed267" executableSourceSha256="5c9bf6eda463d6e3ab01e9196bb03723b14c3833807b981b96574a33fbc93307">
     <locator ref="anchor:pivot.position-perspectives" annotationLine="27" followingLine="28" />

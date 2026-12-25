@@ -1,0 +1,26 @@
+(node:46812) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46815) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46815) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'cardinal'
+- 'shelf'
+
+    at witnessWest (file:///Users/iianneill/Documents/GitHub/mutable-accepted-integration/metamorphosis/chrysalis-i/qualification/pivot-iii/browser.mjs:223:10)
+    at async file:///Users/iianneill/Documents/GitHub/mutable-accepted-integration/metamorphosis/chrysalis-i/qualification/pivot-iii/browser.mjs:308:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'cardinal',
+  expected: 'shelf',
+  operator: 'strictEqual'
+}
+
+Node.js v22.12.0

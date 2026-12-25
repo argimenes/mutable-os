@@ -7,7 +7,7 @@
  <stx:realises assertion="assertion:ContextMenuInvocationIdentity"/>
  <stx:realises assertion="assertion:DemandAndEffectiveOutcomeEconomy"/>
  <stx:declarations>
-  <d:disposition status="proposed only" decisions="design.md" review="P1 P2 P3"/>
+  <d:disposition status="constructed, awaiting Human Approval III" authority="approval-ii.smp" evidence="review.md" decisions="design.md" review="P1 P2 P3"/>
   <d:algorithm href="walkthrough.md" witness="Q1"/>
   <d:preserve href="../pivot-ii/presentation.stx" scope="session, native editable opening, tracking, Pin, geometry, four positions, shelf, suspension and navigation" refine="west disclosures only"/>
  </stx:declarations>
@@ -23,6 +23,7 @@
     <d:button label="Claims" controls="existing Claims region" expanded="west is claims"/>
     <d:button label="Traits" controls="Traits region" expanded="west is traits"/>
     <d:interaction activate="pointer Enter Space" disclosure="aria-expanded and aria-controls, visible plus or minus, selected ink and focus ring" closed="open chosen body on first page" active="fold" other="fold old before opening new, keep focus on activated button"/>
+    <d:refit focus="retain same mounted control on immediate return if focus fell to the document body and Flint remains active and eligible" demand="none" />
    </d:group>
    <d:perspective id="traits" label="Traits" expanded="false" scroll="independent">
     <d:group label="Connected Traits" status="count on this page, more available when supplied" controls="First More Refresh">

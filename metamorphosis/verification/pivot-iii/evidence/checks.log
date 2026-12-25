@@ -1,0 +1,4 @@
+> check
+> tsc -p tsconfig.json
+> build:mutable
+> node mutable/build.mjs
