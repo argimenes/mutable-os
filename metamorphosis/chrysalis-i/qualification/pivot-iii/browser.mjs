@@ -217,7 +217,7 @@ async function witnessWest(page, flint, flow, pivot, fixture) {
   const pane = await flint.boundingBox();
   await page.mouse.move(grip.x + 8, grip.y + 8);
   await page.mouse.down();
-  await page.mouse.move(grip.x + 8 + 865 - pane.width, grip.y + 8);
+  await page.mouse.move(grip.x + 8 + 750 - pane.width, grip.y + 8);
   await page.mouse.up();
   await settle();
   assert.equal(await pivot.getAttribute('data-formation'), 'shelf');
