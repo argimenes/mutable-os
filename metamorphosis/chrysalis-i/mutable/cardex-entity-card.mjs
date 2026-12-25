@@ -137,6 +137,9 @@ export function mountLibraryEntityCard(host, {
   let overview;
   let sourcePage;
   let sourceRequest;
+  // Keep a settled page's action lifetime until it is replaced. A refresh
+  // can supersede an opening negotiation even within the same tab.
+  let displayedPage;
   let sourceIndex = state.sourcePage;
   signal.addEventListener('abort', () => tabScope?.abort(), { once: true });
 
@@ -170,7 +173,7 @@ export function mountLibraryEntityCard(host, {
       tabPanel.replaceChildren(el('p', '', 'Loading saved source page…'));
       return;
     }
-    const interest = AbortSignal.any([signal, tabScope.signal, sourceRequest?.signal ?? signal]);
+    const interest = AbortSignal.any([signal, tabScope.signal, displayedPage.signal]);
     renderSourcePage(tabPanel, sourcePage, active, sourceIndex, loadSourcePage, () => loadSourcePage(sourceIndex),
       followSource && ((row, locate) => followSource({ row, locate, target: record.target,
         signal: interest })));
@@ -180,6 +183,7 @@ export function mountLibraryEntityCard(host, {
    * If a newer page or unrelated tab supersedes it, the old answer cannot
    * publish. The owner page number is retained only on successful delivery. */
   async function loadSourcePage(index) {
+    displayedPage?.abort();
     sourceRequest?.abort();
     const request = new AbortController();
     sourceRequest = request;
@@ -191,6 +195,7 @@ export function mountLibraryEntityCard(host, {
       if (request.signal.aborted || signal.aborted || !isSource(active)) return;
       if (!sameEntityCardTarget({ target: record.target }, result.record?.target) || !result.savedSources)
         throw Error('Saved source coverage unavailable for this Entity.');
+      displayedPage = request;
       sourcePage = result.savedSources;
       sourceIndex = state.sourcePage = index;
       showSourcePage();

@@ -23,6 +23,11 @@ const offers = new WeakMap<object, SourceOffer>();
 /** Ask the installed handler once. Retire even an unconsumed ticket on failure. */
 export async function requestSource(context: ApplicationContext, offer: SourceOffer) {
   offer.signal.throwIfAborted();
+  if (offer.locate && (offer.row.kind === 'historical' || !offer.row.coordinate)) {
+    const reason = offer.row.kind === 'historical' ? 'This historical row lacks a native range.' :
+      'The saved row does not identify one exact range.';
+    throw Error('Mention location unavailable. ' + reason + ' Choose Open document to continue.');
+  }
   const ticket = {};
   // A tab change can revoke the originating Graph proxy synchronously.
   // Detach only the descriptive fields before the destination publishes.

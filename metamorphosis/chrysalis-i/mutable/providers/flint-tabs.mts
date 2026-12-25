@@ -406,8 +406,12 @@ export function createFlintTabs(
   /* <site id="flint.follow-saved-source" contributes="assertion:SavedEntityCorpusDiscovery"/> */
   async function followSavedSource(source: SourceOffer) {
     const { row, target, locate } = source;
-    const serial = ++selectionRequest;
     let tab = [...tabs].find(candidate => matchesDocument(candidate.file.client, row));
+    if (tab && locate) {
+      const failure = locationFailure(tab.file.client, source);
+      if (failure) throw Error('Mention location unavailable. ' + failure + ' Choose Open document to continue.');
+    }
+    const serial = ++selectionRequest;
     if (!tab) {
       tab = await performFileWork(() => acquireTab({ key: row.path }, 0, serial, source));
     } else if (tab !== active) select(tab);
@@ -417,6 +421,9 @@ export function createFlintTabs(
     const failure = locationFailure(tab.file.client, source);
     if (failure) throw Error('Document open · location unavailable. ' + failure);
     tab.view.standoff.navigate({ document: row.document, property: row.property }, target.cabinet);
+    // Withdraw only an earlier location refusal, leaving unrelated notices intact.
+    const notice = reading.ownerDocument.querySelector('#notice');
+    if (notice?.textContent?.startsWith('Mention location unavailable.')) notice.textContent = '';
   }
   const instance: ApplicationInstance = {
     open: async (request) => {
