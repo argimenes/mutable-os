@@ -231,7 +231,9 @@ async function witness(known,bytes) {
   await page.getByRole('button',{name:'Close Folio',exact:true}).click();
   await app.waitFor({state:'detached'});
   await page.reload();
-  await launch();
+  await page.locator('#launcher button').filter({hasText:'Folio'}).waitFor();
+  await page.locator('.folio-app, .pane .titlebar strong').first().waitFor();
+  if (!await app.count()) await launch();
   await open('Known.ink');
   await status(/Independent page/);
   await checkSlice(1,0,47,prefix+first);
