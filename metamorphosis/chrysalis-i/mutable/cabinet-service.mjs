@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { createFolioImport } from '../host/folio-import.mjs';
 import { readFolioSource } from '../host/folio-source.mjs';
 import { localFolder } from '../host/folder.mjs';
 import {
@@ -104,6 +105,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     sources = new Map(),
     managedCabinets = new Map();
   const scheduler = createNativeIndexScheduler();
+  const folio = createFolioImport(registry,installNativeSource);
 
   /** Supply a single checked native image for Resolver admission, or the
    * metadata match for an already admitted writer. An Explorer selection of
@@ -195,6 +197,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
   function releaseRoot(id) {
     const root = roots.get(id);
     if (!root) return false;
+    folio.retire(root);
     roots.delete(id);
     root.managed.corpus.releaseLinkedInterest();
     root.managed.routes--;
@@ -632,6 +635,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       return corpus.readBlock(store, ref, body.annotated === true, { expectedToken, interval });
     }
     if (op === 'folio-check' || op === 'folio-source') return readFolioSource(root, body, requireRoute);
+    if (op.startsWith('folio-')) return folio.dispatch(root,body,g,requireRoute);
     if (op === 'list') return folder.enumerate(key ?? '');
     if (op === 'reveal') {
       if (process.platform !== 'darwin') throw Error('Reveal requires Finder on this host');

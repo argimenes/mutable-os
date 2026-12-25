@@ -47,6 +47,8 @@ function makeLeaf(label, move, scale) {
   root.setAttribute('aria-label',label);
   const bar = el('div','folio-bar');
   const desk = el('div','folio-desk');
+  desk.tabIndex = 0;
+  desk.setAttribute('aria-label',label+' page');
   const count = el('span');
   const previous = action('‹',()=>move(-1));
   const next = action('›',()=>move(1));
@@ -97,11 +99,12 @@ export function mountFolioSpread(container,reading,link) {
 
   function setLink(value) {
     linked = value && !!pdf && !folded && !coverage.attention;
+    if (link.onclick !== toggleLink) return;
     link.disabled = !pdf || folded || coverage.attention;
     link.setAttribute('aria-pressed',String(linked));
     link.title = link.disabled ? 'Both Leaves need the same verified page domain.' : 'Follow page steps only';
   }
-  link.onclick = () => {
+  const toggleLink = link.onclick = () => {
     setLink(!linked);
     if (linked) {
       original.number = copy.number;
@@ -111,7 +114,7 @@ export function mountFolioSpread(container,reading,link) {
 
   function turn(leaf,step) {
     const number = leaf.number + step;
-    if (number < 1 || number > count) return;
+    if (number < 1 || number > count || (leaf === copy && pageLife?.signal.aborted)) return;
     if (linked || leaf === original) {
       original.number = number;
       original.desk.scrollTo(0,0);
@@ -146,7 +149,8 @@ export function mountFolioSpread(container,reading,link) {
     const {signal} = sourceLife;
     original.desk.append(el('p','','Reading original…'));
     try {
-      const [engine,file] = await Promise.all([import('/folio-pdf.js'),media(book.source.id,signal)]);
+      const pdfModuleUrl = '/folio-pdf.js';
+      const [engine,file] = await Promise.all([import(pdfModuleUrl),media(book.source.id,signal)]);
       if (signal.aborted) return;
       engine.GlobalWorkerOptions.workerSrc = '/folio-worker.js';
       const data = Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0));
@@ -171,6 +175,9 @@ export function mountFolioSpread(container,reading,link) {
     const number = original.number;
     const zoom = Number(original.zoom.value)/100;
     render?.cancel();
+    // Never leave a previous page exposed under the new page number.
+    if (original.desk.querySelector('canvas')?.getAttribute('aria-label') !== 'Original page '+number)
+      original.desk.replaceChildren(el('p','','Reading original…'));
     try {
       const page = await current.getPage(number);
       if (current !== pdf || original.number !== number || Number(original.zoom.value)/100 !== zoom) return;
@@ -213,7 +220,10 @@ export function mountFolioSpread(container,reading,link) {
   }
   function captureSelection() {
     const selection = document.getSelection();
-    if (!selection?.anchorNode || !sheet.contains(selection.anchorNode)) return;
+    if (!selection?.anchorNode || !sheet.contains(selection.anchorNode)) {
+      if (cue.dataset.capture) clearSelection();
+      return;
+    }
     const ranges = selectedRanges(sheet,selection,reading);
     if (!ranges.length) return clearSelection();
     cue.dataset.capture = JSON.stringify({owner:book.owner,epoch:lease?.epoch,revision:lease?.revision,
@@ -273,7 +283,7 @@ export function mountFolioSpread(container,reading,link) {
       const inset = Math.max(0,Math.min(frame.x,page.width-frame.width));
       box.style.marginInlineStart = 100*inset/page.width+'%';
       box.style.marginTop = Math.max(0,frame.y-bottom)*100/page.width+'%';
-      box.style.width = Math.min(100,Math.max(100*frame.width/page.width,Math.min(100,100-100*inset/page.width)))+'%';
+      box.style.width = 100-100*inset/page.width+'%';
       bottom = frame.y+frame.height;
       sheet.append(box);
       if (tree.type(frame.block) === figureType) {
@@ -295,12 +305,17 @@ export function mountFolioSpread(container,reading,link) {
   function reconcileStructure() {
     if (life.signal.aborted) return;
     try {
-      readFolioComposition(tree);
+      const current = readFolioComposition(tree);
+      if (current.spread !== book.spread || current.reconstruction !== book.reconstruction ||
+          current.original !== book.original || current.source.id !== book.source.id)
+        throw Error('The mounted composition was replaced');
       coverage = inspectFrameCoverage(tree,book);
       setLink(linked);
       paintReading();
     } catch {
       pageLife?.abort();
+      coverage = {attention:true,unsafe:new Set()};
+      copy.previous.disabled = copy.next.disabled = true;
       sheet.replaceChildren();
       clearSelection();
       warning.hidden = false;
@@ -320,7 +335,7 @@ export function mountFolioSpread(container,reading,link) {
     life.abort();
     pageLife?.abort();
     releaseSource();
-    link.onclick = null;
+    if (link.onclick === toggleLink) link.onclick = null;
     spread.remove();
   };
 }

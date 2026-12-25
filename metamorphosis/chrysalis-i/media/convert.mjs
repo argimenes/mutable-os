@@ -7,6 +7,7 @@
  * [Text gap](../../ontology/glossary.md#term-text-gap) — boundary between Unicode scalars in one Block.
  * [Segment](../../ontology/glossary.md#term-segment) — the native half-open range or point produced here.
  */
+import { installFolio } from '../extensions/folio-profile.mjs';
 import { createRegistry } from '../index.ts';
 import { installBlockBinding } from '../extensions/block-binding.mts';
 import { composite, installTopology } from '../extensions/topology.ts';
@@ -630,5 +631,3 @@ function hasTaggedValue(node) {
     (Object.hasOwn(node, '$codexHistoryValue') || Object.values(node).some(hasTaggedValue))
   );
 }
-
-import { installFolio } from '../extensions/folio-profile.mjs';

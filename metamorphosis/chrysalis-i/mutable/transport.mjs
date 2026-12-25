@@ -83,6 +83,8 @@ export async function connectDesktop() {
         throw Object.assign(Error('Folder replacement acknowledgement unavailable', { cause }), {
           code: 'uncertain',
         });
+      if (op === 'folio-publish' && response?.status !== 403)
+        throw Object.assign(Error('Publication acknowledgement lost. Verify before retrying.'), {code:'uncertain'});
       if (op === 'save-as' && response?.status !== 403)
         throw Object.assign(Error('Save As acknowledgement unavailable. Verify the destination before retrying.', { cause }),
           { code: 'uncertain' });

@@ -12,7 +12,7 @@ import { newDocument, makeBlock, relation } from '../../application/index.mjs';
 export const lines = [
   ['Florence, 12 May 1476','Landucci left a list of colours on the table.',
     'We paused beside the easel to read the letter.','At the far end of the workshop'],
-  ['A visit to the workshop','On leaf 𝑥 I heard Landucci describe the painters.',
+  ['A visit to the workshop','On leaf 𐌰 I heard Landucci describe the painters.',
     'Andrea worked with great care.','I wrote the two accounts on separate leaves.']
 ];
 
@@ -28,7 +28,17 @@ export async function prepareLetter(base,cabinet) {
     pdf.font(process.env.FOLIO_FONT || '/System/Library/Fonts/Supplemental/STIXGeneral.otf');
     const items = page.map((text,index)=>{
       const y = [62,132,184,234][index];
-      pdf.fontSize(index ? 17 : 26).text(text,36,y,{lineBreak:false});
+      pdf.fontSize(index ? 17 : 26);
+      if (text.includes('𐌰')) {
+        // Use a stable Gothic letter. Mathematical italic x loses its
+        // supplementary-plane distinction in compatibility normalisation.
+        const [prefix,suffix] = text.split('𐌰');
+        pdf.text(prefix,36,y,{continued:true,lineBreak:false});
+        pdf.font('/System/Library/Fonts/Supplemental/NotoSansGothic-Regular.ttf')
+          .text('𐌰',{continued:true,lineBreak:false});
+        pdf.font(process.env.FOLIO_FONT || '/System/Library/Fonts/Supplemental/STIXGeneral.otf')
+          .text(suffix,{lineBreak:false});
+      } else pdf.text(text,36,y,{lineBreak:false});
       return {text,heading:index===0,box:{x:36,y,width:408,height:index?22:34}};
     });
     return {width:480,height:550,items};

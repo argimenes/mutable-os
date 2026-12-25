@@ -69,7 +69,7 @@ export function readFolioComposition(tree) {
   const {purpose,pages,domain} = data(reconstruction);
   requireProfile(purpose === 'reconstruction' && Array.isArray(pages) && pages.length &&
     pages.length <= pageLimit && source.count === pages.length && source.domain === domain &&
-    typeof source.id === 'string' && source.id && source.mime === 'application/pdf' &&
+    source.id === sources[0] && source.mime === 'application/pdf' &&
     typeof source.path === 'string' && /^[a-f0-9]{64}$/.test(domain));
   const seen = new Set();
   for (const page of pages) {
@@ -89,6 +89,7 @@ export function readFolioComposition(tree) {
  * candidate preview. Validated native order is independent of array order. */
 export function wireTree(file) {
   const blocks = new Map(file.blocks.map(b => [b.id,b]));
+  requireProfile(blocks.size === file.blocks.length);
   const byParent = new Map();
   for (const edge of file.relations.filter(e => e.kind === 'owned').sort((a,b)=>a.order-b.order)) {
     requireProfile(edge.object.owner === file.owner && edge.role === 'core/content@1');

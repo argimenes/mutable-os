@@ -3,6 +3,7 @@
  * Glossary. [Cabinet](../../ontology/glossary.md#concept-cabinet) owns the files.
  * [Leaf](../../ontology/glossary.md#term-folio-leaf) identifies a reading surface. */
 import path from 'node:path';
+import { requireVerifiedBinding } from './cabinet-adoption.mjs';
 import { parseFile } from '../application/profile.mts';
 import { relativeMediaName, readCheckedLocalSource } from './cabinet-files.mjs';
 import { readFolioComposition, wireTree, figureType, pdfLimit, figureLimit } from '../extensions/folio-profile.mjs';
@@ -12,6 +13,8 @@ import { readFolioComposition, wireTree, figureType, pdfLimit, figureLimit } fro
  * and resolve its own typed dependency under the same live Cabinet grant. */
 export async function readFolioSource(root, request, current) {
   const key = relativeMediaName(request.key);
+  await requireVerifiedBinding(root.folder,key);
+  await root.folder.resolve(key,true);
   const stored = await root.disk.read(key);
   current();
   if (!stored) throw Error('Publication unavailable');
@@ -30,6 +33,8 @@ export async function readFolioSource(root, request, current) {
     tree.type(id) === figureType && id === request.asset);
   if (!original && !figure) throw Error('Unknown Folio dependency');
   const asset = original ? publication.source : tree.data(figure);
+  if (!original && !['image/png','image/jpeg'].includes(asset.mime))
+    throw Error('Unsupported figure format');
   const locator = relativeMediaName(asset.path);
   const location = await root.folder.resolve(path.posix.join(path.posix.dirname(key),locator));
   const file = await readCheckedLocalSource(location,{maxBytes:original ? pdfLimit : figureLimit});
@@ -40,10 +45,16 @@ export async function readFolioSource(root, request, current) {
 
 /** Keep the existing JSON envelope. Validate the display type before sending
  * any bytes. The page renderer receives only a PDF or a raster image. */
-export function encodeFolioAsset(bytes,mime) {
+export function verifyFolioMedia(bytes,mime) {
   const valid = mime === 'application/pdf' ? bytes.subarray(0,1024).includes('%PDF-') :
     mime === 'image/png' ? bytes.subarray(0,8).toString('hex') === '89504e470d0a1a0a' :
     mime === 'image/jpeg' && bytes[0] === 255 && bytes[1] === 216;
   if (!valid) throw Error('Unsupported Folio media');
+}
+
+/** The same-origin JSON transport needs one base64 conversion on delivery.
+ * Source admission itself never allocates a second encoded PDF. */
+export function encodeFolioAsset(bytes,mime) {
+  verifyFolioMedia(bytes,mime);
   return {mime,base64:bytes.toString('base64')};
 }
