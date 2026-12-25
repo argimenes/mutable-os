@@ -2,6 +2,8 @@
 
 **IMP-I-024 · A and B submitted.** [Settled integration](../../../verification/pivot-iii/closure.md) at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` supplies the existing owners. [Approved amendments](../../../verification/folio-recovery-i/approval-ii.smp) and [host disposition](../../../verification/folio-recovery-i/host.smp) govern the steps below. [Presentation](presentation.stx) · [Q1 and source pins](../../../verification/folio-recovery-i/review.md).
 
+**Follow-on design only.** The [historical reconstruction](../../../verification/folio-spatial-fidelity-i/history.alg.md), [range reader](../../../verification/folio-spatial-fidelity-i/viewports.alg.md) and [current comparison](../../../verification/folio-spatial-fidelity-i/comparison.md) motivate [the proposed fidelity algorithm](spatial-fidelity.alg.md). The A/B caller below remains the submitted implementation. Whole-Block coverage is provisional. No source-run archive or automatic pagination follows.
+
 ## A · Open exactly one publication
 
 1. **Choose.** Register the [Folio definition and Window](../../../chrysalis-i/mutable/providers/folio.mjs) at [Desktop composition](../../../chrysalis-i/mutable/app.mjs#L62-L108). Keep Flint’s startup and generic Document handler. Folio presents two actions. Open lists candidate files in a chosen Cabinet folder. A hint or filename never admits the file. No Cabinet means request selection through the existing Cabinet Application. Capture the live Application grant, activation and one negotiation lifetime. Cancel on replacement.

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Historical observations only. H1–H4 in history.alg.md, H5–H8 in viewports.alg.md. Bearers describe responsibilities by analogy to current concepts.
+     Glossary. ../../ontology/glossary.md#term-layout-frame places a native interval.
+     ../../ontology/glossary.md#term-text-gap counts Block-local Unicode scalars.
+     ../../ontology/glossary.md#term-source-run identifies an observed item. -->
+<revision id="FolioHistoricalReconstruction" language="Semantica" version="0.3.1-experimental" baseline="0638e3e20d3d0059bd2e7da9347b388e75ccf68d">
+  <assertion id="FolioObservedMembership" concerns="concept:ConservationOfIdentity concept:SemanticNonEntailment" bearer="concept:DocumentIdentity" modality="observation">
+    <scope>H1 · I and the later generic builder, one extraction page.</scope>
+    <when>Parser blocks claim indices and leave some items unassigned.</when>
+    <ensures>The first claim wins. A unique containing table can recover an item. Ambiguous ink retains a separate group. Group membership and original ordinal survive geometric sorting in the intermediate evidence.</ensures>
+    <exception>An invalid index aborts. A recovered member establishes neither a verified cell nor reading accuracy.</exception>
+  </assertion>
+  <assertion id="FolioObservedChunks" concerns="concept:ConservationOfSemanticGranularity concept:SemanticNonEntailment" bearer="concept:DocumentIdentity" modality="observation">
+    <scope>H2 · Page-local folded groups.</scope>
+    <when>Adjacent prose passes the alignment, vertical step, size and punctuation decisions.</when>
+    <ensures>Combine the memberships and parser readings before top-relative line grouping. Split the resulting lines again on large vertical or heading size changes. Each chunk supplies a distinct native child.</ensures>
+    <exception>A line, parser group and paragraph can have three different extents. No cross-page proof follows.</exception>
+  </assertion>
+  <assertion id="FolioObservedScalarOrigins" concerns="concept:ConservationOfIdentity concept:ConservationOfSemanticGranularity" bearer="concept:DocumentSemanticAuthoring" modality="observation">
+    <scope>H3 · I, at import, for one canonical text child.</scope>
+    <when>Trimming, expansion, normalisation, dehyphenation and separation change the emitted scalar stream.</when>
+    <ensures>Emitted scalars are covered once by half-open item spans and synthetic spaces. A nonempty item span has a matching inclusive native source-run keyed by page and item. Style Properties have distinct identities.</ensures>
+    <exception>Whitespace added by composition owns no source box. The snapshot cannot assert a live glyph correspondence after editing.</exception>
+  </assertion>
+  <assertion id="FolioObservedFrame" concerns="concept:OccurrencePresentation concept:SemanticNonEntailment" bearer="concept:OccurrencePresentation" modality="observation">
+    <scope>H4 · I page children.</scope>
+    <when>A text chunk has one or more measured lines.</when>
+    <ensures>The frame encloses its ink. Typography, leading, alignment and classification affect display. Presentation and surviving source-run lookup read different records.</ensures>
+    <exception>Overlapping boxes, font substitution and table text are possible. Geometry cannot establish a semantic relation.</exception>
+  </assertion>
+  <assertion id="FolioReviewedContinuation" concerns="concept:ConservationOfIdentity concept:DocumentIdentity" bearer="concept:DocumentIdentity" modality="observation">
+    <scope>H5 · II hash-checked BERT edition.</scope>
+    <when>A reviewed split or join reuses a surviving text identity.</when>
+    <ensures>The later slice starts at the previous exclusive end. New styles shift by that start and the final slice consumes the remainder. One child can occur twice on a page or across pages.</ensures>
+    <exception>The reviewed repair and caption linkage do not apply to an unseen publication. The earlier evidence is no longer a live item map.</exception>
+  </assertion>
+  <assertion id="FolioObservedBands" concerns="concept:OccurrencePresentation concept:ConservationOfIdentity" bearer="concept:OccurrencePresentation" modality="observation">
+    <scope>H6 · II composition Leaf and III reuse.</scope>
+    <when>The selected publication supplies a page of placements.</when>
+    <ensures>Crossing the midpoint separates bands. Lane gaps and minimum heights allow local growth. Resolve native children by identity and paint only intersecting style runs.</ensures>
+    <exception>The fixed half tracks cannot express arbitrary columns. Visual order need not coincide with logical order.</exception>
+  </assertion>
+  <assertion id="FolioObservedViewport" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="observation">
+    <scope>H7 · III, one mounted occurrence.</scope>
+    <when>An edit, selection or visible decoration meets a preferred break.</when>
+    <ensures>Resolve current grapheme-safe cuts and translate complete displayed selections to native scalar gaps. Merge touching slices of the same content only. Clip decoration geometry to each occurrence.</ensures>
+    <exception>A preferred cut can drift. Missing placements remain reachable in continuous reading. A sheet-local selection confers no cross-sheet capture.</exception>
+  </assertion>
+  <assertion id="FolioObservedPublication" concerns="concept:DocumentIdentity concept:SemanticNonEntailment" bearer="concept:DocumentPersistenceAccess" modality="observation">
+    <scope>H8 · III fixture and desktop paths.</scope>
+    <when>The builder either inherits reviewed II data or parses new page-local material.</when>
+    <ensures>Reviewed frames can survive reuse. The generic path preserves printed hyphens, places whole children, retains styles and page descriptors and drops temporary source runs.</ensures>
+    <exception>The generic output does not carry the complete I provenance map. A mapping count describes intermediate work.</exception>
+  </assertion>
+</revision>

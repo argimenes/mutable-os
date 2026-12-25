@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="778" viewBox="0 0 1220 778" role="img" aria-labelledby="title desc">
+<title id="title">Folio · Three distinct kinds of evidence</title>
+<desc id="desc">The BERT publication has two ranges of one native Block on successive pages. Workshop page two lost the observed vertical gaps in A/B. The proposed flow preserves distinct paragraph boxes and supports one logical passage across placements.</desc>
+<!-- Glossary. ../../ontology/glossary.md#term-layout-frame places a native slice.
+     ../../ontology/glossary.md#term-text-gap counts scalars from the beginning of a Block. -->
+<style>
+text{font-family:Arial,sans-serif;font-size:16px;fill:#283939}
+.big{font-family:Georgia,serif;font-size:32px;font-weight:bold}
+.head{font-weight:bold;font-size:20px}
+.tag{font-size:14px;letter-spacing:1.5px;font-weight:bold;fill:#226154}
+.small{font-size:14px;fill:#51625f}
+.paper{fill:#fffefa;stroke:#c3c5bb}
+.box{fill:#d7dfdd}
+.live{fill:#b8e2d4;stroke:#13725e;stroke-width:2}
+.label{font-size:15px;font-weight:bold;fill:#165947}
+.rule{stroke:#c7ccc3}
+</style>
+<rect width="1220" height="778" fill="#f7f6ef"/>
+<text x="36" y="48" class="big">One passage can occupy more than one frame</text>
+<text x="37" y="77">Position describes the page. A range identifies which part of the native text belongs there.</text>
+<path d="M36 99H1184 M422 119V466 M808 119V466 M36 489H1184" class="rule"/>
+<g transform="translate(36 139)">
+<text class="tag">01   HISTORICAL FILE</text><text y="34" class="head">BERT · Folio II</text>
+<g transform="translate(0 54) scale(.27)">
+<rect width="595.28" height="841.89" class="paper" stroke-width="3"/>
+<g class="box">
+<rect x="117" y="72" width="365" height="29"/><rect x="122" y="132" width="357" height="11"/>
+<rect x="108" y="146" width="385" height="25"/><rect x="159" y="225" width="44" height="11"/>
+<rect x="89" y="247" width="184" height="300"/><rect x="72" y="558" width="83" height="11"/>
+<rect x="72" y="579" width="218" height="186"/><rect x="307" y="226" width="218" height="200"/>
+<rect x="307" y="430" width="218" height="23"/><rect x="307" y="457" width="220" height="172"/>
+</g>
+<rect x="306.52" y="633.57" width="219.57" height="131.75" class="live"/>
+</g>
+<g transform="translate(186 54) scale(.27)">
+<rect width="595.28" height="841.89" class="paper" stroke-width="3"/>
+<rect x="71.25" y="66.32" width="219.03" height="118.20" class="live"/>
+</g>
+<path d="M144 242H173V88H201" stroke="#13725e" stroke-width="2" fill="none"/>
+<path d="M196 83L203 88L196 93" fill="#13725e"/>
+<text x="203" y="137" class="small">Only the next</text><text x="203" y="156" class="small">slice shown</text>
+<text y="308" class="label">P1  [0,465)</text><text x="186" y="308" class="label">P2  [465,882)</text>
+<text y="331" class="small">Measured placements · reviewed join</text>
+</g>
+<g transform="translate(448 139)">
+<text class="tag">02   A/B EVIDENCE</text><text y="34" class="head">Workshop · page 2</text>
+<rect y="54" width="332" height="227" class="paper"/>
+<text x="22" y="84" class="small">PDF · three spaced lines</text>
+<g fill="#50645d"><rect x="22" y="102" width="238" height="7"/><rect x="22" y="130" width="156" height="7"/><rect x="22" y="157" width="220" height="7"/></g>
+<path d="M22 181H310" class="rule"/>
+<text x="22" y="207" class="small">Reconstruction · one body</text>
+<g fill="#9c523e"><rect x="22" y="223" width="281" height="7"/><rect x="22" y="237" width="274" height="7"/><rect x="22" y="251" width="45" height="7"/></g>
+<text y="308" class="label">One box · 333.20 × 126.92 pt</text>
+<text y="331" class="small">Schematic from the unedited comparison</text>
+</g>
+<g transform="translate(834 139)">
+<text class="tag">03   PROPOSED · F1</text><text y="34" class="head">Preserve observed structure</text>
+<rect y="54" width="350" height="227" class="paper"/>
+<text x="23" y="89" style="font:bold 21px Georgia,serif">The workshop ledger</text>
+<path d="M24 103H324" class="rule"/>
+<g fill="#50645d">
+<path d="M24 120h175v7H24z M24 134h176v7H24z M24 148h110v7H24z"/>
+<path d="M24 190h175v7H24z M24 204h136v7H24z"/>
+<path d="M228 120h92v6h-92z M228 133h90v6h-90z M228 146h69v6h-69z"/>
+</g>
+<rect x="224" y="187" width="101" height="57" class="live"/>
+<text x="236" y="210" class="label">T · start</text><text x="236" y="230" class="small">[0,43)</text>
+<text y="308" class="label">Different measures · visible gutter</text>
+<text y="331" class="small">Invented layout · no product result</text>
+</g>
+<text x="36" y="527" class="tag">PROPOSED · F2    /    ONE NATIVE TEXTBLOCK T    /    TWO VIEWPORTS</text>
+<rect x="36" y="550" width="568" height="114" class="paper"/>
+<rect x="616" y="550" width="568" height="114" class="paper"/>
+<text x="58" y="579" class="label">Page 1 · right lane · [0,43)</text>
+<text x="638" y="579" class="label">Page 2 · left lane · [43,70)</text>
+<text x="58" y="620" style="font:21px Georgia,serif">Landucci noted the colours in his journal.</text>
+<text x="58" y="646" class="small">Includes one trailing space at gap 42.</text>
+<text x="638" y="620" style="font:21px Georgia,serif">On</text>
+<path aria-label="𐌰" d="M671 606L680 620 M674 611 Q671 613 671 617 L671 624" stroke="#283939" stroke-width="2" fill="none"/>
+<text x="687" y="620" style="font:21px Georgia,serif"><tspan fill="#126653" font-weight="bold" text-decoration="underline">Landucci</tspan> added a date.</text>
+<text x="638" y="646" class="small">Local scalar gaps [5,13) map to T [48,56).</text>
+<text x="36" y="708" class="head">Same spelling, different occurrence</text>
+<text x="36" y="737">The second selection begins at UTF-16 gap 6 in its frame. The first name at T [0,8) must remain untouched.</text>
+</svg>

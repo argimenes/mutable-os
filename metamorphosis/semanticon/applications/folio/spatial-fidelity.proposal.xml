@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate requirements, pending Human Approval II. See spatial-fidelity.alg.md and the independent approval gates. No adoption or product claim.
+     Glossary. ../../../ontology/glossary.md#term-layout-frame places a native interval.
+     ../../../ontology/glossary.md#term-text-gap counts Block-local Unicode scalars.
+     ../../../ontology/glossary.md#term-source-run identifies an observed item. -->
+<revision id="FolioSpatialFidelityProposal" language="Semantica" version="0.3.1-experimental" baseline="d75ca93380ee3caa4918a85818f52a0fc8744ab3">
+  <assertion id="FolioSourceApproximation" concerns="concept:OccurrencePresentation concept:ConservationOfSemanticGranularity" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>P1 and P2 · Unedited born-digital import with adequate ordered observations.</scope>
+    <when>Observed regions have supported positions, extent and typographic or paragraph distinctions.</when>
+    <ensures>Represent those distinctions and approximate the origin, width, occupied height and spacing of each region on the source page scale. Preserve reading order independently of coordinates. Keep the original available.</ensures>
+    <exception>Expose uncertainty where evidence cannot support order or structure. Never infer a semantic role from proximity alone.</exception>
+  </assertion>
+  <assertion id="FolioSourceSeparation" concerns="concept:DocumentIdentity concept:SemanticNonEntailment" bearer="concept:DocumentIdentity" modality="requirement">
+    <scope>P1 and P3 · Canonical content, extraction observations and placement.</scope>
+    <when>Construction combines, splits or normalises observed text.</when>
+    <ensures>Account for every admitted nonblank item, separator and deliberate transformation during import. Only one logical narrative survives. Authored emphasis remains independently addressable.</ensures>
+    <exception>Placement and style cannot prove current source correspondence. No obligation to persist item history.</exception>
+  </assertion>
+  <assertion id="FolioKnownContinuation" concerns="concept:ConservationOfIdentity concept:DocumentSessionAuthority" bearer="concept:DocumentSessionAuthority" modality="requirement">
+    <scope>P4 · One owner, one identified logical TextBlock with established continuation evidence.</scope>
+    <when>The Block has more than one ordered placement.</when>
+    <ensures>Resolve shared half-open boundaries once per affected Block. Their ordered concatenation covers current text exactly once. Each occurrence refers to the same native identity. Continuous authoring and history remain shared.</ensures>
+    <exception>Retain separate paragraphs automatically when extraction cannot establish a join. Never request confirmation or infer a join from adjacency.</exception>
+  </assertion>
+  <assertion id="FolioViewportCapture" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>P4 and P5 · A visible native occurrence in one live reconstruction page.</scope>
+    <when>Selection or emphasis intersects a range-limited frame.</when>
+    <ensures>Clip to the current interval, translate complete graphemes through its resolved start and check the current Block and occurrence generation. Preserve disjoint spans. Release obsolete captures.</ensures>
+    <exception>Refuse stale, mixed, ambiguous or unsafe capture. No writer authority follows from spatial selection.</exception>
+  </assertion>
+  <assertion id="FolioLocalLayoutContinuity" concerns="concept:EffectiveChange concept:DemandProportionalComputation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>P2 and P5 · An admitted edit or a placement change.</scope>
+    <when>Native text, styles or membership changes.</when>
+    <ensures>Preserve useful frames through local wrapping and readable overflow. Update affected current occurrences and their actual flow dependants. Keep unplaced text available in Flint and report significant failure.</ensures>
+    <exception>No silent clipping, source substitution, automatic pagination or whole-publication work on typing. A text mismatch alone is insufficient reason to withdraw the reading.</exception>
+  </assertion>
+</revision>

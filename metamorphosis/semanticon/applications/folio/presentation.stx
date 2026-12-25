@@ -19,6 +19,10 @@
   <d:source role="existing independent document receiver" href="../flint/presentation.stx"/>
   <d:source role="continuous Entity actions only" href="../../../verification/pivot-iii/presentation.stx"/>
   <d:source role="shared margin meaning" href="../../blocks/typology-and-composition/marginality.md"/>
+  <d:source role="proposed fidelity obligations" href="spatial-fidelity.proposal.xml"/>
+  <d:source role="proposed fidelity caller" href="spatial-fidelity.alg.md"/>
+  <d:source role="historical observations only" href="../../../verification/folio-spatial-fidelity-i/history.xml"/>
+  <d:source role="fidelity illustration only" href="../../../verification/folio-spatial-fidelity-i/comparison.svg"/>
   <d:projection name="publication" from="one eligible Cabinet Document owner, epoch, revision, Spread and distinct Leaf identities" authority="Resource client"/>
   <d:projection name="view" from="occurrence-local page, zoom, scroll, folds, link state, selection and source availability" persistence="none"/>
   <d:projection name="candidate" from="B only, one scoped preview with source, unresolved warnings and proposed name" persistence="explicit first Save only"/>
@@ -65,8 +69,21 @@
   </d:window>
  </stx:presentation>
  <d:staged authority="separate review, absent from A and B">
+  <d:stage id="F1" status="IMP-I-025 proposed" entry="Import PDF and Open" preserves="existing comparison, original slot, independent navigation, explicit Save">
+   <d:surface from="supported source regions and physical lines" units="top-left PDF points, common display scale" placement="observed x, y, measure, minimum height and positive gaps within supported lanes">
+    <d:flow order="native reading sequence" bands="observed spans and lanes" typography="supported size, leading, family, alignment and clipped native emphasis" overflow="grow locally and scroll without clipping or automatic repagination"/>
+    <d:notice label="Approximate reading order" when="unresolved local region" effect="preserve separate readable text and original, no mandatory joins"/>
+   </d:surface>
+  </d:stage>
+  <d:stage id="F2" status="IMP-I-025 proposed" gate="supported known continuation and approved provider representation" precedes="C">
+   <d:surface from="one owned logical Block, ordered distinct frame IDs" range="current half-open Block scalar gaps, one resolved cut per shared boundary, final live remainder" lifetime="owner, lease epoch, current revision, page, occurrence generation">
+    <d:selection label="Selected passage" capture="one sheet, complete graphemes, add resolved frame start, verify current slice, merge only touching same-Block spans" action="Edit in Flint" help="Reselect there"/>
+    <d:flow correction="retain frame identities and revalidate affected slices after edits and Undo" invalidation="withdraw stale cue and unsafe capture"/>
+    <d:notice label="Layout needs attention" when="unresolved address or significant layout failure" effect="isolate affected view, keep safe neighbours, original and continuous Flint access"/>
+   </d:surface>
+  </d:stage>
   <d:stage id="B2" entry="Import PDF" extension="explicit HTTPS acquisition"/>
-  <d:stage id="C" controls="Bind entity, Scry, Gloss, Highlight, linked references, previous and next, Clear focus, Remove reference, spine, minimap, filtered gallery, Spotlight, Threads, exchange Leaves" gate="eligible capture and actual independent command authority"/>
+  <d:stage id="C" after="qualified fidelity foundation, separate authority" controls="Bind entity, Scry, Gloss, Highlight, linked references, previous and next, Clear focus, Remove reference, spine, minimap, filtered gallery, Spotlight, Threads, exchange Leaves" gate="eligible capture and actual independent command authority"/>
   <d:threads initial="off" first="focused Entity to visible exact Mention" invalid="hide stale or clipped endpoints, stop work when disabled" persistence="none"/>
   <d:stage id="M" presentation="principal plus ordered marginal compositions, recursively labelled inline fallback" semantics="Gloss target independent of placement, connection optional"/>
   <d:stage id="R" concern="native repagination after edits"/>
