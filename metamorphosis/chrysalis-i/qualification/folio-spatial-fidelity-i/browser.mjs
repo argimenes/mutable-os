@@ -234,6 +234,7 @@ async function witness(known,bytes) {
   await page.locator('#launcher button').filter({hasText:'Folio'}).waitFor();
   await page.locator('.folio-app, .pane .titlebar strong').first().waitFor();
   if (!await app.count()) await launch();
+  await reader.locator('.titlebar strong').dispatchEvent('pointerdown',{bubbles:true});
   await open('Known.ink');
   await status(/Independent page/);
   await checkSlice(1,0,47,prefix+first);
