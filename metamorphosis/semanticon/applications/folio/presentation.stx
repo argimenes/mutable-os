@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Canonical Folio design. d:* describes proposed structural vocabulary awaiting catalogue registration.
+<!-- Canonical Folio presentation. d:* describes proposed structural vocabulary awaiting catalogue registration.
      Glossary. ../../../ontology/glossary.md#term-spread composes identified Leaves.
      ../../../ontology/glossary.md#term-thread displays a relation during a mount.
      ../../../ontology/glossary.md#term-text-gap is a native Block-local scalar boundary. -->
 <d:application xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:folio"
- id="Folio" lifetime="ApplicationInstance" status="approved A and B with D3 and D6 refinements" proposedRegistration="mutable/folio@1">
+ id="Folio" lifetime="ApplicationInstance" status="A and B submitted for Human Approval III" registration="mutable/folio@1">
  <stx:declarations>
   <d:source role="approved requirements" href="intent.md"/>
   <d:source role="approved choices and staged work" href="../../../verification/folio-recovery-i/design.md"/>
   <d:source role="historical controls and recorded limits" href="../../../verification/folio-recovery-i/repertoire.md"/>
+  <d:source role="controls and lifetime" href="../../../chrysalis-i/mutable/providers/folio.mjs"/>
+  <d:source role="mounted comparison" href="../../../chrysalis-i/mutable/providers/folio-spread.mjs"/>
+  <d:source role="checked composition and continuous view" href="../../../chrysalis-i/extensions/folio-profile.mjs"/>
+  <d:source role="mounted Q1" href="../../../verification/folio-recovery-i/review.md"/>
   <d:source role="illustration only" href="../../../verification/folio-recovery-i/index.html"/>
-  <d:source role="proposed caller and admission" href="behaviour.alg.md"/>
+  <d:source role="caller and admission" href="behaviour.alg.md"/>
   <d:source role="existing host registration point" href="../../../chrysalis-i/mutable/app.mjs"/>
   <d:source role="existing independent document receiver" href="../flint/presentation.stx"/>
   <d:source role="continuous Entity actions only" href="../../../verification/pivot-iii/presentation.stx"/>
@@ -20,17 +24,19 @@
   <d:projection name="candidate" from="B only, one scoped preview with source, unresolved warnings and proposed name" persistence="explicit first Save only"/>
  </stx:declarations>
  <stx:presentation>
-  <d:window label="Folio" arrangement="title bar, command row, Spread, status" style="Classic paper, deep green title, named controls">
-   <d:title fields="Folio, title, dirty indicator, Cabinet" dirty="unsaved candidate or native lease dirty"/>
+  <d:window label="Folio" arrangement="title bar, command row, Spread, status" style="Desktop title bar, paper surfaces, green active control">
+   <d:title fields="Folio, title, dirty asterisk, Cabinet in Desktop status" dirty="unsaved candidate or native lease dirty"/>
    <d:commands order="Open Folio Document, Import PDF, Link pages, Edit in Flint, Save">
     <d:action id="open" label="Open Folio Document" route="own stored route or new Cabinet key" gate="active Cabinet, no pending transition" outcome="admit selected native publication or explain refusal and preserve prior reading"/>
-    <d:action id="import" label="Import PDF" gate="B and active Cabinet" disabledInA="PDF import follows reader admission" outcome="choose local PDF, cancellable review, unsaved candidate"/>
+    <d:action id="import" label="Import PDF" gate="active Cabinet and no candidate" outcome="choose local PDF, cancellable review, unsaved candidate"/>
     <d:action id="link" label="Link pages" initial="off" gate="both visible and same proved pagination domain" activate="align to reconstruction then relay one page change once" release="fold, unavailable, invalid or different domain"/>
     <d:action id="edit" label="Edit in Flint" gate="stored current native Cabinet binding and recipient" route="document" payload="key only" outcome="open continuous publication under Flint admission, reselect there"/>
     <d:action id="save" label="Save" shortcut="Command-S or Control-S" gate="eligible active dirty Document or ready candidate" outcome="save opened name or choose unused destination on first publication"/>
+    <d:action id="discard" label="Discard" gate="unsaved candidate outside Save" outcome="confirm before releasing preview"/>
+    <d:action id="verify" label="Verify Save" gate="uncertain first Save" outcome="resolve same name and identity before another destination"/>
    </d:commands>
    <stx:when test="empty">
-    <d:entry focus="Open Folio Document" guidance="Open a saved Folio publication or reconstruct a PDF." unavailable="Choose a Cabinet first"/>
+    <d:entry focus="Open Folio Document" guidance="Open a Folio publication from this Cabinet." unavailable="Choose a Cabinet first"/>
    </stx:when>
    <stx:when test="pending">
     <d:status live="polite" label="Opening or preparing PDF" action="Cancel" effect="withdraw this negotiation only, ignore stale delivery"/>
@@ -39,22 +45,22 @@
     <d:spread identity="authored Spread" default="side by side" narrow="stack in same order, retain both controls and positions" resize="no switch or new semantic demand">
      <d:leaf id="original" label="Original" first="true" mode="read only" visible="true">
       <d:bar order="Previous, page number and total, Next, zoom, Fold original" bounds="positive page, disable steps at ends"/>
-      <d:surface from="admitted source page" selection="source copy only"/>
+      <d:surface from="admitted source page" selection="none on rendered PDF canvas"/>
       <stx:when test="folded"><d:action label="Reveal original" outcome="restore local page and zoom, keep pages independent"/></stx:when>
       <stx:when test="unavailable"><d:notice label="Original unavailable" detail="reason, reconstruction remains readable" action="Retry" effect="recheck authorised file without substituting another source"/></stx:when>
      </d:leaf>
      <d:leaf id="reconstruction" label="Reconstruction" mode="native reading" visible="true">
       <d:bar order="Previous, page number and total, Next, zoom" bounds="positive page, disable steps at ends"/>
       <d:flow correction="preserve frames, allow natural wrapping and visible bottom overflow" pagination="unchanged"/>
-      <d:surface from="ordered current frames" selection="same mounted page, complete graphemes, coalesce touching canonical fragments" invalid="discard capture, invite reselection"/>
+      <d:surface from="ordered current frames" selection="same mounted page, complete graphemes, distinct whole-Block frames" invalid="discard capture, invite reselection"/>
       <d:selection label="Selected passage" feedback="visible text and page cue" action="Edit in Flint" help="Reselect in Flint to use Scry, formatting or Pivot on an eligible Mention"/>
       <stx:when test="significant address or layout failure"><d:notice label="Layout needs attention" effect="withdraw unsafe fragments only, preserve source and access to unplaced content in Flint"/></stx:when>
      </d:leaf>
     </d:spread>
-    <stx:when test="candidate"><d:notice label="Review extraction" fields="source, proposed name, automatic evidence-based continuity or conservative split without confirmation, uncertain passages and omissions" actions="Save, Discard, Cancel" edit="after verified publication"/></stx:when>
+    <stx:when test="candidate"><d:notice label="Unsaved preview" fields="source, proposed name, automatic evidence-based continuity or conservative split without confirmation, uncertain passages and omissions" actions="Save, Discard" edit="after verified publication"/></stx:when>
    </stx:when>
-   <d:status live="polite" states="ready, rejected input, unavailable handler, incomplete capture, write refused, save uncertain, saved with indexing warning, saved but reopen failed" recovery="keep recoverable work, explain next eligible action"/>
-   <d:interaction keyboard="Tab follows commands then labelled Leaves, Enter or Space activates, Escape cancels transient prompt" focus="return to invoker on cancel, selected reading on success, visible focus at all sizes"/>
+   <d:status live="polite" states="ready, rejected input, unavailable handler, incomplete capture, write refused, save uncertain, saved with separate coverage status, saved but reopen failed" recovery="keep recoverable work, explain next eligible action"/>
+   <d:interaction keyboard="Tab follows commands then labelled Leaves, Enter or Space activates, Escape cancels transient prompt" focus="return to invoker on cancel, reconstruction scrollport on success, visible focus at all sizes"/>
    <d:withdraw on="close, replacement, Cabinet change" guard="resolve dirty last client or unsaved candidate through Save, Discard or Cancel" effect="withdraw captures, release mounts, renders, media and leases"/>
   </d:window>
  </stx:presentation>

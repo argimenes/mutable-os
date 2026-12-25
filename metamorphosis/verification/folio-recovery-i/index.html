@@ -58,7 +58,7 @@ const pages = [
  'I wrote down the two accounts on separate leaves. The following morning I sent a copy to my brother in Florence.']
 ];
 let view='read', folded=false, linked=false, page=[1,1], zoom=[100,100];
-const available=()=>['read','import','missing'].includes(view);
+const available=()=>['read','import','missing','changed'].includes(view);
 function showState(next){
  view=next;folded=false;linked=false;page=[1,1];zoom=[100,100];paint();
 }
@@ -69,25 +69,25 @@ function leaf(index){
  if(!index && view==='missing'){
   root.innerHTML='<div class="bar"><h2>Original</h2></div><div class="desk"><div class="note"><h2>Original unavailable</h2><p>The referenced PDF could not be found. The reconstruction remains readable.</p><button data-view="read">Retry</button></div></div>';return
  }
- const outdated=index && view==='changed';
- const bar='<div class="bar"><h2>'+label+'</h2>'+(outdated?'Continuous reading':
+ const corrected=index && view==='changed';
+ const bar='<div class="bar"><h2>'+label+'</h2>'+(
  '<button id="'+id+'prev" aria-label="Previous '+label+' page" '+(number?'':'disabled')+'>‹</button><span>'+(number+1)+' / 2</span><button id="'+id+'next" aria-label="Next '+label+' page" '+(number?'disabled':'')+'>›</button>'+
  '<select aria-label="'+label+' zoom" id="'+id+'zoom">'+[85,100,125].map(n=>'<option '+(zoom[index]===n?'selected':'')+' value="'+n+'">'+n+'%</option>').join('')+'</select>')+
  (index?'':'<button id="fold">Fold original</button>')+'</div>';
- const passage=outdated?pages[0][2]+' '+words[1].replace('two painters','two Florentine painters'):words[1];
+ const passage=corrected?words[1].replace('two painters','two Florentine painters'):words[1];
  const text=index && number ? passage.replace('I heard Landucci','I heard <mark>Landucci</mark>'):passage;
- const cue=index?'<div class="cue">'+(number?'Selected passage · Landucci<br>':'Paragraph continues on the next sheet.<br>')+(view==='import'?'Save to enable native editing.':'Reselect in Flint for Scry and formatting. Pivot opens on an eligible linked Mention.')+'</div>':'';
- root.innerHTML=bar+'<div class="desk"><article class="paper" style="zoom:'+zoom[index]+'%"><small>FLORENCE &nbsp; · &nbsp; '+(outdated?'CONTINUOUS':'LETTER VII &nbsp; / &nbsp; '+(number+1))+'</small><hr><h3>'+words[0]+'</h3><p>'+text+'</p><p>'+words[2]+'</p>'+cue+'</article></div>';
+ const cue=index?'<div class="cue">'+(number?'Selected passage · Landucci<br>':'The next sheet has its own passage.<br>')+(view==='import'?'Save to enable native editing.':'Reselect in Flint for Scry and formatting. Pivot opens on an eligible linked Mention.')+'</div>':'';
+ root.innerHTML=bar+'<div class="desk"><article class="paper" style="zoom:'+zoom[index]+'%"><small>FLORENCE &nbsp; · &nbsp; '+('LETTER VII &nbsp; / &nbsp; '+(number+1))+'</small><hr><h3>'+words[0]+'</h3><p>'+text+'</p><p>'+words[2]+'</p>'+cue+'</article></div>';
 }
 function paint(){
- const visible=available()||view==='changed';
+ const visible=available();
  document.querySelectorAll('header button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
  get('spread').hidden=!visible;get('spread').classList.toggle('folded',folded);get('other').hidden=visible;
  get('title').textContent=view==='entry'?'Choose a publication':view==='import'?'Workshop letter *':view==='later'?'Staged repertoire':'Workshop letter';
- get('link').disabled=folded||!['read','import'].includes(view);
+ get('link').disabled=folded||!['read','import','changed'].includes(view);
  get('link').setAttribute('aria-pressed',String(linked));get('edit').disabled=!visible||view==='import';get('save').disabled=view!=='import';
  get('notice').hidden=!['import','changed'].includes(view);
- get('notice').textContent=view==='import'?'B · Review extraction before Save. Check the paragraph break across pages 1 and 2. No file has been created.':'Layout out of date · A correction changed the passage. Read continuously until the composition is reviewed.';
+ get('notice').textContent=view==='import'?'B · Review extraction before Save. Uncertain paragraphs split automatically at page breaks. No file has been created.':'A correction changed the passage. The text wraps within the same page.';
  if(visible){leaf(0);leaf(1)}
  else get('other').innerHTML=view==='entry'?'<h2>Read a publication</h2><p>Open a saved Folio publication or reconstruct a PDF. Other native Documents remain available in Flint.</p><button data-view="read" class="major">Open Folio Document</button> <button data-view="import">Import PDF</button>':
  '<div class="cap">C and M · proposed later stages</div><h2>One passage, three distinct relations</h2><p><b>Luca Landucci</b><span class="thread"></span>I heard <mark>Landucci</mark> describe the painters.</p><p>The dashed Thread can appear while this Entity and its linked Mention are visible. Hiding it preserves the reference.</p><div class="margin"><b>Margin of the passage</b><br>Drawing of a workbench<div class="margin"><b>Margin of the drawing</b><br>List of tools · silver point, stylus</div></div><p><b>Gloss on “silver point”</b> · A drawing tool. Its target survives even when displayed away from the margin.</p>';

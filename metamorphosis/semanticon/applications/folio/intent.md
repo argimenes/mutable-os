@@ -1,6 +1,6 @@
 # Folio · comparing a source with an editable publication
 
-**TO-BE · IMP-I-024 · [D1–D9 approved with D3 and D6 refinements](../../../verification/folio-recovery-i/approval-ii.smp), construction A then B.** [Authority](../../../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#Folio-Authorial-Clarifications) · [Decisions](../../../verification/folio-recovery-i/design.md) · [Semantex](presentation.stx) · [Algorithmica](behaviour.alg.md) · [Repertoire](../../../verification/folio-recovery-i/repertoire.md)
+**IMP-I-024 · [submitted for Human Approval III](../../../verification/folio-recovery-i/review.md) · [D1–D9 approved with D3 and D6 refinements](../../../verification/folio-recovery-i/approval-ii.smp), A and B constructed.** [Authority](../../../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#Folio-Authorial-Clarifications) · [Decisions](../../../verification/folio-recovery-i/design.md) · [Semantex](presentation.stx) · [Algorithmica](behaviour.alg.md) · [Repertoire](../../../verification/folio-recovery-i/repertoire.md)
 
 A scholar wants to read a page against its original, correct the reading and return to the same passage with its annotations intact. Folio owns that comparison. The Document owns the editable work. A second manifestation of it must not duplicate the author’s text, history or annotations.
 
@@ -14,7 +14,7 @@ A scholar wants to read a page against its original, correct the reading and ret
 | FR5 | Keep Threads in the repertoire. Draw a connection only on the strength of independently established meaning and eligible mounted endpoints. |
 | FR6 | [Marginality](../../blocks/typology-and-composition/marginality.md) is general authored Block topology. A marginal composition may itself have marginalia. Preserve this meaning independently of visual margins, Gloss targets and Threads. |
 | FR7–8 | Maintain the actual presentation here with changes to its realisation. Prefer existing authorised services. Discuss any Core or SDK extension before adoption. |
-| FR9 | Stage the remaining choices for explicit review. A manageable example cannot settle the scope of all publications. Only the subsequent Approval II authorises A and B, with a separate focused Q1. |
+| FR9 | Stage the remaining choices for explicit review. A manageable example cannot settle the scope of all publications. Approval II authorised A and B with a separate focused Q1. Other stages await their own gates. |
 
 ## Governing refinements
 
