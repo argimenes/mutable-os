@@ -286,6 +286,10 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       throw Error('Relationship writer is scoped to Relationship authoring');
     if (op === 'knowledge-cardex-read') {
       if (ticketRole !== 'reader' && ticketRole !== 'writer') throw Error('Knowledge reader capability required');
+      if (query?.kind === 'saved-documents') {
+        if (ticketRole !== 'reader') throw Error('An independent reader is required.');
+        return root.managed.corpus.readDocuments(root.knowledge, ticket, query);
+      }
       return root.knowledge.cardexRead(query);
     }
     if (op === 'knowledge-resolve') return root.knowledge.resolve(ids);

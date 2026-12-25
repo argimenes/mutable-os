@@ -155,7 +155,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
     /** Legacy lexical references inherit a Cabinet only from a verified bound client. */
     legacyCabinetBound(): boolean;
     /** Explicit gestures alone request local Entity hits. */
-    pivotControls?(hit: number): ContextControl[];
+    pivotControls?(hit: number, pointer?: { x: number; y: number }): ContextControl[];
     /** Temporary ELW Window can outlive its menu. */
     holdContextSpace?(lifetime: AbortSignal): void;
   },
@@ -299,7 +299,7 @@ export function bindFlintContextMenu(ctx: ApplicationContext, lease: Resource, s
         return show({ point: contextMenuPoint(undefined, element), items: [link],
           initialInstrument: link.id, restoreFocus, reportFailure: report }, signal);
       }
-      const items: ContextControl[] = presentation.pivotControls?.(hit) ?? [];
+      const items: ContextControl[] = presentation.pivotControls?.(hit, pointer ? { x: event.clientX, y: event.clientY } : undefined) ?? [];
       if (inSelection) {
         items.push({ id: 'ink/text-palette', label: 'Palette', kind: 'children',
           items: bindFlintTextPalette(lease, surface, input) });

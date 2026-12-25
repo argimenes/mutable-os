@@ -6,6 +6,9 @@
  * [Token](../../ontology/glossary.md#term-token) — exact identity of one saved file image.
  * [Publication](../../ontology/glossary.md#term-publication) — committed derived rows plus complete head.
  */
+import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
+import { readSavedDocuments } from '../../../src/knowledge-sqlite/saved-entity-documents.mjs';
 import { randomUUID } from 'node:crypto';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
@@ -510,6 +513,25 @@ export function createNativeCorpus({ folder, scope, read, inspect, acquireStore,
       establishmentStarted = true;
       if (!store.readNativeCorpus(db => db.prepare('SELECT established FROM NativeCorpusCoverage WHERE singleton=1').get().established))
         setImmediate(() => { if (!closed) void rebuild(store).catch(() => {}); });
+    },
+    /** Apply the same managed exclusions to a Document seek as to saved
+     * Mention observations. The fresh ticket is local to this store opening.
+     * A cursor can advance a read but cannot qualify a foreign Entity. */
+    /* <site id="pivot.observe-saved-documents" contributes="assertion:ManagedNativeIndexEconomy assertion:BoundedRetrievalByDefault"/> */
+    readDocuments(store, reader, { entity, after }) {
+      const { cabinet } = store;
+      if (closed || !isCabinetKnowledgeTarget(entity, 'entities') || entity.cabinet !== cabinet)
+        throw Error('Choose a current Entity in this Cabinet.');
+      const id = historicalGuid(entity.id);
+      const uncertain = globalUncertainty();
+      return store.readNativeCorpus(db => {
+        if (!db.prepare('SELECT 1 FROM Entity WHERE guid=? AND deletedUtc IS NULL').get(id))
+          throw Error('Entity missing or retired.');
+        return readSavedDocuments(db, { cabinet, reader, entity: id, after }, {
+          incomplete: uncertain || isIncomplete(store),
+          gap: (document, path) => uncertain || isKnownGap(document, path),
+        });
+      });
     },
     /* <site id="native-index.read-entity-coverage" contributes="assertion:SavedEntityCorpusDiscovery assertion:ManagedNativeIndexEconomy"/> */
     readEntity(store, entity, page) {

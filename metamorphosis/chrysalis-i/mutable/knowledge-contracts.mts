@@ -225,7 +225,19 @@ export interface RelationshipWriter {
     origin: string | undefined): Promise<{ readonly id: string; readonly target: KnowledgeTarget }>;
 }
 
+/** One Document observed under the reader's active Cabinet, without a location. */
+export type SavedDocument = Pick<SavedEntitySource, 'kind' | 'document' | 'path' | 'title'> & {
+  /** Cabinet owning the observed binding. */ readonly cabinet: string;
+};
+export interface SavedDocumentPage {
+  /** Distinct format and Document keys emitted this step only. */ readonly rows: readonly SavedDocument[];
+  /** Known gaps accumulate across steps. No cross-page snapshot. */ readonly coverage: 'current' | 'partial';
+  /** A resumable search even after zero emissions, null only at exhaustion. */ readonly next: string | null;
+}
+
 export interface KnowledgeReader {
+  /** Observe distinct saved Documents for one qualified Entity, without counting other pages. */
+  savedDocuments?(entity: KnowledgeTarget, after: string | undefined, signal: AbortSignal): Promise<SavedDocumentPage>;
   /** Contextual, bounded native CARDex pages. */
   cardexRead?(query: CardexRead, signal?: AbortSignal): Promise<{ readonly rows: readonly CardexSummary[]; readonly next?: string; readonly complete: boolean }>;
   /** Explicit enrolled mark inspection or bounded inverse discovery. */

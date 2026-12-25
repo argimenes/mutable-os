@@ -96,7 +96,8 @@ export function createFlintPivot(context: ApplicationContext) {
   function remount(pane: HTMLElement, surface: TextSurface, inspection: PresentationInspection) {
     if (session?.pane === pane && session.block === surface.editor.target.id) session.attach(surface, inspection);
   }
-  function controls(origin: Origin, surface: TextSurface, inspection: PresentationInspection, hit: number): ContextControl[] {
+  function controls(origin: Origin, surface: TextSurface, inspection: PresentationInspection, hit: number,
+    pointer?: { x: number; y: number }): ContextControl[] {
     const { lease, pane } = origin;
     const block = surface.editor.target.id;
     const revision = lease.revision;
@@ -120,7 +121,7 @@ export function createFlintPivot(context: ApplicationContext) {
                   pane.closest('[hidden],[inert]')) throw Error('Source changed. Reopen the menu.');
               const target = qualifyLiveEntityTarget(header.value, access.cabinet, origin.bound());
               if (!target) throw Error('This mark has no eligible Entity in the current Cabinet.');
-              const binding = { target, block, property, type: header.type, handle: header.id, segment: segment.id };
+              const binding = { target, block, property, hit, pointer, type: header.type, handle: header.id, segment: segment.id };
               const next = deployPivot(origin, binding, access);
               next.attach(surface, inspection);
               next.conceal(concealed());
@@ -150,6 +151,8 @@ export function createFlintPivot(context: ApplicationContext) {
 }
 
 interface Binding {
+  /** Gap admitted at invocation, measured in Block scalars. */ hit: number;
+  /** Initial viewport CSS point, used only to choose a side of a seam. */ pointer?: { x: number; y: number };
   /** Qualified Entity at capture. */ target: KnowledgeTarget;
   /** Local Text identity. */ block: string;
   /** Authored mark identity, available even before first Save. */ property: string;
@@ -189,7 +192,11 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
     close();
     return false;
   }
+  const entityKind = 'mutable/knowledge-entity@1';
   const panel = createPivotPerspectives({ reader, target, signal, current,
+    inspectEntity: context.discover().some(app => app.handles?.includes(entityKind))
+      ? async value => { if (current() && !root.hidden) await context.open({ kind: entityKind, value }); }
+      : undefined,
     follow: async offer => { if (current() && !root.hidden) await requestSource(context, offer); } });
   const tools = el('div', 'pivot-tools');
   const pin = action('Pin', () => {
@@ -204,7 +211,10 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
     control.title = label;
     return control;
   }
-  const collapse = compact('Collapse', '−', () => panel.views.forEach(view => view.fold()));
+  const collapse = compact('Collapse', '−', () => {
+    panel.views.forEach(view => view.fold());
+    placement?.schedule();
+  });
   function restore() {
     if (!current() || !mount || mount.composing()) return;
     const selection = mount.selection();
@@ -218,26 +228,30 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
   // The same focusable headings own the same live bodies across a change
   // of fit. CSS changes their positions without reparenting a focused input
   // or recreating an observation, draft or scrollport.
-  const [mentions, claims] = panel.views;
-  const north = el('div', 'pivot-edge pivot-north');
-  const west = el('div', 'pivot-edge pivot-west');
-  const northRow = el('header');
-  // Keep the accessible names independent of the decorative disclosure signs.
-  for (const view of panel.views) view.toggle.setAttribute('aria-label', view.toggle.textContent!);
-  mentions.toggle.className = 'pivot-heading pivot-heading-mentions';
-  claims.toggle.className = 'pivot-heading pivot-heading-claims';
-  northRow.append(mentions.toggle, tools);
-  north.append(northRow, mentions.body);
-  west.append(claims.toggle, claims.body);
-  root.append(north, west, el('small', 'pivot-tight', 'Make more room to unfold'));
+  const startCue = el('span', 'pivot-start');
+  const warning = el('small', 'pivot-warning');
+  warning.setAttribute('role', 'status');
+  root.append(startCue, warning);
+  const edges = panel.views.map((view, index) => {
+    const edge = el('section', 'pivot-edge pivot-' + ['north', 'west', 'east', 'south'][index]);
+    const title = view.toggle.textContent!;
+    view.toggle.setAttribute('aria-label', title);
+    view.toggle.className = 'pivot-heading pivot-heading-' + title.toLowerCase();
+    if (!index) edge.append(tools);
+    edge.append(view.toggle, view.body);
+    view.toggle.addEventListener('click', () => placement?.schedule(), { signal });
+    root.append(edge);
+    return { edge, body: view.body };
+  });
   root.title = property + ' / ' + segment;
   shell.append(root);
   root.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.isComposing) return;
     event.stopPropagation();
     event.preventDefault();
-    const focused = panel.views.find(view => view.body.contains(event.target as Node));
+    const focused = panel.views.find(view => view.toggle === event.target || view.body.contains(event.target as Node));
     if (!focused?.escape() && !panel.views.some(view => view.escape())) dismiss();
+    else placement?.schedule();
   }, { signal });
 
   /** Only explicit navigation gestures in native Text imply departure.
@@ -277,7 +291,12 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
     if (panel.here.textContent !== text) panel.here.textContent = text;
     return range;
   }
+  // This position belongs to the invocation, independently of the caret.
+  // A skipped interval without a mounted editor destroys splice continuity.
+  const tracking: { scalar?: number; pointer?: { x: number; y: number } } =
+    { scalar: binding.hit, pointer: binding.pointer };
   const stopRevision = lease.subscribeOwner('revision', () => {
+    if (!mount) tracking.scalar = undefined;
     const range = refresh();
     if (range) placement?.update(range);
   });
@@ -299,7 +318,23 @@ function deployPivot(origin: Origin, binding: Binding, access: Access): Session 
       const range = refresh();
       if (!range) return;
       const lifetime = AbortSignal.any([surface.signal, signal]);
-      placement = followPivotRange({ inspection, pane, root, signal: lifetime, show, retire: close }, range);
+      // Follow the admitted scalar through ordered preimages, including Undo.
+      // Insertion exactly there moves the old scalar right. A replacement
+      // consuming it cannot establish that the new text is the same referent.
+      const unsubscribe = surface.editor.subscribe(delta => {
+        for (const change of delta.splices ?? (delta.splice ? [delta.splice] : [])) {
+          const gap = tracking.scalar;
+          if (gap === undefined) break;
+          if (change.at + change.removedScalars <= gap)
+            tracking.scalar = gap + change.insertedScalars - change.removedScalars;
+          else if (change.at <= gap) tracking.scalar = undefined;
+        }
+        // Block delivery precedes the owner revision. The latter repins
+        // both demands once, with the final range and this rebased gap.
+      }, close, close);
+      lifetime.addEventListener('abort', unsubscribe, { once: true });
+      placement = followPivotRange({ inspection, pane, root, edges, startCue, warning, tracking,
+        signal: lifetime, show, retire: close }, range);
       lifetime.addEventListener('abort', () => {
         if (mount !== surface) return;
         placement = mount = undefined;

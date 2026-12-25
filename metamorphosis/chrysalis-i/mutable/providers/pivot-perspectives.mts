@@ -12,6 +12,8 @@ interface PivotReads {
   /** Original qualified Entity. */ target: KnowledgeTarget;
   /** Shortest of publication, activation and local session lifetimes. */ signal: AbortSignal;
   /** Recheck the native binding before delivery. */ current(): boolean;
+  /** Optional Application handler, never a route to a peer Flint pane. */
+  inspectEntity?(target: KnowledgeTarget): Promise<void>;
   /** Explicit route action only. */ follow(offer: SourceOffer): Promise<void>;
 }
 
@@ -24,7 +26,7 @@ function incidence(family: string, party: KnowledgeParticipant | NonNullable<Car
     (party.status === 'resolved' ? '' : ' (' + party.status + ')');
 }
 
-/** Build one session without loading either page. Local controls stay mounted
+/** Build one session without loading any perspective. Local controls stay mounted
  * across folding so draft text cannot accidentally become the applied filter. */
 /* <site id="pivot.read-perspectives" contributes="assertion:SavedEntityCorpusDiscovery assertion:DemandAndEffectiveOutcomeEconomy"/> */
 export function createPivotPerspectives(access: PivotReads) {
@@ -45,18 +47,21 @@ export function createPivotPerspectives(access: PivotReads) {
     const toggle = action(name, () => body.hidden ? expand() : fold());
     body.id = 'pivot-' + crypto.randomUUID();
     toggle.setAttribute('aria-controls', body.id);
-    toggle.title = name === 'Mentions' ? 'Here · saved sources on demand' : 'Any role';
+    toggle.title = name === 'Mentions' ? 'Here · saved sources on demand' : name;
     body.setAttribute('aria-label', name);
     page.setAttribute('aria-live', 'polite');
     body.append(page, detail);
     let interest: AbortController | undefined;
     let inspection: AbortController | undefined;
+    // A settled detail outlives its request. Its buttons expire on dismissal.
+    let detailLifetime: AbortController | undefined;
     let returnTo: HTMLElement | undefined;
     let pending = false;
     let position: string | number | undefined;
 
     function clearDetail() {
-      inspection?.abort();
+      detailLifetime?.abort();
+      detailLifetime = undefined;
       inspection = undefined;
       detail.replaceChildren();
       returnTo = undefined;
@@ -95,7 +100,7 @@ export function createPivotPerspectives(access: PivotReads) {
     function controls(next?: string | number | null) {
       const bar = el('div', 'pivot-pages');
       if (position !== undefined) bar.append(action('First', () => load()));
-      bar.append(action('Refresh', () => load(position)));
+      bar.append(action('Refresh', () => load(name === 'Provenance' ? undefined : position)));
       if (next != null) bar.append(action('More', () => load(next)));
       page.append(bar);
     }
@@ -103,7 +108,7 @@ export function createPivotPerspectives(access: PivotReads) {
       if (!interest || !current() || !visible) return;
       clearDetail();
       returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
-      inspection = new AbortController();
+      detailLifetime = inspection = new AbortController();
       const scope = AbortSignal.any([signal, interest.signal, inspection.signal]);
       detail.textContent = 'Inspecting…';
       try {
@@ -220,7 +225,96 @@ export function createPivotPerspectives(access: PivotReads) {
   };
   claims.body.prepend(filter);
 
-  const views = [mentions, claims];
+  /** Verify the observed binary record and its ordered, qualified endpoints
+   * in one inspection. Joined names alone cannot prove endpoint eligibility. */
+  async function inspectRelationship(row: CardexSummary, scope: AbortSignal) {
+    if (!row.target) throw Error('Relationship identity unavailable.');
+    const result = await reader.inspect?.('relationships', row.target, scope);
+    const record = result?.record;
+    const [source, destination] = record?.endpoints ?? [];
+    const matches = (party: KnowledgeParticipant, role: string, id: unknown) =>
+      party?.role === role && party.target.id === id && sameRecord(party.target, { ...target, id: party.target.id });
+    if (result?.status !== 'resolved' || !record || !sameRecord(record.target, row.target) ||
+        record.revision !== row.revision || record.type !== row.type || record.endpoints?.length !== 2 ||
+        !matches(source, 'source', row.source) || !matches(destination, 'target', row.destination))
+      throw Error('Relationship changed or unavailable. Refresh this page.');
+    return { record, source, destination };
+  }
+
+  /** Render one exact record. The destination independently admits its
+   * Entity. A change while the detail is open must not redirect the action. */
+  async function relationDetail(row: CardexSummary, scope: AbortSignal) {
+    const { record, source, destination } = await inspectRelationship(row, scope);
+    const article = el('article');
+    article.append(el('b', '', record.name), el('small', '', record.id));
+    for (const endpoint of [source, destination]) {
+      article.append(el('p', '', (endpoint.role === 'source' ? 'Source' : 'Target') + ' · ' +
+        (endpoint.name || endpoint.target.id) + ' · ' + endpoint.status), el('small', '', endpoint.target.id));
+    }
+    for (const [label, value] of [['Attributes', record.attributes], ['Attribution', record.attribution]])
+      if (value != null) article.append(el('p', '', label + ' · ' + JSON.stringify(value)));
+    if (row.direction !== 'both') {
+      const other = row.direction === 'out' ? destination : source;
+      const open = access.inspectEntity;
+      if (other.status === 'resolved' && open) {
+        article.append(action('Inspect in CARDex', async () => {
+          const fresh = await inspectRelationship(row, scope);
+          const endpoint = row.direction === 'out' ? fresh.destination : fresh.source;
+          if (scope.aborted || !current() || !visible) return;
+          if (endpoint.status !== 'resolved' || !sameRecord(endpoint.target, other.target))
+            throw Error('The other Entity is no longer available.');
+          await open(endpoint.target);
+        }));
+      } else article.append(el('small', '', 'Other Entity inspection unavailable.'));
+    }
+    return article;
+  }
+
+  const relations = perspective('Relations', async (cursor, scope) => {
+    if (!reader.cardexRead) throw Error('Connected Relationships unavailable.');
+    const after = typeof cursor === 'string' ? cursor : undefined;
+    const result = await reader.cardexRead({ kind: 'connected', family: 'relationships', entity: target, after }, scope);
+    if (scope.aborted || !current()) return;
+    const { page } = relations;
+    page.replaceChildren(el('strong', '', result.rows.length + ' on this page' + (result.complete ? '' : ' · partial')));
+    for (const row of result.rows) {
+      const from = row.source === target.id, to = row.destination === target.id;
+      const direction = from && to ? 'both' : from ? 'out' : to ? 'in' : undefined;
+      if (!direction || direction !== row.direction || typeof row.source !== 'string' || !row.destination ||
+          !row.target || row.target.id !== row.id || row.target.family !== 'relationships' ||
+          row.target.cabinet !== target.cabinet || row.revision == null || !row.type)
+        throw Error('Invalid Relationship observation. Refresh this page.');
+      const item = el('article');
+      item.dataset.relationship = row.id;
+      const label = direction === 'both' ? 'Both · self' : direction === 'out' ? 'Outgoing' : 'Incoming';
+      const inspect = action((row.sourceName || row.source) + ' → ' + row.type + ' → ' +
+        (row.targetName || row.destination), () => relations.inspect(signal => relationDetail(row, signal)));
+      inspect.title = 'Inspect Relationship · ' + row.id;
+      item.append(el('b', '', label), inspect);
+      page.append(item);
+    }
+    relations.controls(result.next);
+  });
+
+  const provenance = perspective('Provenance', async (cursor, scope) => {
+    if (!reader.savedDocuments) throw Error('Saved Document search unavailable.');
+    const result = await reader.savedDocuments(target, typeof cursor === 'string' ? cursor : undefined, scope);
+    if (scope.aborted || !current()) return;
+    const { page } = provenance;
+    page.replaceChildren(el('strong', '', 'Saved Documents · ' + result.coverage + ' · ' + result.rows.length + ' on this page'));
+    for (const row of result.rows) {
+      if (row.cabinet !== target.cabinet) throw Error('Source Cabinet changed.');
+      const item = el('article');
+      item.dataset.document = row.document;
+      item.append(el('b', '', row.title || row.path), el('small', '', row.kind + ' · ' + row.path),
+        el('small', '', row.document),
+        action('Open document', () => access.follow({ row, target, signal: scope, locate: false })));
+      page.append(item);
+    }
+    provenance.controls(result.next);
+  });
+
+  const views = [mentions, claims, relations, provenance];
   const retry = action('Refresh Entity', resolveEntity);
   retry.hidden = true;
   function withdraw(message: string) {
@@ -247,7 +341,10 @@ export function createPivotPerspectives(access: PivotReads) {
   }
   reader.observe(event => {
     if (event.kind === 'entities' && event.id === target.id) withdraw('Entity changed');
-    else if (event.kind === 'claims' || event.kind === 'entities') claims.invalidate('Claim or party changed.');
+    else {
+      if (event.kind === 'claims' || event.kind === 'entities') claims.invalidate('Claim or party changed.');
+      if (event.kind === 'relationships' || event.kind === 'entities') relations.invalidate('Relationship or endpoint changed.');
+    }
   }, signal);
   void resolveEntity();
   return { here, heading, retry, views,

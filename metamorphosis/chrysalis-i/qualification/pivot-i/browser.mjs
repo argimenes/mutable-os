@@ -23,7 +23,8 @@ const base = await mkdtemp(join(tmpdir(), 'pivot-i-'));
 const cabinet = join(base, 'Florentine correspondence'), settings = join(base, 'settings');
 const filename = 'Florentine notes.ink';
 // The opt-in placement witness reuses this Cabinet and skips the functional journey.
-const articulation = process.argv.includes('--articulation') ? await import('./articulation.mjs') : undefined;
+const four = process.argv.includes('--pivot-ii') ? await import('../pivot-ii/browser.mjs') : undefined;
+const articulation = four || process.argv.includes('--articulation') ? await import('./articulation.mjs') : undefined;
 const serve = process.argv.includes('--serve');
 const second = 'Workshop letter.ink';
 const passage = 'Leonardo drew a study of the horses at the gate. ' +
@@ -59,10 +60,12 @@ async function prepareCabinet() {
   claim('Event', statement, [incidence('Subject', elder), incidence('Object', artist)]);
   claim('Event', 'Workshop visit.', [incidence('Subject', elder)], [incidence('witness', artist)]);
   claim('Event', 'Leonardo da Vinci only in wording.', [incidence('Subject', elder)]);
+  const edges = four?.seedEndpoints({ store, person, artist, participation });
   store.deliverAudit();
   store.close();
   identity.close();
-  const seed = newDocument(crypto.randomUUID(), prose);
+  const introduction = four?.introduction ?? '';
+  const seed = newDocument(crypto.randomUUID(), introduction + prose);
   for (let index = 1; index <= 90; index++) {
     const id = index === 90 ? 'closing' : 'note-' + index;
     const text = index === 90 ? 'Leonardo returned to Florence.' : 'Folio ' + index + ' · Workshop accounts and correspondence.';
@@ -74,7 +77,8 @@ async function prepareCabinet() {
   function mark(owner, target, ...ranges) {
     owner.semantics.dispatch({kind:'createProperty', type:reference, value:target,
       owner:{kind:'document'}, segments:ranges.map(([start,end]) =>
-        ({ block:'text', anchor:{kind:'range',start,end} }))}, owner.revision);
+        ({ block:'text', anchor:{kind:'range',start:start + (owner === doc ? introduction.length : 0),
+          end:end + (owner === doc ? introduction.length : 0)} }))}, owner.revision);
   }
   mark(doc, artist.target, [6,14]);
   mark(doc, artist.target, [6,6 + passage.length]);
@@ -88,19 +92,22 @@ async function prepareCabinet() {
   else mark(letter, artist.target, [4,12]);
   await letter.save();
   letter.close();
-  // Let the stock owner observe exactly these two fixture files. No rebuild.
+  // Opt-in Pivot II adds only its paging and endpoint discriminators.
+  const extra = four ? await four.seedSources({ edges, cabinet, artist, storage, mark }) : [];
+  const expected = four ? 42 : 5;
+  // Let the stock owner observe just the requested fixture files. No rebuild.
   const service = createDesktopFileService([{kind:'cabinet',location:cabinet}]);
   const [{id:choice}] = await service({op:'choices'});
   const {id:root} = await service({op:'activate', choice, mode:'open'});
   await service({op:'knowledge-acquire', root, role:'reader'});
-  for (const key of [filename,second]) await service({op:'read',root,key});
+  for (const key of [filename,second,...extra]) await service({op:'read',root,key});
   db = new Database(join(cabinet,'.mutable','mutable.db'), { readonly:true });
   const count = db.prepare('SELECT count(*) FROM NativeStandoffProperty').pluck();
   const deadline = Date.now() + 7000;
-  while (count.get() !== 5 && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 60));
-  assert.equal(count.get(),5);
+  while (count.get() !== expected && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 60));
+  assert.equal(count.get(),expected);
   service.releaseSession();
-  return artist;
+  return { artist, edges };
 }
 
 /** Place a scalar gap in this ASCII fixture using real DOM text nodes. */
@@ -115,7 +122,7 @@ async function caret(flow, offset) {
 }
 let server, browser, db, page;
 try {
-  const artist = await prepareCabinet();
+  const { artist, edges } = await prepareCabinet();
   const before = await file();
   server = spawn(process.execPath, ['--experimental-strip-types','mutable/server.mjs','--cabinet',cabinet],
     { env:{ ...process.env, MUTABLE_PORT:'0', MUTABLE_SETTINGS_DIR:settings }, stdio:['ignore','pipe','inherit'] });
@@ -133,7 +140,10 @@ try {
     await page.goto(line.match(/http:\/\/\S+/)[0]);
     const flint = page.locator('.pane').filter({ has:page.locator('.titlebar strong',{hasText:/^Flint$/}) });
 
-    if (articulation) {
+    if (four) {
+      await four.witnessPivot(page, flint, { filename, second, artist, edges });
+      assert.deepEqual(errors, []);
+    } else if (articulation) {
       await articulation.witnessFormation(page, flint, { filename, second, passage, artist });
       assert.deepEqual(errors, []);
     } else {

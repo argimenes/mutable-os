@@ -202,6 +202,10 @@ export function createCabinetKnowledgeAccess(
         if (!families.includes(kind)) throw Error('Unsupported Knowledge family');
         return invoke('knowledge-search', { query, kind }, signal);
       },
+      /** Keep the Document response separate from CARDex record summaries. */
+      savedDocuments(entity, after, signal) {
+        return invoke('knowledge-cardex-read', { query: { kind: 'saved-documents', entity, after } }, signal);
+      },
       cardexRead(query, signal) {
         return invoke('knowledge-cardex-read', { query }, signal);
       },

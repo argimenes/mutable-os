@@ -180,14 +180,14 @@ export function createFlintTabs(
               const invoke = bindFlintContextMenu(ctx, lease, surface, element, showMenu, {
                 inspection,
                 holdContextSpace: pivot.hold,
-                pivotControls: hit => inspection && ctx.discover().some(item => item.key === 'mutable/pivot@1')
+                pivotControls: (hit, pointer) => inspection && ctx.discover().some(item => item.key === 'mutable/pivot@1')
                   ? pivot.controls({ lease, pane: element, bound: () => !!client?.blockBindingScope,
                       active: () => active?.view === mounted,
                       drawerOpen: () => {
                         const drawer = mounted.annotationDrawer;
                         return !!drawer && 'isOpen' in drawer && !!drawer.isOpen;
                       },
-                    }, surface, inspection, hit) : [],
+                    }, surface, inspection, hit, pointer) : [],
                 walk: root => walkOwnedEditionBlocks(lease, registry, root),
                 surfaceFor: block => mounted.surfaceFor(block),
                 legacyCabinetBound: () => !!client?.blockBindingScope,

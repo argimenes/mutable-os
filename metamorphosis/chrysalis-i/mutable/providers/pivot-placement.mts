@@ -2,19 +2,26 @@
  * Glossary. [Fragment](../../../ontology/glossary.md#term-fragment) means
  * one measured run in the Text surface. [Viewport](../../../ontology/glossary.md#term-viewport)
  * coordinates are CSS pixels, converted to the owning Window at Paint. */
+import { fitPivotLeaves, type Bounds } from './pivot-fit.mts';
 import type { PresentationInspection } from '@metamorphosis/chrysalis-i1/html';
 
 interface Placement {
   /** Exact native mount, released on viewport recycling. */ inspection: PresentationInspection;
   /** Scrollport of the invoking Edition. */ pane: HTMLElement;
   /** Child of the containing Window outside the scrolling Text. */ root: HTMLElement;
+  /** North, west, east and south in stable keyboard order. */
+  edges: { edge: HTMLElement; body: HTMLElement }[];
+  /** Separate pointer at the true start or its labelled clipped fallback. */ startCue: HTMLElement;
+  /** Non-intercepting status for loss of physical correspondence. */ warning: HTMLElement;
+  /** One leading scalar gap and an initial viewport point for wrap affinity. */
+  tracking: { scalar?: number; pointer?: { x: number; y: number } };
   /** End of this geometry attachment. */ signal: AbortSignal;
-  /** Hide when the entire reference leaves the pane. */ show(visible: boolean): void;
+  /** Suspend when the tracked line or usable space disappears. */ show(visible: boolean): void;
   /** End the binding when its Window becomes ineligible. */ retire(): void;
 }
 type Interval = { start: number; end: number };
 
-/** Borrow one interval for the active lifetime. The shared range directory
+/** Borrow the mark and one scalar in the same occurrence for the active lifetime. The shared range directory
  * reuses coincident measurements. Logical startX comes from the editor's
  * bidi-aware edge resolution. Never guess a logical edge from visual order. */
 /* <site id="pivot.position-perspectives" contributes="assertion:FramePhaseOrder assertion:DemandAndEffectiveOutcomeEconomy"/> */
@@ -24,7 +31,34 @@ export function followPivotRange(source: Placement, initial: Interval) {
   const frame = inspection.frame.reactions();
   const key = {};
   const demand = inspection.requestFragments(frame, initial, schedule);
-  const resize = new ResizeObserver(schedule);
+  const { tracking, edges } = source;
+  let range = initial;
+  let triedPrevious = false;
+  let probe: ReturnType<PresentationInspection['requestFragments']> | undefined;
+  // One additional scalar demand, shared with the occurrence directory.
+  // It follows only the original scalar. Never substitute a nearby line.
+  function pinScalar() {
+    const start = tracking.scalar;
+    if (start === undefined || start < range.start || start >= range.end) {
+      tracking.scalar = undefined;
+      probe?.release();
+      probe = undefined;
+      return;
+    }
+    const interval = { start, end: start + 1 };
+    if (probe) probe.update(interval);
+    else probe = inspection.requestFragments(frame, interval, schedule);
+  }
+  pinScalar();
+  // A resize can move the entire paragraph without changing either local
+  // rectangle. Repin the two demands once per pane size notification so a
+  // pending layout gets its own completion even when the boxes compare equal.
+  const resize = new ResizeObserver(() => {
+    if (signal.aborted) return;
+    demand.update(range);
+    pinScalar();
+    schedule();
+  });
   const moved = new MutationObserver(schedule);
   resize.observe(pane);
   moved.observe(shell, { attributes: true, attributeFilter: ['style', 'hidden', 'inert', 'class'] });
@@ -34,18 +68,22 @@ export function followPivotRange(source: Placement, initial: Interval) {
   }, { signal, capture: true, passive: true });
   window.addEventListener('resize', schedule, { signal });
   signal.addEventListener('abort', () => {
+    probe?.release();
     demand.release();
     frame.dispose();
     resize.disconnect();
     moved.disconnect();
   }, { once: true });
 
-  /** Protect the envelope of every visible fragment. Even on a wrapped
-   * passage the logical start decides where the north pointer belongs.
-   * West has to clear the leftmost line, not just the first glyph. */
+  /** Find the line containing the witnessed scalar before viewport clipping.
+   * Several bidi runs can occupy one line. Overlapping ambiguous bands must
+   * never shrink the opening to a possibly unrelated run. */
   function measure() {
     const image = demand.read();
-    if (image?.status !== 'exact') return;
+    const sample = probe?.read();
+    if (image?.status !== 'exact' || (probe && (!sample || sample.status === 'pending'))) {
+      return;
+    }
     const project = inspection.projectViewportBoxes();
     if (!project) return;
     const boundary = pane.getBoundingClientRect();
@@ -54,63 +92,68 @@ export function followPivotRange(source: Placement, initial: Interval) {
     const right = Math.min(boundary.right, origin.right, innerWidth) - 16;
     const top = Math.max(boundary.top, origin.top, 0);
     const bottom = Math.min(boundary.bottom, origin.bottom, innerHeight);
-    let high = bottom, low = top, openingLeft = right;
-    let startLine = 0;
-    let anchor: number | undefined, fallback: number | undefined;
+    const boxes = image.fragments.map(fragment => project(fragment));
+    const visible = (box: Bounds) => box.bottom > top && box.top < bottom && box.right > left && box.left < right;
+    const first = boxes.find(visible);
+    if (!first || left >= right || top >= bottom) return;
+
+    const samples = sample?.status === 'exact' ? sample.fragments.map(fragment => project(fragment)) : [];
+    const point = tracking.pointer;
+    const scalar = samples[0];
+    const crosses = (box: Bounds, y: number) => box.top <= y && y < box.bottom;
+    const middle = (box: Bounds) => (box.top + box.bottom) / 2;
+    // Native hit gives the gap after a glyph on some trailing halves.
+    // Try its left neighbour just once, only against the original pointer.
+    if (point && scalar && !crosses(scalar, point.y) && !triedPrevious &&
+        tracking.scalar !== undefined && tracking.scalar > range.start) {
+      triedPrevious = true;
+      tracking.scalar--;
+      pinScalar();
+      schedule();
+      return;
+    }
+    const certain = scalar && samples.every(box => crosses(box, middle(scalar))) &&
+      (!point || (crosses(scalar, point.y) && boxes.some(box => crosses(box, point.y) &&
+        box.left <= point.x && point.x <= box.right)));
+    tracking.pointer = undefined;
+    const line = certain ? boxes.filter(box => crosses(box, middle(scalar))) : [];
+    const ambiguous = !line.length || line.some(box => !crosses(scalar, middle(box))) ||
+      boxes.some(box => !crosses(box, middle(scalar)) && crosses(scalar, middle(box)));
+    if (ambiguous) {
+      tracking.scalar = undefined;
+      probe?.release();
+      probe = undefined;
+    }
+    // Loss of the chosen line suspends even if another line is visible.
+    // Uncertain identity requires every possible line to be available.
+    const protectedBoxes = ambiguous ? boxes : line;
+    const opening = { left: right, top: bottom, right: left, bottom: top };
+    for (const box of protectedBoxes) {
+      opening.left = Math.min(opening.left, box.left);
+      opening.top = Math.min(opening.top, box.top);
+      opening.right = Math.max(opening.right, box.right);
+      opening.bottom = Math.max(opening.bottom, box.bottom);
+    }
+    const whole = opening.left >= left && opening.right <= right && opening.top >= top && opening.bottom <= bottom;
+    if (!ambiguous && !line.some(visible)) return;
+    // The true logical edge is independent of the physical opening, even
+    // when a north workspace temporarily covers part of the first line.
+    let start: { x: number; y: number } | undefined;
     for (const fragment of image.fragments) {
-      const box = project(fragment);
-      if (box.bottom <= top || box.top >= bottom || box.right <= left || box.left >= right) continue;
-      high = Math.min(high, box.top);
-      low = Math.max(low, box.bottom);
-      openingLeft = Math.min(openingLeft, Math.max(left, box.left));
-      if (fallback === undefined) startLine = (Math.max(top, box.top) + Math.min(bottom, box.bottom)) / 2;
-      fallback ??= Math.max(left, box.left);
-      if (fragment.startX !== undefined && box.top >= top) {
-        const edge = project({ ...fragment, x: fragment.startX, width: 0 }).left;
-        if (edge >= left && edge <= right) {
-          anchor = edge;
-          startLine = (box.top + Math.min(box.bottom, bottom)) / 2;
-        }
-      }
+      if (fragment.startX === undefined) continue;
+      const edge = project({ ...fragment, x: fragment.startX, width: 0 });
+      if (edge.top >= top && edge.top < bottom && edge.left >= left && edge.left <= right)
+        start = { x: edge.left, y: edge.top };
     }
-    if (fallback === undefined || right <= left) return;
-    const above = high - top, below = bottom - low;
-    const x = anchor ?? fallback;
-    const originX = origin.left + shell.clientLeft, originY = origin.top + shell.clientTop;
-    // Local CSS budgets match the 32px headings, 10px pointer and 6px
-    // pane inset. Reserve a few readable lines and room for a wrapping
-    // role form. Preferred widths cap line length, never size the Window.
-    const heading = 32, inset = 6, pointer = 10;
-    // A north row needs a disclosure plus a scrollable actions strip.
-    // West needs a role selector and enough width to wrap its controls.
-    // These fit estimates are local layout choices, not screen limits.
-    const northRoom = above - pointer - heading - inset;
-    const westEnd = openingLeft - pointer;
-    const westWidth = Math.min(340, westEnd - left - inset);
-    const westDown = bottom - inset - startLine - heading / 2;
-    const westUp = startLine - heading / 2 - top - inset;
-    // At the bottom of a pane the west body grows upward. In that case
-    // yield north's overhang to keep the two scrollports disjoint.
-    const rise = westDown < 100;
-    const westRoom = rise ? westUp : westDown;
-    const northLimit = rise ? openingLeft : left + inset;
-    const northWidth = Math.min(420, right - inset - northLimit);
-    if (northRoom >= 80 && westRoom >= 100 && westWidth >= 180 && northWidth >= 240) {
-      const northLeft = Math.max(northLimit, Math.min(x - 24, right - inset - northWidth));
-      return { formation: 'cardinal' as const, left: northLeft - originX, y: high - pointer - originY,
-        width: northWidth, tip: x - northLeft, clipped: anchor === undefined, northRoom,
-        westWidth, westRoom, westEnd: westEnd - northLeft, westCenter: startLine - high + pointer, rise };
-    }
-    // A separate control rail fits above the first line when there are
-    // 32 CSS px for its buttons and 6 px for the pointer. The two bodies
-    // may then unfold below even a long wrapped Mention.
-    const upward = above > below && below < 260;
-    const split = !upward && above >= 38;
-    const space = Math.max(0, (upward ? above : below) - 10);
-    const width = Math.min(630, right - left - 8);
-    const start = Math.max(left + 4, Math.min(x - 20, right - width - 4));
-    return { formation: 'shelf' as const, split, distance: low - high + 12, left: start - originX,
-      tip: x - start, width, space, upward, y: (upward ? high - 6 : low + 6) - originY, clipped: anchor === undefined };
+    const fit = ambiguous && !whole ? undefined : fitPivotLeaves(
+      { left: left + 6, right: right - 6, top: top + 6, bottom: bottom - 6 },
+      { left: Math.max(left, opening.left), right: Math.min(right, opening.right),
+        top: Math.max(top, opening.top), bottom: Math.min(bottom, opening.bottom) },
+      edges.map(view => !view.body.hidden), start);
+    if (!fit && !ambiguous) return;
+
+    return { fit, ambiguous, start, fallback: { x: Math.max(first.left, left), y: Math.max(first.top, top) },
+      originX: origin.left + shell.clientLeft, originY: origin.top + shell.clientTop };
   }
   function schedule() {
     if (signal.aborted) return;
@@ -121,38 +164,40 @@ export function followPivotRange(source: Placement, initial: Interval) {
       frame.enqueue('paint', key, () => {
         if (signal.aborted) return;
         if (!layout) return source.show(false);
-        const { left, width, y, clipped, tip } = layout;
-        root.dataset.formation = layout.formation;
-        root.dataset.clipped = String(clipped);
-        root.style.setProperty('--tip', tip + 'px');
-        Object.assign(root.style, { left: left + 'px', top: y + 'px', width: width + 'px' });
-        if (layout.formation === 'cardinal') {
-          root.dataset.rise = String(layout.rise);
-          // Keep the button on the end nearest the actual edge when the
-          // right pane boundary pushes the workspace back over the start.
-          root.dataset.reverse = String(tip > width / 2);
-          root.style.setProperty('--north-room', layout.northRoom + 'px');
-          root.style.setProperty('--west-room', layout.westRoom + 'px');
-          root.style.setProperty('--west-end', layout.westEnd + 'px');
-          root.style.setProperty('--west-center', layout.westCenter + 'px');
-          root.style.setProperty('--west-width', layout.westWidth + 'px');
-          return source.show(true);
+        const { fit, start, fallback, originX, originY, ambiguous } = layout;
+        root.dataset.formation = fit?.formation ?? 'uncertain';
+        root.dataset.clipped = String(!start);
+        root.dataset.tracking = ambiguous ? 'uncertain' : 'scalar';
+        const cue = start ?? fallback;
+        Object.assign(source.startCue.style, { left: cue.x - originX + 'px', top: cue.y - originY + 'px' });
+        source.startCue.title = start ? 'Mention start' : 'Start offscreen';
+        source.warning.hidden = !ambiguous;
+        if (ambiguous) {
+          source.warning.textContent = 'Line uncertain · invoke Pivot again';
+          Object.assign(source.warning.style, { left: fallback.x - originX + 'px', top: fallback.y - originY + 'px' });
         }
-        const { space, upward } = layout;
-        root.dataset.split = String(layout.split);
-        // Two minimally readable bodies need 180px apiece plus their gap.
-        // Below that, share the free band vertically as in the narrow shelf.
-        const stacked = width < 366;
-        const room = space - (layout.split ? 36 : 70);
-        root.dataset.stacked = String(stacked);
-        root.dataset.tight = String(room < (stacked ? 100 : 48));
-        root.style.setProperty('--distance', layout.distance + 'px');
-        root.dataset.upward = String(upward);
-        root.style.setProperty('--room', Math.max(0, room) + 'px');
-        source.show(width >= 2 * 88 + 6 && room >= 0);
+        edges.forEach(({ edge }, index) => {
+          const box = fit?.leaves[index];
+          edge.hidden = !box;
+          if (!box) return;
+          edge.dataset.rise = String(box.rise);
+          edge.style.setProperty('--room', box.room + 'px');
+          Object.assign(edge.style, { left: box.x - originX + 'px', top: box.y - originY + 'px', width: box.width + 'px' });
+        });
+        source.show(true);
       });
     });
   }
   schedule();
-  return { update(range: Interval) { demand.update(range); schedule(); }, schedule };
+  return { update(next: Interval) {
+    // An edit before the first measurement invalidates the pointer frame.
+    if (tracking.pointer) {
+      tracking.pointer = undefined;
+      tracking.scalar = undefined;
+    }
+    range = next;
+    demand.update(next);
+    pinScalar();
+    schedule();
+  }, schedule };
 }
