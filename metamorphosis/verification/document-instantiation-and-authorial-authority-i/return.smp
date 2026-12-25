@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Document-Instantiation-and-Authorial-Authority-I-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="architectural-reconciliation"
+ inResponseTo="Document-Instantiation-and-Authorial-Authority-I">
+ <!-- Glossary. ../../ontology/glossary.md#concept-document identifies the logical Document.
+      ../../ontology/glossary.md#term-epoch identifies a load.
+      ../../ontology/glossary.md#term-checkpoint identifies confirmed local content. -->
+ <semanticate:acknowledgement id="DIAA-Receipt" inResponseTo="Document-Instantiation-and-Authorial-Authority-I">
+  <semanticate:authority>The supplied commission records “Agreed. Let's go!” and the human decisions under Human-Decisions and Folio-Handback. The user requested “execute”. Original SHA-256 6e5af63c1fc852d2e11958ed88db293b53f9d33bb0ec351f30e4a4bebb06c5a1. Documentary review only.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:interpretation id="DIAA-Reading" inResponseTo="Document-Instantiation-and-Authorial-Authority-I">
+  <semanticate:meaning>Default to authoring policy, with carefully justified model exceptions. Independent Open preserves the saved Document and authored identities while creating an independent working state and Document Editor. The editor owns Undo and Redo. Deliberate views and Echoes retain their distinct participation. The same knowing author's last successful explicit Save governs the file. A concurrent AI author must request separate human authoring and Save permissions, which one explicit commission may supply.</semanticate:meaning>
+ </semanticate:interpretation>
+ <semanticate:baseline role="accepted-integration" revision="7fb3a735e26c987ca3e74fd6414778ca98600229"/>
+ <semanticate:baseline role="pending-Folio-C" revision="49d9d6d7b3c4566022eb32aabac62093b7f5c28c"/>
+ <semanticate:baseline role="pending-balance-review" revision="c3aa4373976b6f21f9af5a482dd18b87428f93d8"/>
+ <semanticate:artifact role="commission" revision="8becb7bae62433db3f5e766ec8aedbc461330656" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/commission.smp"/>
+ <semanticate:artifact role="review-and-dispositions" revision="8becb7bae62433db3f5e766ec8aedbc461330656" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/README.md"/>
+ <semanticate:artifact role="source-correspondence" revision="8becb7bae62433db3f5e766ec8aedbc461330656" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/correspondence.md"/>
+ <semanticate:artifact role="candidate-Semantica" revision="8becb7bae62433db3f5e766ec8aedbc461330656" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/meaning.proposal.xml"/>
+ <semanticate:artifact role="candidate-Algorithmica" revision="8becb7bae62433db3f5e766ec8aedbc461330656" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/design.alg.md"/>
+ <semanticate:artifact role="candidate-Semantex" revision="8becb7bae62433db3f5e766ec8aedbc461330656" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/presentation.stx"/>
+ <semanticate:artifact role="Folio-handback" revision="8becb7bae62433db3f5e766ec8aedbc461330656" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/folio.alg.md"/>
+ <semanticate:assessment id="DIAA-Actual" inResponseTo="Document-Instantiation-and-Authorial-Authority-I" disposition="change-needed">
+  <semanticate:obligation>Give independent openings independent editorial state while protecting actual shared participation and publication authority.</semanticate:obligation>
+  <semanticate:basis>The accepted resolver joins a slot by filename and rejects competing owner slots. Distinct leases currently share one writer. The close group, live route lookup and Echo selection also rely on uniqueness. Separate binding objects alone leave a stale conditional predecessor. Declared participation and content hashes cannot prove common authorship. See correspondence.md, Caller journey and dependencies and Publication and authority.</semanticate:basis>
+ </semanticate:assessment>
+ <semanticate:proposal id="DIAA-Design" inResponseTo="Document-Instantiation-and-Authorial-Authority-I">
+  <semanticate:record>See README.md, Decisions R1–R6. Retain the existing logical identity, scope authorial operations to the intended instance and coordinate ordered publication at the existing binding authority. Review evidence of author continuity and independently revocable permissions at effect. Select Echo by actual source participation. Review ambiguous restoration, divergent clean state, unknown provenance and conflicting authors separately. Q01 mechanism remains pending, P01 held and General Command Gateway prospective.</semanticate:record>
+  <semanticate:record>Folio C retains approved single-frame staging, revision withdrawal, investigation apart from editing and off-page previews preserving source position. Require Entity creation before declaring recovery complete. Skip exact duplicate Links by default. The toggle and treatment of overlapping groups require disposition. Preserve one confirmed group action and manual Save. No unsaved cross-instance observation is evidence of the new design.</semanticate:record>
+  <semanticate:record>Proposed qualification only in README.md, Proposed qualification. Use independent editors and one additional view, discriminate publication ordering and uncertainty, then only applicable authority, Echo or prepared Folio witnesses under separate authorisation. No repeat import.</semanticate:record>
+ </semanticate:proposal>
+ <semanticate:record id="DIAA-Balance">My assessment is to retain the purpose, evidence and normative alternatives in prose. Use design.alg.md for acquisition, permission, history, publication, recovery and source selection, and folio.alg.md for consent and classification. R4 still needs actual author evidence. R5 and R6 identify choices whose translation could silently introduce policy. README.md, Algorithmica balance, assesses this return as well. Request the Architect AI's independent review of its design communications and the submission before human disposition.</semanticate:record>
+ <semanticate:record id="DIAA-Checks">Original bytes, structural XML, local and pinned source references, glossary anchors, imported names, assertion identifiers and Git scope checked. No runtime, migration, construction, qualification, product testing or consolidation. Existing evidence and registers retain their original scope.</semanticate:record>
+ <semanticate:review-request id="DIAA-Human-Disposition" status="pending">
+  <semanticate:scope>Review faithful interpretation, proposed constitutional wording, R1–R6, Folio dependencies, balance and the proposed qualification scope. Resolve the material choices before approving an affected design. Any construction, qualification and incorporation need their applicable explicit authority.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
