@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Approved P1–P5 under 743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12. See spatial-fidelity.alg.md and the independent approval gates. Historical filename retained.
+<!-- Approved P1–P5 under 743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12. See spatial-fidelity.alg.md and the independent approval gates. Historical filename retained. Human Approval III accepts the combined Q1 scope in ../../../verification/folio-spatial-fidelity-i/acceptance.md.
      Glossary. ../../../ontology/glossary.md#term-layout-frame places a native interval.
      ../../../ontology/glossary.md#term-text-gap counts Block-local Unicode scalars.
      ../../../ontology/glossary.md#term-source-run identifies an observed item. -->

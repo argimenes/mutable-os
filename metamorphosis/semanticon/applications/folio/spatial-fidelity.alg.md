@@ -1,6 +1,6 @@
 # Spatial Fidelity I · Algorithmica and caller map
 
-**Design for IMP-I-025.** [Decision ledger](../../../verification/folio-spatial-fidelity-i/README.md) · [Approved assertions](spatial-fidelity.proposal.xml) · [Semantex](presentation.stx) · [Current caller](behaviour.alg.md) · [Documentary comparison](../../../verification/folio-spatial-fidelity-i/comparison.md). The [dispositions](../../../verification/folio-recovery-i/approval-iii-and-fidelity-i.smp) approve P1–P4 and refine P5. [Construction evidence](../../../verification/folio-spatial-fidelity-i/review.md) bounds qualification.
+**IMP-I-025 · [accepted within Q1](../../../verification/folio-spatial-fidelity-i/acceptance.md).** [Decision ledger](../../../verification/folio-spatial-fidelity-i/README.md) · [Approved assertions](spatial-fidelity.proposal.xml) · [Semantex](presentation.stx) · [Current caller](behaviour.alg.md) · [Documentary comparison](../../../verification/folio-spatial-fidelity-i/comparison.md). The [dispositions](../../../verification/folio-recovery-i/approval-iii-and-fidelity-i.smp) approve P1–P4 and refine P5. [Construction evidence](../../../verification/folio-spatial-fidelity-i/review.md) bounds qualification.
 
 ## F1 · Restore source structure before projecting it
 

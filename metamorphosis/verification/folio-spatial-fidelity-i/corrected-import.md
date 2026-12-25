@@ -1,6 +1,6 @@
 # Folio Spatial Fidelity I · corrected import
 
-**F1 passed the remaining Q1 discriminator for this letter.** The actual picker produced a spanning title, two left passages, then three right passages in order. The first left paragraph wrapped, moving only the second left paragraph down by one line. The other column kept its position and indent. Recommend Human Approval III for IMP-I-025 within this evidence and the [earlier F2 and compatibility scope](review.md). Acceptance and consolidation remain pending.
+**F1 passed the remaining Q1 discriminator for this letter.** The actual picker produced a spanning title, two left passages, then three right passages in order. The first left paragraph wrapped, moving only the second left paragraph down by one line. The other column kept its position and indent. Recommend Human Approval III for IMP-I-025 within this evidence and the [earlier F2 and compatibility scope](review.md). Subsequent [Human Approval III](acceptance.md) accepts this scope.
 
 ## Input and procedure
 

@@ -720,7 +720,7 @@
       <ref role="approved-review" revision="d75ca93380ee3caa4918a85818f52a0fc8744ab3" path="metamorphosis/verification/folio-recovery-i/construction-return.smp"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-025" readiness="ready-for-construction" acceptedRevision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12">
+  <implementation id="IMP-I-025" readiness="already-satisfied" acceptedRevision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12">
     <governing home="metamorphosis/semanticon/applications/folio">
       <ref path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Approved-Authorial-Direction"/>
       <ref path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml" fragment="AccountForHistoricalInstrumentRepertoire"/>
@@ -743,10 +743,10 @@
       <after>SF1–SF4 require source-grounded spatial approximation and logical continuity independent of page boundaries. Keep authored meaning, source observations and presentation distinct.</after>
       <disposition>Human Approval II approves P1–P4 and display-only cuts with nearby word preference under P5. Preserve D3 and D6. A/B accepted separately.</disposition>
     </delta>
-    <materialisation status="submitted" revision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1">
-      <scope>F1 measured passages and F2 known continuations. Corrected grouping passed the single same-byte supplementary import. Independent acceptance pending.</scope>
+    <materialisation status="accepted" revision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1">
+      <scope>F1 measured passages and F2 known continuations. Corrected grouping passed the single same-byte supplementary import. Human Approval III accepts this fixture, prepared F2 and observed compatibility only.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="Human-Architect-Dispositions" commission="FOLIO-Recovery-I-Approval-III-and-Spatial-Fidelity-I-Construction"/>
+    <schedule priority="unassigned" state="completed" decision="Human-Approval-III-and-Folio-C" commission="FOLIO-Spatial-Fidelity-I-Approval-III-and-Folio-C-Design"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12" path="metamorphosis/verification/folio-recovery-i/approval-iii-and-fidelity-i.smp" fragment="Spatial-Fidelity-Approvals"/>
       <ref role="qualification-authority" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12" path="metamorphosis/verification/folio-recovery-i/approval-iii-and-fidelity-i.smp" fragment="Q1"/>
@@ -760,6 +760,9 @@
       <evidence kind="empirical" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" witnessRevision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/ranges.jsonl">Prepared F2 continuation, capture, local correction, Undo, prefix, manual Save and cold Open passed. No automatic continuation.</evidence>
       <evidence kind="documentary" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/history.xml">Eight historical observations with pinned Algorithmica. Prior experimental and A/B results establish no new qualification.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Acceptance"/>
+      <ref role="approved-review" revision="d19411ce01f041ff3a241382a35a8e348620b921" path="metamorphosis/verification/folio-spatial-fidelity-i/corrected-import-return.smp"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>
