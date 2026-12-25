@@ -23,6 +23,30 @@ const actor = { id: randomUUID(), name: 'Researcher', createdUtc: '2026-12-13T00
 const participation = { actor, check() {}, checkOrigin() {} };
 const incidence = (role, record) => ({ id: randomUUID(), role, target: record.target });
 
+// Exercise the shared Cabinet entry point. Calling canonicalEntityPage directly
+// would bypass the boundary between CARDex list options and ELW rank requests.
+test('ELW Name and Linked Text ranks keep canonical ordering separate from CARDex options', t => {
+  const { store, entity } = cabinet(t);
+  const andrea = entity('Andrea del Verrocchio', 'Person');
+  const leonardo = entity('Leonardo da Vinci', 'Person');
+  const canonical = { field: 'name', match: 'contains', orderBy: 'name', direction: 'desc' };
+  const page = store.search({ term: 'Andrea', canonical });
+  assert.deepEqual(page.rows.map(row => row.id), [andrea.id]);
+
+  // Linked Text has already matched the wording. Resolve only those targets,
+  // keeping the rank order independent of the order of the supplied members.
+  const ranked = store.search({
+    term: '', limit: 100,
+    canonical: { ...canonical, members: [andrea.target, leonardo.target], rankOnly: true },
+  });
+  assert.deepEqual(ranked.ranks.map(rank => rank.target), [leonardo.target, andrea.target]);
+  assert.deepEqual(ranked.rows, []);
+  assert.equal(ranked.unresolved, 0);
+  for (const extra of [{ orderBy: 'name' }, { direction: 'desc' }]) {
+    assert.throws(() => store.search({ term: 'Andrea', canonical, ...extra }), /Invalid canonical Entity page/);
+  }
+});
+
 test('native All status, exact eligible kind and unknown date ordering share the recorded predicate', t => {
   const { root, store, entity } = cabinet(t);
   const first = entity('Painter'), second = entity('Painter retired'), other = entity('Painter person', 'Person');

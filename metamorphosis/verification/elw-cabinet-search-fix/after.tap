@@ -1,0 +1,63 @@
+(node:26217) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:26218) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ELW Name and Linked Text ranks keep canonical ordering separate from CARDex options
+ok 1 - ELW Name and Linked Text ranks keep canonical ordering separate from CARDex options
+  ---
+  duration_ms: 127.881541
+  ...
+# Subtest: native All status, exact eligible kind and unknown date ordering share the recorded predicate
+ok 2 - native All status, exact eligible kind and unknown date ordering share the recorded predicate
+  ---
+  duration_ms: 76.450791
+  ...
+# Subtest: Trait shared Subject and distinct attributed statement preserve independently meaningful identities
+ok 3 - Trait shared Subject and distinct attributed statement preserve independently meaningful identities
+  ---
+  duration_ms: 88.939833
+  ...
+# Subtest: binary Relationship receipt, multiplicity and endpoint admission preserve exact edge
+ok 4 - binary Relationship receipt, multiplicity and endpoint admission preserve exact edge
+  ---
+  duration_ms: 87.882291
+  ...
+# Subtest: recorded-year overlap uses actual Time and documentary evidence survives unavailable source
+ok 5 - recorded-year overlap uses actual Time and documentary evidence survives unavailable source
+  ---
+  duration_ms: 84.1965
+  ...
+# Subtest: Relationship ticket admits only binary authoring through the Cabinet service
+ok 6 - Relationship ticket admits only binary authoring through the Cabinet service
+  ---
+  duration_ms: 173.555959
+  ...
+# (node:26219) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"beforeDatabase":"1:97","afterDatabase":"1:109","actualNativeGeneration":"generation-1"}
+# Subtest: native index publication does not invalidate an unchanged canonical Entity observation
+ok 7 - native index publication does not invalidate an unchanged canonical Entity observation
+  ---
+  duration_ms: 90.622584
+  ...
+# {"actualGeneration":"generation-2","beforeIndex":"0","beforeReplay":"1","beforeAlias":"3","beforeRollback":"5","afterRestart":"5"}
+# Subtest: observed-zero creation is admitted under the same write reservation and immutable receipt
+ok 8 - observed-zero creation is admitted under the same write reservation and immutable receipt
+  ---
+  duration_ms: 139.737084
+  ...
+# Subtest: Entity revision migration is additive and covers returned fields and alias eligibility
+ok 9 - Entity revision migration is additive and covers returned fields and alias eligibility
+  ---
+  duration_ms: 49.534
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1802.614

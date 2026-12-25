@@ -2356,4 +2356,12 @@
     <limitations>These cases test the scoped Graph reference path. They establish neither global latest-durable state nor heap or latency benefit.</limitations>
     <supports ref="scenario:Graph.CrossCohortSupersededDelivery"/>
   </evidence>
+  <evidence id="ElwCabinetSearch" kind="reported-execution" revision="f7d176679feba722c3e8519e58779fede7bd7ffb"
+      producer="CodexAgent" result="pass" locator="verification/elw-cabinet-search-fix/review.md">
+    <procedure>Compare the actual Cabinet search guard at 7f2c14aac001d3abfa00a22392e288151233954d and 7b163a0e7da811a6eb781a5504628757e35ba7db. Exercise both fields in the corrected ELW.</procedure>
+    <expected>Outer CARDex options stay distinct from canonical order. Each saved wording resolves its current qualified Entity. Mixed options are refused.</expected>
+    <observed>The original guard raised ReferenceError. The corrected reader preserved descending member order and rejected mixed options. Andrea and Leonardo each resolved once under both Name and Linked Text.</observed>
+    <limitations>One settled disposable Cabinet and focused owner controls. No new claim about incomplete coverage, authoring or latency.</limitations>
+    <supports ref="assertion:CabinetSavedLinkedWordingDiscovery"/>
+  </evidence>
 </evidence>
