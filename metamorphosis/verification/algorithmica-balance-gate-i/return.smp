@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Algorithmica-Balance-Gate-I-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="methodological-governance"
+ inResponseTo="Algorithmica-Balance-Gate-I">
+ <!-- Glossary. ../../ontology/glossary.md#term-revision identifies the documentary state.
+      ../../ontology/glossary.md#term-property identifies an authored annotation. -->
+ <semanticate:acknowledgement id="Balance-Receipt" inResponseTo="Algorithmica-Balance-Gate-I">
+  <semanticate:authority>The Human Architect established the balance gate in the supplied commission. Original retained byte for byte, SHA-256 1b4222ca36406a771d768eae3fbb2e9430bcbe791edabff9450daae40e3b4eed. The instruction was “Read and execute”, followed by “Continue”.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:interpretation id="Balance-Reading" inResponseTo="Algorithmica-Balance-Gate-I">
+  <semanticate:meaning>Make both AI assessments explicit within ordinary human review. Show the effect on the pending Folio design. Preserve human disposition of both expression and substantive choices.</semanticate:meaning>
+ </semanticate:interpretation>
+ <semanticate:baseline role="accepted-integration" revision="7fb3a735e26c987ca3e74fd6414778ca98600229"/>
+ <semanticate:baseline role="Folio-C-documentary-authority" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4"/>
+ <semanticate:baseline role="Folio-C-pending-review" revision="49d9d6d7b3c4566022eb32aabac62093b7f5c28c"/>
+ <semanticate:artifact role="commission" revision="0ccc9fc090b6580e45146d84e063457f53052434" path="metamorphosis/verification/algorithmica-balance-gate-i/commission.smp"/>
+ <semanticate:artifact role="standing-gate" revision="0ccc9fc090b6580e45146d84e063457f53052434" path="metamorphosis/semanticate/README.md" fragment="algorithmica-balance"/>
+ <semanticate:artifact role="assessment" revision="0ccc9fc090b6580e45146d84e063457f53052434" path="metamorphosis/verification/algorithmica-balance-gate-i/review.md"/>
+ <semanticate:artifact role="proposed-expression" revision="0ccc9fc090b6580e45146d84e063457f53052434" path="metamorphosis/verification/algorithmica-balance-gate-i/folio-a.alg.md"/>
+ <semanticate:record id="Balance-Governance">Semanticate README lines 21–37 carry the gate alongside assumption disclosure. AGENTS.md line 7, metamorphosis/constitution/semantica.md line 27 and metamorphosis/semanticon/conventions.md line 23 refer to it. No procedural conflict, new syntax, metric or additional approval stage. Incorporation remains for disposition.</semanticate:record>
+ <semanticate:assessment id="Balance-Folio-A" inResponseTo="Algorithmica-Balance-Gate-I" disposition="change-needed">
+  <semanticate:obligation>Make A1–A4 reconstructible while preserving the actual boundary and pending design choices of IMP-I-026.</semanticate:obligation>
+  <semanticate:basis>review.md sections Folio C and Open choices locate the evidence. The proposed overlay distinguishes directed capture from merged F2 feedback, single-use offers from grants, nomination from consent, Find membership from checks, and one guarded Document action from later manual Save. Correct the Workspace history citation. Seek disposition on private admission, Enter gestures, overlap policy and eligible writer actions. Keep B–D staged.</semanticate:basis>
+ </semanticate:assessment>
+ <semanticate:record id="Balance-Self-Assessment">The return uses prose for authority, findings and disposition. Its procedural content is in folio-a.alg.md, especially the two paths through One consent boundary. Keep the remaining admission and keyboard choices explicit in review.md rather than defining them by example. Recommend the faithful translations and the corrected Document reference, with further articulation of the proposed private binding before construction. See review.md, Balance of this return.</semanticate:record>
+ <semanticate:record id="Balance-Documentary-Checks">Compared commission bytes, checked XML, review links, glossary anchors, imported types, Git references and whitespace. Both source baselines resolve metamorphosis/chrysalis-i to fb0b1da1f49d4725b9f9a2e7731090120a1579c7. No product edits, runtime tests, qualification or reimport.</semanticate:record>
+ <semanticate:review-request id="Balance-Human-Review" status="pending">
+  <semanticate:scope>Architectural Assistant to assess its own expression and independently review this submission, then report concrete opportunities and gaps to the Human Architect. Request human disposition of the governance wording and the A1–A4 balance and refinements. This return conveys no Folio C Human Approval II, construction, qualification or consolidation authority.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
