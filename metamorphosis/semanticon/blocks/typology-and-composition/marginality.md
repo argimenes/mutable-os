@@ -17,7 +17,7 @@ A blank margin has no constituent. A printed marginal licence or a handwritten c
 
 Two central paragraphs with one note on their right are compatible with the lane evidence. Is its principal the first, second or entire group? No screen position or lane ordinal settles this. An explicit single central composition could supply the missing scope, but obliging every author to choose left or right still conflates side and relation. This is a refinement of the governing composition interpretation. No automatic reinterpretation of existing lanes.
 
-## M · D8 proposal for separate review
+## M · D8 approved conceptual model, representation pending
 
 - Prefer a shared extension-defined composition with exactly one **principal** and zero or more ordered **marginal** children. A composite principal expresses a group. Either child may be a further such composition, allowing finite nested contexts and heterogeneous admitted Blocks. A child has one owned parent in the same Document. No cycles or implicit copies. A separate semantic reference may have several targets under its own authority.
 - Persist the composition identity, owned relation IDs, role and sibling order through [wire relations](../../../chrysalis-i/application/wire.mts#L37-L54). The author chooses the principal and placement rank. Order survives re-render and is independent of physical side or pixels. Preserve a deliberately authored side only as a separately decided placement preference, never silently discard legacy side data. Order does not imply a passage target. A finer phrase anchor belongs to a separate semantic act.
@@ -25,7 +25,7 @@ Two central paragraphs with one note on their right are compatible with the lane
 - The Document writer must admit the complete placement and validate peer capabilities, one principal, rank, no duplicate ownership and acyclic ancestry before one undoable commit. Reparent by identity. Refuse an orphaning delete until the author explicitly moves the dependent children or chooses to remove the composition. No cascade from deleting a visual Thread or presentation. Confirm atomic writer support against [structural commands](../../../chrysalis-i/sdk/records.ts#L121) before construction. A missing capability returns for discussion.
 - Fallback reads principal first then labelled marginal children in order, recursively, with explicit navigation back. Preserve inaccessible content and report unsupported providers. Test later by moving the note with its nested list, hiding the lane, reopening elsewhere and confirming identities, order and independent Gloss target. One changed ancestry and affected sibling sets govern work. Never scan margins on ordinary text input.
 
-[Timing and alternatives](../../../verification/folio-recovery-i/design.md) require Human Approval II. M is a shared design stage independent of initial Folio ingestion.
+[D8](../../../verification/folio-recovery-i/approval-ii.smp#D8) approves the conceptual model only. Slots, side, editing, deletion, fallback and qualification remain proposals. M is a shared design stage independent of initial Folio ingestion.
 
 ## Glossary
 

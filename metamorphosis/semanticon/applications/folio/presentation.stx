@@ -4,10 +4,10 @@
      ../../../ontology/glossary.md#term-thread displays a relation during a mount.
      ../../../ontology/glossary.md#term-text-gap is a native Block-local scalar boundary. -->
 <d:application xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:folio"
- id="Folio" lifetime="ApplicationInstance" status="design awaiting Human Approval II" proposedRegistration="mutable/folio@1">
+ id="Folio" lifetime="ApplicationInstance" status="approved A and B with D3 and D6 refinements" proposedRegistration="mutable/folio@1">
  <stx:declarations>
   <d:source role="approved requirements" href="intent.md"/>
-  <d:source role="proposed choices and stages" href="../../../verification/folio-recovery-i/design.md"/>
+  <d:source role="approved choices and staged work" href="../../../verification/folio-recovery-i/design.md"/>
   <d:source role="historical controls and recorded limits" href="../../../verification/folio-recovery-i/repertoire.md"/>
   <d:source role="illustration only" href="../../../verification/folio-recovery-i/index.html"/>
   <d:source role="proposed caller and admission" href="behaviour.alg.md"/>
@@ -45,12 +45,13 @@
      </d:leaf>
      <d:leaf id="reconstruction" label="Reconstruction" mode="native reading" visible="true">
       <d:bar order="Previous, page number and total, Next, zoom" bounds="positive page, disable steps at ends"/>
+      <d:flow correction="preserve frames, allow natural wrapping and visible bottom overflow" pagination="unchanged"/>
       <d:surface from="ordered current frames" selection="same mounted page, complete graphemes, coalesce touching canonical fragments" invalid="discard capture, invite reselection"/>
       <d:selection label="Selected passage" feedback="visible text and page cue" action="Edit in Flint" help="Reselect in Flint to use Scry, formatting or Pivot on an eligible Mention"/>
-      <stx:when test="invalid projection"><d:notice label="Layout out of date" effect="withdraw affected selection and page controls, show full continuous reading, keep original"/></stx:when>
+      <stx:when test="significant address or layout failure"><d:notice label="Layout needs attention" effect="withdraw unsafe fragments only, preserve source and access to unplaced content in Flint"/></stx:when>
      </d:leaf>
     </d:spread>
-    <stx:when test="candidate"><d:notice label="Review extraction" fields="source, proposed name, confirm evidenced continuation or retain separate passages, uncertain passages and omissions" actions="Save, Discard, Cancel" edit="after verified publication"/></stx:when>
+    <stx:when test="candidate"><d:notice label="Review extraction" fields="source, proposed name, automatic evidence-based continuity or conservative split without confirmation, uncertain passages and omissions" actions="Save, Discard, Cancel" edit="after verified publication"/></stx:when>
    </stx:when>
    <d:status live="polite" states="ready, rejected input, unavailable handler, incomplete capture, write refused, save uncertain, saved with indexing warning, saved but reopen failed" recovery="keep recoverable work, explain next eligible action"/>
    <d:interaction keyboard="Tab follows commands then labelled Leaves, Enter or Space activates, Escape cancels transient prompt" focus="return to invoker on cancel, selected reading on success, visible focus at all sizes"/>

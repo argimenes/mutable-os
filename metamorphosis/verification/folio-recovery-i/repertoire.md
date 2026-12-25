@@ -1,6 +1,6 @@
 # Folio · functional repertoire and source record
 
-**AS-IS history** pinned to `0638e3e20d3d0059bd2e7da9347b388e75ccf68d` throughout. **AS-IS current** at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` in the [owner map](../../semanticon/applications/folio/behaviour.alg.md). **TO-BE** dispositions follow [repertoire continuity](../../semantica/revisions/functional-repertoire-continuity.xml#AccountForHistoricalInstrumentRepertoire) and [D1–D9](design.md). Historical qualification belongs to those editions only. No product was exercised for this review.
+**AS-IS history** pinned to `0638e3e20d3d0059bd2e7da9347b388e75ccf68d` throughout. **AS-IS current** at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` in the [owner map](../../semanticon/applications/folio/behaviour.alg.md). **TO-BE** dispositions follow [repertoire continuity](../../semantica/revisions/functional-repertoire-continuity.xml#AccountForHistoricalInstrumentRepertoire) and [D1–D9](design.md). Historical qualification belongs to those editions only. No product was exercised for the historical review. [Approval II](approval-ii.smp) accepts D1–D9, including the listed supersessions, with automatic conservative splits and tolerant local layout. The stages below retain the historical comparison.
 
 ## What changed after the experiments
 
