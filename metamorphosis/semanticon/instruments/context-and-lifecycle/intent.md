@@ -39,6 +39,10 @@ Explicit native Property withdrawal removes the Property/reference itself under 
 
 [I-013 source table](../../../verification/exegesis-i/extensions-instruments-block-typology/selected-source-references.tsv) I01/I03/I06/I17/I18/I20/I22–25 current catalogue, launch, pinned publication and guarded borrow; E14/E15/E41/E42 contextual Palette and reversible preview; P66–P68 exact Drawer region, local geometry demand and eligible dock; I27–30 source overview and affected SVG; I40–42 state capture/restore. Source controls and historical Palette, Dial, Drawer, Minimap and viewport scopes remain separate from approved architecture. Work follows actual live invocation, relevant source/selection/geometry change, current local consumers and admitted owner operations. Private options and closed Instruments introduce no unconditional unrelated typing, discovery/geometry or storage work; DW-012 and established DW-013 teardown defect remain separate. Earlier experimental Ephemeral Text Stream, Inline Scry and Entity Linking retain their own authority. No general Command Gateway or privileged AI authoring mechanism follows.
 
+## Pivot I · implementation review
+
+[Approval II](../../../verification/pivot-i/approval-ii.smp) applies the contextual lifetime to a precise editable Mention. [Semantex](../../../verification/pivot-i/presentation.stx) and [binding and response timeline](../../../verification/pivot-i/walkthrough.md) describe IMP-I-020. Keep the invoking pane, native owner, Segment and qualified target together. Explicit source follow uses [IMP-I-021](../../../verification/cardex-source-navigation-i/review.md). A destination publication ends this lifetime even for the same Entity. Pin relaxes only deliberate caret departure. Independent read perspectives grant no mutation authority.
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Independent mounted view and eligible scope.

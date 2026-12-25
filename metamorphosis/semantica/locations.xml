@@ -319,18 +319,18 @@
   <file path="chrysalis-i/mutable/agents-gateway.mts" realisationBlob="3857681d367305c6999a0df66d426c18299dc8a1" executableSourceSha256="464795e801ab4c70fb1b19bc59b21ba5fc82a1f2456eb681a4755c451712812c">
     <locator ref="anchor:agents.admit-bounded-execution" annotationLine="160" followingLine="161" />
   </file>
-  <file path="chrysalis-i/mutable/annotation-drawer/controller.mts" realisationBlob="e946014acc0b2116c5d21a522988751bf2f87fce" executableSourceSha256="c05e3cfb0832f6713655d6843433c4c032e30f16a6584db0e25cfab5e891e848">
-    <locator ref="anchor:drawer.dispatch-exact-edit" annotationLine="150" followingLine="151" />
-    <locator ref="anchor:drawer.reuse-detached-label" annotationLine="182" followingLine="183" />
-    <locator ref="anchor:drawer.refresh-original-region" annotationLine="235" followingLine="236" />
-    <locator ref="anchor:drawer.capture-targeted-action" annotationLine="443" followingLine="444" />
+  <file path="chrysalis-i/mutable/annotation-drawer/controller.mts" realisationBlob="164b98587efc8d972082b10e46711267fa1ad918" executableSourceSha256="a1dca4edec05521bf8779b037d4aa9c1d6cb2f64bd2fa0e13464724f28efe0fe">
+    <locator ref="anchor:drawer.dispatch-exact-edit" annotationLine="151" followingLine="152" />
+    <locator ref="anchor:drawer.reuse-detached-label" annotationLine="183" followingLine="184" />
+    <locator ref="anchor:drawer.refresh-original-region" annotationLine="236" followingLine="237" />
+    <locator ref="anchor:drawer.capture-targeted-action" annotationLine="444" followingLine="445" />
   </file>
   <file path="chrysalis-i/mutable/annotation-drawer/operations.mts" realisationBlob="fd301af0b798d465b01034e8693aa61d7b2e214a" executableSourceSha256="46143cabe65ec12f8c069783d36af5af35ca717e933f4de9d12ff3a91115e4e9">
     <locator ref="anchor:drawer.revalidate-invocation-region" annotationLine="38" followingLine="39" />
   </file>
-  <file path="chrysalis-i/mutable/app.mjs" baselineBlob="a3756431e2c321307cc1c9e270d0fe6e06be5db2" realisationBlob="e5f73ee4213ac282195fa45e40ca236c7735fbee" executableSourceSha256="1c368fde4731b8a6c64849d680a8f61ebe48cb1a23125ce80f80592bc44ce2ea">
-    <locator ref="anchor:classic.resolve-stock-appearance" annotationLine="54" followingLine="55" />
-    <locator ref="anchor:classic.resolve-stock-reading" annotationLine="121" followingLine="122" />
+  <file path="chrysalis-i/mutable/app.mjs" baselineBlob="a3756431e2c321307cc1c9e270d0fe6e06be5db2" realisationBlob="4a7432ca24bd8e02f6ed195be43571cdd8667522" executableSourceSha256="24933e0a8cc3cce272ec7f9a1936a4aa15ed942baac11b9f5c068c696b844f2d">
+    <locator ref="anchor:classic.resolve-stock-appearance" annotationLine="55" followingLine="56" />
+    <locator ref="anchor:classic.resolve-stock-reading" annotationLine="122" followingLine="123" />
   </file>
   <file path="chrysalis-i/mutable/cabinet-persistence.mts" baselineBlob="a81f30e0f28cab61ecc006ddd26c655dbb971608" realisationBlob="b861e0340de5d366af5d29656cf95522e515c823" executableSourceSha256="f5232eb24514a7c33dc32d1ef23ea0a966697922c8c305a9cef8aca5921f4da6">
     <locator ref="anchor:persistence.select-cabinet" annotationLine="32" followingLine="33" />
@@ -348,7 +348,7 @@
     <locator ref="anchor:native-index.admit-derivative-binding" annotationLine="676" followingLine="677" />
     <locator ref="anchor:service.admit-adoption-installation" annotationLine="741" followingLine="742" />
   </file>
-  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="1b6e121d904078b95849246035f510c92adf7cf2" executableSourceSha256="29116e9942bca798946cea5b96e1ef326dbf2a8329f7b22703c131fd936b1073">
+  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="7da100ce5d03567fff0f6556bc96c656bc97bcff" executableSourceSha256="1c6922162d49c7b13f7000d2697c7e9a90fdc5cf7920fb04e95a111f99cf3082">
     <locator ref="anchor:inquiry.submit-explicit-entity-search" annotationLine="119" followingLine="120" />
     <locator ref="anchor:cardex.retain-uncertain-operation" annotationLine="229" followingLine="230" />
     <locator ref="anchor:cardex.inspect-current-record" annotationLine="275" followingLine="276" />
@@ -404,14 +404,14 @@
   <file path="chrysalis-i/mutable/profile-controls.mjs" realisationBlob="d3ad2bbd5157d05d15f0179089f2105f5fa973b7" executableSourceSha256="7922043b79a11773a1b9d8c6707c619ad6b0bc501de8bfe689210138825d9018">
     <locator ref="anchor:identity.reconcile-selection-acknowledgement" annotationLine="81" followingLine="82" />
   </file>
-  <file path="chrysalis-i/mutable/providers/context-menu.mts" realisationBlob="6637f850d3af73a2a6b5a4c40d4a432532959052" executableSourceSha256="9ae50aa8e3925fd49adc5ffc6d7afc4728fb1184491d0d37e239eb3d921e7a0d">
+  <file path="chrysalis-i/mutable/providers/context-menu.mts" realisationBlob="38d85f956aeb1d61e06896a6a33fc0d425b1dc06" executableSourceSha256="ba3bc0853245297dbb53ba265c8d3c28a2f5e5712d43da39bd9e0fc558dcf4c5">
     <locator ref="anchor:context-menu.mount-bound-action" annotationLine="148" followingLine="149" />
     <locator ref="anchor:context-menu.mount-caller-instrument" annotationLine="202" followingLine="203" />
   </file>
   <file path="chrysalis-i/mutable/providers/flint-block-bindings.mts" realisationBlob="65c5c07b42beaf2647ea3e2ccb0c8c07fbbf580d" executableSourceSha256="06cfb0ef8ca837df40c7c1a0a29539a2ffbd5b599010d0d340e458e5ad7c0490">
     <locator ref="anchor:realignment.borrow-live-source-block" annotationLine="59" followingLine="60" />
   </file>
-  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="bc009adb124c4aa6aaaf2993aa85455e4f8ba275" executableSourceSha256="b2cf97705362ecd752bb8b27e9f4026a1b80055845277072a2291c7ce6008068">
+  <file path="chrysalis-i/mutable/providers/flint-context-menu.mts" realisationBlob="0a81f927d72dcc6c171db95bf222b35a5c4ea419" executableSourceSha256="ee97fc7948c82aebc6f3eefc4d7dc745a568a74e7ac024f219ea493200d45db7">
     <locator ref="anchor:flint.prepare-text-palette" annotationLine="87" followingLine="88" />
     <locator ref="anchor:flint.capture-context-invocation" annotationLine="147" followingLine="148" />
   </file>
@@ -429,21 +429,28 @@
   <file path="chrysalis-i/mutable/providers/flint-reviewed-mentions.mts" realisationBlob="7db519cbffe72276557e51e1cb3542408aa2e0e0" executableSourceSha256="48f6d9d20252df509f3b53d741336027c0f4c3c0efb7acde088b829353505c56">
     <locator ref="anchor:flint.review-live-mentions" annotationLine="113" followingLine="114" />
   </file>
-  <file path="chrysalis-i/mutable/providers/flint-tabs.mts" baselineBlob="b463e7f286a91bb0f656ca1e7bf33dab74cdef90" realisationBlob="7c78d32af976dbd21b36a4c50d82c67492b8683d" executableSourceSha256="e6b92eb07476f738ae61c74a38213ef56c043fcd315aa47d042b5d84d5c8ebfd">
-    <locator ref="anchor:flint.close-revision" annotationLine="98" followingLine="99" />
-    <locator ref="anchor:flint.acquire-tab" annotationLine="154" followingLine="155" />
-    <locator ref="anchor:flint.mount-client" annotationLine="224" followingLine="225" />
-    <locator ref="anchor:flint.observe-admission" annotationLine="267" followingLine="268" />
-    <locator ref="anchor:flint.confirm-unavailable" annotationLine="408" followingLine="409" />
+  <file path="chrysalis-i/mutable/providers/flint-tabs.mts" baselineBlob="b463e7f286a91bb0f656ca1e7bf33dab74cdef90" realisationBlob="d46e964c0b1c46f160c4cfe97902701faa23e4fb" executableSourceSha256="44758f95b7eac73d70bf7eb73a6980b2a3c75e926acd3897bf92dfcbf4db372d">
+    <locator ref="anchor:flint.close-revision" annotationLine="100" followingLine="101" />
+    <locator ref="anchor:flint.acquire-tab" annotationLine="157" followingLine="158" />
+    <locator ref="anchor:flint.mount-client" annotationLine="243" followingLine="244" />
+    <locator ref="anchor:flint.observe-admission" annotationLine="286" followingLine="287" />
+    <locator ref="anchor:flint.follow-saved-source" annotationLine="406" followingLine="407" />
+    <locator ref="anchor:flint.confirm-unavailable" annotationLine="453" followingLine="454" />
   </file>
-  <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="8970a266f5e9b7cc51d7bba0c0f52d50e577cfc1" executableSourceSha256="c60ddbbcf3185e320bd1b7a1db2634368311f949e5d13b308d0cd35763d5650a">
-    <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="203" followingLine="204" />
+  <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="175740a75fda6cb995f6a80da8c037b482433b69" executableSourceSha256="322bbffd4d0484c7e0ffa3f65f60e006a5b96b806d25ab91749e264ef8b19ab8">
+    <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="204" followingLine="205" />
+  </file>
+  <file path="chrysalis-i/mutable/providers/pivot-context.mts" realisationBlob="7fa3a918b40a6404cec1e39d2fb56b2dddd61271" executableSourceSha256="8dc97ccb127ec40930bb2b4af3ba12d36596696765f172791bc4b50627990ac6">
+    <locator ref="anchor:flint.offer-pivot" annotationLine="79" followingLine="80" />
+  </file>
+  <file path="chrysalis-i/mutable/providers/pivot-perspectives.mts" realisationBlob="3c53704d5a882e7af20bf58f56cb703bc461cf87" executableSourceSha256="f208e5844d42a0dfb08db66396f44ae499532499de606d7e15b2983cf314e368">
+    <locator ref="anchor:pivot.read-perspectives" annotationLine="29" followingLine="30" />
   </file>
   <file path="chrysalis-i/mutable/providers/research-review-controller.mts" realisationBlob="ca47ff9a95ae4325636e29113c19d86960e3d48f" executableSourceSha256="566ddf08d924d06874b6282ff6a43bec4c3dfe634051f686c22db39a5d0a8af5">
     <locator ref="anchor:agents.preview-detached-proposal" annotationLine="88" followingLine="89" />
     <locator ref="anchor:agents.accept-captured-entity-proposal" annotationLine="110" followingLine="111" />
   </file>
-  <file path="chrysalis-i/mutable/providers/scry-context.mts" realisationBlob="b2df7db54bcaf002b2d1e3382b039cae94278b62" executableSourceSha256="fb3ecfca3cb963e39edebee782fe8eef4204922cfe0deb63d83779d07cde90a5">
+  <file path="chrysalis-i/mutable/providers/scry-context.mts" realisationBlob="c83b18adb7c411e673f955088dc9ae34888e4ad5" executableSourceSha256="6859afc519fe3f83c372cc85f84fa11044f6862269d91c910f46461c7402f063">
     <locator ref="anchor:scry.install-contextual-workstation" annotationLine="66" followingLine="67" />
   </file>
   <file path="chrysalis-i/mutable/providers/scry-input.mts" realisationBlob="f0423ef1166172ad42bec2ad60be4fe362e8a435" executableSourceSha256="c9d7c1dac922c4f618a49fdf246a3dacba7966b016938d8f1f87bcee6a167491">

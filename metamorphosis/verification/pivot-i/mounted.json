@@ -1,0 +1,41 @@
+{
+  "chrome": "159.0.8154.113",
+  "selection": [
+    "Leonardo",
+    10
+  ],
+  "binding": "p2",
+  "counts": [
+    {
+      "stage": "opened",
+      "preparations": 0,
+      "demands": 0,
+      "reads": 5
+    },
+    {
+      "stage": "closed edit",
+      "preparations": 0,
+      "demands": 0,
+      "reads": 0
+    },
+    {
+      "stage": "open, inspect and narrow",
+      "preparations": 1,
+      "demands": 1,
+      "reads": 7
+    },
+    {
+      "stage": "deployed edit and Undo",
+      "preparations": 0,
+      "demands": 0,
+      "reads": 0
+    },
+    {
+      "stage": "clip suspend return",
+      "preparations": 0,
+      "demands": 0,
+      "reads": 0
+    }
+  ],
+  "errors": []
+}

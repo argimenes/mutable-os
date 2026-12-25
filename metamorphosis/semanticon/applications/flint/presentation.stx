@@ -12,6 +12,7 @@
     xmlns:d="urn:mutable:semantex:design-candidate:flint"
     id="Flint" registration="mutable/flint@1" lifetime="ApplicationInstance">
   <stx:declarations>
+    <d:source role="Exact Mention context menu and pinned Pivot lifetime" href="../../../verification/pivot-i/presentation.stx"/>
     <d:source role="Explicit saved Document and Mention requests" href="../../../verification/cardex-source-navigation-i/review.md"/>
     <d:source role="One-use source offer and exact live resolution" href="../../../chrysalis-i/mutable/providers/source-navigation.mts"/>
     <d:source role="composition and commands" href="../../../chrysalis-i/mutable/providers/flint.mts"/>

@@ -1,6 +1,38 @@
-# Pivot I · minimum later qualification
+# Pivot I and CARDex Source Navigation I · mounted qualification
 
-**TO-BE · proposed for separate explicit authorisation.** No product construction, probe or qualification was performed in this design review. The [interaction specimen](index.html) illustrates the proposal. [Decisions](decisions.md) and [Algorithmica](walkthrough.md) locate each proposed obligation.
+**Submitted for Human Approval III** · [dispatch Q1](approval-ii.smp) · executable `003e63f1b632ae41aaa6247eb158e148fc78c709` · [journey](../../chrysalis-i/qualification/pivot-i/browser.mjs) · [Chrome observations](mounted.json) · [mounted screenshot](mounted.png)
+
+## Authorial play
+
+Use the fresh local link in the handover. The disposable Cabinet contains two native files and a small SQLite graph. In CARDex search for Leonardo and open Leonardo da Vinci. Documents opens Florentine notes.ink. On Mentions, the short mark is [6, 14). Insert text before it in Flint and follow it again. The discontinuous row offers a separate Document action.
+
+Right-click Leonardo in the first line, or use Shift+F10 there. Choose Unfold Pivot and the long range ending at 315 before edits. Open both views. Try participant Subject, qualifier witness and Any role. Pin and move elsewhere. The compact −, ↩ and × controls collapse, return to text and close. Follow Workshop letter.ink from a saved row to change Document.
+
+## Observed in Chrome 159.0.8154.113
+
+| Discriminator | Result |
+| --- | --- |
+| CARDex Documents and Mentions | Opened the first native Document. The ambiguous row refused precision and its separate Open document worked. After typing “New ” the short saved mark selected Leonardo at live scalar gap **10**, with the dirty tab intact. Saved JSON remained equal throughout. |
+| Exact invocation | With an unrelated caret and two views, secondary click offered three choices, two for the same Entity. The long Property p2 matched its saved ID, with a distinct live Segment handle. The controls stayed in the first pane. Shift+F10 later reopened the chooser. |
+| Independent evidence | Here showed the shifted unsaved live range. Four saved artist rows were observed. Local letter inspection survived Claims fold and reopen. Any role returned three non-Traits including Object and qualifier witness. Two equal expressions had distinct IDs. Exact Object detail opened. Wording alone did not match. Participant Subject returned one displayed row with a Trait omission. Returning to Any role restored three. |
+| Editing and visibility | A second prefix moved the projected start. Typing inside changed the live extent. Native Undo restored text. Pin survived an outside arrow move. Scroll clipped the start, suspended the controls then restored p2. Returning inside and unpinning preserved the session. Annotations… retired it. |
+| Explicit follow | A fresh pinned invocation followed the other Document and selected Leonardo. A held Claims response released after retirement produced no returning Pivot or page error. No separate controller check. |
+
+CDP function counts measured deployment and attachment calls. Network observations counted knowledge-inspect and knowledge-cardex-read POSTs. Closed prefix typing gave **0 / 0 / 0**. Invocation, two expansions, exact detail, narrowing, fold/reopen and reset gave **1 / 1 / 7**. Deployed edits with Undo and scroll/return each gave **0 / 0 / 0** additional calls of those kinds. Counts exclude frame updates, SQL internal work and unrelated desktop traffic. The source path uses a single Segment lookup, a bounded excerpt and a revision-repinned interval. No Pivot inventory, file serialization, persistence or graph refresh on typing. No timing or scale claim.
+
+## Reconciliation and limitations
+
+Compared ed5bdd08c4054c066c9a044caeade293ed159ef2 through the executable above against [accepted meaning](../pivot-recovery-assessment-i/acceptance.md), Approval II `7d6e283b5d77894f3313941d7531ff6cd55078c3`, [context](../../semanticon/instruments/context-and-lifecycle/intent.md) and [saved authority](../../semanticon/persistence/saved-source-index/intent.md). D8 is a refined predicate. N1–N5 are realised obligations. One-use tickets, compact controls, reader scopes and fragment requests are implementation choices. Existing writer, route grants, native history, page-local grouping and SQLite remain unchanged. [Source handover](../cardex-source-navigation-i/review.md) and [Pivot timeline](walkthrough.md) give the owning seams. No new normative decision identified.
+
+The first fixture had no admitted saved rows. Setup now observes just the two files through the stock service. An earlier follow retained a borrowed row past publication withdrawal and failed with “Context capability expired”. The corrected handover copies plain fields before requesting the destination. Iterations corrected the same journey. TypeScript check and stock build passed. Legibility review followed the actual menu, activation, navigation and response lifetimes, with ownership and units at the source sites. This is agent review pending independent authorial play.
+
+Narrow views use scrolling leaves and can require scrolling the passage to make room. When neither side fits controls they hide until room returns. The wrapped mark was saved then shifted and edited live, not a newly created unsaved Property. The witness establishes visible suspension and return, without proving physical recycling in that interval. It does not generalise to historical conversion, multiple Flint Windows, every direction of writing, terminal deletion with Undo, pagination beyond this page or all Drawer/ELW transitions. The original [fictional illustration](index.html) preserves its earlier design.
+
+From metamorphosis/chrysalis-i use npm run build:mutable then node --experimental-strip-types qualification/pivot-i/browser.mjs. The --serve option opens a fresh specimen and skips the checks. Codex holds the linked review checkout at /Users/iianneill/Documents/GitHub/mutable-pivot-i for the running specimen. Ignored dependencies are symlinks to the shared installation at root, atlas-viewer and chrysalis-i. Built dist and the temporary Cabinet are local. Retain until explicit acceptance, consolidation and safe retirement. No other specimen or branch was retired.
+
+## Original qualification proposal
+
+**Historical proposal at design review, superseded where Q1 differs.** The [interaction specimen](index.html) illustrates the proposal. [Decisions](decisions.md) and [Algorithmica](walkthrough.md) locate each proposed obligation.
 
 ## One mounted journey
 
