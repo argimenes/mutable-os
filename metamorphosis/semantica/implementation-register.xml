@@ -737,23 +737,26 @@
     <ref role="source-correspondence" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/comparison.md"/>
     <ref role="construction-review" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/verification/folio-spatial-fidelity-i/review.md"/>
     <ref role="caller-map" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/semanticon/applications/folio/spatial-fidelity.alg.md"/>
+    <ref role="corrected-import-review" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/corrected-import.md"/>
     <delta classification="refined">
       <before>The submitted A/B profile places whole children and approximates one vertical sequence. It cannot display a known continuation of a single logical TextBlock in two frames.</before>
       <after>SF1–SF4 require source-grounded spatial approximation and logical continuity independent of page boundaries. Keep authored meaning, source observations and presentation distinct.</after>
       <disposition>Human Approval II approves P1–P4 and display-only cuts with nearby word preference under P5. Preserve D3 and D6. A/B accepted separately.</disposition>
     </delta>
     <materialisation status="submitted" revision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1">
-      <scope>F1 measured passages and F2 known continuations. Corrected grouping awaits mounted verification. Withhold acceptance.</scope>
+      <scope>F1 measured passages and F2 known continuations. Corrected grouping passed the single same-byte supplementary import. Independent acceptance pending.</scope>
     </materialisation>
     <schedule priority="unassigned" state="scheduled" decision="Human-Architect-Dispositions" commission="FOLIO-Recovery-I-Approval-III-and-Spatial-Fidelity-I-Construction"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12" path="metamorphosis/verification/folio-recovery-i/approval-iii-and-fidelity-i.smp" fragment="Spatial-Fidelity-Approvals"/>
       <ref role="qualification-authority" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12" path="metamorphosis/verification/folio-recovery-i/approval-iii-and-fidelity-i.smp" fragment="Q1"/>
+      <ref role="supplementary-qualification-authority" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/corrected-import-authority.smp" fragment="Q1-Corrected-Import"/>
       <ref role="approved-meaning" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="Approved-Authorial-Direction"/>
       <ref role="design-only" revision="e044bc17004ec22f9f3712acf3b54631af111e41" path="metamorphosis/verification/folio-spatial-fidelity-i/commission.smp" fragment="A3"/>
     </authority>
-    <qualification status="uncertain">
-      <evidence kind="empirical" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" witnessRevision="c99c59e7e4ab5a9c094bd80062cdad2d2c03d04b" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/initial-import.jsonl">First actual import failed independent reading order. The subsequent correction has a structural check only.</evidence>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="7366bafb8e0d5d834888cc38324550f2bf080860" witnessRevision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/corrected/mounted.jsonl">One same-byte F1 import. All seven passages and native occurrences matched on both pages. Local wrapping added one line on the left. No automatic cross-page continuity proved.</evidence>
+      <evidence kind="empirical" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" witnessRevision="c99c59e7e4ab5a9c094bd80062cdad2d2c03d04b" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/initial-import.jsonl">First actual import failed independent reading order. Preserve the failure alongside the later corrected mounted result.</evidence>
       <evidence kind="empirical" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" witnessRevision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/ranges.jsonl">Prepared F2 continuation, capture, local correction, Undo, prefix, manual Save and cold Open passed. No automatic continuation.</evidence>
       <evidence kind="documentary" revision="e6e0f8bfc586cb5edf612e914a455ccb320612af" path="metamorphosis/verification/folio-spatial-fidelity-i/history.xml">Eight historical observations with pinned Algorithmica. Prior experimental and A/B results establish no new qualification.</evidence>
     </qualification>

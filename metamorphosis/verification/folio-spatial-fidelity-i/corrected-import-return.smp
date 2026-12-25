@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-Spatial-Fidelity-I-Corrected-Import-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="implementation-review"
+ inResponseTo="FOLIO-Spatial-Fidelity-I-Corrected-Import-Authority">
+ <!-- Glossary. ../../ontology/glossary.md#term-pdf-point measures from the page top left.
+      ../../ontology/glossary.md#term-layout-frame places one native occurrence. -->
+ <semanticate:acknowledgement id="Folio-Corrected-Import-Receipt" inResponseTo="FOLIO-Spatial-Fidelity-I-Corrected-Import-Authority">
+  <semanticate:authority>The Architect replied “Agreed. Please prepare the Semantication authorising the corrected import. LFG!” Q1a–d authorised one additional actual import of the archived bytes. That authority is exhausted.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="45febb79a4e406a22a8b707c0e7cd401fb1c06f6"/>
+ <semanticate:baseline role="initial-import-failed" revision="c99c59e7e4ab5a9c094bd80062cdad2d2c03d04b"/>
+ <semanticate:baseline role="tested-executable" revision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1"/>
+ <semanticate:baseline role="prior-review" branch="review/folio-spatial-fidelity-i" revision="e249708ebe9e45ee93601f6fef3a32a86d8bc5ea"/>
+ <semanticate:artifact role="previous-failure-and-F2" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa" path="metamorphosis/verification/folio-spatial-fidelity-i/review.md"/>
+ <semanticate:artifact role="input" revision="e249708ebe9e45ee93601f6fef3a32a86d8bc5ea" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/Letter.pdf"/>
+ <semanticate:artifact role="supplementary-authority" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/corrected-import-authority.smp"/>
+ <semanticate:artifact role="comparison" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/corrected-import.md"/>
+ <semanticate:artifact role="measurements" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/corrected/mounted.jsonl"/>
+ <semanticate:artifact role="native" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/corrected/Letter.ink"/>
+ <semanticate:artifact role="page-one" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/corrected/page-1.png"/>
+ <semanticate:artifact role="page-two" revision="7366bafb8e0d5d834888cc38324550f2bf080860" path="metamorphosis/verification/folio-spatial-fidelity-i/evidence/corrected/page-2.png"/>
+ <semanticate:record id="Input">Product equality confirmed. Letter.pdf, 15930 bytes, SHA-256 e33fd05976ec590a279166f2d1c8834cedf065f13976b36bfb507d5e7b6dd364. One local picker request. Both paired views captured before manual Save. Original bytes preserved.</semanticate:record>
+ <semanticate:record id="Result">F1 passed for the measured letter. Six ordered whole frames on page one, one on page two. All native wording and membership matched. Title and left bold, left italic, smaller right text, 13.99 pt indentation and final two-line passage preserved. One extra bold line shifted the following italic frame about 24.15 pt without interfering with the right column.</semanticate:record>
+ <semanticate:record id="Boundaries">Original failure retained. Earlier prepared F2 and old-reader evidence remain separate and were not repeated. Automatic cross-page extraction is unqualified. No new normative assumption. Gutter evidence belongs to the manifestation. No persisted column model. Complex layouts, detailed source correspondence, C, B2, M, R and S remain separately gated.</semanticate:record>
+ <semanticate:review-request id="Folio-Spatial-Fidelity-I-Human-Approval-III-Corrected" status="pending">
+  <semanticate:scope>Recommend Human Approval III for IMP-I-025 within the combined Q1 evidence. After independent review, separately authorise consolidation into semantica-chrysalis and verified housekeeping under the existing manifest. Keep main, active specimens and unique work protected. No acceptance, integration, retirement or Folio C commencement by this return.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
