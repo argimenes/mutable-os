@@ -24,7 +24,10 @@ const offers = new WeakMap<object, SourceOffer>();
 export async function requestSource(context: ApplicationContext, offer: SourceOffer) {
   offer.signal.throwIfAborted();
   const ticket = {};
-  offers.set(ticket, offer);
+  // A tab change can revoke the originating Graph proxy synchronously.
+  // Detach only the descriptive fields before the destination publishes.
+  const { row, target, signal, locate } = offer;
+  offers.set(ticket, { row: { ...row, blocks: [...row.blocks] }, target: { ...target }, signal, locate });
   try { await context.open({ kind: sourceKind, value: ticket }); }
   finally { offers.delete(ticket); }
 }
