@@ -1,0 +1,249 @@
+{
+  "chrome": "159.0.8154.113",
+  "labels": [
+    "Entity unavailable1 Mention · 0 undecided526b7253-ae8d-4100-acd6-265c6057d878 / ead1906b-eda6-4c8f-8fe9-078d338c7bb5",
+    "Luca Landucci2 Mentions · 0 undecided526b7253-ae8d-4100-acd6-265c6057d878 / d90db379-9927-4bed-8e26-c96865b198bc",
+    "Marco Landucci1 Mention · 1 undecided526b7253-ae8d-4100-acd6-265c6057d878 / 2899d4a2-d4df-43ac-8db2-3b3ecd7a69e3"
+  ],
+  "locations": [
+    {
+      "property": "d284d176-8b79-4e52-b2f3-27831226e623",
+      "number": 1,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "7f0fda2c-76cd-4897-8871-c5a822fb1ca4",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 0,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "2869aac4-4857-4c1f-80a9-71837867ad1b",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "d284d176-8b79-4e52-b2f3-27831226e623",
+      "number": 1,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "7f0fda2c-76cd-4897-8871-c5a822fb1ca4",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 0,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "2869aac4-4857-4c1f-80a9-71837867ad1b",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "bc02001b-0d22-4c93-adac-6927508cbb53",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "2869aac4-4857-4c1f-80a9-71837867ad1b",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    }
+  ],
+  "originalPage": 1,
+  "qualifiedMentions": [
+    1,
+    2
+  ],
+  "multiPartRemoval": false,
+  "unavailableUndo": {
+    "id": "9646821e-acf8-4861-9a25-04b3e86db6c3",
+    "type": "mutable/entity-reference@1",
+    "value": "ead1906b-eda6-4c8f-8fe9-078d338c7bb5",
+    "meta": {},
+    "segments": [
+      {
+        "id": "0eeffbc9-f224-43a5-b2c7-724f2a14bc64",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "anchor": {
+          "kind": "range",
+          "start": 34,
+          "end": 56
+        },
+        "order": 0
+      }
+    ],
+    "order": 7,
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    }
+  },
+  "restored": {
+    "id": "2869aac4-4857-4c1f-80a9-71837867ad1b",
+    "type": "mutable/entity-reference@1",
+    "value": "d90db379-9927-4bed-8e26-c96865b198bc",
+    "meta": {},
+    "segments": [
+      {
+        "id": "2b1330a2-578f-4b67-a277-96dc4d5d3c2e",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "anchor": {
+          "kind": "range",
+          "start": 48,
+          "end": 56
+        },
+        "order": 0
+      }
+    ],
+    "order": 5,
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    }
+  },
+  "highlight": {
+    "id": "p11",
+    "type": "ink/range-background@1",
+    "value": "#ffe69a",
+    "meta": {},
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    },
+    "order": 9,
+    "segments": [
+      {
+        "id": "s11",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "order": 0,
+        "anchor": {
+          "kind": "range",
+          "start": 48,
+          "end": 56
+        }
+      }
+    ]
+  },
+  "saved": "8d33c3feeec11db1c5e430c3ed7dbf7c52389a7e53f4c3d040e11e17f72c2c4c",
+  "writes": [
+    "Letter.ink"
+  ],
+  "graphWrites": 0,
+  "earlierFlintInk": 10,
+  "wording": [
+    {
+      "property": "d284d176-8b79-4e52-b2f3-27831226e623",
+      "quotes": [
+        "Landucci"
+      ],
+      "locations": "Entity d90db379-9927-4bed-8e26-c96865b198bc\nDocument · d284d176-8b79-4e52-b2f3-27831226e623\n\nNOMINATED · unassessed\n\n30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc · Segment 5 [0, 8)Landucci\nExclude from set\nReturn to undecided\nCertainty · UNKNOWN\nCertainty · POSSIBLE\nCertainty · PROBABLE\nCertainty · CERTAIN\nReject\nReturn to undecided\nUnassessed\nUNKNOWN\nPOSSIBLE\nPROBABLE\nCERTAIN\nApply certaintyReject"
+    },
+    {
+      "property": "2869aac4-4857-4c1f-80a9-71837867ad1b",
+      "quotes": [
+        "Landucci"
+      ],
+      "locations": "Luca Landucci · d90db379-9927-4bed-8e26-c96865b198bc\nSame extent · 2869aac4-4857-4c1f-80a9-71837867ad1b\n\nNOMINATED · unassessed\n\n30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc · Segment 6 [48, 56)Landucci\nExclude from set\nReturn to undecided\nCertainty · UNKNOWN\nCertainty · POSSIBLE\nCertainty · PROBABLE\nCertainty · CERTAIN\nReject\nReturn to undecided\nUnassessed\nUNKNOWN\nPOSSIBLE\nPROBABLE\nCERTAIN\nApply certaintyReject"
+    },
+    {
+      "property": "bc02001b-0d22-4c93-adac-6927508cbb53",
+      "quotes": [
+        "Landucci"
+      ],
+      "locations": "Marco Landucci · 2899d4a2-d4df-43ac-8db2-3b3ecd7a69e3\nSame extent · bc02001b-0d22-4c93-adac-6927508cbb53\n\nUNDECIDED · POSSIBLE\n\n30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc · Segment 7 [48, 56)Landucci\nExclude from set\nNominate\nCertainty · UNKNOWN\nCertainty · PROBABLE\nCertainty · CERTAIN\nClear assessment\nReject\nNominate\nUnassessed\nUNKNOWN\nPOSSIBLE\nPROBABLE\nCERTAIN\nApply certaintyReject"
+    },
+    {
+      "property": "ab9fa024-4d91-4deb-8a4f-a993b0696fbf",
+      "quotes": [
+        "noted",
+        "added"
+      ],
+      "locations": "Marco Landucci · 2899d4a2-d4df-43ac-8db2-3b3ecd7a69e3\nDocument · ab9fa024-4d91-4deb-8a4f-a993b0696fbf\n\nNOMINATED · unassessed\n\n30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc · Segment 9 [9, 14)noted30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc · Segment 10 [57, 62)added\nExclude from set\nReturn to undecided\nCertainty · UNKNOWN\nCertainty · POSSIBLE\nCertainty · PROBABLE\nCertainty · CERTAIN\nReject\nReturn to undecided\nUnassessed\nUNKNOWN\nPOSSIBLE\nPROBABLE\nCERTAIN\nApply certaintyReject"
+    }
+  ],
+  "preview": "rgb(115, 183, 221)",
+  "restoredBackground": {
+    "id": "5bc6fe72-cc2a-4dfb-bcad-4767a710daab",
+    "type": "ink/range-background@1",
+    "value": "#73b7dd",
+    "meta": {},
+    "segments": [
+      {
+        "id": "2d2e2550-0fd7-4c9c-863d-c59d60708bd7",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "anchor": {
+          "kind": "range",
+          "start": 0,
+          "end": 8
+        },
+        "order": 0
+      }
+    ],
+    "order": 1,
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    }
+  },
+  "legacyHighlight": {
+    "id": "e478d765-e352-494c-9c1e-ed3ac98c6ba0",
+    "type": "ink/legacy-source-highlight@1",
+    "value": true,
+    "meta": {},
+    "segments": [
+      {
+        "id": "b55d9755-e4d5-4054-94b2-145541d7fc92",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "anchor": {
+          "kind": "range",
+          "start": 0,
+          "end": 8
+        },
+        "order": 0
+      }
+    ],
+    "order": 2,
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    }
+  },
+  "earlierBackgrounds": 1,
+  "freshBackgrounds": 2
+}

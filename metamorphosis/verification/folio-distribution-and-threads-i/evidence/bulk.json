@@ -1,0 +1,302 @@
+{
+  "chrome": "159.0.8154.113",
+  "probabilityEvidence": {
+    "evidence": [
+      {
+        "token": "dcddd8c58dfb357c54e3e49070dded504579568eb5dc4b6e75ade0eb4ee41994",
+        "targets": [
+          "2ca1f639-d2b7-4dca-94f5-defdea3418f0"
+        ],
+        "cardexLorenzoSources": 0,
+        "authored": 5,
+        "bytes": 9433
+      },
+      {
+        "token": "ae8d1588380cc3035eed50db19a1ac81addae069630c18d42725f39f62f86875",
+        "targets": [
+          "2ca1f639-d2b7-4dca-94f5-defdea3418f0",
+          "f7d8611a-c519-4b74-bb39-1be88e116666"
+        ],
+        "cardexLorenzoSources": 1,
+        "authored": 5,
+        "bytes": 9347
+      },
+      {
+        "token": "c0924d799353328ca9c7581ba6680a4170fa9a0443c9518568e6a362feff350d",
+        "targets": [
+          "1d09e954-168a-4d36-9c1e-6a4b02bd6243",
+          "2ca1f639-d2b7-4dca-94f5-defdea3418f0",
+          "f7d8611a-c519-4b74-bb39-1be88e116666"
+        ],
+        "cardexLorenzoSources": 2,
+        "authored": 4,
+        "bytes": 9105
+      }
+    ],
+    "retainedInOneAction": 5,
+    "documentReplay": [
+      5,
+      7,
+      5
+    ],
+    "missing": "cf1e0912-a074-48fb-97eb-03d608fea347",
+    "mixed": [
+      "POSSIBLE",
+      "NOMINATED",
+      "reject fifth",
+      "reject absent"
+    ],
+    "retained": [
+      {
+        "id": "p4",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "f7d8611a-c519-4b74-bb39-1be88e116666"
+        },
+        "segments": [
+          {
+            "id": "s4",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "1d09e954-168a-4d36-9c1e-6a4b02bd6243"
+        },
+        "segments": [
+          {
+            "id": "s5",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      },
+      {
+        "id": "p6",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "fed88b7b-9fc9-41f1-9222-6dae847579a5"
+        },
+        "segments": [
+          {
+            "id": "s6",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      },
+      {
+        "id": "p7",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "056eb133-f215-44d1-9567-af7307459295"
+        },
+        "segments": [
+          {
+            "id": "s7",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      },
+      {
+        "id": "p8",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "3a1156dc-fa2f-48a9-a4e0-2793df941efc"
+        },
+        "segments": [
+          {
+            "id": "s8",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      }
+    ],
+    "final": [
+      {
+        "id": "p4",
+        "type": "mutable/entity-reference@1",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "f7d8611a-c519-4b74-bb39-1be88e116666"
+        },
+        "meta": {
+          "mutable/epistemic@1": {
+            "certainty": "POSSIBLE"
+          }
+        },
+        "owner": {
+          "kind": "block",
+          "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+        },
+        "order": 3,
+        "segments": [
+          {
+            "id": "s4",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "type": "mutable/entity-reference@1",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "1d09e954-168a-4d36-9c1e-6a4b02bd6243"
+        },
+        "meta": {},
+        "owner": {
+          "kind": "block",
+          "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+        },
+        "order": 4,
+        "segments": [
+          {
+            "id": "s5",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      },
+      {
+        "id": "p6",
+        "type": "mutable/entity-reference@1",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "fed88b7b-9fc9-41f1-9222-6dae847579a5"
+        },
+        "meta": {
+          "mutable/epistemic@1": {
+            "nomination": "UNDECIDED"
+          }
+        },
+        "owner": {
+          "kind": "block",
+          "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+        },
+        "order": 5,
+        "segments": [
+          {
+            "id": "s6",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      },
+      {
+        "id": "p7",
+        "type": "mutable/entity-reference@1",
+        "value": {
+          "cabinet": "656e1898-9089-4f03-900e-39fc569c28e0",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "056eb133-f215-44d1-9567-af7307459295"
+        },
+        "meta": {
+          "mutable/epistemic@1": {
+            "nomination": "UNDECIDED"
+          }
+        },
+        "owner": {
+          "kind": "block",
+          "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+        },
+        "order": 6,
+        "segments": [
+          {
+            "id": "s7",
+            "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+            "order": 0,
+            "anchor": {
+              "kind": "range",
+              "start": 48,
+              "end": 55
+            }
+          }
+        ]
+      }
+    ],
+    "override": "six separate Properties, five unchanged undecided, Undo",
+    "liveLinkedEntities": [
+      0,
+      1,
+      2
+    ],
+    "rejectReplay": [
+      4,
+      5,
+      4
+    ],
+    "filters": "live and saved 2 nominated + 2 undecided",
+    "flintInkPaths": [
+      2,
+      6
+    ]
+  },
+  "writes": [
+    "Letter.ink",
+    "Letter.ink",
+    "Letter.ink"
+  ],
+  "graphWrites": 0,
+  "earlierFlint": "original ink and text",
+  "freshFlint": "native identities and new ink"
+}
