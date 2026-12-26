@@ -948,13 +948,16 @@
       <after>Explicit independent creations at one interval or mixed existing revisions and removals.</after>
       <disposition>One owner, one prepared native effect, one history entry.</disposition>
     </delta>
-    <materialisation status="not-started"><scope>One owner, one prepared native effect, one history entry.</scope></materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
+    <materialisation status="submitted" revision="b0cd23059bea1958fa10a0378f05f62fc884dc69"><scope>One owner, one prepared native effect, one history entry.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Construct-Probability-Semantics-III-Native-Atomicity" commission="Folio-References-I-and-Probability-Semantics-III"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Construct-Probability-Semantics-III-Native-Atomicity"/>
       <ref role="qualification-authority" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Qualify-Probability-Semantics-III"/>
     </authority>
-    <qualification status="not-run"/>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="1e0e02c78d9ae25afec72bfaa2669f9f5c869814" witnessRevision="b0cd23059bea1958fa10a0378f05f62fc884dc69" path="metamorphosis/verification/probability-semantics-iii/evidence/guards.tap">Last participant denial, history, changed header delivery and exact election</evidence>
+      <evidence kind="empirical" revision="1e0e02c78d9ae25afec72bfaa2669f9f5c869814" witnessRevision="b0cd23059bea1958fa10a0378f05f62fc884dc69" path="metamorphosis/verification/probability-semantics-iii/evidence/lorenzo.json">Five independent creations, four mixed decisions and separate discovery</evidence>
+    </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
 </implementationRegister>
