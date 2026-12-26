@@ -77,4 +77,10 @@
     <ensures>Count distinct live text Properties by qualification. Reveal actual chosen parts and frame intersections. Keep emphasis transient. Remove only one confirmed unambiguous range. Highlight previews the exact authored Ink background for removal. Only application uses the default swatch.</ensures>
     <exception>Missing placement yields excerpt without guessed reveal. Missing Entity permits exact native removal. No Graph effect, Threads or automatic Save.</exception>
   </assertion>
+  <assertion id="FolioDistributionI" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>IMP-I-033 C1–C2 in the current stored Folio.</scope>
+    <when>The author explicitly requests a projection for a focused qualified row.</when>
+    <ensures>Share nominated Property sets per page. Expose incomplete placements. Bind noninteractive curves to visible native fragments and the actual row within the stage. Withdraw stale paths and release last demand.</ensures>
+    <exception>No ordinary connection from alternatives, shared wording or absent geometry. No authored or persisted effect.</exception>
+  </assertion>
 </revision>

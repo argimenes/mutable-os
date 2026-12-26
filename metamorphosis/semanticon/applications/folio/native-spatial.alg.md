@@ -312,7 +312,7 @@ No authoritative location for a point, missing frame, ambiguous target or invali
 
 ## C · Distribution and Threads
 
-Propose the focused native Entity row as origin and each visible positive Segment intersection as a destination. Require an actual typed reference to that same qualified Entity. No name-based curve, page-number join, source inference, Claim or synthetic retrieval. The appearance is a review choice. Movement changes geometry, never meaning.
+Use the focused native Entity row as origin and each visible positive Segment intersection as a destination. Require an actual typed reference to that same qualified Entity. No name-based curve, page-number join, source inference, Claim or synthetic retrieval. The appearance is a review choice. Movement changes geometry, never meaning.
 
 1. With Threads off, no connector observers, fragment requests, frame callbacks, measurements, paths or Graph demand. Focus preview may have its own demand. Turning on requires visible References and active focus. Acquire the row and exact mounted fragment occurrences, each scoped by owner, epoch, publication generation, page, frame, Property and Segment. A different instance of the same Document cannot lend its rectangles.
 2. Share the selection, decoration and hit-test fragment source. Existing [TextSurface preview](../../../chrysalis-i/html/text-view.ts#L145-L154) and its [implementation](../../../chrysalis-i/html/text-view.ts#L498-L519) are for a mounted text view. F2 has selectable styled runs. It lacks that surface. Adapt existing temporary range ownership and shared geometry within the Folio provider. Use its actual clipped runs and a retained scalar-to-DOM mapping. Never instantiate an editable surface solely for geometry. Reuse eligible temporary SVG range facilities, with no parallel highlight renderer or viewport-fixed DIVs. If existing range facilities cannot project here, require separate presentation disposition before implementing the affected preview. A connector-only SVG belongs to the local comparison stage.
@@ -402,3 +402,27 @@ N6 Reject → remove chosen assertion → reversible absence
 ~~~
 
 Wider inquiry and independent entry await DW-074. Dependency-sensitive preservation awaits DW-075. Scholarly highlighting and negative assertions need distinct dispositions under DW-076. The current yellow and conservative invalidation are materialisation choices.
+
+## IMP-I-033 · C1 and C2
+
+[Authority and lifetime](../../../verification/folio-distribution-and-threads-i/commission.smp#C1-C2-Projection-And-Lifetime) · [Semantex](presentation.stx)
+
+~~~algorithmica
+Focus in stored editor → qualified row, scoped native handles
+first explicit demand → nominated Properties regardless of certainty
+  intersect actual parts with current cuts once per affected Block
+  document set ∪ Property, each touched page set ∪ Property
+  keep physical intersections separately, report incomplete coverage
+  Spine | Minimap | Gallery → page steps only. With mentions filters choices.
+  Spotlight dims unrelated frames. Exact travel remains B2.
+Threads on → row and mounted intersections for that same target
+  bind owner, epoch, revision, slice generation and exact interval
+  frame read → origins and clips, measure invalid distinct intervals
+  valid scroll → project local fragments with fresh origins only
+  first visible native fragment → clip and verify both facing edges
+  stage-local write → only changed noninteractive paths
+invalidation → revoke paths and obsolete work before rebinding
+off → release connector observation. Last consumer → drop page projection.
+~~~
+
+The current client owns presentation alone. No extra Knowledge requests, editor, grant, native change or publication. Alternate inspection stays independent. An equal label could conceal an unrelated reference. A split range and two parts on one page discriminate counts. Clipping and scroll with a Range-read counter discriminate exact geometry and lifetime. Work follows the focused group and required cuts, then the mounted intersections and clipping ancestors. Placement changes may renew the whole focused group. No per-scroll native walk. Keep stage styling local. No distribution or connector cache outlives demand.

@@ -963,6 +963,7 @@
     <implementationAcceptance status="accepted">
       <ref role="Human-Approval-III" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Accept-Consolidate-And-Housekeep"/>
       <ref role="approved-review" revision="25d2a9525528f61b332727709df983440c374950" path="metamorphosis/verification/probability-semantics-iii/README.md"/>
+      <ref role="published-integration" revision="288c275f6e798de773062742d445db26d536435f" path="metamorphosis/verification/folio-distribution-and-threads-i/joint.md"/>
     </implementationAcceptance>
   </implementation>
   <implementation id="IMP-I-032" readiness="ready-for-construction" acceptedRevision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7">
@@ -992,6 +993,29 @@
     <implementationAcceptance status="accepted">
       <ref role="Human-Approval-III" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Accept-Consolidate-And-Housekeep"/>
       <ref role="approved-review" revision="89ac7487bb35e432f6b75d6a2fe7cb82f9f93937" path="metamorphosis/verification/folio-references-i/README.md"/>
+      <ref role="published-integration" revision="288c275f6e798de773062742d445db26d536435f" path="metamorphosis/verification/folio-distribution-and-threads-i/joint.md"/>
     </implementationAcceptance>
+  </implementation>
+  <implementation id="IMP-I-033" readiness="ready-for-construction" acceptedRevision="288c275f6e798de773062742d445db26d536435f">
+    <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Construct-Folio-Distribution-and-Threads-I"/>
+      <ref path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+      <ref path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+    </governing>
+    <origin revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="C1-C2-Projection-And-Lifetime" decision="Construct-Folio-Distribution-and-Threads-I"/>
+    <related kind="implementation" id="IMP-I-032" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-032"/>
+    <delta classification="refined">
+      <before>One live focused Entity and exact reveal.</before>
+      <after>Demanded distinct page sets and visible stage-local connections.</after>
+      <disposition>Transient presentation within Folio alone.</disposition>
+    </delta>
+    <materialisation status="not-started"><scope>C1 and C2, ordinary nominations only.</scope></materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Construct-Folio-Distribution-and-Threads-I"/>
+      <ref role="qualification-authority" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Qualify-Folio-Distribution-and-Threads-I"/>
+    </authority>
+    <qualification status="not-run"/>
+    <implementationAcceptance status="pending"/>
   </implementation>
 </implementationRegister>
