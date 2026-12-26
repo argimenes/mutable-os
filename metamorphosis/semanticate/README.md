@@ -18,6 +18,24 @@ At the requirements gate, distinguish an **established fact** supported by evide
 
 When a recommendation, limit or investigation is consciously postponed, reconcile it in the [Deferred Work Register](../semantica/deferred.md). Reuse existing stable IDs where they fit, record the originating evidence and reconsideration trigger, and cite the relevant IDs in commissions and reviews. The register records a handover. Execution requires its own authority.
 
+### Algorithmica balance
+
+Alongside disclosure of consequential normative assumptions, [review the balance of Algorithmica and natural language](../verification/algorithmica-balance-gate-i/commission.smp#Governance) **before recommending or requesting the relevant human approval**. Apply this to design communications, proposed and delivered Semanticon changes, subsequent revisions and implementation-review returns. Revisit the affected meaning and dependencies on revision. Use the ordinary Semanticate assessment and review-request mechanisms.
+
+- **Implementing AI (Codex Agent)** supplies evidence with exact locations and its own assessment of the proposal or delivery, including correspondence with actual owners and callers.
+- **Architect AI (Architectural Assistant)** assesses its own design expression and independently examines the submission and evidence. Report concrete opportunities, remaining gaps and a recommendation to the Human Architect.
+- **Human Architect** reviews the balance and decides. Record the reply as given with the existing approval or amendment decision. Neither AI can settle this on the human's behalf. All existing approval and qualification boundaries remain in force.
+
+Where there is no material algorithmic content, each AI explicitly reports “not applicable” with a brief reason. Otherwise, cover the [review evidence](../verification/algorithmica-balance-gate-i/commission.smp#ReviewEvidence) proportionately in each report.
+
+1. Locate the material algorithms, including reuse. Check that cited operations and primitives supply the promised behaviour.
+2. Explain what the prose contributes, such as intent, normative meaning, history or rationale.
+3. Pinpoint operational prose where structure would materially improve independent construction. Explain why and propose a translation where practicable. Distinguish faithful re-expression, clarification needing evidence and substantive design change.
+4. Justify residual prose and surface unresolved choices and assumptions the translation reveals. Refer consequential new rules for human disposition before adopting them.
+5. Identify gaps and recommend approval, amendment, further articulation or retention of prose as warranted.
+
+Could another implementer reconstruct the behaviour without inventing a consequential rule? Consider inputs and results, identity and units, branches and bounds, ownership and state, interacting obligations, order and atomic effects, suspension, invalidation, refusal and recovery where they matter. Prefer decomposition and verified references. These are review lenses. No syntax, quota, automated threshold or additional approval stage follows.
+
 ## Review delivery
 
 Codex Agent owns its review commits. Before submitting for Human Approval II, commit and push the authorised design and documentation to the designated review branch. Cite the exact pushed commit and accessible source-linked artifacts. After explicitly approved construction and qualification, commit and push the authorised executable and evidence before requesting Human Approval III. Cite the exact tested executable, evidence and review revisions as applicable. Keep unrelated working-tree changes outside the review commit. Merge, tag, consolidate or deploy only with the applicable authorisation. A review commit supplies material for a decision. The decision itself still needs explicit human approval. Accepted Chrysalis and Semantica work returns to `semantica-chrysalis`, the authoritative integration trunk. Explicit acceptance of a stable publication snapshot governs promotion to `main`. Archive and retire completed temporary refs and worktrees under the project working conventions after their exact source and evidence are secured.

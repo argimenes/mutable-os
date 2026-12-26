@@ -20,6 +20,8 @@ Maintain the Semantex presentation of each Application, shared editor component 
 
 Use prose, XML, Algorithmica or Semantex according to meaning. An S-expression can express a useful relation or computation where it improves clarity. Compose with shared definitions, explicit dependencies and existing standoff relationships. Directory membership conveys navigation and authoring placement.
 
+Apply the [Algorithmica balance gate](../semanticate/README.md#algorithmica-balance) to proposed and delivered changes. Keep purpose, rationale, evidence, simple statements and open choices readable in prose. Where a reader would have to infer consequential behaviour, prefer an existing algorithm or a precise local expression. For example, name which observation survives a query edit and which pending confirmation expires. Trace the cited operation through its real caller before relying on it.
+
 Maintain one active formal expression per stable ID. Use the [adopted-source manifest](../semantica/register-sources.xml) and generated indexes. Reuse or relocate a declaration with its meaning intact. Preserve original source and evidence pins when adopting a successor or transferring source. Review semantic deltas separately from structural changes.
 
 ## Make intent, authority and evidence inspectable
