@@ -948,7 +948,7 @@
       <after>Explicit independent creations at one interval or mixed existing revisions and removals.</after>
       <disposition>One owner, one prepared native effect, one history entry.</disposition>
     </delta>
-    <materialisation status="submitted" revision="b0cd23059bea1958fa10a0378f05f62fc884dc69"><scope>One owner, one prepared native effect, one history entry.</scope></materialisation>
+    <materialisation status="accepted" revision="3450e06047b098aa55e68302e175fb32d5e1a5ac"><scope>One owner, one prepared native effect, one history entry.</scope></materialisation>
     <schedule priority="unassigned" state="scheduled" decision="Construct-Probability-Semantics-III-Native-Atomicity" commission="Folio-References-I-and-Probability-Semantics-III"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Construct-Probability-Semantics-III-Native-Atomicity"/>
@@ -957,8 +957,13 @@
     <qualification status="passed">
       <evidence kind="empirical" revision="1e0e02c78d9ae25afec72bfaa2669f9f5c869814" witnessRevision="b0cd23059bea1958fa10a0378f05f62fc884dc69" path="metamorphosis/verification/probability-semantics-iii/evidence/guards.tap">Last participant denial, history, changed header delivery and exact election</evidence>
       <evidence kind="empirical" revision="1e0e02c78d9ae25afec72bfaa2669f9f5c869814" witnessRevision="b0cd23059bea1958fa10a0378f05f62fc884dc69" path="metamorphosis/verification/probability-semantics-iii/evidence/lorenzo.json">Five independent creations, four mixed decisions and separate discovery</evidence>
+      <evidence kind="empirical" revision="dd904fcb3ebc9618835875617f73e9e18581b53e" witnessRevision="3450e06047b098aa55e68302e175fb32d5e1a5ac" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/bulk.json">Joint Chrome qualification with live wording and authored swatch corrections.</evidence>
+      <evidence kind="empirical" revision="dd904fcb3ebc9618835875617f73e9e18581b53e" witnessRevision="3450e06047b098aa55e68302e175fb32d5e1a5ac" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/joint.tap">Nine focused checks for corrected integration.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Accept-Consolidate-And-Housekeep"/>
+      <ref role="approved-review" revision="25d2a9525528f61b332727709df983440c374950" path="metamorphosis/verification/probability-semantics-iii/README.md"/>
+    </implementationAcceptance>
   </implementation>
   <implementation id="IMP-I-032" readiness="ready-for-construction" acceptedRevision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7">
     <governing home="metamorphosis/semanticon/applications/folio">
@@ -972,7 +977,7 @@
       <after>Live qualification-aware Folio inventory and exact reveal.</after>
       <disposition>B1–B3 only, single-range removal and existing Ink background.</disposition>
     </delta>
-    <materialisation status="submitted" revision="52506e34dca0de84f140afe6b3f6b3d93e372764"><scope>B1–B3 only, single-range removal and existing Ink background.</scope></materialisation>
+    <materialisation status="accepted" revision="3450e06047b098aa55e68302e175fb32d5e1a5ac"><scope>B1–B3 only, single-range removal and existing Ink background.</scope></materialisation>
     <schedule priority="unassigned" state="scheduled" decision="Construct-Folio-References-I" commission="Folio-References-I-and-Probability-Semantics-III"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Construct-Folio-References-I"/>
@@ -981,7 +986,12 @@
     <qualification status="passed">
       <evidence kind="empirical" revision="20949f7aa177cb4dafe2950b1793e4927d8f0804" witnessRevision="52506e34dca0de84f140afe6b3f6b3d93e372764" path="metamorphosis/verification/folio-references-i/evidence/guards.tap">Demand, qualification and reveal lifetime</evidence>
       <evidence kind="empirical" revision="20949f7aa177cb4dafe2950b1793e4927d8f0804" witnessRevision="52506e34dca0de84f140afe6b3f6b3d93e372764" path="metamorphosis/verification/folio-references-i/evidence/references.json">Live pre-Save counts, mounted native location, single removal and Ink background</evidence>
+      <evidence kind="empirical" revision="dd904fcb3ebc9618835875617f73e9e18581b53e" witnessRevision="3450e06047b098aa55e68302e175fb32d5e1a5ac" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/references.json">Joint Chrome qualification with live wording and authored swatch corrections.</evidence>
+      <evidence kind="empirical" revision="dd904fcb3ebc9618835875617f73e9e18581b53e" witnessRevision="3450e06047b098aa55e68302e175fb32d5e1a5ac" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/joint.tap">Nine focused checks for corrected integration.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Accept-Consolidate-And-Housekeep"/>
+      <ref role="approved-review" revision="89ac7487bb35e432f6b75d6a2fe7cb82f9f93937" path="metamorphosis/verification/folio-references-i/README.md"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>
