@@ -1,0 +1,124 @@
+TAP version 13
+# (node:91042) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:91042) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Cabinet Linked Text observes exact saved extents and withholds pending generations
+ok 1 - Cabinet Linked Text observes exact saved extents and withholds pending generations
+  ---
+  duration_ms: 1115.462708
+  ...
+# Subtest: one native delta atomically rolls back linked keys and updates only the changed extent
+ok 2 - one native delta atomically rolls back linked keys and updates only the changed extent
+  ---
+  duration_ms: 51.140333
+  ...
+# (node:91043) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: saved membership pages use the pinned owner-property partition, with bounded empty prefixes
+ok 3 - saved membership pages use the pinned owner-property partition, with bounded empty prefixes
+  ---
+  duration_ms: 33.895333
+  ...
+# Subtest: a live page cannot deliver after its admitted source changes during Entity retrieval
+ok 4 - a live page cannot deliver after its admitted source changes during Entity retrieval
+  ---
+  duration_ms: 113.769375
+  ...
+# (node:91044) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+ok 5 - Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+  ---
+  duration_ms: 3.917542
+  ...
+# Subtest: Folio keeps known target identity when whole extent inspection fails
+ok 6 - Folio keeps known target identity when whole extent inspection fails
+  ---
+  duration_ms: 0.565042
+  ...
+# (node:91045) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: legacy defaults, explicit unknown, malformed data and unrelated metadata survive independently
+ok 7 - legacy defaults, explicit unknown, malformed data and unrelated metadata survive independently
+  ---
+  duration_ms: 2.717083
+  ...
+# Subtest: classify before live membership and saved projection while preserving authored bytes
+ok 8 - classify before live membership and saved projection while preserving authored bytes
+  ---
+  duration_ms: 1.751959
+  ...
+# Subtest: semantic extent ignores Segment order and identity but preserves multiplicity
+ok 9 - semantic extent ignores Segment order and identity but preserves multiplicity
+  ---
+  duration_ms: 0.393958
+  ...
+# Subtest: single decision refuses stale substitutions and can reject an unavailable target without Graph
+ok 10 - single decision refuses stale substitutions and can reject an unavailable target without Graph
+  ---
+  duration_ms: 3.5275
+  ...
+# Subtest: a qualification-only delta revisits one header and no wording across unrelated growth
+ok 11 - a qualification-only delta revisits one header and no wording across unrelated growth
+  ---
+  duration_ms: 3.640333
+  ...
+# (node:91046) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+ok 12 - last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+  ---
+  duration_ms: 105.995292
+  ...
+# Subtest: verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+ok 13 - verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+  ---
+  duration_ms: 68.93325
+  ...
+# Subtest: Spatial review admits overlapping ranges only from the latest Find and one exact owner
+ok 14 - Spatial review admits overlapping ranges only from the latest Find and one exact owner
+  ---
+  duration_ms: 33.723292
+  ...
+# (node:91047) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Graph Gateway checks creation-only grants and expected absence before the writer transport
+ok 15 - Graph Gateway checks creation-only grants and expected absence before the writer transport
+  ---
+  duration_ms: 15.263417
+  ...
+# Subtest: an A→B→A gesture cannot reuse the original exact Entity confirmation
+ok 16 - an A→B→A gesture cannot reuse the original exact Entity confirmation
+  ---
+  duration_ms: 1.2095
+  ...
+# Subtest: settled unconfirmed abandonment releases only matching local recovery
+ok 17 - settled unconfirmed abandonment releases only matching local recovery
+  ---
+  duration_ms: 0.750917
+  ...
+# Subtest: one Scry installation routes two eligible sessions and releases only the closing session
+ok 18 - one Scry installation routes two eligible sessions and releases only the closing session
+  ---
+  duration_ms: 1.667333
+  ...
+# Subtest: live membership projects each admitted header once and retains qualified coverage
+ok 19 - live membership projects each admitted header once and retains qualified coverage
+  ---
+  duration_ms: 0.865167
+  ...
+# Subtest: a spatial address and availability description cannot redeem a passage or acquire Knowledge
+ok 20 - a spatial address and availability description cannot redeem a passage or acquire Knowledge
+  ---
+  duration_ms: 469.611083
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2497.514459
