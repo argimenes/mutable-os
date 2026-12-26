@@ -1,0 +1,171 @@
+{
+  "chrome": "159.0.8154.113",
+  "labels": [
+    "Entity unavailable1 Mention · 0 undecided1eda516b-06af-45b2-8a62-c4d7e1bd6a3a / 2e496a2d-c304-4236-9f18-af5fa9248961",
+    "Luca Landucci2 Mentions · 0 undecided1eda516b-06af-45b2-8a62-c4d7e1bd6a3a / eab3ecf4-7bfe-4737-bfdd-e50978bebecc",
+    "Marco Landucci1 Mention · 1 undecided1eda516b-06af-45b2-8a62-c4d7e1bd6a3a / 9aef2b8e-4af9-4fd7-8da0-c6476ad1d101"
+  ],
+  "locations": [
+    {
+      "property": "1c42ecc0-febb-496a-9cd4-5af4057e7c64",
+      "number": 1,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "7f0fda2c-76cd-4897-8871-c5a822fb1ca4",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 0,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.34375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "1c4337c6-aa8a-41c1-b692-08d3f52c79c1",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "1c42ecc0-febb-496a-9cd4-5af4057e7c64",
+      "number": 1,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "7f0fda2c-76cd-4897-8871-c5a822fb1ca4",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 0,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.34375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "1c4337c6-aa8a-41c1-b692-08d3f52c79c1",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "b70deb92-30cc-4726-b077-d611b0afe45f",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    },
+    {
+      "property": "1c4337c6-aa8a-41c1-b692-08d3f52c79c1",
+      "number": 2,
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "start": 43,
+      "text": "Landucci",
+      "ranges": 1,
+      "width": 43.359375,
+      "height": 14,
+      "visible": true
+    }
+  ],
+  "originalPage": 1,
+  "qualifiedMentions": [
+    1,
+    2
+  ],
+  "multiPartRemoval": false,
+  "unavailableUndo": {
+    "id": "4faa925c-dda3-4afa-9fc7-c8a52116e2df",
+    "type": "mutable/entity-reference@1",
+    "value": "2e496a2d-c304-4236-9f18-af5fa9248961",
+    "meta": {},
+    "segments": [
+      {
+        "id": "d69fccbd-de7d-45e8-9d5d-c1d6e3ab1951",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "anchor": {
+          "kind": "range",
+          "start": 34,
+          "end": 56
+        },
+        "order": 0
+      }
+    ],
+    "order": 4,
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    }
+  },
+  "restored": {
+    "id": "1c4337c6-aa8a-41c1-b692-08d3f52c79c1",
+    "type": "mutable/entity-reference@1",
+    "value": "eab3ecf4-7bfe-4737-bfdd-e50978bebecc",
+    "meta": {},
+    "segments": [
+      {
+        "id": "c03cd15c-5076-4781-b939-d2620b38e38f",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "anchor": {
+          "kind": "range",
+          "start": 48,
+          "end": 56
+        },
+        "order": 0
+      }
+    ],
+    "order": 2,
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    }
+  },
+  "highlight": {
+    "id": "p8",
+    "type": "ink/range-background@1",
+    "value": "#ffe69a",
+    "meta": {},
+    "owner": {
+      "kind": "block",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc"
+    },
+    "order": 6,
+    "segments": [
+      {
+        "id": "s8",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "order": 0,
+        "anchor": {
+          "kind": "range",
+          "start": 48,
+          "end": 56
+        }
+      }
+    ]
+  },
+  "saved": "ce1d2f2976f9724092e3a4f58c42bb4c233316a935843f98f9c08bb22dea71de",
+  "writes": [
+    "Letter.ink"
+  ],
+  "graphWrites": 0,
+  "earlierFlintInk": 10,
+  "earlierBackgrounds": 0,
+  "freshBackgrounds": 1
+}
