@@ -103,3 +103,29 @@ test('a qualification-only delta revisits one header and no wording across unrel
     projection.close();
   }
 });
+
+test('exact election refuses equal-count action substitution during nomination and never resolves rejected targets',async()=>{
+  const {referenceInspector}=await import('../mutable/providers/reference-decisions.mjs');
+  const rows=[{...header,meta:retained},{...header,id:2,value:{...value,id:randomUUID()},meta:retained}];
+  const effects=[],lookups=[];
+  const lease={owner:'doc',epoch:'live',revision:1,editor:()=>({readRange:()=>'Lorenzo'}),
+    semantics:{property:id=>rows[id-1],authoredId:String,headers:t=>t===type?rows:[],
+      applyPropertySet:set=>effects.push(set)}};
+  const capture={lease,epoch:'live',revision:1,block:'t',passage:{start:0,end:7},current:()=>true,canEdit:()=>true};
+  const inspector=referenceInspector(capture);
+  const [first,last]=inspector.document(cabinet);
+  const election=[{row:first,action:'NOMINATED'},{row:last,action:'reject'}];
+  let substitute=true;
+  const access={signal:new AbortController().signal,current:()=>true,knowledge:{async resolveReferences([target]){
+    lookups.push(target.id);
+    if(substitute)election[1]={row:last,action:'UNKNOWN'};
+    return [{status:'resolved',record:{id:value.id,target:value}}];
+  }}};
+  await assert.rejects(inspector.decideMany(election,access),/changed/);
+  assert.equal(effects.length,0);
+  substitute=false;
+  election[1]={row:last,action:'reject'};
+  await inspector.decideMany(election,access);
+  assert.deepEqual(lookups,[value.id,value.id]);
+  assert.deepEqual(effects[0].changes,[{property:1,kind:'metadata',meta:header.meta},{property:2,kind:'remove'}]);
+});

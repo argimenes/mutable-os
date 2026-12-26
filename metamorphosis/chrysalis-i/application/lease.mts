@@ -251,6 +251,16 @@ export function createResidentLease(
       requireLiveLease();
       return resident.authority.semantics.query(block, detached);
     },
+    applyPropertySet(set, revision, lifetime) {
+      requireLiveLease();
+      lifetime?.throwIfAborted();
+      const detached = structuredClone(set);
+      requireLiveLease();
+      if (detached.owner !== resident.owner || detached.epoch !== resident.epoch)
+        throw refusal('stale', 'Property set belongs to a different editor load');
+      return resident.authority.semantics.applyPropertySet(detached, revision,
+        admitSemanticParticipants(() => lifetime?.throwIfAborted()));
+    },
     createRangeProperties(batch, revision, lifetime) {
       requireLiveLease();
       lifetime?.throwIfAborted();

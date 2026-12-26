@@ -351,6 +351,17 @@ export class DocumentWriter<Scope extends string | null = string> {
             this.#installAndPublishEdit(edit, 'semantic');
             return { revision: this.#revision, changed: true, properties };
           }),
+        applyPropertySet: (batch, revision, admitTargets) =>
+          this.#atRevision(revision, () => {
+            if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');
+            const { edit, properties } = this.#catalogue.preparePropertySet(batch);
+            // All participants see the same old revision until the final
+            // grant succeeds. The owner installs exactly one history item.
+            admitTargets?.(Object.freeze([edit.text!.state.ref.id,
+              ...(edit.participants ?? []).map(p => p.state.ref.id)]));
+            this.#installAndPublishEdit(edit, 'semantic');
+            return { revision: this.#revision, changed: true, properties };
+          }),
         dispatch: (command, revision, admitTargets) =>
           this.#atRevision(revision, () => {
             if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');

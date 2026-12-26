@@ -23,6 +23,7 @@ import type {
   Editor,
   Receipt,
   Ref,
+  PropertySet,
   RangePropertyBatch,
   ReplacementProperty,
   ReplacementSource,
@@ -89,6 +90,9 @@ export interface LeasedStandoff
     revision: number,
     lifetime?: AbortSignal,
   ): ReturnType<StandoffAuthority['dispatch']>;
+  /** One detached edit on this exact load, subject to the final participant grant. */
+  applyPropertySet(set: PropertySet, revision: number,
+    lifetime?: AbortSignal): ReturnType<StandoffAuthority['applyPropertySet']>;
   /** Create independent local ranges under one revision and every participant's edit grant. */
   createRangeProperties(batch: RangePropertyBatch, revision: number,
     lifetime?: AbortSignal): ReturnType<StandoffAuthority['createRangeProperties']>;

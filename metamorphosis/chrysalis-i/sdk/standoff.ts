@@ -96,6 +96,36 @@ export type RangePropertyBatch = ReplacementProperty & {
   /** Active local Blocks and nonempty half-open scalar intervals in receipt order. */
   readonly ranges: readonly { readonly block: string; readonly start: number; readonly end: number }[];
 };
+/** One owner edit. Creation shares a single extent. Existing Properties
+ * may only replace their metadata or retire with their own Segments. */
+export type PropertySet = {
+  /** Exact live Document, independent of its opened path. */
+  readonly owner: string;
+  /** Load identity checked by the issuing lease. */
+  readonly epoch: string;
+} & ({
+  /** Independent new identities over one range. */
+  readonly kind: 'createAtRange';
+  /** Nonempty half-open scalar gaps from the local Block start. */
+  readonly range: RangePropertyBatch['ranges'][number];
+  /** Individually admitted types, values and optional metadata. */
+  readonly marks: readonly ReplacementProperty[];
+} | {
+  /** One decision per distinct current Property handle. */
+  readonly kind: 'reviseProperties';
+  /** Full replacement metadata or explicit retirement, with no retargeting. */
+  readonly changes: readonly (PropertyTarget & (
+    { /** Preserve value and all placements. */ kind: 'metadata';
+      /** Entire replacement object. */ meta: StandoffHeader['meta'] } |
+    { /** Retire this Property and all of its Segments. */ kind: 'remove' }
+  ))[];
+});
+
+export type PropertySetReceipt = Receipt & {
+  /** Distinct handles corresponding to the requested members, in input order. */
+  readonly properties: readonly number[];
+};
+
 /** New IDs and authored order are assigned by the writer. Restoration has its own admission record. */
 export type SemanticCommand =
   | (Pick<StandoffHeader, 'owner' | 'type' | 'value'> & {
@@ -204,6 +234,9 @@ export interface StandoffAuthority<Scope extends string | null = string> {
   properties(type?: string): readonly StandoffProperty<Scope>[];
   /** Read local matches with their headers, in Property and Segment authored order. */
   query(block: string, query: SegmentQuery): readonly SegmentHit<number, Scope>[];
+  /** Stage one exact creation or revision set and admit every Block before publication. */
+  applyPropertySet(set: PropertySet, revision: number,
+    admitTargets?: (blocks: readonly string[]) => void): PropertySetReceipt;
   /** Install all placements once after participant admission. Refusal publishes nothing. */
   createRangeProperties(batch: RangePropertyBatch, revision: number,
     admitTargets?: (blocks: readonly string[]) => void): Receipt & {

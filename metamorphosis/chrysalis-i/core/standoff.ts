@@ -14,6 +14,7 @@ import type {
   AnnotationType,
   Mark,
   PropertyChange,
+  PropertySet,
   RangePropertyBatch,
   ReplacementProperty,
   SegmentHit as SDKSegmentHit,
@@ -725,10 +726,57 @@ export class StandoffCatalogue {
       });
       return { property, edit, changed: true };
     }
+    const plan = new SemanticPlan();
+    const changed = this.#stageExistingProperty(plan, command);
+    return { property: command.property, edit: plan.prepareOwnerEdit(), changed };
+  }
+
+  /** Stage an exact set without invoking any single-command dispatch.
+   * Reserve independent handles only for creation. Revision rejects repeated
+   * IDs and unchanged members so no elected decision can silently disappear. */
+  preparePropertySet(set: PropertySet) {
+    if (set.owner !== this.document) throw Error('Different Property owner');
+    const plan = new SemanticPlan();
+    const properties: number[] = [];
+    if (set.kind === 'createAtRange') {
+      const { block, start, end } = set.range;
+      if (!Array.isArray(set.marks) || !Number.isSafeInteger(start) ||
+          !Number.isSafeInteger(end) || start >= end) throw Error('Invalid Property range');
+      for (const mark of set.marks) {
+        const id = this.#host.allocateSemanticId();
+        this.#stagePropertyCreation(plan, {
+          id, document: this.document, owner: { kind: 'block', block },
+          type: mark.type, value: mark.value, meta: mark.meta === undefined ? {} : mark.meta,
+          order: this.#nextOrder + properties.length,
+          segments: [{ id, block, order: 0, anchor: { kind: 'range', start, end } }],
+        }, 'authoring', this.#host.requireActiveTextBlock);
+        properties.push(id);
+      }
+    } else if (set.kind === 'reviseProperties' && Array.isArray(set.changes)) {
+      const seen = new Set<number>();
+      for (const change of set.changes) {
+        const { property } = change;
+        if (seen.has(property)) throw Error('Repeated Property');
+        seen.add(property);
+        if (change.kind === 'remove') {
+          this.#stageExistingProperty(plan, { kind: 'removeProperty', property });
+        } else if (change.kind === 'metadata') {
+          if (!this.#stageExistingProperty(plan, { kind: 'updateProperty', property, meta: change.meta }))
+            throw Error('A selected metadata decision is unchanged');
+        } else throw Error('Invalid Property decision');
+        properties.push(property);
+      }
+    } else throw Error('Invalid Property set');
+    if (!properties.length) throw Error('Empty Property set');
+    return { properties: Object.freeze(properties), edit: plan.prepareOwnerEdit() };
+  }
+
+  /** Add one existing member to the caller's private plan. Each Block
+   * accumulates every changed header before its one outward notification. */
+  #stageExistingProperty(plan: SemanticPlan, command: Exclude<SemanticCommand,{kind:'createProperty'}>) {
     const property = command.property;
     const header = this.#headers.get(property);
     if (!header) throw Error('Unknown Property');
-    const plan = new SemanticPlan();
     let changed = true;
     if (command.kind === 'updateProperty') {
       const { value: suppliedValue, meta: suppliedMeta } = command;
@@ -754,7 +802,7 @@ export class StandoffCatalogue {
           : this.#documentTargets.get(property)!.keys();
       for (const block of targets) {
         const state = this.#host.requireActiveTextBlock(block);
-        plan.getOrAddBlockParticipant(state).headers = [property];
+        (plan.getOrAddBlockParticipant(state).headers ??= []).push(property);
       }
     } else if (command.kind === 'addSegment') {
       if (!Number.isSafeInteger(this.#nextOrder)) throw Error('Segment order exhausted');
@@ -782,7 +830,7 @@ export class StandoffCatalogue {
         changed = this.#prepareReassignment(plan, header, binding, command);
       }
     } else throw Error('Unknown semantic command');
-    return { property, edit: plan.prepareOwnerEdit(), changed };
+    return changed;
   }
   /** Capture the current scalar preimage and binding before removing this segment from its Block. */
   #prepareSegmentRemoval(plan: SemanticPlan, binding: SegmentBinding) {
