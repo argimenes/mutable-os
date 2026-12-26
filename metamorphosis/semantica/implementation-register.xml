@@ -890,13 +890,16 @@
       <after>Independent native nomination and judgement, classification before ordinary discovery.</after>
       <disposition>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</disposition>
     </delta>
-    <materialisation status="not-started"><scope>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</scope></materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
+    <materialisation status="submitted" revision="6d1e0791dfa4726411347a3086cdc86bde598671"><scope>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Construct-Probability-Semantics-II" commission="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Probability-Semantics-II"/>
       <ref role="qualification-authority" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Qualify-Probability-Semantics-II"/>
     </authority>
-    <qualification status="not-run"/>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="c513a05fd74c3d81ef486ef5858818c352425f2c" witnessRevision="6d1e0791dfa4726411347a3086cdc86bde598671" path="metamorphosis/verification/probability-semantics-ii/evidence/lorenzo.json">Single-Property decisions, three acknowledged generations and independent Flint.</evidence>
+      <evidence kind="empirical" revision="c513a05fd74c3d81ef486ef5858818c352425f2c" witnessRevision="6d1e0791dfa4726411347a3086cdc86bde598671" path="metamorphosis/verification/probability-semantics-ii/evidence/guards.tap">Fifteen targeted owner and reader checks.</evidence>
+    </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
 </implementationRegister>
