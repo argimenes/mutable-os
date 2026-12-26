@@ -34,7 +34,9 @@ const lost = process.argv.includes("--lost");
 const creation = lost || process.argv.includes("--create");
 let creationEvidence;
 let intended = randomUUID();
-const probability = process.argv.includes('--probability');
+const bulk = process.argv.includes('--bulk');
+const missing = randomUUID();
+const probability = bulk || process.argv.includes('--probability');
 const lorenzo = Array.from({length:5},()=>randomUUID());
 const legacy = {id:randomUUID(),type:editionProperties.entityReference,value:intended,meta:{},
   segments:[{id:randomUUID(),block:block.id,anchor:{kind:'range',start:0,end:8}}]};
@@ -42,6 +44,9 @@ if (probability) {
   block.data.text = block.data.text.replace('𐌰 Landucci','𐌰 Lorenzo');
   image.standoff[0].segments[0].anchor.end--;
   image.standoff.push(legacy);
+  if (bulk) image.standoff.push({...legacy,id:'absent',value:missing,
+    meta:{'mutable/epistemic@1':{nomination:'UNDECIDED'}},
+    segments:[{...legacy.segments[0],id:'absent-part'}]});
   initial = JSON.stringify(image);
 }
 let identity;
@@ -299,7 +304,7 @@ async function exerciseFolio(page,url) {
    * Property and linked extent totals to be independently checked. */
   async function exerciseProbability() {
     const button = name=>panel.getByRole('button',{name,exact:true});
-    const disclosure = panel.locator('.scry-references');
+    const disclosure = panel.locator('.scry-references').filter({hasText:'Inspect references'});
     const status = disclosure.locator('.scry-coverage');
     const entries = disclosure.locator('fieldset');
     const db = new Database(path.join(cabinet,'.mutable','mutable.db'),{readonly:true});
@@ -307,7 +312,11 @@ async function exerciseFolio(page,url) {
     const chosen = i=>disclosure.locator('[data-target="'+lorenzo[i]+'"]');
     const qualified = property=>property.meta['mutable/epistemic@1'];
     const candidates = doc=>doc.standoff.filter(p=>lorenzo.includes(p.value?.id));
-    const identities = doc=>candidates(doc).map(({id,segments,value})=>({id,segments,value}));
+    // Retirement can require explicit wire rank and ownership in schema 2.
+    // Compare native identity independently of the codec's sparse defaults.
+    const identities = doc=>candidates(doc).map(({id,segments,value})=>({
+      id,value,segments:segments.map(({id,block,anchor})=>({id,block,anchor})),
+    }));
     async function select(i) {
       await choose('Name');
       await row.filter({hasText:'Lorenzo '+(i+1)}).click();
@@ -353,7 +362,22 @@ async function exerciseFolio(page,url) {
       return doc;
     }
     await inspect(0);
-    for (let i=0;i<5;i++) {
+    if (bulk) {
+      await choose('Name');
+      await row.nth(4).waitFor();
+      await panel.getByText('Elect candidates',{exact:true}).click();
+      const choices = panel.locator('details').filter({hasText:'Elect candidates'});
+      assert.equal(await choices.locator('input:checked').count(),0);
+      for (let i=0;i<5;i++) await choices.getByLabel('Lorenzo '+(i+1)).check();
+      await button('Retain undecided (5)').click();
+      await panel.waitFor({state:'detached'});
+      await command('Undo').click();
+      await invoke();
+      await reveal(0);
+      await button('Cancel').click();
+      await panel.waitFor({state:'detached'});
+      await command('Redo').click();
+    } else for (let i=0;i<5;i++) {
       if (i) await invoke();
       await select(i);
       await button('Retain undecided').click();
@@ -402,23 +426,58 @@ async function exerciseFolio(page,url) {
     await invoke();
     await lookup(1);
     await reveal(5);
-    await decision(0,'Apply certainty','POSSIBLE');
-    await invoke();
-    await reveal(5);
-    await chosen(0).filter({hasText:'NOMINATED · POSSIBLE'}).waitFor();
-    await decision(1,'Nominate');
-    await inspect(2);
-    await invoke();
-    await reveal(5);
-    await decision(4,'Reject');
-    for (const [action,n] of [['Undo',5],['Redo',4]]) {
-      await command(action).click();
-      await invoke();
-      await reveal(n);
-      await button('Cancel').click();
+    if (bulk) {
+      await disclosure.getByLabel('Reference source').selectOption('document');
+      await status.filter({hasText:'7 of 7 Document'}).waitFor();
+      const selectDecision = (id,value)=>disclosure.locator('[data-target="'+id+'"]')
+        .getByLabel('Set decision').selectOption(value);
+      await selectDecision(lorenzo[0],'POSSIBLE');
+      await selectDecision(lorenzo[1],'NOMINATED');
+      await selectDecision(lorenzo[4],'reject');
+      await selectDecision(missing,'reject');
+      await button('Apply decisions (4)').click();
       await panel.waitFor({state:'detached'});
+      await inspect(2);
+      for (const [action,n] of [['Undo',7],['Redo',5]]) {
+        await command(action).click();
+        await inspect(n===7?1:2);
+        await invoke();
+        await reveal(n-1-(n===7?1:0));
+        await disclosure.getByLabel('Reference source').selectOption('document');
+        await status.filter({hasText:n+' of '+n+' Document'}).waitFor();
+        assert.equal(await disclosure.locator('[data-property="absent"]').count(),n===7?1:0);
+        for (const prop of candidates(nominated).slice(0,n===7?5:4))
+          assert.equal(await disclosure.locator('[data-property="'+prop.id+'"]').count(),1);
+        await button('Cancel').click();
+        await panel.waitFor({state:'detached'});
+      }
+    } else {
+      await decision(0,'Apply certainty','POSSIBLE');
+      await invoke();
+      await reveal(5);
+      await chosen(0).filter({hasText:'NOMINATED · POSSIBLE'}).waitFor();
+      await decision(1,'Nominate');
+      await inspect(2);
+      await invoke();
+      await reveal(5);
+      await decision(4,'Reject');
+      for (const [action,n] of [['Undo',5],['Redo',4]]) {
+        await command(action).click();
+        await invoke();
+        await reveal(n);
+        await button('Cancel').click();
+        await panel.waitFor({state:'detached'});
+      }
     }
     const saved = await saveSnapshot(2,4);
+    if (bulk) {
+      assert.ok(!saved.standoff.some(p=>p.id==='absent'));
+      assert.deepEqual(candidates(saved).slice(2).map(p=>p.meta),candidates(retained).slice(2,4).map(p=>p.meta));
+      for (const p of candidates(saved)) {
+        assert.deepEqual(p.owner,{kind:'block',block:block.id});
+        assert.equal(p.order,retained.standoff.findIndex(old=>old.id===p.id));
+      }
+    }
     assert.deepEqual(identities(saved),identities(retained).slice(0,4));
     assert.deepEqual(qualified(candidates(saved)[0]),{certainty:'POSSIBLE'});
     assert.deepEqual(saved.standoff.find(p=>p.id===legacy.id).value,intended);
@@ -446,7 +505,8 @@ async function exerciseFolio(page,url) {
     assert.deepEqual(writes,[key,key,key]);
     assert.equal(db.prepare('SELECT count(*) FROM Entity').pluck().get(),7);
     db.close();
-    return {evidence,retained:identities(retained),final:candidates(saved),
+    return {evidence,...(bulk && {retainedInOneAction:5,documentReplay:[5,7,5],missing,
+      mixed:['POSSIBLE','NOMINATED','reject fifth','reject absent']}),retained:identities(retained),final:candidates(saved),
       override:'six separate Properties, five unchanged undecided, Undo',liveLinkedEntities:[0,1,2],
       rejectReplay:[4,5,4],filters:'live and saved 2 nominated + 2 undecided'};
   }

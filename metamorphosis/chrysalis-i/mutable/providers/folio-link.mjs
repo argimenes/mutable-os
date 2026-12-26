@@ -20,14 +20,14 @@ export function requireCurrentPassage(capture) {
  * Reject stale or denied edits first. Skip the query for deliberate duplicates.
  * Resolve only exact local hits, continuing past uncertainty in case a later
  * hit proves a duplicate. Two Segments cannot equal this single range. */
-export function requireDirectLink(capture,target,suppress) {
+export function requireDirectLink(capture,target,suppress,facts=undefined) {
   requireCurrentPassage(capture);
   if (!capture.canEdit()) throw Error('Read only · Link unavailable.');
   if (!isCabinetKnowledgeTarget(target,'entities') || !isLocalEntityGuid(target.id))
     throw Error('Choose a current Entity.');
   if (!suppress) return;
   const {lease,revision,block,passage:{start,end}} = capture;
-  const reason = duplicateReason(wholeReferences(lease,revision,{block,start,end},target.cabinet),target);
+  const reason = duplicateReason(facts ?? wholeReferences(lease,revision,{block,start,end},target.cabinet),target);
   requireCurrentPassage(capture);
   if (reason) throw Error(reason);
 }

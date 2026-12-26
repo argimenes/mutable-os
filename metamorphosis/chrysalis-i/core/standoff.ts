@@ -586,14 +586,7 @@ export class StandoffCatalogue {
     for (const { block, start, end } of batch.ranges) {
       if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= end)
         throw Error('Expected a nonempty scalar range');
-      const id = this.#host.allocateSemanticId();
-      this.#stagePropertyCreation(plan, {
-        id, document: this.document, owner: { kind: 'block', block },
-        type: batch.type, value: batch.value, meta: batch.meta === undefined ? {} : batch.meta,
-        order: this.#nextOrder + properties.length,
-        segments: [{ id, block, order: 0, anchor: { kind: 'range', start, end } }],
-      }, 'authoring', this.#host.requireActiveTextBlock);
-      properties.push(id);
+      properties.push(this.#stageRange(plan, {block,start,end}, batch, properties.length));
     }
     return { properties: Object.freeze(properties), edit: plan.prepareOwnerEdit() };
   }
@@ -731,6 +724,21 @@ export class StandoffCatalogue {
     return { property: command.property, edit: plan.prepareOwnerEdit(), changed };
   }
 
+  /** Share placement and identity rules for uniform ranges and
+   * independently supplied marks. Ordinal is local to this preparation. */
+  #stageRange(plan: SemanticPlan, range: RangePropertyBatch['ranges'][number],
+    mark: ReplacementProperty, ordinal: number) {
+    const {block,start,end} = range;
+    const id = this.#host.allocateSemanticId();
+    this.#stagePropertyCreation(plan, {
+      id, document: this.document, owner: { kind: 'block', block },
+      type: mark.type, value: mark.value, meta: mark.meta === undefined ? {} : mark.meta,
+      order: this.#nextOrder + ordinal,
+      segments: [{ id, block, order: 0, anchor: { kind: 'range', start, end } }],
+    }, 'authoring', this.#host.requireActiveTextBlock);
+    return id;
+  }
+
   /** Stage an exact set without invoking any single-command dispatch.
    * Reserve independent handles only for creation. Revision rejects repeated
    * IDs and unchanged members so no elected decision can silently disappear. */
@@ -743,14 +751,7 @@ export class StandoffCatalogue {
       if (!Array.isArray(set.marks) || !Number.isSafeInteger(start) ||
           !Number.isSafeInteger(end) || start >= end) throw Error('Invalid Property range');
       for (const mark of set.marks) {
-        const id = this.#host.allocateSemanticId();
-        this.#stagePropertyCreation(plan, {
-          id, document: this.document, owner: { kind: 'block', block },
-          type: mark.type, value: mark.value, meta: mark.meta === undefined ? {} : mark.meta,
-          order: this.#nextOrder + properties.length,
-          segments: [{ id, block, order: 0, anchor: { kind: 'range', start, end } }],
-        }, 'authoring', this.#host.requireActiveTextBlock);
-        properties.push(id);
+        properties.push(this.#stageRange(plan, set.range, mark, properties.length));
       }
     } else if (set.kind === 'reviseProperties' && Array.isArray(set.changes)) {
       const seen = new Set<number>();

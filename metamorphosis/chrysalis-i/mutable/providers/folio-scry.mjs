@@ -11,7 +11,7 @@ import { reviseQualification } from '../../media/entity-qualification.mjs';
 import { referenceInspector } from './reference-decisions.mjs';
 import { report } from '../ui.mjs';
 import { writeInkRange } from './flint-context-menu.mts';
-import { requireCurrentPassage, requireDirectLink } from './folio-link.mjs';
+import { requireCurrentPassage, requireDirectLink, wholeReferences } from './folio-link.mjs';
 import { walkOwnedEditionBlocks } from '@metamorphosis/chrysalis-i1/edition';
 import { openMentionReview } from './flint-reviewed-mentions.mts';
 import { highlightFolioRanges } from './folio-spread.mjs';
@@ -65,7 +65,8 @@ export function spatialPublisher(ctx,client,registry,active,notify,readSaved) {
           installing = true;
           try {
             const receipt = dispatch();
-            if (receipt.changed) notify(action==='reject' ? 'Reference removed · Undo available.' :
+            if (receipt.changed) notify(action==='retain' ? 'Undecided references retained · Save to publish.' :
+              action==='reject' ? 'Reference removed · Undo available.' :
               'Reference revised · Save to publish.');
             return receipt;
           } finally { installing = false; }
@@ -145,6 +146,27 @@ export function spatialPublisher(ctx,client,registry,active,notify,readSaved) {
               } finally { installing = false; }
             },
           });
+        },
+        /** Each current target already passed inquiry consent. Repeat
+         * native admission for the exact passage before one owner edit. */
+        retainCandidates(targets,suppress,lifetime) {
+          lifetime.throwIfAborted();
+          requireSource();
+          const {start,end} = capture.passage;
+          if (!targets.length || new Set(targets.map(t=>t.id)).size!==targets.length)
+            throw Error('Choose distinct current candidates.');
+          // One detached interval observation per consent, independent
+          // of how many of the page's candidates were checked.
+          const facts = suppress ? wholeReferences(lease,revision,{block:ref.id,start,end},targets[0].cabinet) : undefined;
+          for (const target of targets) {
+            if (target.cabinet!==targets[0].cabinet) throw Error('Candidate Cabinet changed.');
+            requireDirectLink(capture,target,suppress,facts);
+          }
+          const marks = targets.map(target=>({type:editionProperties.entityReference,
+            value:{...target},meta:reviseQualification({},'UNDECIDED')}));
+          return capture.installDecision(()=>lease.semantics.applyPropertySet({
+            kind:'createAtRange',owner:lease.owner,epoch,range:{block:ref.id,start,end},marks,
+          },revision,lifetime),'retain');
         },
         references:referenceInspector(capture,readSaved),
         checkDirect:(target,suppress)=>requireDirectLink(capture,target,suppress),
@@ -309,8 +331,8 @@ export function startSpatialScry(context,intent,{reader,installation,input,recov
       return borrow(signal,active=>{ settling = active; retireReceiver(); });
     },
   };
-  const {passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,references,checkDirect,writeDirect} = source;
-  mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,references,checkDirect,writeDirect,
+  const {passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,references,retainCandidates,checkDirect,writeDirect} = source;
+  mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,references,retainCandidates,checkDirect,writeDirect,
     place:ui=>placeSpatialPanel(context,source,ui,access)},access);
   return {canClose() {
     if (!signal.aborted) dismiss(false);

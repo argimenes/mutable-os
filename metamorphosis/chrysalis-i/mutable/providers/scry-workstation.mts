@@ -10,6 +10,7 @@ import type { ScryEdgeMotion, ScryPassage, ScrySource } from './scry-source.mts'
 import { assembleScryRanks, canonicalScryQuery, readScryRankPage, sameRankDemand, type CanonicalFilter, type LinkedGroup, type LiveLinkedTextDemand, type ScryRankAssembly } from './scry-link-text.mts';
 import { SavedLinkedDemand, type SavedEvidenceGroup } from './scry-saved-linked-text.mts';
 import type { installScryInputProvider, ScryMode } from './scry-input.mts';
+import { mountCandidateElection } from './scry-election.mjs';
 import { mountReferenceInspector } from './scry-references.mjs';
 import { mountMentionReview } from './scry-reviewed-mentions.mts';
 import { placeScryPanel, type ScryWindowAccess } from './scry-window.mts';
@@ -28,6 +29,8 @@ interface SpatialSource extends Pick<ScrySource,'passage'|'requireSource'|'liveD
   canEdit(): boolean;
   /** Explain a skip before confirmation without installing anything. */
   checkDirect(target: KnowledgeTarget, suppress: boolean): void;
+  /** One prepared native creation for all explicitly checked local results. */
+  retainCandidates(targets: readonly KnowledgeTarget[], suppress: boolean, signal: AbortSignal): unknown;
   /** One observation or one decision, tied to the publisher's native capture. */
   readonly references: ReturnType<typeof import('./reference-decisions.mjs').referenceInspector>;
   /** Repeat admission under the exact policy the author confirmed. */
@@ -147,6 +150,9 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   let preview: { wording: string; key: string } | undefined;
   let mode: ScryMode = 'query';
   /** Current authorial generation. Query or action changes invalidate older waits. */
+  // Separate Knowledge invalidation for transient elections. A creation
+  // acknowledgement still follows the original independent receipt path.
+  let electionBasis = {};
   let intent = {};
   /** Exists only during one creator dispatch; cancels pre-dispatch admission when its gesture expires. */
   let pendingCreationAdmission: AbortController | undefined;
@@ -372,8 +378,12 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     if (spatial && chosen && !retain.disabled) return linkTarget(chosen,chosenLabel,intent,undefined,undefined,true);
   });
   if (spatial) inspector.append(retain);
+  const updateCandidates = spatial && mountCandidateElection(inspector,spatial,access,
+    ()=>({passage,cabinet,gesture:intent,electionBasis,rows:displayedRows,observed:settlement,policy:suppress.checked,
+      blocked:!spatial.canEdit() || !cabinet || !!mentions || busy || loading || !draft.hidden || !!recoveryTarget}),
+    checkConsentObservation);
   const updateReferences = spatial && mountReferenceInspector(inspector,spatial,access,
-    ()=>({passage,chosen,cabinet,gesture:intent,busy:busy || !!mentions}));
+    ()=>({passage,chosen,cabinet,gesture:intent,electionBasis,busy:busy || !!mentions}));
   const comparison = el('div', 'scry-workspace');
   comparison.append(results, inspector);
   const sourceRegion = el('div', 'scry-source-region');
@@ -472,6 +482,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
       retain.hidden = !chosen || !spatial.canEdit();
       retain.disabled = link.disabled || !!mentions || !!recoveryTarget || !settlement;
       updateReferences?.();
+      updateCandidates?.();
     } else designate.options[2].disabled = replace.disabled;
     designate.options[1].disabled = link.disabled;
     previous.disabled = loading || !previousCursor;
@@ -1136,6 +1147,9 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     query.focus({ preventScroll: true });
     observeKnowledgeCommits(knowledge, (event: { kind: string; id?: string; target?: KnowledgeTarget }) => {
       if (event.kind !== 'entities') return;
+      electionBasis = {};
+      updateCandidates?.();
+      updateReferences?.();
       if(scope.value==='cabinet'&&matchField.value==='linked-text'){
         // The immutable creator receipt independently governs the subsequent link.
         // Its own canonical commit retires search evidence, not its explicit gesture.

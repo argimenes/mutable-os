@@ -39,42 +39,67 @@ export function observeReference(capture,id,cabinet) {
   const witness = JSON.stringify([lease.owner,lease.epoch,lease.revision,block,passage,authored,id,type,owner,value,meta,parts]);
   const whole = sameExtent(property.segments,[{block,anchor:{kind:'range',start:passage.start,end:passage.end}}]);
   const qualified = qualifyEntityReference(value,cabinet);
-  const row = Object.freeze({id,authored,cabinet,whole,target:qualified && Object.freeze({...qualified}),
+  const locations = property.segments.map(({id,block,anchor})=>
+    block+' · Segment '+id+' '+(anchor.kind==='range'?'['+anchor.start+', '+anchor.end+')':'at '+anchor.at));
+  const row = Object.freeze({id,authored,cabinet,whole,locations,target:qualified && Object.freeze({...qualified}),
     ...readQualification(property)});
   observations.set(row,{capture,witness,meta});
   return row;
 }
 
-/** Admit exactly one explicitly chosen action. Only a new nomination
- * consults Knowledge. A missing Entity cannot prevent native rejection. */
-export async function decideReference(capture,row,action,{signal,current,knowledge}) {
-  const {lease} = capture;
-  const observation = observations.get(row);
-  function check() {
-    signal.throwIfAborted();
-    if (!current() || observation?.capture!==capture || !capture.canEdit() ||
-        observations.get(observeReference(capture,row.id,row.cabinet)).witness!==observation.witness)
-      throw Error('The selected assertion or permission changed. Inspect again.');
-  }
-  check();
+/** Recheck the full native witness independently of target availability. */
+function requireObservation(capture,row,{signal,current}) {
+  signal.throwIfAborted();
+  const proof = observations.get(row);
+  if (!current() || proof?.capture!==capture || !capture.canEdit() ||
+      observations.get(observeReference(capture,row.id,row.cabinet)).witness!==proof.witness)
+    throw Error('The selected assertion or permission changed. Inspect again.');
+  return proof;
+}
+
+/** Prepare one detached decision. Only new nomination needs current
+ * Knowledge. Missing Entities cannot veto removal or a certainty edit. */
+async function prepareDecision(capture,row,action,access) {
+  const proof = requireObservation(capture,row,access);
   const property = row.id;
-  function apply(command) {
-    const dispatch = ()=>lease.semantics.dispatch(command,capture.revision,signal);
-    return capture.installDecision ? capture.installDecision(dispatch,action) : dispatch();
-  }
-  if (action==='reject')
-    return apply({kind:'removeProperty',property});
+  if (action==='reject') return {kind:'remove',property};
   const changingUse = ['NOMINATED','UNDECIDED'].includes(action);
   const nomination = changingUse ? action : row.nomination;
   const certainty = changingUse ? row.certainty : action==='clear' ? undefined : action;
-  const meta = reviseQualification(observation.meta,nomination,certainty);
+  const meta = reviseQualification(proof.meta,nomination,certainty);
   if (nomination==='NOMINATED' && row.nomination==='UNDECIDED') {
     const {target,cabinet} = row;
     if (!target || !cabinet || target.cabinet!==cabinet) throw Error('Current Cabinet target unavailable.');
-    await resolveAuthoringEntity(knowledge,{target,cabinet,id:target.id},signal);
-    check();
+    await resolveAuthoringEntity(access.knowledge,{target,cabinet,id:target.id},access.signal);
   }
-  return apply({kind:'updateProperty',property,meta});
+  return {kind:'metadata',property,meta};
+}
+
+/** Preserve the existing one-Property command and history behaviour. */
+export async function decideReference(capture,row,action,access) {
+  const decision = await prepareDecision(capture,row,action,access);
+  requireObservation(capture,row,access);
+  const command = decision.kind==='remove' ? {kind:'removeProperty',property:row.id}
+    : {kind:'updateProperty',property:row.id,meta:decision.meta};
+  const dispatch = ()=>capture.lease.semantics.dispatch(command,capture.revision,access.signal);
+  return capture.installDecision ? capture.installDecision(dispatch,action) : dispatch();
+}
+
+/** Freeze exact row tokens and choices before any lookup. At most one
+ * nomination read is outstanding. Dispatch once after the last full check. */
+async function applyDecisions(capture,elected,access) {
+  const frozen = elected.map(({row,action})=>({row,action}));
+  const changes = [];
+  for (const {row,action} of frozen) changes.push(await prepareDecision(capture,row,action,access));
+  if (!frozen.length || frozen.length!==elected.length ||
+      frozen.some(({row,action},i)=>row!==elected[i].row || action!==elected[i].action))
+    throw Error('Selected decisions changed. Confirm again.');
+  for (const {row} of frozen) requireObservation(capture,row,access);
+  const {lease,epoch,revision} = capture;
+  const dispatch = ()=>lease.semantics.applyPropertySet({
+    kind:'reviseProperties',owner:lease.owner,epoch,changes,
+  },revision,access.signal);
+  return capture.installDecision ? capture.installDecision(dispatch,'decisions') : dispatch();
 }
 
 /** Select distinct intersecting Properties. Saved results expose only
@@ -87,6 +112,15 @@ export function referenceInspector(capture,readSaved) {
     return properties;
   }
   return {
+    /** Explicit whole-editor demand only. Use typed membership, never mounted text. */
+    document(cabinet) {
+      requireCurrentPassage(capture);
+      const ids = new Set();
+      for (const type of entityTypes)
+        for (const header of capture.lease.semantics.headers(type)) ids.add(header.id);
+      return [...ids].map(id=>observeReference(capture,id,cabinet));
+    },
+    decideMany:(elected,access)=>applyDecisions(capture,elected,access),
     live(cabinet) {
       requireCurrentPassage(capture);
       const {lease,block,passage:{start,end}} = capture;
