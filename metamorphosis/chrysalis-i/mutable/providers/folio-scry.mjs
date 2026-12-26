@@ -15,11 +15,10 @@ import { openMentionReview } from './flint-reviewed-mentions.mts';
 import { highlightFolioRanges } from './folio-spread.mjs';
 import { adjustScryPassage, readScryPassage } from './scry-source.mts';
 import { createLiveLinkedTextDemand } from './scry-link-text.mts';
-import { createScryRecovery } from './scry-operations.mts';
+import { contextualScryKey, scryAvailability } from './scry-publication.mts';
 import { mountScryPassagePanel } from './scry-workstation.mts';
 import { fitScryWindow, admitsScryBounds } from './scry-window.mts';
 
-const receiver = 'mutable/folio-spatial-scry@1';
 const publication = defineScopedCapability('mutable/folio-selection@1',port=>typeof port?.take==='function');
 // Only this module can associate a launch argument with a pending source.
 // Delete on take or failed launch so a Desktop input retains no editor.
@@ -40,7 +39,7 @@ export function spatialPublisher(ctx,client,registry,active,notify) {
     },
   }));
   return {
-    publish() { ctx.publish(new Map([port])); },
+    publish() { ctx.publish(new Map([port,[scryAvailability,'folio']])); },
     /** Offer a frame-relative DOM selection already converted to native
      * directed scalar gaps. Refuse a gap inside a Block grapheme even if
      * the painted slice appeared to start there. */
@@ -142,7 +141,7 @@ export function spatialPublisher(ctx,client,registry,active,notify) {
           requireSource();
           installing = true;
           try {
-            const receipt = writeInkRange(lease,ref,{start:passage.start,end:passage.end},
+            const receipt = writeInkRange(lease,ref,{start:capture.passage.start,end:capture.passage.end},
               {type:editionProperties.entityReference,value:{...target}},revision,lifetime);
             if (!receipt.changed) throw Error('Link was not installed.');
             notify('1 passage linked · Save to publish.');
@@ -153,7 +152,7 @@ export function spatialPublisher(ctx,client,registry,active,notify) {
       const ticket = crypto.randomUUID();
       pending.set(argument,{ticket,source,issuer:ctx.id});
       outstanding = {ticket,source};
-      try { await ctx.launch(receiver,{sourceId:ctx.id,argument}); }
+      try { await ctx.launch(contextualScryKey,{sourceId:ctx.id,argument}); }
       finally {
         pending.delete(argument);
         if (outstanding?.ticket===ticket) outstanding = undefined;
@@ -196,6 +195,7 @@ function placeSpatialPanel(context,source,ui,access) {
   ui.node.dataset.hosted = 'true';
   ui.node.dataset.compact = String(fit.compact);
   window.body.append(ui.node);
+  signal.addEventListener('abort',()=>window.close(),{once:true});
   window.preferFocus?.(ui.query);
   ui.node.addEventListener('keydown',event=>{
     // Native button activation must not bypass Scry's IME/repeat guard.
@@ -251,43 +251,52 @@ function placeSpatialPanel(context,source,ui,access) {
   };
 }
 
-/** Consume one genuine launch before borrowing Knowledge. Desktop pins
- * publisher and receiver. Retiring either one ends pending reads and intent.
- * Only this definition's scoped Graph reader is acquired, never a creator. */
-export function spatialScryDefinition(reader,installation,input) {
-  return {
-    key:receiver,title:'Entity Linking Window',launcher:false,persistent:false,
-    requires:[publication.key],
-    start(context,intent) {
-      const offer = pending.get(intent.argument);
-      if (!offer || offer.issuer!==intent.sourceId || !publication.read(context)?.take(offer.ticket))
-        throw Error('Select a live Folio passage.');
-      pending.delete(intent.argument);
-      const {source} = offer;
-      const local = new AbortController();
-      const signal = AbortSignal.any([source.selection.signal,context.signal,context.sourceSignal,
-        installation,local.signal]);
-      signal.throwIfAborted();
-      const knowledge = reader(context,signal);
-      function dismiss(restore) {
-        if (local.signal.aborted) return;
-        local.abort();
-        if (restore) source.selection.restore();
-      }
-      source.withdraw = ()=>dismiss(false);
-      const stop = source.observe(()=>{
-        source.notify('The passage changed. Select it again.');
-        dismiss(false);
-      });
-      signal.addEventListener('abort',()=>{
-        stop();
-        if (!context.signal.aborted) void context.close().catch(report);
-      },{once:true});
-      const access = {signal,knowledge,input,dismiss,recovery:createScryRecovery()};
-      const {passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect} = source;
-      mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect,
-        place:ui=>placeSpatialPanel(context,source,ui,access)},access);
-      return {};
+/** Start the spatial presentation inside contextual Scry. A matching
+ * single-use ticket must survive before any Knowledge borrow. The contextual
+ * installation owns recovery across this and other eligible presentations. */
+export function startSpatialScry(context,intent,{reader,installation,input,recovery,borrow}) {
+  const offer = pending.get(intent.argument);
+  if (!offer || offer.issuer!==intent.sourceId || !publication.read(context)?.take(offer.ticket))
+    throw Error('Select a live Folio passage.');
+  pending.delete(intent.argument);
+  const {source} = offer;
+  const local = new AbortController();
+  const signal = AbortSignal.any([source.selection.signal,context.signal,context.sourceSignal,
+    installation,local.signal]);
+  signal.throwIfAborted();
+  const knowledge = reader(context,signal);
+  function dismiss(restore) {
+    if (local.signal.aborted) return;
+    local.abort();
+    if (restore) source.selection.restore();
+  }
+  source.withdraw = ()=>dismiss(false);
+  const stop = source.observe(()=>{
+    source.notify('The passage changed. Select it again.');
+    dismiss(false);
+  });
+  // Withdrawal ends presentation now. Only an accepted handoff may
+  // delay retirement of the authenticated receiver until settlement.
+  let settling = false;
+  function retireReceiver() {
+    if (signal.aborted && !settling && !context.signal.aborted) void context.close().catch(report);
+  }
+  signal.addEventListener('abort',()=>{
+    stop();
+    retireReceiver();
+  },{once:true});
+  const access = {signal,knowledge,input,dismiss,recovery,
+    borrowCreator() {
+      source.requireSource();
+      if (!source.canEdit()) throw Error('Read only · creation unavailable.');
+      return borrow(signal,active=>{ settling = active; retireReceiver(); });
     },
   };
+  const {passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect} = source;
+  mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect,
+    place:ui=>placeSpatialPanel(context,source,ui,access)},access);
+  return {canClose() {
+    if (!signal.aborted) dismiss(false);
+    return !settling;
+  }};
 }

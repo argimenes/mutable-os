@@ -31,6 +31,7 @@ import type { FlintWindow } from './flint-window.mts';
 import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block-bindings.mts';
 import { readFlintState, readResourceOffer } from './flint-state.mts';
 import { createFlintPivot } from './pivot-context.mts';
+import { describeFlintScry } from './scry-publication.mts';
 import { createContextMenu } from './context-menu.mts';
 import { bindFlintContextMenu } from './flint-context-menu.mts';
 import { bindInlineEntityLinking } from './inline-scry.mts';
@@ -133,7 +134,7 @@ export function createFlintTabs(
     for (const t of tabs) t.button.classList.toggle('current', t === tab);
     title.textContent = tab.file.client.name;
     fidelity.textContent = tab.file.client.fidelity ?? '';
-    ctx.publish(tab.view.capabilities);
+    ctx.publish(describeFlintScry(tab.view.capabilities));
   }
   /** Acquire first, then mount and publish. Failure releases partially acquired leases. */
   function openTab(request: ResourceRequest, scroll = 0) {
@@ -251,7 +252,7 @@ export function createFlintTabs(
       }, () => {
         if (constructing && active === constructing && !ctx.signal.aborted) {
           selectionRequest++;
-          ctx.publish(constructing.view.capabilities);
+          ctx.publish(describeFlintScry(constructing.view.capabilities));
         }
       });
       panes = readingPanes;

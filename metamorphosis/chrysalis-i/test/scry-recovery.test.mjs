@@ -439,3 +439,20 @@ test('canonical name and insertion date order across all 2101 keys, both directi
     t.diagnostic(JSON.stringify(stats));
   } finally { db.close(); }
 });
+
+test('a spatial address and availability description cannot redeem a passage or acquire Knowledge', async () => {
+  const {createContextualScryDefinition,contextualScryKey} = await import('../mutable/providers/scry-context.mts');
+  const {scryAvailability} = await import('../mutable/providers/scry-publication.mts');
+  const host = createApplicationHost();
+  let source, borrows = 0;
+  host.register({key:'test/address@1',title:'Address',start(context) {
+    source = context;
+    context.publish(new Map([[scryAvailability,'folio']]));
+    return {};
+  }});
+  const deny = ()=>{ borrows++; throw Error('Unexpected grant'); };
+  host.register(createContextualScryDefinition(deny,deny,new AbortController().signal,{}));
+  await host.launch('test/address@1');
+  await assert.rejects(source.launch(contextualScryKey,{sourceId:source.id,argument:{}}),/live Folio passage/);
+  assert.equal(borrows,0);
+});

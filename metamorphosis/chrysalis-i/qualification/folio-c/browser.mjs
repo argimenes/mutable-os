@@ -198,6 +198,10 @@ async function exerciseFolio(page,url) {
     const canonical = ()=>db.prepare('SELECT guid FROM Entity WHERE name=?').pluck().all(name);
     await page.route('**/file',async route=>{
       const body = route.request().postDataJSON();
+      if (body.op==='knowledge-search' && JSON.stringify(body.query).includes('IncompleteZero')) {
+        const response = await route.fetch();
+        return route.fulfill({response,json:{...await response.json(),unresolved:1}});
+      }
       if (body.op!=='knowledge-write') return route.continue();
       attempts.push(body);
       if (attempts.length===1)
@@ -226,6 +230,11 @@ async function exerciseFolio(page,url) {
     assert.deepEqual(canonical(),[]);
     await inspect(0);
     await button('Back to Entity search').click();
+    await query.fill('IncompleteZero');
+    await panel.getByText(/Partial or unknown coverage/).waitFor();
+    assert.equal(await shortcut.isVisible(),false);
+    await query.press('Enter');
+    assert.equal(attempts.length,1);
     await query.fill(name);
     await shortcut.waitFor();
     for (const flag of ['repeat','isComposing'])
@@ -262,7 +271,7 @@ async function exerciseFolio(page,url) {
     assert.ok(attempts[1].change.operationId && attempts[1].origin);
     assert.equal(attempts[1].change.fields.name,name);
     creationEvidence = {lost,attempts:attempts.length,operation:attempts[1].change.operationId,
-      preEffect:'refused without Link',canonical:canonical(),replay:'0 → 1, same canonical Entity'};
+      zero:'incomplete, IME, repeat and changed query withheld, complete accepted',preEffect:'refused without Link',canonical:canonical(),replay:'0 → 1, same canonical Entity'};
     assert.deepEqual(canonical(),[intended]);
     await inspect(1);
     for (const [action,count] of [['Undo',0],['Redo',1]]) {

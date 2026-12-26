@@ -21,7 +21,6 @@ import { createLERDefinition, createScryDefinition, createMinimapDefinition, cre
 import { createPivotDefinition } from './providers/pivot-context.mts';
 import { createContextualScryDefinition, contextualScryKey } from './providers/scry-context.mts';
 import { installScryInputProvider } from './providers/scry-input.mts';
-import { spatialScryDefinition } from './providers/folio-scry.mjs';
 import { folioDefinition } from './providers/folio.mjs';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
@@ -157,8 +156,6 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           (context, signal) => requireKnowledge(context, graphCreateEntity, signal),
           shell.lifetime, scryInput,
         ),
-        spatialScryDefinition((context,signal) => requireKnowledge(context,graphRead,signal),
-          shell.lifetime,scryInput),
         createRelationshipCitationDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
         createMinimapDefinition(),
         researchAgentDefinition(

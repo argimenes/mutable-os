@@ -12,7 +12,9 @@ import { installScryInputProvider } from './scry-input.mts';
 import { mountScryPassagePanel } from './scry-workstation.mts';
 import { createScryRecovery, type ScryEntityCreator } from './scry-operations.mts';
 
-export const contextualScryKey = 'mutable/scry-contextual@1';
+import { contextualScryKey, scryAvailability } from './scry-publication.mts';
+import { startSpatialScry } from './folio-scry.mjs';
+export { contextualScryKey };
 const contextualOffer = Symbol('Flint selected-passage Scry offer');
 const inlineOffer = Symbol('Document Inline Entity Linking offer');
 
@@ -74,8 +76,16 @@ export function createContextualScryDefinition(
 
   return {
     key: contextualScryKey, title: 'Entity Linking Window', launcher: false, persistent: false,
-    presentation: 'optional', requires: [editionPorts.passages.key],
+    presentation: 'optional', requires: [scryAvailability],
     start(context, intent) {
+      // Desktop pins this generation. The description selects the proof to
+      // check and cannot itself redeem either source or acquire a writer.
+      const kind = context.capability(scryAvailability);
+      if (kind === 'folio') return startSpatialScry(context,intent,{reader,installation,input,recovery,
+        borrow:(signal: AbortSignal, settling: (active:boolean)=>void) =>
+          borrowContextualCreator(context,signal,creator,settling)});
+      if (kind !== 'edition' || !editionPorts.passages.read(context))
+        throw Error('Scry needs an eligible Edition publication.');
       const takeInline = (intent.argument as {[inlineOffer]?:()=>InlineScryOffer})?.[inlineOffer];
       if (takeInline && intent.sourceId) {
         const source = takeInline();
@@ -174,11 +184,11 @@ function borrowContextualCreator(context: ApplicationContext, signal: AbortSigna
   return {
     identify: port.identify,
     captureOrigin: port.captureOrigin,
-    async create(request) {
+    async create(request, admission) {
       signal.throwIfAborted();
       settling(true);
       try {
-        const record = await port.create(request,signal);
+        const record = await port.create(request, admission ? AbortSignal.any([signal,admission]) : signal);
         return {id:record.id,name:record.name,...(record.target && {target:{...record.target}})};
       } catch(error) {
         if ((error as {name?:unknown})?.name === 'AbortError')

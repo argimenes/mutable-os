@@ -69,7 +69,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   // An exclusion belongs to one nomination and policy, never the search.
   let exclusion = '';
   function requireCreator() {
-    if (spatial || !access.borrowCreator) throw Error('Creation unavailable.');
+    if (mentions || (spatial && !spatial.canEdit()) || !access.borrowCreator) throw Error('Creation unavailable.');
     return access.borrowCreator();
   }
   const { signal, knowledge, recovery } = access;
@@ -372,11 +372,10 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   node.append(el('strong', 'scry-heading', 'Entity Linking Window'), sourceRegion, queryRegion,
     comparison, recoveryView, draft, outcome, buttons);
 
-  /** Keep creation, completion and replacement out
+  /** Keep completion and replacement out
    * of the focus order, command selector, keyboard shortcuts and DOM. */
   if (spatial) {
-    for (const control of [replace, create, directCreate,
-      review, replacementView, recoveryView, draft]) control.remove();
+    for (const control of [replace, review, replacementView]) control.remove();
     const policy = el('label','scry-duplicate');
     policy.append(suppress, document.createTextNode(' Do not duplicate Links'));
     buttons.insertBefore(policy,link);
@@ -445,7 +444,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
    * Existing-Entity linking remains available while a detached operation is incomplete. */
   function renderActions() {
     const active = cabinet ? recovery.read(cabinet) : undefined;
-    create.hidden = !draft.hidden;
+    create.hidden = !draft.hidden || !!spatial && !spatial.canEdit();
     directCreate.hidden = !canDirectCreate();
     directCreate.textContent = 'Create “' + query.value.trim() + '” and Link · Enter';
     directCreate.title = 'Create the preferred name after a complete scoped zero in ' +
@@ -834,7 +833,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   }
   /** Only a current complete applicable zero can present the scoped shortcut. */
   function canDirectCreate() {
-    return !spatial && !!settlement?.complete && settlement.total === 0 && settlement.term === query.value &&
+    return !mentions && (!spatial || spatial.canEdit()) && !!settlement?.complete && settlement.total === 0 && settlement.term === query.value &&
       settlement.scope === scope.value && settlement.cabinet === cabinet &&
       (settlement.scope === 'live' || settlement.consistency !== undefined) && !composingQuery &&
       !loading && draft.hidden && validName(query.value) && query.value.trim() === query.value &&
@@ -914,7 +913,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   /** Only an explicit eligible confirmation enters the shared exact referent path. */
   async function linkTarget(target: KnowledgeTarget, label: string, gesture: object, receipt?: typeof recoveryTarget,
     batch?: { write(target: KnowledgeTarget): void; count: number }) {
-    if (!!batch !== !!mentions || (spatial && (receipt || (!batch && exclusion)))) return;
+    if (!!batch !== !!mentions || (spatial && !batch && exclusion && !receipt)) return;
     const policy = suppress.checked;
     if (busy || signal.aborted) return;
     const captured = passage, observed = settlement;
@@ -951,7 +950,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   /** Acquire the narrow role only after deliberate entry. Its Cabinet must be the
    * same durable identity as the current reader before a draft becomes actionable. */
   async function openDraft() {
-    if (busy || !cabinet || recovery.read(cabinet)) return;
+    if (busy || mentions || !cabinet || recovery.read(cabinet)) return;
     source.requireSource();
     nominate(undefined);
     const entry = intent;
@@ -1148,7 +1147,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     void knowledge.referenceCabinet?.(signal).then(identity => {
       if (signal.aborted) return;
       cabinet = identity;
-      if (spatial) return;
+      if (spatial && !spatial.canEdit()) return;
       recovery.observe(identity, renderRecovery, signal);
       renderRecovery();
     }).catch(error => message(String(error?.message ?? error)));
