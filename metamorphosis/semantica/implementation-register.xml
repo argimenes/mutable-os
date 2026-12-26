@@ -1009,13 +1009,16 @@
       <after>Demanded distinct page sets and visible stage-local connections.</after>
       <disposition>Transient presentation within Folio alone.</disposition>
     </delta>
-    <materialisation status="not-started"><scope>C1 and C2, ordinary nominations only.</scope></materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
+    <materialisation status="submitted" revision="9086161a472431f1adce122bfa3c3150c3a71fd5"><scope>C1 and C2, ordinary nominations only.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Construct-Folio-Distribution-and-Threads-I" commission="Folio-Distribution-and-Threads-I"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Construct-Folio-Distribution-and-Threads-I"/>
       <ref role="qualification-authority" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp" fragment="Qualify-Folio-Distribution-and-Threads-I"/>
     </authority>
-    <qualification status="not-run"/>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="7534cbc6952126283c8b2cad20db887ebfeb84d1" witnessRevision="9086161a472431f1adce122bfa3c3150c3a71fd5" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/guards.tap">Focused page membership, clipping, scheduling, lease and existing owner guards</evidence>
+      <evidence kind="empirical" revision="7534cbc6952126283c8b2cad20db887ebfeb84d1" witnessRevision="9086161a472431f1adce122bfa3c3150c3a71fd5" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/distribution.json">Mounted page counts, exact part and endpoint geometry, scroll reuse, nomination and Undo</evidence>
+    </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
 </implementationRegister>
