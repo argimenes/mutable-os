@@ -55,3 +55,38 @@ test('Only current Folio consent can install a Link, and only a whole duplicate 
   assert.throws(()=>check(false),/changed/);
   assert.equal(queries,5);
 });
+
+/** Indeterminate extent is relevant only when the target could match.
+ * Every attempt gets one query. A proven duplicate outweighs uncertainty. */
+test('Folio keeps known target identity when whole extent inspection fails',()=>{
+  const cabinet = randomUUID();
+  const target = cabinetKnowledgeTarget(cabinet,'entities',randomUUID());
+  const other = cabinetKnowledgeTarget(cabinet,'entities',randomUUID());
+  const anchor = {kind:'range',start:0,end:4};
+  const segment = {block:'T',anchor};
+  const hit = (id,value)=>({header:{id,value,type:editionProperties.entityReference},segment});
+  let rows = [hit(1,other)], queries = 0;
+  const lease = {epoch:'A',revision:1,semantics:{
+    query(){ queries++; return rows; },
+    inspectPropertyExtents(id) {
+      if (id===1) throw Error('No extent observation');
+      if (id===2) return {kind:'absent'};
+      return {kind:'single',segment};
+    },
+  }};
+  const capture = {lease,epoch:'A',revision:1,block:'T',passage:anchor,canEdit:()=>true,current:()=>true};
+  const check = ()=>requireDirectLink(capture,target,true);
+  check();
+  rows = [hit(2,other)];
+  check();
+  rows = [hit(2,target)];
+  assert.throws(check,/Cannot determine/);
+  rows = [hit(1,target)];
+  assert.throws(check,/Cannot determine/);
+  rows = [hit(3,'unresolved')];
+  assert.throws(check,/Cannot determine/);
+  requireDirectLink(capture,target,false);
+  rows.push(hit(4,target));
+  assert.throws(check,/Already linked/);
+  assert.equal(queries,6);
+});
