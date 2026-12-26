@@ -129,7 +129,6 @@
         <stx:each source="contextualLaunchers" as="instrument" key="key">
           <d:Button stx:bind-label="instrument.title" stx:bind-onClick="instrument.launch" d:preservePointerSelection="true"/>
         </stx:each>
-        <d:Button label="New Window" command="occurrence.duplicate" glyph="window"/>
         <d:Button label="Close tab" command="resource.close" glyph="close"/>
       </d:Toolbar>
       <d:SplitLayout class="flint-grid" direction="columns">

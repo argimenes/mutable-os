@@ -482,7 +482,7 @@ export function createResolver({
     validateStorageKey(key);
     signal?.throwIfAborted();
     // Independent Opens reserve separate slots even before the first read.
-    // New Window must present an issued editing lease, rechecked at delivery.
+    // An additional view must present an issued editing lease, rechecked at delivery.
     // Legacy shared callers and address-only readers require one candidate.
     const group: FileResidency = files.get(key) ?? { slots: new Set() };
     let slot: ResidentSlot | undefined;

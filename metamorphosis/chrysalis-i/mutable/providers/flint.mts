@@ -35,7 +35,7 @@ const controlIcons: Readonly<Record<string, string | undefined>> = {
   'resource.new': 'new-file', 'resource.external': 'open-folder',
   'resource.save': 'save', 'resource.adopt': 'copy',
   'history.undo': 'undo', 'history.redo': 'redo',
-  'occurrence.duplicate': 'window', 'resource.close': 'close',
+  'resource.close': 'close',
 };
 
 const definition = 'mutable/flint@1';
@@ -278,11 +278,6 @@ export function flintDefinition(
         button.onpointerdown = (e: PointerEvent) => e.preventDefault();
         toolbar.append(button);
       }
-      control('New Window', 'occurrence.duplicate', () =>
-        tabs.performFileWork(() =>
-          ctx.launch(definition, { argument: { duplicate: tabs.currentFile().client } }),
-        ),
-      );
       control('Close tab', 'resource.close', () => tabs.closeSelected());
       await window.loadFolders();
       await tabs.restoreTabs(input);

@@ -385,12 +385,7 @@ export function createFlintTabs(
       } catch (error) {
         report(error);
       }
-    if (input.argument) {
-      const offer = input.argument;
-      if (typeof offer === 'object' && 'duplicate' in offer && resources.isClient(offer.duplicate))
-        await openTab({ duplicate: offer.duplicate });
-      else await openTab(readResourceOffer(offer));
-    }
+    if (input.argument) await openTab(readResourceOffer(input.argument));
     const selected = [...tabs].find((t) => t.file.client.route === saved.active);
     if (selected) select(selected);
   }

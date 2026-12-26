@@ -58,7 +58,7 @@ operation resolveWorkingInstance(intent, admitted binding K)
   IndependentOpen or cold route restoration → verify current saved bytes at K
     preserve owner and constituent identities, reject competing owner or filename
     reconstruct fresh editor, epoch, history and opened checkpoint
-  New Window → require exact live issuing client, attach a new admitted lease to its editor
+  Explicit additional client of a selected editor → require exact live issuing client, attach a new admitted lease to its editor
   Select tab or resume delivered route → keep that exact client
   live observation → require exact route delivery or unambiguous eligible source
     reject retired or ambiguous source, never silently substitute a sibling

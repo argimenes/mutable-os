@@ -245,7 +245,7 @@ export function createResourceService(
       const resolver = draft?.resolver ?? cabinet?.resolver,
         key = draft?.key ?? model.key;
       if (!resolver || !key) throw Error('Resource binding unavailable');
-      // New Window joins only its delivered source. A restored route with
+      // An explicit additional view joins only its delivered source. A restored route with
       // no live client opens saved bytes, even if a sibling has unsaved edits.
       const duplicate = claim.record ? undefined : request.duplicate;
       const sessions = applicationRegistry<HTMLElement>();
