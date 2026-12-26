@@ -4,6 +4,8 @@
  * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence).
  * [Standoff Property](../../../ontology/glossary.md#concept-standoff-property).
  */
+import { readQualification } from '../../media/entity-qualification.mjs';
+import { entityTypes } from '../../extensions/edition-mentions.mjs';
 import { batch, createComponent, createMemo, createRoot, createSignal } from 'solid-js';
 import { render } from 'solid-js/web';
 import { readCharacterStandoff, type JsonValue, type SegmentHit, type SemanticCommand } from '../../index.ts';
@@ -186,7 +188,8 @@ function openDrawer(
     for (const hit of localHits) if (!visible.has(hit.header.id)) visible.set(hit.header.id, hit);
     const next: DrawerMark[] = [];
     for (const [id, hit] of visible) {
-      const label = title(hit.header.type);
+      const state = entityTypes.includes(hit.header.type) ? readQualification(hit.header) : undefined;
+      const label = title(hit.header.type) + (state ? ' · '+state.nomination+' · '+(state.certainty ?? 'unassessed') : '');
       const registration = source.visual(hit.header.type);
       const visual = registration?.provider;
       const override = providers.lookup(hit.header.type)?.label?.(hit.header.value, label);

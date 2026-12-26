@@ -6,6 +6,7 @@
  * [Lease](../../ontology/glossary.md#term-lease) — the publishing application's revocable resource access.
  * [Logical character](../../ontology/domain-foundations.md#cell-and-character-positions) — The unit of ordinary Standoff placement in a Block.
  */
+import { isNominated } from '../media/entity-qualification.mjs';
 import type { Resource } from '../application/public.mts';
 import { captureInvocation } from '../application/invocation.mts';
 import type { TextSurface, PresentationInspection, createRenderingEnvironments } from '../html.ts';
@@ -132,7 +133,7 @@ function mentionSource(source: EditionSource): MentionSource {
     },
     historicalProperty(handle) {
       const property = lease.semantics.property(handle);
-      if (!property || !entityTypes.includes(property.type) || typeof property.value !== 'string') return;
+      if (!property || !entityTypes.includes(property.type) || !isNominated(property) || typeof property.value !== 'string') return;
       return {
         order: property.order,
         lexical: property.value,
@@ -607,6 +608,7 @@ export function editionCapabilities(source: EditionSource): ReadonlyMap<string, 
         } else {
           for (const type of entityTypes)
             for (const header of source.lease.semantics.headers(type)) {
+              if (!isNominated(header)) continue;
               const key = entityReferenceKey(header.value, scope);
               if (key === undefined) continue;
               counts.set(key, (counts.get(key) ?? 0) +

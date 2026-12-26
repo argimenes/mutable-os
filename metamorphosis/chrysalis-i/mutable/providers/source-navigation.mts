@@ -2,6 +2,7 @@
  * Glossary. [Document](../../../ontology/glossary.md#concept-document) is the
  * logical owner. A [Segment](../../../ontology/glossary.md#term-segment) is
  * one placement of a mark. Saved offsets never control a live selection. */
+import { isNominated } from '../../media/entity-qualification.mjs';
 import type { ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
 import type { ResourceClient } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { KnowledgeTarget, SavedEntitySource, SavedDocument } from '../knowledge-contracts.mts';
@@ -75,7 +76,7 @@ export function locationFailure(client: ResourceClient, { row, target }: SourceO
   const marks = client.lease.semantics;
   const handle = marks.handleForAuthoredId(row.property);
   const mark = handle === undefined ? undefined : marks.property(handle);
-  if (!mark || mark.type !== editionProperties.entityReference ||
+  if (!mark || !isNominated(mark) || mark.type !== editionProperties.entityReference ||
       entityReferenceKey(qualifyLiveEntityTarget(mark.value, target.cabinet, !!client.blockBindingScope)) !== entityReferenceKey(target))
     return 'The original Entity reference is missing or changed.';
   const [segment] = mark.segments;

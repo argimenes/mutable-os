@@ -4,6 +4,7 @@
  * one mounted presentation. A [Segment](../../../ontology/glossary.md#term-segment)
  * has a live handle. [Text gaps](../../../ontology/glossary.md#term-text-gap)
  * below count Unicode scalars in one Block with an exclusive end. */
+import { isNominated } from '../../media/entity-qualification.mjs';
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
 import type { ApplicationContext, ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
 import type { PresentationInspection, TextSurface } from '@metamorphosis/chrysalis-i1/html';
@@ -104,7 +105,7 @@ export function createFlintPivot(context: ApplicationContext) {
     const choices: ContextControl[] = [];
     for (const { header, segment } of lease.semantics.query(block, { kind: 'at', at: hit })) {
       const range = segment.anchor;
-      if (range.kind !== 'range' || hit < range.start || hit >= range.end || !entityTypes.includes(header.type)) continue;
+      if (range.kind !== 'range' || hit < range.start || hit >= range.end || !entityTypes.includes(header.type) || !isNominated(header)) continue;
       const property = lease.semantics.authoredId(header.id);
       if (!property) continue;
       const excerpt = surface.editor.readRange(range.start, Math.min(range.end, range.start + 36));

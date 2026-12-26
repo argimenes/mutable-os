@@ -6,6 +6,7 @@
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — directory and canonical Graph scope.
  * [Storage token](../../ontology/glossary.md#term-token) — digest of one saved native file generation.
  */
+import { isNominated } from '../media/entity-qualification.mjs';
 import { editionProperties, interpretDocument } from '@metamorphosis/chrysalis-i1/media';
 import { qualifyEntityReference } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { captureSavedDocumentImage } from './historical-reference-source.mjs';
@@ -29,7 +30,7 @@ export async function observeCardexSavedMark({ folder, cabinet, activation, bind
     verify: image.verifyCurrentSource };
   if (!authored) return { ...base, status: 'withdrawn' };
   const target = qualifyEntityReference(authored.value, cabinet);
-  if (authored.type !== editionProperties.entityReference || target?.cabinet !== cabinet)
+  if (!isNominated(authored) || authored.type !== editionProperties.entityReference || target?.cabinet !== cabinet)
     throw Error('The persisted Property is outside the admitted Entity-reference profile');
   return { ...base, status: 'verified-saved', entity: target.id };
 }

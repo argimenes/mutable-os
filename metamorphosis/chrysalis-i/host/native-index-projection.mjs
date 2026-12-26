@@ -200,7 +200,7 @@ export function prepareNativeDocumentDelta(db, { image, key, token, cabinet }, r
     });
   }
   blocks.remove = [...oldBlocks.values()];
-  const { rows, ...source } = projectAdmittedStandoff(image, cabinet, lengths, true);
+  const { rows, invalidQualifications = 0, ...source } = projectAdmittedStandoff(image, cabinet, lengths, true);
   const linked = prepareLinkedExtentDelta(db,{image,rows,lengths,changedTextBlocks,previous:previous.head});
   const marks = compareNativeRows(previous.marks, rows.map(row => ({ ...row, fingerprint: fingerprint(row) })),
     row => row.property, row => row.fingerprint);
@@ -221,7 +221,7 @@ export function prepareNativeDocumentDelta(db, { image, key, token, cabinet }, r
     previous: previous.head, blocks, linked, marks: { write: marks.write, remove: marks.remove.map(row => row.property) },
     relations: { write: relations.write, remove: relations.remove.map(row => row.relation) },
     head: { ...source, path: key, generation: token, root: image.root, revision: image.rev,
-      wireSchema: image.schema, profile: nativeProjectionProfile, linkedTextProfile, linkedTextOmissions: linked.omissions },
+      wireSchema: image.schema, profile: nativeProjectionProfile, linkedTextProfile, linkedTextOmissions: linked.omissions + invalidQualifications },
     comparisonRows, resolvedContexts, workerHeapBytes: process.memoryUsage().heapUsed, preparationMs: performance.now() - started,
   };
 }

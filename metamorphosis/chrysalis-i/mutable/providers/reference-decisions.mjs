@@ -8,6 +8,10 @@ import { qualifyEntityReference } from '../../media/knowledge-reference.mjs';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
 import { requireCurrentPassage } from './folio-link.mjs';
 
+// Keep the owner, original metadata and exact proof behind the opaque
+// observed row. A copied or saved row cannot present live evidence.
+const observations = new WeakMap();
+
 /** Compare multisets without modifying reading order or dropping repeats. */
 export function sameExtent(left,right) {
   function placements(parts) {
@@ -34,35 +38,43 @@ export function observeReference(capture,id,cabinet) {
   const {value,meta,type,owner} = property;
   const witness = JSON.stringify([lease.owner,lease.epoch,lease.revision,block,passage,authored,id,type,owner,value,meta,parts]);
   const whole = sameExtent(property.segments,[{block,anchor:{kind:'range',start:passage.start,end:passage.end}}]);
-  return Object.freeze({id,authored,cabinet,lease,witness,whole,target:qualifyEntityReference(value,cabinet),
-    meta,...readQualification(property)});
+  const qualified = qualifyEntityReference(value,cabinet);
+  const row = Object.freeze({id,authored,cabinet,whole,target:qualified && Object.freeze({...qualified}),
+    ...readQualification(property)});
+  observations.set(row,{capture,witness,meta});
+  return row;
 }
 
 /** Admit exactly one explicitly chosen action. Only a new nomination
  * consults Knowledge. A missing Entity cannot prevent native rejection. */
 export async function decideReference(capture,row,action,{signal,current,knowledge}) {
   const {lease} = capture;
+  const observation = observations.get(row);
   function check() {
     signal.throwIfAborted();
-    if (!current() || lease!==row.lease || !capture.canEdit() ||
-        observeReference(capture,row.id,row.cabinet).witness!==row.witness)
+    if (!current() || observation?.capture!==capture || !capture.canEdit() ||
+        observations.get(observeReference(capture,row.id,row.cabinet)).witness!==observation.witness)
       throw Error('The selected assertion or permission changed. Inspect again.');
   }
   check();
   const property = row.id;
+  function apply(command) {
+    const dispatch = ()=>lease.semantics.dispatch(command,capture.revision,signal);
+    return capture.installDecision ? capture.installDecision(dispatch,action) : dispatch();
+  }
   if (action==='reject')
-    return lease.semantics.dispatch({kind:'removeProperty',property},capture.revision,signal);
+    return apply({kind:'removeProperty',property});
   const changingUse = ['NOMINATED','UNDECIDED'].includes(action);
   const nomination = changingUse ? action : row.nomination;
   const certainty = changingUse ? row.certainty : action==='clear' ? undefined : action;
-  const meta = reviseQualification(row.meta,nomination,certainty);
+  const meta = reviseQualification(observation.meta,nomination,certainty);
   if (nomination==='NOMINATED' && row.nomination==='UNDECIDED') {
     const {target,cabinet} = row;
     if (!target || !cabinet || target.cabinet!==cabinet) throw Error('Current Cabinet target unavailable.');
     await resolveAuthoringEntity(knowledge,{target,cabinet,id:target.id},signal);
     check();
   }
-  return lease.semantics.dispatch({kind:'updateProperty',property,meta},capture.revision,signal);
+  return apply({kind:'updateProperty',property,meta});
 }
 
 /** Select distinct intersecting Properties. Saved results expose only

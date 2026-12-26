@@ -4,6 +4,7 @@
  * Glossary
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — lifetime of one mounted editor and selection.
  */
+import { isNominated } from '../media/entity-qualification.mjs';
 import {
   createViews,
   type PresentationInspection,
@@ -352,7 +353,7 @@ export function mountEditionOccurrence(
       surface.element.title = 'Inspect scholarly annotation (Alt+click or Alt+Enter)';
     else surface.element.removeAttribute('title');
     if (view.resonance) {
-      const targets = new Set(hits.filter(hit => entityTypes.includes(hit.header.type))
+      const targets = new Set(hits.filter(hit => entityTypes.includes(hit.header.type) && isNominated(hit.header))
         .map(hit => entityReferenceKey(hit.header.value, cabinet)));
       targets.delete(undefined);
       for (const target of targets)

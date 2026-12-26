@@ -34,7 +34,8 @@ test('legacy defaults, explicit unknown, malformed data and unrelated metadata s
 test('classify before live membership and saved projection while preserving authored bytes',()=>{
   const properties = [header,{...header,id:2,meta:retained},{...header,id:3,meta:{[key]:false}}];
   const image = {owner:'d',root:'t',blocks:[{id:'t',data:{text:'Lorenzo'}}],standoff:properties};
-  const {rows} = projectAdmittedStandoff(image,cabinet);
+  const {rows,rangeOmissions,invalidQualifications} = projectAdmittedStandoff(image,cabinet);
+  assert.deepEqual([rangeOmissions,invalidQualifications],[1,1]);
   assert.deepEqual(rows.map(row=>row.targetEntityGuid),[value.id,null,null]);
   assert.deepEqual(rows.map(row=>row.isEntityReference),[1,0,0]);
   assert.deepEqual(rows.map(row=>JSON.parse(row.original)),properties);
@@ -59,6 +60,12 @@ test('single decision refuses stale substitutions and can reject an unavailable 
   const apply = action=>decideReference(capture,row,action,{signal,current:()=>true,knowledge:{
     resolveReferences:async()=>[{status:'unavailable'}]}});
   await assert.rejects(apply('NOMINATED'),/unavailable/);
+  await assert.rejects(decideReference(capture,row,'NOMINATED',{signal,current:()=>true,knowledge:{
+    async resolveReferences() {
+      current = {...current,segments:[{...part,id:12}]};
+      return [{status:'resolved',record:{id:value.id,target:value}}];
+    },
+  }}),/changed/);
   for (const patch of [{id:4},{segments:[{...part,id:10}]},{meta:{}},{value:{...value,id:randomUUID()}}]) {
     current = {...header,meta:retained,...patch};
     await assert.rejects(apply('reject'),/changed/);
@@ -72,4 +79,27 @@ test('single decision refuses stale substitutions and can reject an unavailable 
   await apply('reject');
   assert.deepEqual(effects,[{kind:'updateProperty',property:1,meta:reviseQualification(retained,'UNDECIDED','POSSIBLE')},
     {kind:'removeProperty',property:1}]);
+});
+
+test('a qualification-only delta revisits one header and no wording across unrelated growth',async()=>{
+  const {observeMentions} = await import('../extensions/edition-mentions.mjs');
+  for (const size of [1,257]) {
+    let reads = 0, scans = 0, deliver;
+    const properties = Array.from({length:size},(_,i)=>({...header,id:i+1,meta:retained}));
+    const lease = {semantics:{
+      property(id) { reads++; return properties[id-1]; },
+      headers(t) { scans++; return t===type?properties:[]; },
+    },editor:()=>({subscribe(listener){deliver=listener;return ()=>{};}})};
+    const surface = {editor:{target:{id:'t'}},signal:new AbortController().signal};
+    const projection = observeMentions({lease,surfaces:new Map([['t',surface]])},()=>{},cabinet);
+    reads = scans = 0;
+    assert.equal(projection.groups.size,0);
+    for (const [meta,n] of [[{},1],[reviseQualification({},'NOMINATED','UNKNOWN'),1],[retained,0]]) {
+      properties[0] = {...properties[0],meta};
+      deliver({headers:[1],properties:[]});
+      assert.equal(projection.groups.size,n);
+    }
+    assert.deepEqual([reads,scans],[3,0]);
+    projection.close();
+  }
 });

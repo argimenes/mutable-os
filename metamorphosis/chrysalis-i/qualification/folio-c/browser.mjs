@@ -13,6 +13,7 @@ import { createInterface } from 'node:readline';
 import { setTimeout as pause } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { editionProperties } from '../../media/vocabulary.mjs';
+import { readEntityStandoffSources } from '../../../../src/knowledge-sqlite/native-standoff.mjs';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
 
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))('playwright-core');
@@ -30,6 +31,16 @@ if (reviewed) {
   initial = JSON.stringify(image);
 }
 const intended = randomUUID();
+const probability = process.argv.includes('--probability');
+const lorenzo = Array.from({length:5},()=>randomUUID());
+const legacy = {id:randomUUID(),type:editionProperties.entityReference,value:intended,meta:{},
+  segments:[{id:randomUUID(),block:block.id,anchor:{kind:'range',start:0,end:8}}]};
+if (probability) {
+  block.data.text = block.data.text.replace('𐌰 Landucci','𐌰 Lorenzo');
+  image.standoff[0].segments[0].anchor.end--;
+  image.standoff.push(legacy);
+  initial = JSON.stringify(image);
+}
 let identity;
 
 /** Copy the approved continuation, extending only the II text. Use the existing Alias fixture
@@ -42,6 +53,8 @@ async function seed() {
   const graph = openCabinetKnowledge(cabinet,{managed:true});
   try {
     identity = graph.cabinet;
+    if (probability) for (const [i,id] of lorenzo.entries())
+      graph.write({id,operationId:randomUUID(),expected:null,fields:{name:'Lorenzo '+(i+1),type:'Person'}});
     for (const [id,name] of [[intended,'Luca Landucci'],[randomUUID(),'Marco Landucci']])
       graph.write({id,operationId:randomUUID(),expected:null,fields:{name,type:'Person'}});
   } finally { graph.close(); }
@@ -76,7 +89,7 @@ async function exerciseFolio(page,url) {
   const marks = frame.locator('.folio-entity');
   const inspect = async count=>{
     const snapshot = await marks.evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.dataset.links,n.style.fontStyle]));
-    assert.deepEqual(snapshot,count ? [['Landucci',String(count),'italic']] : []);
+    assert.deepEqual(snapshot,count ? [[probability?'Lorenzo':'Landucci',String(count),'italic']] : []);
   };
   async function invoke() {
     await frame.evaluate((node,end)=>{
@@ -89,12 +102,12 @@ async function exerciseFolio(page,url) {
         }
       };
       document.getSelection().setBaseAndExtent(...locate(end),...locate(6));
-    },reviewed?13:14);
+    },reviewed||probability?13:14);
     await app.locator('.folio-cue[data-capture]').waitFor();
     assert.equal(await command('Scry').count(),1,'stored continuation needs Scry');
     await command('Scry').click();
     await query.waitFor();
-    assert.equal(await query.inputValue(),reviewed?'Landucc':'Landucci');
+    assert.equal(await query.inputValue(),probability?'Lorenzo':reviewed?'Landucc':'Landucci');
     assert.ok(await panel.getByRole('radio',{name:'Linked Text'}).isChecked());
     assert.ok(await policy.isChecked());
     assert.equal(await panel.getByText(/Create Entity|Complete and Link/).count(),0);
@@ -184,6 +197,162 @@ async function exerciseFolio(page,url) {
     await command('Redo').click();
     await inspect(1);
   }
+  /** Compare native identity with the actual acknowledged saved projection.
+   * This one fixture uses one Segment per Property, allowing the Entity,
+   * Property and linked extent totals to be independently checked. */
+  async function exerciseProbability() {
+    const button = name=>panel.getByRole('button',{name,exact:true});
+    const disclosure = panel.locator('.scry-references');
+    const status = disclosure.locator('.scry-coverage');
+    const entries = disclosure.locator('fieldset');
+    const db = new Database(path.join(cabinet,'.mutable','mutable.db'),{readonly:true});
+    const evidence = [];
+    const chosen = i=>disclosure.locator('[data-target="'+lorenzo[i]+'"]');
+    const qualified = property=>property.meta['mutable/epistemic@1'];
+    const candidates = doc=>doc.standoff.filter(p=>lorenzo.includes(p.value?.id));
+    const identities = doc=>candidates(doc).map(({id,segments,value})=>({id,segments,value}));
+    async function select(i) {
+      await choose('Name');
+      await row.filter({hasText:'Lorenzo '+(i+1)}).click();
+    }
+    async function reveal(count) {
+      await disclosure.locator('summary').click();
+      await status.filter({hasText:count+' of '+count+' intersecting'}).waitFor();
+      assert.equal(await entries.count(),count);
+    }
+    async function lookup(n) {
+      await choose('Opened Document');
+      await panel.locator('.scry-results .scry-coverage').filter({hasText:new RegExp('^'+n+' matching')}).waitFor();
+      assert.equal(await row.count(),n);
+    }
+    async function decision(i,label,certainty) {
+      const item = chosen(i);
+      if (certainty) await item.getByLabel('Certainty').selectOption(certainty);
+      await item.getByRole('button',{name:label,exact:true}).click();
+      await panel.waitFor({state:'detached'});
+    }
+    async function saveSnapshot(nominated,total) {
+      await command('Save').click();
+      await app.locator('.folio-status').filter({hasText:'Saved '+key}).waitFor();
+      const bytes = await fs.readFile(filename,'utf8');
+      const doc = JSON.parse(bytes);
+      const token = createHash('sha256').update(bytes).digest('hex');
+      const head = db.prepare('SELECT generation FROM NativeStandoffSource WHERE document=?').pluck();
+      for (let step=0;step<200 && head.get(doc.owner)!==token;step++) await pause(20);
+      assert.equal(head.get(doc.owner),token);
+      const projected = db.prepare('SELECT original,targetEntityGuid,isEntityReference FROM NativeStandoffProperty WHERE document=?').all(doc.owner);
+      const targets = projected.filter(r=>r.isEntityReference).map(r=>r.targetEntityGuid).sort();
+      assert.deepEqual(targets,[intended,...lorenzo.slice(0,nominated)].sort());
+      assert.equal(db.prepare('SELECT count(*) FROM NativeLinkedExtent WHERE document=?').pluck().get(doc.owner),nominated+1);
+      for (const [index,id] of lorenzo.entries()) {
+        const sources = readEntityStandoffSources(db,id,0);
+        assert.equal(sources.native.length,index<nominated?1:0);
+        assert.equal(sources.more,false);
+      }
+      assert.equal(candidates(doc).length,total);
+      for (const p of doc.standoff)
+        assert.deepEqual(JSON.parse(projected.find(r=>JSON.parse(r.original).id===p.id).original),p);
+      evidence.push({token,targets,cardexLorenzoSources:nominated,authored:total,bytes:Buffer.byteLength(bytes)});
+      return doc;
+    }
+    await inspect(0);
+    for (let i=0;i<5;i++) {
+      if (i) await invoke();
+      await select(i);
+      await button('Retain undecided').click();
+      await panel.waitFor({state:'detached'});
+      await inspect(0);
+    }
+    assert.deepEqual(writes,[]);
+    assert.equal(await fs.readFile(filename,'utf8'),initial);
+    await invoke();
+    await lookup(0);
+    await reveal(5);
+    await disclosure.getByLabel('Reference source').selectOption('saved');
+    await status.filter({hasText:'Save first'}).waitFor();
+    await disclosure.getByLabel('Reference source').selectOption('live');
+    await status.filter({hasText:'Live · 5 of 5'}).waitFor();
+    assert.equal(await entries.locator('p').filter({hasText:/^UNDECIDED/}).count(),5);
+    await button('Cancel').click();
+    await panel.waitFor({state:'detached'});
+    const retained = await saveSnapshot(0,5);
+    assert.ok(candidates(retained).every(p=>qualified(p).nomination==='UNDECIDED'));
+    await invoke();
+    await select(0);
+    await panel.getByText(/already retained/).waitFor();
+    await reveal(5);
+    await disclosure.getByLabel('Selected Entity only').check();
+    await status.filter({hasText:'1 of 5'}).waitFor();
+    assert.equal(await entries.first().getAttribute('data-target'),lorenzo[0]);
+    assert.ok(await button('Link').isDisabled());
+    await policy.uncheck();
+    await button('Link').click();
+    await panel.waitFor({state:'detached'});
+    await inspect(1);
+    await invoke();
+    await reveal(6);
+    assert.equal(await entries.locator('p').filter({hasText:/^UNDECIDED/}).count(),5);
+    await button('Cancel').click();
+    await panel.waitFor({state:'detached'});
+    await command('Undo').click();
+    await inspect(0);
+    await invoke();
+    await reveal(5);
+    await decision(0,'Nominate');
+    await inspect(1);
+    const nominated = await saveSnapshot(1,5);
+    assert.deepEqual(identities(nominated),identities(retained));
+    await invoke();
+    await lookup(1);
+    await reveal(5);
+    await decision(0,'Apply certainty','POSSIBLE');
+    await invoke();
+    await reveal(5);
+    await chosen(0).filter({hasText:'NOMINATED · POSSIBLE'}).waitFor();
+    await decision(1,'Nominate');
+    await inspect(2);
+    await invoke();
+    await reveal(5);
+    await decision(4,'Reject');
+    for (const [action,n] of [['Undo',5],['Redo',4]]) {
+      await command(action).click();
+      await invoke();
+      await reveal(n);
+      await button('Cancel').click();
+      await panel.waitFor({state:'detached'});
+    }
+    const saved = await saveSnapshot(2,4);
+    assert.deepEqual(identities(saved),identities(retained).slice(0,4));
+    assert.deepEqual(qualified(candidates(saved)[0]),{certainty:'POSSIBLE'});
+    assert.deepEqual(saved.standoff.find(p=>p.id===legacy.id).value,intended);
+    for (const [i,p] of candidates(saved).entries()) {
+      assert.deepEqual(p.value,{family:'entities',namespace:'mutable/cabinet-knowledge@1',id:lorenzo[i],cabinet:identity});
+      assert.equal(p.segments[0].block,block.id);
+      assert.deepEqual(p.segments[0].anchor,{kind:'range',start:48,end:55});
+    }
+    await invoke();
+    await panel.locator('.scry-results .scry-coverage').filter({hasText:/^2 matching/}).waitFor();
+    assert.equal(await row.count(),2);
+    await lookup(2);
+    await reveal(4);
+    for (const origin of ['live','saved']) {
+      await disclosure.getByLabel('Reference source').selectOption(origin);
+      await status.filter({hasText:(origin==='live'?'Live':'Saved')+' · 4 of 4'}).waitFor();
+      for (const filter of ['UNDECIDED','NOMINATED','all']) {
+        await disclosure.getByLabel('Reference status').selectOption(filter);
+        await status.filter({hasText:(filter==='all'?4:2)+' of 4'}).waitFor();
+        if (filter!=='all') assert.equal(await entries.locator('p').filter({hasText:filter}).count(),2);
+      }
+    }
+    await button('Cancel').click();
+    await panel.waitFor({state:'detached'});
+    assert.deepEqual(writes,[key,key,key]);
+    assert.equal(db.prepare('SELECT count(*) FROM Entity').pluck().get(),7);
+    db.close();
+    return {evidence,retained:identities(retained),final:candidates(saved),
+      override:'six separate Properties, five unchanged undecided, Undo',liveLinkedEntities:[0,1,2],
+      rejectReplay:[4,5,4],filters:'live and saved 2 nominated + 2 undecided'};
+  }
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#notice').filter({hasText:'Cabinet open'}).waitFor();
   await page.locator('.tree button').filter({hasText:key}).click();
@@ -195,7 +364,9 @@ async function exerciseFolio(page,url) {
   await command(key).click();
   await command('Next Reconstruction page').click();
   await invoke();
-  if (reviewed) await exerciseReview();
+  let probabilityEvidence;
+  if (probability) probabilityEvidence = await exerciseProbability();
+  else if (reviewed) await exerciseReview();
   else {
     const unchanged = await frame.evaluateHandle(node=>node.firstChild);
     await choose('Name');
@@ -232,34 +403,40 @@ async function exerciseFolio(page,url) {
       await inspect(count);
     }
   }
-  assert.deepEqual(writes,[]);
-  assert.equal(await fs.readFile(filename,'utf8'),initial);
-  await command('Save').click();
-  await app.locator('.folio-status').filter({hasText:'Saved '+key}).waitFor();
+  if (!probability) {
+    assert.deepEqual(writes,[]);
+    assert.equal(await fs.readFile(filename,'utf8'),initial);
+    await command('Save').click();
+    await app.locator('.folio-status').filter({hasText:'Saved '+key}).waitFor();
+  }
   const saved = JSON.parse(await fs.readFile(filename,'utf8'));
   const links = doc=>doc.standoff.filter(h=>h.type===editionProperties.entityReference);
   const properties = links(saved).sort((a,b)=>a.segments[0].anchor.start-b.segments[0].anchor.start);
-  const expected = reviewed ? [0,48] : [48];
-  assert.equal(properties.length,expected.length);
-  assert.equal(new Set(properties.map(p=>p.id)).size,expected.length);
-  assert.equal(new Set(properties.map(p=>p.segments[0].id)).size,expected.length);
-  for (const [index,property] of properties.entries()) {
-    const start = expected[index];
-    assert.deepEqual(property.value,{family:'entities',namespace:'mutable/cabinet-knowledge@1',id:intended,cabinet:identity});
-    assert.ok(property.id && property.segments[0].id);
-    assert.equal(property.segments.length,1);
-    assert.equal(property.segments[0].block,block.id);
-    assert.deepEqual(property.segments[0].anchor,{kind:'range',start,end:start+8});
+  if (!probability) {
+    const expected = reviewed ? [0,48] : [48];
+    assert.equal(properties.length,expected.length);
+    assert.equal(new Set(properties.map(p=>p.id)).size,expected.length);
+    assert.equal(new Set(properties.map(p=>p.segments[0].id)).size,expected.length);
+    for (const [index,property] of properties.entries()) {
+      const start = expected[index];
+      assert.deepEqual(property.value,{family:'entities',namespace:'mutable/cabinet-knowledge@1',id:intended,cabinet:identity});
+      assert.ok(property.id && property.segments[0].id);
+      assert.equal(property.segments.length,1);
+      assert.equal(property.segments[0].block,block.id);
+      assert.deepEqual(property.segments[0].anchor,{kind:'range',start,end:start+8});
+    }
+    assert.deepEqual(saved.standoff.filter(h=>!links(saved).includes(h)),image.standoff);
+    assert.deepEqual(saved.blocks.map(b=>b.data),image.blocks.map(b=>b.data));
   }
-  assert.deepEqual(saved.standoff.filter(h=>!links(saved).includes(h)),image.standoff);
-  assert.deepEqual(saved.blocks.map(b=>b.data),image.blocks.map(b=>b.data));
   await command('Previous Reconstruction page').click();
-  if (reviewed) assert.deepEqual(await marks.allTextContents(),['Landucci']);
+  if (reviewed || probability) assert.deepEqual(await marks.allTextContents(),['Landucci']);
   else await inspect(0);
   // Open while Folio remains mounted. The fresh Flint acquisition must
   // acknowledge this exact native image, including both authored IDs.
   const ink = page.locator('article.folio:visible [stroke*="ink-entity"]');
-  assert.equal(await ink.count(),0);
+  if (probability) await ink.first().waitFor({state:'attached'});
+  const previousInk = await ink.count();
+  if (!probability) assert.equal(previousInk,0);
   const opened = page.waitForResponse(r=>r.url().endsWith('/file') &&
     r.request().postDataJSON()?.op==='read-document-source' && r.request().postDataJSON().key===key);
   await command('Edit in Flint').click();
@@ -270,14 +447,21 @@ async function exerciseFolio(page,url) {
   assert.equal(proof.kind,'native');
   assert.deepEqual(links(JSON.parse(proof.bytes)),links(saved));
   await ink.first().waitFor({state:'attached'});
+  if (probability) {
+    await ink.nth(previousInk*3-1).waitFor({state:'attached'});
+    assert.equal(await ink.count(),previousInk*3);
+    probabilityEvidence.flintInkPaths = [previousInk,await ink.count()];
+  }
   await tabs.first().click();
   await flow.waitFor();
   assert.equal(await flow.textContent(),originalFlint);
-  assert.equal(await ink.count(),0);
-  assert.deepEqual(writes,[key]);
+  if (probability) await ink.nth(previousInk-1).waitFor({state:'attached'});
+  assert.equal(await ink.count(),previousInk);
+  if (!probability) assert.deepEqual(writes,[key]);
   assert.ok(graph.includes('knowledge-search'));
   assert.ok(!graph.includes('knowledge-write'));
   assert.deepEqual(errors,[]);
+  if (probability) return {probabilityEvidence,writes,graphWrites:0,earlierFlint:'original ink and text',freshFlint:'native identities and new ink'};
   if (reviewed) return {owner:saved.owner,properties,knowledge:[...new Set(graph)],writes,
     adjustment:'backwards, Character, Word, independent query, Reset, frame refusal',
     find:'pinned second, checked first, unchecked third, off-page excerpt',
@@ -305,7 +489,8 @@ try {
   } else {
     browser = await chromium.launch({ channel: 'chrome' });
     const page = await browser.newPage({ viewport: { width: 1510, height: 990 } });
-    page.setDefaultTimeout(10000);
+    page.setDefaultTimeout(7000);
+    if (probability) page.on('pageerror',error=>console.error(error.message));
     console.log(JSON.stringify({ chrome: browser.version(), ...await exerciseFolio(page, url) }, null, 2));
   }
 } finally {

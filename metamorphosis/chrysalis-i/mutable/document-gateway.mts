@@ -4,6 +4,7 @@
  * [Lease](../../ontology/glossary.md#term-lease) — one participant's access to a potentially shared Document writer.
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — active scope of relative filenames.
  */
+import { readQualification } from '../media/entity-qualification.mjs';
 import type { ApplicationContext, ApplicationDefinition, AuthorityManagedService, ServiceBorrow } from '@metamorphosis/chrysalis-i1/desktop';
 import type { ParticipantResources, ResourceClient, ResourceAcquisition, DocumentMembershipRequest, DocumentMembershipCursor, DocumentMembershipPage } from './resource-contracts.mts';
 
@@ -34,6 +35,9 @@ export function observeLiveEntityMembership(lease: Resource, cabinet: string, le
   for (const type of entityTypes) {
     for (const header of lease.semantics.headers(type)) {
       inspected++;
+      const {nomination} = readQualification(header);
+      if (nomination==='UNDECIDED') continue;
+      if (nomination==='INVALID') { unsupported++; continue; }
       const qualified = qualifyLiveEntityTarget(header.value, cabinet, legacyBound);
       if (!qualified) {
         unsupported++;

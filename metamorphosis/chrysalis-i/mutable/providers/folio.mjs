@@ -245,7 +245,25 @@ export function folioDefinition(borrow, host, transport) {
         // publication before admitting any borrower of this generation.
         const current = ()=>client===active && files.isClient(active) && files.current?.id===root &&
           host.authenticate(ctx.grant)?.definition===key && !lease.closed;
-        const spatial = spatialPublisher(ctx,active,files.media.registry,current,message=>{status.textContent=message;});
+        // The existing annotated reader serves exactly the selected interval
+        // at this client's acknowledged generation. Never infer correspondence
+        // across dirty text, a new activation or a later Save.
+        async function readSaved(block,{start,end},lifetime) {
+          const token = active.savedSource?.token;
+          if (!current() || lease.dirty || !token) throw Error('Save first to inspect this saved interval.');
+          // This closed read stays inside the authenticated Folio definition.
+          // No participant receives a transport or arbitrary owner lookup.
+          const result = await transport.call('saved-block',{
+            root,ref:ref(block),expectedToken:token,annotated:true,interval:{start,end},
+          },AbortSignal.any([lifetime,ctx.signal]));
+          lifetime.throwIfAborted();
+          if (!current() || lease.dirty || active.savedSource?.token!==token ||
+              result.edition?.status!=='current' || result.edition.token!==token)
+            throw Error('Saved coverage unavailable or pending. Retry after publication.');
+          return result.block;
+        }
+        const spatial = spatialPublisher(ctx,active,files.media.registry,current,
+          message=>{status.textContent=message;},readSaved);
         const stop = mountFolioSpread(surface,{tree,lease,spatial,current,text:id=>lease.editor(ref(id)).read(),
           media(asset,scope) {
             const source = active.savedSource;

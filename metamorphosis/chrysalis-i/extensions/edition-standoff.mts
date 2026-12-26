@@ -6,6 +6,7 @@
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — boundary counted from the start of the named Text Block.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted view of a source.
  */
+import { isNominated } from '../media/entity-qualification.mjs';
 import type { EditionSource } from './edition-context.mts';
 import type { LiveStandoff, StandoffAddress, StandoffEditionSource } from '../mutable/standoff-contracts.mts';
 import { qualifyEntityReference } from '../media/knowledge-reference.mjs';
@@ -19,7 +20,7 @@ export function createEditionStandoffSource(source: EditionSource): StandoffEdit
     if (address.document !== lease.owner) return;
     const handle = lease.semantics.handleForAuthoredId(address.property);
     const mark = handle === undefined ? undefined : lease.semantics.property(handle);
-    if (!mark || mark.type !== editionProperties.entityReference) return;
+    if (!mark || !isNominated(mark) || mark.type !== editionProperties.entityReference) return;
     const target = qualifyEntityReference(mark.value, cabinet);
     if (!target || target.cabinet !== cabinet) return;
     for (const segment of mark.segments) {

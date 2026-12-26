@@ -3,6 +3,7 @@
  * Property by itself. Glossary. [Segment](../../../ontology/glossary.md#term-segment)
  * is a native part. [Text gaps](../../../ontology/glossary.md#term-text-gap)
  * are zero-based scalar boundaries from this Block's beginning. */
+import { isNominated } from '../../media/entity-qualification.mjs';
 import { entityTypes } from '../../extensions/edition-mentions.mjs';
 import { entityReferenceKey, isCabinetKnowledgeTarget, isLocalEntityGuid,
   qualifyEntityReference } from '../../media/knowledge-reference.mjs';
@@ -54,7 +55,7 @@ export function wholeReferences(lease,revision,{block,start,end},cabinet) {
       if (part.block!==block || part.anchor.kind!=='range' ||
           part.anchor.start!==start || part.anchor.end!==end) continue;
     }
-    facts.push({key,whole:extent.kind==='single'});
+    facts.push({key,whole:extent.kind==='single',nominated:isNominated(header)});
   }
   return facts;
 }
@@ -63,9 +64,10 @@ export function wholeReferences(lease,revision,{block,start,end},cabinet) {
 export function duplicateReason(facts,target) {
   const proposed = entityReferenceKey(target);
   let uncertain = false;
-  for (const {key,whole} of facts) {
+  for (const {key,whole,nominated} of facts) {
     if (key && key!==proposed) continue;
-    if (key && whole) return 'Already linked to this Entity · duplicate skipped.';
+    if (key && whole) return (nominated ? 'Already linked to this Entity.' : 'Reference already retained.') +
+      ' Inspect references to revise it, or clear duplicate suppression for another Property.';
     uncertain = true;
   }
   return uncertain ? 'Cannot determine whether this Link is a duplicate.' : '';
