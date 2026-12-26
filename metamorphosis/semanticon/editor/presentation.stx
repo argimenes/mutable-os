@@ -135,7 +135,7 @@
       </d:OccurrenceInteraction>
     </d:Edition>
   </stx:presentation>
-  <d:interaction d:input="native Text proposals admitted through current source, standard Undo/Redo and cheap tab dirty state; manual Save in Flint"
+  <d:interaction d:input="native Text proposals admitted through current source, instance-local Document Editor Undo/Redo and cheap checkpoint-relative tab dirty state; manual Save in Flint"
       d:residency="viewport retirement releases occurrence resources while native authored membership remains"
       d:preview="text-view temporary CSS Highlight ranges; formatting previews use registered run and SVG drawing contribution; remove exact owned preview at release"
       d:work="text deltas and affected registered effects; no full Document or Cabinet scan on ordinary typing"/>

@@ -37,7 +37,7 @@
     <d:action id="open" label="Open Folio Document" route="own stored route or new Cabinet key" gate="active Cabinet, no pending transition" outcome="admit selected native publication or explain refusal and preserve prior reading"/>
     <d:action id="import" label="Import PDF" gate="active Cabinet and no candidate" outcome="choose local PDF, cancellable review, unsaved candidate"/>
     <d:action id="link" label="Link pages" initial="off" gate="both visible and same proved pagination domain" activate="align to reconstruction then relay one page change once" release="fold, unavailable, invalid or different domain"/>
-    <d:action id="edit" label="Edit in Flint" gate="stored current native Cabinet binding and recipient" route="document" payload="key only" outcome="open continuous publication under Flint admission, reselect there"/>
+    <d:action id="edit" label="Edit in Flint" gate="stored current native Cabinet binding and recipient" route="document" payload="key only" outcome="independent saved Open under Flint admission, reselect there without live transfer"/>
     <d:action id="save" label="Save" shortcut="Command-S or Control-S" gate="eligible active dirty Document or ready candidate" outcome="save opened name or choose unused destination on first publication"/>
     <d:action id="discard" label="Discard" gate="unsaved candidate outside Save" outcome="confirm before releasing preview"/>
     <d:action id="verify" label="Verify Save" gate="uncertain first Save" outcome="resolve same name and identity before another destination"/>

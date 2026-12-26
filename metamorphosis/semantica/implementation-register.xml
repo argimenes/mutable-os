@@ -765,4 +765,29 @@
       <ref role="approved-review" revision="d19411ce01f041ff3a241382a35a8e348620b921" path="metamorphosis/verification/folio-spatial-fidelity-i/corrected-import-return.smp"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-027" readiness="ready-for-construction" acceptedRevision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a">
+    <governing home="metamorphosis/semanticon/editor/authoring-and-history">
+      <ref path="metamorphosis/verification/document-instantiation-ii/commission.smp" fragment="Approved-Disposition"/>
+      <ref path="metamorphosis/semanticon/persistence/native-save/behaviour.alg.md"/>
+      <ref path="metamorphosis/semanticon/workspace/resource-routes/behaviour.alg.md"/>
+    </governing>
+    <origin revision="34420308a1b513623f8d29d25b6a7829ccc0bace" path="metamorphosis/verification/document-instantiation-and-authorial-authority-i/return.smp" fragment="DIAA-Design" decision="Document-Instantiation-II"/>
+    <related kind="deferred" id="DW-071" path="metamorphosis/semantica/deferred.md" fragment="dw-071-authorial-permission"/>
+    <delta classification="refined">
+      <before>Opening a stored key through the Desktop could join another editor and its history.</before>
+      <after>Independent editors admit separate changes and checkpoints. Explicit views share one instance. Last successful managed installation governs under sole-human policy.</after>
+      <disposition>Human Approval II as amended. Reserve IMP-I-026 for the pending Folio C review. No Scry construction or new permission mechanism.</disposition>
+    </delta>
+    <materialisation status="in-progress">
+      <scope>Managed native acquisition, explicit views, binding authority, last-client protection and live source selection.</scope>
+    </materialisation>
+    <schedule priority="unassigned" state="commissioned" decision="Approved-Disposition" commission="Document-Instantiation-II"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a" path="metamorphosis/verification/document-instantiation-ii/commission.smp" fragment="Approved-Disposition"/>
+      <ref role="qualification-authority" revision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a" path="metamorphosis/verification/document-instantiation-ii/commission.smp" fragment="Qualification"/>
+    </authority>
+    <qualification status="pending"/>
+    <implementationAcceptance status="pending"/>
+  </implementation>
+
 </implementationRegister>

@@ -26,12 +26,12 @@ export type NativeFileBinding = {
 type BoundCheckpoint = {
   binding: NativeFileBinding
   predecessor: ProviderToken | AdmittedAbsence
-  confirmedCapture?: CaptureSequence
+  // Installation order belongs to this binding. Capture sequences belong to individual writers.
 }
 
 type AdmittedSave = {
   binding: NativeFileBinding
-  capture: WriterSaveCapture
+  capture: WriterSaveCapture   // exact instance, local content and checkpoint callback
   capturedRevision: OwnerRevision
   sequence: CaptureSequence
   pin: NativeSavePin
@@ -64,7 +64,10 @@ operation conditionalReplacement(A: AdmittedSave, state: BoundCheckpoint)
   coordinate successive replacements of A.binding
   resolve an earlier unresolved replacement under its existing binding contract
     before admitting the next replacement
-  use state.predecessor as then-current acknowledged token or admitted absence
+  use the binding’s current verified managed predecessor or admitted absence
+  // II assumes a sole human author. A sibling's managed Save advances the predecessor.
+  // At actual admission future policy may check precedence and independent Save permission.
+  // No current proof of common authorship. Never infer permission from the token.
   prepare exact immutable image A
   secondary intent may be retained under its independent contract
     no required pre-install dependency; failure leaves incomplete independent coverage
@@ -82,12 +85,11 @@ operation conditionalReplacement(A: AdmittedSave, state: BoundCheckpoint)
 
 operation acknowledgeNativeCapture(A: AcknowledgedNativeCapture, state: BoundCheckpoint)
   qualify exact matching binding and capture/evidence
-  if first confirmation or A.admitted.sequence follows state.confirmedCapture
-    in actual admitted capture/replacement order:
-      advance binding token to A.generation.token and confirm that capture
-      acknowledge exact writer checkpoint from A.admitted.capture
-  otherwise preserve confirmed binding token and checkpoint
-  dirty(A.admitted.binding.owner) = current content identity differs from acknowledged content identity
+  advance the managed predecessor only in confirmed installation order
+  if A is newer in its originating editor’s local checkpoint sequence
+    acknowledge only that captured content in that editor
+  preserve later local edits, independent histories and other editor checkpoints
+  dirty(origin) = origin’s current content differs from its own confirmed content
   after authoritative acknowledgement, independently eligible effects include:
     convey actual file acknowledgement to eligible caller
     offer verified A for managed saved-source publication:
@@ -101,7 +103,7 @@ operation acknowledgeNativeCapture(A: AcknowledgedNativeCapture, state: BoundChe
   release applicable operation pin under its existing contract
 ~~~
 
-A definitive refusal installs no new acknowledged checkpoint. A successful write can precede an ineligible or lost acknowledgement. Exact read-back establishes the captured bytes at the read boundary and is distinct from a stronger complete durability receipt. The binding's then-current acknowledged predecessor and conflicting token rules determine retry eligibility. Successive replacements of one bound file follow the owning authority’s admitted replacement order; confirmation identifies the exact capture. A delayed older completion cannot regress a newer confirmed checkpoint. This order follows admitted replacement and capture identities, independently of numerical storage tokens, publication revisions or array positions. A genuinely later capture can restore earlier content through Undo and be acknowledged. No duplicate or unconditional overwrite follows from uncertainty. The Document's actual checkpoint refers to the successful capture even when a newer edit is pending. A later independent domain effect can legitimately change stored or derived state.
+A definitive refusal installs no new acknowledged checkpoint. A successful write can precede an ineligible or lost acknowledgement. Exact read-back establishes the captured bytes at the read boundary and is distinct from a stronger complete durability receipt. The binding's then-current acknowledged predecessor and conflicting token rules determine retry eligibility. Successive replacements of one bound file follow the owning authority’s admitted replacement order; confirmation identifies the exact capture. A delayed older completion cannot regress a newer confirmed checkpoint. The [last successful installation](../../../verification/document-instantiation-ii/commission.smp#Single-Author) governs even at a lower Document revision. A delayed delivery cannot reorder installations. Capture sequences compare only within their writer. A genuinely later capture can restore earlier content through Undo and be acknowledged. No duplicate or unconditional overwrite follows from uncertainty. The Document's actual checkpoint refers to the successful capture even when a newer edit is pending. A later independent domain effect can legitimately change stored or derived state.
 
 Receipt and derived work share the actual acknowledged file outcome as a premise, with separate output eligibility. Index preparation and caller receipt delivery have no prescribed total order after the authoritative file acknowledgement. An older derived attempt must never be represented as the newer current generation; known incomplete coverage is disclosed even if a query yields no rows. No ordering of independent branches or extra capture lifetime follows from the listed branches. Arrangement can fail while Save succeeds. Authorial native references survive independent Graph changes. Current Knowledge reads and future outcome recovery remain independently admitted.
 

@@ -23,7 +23,7 @@
     <d:source role="mounted Edition and contextual source" href="../../../chrysalis-i/extensions/edition.mts"/>
     <d:source role="Text context and Entity link admission" href="../../../chrysalis-i/mutable/providers/flint-context-menu.mts"/>
     <d:source role="contextual Instrument host" href="../../../chrysalis-i/mutable/providers/context-menu.mts"/>
-    <d:projection name="tabs" owner="Flint instance" from="acquired client occurrences, current tab, client name, cheap native lease dirty state, route admission"/>
+    <d:projection name="tabs" owner="Flint instance" from="independent file Opens, exact additional views sharing one Document Editor, current tab, client name, cheap native lease dirty state, route admission"/>
     <d:projection name="activeEdition" owner="selected tab and pane" from="one mounted Edition; each folio retains its local selection and scroll position"/>
     <d:projection name="cabinetTree" owner="Flint Window" from="one folder listing per expanded folder; late or detached requests discarded"/>
     <d:projection name="typography" owner="installed presentation registry" from="discovered typography themes, ordered as installed"/>
@@ -46,7 +46,7 @@
       <d:Toolbar class="toolbar" d:layout="wrapping row; mounted once per Flint Window">
         <d:Button label="New" command="resource.new" glyph="new-file"/>
         <stx:when test="registry.hasCabinet"><d:Button label="Open external" command="resource.external" glyph="open-folder"/></stx:when>
-        <d:Button label="Save" command="resource.save" glyph="save" gesture="Mod+s" d:effect="manual native Save of this active Document"/>
+        <d:Button label="Save" command="resource.save" glyph="save" gesture="Mod+s" d:effect="manual native Save of the active instance, retaining independent sibling checkpoints"/>
         <d:Button label="Copy to Cabinet" command="resource.adopt" glyph="copy"/>
         <d:Disclosure label="Block binding">
           <d:Button label="Select source Block" operation="selectBindingSource(false)"/>
@@ -156,7 +156,7 @@
   </stx:presentation>
   <d:interaction name="openEntityLink" source="flint.mts / flint-tabs.mts / flint-context-menu.mts / context-menu.mts"
       d:sequence="restore the current pane position; resolve its mounted Text callback; capture directed selection and exact native revision; present the existing contextual Entity Linking Window directly"
-      d:ownership="Flint retains native write authority; ELW owns query and preview; successful link joins normal Undo/Redo and dirty tracking; Save remains manual"
+      d:ownership="the selected Document Editor owns native writing and history; ELW owns query and preview; successful link joins normal Undo/Redo and dirty tracking; Save remains manual"
       d:retirement="withdraw with the source occurrence or revision; restore eligible selection on dismissal"
       d:work="explicit activation only; one weak callback per mounted eligible Text; no editor input observer, Document scan or Cabinet discovery"/>
 </d:application>

@@ -53,6 +53,19 @@ export type LiveNativeClient = {
 CanonicalRoute qualifies the durable route within Cabinet identity, admitted definition/instance, intended native owner/root pair and recorded storage key/address. The owner is the actual admitted participant, including existing eligible historical owner claim; a historical record lacking an instance uses actual admitted host restoration and the legacy claim under the existing contract. A remembered ID supplies no claim. Supported divergent native owner/root identities retain their transitional meaning (DW-065). RecordedNativeAddress describes the intended binding, while independently admitted NativeFileBinding identifies the actual file target; no token or permission is inferred from the record. PreparedCabinetScope denotes the actual applicable prepared Cabinet object and its storage/Workspace scope, including same-object distinction from a continuous activation. ReservationGeneration identifies exclusive occupation of the named route under that coordinator. A new pending claim may have no named route until admission; cleanup acts only on its own applicable claim. Negotiation has its own lifetime, distinct from delivered native lease and separately owned observation. A client may be live without a route or stored file. The actual lease remains independent of the originating grant/negotiation according to its own contract.
 
 ~~~algorithmica
+// IMP-I-027. After reservation, choose by caller intent.
+operation resolveWorkingInstance(intent, admitted binding K)
+  IndependentOpen or cold route restoration → verify current saved bytes at K
+    preserve owner and constituent identities, reject competing owner or filename
+    reconstruct fresh editor, epoch, history and opened checkpoint
+  New Window → require exact live issuing client, attach a new admitted lease to its editor
+  Select tab or resume delivered route → keep that exact client
+  live observation → require exact route delivery or unambiguous eligible source
+    reject retired or ambiguous source, never silently substitute a sibling
+  close → count only surviving editing clients on the same instance
+    apply dirty last-client disposition, retain outstanding Save pins
+    release the binding only after final obligations across instances
+
 export operation restoreNativeRoute(R: CanonicalRoute, A: LiveApplication,
                                     C: CabinetActivation, N: ResourceNegotiation): LiveNativeClient
   authenticate actual A.grant in current C; match admitted owner, exact canonical R, intended root and address
@@ -148,7 +161,7 @@ This is the I-008 authority-based [WorkspaceRemovalOrder](contract.xml#Workspace
 | Unit | Work and owned state |
 | --- | --- |
 | Named route R | Actual one-route identity/owner, reservation token, revalidation of captured record and applicable native binding. Release own occupation/current cleanup only. Reuse canonical route and existing current grant/admission structures. |
-| Native owner D / lease L | Existing resolver checks eligible resident before construction, shares authored writer and holds applicable client/pin. Actual retrieval and parsing only where required by governing acquisition, no unrelated route/file scan. |
+| Native owner D / lease L | Independent Open admits one working image per requested editor. Reuse the writer only for actual shared participation. Actual retrieval and parsing only where required by governing acquisition, no unrelated route/file scan. |
 | Live admission subscription | Independent registration inside exact client lifetime, no ordinary text-edit churn, polling or file writes. Deliver only applicable route ID. |
 | Explicit host close/group | Actual admitted memberships/clients and applicable dirty/unavailable decision; no general Cabinet-wide sweep or global rollback. |
 

@@ -36,6 +36,10 @@ Sharing a capability, representation, behaviour or structure does not by itself 
 
 Semantic Triangulation tests the interpretation from independent perspectives. Architectural Mandate determines when human authority is needed. Explicit Instrument Awareness allows a participant to recognise a named Instrument through an explicit contract, within its own authority and lifetime. Apply Proportionate Rigour by spending effort in proportion to the consequences of the inference, using the existing requirements gate. [Semantic Triangulation](semantic-triangulation.md) · [Explicit Instrument Awareness](#explicit-instrument-awareness) · [Requirements gate](../semanticate/README.md#human-approval-gates) · [Shared ontology](../ontology/glossary.md#principle-semantic-non-entailment)
 
+## Policy Before Constraint
+
+Default to expressing an authoring choice as policy in the operation that offers it. Constrain the underlying model for that choice only as a carefully reviewed exception with specific domain justification. Preserve genuine identity, representational validity and authority obligations. [Human disposition](../verification/document-instantiation-ii/commission.smp#Policy-Before-Constraint)
+
 ## Authority and coordination
 
 **Identity, ownership, authority, presentation and activation must never be implicitly conflated.** A saved identifier names a participant across launches. Its current grant admits an operation for one lifetime. A Window, an active Application and a contextual publisher can have different owners. Record the relationships and test the refusal when only identity is shared.

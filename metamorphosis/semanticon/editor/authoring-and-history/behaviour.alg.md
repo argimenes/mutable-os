@@ -1,6 +1,6 @@
 # Native authoring and history · Algorithmica
 
-Candidate structural expression of [accepted existing intent](intent.md), [shared governing contracts](contract.md) and [scenarios](scenarios.md). A Document's authoritative authored state, its changes and replay remain coherent through one admitted native writer. Qualified coordinates and local Standoff rebasing support that whole, and current eligible views and explicit Save observe its effects. Pseudo-TypeScript names express responsibilities in this unit. An abstract type or operation indicates an existing semantic contract, with concrete data and APIs governed at their own design boundaries, including pending Q01 and DW-064.
+Candidate structural expression of [accepted existing intent](intent.md), [shared governing contracts](contract.md) and [scenarios](scenarios.md). One open instance's authoritative authored state, its changes and replay remain coherent through one admitted native writer. Qualified coordinates and local Standoff rebasing support that whole, and current eligible views and explicit Save observe its effects. Pseudo-TypeScript names express responsibilities in this unit. An abstract type or operation indicates an existing semantic contract, with concrete data and APIs governed at their own design boundaries, including pending Q01 and DW-064.
 
 ## Authoritative state
 
@@ -20,7 +20,9 @@ opaque type AcknowledgementSequence
 export opaque type QualifiedEligibleOrigin
 opaque type ExactAuthoredImage
 
+// IMP-I-027. Instance scope travels with the admitted client, never in the authored ID.
 type WorkingNativeOwner = {
+  epoch: actual load lifetime
   owner: OwnerGuid
   revision: OwnerRevision
   content: AuthoredContentIdentity
@@ -39,6 +41,20 @@ type ConfirmedCheckpoint = {
 The revision advances for native publications; content identity governs dirty state against the exact last acknowledged capture. Retained undo/redo contains precise inverse payload, semantic exceptions and required structural holds. A native publication Delta conveys applicable qualified changes and currently eligible detail at the owner's scope. The conceptual NativeOperation includes actual target, intended operation and expected source revision with applicable eligible origin; it is no new universal command interface. Fields identify relations of state, without assuming concrete residency or schema.
 
 Each consumer borrows actual scoped authority according to current owner, lease/offer and participation. A binding and mounted occurrence have separate identities and lifetimes. Native editor authority is scoped to actual source; receiving placement or local presentation state grants no arbitrary source permission. [DocumentSessionAuthority](../../../semantica/entities.xml#DocumentSessionAuthority) governs native writer responsibility independently of these consumers.
+
+## The Document Editor owns one instance
+
+[Independent instances](../../../verification/document-instantiation-ii/commission.smp#Independent-Instances) preserve the authored owner. Interpret the owner argument of every operation below within the exact issuing writer. Flint manages tabs. Folio uses admitted capabilities of its designated editor. A host supplies no independent history.
+
+~~~algorithmica
+on author, Undo or Redo through client L
+  resolve L's actual editor, check active epoch, revision, operation and participants
+  dispatch through its writer, keeping input composition and shell history separate
+  publish to this instance's eligible views and intentional dependent connections
+  compare its content with its own checkpoint, leave independent editors alone
+~~~
+
+Current managed use assumes a sole human author. Future concurrent AI authoring needs independent human permission at effect, with separate Save permission. [DW-071](../../../semantica/deferred.md#dw-071-authorial-permission) retains the future decision without widening today's admission.
 
 ## Authorial effect timeline
 

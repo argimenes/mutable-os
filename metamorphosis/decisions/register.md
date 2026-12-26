@@ -100,6 +100,8 @@ A Cell represents an individual character instance in a materialised stream. Run
 
 Opening a Document in Flint selects a host and workflows. Flint is a general-purpose Document manager. The Document keeps its identity, constituent Blocks and intended uses when opened elsewhere. Editorial capabilities can differ. The same native publication may be read in Flint and studied with Folio tooling.
 
+**[Document Instantiation II](../verification/document-instantiation-ii/commission.smp#Approved-Disposition).** Independent Open preserves logical identity and creates a separate working instance. Its Document Editor owns authoring and history. An additional presentation of that instance may share them. ADR-003 permits the same capabilities in compatible hosts. Under the current sole-human-author assumption the last successful managed explicit installation governs the saved file. [Save ordering](../semanticon/persistence/native-save/behaviour.alg.md#L63-L100) · [Deferred authority](../semantica/deferred.md#dw-071-authorial-permission)
+
 **Rationale and alternatives.** Application-owned file categories would make transfer or embedding imply conversion. Equivalent workflow support in every host would duplicate specialist tools. Scoping of identifiers across vaults, copies, deletion and restoration still needs specification. [Identity matrix](../ontology/identity-lifecycle.md) · [DIR-002](../constitution/design-intents.md#dir-002)
 
 <a id="adr-003"></a>

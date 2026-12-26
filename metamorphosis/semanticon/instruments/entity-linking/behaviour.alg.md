@@ -300,6 +300,27 @@ Follow the [approved caller timeline](../../../verification/scry-phase-iv-review
 
 Scry retains compact keys across pages, with 20 additional rows per page and no fixed result ceiling. Confirmation checks the chosen Entity and current observation through confirmScryMention, then Flint checks selected ranges by Block. The leased createRangeProperties guards one prepared semantic plan, all participant grants and request lifetime. Handle order conveys placement correspondence only. The writer has no nominee or search policy.
 
+## Shared duplicate policy · documentary handback only
+
+[Human direction](../../../verification/document-instantiation-ii/commission.smp#Folio-Handback) refines future Scry authoring. Current reviewed Link exclusions above remain an implementation observation. This policy imposes no model uniqueness constraint.
+
+~~~algorithmica
+on direct or reviewed Link in the designated editor
+  require ordinary native eligibility and current nominee, extent and consent
+  if Do not duplicate Links is enabled                // candidate, initially checked per invocation
+    compare qualified Entity and entire native extent at current revision
+    unresolved comparison → disclose uncertainty and withhold this candidate
+    identical Entity and identical whole extent → skip and explain
+  otherwise omit duplicate classification, permit intentional duplicates
+  partial intersection or different Entity at identical extent → no overlap veto
+  show exact eligible checked count and separate exclusions before confirmation
+  freeze checked member identities, nominee, revision and policy
+  recheck at admission, refuse any changed set even at the same count
+  submit one native action for the confirmed nonempty set, independent Properties
+~~~
+
+An identical Segment inside a larger Property is insufficient. Apply the same policy across the [staged Folio route](../../../verification/document-instantiation-ii/folio.md).
+
 ## Glossary
 
 - [Text gap](../../../ontology/glossary.md#term-text-gap) — scalar boundary from exact Block start in half-open range.
