@@ -890,8 +890,8 @@
       <after>Contextual Scry can independently create and recover an exact Entity.</after>
       <disposition>Explicit creation and separate passage consent only.</disposition>
     </delta>
-    <materialisation status="submitted" revision="63140271b4b20a70ac51ffef148abdb713dcda9e"><scope>Explicit creation and separate passage consent only.</scope></materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="Construct-Spatial-Scry-III" commission="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II"/>
+    <materialisation status="accepted" revision="63140271b4b20a70ac51ffef148abdb713dcda9e"><scope>Explicit creation and separate passage consent only.</scope></materialisation>
+    <schedule priority="unassigned" state="completed" decision="Construct-Spatial-Scry-III" commission="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Spatial-Scry-III"/>
       <ref role="qualification-authority" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Qualify-Spatial-Scry-III"/>
@@ -900,8 +900,12 @@
       <evidence kind="empirical" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e" witnessRevision="63140271b4b20a70ac51ffef148abdb713dcda9e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/creation-create.json">Complete-zero creation and native Link.</evidence>
       <evidence kind="empirical" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e" witnessRevision="63140271b4b20a70ac51ffef148abdb713dcda9e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/creation-lost.json">Retirement and explicit identical recovery.</evidence>
       <evidence kind="empirical" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e" witnessRevision="63140271b4b20a70ac51ffef148abdb713dcda9e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/creation-guards.tap">Ten focused controls.</evidence>
+      <evidence kind="empirical" revision="d3d854002fcbf211b4eccc47a8e5573c2ca484be" witnessRevision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/evidence/joint.tap">Reconciled executable, twenty guards and adjacent joint-lost and joint-probability witnesses.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Accept-Consolidate-And-Housekeep"/>
+      <ref role="approved-review" revision="37bb1069b5ad810ac7805a037bdf3170d96fa092" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii-review.md"/>
+    </implementationAcceptance>
   </implementation>
   <implementation id="IMP-I-030" readiness="ready-for-construction" acceptedRevision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19">
     <governing home="metamorphosis/semanticon/applications/folio">
@@ -915,8 +919,8 @@
       <after>Independent native nomination and judgement, classification before ordinary discovery.</after>
       <disposition>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</disposition>
     </delta>
-    <materialisation status="submitted" revision="6d1e0791dfa4726411347a3086cdc86bde598671"><scope>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</scope></materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="Construct-Probability-Semantics-II" commission="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II"/>
+    <materialisation status="accepted" revision="6d1e0791dfa4726411347a3086cdc86bde598671"><scope>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</scope></materialisation>
+    <schedule priority="unassigned" state="completed" decision="Construct-Probability-Semantics-II" commission="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Probability-Semantics-II"/>
       <ref role="qualification-authority" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Qualify-Probability-Semantics-II"/>
@@ -924,7 +928,11 @@
     <qualification status="passed">
       <evidence kind="empirical" revision="c513a05fd74c3d81ef486ef5858818c352425f2c" witnessRevision="6d1e0791dfa4726411347a3086cdc86bde598671" path="metamorphosis/verification/probability-semantics-ii/evidence/lorenzo.json">Single-Property decisions, three acknowledged generations and independent Flint.</evidence>
       <evidence kind="empirical" revision="c513a05fd74c3d81ef486ef5858818c352425f2c" witnessRevision="6d1e0791dfa4726411347a3086cdc86bde598671" path="metamorphosis/verification/probability-semantics-ii/evidence/guards.tap">Fifteen targeted owner and reader checks.</evidence>
+      <evidence kind="empirical" revision="d3d854002fcbf211b4eccc47a8e5573c2ca484be" witnessRevision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/evidence/joint.tap">Reconciled executable, twenty guards and adjacent joint-lost and joint-probability witnesses.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Accept-Consolidate-And-Housekeep"/>
+      <ref role="approved-review" revision="5d14bbde34cf3ae292239b677750b15aa3f37151" path="metamorphosis/verification/probability-semantics-ii/README.md"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>

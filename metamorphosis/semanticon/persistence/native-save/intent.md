@@ -62,3 +62,7 @@ The approved I-006 meaning preserves ordinary Graph soft deletion, independent a
 - [Owner-qualified identity](../../../ontology/glossary.md#concept-owner-qualified-identity) — owning resource and local durable Block identity.
 - [Revision](../../../ontology/glossary.md#term-revision) — one identified state, distinct from content equality and file token.
 - [Commit](../../../ontology/glossary.md#term-commit) — authoritative admitted effect.
+
+## Direction of conversion
+
+[The Architect's decision](../../../decisions/register.md#one-way-legacy-conversion) governs exchange. Save expresses current Chrysalis semantics with their native identities. Explicit reviewed conversion brings older artefacts forward, preserving inputs and declining ambiguous interpretations. A reader ignoring qualification may miscount alternatives. That reader places no downgrade obligation on the native writer. Absent qualification in an admitted native Link retains ordinary nominated use without assessed certainty.

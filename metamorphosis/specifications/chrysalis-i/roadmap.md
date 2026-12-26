@@ -169,3 +169,7 @@ Foundation consolidation requalifies the one-owner transaction, actor lease, pro
 - [Selection / caret](../../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
 - [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
 - [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+
+## 26 December 2026 · Programme order
+
+[Authorial sequence](../../verification/folio-references-i/commission.smp#Sequencing-Roadmap-And-Governance) — Complete Folio and the commissioned Probability work. Distribution and Threads follow References. Gloss retains a separate identity and lifetime decision. Keep acquisition, marginality, pagination and source correspondence gates. Then resume Block Repertoire Recovery III for outstanding historical Mutable OS Block Types before Morphogenesis. Reuse the Canonical Vocabulary Survey, Semantic Excavation I, Block Recovery Register and realised Repertoire Recovery evidence. This schedule grants no construction or repeat investigation.

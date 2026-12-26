@@ -1,5 +1,10 @@
 # Architectural decision register
 
+<a id="one-way-legacy-conversion"></a>
+**26 December 2026 · Chrysalis formats.** [Human Architect](../verification/folio-references-i/commission.smp#Record-One-Way-Legacy-Conversion) — “The new version of Mutable (Chrysalis) is not intended to create backwards-compatible artefacts. Rather, older artefacts should be converted to Chrysalis formats.”
+
+Write native Chrysalis semantics. Older artefacts enter through explicit supported adoption or conversion. Preserve original inputs under existing acquisition rules and intended identity and meaning under reviewed conversion. Withhold unsupported or ambiguous material and explain it. This authorises no conversion work, downgrade export, dual writing, forced migration or disposal. An older reader may miscount undecided references. That historical caveat places no restriction on native qualification. Earlier admitted ordinary Links continue as NOMINATED without assessed certainty.
+
 <a id="folio-fidelity-i"></a>
 **25 December 2026 · Folio.** [Human dispositions](../verification/folio-recovery-i/approval-iii-and-fidelity-i.smp) accept A/B within its evidence. Approve P1–P4 and refined P5 for IMP-I-025. Keep supported typography in optional provider hints and native emphasis. One logical TextBlock may have consecutive viewports sharing scalar display preferences. Prefer nearby word gaps and preserve exact grapheme coverage. No source-run archive, automatic repagination, persistent break anchors or join prompts. [Algorithm and caller map](../semanticon/applications/folio/spatial-fidelity.alg.md) · [Disposition and evidence](../verification/folio-spatial-fidelity-i/review.md). [Supplementary dispositions](../verification/folio-spatial-fidelity-i/corrected-import-authority.smp#Dispositions) retain provisional gutter detection and the eight-scalar display search. Column placement remains occurrence-specific. [Corrected F1](../verification/folio-spatial-fidelity-i/corrected-import.md) passed for the same letter. [Human Approval III](../verification/folio-spatial-fidelity-i/acceptance.md) accepts the combined Q1 scope. C is authorised for recovery and design only.
 
