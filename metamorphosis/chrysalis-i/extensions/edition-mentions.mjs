@@ -11,10 +11,15 @@ import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 export const entityTypes = readableTypes(editionProperties.entityReference);
 
+/** Exclude alternate judgements from ordinary Edition demand. */
+function ordinaryMention(property,cabinet) {
+  if (isNominated(property)) return {key:entityReferenceKey(property.value,cabinet),judgement:''};
+}
+
 /** Start one Cabinet-qualified membership projection for the edition. A
  * committed edit examines only affected headers. A viewport uses native Text
  * subscriptions while explicitly demanded so scrolling cannot change membership. */
-export function observeMentions(view, changed, cabinet, groups = new Map()) {
+export function observeMentions(view, changed, cabinet, groups = new Map(), classify = ordinaryMention) {
   const { lease } = view;
   // A Property id owns the previous group key and Segment ids, including when
   // a committed edit has already removed those handles from the writer.
@@ -25,17 +30,21 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
   // Whole-edition consumers borrow native Text and topology subscriptions
   // only for the lifetime of their existing mention demand.
   const logicalText = new Map(), logicalParents = new Map();
-  const hasLogicalText = !!view.readLogicalTextTree?.();
+  const initialTree = view.readLogicalTextTree?.();
+  const hasLogicalText = !!initialTree;
 
   function replaceProperty(id, affected) {
     const old = byHeader.get(id),
       property = lease.semantics.property(id);
-    const key = property && entityTypes.includes(property.type) && isNominated(property) ? entityReferenceKey(property.value, cabinet) : undefined;
+    // A demanding inspector can retain alternate headers under a separate
+    // policy. Edition consumers still receive ordinary membership only.
+    const state = property && entityTypes.includes(property.type) ? classify(property,cabinet) : undefined;
+    const key = state?.key;
     const next =
       key !== undefined
-        ? { entity: key, segments: property.segments.map((s) => s.id) }
+        ? { entity: key, judgement: state.judgement, segments: property.segments.map((s) => s.id) }
         : undefined;
-    if (old?.entity === next?.entity && old?.segments.join() === next?.segments.join())
+    if (old?.entity === next?.entity && old?.judgement === next?.judgement && old?.segments.join() === next?.segments.join())
       return;
     if (old) {
       affected?.add(old.entity);
@@ -92,8 +101,7 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
 
   /** Reconcile logical subscriptions on an authored structural change. Plain
    * text delivery continues to use each Block's changed header identifiers. */
-  function updateLogicalSubscriptionDirectory() {
-    const tree = view.readLogicalTextTree?.();
+  function updateLogicalSubscriptionDirectory(tree = view.readLogicalTextTree?.()) {
     if (!tree) return;
     reconcileNativeReaders(logicalText, tree.text, ref => lease.editor(ref).subscribe(updateFromTextBlock));
     reconcileNativeReaders(logicalParents, tree.parents, ref =>
@@ -121,7 +129,7 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
 
   for (const type of entityTypes)
     for (const h of lease.semantics.headers(type)) replaceProperty(h.id);
-  if (hasLogicalText) updateLogicalSubscriptionDirectory();
+  if (hasLogicalText) updateLogicalSubscriptionDirectory(initialTree);
   else for (const surface of view.mentionSurfaces?.() ?? view.surfaces.values()) observeSurface(surface);
 
   return {

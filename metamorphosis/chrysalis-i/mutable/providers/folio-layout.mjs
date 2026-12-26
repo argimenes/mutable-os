@@ -4,6 +4,7 @@
  * are in [PDF points](../../../ontology/glossary.md#term-pdf-point) from
  * the displayed page's top left, before the single sheet zoom. */
 import { entityTypes } from '../../extensions/edition-mentions.mjs';
+import { inkMarks,inkPaintColour } from '@metamorphosis/chrysalis-i1/ink-repertoire';
 import { el } from '../ui.mjs';
 
 function laneFor(frame) {
@@ -88,9 +89,9 @@ export function arrangeReading(sheet,page,frames,mount) {
   return uncertain;
 }
 
-/** Bold, italic and the registered Entity reference spellings affect reading. */
+/** Ink backgrounds, bold, italic and the registered Entity reference spellings affect reading. */
 export function isReadingMark(type) {
-  return type === 'core/bold@1' || type === 'core/italic@1' || entityTypes.includes(type);
+  return type === inkMarks.background || type === 'core/bold@1' || type === 'core/italic@1' || entityTypes.includes(type);
 }
 
 /** Paint the intersection of native styles with one interval. Sweep events
@@ -102,24 +103,30 @@ export function paintReadingMarks(node,text,start,ranges) {
     if (!isReadingMark(mark.type)) continue;
     const from = Math.max(0,mark.start-start), to = Math.min(scalars.length,mark.end-start);
     if (from>=to) continue;
-    const face = entityTypes.includes(mark.type) ? 'entity' : mark.type === 'core/bold@1' ? 'bold' : 'italic';
-    events.push({at:from,face,step:1},{at:to,face,step:-1});
+    const face = mark.type===inkMarks.background ? 'background' : entityTypes.includes(mark.type) ? 'entity' : mark.type === 'core/bold@1' ? 'bold' : 'italic';
+    events.push({at:from,face,mark,step:1},{at:to,face,mark,step:-1});
   }
   if (!events.length) {
     node.textContent = text;
     return;
   }
   // Current covering native ranges per face, including deliberate duplicates.
-  const depth = {bold:0,italic:0,entity:0};
+  const depth = {bold:0,italic:0,entity:0,background:0};
+  const entities=new Set(),backgrounds=new Map();
   const content = document.createDocumentFragment();
   let cursor = 0;
   events.push({at:scalars.length,face:'bold',step:0});
-  for (const {at,face,step} of events.sort((a,b)=>a.at-b.at)) {
+  for (const {at,face,step,mark} of events.sort((a,b)=>a.at-b.at)) {
     if (at>cursor) {
       const run = el('span','',scalars.slice(cursor,at).join(''));
       if (depth.bold) run.style.fontWeight = 'bold';
       if (depth.italic) run.style.fontStyle = 'italic';
+      if (backgrounds.size) {
+        const colour=inkPaintColour([...backgrounds.values()].at(-1));
+        if (colour) run.style.backgroundColor=run.dataset.highlight=colour;
+      }
       if (depth.entity) {
+        if (entities.size) run.dataset.segments=[...entities].join(',');
         run.className = 'folio-entity';
         run.dataset.links = String(depth.entity);
         run.style.textDecoration = 'underline var(--ink-entity)';
@@ -128,6 +135,10 @@ export function paintReadingMarks(node,text,start,ranges) {
       content.append(run);
       cursor = at;
     }
+    if (face==='entity' && mark.segment!==undefined)
+      step>0?entities.add(mark.segment):entities.delete(mark.segment);
+    if (face==='background')
+      step>0?backgrounds.set(mark.segment,mark.value):backgrounds.delete(mark.segment);
     depth[face] += step;
   }
   node.replaceChildren(content);

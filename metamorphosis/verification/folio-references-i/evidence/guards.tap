@@ -1,0 +1,68 @@
+TAP version 13
+# (node:93282) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: local mention index ignores ordinary rebasing as unrelated headers grow
+ok 1 - local mention index ignores ordinary rebasing as unrelated headers grow
+  ---
+  duration_ms: 7.344625
+  ...
+# (node:93283) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Folio demand pays once, patches qualification only and releases all readers
+ok 2 - Folio demand pays once, patches qualification only and releases all readers
+  ---
+  duration_ms: 5.874125
+  ...
+# Subtest: Folio reveal rejects old revisions, remount, withdrawal and dismissed intent
+ok 3 - Folio reveal rejects old revisions, remount, withdrawal and dismissed intent
+  ---
+  duration_ms: 0.597375
+  ...
+# (node:93284) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+ok 4 - Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+  ---
+  duration_ms: 2.498417
+  ...
+# Subtest: Folio keeps known target identity when whole extent inspection fails
+ok 5 - Folio keeps known target identity when whole extent inspection fails
+  ---
+  duration_ms: 0.50375
+  ...
+# (node:93285) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: legacy defaults, explicit unknown, malformed data and unrelated metadata survive independently
+ok 6 - legacy defaults, explicit unknown, malformed data and unrelated metadata survive independently
+  ---
+  duration_ms: 1.79675
+  ...
+# Subtest: classify before live membership and saved projection while preserving authored bytes
+ok 7 - classify before live membership and saved projection while preserving authored bytes
+  ---
+  duration_ms: 1.328042
+  ...
+# Subtest: semantic extent ignores Segment order and identity but preserves multiplicity
+ok 8 - semantic extent ignores Segment order and identity but preserves multiplicity
+  ---
+  duration_ms: 0.323792
+  ...
+# Subtest: single decision refuses stale substitutions and can reject an unavailable target without Graph
+ok 9 - single decision refuses stale substitutions and can reject an unavailable target without Graph
+  ---
+  duration_ms: 2.66625
+  ...
+# Subtest: a qualification-only delta revisits one header and no wording across unrelated growth
+ok 10 - a qualification-only delta revisits one header and no wording across unrelated growth
+  ---
+  duration_ms: 2.350416
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 926.862792

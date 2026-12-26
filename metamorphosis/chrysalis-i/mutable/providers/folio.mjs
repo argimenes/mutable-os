@@ -13,7 +13,7 @@ const key = 'mutable/folio@1';
 
 /** Lend this instance only the approved publication operations. Grant,
  * Cabinet and live delivery are verified independently of shell visibility. */
-export function folioDefinition(borrow, host, transport) {
+export function folioDefinition(borrow, host, transport, reader) {
   return {key,title:'Folio',async start(ctx,input) {
     const files = borrow(ctx);
     const root = files.current?.id;
@@ -264,7 +264,8 @@ export function folioDefinition(borrow, host, transport) {
         }
         const spatial = spatialPublisher(ctx,active,files.media.registry,current,
           message=>{status.textContent=message;},readSaved);
-        const stop = mountFolioSpread(surface,{tree,lease,spatial,current,text:id=>lease.editor(ref(id)).read(),
+        const stop = mountFolioSpread(surface,{tree,lease,spatial,current,
+          registry:files.media.registry,reader:signal=>reader(ctx,signal),text:id=>lease.editor(ref(id)).read(),
           media(asset,scope) {
             const source = active.savedSource;
             if (scope.aborted || !source || !active.blockBindingScope || !files.isClient(active))

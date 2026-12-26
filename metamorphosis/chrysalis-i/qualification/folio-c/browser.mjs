@@ -49,6 +49,25 @@ if (probability) {
     segments:[{...legacy.segments[0],id:'absent-part'}]});
   initial = JSON.stringify(image);
 }
+const references=process.argv.includes('--references');
+const marco=randomUUID();
+function fixtureReference(value,intervals,meta={}) {
+  return {id:randomUUID(),type:editionProperties.entityReference,value,meta,
+    segments:intervals.map(([start,end])=>({id:randomUUID(),block:block.id,anchor:{kind:'range',start,end}}))};
+}
+const later=fixtureReference(intended,[[48,56]]);
+const alternate=fixtureReference(marco,[[48,56]],{'mutable/epistemic@1':{nomination:'UNDECIDED',certainty:'POSSIBLE'}});
+const split=fixtureReference(missing,[[34,56]]);
+const multiple=fixtureReference(marco,[[9,14],[57,62]]);
+if (references) {
+  image.schema=2;
+  image.standoff.push(legacy,later,alternate,split,multiple);
+  image.standoff.forEach((p,order)=>{
+    Object.assign(p,{order,owner:{kind:'block',block:block.id}});
+    p.segments.forEach((segment,index)=>segment.order=index);
+  });
+  initial=JSON.stringify(image);
+}
 let identity;
 
 /** Copy the approved continuation, extending only the II text. Use the existing Alias fixture
@@ -63,7 +82,7 @@ async function seed() {
     identity = graph.cabinet;
     if (probability) for (const [i,id] of lorenzo.entries())
       graph.write({id,operationId:randomUUID(),expected:null,fields:{name:'Lorenzo '+(i+1),type:'Person'}});
-    for (const [id,name] of [[intended,'Luca Landucci'],[randomUUID(),'Marco Landucci']])
+    for (const [id,name] of [[intended,'Luca Landucci'],[marco,'Marco Landucci']])
       graph.write({id,operationId:randomUUID(),expected:null,fields:{name,type:'Person'}});
   } finally { graph.close(); }
   const db = new Database(path.join(cabinet,'.mutable','mutable.db'));
@@ -99,7 +118,7 @@ async function exerciseFolio(page,url) {
     const snapshot = await marks.evaluateAll(nodes=>nodes.map(n=>[n.textContent,n.dataset.links,n.style.fontStyle]));
     assert.deepEqual(snapshot,count ? [[probability?'Lorenzo':'Landucci',String(count),'italic']] : []);
   };
-  async function invoke() {
+  async function selectContinuation() {
     await frame.evaluate((node,end)=>{
       const walk=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
       const locate=offset=>{
@@ -112,6 +131,9 @@ async function exerciseFolio(page,url) {
       document.getSelection().setBaseAndExtent(...locate(end),...locate(6));
     },reviewed||probability?13:14);
     await app.locator('.folio-cue[data-capture]').waitFor();
+  }
+  async function invoke() {
+    await selectContinuation();
     assert.equal(await command('Scry').count(),1,'stored continuation needs Scry');
     await command('Scry').click();
     await query.waitFor();
@@ -510,6 +532,142 @@ async function exerciseFolio(page,url) {
       override:'six separate Properties, five unchanged undecided, Undo',liveLinkedEntities:[0,1,2],
       rejectReplay:[4,5,4],filters:'live and saved 2 nominated + 2 undecided'};
   }
+  /** One live References journey. Identical words and coincident styling
+   * make lexical lookup, clipped totals and accidental style deletion visible. */
+  async function exerciseReferences() {
+    const drawer=app.locator('.folio-references');
+    const focus=drawer.locator('.folio-focus');
+    const targets=drawer.locator('.folio-targets button');
+    const find=id=>targets.filter({hasText:id});
+    const mode=drawer.getByLabel('Reference qualification');
+    const original=app.locator('[aria-label="Original"] .folio-bar span');
+    const ink=page.locator('article.folio:visible [stroke*="ink-entity"]');
+    const colour=page.locator('article.folio:visible [data-renderer="ink/range-background@1"] path');
+    await ink.first().waitFor({state:'attached'});
+    const before=await ink.count();
+    assert.ok(await drawer.isHidden());
+    await command('References').click();
+    await find(intended).filter({hasText:'Luca Landucci'}).waitFor();
+    await find(marco).filter({hasText:'Marco Landucci'}).waitFor();
+    await find(missing).filter({hasText:'Entity unavailable'}).waitFor();
+    const labels=await targets.allTextContents();
+    assert.equal(labels.length,3);
+    assert.equal(await focus.textContent(),'');
+    await find(marco).filter({hasText:'1 Mention · 1 undecided'}).click();
+    assert.equal(await command('Remove reference').count(),0);
+    await drawer.getByLabel('Reference part').selectOption('1');
+    assert.equal(await command('Remove reference').count(),0);
+    await find(missing).filter({hasText:'1 Mention'}).click();
+    assert.equal(await focus.getByRole('button',{name:/Reveal/}).count(),2);
+    await command('Remove reference').click();
+    await command('Confirm removal').click();
+    await find(missing).waitFor({state:'detached'});
+    await command('Undo').click();
+    await find(missing).waitFor();
+    const locations=[];
+    async function locate(action,number,property) {
+      await command(action).click();
+      await focus.getByText('Showing page '+number).waitFor();
+      assert.ok((await focus.textContent()).includes(property.id));
+      const observation=await app.evaluate(root=>{
+        const ranges=[...CSS.highlights.get('folio-focus')];
+        const range=ranges[0],node=range.startContainer.parentElement.closest('[data-passage]');
+        const box=range.getBoundingClientRect(),desk=node.closest('.folio-desk').getBoundingClientRect();
+        return {owner:root.querySelector('.folio-spread').dataset.owner,frame:node.dataset.frame,
+          block:node.dataset.passage,start:Number(node.dataset.start),text:range.toString(),ranges:ranges.length,
+          width:box.width,height:box.height,visible:box.top<desk.bottom && box.bottom>desk.top};
+      });
+      const page=image.blocks.find(b=>b.data.pages).data.pages[number-1];
+      assert.ok(page.frames.some(f=>f.id===observation.frame));
+      assert.equal(observation.owner,image.owner);
+      assert.equal(observation.block,block.id);
+      assert.equal(observation.text,'Landucci');
+      assert.equal(observation.ranges,1);
+      assert.ok(observation.width>0 && observation.height>0 && observation.visible);
+      assert.equal(await original.innerText(),'1 / 2');
+      locations.push({property:property.id,number,...observation});
+    }
+    await find(intended).filter({hasText:'2 Mentions'}).click();
+    await locate('Reveal · p. 1',1,legacy);
+    await locate('Next',2,later);
+    await locate('Next',1,legacy);
+    await locate('Previous',2,later);
+    await mode.selectOption('UNDECIDED');
+    await find(marco).click();
+    await focus.getByText(/UNDECIDED · POSSIBLE/).waitFor();
+    await locate('Reveal · p. 2',2,alternate);
+    assert.ok(await command('Undo').isDisabled());
+    assert.deepEqual(writes,[]);
+    await mode.selectOption('NOMINATED');
+    await invoke();
+    const disclosure=panel.locator('.scry-references').filter({hasText:'Inspect references'});
+    await disclosure.locator('summary').click();
+    await disclosure.locator('[data-target="'+marco+'"]').getByRole('button',{name:'Nominate',exact:true}).click();
+    await panel.waitFor({state:'detached'});
+    await find(marco).filter({hasText:'2 Mentions · 0 undecided'}).waitFor();
+    await find(intended).click();
+    await locate('Next',2,later);
+    await command('Remove reference').click();
+    await command('Confirm removal').click();
+    await find(intended).filter({hasText:'1 Mention'}).waitFor();
+    await command('Undo').click();
+    await find(intended).filter({hasText:'2 Mentions'}).waitFor();
+    await command('Clear focus').click();
+    await command('Close').click();
+    assert.equal(await page.evaluate(()=>CSS.highlights.get('folio-focus')?.size??0),0);
+    const paint=frame.locator('[data-highlight]');
+    async function highlight(label) {
+      await selectContinuation();
+      await command('Highlight').click();
+      await command(label).click();
+    }
+    await highlight('Apply highlight');
+    await paint.waitFor();
+    assert.equal(await paint.innerText(),'Landucci');
+    assert.equal(await paint.evaluate(node=>node.style.fontStyle),'italic');
+    await highlight('Remove highlight');
+    await paint.waitFor({state:'detached'});
+    await command('Undo').click();
+    await paint.waitFor();
+    assert.equal(await fs.readFile(filename,'utf8'),initial);
+    assert.deepEqual(writes,[]);
+    await command('Save').click();
+    await app.locator('.folio-status').filter({hasText:'Saved '+key}).waitFor();
+    const bytes=await fs.readFile(filename,'utf8'),saved=JSON.parse(bytes);
+    assert.deepEqual(saved.blocks.map(b=>b.data),image.blocks.map(b=>b.data));
+    assert.equal(saved.standoff.length,image.standoff.length+1);
+    for (const property of image.standoff) {
+      const expected=structuredClone(property);
+      if (property===alternate) delete expected.meta['mutable/epistemic@1'].nomination;
+      assert.deepEqual(saved.standoff.find(p=>p.id===property.id),expected);
+    }
+    const mark=saved.standoff.find(p=>p.type==='ink/range-background@1');
+    assert.equal(mark.value,'#ffe69a');
+    assert.equal(mark.segments.length,1);
+    assert.equal(mark.segments[0].block,block.id);
+    assert.deepEqual(mark.segments[0].anchor,{kind:'range',start:48,end:56});
+    const opened=page.waitForResponse(r=>r.url().endsWith('/file') &&
+      r.request().postDataJSON()?.op==='read-document-source' && r.request().postDataJSON().key===key);
+    await command('Edit in Flint').click();
+    await tabs.nth(1).waitFor();
+    const proof=await (await opened).json();
+    assert.equal(proof.bytes,bytes);
+    assert.equal(proof.owner,image.owner);
+    await colour.first().waitFor({state:'attached'});
+    const fresh=await colour.count();
+    await tabs.first().click();
+    await flow.waitFor();
+    assert.equal(await flow.textContent(),originalFlint);
+    await ink.nth(before-1).waitFor({state:'attached'});
+    assert.equal(await ink.count(),before);
+    assert.equal(await colour.count(),0);
+    assert.deepEqual(writes,[key]);
+    assert.ok(!graph.includes('knowledge-write'));
+    assert.deepEqual(errors,[]);
+    return {labels,locations,originalPage:1,qualifiedMentions:[1,2],multiPartRemoval:false,
+      unavailableUndo:split,restored:later,highlight:mark,saved:proof.token,writes,graphWrites:0,
+      earlierFlintInk:before,earlierBackgrounds:0,freshBackgrounds:fresh};
+  }
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#notice').filter({hasText:'Cabinet open'}).waitFor();
   await page.locator('.tree button').filter({hasText:key}).click();
@@ -519,6 +677,7 @@ async function exerciseFolio(page,url) {
   await page.locator('#launcher button').filter({hasText:'Folio'}).click();
   await command('Open Folio Document').click();
   await command(key).click();
+  if (references) return exerciseReferences();
   await command('Next Reconstruction page').click();
   await invoke();
   let probabilityEvidence;
@@ -649,7 +808,7 @@ try {
     browser = await chromium.launch({ channel: 'chrome' });
     const page = await browser.newPage({ viewport: { width: 1510, height: 990 } });
     page.setDefaultTimeout(7000);
-    if (probability) page.on('pageerror',error=>console.error(error.message));
+    if (probability || references) page.on('pageerror',error=>console.error(error.message));
     console.log(JSON.stringify({ chrome: browser.version(), ...await exerciseFolio(page, url) }, null, 2));
   }
 } finally {

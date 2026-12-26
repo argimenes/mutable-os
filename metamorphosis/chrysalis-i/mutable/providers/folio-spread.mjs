@@ -3,6 +3,9 @@
  * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) is a
  * whole or sliced placement. [Scalar gaps](../../../ontology/glossary.md#term-text-gap)
  * are zero based, half-open and local to the current native TextBlock. */
+import { installReferences } from './folio-references.mjs';
+import { installHighlight } from './folio-highlight.mjs';
+import { inkMarks } from '@metamorphosis/chrysalis-i1/ink-repertoire';
 import { isNominated } from '../../media/entity-qualification.mjs';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { entityTypes } from '../../extensions/edition-mentions.mjs';
@@ -272,11 +275,85 @@ export function mountFolioSpread(container,reading,link) {
   // requires both original endpoints in the very same current occurrence.
   const scry = action('Scry',invokeScry);
   scry.disabled = true;
+  let highlight,closeReferences,clearPreview;
+  const annotate=commandKey('annotate');
+  const canEdit=ref=>reading.current() && lease.discover(ref,{query:annotate})
+    .some(entry=>entry.key===annotate && entry.status==='available');
   if (reading.spatial) {
+    highlight=installHighlight(reading,copy.bar,readSelection,canEdit);
+    closeReferences=installReferences(reading,{spread,bar:copy.bar,sheet,canEdit,
+      pieces:referencePieces,preview:previewReferences,reveal:revealReference},life.signal);
     copy.bar.append(scry);
     // Keep the native DOM selection through pointer focus transfer.
     scry.addEventListener('mousedown',event=>event.preventDefault());
     installHistory();
+  }
+
+  // Page numbers are presentation only. Build the frame directory lazily
+  // for this composition and discard it if topology is replaced.
+  let pages;
+  /** Return one entry per positive physical intersection, in cut order. */
+  function referencePieces({block,anchor}) {
+    const placement=book.placements.get(block);
+    if (!placement || coverage.attention || anchor.kind!=='range') return [];
+    if (!pages) {
+      pages=new Map();
+      book.pages.forEach((page,i)=>page.frames.forEach(frame=>pages.set(frame.id,i+1)));
+    }
+    const {frames,preferences}=placement;
+    const cuts=preferences.length?displayCuts(reading.text(block),preferences):
+      [0,lease.editor({owner:book.owner,id:block}).length];
+    const pieces=[];
+    frames.forEach((frame,i)=>{
+      const start=Math.max(anchor.start,cuts[i]),end=Math.min(anchor.end,cuts[i+1]);
+      if (start<end && pages.has(frame.id)) pieces.push({block,frame:frame.id,page:pages.get(frame.id),start,end});
+    });
+    return pieces;
+  }
+  /** Lend only current visible ranges for passive focus. No geometry reads. */
+  function previewReferences(parts) {
+    clearPreview?.();
+    const ranges=[];
+    for (const node of sheet.querySelectorAll('[data-passage]')) {
+      const view=painted.get(node);
+      for (const part of parts) if (part.block===view.block && part.anchor.kind==='range') {
+        const range=mountedRange(node,view,part.anchor);
+        if (range) ranges.push(range);
+      }
+    }
+    const release=highlightFolioRanges('folio-focus',ranges);
+    return clearPreview=()=>{clearPreview=undefined;release?.();};
+  }
+  /** Mount first. Measure the actual clipped native Range in viewport CSS
+   * pixels on the next frame. A replaced slice cannot inherit the request. */
+  function revealReference(piece,current,notice) {
+    clearPreview?.();
+    if (copy.number!==piece.page) turn(copy,piece.page-copy.number);
+    const generation=pageLife.signal;
+    const node=[...sheet.querySelectorAll('[data-passage]')].find(n=>n.dataset.frame===piece.frame);
+    const view=node && painted.get(node);
+    let release;
+    notice.textContent='Locating…';
+    const pending=requestAnimationFrame(()=>{
+      if (!current() || generation.aborted) return;
+      notice.textContent='Location unavailable';
+      if (!node?.isConnected || !sheet.contains(node) || painted.get(node)!==view ||
+          copy.number!==piece.page || view.block!==piece.block || !view.current() ||
+          piece.start<view.origin || piece.end>view.end) return;
+      const range=mountedRange(node,view,piece);
+      if (!range || range.toString()!==view.editor.readRange(piece.start,piece.end)) return;
+      const box=range.getBoundingClientRect(),desk=copy.desk.getBoundingClientRect();
+      if (!box.width || !box.height || !desk.height) return;
+      copy.desk.scrollBy((box.left+box.right-desk.left-desk.right)/2,(box.top+box.bottom-desk.top-desk.bottom)/2);
+      release=highlightFolioRanges('folio-focus',[range]);
+      notice.textContent=release?'Showing page '+piece.page:'Page located · emphasis unavailable';
+    });
+    return clearPreview=()=>{
+      clearPreview=undefined;
+      cancelAnimationFrame(pending);
+      release?.();
+      notice.textContent='';
+    };
   }
 
   /** Deliver one directed range before query focus replaces DOM selection.
@@ -356,6 +433,7 @@ export function mountFolioSpread(container,reading,link) {
   }
 
   function clearSelection() {
+    highlight?.clear();
     scry.disabled = true;
     delete cue.dataset.capture;
     cue.textContent = reading.spatial ? 'Select one passage for Scry or reselect in Flint.' :
@@ -364,14 +442,16 @@ export function mountFolioSpread(container,reading,link) {
   function captureSelection() {
     const selection = document.getSelection();
     if (!selection?.anchorNode || !sheet.contains(selection.anchorNode)) {
-      if (cue.dataset.capture) clearSelection();
+      if (cue.dataset.capture && !highlight?.pending()) clearSelection();
       return;
     }
     const ranges = selectedRanges(sheet,selection,painted);
     if (!ranges.length) return clearSelection();
     cue.dataset.capture = JSON.stringify({owner:book.owner,epoch:lease?.epoch,revision:lease?.revision,
       page:book.pages[copy.number-1].id,ranges});
-    scry.disabled = !reading.spatial || !readSelection(ranges);
+    const captured=readSelection(ranges);
+    highlight?.select(captured);
+    scry.disabled = !reading.spatial || !captured;
     cue.textContent = 'Selected passage · '+selection.toString().slice(0,100) +
       (scry.disabled ? ' · Reselect in Flint to use Scry.' : ' · Scry');
   }
@@ -416,7 +496,9 @@ export function mountFolioSpread(container,reading,link) {
           const header = lease.semantics.segment(mark.segment)?.header;
           return !!header && isNominated(header);
         });
-        const signature = marks.map(m=>[m.type,Math.max(0,m.start-origin),Math.min(end,m.end)-origin].join('/')).join(',');
+        for (const [index,mark] of marks.entries()) if (editor && mark.type===inkMarks.background)
+          marks[index]={...mark,value:lease.semantics.segment(mark.segment)?.header.value};
+        const signature = marks.map(m=>[m.type,m.segment,m.value,Math.max(0,m.start-origin),Math.min(end,m.end)-origin].join('/')).join(',');
         const old = painted.get(node);
         if (!old || text!==old.text || signature!==old.signature) paintReadingMarks(node,text,origin,marks);
         node.dataset.start = String(origin);
@@ -437,6 +519,7 @@ export function mountFolioSpread(container,reading,link) {
       // Visit only mounted slices of this Block and reuse unchanged runs.
       const headersChanged = !!delta.headers?.length;
       if (!textChanged && !headersChanged && !delta.properties.some(c=>isReadingMark((c.after ?? c.before).type))) return;
+      clearPreview?.();
       clearSelection();
       refresh(textChanged,textChanged || headersChanged ? undefined : delta.properties);
     });
@@ -447,6 +530,7 @@ export function mountFolioSpread(container,reading,link) {
    * frames use page-relative insets and vertical gaps, never absolute overlap.
    * The page bottom is a minimum. A missing frame cannot hide other text. */
   function paintReading() {
+    clearPreview?.();
     pageLife?.abort();
     pageLife = new AbortController();
     const {signal} = pageLife;
@@ -505,12 +589,14 @@ export function mountFolioSpread(container,reading,link) {
     scaleReading();
   }
   function reconcileStructure() {
+    closeReferences?.();
     if (life.signal.aborted) return;
     try {
       const current = readFolioComposition(tree);
       if (current.spread !== book.spread || current.reconstruction !== book.reconstruction ||
           current.original !== book.original || current.source.id !== book.source.id)
         throw Error('The mounted composition was replaced');
+      pages=undefined;
       book = current;
       coverage = inspectFrameCoverage(tree,book);
       setLink(linked);

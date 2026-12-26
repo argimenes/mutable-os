@@ -79,7 +79,8 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
       const approvedCaptureEffects = Object.freeze(agentExtensions.flatMap(entry => entry.effect ? [entry.effect] : []));
       return [
         documents,
-        folioDefinition(requireDocumentGateway, shell.host, transport),
+        folioDefinition(requireDocumentGateway, shell.host, transport,
+          (context, signal) => requireKnowledge(context, graphRead, signal)),
         createAgentsGateway(
           agentExtensions.map(extension => extension.provider),
           grant => shell.host.authenticate(grant)?.definition === 'mutable/research-agent@1',

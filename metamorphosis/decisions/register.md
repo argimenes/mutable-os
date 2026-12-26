@@ -1,5 +1,8 @@
 # Architectural decision register
 
+<a id="folio-norms"></a>
+**26 December 2026 · [Human Architect dispositions](../verification/folio-distribution-and-threads-i/commission.smp#Record-Normative-Dispositions).** N1 permits simultaneous independent nominations. N2 keeps certainty independent and queryable locally. N3 assigns adjudication to the Document Editor. N4 requires relevant dependencies as the aim for invalidation. N5 retains Highlight as typographical Ink. N6 removes an assertion on rejection without asserting a negative. See [operational consequences](../semanticon/applications/folio/native-spatial.alg.md#six-dispositions) and DW-074–076. Reaffirm the inward conversion decision below verbatim.
+
 <a id="one-way-legacy-conversion"></a>
 **26 December 2026 · Chrysalis formats.** [Human Architect](../verification/folio-references-i/commission.smp#Record-One-Way-Legacy-Conversion) — “The new version of Mutable (Chrysalis) is not intended to create backwards-compatible artefacts. Rather, older artefacts should be converted to Chrysalis formats.”
 

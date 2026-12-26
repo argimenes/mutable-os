@@ -369,3 +369,36 @@ See [the source inventory](../../../verification/probability-semantics-i/README.
 Scry → current page election → freeze target keys, observation, original passage, suppression and intent → renew eligible members and consent fence → repeat source and whole-extent checks → one independent UNDECIDED Property per elected target. Disclose duplicates before consent. Changing policy or search clears election. Individual results never imply complete coverage.
 
 Inspect → current interval or explicit typed opened-Document demand → deduplicate IDs and filter detached witnesses → explicit per-row changes → bind actual decision list to this reveal and owner revision → resolve only new nominations → recheck each witness including constituent IDs and wording → one native set. Inspection cost follows scope and constituent text. New scope or changed election revokes pending admission. Saved observations remain view-only. Compare an equal-count substitution during suspension. No exclusive group, persistent election or automatic promotion. [Writer timeline](../../editor/standoff/behaviour.alg.md#imp-i-031--one-exact-set-in-one-live-document).
+
+## IMP-I-032 · References I, B1–B3
+
+Refinement under [the commission](../../../verification/folio-references-i/commission.smp#Construct-Folio-References-I). The earlier prohibition on unavailable-target actions yields to explicit native removal under IMP-I-030. A lookup never confers writing authority. No power to redirect saved navigation.
+
+1. Open a demand for the exact stored publication. Reuse the Edition typed membership observer and owned Block directory. Keep a transient qualified key and Property handles, never copies of all wording. Patch affected groups on creation, retirement and changed header. Resolve current local names in bounded pages. Sort by name then qualified key, or Mentions then name and key. Reveal unavailable and alternate information separately. Closing releases readers and subscriptions.
+2. A row focuses current visible pieces without writing. Resolve the chosen target's Properties only on demand. Cycle by Block order, start and authored ID. Choose a Segment explicitly when plural. Derive pieces from current native cuts. Recheck session and identities after page mount before measuring the one actual Range and scrolling its Leaf. Changing page or reflow retires old geometry. No persistent location guesses.
+3. Freeze an exact single-range witness with full wording and qualification. Recheck native authority and all identities on confirmation. Remove only that Property even if Knowledge is unavailable. For Highlight use the existing range-background mark with a visible swatch and exact selection, admitting removal only for an unambiguous whole range. Each is a separate reversible command through this lease. No source-highlight reinterpretation.
+4. Explicit membership demand costs one directory walk and typed inventory. Changes visit affected headers and targets. Navigation reads the requested group and mounted slices. A correct total could mask summed clipping or stale geometry. Discriminate with split frames, separate identical text, multi-part refusal and a qualification-only update before Save.
+
+## Six dispositions
+
+[Authorial source](../../../verification/folio-distribution-and-threads-i/commission.smp#Record-Normative-Dispositions) · [Decisions](../../../decisions/register.md#folio-norms)
+
+~~~algorithmica
+N1 independent Property → zero or more co-nominations per extent
+   preserve duplicate policy separately, no winner or weight sum
+N2 qualify before ranking, paging, counting or projecting
+   NOMINATED + POSSIBLE → ordinary    UNDECIDED + PROBABLE → alternate
+   absent assessment ≠ UNKNOWN. No threshold. Keep local certainty filter.
+N3 Document Editor owns adjudication → spatial Scry invokes current lease
+   read each native Segment once for witness and display
+   show exact address and wording, expand long ranges, distinguish points
+   consent binds identities, never excerpt equality
+N4 relevant dependencies govern validity
+   current conservative electionBasis → retire on any Entity commit
+N5 Apply → default yellow. Remove → actual Ink paint or disclose unavailable
+   exact whole background only. Preserve legacy-source-highlight and typography.
+N6 Reject → remove chosen assertion → reversible absence
+   no negative proposition, inference about prior consideration or audit record
+~~~
+
+Wider inquiry and independent entry await DW-074. Dependency-sensitive preservation awaits DW-075. Scholarly highlighting and negative assertions need distinct dispositions under DW-076. The current yellow and conservative invalidation are materialisation choices.
