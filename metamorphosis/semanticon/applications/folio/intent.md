@@ -2,7 +2,7 @@
 
 [Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) has Human Approval III for direct A1–A4. Investigate a fixed native passage through Linked Text, Name or Alias. Explicitly nominate and confirm the intended existing Entity. The current Document Editor owns the Link. Preserve Flint reselection. [Meaning](native-spatial.proposal.xml), [Algorithmica](native-spatial.alg.md) and [Semantex](presentation.stx) distinguish later work.
 
-[Spatial Scry II](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md) submits frame-bounded adjustment and explicitly checked native occurrences across the working Document. Reviewed Link confirms one exact set at the pinned revision. A count alone carries no authority.
+[Spatial Scry II](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md) covers frame-bounded adjustment and explicitly checked native occurrences across the working Document. Reviewed Link confirms one exact set at the pinned revision. A count alone carries no authority.
 
 **IMP-I-024 · [accepted within Q1](../../../verification/folio-recovery-i/acceptance.md) · [D1–D9 approved with D3 and D6 refinements](../../../verification/folio-recovery-i/approval-ii.smp), A and B constructed.** [Authority](../../../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#Folio-Authorial-Clarifications) · [Decisions](../../../verification/folio-recovery-i/design.md) · [Semantex](presentation.stx) · [Algorithmica](behaviour.alg.md) · [Repertoire](../../../verification/folio-recovery-i/repertoire.md)
 

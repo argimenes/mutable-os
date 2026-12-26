@@ -152,6 +152,7 @@ classify(candidate, target, policy)
   compare qualified target and WHOLE native extent, including every Segment
     for this one-range candidate require a single matching range, same qualified Block and [start,end)
     never compare excerpt, clipped fragment or one Segment inside a larger Property
+  proven different target OR proven different whole extent → disregard even if the other comparison is unknown
   exact match → skip candidate and disclose existing Link
   indeterminate relevant comparison with no proven match → disclose and withhold this candidate
   otherwise → eligible, including intersections and different Entities at equal extent

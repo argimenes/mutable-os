@@ -1,6 +1,6 @@
 # Probability Semantics I · independent design inquiry
 
-[Human commission](../folio-c-native-spatial-semantics/spatial-scry-ii.smp#Design-Probability-Semantics-I) · [DW-073](../../semantica/deferred.md#dw-073-provisional-associations) · **Design disposition requested.** The [earlier collection proposal](../folio-c-native-spatial-semantics/provisional-associations.md) survives verbatim as historical evidence. Its persistent collection and conversion model is superseded. No implementation, migration or experiment.
+[Human commission](../folio-c-native-spatial-semantics/spatial-scry-ii.smp#Design-Probability-Semantics-I) · [DW-073](../../semantica/deferred.md#dw-073-provisional-associations) · **[Human disposition](../folio-c-native-spatial-semantics/spatial-scry-iii.smp#Dispose-Probability-Semantics-I) granted within scope.** NOMINATED is the elected Link, independent of certainty. UNDECIDED alternatives remain separate. Ordinary and legacy Links carry no implied certainty. Revise the same identity, reject by reversible removal even for an unavailable target. Require fresh eligibility for new nomination. Offer revision before intentional duplication. The original options below are historical. Implementation remains separately qualified. The [earlier collection proposal](../folio-c-native-spatial-semantics/provisional-associations.md) survives verbatim as historical evidence. Its persistent collection and conversion model is superseded. No implementation, migration or experiment.
 
 ## What does the scholar mean?
 
@@ -30,7 +30,8 @@ Retain(editor, nativeExtent, electedTargets)
 Derive(editorRevision, filters)
   visit eligible reference headers once by Property identity
   target means Cabinet + namespace + family + Entity ID
-  exact extent compares all ordered qualified Blocks and anchor boundaries
+  exact extent compares the multiset of qualified Blocks and anchor boundaries
+  preserve multiplicity, ignore serialization order per MI-006
   intersection is a separate predicate over actual native placements
   optionally filter by authored judgement, nomination, Block, scope or wording
   present distinct Properties with coverage, including missing or retired referents

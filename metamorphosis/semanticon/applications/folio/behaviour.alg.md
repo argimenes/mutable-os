@@ -2,7 +2,7 @@
 
 **IMP-I-024 · A and B accepted within Q1.** [Settled integration](../../../verification/pivot-iii/closure.md) at `3826dfc1e935c47c8b9bb0caf135391a9b95795c` supplies the existing owners. [Approved amendments](../../../verification/folio-recovery-i/approval-ii.smp) and [host disposition](../../../verification/folio-recovery-i/host.smp) govern the steps below. [Presentation](presentation.stx) · [Q1 and source pins](../../../verification/folio-recovery-i/review.md).
 
-**IMP-I-028 · submitted.** [Adjustment and reviewed Link](native-spatial.alg.md#reviewed-selection) borrow the owned-role walk and exact consent mechanisms. [II timeline and source evidence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md).
+**IMP-I-028 · accepted after target-aware correction.** [Adjustment and reviewed Link](native-spatial.alg.md#reviewed-selection) borrow the owned-role walk and exact consent mechanisms. [II timeline and source evidence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md).
 
 **IMP-I-026 · accepted direct scope.** [Direct A1–A4](native-spatial.alg.md) extend the reading baseline with [private Scry admission](../../../chrysalis-i/mutable/providers/folio-scry.mjs) for a stored reconstruction. [Walkthrough and witness](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md).
 

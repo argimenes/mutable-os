@@ -861,17 +861,21 @@
       <after>Adjust the directed passage in that frame. Explicit Find and checked membership may reach other owned native text. Confirm one reversible set.</after>
       <disposition>Separate authority for reviewed Link. No creation or epistemic qualification.</disposition>
     </delta>
-    <materialisation status="submitted" revision="c4d8a7babf46dd94998cbc772f20a91f5c53b933"><scope>Spatial Scry II adjusted passage, owned Find and one reversible reviewed Link set. Existing Entities only.</scope></materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="Construct-Spatial-Scry-II" commission="Folio-C-Spatial-Scry-II-and-Probability-Semantics-I"/>
+    <materialisation status="accepted" revision="528ea338219789e21d094c53fb0139498c0f0516"><scope>Spatial Scry II adjusted passage, owned Find and one reversible reviewed Link set. Existing Entities only.</scope></materialisation>
+    <schedule priority="unassigned" state="completed" decision="Construct-Spatial-Scry-II" commission="Folio-C-Spatial-Scry-II-and-Probability-Semantics-I"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="f02179411e9f1f48eb0b67d744045c0016f76809" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp" fragment="Construct-Spatial-Scry-II"/>
       <ref role="qualification-authority" revision="f02179411e9f1f48eb0b67d744045c0016f76809" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp" fragment="Qualify-Spatial-Scry-II"/>
     </authority>
     <qualification status="passed">
+      <evidence kind="empirical" revision="b23d8be5364f98eb9a34cd04b0768382cb7c0011" witnessRevision="528ea338219789e21d094c53fb0139498c0f0516" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/target-aware.tap">Five short checks. Target-aware extent uncertainty and existing owner guards. No mounted rerun.</evidence>
       <evidence kind="empirical" revision="6cbda4628678c1d9ed252e9a9d7eae21210fee73" witnessRevision="c4d8a7babf46dd94998cbc772f20a91f5c53b933" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/reviewed-journey.json">Mounted adjustment, off-page Find, equal-count refusal, replay, Save and independent Open.</evidence>
       <evidence kind="empirical" revision="6cbda4628678c1d9ed252e9a9d7eae21210fee73" witnessRevision="c4d8a7babf46dd94998cbc772f20a91f5c53b933" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/reviewed-guards.tap">Four guards covering revision, policy, whole duplicates, coverage, generation, overlap and atomic refusal.</evidence>
       <evidence kind="documentary" revision="6cbda4628678c1d9ed252e9a9d7eae21210fee73" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md">Source correspondence, evidence limits and reproduction.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Accept-Consolidate-Housekeep-Spatial-Scry-II"/>
+      <ref role="approved-review" revision="d0bca24b5df9c47b560196c94fd7cb63768d4e61" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii-return.smp"/>
+    </implementationAcceptance>
   </implementation>
 </implementationRegister>

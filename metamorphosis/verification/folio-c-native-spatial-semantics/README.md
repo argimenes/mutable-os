@@ -1,10 +1,12 @@
 # Folio C · Native Spatial Semantics
 
-[I publication and housekeeping](spatial-scry-i-closure.md) · [IMP-I-028 reviewed Link submission](spatial-scry-ii-review.md) · [Probability Semantics I, design only](../probability-semantics-i/README.md)
+[I publication and housekeeping](spatial-scry-i-closure.md) · [IMP-I-028 reviewed Link evidence](spatial-scry-ii-review.md) · [Probability Semantics I, design only](../probability-semantics-i/README.md)
 
 **IMP-I-026 · [Human Approval III](spatial-scry-ii.smp#Accept-Consolidate-Housekeep-Spatial-Scry-I) for direct A1–A4 only.** [Handback](../document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) · [Consolidated base](https://github.com/argimenes/mutable-os/commit/963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762) · [Original design](https://github.com/argimenes/mutable-os/tree/49d9d6d7b3c4566022eb32aabac62093b7f5c28c/metamorphosis/verification/folio-c-native-spatial-semantics)
 
 [Spatial Scry I review and evidence](spatial-scry-review.md) · [Superseded collection proposal · historical only](provisional-associations.md) · [Reciprocal](spatial-scry-return.smp)
+
+**[Human Approval III for II](spatial-scry-iii.smp#Accept-Consolidate-Housekeep-Spatial-Scry-II).** The independent review was documentary. The [target-aware guard](evidence/target-aware.tap) reproduced the known-other false rejection before correction and passed afterwards. The existing mounted limits stand. No further approval is implied.
 
 **First decision.** Admit one positive selection in one visible native frame, private investigation by Linked Text (default), Name or Alias in the eligible Cabinet or Opened Document scope and direct Link to an existing Entity. Include exact duplicate choice, clipped Entity feedback, editor Undo/Redo and manual Save. This is the smallest end-to-end slice that can demonstrate persistence. Retain explicit Flint reselection if the private path fails admission. The [focused witness](qualification.md) is authorised.
 
@@ -67,7 +69,7 @@ The first slice needs no SQLite, media, schema, host grant, SDK or Core changes.
 
 ## Review judgements
 
-**Normative assumptions.** The private entry and direct Enter gestures are approved. The Architect rejected Name-only search. Reviewed confirmation is submitted under II. The creator route remains later work. Rejecting the private route leaves the existing Flint handoff. A changed checked set invalidates consent even at equal count. Design approval alone cannot widen creator access.
+**Normative assumptions.** The private entry and direct Enter gestures are approved. The Architect rejected Name-only search. Reviewed confirmation is accepted under II. The creator route remains later work. Rejecting the private route leaves the existing Flint handoff. A changed checked set invalidates consent even at equal count. Design approval alone cannot widen creator access.
 
 **Implementer balance.** [A1–A4](../../semanticon/applications/folio/native-spatial.alg.md#a1--capture-before-focus-moves) turn the earlier capture, keyboard, duplicate, acknowledgement and withdrawal prose into ordered decisions. The earlier [overlay](../algorithmica-balance-gate-i/folio-a.alg.md) assumed writer eligibility at investigation and blanket overlap exclusions. Both are superseded here. The decision table explains cost and alternatives. Host API names describe current correspondence only. The outstanding creator admission choice needs human review before construction. The Architectural Assistant independently assesses assumptions and balance for the Human Architect.
 

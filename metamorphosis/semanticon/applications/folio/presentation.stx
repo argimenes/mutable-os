@@ -90,7 +90,7 @@
    </d:surface>
   </d:stage>
   <d:stage id="B2" entry="Import PDF" extension="explicit HTTPS acquisition"/>
-  <d:stage id="C" status="IMP-I-026 accepted, IMP-I-028 adjustment and reviewed Link approved" after="accepted IMP-I-025" scope="stored native reconstruction, read-only original and preview unchanged">
+  <d:stage id="C" status="IMP-I-026 accepted, IMP-I-028 adjustment and reviewed Link accepted" after="accepted IMP-I-025" scope="stored native reconstruction, read-only original and preview unchanged">
    <d:bar order="Scry, Undo, Redo" location="Reconstruction command area following page and zoom" history="designated Document Editor at current client, epoch and revision, disabled without current admission, never intercept input Undo"/>
    <d:surface from="current Folio selection" order="native order, run boundaries preserve one text stream" invalid="withdraw obsolete capture and previews">
     <d:action id="spatial-scry" label="Scry" aliases="Bind entity, Link to Entity…" gate="one positive native interval in one visible occurrence, complete graphemes and admitted investigation" route="one-use scoped offer to restricted Scry presenter, reading eligibility independent of authoring"/>
