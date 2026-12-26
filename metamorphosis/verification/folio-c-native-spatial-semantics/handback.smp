@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Instantiation-II-Closure-and-Folio-C-Amended" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="acceptance-and-design-review"
+ inResponseTo="Document-Instantiation-II-Approval-and-Folio-C-Handback">
+ <!-- Glossary. ../../ontology/glossary.md#concept-working-instance owns one editor lifetime.
+      ../../ontology/glossary.md#concept-window identifies a host presentation container. -->
+ <semanticate:acknowledgement id="Instantiation-II-III" inResponseTo="Document-Instantiation-II-Approval-and-Folio-C-Handback">
+  <semanticate:authority>Human Approval III closes IMP-I-027 within its qualified scope. The same commission separately authorises removal of Flint’s New Window command, documentary consolidation, safe Git cleanup and Folio C design only.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="authority" revision="5147f5458d65e90fe1da59d50f1ae3e6bd001873"/>
+ <semanticate:baseline role="II-tested" revision="667be9011317f2e5b6419acb5a7596809132a377"/>
+ <semanticate:baseline role="II-evidence" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87"/>
+ <semanticate:baseline role="II-approved-review" revision="bd22cccf294fb485ed98641c331a46cbf2fb86d8"/>
+ <semanticate:baseline role="corrected-executable" revision="702f21fd9875c5f3a5c0456344581387ea0a6e4d"/>
+ <semanticate:baseline role="published-integration" branch="semantica-chrysalis" revision="963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762"/>
+ <semanticate:baseline role="unchanged" branch="main" revision="e56b118b4cd74aeba5d781dfe76d833f6dc0eb6d"/>
+ <semanticate:artifact role="focused-presentation" revision="6db0dd96ca53d5bbc1b45f103c73dd2c8325dd05" path="metamorphosis/verification/document-instantiation-ii/evidence/flint-command-removal.json"/>
+ <semanticate:artifact role="acceptance" revision="963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762" path="metamorphosis/verification/document-instantiation-ii/acceptance.md"/>
+ <semanticate:artifact role="cleanup" revision="366f535740682356d7412ddd9adc02ba4b5f479d" path="metamorphosis/verification/folio-c-native-spatial-semantics/git-manifest.md"/>
+ <semanticate:artifact role="amended-design" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/README.md"/>
+ <semanticate:artifact role="qualification-proposal" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/qualification.md"/>
+ <semanticate:record id="Evidence">Preserved original 14 checks and Chrome observations. The corrected bundle lacks occurrence.duplicate. One Chrome check found zero New Window buttons, ordinary Open and two panes in one tab. Type, build and structural checks passed. No wider rerun. Retired only the merged local balance branch. Original design, pending Folio C review, active II specimen and all remote histories preserved.</semanticate:record>
+ <semanticate:record id="Assumptions">One prepared resolver, sole human, last successful explicit installation, conditional integrity and uncertainty safeguards. Conservative Echo withholding accepted only as witnessed. DW-071 and external Echo cloning DW-072 remain deferred. Window creation confers no Application, editor participation, file effect or authority. Lineage implies neither synchronisation nor survival dependency.</semanticate:record>
+ <semanticate:record id="Balance">Policy Before Constraint and the balance gate are consolidated. Shared identity and Application lifecycle Algorithmica distinguish effects and exclusions. Folio native-spatial.alg.md A1–A4 replace ambiguous overlap, keyboard, consent and history prose. Semantex names controls. The ledger retains rationale, alternatives and pending authority. Both AIs report assumptions and balance independently for human disposition. No separate methodology or cloning implementation.</semanticate:record>
+ <semanticate:proposal id="Folio-C-Amended-A" inResponseTo="Document-Instantiation-II-Approval-and-Folio-C-Handback"><![CDATA[
+   visible single frame → pin client, epoch, revision, directed range and generation
+   private investigation → separate edit admission → explicit existing-Entity Link
+   default skip same qualified Entity and entire same extent → intentional override allowed
+   review → preserve original on off-page preview, recheck identities and count
+   one editor action → local Undo/Redo → manual Save → subsequent independent Open
+ ]]></semanticate:proposal>
+ <semanticate:review-request id="IMP-I-026-Amended-II" status="pending">
+  <semanticate:scope>Review A1–A4 on review/folio-c-spatial-scry-amended for Human Approval II. Proposed first slice is Cabinet Name, direct Link and editor feedback. Decide private admission, keyboard and duplication choices. Authorise construction and focused qualification separately. Reviewed Link and spatial creation follow. Creation is required before recovery closure. Inventory, navigation, focus and Highlight precede distribution, gallery, Spotlight and Threads. Gloss awaits ownership and lifetime disposition. No Folio C runtime or qualification performed.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
