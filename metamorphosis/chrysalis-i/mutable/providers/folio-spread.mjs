@@ -372,7 +372,11 @@ export function mountFolioSpread(container,reading,link) {
     if (ranges[0].frame!==view.frame || start>=end) return;
     const forward = selection.anchorNode===range.startContainer && selection.anchorOffset===range.startOffset;
     const page = sheet.dataset.page, signal = pageLife.signal;
-    return {view,node,signal,pane:copy.desk,range:range.cloneRange(),
+    // Only multi-Block reference disclosure asks for this order. The
+    // verified composition already follows logical native child order.
+    let directory;
+    const readingOrder=()=>directory??=new Map([...book.placements.keys()].map((id,i)=>[id,i]));
+    return {view,node,signal,readingOrder,pane:copy.desk,range:range.cloneRange(),
       anchor:forward?start:end,head:forward?end:start,
       // Adjusted source must fit wholly. Other reviewed hits may have
       // several clipped intersections or only an off-page excerpt.

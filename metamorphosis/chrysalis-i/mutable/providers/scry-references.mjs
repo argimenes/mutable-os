@@ -119,7 +119,23 @@ export function mountReferenceInspector(container,source,access,session) {
       group.append(title,el('small','',relation+' · '+group.dataset.property),
         el('p','',row.nomination+' · '+(row.certainty ?? 'unassessed')));
       rows.append(group);
-      if (row.locations) group.append(el('small','',row.locations.join(' · ')));
+      // Each part keeps its own address and complete evidence. Long
+      // excerpts disclose on demand without another editor or Graph read.
+      for (const part of row.locations??[]) {
+        const label=el('small','',part.address);
+        if (!part.wording) label.append(part.point?' · No text at point':' · Wording unavailable');
+        group.append(label);
+        if (!part.wording) continue;
+        const quote=el('q','',part.wording);
+        quote.style.whiteSpace='pre-wrap';
+        if (part.wording.length<=120) group.append(quote);
+        else {
+          const full=el('details');
+          full.append(el('summary','',part.wording.slice(0,120).replace(/[\uD800-\uDBFF]$/,'')+'… Show full text'),quote);
+          group.append(full);
+        }
+      }
+      if (row.readable===false) continue;
       if (saved || !source.canEdit()) continue;
       const decision = el('select');
       decision.setAttribute('aria-label','Set decision');

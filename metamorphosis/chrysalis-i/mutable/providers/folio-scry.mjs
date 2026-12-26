@@ -56,7 +56,7 @@ export function spatialPublisher(ctx,client,registry,active,notify,readSaved) {
       const ref = {owner:lease.owner,id:view.block};
       const annotate = commandKey('annotate');
       const capture = {
-        lease,epoch,revision,block:view.block,passage,
+        lease,epoch,revision,block:view.block,passage,readingOrder:selection.readingOrder,
         // Only the exact synchronous native command suppresses withdrawal.
         // A missing Graph target is irrelevant to native removal.
         installDecision(dispatch,action) {

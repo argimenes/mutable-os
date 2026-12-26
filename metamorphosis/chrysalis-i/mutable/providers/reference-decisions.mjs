@@ -29,9 +29,19 @@ export function observeReference(capture,id,cabinet) {
   const property = lease.semantics.property(id);
   if (!property || property.id!==id || !entityTypes.includes(property.type))
     throw Error('The selected Property changed.');
+  // Lend the same strings used for proof to the live inspector. A failed
+  // read can be disclosed but never establishes exact consent.
+  const locations=[];
+  let readable=true;
   const parts = property.segments.map(({id,block,anchor})=>{
-    const wording = anchor.kind==='range'
-      ? lease.editor({owner:lease.owner,id:block}).readRange(anchor.start,anchor.end) : '';
+    let wording;
+    if (anchor.kind==='range') {
+      try { wording=lease.editor({owner:lease.owner,id:block}).readRange(anchor.start,anchor.end); }
+      catch { readable=false; }
+      if (!wording) readable=false;
+    }
+    const address=block+' · Segment '+id+' '+(anchor.kind==='range'?'['+anchor.start+', '+anchor.end+')':'point '+anchor.at);
+    locations.push({block,address,wording,start:anchor.start??anchor.at,point:anchor.kind==='point'});
     return JSON.stringify([id,block,anchor,wording]);
   }).sort();
   const authored = lease.semantics.authoredId(id);
@@ -39,9 +49,13 @@ export function observeReference(capture,id,cabinet) {
   const witness = JSON.stringify([lease.owner,lease.epoch,lease.revision,block,passage,authored,id,type,owner,value,meta,parts]);
   const whole = sameExtent(property.segments,[{block,anchor:{kind:'range',start:passage.start,end:passage.end}}]);
   const qualified = qualifyEntityReference(value,cabinet);
-  const locations = property.segments.map(({id,block,anchor})=>
-    block+' · Segment '+id+' '+(anchor.kind==='range'?'['+anchor.start+', '+anchor.end+')':'at '+anchor.at));
-  const row = Object.freeze({id,authored,cabinet,whole,locations,target:qualified && Object.freeze({...qualified}),
+  if (locations.length>1) {
+    const order=locations.some(part=>part.block!==locations[0].block)?capture.readingOrder?.():undefined;
+    locations.sort((a,b)=>((order?.get(a.block)??Infinity)-(order?.get(b.block)??Infinity)) ||
+      (a.block===b.block?a.start-b.start:a.block.localeCompare(b.block)));
+  }
+  requireCurrentPassage(capture);
+  const row = Object.freeze({id,authored,cabinet,whole,locations,readable,target:qualified && Object.freeze({...qualified}),
     ...readQualification(property)});
   observations.set(row,{capture,witness,meta});
   return row;
@@ -51,7 +65,7 @@ export function observeReference(capture,id,cabinet) {
 function requireObservation(capture,row,{signal,current}) {
   signal.throwIfAborted();
   const proof = observations.get(row);
-  if (!current() || proof?.capture!==capture || !capture.canEdit() ||
+  if (!row.readable || !current() || proof?.capture!==capture || !capture.canEdit() ||
       observations.get(observeReference(capture,row.id,row.cabinet)).witness!==proof.witness)
     throw Error('The selected assertion or permission changed. Inspect again.');
   return proof;
