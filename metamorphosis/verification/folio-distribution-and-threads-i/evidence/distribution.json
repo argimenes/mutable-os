@@ -1,0 +1,109 @@
+{
+  "chrome": "159.0.8154.113",
+  "ordinary": "Marco Landucci\n1 Mention · 1 undecided\nba1e1970-9b00-48d7-b700-2a508a8fcc2d / 3efefdda-637d-43b6-b71f-66b841880bdc",
+  "split": "a04e526a-cff5-410d-b8c8-a6bd2bad5550",
+  "splitPages": [
+    "Page 1 · 1 Mention",
+    "Page 2 · 1 Mention"
+  ],
+  "multiPages": [
+    "Page 1 · 1 Mention",
+    "Page 2 · 0 Mentions"
+  ],
+  "part": [
+    "colours"
+  ],
+  "nominated": [
+    "Page 1 · 1 Mention",
+    "Page 2 · 1 Mention"
+  ],
+  "undone": [
+    "Page 1 · 1 Mention",
+    "Page 2 · 0 Mentions"
+  ],
+  "point": "incomplete, neither page claimed zero",
+  "locations": [
+    {
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "property": "e25c41dd-ecea-419f-b834-0079d9ac0136",
+      "segment": "3",
+      "frame": "7f0fda2c-76cd-4897-8871-c5a822fb1ca4",
+      "start": "0",
+      "end": "8",
+      "generation": "3",
+      "actualFrame": "7f0fda2c-76cd-4897-8871-c5a822fb1ca4",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "actualOwner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "target": "Luca Landucci2 Mentions · 0 undecidedba1e1970-9b00-48d7-b700-2a508a8fcc2d / ed3c2c4a-5462-419b-9d1f-759ae3a4f06b",
+      "edge": [
+        1024,
+        458.609375
+      ],
+      "tip": [
+        932.953125,
+        468.75
+      ],
+      "rowAtEdge": true,
+      "rangeAtTip": true,
+      "hit": {
+        "frame": "7f0fda2c-76cd-4897-8871-c5a822fb1ca4",
+        "wording": "Landucci",
+        "fragments": [
+          [
+            914.78125,
+            614.84375,
+            968.953125,
+            631.84375
+          ]
+        ]
+      }
+    },
+    {
+      "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "property": "8cbce72c-065f-468e-b25c-84387b33eb82",
+      "segment": "4",
+      "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "start": "48",
+      "end": "56",
+      "generation": "4",
+      "actualFrame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+      "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+      "actualOwner": "e5871f2e-7944-4097-8945-a05451c0c093",
+      "target": "Luca Landucci2 Mentions · 0 undecidedba1e1970-9b00-48d7-b700-2a508a8fcc2d / ed3c2c4a-5462-419b-9d1f-759ae3a4f06b",
+      "edge": [
+        1024,
+        458.609375
+      ],
+      "tip": [
+        653.84375,
+        196.921875
+      ],
+      "rowAtEdge": true,
+      "rangeAtTip": true,
+      "hit": {
+        "frame": "4f0e5caa-3139-4d5c-b700-5b6bfc7a7864",
+        "wording": "Landucci",
+        "fragments": [
+          [
+            635.640625,
+            343.015625,
+            689.84375,
+            360.015625
+          ]
+        ]
+      }
+    }
+  ],
+  "rangeReads": {
+    "off": 0,
+    "beforeZoom": 2,
+    "afterZoom": 3,
+    "additionalOnScroll": 0,
+    "additionalAfterDisable": 0
+  },
+  "originalPage": 1,
+  "history": "empty before nomination and after Undo",
+  "earlierFlint": 12,
+  "writes": [],
+  "graphWrites": 0
+}

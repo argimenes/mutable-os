@@ -165,9 +165,9 @@
     <locator ref="anchor:ink.refresh" annotationLine="91" followingLine="92" />
     <locator ref="anchor:ink.render-authored-reference" annotationLine="103" followingLine="104" />
   </file>
-  <file path="chrysalis-i/extensions/edition-mentions.mjs" baselineBlob="2cc656c2fd12be0ca7db5df65b702347ec852b7d" realisationBlob="f225acc44274ce88e0387f72bf47f77118ea4a0e" executableSourceSha256="66ce0caa351e21f48bf927131c8178996dec90c1cc95a34ea57deb8fa9394ca8">
+  <file path="chrysalis-i/extensions/edition-mentions.mjs" baselineBlob="2cc656c2fd12be0ca7db5df65b702347ec852b7d" realisationBlob="21a8a03085b63a2898f0c9f9c04ba39616fb5f77" executableSourceSha256="62f852973955787dbccecce41e0ef22b4991fe3ba027daeb366ee99e535f207c">
     <locator ref="anchor:mentions.observe-header-membership" annotationLine="66" followingLine="67" />
-    <locator ref="anchor:edition.admit-mention-observer" annotationLine="212" followingLine="213" />
+    <locator ref="anchor:edition.admit-mention-observer" annotationLine="216" followingLine="217" />
   </file>
   <file path="chrysalis-i/extensions/edition-scholarly-inspection.mjs" realisationBlob="75c84bf05557a03f9f8aafd63a78572c53de740d" executableSourceSha256="70f63952d40d10f5e1d7da71a595a9ab33eeabfc4a9fd1cb8a355d12e0dd06ed">
     <locator ref="anchor:edition.inspect-live-header" annotationLine="50" followingLine="51" />
