@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-References-I-and-Probability-Semantics-III-Return"
+ inResponseTo="Folio-References-I-and-Probability-Semantics-III"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="acceptance-and-independent-qualification-review">
+ <!-- Glossary. ../../ontology/glossary.md#term-property denotes one assertion.
+      ../../ontology/glossary.md#term-segment denotes a native constituent.
+      ../../ontology/glossary.md#term-text-gap counts Block-local Unicode scalars, end exclusive. -->
+ <semanticate:artifact role="authority" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp"/>
+ <semanticate:acknowledgement id="A-IMP-I-029" inResponseTo="Folio-References-I-and-Probability-Semantics-III">
+  <semanticate:authority>Human Approval III recorded for Spatial Scry III including original-request recovery. A1–A4 complete within their qualified scopes. No wider Folio closure.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:acknowledgement id="A-IMP-I-030" inResponseTo="Folio-References-I-and-Probability-Semantics-III">
+  <semanticate:authority>Human Approval III recorded for independent Entity qualifications and single decisions. The collection proposal remains superseded. DW-073 retains wider discovery.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="A-common" revision="90c3e5a8404de9e84a885d140b220bed911df29c"/>
+ <semanticate:baseline role="A-spatial-tested" revision="63140271b4b20a70ac51ffef148abdb713dcda9e"/>
+ <semanticate:baseline role="A-spatial-evidence" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e"/>
+ <semanticate:baseline role="A-spatial-review" revision="37bb1069b5ad810ac7805a037bdf3170d96fa092"/>
+ <semanticate:baseline role="A-spatial-return" branch="review/folio-c-spatial-scry-iii" revision="62f859c303cf8f3f6a68742f5237e3cf95b9dad0"/>
+ <semanticate:baseline role="A-probability-tested" revision="6d1e0791dfa4726411347a3086cdc86bde598671"/>
+ <semanticate:baseline role="A-probability-evidence" revision="c513a05fd74c3d81ef486ef5858818c352425f2c"/>
+ <semanticate:baseline role="A-probability-review" branch="review/probability-semantics-ii" revision="5d14bbde34cf3ae292239b677750b15aa3f37151"/>
+ <semanticate:baseline role="A-joint-executable" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7"/>
+ <semanticate:baseline role="A-joint-evidence" revision="d3d854002fcbf211b4eccc47a8e5573c2ca484be"/>
+ <semanticate:baseline role="A-integration" branch="semantica-chrysalis" revision="e4695d2172891b9143d8d1a86d1909734c2168ef"/>
+ <semanticate:baseline role="A-publication" branch="main" revision="e4695d2172891b9143d8d1a86d1909734c2168ef"/>
+ <semanticate:artifact role="A-reconciliation" revision="e4695d2172891b9143d8d1a86d1909734c2168ef" path="metamorphosis/verification/folio-references-i/joint.md"/>
+ <semanticate:artifact role="A-reclamation" revision="64e6472079822687d693ab8116014d84f910a889" path="metamorphosis/verification/folio-references-i/closure.md"/>
+ <semanticate:artifact role="A-conversion" revision="e4695d2172891b9143d8d1a86d1909734c2168ef" path="metamorphosis/decisions/register.md" fragment="one-way-legacy-conversion"/>
+ <semanticate:artifact role="A-native" revision="e4695d2172891b9143d8d1a86d1909734c2168ef" path="metamorphosis/semanticon/persistence/native-save/intent.md"/>
+ <semanticate:artifact role="A-roadmap" revision="e4695d2172891b9143d8d1a86d1909734c2168ef" path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+ <semanticate:record id="A-Joint-Meaning-and-Balance"><![CDATA[
+  Authenticated source → one acquisition, one detached recovery owner
+  Lost result → original operation 86b4d64a-6e77-4718-ad16-ddac2ea0ba83
+    → one canonical b0d93e07-2a1d-487f-968e-a55161d579f3 → fresh Link consent
+  Adjusted native selection → direct / reviewed Link or explicit alternative
+  Qualification before discovery → 5 retained, 0 → 1 → 2 ordinary Lorenzo targets
+  Shared publisher, workstation and witness reconciled across both parents.
+  Twenty guards and two Chrome journeys passed. The Architectural Assistant's
+  earlier independent review concerned source and evidence, without a specimen rerun.
+  Milestones folio-spatial-scry-iii and probability-semantics-ii point to reviewed tips.
+  Merged local review refs retired. Two active authorial-play checkouts preserved.
+  Native Chrysalis output. Explicit supported conversion inward only. Preserve
+  authored identity and originals. Withhold ambiguous conversion. No downgrade.
+  Previously admitted ordinary Links remain nominated with no assessment.
+ ]]></semanticate:record>
+ <semanticate:baseline role="B-tested" revision="b0cd23059bea1958fa10a0378f05f62fc884dc69"/>
+ <semanticate:baseline role="B-evidence" revision="1e0e02c78d9ae25afec72bfaa2669f9f5c869814"/>
+ <semanticate:baseline role="B-review" branch="review/probability-semantics-iii" revision="25d2a9525528f61b332727709df983440c374950"/>
+ <semanticate:artifact role="B-review" revision="25d2a9525528f61b332727709df983440c374950" path="metamorphosis/verification/probability-semantics-iii/README.md"/>
+ <semanticate:artifact role="B-witness" revision="1e0e02c78d9ae25afec72bfaa2669f9f5c869814" path="metamorphosis/verification/probability-semantics-iii/evidence/lorenzo.json"/>
+ <semanticate:record id="B-IMP-I-031-Meaning-and-Balance"><![CDATA[
+  Explicit current-page checks → renew each target under original observation
+    → exact passage and suppression proof → one createAtRange
+  Live interval / whole extent / Document → elected actions and full identity witnesses
+    → renew nominations → recheck every choice → one reviseProperties
+  Scry owns elections, qualifications, duplicates and scoped target admission.
+  Lease detaches, checks owner and epoch. Core validates revision and stages
+  independent marks at one range OR distinct metadata replacements and removals.
+  All affected Blocks admitted → one installation, one history action.
+  Failed preparation may leave allocation gaps. No durable group, Graph or audit effect.
+  Counts alone could hide substitutions. Seventeen guards include changed choices,
+  last-participant denial and replay. Chrome retained five with single Undo and Redo.
+  Explicit duplicate then Undo. Four mixed decisions including unavailable rejection.
+  Document totals 7 → 5 → 7 → 5. Three Saves, 0 → 1 → 2 ordinary Lorenzo sources.
+  Earlier and fresh Flint distinguished. No Graph writes. Names and checks cost
+  sequential current-key reads. No all-results control, cross-editor write, mounted
+  CARDex, broad alternate discovery, large corpus or competing-writer qualification.
+  Disposable local Letter.ink on port 52666. Select Lorenzo on page 2 in Folio.
+ ]]></semanticate:record>
+ <semanticate:review-request id="B-Approval-III" status="pending">
+  <semanticate:scope>Review IMP-I-031 independently and decide Human Approval III for native exact sets and the elected spatial Scry workflow at B-review.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+ <semanticate:baseline role="C-tested" revision="52506e34dca0de84f140afe6b3f6b3d93e372764"/>
+ <semanticate:baseline role="C-evidence" revision="20949f7aa177cb4dafe2950b1793e4927d8f0804"/>
+ <semanticate:baseline role="C-review" branch="review/folio-references-i" revision="89ac7487bb35e432f6b75d6a2fe7cb82f9f93937"/>
+ <semanticate:artifact role="C-review" revision="89ac7487bb35e432f6b75d6a2fe7cb82f9f93937" path="metamorphosis/verification/folio-references-i/README.md"/>
+ <semanticate:artifact role="C-witness" revision="20949f7aa177cb4dafe2950b1793e4927d8f0804" path="metamorphosis/verification/folio-references-i/evidence/references.json"/>
+ <semanticate:record id="C-IMP-I-032-Meaning-and-Balance"><![CDATA[
+  Open → owned text directory and typed Edition demand → qualify before counting
+  Name lookup → current scoped reader, pages of 32. Unknown identity remains explicit.
+  Header changes → patch affected groups. Close → release all demand.
+  Focus → logical order → explicit part → current cuts → mount and recheck
+    → centre the actual Range. No saved navigation redirection.
+  Confirm one whole range → native rejection even without a current Entity.
+  Explicit swatch → Ink background. Temporary focus never authors.
+  Ten guards. One header read at 2 and 200 Properties in the membership guard.
+  Chrome distinguished repeated Landucci across frames, Original fixed at page 1.
+  Split assertion counted once. Multi-part removal withheld. Unsaved nomination
+  changed Marco from one to two Mentions. Undo restored exact single-range identities.
+  Highlight [48,56) survived removal and Undo. One Save. Fresh Flint had the
+  background, earlier Flint had none. No Graph writes. No mounted invalid-data,
+  unavailable-geometry, input-device, platform, scale or zoom matrix.
+  Disposable local Letter.ink on port 52667. Open References and choose Luca.
+ ]]></semanticate:record>
+ <semanticate:review-request id="C-Approval-III" status="pending">
+  <semanticate:scope>Review IMP-I-032 independently and decide Human Approval III for live References, navigation, focused removal and Highlight at C-review.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+ <semanticate:record id="Source-and-Authority-Boundaries"><![CDATA[
+  Both tests start from A-integration. Type, build and structural checks passed.
+  Each review preserves its exact tested Chrysalis tree. Source reconciliation
+  here is implementer review. Independent acceptance remains outstanding.
+  C uses the accepted single-decision contract. B preserves it and adds a separate
+  exact-set path. Both rely on IMP-I-030 classification and changed headers.
+  If authorised later, reconcile the shared browser driver, Folio Algorithmica,
+  presentation, register entries and generated locations explicitly.
+  No combined B/C executable is claimed. Neither increment consolidated.
+  Distribution and Threads follow References. Gloss requires its own decision.
+  Complete Folio and commissioned Probability before Block Repertoire Recovery III,
+  then Morphogenesis. Reuse existing surveys and recovery records. No new mandate.
+ ]]></semanticate:record>
+</semanticate:response>
