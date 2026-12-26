@@ -767,6 +767,7 @@
   </implementation>
   <implementation id="IMP-I-026" readiness="ready-for-construction" acceptedRevision="37e9efe9d69df4a0125eb9396bb98ccb3779330f">
     <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp" fragment="Construct-Spatial-Scry-I"/>
       <ref path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Folio-C-Commission"/>
       <ref path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml" fragment="AccountForHistoricalInstrumentRepertoire"/>
     </governing>
@@ -781,15 +782,17 @@
     <ref role="proposed-presentation" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/semanticon/applications/folio/presentation.stx" fragment="C"/>
     <ref role="proposed-qualification" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/qualification.md"/>
     <ref role="source-correspondence" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+    <ref role="approved-amendment" revision="f67d0a2ba4d6fe6f52f1f29dcd134a19f7d34317" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+    <ref role="reviewed-design" revision="e673de5cfa98e202ed66723465c5301818640cae" path="metamorphosis/verification/folio-c-native-spatial-semantics/handback.smp"/>
     <delta classification="refined">
       <before>F2 resolves a native selection in a known continuation. Current contextual Scry requires source capabilities offered in Flint. A Folio cue grants no operation.</before>
       <after>Recover semantic reading from the reconstruction under existing ownership, range and consent rules. Distinguish authored references, live occurrences, saved coverage and visible connections.</after>
       <disposition>Human Approval II covers private investigation by Linked Text, Name and Alias and direct existing-Entity Link. Review and Entity creation follow separately. Spatial Scry requires creation before completion. Gloss definition ownership remains undecided.</disposition>
     </delta>
-    <materialisation status="not-started">
-      <scope>Folio C documentary recovery. No adopted changes to the executable, contracts, format or storage.</scope>
+    <materialisation status="submitted" revision="2d970e96b075dca1b47896828b43ccdd80cdb39e">
+      <scope>Spatial Scry I direct A1–A4 only. Private capture and three Scry fields, explicit Link and suppression, clipped feedback and editor history. No provisional authoring, reviewed group or creator.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
+    <schedule priority="unassigned" state="scheduled" decision="Construct-Spatial-Scry-I" commission="Folio-C-Spatial-Scry-I"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="37e9efe9d69df4a0125eb9396bb98ccb3779330f" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp" fragment="Construct-Spatial-Scry-I"/>
       <ref role="qualification-authority" revision="37e9efe9d69df4a0125eb9396bb98ccb3779330f" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp" fragment="Bounded-Qualification"/>
@@ -797,7 +800,10 @@
       <ref role="approved-meaning" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Scope"/>
       <ref role="design-only" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Design-Delivery"/>
     </authority>
-    <qualification status="not-run">
+    <qualification status="passed">
+      <evidence kind="empirical" revision="c4651498a326e1bfbc1cf5a91feaf3225b9ff328" witnessRevision="2d970e96b075dca1b47896828b43ccdd80cdb39e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/journey.json">Mounted continuation through manual Save and independent Flint Open.</evidence>
+      <evidence kind="empirical" revision="c4651498a326e1bfbc1cf5a91feaf3225b9ff328" witnessRevision="2d970e96b075dca1b47896828b43ccdd80cdb39e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/guard.tap">Focused admission and duplicate classification.</evidence>
+      <evidence kind="documentary" revision="c4651498a326e1bfbc1cf5a91feaf3225b9ff328" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-review.md">Timeline, delta review, limits and reproducible baseline.</evidence>
       <evidence kind="documentary" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.xml">Historical observations and linked source evidence establish the recovery basis only. No product claim follows from the interactive example.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>

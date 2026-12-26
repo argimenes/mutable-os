@@ -1,6 +1,6 @@
 # Folio · comparing a source with an editable publication
 
-[C · Native Spatial Semantics](../../../verification/folio-c-native-spatial-semantics/README.md) is a proposal for Human Approval II. [Candidate meaning](native-spatial.proposal.xml), [Algorithmica](native-spatial.alg.md) and stage C of the Semantex describe options. The approved F2 selection still hands editing to Flint for reselection.
+[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) submits direct A1–A4 for Human Approval III. Investigate a fixed native passage through Linked Text, Name or Alias. Explicitly nominate and confirm the intended existing Entity. The current Document Editor owns the Link. Preserve Flint reselection. [Meaning](native-spatial.proposal.xml), [Algorithmica](native-spatial.alg.md) and [Semantex](presentation.stx) distinguish later work.
 
 **IMP-I-024 · [accepted within Q1](../../../verification/folio-recovery-i/acceptance.md) · [D1–D9 approved with D3 and D6 refinements](../../../verification/folio-recovery-i/approval-ii.smp), A and B constructed.** [Authority](../../../verification/pivot-iii/approval-iii-and-folio-recovery-i.smp#Folio-Authorial-Clarifications) · [Decisions](../../../verification/folio-recovery-i/design.md) · [Semantex](presentation.stx) · [Algorithmica](behaviour.alg.md) · [Repertoire](../../../verification/folio-recovery-i/repertoire.md)
 

@@ -4,7 +4,7 @@
      ../../../ontology/glossary.md#term-thread displays a relation during a mount.
      ../../../ontology/glossary.md#term-text-gap is a native Block-local scalar boundary. -->
 <d:application xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:folio"
- id="Folio" lifetime="ApplicationInstance" status="A/B and F1/prepared F2 accepted within respective Q1 evidence" registration="mutable/folio@1">
+ id="Folio" lifetime="ApplicationInstance" status="A/B and F1/prepared F2 accepted within respective Q1 evidence, C direct Link submitted" registration="mutable/folio@1">
  <stx:declarations>
   <d:source role="approved requirements" href="intent.md"/>
   <d:source role="approved choices and staged work" href="../../../verification/folio-recovery-i/design.md"/>
@@ -26,7 +26,7 @@
   <d:source role="current evidence" href="../../../verification/folio-spatial-fidelity-i/review.md"/>
   <d:source role="historical observations only" href="../../../verification/folio-spatial-fidelity-i/history.xml"/>
   <d:source role="fidelity illustration only" href="../../../verification/folio-spatial-fidelity-i/comparison.svg"/>
-  <d:source role="proposed C assertions" href="native-spatial.proposal.xml"/>
+  <d:source role="C approved direct slice and later proposals" href="native-spatial.proposal.xml"/>
   <d:source role="proposed C caller" href="native-spatial.alg.md"/>
   <d:source role="C review illustration only" href="../../../verification/folio-c-native-spatial-semantics/illustration.html"/>
   <d:projection name="publication" from="one eligible Cabinet Document owner, epoch, revision, Spread and distinct Leaf identities" authority="Resource client"/>
@@ -102,7 +102,7 @@
     <d:projection name="Selected Text" from="fixed original native passage" later="adjustment and following controls" persistence="until withdrawal" laterControls="Expand, Compress, Move start left, Move start right, Boundary unit, Reset" units="Word or Character, Character initially, complete graphemes only" limit="stay inside current slice"/>
     <d:bar order="Find Entity, Scope, Field, Match, Sort, Order, Commands" defaults="Cabinet, Linked Text, Contains, By name, Ascending" scope="Cabinet or Opened Document" fields="Name, Alias, Linked Text" fallback="explain missing saved Linked Text capability, offer Name" input="query edits preserve captured passage, Reset follows selection"/>
     <d:surface from="current search observation" row="bold name, optional description and distinct wording" states="Loading, No matching Entities, partial coverage, Search unavailable, Retry search" paging="Previous page, Next page" select="nominate only" confirm="Link or guarded direct double-click on the same observed result" command="Enter nominates an unselected row only. With a current nominee, query or nominated-row Enter confirms eligible direct Link. Command pad Enter requires designated Link. In review use only the focused count action. Ignore repeats and composition."/>
-    <d:checkbox label="Do not duplicate Links" initial="checked per invocation" scope="direct and reviewed Link" change="retire consent, reclassify, explain exclusions and show exact checked count, require fresh confirmation" off="allow intentional duplicates under native admission"/>
+    <d:checkbox label="Do not duplicate Links" initial="checked per invocation" scope="direct Link" laterScope="reviewed Link" change="retire consent, reclassify, explain exclusions and show exact checked count, require fresh confirmation" off="allow intentional duplicates under native admission"/>
     <d:action label="Link" gate="direct mode, exact current nominee and source, separate edit admission, eligible extent" effect="one native Entity reference or explained refusal"/>
     <d:action label="Details" effect="inspect nominee without mutation"/>
     <d:action stage="later reviewed Link" label="Review other mentions" gate="eligible captured text and local target" effect="freeze adjusted quote, pin original in view, open review pane beside results"/>

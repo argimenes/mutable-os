@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-C-Spatial-Scry-I-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="qualification-and-design-review"
+ inResponseTo="Folio-C-Spatial-Scry-I">
+ <!-- Glossary. ../../ontology/glossary.md#term-segment identifies one native extent.
+      ../../ontology/glossary.md#concept-entity distinguishes the referent from its Mention. -->
+ <semanticate:acknowledgement id="IMP-I-026-Direct" inResponseTo="Folio-C-Spatial-Scry-I">
+  <semanticate:authority>Human Approval II and focused qualification cover direct A1–A4 with Linked Text, Name and Alias. The separate candidate design has documentary authority only.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="integration" revision="963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762"/>
+ <semanticate:baseline role="reviewed-design" revision="e673de5cfa98e202ed66723465c5301818640cae"/>
+ <semanticate:baseline role="authority" revision="37e9efe9d69df4a0125eb9396bb98ccb3779330f"/>
+ <semanticate:baseline role="amended-semantica-and-witnesses" revision="f67d0a2ba4d6fe6f52f1f29dcd134a19f7d34317"/>
+ <semanticate:baseline role="tested-executable" branch="review/folio-c-spatial-scry-amended" revision="2d970e96b075dca1b47896828b43ccdd80cdb39e"/>
+ <semanticate:artifact role="evidence-and-correspondence" revision="c4651498a326e1bfbc1cf5a91feaf3225b9ff328" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-review.md"/>
+ <semanticate:artifact role="design-only" revision="c4651498a326e1bfbc1cf5a91feaf3225b9ff328" path="metamorphosis/verification/folio-c-native-spatial-semantics/provisional-associations.md"/>
+ <semanticate:record id="Witness"><![CDATA[
+  Chrome · second Landucci, directed T 56 → 48
+  Name × 2 → no nomination → Alias diarist → Enter nominates Luca → query Enter links
+  live Linked Text → exact skip → explicit override → Undo, Redo, Undo
+  one manual Save → new Flint receives p2 / s2 / qualified Luca / T [48,56)
+  earlier Flint and first spelling unchanged, emphasis preserved, no Graph write
+ ]]></semanticate:record>
+ <semanticate:record id="Limits">One mounted journey and one controlled admission guard. Source revision, independent sibling, denied edit, overlap, multi-Segment, different and indeterminate target cases are guard evidence. No wider Scry, discovery convergence, import or provisional qualification. Type, build and Semantica checks passed. Disposable local play via qualification/folio-c/browser.mjs --play. The private URL is delivered locally.</semanticate:record>
+ <semanticate:record id="Implementer-Normative-Assumptions">Direct nomination is transient. Confirmation is conditional on a living source and eligible target. One frame bounds the gesture only. Duplicate suppression is invocation policy. Existing Flint review, Graph grants, manual storage and independent history remain intact. For provisional work only an explicit association would retain possibilities. Saving would preserve uncertainty. Producer access and candidate membership imply neither write permission nor definitive evidence. DW-071 stands.</semanticate:record>
+ <semanticate:record id="Implementer-Algorithmica-Balance">Folio native-spatial.alg.md and the shared Scry policy express capture, inquiry, consent, refusal and replay. Semantex separates available and later controls. The provisional proposal uses one conceptual transition set for association, review, adjudication and persistence. Authority, alternatives and unresolved choices remain prose. No provisional API or type introduced.</semanticate:record>
+ <semanticate:review-request id="Spatial-Scry-I-III" status="pending">
+  <semanticate:scope>Human Approval III for direct Spatial Scry I only. Next consider passage adjustment and reviewed Link. Spatial creation still requires explicit creator admission and original-request recovery for uncertain outcomes before closure. No consolidation.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+ <semanticate:review-request id="Provisional-Design" status="pending">
+  <semanticate:scope>Separately decide snapshot and provenance, identity and atomic settlement, rejection and audit, refresh and narrowing, and exact selected-set bulk consent. DW-073 remains open.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>

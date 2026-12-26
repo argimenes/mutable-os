@@ -2,13 +2,15 @@
 
 **[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. Later operations remain proposals.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
 
+[Submitted timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) distinguish direct operations from deferred review and creation.
+
 ## A · Link the text the reader actually selected
 
 **Current boundary.** [Folio open](../../../chrysalis-i/mutable/providers/folio.mjs#L226-L255) obtains a Cabinet client and lease after proof, with a distinct read-only preview path. [F2](../../../chrysalis-i/mutable/providers/folio-spread.mjs) maps a single DOM selection through a current occurrence and exposes a cue. That JSON is feedback. It lacks a revocable command, original direction and a grant. Preserve the actual occurrence privately. Never grant through a DOM attribute.
 
 [Flint](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L148-L271) has a TextSurface, context host, Edition walk and inspection. [Contextual Scry](../../../chrysalis-i/mutable/providers/scry-context.mts#L51-L166) needs both a single-use source offer and editionPorts.passages. [Desktop admission](../../../chrysalis-i/desktop/host.mts#L290-L300) tests availability first. Folio publishes neither. [PassageCapture](../../../chrysalis-i/extensions/edition-ports.mts#L134-L204) also requires find, label, preview and restore. The [Scry source](../../../chrysalis-i/mutable/providers/scry-source.mts#L70-L97) and [window placement](../../../chrysalis-i/mutable/providers/scry-window.mts#L79-L190) depend on [PresentationInspection](../../../chrysalis-i/html/text-view.ts#L41-L75). A plain reading DIV has no such implementation.
 
-**Proposed narrow adaptation.** Keep existing Flint admission intact. Compose a private, nonpersistent contextual Scry entry for Folio with a dedicated scoped selection capability through existing Desktop publication and source lifetime mechanisms. Require the actual Folio publisher, active bound client, live application instance and a one-use offer from this selection. Consume it once with sourceId and abort on loss of either participant. Share the [workstation](../../../chrysalis-i/mutable/providers/scry-workstation.mts), input, queries, confirmation and review logic. Factor only the private source placement and enabled actions from the existing host-specific shape. The Folio presenter supplies clipped selection rectangles, focus handback and a docked narrow fallback. No fabricated TextSurface, global loosening of requires, generic passage publication, duplicated search or hidden Flint mount.
+**Approved narrow adaptation.** Keep existing Flint admission intact. Compose a private, nonpersistent contextual Scry entry for Folio with a dedicated scoped selection capability through existing Desktop publication and source lifetime mechanisms. Require the actual Folio publisher, active bound client, live application instance and a one-use offer from this selection. Consume it once with sourceId and abort on loss of either participant. Share the [workstation](../../../chrysalis-i/mutable/providers/scry-workstation.mts), input, queries, confirmation and review logic. Factor only the private source placement and enabled actions from the existing host-specific shape. The Folio presenter supplies clipped selection rectangles, focus handback and a docked narrow fallback. No fabricated TextSurface, global loosening of requires, generic passage publication, duplicated search or hidden Flint mount.
 
 The [handback](../../../verification/document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) revises the [balance overlay](../../../verification/algorithmica-balance-gate-i/folio-a.alg.md). Use A1, A2, direct A3 with all existing fields and A4. Adjustment and review follow separately. [Composition](../../../chrysalis-i/mutable/app.mjs#L87-L99) currently authorises only contextual Scry for Entity creation. No expansion follows from investigation.
 
@@ -50,7 +52,7 @@ on explicit Scry invocation with unchanged Capture
 
 ## A2 · Consume once and withdraw
 
-[Desktop admission](../../../chrysalis-i/desktop/host.mts#L288-L300) checks required publications. [Contextual Scry](../../../chrysalis-i/mutable/providers/scry-context.mts#L51-L100) already consumes an offer but requires Edition passages. The private publisher and presenter below are proposed adaptations. A cue, source ID or typed address alone cannot supply them.
+[Desktop admission](../../../chrysalis-i/desktop/host.mts#L288-L300) checks required publications. [Contextual Scry](../../../chrysalis-i/mutable/providers/scry-context.mts#L51-L100) already consumes an offer but requires Edition passages. The private publisher and presenter below are local adaptations for direct Link. A cue, source ID or typed address alone cannot supply them.
 
 ~~~algorithmica
 on invoking Scry with an eligible current selection
@@ -58,7 +60,7 @@ on invoking Scry with an eligible current selection
   launch a private nonpersistent presenter requiring that port, sourceId = Folio instance
   on failed launch revoke only this offer and return focus
 operation takeSpatialOffer(invocation, offer): restricted session | Refusal
-  require proposed Desktop admission for actual live Folio publisher and receiving instance
+  require Desktop admission for actual live Folio publisher and receiving instance
   require invocation.sourceId == issuing instance and offer belongs to that publisher
   require offer unused and capture current
   consume once before lending access                  // no asynchronous gap or reuse
@@ -91,7 +93,7 @@ on Escape or Cancel
 
 The [source port](../../../chrysalis-i/mutable/providers/scry-source.mts#L70-L97) also needs live demand, preview, review and restoration. The [Graph reader](../../../chrysalis-i/mutable/graph-gateway.mjs#L198-L205) supplies none of those. In the existing-Entity slice keep the [creator restrictions](../../../chrysalis-i/mutable/app.mjs#L87-L99) and exclude creation, completion and replacement on every input route.
 
-**Proposed binding.** The [Folio owner](../../../chrysalis-i/mutable/providers/folio.mjs#L211-L255) installs the private selection publication only on a verified stored mount. The selection offer lives inside that publication until consumed or withdrawn. The [spread presenter](../../../chrysalis-i/mutable/providers/folio-spread.mjs) owns clipping, selection and release. The private contextual presenter borrows a scoped reader and supplies the workstation with source-specific positioning, focus return and the restricted actions. Before releasing the spread or client, withdraw that generation and abort its consumers. A late completion cannot displace a new publication. When no safe preview path exists, preserve the quote and explain the limitation. No public SDK, generic Edition or Core change is proposed.
+**Direct binding.** The [Folio owner](../../../chrysalis-i/mutable/providers/folio.mjs#L211-L255) installs the private selection publication only on a verified stored mount. The selection offer lives inside that publication until consumed or withdrawn. The [spread presenter](../../../chrysalis-i/mutable/providers/folio-spread.mjs) owns clipping, selection and release. The private contextual presenter borrows a scoped reader and supplies the workstation with source-specific positioning, focus return and the restricted actions. Before releasing the spread or client, withdraw that generation and abort its consumers. A late completion cannot displace a new publication. When no safe preview path exists, preserve the quote and explain the limitation. No public SDK, generic Edition or Core change is proposed.
 
 ## A3 · Separate the lifetimes
 
@@ -123,7 +125,7 @@ on eligible row nomination
   if qualified nominee changes or disappears then clear review checks and reclassify
 ~~~
 
-[Search](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L442-L524) can reuse live membership across requests. A nomination cannot outlive its supporting observation. [Double-click](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L618-L641) requires the same mounted row, record, click intent, qualified nominee and enabled action. In review it can only nominate. Proposed keyboard routing follows [the actual commands](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L1149-L1176).
+[Search](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L442-L524) can reuse live membership across requests. A nomination cannot outlive its supporting observation. [Double-click](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L618-L641) requires the same mounted row, record, click intent, qualified nominee and enabled action. In review it can only nominate. Direct keyboard routing follows [the actual commands](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L1149-L1176).
 
 ~~~algorithmica
 IME composition or repeating confirmation → no command
@@ -139,7 +141,7 @@ no enabled action → no implicit creation or replacement
 
 ### Duplicate choice shared with Scry
 
-Apply the [operation policy](../../instruments/entity-linking/behaviour.alg.md#shared-duplicate-policy--documentary-handback-only) to direct and reviewed Link. Preserve [Standoff plurality](../../../chrysalis-i/core/standoff.ts#L581-L598). A checkbox governs this invocation. No schema or native uniqueness rule follows.
+Apply the [operation policy](../../instruments/entity-linking/behaviour.alg.md#shared-duplicate-policy) to direct and reviewed Link. Preserve [Standoff plurality](../../../chrysalis-i/core/standoff.ts#L581-L598). A checkbox governs this invocation. No schema or native uniqueness rule follows.
 
 ~~~algorithmica
 on invocation → Do not duplicate Links := checked
@@ -239,7 +241,7 @@ synchronous admission under current owner, expected revision and combined lifeti
   on success invalidate old capture, announce count, release interaction, hand back focus
 ~~~
 
-[Scry authoring](../../instruments/entity-linking/behaviour.alg.md#shared-duplicate-policy--documentary-handback-only) owns the proposed duplicate choice. [writeInkRange](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L38-L46) does not supply it. [Flint's batch call and own-write guard](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L220-L266), [lease admission](../../../chrysalis-i/application/lease.mts#L253-L266) and [SDK contract](../../../chrysalis-i/sdk/standoff.ts#L208-L217) support one action with independent Properties. Validate touched Blocks only at commit. No second Document search.
+[Scry authoring](../../instruments/entity-linking/behaviour.alg.md#shared-duplicate-policy) owns the duplicate choice applied here. [writeInkRange](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L38-L46) does not supply it. [Flint's batch call and own-write guard](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L220-L266), [lease admission](../../../chrysalis-i/application/lease.mts#L253-L266) and [SDK contract](../../../chrysalis-i/sdk/standoff.ts#L208-L217) support one action with independent Properties. Validate touched Blocks only at commit. No second Document search.
 
 ## A4 · Follow the owner
 

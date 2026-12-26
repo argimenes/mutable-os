@@ -2,11 +2,13 @@
 
 **IMP-I-026 · [Human Approval II](spatial-scry-i.smp) for direct A1–A4 only.** [Handback](../document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) · [Consolidated base](https://github.com/argimenes/mutable-os/commit/963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762) · [Original design](https://github.com/argimenes/mutable-os/tree/49d9d6d7b3c4566022eb32aabac62093b7f5c28c/metamorphosis/verification/folio-c-native-spatial-semantics)
 
+[Spatial Scry I review and evidence](spatial-scry-review.md) · [Provisional Entity Associations for separate disposition](provisional-associations.md) · [Reciprocal](spatial-scry-return.smp)
+
 **First decision.** Admit one positive selection in one visible native frame, private investigation by Linked Text (default), Name or Alias in the eligible Cabinet or Opened Document scope and direct Link to an existing Entity. Include exact duplicate choice, clipped Entity feedback, editor Undo/Redo and manual Save. This is the smallest end-to-end slice that can demonstrate persistence. Retain explicit Flint reselection if the private path fails admission. The [focused witness](qualification.md) is authorised.
 
 **Completion sequence.** Follow with passage adjustment and reviewed Link. Recover spatial Entity creation and its own recovery before closing spatial Scry. Then B inventory, navigation, focus and Highlight, C distribution, gallery, Spotlight and Threads. D Gloss awaits a separate definition ownership and lifetime decision.
 
-**Prior record.** [Accepted Fidelity and reclamation](closure.md) · [Commission](../folio-spatial-fidelity-i/approval-iii-and-folio-c.smp#Folio-C-Commission) · [Decision illustration](illustration.html) · [One proposed witness](qualification.md) · [original exchange](return.smp)
+**Prior record.** [Accepted Fidelity and reclamation](closure.md) · [Commission](../folio-spatial-fidelity-i/approval-iii-and-folio-c.smp#Folio-C-Commission) · [Decision illustration](illustration.html) · [Focused witness](qualification.md) · [original exchange](return.smp)
 
 | Reading path | Semantica | Algorithmica | Presentation |
 | --- | --- | --- | --- |
@@ -16,15 +18,15 @@
 
 ## Interpretation and evidence
 
-**Authorised.** Recover how readers selected, linked, revisited and interpreted native passages. Propose the smallest route from Folio's spatial reading to those operations for review. Keep the two entry points, visible paired Leaves, independent navigation, F2 identity and clipping, one writer per working instance, manual Save and the separate meaning of authored work. FR1–FR9, D1–D9 as refined, SF1–SF4, P1–P5 and PR1–PR3 stand. The [commission](../folio-spatial-fidelity-i/approval-iii-and-folio-c.smp#Scope) authorises design only.
+**Original design authority.** Recover how readers selected, linked, revisited and interpreted native passages. Propose the smallest route from Folio's spatial reading to those operations for review. Keep the two entry points, visible paired Leaves, independent navigation, F2 identity and clipping, one writer per working instance, manual Save and the separate meaning of authored work. FR1–FR9, D1–D9 as refined, SF1–SF4, P1–P5 and PR1–PR3 stand. The [commission](../folio-spatial-fidelity-i/approval-iii-and-folio-c.smp#Scope) authorises design only.
 
-**Established.** F2 proved where a selection lies in a prepared continuation. [Scry IV](../scry-phase-iv-reviewed-mentions/acceptance.md) independently proved reviewed linking from Flint. [Desktop admission](../../chrysalis-i/desktop/host.mts#L290-L300) requires a source publication missing from Folio. A detached address cannot supply it. Two identical names on different pages survive a query change, but only one was selected. Treating a name as an address would bind the wrong passage. Treating a frame count as a Mention count would inflate the inventory when one Segment crosses a cut.
+**Established at baseline.** F2 proved where a selection lies in a prepared continuation. [Scry IV](../scry-phase-iv-reviewed-mentions/acceptance.md) independently proved reviewed linking from Flint. [Desktop admission](../../chrysalis-i/desktop/host.mts#L290-L300) requires a source publication missing from Folio. A detached address cannot supply it. Two identical names on different pages survive a query change, but only one was selected. Treating a name as an address would bind the wrong passage. Treating a frame count as a Mention count would inflate the inventory when one Segment crosses a cut.
 
-**Inference for decision.** Preserve the original selection as evidence, borrow Scry's interaction and keep the authority to write inside the current Document client. Reuse an existing Semantic Property for the Entity reference. A private selection offer and a presentation adapter are proposed, not established permissions. The same approach does not imply a Gloss type, a Pivot offer or a physical-page annotation model. The historical and modern paths share intervals while differing in identity, authority and lifetime.
+**Design rationale at baseline.** Preserve the original selection as evidence, borrow Scry's interaction and keep the authority to write inside the current Document client. Reuse an existing Semantic Property for the Entity reference. A private selection offer and a presentation adapter are proposed, not established permissions. The same approach does not imply a Gloss type, a Pivot offer or a physical-page annotation model. The historical and modern paths share intervals while differing in identity, authority and lifetime.
 
-## Decisions requested
+## Staged decisions
 
-Review A1–A4 as a staged design. Separate the first direct action from later reviewed selection and creation. B can then use the authored results. C needs B's stable focus and visible endpoints. D has an independent semantic dependency. The decision IDs below are local to Folio C. In particular B2 here means reference navigation. Recovery B2 still means acquisition. They do not reopen Recovery A/B or confer a construction schedule. Approve, amend or stage each choice explicitly.
+Direct A1–A4 are submitted. Separate the first direct action from later reviewed selection and creation. B can then use the authored results. C needs B's stable focus and visible endpoints. D has an independent semantic dependency. The decision IDs below are local to Folio C. In particular B2 here means reference navigation. Recovery B2 still means acquisition. They do not reopen Recovery A/B or confer a construction schedule. Approve, amend or stage each choice explicitly.
 
 | ID | Proposed disposition | Alternative and consequence |
 | --- | --- | --- |

@@ -300,9 +300,12 @@ Follow the [approved caller timeline](../../../verification/scry-phase-iv-review
 
 Scry retains compact keys across pages, with 20 additional rows per page and no fixed result ceiling. Confirmation checks the chosen Entity and current observation through confirmScryMention, then Flint checks selected ranges by Block. The leased createRangeProperties guards one prepared semantic plan, all participant grants and request lifetime. Handle order conveys placement correspondence only. The writer has no nominee or search policy.
 
-## Shared duplicate policy · documentary handback only
+<a id="shared-duplicate-policy--documentary-handback-only"></a>
+## Shared duplicate policy
 
-[Human direction](../../../verification/document-instantiation-ii/commission.smp#Folio-Handback) refines future Scry authoring. Current reviewed Link exclusions above remain an implementation observation. This policy imposes no model uniqueness constraint.
+[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) implements this policy for direct Folio Link in [requireDirectLink](../../../chrysalis-i/mutable/providers/folio-link.mjs). Flint reviewed exclusions remain unchanged. The shared workstation exposes the choice for this spatial entry only.
+
+[Human direction](../../../verification/document-instantiation-ii/commission.smp#Folio-Handback) governs this staged Scry authoring policy. Current reviewed Link exclusions above remain an implementation observation. This policy imposes no model uniqueness constraint.
 
 ~~~algorithmica
 on direct or reviewed Link in the designated editor
