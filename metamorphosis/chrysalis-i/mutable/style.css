@@ -1437,3 +1437,21 @@ footer {
 .scry-references p { margin: 3px 0; }
 .scry-references :is(select,button) { padding: 3px; max-width: 100%; font-size: 12px; }
 .scry-references label { display: block; }
+
+/* Live Folio demand shares the available width with both independent Leaves. */
+.folio-spread.has-references { grid-template-columns:repeat(2,minmax(0,1fr)) 288px; }
+.folio-spread.has-references.folded { grid-template-columns:auto minmax(0,1fr) 288px; }
+.folio-references { overflow:auto; overflow-wrap:anywhere; padding:14px; background:#faf7ee; font:14px/1.4 system-ui; }
+.folio-references h3 { display:inline-block; margin:0 18px 10px 0; font:22px Georgia,serif; }
+.folio-references input { display:block; width:100%; padding:7px; margin-bottom:6px; box-sizing:border-box; }
+.folio-references small,.folio-references strong,.folio-focus q { display:block; margin-block:5px; }
+.folio-references button,.folio-references select { margin:2px; }
+.folio-targets button { width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; }
+.folio-focus:not(:empty) { padding:10px; background:#e4edde; margin-block:10px; }
+.folio-highlight:not(:empty) { flex-basis:100%; max-height:90px; overflow:auto; overflow-wrap:anywhere; }
+.folio-entity[data-segments] { cursor:pointer; }
+.folio-paper ::highlight(folio-focus) { background-color:#b7daf7; color:#11283b; }
+@container (max-width:900px) {
+  .folio-spread.has-references,.folio-spread.has-references.folded { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr) 32%; }
+  .folio-spread.has-references.folded { grid-template-rows:auto minmax(0,1fr) 32%; }
+}
