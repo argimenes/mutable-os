@@ -789,10 +789,10 @@
       <after>Recover semantic reading from the reconstruction under existing ownership, range and consent rules. Distinguish authored references, live occurrences, saved coverage and visible connections.</after>
       <disposition>Human Approval II covers private investigation by Linked Text, Name and Alias and direct existing-Entity Link. Review and Entity creation follow separately. Spatial Scry requires creation before completion. Gloss definition ownership remains undecided.</disposition>
     </delta>
-    <materialisation status="submitted" revision="2d970e96b075dca1b47896828b43ccdd80cdb39e">
+    <materialisation status="accepted" revision="2d970e96b075dca1b47896828b43ccdd80cdb39e">
       <scope>Spatial Scry I direct A1–A4 only. Private capture and three Scry fields, explicit Link and suppression, clipped feedback and editor history. No provisional authoring, reviewed group or creator.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="scheduled" decision="Construct-Spatial-Scry-I" commission="Folio-C-Spatial-Scry-I"/>
+    <schedule priority="unassigned" state="completed" decision="Construct-Spatial-Scry-I" commission="Folio-C-Spatial-Scry-I"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="37e9efe9d69df4a0125eb9396bb98ccb3779330f" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp" fragment="Construct-Spatial-Scry-I"/>
       <ref role="qualification-authority" revision="37e9efe9d69df4a0125eb9396bb98ccb3779330f" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp" fragment="Bounded-Qualification"/>
@@ -806,7 +806,10 @@
       <evidence kind="documentary" revision="c4651498a326e1bfbc1cf5a91feaf3225b9ff328" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-review.md">Timeline, delta review, limits and reproducible baseline.</evidence>
       <evidence kind="documentary" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.xml">Historical observations and linked source evidence establish the recovery basis only. No product claim follows from the interactive example.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="f02179411e9f1f48eb0b67d744045c0016f76809" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp" fragment="Accept-Consolidate-Housekeep-Spatial-Scry-I"/>
+      <ref role="approved-review" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-return.smp"/>
+    </implementationAcceptance>
   </implementation>
   <implementation id="IMP-I-027" readiness="ready-for-construction" acceptedRevision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a">
     <governing home="metamorphosis/semanticon/editor/authoring-and-history">

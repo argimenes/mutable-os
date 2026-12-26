@@ -2,7 +2,7 @@
 
 **[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. Later operations remain proposals.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
 
-[Submitted timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) distinguish direct operations from deferred review and creation.
+[Accepted direct timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) distinguish direct operations from deferred review and creation.
 
 ## A · Link the text the reader actually selected
 

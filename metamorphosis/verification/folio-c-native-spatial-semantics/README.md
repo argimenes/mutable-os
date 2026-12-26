@@ -1,12 +1,14 @@
 # Folio C · Native Spatial Semantics
 
-**IMP-I-026 · [Human Approval II](spatial-scry-i.smp) for direct A1–A4 only.** [Handback](../document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) · [Consolidated base](https://github.com/argimenes/mutable-os/commit/963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762) · [Original design](https://github.com/argimenes/mutable-os/tree/49d9d6d7b3c4566022eb32aabac62093b7f5c28c/metamorphosis/verification/folio-c-native-spatial-semantics)
+**IMP-I-026 · [Human Approval III](spatial-scry-ii.smp#Accept-Consolidate-Housekeep-Spatial-Scry-I) for direct A1–A4 only.** [Handback](../document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) · [Consolidated base](https://github.com/argimenes/mutable-os/commit/963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762) · [Original design](https://github.com/argimenes/mutable-os/tree/49d9d6d7b3c4566022eb32aabac62093b7f5c28c/metamorphosis/verification/folio-c-native-spatial-semantics)
 
-[Spatial Scry I review and evidence](spatial-scry-review.md) · [Provisional Entity Associations for separate disposition](provisional-associations.md) · [Reciprocal](spatial-scry-return.smp)
+[Spatial Scry I review and evidence](spatial-scry-review.md) · [Superseded collection proposal · historical only](provisional-associations.md) · [Reciprocal](spatial-scry-return.smp)
 
 **First decision.** Admit one positive selection in one visible native frame, private investigation by Linked Text (default), Name or Alias in the eligible Cabinet or Opened Document scope and direct Link to an existing Entity. Include exact duplicate choice, clipped Entity feedback, editor Undo/Redo and manual Save. This is the smallest end-to-end slice that can demonstrate persistence. Retain explicit Flint reselection if the private path fails admission. The [focused witness](qualification.md) is authorised.
 
-**Completion sequence.** Follow with passage adjustment and reviewed Link. Recover spatial Entity creation and its own recovery before closing spatial Scry. Then B inventory, navigation, focus and Highlight, C distribution, gallery, Spotlight and Threads. D Gloss awaits a separate definition ownership and lifetime decision.
+**Acceptance.** The Architectural Assistant inspected the handback, guard, browser evidence, selected source and Git comparisons. No independent rerun or authorial-play result is claimed. The [tested scope and omissions](spatial-scry-review.md) stand unchanged. The earlier collection proposal has been superseded by the [Probability Semantics inquiry](spatial-scry-ii.smp#Disposition-Of-Provisional-Association-Design). No candidate implementation is accepted.
+
+**Completion sequence.** Spatial Scry II covers adjustment and reviewed Link. Recover spatial Entity creation and its own recovery before closing spatial Scry. Then B inventory, navigation, focus and Highlight, C distribution, gallery, Spotlight and Threads. D Gloss awaits a separate definition ownership and lifetime decision.
 
 **Prior record.** [Accepted Fidelity and reclamation](closure.md) · [Commission](../folio-spatial-fidelity-i/approval-iii-and-folio-c.smp#Folio-C-Commission) · [Decision illustration](illustration.html) · [Focused witness](qualification.md) · [original exchange](return.smp)
 
@@ -26,7 +28,7 @@
 
 ## Staged decisions
 
-Direct A1–A4 are submitted. Separate the first direct action from later reviewed selection and creation. B can then use the authored results. C needs B's stable focus and visible endpoints. D has an independent semantic dependency. The decision IDs below are local to Folio C. In particular B2 here means reference navigation. Recovery B2 still means acquisition. They do not reopen Recovery A/B or confer a construction schedule. Approve, amend or stage each choice explicitly.
+Direct A1–A4 are accepted. Separate the first direct action from later reviewed selection and creation. B can then use the authored results. C needs B's stable focus and visible endpoints. D has an independent semantic dependency. The decision IDs below are local to Folio C. In particular B2 here means reference navigation. Recovery B2 still means acquisition. They do not reopen Recovery A/B or confer a construction schedule. Approve, amend or stage each choice explicitly.
 
 | ID | Proposed disposition | Alternative and consequence |
 | --- | --- | --- |

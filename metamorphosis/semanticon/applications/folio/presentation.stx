@@ -4,7 +4,7 @@
      ../../../ontology/glossary.md#term-thread displays a relation during a mount.
      ../../../ontology/glossary.md#term-text-gap is a native Block-local scalar boundary. -->
 <d:application xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:folio"
- id="Folio" lifetime="ApplicationInstance" status="A/B and F1/prepared F2 accepted within respective Q1 evidence, C direct Link submitted" registration="mutable/folio@1">
+ id="Folio" lifetime="ApplicationInstance" status="A/B and F1/prepared F2 accepted within respective Q1 evidence, C direct Link accepted" registration="mutable/folio@1">
  <stx:declarations>
   <d:source role="approved requirements" href="intent.md"/>
   <d:source role="approved choices and staged work" href="../../../verification/folio-recovery-i/design.md"/>
