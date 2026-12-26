@@ -26,7 +26,7 @@
   <file path="chrysalis-i/application/profile.mts" baselineBlob="4d0d0a7cf10f75acda1585bc9e0938149aa6edb1" realisationBlob="9d6866b32ed632ed593dcea231317d1f46824809" executableSourceSha256="137d44dbfe7722d00b87b511897af2db526e07b302c23e0f0113898683a99107">
     <locator ref="anchor:identity.seed-canonical-document-root" annotationLine="209" followingLine="210" />
   </file>
-  <file path="chrysalis-i/application/resolver.mts" baselineBlob="b2e1e2bd51b5285db1f1b74372377a73a8ddde85" realisationBlob="6d0340c5b8b3122c048f673c2e1ceab4dbed9da8" executableSourceSha256="30505dca8d24fa7ff6d0bb099b5516d316cda5d93097ea8452de8c366fd88cd4">
+  <file path="chrysalis-i/application/resolver.mts" baselineBlob="b2e1e2bd51b5285db1f1b74372377a73a8ddde85" realisationBlob="d9dd4aa9e81c99b75aedb18934ce692e487f6282" executableSourceSha256="0ebff561b4e1df5c1fc4640de56991fe4e8b6ab96adb8b13c39068e669d1aaa5">
     <locator ref="anchor:resolver.admit-checked-source" annotationLine="289" followingLine="290" />
     <locator ref="anchor:resolver.acknowledge-queued-save" annotationLine="382" followingLine="383" />
     <locator ref="anchor:resolver.verify-live-filename-offer" annotationLine="446" followingLine="447" />
@@ -430,13 +430,13 @@
   <file path="chrysalis-i/mutable/providers/flint-reviewed-mentions.mts" realisationBlob="7db519cbffe72276557e51e1cb3542408aa2e0e0" executableSourceSha256="48f6d9d20252df509f3b53d741336027c0f4c3c0efb7acde088b829353505c56">
     <locator ref="anchor:flint.review-live-mentions" annotationLine="113" followingLine="114" />
   </file>
-  <file path="chrysalis-i/mutable/providers/flint-tabs.mts" baselineBlob="b463e7f286a91bb0f656ca1e7bf33dab74cdef90" realisationBlob="786f422cc0594d05a54fa907654de9a6dbe32032" executableSourceSha256="e2c4e71bb428b12d95672f939b93a331cb5eba29c890335b077c54786a24e74d">
+  <file path="chrysalis-i/mutable/providers/flint-tabs.mts" baselineBlob="b463e7f286a91bb0f656ca1e7bf33dab74cdef90" realisationBlob="ede213668d461cb91cc4a8e9388648ac3195b422" executableSourceSha256="d49501a9ad97444040cec7ad92539c83fb961965c81fd9fcfa45aa6c9a320d7d">
     <locator ref="anchor:flint.close-revision" annotationLine="100" followingLine="101" />
     <locator ref="anchor:flint.acquire-tab" annotationLine="157" followingLine="158" />
     <locator ref="anchor:flint.mount-client" annotationLine="243" followingLine="244" />
     <locator ref="anchor:flint.observe-admission" annotationLine="286" followingLine="287" />
-    <locator ref="anchor:flint.follow-saved-source" annotationLine="420" followingLine="421" />
-    <locator ref="anchor:flint.confirm-unavailable" annotationLine="467" followingLine="468" />
+    <locator ref="anchor:flint.follow-saved-source" annotationLine="415" followingLine="416" />
+    <locator ref="anchor:flint.confirm-unavailable" annotationLine="462" followingLine="463" />
   </file>
   <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="175740a75fda6cb995f6a80da8c037b482433b69" executableSourceSha256="322bbffd4d0484c7e0ffa3f65f60e006a5b96b806d25ab91749e264ef8b19ab8">
     <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="204" followingLine="205" />
@@ -487,7 +487,7 @@
     <locator ref="anchor:sdk.abandon-host" annotationLine="318" followingLine="319" />
     <locator ref="anchor:sdk.acquire" annotationLine="336" followingLine="337" />
   </file>
-  <file path="chrysalis-i/mutable/resources.mts" baselineBlob="acfc76464f07f743bdab8268014a211368c18668" realisationBlob="d15aa3aa4bc450a7c73acd581075e5315a31cb15" executableSourceSha256="c5883364855078d391b276b1c9cebf6a365edf2790419c28fa0751c2e8fa4edc">
+  <file path="chrysalis-i/mutable/resources.mts" baselineBlob="acfc76464f07f743bdab8268014a211368c18668" realisationBlob="6c94d449c516e1e0ebe0d990099ec183b758264e" executableSourceSha256="792e0d3db9a25f0fc6033f9ec6146f25123f14aac787e0fb404e6d608967ee43">
     <locator ref="anchor:resources.admit-pending" annotationLine="55" followingLine="56" />
     <locator ref="anchor:resources.connect-mounted-text-echo" annotationLine="65" followingLine="66" />
     <locator ref="anchor:realignment.borrow-qualified-document-source" annotationLine="94" followingLine="95" />

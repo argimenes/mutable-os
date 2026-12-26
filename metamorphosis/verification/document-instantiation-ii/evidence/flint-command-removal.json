@@ -1,0 +1,16 @@
+{
+  "revision": "702f21fd9875c5f3a5c0456344581387ea0a6e4d",
+  "chrome": "159.0.8154.113",
+  "commandInBuiltBundle": false,
+  "newWindowButtons": 0,
+  "explorer": "Seed.ink",
+  "initial": [
+    "Seed"
+  ],
+  "splitSideBySide": [
+    "Seed",
+    "Seed"
+  ],
+  "tabs": 1,
+  "pageErrors": []
+}
