@@ -1,0 +1,68 @@
+{
+  "chrome": "159.0.8154.113",
+  "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+  "properties": [
+    {
+      "id": "p3",
+      "type": "mutable/entity-reference@1",
+      "value": {
+        "cabinet": "1e9ab4c7-3f2c-41c2-a4f1-073b457b934c",
+        "namespace": "mutable/cabinet-knowledge@1",
+        "family": "entities",
+        "id": "dc0f6f4c-4ec7-4bf8-bf42-c20b14e08761"
+      },
+      "meta": {},
+      "segments": [
+        {
+          "id": "s3",
+          "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+          "anchor": {
+            "kind": "range",
+            "start": 0,
+            "end": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "mutable/entity-reference@1",
+      "value": {
+        "cabinet": "1e9ab4c7-3f2c-41c2-a4f1-073b457b934c",
+        "namespace": "mutable/cabinet-knowledge@1",
+        "family": "entities",
+        "id": "dc0f6f4c-4ec7-4bf8-bf42-c20b14e08761"
+      },
+      "meta": {},
+      "segments": [
+        {
+          "id": "s2",
+          "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+          "anchor": {
+            "kind": "range",
+            "start": 48,
+            "end": 56
+          }
+        }
+      ]
+    }
+  ],
+  "knowledge": [
+    "knowledge-acquire",
+    "knowledge-saved-linked-text",
+    "knowledge-search",
+    "knowledge-references",
+    "knowledge-release"
+  ],
+  "writes": [
+    "Letter.ink"
+  ],
+  "adjustment": "backwards, Character, Word, independent query, Reset, frame refusal",
+  "find": "pinned second, checked first, unchecked third, off-page excerpt",
+  "preview": "mounted hit and pinned quote, released on withdrawal",
+  "sameCountSwap": "refused during consent",
+  "policyChange": "checks cleared",
+  "replay": "one Undo and Redo",
+  "earlierFlint": "unchanged",
+  "freshFlint": "equal native IDs, targets and extents, rendered Entity ink"
+}

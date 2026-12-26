@@ -1,0 +1,36 @@
+(node:85542) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:85553) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+ok 1 - Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+  ---
+  duration_ms: 2.521334
+  ...
+# (node:85554) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+ok 2 - last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+  ---
+  duration_ms: 64.679417
+  ...
+# Subtest: verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+ok 3 - verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+  ---
+  duration_ms: 29.337458
+  ...
+# Subtest: Spatial review admits overlapping ranges only from the latest Find and one exact owner
+ok 4 - Spatial review admits overlapping ranges only from the latest Find and one exact owner
+  ---
+  duration_ms: 11.263917
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 756.628417
