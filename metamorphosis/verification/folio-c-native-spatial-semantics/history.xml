@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Historical observations only. See history.alg.md for revision-pinned source and evidence.
+     Glossary. ../../ontology/glossary.md#term-property identifies a native annotation.
+     ../../ontology/glossary.md#term-layout-frame identifies a placement.
+     ../../ontology/glossary.md#term-thread denotes a temporary visible connection. -->
+<revision id="FolioIIIReadingObservations" language="Semantica" version="0.3.1-experimental" baseline="0638e3e20d3d0059bd2e7da9347b388e75ccf68d">
+  <assertion id="FolioObservedSheetCapture" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="observation">
+    <scope>H1 · First DOM range on one ink sheet.</scope>
+    <when>Pointer or keyboard capture crosses mounted text.</when>
+    <ensures>Only complete grapheme boundaries become versioned half-open scalar intervals. Adjacent same-content pieces coalesce. Highlight uses the selected group.</ensures>
+    <exception>A missing frame, different sheets or failed validation cannot supply the command.</exception>
+  </assertion>
+  <assertion id="FolioObservedScryGroups" concerns="concept:DocumentSessionAuthority concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="observation">
+    <scope>H2 · Spatial Scry.</scope>
+    <when>A search term changes and the reader binds a candidate.</when>
+    <ensures>The original group survives. Add checked matches, collapse identical tuples, exclude exact existing groups for this Entity and submit single or batch commands.</ensures>
+    <exception>Focus alone authors nothing. This historical rule did not exclude all overlaps.</exception>
+  </assertion>
+  <assertion id="FolioObservedEntityCounts" concerns="concept:DocumentIdentity concept:ConservationOfIdentity" bearer="concept:DocumentIdentity" modality="observation">
+    <scope>H3 · DocumentEntityList and page summaries.</scope>
+    <when>One linked annotation intersects multiple locations.</when>
+    <ensures>Count its linked identity once for the Entity and once per touched page for distribution. Resolve current ranges before navigation.</ensures>
+    <exception>A counted Block reference can lack a textual location. Local fallback keys belong to the old representation.</exception>
+  </assertion>
+  <assertion id="FolioObservedReferenceActions" concerns="concept:DocumentSessionAuthority concept:LifetimeScopedObservation" bearer="concept:DocumentSessionAuthority" modality="observation">
+    <scope>H3 · Active reference.</scope>
+    <when>A reader cycles, reveals or explicitly removes a reference.</when>
+    <ensures>Preview the first current location transiently. Remove linked groups through the linked command and independent marks through their local command.</ensures>
+    <exception>Missing composition or invalid targets block exact reveal.</exception>
+  </assertion>
+  <assertion id="FolioObservedReadingDistribution" concerns="concept:OccurrencePresentation concept:SemanticNonEntailment" bearer="concept:OccurrencePresentation" modality="observation">
+    <scope>H4 · Page summaries.</scope>
+    <when>Focus changes or the reader filters pages.</when>
+    <ensures>The spine and gallery use derived page membership. Minimap marks approximate the frame location. Spotlight depends on decoration.</ensures>
+    <exception>Positions may coincide. The full spatial concertina remained future work.</exception>
+  </assertion>
+  <assertion id="FolioObservedVisibleThreads" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="observation">
+    <scope>H4 · Inspector to focused native ranges.</scope>
+    <when>Both mounted endpoints have positive visible fragments.</when>
+    <ensures>Clip at the pane and stage and emit temporary curves from the inspector. Use cached fragment geometry on scroll.</ensures>
+    <exception>Offscreen or absent endpoints give no path. Synthetic contribution lines establish no retrieval evidence.</exception>
+  </assertion>
+  <assertion id="FolioObservedGlossDraft" concerns="concept:DocumentSessionAuthority concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="observation">
+    <scope>H5 · One spatial interval.</scope>
+    <when>An eligible draft commits.</when>
+    <ensures>Revalidate the target and definition and commit linked definition and anchor together. Cancellation abandons the draft.</ensures>
+    <exception>General controller support for editing and deletion exceeds the witnessed spatial create path.</exception>
+  </assertion>
+</revision>

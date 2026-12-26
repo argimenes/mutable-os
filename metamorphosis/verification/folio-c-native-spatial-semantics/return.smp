@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-Spatial-Fidelity-I-Closure-and-C-Design-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="design-review" inResponseTo="FOLIO-Spatial-Fidelity-I-Approval-III-and-Folio-C-Design">
+ <!-- Glossary. ../../ontology/glossary.md#term-property identifies the authored annotation.
+      ../../ontology/glossary.md#term-thread denotes a transient visual connection. -->
+ <semanticate:acknowledgement id="Folio-Fidelity-Closure-Receipt" inResponseTo="FOLIO-Spatial-Fidelity-I-Approval-III-and-Folio-C-Design">
+  <semanticate:authority>The Human Architect replied “Agreed! Please prepare the Semantication authorising acceptance, consolidation, housekeeping and the Folio C design commission. LFG!” Human Approval III closes IMP-I-025 within the combined Q1 scope. IMP-I-026 has documentary authority only.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="first-import-failure" revision="c99c59e7e4ab5a9c094bd80062cdad2d2c03d04b"/>
+ <semanticate:baseline role="prior-evidence" revision="fc464ce0dcfe7f6c450d7472151c06197e9e4ffa"/>
+ <semanticate:baseline role="corrected-evidence" revision="7366bafb8e0d5d834888cc38324550f2bf080860"/>
+ <semanticate:baseline role="construction-authority" revision="743e6dc85ebfc13e310ecc1b52cfb6c64f8fba12"/>
+ <semanticate:baseline role="tested-executable" revision="c13258c1c0d8c95ee3f9eedae41409c9e391b7e1"/>
+ <semanticate:baseline role="initial-review" revision="e249708ebe9e45ee93601f6fef3a32a86d8bc5ea"/>
+ <semanticate:baseline role="accepted-review-target" revision="d19411ce01f041ff3a241382a35a8e348620b921"/>
+ <semanticate:baseline role="acceptance-authority" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4"/>
+ <semanticate:baseline role="acceptance-and-published-integration" revision="7fb3a735e26c987ca3e74fd6414778ca98600229"/>
+ <semanticate:baseline role="historical-Folio" revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d"/>
+ <semanticate:baseline role="documentary-design" revision="a481993c7f542c6f92425c37499762fe9802218c"/>
+ <semanticate:artifact role="commission" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp"/>
+ <semanticate:artifact role="acceptance" revision="7fb3a735e26c987ca3e74fd6414778ca98600229" path="metamorphosis/verification/folio-spatial-fidelity-i/acceptance.md"/>
+ <semanticate:artifact role="reclamation-manifest" revision="981c49926271c484739995b4656e81c1c20834c9" path="metamorphosis/verification/folio-c-native-spatial-semantics/closure.md"/>
+ <semanticate:artifact role="decisions-and-correspondence" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/README.md"/>
+ <semanticate:artifact role="historical-semantica" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.xml"/>
+ <semanticate:artifact role="historical-algorithmica" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.alg.md"/>
+ <semanticate:artifact role="proposed-semantica" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/semanticon/applications/folio/native-spatial.proposal.xml"/>
+ <semanticate:artifact role="proposed-algorithmica" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+ <semanticate:artifact role="canonical-semantex" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/semanticon/applications/folio/presentation.stx"/>
+ <semanticate:artifact role="illustrative-only" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/illustration.html"/>
+ <semanticate:artifact role="proposed-qualification" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/qualification.md"/>
+ <semanticate:record id="Fidelity-Closure">Verified remote semantica-chrysalis fast-forward and annotated milestone folio-spatial-fidelity-i at the acceptance commit. Runtime sources match the tested executable through both evidence and review pairs. The added gutter calculation is qualification material. Corrected F1 retained seven ordered passages with one additional wrap and 24.15 pt local displacement. Prepared F2 retained the second name after an edit, Undo, Save and cold Open. Earlier reader refusal and previous whole frames remain scoped observations. No general layout, automatic cross-page extraction or source alignment claim. No repeated product work.</semanticate:record>
+ <semanticate:record id="Reclamation">See the itemised manifest. Retired the idle A/B server, its generated output and disposable Cabinet, six temporary Fidelity runs, duplicate material and the merged local review ref. Available KiB moved from 10,652,648 to 10,666,592 after file removal and 10,665,600 after checkout and ref updates. Net measured increase 12,952 KiB. Retained the useful Fidelity specimen on 53129, integration, dependencies, remote branches and protected histories. Distinct scratch PDFs and diagnostics require separate disposition before destruction.</semanticate:record>
+ <semanticate:record id="Folio-C-Recovery">The ledger separates historical III callers and observed results from proposals on review/folio-c-native-spatial-semantics. The contribution demonstration supplies no retrieval or correspondence evidence. One native reference can have several visible pieces. Count the identity once in the Document and once per touched page. Physical pages and display cuts confer no new authoring primitive.</semanticate:record>
+ <semanticate:record id="Folio-C-Decisions">Recommend A1–A4 first. A current single-frame native selection would offer Scry a private source. Existing contextual admission requires capabilities absent from Folio. Share review and search, require current owner consent for each direct or grouped action and keep Graph creation in Flint. Preserve manual Save. B1–B3 propose live References, exact reveal and removal and native Highlight. C1–C2 stage distribution and optional Threads only for established bindings with visible current endpoints. D1 requires a decision on detached Gloss definitions. D2 retains the separate gates. No Core, SDK, host, SQLite, format or product change.</semanticate:record>
+ <semanticate:review-request id="Folio-C-Human-Approval-II" status="pending">
+  <semanticate:scope>Review A1–A4 for Human Approval II and indicate which later choices to approve, amend or defer. Decide whether Gloss must preserve independent definitions before adopting a representation. The proposed later witness uses one disposable prepared continuation with two identical names, stale consent, direct and reviewed Link, shared Undo and manual Save and reopen. No import. Construction and qualification each require explicit authority after design approval. Neither has begun.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
