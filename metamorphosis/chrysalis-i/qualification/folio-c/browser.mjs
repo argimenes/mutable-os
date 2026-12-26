@@ -59,7 +59,11 @@ const later=fixtureReference(intended,[[48,56]]);
 const alternate=fixtureReference(marco,[[48,56]],{'mutable/epistemic@1':{nomination:'UNDECIDED',certainty:'POSSIBLE'}});
 const split=fixtureReference(missing,[[34,56]]);
 const multiple=fixtureReference(marco,[[9,14],[57,62]]);
+const blue={...fixtureReference('#73b7dd',[[0,8]]),type:'ink/range-background@1'};
+const historical={...fixtureReference(true,[[0,8]]),type:'ink/legacy-source-highlight@1'};
+const emphasis={...fixtureReference(true,[[0,8]]),type:'core/italic@1'};
 if (references) {
+  image.standoff.push(blue,historical,emphasis);
   image.schema=2;
   image.standoff.push(legacy,later,alternate,split,multiple);
   image.standoff.forEach((p,order)=>{
@@ -451,6 +455,8 @@ async function exerciseFolio(page,url) {
     if (bulk) {
       await disclosure.getByLabel('Reference source').selectOption('document');
       await status.filter({hasText:'7 of 7 Document'}).waitFor();
+      assert.equal(await disclosure.locator('[data-property="absent"] q').innerText(),'Landucci');
+      assert.equal(await chosen(0).locator('q').innerText(),'Lorenzo');
       const selectDecision = (id,value)=>disclosure.locator('[data-target="'+id+'"]')
         .getByLabel('Set decision').selectOption(value);
       await selectDecision(lorenzo[0],'POSSIBLE');
@@ -602,7 +608,18 @@ async function exerciseFolio(page,url) {
     await invoke();
     const disclosure=panel.locator('.scry-references').filter({hasText:'Inspect references'});
     await disclosure.locator('summary').click();
-    await disclosure.locator('[data-target="'+marco+'"]').getByRole('button',{name:'Nominate',exact:true}).click();
+    await disclosure.getByLabel('Reference source').selectOption('document');
+    const field=property=>disclosure.locator('[data-property="'+property.id+'"]');
+    const wording=[];
+    for (const property of [legacy,later,alternate,multiple]) {
+      const quotes=await field(property).locator('q').allTextContents();
+      assert.deepEqual(quotes,property.segments.map(({anchor:a})=>Array.from(block.data.text).slice(a.start,a.end).join('')));
+      const locations=await field(property).innerText();
+      for (const {anchor:a} of property.segments) assert.ok(locations.includes('['+a.start+', '+a.end+')'));
+      wording.push({property:property.id,quotes,locations});
+    }
+    await field(alternate).getByLabel('Set decision').selectOption('NOMINATED');
+    await disclosure.getByRole('button',{name:'Apply decisions (1)'}).click();
     await panel.waitFor({state:'detached'});
     await find(marco).filter({hasText:'2 Mentions · 0 undecided'}).waitFor();
     await find(intended).click();
@@ -621,6 +638,18 @@ async function exerciseFolio(page,url) {
       await command('Highlight').click();
       await command(label).click();
     }
+    await command('Previous Reconstruction page').click();
+    await paint.evaluate(node=>document.getSelection().selectAllChildren(node));
+    await app.locator('.folio-cue[data-capture]').waitFor();
+    await command('Highlight').click();
+    const preview=await app.locator('.folio-highlight q').evaluate(node=>node.style.backgroundColor);
+    assert.equal(preview,'rgb(115, 183, 221)');
+    await command('Remove highlight').click();
+    await paint.waitFor({state:'detached'});
+    await command('Undo').click();
+    await paint.waitFor();
+    assert.equal(await paint.getAttribute('data-highlight'),blue.value);
+    await command('Next Reconstruction page').click();
     await highlight('Apply highlight');
     await paint.waitFor();
     assert.equal(await paint.innerText(),'Landucci');
@@ -641,7 +670,7 @@ async function exerciseFolio(page,url) {
       if (property===alternate) delete expected.meta['mutable/epistemic@1'].nomination;
       assert.deepEqual(saved.standoff.find(p=>p.id===property.id),expected);
     }
-    const mark=saved.standoff.find(p=>p.type==='ink/range-background@1');
+    const mark=saved.standoff.find(p=>p.type==='ink/range-background@1' && p.id!==blue.id);
     assert.equal(mark.value,'#ffe69a');
     assert.equal(mark.segments.length,1);
     assert.equal(mark.segments[0].block,block.id);
@@ -653,20 +682,20 @@ async function exerciseFolio(page,url) {
     const proof=await (await opened).json();
     assert.equal(proof.bytes,bytes);
     assert.equal(proof.owner,image.owner);
-    await colour.first().waitFor({state:'attached'});
+    await colour.nth(1).waitFor({state:'attached'});
     const fresh=await colour.count();
     await tabs.first().click();
     await flow.waitFor();
     assert.equal(await flow.textContent(),originalFlint);
     await ink.nth(before-1).waitFor({state:'attached'});
     assert.equal(await ink.count(),before);
-    assert.equal(await colour.count(),0);
+    assert.equal(await colour.count(),1);
     assert.deepEqual(writes,[key]);
     assert.ok(!graph.includes('knowledge-write'));
     assert.deepEqual(errors,[]);
     return {labels,locations,originalPage:1,qualifiedMentions:[1,2],multiPartRemoval:false,
       unavailableUndo:split,restored:later,highlight:mark,saved:proof.token,writes,graphWrites:0,
-      earlierFlintInk:before,earlierBackgrounds:0,freshBackgrounds:fresh};
+      earlierFlintInk:before,wording,preview,restoredBackground:blue,legacyHighlight:historical,earlierBackgrounds:1,freshBackgrounds:fresh};
   }
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#notice').filter({hasText:'Cabinet open'}).waitFor();

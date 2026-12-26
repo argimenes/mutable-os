@@ -57,6 +57,8 @@ test('single decision refuses stale substitutions and can reject an unavailable 
   const capture = {lease,epoch:lease.epoch,revision:2,current:()=>true,canEdit:()=>true,
     block:'t',passage:{start:0,end:7,wording:'Lorenzo'}};
   const row = observeReference(capture,1,cabinet);
+  assert.equal(row.locations[0].wording,'Lorenzo');
+  await assert.rejects(decideReference(capture,row,'reject',{signal,current:()=>false}),/changed/);
   const apply = action=>decideReference(capture,row,action,{signal,current:()=>true,knowledge:{
     resolveReferences:async()=>[{status:'unavailable'}]}});
   await assert.rejects(apply('NOMINATED'),/unavailable/);
