@@ -53,7 +53,7 @@ export function bindingQueue() {
 export function boundFile(storage, key, initialToken) {
   const enqueueBoundWrite = bindingQueue();
   let token = initialToken;
-  /** @type {{bytes:string, acknowledge:()=>void}|undefined} Last replacement awaiting read-back. */
+  /** @type {{bytes:string, acknowledge:()=>void, origin?:object}|undefined} Last replacement awaiting read-back. */
   let unconfirmedWrite;
   /** Read back a possibly installed replacement. Exact bytes acknowledge its checkpoint, an
    * unrelated token signals conflict, and the original token lets the caller retry. */
@@ -89,10 +89,20 @@ export function boundFile(storage, key, initialToken) {
     get stored() {
       return token !== null;
     },
+    /** A still-live sibling needs the uncertain bytes for verification. Drop
+     * only the retired editor's callback and its captured runtime.
+     * @param {object} origin Exact editor whose last pin has gone. */
+    retireCheckpoint(origin) {
+      if (unconfirmedWrite?.origin === origin) {
+        unconfirmedWrite.acknowledge = () => {};
+        delete unconfirmedWrite.origin;
+      }
+    },
     /** Serialize save attempts and reconcile any earlier uncertain write before replacing the
      * file. Ordinary provider failures propagate without advancing the checkpoint. */
-    /** @param {string} bytes @param {()=>void} acknowledge */
-    write(bytes, acknowledge) {
+    /** @param {string} bytes @param {()=>void} acknowledge
+     * @param {object} [origin] Optional editor for releasing an unresolved checkpoint. */
+    write(bytes, acknowledge, origin) {
       return enqueueBoundWrite(key, async () => {
         if (unconfirmedWrite) {
           await reconcileUnconfirmedReplacement(unconfirmedWrite);
@@ -110,6 +120,8 @@ export function boundFile(storage, key, initialToken) {
             throw error;
           }
           unconfirmedWrite = {
+            /** Identity used only for detaching a retired checkpoint. */
+            origin,
             /** Exact serialized contents to compare with a fresh read after an uncertain write. */
             bytes,
             /** Checkpoint captured with these bytes; invoke only if read-back matches. */

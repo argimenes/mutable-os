@@ -28,7 +28,19 @@ function isEligibleSource(lease: Resource, source: Ref) {
 export function createFlintBlockBindings() {
   const clients = new Map<string, Set<ResourceClient>>();
   const observers = new Map<string, Set<() => void>>();
-  let selected: BlockBindingAddress | undefined;
+  /** Selection carries a live client only within this Window. Only the address is authored. */
+  let selected: { address: BlockBindingAddress; client: ResourceClient } | undefined;
+  /** Retain a placement's choice across pane remounts for this receiver alone.
+   * Epochs narrow the registered clients, never grant access or enter saved data.
+   * A null entry withholds a previously ambiguous source after a sibling closes. */
+  const choices = new WeakMap<ResourceClient, Map<string, string | null>>();
+
+  function placementChoices(receiver: ResourceClient) {
+    let entries = choices.get(receiver);
+    if (!entries) choices.set(receiver, entries = new Map());
+    return entries;
+  }
+
 
   /** Publish or retire one saved Document client. The key pairs Cabinet and
    * Document ownership, so neither a filename nor a same-ID peer can substitute. */
@@ -45,6 +57,7 @@ export function createFlintBlockBindings() {
     const stopAdmission = client.onRouteAdmitted?.(publish);
     function withdraw() {
       if (!members.delete(client)) return;
+      if (selected?.client === client) selected = undefined;
       if (!members.size) clients.delete(key);
       stop();
       stopAdmission?.();
@@ -159,16 +172,36 @@ export function createFlintBlockBindings() {
       reader = undefined;
       if (closing && !closing.closed) closing.close();
     }
+    /** Keep each dependent occurrence on its admitted source. A saved address
+     * alone cannot choose A over B, or make B the successor of a retired A. */
     function reconcileClient() {
-      const sameDocument = receiver.lease.owner === address.owner;
-      const next = sameDocument ? receiver : [...(clients.get(key) ?? [])].find(client =>
-        client.lease.stored && !client.lease.closed && client.blockBindingScope === address.scope);
+      const placements = placementChoices(receiver);
+      const chosen = placements.get(binding.id);
+      const local = address.owner === receiver.lease.owner && chosen === undefined;
+      const candidates = [...(clients.get(key) ?? [])].filter(client =>
+        client.lease.stored && !client.lease.closed && client.blockBindingScope === address.scope &&
+        (chosen === undefined || client.lease.epoch === chosen));
+      const ambiguous = !local && new Set(candidates.map(client => client.lease.epoch)).size > 1;
+      const next = local ? receiver : ambiguous ? undefined : candidates[0];
+      if (ambiguous || (!next && chosen !== undefined)) {
+        if (ambiguous) placements.set(binding.id, null);
+        if (reader && !reader.closed && reader.epoch === chosen) return;
+        releasePresentation();
+        closeReader();
+        writer = undefined;
+        options.unavailable(ambiguous ? 'Ambiguous live Document source' : 'Source participation retired');
+        return;
+      }
       if (next && next === writer && active === next.lease) { refreshStructure(); return; }
       if (!next && (request || active === reader && reader && !reader.closed)) return;
       releasePresentation();
       closeReader();
       writer = next;
-      if (next) { followLease(next.lease); return; }
+      if (next) {
+        placements.set(binding.id, next.lease.epoch);
+        followLease(next.lease);
+        return;
+      }
       if (!options.borrow) { options.unavailable(); return; }
       const pending = new AbortController();
       request = pending;
@@ -178,6 +211,7 @@ export function createFlintBlockBindings() {
           return;
         }
         request = undefined;
+        placements.set(binding.id, lease.epoch);
         reader = lease;
         followLease(lease);
       }).catch(error => {
@@ -206,36 +240,47 @@ export function createFlintBlockBindings() {
     if (!scope || !lease.stored || !target) throw Error('Save and select a source Block in this Cabinet first.');
     const choice = composed ? lease.parent(target)?.parent : target;
     if (!choice || !isEligibleSource(lease, choice)) throw Error('Choose a Text Block or a small container of Text Blocks.');
-    selected = { scope, owner: choice.owner, block: choice.id,
+    const address = { scope, owner: choice.owner, block: choice.id,
       ...(client.key ? { hint: client.key } : {}) };
-    return selected;
+    selected = { address, client };
+    return address;
   }
 
   /** Insert just the captured source address in the current receiving Document.
    * A retired, cross-Cabinet or unsupported source refuses before mutation. */
   function insert(client: ResourceClient) {
     const lease = client.lease;
-    const source = selected;
+    const source = selected?.address;
     if (!source || client.blockBindingScope !== source.scope)
       throw Error('Choose a source in this Cabinet.');
     if (lease.owner === source.owner &&
         lease.type({ owner: source.owner, id: source.block }) !== types.text)
       throw Error('Choose an ordinary Text Block for a same-Document Echo.');
-    const owners = clients.get(sourceKey(source));
-    if (![...(owners ?? [])].some(c => c.blockBindingScope === source.scope &&
-        isEligibleSource(c.lease, { owner: source.owner, id: source.block })))
+    const origin = selected?.client;
+    if (!origin || !clients.get(sourceKey(source))?.has(origin) || origin.lease.closed ||
+        !isEligibleSource(origin.lease, { owner: source.owner, id: source.block }))
       throw Error('The selected source is unavailable.');
-    lease.dispatch(lease.root, insertBlockBinding, { id: crypto.randomUUID(), source },
-      { epoch: lease.epoch, revision: lease.revision });
+    // Dispatch can mount synchronously. Reserve the chosen epoch before
+    // publication and undo this transient choice if the command refuses.
+    const id = crypto.randomUUID();
+    const placements = placementChoices(client);
+    placements.set(id, origin.lease.epoch);
+    try {
+      lease.dispatch(lease.root, insertBlockBinding, { id, source },
+        { epoch: lease.epoch, revision: lease.revision });
+    } catch (failure) {
+      placements.delete(id);
+      throw failure;
+    }
   }
 
   /** Make independent content in the selected receiving Document. Source
    * selection and the canonical source revision remain explicit. */
   function duplicate(client: ResourceClient) {
-    const source = selected;
+    const source = selected?.address;
     if (!source || client.blockBindingScope !== source.scope) throw Error('Choose a source in this Cabinet');
-    const openSource = [...(clients.get(sourceKey(source)) ?? [])].find(candidate => !candidate.lease.closed);
-    if (!openSource) throw Error('The selected source is unavailable');
+    const openSource = selected?.client;
+    if (!openSource || openSource.lease.closed || !clients.get(sourceKey(source))?.has(openSource)) throw Error('The selected source is unavailable');
     const capture = captureBlockCopy(blockCopyReaderForLease(openSource.lease), { owner: source.owner, id: source.block });
     return commitBlockCopy(client.lease, capture);
   }

@@ -2,6 +2,20 @@
 
 Status: authorial discriminators derived from existing approved obligations and prior reconciliations. These explain the module and do not commission new execution. Each example preserves the relevant independent authorities.
 
+## Independent Opens at one binding
+
+[IMP-I-027](../../../verification/document-instantiation-ii/commission.smp#Save) distinguishes a verified file predecessor from the two local content checkpoints.
+
+~~~algorithmica
+Open A and B from T0
+capture A1 at revision 2, B1 at revision 1
+install A1 against T0 → T1
+edit A2 before acknowledging A1 → A stays dirty against A1
+install B1 against T1 → T2, B clean, A unchanged
+Undo A to A1 → A clean, file still B1, fresh C reads B1
+replace file externally with unexplained T3 → next conditional Save against T2 refuses
+~~~
+
 ## Capture A, edit B, then acknowledge A
 
 A live authorised Document captures A on explicit Save. While the file write is pending, the author makes a newer edit B. The provider acknowledges A. The captured checkpoint advances to A; the resident contains B and remains dirty. An eligible undo returning exactly to A may be clean despite a newer publication revision. Native acknowledgement does not install a new authored edit, nor acknowledge the newer bytes. A single other mounted view does not acquire its own competing file checkpoint.

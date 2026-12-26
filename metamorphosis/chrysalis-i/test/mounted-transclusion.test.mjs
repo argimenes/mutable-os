@@ -13,6 +13,7 @@ import { createRenderingEnvironments } from '../html.ts';
 import { mediaServices } from '../media/convert.mjs';
 import { createDocumentGateway, requireDocumentGateway } from '../mutable/document-gateway.mts';
 import { createResourceService } from '../mutable/resources.mts';
+import { requestSource } from '../mutable/providers/source-navigation.mts';
 import { createFlintTabs } from '../mutable/providers/flint-tabs.mts';
 
 /** Mount the stock tab owner using real native leases, with DOM and storage supplied by the fixture.
@@ -327,6 +328,18 @@ test('independent Flint Opens keep exact routes and New Window shares only its c
   await f.tabs.closeSelected();
   assert.equal(first.needsCloseDecision, true);
   assert.equal((await f.membership(view.file.client)).status, 'unavailable');
+
+  // A saved row has no live editor choice. Locate must not select the first
+  // tab. Open document can still read the saved image through a fresh client.
+  const offer = {
+    signal: new AbortController().signal, target: { cabinet: f.scope },
+    row: { kind: 'native', document: first.owner, path: key, coordinate: {}, blocks: [first.first.id] },
+  };
+  await assert.rejects(requestSource(f.tabs.instance, { ...offer, locate: true }), /ambiguous/i);
+  await requestSource(f.tabs.instance, { ...offer, locate: false });
+  const opened = f.tabs.currentFile().client.lease;
+  assert.ok(opened.epoch !== first.epoch && opened.epoch !== second.epoch);
+  assert.equal(opened.editor(opened.first).read(), 'Seed');
 });
 
 test('a selected Flint Echo follows its exact source through a sibling Open and withholds substitution', async t => {
@@ -344,7 +357,39 @@ test('a selected Flint Echo follows its exact source through a sibling Open and 
   assert.throws(() => f.tabs.bindingControls.navigateSource(address), /ambiguous/i);
   await writer.save();
   source.button.click();
+  await Promise.resolve();
+  assert.equal(f.tabs.currentFile().client, source.file.client);
   await f.tabs.closeSelected();
   assert.equal(boundFlow(receiver.pane), null);
   assert.equal(f.offers.length, 1);
+});
+
+/** Each new placement must follow the selected tab. An unqualified Standoff
+ * address cannot choose between two borrowed editors presenting the same mark. */
+test('explicit sibling selection pins each placement and ambiguous borrowed Standoff is withheld', async t => {
+  const f = await openFlint(t);
+  const image = newDocument('marked', 'Text');
+  image.standoff.push({ id: 'mark', type: 'mutable/entity-reference@1', value: crypto.randomUUID(),
+    meta: {}, segments: [{ id: 'segment', block: 'text', anchor: { kind: 'range', start: 0, end: 4 } }] });
+  await f.disk.replace('marks.ink', null, JSON.stringify(image));
+  const a = await f.tabs.openTab({ key: 'marks.ink' });
+  const b = await f.tabs.openTab({ key: 'marks.ink' });
+  const receiver = await f.open('collection.ink', 'Collection');
+  const address = { document: image.owner, property: 'mark' };
+  for (const [tab, prefix] of [[b, 'B'], [a, 'A']]) {
+    tab.button.click();
+    await Promise.resolve();
+    const flow = tab.pane.querySelector('.flow');
+    selectText(f.window, flow, 0);
+    input(f.window, flow, 'insertText', prefix);
+    f.tabs.bindingControls.selectSource();
+    receiver.button.click();
+    await Promise.resolve();
+    f.tabs.insertBinding();
+    const flows = receiver.pane.querySelectorAll('.block-binding-body .flow');
+    assert.equal(flows[flows.length - 1].textContent, prefix + 'Text');
+    const result = receiver.view.standoff.resolve(address, f.scope);
+    if (tab === b) assert.ok(result);
+    else assert.equal(result, undefined);
+  }
 });

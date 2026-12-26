@@ -88,8 +88,13 @@ test('service Save finalises once for independent registrations and never replay
   assert.equal(seen.length, 2);
   c.release(true);
   assert.throws(() => c.onRouteAdmitted(record), /expired/);
-  const restored = await f.open({ route: c.route });
   const stored = await f.open({ key: 'new.ink' });
+  const editor = stored.lease.editor(stored.lease.first);
+  editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'pending' }, stored.lease.revision);
+  const restored = await f.open({ route: c.route });
+  assert.notEqual(restored.lease.epoch, stored.lease.epoch);
+  assert.equal(restored.lease.editor(restored.lease.first).read(), '');
+  assert.equal(editor.read(), 'pending');
   for (const client of [restored, stored]) {
     assert.ok(client.route);
     client.onRouteAdmitted(record);

@@ -48,7 +48,12 @@ operation authorReceivingBinding(binding: AuthoredBinding, revision: OwnerRevisi
 
 operation acquireForBinding(binding: AuthoredBinding, actualReceiver)
   on explicit demand resolve exact intended Cabinet / owner / local Block
-  use eligible resident client or admitted explicit source acquisition
+  exact chosen client or continuing participation → keep that live instance
+  intra-instance reference → resolve in its own editor
+  unresolved competing live instances → withhold delivery
+  retired participation → withdraw, never inherit an equal sibling
+  otherwise use unambiguous eligible client or admitted explicit source acquisition
+  keep live choices outside authored settings
   verify actual target, receiver, routes, epochs, lease/grant and supported slice
   acquire current compatible ActualSourceAccess and pin actual offer/borrower/view lifetime
   unavailable -> accurate diagnostic with authored binding preserved

@@ -123,7 +123,7 @@ export function createCabinetHost({
     if (!source) throw Error('Expected a live selection from this host');
     return source;
   }
-  /** Open a native member through the shared Cabinet writer, using canonical spelling.
+  /** Read a native member into an independent editor at its canonical binding.
    * Concurrent aliases target the same key. Legacy files require separate conversion. */
   async function openCabinetDocument(cabinet, key) {
     const reserved = key.normalize('NFC').toLowerCase();
@@ -132,7 +132,7 @@ export function createCabinetHost({
     const target = await cabinet.directory.resolve(key, true);
     const canonical = cabinet.directory.relativeToRoot(await fs.realpath(target));
     if (cabinet.pendingKeys.has(reserved)) throw Error('Adoption pending verification');
-    const lease = await cabinet.resolver.open(canonical);
+    const lease = await cabinet.resolver.openIndependentResource(canonical);
     try {
       await requireVerifiedBinding(cabinet.directory, key);
       if (cabinet.pendingKeys.has(reserved)) throw Error('Adoption pending verification');

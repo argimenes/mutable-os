@@ -992,3 +992,96 @@ test('provider settings agree across core creation, application save and cold ad
   assert(settingsSeen.every((settings) => !Object.hasOwn(settings, 'text')));
   expanded.close();
 });
+
+/** Pause after actual installation. B has a lower local revision and queues
+ * before A gets its receipt. A's newer change must survive that receipt. */
+test('sibling Save follows the installed head and acknowledges only the pinned capture', async () => {
+  const installed = createDeferredGate(), resume = createDeferredGate();
+  let hold = false;
+  const disk = memoryStorage(async stage => {
+    if (hold && stage === 'ack') {
+      installed.resolve();
+      await resume.promise;
+    }
+  });
+  const resolver = createTestResolver(disk), key = 'shared.ink';
+  const original = JSON.stringify(newDocument('shared', 'Seed'));
+  await disk.replace(key, null, original);
+  const a = await resolver.openIndependentResource(key);
+  const b = await resolver.openIndependentResource(key);
+  const generation = doc => resolver.readAcknowledgedGeneration(key, doc.epoch);
+  const initial = generation(a);
+  await assert.rejects(resolver.openReadOnlyResource(key, a.first), /ambiguous/i);
+  assert.equal(resolver.observeResidentRevision(key, a.root), undefined);
+  appendText(a, 'a');
+  appendText(a, '1');
+  appendText(b, 'b');
+  hold = true;
+  const pendingA = a.save();
+  await installed.promise;
+  const first = await disk.read(key);
+  assert.equal(JSON.parse(first.bytes).blocks[1].data.text, 'Seeda1');
+  appendText(a, '2');
+  const pendingB = b.save();
+  assert.equal(generation(a), initial);
+  assert.equal(generation(b), initial);
+  b.close({ discard: true });
+  assert.equal(resolver.currentResidentLocation(a.owner), key);
+  hold = false;
+  resume.resolve();
+  const [receiptA, receiptB] = await Promise.all([pendingA, pendingB]);
+  assert.ok(receiptB.revision < receiptA.revision);
+  assert.equal(generation(a), first.token);
+  assert.equal(generation(b), undefined);
+  assert.equal(a.dirty, true);
+  assert.equal(a.editor(a.first).read(), 'Seeda12');
+  assert.equal(JSON.parse((await disk.read(key)).bytes).blocks[1].data.text, 'Seedb');
+  a.editor(a.first).dispatch({ kind: 'undo' }, a.revision);
+  assert.equal(a.dirty, false);
+  const reader = await resolver.openReadOnlyResource(key, a.first);
+  await assert.rejects(resolver.joinResource(reader, new AbortController().signal), /expired/i);
+  reader.close();
+  a.close();
+  assert.equal(resolver.currentResidentLocation('shared'), undefined);
+});
+
+/** Preserve recovery ahead of the next sibling. Neither a blind retry nor
+ * admission of an unexplained external token may replace the saved file. */
+test('sibling Save reconciles a lost receipt and refuses an external replacement', async () => {
+  let loseReceipt = false, disconnected = false;
+  const disk = memoryStorage(stage => {
+    if (stage === 'ack' && loseReceipt) {
+      disconnected = true;
+      throw Error('interrupted');
+    }
+    if (stage === 'read' && disconnected) throw Error('offline');
+  });
+  const resolver = createTestResolver(disk), key = 'recover.ink';
+  await disk.replace(key, null, JSON.stringify(newDocument('shared', 'Seed')));
+  const a = await resolver.openIndependentResource(key);
+  const b = await resolver.openIndependentResource(key);
+  appendText(a, 'a');
+  appendText(b, 'b');
+  loseReceipt = true;
+  await assert.rejects(a.save(), { code: 'uncertain' });
+  loseReceipt = false;
+  await assert.rejects(b.save(), { code: 'uncertain' });
+  assert.ok(a.dirty && b.dirty);
+  disconnected = false;
+  const first = await disk.read(key);
+  assert.equal(JSON.parse(first.bytes).blocks[1].data.text, 'Seeda');
+  await b.save();
+  assert.equal(resolver.readAcknowledgedGeneration(key, a.epoch), first.token);
+  assert.ok(!a.dirty && !b.dirty);
+  const second = await disk.read(key);
+  assert.equal(JSON.parse(second.bytes).blocks[1].data.text, 'Seedb');
+  const foreign = JSON.stringify(newDocument('shared', 'outside'));
+  await disk.replace(key, second.token, foreign);
+  await assert.rejects(resolver.openIndependentResource(key), { code: 'conflict' });
+  appendText(a, ' again');
+  await assert.rejects(a.save(), { code: 'conflict' });
+  assert.equal(a.dirty, true);
+  assert.equal((await disk.read(key)).bytes, foreign);
+  a.close({ discard: true });
+  b.close();
+});

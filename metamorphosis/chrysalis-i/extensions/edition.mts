@@ -265,7 +265,7 @@ export function mountEditionOccurrence(
   const resonanceObservers = new Set<(enabled: boolean) => void>();
   let selected: TextSurface | undefined;
   /** Borrowed readers indexed by source Document while their placements mount. */
-  const boundStandoff = new Map<string, Set<StandoffEditionSource>>();
+  const boundStandoff = new Map<string, Map<StandoffEditionSource, string>>();
   /** Reader owning the last text focus if it was inside a borrowed placement. */
   let focusedBoundStandoff: StandoffEditionSource | undefined;
   /** Live dependent Edition that can restore its own pane-local input. */
@@ -294,7 +294,13 @@ export function mountEditionOccurrence(
     signal: lifetime.signal,
     selected: () => selected ?? surfaces.values().next().value,
     focusedBoundStandoff: () => focusedBoundStandoff,
-    boundStandoffFor: owner => boundStandoff.get(owner) ?? [],
+    // Address-only navigation may choose among occurrences of one editor.
+    // With competing source epochs, even a matching mark ID is ambiguous.
+    boundStandoffFor(owner) {
+      const readers = boundStandoff.get(owner);
+      if (!readers || new Set(readers.values()).size !== 1) return [];
+      return readers.keys();
+    },
     borrowInput: createOccurrenceInputModes(scroll, () => selected),
     environment: context.environment,
     title: context.title ?? lease.key,
@@ -520,9 +526,9 @@ export function mountEditionOccurrence(
         virtualizeDocument: false,
         readOnly: readOnly || !!echo, nativeReadOnly: readOnly,
       });
-      const peers = boundStandoff.get(source.owner) ?? new Set();
+      const peers = boundStandoff.get(source.owner) ?? new Map();
       boundStandoff.set(source.owner, peers);
-      peers.add(borrowing.standoff);
+      peers.set(borrowing.standoff, source.epoch);
       const selectBorrowedStandoff = () => {
         focusedBoundStandoff = borrowing.standoff;
         if (context.retainPanePosition) {

@@ -158,7 +158,7 @@ export function createResourceService(
   }
 
   /** Resolve a fresh Explorer offer to a scoped native lease or a converted
-   * working image. The Resolver shares only native admission. A portable
+   * working image. The Resolver reserves a separate editor. A portable
    * selection grant belongs to the initiating filename offer and is released
    * if that offer ends before conversion can take responsibility for it. */
   async function acquireFilenameOffer(
@@ -170,13 +170,12 @@ export function createResourceService(
     /** Selection captured for this single caller, until handed to conversion. */
     let selected: SelectedFile | undefined;
     try {
-      // Pseudocode: enter the slot first. Route a separate media grant only
-      // to its initiator. Other callers can share the verified native result.
-      const lease = await cabinet.resolver.openOfferedResource(key, async (fileKey, { observation, previousToken, signal }) => {
+      // Reserve one independent load. Route any media grant only to its initiator.
+      const lease = await cabinet.resolver.openIndependentResource(key, lifetime, fresh, async (fileKey, { observation, previousToken, signal }) => {
         signal.throwIfAborted();
         // Receive a possible selection grant even after local withdrawal so
         // the same caller can release it. Native slot delivery still checks
-        // cancellation and can serve another eligible waiter.
+        // cancellation before issuing a lease.
         const reply = await transport.call('read-document-source', {
           root: cabinet.id, key: fileKey, observation, previousToken, select: true,
         });
@@ -189,13 +188,13 @@ export function createResourceService(
         }
         signal.throwIfAborted();
         return reply;
-      }, lifetime, fresh);
+      });
       return { key, lease };
     } catch (error) {
       lifetime.throwIfAborted();
       if ((error as { code?: string }).code !== 'selection-required') throw error;
-      // A strict route or another Explorer can have won the cold slot. If
-      // it found portable media, this borrower needs its own source grant.
+      // Portable media needs a selection grant even for providers that
+      // classified the file without issuing one during the native read.
       selected ??= await transport.call('inspect', { root: cabinet.id, key });
       lifetime.throwIfAborted();
       const source = selected;
@@ -246,13 +245,16 @@ export function createResourceService(
       const resolver = draft?.resolver ?? cabinet?.resolver,
         key = draft?.key ?? model.key;
       if (!resolver || !key) throw Error('Resource binding unavailable');
-      // The resolver shares its writer. Each independent mount factory belongs to
-      // this one acquisition and cannot be accidentally reused for another client.
+      // New Window joins only its delivered source. A restored route with
+      // no live client opens saved bytes, even if a sibling has unsaved edits.
+      const duplicate = claim.record ? undefined : request.duplicate;
       const sessions = applicationRegistry<HTMLElement>();
       sessions.register(definition, async () => ({
         resource: offeredLease ?? await (model.create
           ? resolver.create(key, { text: model.text, signal: pending })
-          : resolver.open(key, { signal: pending, fresh: request.fresh })),
+          : duplicate ? resolver.joinResource(duplicate.lease, pending)
+          : draft ? resolver.open(key, { signal: pending, fresh: request.fresh })
+          : resolver.openIndependentResource(key, pending, request.fresh)),
         present,
       }));
       /* <site id="resources.open-session" contributes="concept:ResourceAcquisition"/> */
@@ -265,6 +267,9 @@ export function createResourceService(
       /* <site id="resources.after-session-io" contributes="assertion:RestoreRevalidation"/> */
       if (cabinet !== cabinets.current) throw Error('Cabinet changed');
       const lease = session.resource;
+      if (duplicate && (!clients.has(duplicate) || duplicate.lease.closed ||
+          clientIntervals.get(duplicate) !== cabinets.observationInterval || duplicate.lease.epoch !== lease.epoch))
+        throw Error('Source editor expired during acquisition');
       /* <site id="resources.admit-stored" contributes="assertion:FirstSaveAdmission"/> */
       if (!draft && lease.stored) claim.commit(lease);
       /* <site id="resources.retire-live" contributes="assertion:ReleasePolarity"/> */
@@ -371,7 +376,8 @@ export function createResourceService(
           !closing.has(c.owner) &&
           clientDrafts.get(c) === clientDrafts.get(client) &&
           c.key === client.key &&
-          c.lease.owner === client.lease.owner,
+          c.lease.owner === client.lease.owner &&
+          c.lease.epoch === client.lease.epoch,
       )
     );
   }
@@ -509,8 +515,13 @@ export function createResourceService(
         return admitted()?.key === route.key ? page : { status: 'stale' };
       }
 
-      const live = cabinet.resolver.observeResidentRevision(route.key, { owner, id: root });
-      if (!live) return { status: 'unavailable' };
+      // Read synchronously from the route's actual delivered client. A
+      // restored route must never resume a cursor from another editor.
+      const lease = [...clients].find(client => client.route === routeId &&
+        clientIntervals.get(client) === cabinets.observationInterval && client.key === route.key &&
+        !client.lease.closed && client.lease.root.owner === owner && client.lease.root.id === root)?.lease;
+      if (!lease) return { status: 'unavailable' };
+      const live = { epoch: lease.epoch, revision: lease.revision };
       const observation = { kind: 'live' as const, ...live };
       const prior = check ?? position;
       if (prior?.kind === 'live' && (prior.epoch !== live.epoch || prior.revision !== live.revision))
@@ -521,27 +532,20 @@ export function createResourceService(
       // registered Entity types in their SDK order, at this exact owner revision.
       const offset = position?.kind === 'live' ? position.offset : 0;
       if (!Number.isSafeInteger(offset) || offset < 0) return { status: 'stale' };
-      const lease = await cabinet.resolver.openReadOnlyResource(route.key, document, signal);
-      try {
-        if (admitted()?.key !== route.key || lease.epoch !== live.epoch || lease.revision !== live.revision)
-          return { status: 'stale' };
-        const references: { property: string; value: unknown }[] = [];
-        let skip = offset, more = false;
-        for (const type of entityTypes) {
-          const headers = lease.semantics.headers(type);
-          for (const header of headers.slice(skip, skip + 101 - references.length)) {
-            if (references.length === 100) { more = true; break; }
-            const property = lease.semantics.authoredId(header.id);
-            if (property !== undefined) references.push({ property, value: structuredClone(header.value) });
-          }
-          if (more) break;
-          skip = Math.max(0, skip - headers.length);
+      const references: { property: string; value: unknown }[] = [];
+      let skip = offset, more = false;
+      for (const type of entityTypes) {
+        const headers = lease.semantics.headers(type);
+        for (const header of headers.slice(skip, skip + 101 - references.length)) {
+          if (references.length === 100) { more = true; break; }
+          const property = lease.semantics.authoredId(header.id);
+          if (property !== undefined) references.push({ property, value: structuredClone(header.value) });
         }
-        const next = more ? { ...observation, offset: offset + references.length } : undefined;
-        return { status: 'current', observation, coverage: 'complete', references, next };
-      } finally {
-        lease.close();
+        if (more) break;
+        skip = Math.max(0, skip - headers.length);
       }
+      const next = more ? { ...observation, offset: offset + references.length } : undefined;
+      return { status: 'current', observation, coverage: 'complete', references, next };
     };
 
   const list = (key = '') => transport.call('list', { root: cabinets.root().id, key });

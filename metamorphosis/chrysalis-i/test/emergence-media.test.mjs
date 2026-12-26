@@ -98,7 +98,7 @@ test('explicit Cabinet lifecycle, selection capabilities, portable direct names 
   assert.throws(() => createCabinetHost({ enabled: false }));
   assert.throws(() => host.enumerate());
 });
-test('occurrences share one Cabinet writer; copied and moved Cabinets keep independent resource locations', async (t) => {
+test('independent native Opens share one conditional binding; copied and moved Cabinets keep independent resource locations', async (t) => {
   let writes = 0;
   const { host, external, bytes, name, parent, A, B } = await fixture(t, undefined, {
     atStage() {
@@ -114,7 +114,8 @@ test('occurrences share one Cabinet writer; copied and moved Cabinets keep indep
   const before = writes;
   edit(first, '𝄞');
   assert.equal(writes, before);
-  assert.equal(read(second), '𝄞source');
+  assert.notEqual(first.epoch, second.epoch);
+  assert.equal(read(second), 'source');
   assert.equal(read(copy), 'source');
   await first.save();
   first.close();

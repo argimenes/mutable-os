@@ -394,9 +394,23 @@ export function createFlintTabs(
     const selected = [...tabs].find((t) => t.file.client.route === saved.active);
     if (selected) select(selected);
   }
+  /** Resolve only one editor among matching live presentations. Multiple
+   * panes or clients of A are equivalent here. Independent B is ambiguous. */
+  function uniqueEditorTab(matches: (client: ResourceClient) => boolean, requireUnique = false) {
+    let found: FlintTab | undefined;
+    for (const tab of tabs) {
+      if (!matches(tab.file.client)) continue;
+      if (found && found.file.client.lease.epoch !== tab.file.client.lease.epoch) {
+        if (requireUnique) throw Error('Ambiguous live Document source. Select the intended editor.');
+        return undefined;
+      }
+      found ??= tab;
+    }
+    return found;
+  }
   /** Select a successfully mounted native binding when Adoption resumes a handover. */
   function selectStoredBinding(key: string) {
-    const existing = [...tabs].find((tab) => !tab.file.client.draft && tab.file.client.key === key);
+    const existing = uniqueEditorTab(client => !client.draft && client.key === key);
     if (existing) select(existing);
     return !!existing;
   }
@@ -406,7 +420,7 @@ export function createFlintTabs(
   /* <site id="flint.follow-saved-source" contributes="assertion:SavedEntityCorpusDiscovery"/> */
   async function followSavedSource(source: SourceOffer) {
     const { row, target, locate } = source;
-    let tab = [...tabs].find(candidate => matchesDocument(candidate.file.client, row));
+    let tab = uniqueEditorTab(client => matchesDocument(client, row), locate);
     if (tab && locate) {
       const failure = locationFailure(tab.file.client, source);
       if (failure) throw Error('Mention location unavailable. ' + failure + ' Choose Open document to continue.');
@@ -500,8 +514,8 @@ export function createFlintTabs(
     placementSource(placement) { return selectedPlacement(placement).address; },
     async inspectSource(source, lifetime) {
       const ref = { owner: source.owner, id: source.block };
-      const opened = [...tabs].find(tab =>
-        tab.file.client.blockBindingScope === source.scope && tab.file.client.lease.owner === source.owner);
+      const opened = uniqueEditorTab(client =>
+        client.blockBindingScope === source.scope && client.lease.owner === source.owner, true);
       if (opened) {
         readCopySourceBlocks(opened.file.client.lease, ref);
         return { readOnly: false };
@@ -512,8 +526,8 @@ export function createFlintTabs(
       finally { reader.close(); }
     },
     navigateSource(source) {
-      const tab = [...tabs].find(tab =>
-        tab.file.client.blockBindingScope === source.scope && tab.file.client.lease.owner === source.owner);
+      const tab = uniqueEditorTab(client =>
+        client.blockBindingScope === source.scope && client.lease.owner === source.owner, true);
       if (!tab) throw Error('Open the source Document to navigate to its authoring surface');
       const sourceRef = { owner: source.owner, id: source.block };
       const [root, leaf] = readCopySourceBlocks(tab.file.client.lease, sourceRef);
