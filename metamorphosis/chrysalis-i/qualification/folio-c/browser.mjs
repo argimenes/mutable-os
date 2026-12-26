@@ -20,14 +20,19 @@ const Database = createRequire(import.meta.url)('better-sqlite3');
 const root = await fs.mkdtemp(path.join(os.tmpdir(), 'folio-c-'));
 const cabinet = path.join(root, 'Cabinet'), key = 'Letter.ink';
 const evidence = new URL('../../../verification/folio-spatial-fidelity-i/evidence/',import.meta.url);
-const initial = await fs.readFile(new URL('initial.ink',evidence),'utf8');
+const reviewed = process.argv.includes('--review');
+let initial = await fs.readFile(new URL('initial.ink',evidence),'utf8');
 const image = JSON.parse(initial);
 const filename = path.join(cabinet,key);
 const block = image.blocks.find(b=>b.data.text?.includes('Landucci'));
+if (reviewed) {
+  block.data.text += ' Landucci.';
+  initial = JSON.stringify(image);
+}
 const intended = randomUUID();
 let identity;
 
-/** Copy the approved continuation unchanged. Use the existing Alias fixture
+/** Copy the approved continuation, extending only the II text. Use the existing Alias fixture
  * seam once before opening the Cabinet. No import or new extraction. */
 async function seed() {
   const asset = image.blocks.find(b=>b.type==='folio/source@1').data.path;
@@ -74,7 +79,7 @@ async function exerciseFolio(page,url) {
     assert.deepEqual(snapshot,count ? [['Landucci',String(count),'italic']] : []);
   };
   async function invoke() {
-    await frame.evaluate(node=>{
+    await frame.evaluate((node,end)=>{
       const walk=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
       const locate=offset=>{
         walk.currentNode=node;
@@ -83,16 +88,92 @@ async function exerciseFolio(page,url) {
           offset-=part.length;
         }
       };
-      document.getSelection().setBaseAndExtent(...locate(14),...locate(6));
-    });
+      document.getSelection().setBaseAndExtent(...locate(end),...locate(6));
+    },reviewed?13:14);
     await app.locator('.folio-cue[data-capture]').waitFor();
     assert.equal(await command('Scry').count(),1,'stored continuation needs Scry');
     await command('Scry').click();
     await query.waitFor();
-    assert.equal(await query.inputValue(),'Landucci');
+    assert.equal(await query.inputValue(),reviewed?'Landucc':'Landucci');
     assert.ok(await panel.getByRole('radio',{name:'Linked Text'}).isChecked());
     assert.ok(await policy.isChecked());
-    assert.equal(await panel.getByText(/Review other mentions|Create Entity|Complete and Link/).count(),0);
+    assert.equal(await panel.getByText(/Create Entity|Complete and Link/).count(),0);
+  }
+  /** II exercises the same stored route with one extra unchecked occurrence.
+   * Hold the owner's consent read so an equal-count substitution happens
+   * before admission, then explicitly reselect the intended pair. */
+  async function exerciseReview() {
+    const button = name=>panel.getByRole('button',{name,exact:true});
+    const quote = panel.locator('.scry-source');
+    assert.equal(await button('Expand').count(),1,'adjustment requires Expand');
+    await button('Expand').click();
+    assert.equal(await query.inputValue(),'Landucci');
+    await query.fill('Luca');
+    await button('Compress').click();
+    assert.equal(await quote.textContent(),'Landucc');
+    assert.equal(await query.inputValue(),'Luca');
+    await choose('Word');
+    await button('Expand').click();
+    assert.equal(await quote.textContent(),'Landucci');
+    assert.equal(await query.inputValue(),'Luca');
+    await button('Reset').click();
+    assert.equal(await query.inputValue(),'Landucci');
+    for (let i=0;i<3;i++) await button('Move start left').click();
+    assert.equal(await quote.textContent(),'On 𐌰 Landucci');
+    assert.match(await panel.locator('.scry-outcome').textContent(),/boundary/);
+    for (let i=0;i<2 && await quote.textContent()!=='Landucci';i++)
+      await button('Move start right').click();
+    assert.equal(await query.inputValue(),'Landucci');
+    await choose('Name');
+    await row.filter({hasText:'Luca Landucci'}).click();
+    await button('Review other mentions').click();
+    const original = panel.locator('.scry-original input');
+    const hits = panel.locator('.scry-mention-rows input');
+    assert.ok(await original.isChecked());
+    assert.equal(await hits.count(),0);
+    await panel.getByRole('textbox',{name:'Mention text'}).press('Enter');
+    await hits.nth(1).waitFor();
+    assert.equal(await hits.count(),2);
+    assert.deepEqual(await hits.evaluateAll(rows=>rows.map(r=>r.checked)),[false,false]);
+    assert.match(await hits.first().getAttribute('aria-label'),/0–8/);
+    await panel.locator('.scry-mention-rows button').first().click();
+    assert.match(await panel.locator('.scry-context').textContent(),/Excerpt only/);
+    assert.equal(await frame.getAttribute('data-start'),'43');
+    await hits.first().check();
+    const submit = button('Link 2 mentions to Luca Landucci');
+    const held = Promise.withResolvers();
+    const resume = Promise.withResolvers();
+    const intercept = async route=>{
+      const request = route.request().postDataJSON();
+      if (request.op==='knowledge-search' && request.query?.canonical?.consent) {
+        held.resolve();
+        await resume.promise;
+      }
+      await route.continue();
+    };
+    await page.route('**/file',intercept);
+    await submit.click();
+    try {
+      await Promise.race([held.promise,pause(5000).then(()=>assert.fail('Missing consent request'))]);
+      await hits.first().uncheck();
+      await hits.nth(1).check();
+    } finally { resume.resolve(); }
+    await panel.locator('.scry-outcome').filter({hasText:/changed/}).waitFor();
+    await page.unroute('**/file',intercept);
+    assert.ok(await command('Save').isDisabled());
+    await inspect(0);
+    await policy.uncheck();
+    assert.equal(await panel.locator('.scry-mention input:checked').count(),0);
+    await policy.check();
+    await original.check();
+    await hits.first().check();
+    await submit.click();
+    await panel.waitFor({state:'detached'});
+    await inspect(1);
+    await command('Undo').click();
+    await inspect(0);
+    await command('Redo').click();
+    await inspect(1);
   }
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#notice').filter({hasText:'Cabinet open'}).waitFor();
@@ -105,39 +186,42 @@ async function exerciseFolio(page,url) {
   await command(key).click();
   await command('Next Reconstruction page').click();
   await invoke();
-  const unchanged = await frame.evaluateHandle(node=>node.firstChild);
-  await choose('Name');
-  await row.nth(1).waitFor();
-  assert.equal(await row.count(),2);
-  assert.equal(await panel.locator('.scry-candidate[aria-pressed=true]').count(),0);
-  await choose('Alias');
-  await query.fill('diarist');
-  const luca = row.filter({hasText:'Luca Landucci'});
-  await luca.waitFor();
-  assert.equal(await panel.locator('.scry-source').textContent(),'Landucci');
-  await luca.press('Enter');
-  assert.equal(await luca.getAttribute('aria-pressed'),'true');
-  assert.equal(await command('Save').isDisabled(),true);
-  await inspect(0);
-  assert.ok(await unchanged.evaluate(node=>node.isConnected));
-  await query.press('Enter');
-  await panel.waitFor({state:'detached'});
-  await inspect(1);
-  await invoke();
-  await choose('Opened Document');
-  await luca.waitFor();
-  await luca.click();
-  const link = panel.getByRole('button',{name:'Link',exact:true});
-  if (await link.isEnabled()) await link.click();
-  await panel.getByText(/Already linked/).waitFor();
-  await inspect(1);
-  await policy.uncheck();
-  await link.click();
-  await panel.waitFor({state:'detached'});
-  await inspect(2);
-  for (const [action,count] of [['Undo',1],['Redo',2],['Undo',1]]) {
-    await command(action).click();
-    await inspect(count);
+  if (reviewed) await exerciseReview();
+  else {
+    const unchanged = await frame.evaluateHandle(node=>node.firstChild);
+    await choose('Name');
+    await row.nth(1).waitFor();
+    assert.equal(await row.count(),2);
+    assert.equal(await panel.locator('.scry-candidate[aria-pressed=true]').count(),0);
+    await choose('Alias');
+    await query.fill('diarist');
+    const luca = row.filter({hasText:'Luca Landucci'});
+    await luca.waitFor();
+    assert.equal(await panel.locator('.scry-source').textContent(),'Landucci');
+    await luca.press('Enter');
+    assert.equal(await luca.getAttribute('aria-pressed'),'true');
+    assert.equal(await command('Save').isDisabled(),true);
+    await inspect(0);
+    assert.ok(await unchanged.evaluate(node=>node.isConnected));
+    await query.press('Enter');
+    await panel.waitFor({state:'detached'});
+    await inspect(1);
+    await invoke();
+    await choose('Opened Document');
+    await luca.waitFor();
+    await luca.click();
+    const link = panel.getByRole('button',{name:'Link',exact:true});
+    if (await link.isEnabled()) await link.click();
+    await panel.getByText(/Already linked/).waitFor();
+    await inspect(1);
+    await policy.uncheck();
+    await link.click();
+    await panel.waitFor({state:'detached'});
+    await inspect(2);
+    for (const [action,count] of [['Undo',1],['Redo',2],['Undo',1]]) {
+      await command(action).click();
+      await inspect(count);
+    }
   }
   assert.deepEqual(writes,[]);
   assert.equal(await fs.readFile(filename,'utf8'),initial);
@@ -145,20 +229,24 @@ async function exerciseFolio(page,url) {
   await app.locator('.folio-status').filter({hasText:'Saved '+key}).waitFor();
   const saved = JSON.parse(await fs.readFile(filename,'utf8'));
   const links = doc=>doc.standoff.filter(h=>h.type===editionProperties.entityReference);
-  assert.equal(links(saved).length,1);
-  const [property] = links(saved);
-  assert.equal(property.value.family,'entities');
-  assert.equal(property.value.namespace,'mutable/cabinet-knowledge@1');
-  assert.equal(property.value.id,intended);
-  assert.equal(property.value.cabinet,identity);
-  assert.ok(property.id && property.segments[0].id);
-  assert.equal(property.segments.length,1);
-  assert.equal(property.segments[0].block,block.id);
-  assert.deepEqual(property.segments[0].anchor,{kind:'range',start:48,end:56});
+  const properties = links(saved).sort((a,b)=>a.segments[0].anchor.start-b.segments[0].anchor.start);
+  const expected = reviewed ? [0,48] : [48];
+  assert.equal(properties.length,expected.length);
+  assert.equal(new Set(properties.map(p=>p.id)).size,expected.length);
+  assert.equal(new Set(properties.map(p=>p.segments[0].id)).size,expected.length);
+  for (const [index,property] of properties.entries()) {
+    const start = expected[index];
+    assert.deepEqual(property.value,{family:'entities',namespace:'mutable/cabinet-knowledge@1',id:intended,cabinet:identity});
+    assert.ok(property.id && property.segments[0].id);
+    assert.equal(property.segments.length,1);
+    assert.equal(property.segments[0].block,block.id);
+    assert.deepEqual(property.segments[0].anchor,{kind:'range',start,end:start+8});
+  }
   assert.deepEqual(saved.standoff.filter(h=>!links(saved).includes(h)),image.standoff);
   assert.deepEqual(saved.blocks.map(b=>b.data),image.blocks.map(b=>b.data));
   await command('Previous Reconstruction page').click();
-  await inspect(0);
+  if (reviewed) assert.deepEqual(await marks.allTextContents(),['Landucci']);
+  else await inspect(0);
   // Open while Folio remains mounted. The fresh Flint acquisition must
   // acknowledge this exact native image, including both authored IDs.
   const ink = page.locator('article.folio:visible [stroke*="ink-entity"]');
@@ -171,7 +259,7 @@ async function exerciseFolio(page,url) {
   assert.equal(proof.token,createHash('sha256').update(await fs.readFile(filename)).digest('hex'));
   assert.equal(proof.owner,image.owner);
   assert.equal(proof.kind,'native');
-  assert.deepEqual(links(JSON.parse(proof.bytes)),[property]);
+  assert.deepEqual(links(JSON.parse(proof.bytes)),links(saved));
   await ink.first().waitFor({state:'attached'});
   await tabs.first().click();
   await flow.waitFor();
@@ -181,7 +269,12 @@ async function exerciseFolio(page,url) {
   assert.ok(graph.includes('knowledge-search'));
   assert.ok(!graph.includes('knowledge-write'));
   assert.deepEqual(errors,[]);
-  return {owner:saved.owner, property, fields:['Name × 2','Alias','Opened Document Linked Text'],
+  if (reviewed) return {owner:saved.owner,properties,knowledge:[...new Set(graph)],writes,
+    adjustment:'backwards, Character, Word, independent query, Reset, frame refusal',
+    find:'pinned second, checked first, unchecked third, off-page excerpt',
+    sameCountSwap:'refused during consent',policyChange:'checks cleared',replay:'one Undo and Redo',
+    earlierFlint:'unchanged',freshFlint:'equal native IDs, targets and extents, rendered Entity ink'};
+  return {owner:saved.owner, property:properties[0], fields:['Name × 2','Alias','Opened Document Linked Text'],
     knowledge:[...new Set(graph)],queryRetainedRun:true,selection:'14 → 6 UTF-16 units in continuation',marks:[0,1,1,2,1,2,1],writes,
     earlierFlint:'unchanged',freshFlint:'same native read and rendered Entity underline'};
 }

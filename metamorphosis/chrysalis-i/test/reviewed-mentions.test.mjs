@@ -63,13 +63,13 @@ import { cabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 
 /** Borrow a real native editor. A controlled unreadable peer distinguishes
  * coverage failure from the mere absence of viewport geometry. */
-function reviewFixture(doc, denyOther = false) {
+function reviewFixture(doc, denyOther = false, spatialSuppression) {
   const target = cabinetKnowledgeTarget(crypto.randomUUID(), 'entities', crypto.randomUUID());
   const revision = doc.revision;
   const work = { walks:0, installs:0 };
   const source = doc.first;
   const review = openMentionReview({
-    source, lease:doc, cabinet:target.cabinet, legacyBound:false,
+    source, lease:doc, cabinet:target.cabinet, legacyBound:false, spatialSuppression,
     passage:{ start:0, end:8, wording:'Leonardo', anchor:8, head:0 },
     requireSource() { if (doc.revision !== revision) throw Error('Changed source'); },
     *walk() {
@@ -135,6 +135,34 @@ test('verified partial permits only manual choice, split Characters and overlapp
   const closed = reviewFixture(doc);
   doc.editor(doc.first).dispatch({kind:'replace',start:0,end:0,text:'x'},doc.revision);
   assert.equal(closed.work.walks,0);
+  await doc.save();
+  doc.close();
+});
+
+/** The same finder has a narrower duplicate policy for Folio. A same-size
+ * replacement from a former generation cannot cross the native boundary. */
+test('Spatial review admits overlapping ranges only from the latest Find and one exact owner', async () => {
+  const doc = await openFixture(()=>true,'Leonardo aaa');
+  const {review,target,work} = reviewFixture(doc,false,()=>true);
+  const signal = new AbortController().signal;
+  const find = ()=>review.find({...filter,literal:'aa',whole:false},signal);
+  assert.equal(work.walks,0);
+  const old = await find();
+  const current = await find();
+  assert.equal(work.walks,2);
+  assert.equal(current.rows.length,2);
+  assert.throws(()=>review.link([current.rows[0],old.rows[1]],target,signal));
+  assert.throws(()=>review.link([current.rows[0],current.rows[0]],target,signal));
+  assert.equal(work.installs,0);
+  const selected = bulkChoices(current,review.original,false,target);
+  assert.deepEqual(selected,current.rows);
+  review.link(selected,target,signal);
+  assert.equal(work.walks,2);
+  assert.equal(work.installs,1);
+  assert.equal(doc.semantics.properties().length,2);
+  assert.throws(()=>review.link(selected,target,signal),/Changed source/);
+  doc.editor(doc.first).dispatch({kind:'undo'},doc.revision);
+  assert.equal(doc.semantics.properties().length,0);
   await doc.save();
   doc.close();
 });
