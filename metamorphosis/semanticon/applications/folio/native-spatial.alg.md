@@ -1,6 +1,6 @@
-# Folio C · proposed caller journeys
+# Folio C · caller journeys
 
-**Design for disposition, IMP-I-026.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Proposed adapters do not exist yet. No changes to F1 extraction or F2 break policy.
+**[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. Later operations remain proposals.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
 
 ## A · Link the text the reader actually selected
 
@@ -10,7 +10,7 @@
 
 **Proposed narrow adaptation.** Keep existing Flint admission intact. Compose a private, nonpersistent contextual Scry entry for Folio with a dedicated scoped selection capability through existing Desktop publication and source lifetime mechanisms. Require the actual Folio publisher, active bound client, live application instance and a one-use offer from this selection. Consume it once with sourceId and abort on loss of either participant. Share the [workstation](../../../chrysalis-i/mutable/providers/scry-workstation.mts), input, queries, confirmation and review logic. Factor only the private source placement and enabled actions from the existing host-specific shape. The Folio presenter supplies clipped selection rectangles, focus handback and a docked narrow fallback. No fabricated TextSurface, global loosening of requires, generic passage publication, duplicated search or hidden Flint mount.
 
-The [handback](../../../verification/document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) revises the [balance overlay](../../../verification/algorithmica-balance-gate-i/folio-a.alg.md). Proposed first slice uses A1, A2, direct A3 for a known existing Entity by Name and A4. Other A3 lookup and reviewed tools follow separately. [Composition](../../../chrysalis-i/mutable/app.mjs#L87-L99) currently authorises only contextual Scry for Entity creation. No expansion follows from investigation.
+The [handback](../../../verification/document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) revises the [balance overlay](../../../verification/algorithmica-balance-gate-i/folio-a.alg.md). Use A1, A2, direct A3 with all existing fields and A4. Adjustment and review follow separately. [Composition](../../../chrysalis-i/mutable/app.mjs#L87-L99) currently authorises only contextual Scry for Entity creation. No expansion follows from investigation.
 
 ## A1 · Capture before focus moves
 
@@ -68,8 +68,8 @@ operation takeSpatialOffer(invocation, offer): restricted session | Refusal
   on loss of edit eligibility withdraw pending write intent, leave eligible investigation available
   place beside visible source or dock below with quote, else release and refuse
   initialise adjusted := original, query := wording, following := true
-  first slice → Cabinet Name only, fixed passage, no review or creation routes
-  fuller A → expose supported fields, adjustment and explicit review under their own guards
+  first slice → Cabinet Linked Text initially, fixed passage, no review or creation routes
+  fuller A → expose adjustment and explicit review under their own guards
   focus Find Entity and begin lookup
 
 current(capture) requires same Cabinet activation, live client, binding, epoch, owner, revision,
@@ -114,6 +114,8 @@ on lookup, filter change, paging or Retry
   retire prior page request, settlement and nomination, invalidate pending consent
   use Cabinet saved Linked Text or Opened Document live membership as selected
   use canonical Name or Alias with applicable scope, explain unavailable field fallback
+  preserve existing match, sort, order, eligible scope, paging and cancellation
+  never infer nomination, uniqueness or a provisional association from any page
   accept only this request's page, observation and coverage while current
   distinguish partial, empty, unavailable and retryable results
 on eligible row nomination

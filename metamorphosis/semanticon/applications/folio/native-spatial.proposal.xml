@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Candidate only. Human disposition pending. See native-spatial.alg.md. No authority to install.
+<!-- Spatial Scry I approves capture, inquiry and direct binding only. Later clauses remain proposals.
      Glossary. ../../../ontology/glossary.md#term-property identifies a native annotation.
      ../../../ontology/glossary.md#term-layout-frame identifies a placement.
      ../../../ontology/glossary.md#term-thread denotes a temporary visible connection. -->
@@ -9,6 +9,12 @@
     <when>A reader invokes Scry on one complete positive interval inside one live frame.</when>
     <ensures>Before moving focus pin the exact client, binding, owner, lease epoch, revision, page, frame generation, Block, directed scalar endpoints and exact wording before focus moves. Query changes never retarget it. Investigation requires an admitted reader and single-use offer. Authoring requires separate current admission. Another revision of this editor withdraws pending consent.</ensures>
     <exception>Refuse unsupported, stale or ambiguous invocations. Preserve ordinary reading and Edit in Flint.</exception>
+  </assertion>
+  <assertion id="FolioSpatialInquiry" concerns="concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Spatial Scry I, fixed passage and direct Link.</scope>
+    <when>A current Folio reader investigates an existing Entity.</when>
+    <ensures>Use Scry Linked Text initially and offer Name and Alias. Preserve eligible scopes, coverage and result lifetimes. Nomination alone changes no Document. Require explicit confirmation of the current choice. Changing duplicate policy retires consent.</ensures>
+    <exception>No creation, automatic nomination, implicit adjudication or provisional annotation.</exception>
   </assertion>
   <assertion id="FolioCandidateBinding" concerns="concept:DocumentSessionAuthority concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement">
     <scope>A · Explicit Link or reviewed group.</scope>

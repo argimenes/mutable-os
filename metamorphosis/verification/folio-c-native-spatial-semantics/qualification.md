@@ -1,17 +1,19 @@
-# Folio C · proposed qualification, awaiting authority
+# Folio C · focused qualification under [Spatial Scry I](spatial-scry-i.smp#Bounded-Qualification)
 
-**First slice only.** Propose one mounted journey with the [prepared continuation](../folio-spatial-fidelity-i/evidence/initial.ink), [existing PDF](../folio-spatial-fidelity-i/evidence/Letter.pdf) at its declared relative path, one known Cabinet Entity and a disposable Cabinet. No import, extraction, Fidelity replay, live Cabinet or new corpus. Before construction capture the missing command and private source admission on the unchanged executable. Separately authorise qualification before running it.
+**First slice only.** Use one mounted journey with the [prepared continuation](../folio-spatial-fidelity-i/evidence/initial.ink), [existing PDF](../folio-spatial-fidelity-i/evidence/Letter.pdf) at its declared relative path, two distinguishable Cabinet Entities and one imported Alias and a disposable Cabinet. No import, extraction, Fidelity replay, live Cabinet or new corpus. Before construction capture the missing command and private source admission on the unchanged executable.
 
 ~~~algorithmica
 Open the saved specimen independently in Folio F and Flint G
 select second Landucci in F page two, frame-local [5,13) from scalar gap 43
   the prefix spans six UTF-16 units, exact Block T range [48,56)
-invoke spatial Scry → preserve directed quote, focus Name lookup
+invoke spatial Scry → preserve directed quote, focus Linked Text lookup
+  search Name → two distinct candidates, neither nominated
+  search Alias → explicit choice remains necessary
   change query → quote unchanged, no dirty transition
   Enter on unselected result → nominate only
   confirm current Link by keyboard → one Property at [48,56), first [0,8) untouched
   observe clipped native feedback in F, no new link in G, no Save
-repeat with default suppression → explain exact duplicate, no extra Property
+repeat through Opened Document Linked Text on the new Mention with default suppression → explain exact duplicate, no extra Property
   explicitly uncheck → permit another independent Property at same extent
   Undo in F removes only the second, Redo restores it, Undo returns to one
 manual Save F → independent Open H in Flint

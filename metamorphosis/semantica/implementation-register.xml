@@ -765,7 +765,7 @@
       <ref role="approved-review" revision="d19411ce01f041ff3a241382a35a8e348620b921" path="metamorphosis/verification/folio-spatial-fidelity-i/corrected-import-return.smp"/>
     </implementationAcceptance>
   </implementation>
-  <implementation id="IMP-I-026" readiness="design-pending" acceptedRevision="94b2c13f312686feffcfbac122b5a860a9adb8d4">
+  <implementation id="IMP-I-026" readiness="ready-for-construction" acceptedRevision="37e9efe9d69df4a0125eb9396bb98ccb3779330f">
     <governing home="metamorphosis/semanticon/applications/folio">
       <ref path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Folio-C-Commission"/>
       <ref path="metamorphosis/semantica/revisions/functional-repertoire-continuity.xml" fragment="AccountForHistoricalInstrumentRepertoire"/>
@@ -784,13 +784,15 @@
     <delta classification="refined">
       <before>F2 resolves a native selection in a known continuation. Current contextual Scry requires source capabilities offered in Flint. A Folio cue grants no operation.</before>
       <after>Recover semantic reading from the reconstruction under existing ownership, range and consent rules. Distinguish authored references, live occurrences, saved coverage and visible connections.</after>
-      <disposition>Accepted revision records the recovery mandate only. Human Approval II pending on the amended private investigation and existing-Entity Link design. Review and Entity creation follow separately. Spatial Scry requires creation before completion. Gloss definition ownership remains undecided.</disposition>
+      <disposition>Human Approval II covers private investigation by Linked Text, Name and Alias and direct existing-Entity Link. Review and Entity creation follow separately. Spatial Scry requires creation before completion. Gloss definition ownership remains undecided.</disposition>
     </delta>
     <materialisation status="not-started">
       <scope>Folio C documentary recovery. No adopted changes to the executable, contracts, format or storage.</scope>
     </materialisation>
     <schedule priority="unassigned" state="unscheduled"/>
-    <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="37e9efe9d69df4a0125eb9396bb98ccb3779330f" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp" fragment="Construct-Spatial-Scry-I"/>
+      <ref role="qualification-authority" revision="37e9efe9d69df4a0125eb9396bb98ccb3779330f" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp" fragment="Bounded-Qualification"/>
       <ref role="design-handback" revision="5147f5458d65e90fe1da59d50f1ae3e6bd001873" path="metamorphosis/verification/document-instantiation-ii/approval-and-handback.smp" fragment="Folio-C-Handback"/>
       <ref role="approved-meaning" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Scope"/>
       <ref role="design-only" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Design-Delivery"/>
