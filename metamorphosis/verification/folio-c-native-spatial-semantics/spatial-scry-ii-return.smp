@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-C-Spatial-Scry-II-and-Probability-Semantics-I-Return"
+ inResponseTo="Folio-C-Spatial-Scry-II-and-Probability-Semantics-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="acceptance-qualification-and-design-review">
+ <!-- Glossary. ../../ontology/glossary.md#term-segment identifies a native extent.
+      ../../ontology/glossary.md#concept-entity distinguishes referent and authored Mention. -->
+ <semanticate:baseline role="authority" revision="f02179411e9f1f48eb0b67d744045c0016f76809"/>
+ <semanticate:acknowledgement id="A-IMP-I-026" inResponseTo="Folio-C-Spatial-Scry-II-and-Probability-Semantics-I">
+  <semanticate:authority>Human Approval III accepted direct A1–A4 only. The Architectural Assistant inspected the handback, evidence, selected source and comparisons. No independent rerun or new authorial-play observation is claimed. The three fields, explicit direct Link, suppression and override, local replay, manual Save and independent Flint observations retain their recorded limits.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="I-accepted-review" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146"/>
+ <semanticate:baseline role="I-tested" revision="2d970e96b075dca1b47896828b43ccdd80cdb39e"/>
+ <semanticate:baseline role="I-evidence" revision="c4651498a326e1bfbc1cf5a91feaf3225b9ff328"/>
+ <semanticate:baseline role="published-integration" branch="semantica-chrysalis" revision="712604b4a0ae4f77a0e58ec5f312e3bf0b50c662"/>
+ <semanticate:baseline role="published-main" branch="main" revision="712604b4a0ae4f77a0e58ec5f312e3bf0b50c662"/>
+ <semanticate:artifact role="A-publication-and-housekeeping" revision="6d19e492686b6508a338a163a3cfd7645a0830c2" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i-closure.md"/>
+ <semanticate:record id="A-Result">Both published tips and annotated folio-spatial-scry-i retain the qualified Chrysalis tree. Both merged local Folio C review refs retired. Origin refs and play I retained. IMP-I-026 accepted. Spatial Scry remains open.</semanticate:record>
+ <semanticate:baseline role="B-IMP-I-028-tested" revision="c4d8a7babf46dd94998cbc772f20a91f5c53b933"/>
+ <semanticate:baseline role="B-review-package" branch="review/folio-c-spatial-scry-ii" revision="310c233a6935435b5c905fcbe8c6f3fff9b28ae3"/>
+ <semanticate:artifact role="B-evidence" revision="6cbda4628678c1d9ed252e9a9d7eae21210fee73" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md"/>
+ <semanticate:record id="B-Qualification"><![CDATA[
+  Character and Word → independent query → Reset → refused frame crossing
+  explicit Find → pinned second Landucci, two unchecked additions
+  mounted preview → off-page excerpt, no turn
+  equal-count swap during consent → no write
+  reselect first and second → one action → Undo → Redo → manual Save
+  new Flint → p3/s3 [0,8), p2/s2 [48,56), same qualified Luca
+  third untouched, earlier Flint unchanged, no Graph write
+ ]]></semanticate:record>
+ <semanticate:record id="B-Limits">Passed one Chrome journey, four focused guards, type, build and Semantica validation. Added one disposable spelling to distinguish unchecked membership. Reused existing three-field evidence. No new import, corpus programme, broad interaction matrix, uncertain delivery injection or discovery convergence claim. Read-only paper uses browser Range highlights with excerpt fallback. No new SDK, Core or host grants. Local play II on port 62148, private URL delivered directly. No II consolidation.</semanticate:record>
+ <semanticate:record id="B-Implementer-Gates">Normative assumptions. One frame bounds adjustment only. Explicit current membership authorises the batch. Count, spelling and overlap cannot confer consent or veto eligible overlaps. Existing Flint exclusions stand. Algorithmica balance. A1–A4 specify movement, generation, refusal, exact consent and effects. Semantex governs control availability. Source timeline records materialisation, costs and limits.</semanticate:record>
+ <semanticate:review-request id="B-Spatial-Scry-II-III" status="pending">
+  <semanticate:scope>Independent review and Human Approval III for IMP-I-028 only. Later creation needs separately admitted creator authority and original-request recovery. No closure or subsequent increment authorised here.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+ <semanticate:artifact role="C-design-only" revision="5b9744edc09f15d9f07c1d2a660a7f5d8c68b72c" path="metamorphosis/verification/probability-semantics-i/README.md"/>
+ <semanticate:record id="C-Implementer-Gates">Normative assumptions. Independent Properties can share an extent without forming a group or requiring one winner. Recommend separating nomination and judgement. Legacy silence conveys no certainty. Current readers could miscount alternatives. Single header revision has a writer path. Atomic adjudication of several existing identities remains unproved. Algorithmica balance. Five Lorenzos and exact-set operations expose the distinctions. The ledger reserves vocabulary, representation, defaults, rejection, duplication, discovery, counts, compatibility and reveal for disposition.</semanticate:record>
+ <semanticate:review-request id="C-Probability-Semantics-I" status="pending">
+  <semanticate:scope>Decide the eight questions independently. DW-073 remains unresolved. The collection proposal is superseded and preserved verbatim. No Probability implementation, tests, migration, index, agent authority or Graph mutation.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
