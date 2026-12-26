@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-C-Spatial-Scry-II-and-Probability-Semantics-I"
+ protocol="Semanticate-IV-draft" from="ArchitecturalAssistant" to="CodexAstra"
+ phase="acceptance-consolidation-construction-and-design">
+  <semanticate:title>Spatial Scry I — Approval III; Spatial Scry II; Probability Semantics I</semanticate:title>
+
+  <semanticate:authority>
+    The Human Architect has reviewed the disposition proposed following the Spatial Scry I return and expressly responded:
+    “Agreed! Please prepare the Semantication authorising acceptance, consolidation and housekeeping, Spatial Scry II, and the Probability Semantics I design commission. LFG!”
+    Human Approval III is granted for the qualified direct-link increment IMP-I-026 at the submitted revision, within its recorded limits. This authority also commissions bounded construction and qualification of Spatial Scry II (passage adjustment and reviewed Link) under the existing Folio C design, and a separate design-only inquiry, Probability Semantics I. It does not authorise Spatial Scry III, Entity creation, Probability Semantics implementation, broader Folio C construction, or acceptance of the superseded collection-based provisional design.
+  </semanticate:authority>
+
+  <semanticate:baseline role="accepted-integration-before-spatial-scry-i" revision="963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762"/>
+  <semanticate:baseline role="qualified-spatial-scry-i-executable" revision="2d970e96b075dca1b47896828b43ccdd80cdb39e"/>
+  <semanticate:baseline role="submitted-spatial-scry-i-handback" branch="review/folio-c-spatial-scry-amended" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146"/>
+  <semanticate:artifact role="prior-authority" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-i.smp"/>
+  <semanticate:artifact role="return" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-return.smp"/>
+  <semanticate:artifact role="qualification" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-review.md"/>
+  <semanticate:artifact role="superseded-design-to-preserve" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146" path="metamorphosis/verification/folio-c-native-spatial-semantics/provisional-associations.md"/>
+  <semanticate:artifact role="spatial-scry-ii-design-basis" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+
+  <semanticate:mandate id="Accept-Consolidate-Housekeep-Spatial-Scry-I" title="Human Approval III — direct A1–A4 only">
+    Record Human Approval III and close IMP-I-026 to its actual direct scope. The Architectural Assistant inspected the handback, guard and browser evidence, selected source, and Git comparisons; the two documentary commits after the tested executable contain no Chrysalis product changes. No independent rerun or unrecorded authorial-play result is claimed. Preserve the precise qualification: Name, Alias and live Opened Document Linked Text witnesses, exact directed selection and authorial nomination, duplicate skip and deliberate override, local Undo/Redo, one manual Save, independently opened Flint with exact Property, Segment, target and extent, earlier Open unchanged, no Graph write. Preserve the recorded unobserved limits, including saved discovery convergence, wider event/permission matrix and provisional execution. Acceptance is not closure of spatial Scry.
+
+    Verify actual repository state, ancestry, worktree and submitted/qualified identity before integration. Consolidate the accepted material onto main by the established safe procedure, preserving unrelated work and all qualification evidence, Semanticon/implementation-register correspondence, location integrity and provenance. Verify that the consolidated executable is the qualified one; if intervening changes invalidate the comparison or require semantic reconciliation, stop and disclose the conflict rather than silently resolve it. Perform proportionate structural validation; do not repeat the qualified browser or import programme merely because of consolidation. Publish the verified integration revision and safely retire the accepted review branch and disposable worktrees/specimens if no longer required, only after verifying integration and absence of unmerged or user-owned work. No destructive housekeeping on uncertain state. Preserve any still-needed authorial-play instance or disclose its replacement. Record exact accepted, tested, integrated and evidence pins. Start the next work from the published integration, isolated from main until its own approval.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Construct-Spatial-Scry-II" title="Passage adjustment and reviewed Link, existing Entities only">
+    Continue the approved Folio C A1–A4 semantics, principally the deferred A3 adjustment, reviewed selection and consent operations in native-spatial.alg.md. Verify the concrete source and existing Scry contracts at the new integration pin; retain A1–A2 source admission and A4 native authoring, replay, Save and independent Open. Amend the necessary Algorithmica, Semantex and implementation-register correspondence before construction, identify the actual owner of each obligation, and allocate a fresh implementation-register entry using established convention rather than assuming an identifier.
+
+    Restore the already-designed Selected Text edge adjustment with existing Character/Word semantics, direction preservation, query following and Reset. Only motion within the actual captured visible native frame and safe Character boundaries is permitted for this slice; refusal keeps the prior extent. Query edits must not change the passage; edge motion when following may update the query. Preserve exact wording, current native range, frame generation, owner revision and the bound source's current life. Invalidate obsolete consent, results as appropriate and temporary previews; never invent an Edition/TextSurface, infer authority from pixels, write to a PDF or make a second editor. Use existing Scry workstation/inquiry/interaction machinery and honest scope/coverage for all three fields. The restriction on the issuing one-frame gesture/adjustment is not a restriction on native Standoff or on other eligible reviewed ranges elsewhere in the Document.
+
+    Recover Review other mentions through existing owned Document traversal, literal Find, generation membership, review checks and authorial confirmation. Maintain the original adjusted passage as a pinned row; include it in the eventual write only if eligible and checked. Retain the approved initial Document scope, whole-word and case options; additions are initially unchecked. A fresh explicit Find performs one eligible owned-text traversal, not a background full scan on query typing. Preserve actual Block, scalar interval and exact wording of each hit, excluding the rediscovered original; expose honest coverage and unreadable/excluded portions. Do not search original PDF text, join Blocks, simulate a hidden Flint, or let a frame page define a semantic scope. Off-page hits may have exact excerpts and known page labels; do not turn the Leaf, transfer focus to a coincident phrase or fabricate off-page geometry. Use actual current mounted intersections for preview. Reuse existing review paging, checks, Back and Clear. Reclassify when target or duplicate policy changes without silently inheriting or expanding consent. Keep the approved rule that complete all-results selection requires completed readable coverage; individually verified eligible choices remain distinct from completeness.
+
+    Apply the shared invocation-level Do not duplicate Links policy to both direct and reviewed Link. Enabled by default, it skips only whole-native-extent equality for the same qualified target, with an honest indeterminate exclusion when relevant evidence cannot be resolved. Do not treat a partial intersection, coincident different Entity or one Segment inside a larger Property as a duplicate. The unchecked option permits intentional duplicates without waiving authorial or ordinary validity checks. Align reused review exclusions/bulk selection logic with the approved overlap semantics; preserve Flint's existing unrelated behaviour and stop for disposition if a broader policy change is necessary. Policy changes, target changes, a new Find or a change in exact checks invalidate pending consent.
+
+    Confirm one explicit selected set for one current nominated Entity. Bind the displayed count and actual selected native members to the live source, captured revision, completed Find generation, policy and observation. Recheck each exact member and the designated writer at actual effect admission (including stale text, remount, target or scope change). Do not substitute a set of equal cardinality, silently shrink a selection, or promote a result into consent. On mismatch/refusal publish no partial placements. Reuse the existing guarded atomic native batch writer and local editor history where they suffice; if they cannot guarantee one reversible action with all intended independent Properties, stop for disposition before inventing a transaction service or broad SDK/Core/host mutation authority. Handle uncertain effect according to the established recovery boundary; never repeat automatically. On success provide clipped feedback for affected visible slices, preserve unrelated text/Properties/emphasis, provide local Undo/Redo and retain ordinary manual Save. No automatic Save, Graph mutation, replacement, Entity creation, Provisional or Probability Semantics authoring.
+
+    Update Semantex so only actually admitted controls are available. Review-specific keyboard and pointer gestures must retain their distinct meanings: navigation/nomination is not Link; Enter in Find searches; explicit eligible check actions change checks; only explicit count-bearing Link confirmation authorises the reviewed batch. Preserve existing composition/repeat, cancellation, focus restoration and lifetime safeguards. Creator, replacement, References/Highlight and future Probability Semantics controls remain excluded. Do not broaden Desktop grants or create parallel Scry search, review or authoring services. Flag necessary departures for disposition rather than silently changing the reviewed architecture.
+  </semanticate:mandate>
+
+  <semanticate:section id="Spatial-Scry-II-Operation" title="Review decision and effect boundaries">
+    <semanticate:record id="Adjustment-And-Reviewed-Link"><![CDATA[
+      Adjust(direction, unit):
+        require current admitted capture and mode outside review
+        candidate := existing Character or Word adjustment of directed native extent
+        if candidate outside actual frame or invalid: explain limit; preserve extent
+        else adjust exact wording; retire obsolete consent; update demanded preview
+             if following then update query using adjusted wording
+        no native Property, no Save
+
+      EnterReview(current nominated Entity, adjusted passage):
+        pin adjusted passage; initially check it only if eligible
+        initialise existing Find options; additions unchecked
+        no native write
+
+      Find(literal, scope, match options):
+        require current source; retire former generation, additions and consent
+        traverse eligible owned text once; retain exact current native hit identities
+        publish completed generation with truthful coverage and exclusions
+        no inferred check from coincidence, display or count
+
+      ConfirmReviewedLink(explicit gesture, actual checked members, nominee):
+        require nonempty exact selection and completed current Find
+        freeze source, revision, target, observation, policy, generation and checks
+        recheck target/observation across suspension
+        recheck every selected exact member and writer at effect admission
+        if any mismatch: no partial effects; explain and require fresh consent
+        else one reversible local action establishing independent native References
+        only manual Save publishes; no change to another independent Open
+
+      Back or Cancel: retire review, checks and preview; release owned temporary work
+    ]]></semanticate:record>
+  </semanticate:section>
+
+  <semanticate:mandate id="Qualify-Spatial-Scry-II" title="One meaningful authorial journey and minimal focused guards">
+    Use the existing disposable prepared Cabinet/image and prior archived PDF where suitable; no new PDF import, corpus qualification, Fidelity replay or speculative performance programme. Add a small fixture only if required to exercise the actual reviewed semantics. Demonstrate Character/Word adjustment, query independence and following/Reset, bounds refusal preserving the prior range; explicit reviewed Find with distinct eligible occurrences including an off-page occurrence if present in the fixture, pinned original and unchecked additions. Choose an exact set and confirm one action; prove no changes to unchecked or ineligible occurrences, no Graph write, no pre-Save file write, local Undo/Redo and manual Save. Include a fresh independent Open witness comparing actual selected authored Property and Segment identities, qualified targets and extents, and preservation of an earlier independent instance. Use focused existing or new guard evidence for stale generation/source/consent, same-count substitution, exact whole duplicate versus partial overlap, atomic refusal, and enabled/disabled policy where not already witnessed by applicable prior checks. Do not retest every Scry permutation or undertake a wide matrix; reuse existing evidence where it establishes the relevant claim. Normal targeted tests/type/build and Semantica structural validation. Record exact tested revision and limitations. Publish a disposable local authorial-play specimen when readily available. Stop at Human Approval III for this increment, not consolidation or Spatial Scry III.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Disposition-Of-Provisional-Association-Design" title="Supersede rather than erase">
+    The earlier provisional-association proposal is not approved for construction. Preserve it verbatim as historical design evidence and record its supersession by the Probability Semantics I inquiry. Revise only the corresponding design disposition/deferred records and roadmap needed to avoid presenting that proposal as current implementation authority. Do not create its separate provisional Property type, durable collection object, grouping store, resolution conversion or rejection ledger. Do not close the underlying capability as implemented. Retain the positive intention — human-authorised retention and later adjudication of uncertainty — and document the conceptual revision below.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Design-Probability-Semantics-I" title="Epistemically qualified Entity References; independent design inquiry only">
+    The Human Architect proposed that a Research Assistant may return five Entities matching “Lorenzo”; a human may nominate the most likely candidate despite uncertainty, make the nominated Entity Link, and retain the other matches for later evaluation. UNKNOWN or UNDECIDED should be valid semantic possibilities. Ordinary authored Entity References should retain familiar authorial behaviour, potentially defaulting to CHOSEN or NOMINATED; the precise vocabulary, status model and default mapping are not yet decided. Alternative references may be faintly presented or hidden until the scholar deliberately reveals them. This is semantic authored material rather than search results or merely an interface cue.
+
+    Following discussion, the Architect explicitly agreed that even bulk adjudication does not require a persistent collection. Investigate independent Standoff Properties referring to Entities, potentially sharing the same native extent while expressing different epistemic qualifications (the Architect's “ontological weight”). A collection is a derived result or explicitly selected operational set, not a required persistent ontological object. Equal or overlapping extent does not entail mutual exclusion, exhaustiveness, common provenance, one mandatory winner or co-reference. A passage can genuinely refer to multiple Entities. Do not add collection identities or mandatory grouping metadata to recover meanings not requested. A future need to express logical relationships between assertions would require separate semantic justification.
+
+    Investigate how the existing native Entity Reference meaning might accommodate qualification intrinsically, preserving its independently addressable Property and Segment identities, target and extent. Consider authorial nomination and epistemic certainty as potentially independent dimensions rather than assume one enumeration; compare a minimal one-dimensional alternative and explain which distinctions each can and cannot faithfully express. Do not prescribe an enum, numeric probabilities, calibration, thresholds, default confidence or certainty/weight ordering. A human's nomination is not proof of truth, and lack of a certainty judgement is not negative evidence. A machine ranking, score or candidate search result is not an authored epistemic assessment. No implicit inference or promotion from a search to a durable Link. Distinguish author-authorised candidate retention, nomination, uncertainty, reconsideration and explicit rejection; allow unresolved alternatives to remain after nomination and prior judgements to become less certain. Propose an identity-preserving change of qualification and an ordinary reversible rejection/removal path; do not choose unapproved rejection or duplicate policies. No durable mutation receipts, audit ledger, query archive or mandatory historical snapshots.
+
+    Establish Document Editor ownership of native authoring, qualification change, rejection, exact-set bulk adjudication and local history. The Document owns the authored semantic material. Folio, Flint, Scry and a future explicitly admitted Research Assistant may supply candidates and present review, but producer access, result membership or possession of addresses supplies no authoring authority. DW-071 and existing human authorial/permission boundaries stand. Do not authorise an agent to execute annotation or Graph mutation now.
+
+    Inspect and cite relevant current Standoff repertoire, property value/metadata representation, native writer/history, codec and compatibility, Save, live/reference and saved discovery projection, Scry and CARDex inquiry, and Folio/Flint rendering. Compare minimal representation options for existing Entity References, including their economics and compatibility with existing Documents, avoiding a new Property family or Core/schema change unless necessity is established for later human review. Explain how old ordinary references remain meaningfully and visibly usable without retroactively declaring that authors asserted certainty they never expressed. No format, registration, metadata key, migration, index, API or rendering policy is selected by this commission. Address record economy and avoid introducing persistent groups, second stores, full Graph copies, permanent receipts or background scanning. Restrict any future suggested provenance to information with explicit scholarly semantic value; distinguish it from an audit history.
+
+    Design inquiry-derived sets by qualified target, exact whole native extent, intersecting extent, specified qualification and other legitimate filters, without mistaking identical spelling or overlapping extents for a semantic group. A review may derive coextensive alternatives for “Lorenzo”, and an explicit bulk operation may target exact selected Property identities across occurrences. Specify what freezes consent, how revisions, vanished members, changes of status/target and equal-count substitutions are handled, how a one-action local reversible transition could be admitted using current native writer semantics, and what would require further authority. For the first design limit effects to one named working Document Editor; cross-Document authoring, agent execution and global operations remain uncommissioned. Distinguish the future qualification action on an existing Property from Spatial Scry II's creation of new native References.
+
+    Examine ordinary nominated Link discovery versus alternative/undecided reference discovery in live Linked Text, saved indexing, CARDex, Scry and Folio's future inventory. Do not count unadjudicated alternatives as established mentions or inflate ordinary definitive results; investigate how nominated-but-uncertain references remain real Links while honest qualification is available to readers. The precise default query filters, meaning of Mention, count policy, eligibility, indexing costs and any separate discovery projection require human disposition. Similarly explore presentation that is faint or hidden by default for unpreferred alternatives and explicitly revealable, while retaining discoverability and accessibility. Presentation toggles change visibility, not persisted identity, weight, nomination or authorial permissions. Reading, inspection or history replay does not silently change weight or create canonical Graph assertions.
+
+    Keep broader Probability Semantics for relationships, Claims, chronology, authorship or other assertions as a motivating research possibility only; do not generalise the implementation design to every semantic object or create a new universal epistemic infrastructure. Return a compact proposal, concrete examples and alternative/decision ledger, Algorithmica and actual source correspondence with a proportionate future qualification plan. This design can proceed alongside Spatial Scry II without making it a prerequisite. No Probability Semantics runtime, schema, type, format, UI, indexing, migration, test implementation or experiment beyond documentary source inquiry is authorised. Stop at a distinct Human Architect design disposition.
+  </semanticate:mandate>
+
+  <semanticate:section id="Probability-Semantics-Concept" title="Illustrative semantics, not an implemented vocabulary or API">
+    <semanticate:record id="Five-Lorenzos"><![CDATA[
+      One elected native passage, "Lorenzo", range R
+      An admitted author explicitly retains five candidate associations
+      Each is independently identified and qualified:
+        P1 -> Entity E1, extent R, unresolved qualification
+        P2 -> Entity E2, extent R, unresolved qualification
+        P3 -> Entity E3, extent R, unresolved qualification
+        P4 -> Entity E4, extent R, unresolved qualification
+        P5 -> Entity E5, extent R, unresolved qualification
+
+      Nominate P2 as most likely:
+        explicitly change P2's authored qualification; P2 is a nominated Link
+        retain P1, P3, P4, P5 as independently inspectable alternatives
+        nomination need not express certainty; no implicit rejection
+        no group object; no new Entity; no canonical Graph change
+
+      Later evidence:
+        revise P2's qualification, or nominate another eligible Property explicitly
+        preserve original Property identity for qualification changes
+        reject selected associations by an examined, reversible native operation
+
+      Select bulk:
+        derive rows from actual inquiry, not a persistent group
+        author selects exact Properties and explicit requested change
+        recheck all members and writer; no same-count substitution or implicit global effect
+        investigate existing atomic history support; no partial mutation on failed admission
+
+      Save / Open:
+        preserve independent references and their authored qualification
+        no certainty upgrade, no saved query page, no permanent group or audit object
+
+      Toggle alternatives / filter:
+        derive presentation or discovery from native qualification
+        no semantic mutation
+    ]]></semanticate:record>
+  </semanticate:section>
+
+  <semanticate:section id="Design-Disposition-Questions" title="Return decisions, not concealed defaults">
+    <semanticate:record id="Probability-Decisions">
+      Present at minimum: (1) positive semantic definition and non-effects of an epistemic qualification; (2) the smallest faithful model of nomination, unknown/undecided and certainty, whether nomination and certainty are orthogonal, and vocabulary alternatives; (3) ordinary new and legacy Reference defaults without invented certainty; (4) how authorial candidate retention, qualification changes, deliberate rejection and exact-set adjudication preserve independent identity and history; (5) duplicate policy when same qualified target and whole extent already have a differently qualified Property (no new uniqueness assumption); (6) native representation, economy, compatibility and existing writer/index correspondence; (7) rendering/discovery/counting policies for uncertain nominated versus alternative references, and human reveal/filter controls; (8) the minimal future witness, including Save and independent Open, alternative retention after nomination, reversible revision, exact bulk admission and honest discovery, with no Graph write. Each unsettled choice remains documentary and requires explicit disposition. Identify incompatible alternatives, tradeoffs and any material normative assumptions.
+    </semanticate:record>
+  </semanticate:section>
+
+  <semanticate:reservation id="Gates-and-Sequence">
+    Consolidate accepted I first. Spatial Scry II construction and Probability Semantics I documentary inquiry are independent scopes from that integration; keep their evidence and approvals distinct. A design proposal is not executable authority, and a future Probability design must not be smuggled into Spatial Scry II or destabilise existing links. Preserve Application Sovereignty, extension-first, platform independence, native editor and file-write authority, manual Save, independently opened working instances, and honest derived coverage. Surface consequential normative assumptions before adoption; the Normative Assumptions and Algorithmica Balance gates bind both AIs. Before changing anything, identify how a passing test could still disappoint an author, what must remain true, and the discriminating witness. Apply proportionality for a local-first single-user application; no uncommissioned broad testing or infrastructure. Spatial Scry III (explicit Entity creation, creator admission and original-request recovery of uncertain outcomes) remains subsequently gated, followed by live References/inventory, navigation, focus/Highlight, distribution/gallery/Spotlight/Threads, and separately reviewed Gloss ownership. No additional closure claim.
+  </semanticate:reservation>
+
+  <semanticate:reply-contract>
+    Return one reciprocal Semanticate with three distinct dispositions: (A) completed acceptance/consolidation/housekeeping with exact verified main pin, register and branch state, preserving evidence and limits; (B) Spatial Scry II implementation and bounded qualification at exact tested and review pins, updated Semanticon/implementation correspondence, authorial-play specimen if available, and request for Human Approval III; (C) Probability Semantics I design-only report and open decision ledger for Human Architect disposition, with the prior proposal marked superseded and no Probability Semantics code. Clearly report normative assumptions and Algorithmica balance, refusals, unresolved authority or compatibility boundaries, tests actually executed, unobserved limits, and any departures from this commission. No further consolidation, creation recovery, Probability implementation or new work without its appropriate approval.
+  </semanticate:reply-contract>
+</semanticate:commission>
