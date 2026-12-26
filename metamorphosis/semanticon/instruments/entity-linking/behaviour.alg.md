@@ -303,7 +303,7 @@ Scry retains compact keys across pages, with 20 additional rows per page and no 
 <a id="shared-duplicate-policy--documentary-handback-only"></a>
 ## Shared duplicate policy
 
-[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) implements this policy for direct Folio Link in [requireDirectLink](../../../chrysalis-i/mutable/providers/folio-link.mjs). Flint reviewed exclusions remain unchanged. The shared workstation exposes the choice for this spatial entry only.
+[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) implements this policy for direct Folio Link in [requireDirectLink](../../../chrysalis-i/mutable/providers/folio-link.mjs). [II](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md) applies the same whole-extent comparison to reviewed Folio hits. Flint reviewed exclusions remain unchanged. The shared workstation exposes the choice for this spatial entry only.
 
 [Human direction](../../../verification/document-instantiation-ii/commission.smp#Folio-Handback) governs this staged Scry authoring policy. Current reviewed Link exclusions above remain an implementation observation. This policy imposes no model uniqueness constraint.
 

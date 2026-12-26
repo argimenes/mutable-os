@@ -2,7 +2,7 @@
 
 **[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. The [II commission](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp#Construct-Spatial-Scry-II) authorises adjustment and review under IMP-I-028. Creation and later operations remain proposals.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
 
-[Accepted direct timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) distinguish direct operations from deferred review and creation.
+[Accepted direct timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) cover I. [II caller timeline and costs](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md) trace the adjusted passage, current Find and exact-set admission from published integration 712604b4.
 
 ## A · Link the text the reader actually selected
 
@@ -195,7 +195,7 @@ on Back
   retire review generation, checks and preview, return to single Link
 ~~~
 
-[bulkChoices](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L13-L23) currently rejects overlapping eligible choices. Adapt that policy and the [row exclusions](../../../chrysalis-i/mutable/providers/flint-reviewed-mentions.mts#L81-L110) before reuse. Unreadable coverage blocks a claim of complete selection. A known exclusion alone need not block other eligible choices. [Nominee changes](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L276-L289) cancel inherited checks. The original is a separate pinned object. Even an original-only reviewed submission requires a completed Find under [current submit rules](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L108-L118).
+[bulkChoices](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L13-L23) keeps the Flint overlap rule. The Folio path uses whole-reference classification in the [row exclusions](../../../chrysalis-i/mutable/providers/flint-reviewed-mentions.mts#L81-L110) and permits overlapping choices. Unreadable coverage blocks a claim of complete selection. A known exclusion alone need not block other eligible choices. [Nominee changes](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L276-L289) cancel inherited checks. The original is a separate pinned object. Even an original-only reviewed submission requires a completed Find under [current submit rules](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L108-L118).
 
 ### One consent boundary
 
