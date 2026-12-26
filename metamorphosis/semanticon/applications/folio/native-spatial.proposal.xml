@@ -3,18 +3,25 @@
      Glossary. ../../../ontology/glossary.md#term-property identifies a native annotation.
      ../../../ontology/glossary.md#term-layout-frame identifies a placement.
      ../../../ontology/glossary.md#term-thread denotes a temporary visible connection. -->
-<revision id="FolioNativeSpatialProposal" language="Semantica" version="0.3.1-experimental" baseline="7fb3a735e26c987ca3e74fd6414778ca98600229">
+<revision id="FolioNativeSpatialProposal" language="Semantica" version="0.3.1-experimental" baseline="963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762">
   <assertion id="FolioCandidateCapture" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
     <scope>A · Stored native reconstruction.</scope>
     <when>A reader invokes Scry on one complete positive interval inside one live frame.</when>
-    <ensures>Pin owner, lease epoch, revision, page, frame generation, Block, directed scalar endpoints and exact wording before focus moves. Query changes never retarget it.</ensures>
+    <ensures>Before moving focus pin the exact client, binding, owner, lease epoch, revision, page, frame generation, Block, directed scalar endpoints and exact wording before focus moves. Query changes never retarget it. Investigation requires an admitted reader and single-use offer. Authoring requires separate current admission. Another revision of this editor withdraws pending consent.</ensures>
     <exception>Refuse unsupported, stale or ambiguous invocations. Preserve ordinary reading and Edit in Flint.</exception>
   </assertion>
   <assertion id="FolioCandidateBinding" concerns="concept:DocumentSessionAuthority concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement">
     <scope>A · Explicit Link or reviewed group.</scope>
     <when>A current qualified Entity and eligible ranges are confirmed.</when>
-    <ensures>Recheck target, exact source and conflicts. Install independent native Properties through one writer action. Projection in either host shares those authored identities and history.</ensures>
+    <ensures>Recheck exact target, observation, source, policy, checked identities and displayed count. Off-page previews preserve the pinned original. Overlap alone permits no exclusion. Suppress only proven exact qualified Entity and whole extent duplicates by default. Withhold indeterminate duplicate candidates only while this choice applies.</ensures>
+    <ensures>With suppression disabled allow intentional duplicates under ordinary native validity. One action creates independent Properties in the designated Document Editor. Undo and Redo belong to that editor. Independent Opens witness saved identities after manual Save.</ensures>
     <exception>Any invalid checked placement refuses the batch. No substitution, text replacement, automatic Save or Graph mutation.</exception>
+  </assertion>
+  <assertion id="FolioCandidateSpatialCreation" concerns="concept:DocumentSessionAuthority concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Later A increment required before spatial Scry recovery can close.</scope>
+    <when>Explicit Entity creation is separately admitted in the spatial context.</when>
+    <ensures>Preserve creation identity and outcome independently of Link. Require fresh consent after source withdrawal. Recover an uncertain request through its existing owner.</ensures>
+    <exception>Missing creator admission withholds creation. No implied Graph grant from investigation, reviewed selection or Link.</exception>
   </assertion>
   <assertion id="FolioCandidateMembership" concerns="concept:DocumentIdentity concept:ConservationOfIdentity" bearer="concept:DocumentIdentity" modality="requirement">
     <scope>B · Live native references.</scope>

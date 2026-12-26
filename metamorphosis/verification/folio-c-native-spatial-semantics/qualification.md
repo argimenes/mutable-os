@@ -1,15 +1,32 @@
-# A · one proposed mounted journey
+# Folio C · proposed qualification, awaiting authority
 
-**Not authorised or run.** Only after design, construction and qualification approval. Reuse the [prepared T](../folio-spatial-fidelity-i/evidence/initial.ink) in an isolated disposable Cabinet with the archived PDF at its declared relative path and a known existing local Entity. No import, active Cabinet, corpus or migration. Expose the private source offer and its refusal cases as discriminators before implementation. Existing F2 demonstrates capture only. An unchanged Folio has no such linking control or native presentation of these links.
+**First slice only.** Propose one mounted journey with the [prepared continuation](../folio-spatial-fidelity-i/evidence/initial.ink), [existing PDF](../folio-spatial-fidelity-i/evidence/Letter.pdf) at its declared relative path, one known Cabinet Entity and a disposable Cabinet. No import, extraction, Fidelity replay, live Cabinet or new corpus. Before construction capture the missing command and private source admission on the unchanged executable. Separately authorise qualification before running it.
 
-1. In the actual Folio reader select the second Landucci on page two. Its local [5,13) follows six UTF-16 units and starts at T gap 48. Open Scry. Keep the exact quote, alter the query, use Reset and nominate the known record by Name. Check that the first equal word [0,8) remains unlinked and typing the query cannot dirty the Document. No spatial replacement or Graph authoring controls.
-2. Invoke direct Link. Check one qualified native Property [48,56) in Folio and the same authored ID and target in continuous Flint. A repeated attempt must explain the existing overlap without creating another Property. Undo the first action, leaving the initial emphasis intact.
-3. Reopen from the same passage. While consent is pending, insert “New ” before T in Flint. The source must withdraw with no write from the stale panel. From the current second occurrence [52,60) reopen review, nominate again and Find Landucci. Expect the eligible original checked and its peer [4,12) unchecked. The off-page excerpt must not turn the source page or select itself. Check the peer explicitly. Confirm the displayed count and Entity once.
-4. Verify two distinct authored reference IDs in one Document, independent ranges and one Undo/Redo group. No text replacement, hidden Save, new page or duplicate index identity. Check both views, manual Save, close both clients and cold Open. Compare authored references, native extents, target, original emphasis, unchanged media and existing preferred cut. The second name must remain distinguishable by identity even with equal text.
-5. Within that journey record affected frame writes, source withdrawal, owned traversal invocations and Knowledge requests. The unrelated text splice must not launch a new inventory, Find, whole-Document scan, index refresh or Save. The explicit Find may traverse the admitted Document once. Separate ordinary query, consent and explicit search work from placement. Inspect keyboard return, cancellation, clipped runs and narrow refusal with the same mounted passage where feasible.
+~~~algorithmica
+Open the saved specimen independently in Folio F and Flint G
+select second Landucci in F page two, frame-local [5,13) from scalar gap 43
+  the prefix spans six UTF-16 units, exact Block T range [48,56)
+invoke spatial Scry → preserve directed quote, focus Name lookup
+  change query → quote unchanged, no dirty transition
+  Enter on unselected result → nominate only
+  confirm current Link by keyboard → one Property at [48,56), first [0,8) untouched
+  observe clipped native feedback in F, no new link in G, no Save
+repeat with default suppression → explain exact duplicate, no extra Property
+  explicitly uncheck → permit another independent Property at same extent
+  Undo in F removes only the second, Redo restores it, Undo returns to one
+manual Save F → independent Open H in Flint
+  compare authored Property and Segment IDs, qualified target and full range
+  preserve text, emphasis, media and cut, leave G unchanged
+~~~
 
-Before submitting, retain baseline absence, exact product and evidence pins, minimal paired captures and relevant counts. Separately classify any unobserved partial, stale, multi-extent or lifecycle case. No implied broad test matrix. Later inventory, removal, Highlight, Thread clipping and Gloss persistence need their own approved discriminators because A neither mounts those controls nor establishes their eligibility.
+One small guard at the same admission boundary should distinguish investigation without write access, stale revision of F during confirmation and an unrelated revision of G. For the duplicate comparison use a partial Segment of a larger Property, another Entity at the same extent and an unresolved comparison with the option on and off. Observe affected frame writes, Graph calls and native submissions. No automatic Save, full Find, new inventory or whole-publication geometry work on query edits. Retain exact tested and evidence revisions and disclose unobserved cases.
+
+## Later decisions
+
+- Reviewed Link needs its own authorisation. Find Landucci once, preserve the checked original, preview the off-page excerpt without moving either Leaf. Swap checks at the same count during confirmation and expect no mutation. Reconfirm two explicitly checked members, including the original, for two independent Properties in one Undo group.
+- Spatial creation remains required. Check an uncertain creation using the exact recovery request and a confirmed creation followed by stale Link consent. No automatic second Entity or deletion on Link refusal.
+- Inventory, navigation, Highlight, distribution, Threads and Gloss remain outside this plan.
 
 ## Glossary
 
-[Scalar gaps](../../ontology/glossary.md#term-text-gap) count from the beginning of T, with exclusive ends. A [witness](../../ontology/glossary.md#term-witness) is one scoped observation.
+[Scalar gaps](../../ontology/glossary.md#term-text-gap) count from the named Block or frame start with exclusive ends. A [Property](../../ontology/glossary.md#term-property) retains its authored identity across Opens.

@@ -1,6 +1,6 @@
 # Folio C · proposed caller journeys
 
-**Design for disposition, IMP-I-026.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). All current code references use the accepted tree `7fb3a735e26c987ca3e74fd6414778ca98600229`. Proposed adapters do not exist yet. No changes to F1 extraction or F2 break policy.
+**Design for disposition, IMP-I-026.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Proposed adapters do not exist yet. No changes to F1 extraction or F2 break policy.
 
 ## A · Link the text the reader actually selected
 
@@ -10,52 +10,277 @@
 
 **Proposed narrow adaptation.** Keep existing Flint admission intact. Compose a private, nonpersistent contextual Scry entry for Folio with a dedicated scoped selection capability through existing Desktop publication and source lifetime mechanisms. Require the actual Folio publisher, active bound client, live application instance and a one-use offer from this selection. Consume it once with sourceId and abort on loss of either participant. Share the [workstation](../../../chrysalis-i/mutable/providers/scry-workstation.mts), input, queries, confirmation and review logic. Factor only the private source placement and enabled actions from the existing host-specific shape. The Folio presenter supplies clipped selection rectangles, focus handback and a docked narrow fallback. No fabricated TextSurface, global loosening of requires, generic passage publication, duplicated search or hidden Flint mount.
 
-This is a proposed **private application boundary** and requires explicit design and construction approval. [Graph gateway](../../../chrysalis-i/mutable/graph-gateway.mjs#L198-L222) permits separate scoped readers. [Composition](../../../chrysalis-i/mutable/app.mjs#L87-L99) restricts Entity creation to the existing contextual Scry key. The proposed restricted entry borrows a reader only. Do not extend the allowlist. Suppress Create, completion, replacement and their keyboard or double-click alternatives that would change text or Graph. Keep the direct guarded Link gesture. Later full creation would require an independently reviewed participant disposition or an honest complete Edition source using the existing contextual participant and creation recovery. Conservative alternative throughout is explicit Edit in Flint and reselection.
+The [handback](../../../verification/document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) revises the [balance overlay](../../../verification/algorithmica-balance-gate-i/folio-a.alg.md). Proposed first slice uses A1, A2, direct A3 for a known existing Entity by Name and A4. Other A3 lookup and reviewed tools follow separately. [Composition](../../../chrysalis-i/mutable/app.mjs#L87-L99) currently authorises only contextual Scry for Entity creation. No expansion follows from investigation.
 
-### Capture and consent timeline
+## A1 · Capture before focus moves
+
+[Stored reader](../../../chrysalis-i/mutable/providers/folio.mjs#L226-L255) supplies the actual client. [F2 selection](../../../chrysalis-i/mutable/providers/folio-spread.mjs#L16-L53) supplies prefix conversion. F2 orders endpoints and can merge touching frames. A command needs direction and both original endpoint owners before that merge. Keep F2 copy and Flint reselection available independently.
 
 ~~~algorithmica
-1  Folio selection event → retain ephemeral directed address before command focus
-   require one DOM range and one live occurrence with both endpoints in native ink
-   exclude hidden, unplaced, unsafe, mixed, empty and partial-grapheme extents
-   use current F2 prefix conversion and exact interval equality
-   pin client, owner, epoch, revision, page, frame generation, Block, anchor, head, wording
-2  Scry activation → take exclusive offer, check current source, borrow scoped reader
-   selected wording seeds a separate query, initially following the source
-   typing edits the query only, Reset restores correspondence
-   explicit boundary motions update the proposed source, never the stored text
-3  Search → cancel obsolete generations and reject stale delivery
-   nomination, preview or focus alone cannot link
-4  Link → freeze intended target, range and current search observation
-   confirm current Entity and observation, then recheck source and conflicts
-   invoke native writer synchronously against the expected revision and scope
-5  Writer delta → invalidate old capture, update visible intersections, mark dirty
-   close this interaction and restore eligible reader focus, do not restore a stale selection
+import { LiveNativeClient } from "../../workspace/resource-routes/behaviour.alg.md"
+import { DirectedScalarSelection } from "../../editor/text-and-coordinates/behaviour.alg.md"
+import { KnowledgeAddress } from "../../persistence/knowledge/behaviour.alg.md"
+
+type Capture = {
+  client: LiveNativeClient             // issuing Folio client with current stored binding
+  epoch: resident load identity        // a reopen can share owner and wording
+  occurrence: page, frame, generation // one visible reconstruction mount and its current slice
+  original: DirectedScalarSelection   // qualified Block and owner revision, anchor then head
+  wording: exact native substring     // independent of query, never persisted by this interaction
+}
+
+operation captureSpatialPassage(client, selection, occurrence): Capture | Refusal
+  require active stored Folio client with reading admission, safe current occurrence, one nonempty DOM range
+  retain exact Cabinet activation, binding, qualified owner, Leaf, page and frame generation
+  reject import preview, original PDF, unsafe placements and cross-frame selection before F2 merges
+  require anchor and focus inside this occurrence's native text, excluding chrome
+  [lo, hi) := current frame slice in its Block editor
+  require painted text == editor.readRange(lo, hi)
+  for endpoint in [selection.anchor, selection.focus] in that order
+    u := UTF-16 length of text from frame start to endpoint through nested runs
+    v := editor.unitAt(lo) + u
+    gap := editor.scalarAt(v) where defined
+    require lo <= gap <= hi and editor.unitAt(gap) == v and complete Character boundary
+  [a, b) := sorted gaps for reading only
+  require a < b and editor.readRange(a, b) == selected text
+  return private Capture at current epoch, occurrence and revision with both directed gaps
+on explicit Scry invocation with unchanged Capture
+  issue one private unused offer bound to this publishing instance and selection
 ~~~
 
-Use the [existing Word and Character operations](../../../chrysalis-i/mutable/providers/scry-source.mts#L23-L68), including reversed direction. Freeze adjusted source on entering review. Reject a movement beyond this slice and announce the limit. Reflow and zoom that retain the same page generation and exact ink may remeasure. Replacement, page turn, content revision from another operation, lost Cabinet binding, hidden source, unsupported scope or close withdraw the offer and its preview. Validate before and after every await. Cancel, Escape and stale dismissal clear only this owner's temporary work. Account for the caller's own synchronous revision inside the admitted write as Flint does. Never silently repeat an uncertain mutation.
+## A2 · Consume once and withdraw
 
-**Lookup.** Reuse [field capabilities and defaults](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L201-L275), [saved demand](../../../chrysalis-i/mutable/providers/scry-saved-linked-text.mts) and [live demand and ranking](../../../chrysalis-i/mutable/providers/scry-link-text.mts). Cabinet Linked Text reads saved discovery. Opened Document reads live references under the current lease. Name and Alias use canonical Knowledge observations. Preserve distinct paging, diagnostics, empty results, partial coverage, Retry, candidate evidence, intent invalidation, and the existing command/query modes. Keep the original address through query changes. A second occurrence with identical text is not consent. Use [confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L45-L68) and [Link settlement](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L844-L871), including the row observation check for double-click. In review, double-click can only nominate.
+[Desktop admission](../../../chrysalis-i/desktop/host.mts#L288-L300) checks required publications. [Contextual Scry](../../../chrysalis-i/mutable/providers/scry-context.mts#L51-L100) already consumes an offer but requires Edition passages. The private publisher and presenter below are proposed adaptations. A cue, source ID or typed address alone cannot supply them.
 
-**Write.** Propose the same Entity overlap exclusions for direct and reviewed Folio Link. Reuse the [placement checks](../../../chrysalis-i/mutable/providers/flint-reviewed-mentions.mts#L81-L110) on the current typed reference family. Deny unresolved, already-linked, foreign and conflicting intersections. Adjacent half-open intervals are distinct. Non-reference emphasis can coexist. Use the admitted [writeInkRange](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L38-L48) with editionProperties.entityReference, full qualified target, actual revision and combined lifetime. This additional direct conflict guard is a Folio proposal, with no change to Flint defaults.
+~~~algorithmica
+on invoking Scry with an eligible current selection
+  require the stored mount’s private spatial selection port published by Folio via ctx.publish
+  launch a private nonpersistent presenter requiring that port, sourceId = Folio instance
+  on failed launch revoke only this offer and return focus
+operation takeSpatialOffer(invocation, offer): restricted session | Refusal
+  require proposed Desktop admission for actual live Folio publisher and receiving instance
+  require invocation.sourceId == issuing instance and offer belongs to that publisher
+  require offer unused and capture current
+  consume once before lending access                  // no asynchronous gap or reuse
+  bind lifetime to source, receiver, installation, binding and local cancellation
+  borrow scoped Knowledge reader for investigation, keep editor and all mutations at Folio
+  enable Link and review submission only with separate current authoring admission
+  on loss of edit eligibility withdraw pending write intent, leave eligible investigation available
+  place beside visible source or dock below with quote, else release and refuse
+  initialise adjusted := original, query := wording, following := true
+  first slice → Cabinet Name only, fixed passage, no review or creation routes
+  fuller A → expose supported fields, adjustment and explicit review under their own guards
+  focus Find Entity and begin lookup
 
-### Explicit review of other Mentions
+current(capture) requires same Cabinet activation, live client, binding, epoch, owner, revision,
+  visible generation, Block, safe slice and exact text at captured and adjusted ranges
 
-Use [openMentionReview](../../../chrysalis-i/mutable/providers/flint-reviewed-mentions.mts#L114-L216) with the existing [ownership traversal](../../../chrysalis-i/extensions/edition.mts#L198-L212) and the client's actual registry, as [Flint supplies it](../../../chrysalis-i/mutable/providers/flint-tabs.mts#L145-L198). The approved Folio composition has owned native text under Reconstruction. A frame page is not an ink/page ancestor. Default to Document. No invented physical page scope, Echo traversal, PDF matches or cross-Block literal joining. Verify registered local text and disclose skipped and unreadable counts. Recheck eligible target ownership under the lease at submission.
+on authoring, Undo or Redo changing this exact editor revision
+  if synchronous notification of this guarded Link then retire the capture and settle that call alone
+  otherwise withdraw immediately even if wording later returns
+on unrelated independent Flint edits or Save → no source transition
+on page turn, remount, hidden source, lost reading admission, withdrawal or close
+  revoke unused offer and dependent session, abort reads and pending consent
+  release own previews, listeners and reader, discard late results
+  return eligible focus or reader heading without restoring obsolete selection
+on zoom or reflow retaining current capture
+  refresh demanded geometry only
+on Escape or Cancel
+  dismiss active layer, release its temporary work, restore eligible focus
+~~~
 
-- Keep [ordinary Find and explicit bulk selection](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L15-L23). Use the pinned eligible original initially checked, changeable independently. Whole words on, Match case off. Start other results unchecked. Scope or term changes invalidate generations. Require explicit reconfirmation after any changed nomination. Keep the existing exact case variants. Deduplicate rediscovery by Block and interval. Allow excerpts for unmounted hits. Preview only current mounted intersections without turning away from the source. Show the page when known or “Not on this page”.
-- A complete eligible selection spans result pages. Page size is never a selection cap. No bulk assertion with an unreadable portion or conflicts. Verified individually checked hits can proceed under the current review rules. Show checked count and Entity on the commit action. Recheck returned generation membership, wording, boundaries, lifetime, pairwise overlap, existing links and exact target. Any failed checked hit refuses the entire submitted group.
-- Use one [createRangeProperties](../../../chrysalis-i/sdk/standoff.ts#L193-L215) after [participant admission](../../../chrysalis-i/application/lease.mts#L250-L265). N independent placements give N independently identifiable Properties and one history action. Never loop single writes or group unrelated Mentions into one Property. Preserve [DW-057](../../../semantica/deferred.md#dw-057-scry-source-and-reviewed-mentions). “Multiple binding needs some refinement but it's workable.” No specific defect or new limit was inferred.
+The [source port](../../../chrysalis-i/mutable/providers/scry-source.mts#L70-L97) also needs live demand, preview, review and restoration. The [Graph reader](../../../chrysalis-i/mutable/graph-gateway.mjs#L198-L205) supplies none of those. In the existing-Entity slice keep the [creator restrictions](../../../chrysalis-i/mutable/app.mjs#L87-L99) and exclude creation, completion and replacement on every input route.
 
-### Projection and persistence
+**Proposed binding.** The [Folio owner](../../../chrysalis-i/mutable/providers/folio.mjs#L211-L255) installs the private selection publication only on a verified stored mount. The selection offer lives inside that publication until consumed or withdrawn. The [spread presenter](../../../chrysalis-i/mutable/providers/folio-spread.mjs) owns clipping, selection and release. The private contextual presenter borrows a scoped reader and supplies the workstation with source-specific positioning, focus return and the restricted actions. Before releasing the spread or client, withdraw that generation and abort its consumers. A late completion cannot displace a new publication. When no safe preview path exists, preserve the quote and explain the limitation. No public SDK, generic Edition or Core change is proposed.
 
-Keep native [handles and authored IDs](../../../chrysalis-i/application/resource-contracts.mts#L77-L100) distinct. Compare authored Property identity, qualified target and exact native Segment in each live epoch. Resolve fresh handles on cold Open. [F2 emphasis](../../../chrysalis-i/mutable/providers/folio-layout.mjs) paints only bold and italic. A proposed private Folio run projection partitions current slices at clipped native emphasis, Highlight and Entity boundaries, paints simultaneous supported marks over one text stream and preserves nested-run prefix conversion. Preserve meaningful accessible activation even where marks overlap. Refresh affected mounted intersections on native deltas, including Property-only changes. Do not parse markup back into annotations.
+## A3 · Separate the lifetimes
 
-Folio would offer explicit owner Undo and Redo via [replay](../../../chrysalis-i/application/resource-contracts.mts#L346) at the current expected revision, outside inputs and drafts. These are shared Document history, including edits in Flint. Never implement panel-local inverse operations. Preview has no writer. The existing manual Save persists authored text and Properties, subject to normal dirty state and last-client handling. Native Save and saved coverage retain separate outcomes. No new Graph assertion, sidecar, mutation ledger or automatic Save.
+Reuse the [lookup and ranking rules](../../instruments/entity-linking/behaviour.alg.md#L285-L301), [field defaults and Reset](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L218-L253) and [edge motion](../../../chrysalis-i/mutable/providers/scry-source.mts#L23-L68). Every suspension checks lifetime, source and the relevant request or intent before and after it. Obsolete work cannot publish or clear a successor's state.
+
+~~~algorithmica
+on explicit edge motion outside review
+  candidate := adjustScryPassage(editor, adjusted, Character or Word motion)
+  if absent or outside slice then announce limit and keep prior state
+  else replace adjusted preserving direction, invalidate pending consent and preview
+       if following then update query from adjusted wording and search on change
+on query composition start
+  invalidate results and consent, leave provisional typing to IME
+on committed query edit
+  following := false, search new query without changing either passage
+on Reset
+  following := true, search adjusted wording if changed
+
+on lookup, filter change, paging or Retry
+  retire prior page request, settlement and nomination, invalidate pending consent
+  use Cabinet saved Linked Text or Opened Document live membership as selected
+  use canonical Name or Alias with applicable scope, explain unavailable field fallback
+  accept only this request's page, observation and coverage while current
+  distinguish partial, empty, unavailable and retryable results
+on eligible row nomination
+  replace intent, retain qualified Entity and current observation, never write
+  if qualified nominee changes or disappears then clear review checks and reclassify
+~~~
+
+[Search](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L442-L524) can reuse live membership across requests. A nomination cannot outlive its supporting observation. [Double-click](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L618-L641) requires the same mounted row, record, click intent, qualified nominee and enabled action. In review it can only nominate. Proposed keyboard routing follows [the actual commands](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L1149-L1176).
+
+~~~algorithmica
+IME composition or repeating confirmation → no command
+Enter on unselected result → nominate only
+outside review with current nominee and enabled Link
+  Enter in query or on nominated result → direct confirmation
+  Enter on command pad → confirm only if Link explicitly designated
+in review → result gestures only nominate, Space toggles the focused eligible check
+  Enter on Find → search only
+  activate focused Link count button by keyboard or pointer → reviewed confirmation
+no enabled action → no implicit creation or replacement
+~~~
+
+### Duplicate choice shared with Scry
+
+Apply the [operation policy](../../instruments/entity-linking/behaviour.alg.md#shared-duplicate-policy--documentary-handback-only) to direct and reviewed Link. Preserve [Standoff plurality](../../../chrysalis-i/core/standoff.ts#L581-L598). A checkbox governs this invocation. No schema or native uniqueness rule follows.
+
+~~~algorithmica
+on invocation → Do not duplicate Links := checked
+classify(candidate, target, policy)
+  require eligible local target and ordinarily valid, current native extent
+  if policy is unchecked → eligible, omit duplicate lookup
+  inspect relevant typed native Entity references at this editor revision
+  compare qualified target and WHOLE native extent, including every Segment
+    for this one-range candidate require a single matching range, same qualified Block and [start,end)
+    never compare excerpt, clipped fragment or one Segment inside a larger Property
+  exact match → skip candidate and disclose existing Link
+  indeterminate relevant comparison with no proven match → disclose and withhold this candidate
+  otherwise → eligible, including intersections and different Entities at equal extent
+on policy change → invalidate consent and reclassify, never silently add a checked member
+  disclose exclusions and revised count, require fresh confirmation
+~~~
+
+Classify by qualified native Property on touched Blocks, resolving full extents even outside the visible slice. Identical ranges in repeated views of one Property count once. The default skips a duplicate before consent. A target with unresolved authority always fails native admission, regardless of the checkbox.
+
+### Reviewed selection
+
+Reuse [owned traversal](../../../chrysalis-i/extensions/edition.mts#L194-L210), [literal discovery and generation membership](../../../chrysalis-i/mutable/providers/flint-reviewed-mentions.mts#L114-L216) and [check management](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L157-L193). A frame page has no authority to define a search subtree.
+
+~~~algorithmica
+on Review other mentions with current local nominee
+  freeze adjusted as pinned original, check it only if eligible
+  initialise Document, whole words on, case insensitive, additions unchecked
+on review term, scope or match change
+  cancel Find, discard generation and additions, preserve original's explicit check state
+  invalidate consent
+on explicit Find
+  traverse registered owned text in scope once, recheck source across yields
+  retain literal hits by Block and scalar interval, excluding rediscovered original
+  apply whole-word and case options per Block, never join Blocks or search PDF text
+  preserve each exact case variant, report skipped and unreadable content
+  publish only latest completed generation, failed walk attests none
+  classify by current target and policy, never exclude solely for overlap
+  render excerpts on demand, preview only eligible mounted intersections
+  off-page → show excerpt and page when known, keep original pinned and visible
+    no Leaf turn, focus substitution, automatic check or hidden mount
+on explicit bulk selection across all result pages
+  require current target and generation, no unreadable portion
+  candidates := eligible additions plus eligible original only if still checked
+  require unchanged nomination and policy for pending bulk request
+  replace checks with candidates
+on individual check change
+  invalidate consent, allow verified eligible members even under partial coverage
+on Clear
+  invalidate consent and clear all checks including original
+on Back
+  retire review generation, checks and preview, return to single Link
+~~~
+
+[bulkChoices](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L13-L23) currently rejects overlapping eligible choices. Adapt that policy and the [row exclusions](../../../chrysalis-i/mutable/providers/flint-reviewed-mentions.mts#L81-L110) before reuse. Unreadable coverage blocks a claim of complete selection. A known exclusion alone need not block other eligible choices. [Nominee changes](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L276-L289) cancel inherited checks. The original is a separate pinned object. Even an original-only reviewed submission requires a completed Find under [current submit rules](../../../chrysalis-i/mutable/providers/scry-reviewed-mentions.mts#L108-L118).
+
+### One consent boundary
+
+[confirmScryMention](../../../chrysalis-i/mutable/providers/scry-operations.mts#L45-L68) resolves the Entity. The caller must supply [observation checks](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L780-L814) and [current intent and write callbacks](../../../chrysalis-i/mutable/providers/scry-workstation.mts#L849-L880). The writer cannot infer consent from an address.
+
+~~~algorithmica
+operation confirmSpatialLink(gesture, session, target: KnowledgeAddress)
+  require current eligible Entity nominee, idle, live binding and explicit action outside composition
+  Direct := explicit Link, admitted keyboard confirmation or guarded double-click outside review
+  Reviewed := displayed count and Entity confirmed for nonempty checks in current generation
+  require matching mode and gesture, freeze intent, adjusted range, target and observation
+  freeze duplicate policy, exact instance, epoch, revision and frame generation
+  if Reviewed then freeze completed Find generation, count and each checked member
+    include the pinned original in the submission only if checked, retain its presentation regardless
+    freeze actual hit identities, Block, directed gaps and wording
+    across pages, never infer membership from matching text or cardinality
+  mark busy
+  await confirmScryMention with
+    current := same live session, intent, source, mode and frozen choices
+    checkObservation := validate canonical consistency and exact target membership
+                        then applicable saved observation, reject stale evidence
+    write := synchronously admit below after last current check
+  on changed observation retire only matching results and offer Retry
+  on refusal explain, release busy state for this attempt without automatic retry
+
+synchronous admission under current owner, expected revision and combined lifetime
+  require same qualified target in issuing Cabinet and current exact source
+  Direct   → one adjusted passage
+  Reviewed → only pinned original or actual members of this completed Find
+  require current owned eligible Blocks, exact wording, positive whole Character ranges
+  compare current intent, target, policy and exact checked identities with frozen submission
+  recheck ordinary eligibility and classify each submitted extent at this same revision
+  any mismatch, refusal or new exclusion → cancel entire submission and explain
+    never silently shrink, swap or reselect even if count is unchanged
+  preserve unrelated emphasis
+  require live lease and final edit grant for every participant inside the writer guard
+  during own guarded call distinguish its synchronous revision notification
+    Direct   → writeInkRange with entityReference and qualified target
+    Reviewed → one lease.semantics.createRangeProperties for all placements
+  always end own-call guard, never exempt another revision
+  on pre-effect refusal publish no placements
+  on uncertain effect preserve the diagnostic and existing recovery, never repeat automatically
+  on success invalidate old capture, announce count, release interaction, hand back focus
+~~~
+
+[Scry authoring](../../instruments/entity-linking/behaviour.alg.md#shared-duplicate-policy--documentary-handback-only) owns the proposed duplicate choice. [writeInkRange](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L38-L46) does not supply it. [Flint's batch call and own-write guard](../../../chrysalis-i/mutable/providers/flint-context-menu.mts#L220-L266), [lease admission](../../../chrysalis-i/application/lease.mts#L253-L266) and [SDK contract](../../../chrysalis-i/sdk/standoff.ts#L208-L217) support one action with independent Properties. Validate touched Blocks only at commit. No second Document search.
+
+## A4 · Follow the owner
+
+~~~algorithmica
+on committed text or relevant Property delta, including history replay
+  for affected mounted Block slices only
+    resolve affected cuts on text change, reuse current cuts for Property changes
+    clip emphasis and Entity ranges to slice, discard empty intersections
+    partition at distinct clipped boundaries, paint each text interval once with all marks
+    retain authored identities across fragments, withdraw stale captures and previews
+  reflect the checkpoint in eligible views of this editor only
+on explicit Undo or Redo outside input and drafts
+  require admitted current Document client and eligible command target
+  dispatch registered history command at current epoch and revision or report refusal
+on manual Save of active stored Document
+  use current client's established file binding and native Save path
+  respect actual receipt and dirty checkpoint, keep secondary coverage independent
+on subsequent independent Open after Save, including Flint
+  resolve fresh handles, compare authored Property, qualified Entity and Segment extents
+~~~
+
+[F2](../../../chrysalis-i/mutable/providers/folio-spread.mjs#L269-L300) currently filters for emphasis. Entity-only invalidation needs explicit adaptation. Highlight stays staged. For history follow [Flint's dispatch](../../../chrysalis-i/mutable/providers/flint.mts#L107-L118), [registered history](../../../chrysalis-i/application/commands.mts#L592-L600) and [Document replay](../../../chrysalis-i/application/lease.mts#L315-L321). [Folio Save](../../../chrysalis-i/mutable/providers/folio.mjs#L266-L277) already delegates to [resource Save](../../../chrysalis-i/mutable/resources.mts#L384-L398) under [Native Save](../../persistence/native-save/behaviour.alg.md#L57-L102). No selection state, checks, Graph mutation or automatic Save accompanies Link.
+
+### Required subsequent recovery · spatial Entity creation
+
+[Current creator restriction](../../../chrysalis-i/mutable/app.mjs#L87-L99) and [Scry recovery](../../../chrysalis-i/mutable/providers/scry-operations.mts#L68-L134) separate a Graph effect from native Link. Propose extending the already admitted contextual Scry participant through a separately reviewed explicit spatial source path. Its current Edition prerequisite remains binding until resolved. No creator grant to Folio or to the investigation presenter. If proper participant admission cannot be achieved, return the boundary for disposition. Flint reselection alone cannot complete spatial Scry.
+
+~~~algorithmica
+explicit Create in an admitted spatial creation session
+  validate creation input and current Cabinet, reserve the exact existing Scry request
+  refused before effect → explain, no Link
+  uncertain → retain that request for explicit recovery under current admission
+    never allocate a replacement request as a retry or auto-link an unknown result
+  confirmed → retain exact qualified Entity even if original selection expired
+  if capture and separate Link consent remain current → apply ordinary Link admission
+  else show creation outcome, require fresh eligible selection and consent for Link
+  failed Link or Document Undo never deletes a separately committed Entity
+  release recovery only under its own confirmed link or deliberate dismissal rules
+~~~
 
 ## B · References in this publication
 
-**Who owns the answer?** A reader working before Save needs the current Document, including edits made in another manifestation. [Edition's existing projection](../../../chrysalis-i/extensions/edition-mentions.mjs#L16-L141) indexes header membership and Segment handles. [Demand and release](../../../chrysalis-i/extensions/edition-mentions.mjs#L143-L216) share the index across interested consumers of an occurrence. Folio does not receive a running Flint occurrence. Adapt this existing module to the Folio lifetime and a logical directory using [walkOwnedEditionBlocks](../../../chrysalis-i/extensions/edition.mts#L198-L212) and the [text and parent pattern](../../../chrysalis-i/extensions/edition.mts#L250-L265). Borrow the current reader and Cabinet identity independently. Resolve visible names in batches with existing delivery checks as in [associated Entity reading](../../../chrysalis-i/mutable/document-gateway.mts#L198-L246). Do not project saved membership into this live inventory. Qualify legacy values only under the actual bound Cabinet. Keep unresolved members visibly separate and ineligible for authored actions.
+**Who owns the answer?** A reader working before Save needs the current Document, including edits made through another eligible view of this exact editor. [Edition's existing projection](../../../chrysalis-i/extensions/edition-mentions.mjs#L16-L141) indexes header membership and Segment handles. [Demand and release](../../../chrysalis-i/extensions/edition-mentions.mjs#L143-L216) share the index across interested consumers of an occurrence. Folio does not receive a running Flint occurrence. Adapt this existing module to the Folio lifetime and a logical directory using [walkOwnedEditionBlocks](../../../chrysalis-i/extensions/edition.mts#L198-L212) and the [text and parent pattern](../../../chrysalis-i/extensions/edition.mts#L250-L265). Borrow the current reader and Cabinet identity independently. Resolve visible names in batches with existing delivery checks as in [associated Entity reading](../../../chrysalis-i/mutable/document-gateway.mts#L198-L246). Do not project saved membership into this live inventory. Qualify legacy values only under the actual bound Cabinet. Keep unresolved members visibly separate and ineligible for authored actions.
 
 ~~~algorithmica
 on first disclosure or explicit focus
@@ -102,7 +327,7 @@ After a separate decision, a draft would pin one native interval and wording, re
 | Trigger | Proposed upper unit of work and residency | Release or failure |
 | --- | --- | --- |
 | Capture, query and change of intent | Mounted selection and affected Block for exact graphemes. Existing paged search and scoped continuations. Keep the live linked-text demand only while needed. | Revoke generation, outstanding reads and owned previews. Late results cannot renew consent. |
-| Explicit Find | One traversal of eligible owned text plus matches and current conflicts. Existing cooperative yields. Result membership lives for this review. | Incomplete results disclose coverage and withhold bulk. No background rescan on typing. |
+| Explicit Find | One traversal of eligible owned text plus matches and relevant duplicate candidates. Existing cooperative yields. Result membership lives for this review. | Incomplete results disclose coverage and withhold bulk. No background rescan on typing. |
 | Confirm | Existing current target and observation reads, touched Blocks and ranges, one Document action. | Reject stale group before effects. No page clones, extraction archive or persistent receipts. |
 | Inventory | Initial typed headers, Segments and logical directory while demanded. Topology reconciliation can revisit the directory. Membership changes update affected groups. | Release at last demand. Ordinary rebasing updates demanded locations only, without rebuilding inventory, fetching labels or scanning the Cabinet. |
 | Focus and geometry | Current target's extents and demanded placements. Recompute affected Block cuts only, keep page counts lazy. Per frame, dirty visible intervals and current endpoints. | Discard on generation or clip change. No whole-publication geometry pass. Never cache pixels as semantic identity. |
