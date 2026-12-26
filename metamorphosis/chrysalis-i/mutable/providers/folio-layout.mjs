@@ -3,6 +3,7 @@
  * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) boxes
  * are in [PDF points](../../../ontology/glossary.md#term-pdf-point) from
  * the displayed page's top left, before the single sheet zoom. */
+import { entityTypes } from '../../extensions/edition-mentions.mjs';
 import { el } from '../ui.mjs';
 
 function laneFor(frame) {
@@ -87,27 +88,29 @@ export function arrangeReading(sheet,page,frames,mount) {
   return uncertain;
 }
 
-export function emphasis(type) {
-  return type === 'core/bold@1' || type === 'core/italic@1';
+/** Bold, italic and the registered Entity reference spellings affect reading. */
+export function isReadingMark(type) {
+  return type === 'core/bold@1' || type === 'core/italic@1' || entityTypes.includes(type);
 }
 
 /** Paint the intersection of native styles with one interval. Sweep events
  * in scalar order so overlapping ranges never duplicate characters. */
-export function paintEmphasis(node,text,start,ranges) {
+export function paintReadingMarks(node,text,start,ranges) {
   const scalars = Array.from(text);
   const events = [];
   for (const mark of ranges) {
-    if (!emphasis(mark.type)) continue;
+    if (!isReadingMark(mark.type)) continue;
     const from = Math.max(0,mark.start-start), to = Math.min(scalars.length,mark.end-start);
     if (from>=to) continue;
-    const face = mark.type === 'core/bold@1' ? 'bold' : 'italic';
+    const face = entityTypes.includes(mark.type) ? 'entity' : mark.type === 'core/bold@1' ? 'bold' : 'italic';
     events.push({at:from,face,step:1},{at:to,face,step:-1});
   }
   if (!events.length) {
     node.textContent = text;
     return;
   }
-  const depth = {bold:0,italic:0};
+  // Current covering native ranges per face, including deliberate duplicates.
+  const depth = {bold:0,italic:0,entity:0};
   const content = document.createDocumentFragment();
   let cursor = 0;
   events.push({at:scalars.length,face:'bold',step:0});
@@ -116,6 +119,12 @@ export function paintEmphasis(node,text,start,ranges) {
       const run = el('span','',scalars.slice(cursor,at).join(''));
       if (depth.bold) run.style.fontWeight = 'bold';
       if (depth.italic) run.style.fontStyle = 'italic';
+      if (depth.entity) {
+        run.className = 'folio-entity';
+        run.dataset.links = String(depth.entity);
+        run.style.textDecoration = 'underline var(--ink-entity)';
+        run.style.textUnderlineOffset = '0.16em';
+      }
       content.append(run);
       cursor = at;
     }

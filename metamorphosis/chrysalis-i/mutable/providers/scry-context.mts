@@ -68,9 +68,10 @@ export function createContextualScryDefinition(
   reader: (context: ApplicationContext, signal: AbortSignal) => KnowledgeReader,
   creator: (context: ApplicationContext, signal: AbortSignal) => ScryEntityCreator,
   installation: AbortSignal,
+  input = installScryInputProvider(installation),
 ): ApplicationDefinition {
   const recovery = createScryRecovery();
-  const input = installScryInputProvider(installation);
+
   return {
     key: contextualScryKey, title: 'Entity Linking Window', launcher: false, persistent: false,
     presentation: 'optional', requires: [editionPorts.passages.key],

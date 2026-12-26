@@ -3,8 +3,9 @@
  * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) is a
  * whole or sliced placement. [Scalar gaps](../../../ontology/glossary.md#term-text-gap)
  * are zero based, half-open and local to the current native TextBlock. */
+import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { displayCuts } from '../../extensions/folio-cuts.mjs';
-import { arrangeReading, paintEmphasis, emphasis } from './folio-layout.mjs';
+import { arrangeReading, paintReadingMarks, isReadingMark } from './folio-layout.mjs';
 import { action, el } from '../ui.mjs';
 import { figureType, inspectFrameCoverage, pixelLimit, readFolioComposition } from '../../extensions/folio-profile.mjs';
 
@@ -39,6 +40,8 @@ function selectedRanges(sheet,selection,painted) {
     const scalar = gap => editor ? editor.scalarAt(editor.unitAt(origin)+gap)
       : origin+Array.from(text.slice(0,gap)).length;
     const first = scalar(start), last = scalar(end);
+    if (editor && (editor.unitAt(first)!==editor.unitAt(origin)+start ||
+        editor.unitAt(last)!==editor.unitAt(origin)+end)) return [];
     const previous = ranges.at(-1);
     if (previous?.block===block && previous.end>first) return [];
     if (previous?.block===block && previous.end===first) {
@@ -226,9 +229,84 @@ export function mountFolioSpread(container,reading,link) {
   });
   original.bar.append(fold);
 
+  // F2 permits contiguous copied text across frames. Authoring additionally
+  // requires both original endpoints in the very same current occurrence.
+  const scry = action('Scry',invokeScry);
+  scry.disabled = true;
+  if (reading.spatial) {
+    copy.bar.append(scry);
+    // Keep the native DOM selection through pointer focus transfer.
+    scry.addEventListener('mousedown',event=>event.preventDefault());
+    installHistory();
+  }
+
+  /** Deliver one directed range before query focus replaces DOM selection.
+   * The page signal and painted object jointly name the slice generation. */
+  function readSelection(resolved) {
+    const selection = document.getSelection();
+    if (selection?.rangeCount!==1 || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0);
+    const node = range.startContainer.parentElement?.closest('[data-passage]') ??
+      range.startContainer.closest?.('[data-passage]');
+    if (!node || !sheet.contains(node) || !node.contains(range.endContainer)) return;
+    const view = painted.get(node);
+    const ranges = resolved ?? selectedRanges(sheet,selection,painted);
+    if (!view || ranges.length!==1 || ranges[0].frames) return;
+    const {start,end} = ranges[0];
+    if (ranges[0].frame!==view.frame || start>=end) return;
+    const forward = selection.anchorNode===range.startContainer && selection.anchorOffset===range.startOffset;
+    const page = sheet.dataset.page, signal = pageLife.signal;
+    return {view,node,signal,pane:copy.desk,range:range.cloneRange(),
+      anchor:forward?start:end,head:forward?end:start,
+      current:()=>!signal.aborted && sheet.dataset.page===page && painted.get(node)===view &&
+        sheet.contains(node) && node.isConnected && !node.closest('[hidden],[inert]') && view.current(),
+      restore:()=>{if (copy.desk.isConnected) copy.desk.focus({preventScroll:true});}};
+  }
+  async function invokeScry() {
+    const selection = readSelection();
+    if (!selection) {
+      clearSelection();
+      return;
+    }
+    try { await reading.spatial.invoke(selection); }
+    catch (error) {
+      if (selection.signal.aborted) return;
+      cue.textContent = error.message+' Reselect in Flint if needed.';
+      selection.restore();
+    }
+  }
+
+  /** Route history through this owner's registered commands, independent
+   * of Workspace history. Refresh availability on revision, never typing
+   * in the investigator. No global keyboard interception. */
+  function installHistory() {
+    const buttons = ['undo','redo'].map(direction=>{
+      const key = commandKey(direction);
+      const button = action(direction==='undo'?'Undo':'Redo',()=>{
+        if (!reading.current() || !lease.first) return;
+        lease.dispatch(lease.first,key,{},{epoch:lease.epoch,revision:lease.revision});
+        refreshHistory();
+      });
+      copy.bar.append(button);
+      return {key,button};
+    });
+    function refreshHistory() {
+      // Only these registrations matter. Discovery filters before
+      // evaluating provider availability or allocating result descriptors.
+      const commands = lease.first ? buttons.flatMap(({key})=>lease.discover(lease.first,{query:key})) : [];
+      for (const {key,button} of buttons)
+        button.disabled = !commands.some(entry=>entry.key===key && entry.status==='available');
+    }
+    refreshHistory();
+    const stop = lease.subscribeOwner('revision',()=>{clearSelection();refreshHistory();});
+    life.signal.addEventListener('abort',stop,{once:true});
+  }
+
   function clearSelection() {
+    scry.disabled = true;
     delete cue.dataset.capture;
-    cue.textContent = 'Select a passage here. Reselect in Flint to edit or use Scry.';
+    cue.textContent = reading.spatial ? 'Select one passage for Scry or reselect in Flint.' :
+      'Select a passage here. Reselect in Flint to edit or use Scry.';
   }
   function captureSelection() {
     const selection = document.getSelection();
@@ -240,7 +318,9 @@ export function mountFolioSpread(container,reading,link) {
     if (!ranges.length) return clearSelection();
     cue.dataset.capture = JSON.stringify({owner:book.owner,epoch:lease?.epoch,revision:lease?.revision,
       page:book.pages[copy.number-1].id,ranges});
-    cue.textContent = 'Selected passage · '+selection.toString().slice(0,100)+' · Reselect in Flint to use Scry.';
+    scry.disabled = !reading.spatial || !readSelection(ranges);
+    cue.textContent = 'Selected passage · '+selection.toString().slice(0,100) +
+      (scry.disabled ? ' · Reselect in Flint to use Scry.' : ' · Scry');
   }
   document.addEventListener('selectionchange',captureSelection,{signal:life.signal});
   sheet.addEventListener('copy',event=>{
@@ -261,7 +341,7 @@ export function mountFolioSpread(container,reading,link) {
     const editor = lease?.editor({owner:book.owner,id:block});
     const epoch = lease?.epoch;
     let cuts;
-    function refresh(textChanged) {
+    function refresh(textChanged,changes) {
       if (textChanged) {
         if (preferences.length) cuts = displayCuts(reading.text(block),preferences);
         else cuts = [0,editor?.length ?? Array.from(reading.text(block)).length];
@@ -270,13 +350,17 @@ export function mountFolioSpread(container,reading,link) {
         const node = nodes.get(frame.id);
         if (!node) continue;
         const origin = cuts[i], end = cuts[i+1];
+        // Skip even the native text and intersection reads for visible
+        // slices outside every changed mark's previous and current range.
+        if (changes && !changes.some(change=>[change.before,change.after].some(mark=>
+          mark && isReadingMark(mark.type) && mark.start<end && mark.end>origin))) continue;
         const text = editor ? editor.readRange(origin,end) : reading.text(block);
         const styles = editor ? (origin<end ? editor.intersect(origin,end) : [])
           : reading.styles?.get(block) ?? [];
-        const marks = styles.filter(m=>emphasis(m.type));
+        const marks = styles.filter(m=>isReadingMark(m.type));
         const signature = marks.map(m=>[m.type,Math.max(0,m.start-origin),Math.min(end,m.end)-origin].join('/')).join(',');
         const old = painted.get(node);
-        if (!old || text!==old.text || signature!==old.signature) paintEmphasis(node,text,origin,marks);
+        if (!old || text!==old.text || signature!==old.signature) paintReadingMarks(node,text,origin,marks);
         node.dataset.start = String(origin);
         node.dataset.end = String(end);
         node.classList.toggle('folio-empty-slice',!!preferences.length && origin===end);
@@ -291,9 +375,9 @@ export function mountFolioSpread(container,reading,link) {
     const stop = editor.subscribe(delta=>{
       if (signal.aborted) return;
       const textChanged = !!(delta.splice || delta.splices?.length);
-      if (!textChanged && !delta.properties.some(c=>emphasis((c.after ?? c.before).type))) return;
+      if (!textChanged && !delta.properties.some(c=>isReadingMark((c.after ?? c.before).type))) return;
       clearSelection();
-      refresh(textChanged);
+      refresh(textChanged,textChanged ? undefined : delta.properties);
     });
     signal.addEventListener('abort',stop,{once:true});
   }

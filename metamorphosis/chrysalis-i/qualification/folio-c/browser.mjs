@@ -50,10 +50,13 @@ async function seed() {
 /** Link the second spelling backwards across nested emphasis, then replay
  * deliberate multiplicity and compare the next independent Open to Save. */
 async function exerciseFolio(page,url) {
-  const errors = [], writes = [];
+  const errors = [], writes = [], graph = [];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{
-    if (r.url().endsWith('/file') && r.postDataJSON()?.op==='replace') writes.push(r.postDataJSON().key);
+    if (!r.url().endsWith('/file')) return;
+    const request = r.postDataJSON();
+    if (request.op==='replace') writes.push(request.key);
+    if (request.op?.startsWith('knowledge-')) graph.push(request.op);
   });
   const app = page.locator('.folio-app');
   const command = name=>app.getByRole('button',{name,exact:true});
@@ -102,6 +105,7 @@ async function exerciseFolio(page,url) {
   await command(key).click();
   await command('Next Reconstruction page').click();
   await invoke();
+  const unchanged = await frame.evaluateHandle(node=>node.firstChild);
   await choose('Name');
   await row.nth(1).waitFor();
   assert.equal(await row.count(),2);
@@ -115,6 +119,7 @@ async function exerciseFolio(page,url) {
   assert.equal(await luca.getAttribute('aria-pressed'),'true');
   assert.equal(await command('Save').isDisabled(),true);
   await inspect(0);
+  assert.ok(await unchanged.evaluate(node=>node.isConnected));
   await query.press('Enter');
   await panel.waitFor({state:'detached'});
   await inspect(1);
@@ -142,6 +147,8 @@ async function exerciseFolio(page,url) {
   const links = doc=>doc.standoff.filter(h=>h.type===editionProperties.entityReference);
   assert.equal(links(saved).length,1);
   const [property] = links(saved);
+  assert.equal(property.value.family,'entities');
+  assert.equal(property.value.namespace,'mutable/cabinet-knowledge@1');
   assert.equal(property.value.id,intended);
   assert.equal(property.value.cabinet,identity);
   assert.ok(property.id && property.segments[0].id);
@@ -152,22 +159,30 @@ async function exerciseFolio(page,url) {
   assert.deepEqual(saved.blocks.map(b=>b.data),image.blocks.map(b=>b.data));
   await command('Previous Reconstruction page').click();
   await inspect(0);
-  await page.getByRole('button',{name:'Close Folio',exact:true}).click();
+  // Open while Folio remains mounted. The fresh Flint acquisition must
+  // acknowledge this exact native image, including both authored IDs.
   const ink = page.locator('article.folio:visible [stroke*="ink-entity"]');
   assert.equal(await ink.count(),0);
-  const opened = page.waitForResponse(r=>r.url().endsWith('/file') && r.request().postDataJSON()?.op==='read' &&
-    r.request().postDataJSON().key===key);
-  await page.locator('.tree button').filter({hasText:key}).click();
+  const opened = page.waitForResponse(r=>r.url().endsWith('/file') &&
+    r.request().postDataJSON()?.op==='read-document-source' && r.request().postDataJSON().key===key);
+  await command('Edit in Flint').click();
   await tabs.nth(1).waitFor();
-  assert.deepEqual(links(JSON.parse((await (await opened).json()).bytes)),[property]);
+  const proof = await (await opened).json();
+  assert.equal(proof.token,createHash('sha256').update(await fs.readFile(filename)).digest('hex'));
+  assert.equal(proof.owner,image.owner);
+  assert.equal(proof.kind,'native');
+  assert.deepEqual(links(JSON.parse(proof.bytes)),[property]);
   await ink.first().waitFor({state:'attached'});
   await tabs.first().click();
+  await flow.waitFor();
   assert.equal(await flow.textContent(),originalFlint);
   assert.equal(await ink.count(),0);
   assert.deepEqual(writes,[key]);
+  assert.ok(graph.includes('knowledge-search'));
+  assert.ok(!graph.includes('knowledge-write'));
   assert.deepEqual(errors,[]);
   return {owner:saved.owner, property, fields:['Name × 2','Alias','Opened Document Linked Text'],
-    selection:'14 → 6 UTF-16 units in continuation',marks:[0,1,1,2,1,2,1],writes,
+    knowledge:[...new Set(graph)],queryRetainedRun:true,selection:'14 → 6 UTF-16 units in continuation',marks:[0,1,1,2,1,2,1],writes,
     earlierFlint:'unchanged',freshFlint:'same native read and rendered Entity underline'};
 }
 let server, browser;

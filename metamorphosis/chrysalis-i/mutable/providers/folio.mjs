@@ -1,9 +1,10 @@
 /** The Folio Application owns one current comparison per Window, one
- * Document client and its scoped media requests. It delegates all authored
- * edits to Flint's own receiver. A route never grants a PDF path.
+ * Document client and its scoped media requests. Direct Link and replay use this
+ * editor. Edit in Flint opens the saved image independently. A route never grants a PDF path.
  * Glossary. [Lease](../../../ontology/glossary.md#term-lease) is revocable.
  * [Cabinet](../../../ontology/glossary.md#concept-cabinet) scopes files.
  * [Spread](../../../ontology/glossary.md#term-spread) composes the Leaves. */
+import { spatialPublisher } from './folio-scry.mjs';
 import { action, el } from '../ui.mjs';
 import { wireTree } from '../../extensions/folio-profile.mjs';
 import { mountFolioSpread } from './folio-spread.mjs';
@@ -209,6 +210,7 @@ export function folioDefinition(borrow, host, transport) {
     }
 
     function release(retain=false) {
+      if (client && !ctx.signal.aborted) ctx.publish(undefined);
       closeSpread?.();
       stopDirty?.();
       client?.release(retain);
@@ -239,7 +241,12 @@ export function folioDefinition(borrow, host, transport) {
         const tree = {owner,root:lease.root.id,children:id=>lease.targets(ref(id),'content').map(r=>r.id),
           type:id=>lease.type(ref(id)),data:id=>lease.settings(ref(id))};
         const surface = el('div','folio-stage');
-        const stop = mountFolioSpread(surface,{tree,lease,text:id=>lease.editor(ref(id)).read(),
+        // Bind only after the stored proof, and withdraw the previous
+        // publication before admitting any borrower of this generation.
+        const current = ()=>client===active && files.isClient(active) && files.current?.id===root &&
+          host.authenticate(ctx.grant)?.definition===key && !lease.closed;
+        const spatial = spatialPublisher(ctx,active,current,message=>{status.textContent=message;});
+        const stop = mountFolioSpread(surface,{tree,lease,spatial,current,text:id=>lease.editor(ref(id)).read(),
           media(asset,scope) {
             const source = active.savedSource;
             if (scope.aborted || !source || !active.blockBindingScope || !files.isClient(active))
@@ -250,11 +257,12 @@ export function folioDefinition(borrow, host, transport) {
         client = active;
         next = undefined;
         closeSpread = stop;
+        spatial.publish();
         stopDirty = lease.subscribeOwner('dirty',refresh);
         stage.replaceChildren(...surface.childNodes);
         stage.querySelector('[aria-label="Reconstruction page"]').focus({preventScroll:true});
         if (route) unresolved.delete(route);
-        status.textContent = 'Independent page controls · Edit in Flint to annotate the current publication.';
+        status.textContent = 'Select a passage for Scry · Edit in Flint opens the saved Document.';
       } catch(error) {
         next?.release(!!route);
         status.textContent = signal.aborted ? 'Open cancelled' : error.message;

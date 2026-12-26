@@ -15,11 +15,26 @@ import { placeScryPanel, type ScryWindowAccess } from './scry-window.mts';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
 import { confirmScryMention, type ScryCreationRequest, type ScryEntityCreator, type ScryRecovery } from './scry-operations.mts';
 
-interface ScryPanelAccess extends ScryWindowAccess {
+/** A fixed Folio passage supplies only investigation, direct admission and
+ * placement. No general editing surface, review traversal or replacement. */
+interface SpatialSource extends Pick<ScrySource,'passage'|'requireSource'|'liveDemand'> {
+  /** Mount once against the selected range in its live Leaf. */
+  place(ui: Parameters<typeof placeScryPanel>[2]): void;
+  /** Report current edit admission independently of Knowledge access. */
+  canEdit(): boolean;
+  /** Explain a skip before confirmation without installing anything. */
+  checkDirect(target: KnowledgeTarget, suppress: boolean): void;
+  /** Repeat admission under the exact policy the author confirmed. */
+  writeDirect(target: KnowledgeTarget, suppress: boolean, lifetime: AbortSignal): void;
+}
+
+interface ScryPanelAccess extends Pick<ScryWindowAccess,'signal'|'dismiss'> {
+  /** Only the Edition presenter requests this placement handoff. */
+  readonly showWindow?: ScryWindowAccess['showWindow'];
   /** Pinned Graph read acquisition. */
   readonly knowledge: KnowledgeReader;
   /** May acquire only the creation facade, and only on explicit entry/retry. */
-  readonly borrowCreator: () => ScryEntityCreator;
+  readonly borrowCreator?: () => ScryEntityCreator;
   /** Detached recovery owner, independent of this mounted panel. */
   readonly recovery: ScryRecovery;
   /** Shared owner, independent of this mounted session. */
@@ -40,11 +55,20 @@ interface ScrySettledObservation {
 }
 
 /** Mount detached controls for one captured passage. Search and selection changes replace
- * the intent object. A Link checks it again after exact Graph lookup and before Flint admission.
+ * the intent object. A Link checks it again after exact Graph lookup and before editor admission.
  * A submitted creation settles independently into recovery, then attempts ordinary Link only
  * when the original intent still holds. A retry only prepares a fresh explicit Link. */
-export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAccess) {
-  const { host } = source;
+export function mountScryPassagePanel(source: ScrySource | SpatialSource, access: ScryPanelAccess) {
+  const spatial = 'place' in source ? source : undefined;
+  const suppress = el('input');
+  suppress.type = 'checkbox';
+  suppress.checked = true;
+  // An exclusion belongs to one nomination and policy, never the search.
+  let exclusion = '';
+  function requireCreator() {
+    if (spatial || !access.borrowCreator) throw Error('Creation unavailable.');
+    return access.borrowCreator();
+  }
   const { signal, knowledge, recovery } = access;
   const node = el('section', 'scry-passage');
   node.setAttribute('role', 'dialog');
@@ -182,7 +206,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   const designate = el('select');
   designate.setAttribute('aria-label', 'Designated command');
   for (const [key, title] of [['', 'Choose action'], ['link', 'Link'], ['replace', 'Complete and Link']])
-    designate.append(option(key, title));
+    if (!spatial || key !== 'replace') designate.append(option(key, title));
   const command = el('div', 'scry-actions scry-commandbar');
   command.hidden = true;
   command.append(field('Command Enter', designate), commandPad);
@@ -293,6 +317,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     follow.disabled = following;
   }
   function moveEdge(edge: ScryEdgeMotion['edge'], direction: ScryEdgeMotion['direction']) {
+    if (!('adjust' in source)) return;
     const changed = source.adjust(passage, { edge, direction, unit: unit.value === 'word' ? 'word' : 'grapheme' });
     if (!changed) { message('No eligible boundary in that direction.'); return; }
     passage = changed;
@@ -343,11 +368,40 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   node.append(el('strong', 'scry-heading', 'Entity Linking Window'), sourceRegion, queryRegion,
     comparison, recoveryView, draft, outcome, buttons);
 
+  /** The fixed source has no editor controls. Keep unsupported actions out
+   * of the focus order, command selector, keyboard shortcuts and DOM. */
+  if (spatial) {
+    for (const control of [sourceControls, reviewOthers, replace, create, directCreate,
+      review, replacementView, recoveryView, draft]) control.remove();
+    const policy = el('label','scry-duplicate');
+    policy.append(suppress, document.createTextNode(' Do not duplicate Links'));
+    buttons.insertBefore(policy,link);
+    if (!spatial.canEdit()) policy.before(el('span','','Read only'));
+    suppress.addEventListener('change', () => {
+      replaceIntent();
+      classifyNomination();
+      renderActions();
+    }, {signal});
+  }
+
+  /** Classify once for each new choice. The writer checks again after the
+   * asynchronous target and observation reads, even on deliberate repeats. */
+  function classifyNomination() {
+    if (!spatial) return;
+    exclusion = '';
+    if (chosen) {
+      try { spatial.checkDirect(chosen,suppress.checked); }
+      catch (error) { exclusion = error instanceof Error ? error.message : String(error); }
+    }
+    message(exclusion);
+  }
+
   /** Freeze adjusted Selected Text only on explicit entry. Entity lookup stays
    * live on the left. Review never inherits a creation or replacement gesture. */
   /* <site id="scry.enter-mention-review" contributes="assertion:ScryQuerySelectionIndependence assertion:FaithfulReferenceAuthorship"/> */
   function beginMentionReview() {
     if (mentions || busy || !chosen || !cabinet || recoveryTarget || !settlement) return;
+    if (!('reviewMentions' in source)) return;
     const reviewSource = source.reviewMentions(passage, cabinet);
     replaceIntent();
     clearPreview();
@@ -398,8 +452,10 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     detail.hidden = review.hidden = !draft.hidden;
     replace.hidden = !preview || !draft.hidden;
     replace.disabled = busy || loading || !chosen || !preview;
+    if (spatial) {
+      link.disabled ||= !!exclusion || !spatial.canEdit();
+    } else designate.options[2].disabled = replace.disabled;
     designate.options[1].disabled = link.disabled;
-    designate.options[2].disabled = replace.disabled;
     previous.disabled = loading || !previousCursor;
     next.disabled = loading || !nextCursor;
     previous.hidden = !previousCursor;
@@ -422,6 +478,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     detailView.hidden = true;
     chosen = target;
     chosenLabel = label;
+    classifyNomination();
     mentions?.nominate(target, label);
     selectedEntity.hidden = !target;
     selectedEntity.textContent = target ? `Selected Entity · ${label} · ${target.id.slice(-8)}` : '';
@@ -768,7 +825,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   }
   /** Only a current complete applicable zero can present the scoped shortcut. */
   function canDirectCreate() {
-    return !!settlement?.complete && settlement.total === 0 && settlement.term === query.value &&
+    return !spatial && !!settlement?.complete && settlement.total === 0 && settlement.term === query.value &&
       settlement.scope === scope.value && settlement.cabinet === cabinet &&
       (settlement.scope === 'live' || settlement.consistency !== undefined) && !composingQuery &&
       !loading && draft.hidden && validName(query.value) && query.value.trim() === query.value &&
@@ -813,7 +870,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   /** Re-read canonical wording at an explicit gesture. A changed material
    * preview clears designation and leaves both native effects untouched. */
   async function commitReplacement() {
-    if (!chosen || !preview || busy) return;
+    if (!('write' in source) || !chosen || !preview || busy) return;
     const target = chosen, approved = preview, gesture = intent, captured = passage, observed = settlement;
     busy = true;
     renderActions();
@@ -848,7 +905,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   /** Only an explicit eligible confirmation enters the shared exact referent path. */
   async function linkTarget(target: KnowledgeTarget, label: string, gesture: object, receipt?: typeof recoveryTarget,
     batch?: { write(target: KnowledgeTarget): void; count: number }) {
-    if (!!batch !== !!mentions) return;
+    if (!!batch !== !!mentions || (spatial && (batch || receipt || exclusion))) return;
+    const policy = suppress.checked;
     if (busy || signal.aborted) return;
     const captured = passage, observed = settlement;
     busy = true;
@@ -856,12 +914,15 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     renderActions();
     try {
       await confirmScryMention({ reader: knowledge, target, signal,
-        current: () => intent === gesture && passage === captured,
+        current: () => intent === gesture && passage === captured && (!spatial || suppress.checked === policy),
         checkObservation: receipt ? undefined : async () => {
           if (!observed?.consistency) throw Error('Entity results changed. Retry search.');
           await checkConsentObservation(observed, target);
         },
-        write: batch?.write ?? (target => source.write(target, captured, signal)) });
+        write: batch?.write ?? (target => {
+          if ('writeDirect' in source) source.writeDirect(target,policy,signal);
+          else source.write(target,captured,signal);
+        }) });
       if (receipt) recovery.dismissReceipt(receipt);
       if (!signal.aborted) {
         report(batch ? batch.count + ' mentions linked to ' + label + ' · Save to publish' :
@@ -885,7 +946,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     source.requireSource();
     nominate(undefined);
     const entry = intent;
-    const creator = access.borrowCreator();
+    const creator = requireCreator();
     busy = true;
     renderActions();
     try {
@@ -910,7 +971,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
   async function createDirect() {
     if (busy || !canDirectCreate() || !settlement || !cabinet) return;
     const observed = settlement, captured = passage, gesture = intent;
-    const creator = access.borrowCreator();
+    const creator = requireCreator();
     busy = true;
     renderActions();
     try {
@@ -990,13 +1051,13 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     if (state?.phase === 'unconfirmed') controls.push(
       el('p', '', 'Creation unconfirmed · ' + state.request.name),
       button('Retry submitted creation', async () => {
-        const creator = access.borrowCreator();
+        const creator = requireCreator();
         query.focus({ preventScroll: true });
         await recovery.submit(state.request, creator.create, state);
         message('Check the current creation outcome.');
       }),
       button('Abandon retry…', () => {
-        if (host.document.defaultView?.confirm('Abandon recovery? This operation may already have committed. Inspect current Entity records before submitting another creation.') &&
+        if (node.ownerDocument.defaultView?.confirm('Abandon recovery? This operation may already have committed. Inspect current Entity records before submitting another creation.') &&
             recovery.abandon(state))
           message('Retry abandoned. Inspect current Entity records before creating again.');
       }),
@@ -1078,6 +1139,7 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     void knowledge.referenceCabinet?.(signal).then(identity => {
       if (signal.aborted) return;
       cabinet = identity;
+      if (spatial) return;
       recovery.observe(identity, renderRecovery, signal);
       renderRecovery();
     }).catch(error => message(String(error?.message ?? error)));
@@ -1176,7 +1238,8 @@ export function mountScryPassagePanel(source: ScrySource, access: ScryPanelAcces
     }
     return 'native';
   });
-  refit = placeScryPanel(source, access, {
-    node, route: activation.route, startLookup, query,
-  });
+  const ui = { node, route: activation.route, startLookup, query };
+  if ('place' in source) source.place(ui);
+  else if (access.showWindow) refit = placeScryPanel(source,{...access,showWindow:access.showWindow},ui);
+  else throw Error('Scry presentation unavailable.');
 }

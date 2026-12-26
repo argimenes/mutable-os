@@ -13,7 +13,7 @@ test('Only current Folio consent can install a Link, and only a whole duplicate 
   const target = cabinetKnowledgeTarget(cabinet, 'entities', randomUUID());
   const anchor = { kind:'range', start:48, end:56 };
   const segment = { block:'T', anchor };
-  const header = { property:3, type:editionProperties.entityReference, value:target };
+  const header = { id:3, type:editionProperties.entityReference, value:target };
   let editable = false, queries = 0;
   let inspection = { kind:'single', segment };
   const folio = { epoch:'A', revision:1, semantics:{
