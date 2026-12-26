@@ -344,3 +344,13 @@ Keep the exact target, Property and Segment identities independent of frame layo
 ## Glossary
 
 A [Property](../../../ontology/glossary.md#term-property) has an authored identity and one or more identified Segments. [Scalar gaps](../../../ontology/glossary.md#term-text-gap) are Block-local and half-open here. [Threads](../../../ontology/glossary.md#term-thread) are transient stage connections. A [lease](../../../ontology/glossary.md#term-lease) is revocable.
+
+## IMP-I-030 · Independent Entity judgements
+
+See [the source inventory](../../../verification/probability-semantics-i/README.md) and [bounded decision](../../../verification/probability-semantics-ii/README.md). Purpose — retain rival readings of Lorenzo without converting possibility into five Links.
+
+1. Classify an Entity header before forming any ordinary Mention, rank input, row target or ink. Omitted qualification yields NOMINATED without certainty. Explicit invalid data stays inspectable and excluded. Discovery groups only for this demand. No owned collection, winner, score, inferred judgement or target rewrite.
+2. Elect one present search candidate and recheck the same observation and local Entity. Apply current duplicate policy against all authored qualifications, then dispatch one native creation with UNDECIDED. An ordinary Link has no added metadata. Suppression offers explicit inspection and revision. Only deliberate opt-out permits another exact Property.
+3. For inspection take intersecting headers in the current editor. Deduplicate by actual Property handle. Resolve all constituent placements only for live hits. Compare sorted copies of Block and anchor tuples retaining multiplicity. Compare selected identity separately with Segment IDs, status, target, metadata, observed wording and the owner, epoch, passage and revision. Array order carries no identity.
+4. Freeze one decision, renew current target only for new nomination, then recheck the exact observation, action, authority and view. Replace only the qualification in full detached metadata, or remove the elected Property even if the target is gone. Undo and Redo use the same owner. Refuse stale evidence before dispatch. No Graph edits.
+5. After manual Save read the same interval at its acknowledged token only on demand, classify the returned headers before filtering and count distinct Property IDs. Expose incomplete coverage. The saved search projection derives ordinary eligibility before Linked Text, CARDex or paging. Independent editors never subscribe to this edit.

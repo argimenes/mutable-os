@@ -59,4 +59,10 @@
     <ensures>Preserve an identified typed explanation, intended native target and reversible edit separately from display.</ensures>
     <exception>No creation without approved semantics and writer support. A margin, generic note or Highlight is insufficient.</exception>
   </assertion>
+  <assertion id="EntityReferenceQualificationII" concerns="concept:DocumentIdentity concept:ConservationOfIdentity" bearer="concept:DocumentIdentity" modality="requirement">
+    <scope>One independent native Entity Reference per explicit action.</scope>
+    <when>The author retains, nominates, revises or rejects the exact selected assertion.</when>
+    <ensures>Preserve other Properties. Revision preserves target and every constituent identity and placement. Only nomination counts as ordinary Link. No certainty inferred. Rejection needs native authority alone. Each effect is locally reversible.</ensures>
+    <exception>Refuse substitution and expired evidence. Missing targets prevent new nomination. Invalid qualification cannot establish a Mention. Bulk unavailable.</exception>
+  </assertion>
 </revision>

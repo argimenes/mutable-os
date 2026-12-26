@@ -878,4 +878,25 @@
       <ref role="approved-review" revision="d0bca24b5df9c47b560196c94fd7cb63768d4e61" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii-return.smp"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-030" readiness="ready-for-construction" acceptedRevision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19">
+    <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Probability-Semantics-II"/>
+      <ref path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+    </governing>
+    <origin revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Probability-Operations" decision="Construct-Probability-Semantics-II"/>
+    <related kind="implementation" id="IMP-I-028" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-028"/>
+    <delta classification="refined">
+      <before>Ordinary Entity References have implicit nomination.</before>
+      <after>Independent native nomination and judgement, classification before ordinary discovery.</after>
+      <disposition>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</disposition>
+    </delta>
+    <materialisation status="not-started"><scope>Explicit retention, revision and rejection one Property at a time. Bulk withheld.</scope></materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Probability-Semantics-II"/>
+      <ref role="qualification-authority" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Qualify-Probability-Semantics-II"/>
+    </authority>
+    <qualification status="not-run"/>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>
