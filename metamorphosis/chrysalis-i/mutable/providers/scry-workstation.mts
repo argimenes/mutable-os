@@ -15,11 +15,14 @@ import { placeScryPanel, type ScryWindowAccess } from './scry-window.mts';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
 import { confirmScryMention, type ScryCreationRequest, type ScryEntityCreator, type ScryRecovery } from './scry-operations.mts';
 
-/** A fixed Folio passage supplies only investigation, direct admission and
- * placement. No general editing surface, review traversal or replacement. */
-interface SpatialSource extends Pick<ScrySource,'passage'|'requireSource'|'liveDemand'> {
+/** A Folio passage lends native edge motion and an owned-text review.
+ * Its private source retains the writer and all placement authority. */
+interface SpatialSource extends Pick<ScrySource,'passage'|'requireSource'|'liveDemand'|'adjust'> {
+  /** Freeze only the adjusted passage. Suppression can change during review. */
+  reviewMentions(passage: ScryPassage, cabinet: string, suppress: () => boolean):
+    ReturnType<ScrySource['reviewMentions']>;
   /** Mount once against the selected range in its live Leaf. */
-  place(ui: Parameters<typeof placeScryPanel>[2]): void;
+  place(ui: Parameters<typeof placeScryPanel>[2]): () => void;
   /** Report current edit admission independently of Knowledge access. */
   canEdit(): boolean;
   /** Explain a skip before confirmation without installing anything. */
@@ -317,7 +320,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     follow.disabled = following;
   }
   function moveEdge(edge: ScryEdgeMotion['edge'], direction: ScryEdgeMotion['direction']) {
-    if (!('adjust' in source)) return;
+    if (mentions) return;
     const changed = source.adjust(passage, { edge, direction, unit: unit.value === 'word' ? 'word' : 'grapheme' });
     if (!changed) { message('No eligible boundary in that direction.'); return; }
     passage = changed;
@@ -325,6 +328,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     replaceIntent();
     clearPreview();
     refit(passage);
+    if (spatial) { classifyNomination(); renderActions(); }
     if (following && query.value !== passage.wording) {
       query.value = lastQuery = passage.wording;
       search(true);
@@ -368,10 +372,10 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   node.append(el('strong', 'scry-heading', 'Entity Linking Window'), sourceRegion, queryRegion,
     comparison, recoveryView, draft, outcome, buttons);
 
-  /** The fixed source has no editor controls. Keep unsupported actions out
+  /** Keep creation, completion and replacement out
    * of the focus order, command selector, keyboard shortcuts and DOM. */
   if (spatial) {
-    for (const control of [sourceControls, reviewOthers, replace, create, directCreate,
+    for (const control of [replace, create, directCreate,
       review, replacementView, recoveryView, draft]) control.remove();
     const policy = el('label','scry-duplicate');
     policy.append(suppress, document.createTextNode(' Do not duplicate Links'));
@@ -380,6 +384,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     suppress.addEventListener('change', () => {
       replaceIntent();
       classifyNomination();
+      mentions?.policyChanged();
       renderActions();
     }, {signal});
   }
@@ -401,8 +406,9 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   /* <site id="scry.enter-mention-review" contributes="assertion:ScryQuerySelectionIndependence assertion:FaithfulReferenceAuthorship"/> */
   function beginMentionReview() {
     if (mentions || busy || !chosen || !cabinet || recoveryTarget || !settlement) return;
-    if (!('reviewMentions' in source)) return;
-    const reviewSource = source.reviewMentions(passage, cabinet);
+    const reviewSource = 'place' in source
+      ? source.reviewMentions(passage,cabinet,()=>suppress.checked)
+      : source.reviewMentions(passage,cabinet);
     replaceIntent();
     clearPreview();
     detailView.hidden = true;
@@ -426,7 +432,8 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
       },
     });
     results.prepend(sourceRegion, queryRegion, mentions.nominee, mentions.context,
-      el('small', 'scry-sharing', 'Shared text changes in every view. Only owned text is searched.'));
+      el('small', 'scry-sharing', spatial ? 'Only owned text in this Document is searched.' :
+        'Shared text changes in every view. Only owned text is searched.'));
     comparison.append(mentions.pane);
     buttons.append(mentions.footer);
     renderActions();
@@ -465,7 +472,9 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     node.toggleAttribute('data-review', !!mentions);
     inspector.hidden = sourceControls.hidden = modeControl.hidden = recoveryView.hidden = !!mentions;
     reviewOthers.hidden = !!mentions || !draft.hidden;
-    reviewOthers.disabled = link.disabled || !!recoveryTarget || !settlement;
+    // An excluded original does not exclude eligible additions elsewhere.
+    reviewOthers.disabled = (spatial ? busy || loading || !chosen || !spatial.canEdit() : link.disabled) ||
+      !!recoveryTarget || !settlement;
     if (mentions) {
       create.hidden = directCreate.hidden = link.hidden = replace.hidden = true;
       link.disabled = replace.disabled = directCreate.disabled = create.disabled = true;
@@ -905,7 +914,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   /** Only an explicit eligible confirmation enters the shared exact referent path. */
   async function linkTarget(target: KnowledgeTarget, label: string, gesture: object, receipt?: typeof recoveryTarget,
     batch?: { write(target: KnowledgeTarget): void; count: number }) {
-    if (!!batch !== !!mentions || (spatial && (batch || receipt || exclusion))) return;
+    if (!!batch !== !!mentions || (spatial && (receipt || (!batch && exclusion)))) return;
     const policy = suppress.checked;
     if (busy || signal.aborted) return;
     const captured = passage, observed = settlement;
@@ -1167,7 +1176,8 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
         event.getModifierState('AltGraph') || event.altKey || event.ctrlKey || event.metaKey)
       return 'delegate';
     if (event.key === 'Escape') {
-      if (!draft.hidden) closeDraft.click();
+      if (spatial && mentions) mentions.back.click();
+      else if (!draft.hidden) closeDraft.click();
       else if (!detailView.hidden) { detailsRequest?.abort(); detailView.hidden = true; detail.focus(); }
       else if (preview) { clearPreview(); review.focus(); }
       else if (currentMode === 'command') selectMode('query');
@@ -1239,7 +1249,7 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     return 'native';
   });
   const ui = { node, route: activation.route, startLookup, query };
-  if ('place' in source) source.place(ui);
+  if ('place' in source) refit = source.place(ui);
   else if (access.showWindow) refit = placeScryPanel(source,{...access,showWindow:access.showWindow},ui);
   else throw Error('Scry presentation unavailable.');
 }

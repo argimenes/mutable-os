@@ -53,6 +53,43 @@ function selectedRanges(sheet,selection,painted) {
   return ranges;
 }
 
+/** Project one native intersection into its current read-only DOM runs.
+ * Convert Block scalar gaps to frame UTF-16 offsets, then walk only the
+ * affected occurrence. A hit outside this slice produces no geometry. */
+function mountedRange(node,view,extent) {
+  const {editor,origin,end} = view;
+  const start = Math.max(origin,extent.start), limit = Math.min(end,extent.end);
+  if (start>=limit || !view.current()) return;
+  const base = editor.unitAt(origin);
+  const left = editor.unitAt(start)-base, right = editor.unitAt(limit)-base;
+  const range = document.createRange();
+  const runs = document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+  let offset = 0;
+  for (let run=runs.nextNode();run;run=runs.nextNode()) {
+    const next = offset+run.length;
+    if (offset<=left && left<next) range.setStart(run,left-offset);
+    if (right<=next) {
+      range.setEnd(run,right-offset);
+      return range;
+    }
+    offset = next;
+  }
+}
+
+/** Folio's read-only paper has no editor annotation container. Lend actual
+ * Ranges to the browser's native highlight mechanism without replacing runs,
+ * disturbing the query's focus or installing an overlay renderer. */
+export function highlightFolioRanges(name,ranges) {
+  if (!ranges.length || !CSS.highlights || !globalThis.Highlight) return;
+  const group = CSS.highlights.get(name) ?? new Highlight();
+  for (const range of ranges) group.add(range);
+  CSS.highlights.set(name,group);
+  return ()=>{
+    for (const range of ranges) group.delete(range);
+    if (!group.size && CSS.highlights.get(name)===group) CSS.highlights.delete(name);
+  };
+}
+
 /** Build a controller whose stored page number is one-based. Zoom is
  * local to the Leaf. Relayed moves never call the publisher recursively. */
 function makeLeaf(label, move, scale) {
@@ -258,6 +295,20 @@ export function mountFolioSpread(container,reading,link) {
     const page = sheet.dataset.page, signal = pageLife.signal;
     return {view,node,signal,pane:copy.desk,range:range.cloneRange(),
       anchor:forward?start:end,head:forward?end:start,
+      // Adjusted source must fit wholly. Other reviewed hits may have
+      // several clipped intersections or only an off-page excerpt.
+      adjustedRange:extent=>extent.start>=view.origin && extent.end<=view.end
+        ? mountedRange(node,view,extent) : undefined,
+      preview(hit) {
+        const ranges = [];
+        for (const frame of sheet.querySelectorAll('[data-passage]')) {
+          const candidate = painted.get(frame);
+          if (candidate?.block!==hit.block) continue;
+          const range = mountedRange(frame,candidate,hit);
+          if (range) ranges.push(range);
+        }
+        return highlightFolioRanges('folio-review',ranges);
+      },
       current:()=>!signal.aborted && sheet.dataset.page===page && painted.get(node)===view &&
         sheet.contains(node) && node.isConnected && !node.closest('[hidden],[inert]') && view.current(),
       restore:()=>{if (copy.desk.isConnected) copy.desk.focus({preventScroll:true});}};
@@ -364,7 +415,7 @@ export function mountFolioSpread(container,reading,link) {
         node.dataset.start = String(origin);
         node.dataset.end = String(end);
         node.classList.toggle('folio-empty-slice',!!preferences.length && origin===end);
-        painted.set(node,{block,frame:frame.id,origin,text,editor,signature,current:()=>
+        painted.set(node,{block,frame:frame.id,origin,end,text,editor,signature,current:()=>
           !signal.aborted && epoch===lease?.epoch && !coverage.attention &&
           node.dataset.frame===frame.id && node.dataset.passage===block &&
           node.textContent===text && (!editor || editor.readRange(origin,end)===text)});

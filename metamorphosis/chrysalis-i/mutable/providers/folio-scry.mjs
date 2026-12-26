@@ -10,7 +10,10 @@ import { editionProperties } from '../../media/vocabulary.mjs';
 import { report } from '../ui.mjs';
 import { writeInkRange } from './flint-context-menu.mts';
 import { requireCurrentPassage, requireDirectLink } from './folio-link.mjs';
-import { readScryPassage } from './scry-source.mts';
+import { walkOwnedEditionBlocks } from '@metamorphosis/chrysalis-i1/edition';
+import { openMentionReview } from './flint-reviewed-mentions.mts';
+import { highlightFolioRanges } from './folio-spread.mjs';
+import { adjustScryPassage, readScryPassage } from './scry-source.mts';
 import { createLiveLinkedTextDemand } from './scry-link-text.mts';
 import { createScryRecovery } from './scry-operations.mts';
 import { mountScryPassagePanel } from './scry-workstation.mts';
@@ -24,7 +27,7 @@ const pending = new WeakMap();
 
 /** Bind the publication to exactly one verified client. Capture and validate
  * before launch, then lend only the narrow source while its page survives. */
-export function spatialPublisher(ctx,client,active,notify) {
+export function spatialPublisher(ctx,client,registry,active,notify) {
   const {lease,blockBindingScope} = client;
   let outstanding;
   const port = publication.provide(()=>({
@@ -55,7 +58,8 @@ export function spatialPublisher(ctx,client,active,notify) {
         lease,epoch,revision,block:view.block,passage,
         current:()=>!signal.aborted && active() && !!blockBindingScope &&
           client.blockBindingScope===blockBindingScope && selection.current() &&
-          view.editor.readRange(passage.start,passage.end)===passage.wording,
+          view.editor.readRange(passage.start,passage.end)===passage.wording &&
+          view.editor.readRange(capture.passage.start,capture.passage.end)===capture.passage.wording,
         canEdit:()=>lease.discover(ref,{query:annotate}).some(item=>item.key===annotate && item.status==='available'),
       };
       const requireSource = ()=>requireCurrentPassage(capture);
@@ -73,6 +77,60 @@ export function spatialPublisher(ctx,client,active,notify) {
         liveDemand(cabinet,lifetime) {
           requireSource();
           return createLiveLinkedTextDemand(lease,cabinet,true,requireSource,lifetime);
+        },
+        /** Renew both the logical quote and its placement, or neither.
+         * The initial capture remains pinned even after repeated motion. */
+        adjust(previous,motion) {
+          requireSource();
+          if (capture.passage!==previous) return;
+          const candidate = adjustScryPassage(view.editor,previous,motion);
+          const range = candidate && selection.adjustedRange(candidate);
+          if (!range || range.toString()!==candidate.wording) return;
+          // Do not lose the old quote if the proposed motion would
+          // leave no visible source fragment or usable Scry lane.
+          try {
+            if (!fitScryWindow(measureSelection({pane:selection.pane,range}))) return;
+          } catch { return; }
+          capture.passage = candidate;
+          selection.range = range;
+          return candidate;
+        },
+        /** Find borrows the installed owned-role vocabulary. Only a
+         * completed generation may request the native one-action writer. */
+        reviewMentions(adjusted,cabinet,spatialSuppression) {
+          requireSource();
+          const requireReview = ()=>{
+            requireSource();
+            if (capture.passage!==adjusted) throw Error('The reviewed passage changed.');
+          };
+          return openMentionReview({
+            lease,source:ref,passage:adjusted,cabinet,legacyBound:true,spatialSuppression,
+            requireSource:requireReview,
+            walk:root=>walkOwnedEditionBlocks(lease,registry,root),
+            preview:selection.preview,
+            install(target,ranges,lifetime) {
+              lifetime.throwIfAborted();
+              measureSelection(selection);
+              requireReview();
+              installing = true;
+              try {
+                const receipt = lease.semantics.createRangeProperties({
+                  type:editionProperties.entityReference,value:{...target},ranges,
+                },revision,lifetime);
+                if (!receipt.changed) throw Error('No reviewed Links installed.');
+                notify(ranges.length+' mentions linked · Save to publish.');
+              } catch (error) {
+                // A failure after a revision advanced cannot safely be
+                // interpreted as an empty effect. Leave recovery to the
+                // live editor, revoke the obsolete session and never retry.
+                if (lease.closed || lease.revision!==revision || error.code==='uncertain') {
+                  notify('Link outcome unconfirmed. Inspect the Document before trying again.');
+                  source.withdraw?.();
+                }
+                throw error;
+              } finally { installing = false; }
+            },
+          });
         },
         checkDirect:(target,suppress)=>requireDirectLink(capture,target,suppress),
         writeDirect(target,suppress,lifetime) {
@@ -179,7 +237,18 @@ function placeSpatialPanel(context,source,ui,access) {
     resize.disconnect();
     movement.disconnect();
   },{once:true});
+  // The visible quote follows edge motion and stays pinned during Find.
+  let releaseQuote = highlightFolioRanges('folio-quote',[selection.range]);
+  let shown = selection.range;
+  signal.addEventListener('abort',()=>releaseQuote?.(),{once:true});
   ui.startLookup();
+  return ()=>{
+    if (shown===selection.range) return;
+    releaseQuote?.();
+    shown = selection.range;
+    releaseQuote = highlightFolioRanges('folio-quote',[shown]);
+    schedule();
+  };
 }
 
 /** Consume one genuine launch before borrowing Knowledge. Desktop pins
@@ -205,6 +274,7 @@ export function spatialScryDefinition(reader,installation,input) {
         local.abort();
         if (restore) source.selection.restore();
       }
+      source.withdraw = ()=>dismiss(false);
       const stop = source.observe(()=>{
         source.notify('The passage changed. Select it again.');
         dismiss(false);
@@ -214,8 +284,8 @@ export function spatialScryDefinition(reader,installation,input) {
         if (!context.signal.aborted) void context.close().catch(report);
       },{once:true});
       const access = {signal,knowledge,input,dismiss,recovery:createScryRecovery()};
-      const {passage,requireSource,canEdit,liveDemand,checkDirect,writeDirect} = source;
-      mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,checkDirect,writeDirect,
+      const {passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect} = source;
+      mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect,
         place:ui=>placeSpatialPanel(context,source,ui,access)},access);
       return {};
     },

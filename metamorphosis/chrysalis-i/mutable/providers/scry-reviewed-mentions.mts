@@ -16,11 +16,11 @@ export function bulkChoices(results: Results, original: MentionHit, includeOrigi
   if (results.unreadable || !target) return;
   const eligible = results.rows.filter(hit => !exclusion(hit, target));
   if (includeOriginal && !exclusion(original, target)) eligible.unshift(original);
-  if (!hasOverlap(eligible)) return eligible;
+  if (original.spatialExclusion || !hasOverlap(eligible)) return eligible;
 }
 
 interface ReviewHost {
-  /** Flint port for this exact selection only. */
+  /** Editor port for this exact selection only. */
   source: MentionReview;
   /** Closing the ELW also withdraws this child. */
   signal: AbortSignal;
@@ -39,7 +39,7 @@ interface ReviewHost {
 }
 
 /** Mount a detached pane and persistent actions in the current ELW. This session
- * retains one result generation, exact checks and at most one SVG preview. */
+ * retains one result generation, exact checks and at most one reviewed preview. */
 /* <site id="scry.review-independent-mentions" contributes="assertion:ScryQuerySelectionIndependence assertion:FaithfulReferenceAuthorship"/> */
 export function mountMentionReview(host: ReviewHost) {
   const { source, signal } = host;
@@ -73,7 +73,7 @@ export function mountMentionReview(host: ReviewHost) {
   let checked = new Set<MentionHit>(exclusion(original, target) ? [] : [original]);
   let bulk: MentionHit[] | undefined;
   let state = 'Find other occurrences in the live text.';
-  // Counts transitions between distinct qualified nominees, including withdrawal.
+  // Counts nominee changes, withdrawal and spatial suppression changes since entry.
   // A pending first Find cannot grant checks to a later return to the same name.
   let nominationVersion = 0;
 
@@ -107,12 +107,23 @@ export function mountMentionReview(host: ReviewHost) {
   const warning = el('span', 'scry-coverage');
   const submit = action('', async () => {
     if (busy || !target || !checked.size || !results) return;
+    // Freeze object membership as well as cardinality. Equal-sized swaps
+    // during the target check convey no consent for the new locations.
     const selection = [...checked];
+    const generation = results;
+    const nominated = target;
     busy = true;
     // Keep focus inside the hosted ELW so dismissal restores the directed selection.
     if (submit === submit.ownerDocument.activeElement) back.focus({ preventScroll: true });
     submit.disabled = true;
-    try { await host.confirm(entity => source.link(selection, entity, signal), selection.length); }
+    try {
+      await host.confirm(entity => {
+        if (closed || results !== generation || target !== nominated || checked.size !== selection.length ||
+            selection.some(hit => !checked.has(hit)) || entityReferenceKey(entity) !== entityReferenceKey(nominated))
+          throw Error('Review choices changed. Confirm the current selection.');
+        source.link(selection,entity,signal);
+      }, selection.length);
+    }
     finally { busy = false; if (!closed) render(); }
   });
   submit.className = 'scry-confirm';
@@ -204,14 +215,16 @@ export function mountMentionReview(host: ReviewHost) {
   /** Each visible row needs at most one pass over the selection. Never copy
    * the whole set or compare all pairs to render a page. */
   function overlapsChecked(hit: MentionHit) {
-    if (checked.has(hit)) return false;
+    // Folio permits overlap, even within the confirmed set. Keep Flint's
+    // earlier exclusion for its continuous Edition policy.
+    if (hit.spatialExclusion || checked.has(hit)) return false;
     for (const other of checked)
       if (other.block === hit.block && hit.start < other.end && other.start < hit.end) return true;
     return false;
   }
 
   /** Only the 20 visible additions and pinned original borrow context. Checks
-   * use object identity from Flint's generation, independent of DOM recycling. */
+   * use object identity from the Find generation, independent of DOM recycling. */
   function card(hit: MentionHit) {
     const row = el('div', 'scry-mention');
     const reason = exclusion(hit, target) || (overlapsChecked(hit) ? 'Overlaps a checked mention' : '');
@@ -272,7 +285,16 @@ export function mountMentionReview(host: ReviewHost) {
   }
   signal.addEventListener('abort', close, { once: true });
   render();
-  return { pane, nominee, context, footer, close, text,
+  return { pane, nominee, context, footer, close, text, back,
+    /** A policy change cannot extend a pending select-all or carry checks
+     * forward. Reuse the current literal results with fresh exclusions. */
+    policyChanged() {
+      nominationVersion++;
+      checked.clear();
+      reveal();
+      updateBulk();
+      render();
+    },
     nominate(next: KnowledgeTarget | undefined, name: string) {
       if (entityReferenceKey(next) === entityReferenceKey(target) && name === label) return;
       if (entityReferenceKey(next) !== entityReferenceKey(target)) {

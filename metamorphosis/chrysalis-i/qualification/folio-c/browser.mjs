@@ -121,7 +121,8 @@ async function exerciseFolio(page,url) {
     for (let i=0;i<3;i++) await button('Move start left').click();
     assert.equal(await quote.textContent(),'On 𐌰 Landucci');
     assert.match(await panel.locator('.scry-outcome').textContent(),/boundary/);
-    for (let i=0;i<2 && await quote.textContent()!=='Landucci';i++)
+    await choose('Character');
+    for (let i=0;i<5;i++)
       await button('Move start right').click();
     assert.equal(await query.inputValue(),'Landucci');
     await choose('Name');
@@ -136,9 +137,16 @@ async function exerciseFolio(page,url) {
     assert.equal(await hits.count(),2);
     assert.deepEqual(await hits.evaluateAll(rows=>rows.map(r=>r.checked)),[false,false]);
     assert.match(await hits.first().getAttribute('aria-label'),/0–8/);
+    // Preview the mounted unchecked addition before inspecting the
+    // off-page occurrence. Both retain the same adjusted quote.
+    await panel.locator('.scry-mention-rows button').nth(1).click();
+    const highlighted = name=>page.evaluate(key=>Array.from(CSS.highlights.get(key)??[],r=>r.toString()),name);
+    assert.deepEqual(await highlighted('folio-review'),['Landucci']);
+    assert.deepEqual(await highlighted('folio-quote'),['Landucci']);
     await panel.locator('.scry-mention-rows button').first().click();
     assert.match(await panel.locator('.scry-context').textContent(),/Excerpt only/);
     assert.equal(await frame.getAttribute('data-start'),'43');
+    assert.deepEqual(await highlighted('folio-review'),[]);
     await hits.first().check();
     const submit = button('Link 2 mentions to Luca Landucci');
     const held = Promise.withResolvers();
@@ -169,6 +177,7 @@ async function exerciseFolio(page,url) {
     await hits.first().check();
     await submit.click();
     await panel.waitFor({state:'detached'});
+    assert.deepEqual(await highlighted('folio-quote'),[]);
     await inspect(1);
     await command('Undo').click();
     await inspect(0);
@@ -272,7 +281,7 @@ async function exerciseFolio(page,url) {
   if (reviewed) return {owner:saved.owner,properties,knowledge:[...new Set(graph)],writes,
     adjustment:'backwards, Character, Word, independent query, Reset, frame refusal',
     find:'pinned second, checked first, unchecked third, off-page excerpt',
-    sameCountSwap:'refused during consent',policyChange:'checks cleared',replay:'one Undo and Redo',
+    preview:'mounted hit and pinned quote, released on withdrawal',sameCountSwap:'refused during consent',policyChange:'checks cleared',replay:'one Undo and Redo',
     earlierFlint:'unchanged',freshFlint:'equal native IDs, targets and extents, rendered Entity ink'};
   return {owner:saved.owner, property:properties[0], fields:['Name × 2','Alias','Opened Document Linked Text'],
     knowledge:[...new Set(graph)],queryRetainedRun:true,selection:'14 → 6 UTF-16 units in continuation',marks:[0,1,1,2,1,2,1],writes,

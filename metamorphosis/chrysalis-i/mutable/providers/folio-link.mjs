@@ -1,4 +1,4 @@
-/** Folio's direct Scry policy. The owning lease limits every lookup to one
+/** Folio's direct and reviewed Scry policy. The owning lease limits every lookup to one
  * Document. A hit in a continuation is evidence to inspect, never a whole
  * Property by itself. Glossary. [Segment](../../../ontology/glossary.md#term-segment)
  * is a native part. [Text gaps](../../../ontology/glossary.md#term-text-gap)
@@ -26,26 +26,43 @@ export function requireDirectLink(capture,target,suppress) {
     throw Error('Choose a current Entity.');
   if (!suppress) return;
   const {lease,revision,block,passage:{start,end}} = capture;
-  let uncertain = false;
-  for (const {header,segment} of lease.semantics.query(block,{kind:'intersect',start,end})) {
+  const reason = duplicateReason(wholeReferences(lease,revision,{block,start,end},target.cabinet),target);
+  requireCurrentPassage(capture);
+  if (reason) throw Error(reason);
+}
+
+/** Return qualified keys for whole matching extents in this one Block. An
+ * undefined key records an indeterminate comparison. Review can reuse these
+ * facts across nominations at the same revision without repeating Find. */
+export function wholeReferences(lease,revision,{block,start,end},cabinet) {
+  const keys = [];
+  let hits;
+  try { hits = lease.semantics.query(block,{kind:'intersect',start,end}); }
+  catch { return [undefined]; }
+  for (const {header,segment} of hits) {
     const {anchor} = segment;
     if (!entityTypes.includes(header.type) || anchor.kind!=='range' ||
         anchor.start!==start || anchor.end!==end) continue;
     // Only a stored Cabinet-bound client reaches this comparison. A legacy
     // scalar GUID therefore has the same qualification as live Linked Text.
-    const existing = qualifyEntityReference(header.value,target.cabinet);
-    if (existing && entityReferenceKey(existing)!==entityReferenceKey(target)) continue;
+    const existing = qualifyEntityReference(header.value,cabinet);
     let extent;
     try { extent = lease.semantics.inspectPropertyExtents(header.id,revision); }
-    catch { requireCurrentPassage(capture); uncertain = true; continue; }
+    catch { keys.push(undefined); continue; }
     if (extent.kind==='multiple') continue;
     if (!existing || extent.kind!=='single' || extent.segment.block!==block ||
         extent.segment.anchor.kind!=='range' || extent.segment.anchor.start!==start ||
         extent.segment.anchor.end!==end) {
-      uncertain = true;
+      keys.push(undefined);
       continue;
     }
-    throw Error('Already linked to this Entity · duplicate skipped.');
+    keys.push(entityReferenceKey(existing));
   }
-  if (uncertain) throw Error('Cannot determine whether this Link is a duplicate.');
+  return keys;
+}
+
+/** A known match wins even when another candidate cannot be resolved. */
+export function duplicateReason(keys,target) {
+  if (keys.includes(entityReferenceKey(target))) return 'Already linked to this Entity · duplicate skipped.';
+  return keys.includes(undefined) ? 'Cannot determine whether this Link is a duplicate.' : '';
 }

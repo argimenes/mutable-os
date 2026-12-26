@@ -245,7 +245,7 @@ export function folioDefinition(borrow, host, transport) {
         // publication before admitting any borrower of this generation.
         const current = ()=>client===active && files.isClient(active) && files.current?.id===root &&
           host.authenticate(ctx.grant)?.definition===key && !lease.closed;
-        const spatial = spatialPublisher(ctx,active,current,message=>{status.textContent=message;});
+        const spatial = spatialPublisher(ctx,active,files.media.registry,current,message=>{status.textContent=message;});
         const stop = mountFolioSpread(surface,{tree,lease,spatial,current,text:id=>lease.editor(ref(id)).read(),
           media(asset,scope) {
             const source = active.savedSource;

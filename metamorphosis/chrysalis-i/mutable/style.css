@@ -1420,3 +1420,10 @@ footer {
   .folio-spread,.folio-spread.folded { grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); }
   .folio-spread.folded { grid-template-rows:auto minmax(0,1fr); }
 }
+
+/* Native Range paint on Folio paper only. Keep the issuing quote distinct
+   from the optional inspected occurrence, including overlapping emphasis. */
+.folio-paper ::highlight(folio-quote) { background-color: #f8df90; color: #332916; }
+.folio-paper ::highlight(folio-review) { background-color: #bde6df; color: #183631; }
+.scry-passage .scry-duplicate { display: inline-flex; align-items: center; gap: 4px; }
+.scry-passage .scry-duplicate input { width: auto; }

@@ -63,8 +63,8 @@ import { cabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 
 /** Borrow a real native editor. A controlled unreadable peer distinguishes
  * coverage failure from the mere absence of viewport geometry. */
-function reviewFixture(doc, denyOther = false, spatialSuppression) {
-  const target = cabinetKnowledgeTarget(crypto.randomUUID(), 'entities', crypto.randomUUID());
+function reviewFixture(doc, denyOther = false, spatialSuppression,
+  target = cabinetKnowledgeTarget(crypto.randomUUID(), 'entities', crypto.randomUUID())) {
   const revision = doc.revision;
   const work = { walks:0, installs:0 };
   const source = doc.first;
@@ -161,6 +161,16 @@ test('Spatial review admits overlapping ranges only from the latest Find and one
   assert.equal(work.installs,1);
   assert.equal(doc.semantics.properties().length,2);
   assert.throws(()=>review.link(selected,target,signal),/Changed source/);
+  let suppress = true;
+  const next = reviewFixture(doc,false,()=>suppress,target).review;
+  const exact = await next.find({...filter,literal:'aa',whole:false},signal);
+  assert.equal(bulkChoices(exact,next.original,false,target).length,0);
+  assert.throws(()=>next.link(exact.rows,target,signal),/Already linked/);
+  suppress = false;
+  assert.equal(bulkChoices(exact,next.original,false,target).length,2);
+  suppress = true;
+  const partial = await next.find({...filter,literal:'aaa',whole:false},signal);
+  assert.equal(bulkChoices(partial,next.original,false,target).length,1);
   doc.editor(doc.first).dispatch({kind:'undo'},doc.revision);
   assert.equal(doc.semantics.properties().length,0);
   await doc.save();

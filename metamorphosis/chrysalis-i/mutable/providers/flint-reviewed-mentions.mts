@@ -1,4 +1,4 @@
-/** Flint lends Scry a revision-pinned review of eligible local text. All lease
+/** The issuing editor lends Scry a revision-pinned review of eligible local text. All lease
  * access stays here. Search has no subscription or background input path.
  *
  * Glossary. [Text gaps](../../../ontology/glossary.md#term-text-gap) are zero-based
@@ -9,6 +9,7 @@ import type { Resource } from '../../application/public.mts';
 import { entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { entityTypes } from '../../extensions/edition-mentions.mjs';
 import { segmentLogicalWords } from '../../html/cell-runs.ts';
+import { wholeReferences, duplicateReason } from './folio-link.mjs';
 import { qualifyLiveEntityTarget } from '../document-gateway.mts';
 import type { KnowledgeTarget } from '../knowledge-contracts.mts';
 import type { ScryPassage } from './scry-source.mts';
@@ -19,6 +20,8 @@ type Placement = { block: string; start: number; end: number };
 export type MentionHit = Readonly<Placement & {
   /** An interior Character endpoint makes the entire interval unavailable. */
   split: boolean;
+  /** Only Folio delegates classification to its whole-extent policy. */
+  spatialExclusion?(target: KnowledgeTarget): string;
   /** Qualified intersecting referents, with undefined for unresolvable addresses. */
   references: readonly (string | undefined)[];
 }>;
@@ -33,7 +36,9 @@ type Filter = {
   scope: number;
 };
 interface Capture {
-  /** Native authority stays within Flint. */
+  /** Present only in a spatial session. Read the live invocation choice. */
+  spatialSuppression?(): boolean;
+  /** Native authority stays with the opening editor. */
   lease: Resource;
   /** Invoking TextBlock address. */
   source: Ref;
@@ -47,7 +52,7 @@ interface Capture {
   requireSource(): void;
   /** Logical Edition traversal, independent of mounting. */
   walk(root: Ref): ReturnType<typeof import('../../extensions/edition.mts').walkOwnedEditionBlocks>;
-  /** Borrow one existing SVG preview without changing mounted membership. */
+  /** Borrow an existing editor SVG preview or a Folio paper Range without moving the source. */
   preview(range: Placement): (() => void) | undefined;
   /** Synchronous admission at the original owner and revision. */
   install(target: KnowledgeTarget, ranges: Placement[], lifetime: AbortSignal): void;
@@ -80,6 +85,21 @@ function* findLiteralRanges(editor: Editor, filter: Filter) {
 /** Classify real positive intersections only. Point annotations and styles coexist. */
 function inspectPlacement(capture: Capture, range: Placement, characters: ReturnType<typeof readCharacterStandoff>): MentionHit {
   const { block, start, end } = range;
+  const split = characters.toCharacterGap(start) === undefined || characters.toCharacterGap(end) === undefined;
+  const suppress = capture.spatialSuppression;
+  if (suppress) {
+    // These detached identities live only in this generation. The effect
+    // path reconstructs each selected hit under its own fresh check.
+    const revision = capture.lease.revision;
+    let keys: ReturnType<typeof wholeReferences> | undefined;
+    return Object.freeze({block,start,end,split,references:[],
+      spatialExclusion(target: KnowledgeTarget) {
+        if (!suppress()) return '';
+        keys ??= wholeReferences(capture.lease,revision,range,capture.cabinet);
+        return duplicateReason(keys,target);
+      },
+    });
+  }
   const references: (string | undefined)[] = [];
   for (const { header, segment } of capture.lease.semantics.query(block, { kind: 'intersect', start, end })) {
     const anchor = segment.anchor;
@@ -87,12 +107,13 @@ function inspectPlacement(capture: Capture, range: Placement, characters: Return
     references.push(entityReferenceKey(qualifyLiveEntityTarget(header.value, capture.cabinet, capture.legacyBound)));
   }
   return Object.freeze({ block, start, end, references: Object.freeze(references),
-    split: characters.toCharacterGap(start) === undefined || characters.toCharacterGap(end) === undefined });
+    split });
 }
 
 /** Resolve conflict labels against the latest nomination without changing any checks. */
 export function exclusion(hit: MentionHit, nominee?: KnowledgeTarget) {
   if (hit.split) return 'Splits a Character';
+  if (hit.spatialExclusion) return nominee ? hit.spatialExclusion(nominee) : 'Choose an Entity';
   if (hit.references.includes(undefined)) return 'Unresolved reference';
   if (!nominee) return 'Choose an Entity';
   if (hit.references.some(key => key !== entityReferenceKey(nominee))) return 'Overlaps another Entity';
@@ -174,7 +195,9 @@ export function openMentionReview(capture: Capture) {
   function link(hits: readonly MentionHit[], target: KnowledgeTarget, lifetime: AbortSignal) {
     requireSource();
     lifetime.throwIfAborted();
-    if (!generation || generation.signal.aborted || !hits.length || hasOverlap(hits) || target.cabinet !== capture.cabinet)
+    if (!generation || generation.signal.aborted || !hits.length ||
+        (capture.spatialSuppression ? new Set(hits).size !== hits.length : hasOverlap(hits)) ||
+        target.cabinet !== capture.cabinet)
       throw Error('Review the current selection again.');
     const pattern = literalPattern(generation.filter);
     const groups = new Map<string, MentionHit[]>();
@@ -200,7 +223,7 @@ export function openMentionReview(capture: Capture) {
     capture.install(target, hits.map(({block,start,end}) => ({block,start,end})), lifetime);
   }
   return {
-    original, scopes: scopes.map(item => item.label), initial: page < 0 ? scopes.length - 1 : page,
+    original, scopes: scopes.map(item => item.label), initial: capture.spatialSuppression || page < 0 ? scopes.length - 1 : page,
     find, link,
     preview(hit: MentionHit) { requireSource(); return capture.preview(hit); },
     /** Materialise short context only for the visible page or active reveal. */
