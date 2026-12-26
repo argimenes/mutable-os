@@ -1,6 +1,6 @@
 # Folio C · caller journeys
 
-**[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. Later operations remain proposals.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
+**[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. The [II commission](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp#Construct-Spatial-Scry-II) authorises adjustment and review under IMP-I-028. Creation and later operations remain proposals.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
 
 [Accepted direct timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) distinguish direct operations from deferred review and creation.
 
@@ -12,7 +12,7 @@
 
 **Approved narrow adaptation.** Keep existing Flint admission intact. Compose a private, nonpersistent contextual Scry entry for Folio with a dedicated scoped selection capability through existing Desktop publication and source lifetime mechanisms. Require the actual Folio publisher, active bound client, live application instance and a one-use offer from this selection. Consume it once with sourceId and abort on loss of either participant. Share the [workstation](../../../chrysalis-i/mutable/providers/scry-workstation.mts), input, queries, confirmation and review logic. Factor only the private source placement and enabled actions from the existing host-specific shape. The Folio presenter supplies clipped selection rectangles, focus handback and a docked narrow fallback. No fabricated TextSurface, global loosening of requires, generic passage publication, duplicated search or hidden Flint mount.
 
-The [handback](../../../verification/document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) revises the [balance overlay](../../../verification/algorithmica-balance-gate-i/folio-a.alg.md). Use A1, A2, direct A3 with all existing fields and A4. Adjustment and review follow separately. [Composition](../../../chrysalis-i/mutable/app.mjs#L87-L99) currently authorises only contextual Scry for Entity creation. No expansion follows from investigation.
+The [handback](../../../verification/document-instantiation-ii/approval-and-handback.smp#Folio-C-Handback) revises the [balance overlay](../../../verification/algorithmica-balance-gate-i/folio-a.alg.md). Use A1, A2, direct A3 with all existing fields and A4. II now adds adjustment and review. [Composition](../../../chrysalis-i/mutable/app.mjs#L87-L99) currently authorises only contextual Scry for Entity creation. No expansion follows from investigation.
 
 ## A1 · Capture before focus moves
 
@@ -71,7 +71,7 @@ operation takeSpatialOffer(invocation, offer): restricted session | Refusal
   place beside visible source or dock below with quote, else release and refuse
   initialise adjusted := original, query := wording, following := true
   first slice → Cabinet Linked Text initially, fixed passage, no review or creation routes
-  fuller A → expose adjustment and explicit review under their own guards
+  II → expose adjustment and explicit review under their own guards
   focus Find Entity and begin lookup
 
 current(capture) requires same Cabinet activation, live client, binding, epoch, owner, revision,
@@ -155,7 +155,7 @@ classify(candidate, target, policy)
   exact match → skip candidate and disclose existing Link
   indeterminate relevant comparison with no proven match → disclose and withhold this candidate
   otherwise → eligible, including intersections and different Entities at equal extent
-on policy change → invalidate consent and reclassify, never silently add a checked member
+on policy change → invalidate consent, clear all review checks and reclassify, never silently add a checked member
   disclose exclusions and revised count, require fresh confirmation
 ~~~
 
@@ -230,6 +230,7 @@ synchronous admission under current owner, expected revision and combined lifeti
   recheck ordinary eligibility and classify each submitted extent at this same revision
   any mismatch, refusal or new exclusion → cancel entire submission and explain
     never silently shrink, swap or reselect even if count is unchanged
+  require same completed Find object and exact checked members even at equal count
   preserve unrelated emphasis
   require live lease and final edit grant for every participant inside the writer guard
   during own guarded call distinguish its synchronous revision notification

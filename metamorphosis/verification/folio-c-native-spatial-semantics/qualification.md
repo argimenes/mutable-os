@@ -23,9 +23,12 @@ manual Save F → independent Open H in Flint
 
 One small guard at the same admission boundary should distinguish investigation without write access, stale revision of F during confirmation and an unrelated revision of G. For the duplicate comparison use a partial Segment of a larger Property, another Entity at the same extent and an unresolved comparison with the option on and off. Observe affected frame writes, Graph calls and native submissions. No automatic Save, full Find, new inventory or whole-publication geometry work on query edits. Retain exact tested and evidence revisions and disclose unobserved cases.
 
+## Spatial Scry II · [authorised witness](spatial-scry-ii.smp#Qualify-Spatial-Scry-II)
+
+Extend the prepared continuation with one final Landucci so an unchecked peer remains. Adjust a backwards selection by Character and Word. Check refusal, query independence and Reset. Find once, inspect the off-page excerpt and leave the page in place. Swap two checks during confirmation at equal count. Expect no mutation. Reselect the original pair, confirm, Undo and Redo together, Save and compare both delivered identities in fresh Flint with the unchanged earlier Open. Reuse focused native refusal, stale generation and duplicate witnesses. No other field matrix or import.
+
 ## Later decisions
 
-- Reviewed Link needs its own authorisation. Find Landucci once, preserve the checked original, preview the off-page excerpt without moving either Leaf. Swap checks at the same count during confirmation and expect no mutation. Reconfirm two explicitly checked members, including the original, for two independent Properties in one Undo group.
 - Spatial creation remains required. Check an uncertain creation using the exact recovery request and a confirmed creation followed by stale Link consent. No automatic second Entity or deletion on Link refusal.
 - Inventory, navigation, Highlight, distribution, Threads and Gloss remain outside this plan.
 

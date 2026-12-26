@@ -845,4 +845,27 @@
     </implementationAcceptance>
   </implementation>
 
+  <implementation id="IMP-I-028" readiness="ready-for-construction" acceptedRevision="f02179411e9f1f48eb0b67d744045c0016f76809">
+    <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp" fragment="Construct-Spatial-Scry-II"/>
+      <ref path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+    </governing>
+    <origin revision="f02179411e9f1f48eb0b67d744045c0016f76809" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp" fragment="Spatial-Scry-II-Operation" decision="Construct-Spatial-Scry-II"/>
+    <related kind="implementation" id="IMP-I-026" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-026"/>
+    <related kind="deferred" id="DW-068" path="metamorphosis/semantica/deferred.md" fragment="dw-068-folio-spatial-reading"/>
+    <ref role="design-basis" revision="aa2bb8e5b5d9172e0d97645e0f967bc4cf437146" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+    <delta classification="refined">
+      <before>Direct Link on a fixed positive single-frame selection.</before>
+      <after>Adjust the directed passage in that frame. Explicit Find and checked membership may reach other owned native text. Confirm one reversible set.</after>
+      <disposition>Separate authority for reviewed Link. No creation or epistemic qualification.</disposition>
+    </delta>
+    <materialisation status="not-started"><scope>Spatial Scry II only.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Construct-Spatial-Scry-II" commission="Folio-C-Spatial-Scry-II-and-Probability-Semantics-I"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="f02179411e9f1f48eb0b67d744045c0016f76809" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp" fragment="Construct-Spatial-Scry-II"/>
+      <ref role="qualification-authority" revision="f02179411e9f1f48eb0b67d744045c0016f76809" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp" fragment="Qualify-Spatial-Scry-II"/>
+    </authority>
+    <qualification status="pending"/>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

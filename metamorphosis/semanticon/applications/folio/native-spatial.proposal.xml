@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Spatial Scry I approves capture, inquiry and direct binding only. Later clauses remain proposals.
+<!-- Spatial Scry I approves capture, inquiry and direct binding only. II additionally approves adjustment and reviewed Link. Creation and later clauses remain proposals.
      Glossary. ../../../ontology/glossary.md#term-property identifies a native annotation.
      ../../../ontology/glossary.md#term-layout-frame identifies a placement.
      ../../../ontology/glossary.md#term-thread denotes a temporary visible connection. -->
@@ -15,6 +15,12 @@
     <when>A current Folio reader investigates an existing Entity.</when>
     <ensures>Use Scry Linked Text initially and offer Name and Alias. Preserve eligible scopes, coverage and result lifetimes. Nomination alone changes no Document. Require explicit confirmation of the current choice. Changing duplicate policy retires consent.</ensures>
     <exception>No creation, automatic nomination, implicit adjudication or provisional annotation.</exception>
+  </assertion>
+  <assertion id="FolioAdjustedReview" concerns="concept:LifetimeScopedObservation concept:DocumentSessionAuthority" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Spatial Scry II within the captured editor.</scope>
+    <when>Adjust or review a captured passage.</when>
+    <ensures>Keep direction and complete Character boundaries inside the frame. Follow adjusted wording until a query edit. Reset restores following. Freeze the adjusted original on review. Explicit Find traverses owned text once. Distinguish completed from complete coverage, pin exact hits and clear checks on nominee or policy change.</ensures>
+    <exception>No inferred approval from a count or an off-page match. Refuse changed membership as a whole.</exception>
   </assertion>
   <assertion id="FolioCandidateBinding" concerns="concept:DocumentSessionAuthority concept:ConservationOfIdentity" bearer="concept:DocumentSessionAuthority" modality="requirement">
     <scope>A · Explicit Link or reviewed group.</scope>
