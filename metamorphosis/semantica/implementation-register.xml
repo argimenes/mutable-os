@@ -935,4 +935,26 @@
       <ref role="approved-review" revision="5d14bbde34cf3ae292239b677750b15aa3f37151" path="metamorphosis/verification/probability-semantics-ii/README.md"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-031" readiness="ready-for-construction" acceptedRevision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7">
+    <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Construct-Probability-Semantics-III-Native-Atomicity"/>
+      <ref path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+      <ref path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Construct-Probability-Semantics-III-Authorial-Mass-Annotation"/>
+    </governing>
+    <origin revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Probability-III-Algorithmica" decision="Construct-Probability-Semantics-III-Native-Atomicity"/>
+    <related kind="implementation" id="IMP-I-030" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-030"/>
+    <delta classification="refined">
+      <before>One Property decision or uniform range creation.</before>
+      <after>Explicit independent creations at one interval or mixed existing revisions and removals.</after>
+      <disposition>One owner, one prepared native effect, one history entry.</disposition>
+    </delta>
+    <materialisation status="not-started"><scope>One owner, one prepared native effect, one history entry.</scope></materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Construct-Probability-Semantics-III-Native-Atomicity"/>
+      <ref role="qualification-authority" revision="e4b3db7ff8c5de3962fe8562946a4ee9714874b7" path="metamorphosis/verification/folio-references-i/commission.smp" fragment="Qualify-Probability-Semantics-III"/>
+    </authority>
+    <qualification status="not-run"/>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

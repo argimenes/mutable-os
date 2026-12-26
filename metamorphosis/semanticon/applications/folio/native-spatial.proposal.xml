@@ -65,4 +65,10 @@
     <ensures>Preserve other Properties. Revision preserves target and every constituent identity and placement. Only nomination counts as ordinary Link. No certainty inferred. Rejection needs native authority alone. Each effect is locally reversible.</ensures>
     <exception>Refuse substitution and expired evidence. Missing targets prevent new nomination. Invalid qualification cannot establish a Mention. Bulk unavailable.</exception>
   </assertion>
+  <assertion id="ElectedReferencesIII" concerns="concept:DocumentIdentity concept:ConservationOfIdentity" bearer="concept:DocumentIdentity" modality="requirement">
+    <scope>One named live editor and one deliberate elected set.</scope>
+    <when>The author confirms independent candidates at one passage or decisions for existing exact assertions.</when>
+    <ensures>Install all or none with one reversible native action. Recheck each candidate or new nomination, preserve other identities and permit rejection of unavailable targets.</ensures>
+    <exception>Changed evidence, gesture, incumbent, or last grant prevents installation. No Graph mutation, inferred winner, persisted collection or Save.</exception>
+  </assertion>
 </revision>

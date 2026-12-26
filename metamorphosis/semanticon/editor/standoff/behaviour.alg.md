@@ -210,3 +210,11 @@ Approved and implemented concrete additive SDK methods `StandoffAuthority.openHe
 - [Segment](../../../ontology/glossary.md#term-segment) — Identified native point/range in a target Block.
 - [Standoff Property](../../../ontology/glossary.md#concept-standoff-property) — Authored header with typed meaning and independently identified extents.
 - [Affinity](../../../ontology/glossary.md#term-affinity) — Side followed on insertion.
+
+## IMP-I-031 · One exact set in one live Document
+
+[Authority](../../../verification/folio-references-i/commission.smp#Construct-Probability-Semantics-III-Native-Atomicity). One typed applyPropertySet operation accepts either independent native specifications at one nonempty Block-local range, or distinct existing handles with full replacement metadata or removal. No value retargeting or arbitrary command list.
+
+1. The current lease checks owner, epoch and lifetime, detaches input, and enters the existing revision guard. The catalogue accumulates one SemanticPlan. Share single creation policy, metadata capture, removal preparation and per-Block participants. Reject an empty set, duplicate existing handle, invalid placement or inadmissible member. Reserved numeric handles may have gaps.
+2. Admit every participant and recheck lifetime before a single install. Until then the plan is private. Record one existing inverse with the original identities. Publish affected headers together, including several on one Block. Undo and Redo replay history without repeating any external read. Never retry uncertain delivery.
+3. Preparation follows elected headers, JSON and touched placements, with a temporary set of elected handles. The plan's per-Block map deduplicates grant and publication work. No unrelated traversal, new durable object or separate checkpoint. A correct final view could conceal partial installation. Deny the last Block and inspect history, membership, notifications and dirty state.
