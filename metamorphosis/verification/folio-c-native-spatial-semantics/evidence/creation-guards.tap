@@ -1,0 +1,66 @@
+TAP version 13
+# (node:88512) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+ok 1 - Only current Folio consent can install a Link, and only a whole duplicate suppresses it
+  ---
+  duration_ms: 1.460417
+  ...
+# Subtest: Folio keeps known target identity when whole extent inspection fails
+ok 2 - Folio keeps known target identity when whole extent inspection fails
+  ---
+  duration_ms: 0.277167
+  ...
+# (node:88513) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+ok 3 - last placement, participant grant, expiry and stale revision refuse everything before one reversible installation
+  ---
+  duration_ms: 34.2035
+  ...
+# Subtest: verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+ok 4 - verified partial permits only manual choice, split Characters and overlapping alternatives cannot sneak through
+  ---
+  duration_ms: 21.426083
+  ...
+# Subtest: Spatial review admits overlapping ranges only from the latest Find and one exact owner
+ok 5 - Spatial review admits overlapping ranges only from the latest Find and one exact owner
+  ---
+  duration_ms: 10.070375
+  ...
+# (node:88514) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Graph Gateway checks creation-only grants and expected absence before the writer transport
+ok 6 - Graph Gateway checks creation-only grants and expected absence before the writer transport
+  ---
+  duration_ms: 3.891625
+  ...
+# Subtest: an A→B→A gesture cannot reuse the original exact Entity confirmation
+ok 7 - an A→B→A gesture cannot reuse the original exact Entity confirmation
+  ---
+  duration_ms: 0.378375
+  ...
+# Subtest: settled unconfirmed abandonment releases only matching local recovery
+ok 8 - settled unconfirmed abandonment releases only matching local recovery
+  ---
+  duration_ms: 0.225875
+  ...
+# Subtest: one Scry installation routes two eligible sessions and releases only the closing session
+ok 9 - one Scry installation routes two eligible sessions and releases only the closing session
+  ---
+  duration_ms: 0.491833
+  ...
+# Subtest: a spatial address and availability description cannot redeem a passage or acquire Knowledge
+ok 10 - a spatial address and availability description cannot redeem a passage or acquire Knowledge
+  ---
+  duration_ms: 194.29625
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 601.286125

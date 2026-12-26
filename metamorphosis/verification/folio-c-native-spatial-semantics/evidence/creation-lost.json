@@ -1,0 +1,43 @@
+{
+  "chrome": "159.0.8154.113",
+  "creationEvidence": {
+    "lost": true,
+    "attempts": 3,
+    "operation": "68b916d6-11c5-4f05-821a-4cce5858bd98",
+    "zero": "incomplete, IME, repeat and changed query withheld, complete accepted",
+    "preEffect": "refused without Link",
+    "canonical": [
+      "dd8c66fb-9dd5-4989-bbb9-43c1e939e0f4"
+    ],
+    "replay": "0 → 1, same canonical Entity"
+  },
+  "properties": [
+    {
+      "id": "p2",
+      "type": "mutable/entity-reference@1",
+      "value": {
+        "cabinet": "b35f1629-062b-4188-9c8a-75927c97f45e",
+        "namespace": "mutable/cabinet-knowledge@1",
+        "family": "entities",
+        "id": "dd8c66fb-9dd5-4989-bbb9-43c1e939e0f4"
+      },
+      "meta": {},
+      "segments": [
+        {
+          "id": "s2",
+          "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+          "anchor": {
+            "kind": "range",
+            "start": 48,
+            "end": 56
+          }
+        }
+      ]
+    }
+  ],
+  "writes": [
+    "Letter.ink"
+  ],
+  "earlierFlint": "unchanged",
+  "freshFlint": "exact native image and ink"
+}
