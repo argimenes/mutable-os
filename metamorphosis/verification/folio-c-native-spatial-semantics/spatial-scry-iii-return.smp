@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II-Return"
+ inResponseTo="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="acceptance-and-independent-qualification-review">
+ <!-- Glossary. ../../ontology/glossary.md#term-property denotes the authored assertion.
+      ../../ontology/glossary.md#term-segment denotes one identified constituent.
+      ../../ontology/glossary.md#concept-cabinet scopes canonical identity. -->
+ <semanticate:artifact role="authority" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp"/>
+ <semanticate:acknowledgement id="A-IMP-I-028" inResponseTo="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II">
+  <semanticate:authority>Conditional Human Approval III satisfied and recorded for adjusted and reviewed native Link only. The Architectural Assistant inspected the prior handback and source. No independent browser rerun is implied.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:baseline role="A-original-review" revision="d0bca24b5df9c47b560196c94fd7cb63768d4e61"/>
+ <semanticate:baseline role="A-original-executable" revision="c4d8a7babf46dd94998cbc772f20a91f5c53b933"/>
+ <semanticate:baseline role="A-original-evidence" revision="6cbda4628678c1d9ed252e9a9d7eae21210fee73"/>
+ <semanticate:baseline role="A-corrected-executable" revision="528ea338219789e21d094c53fb0139498c0f0516"/>
+ <semanticate:artifact role="A-correction" revision="b23d8be5364f98eb9a34cd04b0768382cb7c0011" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/target-aware.tap"/>
+ <semanticate:baseline role="A-integration" branch="semantica-chrysalis" revision="90c3e5a8404de9e84a885d140b220bed911df29c"/>
+ <semanticate:baseline role="A-publication" branch="main" revision="90c3e5a8404de9e84a885d140b220bed911df29c"/>
+ <semanticate:artifact role="A-housekeeping" revision="3ccf0df4f99a28f428d1fd5d852c7388590ce34e" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii-closure.md"/>
+ <semanticate:record id="A-Result"><![CDATA[
+  Known other target → skip regardless of unknown extent
+  Exact match anywhere → explain duplicate
+  Otherwise relevant uncertainty → withhold under suppression
+  Unchecked → ordinary admission still applies
+  Five checks and type validation passed. Existing II journey and limitations retained.
+  Both tips, remote II and annotated folio-spatial-scry-ii preserve corrected sources.
+  Merged local II ref retired. Detached II and integration I play retained while active.
+ ]]></semanticate:record>
+ <semanticate:baseline role="B-IMP-I-029-tested" revision="63140271b4b20a70ac51ffef148abdb713dcda9e"/>
+ <semanticate:baseline role="B-evidence" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e"/>
+ <semanticate:baseline role="B-review-package" branch="review/folio-c-spatial-scry-iii" revision="37bb1069b5ad810ac7805a037bdf3170d96fa092"/>
+ <semanticate:artifact role="B-review" revision="37bb1069b5ad810ac7805a037bdf3170d96fa092" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii-review.md"/>
+ <semanticate:record id="B-Authority-and-Balance"><![CDATA[
+  Desktop pins real publisher → inert description selects required proof
+    Flint → Edition passage port and existing private offer
+    Folio → pending argument, exact issuer, single-use ticket, stored capture
+  Verified contextual Scry alone → existing gateway role and participation
+  Explicit draft or current complete-zero confirmation → reserve original operation
+  Refusal → no Link. Lost outcome → explicit same-Cabinet retry only
+  Confirmed → separate current consent, exact target, adjusted extent, suppression and native writer
+  Source retired → discard Link intent and preserve bounded receiver through settlement
+  Success → consume receipt. Undo → Document alone. Save → existing file only
+  A same-name substitute could fool visual review. Chrome withheld a committed reply across page
+  retirement and compared the entire retry change and original participation. One canonical row,
+  no stale Link, fresh consent and independent Flint. Ten focused controls. Play on loopback 64970.
+  No new creator grant or durable receipt. No crash, full matrix or activation-cycle rerun.
+ ]]></semanticate:record>
+ <semanticate:review-request id="B-Approval-III" status="pending">
+  <semanticate:scope>Independent review and Human Approval III for IMP-I-029 only. No References inventory, Highlight, Threads or consolidation requested by implication.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+ <semanticate:artifact role="C-approved-meaning" revision="90c3e5a8404de9e84a885d140b220bed911df29c" path="metamorphosis/verification/probability-semantics-i/README.md"/>
+ <semanticate:baseline role="C-IMP-I-030-tested" revision="6d1e0791dfa4726411347a3086cdc86bde598671"/>
+ <semanticate:artifact role="C-evidence" revision="c513a05fd74c3d81ef486ef5858818c352425f2c" path="metamorphosis/verification/probability-semantics-ii/evidence/lorenzo.json"/>
+ <semanticate:baseline role="C-review-package" branch="review/probability-semantics-ii" revision="5d14bbde34cf3ae292239b677750b15aa3f37151"/>
+ <semanticate:artifact role="C-review" revision="5d14bbde34cf3ae292239b677750b15aa3f37151" path="metamorphosis/verification/probability-semantics-ii/README.md"/>
+ <semanticate:record id="C-Meaning-and-Balance"><![CDATA[
+  Independent native Property → same qualified target, full constituent multiset, no group
+  MI-006 → Segment array order immaterial. Consent separately pins identities and wording
+  meta["mutable/epistemic@1"] → optional nomination UNDECIDED, optional certainty
+    UNKNOWN | POSSIBLE | PROBABLE | CERTAIN. Omit NOMINATED and unexpressed judgement.
+  Extra compact bytes on empty metadata → 0 default, 48 undecided, 46 nominated POSSIBLE
+  Malformed → disclose, exclude, preserve rejection. Older readers can miscount.
+  Retain → renew observation and eligible Entity. Revise → exact existing identity
+  New nomination → renew target. Reject → native authority even when Entity unavailable
+  Folio inspector → live or clean token-pinned saved interval, Property counts and filters
+  Flint and Folio → ordinary nominated ink. Scry and CARDex → classified before ordinary discovery
+  Five visible rows alone could mask inflated counts. Chrome Lorenzo witness → 5 retained,
+  0 → 1 → 2 ordinary Entities, deliberate sixth then Undo, POSSIBLE in place, rejection
+  4 → 5 → 4, three manual Saves, earlier Flint unchanged, exact new Open. No Graph write.
+  Fifteen checks, one Property read per changed header with 1 or 257 present. Play on loopback 50565.
+  No mounted CARDex, large import, legacy binary or bulk qualification.
+ ]]></semanticate:record>
+ <semanticate:review-request id="C-Approval-III" status="pending">
+  <semanticate:scope>Independent review and separate Human Approval III for IMP-I-030 one Property per action. DW-073 remains open for atomic bulk. Decide whether to commission the proposed exact set command with last-member refusal and one Undo. No generic transaction or agent authority. Evaluate mixed-reader deployment separately.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+ <semanticate:record id="Review-Boundaries">Both increments start at the same published integration. Both passed type, build and Semantica structural checks. Source reconciliation is the implementer's review. No independent acceptance is claimed. Shared files will require explicit reconciliation if both are accepted. Neither increment is consolidated.</semanticate:record>
+</semanticate:response>
