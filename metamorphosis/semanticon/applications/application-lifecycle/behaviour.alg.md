@@ -2,6 +2,21 @@
 
 Existing approved meaning and separately scoped current materialisation. See [intent](intent.md), [contract](contract.xml), [cases](scenarios.md).
 
+## Window creation
+
+[Window semantics](../../../verification/document-instantiation-ii/approval-and-handback.smp#Window-Semantics) · [Shared effects](../../shared/identity.alg.md#authored-boundaries-and-participation)
+
+~~~algorithmica
+CreateWindow(presentation)
+  establish admitted presentation container with its own host identity and lifetime
+  imply no Application launch, Document creation, independent Open or editor join
+  imply no Clone, Lineage, Transclusion, Synchronisation or new authority
+  leave unrelated authored state, history, bindings and files untouched
+explicit composition → admit each requested effect under its own contract
+~~~
+
+Flint offers Split View for multiple panes of the selected editor. A capability alone does not require a visible command.
+
 ## Meaningful identity, activation and independent retirement
 
 An author inhabits a Workspace through independently identified Applications. Each ApplicationBlock owns meaningful Application state and determines which aspects warrant persistence independently of incidental runtime machinery and presentation context. The following conceptual names express actual existing distinctions; they introduce no SDK or serializer.

@@ -21,6 +21,35 @@ The [canonical Document identity target](../../semantica/revisions/semanticon-i-
 
 The Text and Coordinates, Standoff and Authoring and History homes import this expression. Specific coordinate gaps, revisions of a writer and Property/Segment identities belong to their actual capability homes. Imports refer to the existing meaning and are illustrative architectural references with no runtime module loading, grant, inferred inheritance or evaluation effects.
 
+## Authored boundaries and participation
+
+[Approved distinctions](../../verification/document-instantiation-ii/approval-and-handback.smp#Semantic-Discriminators) describe effects. They prescribe no universal API, new schema or cloning implementation.
+
+~~~algorithmica
+NewDocument(initial) → new authored identity with initial content
+IndependentOpen(saved) → preserve logical and constituent identities
+  reconstruct a fresh working instance, local history and opened checkpoint
+View(instance, aspect) → project the admitted aspect without intrinsic authority
+Transclude(source, receiver) → require explicit eligible participation in that source
+  follow the source binding contract under its actual lifetime
+
+Clone(Document or Block Graph S) → independent authored boundary C
+  reproduce owned graph under C with new qualified identities
+  rebase internal relationships through source → reproduction correspondence
+  retain canonical Entity references, never absorb their targets as owned content
+  record historical Lineage(C,S) in meaning, leave representation open
+  infer no live connection, synchronisation or survival dependency
+  external Echo treatment deferred to DW-072
+ClonalIndependence(S,C)
+  for each (X,Y) in [(S,C),(C,S)]
+    mutating or deleting X alone leaves Y unchanged and independently usable
+  an unresolved historical source does not invalidate lineage
+Synchronisation → propagate only eligible changes within separately admitted scope
+  infer neither lineage nor unrestricted authorial authority
+~~~
+
+See [source participation](../blocks/source-bindings/behaviour.alg.md), [Window creation](../applications/application-lifecycle/behaviour.alg.md#window-creation) and [working instance choice](../workspace/resource-routes/behaviour.alg.md#admission-and-handoff).
+
 ## Glossary
 
 - [Block](../../ontology/glossary.md#concept-block) — independently meaningful compositional unit.

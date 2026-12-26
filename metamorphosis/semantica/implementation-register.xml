@@ -778,20 +778,25 @@
       <after>Independent editors admit separate changes and checkpoints. Explicit views share one instance. Last successful managed installation governs under sole-human policy.</after>
       <disposition>Human Approval II as amended. Reserve IMP-I-026 for the pending Folio C review. No Scry construction or new permission mechanism.</disposition>
     </delta>
-    <materialisation status="submitted" revision="667be9011317f2e5b6419acb5a7596809132a377">
-      <scope>Managed native acquisition, explicit views, binding authority, last-client protection and live source selection.</scope>
+    <materialisation status="accepted" revision="702f21fd9875c5f3a5c0456344581387ea0a6e4d">
+      <scope>Managed native acquisition, explicit views, binding authority, last-client protection and live source selection. Human Approval III covers the original qualified executable. The separately authorised presentation correction removes Flint’s New Window action.</scope>
     </materialisation>
-    <schedule priority="unassigned" state="commissioned" decision="Approved-Disposition" commission="Document-Instantiation-II"/>
+    <schedule priority="unassigned" state="completed" decision="Approve-Instantiation-II" commission="Document-Instantiation-II"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a" path="metamorphosis/verification/document-instantiation-ii/commission.smp" fragment="Approved-Disposition"/>
       <ref role="qualification-authority" revision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a" path="metamorphosis/verification/document-instantiation-ii/commission.smp" fragment="Qualification"/>
+      <ref role="bounded-correction" revision="5147f5458d65e90fe1da59d50f1ae3e6bd001873" path="metamorphosis/verification/document-instantiation-ii/approval-and-handback.smp" fragment="Remove-Flint-New-Window"/>
     </authority>
     <qualification status="passed">
       <evidence kind="empirical" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" witnessRevision="667be9011317f2e5b6419acb5a7596809132a377" path="metamorphosis/verification/document-instantiation-ii/evidence/flint.json">Chrome. Two independent Opens, local Undo and Redo, cancelled dirty close, two conditional installations and fresh Open with matching SQLite generation.</evidence>
       <evidence kind="empirical" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" witnessRevision="667be9011317f2e5b6419acb5a7596809132a377" path="metamorphosis/verification/document-instantiation-ii/evidence/focused.txt">14 focused checks including explicit views, exact route and Echo delivery, pinned Save, uncertainty and external conflict.</evidence>
-      <evidence kind="documentary" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" path="metamorphosis/verification/document-instantiation-ii/README.md">Timeline, scope limits, baseline failures and reproduction. Independent acceptance pending.</evidence>
+      <evidence kind="documentary" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" path="metamorphosis/verification/document-instantiation-ii/README.md">Timeline, scope limits, baseline failures and reproduction. Original submission before approval.</evidence>
+      <evidence kind="empirical" revision="6db0dd96ca53d5bbc1b45f103c73dd2c8325dd05" witnessRevision="702f21fd9875c5f3a5c0456344581387ea0a6e4d" path="metamorphosis/verification/document-instantiation-ii/evidence/flint-command-removal.json">One corrected presentation check only. The old action is absent. Explorer Open and Split View passed.</evidence>
     </qualification>
-    <implementationAcceptance status="pending"/>
+    <implementationAcceptance status="accepted">
+      <ref role="Human-Approval-III" revision="5147f5458d65e90fe1da59d50f1ae3e6bd001873" path="metamorphosis/verification/document-instantiation-ii/approval-and-handback.smp" fragment="Approve-Instantiation-II"/>
+      <ref role="approved-review" revision="bd22cccf294fb485ed98641c331a46cbf2fb86d8" path="metamorphosis/verification/document-instantiation-ii/return.smp"/>
+    </implementationAcceptance>
   </implementation>
 
 </implementationRegister>

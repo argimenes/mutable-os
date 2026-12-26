@@ -20,6 +20,14 @@ The target native representation uses the DocumentBlock identity as the Document
 
 Save As creates a new root identity with an explicit `derivedFrom` reference to its source Document. Constituent GUIDs can survive within the new owner's scope. Only recognised internal references are requalified. The title, external and Entity references, and valid media references survive. Derivation records provenance. Shared mutation, synchronisation and succession require independent authority. [Construction commission](../verification/context-menu-i-construction/commission.smp) · [Accepted compatibility assessment](../verification/context-menu-i-construction/identity.md)
 
+### Identity, presentation and descent
+
+[Authorial decision](../verification/document-instantiation-ii/approval-and-handback.smp#Bank-Semantic-Decisions) · [Operational distinctions](../semanticon/shared/identity.alg.md#authored-boundaries-and-participation)
+
+A [Window](glossary.md#concept-window) has a presentation lifetime under its host. A View projects an aspect of an actual instance. A split pane can present the same editor without an Application launch. Two independent Opens can present distinct editors of the same Document. Neither a View nor a Window grants authorial permission.
+
+A [Clone](glossary.md#concept-clone) reproduces the owned graph of a Document or Block Graph within a new authored boundary. Rebase internal relationships into that boundary. References to canonical Entities continue to identify those Entities. [Lineage](glossary.md#concept-lineage) can identify an earlier progenitor after its deletion. The illustrative name `clonedFromDocumentId` prescribes no stored field, audit history or tombstone. Existing Save As keeps its own contract. [Synchronisation](glossary.md#concept-synchronisation) requires independently admitted propagation. External Echo treatment awaits [DW-072](../semantica/deferred.md#dw-072-clone-echo).
+
 Wrapping supplies a new context and potentially capabilities. An ImageBlock wrapped in a DocumentBlock retains its image content and can gain Document capabilities through composition (such as surfaces, if supported). The architect's analogy is an item wrapped as a gift: the role derives from the intention, not merely the wrapper. This is a conceptual description, not an instruction to implement surfaces or serialise Applications.
 
 Block Properties express a mark of intention without necessarily changing the underlying Block's type. For example, heading treatment should normally be a qualification of a TextBlock, not a compulsory transmutation into a new fundamental type. A genuine transmutation or conversion can materially change a Block's constitution while retaining equivalent text or semantic content. Do not confuse content equivalence with identity in all respects.

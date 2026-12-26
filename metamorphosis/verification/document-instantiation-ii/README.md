@@ -13,6 +13,10 @@
 
 The accepted tip and the three separate review refs matched the [commission](commission.smp) before construction and again at review. The design remains a documentary sibling. II takes its direction through the human amendment. No pending branch was merged.
 
+## Historical submission
+
+This is the original II report. [Acceptance and Flint correction](acceptance.md) supersede its pending dispositions and New Window instructions. Use Split view for another pane on the current product.
+
 ## Try the reviewed editor
 
 From the reviewed checkout with existing dependencies and built Desktop, run the following. On a clean installation first run `npm run build:mutable` in the package.

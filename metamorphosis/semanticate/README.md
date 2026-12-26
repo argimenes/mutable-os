@@ -22,6 +22,8 @@ When a recommendation, limit or investigation is consciously postponed, reconcil
 
 Alongside disclosure of consequential normative assumptions, [review the balance of Algorithmica and natural language](../verification/algorithmica-balance-gate-i/commission.smp#Governance) **before recommending or requesting the relevant human approval**. Apply this to design communications, proposed and delivered Semanticon changes, subsequent revisions and implementation-review returns. Revisit the affected meaning and dependencies on revision. Use the ordinary Semanticate assessment and review-request mechanisms.
 
+Each AI also reports its own consequential normative assumptions, including exclusions, non-implications and protected effects where relevant. Separate human decisions, observations and proposals. Return unsettled meaning for human disposition.
+
 - **Implementing AI (Codex Agent)** supplies evidence with exact locations and its own assessment of the proposal or delivery, including correspondence with actual owners and callers.
 - **Architect AI (Architectural Assistant)** assesses its own design expression and independently examines the submission and evidence. Report concrete opportunities, remaining gaps and a recommendation to the Human Architect.
 - **Human Architect** reviews the balance and decides. Record the reply as given with the existing approval or amendment decision. Neither AI can settle this on the human's behalf. All existing approval and qualification boundaries remain in force.

@@ -20,6 +20,11 @@ Use the [confirmed domain foundations](domain-foundations.md) for Mutable's core
 | <a id="principle-morphogenesis"></a>Morphogenesis | Future programme and principle | Deliberate metamorphosis can add independently authored Forms. The Morphic Trail is cultivable authored lineage. Form switching recalls authored state separately from Undo or explicit State Transformation. |
 | <a id="concept-block"></a>Block | Unit of composition | Can encapsulate content, intrinsic behaviour and presentation, with shared infrastructure available through contracts. Content equivalence, identifier continuity and a transclusion binding describe different relationships. “Block” in older code can also mean a mounted imperative object. |
 | <a id="concept-container"></a>Container | Role | A Block or arrangement that holds members under stated ownership rules. Membership alone does not imply deletion rights. |
+| <a id="concept-window"></a>Window | Presentation container | The host admits its identity and lifetime. Creation alone supplies neither an Application nor a Document operation. |
+| <a id="concept-working-instance"></a>Working instance | Authoring lifetime | One admitted editor state, history and checkpoint. Independent Opens preserve logical identity while separating these lifetimes. |
+| <a id="concept-clone"></a>Clone | Independent derivation | Reproduces owned content under a new authored boundary. Neither side depends on the other's continued existence. |
+| <a id="concept-lineage"></a>Lineage | Historical relation | Identifies origin even if the progenitor is no longer resolvable. It grants no live participation. |
+| <a id="concept-synchronisation"></a>Synchronisation | Scoped operation | Propagates eligible changes under separate authority. It establishes neither provenance nor general permission. |
 | <a id="concept-placement"></a>Placement / occurrence | Structural primitive / derived role | A placement records where or how identified content participates in an authored arrangement. Workspace placements can also record window geometry or stacking. An occurrence is one appearance in a projection and has its own presentation lifetime. A Space surface occurrence can have arrangement-specific identity. |
 | <a id="concept-projection"></a>Projection | Derived representation | A selected root or object represented for a view. A saved fact projection is a different, evidence-bearing derivation. Qualify the word at the boundary. |
 | <a id="concept-character"></a>Character / Cell / SPAN | Text unit / working address / DOM form | Describe the Unicode unit explicitly. A Cell represents one character instance during a materialisation and can anchor a resident standoff boundary. Legacy expanded storage is archaeological evidence. Screen Cells in Phosphor are grid positions. A mounted SPAN realises a presentation. |
@@ -307,7 +312,7 @@ A particular listener or extension entry installed with an owner. Two registrati
 
 ### Document owner
 
-The scope used to resolve local Block IDs and share a writer, revision and history among that Document’s text editors. A reference pairs the owner ID with a local ID.
+The scope used to resolve local Block IDs. A reference pairs the owner ID with a local ID. Text editors in the same working instance share its writer, revision and history. Independent Opens preserve authored IDs without sharing that writer.
 
 <a id="term-role"></a>
 
