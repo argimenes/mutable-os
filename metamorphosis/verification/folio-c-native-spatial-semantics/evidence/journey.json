@@ -1,0 +1,54 @@
+{
+  "chrome": "159.0.8154.113",
+  "owner": "e5871f2e-7944-4097-8945-a05451c0c093",
+  "property": {
+    "id": "p2",
+    "type": "mutable/entity-reference@1",
+    "value": {
+      "cabinet": "0085f753-7df6-49c5-a243-fd3499195826",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "214e5c66-7b06-4e60-91ba-8a54e266de8f"
+    },
+    "meta": {},
+    "segments": [
+      {
+        "id": "s2",
+        "block": "30f6e9ac-cbe9-47e8-84fa-5215b32bc6dc",
+        "anchor": {
+          "kind": "range",
+          "start": 48,
+          "end": 56
+        }
+      }
+    ]
+  },
+  "fields": [
+    "Name × 2",
+    "Alias",
+    "Opened Document Linked Text"
+  ],
+  "knowledge": [
+    "knowledge-acquire",
+    "knowledge-saved-linked-text",
+    "knowledge-search",
+    "knowledge-references",
+    "knowledge-release"
+  ],
+  "queryRetainedRun": true,
+  "selection": "14 → 6 UTF-16 units in continuation",
+  "marks": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1
+  ],
+  "writes": [
+    "Letter.ink"
+  ],
+  "earlierFlint": "unchanged",
+  "freshFlint": "same native read and rendered Entity underline"
+}
