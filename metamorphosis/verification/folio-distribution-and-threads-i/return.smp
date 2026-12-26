@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Folio-Distribution-and-Threads-I-Return" inResponseTo="Folio-Distribution-and-Threads-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="acceptance-and-independent-qualification-review">
+ <!-- Glossary. ../../ontology/glossary.md#term-property denotes one native assertion.
+      ../../ontology/glossary.md#term-segment identifies a constituent.
+      ../../ontology/glossary.md#term-text-gap counts Block-local scalars, exclusive end.
+      ../../ontology/glossary.md#term-viewport uses CSS pixels. -->
+ <semanticate:artifact role="authority" revision="627013102e4b21cf511816032572aa8b73105270" path="metamorphosis/verification/folio-distribution-and-threads-i/commission.smp"/>
+ <semanticate:artifact role="A-decisions" revision="288c275f6e798de773062742d445db26d536435f" path="metamorphosis/decisions/register.md" fragment="folio-norms"/>
+ <semanticate:artifact role="A-operations" revision="288c275f6e798de773062742d445db26d536435f" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+ <semanticate:artifact role="A-deferred" revision="288c275f6e798de773062742d445db26d536435f" path="metamorphosis/semantica/deferred.md"/>
+ <semanticate:record id="A-Normative-Dispositions"><![CDATA[
+  N1 Preserved → independent co-nominations. No mandatory winner, weights or demotion.
+  N2 Preserved → NOMINATED + POSSIBLE participates. UNDECIDED + PROBABLE does not.
+     Omitted assessment differs from UNKNOWN. Local filters remain. Wider query → DW-074.
+  N3 Document Editor owns decisions. Spatial Scry invokes. Independent entry → DW-074.
+  N4 Relevant dependencies govern validity. Today any Entity commit retires elections.
+     Keep safe refusal. Dependency-sensitive preservation → DW-075.
+  N5 Typographic background only. Yellow is a presentation choice. Keep historic
+     source Highlight separate. Independent scholarly meaning → DW-076.
+  N6 Reject removes the elected assertion with local history. No durable ledger or
+     negative proposition. Independently authored negative meaning → DW-076.
+  “The new version of Mutable (Chrysalis) is not intended to create backwards-compatible artefacts. Rather, older artefacts should be converted to Chrysalis formats.”
+  Preserve originals and identity under supported inward conversion only.
+ ]]></semanticate:record>
+ <semanticate:baseline role="B-common" revision="e4695d2172891b9143d8d1a86d1909734c2168ef"/>
+ <semanticate:baseline role="B-original-031-tested" revision="b0cd23059bea1958fa10a0378f05f62fc884dc69"/>
+ <semanticate:baseline role="B-original-031-evidence" revision="1e0e02c78d9ae25afec72bfaa2669f9f5c869814"/>
+ <semanticate:baseline role="B-original-031-review" revision="25d2a9525528f61b332727709df983440c374950"/>
+ <semanticate:baseline role="B-original-032-tested" revision="52506e34dca0de84f140afe6b3f6b3d93e372764"/>
+ <semanticate:baseline role="B-original-032-evidence" revision="20949f7aa177cb4dafe2950b1793e4927d8f0804"/>
+ <semanticate:baseline role="B-original-032-review" revision="89ac7487bb35e432f6b75d6a2fe7cb82f9f93937"/>
+ <semanticate:baseline role="B-prior-response" revision="bcff31bbc799cd058d6b0bbe7ebbc3839f94b4b8"/>
+ <semanticate:baseline role="B-corrected-031-and-032-joint-tested" revision="3450e06047b098aa55e68302e175fb32d5e1a5ac"/>
+ <semanticate:baseline role="B-joint-evidence" revision="dd904fcb3ebc9618835875617f73e9e18581b53e"/>
+ <semanticate:baseline role="B-integration" branch="semantica-chrysalis" revision="288c275f6e798de773062742d445db26d536435f"/>
+ <semanticate:baseline role="B-publication" branch="main" revision="288c275f6e798de773062742d445db26d536435f"/>
+ <semanticate:artifact role="B-joint" revision="288c275f6e798de773062742d445db26d536435f" path="metamorphosis/verification/folio-distribution-and-threads-i/joint.md"/>
+ <semanticate:artifact role="B-031" revision="dd904fcb3ebc9618835875617f73e9e18581b53e" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/bulk.json"/>
+ <semanticate:artifact role="B-032" revision="dd904fcb3ebc9618835875617f73e9e18581b53e" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/references.json"/>
+ <semanticate:artifact role="B-housekeeping" revision="2ce162f6e1a32e2a309bb15f04254fa59a18e1f8" path="metamorphosis/verification/folio-distribution-and-threads-i/closure.md"/>
+ <semanticate:acknowledgement id="B-IMP-I-031" inResponseTo="Folio-Distribution-and-Threads-I">
+  <semanticate:authority>Separate Human Approval III condition satisfied and consolidated for neutral PropertySet and explicit spatial Scry election. The same current observation supplies proof and each part's wording. Chrome distinguished Landucci at [0,8) and [48,56), noted and added separately, then elected just Marco. Five Lorenzo creations and four mixed decisions retained exact replay and ordinary discovery 0 → 1 → 2.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:acknowledgement id="B-IMP-I-032" inResponseTo="Folio-Distribution-and-Threads-I">
+  <semanticate:authority>Separate Human Approval III condition satisfied and consolidated for B1–B3. Chrome previewed #73b7dd before removal. Undo restored the exact record. Coincident italic and historical Highlight survived. Default #ffe69a applied independently. Manual Save and distinct earlier and new Flint instances verified.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:record id="B-Integration-and-Retention"><![CDATA[
+  Merged both reviews and reciprocal history. Shared driver → unique fixture ID and
+  scoped inspector selectors. Combined algorithms, assertions, Semantex and registers.
+  Nine guards and both mounted Chrome modes passed. No Graph writes or early replacement.
+  Independent prior review covered source and evidence. No independent mounted run claimed.
+  Atomic fast-forward and annotated milestones probability-semantics-iii and folio-references-i.
+  No open PR. Two merged local refs retired after detaching unchanged published tips.
+  Six play checkouts retained on 56920, 62148, 64970, 50565, 52666 and 52667.
+  Remote refs and fixtures retained. No physical reclamation claimed.
+ ]]></semanticate:record>
+ <semanticate:baseline role="C-design" revision="2ce162f6e1a32e2a309bb15f04254fa59a18e1f8"/>
+ <semanticate:baseline role="C-tested" revision="9086161a472431f1adce122bfa3c3150c3a71fd5"/>
+ <semanticate:baseline role="C-evidence" revision="7534cbc6952126283c8b2cad20db887ebfeb84d1"/>
+ <semanticate:baseline role="C-review" branch="review/folio-distribution-and-threads-i" revision="90efb18b76d0fb88134b3e3df84d3e149d226b6a"/>
+ <semanticate:artifact role="C-review-and-play" revision="90efb18b76d0fb88134b3e3df84d3e149d226b6a" path="metamorphosis/verification/folio-distribution-and-threads-i/README.md"/>
+ <semanticate:artifact role="C-register" revision="90efb18b76d0fb88134b3e3df84d3e149d226b6a" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-033"/>
+ <semanticate:artifact role="C-browser" revision="7534cbc6952126283c8b2cad20db887ebfeb84d1" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/distribution.json"/>
+ <semanticate:artifact role="C-guards" revision="7534cbc6952126283c8b2cad20db887ebfeb84d1" path="metamorphosis/verification/folio-distribution-and-threads-i/evidence/guards.tap"/>
+ <semanticate:record id="C-IMP-I-033-Algorithmica-and-Balance"><![CDATA[
+  Stored References focus + explicit demand → nominated live Property handles
+    → current cuts → one Document set, one set per touched page, distinct physical pieces
+    → Spine | Minimap | Gallery. With mentions filters choices. Spotlight dims only.
+  Unknown placement → disclose incomplete coverage. Exact travel remains B2.
+  Threads → match visible actual row and renewed native Segment in mounted slice
+    → read invalid Range fragments once → project current origins and clipping
+    → first visible fragment, facing edges, stage-local noninteractive green cubic
+    → revoke on invalidation, cancel and release on off or close.
+  Owned by one Folio client. No extra grant, Graph demand, file write, native mark or history.
+  One group and necessary cuts on demand. Diagrams visit page frames. Lease revisions
+  conservatively renew enabled bindings. Scroll reuses valid frame-local rectangles.
+  Equal spelling and plausible curves could mask substitution. Chrome checked exact
+  identities and clipped geometry at [0,8) and [48,56), mount generations 3 and 4.
+  Split Property → one Document, one on each page. Two parts → one on page 1.
+  Explicit nomination and Undo → [1,0] → [1,1] → [1,0] before Save.
+  Point withheld page zero. Original stayed at 1. Earlier Flint retained 12 ink paths.
+  Range reads → off 0, two mounts 2, zoom +1, valid scroll +0, disabled +0.
+  Clip withdrew and reacquired. Filter cleared focus. Eleven guards, type, build and
+  structural validation passed. One Chrome fixture. No transforms, platform, device,
+  occlusion or scale matrix. Alternate-only connectors and distributions withheld.
+  Play on loopback 57349 → Folio → Letter.ink → References → Luca Landucci →
+  Threads and Spine. Turn Reconstruction. Try Marco, part 2 and Reveal.
+ ]]></semanticate:record>
+ <semanticate:review-request id="C-Approval-III" status="pending">
+  <semanticate:scope>Request independent review and separate Human Approval III for IMP-I-033 C1–C2 at C-review. No acceptance or consolidation claimed. Gloss and later Folio gates remain separate. Block Repertoire Recovery III precedes Morphogenesis after Folio and commissioned Probability work.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>
