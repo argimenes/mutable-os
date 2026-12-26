@@ -878,4 +878,25 @@
       <ref role="approved-review" revision="d0bca24b5df9c47b560196c94fd7cb63768d4e61" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-ii-return.smp"/>
     </implementationAcceptance>
   </implementation>
+  <implementation id="IMP-I-029" readiness="ready-for-construction" acceptedRevision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19">
+    <governing home="metamorphosis/semanticon/applications/folio">
+      <ref path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Spatial-Scry-III"/>
+      <ref path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+    </governing>
+    <origin revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Spatial-Creation-Continuity" decision="Construct-Spatial-Scry-III"/>
+    <related kind="implementation" id="IMP-I-028" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-028"/>
+    <delta classification="refined">
+      <before>Stored capture can Link existing Entities.</before>
+      <after>Contextual Scry can independently create and recover an exact Entity.</after>
+      <disposition>Explicit creation and separate passage consent only.</disposition>
+    </delta>
+    <materialisation status="not-started"><scope>Explicit creation and separate passage consent only.</scope></materialisation>
+    <schedule priority="unassigned" state="unscheduled"/>
+    <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
+      <ref role="Human-Approval-II" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Spatial-Scry-III"/>
+      <ref role="qualification-authority" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Qualify-Spatial-Scry-III"/>
+    </authority>
+    <qualification status="not-run"/>
+    <implementationAcceptance status="pending"/>
+  </implementation>
 </implementationRegister>

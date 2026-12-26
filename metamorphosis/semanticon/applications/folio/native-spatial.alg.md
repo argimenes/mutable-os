@@ -344,3 +344,12 @@ Keep the exact target, Property and Segment identities independent of frame layo
 ## Glossary
 
 A [Property](../../../ontology/glossary.md#term-property) has an authored identity and one or more identified Segments. [Scalar gaps](../../../ontology/glossary.md#term-text-gap) are Block-local and half-open here. [Threads](../../../ontology/glossary.md#term-thread) are transient stage connections. A [lease](../../../ontology/glossary.md#term-lease) is revocable.
+
+## IMP-I-029 · Spatial Scry III
+
+Purpose — create once and never bind a later quote by accident. Desktop pins the publication using an inert Scry availability description. This signals eligibility to try. Before borrowing Knowledge, consume either the original Flint offer with actual Edition passages, or the exact private spatial argument, matching issuer and scoped single-use ticket from the stored client. No fabricated Edition, public creator, PDF or generic investigation route. Mutable app authenticates the existing contextual definition at Graph Gateway. Writer participation stays in persistent Knowledge.
+
+1. Mount with the one contextual recovery owner. A draft makes no absence claim. For the shortcut require complete current field, term, scope, Cabinet and zero, then repeat the existing consent fence including saved coverage before submission. As in the selected-passage workstation this proves an observation, no durable name exclusivity. Inline has a distinct predicate proof.
+2. On explicit consent capture the original fields, origin, allocated ID and operation with expected absence. Reserve one slot per durable Cabinet before dispatch. Borrow with the real receiver lifetime and check source interest up to handoff. Drop the presentation on withdrawal. Hold the receiver through settlement only.
+3. Refusal clears a new reservation. Uncertainty retains it across panels until explicit identical retry under current participation or informed abandonment. Confirm only the exact qualified result. Retry cannot Link. A current initial gesture may separately resolve and Link under its original adjusted capture, policy and native writer. Success consumes the receipt. Otherwise offer fresh selection and explicit Link or dismissal. Undo and Save concern only the Document.
+4. Cost follows one launch, existing inquiry fences and one write per explicit attempt. No retained editor in the recovery slot, scan, additional persistence or keystroke I/O. One same-name result could fool a visual test. Compare operation and native target after a committed lost reply and retirement.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Spatial Scry I approves capture, inquiry and direct binding only. II additionally approves adjustment and reviewed Link. Creation and later clauses remain proposals.
+<!-- Spatial Scry I approves capture, inquiry and direct binding only. II additionally approves adjustment and reviewed Link. III admits explicit contextual creation only.
      Glossary. ../../../ontology/glossary.md#term-property identifies a native annotation.
      ../../../ontology/glossary.md#term-layout-frame identifies a placement.
      ../../../ontology/glossary.md#term-thread denotes a temporary visible connection. -->
@@ -30,7 +30,7 @@
     <exception>Any invalid checked placement refuses the batch. No substitution, text replacement, automatic Save or Graph mutation.</exception>
   </assertion>
   <assertion id="FolioCandidateSpatialCreation" concerns="concept:DocumentSessionAuthority concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
-    <scope>Later A increment required before spatial Scry recovery can close.</scope>
+    <scope>Spatial Scry III. Desktop pins the real publication. Require Edition passages for Flint or same-issuer private ticket for stored Folio. Only contextual Scry may borrow its existing creator.</scope>
     <when>Explicit Entity creation is separately admitted in the spatial context.</when>
     <ensures>Preserve creation identity and outcome independently of Link. Require fresh consent after source withdrawal. Recover an uncertain request through its existing owner.</ensures>
     <exception>Missing creator admission withholds creation. No implied Graph grant from investigation, reviewed selection or Link.</exception>
