@@ -95,10 +95,11 @@ async function openFlint(t) {
       },
     };
   };
-  let tabs;
+  let tabs, grant;
   host.register({
     key: 'mutable/flint@1', title: 'Flint',
     start(ctx) {
+      grant = ctx.grant;
       const main = window.document.querySelector('main');
       tabs = createFlintTabs(ctx, requireDocumentGateway(ctx), { environment: createRenderingEnvironments() }, {
         tabbar: main.querySelector('nav'), reading: main.querySelector('.reading'),
@@ -125,6 +126,9 @@ async function openFlint(t) {
     return tabs.openTab({ key });
   }
   return { window, cabinet, disk, scope, tabs, open, highlights, offers, connections,
+    membership: client => service.participants.readDocumentMembership(grant, {
+      route: client.route, document: client.lease.root, source: { kind: 'live' },
+    }, new AbortController().signal),
     storageCalls: () => storageCalls };
 }
 
@@ -289,4 +293,58 @@ test('same-Document Flint binding rehoists independently and retires access with
   assert.match(reopened.pane.textContent, /unavailable/i);
   assert.deepEqual(current.settings(binding), address);
   assert.equal(current.editor(current.first).read(), 'new Same Text');
+});
+
+/** Race two file Opens, then attach a further presentation to the first.
+ * Observe each issued route while both native editors remain active. */
+test('independent Flint Opens keep exact routes and New Window shares only its chosen editor', async t => {
+  const f = await openFlint(t), key = 'twice.ink';
+  await f.disk.replace(key, null, JSON.stringify(newDocument('original', 'Seed')));
+  const [a, b] = await Promise.all([f.tabs.openTab({ key }), f.tabs.openTab({ key })]);
+  const first = a.file.client.lease, second = b.file.client.lease;
+  assert.deepEqual(first.root, second.root);
+  assert.deepEqual(first.first, second.first);
+  assert.notEqual(first.epoch, second.epoch);
+  const view = await f.tabs.openTab({ duplicate: a.file.client });
+  const shared = view.file.client.lease;
+  assert.equal(shared.epoch, first.epoch);
+  assert.notEqual(view.pane, a.pane);
+  const before = f.storageCalls();
+  selectText(f.window, view.pane.querySelector('.flow'), 0);
+  input(f.window, view.pane.querySelector('.flow'), 'insertText', 'a');
+  assert.equal(a.pane.querySelector('.flow').textContent, 'aSeed');
+  assert.equal(b.pane.querySelector('.flow').textContent, 'Seed');
+  assert.equal(first.needsCloseDecision, false);
+  first.editor(first.first).dispatch({ kind: 'undo' }, first.revision);
+  assert.equal(view.pane.querySelector('.flow').textContent, 'Seed');
+  shared.editor(shared.first).dispatch({ kind: 'redo' }, shared.revision);
+  assert.equal(f.storageCalls(), before);
+  assert.equal(f.offers.length, 0);
+  for (const { file: { client } } of [a, b, view]) {
+    const page = await f.membership(client);
+    assert.deepEqual(page.observation, { kind: 'live', epoch: client.lease.epoch, revision: client.lease.revision });
+  }
+  await f.tabs.closeSelected();
+  assert.equal(first.needsCloseDecision, true);
+  assert.equal((await f.membership(view.file.client)).status, 'unavailable');
+});
+
+test('a selected Flint Echo follows its exact source through a sibling Open and withholds substitution', async t => {
+  const f = await openFlint(t);
+  const { source, writer, receiver, address, flow } = await bindAcross(f);
+  const other = await f.tabs.openTab({ key: 'source.ink' });
+  const sibling = other.file.client.lease;
+  assert.equal(f.offers.length, 1);
+  selectText(f.window, flow, 0);
+  input(f.window, flow, 'insertText', 'X');
+  assert.equal(writer.editor(writer.first).read(), 'XSource text');
+  assert.equal(sibling.editor(sibling.first).read(), 'Source text');
+  const restored = await f.tabs.openTab({ key: 'receiver.ink' });
+  assert.equal(boundFlow(restored.pane), null);
+  assert.throws(() => f.tabs.bindingControls.navigateSource(address), /ambiguous/i);
+  await writer.save();
+  source.button.click();
+  await f.tabs.closeSelected();
+  assert.equal(boundFlow(receiver.pane), null);
+  assert.equal(f.offers.length, 1);
 });
