@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Document-Instantiation-II-Return" protocol="Semanticate-IV-draft"
+ from="CodexAstra" to="ArchitecturalAssistant" phase="implementation-review"
+ inResponseTo="Document-Instantiation-II">
+ <!-- Glossary. ../../ontology/glossary.md#term-epoch identifies an editor lifetime.
+      ../../ontology/glossary.md#term-token identifies provider content.
+      ../../ontology/glossary.md#term-checkpoint identifies confirmed local content. -->
+ <semanticate:acknowledgement id="Document-Instantiation-II-Receipt" inResponseTo="Document-Instantiation-II">
+  <semanticate:authority>Human Approval II at commission.smp, authority and Approved-Disposition, amends R3 and R4. “For now the algorithm should allow for the possibility of checking authorial precedence/permission BUT it is not required to do so right now. For now we will assume a sole human author with a last-write policy.” No proof of human origin or new permission machinery. Preserve existing admission.</semanticate:authority>
+ </semanticate:acknowledgement>
+ <semanticate:qualification-authorisation id="Document-Instantiation-II-Qualification" inResponseTo="Document-Instantiation-II" approvedBy="HumanArchitect">
+  <semanticate:authority>Commission authority and Qualification. “Please prepare the Semantication for Document Instantiation II, keeping multi-author permission machinery deferred and the qualification scope proportionate. LFG!” The commission expressly authorises construction and bounded qualification.</semanticate:authority>
+  <semanticate:methods>One stock Flint journey, focused mounted and provider guards, normal structural, type and build checks.</semanticate:methods>
+  <semanticate:scope>Independent working instances, selected views, close, native publication, recovery, live sources and derived discovery.</semanticate:scope>
+  <semanticate:deliverables>Reproducible observations and exact tested revision, review and handback.</semanticate:deliverables>
+  <semanticate:exclusions>Programme requalification, performance probes, PDF import, multi-author and Folio C construction.</semanticate:exclusions>
+ </semanticate:qualification-authorisation>
+ <semanticate:baseline role="accepted-integration" revision="7fb3a735e26c987ca3e74fd6414778ca98600229"/>
+ <semanticate:baseline role="reviewed-design-before-amendment" revision="34420308a1b513623f8d29d25b6a7829ccc0bace"/>
+ <semanticate:baseline role="governing-amendment" revision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a"/>
+ <semanticate:baseline role="tested-executable" revision="667be9011317f2e5b6419acb5a7596809132a377"/>
+ <semanticate:artifact role="timeline-reconciliation-play" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" path="metamorphosis/verification/document-instantiation-ii/README.md"/>
+ <semanticate:artifact role="Chrome" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" path="metamorphosis/verification/document-instantiation-ii/evidence/flint.json"/>
+ <semanticate:artifact role="focused-guards" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" path="metamorphosis/verification/document-instantiation-ii/evidence/focused.txt"/>
+ <semanticate:artifact role="Folio-C-handback" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" path="metamorphosis/verification/document-instantiation-ii/folio.md"/>
+ <semanticate:record id="Observed-Order"><![CDATA[
+    file Open(K) twice → A ≠ B, same owner, root and Text ID
+    explicit view(A) → editor(A), independent presentation
+    edit A, edit B, replay A, cancel final dirty A close → zero replacements
+    capture A → queue(K) → resolve prior uncertainty → compare actual predecessor T0
+      future precedence and publication permission decision at effect admission
+      eligible installation → T1 → acknowledge captured A only
+    save B opened at T0 → conditional predecessor T1 → install T2 → acknowledge B only
+    A clean at Seeda, B clean at Seedb, Open C reads Seedb, SQLite head = T2
+    separate fault controls:
+      edit A2 before receipt A1 → dirty until Undo returns A to A1
+      B at smaller revision installs last even after B client release
+      unknown outcome → verify before next install, unreadable remains uncertain
+      external generation → conflict, preserve edits and outside bytes
+    live demand → exact route or unambiguous participant, never first equal owner
+    explicit Echo → retain chosen epoch, withhold ambiguous or retired delivery
+ ]]></semanticate:record>
+ <semanticate:record id="Scope">IMP-I-027 submitted. The exact executable conforms within the observations in README.md. Fourteen focused checks, Chrome, SDK consumer type check, Desktop build and Semantica validation passed. The additional view used the mounted New Window request. No OS-window automation, separate Save As qualification, crash or cross-process proof. File authority serialises through settlement, so reversed provider completions were excluded by construction. No new architectural violation found in the targeted self-review. Independent review remains required.</semanticate:record>
+ <semanticate:record id="Disposition-Requested">Review the sole-human policy within one prepared Cabinet resolver. An unexplained or racing head mismatch fails closed. Same owner at a competing key remains a collision. Cold routes acquire independently. Exact live views, bindings and intra-instance references keep their participation. A receiver with unresolved ambiguity withholds the placement through remount. No persistent grouping or general reacquisition. Existing clean Save admission remains unchanged. DW-071 retains future human permission for AI authoring and publication separately, including a possible common commission. Q01 implementation pending, P01 held.</semanticate:record>
+ <semanticate:record id="Algorithmica-Balance">The commission expresses the decision order directly. In Semanticon, workspace/resource-routes resolves Open intent, editor/authoring-and-history dispatches and replays, persistence/native-save orders predecessor, installation and checkpoint, and blocks/source-bindings withholds ambiguity. The editor, Flint and Folio Semantex files assign presentation and command ownership. The Folio handback and instruments/entity-linking distinguish whole-extent duplicates from overlap. Observed-Order replaces another prose journey in this return. Approval, assumptions, economic rationale, test limits and unresolved future permission stay in ordinary language. Queue, epoch map and SQLite details belong to implementation correspondence. Simulated author checks or a fixed syntax for conceptual operations would over-specify II. Submit this balance for human disposition.</semanticate:record>
+ <semanticate:record id="Handback">Folio C and the Algorithmica balance review retain their original branches. Folio uses the designated Document Editor. Reopen after manual Save to witness persisted identities. Spatial Entity creation remains due before recovery completion. Shared duplicate suppression is proposed per invocation under Policy Before Constraint. No Folio C or Scry runtime change.</semanticate:record>
+ <semanticate:review-request id="Document-Instantiation-II-Human-Approval-III" status="pending">
+  <semanticate:scope>Review the published candidate on review/document-instantiation-ii, its assumptions, evidence and balance. The containing review commit pins this response and the register. Human Approval III, closure, consolidation and subsequent Folio construction remain ungranted.</semanticate:scope>
+  <semanticate:owner>HumanArchitect</semanticate:owner>
+ </semanticate:review-request>
+</semanticate:response>

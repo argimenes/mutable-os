@@ -778,7 +778,7 @@
       <after>Independent editors admit separate changes and checkpoints. Explicit views share one instance. Last successful managed installation governs under sole-human policy.</after>
       <disposition>Human Approval II as amended. Reserve IMP-I-026 for the pending Folio C review. No Scry construction or new permission mechanism.</disposition>
     </delta>
-    <materialisation status="in-progress">
+    <materialisation status="submitted" revision="667be9011317f2e5b6419acb5a7596809132a377">
       <scope>Managed native acquisition, explicit views, binding authority, last-client protection and live source selection.</scope>
     </materialisation>
     <schedule priority="unassigned" state="commissioned" decision="Approved-Disposition" commission="Document-Instantiation-II"/>
@@ -786,7 +786,11 @@
       <ref role="Human-Approval-II" revision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a" path="metamorphosis/verification/document-instantiation-ii/commission.smp" fragment="Approved-Disposition"/>
       <ref role="qualification-authority" revision="6fa780cf326c8198b8b8b353987aaf7ccf9b4e7a" path="metamorphosis/verification/document-instantiation-ii/commission.smp" fragment="Qualification"/>
     </authority>
-    <qualification status="pending"/>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" witnessRevision="667be9011317f2e5b6419acb5a7596809132a377" path="metamorphosis/verification/document-instantiation-ii/evidence/flint.json">Chrome. Two independent Opens, local Undo and Redo, cancelled dirty close, two conditional installations and fresh Open with matching SQLite generation.</evidence>
+      <evidence kind="empirical" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" witnessRevision="667be9011317f2e5b6419acb5a7596809132a377" path="metamorphosis/verification/document-instantiation-ii/evidence/focused.txt">14 focused checks including explicit views, exact route and Echo delivery, pinned Save, uncertainty and external conflict.</evidence>
+      <evidence kind="documentary" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87" path="metamorphosis/verification/document-instantiation-ii/README.md">Timeline, scope limits, baseline failures and reproduction. Independent acceptance pending.</evidence>
+    </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
 
