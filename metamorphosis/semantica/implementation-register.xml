@@ -775,25 +775,28 @@
     <related kind="implementation" id="IMP-I-019" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-019"/>
     <related kind="deferred" id="DW-068" path="metamorphosis/semantica/deferred.md" fragment="dw-068-folio-spatial-reading"/>
     <related kind="deferred" id="DW-057" path="metamorphosis/semantica/deferred.md" fragment="dw-057-scry-source-and-reviewed-mentions"/>
-    <ref role="proposed-design" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/README.md"/>
-    <ref role="proposed-presentation" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/semanticon/applications/folio/presentation.stx" fragment="C"/>
-    <ref role="proposed-qualification" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/qualification.md"/>
-    <ref role="source-correspondence" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
+    <related kind="implementation" id="IMP-I-027" path="metamorphosis/semantica/implementation-register.xml" fragment="IMP-I-027"/>
+    <ref role="original-review" revision="49d9d6d7b3c4566022eb32aabac62093b7f5c28c" path="metamorphosis/verification/folio-c-native-spatial-semantics/return.smp"/>
+    <ref role="proposed-design" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/README.md"/>
+    <ref role="proposed-presentation" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/semanticon/applications/folio/presentation.stx" fragment="C"/>
+    <ref role="proposed-qualification" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/qualification.md"/>
+    <ref role="source-correspondence" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md"/>
     <delta classification="refined">
       <before>F2 resolves a native selection in a known continuation. Current contextual Scry requires source capabilities offered in Flint. A Folio cue grants no operation.</before>
       <after>Recover semantic reading from the reconstruction under existing ownership, range and consent rules. Distinguish authored references, live occurrences, saved coverage and visible connections.</after>
-      <disposition>Accepted revision records the recovery mandate only. Human Approval II pending for the staged proposals, including the private Scry entry. Gloss definition ownership remains undecided.</disposition>
+      <disposition>Accepted revision records the recovery mandate only. Human Approval II pending on the amended private investigation and existing-Entity Link design. Review and Entity creation follow separately. Spatial Scry requires creation before completion. Gloss definition ownership remains undecided.</disposition>
     </delta>
     <materialisation status="not-started">
       <scope>Folio C documentary recovery. No adopted changes to the executable, contracts, format or storage.</scope>
     </materialisation>
     <schedule priority="unassigned" state="unscheduled"/>
     <authority requirements="accepted" design="pending" construction="not-authorised" qualification="not-authorised">
+      <ref role="design-handback" revision="5147f5458d65e90fe1da59d50f1ae3e6bd001873" path="metamorphosis/verification/document-instantiation-ii/approval-and-handback.smp" fragment="Folio-C-Handback"/>
       <ref role="approved-meaning" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Scope"/>
       <ref role="design-only" revision="94b2c13f312686feffcfbac122b5a860a9adb8d4" path="metamorphosis/verification/folio-spatial-fidelity-i/approval-iii-and-folio-c.smp" fragment="Design-Delivery"/>
     </authority>
     <qualification status="not-run">
-      <evidence kind="documentary" revision="a481993c7f542c6f92425c37499762fe9802218c" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.xml">Historical observations and linked source evidence establish the recovery basis only. No product claim follows from the interactive example.</evidence>
+      <evidence kind="documentary" revision="a99adbb8ad144c9ed7957457d8ca19e167b8ad78" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.xml">Historical observations and linked source evidence establish the recovery basis only. No product claim follows from the interactive example.</evidence>
     </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
