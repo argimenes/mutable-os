@@ -176,3 +176,63 @@ test('Spatial review admits overlapping ranges only from the latest Find and one
   await doc.save();
   doc.close();
 });
+
+test('exact Property sets deny the last participant before any mixed effect and replay identities',async()=>{
+  let denied=false,expiry;
+  const doc=await openFixture(({action,target})=>{
+    if (action==='edit' && target.id==='other') {
+      expiry?.abort();
+      return !denied;
+    }
+    return true;
+  });
+  const {semantics}=doc;
+  const editor=doc.editor(doc.first);
+  const events=[];
+  editor.subscribe(delta=>events.push(delta));
+  const apply=set=>semantics.applyPropertySet({...set,owner:doc.owner,epoch:doc.epoch},doc.revision,expiry?.signal);
+  const range={block:'text',start:0,end:8};
+  const mark={type:'core/bold@1',value:true};
+  const create={kind:'createAtRange',range,marks:[mark,mark,mark]};
+  assert.equal(typeof semantics.applyPropertySet,'function');
+  assert.throws(()=>apply({...create,marks:[mark,{type:'missing',value:true}]}));
+  assert.equal(doc.revision,0);
+  const {properties:ids}=apply(create);
+  const initial=semantics.properties();
+  assert.equal(new Set(ids).size,3);
+  editor.dispatch({kind:'undo'},doc.revision);
+  assert.deepEqual(semantics.properties(),[]);
+  editor.dispatch({kind:'redo'},doc.revision);
+  assert.deepEqual(semantics.properties(),initial);
+  const other=doc.semantics.createRangeProperties({...mark,ranges:[{...range,block:'other'}]},doc.revision).properties[0];
+  await doc.save();
+  const revision=doc.revision, before=semantics.properties();
+  const changes=[{kind:'metadata',property:ids[0],meta:{note:'a'}},
+    {kind:'metadata',property:ids[1],meta:{note:'b'}},{kind:'remove',property:other}];
+  const set={kind:'reviseProperties',changes};
+  events.length=0;
+  assert.throws(()=>apply({...set,changes:[...changes,changes[0]]}));
+  assert.throws(()=>semantics.applyPropertySet({...set,owner:doc.owner,epoch:'stale'},revision));
+  assert.throws(()=>semantics.applyPropertySet({...set,owner:doc.owner,epoch:doc.epoch},revision-1));
+  denied=true;
+  assert.throws(()=>apply(set),/authority/);
+  denied=false;
+  expiry=new AbortController();
+  assert.throws(()=>apply(set),/abort/i);
+  expiry=undefined;
+  assert.deepEqual([doc.revision,doc.dirty,events.length],[revision,false,0]);
+  assert.deepEqual(semantics.properties(),before);
+  apply(set);
+  const after=semantics.properties();
+  assert.deepEqual(events.map(delta=>delta.headers),[ids.slice(0,2)]);
+  assert.equal(doc.revision,revision+1);
+  assert.equal(semantics.property(other),undefined);
+  assert.deepEqual(after.map(p=>p.meta.note),['a','b',undefined]);
+  editor.dispatch({kind:'undo'},doc.revision);
+  assert.deepEqual(semantics.properties(),before);
+  assert.equal(doc.dirty,false);
+  editor.dispatch({kind:'redo'},doc.revision);
+  assert.deepEqual(semantics.properties(),after);
+  await doc.save();
+  doc.close();
+});
