@@ -29,7 +29,10 @@ if (reviewed) {
   block.data.text += ' Landucci.';
   initial = JSON.stringify(image);
 }
-const intended = randomUUID();
+const lost = process.argv.includes("--lost");
+const creation = lost || process.argv.includes("--create");
+let creationEvidence;
+let intended = randomUUID();
 let identity;
 
 /** Copy the approved continuation, extending only the II text. Use the existing Alias fixture
@@ -184,6 +187,91 @@ async function exerciseFolio(page,url) {
     await command('Redo').click();
     await inspect(1);
   }
+  /** Exercise independent effects. Only the second mode withholds a real
+   * commit reply until the original frame and Scry presentation retire. */
+  async function exerciseCreation() {
+    const button = name=>panel.getByRole('button',{name,exact:true});
+    const attempts = [];
+    const committed = Promise.withResolvers(), release = Promise.withResolvers();
+    const name = 'Florentine witness III';
+    const db = new Database(path.join(cabinet,'.mutable','mutable.db'),{readonly:true});
+    const canonical = ()=>db.prepare('SELECT guid FROM Entity WHERE name=?').pluck().all(name);
+    await page.route('**/file',async route=>{
+      const body = route.request().postDataJSON();
+      if (body.op!=='knowledge-write') return route.continue();
+      attempts.push(body);
+      if (attempts.length===1)
+        return route.fulfill({status:409,json:{error:'Pre-effect refusal',code:'refused'}});
+      if (lost && attempts.length===2) {
+        const response = await route.fetch();
+        assert.ok(response.ok(),await response.text());
+        committed.resolve();
+        await release.promise;
+        return route.fulfill({status:503,json:{error:'Lost receipt',code:'uncertain'}});
+      }
+      return route.continue();
+    });
+    await choose('Name');
+    await row.nth(1).waitFor();
+    const shortcut = panel.locator('button').filter({hasText:/Create “.*and Link/});
+    assert.equal(await shortcut.isVisible(),false);
+    await button('Create').click();
+    await panel.getByLabel('Preferred name').fill(name);
+    await button('Back to Entity search').click();
+    assert.equal(attempts.length,0);
+    await button('Create').click();
+    await panel.getByLabel('Preferred name').fill(name);
+    await button('Create and Link').click();
+    await panel.locator('.scry-outcome').filter({hasText:'Entity not created'}).waitFor();
+    assert.deepEqual(canonical(),[]);
+    await inspect(0);
+    await button('Back to Entity search').click();
+    await query.fill(name);
+    await shortcut.waitFor();
+    for (const flag of ['repeat','isComposing'])
+      await query.dispatchEvent('keydown',{key:'Enter',[flag]:true,bubbles:true});
+    assert.equal(attempts.length,1);
+    await query.fill('Landucci');
+    assert.equal(await shortcut.isVisible(),false);
+    await row.nth(1).waitFor();
+    await query.fill(name);
+    await shortcut.waitFor();
+    await query.press('Enter');
+    if (lost) {
+      await Promise.race([committed.promise,pause(10000).then(()=>{throw Error('No committed request');})]);
+      await command('Previous Reconstruction page').click();
+      await panel.waitFor({state:'detached'});
+      release.resolve();
+      await command('Next Reconstruction page').click();
+      await inspect(0);
+      await invoke();
+      await button('Retry submitted creation').waitFor();
+      assert.equal(attempts.length,2);
+      await button('Retry submitted creation').click();
+      await button('Use created Entity').waitFor();
+      assert.deepEqual(attempts[1].change,attempts[2].change);
+      assert.equal(attempts[1].origin,attempts[2].origin);
+      await inspect(0);
+      await button('Use created Entity').click();
+      await button('Link').click();
+    }
+    await panel.waitFor({state:'detached'});
+    assert.equal(attempts.length,lost?3:2);
+    intended = attempts[1].change.id;
+    assert.equal(attempts[1].change.expected,null);
+    assert.ok(attempts[1].change.operationId && attempts[1].origin);
+    assert.equal(attempts[1].change.fields.name,name);
+    creationEvidence = {lost,attempts:attempts.length,operation:attempts[1].change.operationId,
+      preEffect:'refused without Link',canonical:canonical(),replay:'0 → 1, same canonical Entity'};
+    assert.deepEqual(canonical(),[intended]);
+    await inspect(1);
+    for (const [action,count] of [['Undo',0],['Redo',1]]) {
+      await command(action).click();
+      await inspect(count);
+      assert.deepEqual(canonical(),[intended]);
+    }
+    db.close();
+  }
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#notice').filter({hasText:'Cabinet open'}).waitFor();
   await page.locator('.tree button').filter({hasText:key}).click();
@@ -195,7 +283,8 @@ async function exerciseFolio(page,url) {
   await command(key).click();
   await command('Next Reconstruction page').click();
   await invoke();
-  if (reviewed) await exerciseReview();
+  if (creation) await exerciseCreation();
+  else if (reviewed) await exerciseReview();
   else {
     const unchanged = await frame.evaluateHandle(node=>node.firstChild);
     await choose('Name');
@@ -276,8 +365,9 @@ async function exerciseFolio(page,url) {
   assert.equal(await ink.count(),0);
   assert.deepEqual(writes,[key]);
   assert.ok(graph.includes('knowledge-search'));
-  assert.ok(!graph.includes('knowledge-write'));
+  assert.equal(graph.includes('knowledge-write'),creation);
   assert.deepEqual(errors,[]);
+  if (creation) return {creationEvidence,properties,writes,earlierFlint:"unchanged",freshFlint:"exact native image and ink"};
   if (reviewed) return {owner:saved.owner,properties,knowledge:[...new Set(graph)],writes,
     adjustment:'backwards, Character, Word, independent query, Reset, frame refusal',
     find:'pinned second, checked first, unchecked third, off-page excerpt',
