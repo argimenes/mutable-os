@@ -6,6 +6,7 @@
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — selected directory and system resources.
  * [Adoption](../../ontology/glossary.md#concept-adoption) — exclusive verified publication of a working image.
  */
+import { isNominated } from '../media/entity-qualification.mjs';
 import path from 'node:path';
 import * as fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -88,7 +89,7 @@ async function interpretReferenceDocument(bytes) {
   const { file } = await interpretDocument(bytes);
   if (!file) return;
   const references = file.standoff.flatMap((property, ordinal) => {
-    if (!referenceTypes.has(property.type) || typeof property.value !== 'string') return [];
+    if (!isNominated(property) || !referenceTypes.has(property.type) || typeof property.value !== 'string') return [];
     return [{
       selector: { order: property.order ?? ordinal, segments: property.segments.map(({ block, anchor }) => ({ block, anchor })) },
       property: property.id,

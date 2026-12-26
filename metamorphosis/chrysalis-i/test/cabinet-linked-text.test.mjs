@@ -80,6 +80,23 @@ test('Cabinet Linked Text observes exact saved extents and withholds pending gen
   assert.equal((await search('the emperor')).groups.length,1);
   assert.equal((await search('the empress')).groups.length,0);
   assert.equal((await service({op:'saved-block',root,ref:{owner:first.owner,id:'text'},expectedToken:rc.token})).block,undefined);
+  // Change only the qualification of the same Property. The ordinary
+  // posting must retire, then return under uncertain nomination.
+  const mark = latest.standoff[0];
+  const field = 'mutable/epistemic@1';
+  let generation = latestReceipt.token;
+  for (const [qualification,count,coverage] of [
+    [{nomination:'UNDECIDED'},0,'complete'],
+    [{certainty:'UNRECOGNISED'},0,'partial'],
+    [{certainty:'POSSIBLE'},1,'complete'],
+  ]) {
+    mark.meta = {[field]:qualification};
+    generation = (await save('A.ink',latest,generation)).token;
+    await ready(latest,generation);
+    const observed = await search('the sovereign');
+    assert.equal(observed.coverage.state,coverage);
+    assert.equal(observed.groups.length,count);
+  }
   const unsupported=document(randomUUID(),'unqualified',randomUUID());
   unsupported.standoff[0].value=cabinetKnowledgeTarget(randomUUID(),'entities',randomUUID());
   unsupported.standoff.push({id:'point',type:'mutable/entity-reference@1',meta:{},value:cabinetKnowledgeTarget(cabinet,'entities',a),segments:[{id:'point-seg',block:'text',anchor:{kind:'point',at:0,affinity:'before'}}]});

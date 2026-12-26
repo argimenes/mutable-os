@@ -37,7 +37,7 @@ export const formattingControls = Object.freeze([
 
 /** Prepare a range operation at the selected Block and exact owner revision. */
 export function writeInkRange(lease: Resource, source: Ref, range: { start: number; end: number },
-  mark: { type: string; value: string | boolean | Record<string, string> }, revision: number, signal: AbortSignal) {
+  mark: { type: string; value: string | boolean | Record<string, string>; meta?: Record<string, import('@metamorphosis/chrysalis-i1').JsonValue> }, revision: number, signal: AbortSignal) {
   signal.throwIfAborted();
   if (lease.revision !== revision) throw Error('Source changed. Reopen the interaction.');
   const { anchor } = prepareCharacterPlacement(lease, source.id, { kind: 'range', ...range });

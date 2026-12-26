@@ -7,6 +7,8 @@ import { defineScopedCapability } from '@metamorphosis/chrysalis-i1/desktop';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { readCharacterStandoff } from '@metamorphosis/chrysalis-i1';
 import { editionProperties } from '../../media/vocabulary.mjs';
+import { reviseQualification } from '../../media/entity-qualification.mjs';
+import { referenceInspector } from './reference-decisions.mjs';
 import { report } from '../ui.mjs';
 import { writeInkRange } from './flint-context-menu.mts';
 import { requireCurrentPassage, requireDirectLink } from './folio-link.mjs';
@@ -26,7 +28,7 @@ const pending = new WeakMap();
 
 /** Bind the publication to exactly one verified client. Capture and validate
  * before launch, then lend only the narrow source while its page survives. */
-export function spatialPublisher(ctx,client,registry,active,notify) {
+export function spatialPublisher(ctx,client,registry,active,notify,readSaved) {
   const {lease,blockBindingScope} = client;
   let outstanding;
   const port = publication.provide(()=>({
@@ -55,6 +57,19 @@ export function spatialPublisher(ctx,client,registry,active,notify) {
       const annotate = commandKey('annotate');
       const capture = {
         lease,epoch,revision,block:view.block,passage,
+        // Only the exact synchronous native command suppresses withdrawal.
+        // A missing Graph target is irrelevant to native removal.
+        installDecision(dispatch,action) {
+          measureSelection(selection);
+          requireSource();
+          installing = true;
+          try {
+            const receipt = dispatch();
+            if (receipt.changed) notify(action==='reject' ? 'Reference removed · Undo available.' :
+              'Reference revised · Save to publish.');
+            return receipt;
+          } finally { installing = false; }
+        },
         current:()=>!signal.aborted && active() && !!blockBindingScope &&
           client.blockBindingScope===blockBindingScope && selection.current() &&
           view.editor.readRange(passage.start,passage.end)===passage.wording &&
@@ -131,8 +146,9 @@ export function spatialPublisher(ctx,client,registry,active,notify) {
             },
           });
         },
+        references:referenceInspector(capture,readSaved),
         checkDirect:(target,suppress)=>requireDirectLink(capture,target,suppress),
-        writeDirect(target,suppress,lifetime) {
+        writeDirect(target,suppress,lifetime,retain=false) {
           lifetime.throwIfAborted();
           // A scroll can land between the last animation frame and the
           // Graph reply. Recheck clipping once at this effect boundary.
@@ -141,10 +157,11 @@ export function spatialPublisher(ctx,client,registry,active,notify) {
           requireSource();
           installing = true;
           try {
-            const receipt = writeInkRange(lease,ref,{start:capture.passage.start,end:capture.passage.end},
-              {type:editionProperties.entityReference,value:{...target}},revision,lifetime);
+            const receipt = writeInkRange(lease,ref,capture.passage,
+              {type:editionProperties.entityReference,value:{...target},
+                ...(retain && {meta:reviseQualification({},'UNDECIDED')})},revision,lifetime);
             if (!receipt.changed) throw Error('Link was not installed.');
-            notify('1 passage linked · Save to publish.');
+            notify(retain ? 'Undecided reference retained · Save to publish.' : '1 passage linked · Save to publish.');
           } finally { installing = false; }
         },
       };
@@ -292,8 +309,8 @@ export function startSpatialScry(context,intent,{reader,installation,input,recov
       return borrow(signal,active=>{ settling = active; retireReceiver(); });
     },
   };
-  const {passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect} = source;
-  mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,checkDirect,writeDirect,
+  const {passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,references,checkDirect,writeDirect} = source;
+  mountScryPassagePanel({passage,requireSource,canEdit,liveDemand,adjust,reviewMentions,references,checkDirect,writeDirect,
     place:ui=>placeSpatialPanel(context,source,ui,access)},access);
   return {canClose() {
     if (!signal.aborted) dismiss(false);

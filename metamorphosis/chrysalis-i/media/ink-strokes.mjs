@@ -6,6 +6,9 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — independently mounted view.
  * [Segment](../../ontology/glossary.md#term-segment) — one anchored extent with keyed line fragments.
  */
+import { isNominated } from './entity-qualification.mjs';
+import { editionProperties, readableTypes } from './vocabulary.mjs';
+
 /** Build the standard open underline path in the caller's CSS-pixel space. */
 export function scholarlyStrokePath(x, y, width) {
   return 'M ' + x + ' ' + y + ' h ' + Math.max(2, width);
@@ -15,9 +18,11 @@ export function scholarlyStrokePath(x, y, width) {
  * and an emphasis provider also gets the existing centre-out reveal and revocation.
  * Each drawing visits its own measured fragments and performs no layout reads. */
 export function registerScholarlyUnderline(views, type, stroke, emphasis) {
+  const entity = readableTypes(editionProperties.entityReference).includes(type);
   views.registerStandoffRenderer(type, {
     labelStroke: stroke,
     render(slice, drawing) {
+      if (entity && !isNominated(slice.header)) return;
       // A stand-alone media host can present these intervals without an edition
       // emphasis provider. Each fragment uses the same retained geometry and key.
       if (!emphasis || !drawing.ink) {

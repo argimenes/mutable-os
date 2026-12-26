@@ -7,6 +7,7 @@
  * is a qualified Knowledge address; [Bounded work](../../../ontology/glossary.md#term-bounded-work)
  * includes acquisition before a returned page.
  */
+import { readQualification } from '../../media/entity-qualification.mjs';
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
 import { entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { entityTypes } from '../../extensions/edition-mentions.mjs';
@@ -88,6 +89,9 @@ export function createLiveLinkedTextDemand(lease: Resource, cabinet: string, leg
           work.returnedHeaders += step.rows.length;
           visited += step.visited;
           for (const header of step.rows) {
+            const {nomination} = readQualification(header);
+            if (nomination==='UNDECIDED') continue;
+            if (nomination==='INVALID') { unsupported++; continue; }
             const target = header.document === lease.owner
               ? qualifyLiveEntityTarget(header.value, cabinet, legacyBound) : undefined;
             if (!target) { unsupported++; continue; }

@@ -1427,3 +1427,13 @@ footer {
 .folio-paper ::highlight(folio-review) { background-color: #bde6df; color: #183631; }
 .scry-passage .scry-duplicate { display: inline-flex; align-items: center; gap: 4px; }
 .scry-passage .scry-duplicate input { width: auto; }
+
+/* One explicit passage disclosure. Long target and Property identifiers
+   wrap inside the existing independently scrolling Scry inspector. */
+.scry-references { font-size: 12px; overflow-wrap: anywhere; }
+.scry-references summary { cursor: pointer; padding-block: 4px; font-weight: 600; }
+.scry-references fieldset { margin: 6px 0; border: 1px solid var(--line); min-width: 0; padding: 5px; }
+.scry-references legend { max-width: 100%; font-weight: 600; }
+.scry-references p { margin: 3px 0; }
+.scry-references :is(select,button) { padding: 3px; max-width: 100%; font-size: 12px; }
+.scry-references label { display: block; }

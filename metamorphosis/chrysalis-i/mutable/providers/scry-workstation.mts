@@ -10,6 +10,7 @@ import type { ScryEdgeMotion, ScryPassage, ScrySource } from './scry-source.mts'
 import { assembleScryRanks, canonicalScryQuery, readScryRankPage, sameRankDemand, type CanonicalFilter, type LinkedGroup, type LiveLinkedTextDemand, type ScryRankAssembly } from './scry-link-text.mts';
 import { SavedLinkedDemand, type SavedEvidenceGroup } from './scry-saved-linked-text.mts';
 import type { installScryInputProvider, ScryMode } from './scry-input.mts';
+import { mountReferenceInspector } from './scry-references.mjs';
 import { mountMentionReview } from './scry-reviewed-mentions.mts';
 import { placeScryPanel, type ScryWindowAccess } from './scry-window.mts';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
@@ -27,8 +28,10 @@ interface SpatialSource extends Pick<ScrySource,'passage'|'requireSource'|'liveD
   canEdit(): boolean;
   /** Explain a skip before confirmation without installing anything. */
   checkDirect(target: KnowledgeTarget, suppress: boolean): void;
+  /** One observation or one decision, tied to the publisher's native capture. */
+  readonly references: ReturnType<typeof import('./reference-decisions.mjs').referenceInspector>;
   /** Repeat admission under the exact policy the author confirmed. */
-  writeDirect(target: KnowledgeTarget, suppress: boolean, lifetime: AbortSignal): void;
+  writeDirect(target: KnowledgeTarget, suppress: boolean, lifetime: AbortSignal, retain?: boolean): void;
 }
 
 interface ScryPanelAccess extends Pick<ScryWindowAccess,'signal'|'dismiss'> {
@@ -365,6 +368,12 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
   const inspectActions = el('div', 'scry-actions scry-inspect-actions');
   inspectActions.append(detail, review);
   inspector.append(selectedEntity, inspectActions, detailView, replacementView);
+  const retain = button('Retain undecided',()=>{
+    if (spatial && chosen && !retain.disabled) return linkTarget(chosen,chosenLabel,intent,undefined,undefined,true);
+  });
+  if (spatial) inspector.append(retain);
+  const updateReferences = spatial && mountReferenceInspector(inspector,spatial,access,
+    ()=>({passage,chosen,cabinet,gesture:intent,busy:busy || !!mentions}));
   const comparison = el('div', 'scry-workspace');
   comparison.append(results, inspector);
   const sourceRegion = el('div', 'scry-source-region');
@@ -460,6 +469,9 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
     replace.disabled = busy || loading || !chosen || !preview;
     if (spatial) {
       link.disabled ||= !!exclusion || !spatial.canEdit();
+      retain.hidden = !chosen || !spatial.canEdit();
+      retain.disabled = link.disabled || !!mentions || !!recoveryTarget || !settlement;
+      updateReferences?.();
     } else designate.options[2].disabled = replace.disabled;
     designate.options[1].disabled = link.disabled;
     previous.disabled = loading || !previousCursor;
@@ -912,8 +924,8 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
 
   /** Only an explicit eligible confirmation enters the shared exact referent path. */
   async function linkTarget(target: KnowledgeTarget, label: string, gesture: object, receipt?: typeof recoveryTarget,
-    batch?: { write(target: KnowledgeTarget): void; count: number }) {
-    if (!!batch !== !!mentions || (spatial && !batch && exclusion && !receipt)) return;
+    batch?: { write(target: KnowledgeTarget): void; count: number }, retainUndecided=false) {
+    if ((retainUndecided && (receipt || batch || recoveryTarget)) || !!batch !== !!mentions || (spatial && !batch && exclusion && !receipt)) return;
     const policy = suppress.checked;
     if (busy || signal.aborted) return;
     const captured = passage, observed = settlement;
@@ -928,12 +940,12 @@ export function mountScryPassagePanel(source: ScrySource | SpatialSource, access
           await checkConsentObservation(observed, target);
         },
         write: batch?.write ?? (target => {
-          if ('writeDirect' in source) source.writeDirect(target,policy,signal);
+          if ('writeDirect' in source) source.writeDirect(target,policy,signal,retainUndecided);
           else source.write(target,captured,signal);
         }) });
       if (receipt) recovery.dismissReceipt(receipt);
       if (!signal.aborted) {
-        report(batch ? batch.count + ' mentions linked to ' + label + ' · Save to publish' :
+        report(retainUndecided ? 'Undecided reference retained' : batch ? batch.count + ' mentions linked to ' + label + ' · Save to publish' :
           receipt ? 'Entity created and passage linked' : 'Passage linked to ' + label);
         access.dismiss(true);
       }

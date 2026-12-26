@@ -6,6 +6,7 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted reading or editing presentation.
  * [Segment](../../ontology/glossary.md#term-segment) — identified local mention extent.
  */
+import { isNominated } from '../media/entity-qualification.mjs';
 import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 export const entityTypes = readableTypes(editionProperties.entityReference);
@@ -29,7 +30,7 @@ export function observeMentions(view, changed, cabinet, groups = new Map()) {
   function replaceProperty(id, affected) {
     const old = byHeader.get(id),
       property = lease.semantics.property(id);
-    const key = property && entityTypes.includes(property.type) ? entityReferenceKey(property.value, cabinet) : undefined;
+    const key = property && entityTypes.includes(property.type) && isNominated(property) ? entityReferenceKey(property.value, cabinet) : undefined;
     const next =
       key !== undefined
         ? { entity: key, segments: property.segments.map((s) => s.id) }

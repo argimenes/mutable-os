@@ -7,6 +7,7 @@
  * [Standoff Property](../../../ontology/glossary.md#concept-standoff-property) — meaning anchored to a text extent.
  * [Logical character](../../../ontology/domain-foundations.md#cell-and-character-positions) — The unit of ordinary annotation placement.
  */
+import { readQualification } from '../../media/entity-qualification.mjs';
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
 import { readCharacterStandoff, type JsonValue, type Ref, type StandoffAnchor } from '@metamorphosis/chrysalis-i1';
 import { types } from '@metamorphosis/chrysalis-i1/foundation';
@@ -191,7 +192,11 @@ export function mountFlintInkAuthoring(toolbar: HTMLElement, tabs: FlintTabs, li
       .map(({header}) => [String(header.id), header]));
     const marks = doc.createElement('select');
     if (!headers.size) return;
-    for (const [id, header] of headers) marks.add(new Option(markLabels.get(header.type) + ' ' + id, id));
+    for (const [id, header] of headers) {
+      const state = header.type===editionProperties.entityReference ? readQualification(header) : undefined;
+      const label = state ? ' · '+state.nomination+' · '+(state.certainty ?? 'unassessed') : '';
+      marks.add(new Option(markLabels.get(header.type) + ' ' + id + label, id));
+    }
     if (selectedMarkId && headers.has(selectedMarkId)) marks.value = selectedMarkId;
     labelField(body, 'Existing range mark', marks);
     appendActionButton(body, 'Remove range mark', () => run(() => {

@@ -7,6 +7,7 @@
  * [Binding](../../ontology/glossary.md#term-binding) — Verified filename and generation of a saved Document.
  * [Text gap](../../ontology/glossary.md#term-text-gap) — Zero-based scalar gap in one saved Text Block.
  */
+import { readQualification } from '../media/entity-qualification.mjs';
 import { parseFile } from '../application/profile.mts';
 import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 import { qualifyEntityReference, isLocalEntityGuid } from '../media/knowledge-reference.mjs';
@@ -33,10 +34,17 @@ export function projectAdmittedStandoff(file, cabinet, textLengths = new Map(), 
   const blocks = new Map(file.blocks.map(block => [block.id, block]));
   const sourceIds = new Set();
   let rangeOmissions = 0;
+  // Invalid explicit Entity judgements withheld from ordinary membership
+  // in this one generation, excluding valid undecided Properties.
+  let invalidQualifications = 0;
   const rows = file.standoff.map((property, order) => {
     if (sourceIds.has(property.id)) throw Error('Duplicate saved Standoff identity');
     sourceIds.add(property.id);
-    const isEntityReference = entityTypes.has(property.type);
+    // These two index columns drive ordinary discovery before paging.
+    // The original wire image still serves every authored intersection.
+    const nomination = entityTypes.has(property.type) && readQualification(property).nomination;
+    if (nomination==='INVALID') invalidQualifications++;
+    const isEntityReference = nomination==='NOMINATED';
     const target = isEntityReference && qualifyEntityReference(property.value, cabinet);
     for (const { block, anchor } of property.segments) {
       if (!textLengths.has(block)) {
@@ -68,7 +76,11 @@ export function projectAdmittedStandoff(file, cabinet, textLengths = new Map(), 
     };
   });
   const title = blocks.get(file.root)?.data?.title;
-  return { document: file.owner, title: typeof title === 'string' ? title : null, rangeOmissions, rows };
+  return {
+    document:file.owner, title:typeof title==='string' ? title : null,
+    rangeOmissions:rangeOmissions+invalidQualifications, rows,
+    ...(invalidQualifications && {invalidQualifications}),
+  };
 }
 
 /** Connect the existing native inventory to the saved mark index. A forced or

@@ -9,6 +9,7 @@
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — ordinary directory with a verified system marker.
  * [Lease](../../ontology/glossary.md#term-lease) — one client's revocable access to a resident writer.
  */
+import { isNominated } from '../media/entity-qualification.mjs';
 import { applicationRegistry } from '@metamorphosis/chrysalis-i1/application';
 import type { ApplicationSession, Resource } from '@metamorphosis/chrysalis-i1/application';
 import { documentAssetReferences } from '@metamorphosis/chrysalis-i1/media';
@@ -529,22 +530,26 @@ export function createResourceService(
       if (check) return { status: 'current', observation, coverage: 'complete', references: [] };
 
       // SDK enumeration is demand-only. A cursor is an offset in the concatenated
-      // registered Entity types in their SDK order, at this exact owner revision.
+      // physical header runs at this revision. As for saved membership,
+      // advance even over an empty batch. No alternative becomes a rank
+      // candidate or consumes a visible result position.
       const offset = position?.kind === 'live' ? position.offset : 0;
       if (!Number.isSafeInteger(offset) || offset < 0) return { status: 'stale' };
       const references: { property: string; value: unknown }[] = [];
-      let skip = offset, more = false;
+      let skip = offset, visited = 0, more = false;
       for (const type of entityTypes) {
         const headers = lease.semantics.headers(type);
-        for (const header of headers.slice(skip, skip + 101 - references.length)) {
-          if (references.length === 100) { more = true; break; }
+        for (const header of headers.slice(skip, skip + 101 - visited)) {
+          if (visited === 100) { more = true; break; }
+          visited++;
+          if (!isNominated(header)) continue;
           const property = lease.semantics.authoredId(header.id);
           if (property !== undefined) references.push({ property, value: structuredClone(header.value) });
         }
         if (more) break;
         skip = Math.max(0, skip - headers.length);
       }
-      const next = more ? { ...observation, offset: offset + references.length } : undefined;
+      const next = more ? { ...observation, offset: offset + visited } : undefined;
       return { status: 'current', observation, coverage: 'complete', references, next };
     };
 

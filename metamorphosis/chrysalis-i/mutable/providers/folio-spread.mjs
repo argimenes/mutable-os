@@ -3,7 +3,9 @@
  * Glossary. [Frame](../../../ontology/glossary.md#term-layout-frame) is a
  * whole or sliced placement. [Scalar gaps](../../../ontology/glossary.md#term-text-gap)
  * are zero based, half-open and local to the current native TextBlock. */
+import { isNominated } from '../../media/entity-qualification.mjs';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
+import { entityTypes } from '../../extensions/edition-mentions.mjs';
 import { displayCuts } from '../../extensions/folio-cuts.mjs';
 import { arrangeReading, paintReadingMarks, isReadingMark } from './folio-layout.mjs';
 import { action, el } from '../ui.mjs';
@@ -408,7 +410,12 @@ export function mountFolioSpread(container,reading,link) {
         const text = editor ? editor.readRange(origin,end) : reading.text(block);
         const styles = editor ? (origin<end ? editor.intersect(origin,end) : [])
           : reading.styles?.get(block) ?? [];
-        const marks = styles.filter(m=>isReadingMark(m.type));
+        const marks = styles.filter(mark=>{
+          if (!isReadingMark(mark.type)) return false;
+          if (!editor || !entityTypes.includes(mark.type)) return true;
+          const header = lease.semantics.segment(mark.segment)?.header;
+          return !!header && isNominated(header);
+        });
         const signature = marks.map(m=>[m.type,Math.max(0,m.start-origin),Math.min(end,m.end)-origin].join('/')).join(',');
         const old = painted.get(node);
         if (!old || text!==old.text || signature!==old.signature) paintReadingMarks(node,text,origin,marks);
@@ -426,9 +433,12 @@ export function mountFolioSpread(container,reading,link) {
     const stop = editor.subscribe(delta=>{
       if (signal.aborted) return;
       const textChanged = !!(delta.splice || delta.splices?.length);
-      if (!textChanged && !delta.properties.some(c=>isReadingMark((c.after ?? c.before).type))) return;
+      // Header-only qualification changes can leave every placement intact.
+      // Visit only mounted slices of this Block and reuse unchanged runs.
+      const headersChanged = !!delta.headers?.length;
+      if (!textChanged && !headersChanged && !delta.properties.some(c=>isReadingMark((c.after ?? c.before).type))) return;
       clearSelection();
-      refresh(textChanged,textChanged ? undefined : delta.properties);
+      refresh(textChanged,textChanged || headersChanged ? undefined : delta.properties);
     });
     signal.addEventListener('abort',stop,{once:true});
   }
