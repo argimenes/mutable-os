@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Document-Instantiation-II-Approval-and-Folio-C-Handback" protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra" phase="acceptance-consolidation-and-design-handback">
+  <semanticate:title>Document Instantiation II — Approval, Flint Correction, Consolidation and Folio C Handback</semanticate:title>
+  <semanticate:authority>The Human Architect approved the independently assessed consolidation proposal, required Git cleanup, and explicitly approved removal of Flint's New Window command. The Human Architect subsequently clarified that the Semantication should concern the actual approval and work, with positive and negative definitions clarifying New Window, rather than a separate Five Whats programme. This is the concise governing operational commission, superseding the proposed separate methodological addendum and condensing Document-Instantiation-II-Consolidation. If any authorised step is already completed, recognise its actual revision and evidence; do not re-execute it. No additional construction programme is authorised.</semanticate:authority>
+  <semanticate:baseline role="accepted-integration" revision="7fb3a735e26c987ca3e74fd6414778ca98600229"/>
+  <semanticate:baseline role="II-tested-executable" revision="667be9011317f2e5b6419acb5a7596809132a377"/>
+  <semanticate:baseline role="II-evidence" revision="50bc3a2cf90a2d264c6e81f941e867558f706f87"/>
+  <semanticate:baseline role="II-published-review" revision="bd22cccf294fb485ed98641c331a46cbf2fb86d8"/>
+  <semanticate:baseline role="Folio-C-original-review" revision="49d9d6d7b3c4566022eb32aabac62093b7f5c28c"/>
+  <semanticate:baseline role="Algorithmica-balance-review" revision="c3aa4373976b6f21f9af5a482dd18b87428f93d8"/>
+
+  <semanticate:mandate id="Approve-Instantiation-II" title="Human Approval III">
+    Record Human Approval III and close IMP-I-027 within its published qualified scope. The Architectural Assistant independently reviewed the source, documentary qualification and evidence and verified that the tested executable and published review have no intervening runtime-file changes. Preserve the exact tested revision, all 14 focused checks, Chrome evidence and qualification limits. No repeated runtime qualification. Independent Opens retain independent Document Editors, histories and checkpoints; the last successful managed Save wins under the sole-human-author policy within one prepared Cabinet resolver. Conditional external-change and uncertainty safeguards remain. Accept conservative withholding of ambiguous/retired Echo participation within its witnessed scope, without universalising the receiver-client policy. DW-071 remains deferred.
+    Correct the remaining active prose that might imply a writer unique to a logical Document rather than to a working instance; distinguish historical AS-IS accounts from current qualified behaviour. Retain the original evidence for the removal correction described below. Do not claim product-source equality after that intentional change.
+  </semanticate:mandate>
+
+  <semanticate:section id="Window-Semantics" title="Positive and negative definition of Window creation">
+    <semanticate:record id="Positive">A Window is a presentation container with its own identity and lifetime under its actual host's contract. It is not the Document, working instance, Document Editor or an authorial operation. Application instantiation, Document creation, opening, cloning, transclusion and view participation are independently specified intentions. None is inherently entailed by Window creation. Explicitly admitted composition remains permissible.</semanticate:record>
+    <semanticate:record id="Definition"><![CDATA[
+      CreateWindow(presentation):
+        establish admitted presentation container and lifetime
+        no implicit Application instantiation
+        no implicit new Document or independent Open
+        no implicit join of an existing Document Editor
+        no implicit Clone, Lineage, Transclusion or Synchronisation
+        no implicit new authorial authority
+        no mutation of unrelated authored state, history, bindings or files
+
+      If an explicit composite operation requests other effects:
+        admit each under its own applicable contract
+        // no effect is inferred from Window creation alone
+    ]]></semanticate:record>
+    <semanticate:record id="Clarification">The Human Architect did not request a new Window-creation or blank-Document workflow. Existing Flint Split View already serves the demonstrated need to present the same editing state in multiple panes. An available architectural capability is not, by itself, a reason to expose a user-facing command. These positive and negative distinctions clarify the authorised correction; they do not introduce model-wide constraints, a universal Window API, or a requirement to implement suppositional operations.</semanticate:record>
+  </semanticate:section>
+
+  <semanticate:mandate id="Remove-Flint-New-Window" title="One bounded presentation correction">
+    Remove Flint's visible New Window command (at the review pin mutable/providers/flint.mts, occurrence.duplicate, launching another Flint instance with the selected existing client) and its dedicated user-facing registration/wiring where exclusively owned by that command. Update Flint Semantex and applicable current descriptions. Do not rename it, replace it with another shared-editor launch command, leave the obsolete action available through a shortcut, or make it create a blank Document. Preserve ordinary independent Open, existing Split View, legitimate additional presentations and explicit Echo participation, including shared underlying capabilities used by genuine callers. Do not redesign the editor, resolver, routes or host merely to remove a control. Use one proportionate focused presentation check confirming removal and preservation of ordinary Open and Split View, plus normal applicable type/build and structural validation. Preserve the original additional-view acquisition witness at its tested pin. No separate whole-window launch qualification, repeated 14-check suite, or historical suite rerun. If already corrected and witnessed, use the existing evidence.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Bank-Semantic-Decisions" title="Documentary consolidation only">
+    Record the distinctions in their existing canonical ontology and shared Algorithmica homes, not a new implementation programme.
+    <semanticate:record id="Semantic-Discriminators"><![CDATA[
+      NewDocument(initial content): new authored identity
+      IndependentOpen(saved image): same logical identity, fresh working instance
+      View(actual instance, aspect): project an aspect, no intrinsic authority
+      Transclude(source, receiver): explicit eligible source participation
+      Clone(source): new authored identity, independent reproduced graph,
+                    historical Lineage, no implicit live participation
+
+      Lineage: origin relationship, NOT synchronisation or existence dependency
+      Synchronisation: scoped eligible change propagation,
+                       NOT lineage or unrestricted authorial authority
+
+      ClonalIndependence:
+        mutation or deletion of progenitor does not mutate/delete descendant
+        mutation or deletion of descendant does not mutate/delete progenitor
+        lineage may identify a historical progenitor that is no longer resolvable
+    ]]></semanticate:record>
+    For Documents or Block Graphs, describe new independent authored boundaries with internal relationship rebasing; canonical Entity identity references remain distinct from owned content. Record the historical relation (clonedFromDocumentId is an illustrative representation, not a new required persisted field). No cloned-source dependency, audit trail, tombstone requirement, universal synchronisation service, new schema or cloning code. External Echoes in future cloning remain deferred. Incorporate the previously approved Policy Before Constraint and Algorithmica Balance Gate governance changes, preserving both AIs' normative-assumptions and balance reports. Use the enhanced Five Whats judiciously, including what a concept is not, what its operations do not imply and what they must not affect; this is a way to clarify this work, not a separate methodology commission or new gate. Do not retrospectively rewrite all Semanticon.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Consolidate-and-Git-Cleanup" title="Publish and clean up safely">
+    Check current actual refs, source state, ancestry, dirty worktrees and any already completed work. Publish the accepted and corrected slice and documentary consolidation into semantica-chrysalis; keep main unchanged. Record the exact accepted/tested pins, separately witnessed removal revision, and final integration. Consolidate the approved governance material without silently adopting pending Folio C construction.
+    <![CDATA[
+      After publication and verification:
+        inventory local/remote refs, worktrees and unique material
+        retire a completed review ref or redundant clean worktree only if
+          its exact history/evidence remains durably reachable,
+          no unique work or pending review is lost,
+          no active specimen or checkout depends on it,
+          and its current ref has not changed
+        otherwise preserve it and report why
+      verify published integration and unchanged main
+    ]]>
+    Preserve the original Folio C pending review, unique original design and governance evidence, draft/diagnostic material, active specimens and human work. No force deletion, history rewrite, blanket git clean or forced remote update. A documentary sibling is not fully retired just because some text was copied. Preserve unmerged unique history rather than force a cleanup. Return a before/after Git manifest with exact retired and preserved refs/worktrees and reasons. No repeat cleanup already performed.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Folio-C-Handback" title="Resume the next piece of useful work">
+    Return the amended Spatial Scry and Entity linking design for Human Approval II from the compatible consolidated base. Reconcile the pending A1–A4, using actual Document Editor history and exact instance/frame/revision (not Workspace replay or implicit Flint sharing), independent investigation versus authoring admission, reviewed exact member selection/count, keyboard confirmation and off-page preview retaining the original. Overlap is not a native conflict. Default “Do not duplicate Links” skips the same qualified Entity and whole identical extent; an intentional override permits duplicates subject to ordinary native validity. This is authoring policy, not a data-model uniqueness constraint. A reviewed selection cannot silently change merely because its count remains equal. Use one native action and explicit manual Save; an independent subsequent Open witnesses persisted identities, not unsaved propagation. Spatial Scry Entity creation must be recovered before this work is declared complete. Using the existing specimen if useful, propose the smallest first construction slice and proportionate qualification. No new PDF import or repeated Fidelity qualification. Preserve later sequencing: live Entity inventory/navigation/focus/Highlight; distribution/gallery/Spotlight/Threads; then Gloss after its separate definition ownership/lifetime decision. Wait for Human Approval II before Folio C runtime construction.
+  </semanticate:mandate>
+
+  <semanticate:reservation id="Boundaries">The authorised executable change is the bounded Flint command removal only. No multi-author machinery, cloning implementation, lineage schema, new synchronisation infrastructure, broad refactor, methodology project, unrelated inspection or new product qualification. No change to main, loss of unique Git evidence or premature Folio C construction. The sole-human-author and prior authority/persistence boundaries remain. Report any consequential new normative assumption instead of silently adding it.</semanticate:reservation>
+  <semanticate:reply-contract>Return one concise reciprocal Semanticate with Human Approval III and IMP-I-027 closure; exact historical and corrected executable pins and focused evidence; canonical semantic and governance refinements; published integration and unchanged main; Git cleanup manifest; amended Folio C design link for Human Approval II; and concise normative-assumptions and Algorithmica balance assessments including consequential exclusions, non-implications and non-effects. Report blockers and unqualified scope honestly. Do not repeat completed prior work, open a separate Five Whats investigation, or begin Folio C construction without approval.</semanticate:reply-contract>
+</semanticate:commission>
