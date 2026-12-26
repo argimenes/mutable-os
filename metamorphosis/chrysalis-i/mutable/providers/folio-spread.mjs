@@ -148,6 +148,10 @@ export function mountFolioSpread(container,reading,link) {
   spread.append(original.root,copy.root);
   let coverage = inspectFrameCoverage(tree,book);
   let pageLife;
+  // Monotonic count of Reconstruction mounts in this Spread lifetime,
+  // including remounts of the same ordinal. Scroll and zoom do not mount.
+  let generation=0;
+  let paper;
   let linked = false;
   let folded = false;
   // A single PDF loading task and render belong to this Leaf generation.
@@ -281,8 +285,12 @@ export function mountFolioSpread(container,reading,link) {
     .some(entry=>entry.key===annotate && entry.status==='available');
   if (reading.spatial) {
     highlight=installHighlight(reading,copy.bar,readSelection,canEdit);
-    closeReferences=installReferences(reading,{spread,bar:copy.bar,sheet,canEdit,
-      pieces:referencePieces,preview:previewReferences,reveal:revealReference},life.signal);
+    paper={spread,bar:copy.bar,sheet,desk:copy.desk,canEdit,
+      pages:()=>book.pages,number:()=>copy.number,
+      go:number=>{if (number!==copy.number) turn(copy,number-copy.number);},
+      generation:()=>({signal:pageLife.signal,number:generation}),bind:bindIntersection,
+      pieces:referencePieces,preview:previewReferences,reveal:revealReference};
+    closeReferences=installReferences(reading,paper,life.signal);
     copy.bar.append(scry);
     // Keep the native DOM selection through pointer focus transfer.
     scry.addEventListener('mousedown',event=>event.preventDefault());
@@ -293,7 +301,7 @@ export function mountFolioSpread(container,reading,link) {
   // for this composition and discard it if topology is replaced.
   let pages;
   /** Return one entry per positive physical intersection, in cut order. */
-  function referencePieces({block,anchor}) {
+  function referencePieces({block,anchor},cache) {
     const placement=book.placements.get(block);
     if (!placement || coverage.attention || anchor.kind!=='range') return [];
     if (!pages) {
@@ -301,14 +309,32 @@ export function mountFolioSpread(container,reading,link) {
       book.pages.forEach((page,i)=>page.frames.forEach(frame=>pages.set(frame.id,i+1)));
     }
     const {frames,preferences}=placement;
-    const cuts=preferences.length?displayCuts(reading.text(block),preferences):
-      [0,lease.editor({owner:book.owner,id:block}).length];
+    const cuts=cache?.get(block)??(preferences.length?displayCuts(reading.text(block),preferences):
+      [0,lease.editor({owner:book.owner,id:block}).length]);
+    cache?.set(block,cuts);
     const pieces=[];
     frames.forEach((frame,i)=>{
       const start=Math.max(anchor.start,cuts[i]),end=Math.min(anchor.end,cuts[i+1]);
       if (start<end && pages.has(frame.id)) pieces.push({block,frame:frame.id,page:pages.get(frame.id),start,end});
     });
     return pieces;
+  }
+  /** Bind a demanded native part to this exact current slice. The cheap
+   * mounted check never reads native text on scroll. Reuse the same scalar
+   * mapping and generation checks as selection and exact Reveal. */
+  function bindIntersection(piece,node) {
+    if (piece.page!==copy.number || coverage.attention) return;
+    const view=node && painted.get(node);
+    if (!view || view.block!==piece.block || piece.start<view.origin || piece.end>view.end ||
+        piece.start!==Math.max(view.origin,piece.anchor.start) || piece.end!==Math.min(view.end,piece.anchor.end)) return;
+    const signal=pageLife.signal;
+    const mounted=()=>!signal.aborted && node.isConnected && painted.get(node)===view &&
+      node.dataset.frame===piece.frame && node.dataset.passage===piece.block;
+    return {node,mounted,range() {
+      if (!mounted()) return;
+      const range=mountedRange(node,view,piece);
+      if (range && range.toString()===view.editor.readRange(piece.start,piece.end)) return range;
+    }};
   }
   /** Lend only current visible ranges for passive focus. No geometry reads. */
   function previewReferences(parts) {
@@ -536,6 +562,7 @@ export function mountFolioSpread(container,reading,link) {
   function paintReading() {
     clearPreview?.();
     pageLife?.abort();
+    generation++;
     pageLife = new AbortController();
     const {signal} = pageLife;
     copy.update(count);
@@ -591,6 +618,7 @@ export function mountFolioSpread(container,reading,link) {
     for (const [block,nodes] of visible) bindPassages(block,nodes,signal);
     if (!page.frames.length) sheet.append(el('p','','No reconstructed content on this page.'));
     scaleReading();
+    paper?.onPage?.();
   }
   function reconcileStructure() {
     closeReferences?.();

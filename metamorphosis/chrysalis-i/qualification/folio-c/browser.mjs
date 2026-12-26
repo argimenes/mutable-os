@@ -49,6 +49,7 @@ if (probability) {
     segments:[{...legacy.segments[0],id:'absent-part'}]});
   initial = JSON.stringify(image);
 }
+const distribution=process.argv.includes('--distribution');
 const references=process.argv.includes('--references');
 const marco=randomUUID();
 function fixtureReference(value,intervals,meta={}) {
@@ -62,8 +63,13 @@ const multiple=fixtureReference(marco,[[9,14],[57,62]]);
 const blue={...fixtureReference('#73b7dd',[[0,8]]),type:'ink/range-background@1'};
 const historical={...fixtureReference(true,[[0,8]]),type:'ink/legacy-source-highlight@1'};
 const emphasis={...fixtureReference(true,[[0,8]]),type:'core/italic@1'};
-if (references) {
-  image.standoff.push(blue,historical,emphasis);
+const point=fixtureReference(randomUUID(),[[0,1]]);
+if (distribution || references) {
+  if (distribution) {
+    point.segments[0].anchor={kind:'point',at:1,affinity:'after'};
+    multiple.segments[1].anchor={kind:'range',start:19,end:26};
+    image.standoff.push(point);
+  } else image.standoff.push(blue,historical,emphasis);
   image.schema=2;
   image.standoff.push(legacy,later,alternate,split,multiple);
   image.standoff.forEach((p,order)=>{
@@ -697,6 +703,184 @@ async function exerciseFolio(page,url) {
       unavailableUndo:split,restored:later,highlight:mark,saved:proof.token,writes,graphWrites:0,
       earlierFlintInk:before,wording,preview,restoredBackground:blue,legacyHighlight:historical,earlierBackgrounds:1,freshBackgrounds:fresh};
   }
+  /** Drive real controls and measure native DOM Range requests only during
+   * this journey. The product carries no measurement counters or test port. */
+  async function exerciseDistribution() {
+    const drawer=app.locator('.folio-references');
+    const controls=drawer.locator('.folio-distribution');
+    const choices=controls.locator('.folio-pages button');
+    const target=id=>drawer.locator('.folio-targets button').filter({hasText:id});
+    const desk=app.locator('[aria-label="Reconstruction page"]');
+    const zoom=app.getByLabel('Reconstruction zoom');
+    const paths=app.locator('.folio-threads path');
+    const original=app.locator('[aria-label="Original"] .folio-bar span');
+    const ink=page.locator('article.folio:visible [stroke*="ink-entity"]');
+    await ink.first().waitFor({state:'attached'});
+    const before=await ink.count();
+    const settle=()=>page.evaluate(()=>new Promise(resolve=>{
+      let n=5;
+      function frame(){if (--n) requestAnimationFrame(frame);else resolve();}
+      requestAnimationFrame(frame);
+    }));
+    const reads=()=>page.evaluate(()=>window.fragmentReads.length);
+    await command('References').click();
+    await target(marco).filter({hasText:'Marco Landucci'}).waitFor();
+    await target(missing).filter({hasText:'Entity unavailable'}).waitFor();
+    assert.equal(await controls.locator('[aria-pressed=false]').count(),6);
+    const ordinary=await target(marco).innerText();
+    assert.ok(ordinary.includes('1 Mention · 1 undecided'));
+    await target(missing).click();
+    await command('Spine').click();
+    const splitPages=await choices.allTextContents();
+    assert.deepEqual(splitPages,['Page 1 · 1 Mention','Page 2 · 1 Mention']);
+    assert.match(await controls.innerText(),/1 nominated in Document/);
+    await target(point.value).click();
+    assert.match(await controls.innerText(),/Incomplete placement/);
+    assert.ok((await choices.allTextContents()).every(label=>label.includes('unknown')));
+    await target(marco).click();
+    const multiPages=await choices.allTextContents();
+    assert.deepEqual(multiPages,['Page 1 · 1 Mention','Page 2 · 0 Mentions']);
+    await command('Minimap').click();
+    assert.equal(await controls.locator('.folio-diagram .mentioned').count(),1);
+    await command('Gallery').click();
+    assert.equal(await controls.locator('.Gallery .folio-diagram').count(),2);
+    await command('With mentions').click();
+    assert.equal(await choices.count(),1);
+    await drawer.getByLabel('Reference part').selectOption('1');
+    await command('Reveal · p. 1').click();
+    await drawer.getByText('Showing page 1').waitFor();
+    const part=await page.evaluate(()=>[...CSS.highlights.get('folio-focus')].map(r=>r.toString()));
+    assert.deepEqual(part,['colours']);
+    await command('Next Reconstruction page').click();
+    await command('Spotlight').click();
+    assert.ok(await frame.evaluate(n=>n.classList.contains('folio-dim')));
+    await selectContinuation();
+    assert.equal(await page.evaluate(()=>document.getSelection().toString()),'Landucci');
+    await command('Spotlight').click();
+    await target(intended).click();
+    await choices.nth(0).click();
+    assert.equal(await original.innerText(),'1 / 2');
+    await command('Gallery').click();
+    await settle();
+    await page.evaluate(()=>{
+      const read=Range.prototype.getClientRects;
+      window.fragmentReads=[];
+      Range.prototype.getClientRects=function(){
+        const result=read.call(this);
+        const node=this.startContainer.parentElement?.closest('[data-passage]');
+        if (node) window.fragmentReads.push({frame:node.dataset.frame,wording:this.toString(),
+          fragments:[...result].map(r=>[r.left,r.top,r.right,r.bottom])});
+        return result;
+      };
+    });
+    await zoom.selectOption('125');
+    await settle();
+    assert.equal(await reads(),0);
+    const locations=[];
+    async function observeConnection(expected) {
+      await target(intended).scrollIntoViewIfNeeded();
+      await paths.first().waitFor({state:'attached'});
+      await settle();
+      assert.equal(await paths.count(),1);
+      const proof=await paths.first().evaluate(path=>{
+        const stage=path.closest('.folio-spread');
+        const bounds=stage.getBoundingClientRect();
+        const frame=stage.querySelector('[data-frame]');
+        const row=stage.querySelector('.folio-targets [aria-pressed=true]');
+        const edge=path.getPointAtLength(0),tip=path.getPointAtLength(path.getTotalLength());
+        const box=row.getBoundingClientRect();
+        const hit=window.fragmentReads.at(-1);
+        const end=[tip.x+bounds.left,tip.y+bounds.top];
+        return {...path.dataset,actualFrame:frame.dataset.frame,block:frame.dataset.passage,
+          actualOwner:stage.dataset.owner,target:row.textContent,edge:[edge.x,edge.y],tip:[tip.x,tip.y],
+          rowAtEdge:Math.abs(edge.x+bounds.left-box.left)<1 && edge.y+bounds.top>=box.top && edge.y+bounds.top<=box.bottom,
+          rangeAtTip:hit.fragments.some(([left,top,right,bottom])=>right>left && bottom>top &&
+            Math.abs(end[0]-right)<1 && end[1]>=top && end[1]<=bottom),hit};
+      });
+      assert.equal(proof.owner,image.owner);
+      assert.equal(proof.actualOwner,image.owner);
+      assert.equal(proof.property,expected.id);
+      assert.equal(proof.block,block.id);
+      assert.equal(proof.frame,proof.actualFrame);
+      assert.equal(proof.frame,proof.hit.frame);
+      assert.equal(proof.hit.wording,'Landucci');
+      assert.equal(Number(proof.start),expected.segments[0].anchor.start);
+      assert.equal(Number(proof.end),expected.segments[0].anchor.end);
+      assert.ok(proof.target.includes(intended));
+      assert.ok(proof.rowAtEdge && proof.rangeAtTip,JSON.stringify(proof));
+      locations.push(proof);
+    }
+    await command('Threads').click();
+    await observeConnection(legacy);
+    await command('Next Reconstruction page').click();
+    await observeConnection(later);
+    assert.notEqual(locations[0].generation,locations[1].generation);
+    const prior=await reads();
+    assert.equal(prior,2,'one measured interval for each mount');
+    await zoom.selectOption('200');
+    await settle();
+    assert.ok(await reads()>prior);
+    const measured=await reads();
+    assert.equal(measured,prior+1,'one invalidated interval after zoom');
+    const curve=await paths.first().getAttribute('d');
+    await desk.evaluate(node=>node.scrollBy(0,24));
+    await settle();
+    assert.notEqual(await paths.first().getAttribute('d'),curve);
+    assert.equal(await reads(),measured);
+    await desk.evaluate(node=>node.scrollTop=node.scrollHeight);
+    await settle();
+    assert.equal(await paths.count(),0);
+    await desk.evaluate(node=>node.scrollTop=0);
+    await settle();
+    assert.equal(await paths.count(),1);
+    assert.equal(await reads(),measured);
+    await drawer.getByLabel('Filter entities').fill('Marco');
+    await settle();
+    assert.equal(await paths.count(),0);
+    await drawer.getByLabel('Filter entities').fill('');
+    await target(intended).click();
+    await command('Threads').click();
+    await paths.first().waitFor({state:'attached'});
+    await command('Threads').click();
+    const off=await reads();
+    await desk.evaluate(node=>node.scrollBy(0,30));
+    await zoom.selectOption('100');
+    await settle();
+    assert.equal(await reads(),off);
+    assert.equal(await app.locator('.folio-threads').count(),0);
+    assert.ok(await command('Undo').isDisabled());
+    assert.equal(await original.innerText(),'1 / 2');
+    assert.equal(await fs.readFile(filename,'utf8'),initial);
+    await target(marco).click();
+    await command('Spine').click();
+    await invoke();
+    const inspection=panel.locator('.scry-references').filter({hasText:'Inspect references'});
+    await inspection.locator('summary').click();
+    await inspection.locator('[data-property="'+alternate.id+'"]').getByRole('button',{name:'Nominate',exact:true}).click();
+    await panel.waitFor({state:'detached'});
+    await controls.getByText(/2 nominated in Document/).waitFor();
+    const nominated=await choices.allTextContents();
+    assert.deepEqual(nominated,splitPages);
+    await command('Undo').click();
+    await controls.getByText(/1 nominated in Document/).waitFor();
+    assert.deepEqual(await choices.allTextContents(),multiPages);
+    await command('Close').click();
+    assert.ok(await command('Undo').isDisabled());
+    // This journey opens no second Flint tab. Inspect the same still
+    // mounted original behind Folio without sending a click through it.
+    assert.equal(await tabs.count(),1);
+    await flow.waitFor();
+    assert.equal(await flow.textContent(),originalFlint);
+    assert.equal(await ink.count(),before);
+    assert.equal(await fs.readFile(filename,'utf8'),initial);
+    assert.deepEqual(writes,[]);
+    assert.ok(!graph.includes('knowledge-write'));
+    assert.deepEqual(errors,[]);
+    return {ordinary,split:split.id,splitPages,multiPages,part,nominated,undone:multiPages,
+      point:'incomplete, neither page claimed zero',locations,rangeReads:{off:0,beforeZoom:prior,
+        afterZoom:measured,additionalOnScroll:0,additionalAfterDisable:0},
+      originalPage:1,history:'empty before nomination and after Undo',earlierFlint:before,writes,graphWrites:0};
+  }
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.locator('#notice').filter({hasText:'Cabinet open'}).waitFor();
   await page.locator('.tree button').filter({hasText:key}).click();
@@ -706,6 +890,7 @@ async function exerciseFolio(page,url) {
   await page.locator('#launcher button').filter({hasText:'Folio'}).click();
   await command('Open Folio Document').click();
   await command(key).click();
+  if (distribution) return exerciseDistribution();
   if (references) return exerciseReferences();
   await command('Next Reconstruction page').click();
   await invoke();
@@ -837,7 +1022,7 @@ try {
     browser = await chromium.launch({ channel: 'chrome' });
     const page = await browser.newPage({ viewport: { width: 1510, height: 990 } });
     page.setDefaultTimeout(7000);
-    if (probability || references) page.on('pageerror',error=>console.error(error.message));
+    if (probability || references || distribution) page.on('pageerror',error=>console.error(error.message));
     console.log(JSON.stringify({ chrome: browser.version(), ...await exerciseFolio(page, url) }, null, 2));
   }
 } finally {

@@ -71,10 +71,14 @@ export function observeMentions(view, changed, cabinet, groups = new Map(), clas
         ids.add(lease.semantics.segment(change.after.segment)?.header.id);
       if (change.kind === 'retired') ids.add(segmentHeader.get(change.before.segment));
     }
-    if (!ids.size) return;
-    const affected = new Set();
-    for (const id of ids) if (Number.isInteger(id)) replaceProperty(id, affected);
-    if (affected.size) changed([...affected]);
+    if (ids.size) {
+      const affected = new Set();
+      for (const id of ids) if (Number.isInteger(id)) replaceProperty(id, affected);
+      if (affected.size) changed([...affected]);
+    }
+    // Demand may lose a cut even when membership survives. Deliver only
+    // after retiring removed handles from this same installed revision.
+    view.onPlacementDelta?.(delta);
   }
 
   /** Subscribe to a mounted surface's Text Block through the edition lease.

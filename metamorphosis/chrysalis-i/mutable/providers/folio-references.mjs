@@ -4,6 +4,7 @@
  * once per target. [Segment](../../../ontology/glossary.md#term-segment)
  * uses half-open [scalar gaps](../../../ontology/glossary.md#term-text-gap)
  * from its own Block start, independently of page and zoom. */
+import { installDistribution } from './folio-distribution.mjs';
 import { walkOwnedEditionBlocks } from '@metamorphosis/chrysalis-i1/edition';
 import { entityReferenceKey,entityReferenceFromKey } from '../../media/knowledge-reference.mjs';
 import { readQualification } from '../../media/entity-qualification.mjs';
@@ -80,7 +81,10 @@ function mountInventory(session,initial) {
     }
     return {text,parents};
   }
-  const groups=demandReferences({lease,readLogicalTextTree},patch,cabinet,signal);
+  let distribution;
+  const groups=demandReferences({lease,readLogicalTextTree,
+    onPlacementDelta:delta=>distribution?.changed(delta)},patch,cabinet,signal);
+  distribution=installDistribution(session,groups);
   // Each row holds one qualified key, display label and distinct counts.
   // The pending Map replaces earlier name requests for the same target.
   const rows=new Map(),pending=new Map(),byButton=new WeakMap();
@@ -91,7 +95,7 @@ function mountInventory(session,initial) {
   const name=action('Name ↑',()=>sortBy('name')),mentions=action('Mentions',()=>sortBy('count'));
   const clear=action('Clear focus',()=>focus());
   drawer.replaceChildren(el('h3','','References'),action('Close',close),search,mode,name,mentions,
-    clear,el('small','','Live Document · Mentions count nominated Properties'),status,detail,list);
+    clear,el('small','','Live Document · Mentions count nominated Properties'),status,distribution.controls,list,detail);
   detail.setAttribute('aria-live','polite');
   let sort='name',direction=1,visible=0,resolving=false;
   // Chosen key and Property handle survive page turns. A separate intent
@@ -102,6 +106,7 @@ function mountInventory(session,initial) {
   // without rereading unrelated targets or restarting the inventory.
   let displayedRevision;
   const stopRevision=lease.subscribeOwner('revision',()=>{
+    distribution.revision();
     if (!selected) return;
     queueMicrotask(()=>{
       if (signal.aborted || !selected || !reading.current() || displayedRevision===lease.revision) return;
@@ -214,12 +219,15 @@ function mountInventory(session,initial) {
         const local=target && target.cabinet===cabinet;
         const button=action('',()=>focus(key));
         button.hidden=true;
-        row={key,target,button,label:local?'Reading name…':target?'Entity unavailable':'Unresolved reference',
+        row={key,target,cabinet,button,label:local?'Reading name…':target?'Entity unavailable':'Unresolved reference',
           identity:target?target.cabinet+' / '+target.id:JSON.stringify(lease.semantics.property(members.keys().next().value).value)};
         if (local) pending.set(key,row);
         rows.set(key,row);
         byButton.set(button,row);
       }
+      // Version only membership changes. Name resolution and local sort
+      // can move the row without changing a single page set.
+      row.membership={};
       row.count=row.undecided=row.invalid=0;
       for (const id of members.keys()) {
         const {nomination}=readQualification(lease.semantics.property(id));
@@ -251,6 +259,8 @@ function mountInventory(session,initial) {
     detail.replaceChildren();
     const row=rows.get(selected);
     clear.disabled=!row;
+    distribution.focus(row?.target && row.count && !row.button.hidden &&
+      mode.value!=='UNDECIDED'?row:undefined);
     if (!row) {selected=active=undefined;return;}
     if (row.button.hidden) {detail.textContent='Focus hidden by filter';return;}
     const items=[];
