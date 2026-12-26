@@ -1,0 +1,25 @@
+{
+  "chrome": "159.0.8154.113",
+  "owner": "05ffb48b-cf60-40f9-a27f-4ff366fab0ba",
+  "block": "text",
+  "initial": "69ce82b47439cb18cdd1df41181df717db018c5c5909f4e40e9674155703abc2",
+  "first": "ee2154eb9b1cbba78a8babebd08dad23967a8a5b86fd74fcecee0332b25b6f7f",
+  "second": "345c76e55d8b37aecd5e405092dfcd45e44b87f3a48ecdb739f1e26da250d0c1",
+  "localReplay": [
+    "A",
+    "B",
+    "A after B Save"
+  ],
+  "dirtyClose": "cancelled",
+  "nativeWrites": 2,
+  "durable": [
+    "Seeda",
+    "Seedb"
+  ],
+  "finalTabs": [
+    "Seeda",
+    "Seedb",
+    "Seedb"
+  ],
+  "discovery": "345c76e55d8b37aecd5e405092dfcd45e44b87f3a48ecdb739f1e26da250d0c1"
+}

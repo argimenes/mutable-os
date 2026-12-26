@@ -1,0 +1,20 @@
+ok 1 - joining an Explorer acquisition shares one pending source with independent withdrawal and retirement
+ok 2 - exact offer conflicts leave the writer and token intact and a late proof cannot undo final discard
+ok 3 - acknowledged capture becomes a proof-pending candidate and fresh demand bypasses it
+ok 4 - independent native Opens share one conditional binding; copied and moved Cabinets keep independent resource locations
+ok 5 - a later explicit Save verifies an earlier uncertain replacement before writing new edits
+ok 6 - sibling Save follows the installed head and acknowledges only the pinned capture
+ok 7 - sibling Save reconciles a lost receipt and refuses an external replacement
+ok 8 - Flint Echo input and Standoff follow one unmounted native Originator and two independent occurrences
+ok 9 - same-Document Flint binding rehoists independently and retires access with its native route
+ok 10 - independent Flint Opens keep exact routes and New Window shares only its chosen editor
+ok 11 - a selected Flint Echo follows its exact source through a sibling Open and withholds substitution
+ok 12 - explicit sibling selection pins each placement and ambiguous borrowed Standoff is withheld
+ok 13 - service Save finalises once for independent registrations and never replays a snapshot
+ok 14 - a binding reader retires with its receiving client while the source peers stay eligible
+# tests 14
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
