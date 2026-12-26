@@ -65,4 +65,10 @@
     <ensures>Preserve other Properties. Revision preserves target and every constituent identity and placement. Only nomination counts as ordinary Link. No certainty inferred. Rejection needs native authority alone. Each effect is locally reversible.</ensures>
     <exception>Refuse substitution and expired evidence. Missing targets prevent new nomination. Invalid qualification cannot establish a Mention. Bulk unavailable.</exception>
   </assertion>
+  <assertion id="FolioLiveReferencesI" concerns="concept:DocumentIdentity concept:ConservationOfIdentity" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Stored publication in this editor. B1–B3.</scope>
+    <when>References opens, an ink action focuses a target, or the author explicitly highlights a selection.</when>
+    <ensures>Count distinct live text Properties by qualification. Reveal actual chosen parts and frame intersections. Keep emphasis transient. Remove only one confirmed unambiguous range. Highlight uses native Ink background.</ensures>
+    <exception>Missing placement yields excerpt without guessed reveal. Missing Entity permits exact native removal. No Graph effect, Threads or automatic Save.</exception>
+  </assertion>
 </revision>
