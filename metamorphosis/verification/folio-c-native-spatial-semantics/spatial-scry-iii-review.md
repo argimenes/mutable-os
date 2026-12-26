@@ -1,0 +1,17 @@
+# IMP-I-029 · Human Approval III requested
+
+From 90c3e5a8, design 3ccf0df4, red witness 23e9845e (Create absent). Tested 63140271b4b20a70ac51ffef148abdb713dcda9e. Evidence 4980731fd9b4c9d981eb083473fe3c7e77dd3c6e.
+
+## Correspondence and limits
+
+Read-only reconciliation against [the commission](spatial-scry-iii.smp#Construct-Spatial-Scry-III) and [algorithm](../../semanticon/applications/folio/native-spatial.alg.md). The inert publication description in scry-publication.mts selects a concrete proof in scry-context.mts. Flint still has to lend its Edition port and original scoped offer. folio-scry.mjs checks the pending argument, same issuer and single-use ticket before borrowing a reader. The separate presenter is removed. No Graph grant changes in app.mjs, Desktop or the Gateway. A forged description fails before either borrow. The verified client provides the adjusted range for both comparison and writing. This corrects a discrepancy where the writer used the initial closure after adjustment.
+
+Scry owns one installation ledger. scry-workstation.mts preserves gesture and observation checks, including the complete zero fence. scry-context.mts now forwards withdrawal of admission up to dispatch. Only the authentic receiver survives source retirement through settlement. graph-gateway.mjs checks Cabinet and absence while persistent-knowledge.mjs captures current participation separately from origin. Retry retains the original request. Native writing rechecks the target and source even for receipts. Recovery lasts for this app installation only. A confirmed successful Link consumes its receipt even if later undone.
+
+A UI test could accept a same-name substitute or trigger creation twice. [Successful creation](evidence/creation-create.json) and [lost delivery](evidence/creation-lost.json) record actual allocated target, Property and Segment. The latter held a committed response across page retirement then returned uncertainty. It compared the entire retry change and origin, required fresh consent and counted one canonical row before and after replay. Both checked cancellation, injected pre-effect denial, incomplete zero, query change, synthetic IME and repeat suppression, explicit complete-zero Enter, unchanged pre-Save bytes, one replacement and independent Flint rendering. [Ten owner checks](evidence/creation-guards.tap) include denied roles and wrong Cabinet. The guard for a forged launch observes zero Knowledge borrows. No new query loop, per-key scan or persistent receipt. Reused II's reviewed and adjustment coverage. No full Flint, Cabinet reactivation, OS IME, crash or scale run. This source review is by the implementer. Independent disposition is pending.
+
+From chrysalis-i run npm run check and npm run build:mutable, then node --experimental-strip-types qualification/folio-c/browser.mjs separately with --create and --lost. Run node --experimental-transform-types --test with the pattern 'spatial address|Graph Gateway|A→B|settled unconfirmed|one Scry|Spatial review|last placement|verified partial|Folio' via --test-name-pattern on test/scry-recovery.test.mjs, test/reviewed-mentions.test.mjs and test/folio-spatial-scry.test.mjs. Semantica generation and validation checked locators. Agent play fixture on loopback port 64970, open Letter.ink in Folio, next page, select Landucci, Scry, Name. No access token stored here.
+
+## Glossary
+
+[Cabinet](../../ontology/glossary.md#concept-cabinet) owns canonical identity. [Segment](../../ontology/glossary.md#term-segment) is one authored extent.

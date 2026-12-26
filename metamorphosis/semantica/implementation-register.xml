@@ -890,13 +890,17 @@
       <after>Contextual Scry can independently create and recover an exact Entity.</after>
       <disposition>Explicit creation and separate passage consent only.</disposition>
     </delta>
-    <materialisation status="not-started"><scope>Explicit creation and separate passage consent only.</scope></materialisation>
-    <schedule priority="unassigned" state="unscheduled"/>
+    <materialisation status="submitted" revision="63140271b4b20a70ac51ffef148abdb713dcda9e"><scope>Explicit creation and separate passage consent only.</scope></materialisation>
+    <schedule priority="unassigned" state="scheduled" decision="Construct-Spatial-Scry-III" commission="Folio-C-Spatial-Scry-III-and-Probability-Semantics-II"/>
     <authority requirements="accepted" design="accepted" construction="authorised" qualification="authorised">
       <ref role="Human-Approval-II" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Construct-Spatial-Scry-III"/>
       <ref role="qualification-authority" revision="68feb993fc4cf86f98261acc1a4a2b8bdcde9f19" path="metamorphosis/verification/folio-c-native-spatial-semantics/spatial-scry-iii.smp" fragment="Qualify-Spatial-Scry-III"/>
     </authority>
-    <qualification status="not-run"/>
+    <qualification status="passed">
+      <evidence kind="empirical" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e" witnessRevision="63140271b4b20a70ac51ffef148abdb713dcda9e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/creation-create.json">Complete-zero creation and native Link.</evidence>
+      <evidence kind="empirical" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e" witnessRevision="63140271b4b20a70ac51ffef148abdb713dcda9e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/creation-lost.json">Retirement and explicit identical recovery.</evidence>
+      <evidence kind="empirical" revision="4980731fd9b4c9d981eb083473fe3c7e77dd3c6e" witnessRevision="63140271b4b20a70ac51ffef148abdb713dcda9e" path="metamorphosis/verification/folio-c-native-spatial-semantics/evidence/creation-guards.tap">Ten focused controls.</evidence>
+    </qualification>
     <implementationAcceptance status="pending"/>
   </implementation>
 </implementationRegister>
