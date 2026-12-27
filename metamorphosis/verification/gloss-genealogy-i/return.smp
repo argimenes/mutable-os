@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Gloss-Genealogy-I-Research-Return" inResponseTo="Gloss-Genealogy-I-Research"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="historical-and-semantic-investigation-only">
+ <!-- Glossary. ../../ontology/glossary.md#term-property identifies a native assertion.
+      ../../ontology/glossary.md#term-segment identifies one constituent extent.
+      ../../ontology/glossary.md#term-text-gap counts preceding scalars in one Block. -->
+ <semanticate:artifact role="authority" revision="64cc8c652986b172841d349ea9ed4de80262d785" path="metamorphosis/verification/gloss-genealogy-i/commission.smp"/>
+ <semanticate:artifact role="research-and-pinned-evidence" revision="64cc8c652986b172841d349ea9ed4de80262d785" path="metamorphosis/verification/gloss-genealogy-i/README.md"/>
+ <semanticate:baseline role="current-documentary-comparison" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:artifact role="prior-H5" revision="90efb18b76d0fb88134b3e3df84d3e149d226b6a" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.alg.md" fragment="h5--gloss"/>
+ <semanticate:artifact role="prior-D-hypothesis" revision="90efb18b76d0fb88134b3e3df84d3e149d226b6a" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md" fragment="d--gloss-needs-a-decision"/>
+ <semanticate:artifact role="original-Dialectic-brief-archive" revision="9ee7a359bdf171062dc2bdda311fe5bfff772696" path="docs/development/dialectic/DIALECTIC_FEATURE_BRIEF.zip"/>
+ <semanticate:artifact role="superseded-argument-proposal" revision="c380a62bf782ce3596e5d888dc6896dbcea0ef5a" path="docs/development/DIALECTIC_INCREMENT_4_PLAN.md"/>
+ <semanticate:artifact role="argument-correction" revision="a1374c86e2dc6b503763d4884e6ee8f4e18b8bd7" path="docs/development/DIALECTIC_INCREMENT_4_PLAN.md"/>
+ <semanticate:record id="A-Origin"><![CDATA[
+The Architect places the invention in Dialectic. A writer could articulate tacit distinctions while composing and leave an uncertain reading open to another person or AI. The numbered senses of “entities” exemplify this. I could verify the 2 November plan, 3 November Flint history, original 6 November brief and later local DCP brief. The October and early November conversation fragments remain supplied testimony. Their original transcripts and the earlier Gloss brief were unavailable.
+ ]]></semanticate:record>
+ <semanticate:record id="B-Historical-Use"><![CDATA[
+The study distinguishes qualification, stored specimens and source capability. Flint preserved editable unanchored thoughts. C1 preserved links even after explicit deletion. A split passage could yield several segments in one operation. Choosing an existing entity-prefixed Gloss on another passage reused its definition. Dialectic separated interpretation from replying, classifying and arguing after the user correction. A pinned mock input and an automatically supplied workspace preview carry different provenance. In saved test #8 prose missed the target. In separate live qualification #14 the AI read the garden sentence and attached an attributed remark. Committed AI authorship cannot establish endorsement.
+Folio I shared one saved matplotlib definition with Flint. III opened a fresh spatial draft on BERT. Its reopen check established a marker, with identity comparison confined to Entity mentions. Broader shared editing and graph services exceed the Folio-specific evidence. No production scholarly use verified.
+ ]]></semanticate:record>
+ <semanticate:record id="C-Adjacency"><![CDATA[
+“A reference is a reference at the end of the day.” A footnote number can label a known gap. The adjacent material may help a reader even where the reference covers no characters. Direction of interpretation cannot be read from insertion affinity. The label, the note, the subject of the note and the current neighbouring words can each change independently. Folio counts the nominated Property once. A point outside positive intersection and incomplete range coverage both contribute to unplaced parts for different reasons. The study examines Block boundaries, edits, overlap and reflow without choosing a contextual policy.
+ ]]></semanticate:record>
+ <semanticate:record id="D-Joint-Discussion"><![CDATA[
+What must stay immediate? When does an explanation become a request or an accepted reading? Who may cite or reuse it, and what survives losing the final anchor? What distinguishes multiple parts, separate applications of one thought and authored adjacency? What should a later reader recover about earlier wording and attribution?
+A range-bound remark fits the simple spatial witness. Independent meaning explains the saved unanchored link. Neither determines the general case. The five questions remain with the Architect and Architectural Assistant. Documentary return only. No executable run, Cabinet opened, design selection, new grant or change to IMP-I-033. Its separate later disposition stands.
+ ]]></semanticate:record>
+</semanticate:response>
