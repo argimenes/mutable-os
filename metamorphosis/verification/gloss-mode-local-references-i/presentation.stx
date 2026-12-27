@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Review vocabulary follows Folio presentation.stx. d:* is design evidence awaiting disposition.
+     Glossary. ../../ontology/glossary.md#term-occurrence identifies one mounted source.
+     ../../ontology/glossary.md#term-text-gap counts preceding Block-local Unicode scalars.
+     ../../ontology/glossary.md#term-segment identifies one extent within an association. -->
+<d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:gloss"
+ id="GlossEngagement" status="proposal only" lifetime="one invoking occurrence and its source grant">
+ <stx:declarations>
+  <d:source role="authorial brief sections 2 to 4" href="commission.smp#Appendix-Original-Gloss-Mode-and-Local-References-Brief"/>
+  <d:source role="historical layout and controller evidence" href="README.md"/>
+  <d:source role="effect and refusal order" href="recovery.alg.md"/>
+  <d:source role="continuous caller" href="../../semanticon/applications/flint/presentation.stx"/>
+  <d:source role="spatial caller" href="../../semanticon/applications/folio/presentation.stx"/>
+  <d:source role="historical compact controls" href="https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/src/features/gloss/presentation.tsx#L85-L114"/>
+ </stx:declarations>
+ <d:sourceView id="continuous" preserve="mounted text, caret, directed selection, undo stack and scroll">
+  <d:toolbar order="Create Gloss, Gloss Mode, Local References">
+   <d:action label="Create Gloss" invoke="toolbar, command list or context menu" shortcut="unassigned pending chord check"
+    capture="before focus leaves source" gate="eligible word or exact selection and write authority" unavailable="Select editable text or place the caret in a word"/>
+   <d:toggle label="Gloss Mode" initial="off" scope="view" effect="change layout only"/>
+   <d:action label="Local References" effect="open or focus dock, return to source on dismissal"/>
+  </d:toolbar>
+  <d:text scroll="native source">
+   <d:mark mode="both" paint="subtle dotted edge" inspect="click or keyboard inspection from caret"
+    overlap="offer every distinct explanation and use with local wording and type, even where other marks coincide"
+    focus="choice opens exact draft if permitted, otherwise readable explanation"/>
+  </d:text>
+  <stx:when test="Gloss Mode and sufficient writing width">
+   <d:columns order="text, anchored cards, fixed Local References" scroll="text and cards move together, Register independently">
+    <d:cards placement="in source coordinates beside passage, stable stack below previous card" overflow="preserve access through Register">
+     <d:card key="occurrence plus attachment with exact part choices" content="authored label if present, compact wording, use context"
+      actions="Edit, Expand or Collapse, Passage" edit="same anchored textbox" expand="height limited, scroll within expanded text"/>
+    </d:cards>
+   </d:columns>
+  </stx:when>
+  <stx:when test="Gloss Mode and narrow or constrained layout">
+   <d:flow placement="beneath passage or outside enclosing table or fixed page" effect="reserve reading space, never cover input"/>
+   <d:drawer label="Refs" edge="bottom" scrolling="independent" return="restore invoker and source position"/>
+  </stx:when>
+ </d:sourceView>
+ <d:sourceView id="spatial" requires="current stored reconstruction and local grant" preserve="page, zoom, comparison, entity and highlight actions">
+  <d:action label="Gloss" gate="proved logical selection" capture="before toolbar focus"
+   unavailable="Select a continuous passage in the reconstruction" effect="same quick input and local identity"/>
+  <d:mark paint="use existing run sweep" inspect="all applicable Glosses, separate from Entity choices" navigation="choose use then part then real page piece"/>
+  <d:action label="Local References" effect="open same scoped inventory outside fixed paper" constraint="do not reflow authored frames or repurpose Entity References"/>
+ </d:sourceView>
+ <d:quickInput id="draft" anchor="below active passage or beside it within available bounds, otherwise beside invoking card or Register row"
+  label="Gloss" focus="multiline textbox immediately" tabOrder="textbox, optional text interpretation, Commit, Cancel, existing-use actions"
+  preview="existing temporary range decoration until acceptance, withdrawal or cancellation" initial="empty or unmodified current wording">
+  <d:choices label="Gloss types" source="starter and locally used labels, display original spelling" initial="no deliberate selection"
+   keyboard="Up or Down moves active choice without blurring input" pointer="explicit pick keeps editor focus" unavailable="continue typing"/>
+  <d:choices label="Reuse existing Gloss" gate="eligible target, explicit selection" distinguish="type suggestion creates no attachment"
+   confirmation="show shared wording and other uses before committing"/>
+  <d:toggle label="Treat as plain text" gate="coloned draft if approved" effect="keep exact text and explicit interpretation"/>
+  <d:action label="Commit" key="Enter" effect="accept deliberate candidate first or submit raw, Shift-Enter inserts newline"/>
+  <d:action label="Cancel" key="Escape" effect="discard only draft and restore valid source selection or surviving invoker"/>
+  <d:guard during="IME composition" effect="leave navigation and confirmation to IME"/>
+  <d:guard during="manual Save" feedback="Draft excluded from Save" effect="pass through native Save, retain draft"/>
+  <d:guard during="changed source, refusal or withdrawal" effect="stop stale submission, retain copyable wording while host lives" feedback="Source changed or unavailable. Copy your text or select again."/>
+  <d:guard during="committed" effect="announce committed edit and actual dirty status, return to valid editing position"/>
+ </d:quickInput>
+ <d:instrument id="local" title="Local References" initial="Register" tabs="Register, Structure, Graph" scope="current Document in this Open"
+  focus="keyboard tablist then filter, result and actions, Escape closes transient child first" lifetime="withdraw with source">
+  <d:register order="current position then unanchored group" filters="Find by text or alias, Type" rows="concise wording, type, alias, uses, active incoming and outgoing counts">
+   <d:action label="Edit" effect="change shared wording with visible use count"/>
+   <d:action label="Passage" gate="resolved use" effect="choose precise address, reveal only on request"/>
+   <d:action label="Definition" gate="unanchored" effect="stay here and inspect or edit" feedback="Anchor removed"/>
+   <d:action label="Use existing Gloss" gate="valid captured passage" effect="choose by local wording, confirm new attachment or redirect of the named use"/>
+   <d:action label="Detach this use" confirmation="show affected parts, keep Gloss and links"/>
+   <d:action label="Delete Gloss" gate="approved deletion policy and complete dependency evidence" confirmation="show distinct consequences for uses and incident links"/>
+   <d:link label="Add Relationship" order="fixed source, suggested or free predicate, searchable local target, directional preview, Confirm, Cancel">
+    <d:group label="Incoming" initial="collapsed"/>
+    <d:group label="Outgoing" initial="collapsed"/>
+    <d:actions labels="Change type, Retarget, Reverse, Delete Link" effect="preview direction, confirm reversal or removal, retain thoughts"/>
+    <d:status when="unresolved" effect="state endpoint reason separately, omit from active counts, offer explicit repair where allowed"/>
+   </d:link>
+  </d:register>
+  <d:structure title="Structure" controls="Root, Incoming, Outgoing, Both, Relationship type" initial="selected eligible root and incoming edges"
+   rows="one level on expansion, direction preserved, cycle terminal linked to existing thought" selection="share Gloss selection, keep path expansion independent"/>
+  <d:graph title="Graph" controls="Selected or Document, root, depth, predicate, direction, limits, include unanchored, actual size, text source, copy"
+   action="pointer or keyboard selection via exact mapped ID" fallback="accessible selector and readable edge text even when drawing or copy fails"/>
+  <d:navigation labels="Show in Register, Passage, Definition" rule="focus distinct from selection, selection never scrolls source, hidden selections explained"/>
+  <d:status live="polite" states="Loading, Partial, No Glosses, No matches, Unavailable, Stale, Refused, Updated" rule="empty only on complete coverage, show omitted items and retry where possible"/>
+ </d:instrument>
+</d:composition>

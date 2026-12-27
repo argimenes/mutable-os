@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Gloss-Mode-and-Local-References-Recovery-I-Investigation"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="historical-design-reconciliation-and-chrysalis-recovery-investigation"
+  date="2026-12-27">
+
+  <!-- Glossary: metamorphosis/ontology/glossary.md.
+       term-property: native authored assertion with identified segments.
+       term-segment: identified native constituent extent.
+       term-text-gap: boundary measured in Block-local Unicode scalars.
+       concept-block: compositional unit with intrinsic content, behaviour and presentation.
+       term-capability: named behaviour or participation.
+       term-qualification: scoped evidence of a stated obligation.
+       Gloss, Gloss Type, Local References and Gloss Mode are domain terms to
+       reconcile with the owning Semanticon, not new formal declarations here. -->
+
+  <semanticate:authority>
+    Human Architect, 27 December 2026:
+
+    “I mentioned Lajos not so much for acknowledgement reasons as to help you locate our original discussion about Gloss Types. Now that you have the context on "Gloss Mode and Local References" again would prepare another Semantication for Codex Agent bringing them up to speed on what work actually needs doing for Glosses and what needs investigation in Chrysalis to make it happen?”
+
+    Subsequent clarification: “I am concerned that Codex Agent did not surface this discussion itself. Substantial effort was put into designing Gloss Mode.”
+    “And substantial work was done on in it the previous Mutable OS.”
+
+    Earlier governing authorial clarification: “The thing to keep in mind is that Glosses are not limited to Folio or even Flint - Glosses aren't even just a primitive of the Document Editor - they are a crucial part of the author's process of engaging with a text in the production or articulation of tacit knowledge.”
+
+    Authorise a focused source-grounded reconciliation of the recovered original Gloss Mode and Local References design, actual pre-Chrysalis implementation/qualification, and current Chrysalis capabilities; identify and propose the smallest coherent recovery programme, its architectural decisions and qualification plan. The existing historic requirements and mature realised repertoire are the starting point, not an invitation to reinvent Glosses from the Folio D hypothesis. The current authorial request authorises investigation and a reviewable design proposal, not product construction, new SDK/Core authority, conversion of user artefacts, or consolidation of unapproved architecture. Material unresolved meanings must return for Human Approval I and/or II as appropriate; preserve qualified previous increments. No implementation or subsequent qualification is authorised by this commission.
+  </semanticate:authority>
+
+  <semanticate:baseline role="accepted-Chrysalis-last-reported" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="accepted-Chrysalis-last-reported" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="genealogy-study" revision="64cc8c652986b172841d349ea9ed4de80262d785"/>
+  <semanticate:baseline role="genealogy-return" revision="64047835eb7b82699787c783569f836b2b0e4dde"/>
+  <semanticate:baseline role="historical-Gloss-stage-A" revision="cffc9ba7942df9b72b0eb0c1d8a0033fbeaaa163"/>
+  <semanticate:baseline role="historical-Gloss-stage-B" revision="a67a07808bba2ebe7aa6cfba4f35c60c2eef9901"/>
+  <semanticate:baseline role="historical-Gloss-C5" revision="6afd38825a6a34df90f5641e7088e3a4132339cb"/>
+  <semanticate:baseline role="historical-Folio-donor" revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d"/>
+
+  <semanticate:artifact role="genealogy-authority" revision="64cc8c652986b172841d349ea9ed4de80262d785" path="metamorphosis/verification/gloss-genealogy-i/commission.smp"/>
+  <semanticate:artifact role="genealogy-study" revision="64cc8c652986b172841d349ea9ed4de80262d785" path="metamorphosis/verification/gloss-genealogy-i/README.md"/>
+  <semanticate:artifact role="genealogy-return" revision="64047835eb7b82699787c783569f836b2b0e4dde" path="metamorphosis/verification/gloss-genealogy-i/return.smp"/>
+  <semanticate:artifact role="qualified-Folio-closure" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/verification/folio-distribution-and-threads-i/approval-iii-and-deferred-conversion-capabilities-i-return.smp"/>
+  <semanticate:artifact role="historical-design-plan" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_INVESTIGATION_AND_IMPLEMENTATION_PLAN.md"/>
+  <semanticate:artifact role="historical-A-qualification" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_STAGE_A_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-B-qualification" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_STAGE_B_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-C1-qualification" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_STAGE_C1_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-C2-qualification" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_STAGE_C2_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-C3-qualification" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_STAGE_C3_MERMAID_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-C4-qualification" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_STAGE_C4_ARGUMENT_EXPLORER_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-C5-qualification" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/glosses/GLOSS_MODE_STAGE_C5_NAVIGATION_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-model" revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d" path="src/features/gloss/model.ts"/>
+  <semanticate:artifact role="historical-controller" revision="0638e3e20d3d0059bd2e7da9347b388e75ccf68d" path="src/features/gloss/controller.ts"/>
+  <semanticate:artifact role="historical-Dialectic-argument-correction" revision="a1374c86e2dc6b503763d4884e6ee8f4e18b8bd7" path="docs/development/DIALECTIC_INCREMENT_4_PLAN.md"/>
+  <semanticate:artifact role="historical-Dialectic-independent-Gloss" revision="288c275f6e798de773062742d445db26d536435f" path="docs/development/DIALECTIC_STAGE_4B_QUALIFICATION.md"/>
+  <semanticate:artifact role="historical-Folio-spatial-recovery" revision="90efb18b76d0fb88134b3e3df84d3e149d226b6a" path="metamorphosis/verification/folio-c-native-spatial-semantics/history.alg.md" fragment="h5--gloss"/>
+  <semanticate:artifact role="current-Folio-D-unresolved-proposal" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/semanticon/applications/folio/native-spatial.alg.md" fragment="d--gloss-needs-a-decision"/>
+  <semanticate:artifact role="current-Standoff-contract-lead" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/sdk/standoff.ts"/>
+  <semanticate:artifact role="current-Ink-note-contrast" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/mutable/providers/flint-ink-authoring.mts"/>
+  <semanticate:artifact role="current-marginality-distinction" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/semanticon/blocks/typology-and-composition/marginality.md"/>
+  <semanticate:artifact role="programme-order" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/specifications/chrysalis-i/roadmap.md"/>
+
+  <semanticate:record id="Recovered-Original-Design-Provenance">
+    The Architectural Assistant has now recovered the original “Mutable OS — Gloss Mode and Local References” feature brief (MUTABLE_GLOSS_MODE_FEATURE_BRIEF.md, created 2 November 2026 08:58 UTC, Library identity libfile_c38a46e4753c819193b5b028ba1a74ba). It is not merely a later genealogy reconstruction. The full rendered text from the Library reader is embedded in the appendix to this Semantication so that Astra need not have direct access to the original conversation or Library. Treat the appendix as contemporaneous source evidence, not a byte-exact archival export or a new instruction to execute its 2026 legacy code sketches.
+
+    The recovered conversation traces include the Human Architect explicitly crediting Gyuri's tagging idea on 22 October 2026, discussing attribute tags and supertags on 2 November at 05:59 UTC, recognising the multiple semantic uses of tags at 06:21 UTC, moving to inline marginalia and local thought-markers at 06:31–06:52 UTC, and asking at 08:53 UTC about a fixed Gloss Type list versus freely definable type:text syntax. The brief was produced minutes later. These are retrieved conversation summaries and attested phrases, not complete original chat transcripts. The Architect clarified that Lajos' name was supplied to recover the conceptual context, not to make attribution the purpose of the commission. Do not undertake a biographical or citation investigation. The clue terminology itself has not been corroborated in the recovered original conversation; the relevant established design is explicit in the original brief, whatever its intellectual genealogy.
+
+    The prior genealogy did recover substantial historical evidence: early authoring, mode and register, independent Gloss definitions surviving removed anchors, reuse, typed links and endpoint states, graph/argument explorer and exact navigation, Dialectic participant context and authored interpretation, and actual Folio spatial reuse. It candidly reported the original October conversations and pre-plan brief unavailable. Nevertheless the treatment of open/tacit Gloss Types and the original full Gloss Mode and Local References design was insufficiently prominent; the original brief is now available. Both the earlier Architectural Assistant handoff and the Agent study were incomplete in this respect. Do not infer that the Agent knowingly ignored the brief or that an inaccessible source was accessible. The Architect's concern is about preservation of considerable design and implementation effort, not an attribution of motive or a request for blanket repeat archaeology.
+  </semanticate:record>
+
+  <semanticate:mandate id="Reconcile-Historical-Design-And-Realised-Repertoire" title="Recover the substantial work already done, rather than redesigning from a reduced Folio hypothesis">
+    Extend the existing Gloss Genealogy I documentary evidence in a focussed addendum. Archive or reproduce the newly recovered brief with provenance and cross-link its exact sections to the 2 November investigation plan and the actual Stage A, B and C1–C5 evidence, plus relevant Dialectic and Folio reuse. Preserve the prior published genealogy and return; add a clear correction/supplement rather than silently rewriting the historical account. State which original requirements were realised, refined, superseded or remain unproven. Distinguish contemporaneous authorial decisions, planning proposals, historically qualified behaviour, stored specimens, mere source availability and current Chrysalis reality. The full original brief is the primary comparator; no need to search for it again. Reuse the evidence already assembled rather than repeat its audit.
+
+    Explain the research gap proportionately: original brief and conversation access were missing; the historical evidence already available contained open/custom types, original UI and substantial A–C work. Identify which design implications were not adequately surfaced and why if the evidence supports that explanation (otherwise label the reason unknown). Record the recovered requirements and trace them to actual historical implementation. Do not manufacture an attribution of negligence. Return a concise capability correspondence matrix rather than another general Gloss origin essay. Include the full mature Gloss repertoire, not just one new range annotation.
+
+    For each capability, record: (1) original intention and relevant historical revision/locator, (2) actual realised or qualified prior behaviour, (3) current Chrysalis facility or gap at the actual pinned baseline, (4) recover by reuse/composition, adapt the extension/SDK, separately decide, or deliberately defer with reason, and (5) smallest discriminating future qualification. Mark any capability already conforms so no unnecessary implementation is proposed. Reuse historical UI/controller and evidence selectively where architecturally sound. Do not transplant the old wire model, controller, legacy storage, duplicate renderer or old argument ontology merely because it worked before. The historical programme already did extensive design and implementation; preserve its authorial outcomes and test discriminators.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Recover-Authorial-Purpose-And-Tacit-Types" title="The core capability is articulation of knowledge, not a Folio-only note">
+    The recovery interpretation must begin with the Architect's express purpose: Glosses support engagement with text in the production or articulation of tacit knowledge, including the author's own writing and a reader's interpretations. They can surface intention, distinctions, alternate senses, ambiguity, uncertainty, provisional referents, questions, addressed remarks and incomplete thoughts without forcing a permanent canonical Entity, Claim, argument or classification. A Gloss may contain any of those things, but its optional authored label alone grants no canonical identity, truth, command or inference. A Gloss is distinct from a reply, Highlight, Entity Reference, Symposium argument and formal Knowledge Claim, even when these can be related. Keep the established Dialectic Stage 4B correction: separate independent arguments and directed argument relations from Glosses and their passage associations.
+
+    Foreground tacit Gloss Types. The original brief required optional type:text syntax, immediate free writing, unknown/user-defined types accepted, starter suggestions and suggestions from prior types in the current Document; bare, incomplete, unlinked and unnamed thoughts remain valid. A writer need not formally declare a type, enter an identifier, choose from a mandatory category picker, consult a schema or promote the thought before using it. A novel prefix may become a locally discoverable type through ordinary authorial use. Historic examples include entity, thesis, evidence, counter-argument, premise, assumption, definition, distinction, analogy, inference, question, uncertainty, objection, note, for-ai and for-reader, and arbitrary new types. These are authorial vocabulary, not compulsory categories or separately registered Standoff semantic provider keys. Preserve the distinction between an authored type label and any native registered infrastructure/type identifier needed for admission. The bare word “evidence” or natural prose containing a colon is not necessarily a deliberate type declaration. Historical first-colon parsing and later decisions must be compared to the brief's reversible parsing and raw text preservation so no text, spelling or intent is lost. Suggestions assist, never gate, authoring.
+
+    Working interpretation of “tacit types”: the local vocabulary can emerge from usage rather than a prior formal declaration. It does not by itself require inferring a hidden type from unprefixed prose, machine classifying Glosses, automatically changing labels, creating a new global ontology, or giving type labels computational behaviour. Surface any alternative interpretation for the Architect, including whether and when a label should be made explicit, how type suggestions are sourced and whether case/normalisation is only presentation. These are design questions where not already decided in the historical requirements. The source note on Lajos is just a navigational clue to this origin discussion.
+
+    Reconcile the earlier Folio D reduced single-range Property hypothesis against the established evidence of independent definitions, anchor-loss survival, reuse and links: a range-bound explanation alone is not adequate as the assumed recovery target. Consider the earlier hypothesis only as a contrasting implementation alternative with stated loss of capability. Do not harden it into an ontological decision because it is easy to implement. Similarly, do not decide that every Gloss is a graph Entity, a separate file, a Block, a Standoff Property payload, or an extension object before inspecting current facilities.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Identify-The-Recovery-Work" title="Gloss Mode and Local References, not simply a new annotation type">
+    Present a complete, prioritised authorial repertoire derived from the recovered brief and the actually realised historical stages. The following are recovery areas, not preselected construction increments or a mandated technical design. Preserve previously achieved functionality as the target for assessment, including any deliberately staged capability and its reason for staging:
+
+    A — Immediate capture and editing. Create while reading or composing through actual native selection or an eligible caret context; one small focused textbox, input immediately, no prior type/ID/name ceremony; optional typed prefix, locally emergent type suggestions, multiline, commit/cancel and existing keyboard/IME conventions. Recover stable Gloss identity, explicit edit and removal, raw authored wording, overlaps and disambiguation, local Undo/Redo, manual Save, faithful reopen and ordinary note inspection. Current independent Flint/Folio Opens must preserve independent editor histories and exact native identities, not live synchronise by inventing shared writers. Draft input is not authored content until commit.
+
+    B — Gloss Mode and Local References. Gloss creation and meaning must not depend on a display mode. Normal reading uses understated markers with inspectability. Gloss Mode was a distinct authorial composition of text, directly editable anchored marginal glosses and a Local References Instrument: margin notes alongside their passage, accessible on scroll; nonoverlapping/stacked cards, independent Register scrolling, narrow fallback. Local References gives a live searchable/filterable inventory of unsaved native Glosses, optional grouping/type/position, concise text, links/aliases as appropriate, exact reveal and management of unanchored thoughts. Recover original UI intent, not an arbitrary generic note modal. A text-local marginal *presentation* of a Gloss does not establish authored Marginality Block topology or replace the separately gated general Marginality design. Local References here is the historical Gloss register/structure instrument, not the existing Folio Entity References inventory; assess reuse of existing provider/view primitives without conflating inventory subjects or counts.
+
+    C — Independent Gloss meaning, reuse and explicit links. Assess how to preserve/recover one meaning used at more than one independently chosen locus, exact association identities, overlapped Glosses, editable thought surviving accidental last-anchor removal, explicitly removing or replacing an association, and explicit relationships between Glosses (including author-defined relationship labels where established). Historical C1–C5 link authoring, retarget/reverse/unlink, distinct endpoint states, graph and Argument Explorer / exact navigation deserve actual correspondence; don't reduce the old feature to merely a list of disconnected margin notes. Distinguish one multi-Segment attachment from separate uses of one Gloss. Distinguish deleting the Gloss, unlinking its anchor, deleting text and removing a relation; don't infer new retention, tombstone, audit-trail or garbage-collection policy from historic storage. Relationships may use the same idea in multiple paths/parents; a derived outline is not evidence of a tree ontology. No Gloss prefix or graph display silently creates a canonical Claim or Symposium argument. Consider whether structures or graphs can reuse existing Instruments/knowledge-independent projection; do not blindly reproduce Mermaid or the old graph architecture.
+
+    D — Cross-application engagement and Folio. Gloss semantics and authorial ability are not peculiar to Folio, Flint or even the Document Editor. Plan their reusable locus using the extension-first architecture; Folio's spatial range capture/reveal must use the same native Gloss meaning and ownership, not a new Folio glossary. Establish the minimum useful Flint and Folio authorial journeys to recover; consider Dialectic and other Applications as consumers/callers of the same capability rather than required dependencies or exclusive owners. Dialectic participant context, explicit supplied Glosses, separately attributed interpretations and AI-generated Glosses are historically meaningful, but current reader/caller/authoring authority must be checked. No AI authorship, background semantic refresh, cross-user shared editing, or new grant is authorised; distinguish possible read/pin/context participation from native effects, and content addressed “for-ai” from privileged execution. Preserve the currently deferred multi-author permission work (DW-071). A future design may separately commission the richer Dialectic workflows; do not reopen Dialectic wholesale.
+
+    E — Durable semantics. Maintain native authored identities, explicit associations and logical relationships through editing, manual Save, reopen and any later supported conversion from old artefacts. Previous Mutable documents are converted into Chrysalis formats, not a requirement to output old-readable files. Assess lossless inward interpretation at the appropriate later gate. No new legacy writer, downgrade, dual format, migration programme, persistent audit trail or project-wide indexing is authorised. Identify dependencies and limitations honestly. Do not rehearse the accepted Folio C1–C2, Probability Semantics or other already qualified journeys beyond what is needed to understand reuse.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Investigate-Actual-Chrysalis-Capabilities" title="Resolve real architecture gaps with the smallest sufficient extension">
+    Trace actual current public SDK, registered extensions, owners, native format, capability discovery and presentation rather than just inspect names. First establish the exact actual baseline and distinguish accepted and unaccepted work. Study the following independently, citing actual paths, symbols and callers, contracts, lifetime and specific gaps. Existing evidence/guards may answer a question; do not create implementation or bespoke experiments merely to demonstrate that a design analysis was performed.
+
+    1. Ontological identity and ownership: Which existing constitutional concepts can represent a Gloss as an independently addressable articulation of thought, with stable identity, optional associations and explicit inter-Gloss relationships? Historical Document locality is a proven design and valid starting point, not a conclusion about all future applications or storage. Compare viable extension representations (registered semantic Property/data, separately owned definition using existing composition/Block or relationship infrastructure, or another existing native extension mechanism). A current Standoff creation requires nonempty placements; do not smuggle an unanchored meaning into a synthetic point, fabricate an extent, or write ungoverned JSON just to satisfy a codec. Show how each alternative expresses identity/lifetime, reuse, native association, relationships and simultaneous edit without lossy duplication or new global Graph writes. Document/Block composition and Folio profile admission may constrain a choice. Consider Block Universality, Application Sovereignty, semantic non-entailment and existing writer ownership; avoid making an app-specific provider the sole source of meaning. Explain what a Gloss is, what it is not, and what remains unsettled. No decision about independent Block, content format, globally discoverable Entity, or extra store is conferred.
+
+    2. Attachments and context: Inspect the actual scalar Standoff APIs, owners, typed key/value/metadata, segment commands, selection capture, lease and rebasing, property/segment IDs, multi-segment and point support, Folio spatial capture and exact reveal. Separate reference identity, source address, meaningful contextual adjacency, textual coverage and presentation. The Architect's footnote example establishes that a point can have meaningful context without positive extent; edit affinity alone cannot establish whether meaning concerns preceding/following/both material. Determine existing note association/point semantics, attachment/remove/retarget paths, observable losses at editing and Block boundary, and safe route for current capture. Don't impose a context window, target side, anchor preference or exact quoting policy by fiat. Surface whether point capture, use at multiple passages or unanchored retention require a distinct decision or native capability. Maintain the general reference distinction rather than invent a separate kind of Entity Reference.
+
+    3. Coherent mutation and persistence: Investigate native writer support for create/edit/delete/attach/unlink/reuse/link, stable IDs, atomic preparation/history, refusal and rollback, ordinary text rebasing and owner-authorised native Save. Determine whether exact coherent Gloss effects are already expressible through existing commands/topology or require a narrow extension/SDK effect. Do not assume that several public calls or the current Entity PropertySet metadata/removal operation can atomically construct a definition plus a relation; if a gap is real, show the actual caller and failure discriminator. Keep writer authority, independent Opens, dirty tracking and local Undo/Redo, source-unavailable behaviour, closed owner cancellation, immutable read-only saved observations and last successful manual Save. Specify what happens after last-anchor loss, explicit deletion with incident relations, shared/reused meaning edits, and relation removal as separate outcomes requiring human decision where historical policies diverged. No permanent audit history or tombstones by default.
+
+    4. Quick entry and emergent types: Locate current extension commands, selection handling, command registration, small input surfaces, focus and IME conventions, native typed data and relevant existing suggestion/navigation controls. Compare historical Gloss controller/parser and realised use, including prefix, no prefix, unknown prefixes, unfinished text, normal prose with colon, reuse of a local entity-labelled declaration and explicit type matching. Show how tacit authorial types can be stored and suggested without changing registered native provider types, global schema or Graph. Avoid per-keystroke I/O, scans, geometry queries or whole-Document parsing; use affected local input/type observations and demand-bounded existing state. Preserve raw text and optional classification. If a system uses explicit registered behaviour distinct from free-form labels, keep that separation legible. Identify the smallest reuse path instead of a new command language or a types-management campaign.
+
+    5. Presentation, Local References and economy: Investigate existing Document Editor presentation composition, mode controls, annotation renderers, observed local reference inventories, existing margin/lane/layout mechanisms, Folio range mapping and shared geometry cache, View/Instrument architecture and scoped lifetime. Plan a coherent real authorial experience with the original brief's normal/Gloss Mode and Register/Structure behaviours: multiple overlaps, anchored and unanchored entries, search/filter/type vocabulary, direct edit, differing instances, exact reveal, margin links/card placement, narrow and unavailable fallback. Avoid an eager second complete Document store, global index/search or duplicate renderer. Specify what is owned, projected, cached, invalidated/released and why; no connector or layout work when not demanded. Do not make the current C1/C2 Thread proof an assumption that all Gloss placements/links are qualified. Distinguish visual layout from authored Marginality (DW-069) and no new authorial topology based on placement alone.
+
+    6. Interoperability and inward conversion: Check actual historical wire identity sources, previous media interpreter and current native admission. Determine which historic semantics would be lost if converted solely to generic notes or range properties, particularly unanchored definitions, multiple attachments, labels and incident relation endpoints. This independently justifies a later scoped conversion design only if commissioned. No actual conversion of Cabinets, full migration probe, compatibility shim, or general Conversion Capabilities I investigation (DW-077). Keep the earlier one-way conversion decision. Do not treat a current historical source reader as proof that a semantic import is already supported.
+
+    7. Boundary and authority: Check current Dialectic availability, App/SDK/Host capability access, read handles, exact source and permitted authorial operations and deferred AI permission. Explain actual reusable entry point and which later consumers would use it; reject hidden app-to-app or app-private persistence dependence. No new general Gateway (including Conversion or General Command Gateway), new Core service or general-purpose semantic engine on the assumption that Glosses could eventually be useful everywhere. Investigate existing contracts first under Earned Generality and surface actual gaps to the Architect.
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Return-Design-Choices-And-Programme" title="A bounded implementable recovery proposal with normative assumptions exposed">
+    Reconcile the matrix into a concrete staged proposed recovery programme, based on actual unfulfilled capabilities and preserving the historical Gloss Mode interaction, not on a fresh generic annotation abstraction. Identify already-realised facilities, the minimum coherent first increment, subsequent recovery increments and why each is independently sufficient or dependent. Likely groupings are authoring/identity/attachments, mode/Local References, explicit links and graph/structure, and Folio spatial invocation; propose the actual sequence based on dependencies and the Architect's intended full experience. Do not presuppose that Folio's remaining reduced D operation is the whole increment or that full Dialectic restoration precedes Folio. State any challenge to an original requirement openly. For each proposed increment state user journey, semantic outcome and non-goals, expected extension/SDK/Host/source ownership, bounded work and persistence, real native API gaps, the smallest proposed change and a concise future test plan. Preserve the current roadmap order unless the Human Architect separately decides otherwise. No construction mandate follows.
+
+    Apply the Five Whats to Gloss, Gloss Type, association/reference, Local References and Gloss Mode: what it is; what it isn't; what independently identifies it; which authority is expressed by its participation; what happens on change. Surface outcomes rather than silently choose. At minimum ask for disposition only where needed on scope/ownership of a Gloss distinct from its association; anchorless survival and explicit deletion relation policy; reuse vs one multi-Segment attachment and editing one reused articulation; tacit-type parsing, suggestions and user-facing classification; point adjacency and authored vs derived context; local links/graph/structure vs independent argument identity; cross-application and future AI authority; presentation composition vs authored marginality; storage/conversion and bounded indexing. Reuse established decisions wherever evidence suffices; don't ask to reapprove an already authorised historical interaction simply because Chrysalis needs a different representation. Do not treat the earlier Architectural Assistant's five proposed propositions or “independently identifiable articulation” formulation as newly accepted ontology absent the Architect's disposition. The original brief and actual historic outcomes are the recovery requirement evidence; current representation/capability choices remain open.
+
+    Algorithmica Balance Gate. Explain algorithms at the level needed for independent assessment of native quick input, identity/attachment mutation, command admission, type suggestion update, register and relation projection, owner/version and lifetime, exact reveal, normal/Gloss Mode and Folio view boundaries. Use explicit purpose-first Algorithmica for material proposed behaviour where order, ownership, atomicity, invalidation, refusal or work bounds matter; natural language for authorial goals and taxonomy. Provide actual timeline and data residency, with clear distinction between AS-IS, TO-BE and factually missing. Where design alternatives are unchosen, label conditional branches rather than invent settled machinery. Supply proportionate Semantex for the proposed mode, quick capture and Local References/Structure interactions as warranted for Human Approval II; reuse historical visual and behaviour evidence, not a new generic note UI. No product implementation, generated executable specimen, new SDK API, test harness or runtime qualification under this authority.
+
+    Propose discriminating future witnesses and exclusions, not a large qualification programme. For example: create a new ad hoc authorial type without registration, reuse it as a suggestion, create bare note and colon-in-prose without loss; overlapping interpretations and exact stable membership; independent reference/meaning survives last-anchor removal, same Gloss reused without copying, explicit link edit/removal and Undo/Redo according to chosen policy; immediate typing, focus, cancellation and read-mode toggle without unapproved mutations; live Register uses unsaved state and can inspect an unanchored thought; independently opened Flint/Folio reading the same explicitly saved identities and correct range/point locations; exact graph/structure navigation without conflating local argument or Entity identity. Scope a minimal mounted journey and focused native guards for each later increment, not all features in one massive fixture, no new PDF import, corpus, exhaustive UI matrix or old app replay. For each material alternative identify how we could pass superficial tests yet impoverish the author's experience. State economic and feasibility risks, actual coverage limits, and the smallest useful proposal. Obtain separate Human Approval I/II and explicit qualification authorisation where required before implementing.
+  </semanticate:mandate>
+
+  <semanticate:reservation id="Preserve-Governance-And-Existing-Work">
+    This is a documentary, architectural investigation and planning commission. No coding, migration, conversion, feature construction, qualifier implementation/run, semantic schema adoption, SDK/Core changes, new runtime service or live authorial fixture changes. Use current source and existing qualification artefacts; no need to open private Cabinets or start historical applications. No consolidation of Gloss Genealogy I or this investigation without applicable decision. Publish the focussed historical addendum and reviewable investigation/proposed design to a safe designated review branch, preserving prior pinned evidence/review and unique work. Keep main and semantica-chrysalis untouched by unapproved design; preserve accepted IMP-I-033, DW-077 and previously accepted Probability, Standoff, Document and Folio obligations. Remaining Folio acquisition, general marginality, repagination, source correspondence and alternate-only distribution retain their separate gates. Resume Block Repertoire Recovery III after the authorised Folio/Probability programme, before Morphogenesis; no new inventory of all old Block Types required. Use Semantica family, Extension First, Earned Generality, Semantic Triangulation, Human Approval gates, Algorithmica and Normative Assumptions disclosure. Avoid both a reduced recovery that loses past authorial capability and speculative architectural proliferation.
+  </semanticate:reservation>
+
+  <semanticate:reply-contract>
+    Return one reciprocal Semanticate, with linked documentary artefacts and exact revisions:
+    A. Historical design addendum and honest gap reconciliation: recovered source provenance, explicit tacit Gloss Type intent, actual A–C5 and cross-app work; distinguish requirements, qualified historic outcomes, superseded semantics and omitted/unavailable evidence. State what was missed without attributing unproven cause.
+    B. Recovery correspondence matrix: complete prior authorial repertoire against actual current Chrysalis; real reusable facilities and precise gaps at source/contract/owner level; already satisfied, reuse, adapt, separate decision or deferred. No duplicated broad archaeology.
+    C. Coherent proposed recovery design and staged plan with actual API dependencies, identity/ownership/lifetime alternatives, authorial interaction, Algorithmica/Semantex balance, residency/economy, and proposed compact discriminating witnesses/exclusions. Name every consequential unresolved normative assumption and classify what is grounded in prior authority vs recommendation; request the necessary human decisions in a concise ledger.
+    D. Bounded execution report: what was inspected and added documentarily, exact review branch/revision, validation if appropriate and any limits. Confirm no product implementation, new qualification run, roadmap resequencing, user Cabinet access or consolidation of unapproved design. Stop for independent review and Human Architect discussion; no subsequent construction.
+  </semanticate:reply-contract>
+
+  <semanticate:record id="Appendix-Original-Gloss-Mode-and-Local-References-Brief">
+    Historical evidence, recovered directly from the Library on 27 December 2026. The original feature brief is dated by its creation metadata 2 November 2026, 08:58 UTC. The following is the full rendered text from that file, not a byte-for-byte copy. It is included to make the commission self-contained and prevent another source-access gap. Its old code sketches, type shape, delivery instructions and then-deferred stages are preserved as historical proposals, not current construction directives. Later historically qualified refinements and the current authority above govern how to interpret it.
+    <![CDATA[
+# Mutable OS — Gloss Mode and Local References
+## Feature Brief for Astra — investigation and planning only
+
+**Status:** Investigate; do not implement until plan reviewed.
+
+**Principle:** A Gloss begins as an act of writing, not data modelling. Creating one must be as effortless as adding a tag.
+
+## 1. Purpose and boundaries
+
+A Gloss is Document-local, range-anchored *inline marginalia*: a thought-marker, clarification, argument role, provisional referent, question, or addressed remark. It belongs to the text's **Strata**, not the grammatical **Text Matrix**. It need not become a global Entity, Claim, Relationship, or permanent ontology member. Glosses can remain incomplete, unlinked, and unnamed indefinitely.
+
+This is **not** Tana-style node/Entity identity, a second command language, or a new Claims nexus. Slash commands remain the command interface; future Entity Aspects/schema fragments are separate.
+
+Examples: `entity: entities in the general sense`, `thesis: Standoff is more expressive`, `evidence`, `counter-argument: HTML is easier to inspect`, `For AI: consider another interpretation`, `This sentence needs work.`
+
+## 2. Core interaction
+
+1. Select text, or position the caret within a word.
+2. Invoke Create Gloss by toolbar/Command Bar or a simple chord, **provisionally Cmd-G / Ctrl-G**. Astra must check existing bindings and browser Find Next conflicts before choosing.
+3. A **small focused textbox** appears under or beside the anchor. Typing begins immediately. No type dialog, ID entry, name, or Save form.
+4. Enter commits, Escape cancels; define a simple multiline convention. The Gloss appears as a subtle marker in Normal Mode and as an editable margin note in Gloss Mode.
+5. Clicking an existing Gloss edits it inline. Undo/redo and save follow native Document semantics.
+
+Accept optional `type: text` syntax. Autocomplete types from a starter list and this Document's prior types; **accept unknown types**. Starter suggestions: `entity`, `thesis`, `claim`, `evidence`, `counter-argument`, `premise`, `assumption`, `definition`, `distinction`, `analogy`, `inference`, `question`, `uncertainty`, `objection`, `note`, `for-ai`, `for-reader`. Preserve display spelling; optionally normalise keys for matching. Bare notes and unfinished inputs remain valid. Do not force every colon in prose to mean a type; parsing should be reversible.
+
+## 3. Gloss Mode and layout
+
+Gloss creation works in **all Document modes**. Gloss Mode changes presentation only:
+
+- **Normal:** understated range markers/underlines, no mandatory side panel.
+- **Gloss Mode:** Document text, anchored margin glosses, and a fixed **Local References** side Instrument. Margin notes scroll with their text; the management panel scrolls independently.
+- **Narrow window:** glosses appear underneath passages instead of making three unusable columns.
+- Nearby gloss cards stack rather than overlap. Prefer simple connectors and visible-anchor geometry to an elaborate layout engine.
+- Gloss cards are compact, directly editable, expandable, and visible while composing the main prose.
+
+### Conceptual component skeleton (adapt to real APIs)
+
+```tsx
+<DocumentHost documentGuid={documentGuid}>
+  <DocumentToolbar>
+    <GlossModeToggle active={glossMode} onChange={setGlossMode}/>
+    <CreateGlossAction command="gloss.create"/>
+  </DocumentToolbar>
+  <GlossModeLayout enabled={glossMode} narrowFallback="underneath">
+    <NativeDocumentEditor
+      onCreateGloss={createGlossFromSelection}
+      glossDecorations={glossAnchors}/>
+    {glossMode && <GlossMargin
+      anchors={visibleGlossAnchors}
+      layout="anchored-stack"
+      renderGloss={g => <CompactGlossCard gloss={g} inlineEditable/>}/>}
+    {glossMode && <LocalReferencesInstrument
+      documentGuid={documentGuid}
+      onNavigate={navigateToGloss}
+      onLink={beginGlossLink}/>}
+  </GlossModeLayout>
+  <GlossQuickInput anchor={pendingAnchor} autoFocus
+    suggestions={documentGlossTypes}
+    onCommit={commitGloss} onCancel={cancelGloss}/>
+</DocumentHost>
+```
+
+These are illustrative component names, **not** instructions to build a competing editor or window system.
+
+## 4. Local References Instrument
+
+**Register view:** searchable/filterable list of Glosses, optionally grouped by type or ordered by Document position. Show type, short text, optional alias, link count, and click-to-navigate. Reflect **unsaved editor state**, not only SQL projections.
+
+**Structure view:** collapsible argument outline derived from Gloss links. It is a **projection of a graph, not a required tree**: one piece of evidence may support several claims. Preserve independent relationships.
+
+**Link action:** select source Gloss, relation label, and target Gloss from a searchable picker. Suggested relations: `supports`, `challenges`, `qualifies`, `depends-on`, `refers-to`. Do not require users to memorise identifiers. Provide unlink/edit. A slash command may invoke the same operation later.
+
+```tsx
+<GlossLinkPopover sourceGlossId={selectedId}>
+  <RelationTypePicker suggestions={[
+    'supports','challenges','qualifies','depends-on','refers-to'
+  ]} allowCustom/>
+  <DocumentGlossPicker searchableBy={['type','text','alias']}/>
+  <ConfirmLinkAction/>
+</GlossLinkPopover>
+```
+
+Example:
+
+```text
+thesis: Standoff markup supports richer interpretation
+claim: Overlapping ranges permit simultaneous readings
+evidence: Two different annotations overlap the same passage
+counter-argument: Embedded markup is easier to inspect
+
+evidence --supports--> claim
+claim --supports--> thesis
+counter-argument --challenges--> thesis
+```
+
+The writer should **never need to assign or see** `t1`, `c1`, `e1`, or GUIDs. Local aliases may be assigned automatically or later, but relationships use stable internal identities.
+
+## 5. Conceptual data model and persistence
+
+```ts
+type Gloss = {
+  localId: string; // generated, stable within Document
+  type?: string;   // open vocabulary
+  text: string;    // may be unfinished or empty
+  alias?: string;  // optional human shorthand
+};
+type GlossAnchor = {
+  glossId: string;
+  blockGuid: string;
+  start: number;
+  end: number;
+  coordinate?: 'cell' | 'utf16'; // reuse native convention
+};
+type GlossLink = {
+  localId: string;
+  fromGlossId: string;
+  toGlossId: string;
+  type: string;
+  note?: string; // optional future warrant
+};
+```
+
+This is a **logical model**, not a request for three new SQL tables. Astra must investigate native StandoffProperty serialisation, Document metadata/Blocks, and existing local editor state. The Gloss register and links should travel with the Document through save/reload and package export/import, **without needing global Entity or Claim records**. Local-first does not mean unsaved or disposable.
+
+Start with one anchor per Gloss, but avoid ruling out multiple anchors or unanchored Glosses later. Stable IDs survive rename, text editing, and export. Deleting a Gloss should handle its incident links predictably. Source-range integrity must use existing native range adjustment, undo, split/merge and paste handling rather than a new anchoring engine.
+
+### Client-side pseudocode
+
+```ts
+function createGlossFromSelection(editor) {
+  const anchor = editor.captureSelectionOrCurrentWord();
+  if (!anchor) return;
+  openQuickInput({anchor, value: '', focus: true});
+}
+function commitGloss({anchor, raw}) {
+  const {type, text} = parseOptionalTypePrefix(raw);
+  editor.localTransaction(() => {
+    const id = glossStore.allocateId();
+    glossStore.add({id, type, text});
+    editor.attachGlossStratum(anchor, id);
+  });
+}
+function linkGlosses(sourceId, relation, targetId) {
+  editor.localTransaction(() => glossStore.addLink({
+    id: glossStore.allocateId(), sourceId, targetId, relation
+  }));
+}
+```
+
+Investigate whether the existing local transaction/undo mechanisms can atomically update range anchors and register entries. Do not introduce repository snapshots to achieve this.
+
+## 6. Performance and UX non-negotiables
+
+- **No per-keystroke SQL/network requests**, global graph mutations, workspace projections, or repository snapshots.
+- No re-parsing every Gloss or remeasuring every anchor on each keystroke; use visible range geometry and existing annotation events.
+- No mandatory type picker, identifier, category schema, or promotion decision.
+- No heavyweight managed window for a tiny quick-input box.
+- Preserve caret, focus, IME, native undo/redo, selection, save/reload, and Document editor performance.
+- Measure input-to-visible latency and Gloss Mode open/scroll costs on a realistically long Document with crowded gloss anchors.
+
+## 7. Questions Astra must investigate in the codebase
+
+1. Where are native standoff types registered, authored, rendered and serialised? Can a Gloss anchor reference Document-local data without generating global graph records?
+2. What existing Block/Document structure should own the local register and links? How does it integrate with undo/redo, save/reload and package export/import?
+3. Can a compact textbox open without losing the selected range? What is the least conflicting shortcut (especially Cmd-G)?
+4. What existing Document mode, range geometry, annotation events, side-pane and Instrument hosting APIs can be reused?
+5. How do ranges survive text edits, split/merge, paste, Block reordering and undo? Which edge cases need bounded fixes?
+6. How can the side panel observe unsaved local editor state without mounting a duplicate repository?
+7. What is a simple reversible parser and autocomplete for `type: text`, including unknown types and bare notes?
+8. How do local Gloss IDs and links survive export/import, and how are dangling links avoided?
+9. What focused tests and latency measurements prove the feature stays lightweight?
+
+**For each answer, cite actual source paths/APIs and note any incompatibility.** Do not invent infrastructure merely because the conceptual template uses a component name.
+
+## 8. Proposed implementation stages — planning only
+
+**A — Quick authoring:** anchor type, compact input, optional free-form type/autocomplete, local persistence, save/reload, undo/redo, subtle Normal Mode marker.
+
+**B — Gloss Mode:** margin cards, responsive underneath layout, inline editing, fixed Local References Register, filter and navigate, dense-anchor handling.
+
+**C — Linking:** typed links, searchable Gloss picker, unlink, Structure view, optional Command Bar integration, package round-trip qualification.
+
+Astra may propose a different split if repository evidence warrants it. **Do not implement any stage until the investigation is reviewed.**
+
+## 9. Deferred
+
+Global Entity/Claim promotion; Entity Aspects and schema inheritance; AI execution; collaboration and permissions; nested rich Gloss editors; formal ontology; automatic argument analysis; graph visualisation; cross-Document gloss graphs; global indexing; task/calendar actions; automatic truth maintenance. `for-ai:` is ordinary author-supplied interpretative content, not privileged model instructions.
+
+## 10. Deliverable
+
+Produce **`GLOSS_MODE_INVESTIGATION_AND_IMPLEMENTATION_PLAN.md`** with:
+
+- Repository-grounded architecture and relevant file map.
+- Recommended native persistence/serialization format and one small saved example.
+- Concrete client/editor, view/layout and save/export integration plan.
+- Proposed shortcut and selection/focus handling.
+- Specific performance risks and bounded tests.
+- Any essential design decisions needing approval.
+- A narrow staged implementation plan, **without code changes yet**.
+
+**Success criterion:** A writer can select text, summon a tiny Gloss textbox, type freely, and continue writing; Gloss Mode presents these notes alongside the text and in a Document-local register, and the notes can later be linked without forcing any global knowledge-graph commitment.
+]]>
+  </semanticate:record>
+</semanticate:commission>
