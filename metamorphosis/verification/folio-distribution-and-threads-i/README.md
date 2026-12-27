@@ -1,6 +1,6 @@
 # IMP-I-033 · Folio Distribution and Threads I
 
-[Authority](commission.smp#Construct-Folio-Distribution-and-Threads-I) at 627013102e4b21cf511816032572aa8b73105270. [Joint publication](joint.md) 288c275f6e798de773062742d445db26d536435f. [Housekeeping](closure.md) and design 2ce162f6e1a32e2a309bb15f04254fa59a18e1f8. Tested 9086161a472431f1adce122bfa3c3150c3a71fd5. Evidence 7534cbc6952126283c8b2cad20db887ebfeb84d1. Independent review and Human Approval III pending.
+[Authority](commission.smp#Construct-Folio-Distribution-and-Threads-I) at 627013102e4b21cf511816032572aa8b73105270. [Joint publication](joint.md) 288c275f6e798de773062742d445db26d536435f. [Housekeeping](closure.md) and design 2ce162f6e1a32e2a309bb15f04254fa59a18e1f8. Tested 9086161a472431f1adce122bfa3c3150c3a71fd5. Evidence 7534cbc6952126283c8b2cad20db887ebfeb84d1. [Human Approval III](acceptance.md) recorded 27 December 2026 for the demonstrated C1–C2 scope.
 
 ## Authorial play
 

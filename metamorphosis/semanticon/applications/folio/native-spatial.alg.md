@@ -1,6 +1,6 @@
 # Folio C · caller journeys
 
-**[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. The [II commission](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp#Construct-Spatial-Scry-II) authorises adjustment and review under IMP-I-028. Creation and later operations remain proposals.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
+**[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. The [II commission](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp#Construct-Spatial-Scry-II) authorises adjustment and review under IMP-I-028. Later approvals cover A1–A4, B1–B3 and [IMP-I-033 C1–C2](#imp-i-033--c1-and-c2) within their respective scopes. Earlier baseline descriptions remain historical.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
 
 [Accepted direct timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) cover I. [II caller timeline and costs](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md) trace the adjusted passage, current Find and exact-set admission from published integration 712604b4.
 
@@ -404,6 +404,8 @@ N6 Reject → remove chosen assertion → reversible absence
 Wider inquiry and independent entry await DW-074. Dependency-sensitive preservation awaits DW-075. Scholarly highlighting and negative assertions need distinct dispositions under DW-076. The current yellow and conservative invalidation are materialisation choices.
 
 ## IMP-I-033 · C1 and C2
+
+[Accepted 27 December 2026](../../../verification/folio-distribution-and-threads-i/acceptance.md). A point and a range can anchor the same kind of Entity Reference. A point can contribute to the nominated Document set without a positive page intersection. Adjacency can carry context. Rebasing affinity describes editing behaviour alone. First visible fragment selection and conservative renewal on lease revision describe this implementation.
 
 [Authority and lifetime](../../../verification/folio-distribution-and-threads-i/commission.smp#C1-C2-Projection-And-Lifetime) · [Semantex](presentation.stx)
 

@@ -78,9 +78,9 @@
     <exception>Missing placement yields excerpt without guessed reveal. Missing Entity permits exact native removal. No Graph effect, Threads or automatic Save.</exception>
   </assertion>
   <assertion id="FolioDistributionI" concerns="concept:OccurrencePresentation concept:LifetimeScopedObservation" bearer="concept:OccurrencePresentation" modality="requirement">
-    <scope>IMP-I-033 C1–C2 in the current stored Folio.</scope>
+    <scope>IMP-I-033 C1–C2 accepted 27 December 2026 for ordinary nominations in the current stored Folio.</scope>
     <when>The author explicitly requests a projection for a focused qualified row.</when>
-    <ensures>Share nominated Property sets per page. Expose incomplete placements. Bind noninteractive curves to visible native fragments and the actual row within the stage. Withdraw stale paths and release last demand.</ensures>
+    <ensures>Count each nominated Property once in the Document and once per page with a verified positive intersection. Retain point references and disclose incomplete placement. Anchor shape alone cannot determine scholarly context. Bind noninteractive curves to visible native fragments and the actual row within the stage. Withdraw stale paths and release last demand.</ensures>
     <exception>No ordinary connection from alternatives, shared wording or absent geometry. No authored or persisted effect.</exception>
   </assertion>
 </revision>

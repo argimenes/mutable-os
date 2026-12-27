@@ -58,6 +58,17 @@ The commissioned Loom sequence is complete within its accepted scope. Deferred L
 
 The Architect deferred intra-Block virtualisation. Reconsider partial Text Block materialisation after a representative long-Block performance problem or an approved investigation into shaping, wrapping and Standoff geometry. [DW-029](../../semantica/deferred.md#dw-029-intra-block-virtualisation)
 
+<a id="conversion-capabilities-i"></a>
+## Conversion Capabilities I · Deferred prospective architectural initiative
+
+[Authorial direction, 27 December 2026](../../verification/folio-distribution-and-threads-i/approval-iii-and-deferred-conversion-capabilities-i.smp#Record-Conversion-Capabilities-I-Deferred) · [DW-077](../../semantica/deferred.md#dw-077-conversion-capabilities-i). Unscheduled. The programme order below remains unchanged.
+
+A PDF Block in a Document Editor might eventually offer **Convert to Folio**, producing a native Folio Document embedded in the parent Document without launching the Folio Application. The Architect welcomed the possibility of registering another provider to extend the options without changing the PDF Block.
+
+A future inquiry would ask who owns providers, how they are discovered and invoked, who authorises processing and how an author chooses between embedding and independent publication. Application-local provision, SDK exposure, existing Gateway or capability registration and a dedicated Conversion Gateway are open possibilities. No API, Block replacement, embedded identity, native type or grant has been decided.
+
+Reconsider only on explicit Human Architect commission, for example before reusable editor conversion or a second useful provider. Apply Extension First, Earned Generality, Application Sovereignty, platform independence and existing authority and lifetime boundaries if commissioned. The [one-way legacy conversion decision](../../decisions/register.md#one-way-legacy-conversion) stands. This entry authorises no investigation, design, construction or qualification.
+
 ## Prospective architectural initiative · General Command Gateway
 
 **20 December 2026 · TO-BE, proposal recorded by human approval.** The Human Architect proposed a general Gateway through which AI agents, Applications and human-facing instruments could request content and invoke admitted operations using ordinary registered Mutable capabilities. Applications could communicate with one another through the same interface. The intent is to let agents participate in an application's registered repertoire beyond Dialectic without requiring each Application to invent its own AI command protocol or grant agents special writer access. The Architect expressly raised possible command addressing to non-resident Applications or resources, with independently authorised activation or acquisition on demand. [Recorded proposal and authority](../../verification/anamnesis-ii/acceptance-commission.smp#ANII-ProspectiveGeneralCommandGateway) · [Documentary acceptance](../../verification/anamnesis-ii/acceptance.md)
@@ -172,4 +183,4 @@ Foundation consolidation requalifies the one-owner transaction, actor lease, pro
 
 ## 26 December 2026 · Programme order
 
-[Authorial sequence](../../verification/folio-references-i/commission.smp#Sequencing-Roadmap-And-Governance) — Complete Folio and the commissioned Probability work. Distribution and Threads follow References. Gloss retains a separate identity and lifetime decision. Keep acquisition, marginality, pagination and source correspondence gates. Then resume Block Repertoire Recovery III for outstanding historical Mutable OS Block Types before Morphogenesis. Reuse the Canonical Vocabulary Survey, Semantic Excavation I, Block Recovery Register and realised Repertoire Recovery evidence. This schedule grants no construction or repeat investigation.
+[Authorial sequence](../../verification/folio-references-i/commission.smp#Sequencing-Roadmap-And-Governance) — Complete Folio and the commissioned Probability work. [Distribution and Threads I](../../verification/folio-distribution-and-threads-i/acceptance.md) was accepted on 27 December within C1–C2. Gloss retains a separate identity and lifetime decision. Keep acquisition, marginality, pagination and source correspondence gates. Then resume Block Repertoire Recovery III for outstanding historical Mutable OS Block Types before Morphogenesis. Reuse the Canonical Vocabulary Survey, Semantic Excavation I, Block Recovery Register and realised Repertoire Recovery evidence. This schedule grants no construction or repeat investigation.
