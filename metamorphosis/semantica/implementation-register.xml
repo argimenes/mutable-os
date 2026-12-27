@@ -1024,6 +1024,7 @@
       <ref role="design" revision="2ce162f6e1a32e2a309bb15f04254fa59a18e1f8" path="metamorphosis/semanticon/applications/folio/native-spatial.proposal.xml" fragment="FolioDistributionI"/>
       <ref role="approved-review" revision="90efb18b76d0fb88134b3e3df84d3e149d226b6a" path="metamorphosis/verification/folio-distribution-and-threads-i/README.md"/>
       <ref role="reciprocal-return" revision="96b20c7f2946b85b0ed3b8866d84bdb512d132cf" path="metamorphosis/verification/folio-distribution-and-threads-i/return.smp"/>
+      <ref role="published-integration" revision="6cc94104bb3dd55d63de405c5ac3f23c6868c6f9" path="metamorphosis/verification/folio-distribution-and-threads-i/acceptance.md"/>
     </implementationAcceptance>
   </implementation>
 </implementationRegister>
