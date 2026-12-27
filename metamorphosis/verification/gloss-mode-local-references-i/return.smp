@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Gloss-Mode-and-Local-References-Recovery-I-Investigation-Return"
+ inResponseTo="Gloss-Mode-and-Local-References-Recovery-I-Investigation"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="independent-review-and-human-architect-discussion">
+ <!-- Glossary. ../../ontology/glossary.md#concept-document scopes the proposed local membership.
+      ../../ontology/glossary.md#term-segment identifies one part of a Property.
+      ../../ontology/glossary.md#term-qualification denotes scoped evidence of behaviour. -->
+ <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="documentary-review" branch="review/gloss-mode-local-references-i" revision="4c89650d8a805d80510dc9502384860f84ae17c4"/>
+ <semanticate:artifact role="authority-and-rendered-brief" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/commission.smp"/>
+ <semanticate:artifact role="prior-research" revision="64cc8c652986b172841d349ea9ed4de80262d785" path="metamorphosis/verification/gloss-genealogy-i/README.md"/>
+ <semanticate:artifact role="prior-return" revision="64047835eb7b82699787c783569f836b2b0e4dde" path="metamorphosis/verification/gloss-genealogy-i/return.smp"/>
+ <semanticate:artifact role="historical-addendum-and-matrix" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/README.md"/>
+ <semanticate:artifact role="current-correspondence-and-alternatives" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/contracts.md"/>
+ <semanticate:artifact role="conditional-algorithmica" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+ <semanticate:artifact role="proposed-presentation" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+ <semanticate:artifact role="requirements-decisions-and-future-witnesses" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+ <semanticate:record id="A-Addendum"><![CDATA[
+The author’s engagement with text can make tacit knowledge expressible. Writing can also introduce a local type without prior declaration. Gloss Mode kept thoughts present during composition and Local References allowed later organisation. Genealogy I recovered much of the mechanism but undersold that conjunction. The plan and Stage B already supported it. The missing pre-plan brief prevented direct comparison. No further cause is established. The rendered Library brief now travels with the commission. Original file bytes and conversations remain unverified.
+ ]]></semanticate:record>
+ <semanticate:record id="B-Correspondence"><![CDATA[
+The matrix distinguishes original intent, A through C5, Dialectic’s corrected argument model, Folio’s demonstrated gestures and documentary limits. N1 through N7 trace registrations, current actors, capture, writer, projection, spatial and native file paths. Reuse existing registration, scalar and character checks, rebasing, manual Save, identity, history and mounted geometry within their limits. A range-bound explanation alone would lose an unanchored thought still participating in links. The old controller’s first-colon interpretation and suggestion-first Enter separate the preservation of characters from the preservation of intent. Historical conversion remains a separate issue.
+ ]]></semanticate:record>
+ <semanticate:record id="C-Conditional-Proposal"><![CDATA[
+For Human Approval I discuss I1–I5 in decisions.md, including scope and shared editing, last-use loss versus deliberate deletion, literal prose and emergent labels, gap context and independent links. Prior interaction evidence stands. No ontology is presumed accepted.
+Subject to disposition, assess owned registered definitions, distinct Document Standoff uses and explicit local relationships. Folio’s saved role check and one-Spread content profile constrain admission. The existing Assembly seed only addresses new text. Two commits can expose an unwanted unattached thought. Explicit Core notice for later II review only: consider extending one staged Assembly to include the first placement on existing text within the same guarded history effect. SDK, command admission, profile, provider integrity and measurement questions remain. No additional authority follows.
+Recover immediate durable authoring and minimum orphan access, then full mode and Register. Spatial participation can reuse them independently of later link editing, Structure and graph navigation. Apply the proposed witnesses only under a separate approved commission. Preserve the roadmap and distinct authority of each Application.
+ ]]></semanticate:record>
+ <semanticate:record id="D-Documentary-Return"><![CDATA[
+Review branch review/gloss-mode-local-references-i carries documentary revision 4c89650d8a805d80510dc9502384860f84ae17c4 and this reciprocal envelope. Checked the supplied commission against the archived copy, XML well-formedness, pinned sources and ranges, relative references, table structure, glossary targets and scoped Git changes. Semantex is a design candidate without compilation or runtime proof. No new test, benchmark, conversion, implementation, SDK or Core change, Cabinet access, live specimen change, grant, register acceptance, roadmap change or consolidation. IMP-I-033, existing Probability decisions and DW-068, DW-069, DW-071 and DW-077 stand. Return for independent comparison and authorial discussion. Further design approval and explicit qualification authority remain separate.
+ ]]></semanticate:record>
+</semanticate:response>
