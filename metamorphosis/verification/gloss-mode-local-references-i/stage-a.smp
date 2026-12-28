@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Gloss-Recovery-I-Stage-A-Construction"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="stage-a-construction-and-bounded-qualification"
+ date="2026-12-28">
+
+ <semanticate:authority><![CDATA[
+Human Architect, responding to the independent review of Human Approval II and recommendations for Stage A:
+"Agreed! Please prepare the Stage A Construction Semantication for Astra, including all of these decisions in Algorithmica. LFG!"
+
+The preceding review proposed boundary exclusion, free articulation and deliberate suggestion acceptance, the minimal one-root Block-subgraph, lossless absent-provider behaviour, coherent empty Text Block replacement where native composition requires it, the three narrow guarded writer extensions, no new persistent index, plain-text copy with structured interchange held, the Stage A authorial-play experience, and limited qualification. These recommendations are now approved in addition to the settled Approval I and II decisions.
+
+AUTHORISE construction and the explicitly bounded qualification below of Gloss Recovery I Stage A, in the existing review branch. Authorise the minimum SDK/Core changes necessary to realise the three named effects, plus the already reviewed generic initial composition, protected admission and supplementary membership validation required for this increment. No other public API or speculative general facility is authorised. Native registration details, exact grant mappings and interface mechanics must correspond to actual accepted contracts; expose any consequential new normative decision before adopting it.
+
+Do not consolidate, merge to accepted branches, mark the work accepted or close deferred work by analogy. Return qualified executable evidence for Human Approval III and independent review. This commission does not resequence the wider programme; identify any conflict with separately authorised Folio/Probability work and the roadmap before proceeding across that boundary. No construction of B, F authoring, C relationship or graph UI, ZWA authoring or reactive domain machinery, or historical conversion.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-at-review" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-at-review" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="approved-design" branch="review/gloss-mode-local-references-i" revision="dc2781a70eff1a910420df2c8d5e9d5012642390"/>
+ <semanticate:baseline role="approval-ii-return" branch="review/gloss-mode-local-references-i" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+
+ <semanticate:artifact role="approval-i" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/approval-i.smp"/>
+ <semanticate:artifact role="approval-ii" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/approval-ii.smp"/>
+ <semanticate:artifact role="approval-ii-return" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/approval-ii-return.smp"/>
+ <semanticate:artifact role="decision-ledger" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+ <semanticate:artifact role="recovery-algorithmica" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+ <semanticate:artifact role="source-retirement" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/source.alg.md"/>
+ <semanticate:artifact role="extension-composition" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+ <semanticate:artifact role="presentation" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+ <semanticate:artifact role="deferred-reactive-semantics" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/domains.alg.md"/>
+ <semanticate:artifact role="constitution" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/constitution/principles.md"/>
+ <semanticate:artifact role="native-standoff-semantics" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+
+ <semanticate:mandate id="Scope" title="One coherent authorial experience, not a general expansion"><![CDATA[
+Read applicable repository guidance, current branch status and pinned authority before construction. Reconcile the following refinements in the review ledger, owning Algorithmica and Semantex before or alongside their implementation. Use the existing native editor, provider, command, lease, history, Save and projection mechanisms. Prefer the smallest correspondence over new services.
+
+~~~algorithmica
+stage A
+  purpose Recover independent Glosses and their local textual associations in Flint
+  includes
+    create at a proved word or nonempty supported directed selection
+    compact free/unlabelled articulation and typed articulation
+    normal source marks, overlapping mark inspection and precise edit
+    reuse of exact existing local Gloss identity, including unlabelled Gloss
+    editing a shared thought, explicit detach, discoverable unattached Glosses
+    native text rebasing and deliberate annotated source retirement
+    confirmed Delete Gloss under policy R
+    ordinary Undo/Redo, manual Save and independent Opens
+    validated native supplementary admission including stored/live Folio compatibility
+  excludes
+    B full Gloss Mode lanes/margins, comprehensive Register and conceptual navigation
+    F spatial authoring, selection adaptation or reflow
+    C local relationship authoring, graph/Structure visualisation or new graph service
+    new explicit point authoring, point-label or reactive domain engine
+    mandatory ontology, ontology management, alias authoring, AI author grants
+    cross-Document moves, imported historical conversion, structured interchange
+    new persistent index, Cabinet-wide Gloss search, permanent audit or mutation receipts
+  preserve
+    Gloss as a Document-local independently owned Block-subgraph
+    independent association identity, surviving Glosses and conceptual links
+    extension sovereignty, canonical native image, authorial control, existing features
+~~~
+
+A can work with admitted incident relationship records in a small native test fixture to verify R. No relationship authoring surface is needed for that fixture and no C implementation is implied. D3 and Z1–Z2 remain held, as do separate join, redirect and one-part move decisions beyond existing admitted paths. No inference of a point from a missing range.
+
+Follow the Algorithmica Balance Gate and Five Whats. Explain any novel abstraction and compare its utility to the accepted record types and controls. Do not hold construction for another broad historical or ontology investigation; only expose an actual unresolved consequential issue.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="NativeRepresentation" title="Minimal independent subgraph, generic ownership admission and lossless recovery"><![CDATA[
+The approved minimal carrier is the reviewed one-root descriptor form, not a limitation on the possible composition of Glosses. Reuse existing bilateral membership and native Standoff model. The role and type key spellings in liminal.md are implementation candidates within the reviewed structure; pin the concrete adopted identifiers and validate them. No second file/Document, no ownership by source run, no second store.
+
+~~~algorithmica
+concept Gloss
+  identity := (owning Document ID, local definition Block ID)
+  ownership := one admitted supplementary membership in its source Document
+  initial representation := one definition Block + required articulation descriptor
+  articulation := exact raw authored text + explicitly retained reading (plain or typed)
+  optional existing alias may be preserved
+  no required source association, no principal reading placement
+  may outlive any or all associations
+  is not a restriction to a forever scalar or descriptor-only subgraph
+
+concept GlossUse
+  owner := same Document
+  identity := native Property ID
+  registered type := extension-defined Gloss attachment
+  target := exact local definition Block identity
+  parts := one or more admitted positive-extent native Segments, each with its own ID
+  split -> same use, distinct part identities as required by native split semantics
+  two uses of the same definition -> distinct Property IDs
+  no content-copy interpretation on source mark
+
+concept AdmittedLocalRelation
+  owner := same Document, supplementary registered membership
+  identity := independent local relation Block ID
+  value := local source identity, exact authored predicate, local target identity
+  preserve admitted R closure, including self-link and duplicates with distinct IDs
+  Stage A requires no relationship edit or creation UI
+
+operation composeNativeRegistration(host, base, enabledExtensions)
+  compose fresh uninstalled declarations through the reviewed generic host boundary
+  require trusted namespaced, uniquely admitted role/type declarations
+  validate actual paired owner/receiver ends, capabilities, cardinalities and scope
+  preserve existing base semantic policies, registered principal roles and native root type
+  protect new membership and type-specific semantic admission through common writer
+  install only complete validated composition; no late registry patch, no base role shadow
+  Gloss extension supplies its own definitions, relations, descriptors and attachment
+  Foundation, Core and Folio contain no Gloss-specific keys, checks or reverse dependency
+
+operation admitNativeImage(image, profile)
+  prove actual owning membership and registered interpretation
+  validate required descriptors, local target identities, valid parts and admitted relationships
+  validate supplementary constituent eligibility before selecting principal sequence
+  principal views and frames use eligible principal members only
+  retain valid supplementary records for native ownership and Save
+  unknown or unsupported participation cannot be treated as established non-reading data
+  apply generic same admission obligations to stored and live Folio
+  preserve all existing frame, reconstruction, principal cardinality and source checks
+  never treat a Gloss as a substituted content member or Folio spatial frame
+
+operation handleUnavailableInterpretation(savedImage, unavailableScope)
+  preserve exact recoverable source records and authoritative saved file
+  report unavailable provider or unsupported interpretation, with discernible recovery path
+  withhold operations whose semantic or structural closure cannot be established
+  allow unaffected operations only if lossless preservation and existing authority are proved
+  if native admission or write cannot guarantee round-trip integrity
+    withhold affected writable admission/Save; retain original file
+  do not silently discard, rewrite as plain text, replace unknown types or manufacture empty Glosses
+  absence of a derived observer alone cannot veto an otherwise safe authorised native Save
+~~~
+
+Approve minimal extension registrations and generic composition/admission refinements required for this concrete slice, not rearchitecture of extension registration. The missing-provider requirement is outcome-based: use existing recovery/read-only behaviour if it proves preservation, rather than commission a new opaque editing platform.
+
+Index and copy boundaries:
+
+~~~algorithmica
+on principal reading, traversal, Find, saved excerpt and native projection
+  preserve accepted principal and existing native index semantics
+  exclude supplementary membership from principal sequence and frame/excerpt calculations
+  do not invent new Cabinet-wide Gloss index participation
+  discover local Gloss records on demand from admitted native data
+  share only scoped transient views within one live Open and authorised read scope
+  release transient inventory and subscriptions with demand
+  no secondary durable write or full-Document work solely for an unrelated keystroke
+
+on ordinary plain-text copy
+  return the selected principal wording through the established copy path
+  no dependency on Gloss structured interchange
+
+on structured copy/package operation touching unsupported Gloss closure
+  do not silently lose authored Glosses and associations or create broken identities
+  report unsupported structured closure; defer Gloss-aware interchange
+  preserve existing unaffected copy operations
+~~~
+
+Verify scope against actual index and clipboard paths. Do not implement new structured copying, an index projection for Gloss discovery, a background service or cross-owner identity policy.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="AuthorialInteraction" title="Compact capture, tacit type exploration, shared meaning and unattached access"><![CDATA[
+Implement the minimum mounted Flint experience using reviewed presentation.stx and A. Preserve the author from being forced to classify before recording thought. The interaction must expose a reversible choice of interpretation where colon text is ambiguous. A displayed suggestion or precomputed match is not a deliberate selection. Do not silently impose a reading merely because a prefix is syntactically possible.
+
+~~~algorithmica
+operation invokeCreateGloss(occurrence, explicitIntent)
+  require current entitled editable native source and live occurrence
+  capture directed nonempty selection before blur
+  else if caret at a proved eligible complete word -> capture that word
+  else explain Select editable text or place caret in a word
+  unsupported/discontinuous selection -> explain; do not truncate or invent point
+  capture owner instance, source ID, exact range, wording, current revision and lifetime
+  open compact draft and draw only temporary preview
+  draft, search and suggestions produce no authored writes or history
+
+operation editDraft(raw, priorChoice)
+  preserve exact authored spelling, Unicode, whitespace and line breaks
+  permit bare, incomplete, unlabelled and novel thought
+  offer optional local/tacit labels and already eligible reusable formal shortcuts
+  prefix before first literal colon, if nonempty
+    present reversible Plain text versus Type and wording interpretation
+    may propose typed reading for adjacent single-word prefix as reviewed
+    do not accept proposed reading or suggestion by mere display or textual match
+    retain/display deliberate reading while meaningful; allow either reading for same raw
+  absent prefix -> valid plain/unlabelled wording
+  unknown label -> allow author to select typed reading immediately, no prior ontology creation
+  deliberate named-label pick -> use chosen authored spelling, do not rewrite body
+  case-folding for search, if used, never equates distinct authored spellings or changes value
+  optional vocabulary selection confers no command, authority or truth
+
+on compact input controls
+  explicit choose of a match -> deliberate selection only
+  Enter without deliberately selected candidate -> commit the authored draft under
+    its visible deliberate interpretation, not auto-accept first suggestion
+  Enter on deliberately selected candidate -> apply that selection, keep explicit commit available
+  if interpretation is still undecided, permit immediate plain commit or deliberate type choice
+    never silently resolve as typed; preserve raw either way
+  Shift-Enter inserts newline, Escape cancels outside active composition
+  IME owns composition keys; no accidental commit, suggestion selection or cancellation
+  explicit Commit reachable; return focus to valid invoking occurrence after success/cancel
+  refusal, stale source or withdrawal -> no partial edit, preserve copyable draft when live
+
+operation createAndFirstUse(draft, confirmedCapture, chosenReading)
+  require explicit commit, revalidate actual source and authority
+  call single guarded CreateWithFirstAssociation effect
+  create exactly one independent Gloss and one separate targeting use
+  ordinary authored undo step includes both; no provisional committed orphan
+
+operation reuseGloss(capture, chosenLocalID)
+  require explicit reuse action and exact admitted Gloss identity, regardless of its type
+  show existing meaning and shared reach; do not discard unresolved draft silently
+  do not create or match identity by equivalent wording
+  add one distinct targeting use through native authorised path
+  preserve chosen definition, pre-existing uses, relationships and source bytes
+
+operation inspectAndEdit(captureOrUnattachedRow)
+  admitted source marks -> subtle normal presentation; no marginal lane or reflow
+  if overlaps -> show all eligible local Gloss/use identities, not arbitrary first hit
+  select exact identity and use where pertinent
+  display shared reach when editing meaning used elsewhere in this Open
+  revise same definition descriptor once after explicit commit
+  every existing use displays same authored thought within this Open
+  no duplication, retargeting, edits in a different independent Open, or live synchronisation
+
+operation detachUse(exactPropertyID)
+  remove only specified association and its parts as one authorised native edit
+  retain source wording, definition and all conceptual relationships
+
+operation demandUnattached(client)
+  discover local admitted definitions and complete relevant use membership on demand
+  list definitions with zero uses by exact identity, including unsaved committed thoughts
+  partial or unavailable membership -> report incomplete, never infer no use from absence of evidence
+  provide Edit and Delete Gloss with same native operations and accessible focus
+  release temporary inventory when demand ends
+~~~
+
+No broad register UI, full Gloss Mode, new shortcuts without checking host conventions, or alias/ontology editor. The precise control layout and tested key behaviour may be refined within the approved explicit-intent contract; disclose consequential assumptions, and retain exact plain-versus-typed interpretation through Save/reopen. The plain fallback above is a conservative way of preserving unknown/ambiguous raw text without classification; do not force an interpretation or change the authored string. The exact widget mechanics remain subject to human authorial play, not a semantic imposition.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="TextAndSourceRetirement" title="Approved boundary exclusion and Authorial Agency"><![CDATA[
+Set the new Gloss's positive-extent boundary behaviour, NOT a blanket change to other registered annotation types. Retain accepted native range rebasing, identity preservation and complete replacement special case.
+
+~~~algorithmica
+purpose Preserve authored extent without inferring an expanded association at its edges
+on pureInsertion(G use part with old extent [s,e), gap p, n inserted scalars)
+  require s < e and n > 0
+  if p <= s
+    translate range to [s+n,e+n)   // includes start boundary, inserted text outside
+  else if s < p and p < e
+    extend range to [s,e+n)       // insertion strictly inside is covered
+  else
+    retain [s,e)                 // includes end boundary, inserted text outside
+  preserve Property and Segment identity; apply actual native block-local coordinates
+  apply independently to actual affected existing parts under admitted overlap rules
+  do not reinterpret semantic target, create point or change attachment by spelling
+
+on nativeTextReplacement(not a pure insertion)
+  use accepted native partial rebasing and the native complete-replacement rule
+  if an entire Gloss part is consumed and replacement text nonempty
+    retain same Property and Segment IDs; cover replacement under native coverReplacement
+  if entire part is consumed and replacement empty
+    retire that part
+    if no part remains -> retire association only
+  preserve all remaining parts, independent Glosses and intellectual links
+  no correctness veto, no inferred detach or retarget
+  do not apply pure-boundary insertion rules to defeat complete replacement
+  native split -> keep use identity and native part semantics
+  existing lawful move/replay -> preserve appropriate IDs
+  unsupported join, deliberate redirect or one-part move -> held; no invented new policy
+
+operation planExplicitSourceRetirement(sourceIntent)
+  identify actual owned retiring Blocks and affected native Standoff placements
+  group by complete owner/header and exact affected part identity
+  stage source retirement and removal of only parts on retired source Blocks
+  kept parts -> retain same header and part IDs
+  last Gloss part removed -> retire association, retain Gloss and all its links
+  any other type -> prove its applicable registered retirement obligation
+  scalar final-part protection by itself does not settle deliberate structural deletion
+  no prerequisite manual unlink, no synthetic zero-width attachment
+
+  if native surviving principal composition already valid
+    no replacement Block
+  else if the only unsatisfied principal obligation is a required remaining Text Block
+          due to deliberate removal of the last such Block
+    within same guarded effect admit one valid empty Text Block in required membership
+      under existing registered composition constraints and actual create/retire authority
+    give replacement its own native identity, no inherited source annotations or relationships
+    ensure old source actually retires; do not merely clear old text under same Block ID
+    include consequential replacement in preview if offered
+  else
+    identify exact conflicting native invariant and seek narrowly scoped disposition
+  if type-specific express retirement conflict remains -> identify exact type and rule
+    request coherent resolution, do not silently waive other contracts or permanently veto agency
+  preserve surviving unrelated constituents
+  perform joint retirement through GuardedEffects with exact inverse of old and replacement state
+
+on voluntary Delete Block
+  optional concise consequence disclosure identifies removed Blocks, parts, uses,
+    required empty replacement if any, and unaffected surviving thoughts
+  cancel -> no effect
+  authorised deletion -> one coherent reversible edit
+  Undo restores original Block, exact annotations and membership; removes any new placeholder
+  Redo restores same accepted empty replacement identity if applicable
+~~~
+
+The empty-Block consequence is specifically approved when native composition requires a Text Block, not a new universal minimum-content rule or new template. Do not introduce a visible placeholder when the remaining structure is already legal; do not invent permissions to create a required replacement. If a more complex required composition or genuine type conflict prevents this narrowly approved consequence, surface it specifically.
+
+Boundary witness using scalar coordinates: on a captured word [5,10), insert two scalars at 5 -> [7,12); insert two at 10 -> [5,10); insert at 7 -> [5,12), each starting from original state. Replace entire [5,10) with nonempty wording -> retain identity and cover new native extent. Delete pure extent -> retire part, not thought. Apply and verify existing native behavior on overlapping, multipart and replay cases, not byte offsets or geometry.
+
+Authorial Agency: predicted intellectual error never grants a truth veto. Real native structural integrity and authorisation remain obligatory. An independently owned Gloss without text associations is valid; an active part naming a retired source is not.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="GuardedEffects" title="Authorised three narrow writer effects; exact closure, grant and inverse"><![CDATA[
+Use source.alg.md and recovery.alg.md A2 as the reviewed starting contracts. Authorise the minimum generic SDK/Core additions required to stage/admit these three discriminated structural + semantic effects, using established guard, detached plan, native SemanticPlan, callback-free installation, native history, public delivery and lease path. Normal independent native actions (descriptor edit, additional association, detach and replay) use existing routes with necessary registered protection. The following is not a general-purpose public transaction API, nested command facility, arbitrary callback or caller-supplied proof bit.
+
+~~~algorithmica
+effect CreateWithFirstAssociation
+  input exact current active source capture, explicitly authored articulation
+  plan new admitted independently owned definition + required descriptor
+    stage first Document-owned use resolving new staged member by exact local ID and type
+    stage valid active source part; no source mutation
+  require both halves and actual authority; no intermediate published definition or use
+
+effect RetireAssociatedMember
+  input complete preview of deliberate Delete Gloss, explicit confirmation of exact effect
+  closure selected owned Gloss subgraph + every local targeting use with all parts
+    + all admitted incident local relationships in both directions including self
+  enumerate each distinct relationship ID once, not once per traversal or equal triple
+  validate complete native evidence at preview; mounted marker visibility not completeness
+  show actual wording/constituents, uses, parts, incident links and unaffected peers
+  cancellation -> no write, dirty change, history entry or publication
+  under guard reprove same current closure and confirm exact effect
+  stale/new/missing participant or denied actual required grant -> refuse before mutation
+  remove every targeting use and every incident relationship (D1 R)
+  retire exact selected owned subgraph
+  preserve source principal text and all unrelated Glosses, edges and diagnostics
+  no persistent tombstone, unresolved replacement endpoint or implied semantic correction
+
+effect RetireSourceWithPlacements
+  input deliberate native structural source retirement
+  closure actual retiring owned scope, affected headers and exact lost/kept parts
+    plus valid required empty replacement if approved necessity established
+  distinguish this closure from target retirement
+  remove all parts naming retired source, preserve surviving header/part identities
+  apply approved last-part and actual registered retirement disposition
+  retain independent Glosses and incident relations even on complete loss of uses
+  source and associated semantic changes installed together
+
+operation admitGuardedEffect(intent, candidate)
+  accept only registered installed trusted provider/command through actual lease
+  distinguish exact effect kind; no arbitrary combinations, unrelated operations or nested writes
+  invoke no modal or author callback while writer guard held
+  derive actual before/after membership, roles, descriptors, sources, parts and references
+  prove complete native closure, identity and receiver/type eligibility
+  validate final image including live source placement, required composition and actual targets
+  require mutation authority on records and memberships actually changed
+  unchanged surviving source, part or target -> necessary permitted validation evidence only
+    no implied edit authority merely for sharing a header or receiving a view notification
+  maintain existing applicable root, header and structural grant obligations
+  recheck current issuer, binding, lease, epoch, provider, command, source, revision, intent
+    and last required grant in existing guard before installation
+  stage exact inverse including native identities, payloads, placements, roles and sibling slots
+  if incomplete proof, denial, stale evidence or unsupported effect
+    discard detached state; no canonical write, history, dirty change or publication
+  else install once through native callback-free writer
+    publish coherent committed state only after installation; one native history effect
+    preserve existing fatal internal-installation recovery/sealing semantics
+    if observer fails after committed write -> withdraw/repair view, never auto-retry write
+  Undo/Redo -> replay exact admitted images via native replay and current replay authority
+    no renewed discovery, inferred semantic decision or repeated confirmation
+~~~
+
+Require common actual-record-based protections, including ordinary generic structural mutation, descriptor write, Standoff dispatch/seed and other bypass routes insofar as they can change admitted protected participants. Prevent a generic path from leaving broken owned members or target/placement identities. Use exact native source and receiver evidence, not UI counts and not a forgeable prevalidated flag. Source retirement replaces the current unconditional annotated-Block veto with coherent closure proof, not an unconditional bypass. The ordinary new-text seed path retains its accepted semantics. Document exact SDK/Core/registration changes and their necessity; no further change class without authorial approval.
+
+Reuse the settled review direction L2–4. DW-008 and DW-018 are comparison points, not authority to implement linked Note retirement or Note placement changes. Existing ordinary Note point association/unlink/edit, References, Probability, Threads, Entity functions and Folio source/frames must preserve accepted behaviour. If grant mapping is genuinely underspecified or broader than this authority, show the smallest conflict with concrete before/after record effects and ask before adopting a normative default.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="SaveAndProjection" title="Independent Opens, native Save, dependency locality and held domain work"><![CDATA[
+~~~algorithmica
+on authored Gloss or association effect
+  native owner holds current authored state and existing local native history
+  project same Gloss identity for each use in same Open
+  transient view state, selection, drafts and geometry are not authored writes
+  never mirror live edits into another independent Open of same Document
+
+on manual Save
+  invoke accepted native Save of committed current Open image
+  preserve all admitted Gloss members, exact articulation readings, uses, parts and relations
+  no extra file, audit record, background index or secondary authoritative store
+  exclude unsent draft; disclose draft exclusion without discarding it
+  acknowledge durable saved image independently of derived publication coverage
+  preserve accepted dirty/checkpoint semantics, uncertainty and recovery
+  on independent Open
+    admit last successfully installed managed Save image with original authored IDs
+    establish new lifetime, handles, grants and independent history
+    do not resurrect old timers, cursors, grants or subscribers
+  last successful managed Save wins subject to existing binding/authority semantics
+
+on demand for local marks, suggestions and minimal unattached access
+  use local admitted required records; share only compatible permitted demand within one Open
+  subscribe before initial read where continuity required; never publish mixed or incomplete claims
+  update on relevant deltas; avoid full population traversal, recalculation or publication
+    merely because an unrelated edit advanced owner revision
+  release temporary work and subscriptions with demand or revoked authority
+~~~
+
+Preserve Human Approval II's semantic locality of invalidation and corrected domains.alg.md. Stage A does not implement ZWA labels or domains; do not build generation tokens, schedulers or a generic pub/sub engine just to anticipate that future feature. If a Stage A derived view uses asynchronous work, its own current relevant dependency evidence and owner/lifetime/authority must govern admission, not gratuitous restart for an unrelated revision. Preserve the specific domain designs as documentary, unqualified contracts for their later commission. No new persistent search/observation data.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Qualification" title="Bounded executable evidence, authorial play and economic contrast"><![CDATA[
+Construct on review/gloss-mode-local-references-i. Update the actual owning Semanticon and Semantex correspondence, and provide a running Flint authorial-play path on a small disposable native Document/Cabinet when practicable. No real Cabinet modifications, migration or heavy benchmark suite. The agreed scope is one mounted authorial journey, focused native integrity and regression checks, and a small 1-versus-100 economic comparison. Reuse existing targeted harnesses, TypeScript/build and documentary checks appropriate to changed boundaries. Do not expand to a broad browser matrix, percentiles, corpus imports, live AI, or long repeated stress runs.
+
+~~~algorithmica
+witness MountedAuthorialPlay
+  open small Flint native Document
+  create a Gloss at a word, invent type, choose its interpretation deliberately
+  create unlabelled/colon prose, verify suggestion is not implicitly accepted
+  inspect overlapping use, reuse exactly one existing Gloss at second passage
+  edit shared thought, both uses reflect it in same Open
+  detach one use; delete source wording or source Block for remaining use
+  independent thought remains reachable in minimal Unattached Glosses
+  edit unattached thought, cancel Delete once, confirm Delete once, Undo and Redo
+  manual Save, independent fresh Open -> retained current authored IDs, values, uses and state
+  verify independently opened sibling does not live-update and ordinary managed Save policy persists
+  include focused keyboard/IME checks, cancel and stale source without false writes
+  expose concrete authorial-play entry point and short usable instructions
+
+witness NativeExtentAndSourceClosure
+  cover strict interior, start-boundary, end-boundary insertions, full replacement, pure deletion
+  verify actual native IDs and coordinates, native split/multipart survival and replay
+  remove one source Block of a multipart use while another source survives
+  prove unchanged read-only surviving source does not require edit grant merely for validation
+  preserve independent definitions and relations on source loss
+  delete sole required Text Block if profile requires one
+    valid empty replacement with separate ID, exact reversible effect, no inherited annotations
+  contrast genuine denied mutation or real conflicting registered policy
+  no partial effects on refusal
+
+witness GuardAndIncidentClosure
+  first creation succeeds as one effect; refusal of last required participant yields no half-state
+  use small admitted native fixture G,H,J with G's two uses, incoming/outgoing,
+    self relationship, distinct equal-predicate relationship IDs, unrelated relationship
+  preview R: correct edge identities exactly once, source bytes and other Glosses preserved
+  stale preview after incident change; cancel; deny required final mutation -> no write, publication or history
+  confirm fresh plan -> remove G, all uses and all incident edges only
+  Undo -> exact IDs, descriptor values, targets, ranks and extents
+  Redo -> same effect, fresh saved Open matches current native image
+  test narrow generic bypass rejection, not unrelated arbitrary SDK operations
+
+witness Preservation
+  native supplementary membership valid in plain and stored/live Folio paths
+  ordinary Folio principal/frames/reconstruction remain unchanged
+  undeclared role/wrong receiver/frame nomination or missing provider not silently accepted
+  verify lossless missing-provider recovery and original file preserved on unsupported write
+  ordinary plain text copy works; unsupported structured closure not silently lost
+  preserve existing Note point association, unlink/edit, unrelated accepted features
+  no new persistent Gloss index or extra authored Save/undo on view changes
+
+witness SmallEconomicContrast
+  same short native Document and fixed source, 1 versus 100 equal-length definitions
+  measure marginal native bytes for definition, use, additional use and applicable relation fixture
+  isolate base format/representation costs, compare actual record counts and touched sibling slots
+  observe relevant work for unrelated typing and denied outcome
+  where existing lightweight measurement supports it, record peak and retained allocations
+    after view withdrawal and native history release; state evidence limits rather than new benchmark harness
+  compare measured values with prior illustrative 795/470/838 byte arithmetic under its assumptions
+  record actual observed differences and important cost drivers
+  no hard performance threshold invented from these illustrations
+~~~
+
+Keep mounted and native checks complementary, consolidate overlapping witnesses into small focused tests. The fixture exercises admitted links, not C authoring. If no relation fixture can lawfully be admitted in A under the actual native contract, do not fake R's qualification: return that precise evidence gap and the smallest route to resolve it. Do not call a test-passing implementation accepted if a required witness is missing. If construction hits an unresolved major semantic decision, stop only the affected work, record current evidence and ask; no normative invention to make a test green. For a minor mechanical detail within approved intent, implement and disclose.
+
+Economic figures before construction were estimates, not measured budgets. Report actual bytes and what was or was not measured. Any disproportionately expensive full-list, all-document scan, retained allocation or input-related cost should be explicit. No new permanent audit trails or measurement service.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="ReturnGate" title="Return mounted Stage A for independent review and Human Approval III"><![CDATA[
+Deliver a pinned implementation and qualification report, updated review ledger and owning semantic/interaction correspondence, plus a reciprocal Semanticate identifying:
+- input commissions, adopted semantic decisions and precise implementation revision;
+- changed SDK/Core/provider/host/Flint and Semanticon artifacts with the necessity of each protected effect and actual grant/closure proof;
+- exact Stage A scope, running authorial-play path, concise instructions and observed experience;
+- actual results of the bounded witnesses, tests, native storage comparison and preservation controls, including incomplete or failed evidence;
+- Algorithmica Balance assessment: actual normative algorithms versus prose, exact runtime correspondence, negative obligations, the Five Whats for any introduced concept, and all new assumptions or unresolved choices;
+- deferred work (B, F authoring, C, D3, Z1–Z2, structured interchange, indexing expansion, Note extensions, special source policy conflicts) and unchanged roadmap/accepted branches.
+
+Update the review documentation to supersede only the now-approved defaults. Do not claim existing join/redirect or arbitrary source retirement policies settled, or adopt a general point or reactive domain subsystem. Do not use the previous semantically approved but nonexecuted reactive Algorithmica as evidence of runtime qualification.
+
+Publish review branch evidence and request Human Approval III, not automatic acceptance. No merge, consolidation, accepted implementation-register closure or branch retirement without explicit separate authority. If current branch baseline diverges from the pin, verify ancestry and preserve other authorised work; do not reset or overwrite it. Report material conflict before changing accepted state. Preserve accepted branches and prior provenance.
+
+The intended endpoint is a functioning, small authorial experiment rather than another long design return. Allow human use to expose genuine interface and edge-case refinements for the semantic codebase. LFG.
+ ]]></semanticate:mandate>
+</semanticate:commission>
