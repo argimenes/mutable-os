@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Gloss-Mode-and-Local-References-I-Approval-I-and-Liminal-Reconciliation-Return"
+ inResponseTo="Gloss-Mode-and-Local-References-I-Approval-I-and-Liminal-Reconciliation"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="independent-review-and-human-approval-ii-discussion">
+ <!-- Glossary. ../../ontology/glossary.md#concept-document owns the local subgraph.
+      ../../ontology/glossary.md#concept-block identifies a constituent.
+      ../../ontology/glossary.md#term-segment identifies a part of a source association. -->
+ <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="publication" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="previous-design" revision="4c89650d8a805d80510dc9502384860f84ae17c4"/>
+ <semanticate:baseline role="previous-return" revision="addb371794b1aab5b80823cb1fb4d9f253a29822"/>
+ <semanticate:baseline role="documentary-review" branch="review/gloss-mode-local-references-i" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07"/>
+ <semanticate:artifact role="approval-i-authority" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/approval-i.smp"/>
+ <semanticate:artifact role="recovery-matrix" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/README.md"/>
+ <semanticate:artifact role="current-boundaries" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/contracts.md"/>
+ <semanticate:artifact role="liminal-precedent-role-and-admission-candidate" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+ <semanticate:artifact role="reconciled-algorithmica" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+ <semanticate:artifact role="reconciled-semantex" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+ <semanticate:artifact role="delta-decisions-costs-and-proposed-witnesses" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+ <semanticate:record id="A-Approval-I"><![CDATA[
+Confirmed. A Gloss is an independently identifiable Block-subgraph in its source Document. Distinct uses, explicit reuse across labels, free vocabulary and local directed relationships survive without forcing formal argument identity. Source or association loss leaves the thought and its links. The previous detach-first deletion proposal is superseded. Delete Gloss discloses its whole effect before one confirmation and one reversible change. Last successful eligible managed Save governs the image across independent Opens. No representation or API is approved.
+ ]]></semanticate:record>
+ <semanticate:record id="B-Liminal-Comparison"><![CDATA[
+L1 traces Document and Page precedent, historic combined authoring and the correction for incomplete reverse membership. Accepted Ink declares four Page roles with Note Edge receivers and independent points. The ownership relation already exists. L2 proposes gloss/definitions@1 and gloss/relations@1 on the Document with reciprocal receivers. Foundation registration, Folio stored and live admission, principal traversal, copy and provider participation need coordinated review. A Page edge or a fabricated frame would incorrectly constrain the Gloss.
+ ]]></semanticate:record>
+ <semanticate:record id="C-Coupled-Effects"><![CDATA[
+A2 proposes two constrained Assembly alternatives sharing native preparation, participant checks, inverse and publication. First attachment must reach active text without relaxing new-text seeds. Deletion must authoritatively verify all source uses and incident links, then remove the exact subgraph with the approved disposition. L3 identifies the missing protected admission across generic movement, structural removal, descriptor and Standoff paths. These are SDK and Core review proposals. DW-018 and DW-008 could reuse the respective writer changes with different Note eligibility, closure and point checks. PR 23 only guarded separate retirement after unlinking. No deferred item closed.
+ ]]></semanticate:record>
+ <semanticate:record id="D-Decisions-and-Evidence"><![CDATA[
+D1 remains open between incident removal and evidenced unresolved links. The second needs non-rebinding proof or explicit endpoint-state installation and inverse. D2 covers complete replacement, partial extent loss, boundary behaviour and deliberate redirection. D3 covers explicit gap activation. II1–II4 detail the proposed carriers, grants, policy, compact controls, grouping, relationship restrictions, local projection and economic limits. Alias preservation does not commission alias editing. Optional formal shortcuts confer no ontology binding or AI grant. The file estimates are illustrative arithmetic. Heap, list-copy and history retention await separately authorised measurement. The ledger proposes positive and late-refusal discriminators.
+ ]]></semanticate:record>
+ <semanticate:record id="E-Documentary-Scope"><![CDATA[
+Review the seven documentary changes at 048f92e6001eb8aa1e20d3ac4a032b4a960aae07 on review/gloss-mode-local-references-i. This envelope follows separately. The input was copied unchanged. XML well-formedness, revision and path resolution, links and line bounds, table shape and scoped Git differences were checked. Semantex was not compiled. No runtime qualification, implementation, Cabinet access, conversion, permission change, roadmap resequencing, accepted-branch update or consolidation. Return for independent review and Human Approval II discussion only.
+ ]]></semanticate:record>
+</semanticate:response>
