@@ -1,0 +1,12 @@
+(node:42739) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42752) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+(node:42752) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS caret word, deliberate interpretation, native child, type and use
+PASS overlap, reverse selection, literal colon, newline, composition guard and plain copy
+PASS exact reuse, separate colon type and native child edits, shared display, replay, explicit removal
+PASS detach, source loss, unattached native edit, cancel, delete, Undo and Redo
+PASS deliberate suggestion, Escape, stale draft, manual Save exclusion and independent reload
