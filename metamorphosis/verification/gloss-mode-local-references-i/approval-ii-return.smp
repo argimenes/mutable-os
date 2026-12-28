@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Gloss-Recovery-I-Human-Approval-II-Return" inResponseTo="Gloss-Recovery-I-Human-Approval-II"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="human-approval-ii-recorded-awaiting-construction-authority" date="2026-12-28">
+ <!-- Glossary. ../../ontology/glossary.md#term-evaluation-generation identifies continuously witnessed inputs.
+      ../../ontology/glossary.md#term-revision identifies an owner publication.
+      ../../ontology/glossary.md#term-segment identifies one part of a Property. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="documentary-review" branch="review/gloss-mode-local-references-i" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0"/>
+ <semanticate:baseline role="reciprocal-return" branch="review/gloss-mode-local-references-i" revision="22f160fb44e5ff7fa6e6b44cf4ee0763638ef6e0"/>
+ <semanticate:baseline role="reconciled-design" branch="review/gloss-mode-local-references-i" revision="dc2781a70eff1a910420df2c8d5e9d5012642390"/>
+ <semanticate:artifact role="human-approval-ii" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/approval-ii.smp"/>
+ <semanticate:artifact role="review-index" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/README.md"/>
+ <semanticate:artifact role="ledger-and-A-readiness" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+ <semanticate:artifact role="source-and-authority" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/source.alg.md"/>
+ <semanticate:artifact role="domain-evaluation" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/domains.alg.md"/>
+ <semanticate:artifact role="extension-boundary" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+ <semanticate:artifact role="writer-and-relationships" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+ <semanticate:artifact role="interaction" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+ <semanticate:artifact role="agency" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/constitution/principles.md"/>
+ <semanticate:artifact role="vocabulary" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/ontology/glossary.md"/>
+ <semanticate:artifact role="standoff" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+ <semanticate:record id="ApprovalLedger-Return"><![CDATA[
+Human Approval II recorded as given. decisions.md separates settled outcomes from direction and holds. A comes first. Exact D2 controls and genuine structural exceptions, D3, II1–4 and Z1–2 remain scoped decisions. No authority for construction, qualification, public API adoption, new grants or consolidation.
+ ]]></semanticate:record>
+ <semanticate:record id="AgencyAndSource-Return"><![CDATA[
+Authorial Agency separates intellectual judgement from structural and operational integrity. Preserve MI-010, coverReplacement and independent Glosses and links on source loss. Source retirement needs actual mutation authority. An unchanged surviving part requires only necessary permitted validation. Current header changes can involve every target. A scalar final-part rule alone cannot decide containing-Block deletion. Return actual conflicts by type and failed invariant.
+ ]]></semanticate:record>
+ <semanticate:record id="DeliberateDeletionAndRelations-Return"><![CDATA[
+A2 and Semantex adopt R, superseding U. Preview and confirm the complete Gloss, all uses and incident edges once per identity. Recheck closure and grants under one guard. Preserve exact replay and unrelated diagnostics. C permits self-links and free predicates. Withhold exact duplicates by default with deliberate override. Similar wording creates no equivalence. Exact comparison and controls remain open.
+ ]]></semanticate:record>
+ <semanticate:record id="DependencySensitiveEvaluation-Return"><![CDATA[
+My prior domains.alg.md at f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0 lines 102–104 and 125–128 could independently starve valid work. Both rules are superseded. Unchanged proof carries generation, job and result. Changed or Unknown invalidates that generation. Admit eligible completion at the first reconciled opportunity, merge only its values with current authorised fields and recheck before installation and delivery. A late completion cannot clear a successor. Reuse the relevance criterion of IMP-I-009. Native owner publication provides ordering. Continuous scoped evidence and serial completion admission still need correspondence before construction.
+ ]]></semanticate:record>
+ <semanticate:record id="ReactiveWitnesses-Return"><![CDATA[
+Six documentary sequences include finite sequential success despite starvation under unrelated typing, earlier insertion and Undo, relative versus absolute inputs, completion between callbacks, authority loss at unchanged revision and authored meaning. A separately commissioned real consumer can settle providers, ties, binding, membership and cost. No domain or point authoring prerequisite for A.
+ ]]></semanticate:record>
+ <semanticate:record id="ExtensionBoundaryAndA-Return"><![CDATA[
+L2–4 and the three guarded effects are approved in principle. Preserve generic initial composition and verified supplementary membership in plain and stored/live Folio. A needs boundary and compact control choices, protected native admission, absent-provider recovery, exact grants, inverse and delivery proof. Plain-text copy stays available. Defer structured interchange. Proposed small future evidence covers the A lifecycle, denial and cancellation, read-only survivor, admitted R fixture, replay, manual Save and separate Opens, Folio compatibility and 1 versus 100 record costs. No broader programme change.
+ ]]></semanticate:record>
+ <semanticate:record id="ReturnAndBalance-Return"><![CDATA[
+The implementing assessment in decisions.md identifies faithful translations, candidate mechanisms and consequential holds. Algorithmica carries the permission, invalidation and causal branches. Prose records provenance, alternatives and illustrative economics. Request independent assessment of the expression and remaining choices. The eleven changed documents are pinned above. Checked original input, XML structure, reciprocal identity and mandates, revision and path resolution, references, table and fence structure and scoped Git differences. Compared the decision branches and six witness sequences on paper. No Semantex or Algorithmica compilation, runtime tests or measurements. Accepted branches, registers, roadmap and prior evidence preserved. Await separate authority.
+ ]]></semanticate:record>
+</semanticate:response>
