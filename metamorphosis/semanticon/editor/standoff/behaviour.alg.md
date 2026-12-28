@@ -146,9 +146,24 @@ operation observeAdmittedNativePublication(source: SourceAtRevision)
 
 The Delta supplies relationship information for unexceptional surviving numeric movements. Current eligible synchronous detail can reconstruct exact preimages only during that publication; a retained notification supplies no continuing eligibility. Current native catalogue and separate local memberships supersede older one-record “Property” projections. [MentionProjectionConsumerIndependence](../../../semantica/revisions/resident-gateways-symbiosis-i.xml#MentionProjectionConsumerIndependence) and [QualifiedChangeGranularity](../../../semantica/revisions/conservation-and-temporal-opportunity.xml#QualifiedChangeGranularity) tie this economy to actual meaning.
 
-## Review supplement · source retirement and point observation
+## Human Approval II · source retirement and point observation
 
-Apply prepareRebase and observeAdmittedNativePublication above in the [Gloss source decisions](../../../verification/gloss-mode-local-references-i/source.alg.md). [Reactive annotation domains](../../../verification/gloss-mode-local-references-i/domains.alg.md) distinguish committed changes from dependent presentation at an exact point. The authorial outcomes are settled within the commission. Joint structural admission and observation mechanisms await design review.
+[Authority](../../../verification/gloss-mode-local-references-i/approval-ii.smp#ApprovalLedger) settles these semantic obligations. Use [source admission](../../../verification/gloss-mode-local-references-i/source.alg.md) and [domain evaluation](../../../verification/gloss-mode-local-references-i/domains.alg.md#demand-and-causal-order) for exact branches and witnesses. Concrete admission and delivery APIs remain open.
+
+~~~algorithmica
+on authorised Gloss source edit
+  scalar replacement -> prepareRebase with coverReplacement and pure-loss retirement
+  deliberate Block retirement -> prove owned closure, remove only parts in that closure
+  retain surviving use identities, retire empty uses, preserve independent Glosses and links
+  check mutations and unchanged validation peers separately before single reversible installation
+
+on demanded point observation
+  use observeAdmittedNativePublication and final owner barrier
+  Unchanged with proof -> carry generation and outstanding job through new revision
+  Changed or Unknown -> invalidate affected generation, require fresh complete evidence
+  completion -> admit at first coherent opportunity only with continuing proof and grants
+  merge derived values into current observation, never rewrite authored numbers or source
+~~~
 
 ## Native capture and other domains
 

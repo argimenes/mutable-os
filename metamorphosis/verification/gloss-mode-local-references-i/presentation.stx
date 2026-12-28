@@ -4,8 +4,9 @@
      ../../ontology/glossary.md#term-text-gap counts preceding Block-local Unicode scalars.
      ../../ontology/glossary.md#term-segment identifies one extent within an association. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:gloss"
- id="GlossEngagement" status="Approval I outcomes, II interaction candidate" lifetime="one invoking occurrence and its source grant">
+ id="GlossEngagement" status="Human Approval II direction, exact controls proposed" lifetime="one invoking occurrence and its source grant">
  <stx:declarations>
+  <d:source role="Human Approval II" href="approval-ii.smp#DeliberateDeletionAndRelations"/>
   <d:source role="approved outcomes and review corrections" href="approval-i.smp#Approved-Gloss-Semantics"/>
   <d:source role="agency and deliberate source deletion" href="source.alg.md"/>
   <d:source role="optional point labels, separately gated" href="domains.alg.md"/>
@@ -83,9 +84,14 @@
   <d:guard during="changed source, refusal or withdrawal" effect="stop stale submission, retain copyable wording while host lives" feedback="Source changed or unavailable. Copy your text or select again."/>
   <d:guard during="committed" effect="announce committed edit and actual dirty status, return to valid editing position"/>
  </d:quickInput>
+ <d:unattached stage="A" scope="same live owner, independent of a passage or full Register">
+  <d:action label="Unattached Glosses" effect="show accessible list of exact surviving definitions, choose by identity"/>
+  <d:actions labels="Edit, Delete Gloss" effect="same compact edit and deletion preview as attached Glosses, return focus to surviving list"/>
+  <d:status when="incomplete coverage" effect="explain missing information, never declare a thought unattached from a partial inventory"/>
+ </d:unattached>
  <d:instrument id="local" title="Local References" initial="Register" tabs="Register, Structure, Graph" scope="current Document in this Open"
   focus="keyboard tablist then filter, result and actions, Escape closes transient child first" lifetime="withdraw with source">
-  <d:register order="Document position then unanchored, optional group by type" filters="Find by text or alias, Type" rows="concise wording, type, alias, uses, active incoming and outgoing counts">
+  <d:register stage="B" order="Document position then unanchored, optional group by type" filters="Find by text or alias, Type" rows="concise wording, type, alias, uses, active incoming and outgoing counts">
    <d:toggle label="Group by type" initial="off" order="preserve Document order inside groups, include unlabelled and unanchored, preserve exact selection"/>
    <d:field label="Alias" availability="when present" actions="display and filter"/>
    <d:action label="Edit" effect="change shared wording with visible use count"/>
@@ -95,20 +101,21 @@
    <d:action label="Detach this use" confirmation="show affected parts, keep Gloss and links"/>
    <d:action label="Delete Gloss" gate="selected exact Gloss and permission" effect="open consequences, no prerequisite detachments"/>
    <d:confirmation title="Delete Gloss?" focus="Cancel" scope="one owner, current preview and exact selected Gloss">
-    <d:summary fields="wording, owned constituents, uses with locations, part count, incoming and outgoing relationships, affected peers"
+    <d:summary fields="wording, owned constituents, uses with locations, part count, incoming, outgoing and self relationships counted once per ID, distinct repeated edges, affected peers"
      preserved="principal text and unrelated thoughts" zero="No source uses or No incident links as applicable"/>
-    <stx:when test="policy R approved">
-     <d:effect label="Remove the Gloss, its source associations and listed relationships"/>
-    </stx:when>
-    <stx:when test="policy U approved">
-     <d:effect label="Remove the Gloss and its source associations, keep listed relationships with unresolved endpoints"/>
-    </stx:when>
+    <d:effect label="Remove this Gloss, all its uses and all listed relationships" scope="A onward, preserve other Glosses and principal text"/>
     <d:action label="Cancel" key="Escape" effect="no change, return to surviving selection"/>
-    <d:action label="Delete Gloss" gate="complete current evidence, applicable policy, current grant and explicit confirmation"
+    <d:action label="Delete Gloss" gate="complete current evidence for R, current grants and explicit confirmation"
      effect="one reversible edit, focus next available row or Register heading, announce result and Undo availability"/>
     <d:status live="polite" when="incomplete, unavailable, denied or stale" effect="withhold confirmation, explain cause and offer fresh review"/>
    </d:confirmation>
-   <d:link vocabulary="local and permitted formal suggestions plus free predicates" label="Add Relationship" order="fixed source, suggested or free predicate, searchable local target, directional preview, Confirm, Cancel">
+   <d:link stage="C" vocabulary="local and permitted formal suggestions plus free predicates" label="Add Relationship" order="fixed source, suggested or free predicate, searchable local target, directional preview, Confirm, Cancel">
+    <d:choice label="Target" scope="local Glosses including the source itself" effect="preview exact direction and authored predicate"/>
+    <stx:when test="exact directed duplicate under admitted comparison">
+     <d:status live="polite" label="This relationship already exists" effect="withhold duplicate, preserve draft"/>
+     <d:action label="Allow duplicate" gate="deliberate choice for this exact proposal" effect="recheck evidence and authority, preserve distinct relationship IDs, never change defaults"/>
+     <d:action label="Cancel" effect="no change"/>
+    </stx:when>
     <d:group label="Incoming" initial="collapsed"/>
     <d:group label="Outgoing" initial="collapsed"/>
     <d:actions labels="Change type, Retarget, Reverse, Delete Link" effect="preview direction, confirm reversal or removal, retain thoughts"/>
@@ -116,7 +123,7 @@
    </d:link>
   </d:register>
   <d:structure title="Structure" controls="Root, Incoming, Outgoing, Both, Relationship type" initial="selected eligible root and incoming edges"
-   rows="one level on expansion, direction preserved, cycle terminal linked to existing thought" selection="share Gloss selection, keep path expansion independent"/>
+   rows="one level on expansion, direction preserved, terminal cycle including self, keep parallel edges independently selectable" selection="share Gloss selection, keep path expansion independent"/>
   <d:graph title="Graph" controls="Selected or Document, root, depth, predicate, direction, limits, include unanchored, actual size, text source, copy"
    action="pointer or keyboard selection via exact mapped ID" fallback="accessible selector and readable edge text even when drawing or copy fails"/>
   <d:navigation labels="Show in Register, Passage, Definition" rule="focus distinct from selection, selection never scrolls source, unanchored concepts remain navigable, hidden selections explained"/>

@@ -1,6 +1,6 @@
 # Authorial Agency and source retirement
 
-[Authority](authorial-agency.smp#Agency) · [Source mutation](authorial-agency.smp#SourceMutation) · [A2 admission, replay and Save](recovery.alg.md) · [D1](decisions.md). Outcomes bind this design. The joint retirement plan below is a **proposal** for [native authoring and history](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semanticon/editor/authoring-and-history/behaviour.alg.md#L59-L130) and [Standoff](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semanticon/editor/standoff/behaviour.alg.md). No new writer exists.
+[Authority](authorial-agency.smp#Agency) · [Source mutation](authorial-agency.smp#SourceMutation) · [A2 admission, replay and Save](recovery.alg.md) · [D1](decisions.md). Outcomes bind this design. [Approval II](approval-ii.smp#AgencyAndSource) settles effect and permission boundaries. The precise joint admission mechanism remains proposed for [native authoring and history](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semanticon/editor/authoring-and-history/behaviour.alg.md#L59-L130) and [Standoff](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semanticon/editor/standoff/behaviour.alg.md). No new writer exists.
 
 ## What governs an edit
 
@@ -12,14 +12,17 @@
 | What can refuse? | Invalid native representation, incoherent history, malformed ownership, genuine reference obligations, missing authority or stale evidence. Doubt about truth carries no veto. |
 | What stays outside? | Unrequested repairs, ontology decisions, AI access, external rights, unrelated Graph or Audit effects and a universal warning service. |
 
-**Placement.** [Authorial Agency](../../constitution/principles.md#authorial-agency-over-semantic-infallibility) · [MI-010](../../semantica/misunderstandings.xml#MI-010). Propose a named principle beside [Policy Before Constraint](../../constitution/principles.md#policy-before-constraint). That principle locates policy. It still permits an operation to enforce a misguided truth test. [Plurality](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semanticon/editor/standoff/contract.xml#L7-L14) permits disagreement, [Semantic Non-Entailment](../../constitution/principles.md#semantic-non-entailment) separates the edit from inferred intentions and [Primacy](../../constitution/principles.md#primacy-of-local-persistence) protects eligible writes. Agency decides who may revise meaning *before* Save, including outside annotations. Proposed extent is Mutable authoring under existing authority, with no new permissions.
+**Placement.** [Authorial Agency](../../constitution/principles.md#authorial-agency-over-semantic-infallibility) · [MI-010](../../semantica/misunderstandings.xml#MI-010). The named principle sits beside [Policy Before Constraint](../../constitution/principles.md#policy-before-constraint). That principle locates policy. It still permits an operation to enforce a misguided truth test. [Plurality](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semanticon/editor/standoff/contract.xml#L7-L14) permits disagreement, [Semantic Non-Entailment](../../constitution/principles.md#semantic-non-entailment) separates the edit from inferred intentions and [Primacy](../../constitution/principles.md#primacy-of-local-persistence) protects eligible writes. Agency decides who may revise meaning *before* Save, including outside annotations. Scope is Mutable authoring under existing authority, with no new permissions.
 
 ~~~algorithmica
 purpose Keep intellectual decisions with the author.
 operation admitAuthorialAction(owner, intent)
   establish explicit act, current owner instance, participants and applicable policies
   prepare only its native consequences with an exact inverse
-  if evidence, authority, native integrity or history fails -> explain, refuse intact
+  structural integrity := valid identities, ownership, references and native representation
+  operational integrity := actual authority, atomic installation and coherent replay
+  intellectual correctness := the author's judgement, excluded from both admission tests
+  if structural or operational proof fails -> explain exact cause, refuse intact
   if disclosure offered -> describe consequences outside writer, honour cancellation
   if act requires confirmation -> bind it to this exact preview
   ignore predictions of intellectual error for admission and for selecting effects
@@ -46,7 +49,7 @@ on ordinary native replace(block, [lo, hi), inserted)
 | Candidate | Closure the writer must prove | Effect and boundary |
 |---|---|---|
 | A2 create · compare DW-018 | One new typed member and first authorised attachment to existing text. Validate target in staged membership. | New descriptor and owned member plus independent use. [Seeds](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L714-L725) currently resolve only new text. |
-| A2 delete target · compare DW-008 | Complete inbound uses across admitted types and all incident local edges in either direction at preview revision, even on unmounted sources. | Remove every targeting use in full, retire selected subgraph, apply confirmed R or U. Retain source wording. No permission to change other inbound contracts. |
+| A2 delete target · compare DW-008 | Complete inbound uses across admitted types and all incident local edges in either direction at preview revision, even on unmounted sources. | Remove every targeting use in full, retire selected subgraph, apply approved R including self-links once by edge ID. Retain source wording. No permission to change other inbound contracts. |
 | Delete source · below | Owned subtree and actual placements there, plus affected headers and surviving bindings. No search for all uses of each surviving thought. | Remove only retired loci. Independent Glosses and links survive even after the last use. Other supplementary constituents follow their actual ownership. |
 
 A2 uses [one combined structural effect](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L742-L785), [SemanticPlan](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L161-L199) and [inverse](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document-edit.ts#L134-L180). [PropertySet](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L745-L773) alone cannot express any of these paired effects. Keep the two Note comparisons conditional on separate admission, point and ownership decisions.
@@ -57,8 +60,12 @@ operation planSourceRetirement(owner, selected, intent)
   bind lease, issuer, revision, command, lifetime and exact selection
   prove current ownership, expand only actual retiring descendants, children first
   check surviving role counts, references, placements and protected types
+  if required principal composition fails
+    use only an already admitted coherent consequence covered by the intent
+    else return exact failed cardinality for narrow disposition, no implicit replacement
   hits := union native query(block) for each retiring Text Block, including points
-  check explicit type-specific retirement obligations before applying owner defaults
+  distinguish explicit structural retirement obligations from scalar editing rules
+  check applicable type-specific retirement obligations before applying owner defaults
   group by owner and Property, deduplicate by Segment identity
   for each touched header resolve complete active parts at this revision
     lost := parts targeting retiring Blocks
@@ -82,22 +89,33 @@ operation commitSourceRetirement(plan)
   if a conflicting type remains unresolved -> return exact conflict before any write
   combine detached relationship edit with one semantic patch for all affected headers
   prove no remaining live placement names a retired Block, no orphaned required header
-  derive grants from removed nodes, changed parents, roles, headers and actual participants
-    check every affected source and required peer, including surviving participants
-    require read evidence for closure, no edit to an independent Gloss
+  checkRetirementAuthority(plan, current grants)
   recheck last grant, provider generation, lease, command and lifetime before installation
   refusal -> discard, no publication, history or dirty change
   install once via A2, publish one coherent revision including removed identities
   Undo -> restore membership slots, text, descriptors, exact headers, bindings, ranks and gaps
   Redo -> replay same images under current replay authority, no new interpretation
   either direction -> reconcile affected readers once, Save remains manual
+
+purpose Charge authority to actual effects in both source and target retirement.
+operation checkRetirementAuthority(plan, grants)
+  derive actual mutations from detached before and after images under guard
+  for each changed record, parent, role membership, header, binding and source
+    require its applicable mutation grants including actual structural and root obligations
+  for each unchanged surviving part, source, peer or independent target
+    require only authorised validation and integrity evidence necessary for closure
+    never infer edit authority is needed from sharing a header or receiving a notification
+  if another existing grant applies -> preserve it, expose the exact effect and conflict
+  if closure, grant, lifetime, intent or currentness fails -> refuse before any effect
 ~~~
 
 **Narrow Core and SDK notice.** [Graph today](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/graph.ts#L461-L482) vetoes *any* Document-owned hit during [retirement validation](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/structure.ts#L181-L218), before semantic preparation. Collect and verify the closure **before** this check, or defer that one check until the detached joint proof exists. Never skip it for a caller flag. Stage against still-active states. [Installation](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L1044-L1108) changes membership before applying participant images. Pin exact states through [history holds](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/structure.ts#L266-L315), apply removals without fresh active lookup and restore membership before restoring marks on Undo. Keep [inactive Block-local marks](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L267-L276) replayable until [final release](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L873-L886). Verify mixed inactive and surviving participants, inverse and [delivery](domains.alg.md) before adoption. Internal failure after a canonical write seals the owner. Observer failure invalidates its view only.
 
-**Policy conflict.** [finalSegment = refuseRemoval](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/sdk/registration.ts#L146-L158) expressly protects a last part. Whole-Property removal is a different intent. Return the affected type for an explicit structural retirement exception or separately authorised relocation, with ordinary scalar policy unchanged. No automatic conversion to a point. No standing unlink prerequisite. A sole required content child also needs a valid surviving composition, for example an explicitly chosen replacement, before retirement. No new general rule for incoming or foreign references.
+**Grant correspondence.** The [lease](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/application/lease.mts#L165-L191) checks edit permission for every Block supplied by [semantic dispatch](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L365-L381). A true [header update](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L792-L807) involves every active target. [Removing one Segment](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L821-L845) stages the affected binding and local mark. Preserve that distinction. Reuse the [assembly checks](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/application/lease.mts#L357-L385) where applicable, including the receiving root for seeds and the truncated source for a split. Their coverage does not establish a new joint effect’s exact grant mapping. Keep validation readers separate from mutation participants.
 
-**Witness B.** In X put use P with part p and use Q with q1, with q2 in Y. Link the two target Glosses. Delete X in a valid two-child composition. P disappears, Q retains q2 by ID, both thoughts and link survive. Undo, Redo and saved reopen must agree with each installed image. Cancel and denial on the last participant each leave zero effects. Contrast a protected final part. Deleting just p’s text leaves X. Detaching P leaves its text. Only confirmed Delete Gloss removes the thought and invokes D1.
+**Policy conflict.** [finalSegment = refuseRemoval](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/sdk/registration.ts#L146-L158) governs Segment removal. That alone cannot settle intentional containing-Block retirement. No specific structural exception is adopted. Where an actual registered rule conflicts, identify type, rule and failed effect, then seek a narrow retirement disposition preserving unrelated scalar policy. No forced unlink, synthetic point or blanket veto. [Document content](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/extensions/foundation.ts#L94-L110) has minimum one. Removing its only eligible child needs a lawful composition, for example an explicitly approved replacement. No new rule for foreign references.
+
+**Witness B.** In X put use P with part p and use Q with q1, with q2 in Y. Link the two target Glosses. Delete X in a valid two-child composition. P disappears, Q retains q2 by ID, both thoughts and link survive. Undo, Redo and saved reopen must agree with each installed image. With Y readable for closure and edit denied on Y alone, deletion still succeeds if every actual mutation is authorised. Deny a required mutation on X instead, or cancel. Each leaves zero effects. Contrast a protected final part. Deleting just p’s text leaves X. Detaching P leaves its text. Only confirmed Delete Gloss removes the thought and invokes D1.
 
 **Price.** Charge subtree, touched sibling lists, actual hits and their headers’ parts, grants, inverse images and affected readers. Keep replay holds only within native history. No target-wide scan for source loss, persistent tombstone, additional transport or ordinary typing work beyond native rebasing and demanded invalidation.
 

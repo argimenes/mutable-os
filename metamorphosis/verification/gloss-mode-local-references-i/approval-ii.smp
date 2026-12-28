@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Gloss-Recovery-I-Human-Approval-II"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="human-approval-ii-and-focused-design-reconciliation"
+  date="2026-12-28">
+
+  <!-- Reconcile definitions with the existing Constitution, ontology glossary,
+       Standoff and native authoring Semanticon. Algorithmica expresses obligations,
+       not a new runtime or a prescribed public API. -->
+  <semanticate:authority><![CDATA[
+Human Architect, responding to the independent review of the Authorial Agency return:
+
+On the detection of a liveness failure in the proposed reactive completion rule, specifically that unrelated Document revisions could indefinitely postpone publication:
+"Great point, I agree with your solution. Let's make sure that the solution is expressed in ironclad Algorithmica."
+
+On recommendations for local relationships (permit self-reference, prevent accidental duplicate relationships by default with explicit override, free predicates, optional reusable ontologies, no mandatory argument structure):
+"Approved."
+
+On the remainder of the independent review:
+"I agree with your other recommendations here."
+
+Record Human Approval II of the semantic decisions and architectural direction below. The Architect accepts policy R for deliberate Gloss deletion; Authorial Agency; permission-conscious source retirement; extension-defined supplementary ownership; the three narrow writer effects in principle; a minimal first representation; optional fixed/derived point labels and reactive domains; dependency-sensitive invalidation; and A as the first Gloss recovery increment.
+
+This commission authorises the necessary documentary reconciliation on the existing review branch and a bounded return describing readiness for A. It is NOT a construction, runtime qualification, public API adoption, accepted-branch consolidation, or programme resequencing commission. The preceding independent review explicitly distinguished approval of direction from adoption of details. Preserve the separate construction gate. Do not infer approval of unresolved boundary-insertion, point gesture, ordering/tie, domain carrier, provider, copy, indexing or permission choices. No change to any AI author grant.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="documentary-review" branch="review/gloss-mode-local-references-i" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0"/>
+  <semanticate:baseline role="reciprocal-return" branch="review/gloss-mode-local-references-i" revision="22f160fb44e5ff7fa6e6b44cf4ee0763638ef6e0"/>
+
+  <semanticate:artifact role="approval-i-authority" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/approval-i.smp"/>
+  <semanticate:artifact role="previous-authority" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/authorial-agency.smp"/>
+  <semanticate:artifact role="reciprocal-return" revision="22f160fb44e5ff7fa6e6b44cf4ee0763638ef6e0" path="metamorphosis/verification/gloss-mode-local-references-i/authorial-agency-return.smp"/>
+  <semanticate:artifact role="source-retirement-algorithmica" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/source.alg.md"/>
+  <semanticate:artifact role="reactive-domain-algorithmica" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/domains.alg.md"/>
+  <semanticate:artifact role="extension-composition" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+  <semanticate:artifact role="review-algorithmica" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+  <semanticate:artifact role="review-semantex" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+  <semanticate:artifact role="review-decisions" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+  <semanticate:artifact role="review-principles" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/constitution/principles.md"/>
+  <semanticate:artifact role="review-vocabulary" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/ontology/glossary.md"/>
+  <semanticate:artifact role="review-misunderstanding" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/semantica/misunderstandings.xml"/>
+  <semanticate:artifact role="standoff-semantic-owner" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+
+  <semanticate:mandate id="ApprovalLedger" title="Authorial decisions; separate approved meaning, mechanism and authority to construct"><![CDATA[
+Reconcile decisions.md, source.alg.md, domains.alg.md, recovery.alg.md, liminal.md, presentation.stx and relevant owning semantic documents. Historical artifacts retain their provenance; mark superseded alternatives rather than retroactively rewriting what was decided.
+
+APPROVED OUTCOMES:
+- Authorial Agency, preserved native associations on complete nonempty replacement, deliberate source Block deletion despite annotations, Gloss independence upon detachment or loss of sources.
+- D1 = R: explicit Delete Gloss removes that Gloss, all its associations and incident local relationships through one confirmed coherent reversible action.
+- Local relationships permit self-reference; exact duplicates prevented by default with deliberately available override; free predicates and tacit Gloss types; formal ontologies optional, not mandatory. Local Structure and Graph project authored relations.
+- ZWAs have optional absent/authored/derived labels, individual and domain event registration/publication; derived labels are not independent authored stores; unrelated edits must not invalidate valid outstanding work.
+- Extension First: no Gloss-specific knowledge in Foundation, Core or Folio. A Gloss lives as an independently owned Block-subgraph within its source Document, not another Document/file.
+- Stage A first in the Gloss recovery programme, retaining independent Opens and native Save. Domain design and point authoring do not become an A prerequisite.
+
+APPROVED ARCHITECTURAL DIRECTION (not automatic adoption of wire/API/schema choices):
+- Existing bilateral ownership, generic host composition before registration and validated supplementary membership outside principal reading. Two proposed extension-owned role pairs and minimal one-root descriptor representation are acceptable in principle. A minimal representation is not a limit on future richer Gloss subgraphs.
+- Narrow creation, target retirement and source retirement effects through the existing guarded writer, not arbitrary transactions. Reconcile exact common protections and admission evidence.
+- Authored or derived/combined domain membership as direction. Compatible sharing within one Open; relevant input-dependent invalidation rather than a Document-revision cancellation rule.
+- Modest future economic checks and no general background indexing or event platform.
+
+REMAINING DESIGN HOLDS: D2 boundary insertion, join/redirect/part move, exact conflicts with express final-segment/cardinality policies; D3 explicit point interaction; detailed II1/II2 admission, absent-provider, copy, index and permission choices; II3 exact interaction/IME/search behaviour; II4 export/geometry/budgets; Z1/Z2 concrete ordering/ties, label binding, carrier, permitted inputs/providers and delivery/cost details. Do not promote the previously proposed boundary exclusion, unique tie rank, particular domain carrier, or a witness-only numbering rule to a universal default. Resolve only what is essential for A without unapproved normative assumptions; report a genuine remaining choice with alternatives and consequences. No acceptance or closure of deferred DW notices by analogy.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="AgencyAndSource" title="Authorial Agency, source retirement and actual permission scope"><![CDATA[
+Record the named constitutional principle in the proposed constitutional location and its corresponding Algorithmica; preserve MI-010 and the earlier mistake/correction. Distinguish structural integrity (coherent identities, native relationships and valid representation), operational integrity (authorisation, atomicity and coherent replay), and intellectual correctness (authorial province). Warning is not a truth veto. AI capabilities do not change.
+
+~~~algorithmica
+operation authorialAdmission(currentOwner, explicitIntent)
+  establish actual intent, owner lifetime, current authority and participants
+  plan the named native action and its coherent consequences, with exact inverse
+  if structural or operational obligations are unsatisfied
+    explain actual failure; refuse intact
+  else
+    permit intended change, regardless of predicted intellectual error
+    show consequences if required or useful for the deliberate action
+    honour cancellation
+    install once under current authority and writer guard
+  never infer detach, correction, truth, ontology or referent from edited wording
+
+operation retireSourceBlocks(documentOpen, selectedBlocks, intent)
+  identify exact retiring owned scope under admitted structural semantics
+  discover actually affected Standoff parts via native ownership and source evidence
+  collect each touched header, retiring and surviving parts, changed parents and roles
+  for each touched Document-owned association
+    preserve header and surviving part identities if any survive
+    remove only parts on retired Blocks
+    if final Gloss association part is removed
+      retire association only
+  retain Glosses, including newly unattached Glosses, and every otherwise unchanged
+    intellectual relationship
+  ordinary Block-owned state -> retain only as required by native history/replay
+  distinguish a native structural failure from an ordinary scalar edit policy
+  if type policy explicitly conflicts with deliberate source retirement
+    name its registered type and exact conflict
+    seek a coherent reviewed disposition; do not silently generalise a veto
+  if required principal composition cannot survive
+    use an already-admitted coherent retirement consequence if available
+    otherwise disclose exact invariant and ask for narrowly scoped decision
+  require valid closure, authority and inverse; do not require preparatory manual unlink
+  optionally disclose loss of associations while independent thoughts survive
+  stage joint effect and recheck current evidence, authority and intent under guard
+  install once; publish coherent change; Undo/Redo restore/replay exact identities
+~~~
+
+The native policy finalSegment=refuseRemoval for ordinary text editing does NOT by itself settle the semantics of an explicit containing-Block retirement. If an actual type-specific obligation blocks a valid deliberate deletion, return the precise conflict and smallest resolution; do not silently change all type policies, invent synthetic zero-width points, or make routine deletion permanently impossible. Preserve existing structural rules, but do not mistake a currently missing coherent writer capability for an authorial prohibition.
+
+~~~algorithmica
+purpose Determine the minimum actual authority required by a joint retirement
+operation checkRetirementAuthority(plan, grantContext)
+  for each native record, owned membership, source or header actually mutated
+    require the applicable mutation authority for that effect
+  for each unchanged surviving source/part or unchanged independent target
+    require only the read/validation evidence and peer integrity obligations
+      actually needed to prove closure, subject to admitted authority
+    do not demand edit authority merely for unchanged participation in a touched header
+  if existing grant semantics genuinely require additional authority
+    disclose exact rule, effect and conflict
+    do not weaken a real grant or broaden permissions to conceal it
+  on incomplete closure, stale intent, expired lease or missing actual required authority
+    refuse intact, with no partial writes, history, dirty change or publication
+~~~
+
+Keep native coverReplacement on a fully consumed Gloss extent if replacement is nonempty; no inferred change of referent or use ID. Pure textual deletion, detach, source Block retirement and deliberate target Delete have distinct effects. Source loss never invokes D1.
+
+Counterexamples: replacing Verrocchio with Botticelli under the Gloss "Leonardo's master" retains the association; deleting one source Block leaves a multipart use in another Block with its surviving part ID, preserves both thoughts and their link. The author's interpretation may be wrong. The editor must nevertheless permit the valid act. Do not require permission to edit the unchanged surviving source simply because another part disappears. A true denied mutation remains denied.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="DeliberateDeletionAndRelations" title="D1 = R; relationship authoring policy"><![CDATA[
+R is now selected; retire U as the policy for an explicit Delete Gloss. Existing malformed or unresolved imported diagnostic state is not automatically healed or retroactively deleted by this decision.
+
+~~~algorithmica
+operation prepareDeleteGloss(open, glossID)
+  require local active Gloss and actual permitted inspection
+  closure := chosen owned Gloss subgraph
+             + every local authored association targeting it, with all parts
+             + every local incident authored relationship (incoming, outgoing, self)
+  count each relationship identity exactly once
+  preview authored consequences and identity/authority evidence
+  describe independent remaining Glosses and text which survive
+  obtain explicit confirmation of this exact preview
+
+operation confirmDeleteGloss(open, preview, intent)
+  require current explicit confirmation, owner lifetime and actual mutation authority
+  under one writer guard
+    prove closure still complete and preview still current for the actual effect
+    if new/deleted/changed participant, invalid preview or missing required authority
+      refuse intact; obtain a fresh preview if appropriate
+    stage retirement of chosen Gloss subgraph, all targeting associations
+      and all incident local relationships
+    preserve independent other Glosses, unrelated relationships and source text
+    prove final native integrity and exact inverse
+    install one revision, one coherent history effect, one coherent publication
+  cancel -> no effect
+  Undo -> restore original IDs, values, memberships, anchors and relationships
+  Redo -> replay the recorded deletion effect under native replay rules
+  persist only current native image through ordinary Save
+  do not manufacture a replacement target, orphaned endpoint, persistent tombstone or audit
+
+operation authorLocalRelationship(open, source, predicate, target, explicitIntent)
+  require authorised, admitted local endpoints and valid authored predicate value
+  permit source == target
+  preserve exact freely authored predicate (ontology shortcut optional)
+  identify exact duplicate of the proposed directed authored relationship
+    use admitted identity and predicate semantics, not inferred intellectual equivalence
+  if exact duplicate exists and no explicit duplicate override for this action
+    withhold new duplicate; offer explicit authorial override
+  if explicit override or no duplicate
+    admit a separately identified relationship via the native writer
+  no mandatory ontology, inferred relation, cycle prohibition or truth adjudication
+  Structure/Graph projections reflect authored identity, including cycles and self-links
+~~~
+
+A duplicate is not inferred from similar spelling or conceptual proximity. The exact comparison/interaction is subject to the reviewed native predicate contract; preserve authored data and do not force arbitrary normalisation. The override is a deliberate operation, not permission to bypass structural integrity. No background graph service, canonical Claims, global link store or AI grant.
+
+During Stage A the relationship lifecycle can be demonstrated from an admitted documentary fixture or later relationship stage; do not accelerate C's authoring UI merely to satisfy a witness. Any actually admitted relationship to a deleted Gloss must obey R regardless of presentation.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="DependencySensitiveEvaluation" title="Replace revision-based cancellation with proof of relevant input continuity"><![CDATA[
+CRITICAL CORRECTION to domains.alg.md, Demand and causal order.
+
+The previous algorithm both expires older pending work at an unaffected owner revision barrier and requires the same owner revision on asynchronous completion. It can pass finite sequential label tests yet starve an author who types continuously elsewhere while a valid asynchronous evaluation runs. It reinstates the class of error addressed by Semantic Invalidation I. Remove BOTH clauses as controlling invalidation rules; replacing only the completion check does not resolve starvation.
+
+Owner revision remains indispensable for coherent native observation and publication. It is NOT the validity token of derived work. A revision number is provenance, not evidence that actual declared inputs changed.
+
+The following Algorithmica specifies semantic obligations. Its counters, records and abstract operations are logical names, not a mandate for additional persistent fields, a global scheduler, event service or public API. Realisations may reuse existing dependency and publication machinery if their correspondence is shown. Reconcile with actual native callback and revision barriers, and identify gaps rather than simulate guarantees.
+
+~~~algorithmica
+concept EvaluationScope
+  identity := one live Document Open + its owner lifetime/epoch
+  compatibility := eligible domain or individual derivation,
+                   designated provider and version, function/specification and parameters,
+                   applicable scope, policy and permitted dependency image
+  witness := all relevant declared inputs used by the evaluation,
+             including membership, identities, relevant ordering and tie evidence,
+             declared anchor/position inputs, bindings, policy and validity of read authority
+  generation := transient non-reused validity identity for this compatible input image
+  reconciledRevision := latest coherent owner revision for which witness is proved current
+  demand := compatible live authorised consumers requiring the derivation
+  pendingJob := at most the needed outstanding evaluation for this generation/image
+  result := coherent output image for this generation, or explained non-current state
+
+invariants
+  ownerRevision is NOT generation
+  equality of revision numbers does not prove authority, provider or dependency validity
+  change of ownerRevision alone neither invalidates a result nor cancels a pendingJob
+  generation valid across a revision interval only with positive proof of continuity
+  non-reused generation prevents old jobs reviving after A -> B -> A, Undo or re-open
+  generation change is not an authored edit or durable audit record
+  every declared dependency affecting the function must be accounted for
+  inability to establish required coverage is NOT evidence of irrelevance
+  label result identity remains distinct from annotation/Property/Segment identity
+  publish at reconciled committed owner image; never expose mixed revision state
+  no observer receives forbidden population membership, counts or other content
+  independently demanded anchor/meaning observations may change without invalidating
+    an order-only label derivation whose actual inputs remain unchanged
+
+operation startCompatibleDemand(client, selector, fields)
+  establish current lifetime, grant, permitted inputs and installed provider
+  register cancellable logical sources (including eligible future membership changes)
+    and owner barrier before establishing coherent initial witness
+  share only with compatible demand within the same Open
+  reconcile initial image and coverage, using native admitted read paths
+  if required input evidence incomplete
+    report pending/partial/unavailable honestly to eligible consumers
+  else if no valid result or pending job for witnessed input generation
+    launch evaluation of immutable witnessed inputs for that generation
+  return coherent permitted projection and observation cancellation
+  do not duplicate computation merely because another compatible view subscribes
+
+on native local delivery(event)
+  collect committed deltas by owner lifetime and revision
+  capture needed transient detail while available
+  record affected logical sources, old/new membership and possible dependency effects
+    using existing scoped observation and native delta semantics
+  include ordered multi-splice, structural, policy and replay consequences as applicable
+  withhold public derived image at a newer unreconciled revision
+  do not prematurely cancel a job merely because a revision or constituent event arrived
+  loss of authority/lifetime/coverage -> apply corresponding invalidation as below
+
+operation classifyImpact(scope, coherentChange)
+  require continuous observation and complete evidence through the commit
+  if proof of coverage or dependency continuity is missing
+    return Unknown
+  if actual relevant inputs, bindings, provider, policy or authority invalidate
+     the witnessed computation
+    return Changed
+  if declared inputs and protections demonstrably remain equivalent for this generation
+    return Unchanged
+  otherwise
+    return Unknown
+  use scoped delta evidence; need not reread or compare entire Document on every edit
+  same visible output, same count, matching hash alone or equal owner revision
+    are not substitutes for relevant dependency/lifetime/authority evidence
+
+on coherent owner publication barrier(open, revision)
+  reconcile final committed state for affected demand once
+  identify affected or uncertain scopes from scoped dependency/coverage evidence
+  advance continuous-coverage watermark for unaffected scopes logically
+    no required enumeration of every scope, reread of unchanged input or population scan
+  for each affected or uncertain live EvaluationScope
+    impact := classifyImpact(scope, coherentChange)
+    case Unchanged
+      advance reconciledRevision to revision
+      retain the same generation, witness, pending job and usable result
+      update any separately changed observation fields against this revision
+      do NOT cancel, restart, duplicate or rebind execution merely for new revision
+      do NOT emit label change solely for new revision
+    case Changed
+      advance to a new, never-reused generation
+      invalidate affected old result currentness
+      make old pending jobs ineligible and request cancellation where supported
+      reconcile latest actual relevant inputs
+      if complete and compatible live demand remains
+        schedule only the needed work for new generation
+      else report eligible currentness/coverage honestly
+    case Unknown
+      make affected generation non-current and old work ineligible
+      withhold any stale current claim; report pending/partial/unavailable
+      restore continuity via scoped reconciliation only on eligible demand
+      start eligible new generation when complete proof recovered
+  stage coherent projection before any public derived callbacks
+  process any completed eligible work at a coherent reconciled boundary
+    an irrelevant later revision must not perpetually defer an already eligible completion
+    completion may also be admitted immediately when latest committed state is reconciled
+  filter publication by actual changed demanded fields, coverage/currentness,
+    granted identities and active consumer lifetime
+  one unrelated revision does not generate a label notification
+
+operation launch(scope)
+  require complete coherent witness, current compatible demand and valid authority
+  if current generation already has required valid result or pending job -> no new work
+  capture immutable relevant inputs and
+    token := (Open identity, owner lifetime, compatibility identity,
+              generation, witnessed dependencies and provider binding)
+  remember starting owner revision as provenance only
+  evaluate designated admitted function with bounded inputs/outputs and no side effects
+  completion carries token and computed result or explained failure
+  launch is subject to existing bounded demand-driven execution
+  no new persistent receipt, audit, hidden authored mutation or broad service follows
+
+on asynchronous completion(job, completion)
+  locate same live Open, scope and generation
+  resolve reconciledRevision using current continuous-coverage evidence
+    (including a logically advanced watermark, where available)
+  if no eligible demand, expired lifetime, superseded binding/generation,
+     revoked required authority or withdrawn provider
+    discard completion with no effect on any newer generation's result,
+      currentness, job bookkeeping or notifications
+    never revive listener/grant or re-run for withdrawn demand
+  else if committed owner state still awaits required coherent reconciliation
+    defer admission (no current publication) until that native barrier is resolved
+    do not discard merely because startingRevision differs from ownerRevision
+  else
+    require continuous proved witness through latest committed reconciledRevision
+    require job token matches current generation and actual permitted dependency image
+    revalidate applicable provider, policy, read authority and live demand
+    if any requirement fails
+      discard; mark affected coverage honestly
+      request fresh work only if still needed for a currently eligible generation
+    else if completion failed or invalid output
+      install explained unavailable result for affected current derivation
+      retain original authored meaning and specification
+    else
+      stage the coherent result for the proved current input generation
+      associate its publication with latest reconciledRevision, not startingRevision
+      combine with current authorised observation projection, never an old snapshot
+      compare by exact annotation/part identity and demanded fields
+      install before delivering filtered callbacks
+      publish only actual result or coverage/currentness transitions
+    clear only matching job bookkeeping; do not clear or duplicate newer work
+
+on policy, scope, binding, membership or provider change without a native commit
+  apply same impact and generation obligations to affected demand
+  if authority or lifetime ceases
+    revoke immediately; suppress queued content and later callbacks
+  if relevant binding or dependency changes
+    supersede affected generation even if ownerRevision is unchanged
+  if state irrelevant and continuity proved
+    preserve valid outstanding work
+
+on subscriber cancellation or expiry
+  disconnect and suppress queued deliveries for that subscriber
+  retain shared job only while compatible authorised demand and inputs remain
+  on final compatible withdrawal
+    invalidate lifetime of demand state, cancel where possible, release transient maps
+    and subscriptions; late completion is ineligible even if a new consumer arrives
+  Undo/Redo use coherent native replay deltas; never resurrect grant or old job identity
+  independent Open or fresh reopen cannot inherit expired demand or results
+~~~
+
+Publication safety: Never take an old native snapshot and merely stamp it with a newer revision. Only the function output whose actual immutable inputs have remained provably valid may be admitted into the current reconciled projection. Relevant authorial label-specification edits, membership arrivals/exits, ordering/tie changes, changed required positions or binding/permission changes supersede the relevant generation. For example, ignoring an unrelated edit must not ignore an insertion that changes the footnote's ordinal; equal relative order can retain order-only work even where absolute gaps move.
+
+Liveness obligation (conditional on actual completion, live entitled demand, functioning provider and fair coherent-barrier processing): a valid computation whose relevant immutable inputs remain valid MUST be admissible through any number of unrelated commits. It must not depend on a period of global typing quiescence. If relevant inputs genuinely change continually, this does not promise publication of obsolete data. If continuity cannot be proved, conservatively withhold currentness, explain coverage and recover it rather than pretending all edits irrelevant.
+
+A completion and barrier interleaving must have a defined causal admission point, e.g. existing owner-scoped serial delivery/reconciliation or an equivalent proof. Recheck at installation; do not allow a mutation or grant revocation between check and publication to leak stale or forbidden data. Observer failure affects that observer, not canonical state. No new global publication bus or universal transaction/scheduling platform is approved.
+
+Performance obligation: no population scan, rerun, per-member Document walk or label delivery solely because of an unrelated owner revision. Leverage native relevant deltas and compatible demand. Account for actual dirty groups, relevant inputs, affected outputs, coverage and retained state separately. This is the semantic criterion; do not claim the existing implementation already meets it.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="ReactiveWitnesses" title="Small discriminating Algorithmica witnesses; no qualification run"><![CDATA[
+Replace the superseded example contracts with these counterfactuals or equivalent explicit sequences. These are documentary discriminators and future focused tests, not a benchmark commission. The ordinal example is one possible first consumer, not universal ZWA semantics.
+
+~~~algorithmica
+witness ContinuousUnrelatedTyping
+  S := authorised footnote series A with stable relevant input image I
+  start job J at committed R0, generation G, delay completion controllably
+  commit R1 .. Rn: text edits in locations provably irrelevant to I
+    reconcile each native barrier
+    assert generation == G; same J remains eligible
+    assert launches == 1; cancellations for revision mismatch == 0
+    assert no series scan or label delivery triggered solely by those edits
+  complete J while further irrelevant commits continue
+  admit at a coherent current boundary Rk using same I and G
+  assert result current at Rk, no second launch and no stale native snapshot
+  assert ability to publish does not require pause in unrelated typing
+
+witness RelevantChangeAndABA
+  begin J0 for members [a,b,c], G0
+  insert x before b -> new relevant image [a,x,b,c], G1; J0 ineligible
+  deliver J0 late -> discard; no stale ordinal or prior membership publication
+  Undo insertion -> [a,b,c], G2 distinct from G0 and G1
+  deliver old completions -> neither old generation revives
+  current eligible derivation yields current ordered labels by existing identities
+
+witness DistinctDependencyFields
+  equal translation of all relevant gaps preserving relative order
+  order-only function -> same generation/work if all its inputs remain valid
+  absolute-gap function or anchor observation -> affected values reconciled
+  other series B with same annotation type but no changed dependencies -> no derivation/delivery
+  two compatible views of A -> shared calculation, separately filtered deliveries
+  label-free and fixed authored dagger -> unchanged meaning and text across relabelling
+
+witness BarrierAndCoverage
+  stage revision event subsequences before final native barrier
+  complete old or current job between callbacks
+  no publication as current for unreconciled state
+  after barrier, admit only if relevant continuity actually established
+  loss of required delta/reader continuity -> Unknown, not Unchanged
+  reconcile on demand; old generation cannot later publish because its visible label matches
+
+witness AuthorityWithoutRevision
+  withdraw provider, required read grant or scope while job pending
+  ownerRevision may remain identical
+  reject late completion and suppress revoked subscriber content
+  keep underlying authorised authored annotation/specification
+  other eligible compatible consumer may continue only if its own computation
+    still has complete permitted dependency evidence and surviving demand
+  cancel last demand; reopen or reacquire -> fresh lifetime, no revival of old job
+
+witness AuthoredMeaning
+  ZWA without label, authored label, derived label and independent referenced thought
+  renumber derived participants after actual earlier insertion
+  no inserted scalar, source/target identity change, authored label overwrite,
+    additional native history effect or extra Save
+  native Undo/Redo recomputes from restored authored inputs
+~~~
+
+Add only the smallest counterfactuals needed to show soundness, liveness, causal coherence, authority and economy. Explicitly document how semantic invalidation is shared or corresponds to earlier accepted Semantic Invalidation I, rather than claiming dependency-based invalidation is a new problem or duplicating a service. If an existing accepted path cannot supply continuity or a barrier, show that gap and a narrowly scoped proposed resolution. Do not alter accepted behaviour or undertake runtime experiments here.
+
+Future first concrete consumer: a bounded footnote or other real ZWA series experiment, separately commissioned, to refine domain membership, ordering, ties, overrides and provider semantics. No arbitrary user executable payload, inferred global numbering, implicit policy participation or Note migration is authorised. Prefer actual provider evidence over premature universal domain API design.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="ExtensionBoundaryAndA" title="First recovery increment and narrow architecture"><![CDATA[
+Retain L2-L4 as approved direction, not a final adopted API. Use the existing ownership relation, with extension-owned role declarations and exact receiver/end/capability/cardinality validation. A Gloss definition and relation need not share a reading placement. The host may compose a trusted immutable registration batch before installation. No Gloss key, concept, rule, membership filter or dependency in Foundation/Core/Folio. A missing interpretation must not silently discard recoverable data. Do not conflate supplementary admission with permission to treat every unknown role as non-reading.
+
+~~~algorithmica
+purpose Interpret membership separately from principal reading
+  compose admitted registered supplementary role ends generically before installation
+  validate actual owned edges, receiver, required membership and native interpretation
+  preserve all admitted native authored constituents for ordinary ownership and Save
+  principal reading projects only eligible principal children
+  supplementary member is neither a reading child nor spatial frame by its presence
+  apply same admission obligations to stored and live Folio paths
+  preserve source/layout/frame checks and unrelated existing Note, Reference,
+    Probability and Thread behaviour
+  no late installed-registry patching, second specialised Document identity or Gloss-specific host case
+
+purpose Admit exactly three narrowly scoped writer outcomes
+  create: independent definition + first association in one effect
+  target retirement: selected Gloss + targeting uses + incident relationships under D1 R
+  source retirement: selected native source ownership + affected Standoff parts,
+    preserve independent Gloss and relationships
+  require actual registered plan and closure, valid authority, coherent inverse,
+    protected common admission for direct and generic routes
+  reject bypass by caller-supplied assertion or partial intermediate state
+  reuse common guard/stage/install/replay infrastructure, not arbitrary public transaction API
+~~~
+
+Stage A is the smallest useful Gloss experience: range/word capture, free or unlabelled articulation, explicit reuse/association, compact edit, detach, minimally reachable/editable unattached thoughts, coherent Delete Gloss, source retirement, Undo/Redo, existing manual Save and independently opened Documents. Minimal proposed descriptor representation does not redefine Gloss as a scalar string forever. Do not require full Register, spatial/Folio authoring, graph UI, ZWA authoring or domains to ship A. Nevertheless do not admit invalid stored/live Folio supplementary membership; preserve compatibility at the native boundary. Distinguish ordinary plain-text copy from structured copy whose missing closure would silently lose authored material; defer actual package/copy semantics, rather than claim lossless interchange.
+
+Stages B, F, C and later interchange retain previously reviewed dependency sequence; respect programme roadmap and existing authorised work. No automatic construction order change outside this recovery. The later graph witness is not a reason to build C early.
+
+Economy: prior estimates 795 B per definition, 470 B per range use, 838 B per relationship are documentary estimates under stated illustrative representation assumptions, not runtime or measured storage claims. For a later authorised construction qualification, a small 1-vs-100 comparison, marginal native record bytes and touched sibling/history slots, actual work on unrelated typing, and retained allocations after view/history release suffice initially. Observe applicable accepted budgets; do not begin extensive corpus, stress or browser-matrix testing. No new persistent index, audit trail or mutation receipts. No measurement now.
+  ]]></semanticate:mandate>
+
+  <semanticate:mandate id="ReturnAndBalance" title="Reconcile, validate and return a focused design record"><![CDATA[
+Apply the Algorithmica Balance Gate on both sides:
+- Represent the approved change and distinctions in owning Algorithmica, including the negative obligations, explicit causal ordering and liveness/authority discriminators, not just prose saying "ignore irrelevant revisions."
+- Explain generation/semantic input continuity and owner revision with the Five Whats (what it is, what it does, what determines it, what it depends on, what it is not), reconcile vocabulary rather than multiply terms unnecessarily.
+- Keep prose for provenance, rationale, costs, tradeoffs and open choices. Preserve Semantex correspondence where authorial behaviour changes; do not redesign unrelated UI.
+- Independently assess the balance of Algorithmica and prose, explicitly stating any normative assumption, particularly tie/ordering policies, effect permissions, completeness proofs, cancellation and source-retirement exceptions. If a remaining design choice materially affects the approved intent, stop short of adopting it.
+- Compare final design with earlier authority and accepted native contracts; disclose the previous revision-cancellation error and correcting clauses. Identify exactly where the same-revision and expire-older-job rules were superseded. Include a counterfactual in which all sequential numbering tests pass yet continuous unrelated typing fails, plus the corrected outcome.
+
+Return a versioned reciprocal Semantication with pinned revision, changed artifact links, approval ledger (settled, direction approved, still held), concise correspondence to the named mandates, documentary validation, any remaining obstacles to A and small proposed qualification scope. Validate existing Semanticate structural/documentary checks as applicable, and distinguish checked XML/references/Algorithmica correspondence from executable compilation or qualification. Do not claim runtime performance, implementation, public API adoption, changed accepted branch state or consolidation.
+
+Keep changes on review/gloss-mode-local-references-i. Preserve accepted branches, accepted feature behaviour, deferred register and roadmap. If the pinned baseline has changed, disclose it and reconcile explicitly. Publish only the review documentary return; await separate construction authority. Do not treat Human Approval II of the semantic direction as Human Approval III or acceptance of executable work.
+  ]]></semanticate:mandate>
+</semanticate:commission>

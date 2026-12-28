@@ -42,9 +42,9 @@ Default to expressing an authoring choice as policy in the operation that offers
 
 ## Authorial Agency over Semantic Infallibility
 
-**Proposed placement · approved authorial direction.** Authors may make, revise and revoke commitments even when they appear mistaken, incomplete or contradictory. Admit the authorised act under actual permissions, ownership, valid representation, genuine reference obligations and coherent history. Explain genuine failures. Advice about meaning cannot veto an eligible act or silently replace it with a correction, classification or detachment. No new access follows.
+**Human Approval II · review branch.** Authors may make, revise and revoke commitments even when they appear mistaken, incomplete or contradictory. Admit the authorised act under actual permissions, ownership, valid representation, genuine reference obligations and coherent history. Explain genuine failures. Advice about meaning cannot veto an eligible act or silently replace it with a correction, classification or detachment. Structural integrity protects identities and relationships. Operational integrity protects permission, atomicity and replay. Intellectual correctness belongs to the author. No new access follows.
 
-[Human authority](../verification/gloss-mode-local-references-i/authorial-agency.smp#Agency) · [Admission and discriminators](../verification/gloss-mode-local-references-i/source.alg.md)
+[Human authority](../verification/gloss-mode-local-references-i/authorial-agency.smp#Agency) · [Approved distinctions](../verification/gloss-mode-local-references-i/approval-ii.smp#AgencyAndSource) · [Admission and discriminators](../verification/gloss-mode-local-references-i/source.alg.md)
 
 ## Authority and coordination
 

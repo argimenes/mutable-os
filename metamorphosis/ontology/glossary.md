@@ -234,7 +234,7 @@ A typed semantic identity recorded separately from its text. In Chrysalis its he
 
 ### Authorial Agency over Semantic Infallibility
 
-The author may make and change fallible intellectual commitments within existing authority and native integrity. [Proposed placement](../constitution/principles.md#authorial-agency-over-semantic-infallibility)
+The author may make and change fallible intellectual commitments within existing authority and native integrity. [Authorial Agency](../constitution/principles.md#authorial-agency-over-semantic-infallibility)
 
 <a id="term-zwa"></a>
 
@@ -252,7 +252,13 @@ An optional presentation choice for a point. The author may supply a literal or 
 
 ### Annotation domain
 
-A distinguished population of eligible annotations within an authorised scope for observation and optional labelling. Membership and applicable order are independent of display. These [proposed terms](../verification/gloss-mode-local-references-i/domains.alg.md) prescribe no stored group or registration format.
+A distinguished population of eligible annotations within an authorised scope for observation and optional labelling. Membership and applicable order are independent of display. These [semantic distinctions](../verification/gloss-mode-local-references-i/domains.alg.md) prescribe no stored group or registration format.
+
+<a id="term-evaluation-generation"></a>
+
+### Evaluation generation
+
+A transient identity for a continuously proved set of permitted inputs to one compatible derivation in one Open. It can span many [owner revisions](#term-revision) and can expire without a new revision. Lost continuity or withdrawn demand ends that identity. Restoring the same input later cannot revive it. [Reactive admission](../verification/gloss-mode-local-references-i/domains.alg.md#demand-and-causal-order)
 
 <a id="term-block-property"></a>
 

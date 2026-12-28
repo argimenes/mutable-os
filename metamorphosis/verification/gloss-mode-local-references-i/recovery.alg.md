@@ -1,6 +1,6 @@
 # Author a Gloss and find it again
 
-[Approval I](approval-i.smp#L60-L248) and the [agency correction](authorial-agency.smp#Agency) govern these operations. [Contracts](contracts.md) · [Liminal comparison](liminal.md) · [interaction states](presentation.stx) · [ledger](decisions.md). All new identifiers, representation choices and controls are conditional II candidates. The source Document owns the Gloss independently of its uses.
+[Approval I](approval-i.smp#L60-L248) and [Human Approval II](approval-ii.smp#ApprovalLedger) govern these operations. [Contracts](contracts.md) · [Liminal comparison](liminal.md) · [interaction states](presentation.stx) · [ledger](decisions.md). Concrete identifiers, schema and controls remain proposals within the approved direction. The source Document owns the Gloss independently of its uses.
 
 ## Caller timeline and residency
 
@@ -19,10 +19,11 @@
 ~~~algorithmica
 purpose Let the writer begin before classifying the thought.
 operation startGloss(host, intent) -> local draft or explained refusal
-  require registered provider, eligible live source and actual edit intent
-  if editing a definition from the Register
+  require registered provider, live owner and actual edit intent
+  if editing a definition from Unattached or the later Register
     pin current local identity and observed value, even with no placements
   else
+    require eligible live source
     Flint -> read actual directed selection on the owned Text surface before blur
       if caret and Create -> prove a complete word at that gap or ask for selection
       if selection absent, composing, borrowed without ownership or ambiguous -> stop
@@ -102,9 +103,9 @@ on native text or topology change
 
 ## A2 · One guarded membership and association change
 
-**II proposal, unavailable today.** [L1–L3](liminal.md) specify exact participants. [Current Assembly](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/sdk/records.ts#L134-L166) seeds new text only. [Graph staging](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/graph.ts#L597-L631) supplies detached editors to the [new-text check](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L714-L725). [PropertySet](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L745-L773) can remove Properties, without retiring Blocks. Putting two successful commands behind one button exposes an intermediate revision to observers, Save and Undo.
+**Direction approved. Specific writer changes remain unadopted.** [L1–L3](liminal.md) specify exact participants. [Current Assembly](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/sdk/records.ts#L134-L166) seeds new text only. [Graph staging](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/graph.ts#L597-L631) supplies detached editors to the [new-text check](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L714-L725). [PropertySet](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L745-L773) can remove Properties, without retiring Blocks. Putting two successful commands behind one button exposes an intermediate revision to observers, Save and Undo.
 
-Propose a narrowly discriminated Assembly alternative called `associateNewMember` or `retireAssociatedMember` in the existing structural plan, through the installed provider only. Neither is a public sequence of operations. Accept one typed root and its verified ownership closure with **either** the first association to active text **or** exactly the affected association removals and approved local link disposition. Reject arbitrary pairs, mixed families, split/truncate, source splices, caller callbacks or unrelated descriptors. Keep normal new-text seeds restricted. Creation supplies the new member's required descriptor through authored member admission, without seeking an editor for that non-text member.
+Propose a narrowly discriminated Assembly alternative called `associateNewMember` or `retireAssociatedMember` in the existing structural plan, through the installed provider only. Neither is a public sequence of operations. Accept one typed root and its verified ownership closure with **either** the first association to active text **or** exactly the affected association removals and approved removal of incident local relationships. Reject arbitrary pairs, mixed families, split/truncate, source splices, caller callbacks or unrelated descriptors. Keep normal new-text seeds restricted. Creation supplies the new member's required descriptor through authored member admission, without seeking an editor for that non-text member.
 
 ~~~algorithmica
 purpose Create the thought and its first use together.
@@ -123,29 +124,32 @@ operation associateNewMember(currentCapture, raw, interpretation)
 purpose Show every consequence before a single destructive decision.
 operation previewDelete(client, chosenGloss)
   bind current owner, epoch, revision, command generation and issuing lifetime
-  read exact root and owned descendants, including any nonvisible members
+  require local active Gloss and authorised inspection of exact root and owned descendants
   enumerate gloss/attachment@1 headers by type, collect exact matching uses and parts
-  enumerate local edge members incident in either direction, deduplicate by edge ID
+  enumerate all admitted local incident edges, incoming, outgoing and self
+  count each edge ID once, retain distinct IDs even for identical triples
   verify endpoint state and distinguish two uses from two parts of one use
   use a reverse projection only with proved complete membership at that revision
   if permission, dependency or coverage is missing -> disable confirmation and explain
   show wording, use and part counts, affected locations and incident links by direction
-  identify retained neighbours, unchanged principal text and selected policy's effect
+  show each distinct affected edge and retained peers, principal text remains unchanged
+  bind preview to exact identities, values, closure, owner and permission evidence
   cancel -> no mutation
   confirmation -> retireAssociatedMember(exact plan, explicit confirmation)
 
 purpose Prevent a stale preview from deleting a different graph.
 operation retireAssociatedMember(plan, confirmation)
-  require an approved incident policy when any link would be affected
-  under guard recheck issuer, revision, complete closure and confirmation against that plan
+  require explicit confirmation of this exact preview under D1 R
+  within the single guard of admitAndPublish recheck issuer, revision and exact preview
+  prove complete closure again from native evidence including hidden and newly incident edges
   if membership, source, dependencies or authority changed -> refuse, request fresh preview
   stage removal of every whole association naming this root, including all its parts
-  stage only the approved incident disposition once per distinct edge
+  stage removal of every incident relationship once per distinct edge ID
   retire owned descendants before parents and retire this exact root
   preserve unrelated uses, links, neighbouring Glosses, principal Blocks and text
   admitAndPublish(plan, confirmation)
 
-purpose Make both effects observable at one owner revision.
+purpose Publish one selected joint effect at a single owner revision.
 operation admitAndPublish(plan, intent)
   inside the existing owner revision guard
     verify same epoch, same provider, actor, expected images and plan kind
@@ -153,8 +157,9 @@ operation admitAndPublish(plan, intent)
     derive every source participant from actual placements, never from UI counts
     verify peer ends, required descriptors, local targets and exact closure against final image
     prepare inverse including IDs, payloads, metadata, ranks, placements and sibling slots
-    require structure grant on actual parent and affected membership, root edit grant,
-      edit permission on each source and applicable authority for each changed target or edge
+    require applicable structure and edit grants for the actual native changes
+    for retirement -> checkRetirementAuthority(plan, current grants) from source Algorithmica
+    distinguish unchanged validation peers from changed sources, headers and memberships
     after the last grant revalidate lease, command registration, lifetime and source proof
     on any pre-install failure -> release detached plans, no edit, history, dirty or publication
     install membership, mark images and catalogue changes without provider callbacks
@@ -166,14 +171,21 @@ operation admitAndPublish(plan, intent)
 
 The operations describe preparation, then one guarded admission. No nested write or modal wait runs inside the guard. A complete read may be paged before confirmation. If no revision-stable completeness proof exists, refuse. The UI never supplies authority. [Lease assembly](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/application/lease.mts#L357-L385) presently checks structure through the command path, truncation and receiving-root grants. Extend it with the actual [participant guard](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/application/lease.mts#L165-L191). Reuse [SemanticPlan](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/standoff.ts#L161-L199) and the create or removal staging logic with existing active editor resolution only for this distinguished plan. The old [writer join](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L733-L784) already combines ownership and authored changes. Preserve [callback-free installation](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L1017-L1108), including sealing on an internal installation failure. A sealed owner is a fatal recovery case, not a retryable admission refusal. [Replay](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document.ts#L885-L901) uses journal images and current replay authority. Capture no new permanent audit.
 
-**Incident links require disposition.** Either branch removes all source associations on confirmed deletion. Neither applies to detachment or source-text loss.
+**[D1 R selected](approval-ii.smp#DeliberateDeletionAndRelations).** On explicit Delete Gloss, remove the listed relationships with the Gloss and uses. [U](https://github.com/argimenes/mutable-os/blob/f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0/metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md#L169-L176) is superseded. No replacement target, unresolved stub, persistent receipt or audit record. Preserve existing imported diagnostics without automatic healing or purging. If true incident membership cannot be proved, withhold confirmation. Detach and source retirement never invoke R.
 
-| Branch | Effect disclosed before confirmation | Inverse and implementation cost |
-|---|---|---|
-| R · remove | Remove only incident relation Blocks in the same ownership change. A surviving neighbour loses each displayed assertion. | Restore exact relation roots, descriptors, directions and order with the Gloss. The [existing inverse](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document-edit.ts#L134-L180) can pair relationship and semantic images. Handle the unanchored case as membership-only. No detached link record survives. |
-| U · preserve as unresolved | Keep edge identity, direction, predicate and endpoint ID. Show the unavailable end separately, exclude from active traversal and never heal by equal spelling. | If non-reuse of the retired ID is guaranteed across reopen and copy, absence can derive unresolved status. That guarantee has not been established. Otherwise require explicit persistent unresolved endpoint evidence and deliberate later repair. The current component inverse returns separately before membership inversion. A coupled descriptor change therefore needs an additional scoped inverse and installation design, including zero-source cases, before II. |
+~~~algorithmica
+witness confirmedDeletion
+  G has uses P,Q and links e1=(G,p,G), e2=(G,p,H), e3=(G,p,H), e4=(H,q,G)
+  preview -> two uses and four links, e1 once, e2 and e3 separately
+  add a fifth incident edge after preview -> stale confirmation has no effect
+  cancel or deny final mutation -> zero edits, publications, dirty changes or history
+  confirm fresh complete preview -> remove G, its uses and exactly the listed links
+  retain H, unrelated edges and text, including where G already had zero uses
+  Undo -> restore exact IDs, descriptors, directions, membership slots, anchors and payloads
+  Redo -> replay same deletion, manual Save persists current native image only
+~~~
 
-No default between R and U. No persistent deleted-Gloss stub. The first variant needs the smaller writer change. The second preserves more historical relationship evidence. With no incoming references and no incident links, deletion still requires confirmation and ordinary membership history. With multiple source uses, the actor performs **one** deletion regardless of their number.
+The [existing inverse](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document-edit.ts#L134-L180) can pair relationship and semantic images. An unattached target without uses needs membership history alone. A may use admitted fixture data to exercise R without C’s authoring UI.
 
 **Settled source policy.** Preserve native partial rebasing and coverReplacement. For positive Gloss extents use removeSegment on complete pure loss and retireProperty on loss of the final part. Source deletion leaves the independent thought and links intact. **Pending** are boundary inclusion (propose excluding insertions at both ends), join, redirect and moving one part. Propose word and selection first. Explicit points are valid, with activation and affinity still open. No inferred adjacent subject, new point from range loss or Note conversion. [Labels and domains](domains.alg.md) have a separate gate.
 
@@ -272,10 +284,17 @@ operation editLocalRelation(intent, currentEvidence)
   require complete relevant endpoint proof and expected local edge image for change
   offer reusable predicates and arbitrary author wording without automatic inference
   choose source, predicate and target without typing IDs, preview direction
-  require unambiguous local endpoints, apply self and duplicate policy only once decided
-  create -> one independently addressed local link with explicit endpoints
+  require authorised local endpoints, allow identical endpoints and cycles
+  preserve exact authored predicate, optional ontology shortcut, no compulsory argument type
+  for create or any proposed changed directed triple
+    compare against other local edge IDs using admitted endpoint and predicate equality
+    never infer duplicates by spelling similarity, normalisation or intellectual equivalence
+    exact match without explicit override for this action -> withhold, offer deliberate override
+    recheck actual matches, intent, predicate, endpoint proof and all grants under guard
+    changed evidence -> refresh decision, no implicit override or other integrity bypass
+  create -> allocate independent link ID even for a deliberately repeated assertion
   edit type or retarget -> change only that field, retain identity
-  reverse -> confirm swapped endpoints, recheck duplicates, preserve identity
+  reverse -> confirm swapped endpoints, apply same comparison, preserve identity
   unlink -> confirm exact link, retire it alone, keep both thoughts
   distinguish missing, deleted when evidenced, outside-copy, ambiguous and unsupported
   never promote unresolved data to active membership by matching a label
@@ -285,7 +304,8 @@ purpose Expose alternative paths to the same thought without claiming a tree.
 operation projectLocalStructure(root, direction, predicate, demand)
   read only requested local adjacency, preserve authored arrows on incoming expansion
   key row by root and ordered edge IDs, directions and endpoint IDs
-  if next ID already on this path -> show terminal cycle reference
+  preserve each parallel edge by ID, including distinct authored duplicates
+  if next ID already on this path -> show terminal cycle reference, including self
   else allow the same evidence on a different path, expand one level on request
   graph -> bound visited nodes, edges and label bytes, disclose truncation
     render inert escaped labels, map render tokens to exact IDs for this generation
@@ -304,7 +324,7 @@ operation observeForAuthor(participant, interest)
   absent grant -> withhold, including for an AI participant or a for-ai label
 ~~~
 
-## Work and failure boundaries to price before II
+## Work and failure boundaries for construction review
 
 - Draft work follows changed input, prefix lookup and visible choices. Cold character qualification may read the target Block. Normal typing follows affected text, intersecting annotations and reflow. No added SQL, network, Cabinet scan, repository snapshot, definition pass or unrelated row publication.
 - Demand-built membership costs local definitions, distinct labels, associations, parts and requested edges. Count retained strings, subscriptions and first-open time. [targets](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/application/resource-contracts.mts#L154-L159) can materialise a whole role. [Structural staging](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/structure.ts#L137-L179) can copy a touched sibling sequence. Count both against large local inventories. A time-sliced loop alone cannot bound that initial allocation. If unacceptable, return a measured narrower traversal or membership proposal before adoption.
