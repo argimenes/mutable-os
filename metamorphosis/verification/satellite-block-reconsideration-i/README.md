@@ -1,6 +1,6 @@
 # SatelliteBlock · Stage A review
 
-[Construction authority](construction.smp) · [Preflight](stage-a/preflight.md) · [Flint interaction](stage-a.stx) · [Native decisions](native.alg.md#stage-a-correspondence)
+[Review return](stage-a-return.smp) · [Qualification and play](stage-a.md) · [Construction authority](construction.smp) · [Preflight](stage-a/preflight.md) · [Flint interaction](stage-a.stx) · [Native decisions](native.alg.md#stage-a-correspondence)
 
 The 29 December construction commission authorises the three refinements and bounded qualification. Independent review and Human Approval III remain open.
 
