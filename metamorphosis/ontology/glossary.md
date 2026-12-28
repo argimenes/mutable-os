@@ -230,6 +230,30 @@ A shared mutable endpoint owned by a Block’s anchor directory. It identifies a
 
 A typed semantic identity recorded separately from its text. In Chrysalis its header belongs to a Block or a Document. Each identified segment targets one Block and carries a nonempty range or an intentional point. The Document writer coordinates edits across the participating Blocks.
 
+<a id="principle-authorial-agency"></a>
+
+### Authorial Agency over Semantic Infallibility
+
+The author may make and change fallible intellectual commitments within existing authority and native integrity. [Proposed placement](../constitution/principles.md#authorial-agency-over-semantic-infallibility)
+
+<a id="term-zwa"></a>
+
+### Zero-width annotation (ZWA)
+
+A [Standoff Property](#term-property) anchored through an intentional point [Segment](#term-segment) at a real Block-local [text gap](#term-text-gap) with admitted affinity. A visible marker adds no scalar. The target and the annotation retain their respective identities.
+
+<a id="term-label-specification"></a>
+
+### Label specification
+
+An optional presentation choice for a point. The author may supply a literal or designate a reactive derivation. Its output neither identifies the annotation nor edits source text.
+
+<a id="term-annotation-domain"></a>
+
+### Annotation domain
+
+A distinguished population of eligible annotations within an authorised scope for observation and optional labelling. Membership and applicable order are independent of display. These [proposed terms](../verification/gloss-mode-local-references-i/domains.alg.md) prescribe no stored group or registration format.
+
 <a id="term-block-property"></a>
 
 ### Block Property

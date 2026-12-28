@@ -131,4 +131,13 @@
     <correction authority="../constitution/principles.md#semantic-locality-of-invalidation"
                 decision="../verification/semantic-invalidation-i/commission.smp#semantic-locality-of-invalidation">Use an actual relevant owner observation. Reevaluate the material predicate or nominated identity when necessary, preserve independently eligible unchanged gestures, and protect new creation admission inside its canonical write transaction. Preserve native, source, lifetime and integrity authority. The correction introduces no universal freshness machinery.</correction>
   </entry>
+  <entry xml:id="MI-010" recorded="2026-12-28" tags="false-entailment semantic-inflation"
+         concept="../ontology/glossary.md#principle-authorial-agency">
+    <belief>The Gloss design recommended retiring a fully replaced extent because the new wording might change its subject.</belief>
+    <commentary>Possible intellectual error was treated as permission to detach. The same native replacement can correct a name or introduce a disputed claim. Neither case establishes an instruction to remove the association.
+      <source locator="https://github.com/argimenes/mutable-os/blob/048f92e6001eb8aa1e20d3ac4a032b4a960aae07/metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md#L174"/>
+    </commentary>
+    <correction authority="../verification/gloss-mode-local-references-i/authorial-agency.smp#Agency"
+                decision="../verification/gloss-mode-local-references-i/authorial-agency.smp#SourceMutation">Preserve the same Gloss use and Segment over nonempty replacement. Detachment requires a distinct act. Pure loss can retire an extent without retiring the independent thought. Preserve actual structural and grant checks.</correction>
+  </entry>
 </misunderstandings>

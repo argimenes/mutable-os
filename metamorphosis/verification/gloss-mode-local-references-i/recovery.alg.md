@@ -1,6 +1,6 @@
 # Author a Gloss and find it again
 
-[Approved outcomes](approval-i.smp#L60-L248) govern these operations. [Contracts](contracts.md) · [Liminal comparison](liminal.md) · [interaction states](presentation.stx) · [ledger](decisions.md). All new identifiers, representation choices and controls are conditional II candidates. The source Document owns the Gloss independently of its uses.
+[Approval I](approval-i.smp#L60-L248) and the [agency correction](authorial-agency.smp#Agency) govern these operations. [Contracts](contracts.md) · [Liminal comparison](liminal.md) · [interaction states](presentation.stx) · [ledger](decisions.md). All new identifiers, representation choices and controls are conditional II candidates. The source Document owns the Gloss independently of its uses.
 
 ## Caller timeline and residency
 
@@ -92,9 +92,13 @@ on native text or topology change
   split crossing -> maintain one Property with new part, never create a second use
   deletion of final part -> retire this attachment, leave definition and links addressable
   move within owner -> retain IDs, invalidate affected ordering and visible placements
-  unsupported annotated Block retirement or join -> refuse intact, offer precise resolution
+  nonempty complete replacement -> preserve use and part, cover inserted wording
+  retire annotated source Block -> planSourceRetirement and commitSourceRetirement
+  unsupported join -> refuse intact and explain
   Undo or Redo -> replay native transaction and project the resulting memberships
 ~~~
+
+[Source mutation](source.alg.md) supplies the full scalar and structural branches. Source retirement shares staging and history with A2 but has a distinct closure.
 
 ## A2 · One guarded membership and association change
 
@@ -171,7 +175,7 @@ The operations describe preparation, then one guarded admission. No nested write
 
 No default between R and U. No persistent deleted-Gloss stub. The first variant needs the smaller writer change. The second preserves more historical relationship evidence. With no incoming references and no incident links, deletion still requires confirmation and ordinary membership history. With multiple source uses, the actor performs **one** deletion regardless of their number.
 
-**Source policy for discussion.** Use Document-owned positive extents initially, exclude boundary insertions and follow [native partial rebasing](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/ranges.ts#L39-L82). Preserve every remaining valid part. For pure consumption propose `deleted = removeSegment` and `finalSegment = retireProperty`. Never refuse ordinary text loss to save an attachment. For a fully replaced extent propose `replaced = retireSegment` because the replacement may change subject. The default `coverReplacement` instead keeps the use on a corrected sentence. This trade-off needs disposition. A split within a surviving use preserves one header. Deliberately redirecting an existing use, moving only a part and creating another use remain different actions. Hold the first two until decided. A caret in a word captures the word. A genuine gap would need explicit activation and an admitted point kind. Keep it distinct from a missing range. Affinity governs inserted text only. No implicit side, new contextual extent or Note conversion.
+**Settled source policy.** Preserve native partial rebasing and coverReplacement. For positive Gloss extents use removeSegment on complete pure loss and retireProperty on loss of the final part. Source deletion leaves the independent thought and links intact. **Pending** are boundary inclusion (propose excluding insertions at both ends), join, redirect and moving one part. Propose word and selection first. Explicit points are valid, with activation and affinity still open. No inferred adjacent subject, new point from range loss or Note conversion. [Labels and domains](domains.alg.md) have a separate gate.
 
 ~~~algorithmica
 purpose Preserve the exact editor checkpoint across an independent reopen.
@@ -268,7 +272,7 @@ operation editLocalRelation(intent, currentEvidence)
   require complete relevant endpoint proof and expected local edge image for change
   offer reusable predicates and arbitrary author wording without automatic inference
   choose source, predicate and target without typing IDs, preview direction
-  admit live unique local endpoints, reject new self and exact duplicate triples
+  require unambiguous local endpoints, apply self and duplicate policy only once decided
   create -> one independently addressed local link with explicit endpoints
   edit type or retarget -> change only that field, retain identity
   reverse -> confirm swapped endpoints, recheck duplicates, preserve identity

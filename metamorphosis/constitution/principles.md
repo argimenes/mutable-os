@@ -40,6 +40,12 @@ Semantic Triangulation tests the interpretation from independent perspectives. A
 
 Default to expressing an authoring choice as policy in the operation that offers it. Constrain the underlying model for that choice only as a carefully reviewed exception with specific domain justification. Preserve genuine identity, representational validity and authority obligations. [Human disposition](../verification/document-instantiation-ii/commission.smp#Policy-Before-Constraint)
 
+## Authorial Agency over Semantic Infallibility
+
+**Proposed placement · approved authorial direction.** Authors may make, revise and revoke commitments even when they appear mistaken, incomplete or contradictory. Admit the authorised act under actual permissions, ownership, valid representation, genuine reference obligations and coherent history. Explain genuine failures. Advice about meaning cannot veto an eligible act or silently replace it with a correction, classification or detachment. No new access follows.
+
+[Human authority](../verification/gloss-mode-local-references-i/authorial-agency.smp#Agency) · [Admission and discriminators](../verification/gloss-mode-local-references-i/source.alg.md)
+
 ## Authority and coordination
 
 **Identity, ownership, authority, presentation and activation must never be implicitly conflated.** A saved identifier names a participant across launches. Its current grant admits an operation for one lifetime. A Window, an active Application and a contextual publisher can have different owners. Record the relationships and test the refusal when only identity is shared.

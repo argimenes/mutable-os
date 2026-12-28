@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Gloss-Recovery-I-Authorial-Agency-and-Reactive-Annotation-Domains"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="approval-ii-discussion-and-semantic-reconciliation"
+  date="2026-12-28">
+
+  <!-- Glossary reconciliation required with metamorphosis/ontology/glossary.md.
+       Block, Document, Property, Segment, text gap, occurrence, role, capability
+       and qualification use their existing meanings. ZWA, annotation domain,
+       label specification and authorial agency below are candidate semantic
+       vocabulary to reconcile with existing Semanticon and constitution. -->
+
+  <semanticate:authority><![CDATA[
+Human Architect, 28 December 2026, responding to the Liminal reconciliation and independent review:
+
+On complete replacement of annotated wording:
+"The author has to be allowed to get things wrong. Authorship is not defined by infallbility but by agency."
+
+On point annotations:
+"Agreed. I also think we need to formalise the idea that a zero-width annotation can have an optional label that is either set by the user or reactive based on a function which determines the output (e.g., dynamically ordered footnote numbers). Thoughts?"
+
+On the dependency direction:
+"Agreed. Glosses are nowhere near meeting the threshold of eligibility into Foundation."
+
+On retiring Text Blocks containing Document-owned Standoff Segments:
+"I disagree with this behaviour. If the author wants to delete a text block containting standoff segments, glosses, etc., then they should be allowed to. Even if it means the Glosses are now 'dangling'. It is fair to perhaps ask the user for confirmation of the action, but the delete action should be permitted. Remember: users don't have to be infallible."
+
+On optional fixed and reactive labels:
+"There is an implied need for event registration/publication for single ZWAs or groups of them: this in turn implies that ZWAs can be grouped together when they share the same domain (e.g., footnotes, headnotes, etc."
+
+The Architectural Assistant proposed Authorial Agency over Semantic Infallibility, native coverReplacement rather than semantic policing, independent differentiated identity and labels, scoped reactive annotation domains, individual and domain subscriptions, and dependency-sensitive relabelling. The Human Architect responded: "Excellent! Let's capture all of these decisions, including Authorial Agency and reactive annotation domains, in Algorithmica and prepare the next Semantication for Astra."
+
+Authorises recording these semantic decisions and reconciling the pending Gloss design and related shared semantics. Distinguish approved outcomes from illustrative algorithms and proposed mechanisms. This is a focused documentary design commission, not construction or unconditional Human Approval II of the previous implementation proposal. No runtime qualification, SDK/Core modification, registration adoption, change to accepted branches, roadmap resequencing or conversion is authorised. The new ZWA/domain requirements do not silently enlarge the first Gloss recovery increment.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="previous-design" branch="review/gloss-mode-local-references-i" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07"/>
+  <semanticate:baseline role="previous-return" revision="e6f8b6e273f5babeb370e8abf5092dee43aed80d"/>
+
+  <semanticate:artifact role="approval-i-authority" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/approval-i.smp"/>
+  <semanticate:artifact role="liminal-reconciliation" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+  <semanticate:artifact role="candidate-algorithmica" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+  <semanticate:artifact role="candidate-semantex" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+  <semanticate:artifact role="decision-ledger" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+  <semanticate:artifact role="reciprocal-return" revision="e6f8b6e273f5babeb370e8abf5092dee43aed80d" path="metamorphosis/verification/gloss-mode-local-references-i/approval-i-return.smp"/>
+  <semanticate:artifact role="historical-liminal-label-and-scope" revision="f2700039c2488bc857170316647d97ec886b97ee" path="docs/development/LIMINAL_SPACES_INVESTIGATION.md"/>
+  <semanticate:artifact role="historical-liminal-qualification" revision="f2700039c2488bc857170316647d97ec886b97ee" path="docs/development/LIMINAL_SPACES_REFINEMENT_AND_QUALIFICATION_REPORT.md"/>
+  <semanticate:artifact role="approved-principles" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/constitution/principles.md"/>
+  <semanticate:artifact role="native-annotation-contract" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/sdk/registration.ts"/>
+  <semanticate:artifact role="native-standoff" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/standoff.ts"/>
+  <semanticate:artifact role="native-range-policy" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/ranges.ts"/>
+  <semanticate:artifact role="native-structural-admission" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/graph.ts"/>
+  <semanticate:artifact role="native-writer" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/document.ts"/>
+  <semanticate:artifact role="native-registry" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/registry.ts"/>
+  <semanticate:artifact role="foundation-registration" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/foundation.ts"/>
+  <semanticate:artifact role="folio-profile" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/folio-profile.mjs"/>
+  <semanticate:artifact role="deferred-work" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/semantica/deferred.md"/>
+
+  <semanticate:mandate id="Agency" title="Authorial Agency over Semantic Infallibility">
+    <![CDATA[
+Record the principle in the appropriate proposed constitutional/semantic location, with Algorithmica and discriminators. Do not merely add a slogan. Reconcile overlap with existing principles; identify whether a new named principle or a refinement is warranted. The governing distinction is the author’s agency, not infallibility.
+
+~~~algorithmica
+principle AuthorialAgencyOverSemanticInfallibility
+  purpose Preserve the author's ability to make, revise and revoke intellectual commitments,
+          including commitments that may be mistaken, incomplete, ambiguous or contradictory.
+
+  require authorised authorial intent
+  enforce structural integrity, capability and ownership boundaries,
+          valid native representation, coherent history and genuine referential obligations
+  do not require intellectual or semantic correctness as a condition of authorship
+  do not substitute the editor's inferred interpretation for the authorised act
+  permit correction, detachment, revision and deletion through ordinary authorial operations
+
+operation admitAuthorialAction(owner, intent)
+  establish intent, actual participants and applicable authority
+  prepare coherent candidate and inverse
+  if structural integrity or authority is genuinely unsatisfied
+    explain the specific failure; refuse intact
+  else
+    optional consequence disclosure where appropriate to the deliberate action
+    allow the author to proceed despite suspected semantic error
+    install the authorised native change once
+
+  do not treat a prediction of intellectual error as structural invalidity
+  do not enforce an unrequested correction, detachment, ontology or inferred classification
+  do not confuse an advisory warning with a veto
+  do not grant an AI participant read or write authority by this principle alone
+~~~
+
+Counterfactual: an author replaces Verrocchio with Botticelli in text annotated "Leonardo's master". A system that automatically removes the Gloss to avoid a false interpretation has made an intellectual decision the author did not ask it to make. The correct action is to preserve the existing native association semantics, allow the author to decide whether to detach or revise it, and retain native Undo. A different witness: an unauthorised mutation or malformed ownership edge must still be refused. Agency is not bypass of the writer or permissions.
+
+What it is not: automatic truth maintenance, permission to corrupt native state, a guarantee that every API operation is expressible already, mandatory warning on every edit, a policy about external author rights, or a new global authority layer. Apply the Five Whats and disclose any residual scope assumptions. Record both the previously disclosed mistake (the editor was assigned responsibility for semantic correctness) and its correction.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="SourceMutation" title="Preserve native authorial replacement; permit deliberate annotated Block retirement">
+    <![CDATA[
+D2: the prior recommendation to retire an extent on nonempty complete replacement was predicated on presumed semantic error. Supersede it with the existing native coverReplacement semantics. The author's edit is not an instruction to detach. Preserve ordinary partial rebasing and no-op equality handling in their existing scope. Deliberate detach/redirect is distinct from editing the source.
+
+~~~algorithmica
+on replaceNativeText(sourceBlock, consumedRange, insertedText)
+  require native edit authority, current source and valid character boundaries
+  use existing native text and Standoff rebasing
+  for each affected Gloss segment
+    if fully consumed and insertedText is nonempty
+      preserve segment and Property identities
+      cover replacement according to native coverReplacement policy
+    else if fully consumed and insertedText is empty
+      retire that segment under native deletion policy
+    else
+      preserve surviving extent(s) according to admitted native rebasing
+  if the last part of a Gloss association is retired
+    retire the association, not the independent Gloss
+  preserve surviving Glosses and conceptual relationships
+  never infer the intended referent from replacement wording
+  never force semantic correction, auto-detach or synthetic point creation
+  preserve one native history effect, Save semantics and local identity continuity
+~~~
+
+Source Block retirement is a distinct operation, not merely deletion of its scalar text. The accepted writer currently may refuse retirement of Blocks with Document-owned Segments. This behaviour is not adequate for authorial deletion of annotated text. It must be possible for the author to delete that Block even when its Gloss associations will be lost. Do not hide the operation, make prior manual unlinks compulsory, or leave unresolvable extents naming retired source Blocks. Confirmation can be offered where useful, not imposed as a new blanket precondition for routine edits.
+
+~~~algorithmica
+operation deleteTextBlock(owner, selectedBlock, authorIntent)
+  require current authorised structural intent and exact owned retirement scope
+  identify Blocks to be retired under the existing ownership rules
+  discover Standoff Segments actually located in that scope
+  identify their Property headers, surviving segments and independently owned referents
+  identify affected source associations, domain membership and label dependencies
+  determine coherent consequences at one owner revision
+
+  optionally present concise consequences and request confirmation
+    distinguish removed text/Blocks/segments from independent thoughts which survive
+  cancel -> unchanged state
+  on authorised deletion
+    stage retirement of the chosen owned scope
+    stage removal of all Segments whose source Blocks retire
+    preserve surviving Segments and their header identities outside that scope
+    apply the admitted final-segment disposition
+      Gloss association with no valid remaining part -> retire that association only
+    retain independently owned Gloss subgraphs and their conceptual relationships
+    retain other independent supplementary constituents as appropriate to their ownership
+    revalidate complete participants, current grants, lifetime and plan under writer guard
+    install one coherent reversible edit
+  on valid refusal for stale intent, missing authority or invalid structural plan
+    no partial effect, publication or history step
+  on Undo
+    restore exact source Block and affected authored segment/header identities,
+    extents, ownership and other changed records
+  on Redo
+    replay the original effect, not a new semantic interpretation
+  let affected reactive domains observe the coherent commit or replay
+~~~
+
+The mere presence of Standoff Segments is not a valid reason to veto authorised deletion. Distinguish a now-unanchored Gloss (valid independent constituent) from a dangling source reference (invalid live association). If an existing annotation policy expressly requires retaining a final segment, or another independently authorised invariant conflicts with retirement, return the precise policy and a coherent disposition for review; do not silently relax every existing type's policy or block deletion permanently. Do not assert that arbitrary inbound reference or cross-owner retirement policies were newly settled by this instruction.
+
+Investigate the exact current Core/SDK path and how the proposed retirement capability can reuse the same stage/guard/inverse that DW-008 and Gloss deletion require. A source retirement is not a target retirement: they may need different closure proofs. Do not require speculative arbitrary transactions. Demonstrate on paper the distinct cases of character deletion, whole-word replacement, entire Block retirement, detaching the association and deliberate deletion of the Gloss. Preserve the independent Gloss definition and its links in the first four. For multi-part associations, retire only the affected parts; a split survivor in another Block remains the same authored use. No audit record or permanent tombstone follows.
+
+D1: R (remove incident local relationships on explicit confirmed Gloss deletion, with exact Undo) remains the Architectural Assistant's recommended smaller branch; the Architect has not separately selected it over U in the quoted dialogue. Preserve the approved one-operation preview/confirm/Undo requirement, but show R versus U for explicit disposition; do not silently adopt R or confuse incident link removal with source loss. D3: explicit zero-width anchoring is valid in principle, while its specific Gloss authoring interaction and first-slice scheduling remain to be reconciled below.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ZeroWidthLabels" title="Labelled zero-width annotations, independent meaning and reactive derivation">
+    <![CDATA[
+The approved general semantic capability: a point annotation may have an optional label, explicitly set by the author or computed reactively via a function. Footnotes and headnotes are witnesses, not limits. A zero-width annotation is an annotation anchored at a real zero-width gap rather than a positive text extent. It does not introduce a grammatical character or advance the Text Matrix merely because its marker is visible.
+
+~~~algorithmica
+concept ZeroWidthAnnotation (ZWA)
+  identity    existing independently identified annotation/Property and point Segment semantics
+  anchor      exact source text gap and existing admitted affinity
+  meaning     registered annotation semantics and any authored value/reference
+  label       optional LabelSpecification
+  domain      optional participation in a compatible labelling/observation population
+  is not      a label character inserted into principal text
+  is not      the independently owned supplementary target of its reference
+  invariant   equal rendered labels do not establish annotation identity
+  invariant   a label change cannot itself retarget, re-anchor, create or retire meaning
+
+concept LabelSpecification
+  absent
+  authored(value)
+  derived(designatedFunction, parameters, permittedInputs)
+  invariant a label may be absent; no mandatory numbering or default category
+  invariant an explicit authored label is not silently overwritten by derived ordering
+  invariant a derived output is a function of current authorised inputs, not an authored text edit
+
+operation resolveLabel(zwa, currentContext)
+  match applicable label specification
+    absent -> no label
+    authored(value) -> preserve and present authored value
+    derived(function, parameters, dependencies)
+      resolve designated function through appropriate admitted provider/capability
+      determine current permitted input image, including domain participation if needed
+      evaluate against that image
+      return derived label with its currentness evidence, or explained unavailability
+  retain original annotation identity, meaning and gap
+  do not manufacture a substitute label if the intended function is unavailable
+~~~
+
+This captures the distinction between an explicit authored label and a reactive label. It does not prescribe how label specification is represented in a native Property, Segment, registered annotation policy, group policy or other extension data, or how group defaults and explicit overrides are selected. Those are design questions where the same semantic outcome can be realised more than one way. Consider whether a Property with more than one point Segment has one label per mark/use, per Segment, or per target; disclose the decision. In footnotes a repeated referent may intentionally share a label under one policy, whereas distinct point identities may receive unique labels under another. Do not conflate note identity, annotation identity, Segment identity and displayed ordinal.
+
+Illustrative witnesses:
+- A label-free point at an exact gap, including end-of-Block, retains its meaning.
+- A point with the explicitly authored marker dagger remains dagger when other points move.
+- A footnote marker's ordinal changes on insertion of an earlier participant; the point and referenced Note retain identity.
+- A marker can be shown inline or in another presentation without inserting a scalar or changing caret coordinates/selected text; accessible inspection should identify the same annotation.
+- A missing or withdrawn derivation capability produces a candid unavailable label, not loss of the underlying annotation.
+
+Architectural recommendation, requiring reconciliation: persist the author-chosen specification/configuration when it is authored, derive actual outputs from the admitted binding and current state, with no separate authoritative label store. Keep derived labels out of authored history; Undo of the underlying authored change recomputes them. Review permissible deterministic functions, inputs and parameters; do not infer permission for arbitrary code stored in a Document, external calls, inference, automatic edits or unrestricted author-defined executable functions. Functions need not all be numbering algorithms. No decision yet about user-authored executable functions, new label syntax, specific marker rendering, or Core admission of any particular schema.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ReactiveDomains" title="Reactive annotation domains and scoped event registration/publication">
+    <![CDATA[
+The Architect expressly identifies the need for event registration and publication at both individual ZWA and group level. Group members share a domain (for example, footnotes, headnotes). These are semantic populations, not necessarily contiguous extents or one annotation type. Different sections may use the same type but different numbering series. A group may span multiple relevant Blocks or Pages under its authorised local scope. Do not infer cross-Document sharing.
+
+~~~algorithmica
+concept AnnotationDomain
+  identity       distinguish the particular domain within an appropriate owner/scope
+  membership     participating eligible ZWA identities
+  ordering       applicable ordering policy, if meaningful
+  labelPolicy    applicable derivation and its dependencies, if any
+  is not         inherently the registered annotation type, physical display lane,
+                 group of contiguous characters, canonical Knowledge collection or global event bus
+  invariant      membership and ordering are distinct from presentation
+  invariant      derived labels may depend on the population, not just each member
+  invariant      ordering/label changes do not rewrite authored source or annotation identities
+  invariant      two separately scoped domains must not silently merge because their labels or types match
+
+operation observeAnnotation(participant, annotationIdentity, interest)
+  require current owner-bound scope, applicable read authority and lifetime
+  provide current coherent observation of the requested identity and permitted fields
+  register a cancellable individual subscription
+  deliver relevant changes including changed resolved label
+  withdraw when consumer, source or grant expires
+
+operation observeDomain(participant, domainIdentity, interest)
+  require matching authorised owner scope, applicable read authority and lifetime
+  provide coherent current membership, order and requested derived labels with coverage
+  register a cancellable domain subscription
+  share underlying compatible derivation work with individual subscriptions within this Open
+  do not expose other domains, owners or independent Opens
+  withdraw when demand or authority expires
+~~~
+
+Identity and ownership of a domain do not imply that every domain must be a stored Block or object. Compare authored group membership, provider-derived grouping from admitted ownership/type information, and a justified combination. Group identity must be distinct where independent number series are intended. Scope, grouping cardinality (including whether a ZWA may participate in multiple domains), conflict resolution, authored group lifecycle and ordering ties remain design questions. Do not create a global registry of all domain instances. A function can need member order, membership, referent identity, section context or other permitted dependencies; don't invent mandatory global Document order, physical page order, or a canonical numbering scheme.
+
+~~~algorithmica
+purpose React to relevant authorial effects without treating every text edit as relabelling.
+
+on committedNativeChange(ownerInstance, coherentRevision, delta)
+  derive affected ZWA identities from actual local native change
+  discover affected domain memberships and declared label dependencies
+    consider previous and new membership when a member enters, leaves or moves
+  record changed annotation existence, anchor, meaning, label specification,
+    domain membership, ordering or relevant function input as applicable
+  for each affected domain with compatible active demand
+    obtain a current, permitted input image
+    update domain membership/order only as required by the observed change
+    if the label dependency image is unchanged
+      retain derived labels
+    else
+      evaluate affected labels using the domain function and its declared dependencies
+      share compatible population calculation among subscribers
+      compare old and new outputs by exact member identity
+    stage coherent current observation or explicitly identify pending/unavailable coverage
+
+  publish individual semantic changes at the committed native revision
+  publish relevant domain membership/order/label policy changes
+  publish only changed individual resolved-label values and currentness,
+    with owner/revision/domain context appropriate to the observation
+  keep observers from treating an older derived label as current for a newer membership
+  permit asynchronous/partial computation only with explicit pending/partial state
+  discard results from stale revisions, revoked scope or withdrawn lifetimes
+  never mutate authored state merely to publish derived outputs
+
+on demandWithdrawal(subscription)
+  release that consumer's callbacks and temporary projection
+  on last compatible demand
+    cancel unnecessary work and release retained derived state/subscriptions
+  preserve all authored data
+
+on reopenDocument(savedImage)
+  restore admitted authored annotation identities, anchors, values and label specifications
+  build necessary domain observation on demand from current admitted state
+  do not revive previous listeners, grants, old derived numbers or stale observations
+~~~
+
+Event distinction (names illustrative, not a new API): annotation created/removed; anchor changed; authored label specification changed; domain membership changed; relevant domain order changed; labelling policy or input changed; resolved label changed. A native edit may produce several relevant observations but must remain one native history effect. No label-change event need be sent merely because scalar offsets translated when the function depends only on relative order and that order remained the same. Conversely, a function that truly depends on absolute positions may require invalidation even without reordering. No presumptive universal invalidation rule.
+
+For sequential numbering, inserting one earlier point can shift a suffix of ordinals. Derive the affected population once and update dependent labels; do not have every member independently traverse the Document. Different functions may require wider recomputation. Ask for explicit dependency and complexity bounds rather than assume an O(1) update or introduce general reactive execution machinery. Derivation and audience notification are distinct: one shared result may have multiple occurrence consumers. A preview or decorative view change is not an authored membership change. Preserve correct behaviour on text/Block reordering, deletion, relabel, Undo/Redo, scope change and provider withdrawal.
+
+Consider the historical Liminal Spaces rule of calculating footnote numbers within an owning space in anchor document order, with authored order for ties; prior practice did not place persistent ordinal edits in Undo. Use the historical evidence as comparator, not as a new universal group policy. Inspect actual current Standoff change delivery, typed reads, Segment identities, writer publication and membership/navigation contracts before proposing a missing capability. Reuse existing semantic invalidation and lifecycle mechanisms. No unscoped event bus, per-keystroke SQL/network/whole-Cabinet scan, duplicated authoritative store, persistent receipt log or mandatory new scheduling service. Scope any new notification requirement to demonstrable missing change evidence.
+
+What is open: exact registration/publication API, domain definition/ownership/identity representation, group membership authoring, ordering and tie policy, relation to existing Note numbering, per-annotation versus per-part label semantics, author-configured or provider-provided functions, fallback presentation and precise eligibility/scope. Return these as decisions where consequential, not hidden implementation defaults. The general semantics are approved; an illustrative Algorithmica symbol is not an installed SDK identifier.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="ExtensionFirst" title="Protect Foundation and reconcile the pending Gloss Approval II architecture">
+    <![CDATA[
+The Architect explicitly rejects hard-coded Gloss knowledge in Foundation. Glosses do not qualify as Foundation. Reconcile the two-role proposal without teaching Foundation, Core or Folio the specific semantics of Glosses.
+
+~~~algorithmica
+invariant ExtensionFirst
+  Foundation owns only its admitted foundational vocabulary and generic contracts
+  Gloss extension owns Gloss-specific type, provider and participation declarations
+  Folio owns its spatial profile and reading composition
+  Core owns generic native admission, identity, writer and history semantics
+
+investigate composeDocumentRegistration
+  inspect existing frozen bilateral-role declarations at registration time
+  assess the narrowest initial composition of extension-owned declarations
+  validate declared roles, receiver ends, peer constraints and collision policy before admission
+  preserve immutable installed definitions and existing registry guarantees
+  do not hard-code Gloss types or roles in Foundation
+  do not introduce a dynamic mutable registry merely to install this provider
+  if a new contribution mechanism is necessary, return exact scoped contract and alternatives
+
+investigate FolioCompatibility
+  preserve sole principal Spread, frame membership, ordering and source integrity
+  distinguish declared validated supplementary ownership from principal reading/frame sequence
+  require exact valid owner/member declarations and native interpretation
+  do not make Folio enumerate every future supplementary extension by name
+  do not accept arbitrary unknown or inadmissible owned relations
+  return a narrow contract if current profile/wire readers cannot express this distinction
+
+investigate sharedWriterEffects
+  compare existing Assembly and semantic staging with:
+    new supplementary member plus association to active text (Gloss / DW-018)
+    explicit supplementary target retirement plus affected associations (Gloss / DW-008)
+    principal source Block retirement plus affected Segments (agency correction)
+  distinguish target retirement from source retirement and their participant closures
+  reuse guarded installation, completeness checks, inverse and coherent publications where justified
+  protect generic mutation routes without Gloss-specific Core branches
+  return only demonstrated missing capabilities, actual dependencies and alternatives
+  no general-purpose transaction API, automatic registry adoption or deferred item closure
+~~~
+
+The proposed gloss/definitions@1 and gloss/relations@1 role pairs, minimal articulation descriptor, distinct attachment Properties and relation Blocks remain candidates rather than an adopted wire model. The earlier independent review supported the direction and narrow writer shape in principle; it did not formally approve all representation choices, self-link/duplicate restrictions, alias editing, rich-content limits, or late admission mechanisms. Reconcile the new semantics with Approval I: independent Gloss Block-subgraphs local to Document, explicit reuse, unanchored survival, free vocabulary, shared authorial views and local graphs, manual Save and independent Opens. Do not resurrect a detached Gloss as another Document or an independent persistence service. Note/DW-008/DW-018 remain held pending their own scope.
+
+Provide a short semantic delta to the revised Gloss Algorithmica and Semantex; distinguish what should be in the immediately useful Gloss slice from separately gated shared ZWA/domain recovery. The point capability is approved as valid; whether full reactive labels and grouping are dependencies of the first Gloss increment is NOT established. Avoid converting a small recovery into a universal annotation platform programme. Return a scoped sequence with the smallest useful witnesses. The current roadmap and accepted programmes remain unchanged.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="EvidenceAndReturn" title="Proportionate documentary reconciliation and future discriminators">
+    <![CDATA[
+Aim for the next reviewable semantic/design return, not product code. Identify the exact owning Semanticon, constitutional placement and current contract gaps; distinguish already supported, recover by reuse, narrowly adapt, separately decide and defer. Where new representation or event behaviour is proposed, apply the Five Whats and Algorithmica Balance Gate, stating identity, observation scope, causal order, lifetime, authority, invalidation, error behaviour and work. Semantex should be used only where interaction/presentation needs it. Keep the existing historical evidence, do not repeat broad excavation or benchmark programmes.
+
+The following are proposed future witnesses, not permission to run new tests:
+A. Full replacement arguably changes the referent; same Gloss association identities cover the replacement. Revert through Undo; contrast pure deletion and explicit detach. No semantic-policing veto or automatic retarget.
+B. Delete an entire Block containing a single-part and a multi-part Gloss association with a surviving part in another Block. Permit the intentional operation. Remove only affected parts, preserve independent Glosses and their links, Undo/Redo exact identities and saved image. Compare cancellation and denied late participant with no partial state. Demonstrate that an unrelated annotation or ownership type has not silently acquired a new deletion policy.
+C. Label-free, explicit and derived ZWAs coexist in the same Document. Two footnote series use the same annotation type but independently ordered domains. Insert a member in one, observe individual and domain notifications, no change in the other. Confirm text, caret/scalar coordinates, IDs, meaning and independent targets stay intact.
+D. Move a Block containing a point to alter a group's order; remove a participant, change relevant policy, Undo/Redo, then reopen. Derived labels track the admitted state without authored ordinal history or persistent derived store. Change a non-order-affecting string where the chosen function depends only on order: no gratuitous label-change publication or unrelated domain work.
+E. An individual or domain consumer closes or loses authority while derivation is pending. No stale data is delivered as current; no scope leak or revived grant on reopening. A missing label provider leaves recoverable authored meaning and candid diagnostic. Measure only representative work, ownership and dependency scope; no perpetual background scans.
+F. Compare plain Document and Folio admission with valid supplementary extension roles and an invalid/unknown role. Principal reading order and frame eligibility remain sound; Foundation and Core do not depend on Gloss. Existing Notes, References, Probability and Thread behaviour stay intact in accepted scope.
+
+Economic approach: retain the prior explicitly illustrative native-byte estimates and modest suggested 1-versus-100 comparison for Gloss records, not a new benchmark run. For group derivation, identify one cold demand and one affected update, retained subscriptions/indices, actual re-evaluated members and unchanged-domain deliveries in a small representative future witness. Report actual cost if later qualified, not assumed constant time.
+
+Return a concise decision ledger:
+- Settled: Authorial Agency; coverReplacement for Gloss extent replacement; deliberate source Block deletion must be possible; preservation of independent Gloss and local relationships on source or association loss; optional ZWA labels, fixed or derived; individual and group/domain-level reactive observation; no hard-coded Gloss knowledge in Foundation.
+- Still requires disposition: D1 incident-link R/U on explicit Gloss deletion; concrete point authoring and scope; representation and contribution API; group identity/membership and scope policies; label function registration and overrides; exact event/coverage semantics and economic costs; the previously disclosed smaller authoring policies where unresolved.
+- No new authorisation implied: global AI access, ontology management, general Marginality, Note or Ghost construction, historical conversion, arbitrary transactions, persistent history/audit, roadmap changes or consolidation. Preserve DW-008, DW-018, DW-068, DW-069, DW-071 and DW-077 within their existing scope.
+
+Publish only focused documentary changes to the designated review branch; keep accepted branches and prior evidence unchanged. Stop for independent review and Human Approval II discussion. If representation, implementation or qualification scope is uncertain, return the normative question explicitly rather than building it.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:reply-contract><![CDATA[
+A. Authorial Agency semantic/constitutional reconciliation and Algorithmica, with exact prior mistakes and counterfactual witnesses.
+B. Corrected source replacement and annotated Block retirement semantics, AS-IS gaps, effects/authority/inverse and relation to the two prior writer candidates.
+C. ZWA/LabelSpecification/AnnotationDomain semantic design with proposed scoped individual and group registration/publication, coherent observability, dependency-sensitive work, derivation scope and open design choices.
+D. Extension First registration/profile reconciliation, revised Gloss delta/ledger and staged recovery recommendation distinguishing the first increment from separate capabilities.
+E. Bounded documentary report, exact review publication and validation, every consequential unapproved assumption; no product implementation, qualification, consolidation or accepted-branch change. Return reciprocal Semanticate and stop.
+  ]]></semanticate:reply-contract>
+</semanticate:commission>

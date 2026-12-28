@@ -7,6 +7,8 @@
  id="GlossEngagement" status="Approval I outcomes, II interaction candidate" lifetime="one invoking occurrence and its source grant">
  <stx:declarations>
   <d:source role="approved outcomes and review corrections" href="approval-i.smp#Approved-Gloss-Semantics"/>
+  <d:source role="agency and deliberate source deletion" href="source.alg.md"/>
+  <d:source role="optional point labels, separately gated" href="domains.alg.md"/>
   <d:source role="open policy decisions" href="decisions.md"/>
   <d:source role="ownership and access" href="liminal.md"/>
   <d:source role="authorial brief sections 2 to 4" href="commission.smp#Appendix-Original-Gloss-Mode-and-Local-References-Brief"/>
@@ -16,6 +18,10 @@
   <d:source role="spatial caller" href="../../semanticon/applications/folio/presentation.stx"/>
   <d:source role="historical compact controls" href="https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/src/features/gloss/presentation.tsx#L85-L114"/>
  </stx:declarations>
+ <d:point scope="separate interaction proposal, no first-slice command implied" address="same Property and Segment at exact gap including end">
+  <d:mark mode="inline or alternate presentation" paint="optional literal or current derived value, outside selected text" inspect="keyboard or pointer reaches same annotation even without a label"/>
+  <d:status live="polite" when="pending, partial or unavailable" effect="withhold stale numbers, allow inspection of admitted meaning, no invented fallback"/>
+ </d:point>
  <d:sourceView id="continuous" preserve="mounted text, caret, directed selection, undo stack and scroll">
   <d:toolbar order="Create Gloss, Gloss Mode, Local References">
    <d:action label="Create Gloss" invoke="toolbar, command list or context menu" shortcut="unassigned pending chord check"
@@ -27,7 +33,19 @@
    <d:mark mode="both" paint="subtle dotted edge" inspect="click or keyboard inspection from caret"
     overlap="offer every distinct explanation and use with local wording and type, even where other marks coincide"
     focus="choice opens exact draft if permitted, otherwise readable explanation"/>
+   <d:change when="replace all marked wording with nonempty wording" effect="keep the same use on the replacement, no truth prompt, offer ordinary Undo"/>
+   <d:change when="delete last marked extent" effect="retire use, keep Gloss and links discoverable in Register"/>
   </d:text>
+  <d:action label="Delete Block" gate="current structural intent and authority" effect="one reversible source retirement, no prior detach required">
+   <stx:when test="consequence review offered">
+    <d:confirmation title="Delete this Block?" focus="Cancel" scope="current owned selection">
+     <d:summary fields="removed Blocks, parts and complete uses" preserved="surviving parts, independent Glosses and their links"/>
+     <d:action label="Cancel" key="Escape" effect="unchanged source and focus"/>
+     <d:action label="Delete Block" effect="recheck plan, announce result and Undo, focus surviving neighbour or owner"/>
+    </d:confirmation>
+   </stx:when>
+   <d:status live="polite" when="stale, denied or conflicting native policy" effect="explain exact cause, preserve source"/>
+  </d:action>
   <stx:when test="Gloss Mode and sufficient writing width">
    <d:columns order="text, anchored cards, fixed Local References" scroll="text and cards move together, Register independently">
     <d:cards placement="in source coordinates beside passage, stable stack below previous card" overflow="preserve access through Register">
