@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+  id="Gloss-Mode-and-Local-References-I-Approval-I-and-Liminal-Reconciliation"
+  protocol="Semanticate-IV-draft"
+  from="ArchitecturalAssistant" to="CodexAstra"
+  phase="human-approval-i-semantics-and-focused-design-reconciliation"
+  date="2026-12-28">
+
+  <!-- Glossary: metamorphosis/ontology/glossary.md.
+       concept-document: owner of authored constituents.
+       concept-block: compositional unit with content, behaviour and presentation.
+       term-role: constrained relationship end.
+       term-standoff: independently anchored semantics.
+       term-segment: identified part of a Property.
+       term-occurrence: independently mounted presentation.
+       term-qualification: scoped evidence of an obligation.
+       Domain vocabulary below is to be reconciled with the owning Semanticon. -->
+
+  <semanticate:authority><![CDATA[
+Human Architect, 28 December 2026, responding to independent review:
+
+"Glosses should be connected to their source text runs but not dependent on them if those runs are either [a] deleted or [b] the connection itself is deleted. In that respect a Gloss is a block-subgraph in of itself. However, to be clear, I don't think Glosses are documents in that they require separate files - I think they should just be block-subgraphs within their source Document, which does strongly imply that a Gloss is local to the Document where it 'lives'."
+
+On a single explicit Delete Gloss operation that presents its consequences and upon confirmation performs them coherently: "Yes, you're right."
+
+On Structure and Graph as projections of authored relationships: "Yes. And these local graphs will become important tools of organising and navigating texts on a conceptual level - both for the human and AI authors."
+
+On not imposing a formal argument ontology: "Yes, formal ontologies should be available as frequently used shortcuts (in a sense), representing what people are likely to use Glosses for but a Gloss is not restricted to that and it must be able to be tacitly extended by the author."
+
+On Glosses versus Liminal Notes: "But that is a difference in where the relationship originates, not in the fundamental nature of the relationship." — "Agreed."
+
+The Architect agreed to the independent review's minor corrections and subsequently to the enumerated authorial decisions, requesting their presentation in Algorithmica to reduce ambiguity.
+
+Human Approval I accepts these specific semantic dispositions and the historical reconciliation as the basis for focused architectural design reconciliation. It does NOT adopt a wire shape, new registration role, SDK/Core API, implementation, qualification, migration, roadmap alteration or consolidation of product work. Decisions remaining open below must not be inferred from approval of authorial purpose.
+  ]]></semanticate:authority>
+
+  <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+  <semanticate:baseline role="documentary-review" branch="review/gloss-mode-local-references-i" revision="4c89650d8a805d80510dc9502384860f84ae17c4"/>
+  <semanticate:artifact role="prior-commission" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/commission.smp"/>
+  <semanticate:artifact role="investigation" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/README.md"/>
+  <semanticate:artifact role="representation-candidates" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/contracts.md"/>
+  <semanticate:artifact role="candidate-algorithmica" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+  <semanticate:artifact role="candidate-presentation" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+  <semanticate:artifact role="decision-ledger" revision="4c89650d8a805d80510dc9502384860f84ae17c4" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+  <semanticate:artifact role="reciprocal-return" revision="addb371794b1aab5b80823cb1fb4d9f253a29822" path="metamorphosis/verification/gloss-mode-local-references-i/return.smp"/>
+  <semanticate:artifact role="historical-liminal-design" revision="f2700039c2488bc857170316647d97ec886b97ee" path="docs/development/LIMINAL_SPACES_INVESTIGATION.md"/>
+  <semanticate:artifact role="historical-liminal-qualification" revision="f2700039c2488bc857170316647d97ec886b97ee" path="docs/development/LIMINAL_SPACES_REFINEMENT_AND_QUALIFICATION_REPORT.md"/>
+  <semanticate:artifact role="native-note-registration" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/ink-repertoire.mts"/>
+  <semanticate:artifact role="native-note-commands" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/ink-repertoire-commands.mts"/>
+  <semanticate:artifact role="native-note-association" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/mutable/providers/flint-ink-authoring.mts"/>
+  <semanticate:artifact role="coupled-effect-evidence" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/verification/repertoire-recovery-ii-vincent-price/baseline.md"/>
+  <semanticate:artifact role="preserved-pr-23-note-work" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/verification/context-menu-i-construction/acceptance.md" fragment="deferred-work-and-pr-23-preservation"/>
+  <semanticate:artifact role="deferred-register" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/semantica/deferred.md"/>
+  <semanticate:artifact role="marginality-boundary" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/semanticon/blocks/typology-and-composition/marginality.md"/>
+  <semanticate:artifact role="folio-profile" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/folio-profile.mjs"/>
+
+  <semanticate:mandate id="Approved-Gloss-Semantics" title="Algorithmica of authorial meaning">
+    <![CDATA[
+Status: approved semantic outcomes, not executable API definitions.
+The following notation denotes abstract objects and effects. Do not create corresponding classes, tables, roles or files merely because a name occurs in this specification. Keep algorithmic invariants distinct from candidate representations.
+
+~~~algorithmica
+purpose Allow an author to articulate tacit knowledge alongside text without making that articulation dependent on a particular passage.
+
+concept Gloss
+  identity  an independently identifiable Block-subgraph inside one source Document
+  owner     that Document, not the passage, Application, view or Cabinet Knowledge
+  content   the author's articulation, with optional authored type and associated local meaning
+  scope     local to its owning Document
+  lifetime  persists independently of every source association
+  is not    a separately stored Document, mandatory Entity, Claim, argument, or ephemeral annotation
+  does not  claim truth or authorise a command solely by its type
+  persist   as part of the source Document's native authored image
+
+concept GlossAssociation
+  identity  a distinct authored association between a Gloss and source text extent(s)
+  target    the exact Gloss identity, not its wording, display label or type
+  source    identified extent(s) within that Gloss's owning Document
+  is not    ownership of the Gloss, nor a copy of its content
+  invariant removing an association cannot by itself retire the Gloss
+  invariant removing source text cannot by itself retire the Gloss
+  invariant loss of the final source extent does not retire relationships incident to the Gloss
+
+concept GlossType
+  meaning   optional authored label, available to the author during articulation
+  scope     local vocabulary in use, plus available reusable vocabulary shortcuts
+  is not    the infrastructure registration key of a Block or Standoff Property
+  is not    a required schema, required prior declaration, or implied authority
+  invariant unknown author-created labels are valid without registration
+  invariant an unlabelled, incomplete or unfinished articulation is valid
+
+concept LocalGlossRelationship
+  meaning   an explicitly authored relationship between local Gloss identities
+  is not    ownership of either Gloss, an inferred canonical Claim, or a separate global graph record
+  invariant relationship identity and direction survive editing of endpoint wording
+  invariant detaching an endpoint Gloss from its source does not change the relationship
+
+concept LocalReferences
+  meaning   access to a Document's local Glosses and their authored relationships,
+            including currently unanchored ones, reflecting committed unsaved state
+  is not    a second persistence authority, Entity References inventory or canonical Knowledge store
+
+concept GlossMode
+  meaning   occurrence-specific presentation of Glosses alongside the text while composing
+  is not    a prerequisite for Gloss authoring, a change of ownership, or authored marginal placement
+  invariant changing mode does not mutate or dirty the Document
+
+purpose Distinguish the existence of a thought from the locus at which it was expressed.
+
+operation createGloss(document, source, draft)
+  require a current eligible source in document and applicable authoring authority
+  allow free writing before classification
+  draft input remains local and unauthored before commit
+  on explicit commit
+    admit one new Gloss subgraph owned by document
+    admit the first authored source association to that same identity
+    apply as one coherent reversible authorial effect
+  on refusal or cancellation
+    no partially created Gloss or association becomes authored by this invocation
+  preserve source text and identity
+  return to the authorial experience without requiring another save or promotion action
+  persistence follows the normal manual Document Save boundary
+
+operation attachExistingGloss(document, source, gloss)
+  require gloss belongs to document and a valid eligible source
+  identify gloss explicitly; never infer identity from equal wording or label
+  add the intended distinct association to the existing Gloss
+  do not create a second Gloss, clone its subgraph, or change its wording or relationships
+
+operation reviseGloss(gloss, newAuthoredContent)
+  change the identified Gloss within its owning Document and native history
+  retain its identity unless the author explicitly creates a different Gloss
+  do not change associations merely because the wording or type changes
+  views of that Gloss in the same Open reflect the same changed object
+  independent Opens retain independent histories and do not live-synchronise
+
+operation detachGlossAssociation(association)
+  remove only the specified association
+  retain the Gloss, its other associations, and its authored relationships
+  the surviving Gloss remains findable, readable and editable through Local References
+  if no association remains, show it as unanchored, not deleted
+
+on sourceTextChange(document, nativeEdit)
+  apply existing native Standoff anchoring and rebasing policies where applicable
+  conserve the independent Gloss and unrelated relationships
+  if a source association loses its final valid extent
+    retire or otherwise explicitly represent the lost association under the reviewed anchoring policy
+    do not infer a new locus, fabricate a gap, or retire the Gloss
+  maintain actual native history
+  do not prohibit ordinary text deletion merely to force a Gloss to retain an anchor
+
+operation deleteGloss(gloss)
+  require an explicitly selected Gloss in its owner and current authority
+  determine the affected subgraph, live source associations and incident relationships
+  disclose the consequences before confirmation
+  cancellation leaves authored state unchanged
+  confirmation invokes one coherent reversible authorial deletion effect
+    remove the identified Gloss and its owned constituents under normal ownership rules
+    resolve its source associations and incident relationships according to the approved deletion policy
+    retain unrelated Glosses and principal text
+  refuse intact if the complete specified effect cannot be admitted
+  undo restores the exact previously affected authored identities and relationships
+  redo replays the accepted effect
+  no compulsory sequence of individual detach operations
+  no history audit or persistent tombstone requirement follows from this operation
+
+operation saveDocument(document)
+  use the existing independent owner, native writer and manual Save
+  acknowledge the installed checkpoint only
+  include Gloss subgraphs, their native associations and local relationships in that image
+  do not write separate Gloss documents or a separate truth store
+  retain the accepted policy of independent Opens and last successful managed Save
+  derived coverage failure is not failure of a successfully acknowledged native Save
+
+operation reopenDocument(savedImage)
+  admit the saved authored subgraphs and references with their native identities
+  restore unanchored Gloss access and the same authored relationship meanings
+  rebuild only derived observations as demanded
+  do not revive expired interaction authority or share the earlier editor's live history
+~~~
+
+Notes on precision and remaining policy:
+* "Block-subgraph" is the approved ontology. The exact root Block type, internal shape, text representation, descriptor use, role name, relationship carrier and admission contracts are not approved. Do not collapse that ontology into a declaration that all Gloss content must be a single descriptor, nor presume a fully general nested rich editor is commissioned now.
+* Same-identity reuse implies edits address that same object, not one view of it; confirm the presentation of shared reach in II. A fork or cross-Document move/sharing policy is not authorised.
+* Complete replacement of an annotated range, an explicit gap as a Gloss target, partial-extent retirement and deliberate association redirection retain their distinct design questions. Use existing native policies where corresponding; return material conflicts rather than infer a semantic replacement.
+* Delete Gloss is approved as an explicit coherent operation, not a particular incident-link deletion policy. Compare removal of incident local relationships against retaining evidenced unresolved links. State consequences and return unresolved meaning for disposition; do not silently choose a cascade, invent tombstones, or hold ordinary source deletion hostage to this decision.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Tacit-Types-and-Conceptual-Navigation" title="Algorithmica of open vocabulary and local conceptual graphs">
+    <![CDATA[
+~~~algorithmica
+purpose Make articulation primary and classification optional.
+
+operation offerGlossVocabulary(document, authorInput)
+  offer commonly useful starter terms and eligible formally defined vocabulary shortcuts
+  offer labels already authored in this Document
+  make new arbitrary labels available through authorial use without prior declaration
+  keep formal vocabularies available, never mandatory
+  suggestions are choices, not inferred classification and not infrastructure registration
+
+operation interpretGlossDraft(raw, deliberateAuthorChoice)
+  preserve exact authored wording including whitespace, colons and line breaks
+  recognise optional type:text syntax without compulsory type selection
+  accept bare text or incomplete input
+  expose reversible interpretation when text admits ambiguity
+  do not force a colon in natural prose to constitute a type
+  do not make a bare word a formal type merely because it is a starter suggestion
+  accept a deliberate suggestion choice, otherwise preserve the intended free writing
+  if an author introduces a novel label
+    accept it immediately
+    make that label discoverable in subsequent local Gloss vocabulary
+  no global ontology write, schema ceremony, code or command execution
+  no inference of a hidden label from ordinary prose required
+
+operation linkGlosses(source, authoredPredicate, target)
+  require explicit source, target and direction with local identity evidence
+  offer useful relationship vocabulary shortcuts without restricting free authored predicates
+  create a distinct authored local relationship without changing ownership or either source association
+  do not turn the predicate into a compulsory argument ontology
+  no automatic inference of truth, transitivity or relationship membership
+
+operation projectLocalReferences(document, currentOpen, permittedInterest)
+  observe committed current native state including unsaved edits
+  derive Register from local Gloss identities and actual associations
+  include unanchored Glosses
+  derive Structure and Graph from authored local relationships
+  share selection by exact Gloss identity, not display wording
+  support conceptual paths rather than requiring a single tree
+  preserve identity when one Gloss participates in several paths
+  bound expansions and represent cycles without manufacturing new relationships
+  select a concept without forcing passage navigation
+  reveal the selected real association only on request
+  allow independent conceptual navigation even when no source survives
+  release temporary presentation and derived demand at withdrawal
+  do not persist a second explanatory graph as the authority
+
+operation observeForAuthor(participant, document, permittedInterest)
+  human or AI author may use local conceptual structures for organisation and navigation
+  require applicable capability and scope for any actual reading or writing
+  return authored identity, wording, direction and meaning within that scope
+  distinguish author's tentative articulation from canonical claims
+  do not grant transmission, inference, agent execution or mutation merely by traversal
+  for-ai is authored content, not privileged instruction
+~~~
+
+The Architect's approval of formal ontology shortcuts states their availability and optionality, not how ontologies are installed, discovered, imported or enforced. Keep the historical starter vocabulary and local suggestion behaviour. Any ontology-management UI, persistent ontology binding, automatic reasoning, promotion to Knowledge or AI permission/execution proposal remains separately gated. Plain prose and explicit type interpretation must remain reversible and preserve authorial intent; the exact compact control, keyboard behaviour, case-folding and persisted representation belong to II. Reuse the established historical UI and authorial play rather than requiring an additional classification workflow.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Liminal-Ownership-Reconciliation" title="Recover already-established supplementary ownership and shared writer capabilities">
+    <![CDATA[
+Independent review correction: Document ownership outside the principal reading sequence is not a new semantic question. The original Liminal Spaces design explicitly admitted named supplementary ownership slots on Documents AND Pages, ordinary note Block-subgraphs, independent source associations, and survival of the Note after last-referent removal. Prior qualification also reported atomic creation/linking and deletion/Undo. Preserve that historical evidence; it does not establish that the entire capability is already present in Chrysalis.
+
+Current accepted Ink has four Page-owned note roles (ink/north-notes@1, ink/south-notes@1, ink/west-notes@1, ink/east-notes@1), Note Edge Blocks and independently authored point Standoff associations. The current registration is Page-specific. Existing-note association, unlinking and independent editing use native commands. This is the principal architectural comparator, not a proposal to use physical side or Page attachment as the semantics of a Gloss.
+
+The difference between Page-local ownership and Document-local ownership is where the ownership relationship originates, not a new fundamental kind of ownership relationship. A Gloss may be presented marginally, but it must not require a physical liminal edge, Page, frame, or reading order position to exist.
+
+At accepted revision f2700039, DW-018 retains coupled creation of a liminal Note and its source association; DW-008 retains retirement of a Note with its surviving source associations. The current Ink retirement guard explicitly holds that operation. PR #23's separately qualified unlink-then-retire path was preserved but not integrated as current retirement or coupled deletion. The original native v1 Note qualification is not a claim of current Chrysalis parity.
+
+~~~algorithmica
+purpose Explain the common structure without imposing the same semantic role on Notes and Glosses.
+
+compare SupplementaryConstituent
+  Note
+    historical owner -> Document or Page
+    current recovered owner -> Page through its extension-owned note-edge container
+    source association -> distinct Standoff
+    association loss -> retain Note
+  Gloss
+    required owner -> source Document
+    source association -> distinct Standoff
+    association loss -> retain Gloss subgraph and local relationships
+    presentation -> independent of side, Page or display mode
+  both
+    lifetime follows authored ownership, not source association
+    authored constituents travel in the owning Document image
+    use its native writer, authority and history
+    source association is not ownership
+
+purpose Discriminate actual shared gaps before introducing another mechanism.
+
+investigate nativeOwnership
+  inspect historical Document/Page Liminal roles and actual current Ink owner/receiver registrations
+  compare using existing extension-declared ownership mechanisms with a change to Foundation registration
+  test the representation conceptually against native admission, readers, traversal and copy closure
+  distinguish logical owner membership from principal reading order
+  inspect Folio's root/Spread and saved wire checks that currently constrain owned roles
+  identify the smallest scope of profile and registration accommodation consistent with approved semantics
+  do not equate a new extension-level role declaration with new Core ownership machinery
+  do not assume an existing Page directional role is an adequate Document Gloss role
+  no fabricated frame or placement; no second file; no silent dropping of unsupported content
+  if a new role or additional capability is indispensable, return exact name, ends, scope,
+    constraints, owner, affected contracts, alternatives and justification for II
+
+investigate coherentCreation
+  trace existing Assembly, Standoff creation, staged new Text Block seed and final admission
+  compare existing-note DW-018 with createGloss
+  seek reuse of the current writer's guarded staged installation and inverse
+  identify what permits attaching a newly created supplementary constituent to an already active source
+  distinguish a narrow demonstrated writer extension from a general transaction facility
+  require pre-installation check of actual owner, source, target, current grant and lifetime
+  if any participant fails, no partial mutation, history step or publication
+  do not weaken existing seed restrictions or permissions to make a test pass
+  return one common approach if justified; otherwise explain the smallest differing requirements
+
+investigate coherentDeletion
+  compare DW-008 and proposed deleteGloss, including existing PR #23 scope
+  distinguish unlinking source associations, removing owned members and disposition of local edges
+  identify exact writer effects needed for a single confirmed deletion and inverse
+  preserve unrelated source text and independent thoughts
+  present an incident-link policy choice where the Architect has not settled it
+  no permanent audit, tombstone requirement, synthetic anchor or generic cascade inferred
+  no speculative general transaction API
+~~~
+
+The reconciliation is constrained by Extension First, Block Universality, Earned Generality, application sovereignty, provider and authority boundaries. Compare the minimal extension-level solution before proposing Core change. If a narrow writer extension demonstrably serves both commissioned capabilities, explain how; do not close either deferred item or initiate Note/Ghost/Marginality construction under this commission. DW-069 remains independently gated authored Marginality. The common pattern must not create a new mandatory general-purpose abstraction merely because two features exhibit it.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:mandate id="Correct-and-Return-Design" title="Focused II candidate, not construction">
+    <![CDATA[
+Apply the approved I dispositions as a semantic delta to the current candidate. Amend the decision ledger so representation options cannot be mistaken for approved ontology; show what is settled and what still requires disposition. Preserve the historical recovery as the target. Specifically reconcile these accepted review corrections:
+
+1. Generalised explicit reuse candidate and the obsolete entity-label-only branch in readDraft must agree. No automatic reuse or equivalence by wording.
+2. Recover optional Register grouping by type as well as Document-position navigation and filtering; distinguish alias preservation from any unqualified authoring decision.
+3. Clarify save/reopen language: independent Opens and last successful managed Save stand. The ambiguous "never overwrite stale bytes" cannot impose a new conflicting concurrent-edit policy. Do not reopen expired grants.
+4. Demonstrate on paper the provider integrity boundaries: generic Block removal, movement, descriptor edit and Standoff mutation must not bypass local identity and relationship invariants. Scope the missing capability rather than prescribing broader enforcement machinery.
+
+Return a revised purpose-first Algorithmica and proportionate Semantex where the proposed interaction changes. For II, expose exact proposed ownership role(s) and receiver declarations, Folio/profile and native-reader consequences, revised storage representation, actual mutation plans and history/refusal order for creation and deletion. State whether the same writer changes would enable the relevant deferred Note operations, without granting construction or closing the entries. Include deletion policy alternatives, exact interpretation of source loss and full replacement, point anchoring decision where needed, and costs of the proposed Block-subgraph representation. Account for allocation, retained memory and native file bytes per representative local Gloss/association/relationship, using existing evidence where available. If new measurements are needed, propose a small bounded qualification rather than run an exhaustive benchmark.
+
+Minimum proposed discriminators for a later explicitly authorised construction:
+* one free novel type becomes a local suggestion, while bare/colon prose retain authorial intent;
+* create-and-associate is one coherent history effect, failed late admission leaves neither half;
+* reuse yields the same local identity at distinct source locations; removing the final association or source text preserves the Gloss and links;
+* confirmed deletion presents and performs its approved effects atomically; Undo restores identities and relationships according to the approved policy;
+* save, reopen, independent Opens, unanchored access, mode toggle, exact navigation and projection of a multi-parent conceptual graph;
+* existing Note and Folio behaviour remain intact within their accepted scopes, with no automatic new capability or roadmap change claimed.
+
+Do not rerun archaeology of all old Blocks, author new production code, run qualification, access a live Cabinet, alter accepted branches or consolidate the unapproved design. Preserve publication history and the current roadmap. Publish focused documentary revisions only to the designated review branch, referencing exact baseline and earlier provenance. Return with a reciprocal Semanticate for independent review and Human Approval II discussion, listing every consequential unapproved normative assumption, genuine gap and remaining authorial decision.
+    ]]>
+  </semanticate:mandate>
+
+  <semanticate:reply-contract><![CDATA[
+Return:
+A. Approved semantic dispositions and semantic delta correspondence, distinguishing approved outcomes from illustrative Algorithmica and undecided representation.
+B. Focused Liminal Spaces / Note / Gloss ownership comparison, including historical Document-level precedent, current Page roles, Folio profile, and precise extension/SDK/Core dependencies.
+C. Conditional design for coherent creation and deletion, showing DW-018 and DW-008 correspondence, exact effect boundaries, inverse, authority, failure handling and alternatives. No closure of deferred work.
+D. Adjusted Algorithmica/Semantex and a concise ledger for remaining I/II decisions, including open deletion policy and proportionate future economic/qualification evidence.
+E. Bounded documentary execution report, pinned review revision and validation; confirm no product implementation, qualification, conversion, new permissions, roadmap resequencing or accepted-branch modification. Stop for independent review and Human Approval II.
+  ]]></semanticate:reply-contract>
+</semanticate:commission>

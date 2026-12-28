@@ -1,8 +1,10 @@
-# Gloss Mode and Local References · recovery investigation I
+# Gloss Mode and Local References · Approval I and Liminal reconciliation
 
 Glosses help authors and readers articulate tacit knowledge while engaging with a text. **Writing can introduce a type.** Type `hesitation: whose voice?` without declaring “hesitation”. The next Gloss can suggest that word. Write `evidence` alone, leave a thought unfinished, distinguish two senses, address a reader or change your mind. No category, identifier, promotion or link is owed. While composing, see these thoughts beside the prose and organise them when useful.
 
-**Review proposal only.** [Source contracts and alternatives](contracts.md) · [Caller algorithms and costs](recovery.alg.md) · [Semantex](presentation.stx) · [Decisions for discussion](decisions.md). The [commission](commission.smp) includes the entire recovered text. No stage is authorised to build or qualify.
+**28 December 2026.** [Approval I](approval-i.smp) settles Document-owned Gloss subgraphs, distinct uses, one confirmed deletion, open vocabulary and conceptual navigation. [Decisions still needed](decisions.md) · [Liminal comparison and proposed declarations](liminal.md) · [current contracts](contracts.md) · [Algorithmica](recovery.alg.md) · [Semantex](presentation.stx). Review for II only. No construction or qualification authority.
+
+The matrix below preserves the [27 December investigation](https://github.com/argimenes/mutable-os/tree/4c89650d8a805d80510dc9502384860f84ae17c4/metamorphosis/verification/gloss-mode-local-references-i) and [original brief](commission.smp). Read its proposal column historically. The new ledger supersedes earlier questions about ownership, arbitrary reuse and independent survival.
 
 ## Correction to Gloss Genealogy I
 
