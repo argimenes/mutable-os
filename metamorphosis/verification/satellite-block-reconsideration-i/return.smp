@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SatelliteBlock-Ontological-Reconsideration-I-Return"
+ inResponseTo="SatelliteBlock-Ontological-Reconsideration-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="documentary-investigation-for-independent-review" date="2026-12-29">
+ <!-- Glossary. ../../ontology/glossary.md#concept-block identifies a constituent.
+      ../../ontology/glossary.md#term-role describes an endpoint contract.
+      ../../ontology/glossary.md#term-segment identifies one anchored part.
+      ../../ontology/glossary.md#term-occurrence identifies one mounted presentation. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="selected-pre-stage-a" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="isolated-investigation" branch="review/satellite-block-reconsideration-i" revision="8ddb5bd9969603b0010bef1a8e86fd3fca623508"/>
+ <semanticate:artifact role="authority" revision="630a164b9cc1b61a8338cde3a86a17b7188da956" path="metamorphosis/verification/satellite-block-reconsideration-i/commission.smp"/>
+ <semanticate:artifact role="selection" revision="630a164b9cc1b61a8338cde3a86a17b7188da956" path="metamorphosis/verification/satellite-block-reconsideration-i/restart.md"/>
+ <semanticate:artifact role="decision-ledger" revision="8ddb5bd9969603b0010bef1a8e86fd3fca623508" path="metamorphosis/verification/satellite-block-reconsideration-i/README.md"/>
+ <semanticate:artifact role="approved-meaning" revision="8ddb5bd9969603b0010bef1a8e86fd3fca623508" path="metamorphosis/verification/satellite-block-reconsideration-i/ontology.alg.md"/>
+ <semanticate:artifact role="native-correspondence" revision="8ddb5bd9969603b0010bef1a8e86fd3fca623508" path="metamorphosis/verification/satellite-block-reconsideration-i/native.alg.md"/>
+ <semanticate:artifact role="label-correspondence" revision="8ddb5bd9969603b0010bef1a8e86fd3fca623508" path="metamorphosis/verification/satellite-block-reconsideration-i/labels.alg.md"/>
+ <semanticate:record id="Ontology-Return"><![CDATA[
+SatelliteBlock is the abstract semantic ancestor. GlossBlock is an extension-defined native container with ordinary children and optional authored type. Recommend sibling meanings sharing compatible Note behaviour. Intermediate hierarchy remains open. No abstract registration, Foundation dependency or inheritance service.
+ ]]></semanticate:record>
+ <semanticate:record id="MeaningCompositionPresentation-Return"><![CDATA[
+Distinguish Document scope, actual structural parent, intellectual purpose, association, orientation and appearance. Existing Page edges group children. Historical Document and Page slots provide precedent. A west space can be separate. A marginal occurrence requires context. Orientation alone does not justify a new typology.
+ ]]></semanticate:record>
+ <semanticate:record id="NativeCarrier-Return"><![CDATA[
+Propose one Text child initially. Review an omitted or nonempty entity-scope descriptor on the root. Preserve the exact suffix after the first colon on deliberate typing, otherwise preserve the whole literal. Review separate native changes to type and wording. Earlier byte counts belong to the former carrier. Revised costs are record counts only.
+ ]]></semanticate:record>
+ <semanticate:record id="AnchorLabelPresentation-Return"><![CDATA[
+Reuse current Standoff drawing for paint and inspection for accessible action. Generated text that takes line width and receives independent input needs occurrence-local shaping, source mapping and hit semantics within the deferred CI-F30 boundary. No special label service required for range-first Glosses. Keep approved demand continuity, subject granularity and ordering decisions distinct.
+ ]]></semanticate:record>
+ <semanticate:record id="ReferenceAndLifetime-Return"><![CDATA[
+Point and range uses refer to the independent target root where eligible. Retain boundary exclusion, coverReplacement and surviving part identity. R applies to Gloss deletion only. A native edge Block is one candidate for author predicates and distinct IDs. Cross-typology eligibility and hot authoring remain open.
+ ]]></semanticate:record>
+ <semanticate:record id="ExtensionBoundary-Return"><![CDATA[
+Blocking for adoption of the experimental family. Its single required pair of member kinds cannot independently admit a second unrelated declaration. Review host-composed bilateral roles before frozen installation, protected local target proof and equivalent stored/live principal admission. Avoid repeated full-image admission when valid evidence can be reused.
+ ]]></semanticate:record>
+ <semanticate:record id="AtomicityAndPermissions-Return"><![CDATA[
+Blocking for adoption of the experimental writer. The clean ordinary structure-only retirement becomes edit-gated in the experiment. Preserve the clean ordinary path. Review only active-source first association, confirmed target closure and actual lost-source placements through one reversible writer effect. Resolve grants from actual mutations and preserve unchanged validation peers. Evidence is static.
+ ]]></semanticate:record>
+ <semanticate:record id="Rollback-Return"><![CDATA[
+A executed before investigation. The first selection commit 630a164b9cc1b61a8338cde3a86a17b7188da956 is a direct child of 38724bf4784b6acea6800f08088f036a1ef9dba0. Before and after publication of 8ddb5bd9969603b0010bef1a8e86fd3fca623508 the Chrysalis tree matched accepted and design at f852099dda852679b4467c933335e42d84734003. Full recursive comparison from design found six additions only in the new review directory. This response adds only return.smp. The common ancestor with the held experiment is the selected design. Local and origin protected heads stayed at the pins above. No experiment files or play data were operated on. B and C remain comparisons only.
+ ]]></semanticate:record>
+ <semanticate:record id="ReturnGate-Return"><![CDATA[
+Request independent documentary assessment and authorial disposition of README.md decisions 1–3 before any construction. Structural checks verified incoming XML and 44 object or artifact pins, 40 local and 90 pinned source links, line bounds, fences and Git whitespace. Historical checks remain observations only. No runtime qualification, implementation, migration, acceptance, register closure, consolidation or rescheduling.
+ ]]></semanticate:record>
+</semanticate:response>
