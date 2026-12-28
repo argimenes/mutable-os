@@ -1,0 +1,37 @@
+(node:39889) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:39890) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native first use targets the container, with exact type and independent text
+not ok 1 - native first use targets the container, with exact type and independent text
+  ---
+  duration_ms: 42.61175
+  location: '/Users/iianneill/Documents/GitHub/mutable-satellite-block-reconsideration-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: 'Unknown command: gloss/create@1'
+  code: 'unsupported'
+  stack: |-
+    refusal (/Users/iianneill/Documents/GitHub/mutable-satellite-block-reconsideration-i/metamorphosis/chrysalis-i/application/commands.mts:185:24)
+    Object.dispatch (/Users/iianneill/Documents/GitHub/mutable-satellite-block-reconsideration-i/metamorphosis/chrysalis-i/application/commands.mts:353:15)
+    Object.dispatchLeaseCommand (/Users/iianneill/Documents/GitHub/mutable-satellite-block-reconsideration-i/metamorphosis/chrysalis-i/application/lease.mts:422:14)
+    send (file:///Users/iianneill/Documents/GitHub/mutable-satellite-block-reconsideration-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:23:33)
+    create (file:///Users/iianneill/Documents/GitHub/mutable-satellite-block-reconsideration-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:24:59)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/mutable-satellite-block-reconsideration-i/metamorphosis/chrysalis-i/test/satellite-a.test.mjs:36:2)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: ordinary Ink retirement with structure alone adds no edit or read grant
+ok 2 - ordinary Ink retirement with structure alone adds no edit or read grant
+  ---
+  duration_ms: 16.208375
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 632.247334
