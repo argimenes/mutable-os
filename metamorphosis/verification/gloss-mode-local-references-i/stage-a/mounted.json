@@ -1,0 +1,48 @@
+{
+  "chrome": "159.0.8154.113",
+  "clipboard": "Verrocchio",
+  "stroke": "M 0 27 h 91.78125",
+  "shared": "901df144-87d2-4816-855c-bbd346b58933",
+  "retained": {
+    "id": "a9b6503f-d0aa-45da-98ae-8345ceccaddd",
+    "type": "gloss/definition@1",
+    "rev": 2,
+    "data": {},
+    "properties": [
+      {
+        "id": "4cccc946-7df7-4f4a-96e3-ae1234d67616",
+        "type": "gloss/articulation@1",
+        "value": {
+          "raw": "motif: literally",
+          "interpretation": "plain"
+        },
+        "meta": {}
+      }
+    ]
+  },
+  "uses": [
+    {
+      "id": "p2",
+      "type": "gloss/attachment@1",
+      "value": "a9b6503f-d0aa-45da-98ae-8345ceccaddd",
+      "meta": {},
+      "owner": {
+        "kind": "document"
+      },
+      "order": 2,
+      "segments": [
+        {
+          "id": "s2",
+          "block": "text",
+          "order": 0,
+          "anchor": {
+            "kind": "range",
+            "start": 0,
+            "end": 10
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

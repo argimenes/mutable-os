@@ -1,6 +1,6 @@
 # Gloss Mode and Local References · Human Approval II
 
-**Stage A in review** · [Construction and limited qualification](stage-a.smp) · [Updated decisions](decisions.md) · [Flint controls](presentation.stx). The Approval II record below predates this authority. Independent assessment and Human Approval III remain open.
+**Stage A in review** · [Play and evidence](stage-a.md) · [Construction and limited qualification](stage-a.smp) · [Updated decisions](decisions.md) · [Flint controls](presentation.stx). The Approval II record below predates this authority. Independent assessment and Human Approval III remain open.
 
 Glosses help authors and readers articulate tacit knowledge while engaging with a text. **Writing can introduce a type.** Type `hesitation: whose voice?` without declaring “hesitation”. The next Gloss can suggest that word. Write `evidence` alone, leave a thought unfinished, distinguish two senses, address a reader or change your mind. No category, identifier, promotion or link is owed. While composing, see these thoughts beside the prose and organise them when useful.
 
