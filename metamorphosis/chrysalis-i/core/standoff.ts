@@ -7,6 +7,7 @@
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — a boundary in the target Block's Unicode scalar sequence.
  * [Content token](../../ontology/glossary.md#term-content-token) — the owner history identity restored by replay.
  */
+import { useTarget, type ReferenceStage } from './local-references.ts';
 import { captureSemanticValue, equalSemanticValues } from './semantic-json.ts';
 import type {
   AssemblyPropertySeed,
@@ -183,6 +184,8 @@ class SemanticPlan {
   }
 }
 interface CatalogueHost {
+  /** Resolve an active local receiver in this owner without actor-facing disclosure. */
+  resolveLocalType?: (id:string)=>string;
   /** Resolve an active Text Block by local ID; failed resolution aborts admission. */
   requireActiveTextBlock(block: string): TextState;
   /** Reserve a unique positive numeric handle within this writer. */
@@ -614,11 +617,36 @@ export class StandoffCatalogue {
     }
     return plan.prepareOwnerEdit();
   }
+  /** Build one inverse for the first active placement or for all actually
+   * lost bindings. Surviving peers stay outside the mutation set. */
+  prepareReferencePatch(stage:ReferenceStage){
+    const plan=new SemanticPlan();
+    if(stage.first){
+      const id=this.#host.allocateSemanticId();
+      this.#stagePropertyCreation(plan,{...stage.first,id,order:this.#nextOrder,document:this.document,
+        segments:stage.first.segments.map(part=>({...part,id}))},'staged-target',this.#host.requireActiveTextBlock);
+    }
+    for(const [property,parts] of stage.lost??[]){
+      const header=this.#headers.get(property);
+      if(!header||header.owner.kind!=='document')throw Error('Invalid retirement owner');
+      for(const id of parts){
+        const binding=this.#bindings.get(id);
+        if(!binding||binding.property!==property)throw Error('Retirement changed');
+        this.#prepareSegmentRemoval(plan,binding);
+      }
+      if(parts.size===this.#members.get(property)!.size){
+        if(this.#host.resolveAnnotationPolicy(header.type).finalSegment==='refuseRemoval')
+          throw Error('Structural retirement requires disposition for '+header.type+' (refuseRemoval)');
+        plan.patch.headers.push({before:header});
+      }
+    }
+    return plan.prepareOwnerEdit();
+  }
   /** Validate a header and all its extents into the supplied detached patch. */
   #stagePropertyCreation(
     plan: SemanticPlan,
     record: StandoffProperty,
-    source: 'authoring' | 'restoration',
+    source: 'authoring' | 'restoration' | 'staged-target',
     requireTextBlock: CatalogueHost['requireActiveTextBlock'],
     prospective?: { readonly block: string; readonly scalarLength: number },
   ) {
@@ -650,6 +678,10 @@ export class StandoffCatalogue {
     });
     if (source === 'restoration') this.#headerSourceIndexes.set(header, this.#headers.size);
     requireAdmittedPropertyValue(policy, header.value);
+    const target=useTarget(policy);
+    if(target && (owner.kind!=='document'||typeof header.value!=='string'||
+       (source!=='staged-target' && this.#host.resolveLocalType?.(header.value)!==target)||
+       (source==='authoring'&&record.segments.length!==1)))throw Error('Invalid local reference');
     if (!record.segments.length) throw Error('Missing semantic participant');
     plan.patch.headers.push({ after: header });
     const seen = new Set<number>();
@@ -778,6 +810,8 @@ export class StandoffCatalogue {
     const property = command.property;
     const header = this.#headers.get(property);
     if (!header) throw Error('Unknown Property');
+    if(command.kind!=='removeProperty' && useTarget(this.#host.resolveAnnotationPolicy(header.type)))
+      throw Error('Explicit whole-use detachment required');
     let changed = true;
     if (command.kind === 'updateProperty') {
       const { value: suppliedValue, meta: suppliedMeta } = command;

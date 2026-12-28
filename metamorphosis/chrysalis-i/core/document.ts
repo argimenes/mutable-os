@@ -170,6 +170,7 @@ export class DocumentWriter<Scope extends string | null = string> {
     work: Work,
     detail: Diagnostics,
     baseline: RuntimeAdmissionBaseline,
+    resolveLocalType?: (id:string)=>string,
   ) {
     this.#publication = new BlockPublication(work, detail);
     this.#journal = new HistoryJournal(detail, baseline.historyLimit);
@@ -184,12 +185,12 @@ export class DocumentWriter<Scope extends string | null = string> {
     this.#detail = detail;
     this.#registry = registry;
     this.#work = work;
-    this.#catalogue = this.#createSemanticCatalogue(document);
+    this.#catalogue = this.#createSemanticCatalogue(document,resolveLocalType);
     this.history = this.#createHistoryPort();
     this.authority = this.#createDocumentAuthority();
   }
   /** Bind indexed Block lookup, ID reservation and registered type policy to this writer's catalogue. */
-  #createSemanticCatalogue(document: Scope) {
+  #createSemanticCatalogue(document: Scope,resolveLocalType?: (id:string)=>string) {
     return new StandoffCatalogue(
       document,
       {
@@ -205,6 +206,7 @@ export class DocumentWriter<Scope extends string | null = string> {
           if (!Number.isSafeInteger(this.#nextId + 1)) throw Error('Semantic identity exhausted');
           return this.#nextId++;
         },
+        resolveLocalType,
         resolveAnnotationPolicy: (type) => {
           const policy = this.#registry.annotation(type);
           this.#policies.set(type, policy);
@@ -723,6 +725,12 @@ export class DocumentWriter<Scope extends string | null = string> {
       if (!state || state.lifetime !== 'retained') throw Error('Standoff seed requires a new Text Block');
       return state;
     }, recordHandles);
+  }
+  /** Stage only proved changes to active sources. Plain structure edits
+   * have no reference patch and keep their existing admission path. */
+  prepareReferencePatch(stage: import('./local-references.ts').ReferenceStage) {
+    if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');
+    return this.#catalogue.prepareReferencePatch(stage);
   }
   /** Hold one independent writer's expected revision through receiving admission.
    * Reentrant writes cannot race the snapshot or the one-way authority transfer. */

@@ -4,6 +4,8 @@
  * Glossary
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — lifetime of one mounted editor and selection.
  */
+import {subjectRule} from '../core/local-references.ts';
+import {gloss} from './gloss.mts';
 import { isNominated } from '../media/entity-qualification.mjs';
 import {
   createViews,
@@ -203,7 +205,7 @@ export function* walkOwnedEditionBlocks(lease: Resource, registry: InstalledVoca
     if (ref.owner !== lease.owner) throw Error('Owned Block outside this Document');
     const key = lease.type(ref);
     const type = registry.block(key);
-    const roles = type.roles.filter(role => role.kind === 'owned' && role.end === 'subject');
+    const roles = type.roles.filter(role => role.kind === 'owned' && role.end === 'subject' && !subjectRule(role));
     yield { ref, key, text: type.capabilities.includes('standoff.text'), parent: roles.length > 0 };
     for (const role of roles.reverse())
       for (const child of [...lease.targets(ref, role.name)].reverse()) pending.push(child);
@@ -401,6 +403,13 @@ export function mountEditionOccurrence(
       documentViewport: context.virtualizeDocument ? mounted => { viewport = mounted; } : undefined,
     },
   );
+  // Existing measured fragments paint the source without occupying a Cell.
+  if (context.registry.blockProperty(gloss.type)) views.registerStandoffRenderer(gloss.use, {
+    render(slice, drawing) {
+      for (const box of slice.fragments)
+        drawing.path(box.key, 'M ' + box.x + ' ' + box.laneY + ' h ' + box.width, '#927125');
+    },
+  });
   const textOptions: TextViewOptions = {
     showOwnerStatus: false,
     readOnly: context.nativeReadOnly,

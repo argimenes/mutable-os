@@ -108,7 +108,9 @@ export class BlockPublication {
           this.#participantDeltas.set(block.state, makeDelta(block));
       }
     }
-    notifyBlock(text.state, this.#publishing);
+    // A retiring source closes through membership. A surviving participant
+    // can still receive its complete change in this same owner publication.
+    if (text.state.lifetime === 'active') notifyBlock(text.state, this.#publishing);
     if (this.#participantDeltas)
       for (const [state, delta] of this.#participantDeltas) notifyBlock(state, delta);
   }

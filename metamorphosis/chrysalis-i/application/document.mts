@@ -12,6 +12,7 @@
  * [Checkpoint](../../ontology/glossary.md#term-checkpoint) — acknowledgement bound to captured content.
  * [Epoch](../../ontology/glossary.md#term-epoch) — one resolver residency's load identity.
  */
+import {memberRule} from '../core/local-references.ts';
 import type { Block, DocumentAuthority, Ref, Registry, Runtime } from '../sdk.ts';
 import type { DocumentFile, WireRelation } from './wire.mts';
 import { decodeWireStandoff, captureWireStandoff } from './standoff-codec.mts';
@@ -173,7 +174,17 @@ export function admitDocumentImage(
     { revision: file.rev, unsaved, historyLimit: 512, blockProperties: blockPropertiesEnabled },
   );
   const authority = runtime.documentAuthority({ owner, id: file.root });
-  const firstText = blocks.find((block) => block.text !== undefined);
+  // Wire order need not be reading order. Never give a supplementary
+  // descendant the principal initial editor, even on a reordered file.
+  const firstText = blocks.find(block => {
+    if (block.text === undefined) return false;
+    let cursor = runtime.parent({owner,id:block.id});
+    while (cursor && cursor.parent.id !== file.root) {
+      if (memberRule(registry.block(runtime.type(cursor.parent)))) return false;
+      cursor = runtime.parent(cursor.parent);
+    }
+    return true;
+  });
   const wireIdentity = standoff.identity;
   const wireBlockById = new Map(file.blocks.map((block) => [block.id, block]));
   const wireMembershipByChild = new Map(

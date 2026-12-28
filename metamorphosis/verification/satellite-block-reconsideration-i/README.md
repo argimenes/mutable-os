@@ -1,4 +1,8 @@
-# SatelliteBlock · preconstruction review
+# SatelliteBlock · Stage A review
+
+[Construction authority](construction.smp) · [Preflight](stage-a/preflight.md) · [Flint interaction](stage-a.stx) · [Native decisions](native.alg.md#stage-a-correspondence)
+
+The 29 December construction commission authorises the three refinements and bounded qualification. Independent review and Human Approval III remain open.
 
 **Use the [clean restart](restart.md).** Keep the authorial outcomes, replace the experimental carrier. Two findings block adoption of the experimental implementation. Its registration contract forces unrelated extensions into a Gloss-shaped family. Its deletion path refuses a previously permitted ordinary structural edit. The earlier 38 checks and Chrome journey remain evidence about that specific experiment. My earlier assessment missed both discriminators.
 
@@ -13,16 +17,18 @@
 | Reusable | [Experimental evidence](https://github.com/argimenes/mutable-os/blob/31def7f4835ad87dfb11745f1da3a5b5da5e13e2/metamorphosis/verification/gloss-mode-local-references-i/stage-a.md), discriminating journeys, native rebasing, current registration, history, drawing and editing. Synthetic IME events and no isolated heap evidence limit the old result. |
 | Held | Runtime inheritance, concrete Note hierarchy, compass vocabulary, linked Note retirement, broader endpoint eligibility, relation authoring, B/F/C, D3, Z1–Z2, special disposition conflicts, structured interchange, indexing expansion, conversion and the domain platform. [DW-008, DW-018 and DW-069](../../semantica/deferred.md) stand. |
 
-## Minimal decisions before a construction commission
+## Approved refinements
 
-1. **Composition.** Review independent bilateral declarations assembled before installation, one Text child initially and an optional root string. Permit an unrelated contribution without the Gloss provider. Leave an intermediate Note hierarchy and orientation out of this slice.
-2. **Authoring.** Review exact first-colon preservation and descriptor omission. Use native child edits and a separate explicit type edit after creation unless a combined revision is specifically approved. Reuse [the compact interaction design](../gloss-mode-local-references-i/presentation.stx#draft) subject to these choices. No new presentation modes.
-3. **Integrity.** Decide the exact reference declaration, eligible targets, incident carrier, changed-part grants and limited writer staging after independent review. Require exact closure before offering R. Authorise any SDK or Core addition and the qualification scope separately. Label reflow can wait.
+| Decision | Realisation | Discriminator |
+|---|---|---|
+| Independent composition | Concrete Gloss container and ordinary Text child. Optional non-inherited type on the root. The host pairs each contributed endpoint independently. | A separate plate container installs alone, alongside Gloss or without any association type. |
+| Deliberate interpretation | Literal by default. First-colon choice preserves both sides exactly. Edit the root type separately from native child wording. | A type containing a colon survives Save without reparsing. A displayed match never selects itself. |
+| Native integrity | Validate actual target type, source parts and incident records. Recompute closure under the writer guard. | Ordinary retirement needs only structure. A lost part needs its source edit grant. An unchanged surviving source incurs no grant call for validation. |
 
-## Prospective recovery and qualification only
+## Stage A review witnesses
 
 ~~~algorithmica
-one Flint journey after separate authority
+one Flint journey under construction.smp
   capture complete word or directed positive selection before blur, retain Open and exact wording
   preview locally, permit unclassified input and novel types
   IME owns composition, Escape cancels, Shift-Enter inserts newline
@@ -42,13 +48,13 @@ focused native controls
   deny, withdraw, stale preview or bypass -> no write, dirty change, history or publication
   independent declarations together and alone, invalid receiver, missing provider, stored/live Folio
   two ordinary siblings, root structure only -> deletion still succeeds without extra edit grant
-  compare 1 and 100 native Glosses -> wire bytes, slots, retained history and unrelated edit work
+  compare 1 and 100 native Glosses -> wire bytes, slots, history effects and unrelated edit work
   optional future labels -> use isolation and width cases in labels.alg.md only when commissioned
 ~~~
 
 [MI-010](../../semantica/misunderstandings.xml#MI-010) and [native range semantics](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/ranges.ts#L34-L80) ground the replacement control. [Corrected evaluation](../gloss-mode-local-references-i/domains.alg.md#demand-and-causal-order) remains documentary. No accepted SatelliteBlock implementation entry was identified. Preserve IMP-I-033 at `288c275f6e798de773062742d445db26d536435f` and the Folio, Probability and Repertoire schedule.
 
-**Balance assessment.** The algorithms specify identities, branches, refusal, authority, continuity and counterexamples. The tables distinguish installed facts from proposals and deferred obligations. The revised model adds no normative runtime superclass, label renderer or relationship platform. No construction, tests, runtime qualification, acceptance or consolidation took place.
+**Balance assessment.** The algorithms specify identities, branches, refusal, authority, continuity and counterexamples. The tables distinguish installed facts from proposals and deferred obligations. The revised model adds no normative runtime superclass, label renderer or relationship platform. The original investigation ended before construction. This branch now carries Stage A for review. Acceptance and consolidation require separate authority.
 
 ## Glossary
 

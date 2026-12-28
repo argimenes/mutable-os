@@ -341,6 +341,25 @@ After a separate decision, a draft would pin one native interval and wording, re
 
 Keep the exact target, Property and Segment identities independent of frame layout. This lets later reflow, Gloss semantics or verified correspondence change presentation without rewriting earlier references. An empty gutter cannot be recovered as an intended editorial relation from the boxes alone.
 
+## Stage A supplementary members
+
+[Admission contract](../../../verification/satellite-block-reconsideration-i/construction.smp#NativeRepresentation) · [Profile](../../../chrysalis-i/extensions/folio-profile.mjs) · [Stored dependencies](../../../chrysalis-i/host/folio-source.mjs) · [Live provider](../../../chrysalis-i/mutable/providers/folio.mjs).
+
+~~~algorithmica
+stored extended image -> admit native ownership and references with this host registry
+  permit only a declared supplementary role on the actual root outside core/content
+  release detached runtime, retain only last dependency projection per live Cabinet
+  reuse only on identical binding key, interpreter and saved content token
+  still check Cabinet binding, requested owner, saved generation and asset domain
+live -> use admitted lease and actual ancestry
+both -> retain principal Spread, Leaves, source, frame and reconstruction checks
+  reject frame targeting a supplementary receiver or its descendant
+  omit supplementary branches from principal reading, keep full native Save
+  unknown role, wrong receiver, unavailable interpretation -> no silent substitution
+~~~
+
+Folio remains a reader of this composition. Spatial authoring is held.
+
 ## Glossary
 
 A [Property](../../../ontology/glossary.md#term-property) has an authored identity and one or more identified Segments. [Scalar gaps](../../../ontology/glossary.md#term-text-gap) are Block-local and half-open here. [Threads](../../../ontology/glossary.md#term-thread) are transient stage connections. A [lease](../../../ontology/glossary.md#term-lease) is revocable.

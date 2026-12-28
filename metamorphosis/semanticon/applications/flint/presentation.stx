@@ -158,4 +158,9 @@
       d:ownership="the selected Document Editor owns native writing and history; ELW owns query and preview; successful link joins normal Undo/Redo and dirty tracking; Save remains manual"
       d:retirement="withdraw with the source occurrence or revision; restore eligible selection on dismissal"
       d:work="explicit activation only; one weak callback per mounted eligible Text; no editor input observer, Document scan or Cabinet discovery"/>
+  <d:interaction name="localGloss" source="../../../verification/satellite-block-reconsideration-i/stage-a.stx"
+      d:sequence="Create Gloss, Inspect Gloss or Unattached Glosses in the active native Open"
+      d:ownership="one panel borrows an occurrence, native children share this Open and its history"
+      d:retirement="withdraw preview and mounts with the source, retain live refused draft for copying"
+      d:work="explicit demand only, existing Standoff paint and native child editors"/>
 </d:application>

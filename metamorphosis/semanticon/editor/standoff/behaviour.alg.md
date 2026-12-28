@@ -223,6 +223,39 @@ Approved and implemented concrete additive SDK methods `StandoffAuthority.openHe
 
 [Final design and qualification](../../../verification/ler-recovery-i/final-design-review.md) establishes the exact proposed construction boundary. This additive API was approved at Human Approval II and implemented in the current owner and lease. Implementation acceptance remains separately pending.
 
+## Stage A local associations
+
+[Commission](../../../verification/satellite-block-reconsideration-i/construction.smp#GuardedEffects) · [Writer](../../../chrysalis-i/core/standoff.ts) · [Membership](../../../chrysalis-i/core/graph.ts) · [Last grant](../../../chrysalis-i/application/lease.mts).
+
+~~~algorithmica
+on reference-bearing Standoff creation or restoration
+  require Document owner, actual local eligible target and nonempty native range parts
+  active first placement -> only jointly staged G and current source
+  reuse -> distinct Property on the same G, detach -> remove entire chosen Property
+  disallow generic target rewrite or single-part redirection
+
+on insertion of n scalars into [s,e) at p for this registered type
+  p <= s -> [s+n,e+n)
+  s < p < e -> [s,e+n)
+  p >= e -> [s,e)
+  full replacement -> cover nonempty replacement or retire consumed part
+  split -> existing native transfer and identities, no point inference
+
+on deliberate Ink retirement
+  collect actual retiring subtree, including its active Document-owned parts
+  no such change -> ordinary structure edit, no seed and no new grants
+  otherwise group departing Segment IDs once per Property
+    validate remaining peers internally, require edit only for changed sources
+    preserve remaining part IDs and header, retire final Gloss use
+    explicit conflicting registered protection -> refuse pending disposition
+  last sole ordinary root Text and required principal slot -> new independent empty Text
+  keep independent target and links, install native inverse in same history entry
+  explicit confirmed target retirement additionally closes every incident link and use
+  replay via current history authority, never rediscover or ask for a second decision
+~~~
+
+These rules apply to the Stage A provider. Join, redirect, linked Note retirement and other conflicting type policies remain held.
+
 ## Glossary
 
 - [Anchor handle](../../../ontology/glossary.md#term-anchor-handle) — Working reference to a scalar gap and affinity held by live local borrowers.

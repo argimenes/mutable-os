@@ -13,6 +13,7 @@
  * [Relationship role](../../ontology/glossary.md#term-role) — a type's constraint on one endpoint of a named relationship.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — a mounted appearance of a Block, potentially one of several.
  */
+import { proveMemberEnds } from './local-references.ts';
 import type {
   BlockAddress,
   BlockAdmissionRecord,
@@ -128,5 +129,6 @@ export function requireOwnedRoles(parent: GraphNode, role: string, child: GraphN
   if (subject.kind !== 'owned' || object.kind !== 'owned') {
     throw Error('placement requires owned membership');
   }
+  proveMemberEnds(parent,subject,child);
   return { subject, object };
 }

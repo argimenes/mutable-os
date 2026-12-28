@@ -4,6 +4,8 @@
  * [Leaves](../../ontology/glossary.md#term-folio-leaf) in this first profile.
  * A [frame](../../ontology/glossary.md#term-layout-frame) addresses a whole
  * Block or one interval between shared scalar cuts in that Block. */
+import {subjectRule, memberRule} from '../core/local-references.ts';
+import {admitDocumentImage} from '../application/document.mts';
 import { membership, owned, sequence } from './topology.ts';
 
 export const spreadType = 'folio/spread@1';
@@ -86,6 +88,7 @@ export function readFolioComposition(tree) {
       requireProfile([f.size,f.leading].every(n=>n===undefined || (Number.isFinite(n) && n>0)) &&
         [undefined,'serif','sans-serif','monospace'].includes(f.family) &&
         [undefined,'left','center'].includes(f.align));
+      requireProfile(!tree.supplementary?.(f.block));
       seen.add(f.id);
       if (previous !== f.block) {
         requireProfile(!placements.has(f.block));
@@ -116,17 +119,56 @@ export function readFolioComposition(tree) {
 
 /** Index one selected wire image for the duration of host inspection or
  * candidate preview. Validated native order is independent of array order. */
-export function wireTree(file) {
+export function wireTree(file,registry) {
+  // A non-principal role needs real bilateral and reference proof. Ordinary
+  // publications keep their existing inexpensive shape check.
+  const extended = file.relations.some(e=>e.kind==='owned' && e.role!=='core/content@1') ||
+    (registry && file.blocks.some(b=>memberRule(registry.block(b.type))));
+  if (extended) admitDocumentImage(registry,file,false).runtime.dispose();
+  const parents = new Map();
+  const members = new Set();
   const blocks = new Map(file.blocks.map(b => [b.id,b]));
   requireProfile(blocks.size === file.blocks.length);
   const byParent = new Map();
   for (const edge of file.relations.filter(e => e.kind === 'owned').sort((a,b)=>a.order-b.order)) {
-    requireProfile(edge.object.owner === file.owner && edge.role === 'core/content@1');
+    requireProfile(edge.object.owner === file.owner);
+    if (extended) parents.set(edge.object.id,edge.subject);
+    if (edge.role !== 'core/content@1') {
+      requireProfile(edge.subject===file.root && registry.block(blocks.get(file.root).type).roles
+        .some(role=>role.name===edge.role && subjectRule(role)));
+      members.add(edge.object.id);
+      continue;
+    }
     if (!byParent.has(edge.subject)) byParent.set(edge.subject,[]);
     byParent.get(edge.subject).push(edge.object.id);
   }
   return {owner:file.owner,root:file.root,children:id=>byParent.get(id) ?? [],
-    type:id=>blocks.get(id)?.type,data:id=>blocks.get(id)?.data};
+    type:id=>blocks.get(id)?.type,data:id=>blocks.get(id)?.data,
+    supplementary(id) {
+      while (parents.has(id)) {
+        if (members.has(id)) return true;
+        id = parents.get(id);
+      }
+      return false;
+    }};
+}
+
+/** The live lease already proves ownership. Trace only nominated frame
+ * ancestry, retaining the ordinary drift handling for vanished frames. */
+export function liveFolioTree(lease,registry) {
+  const owner = lease.owner;
+  const ref = id=>({owner,id});
+  return {owner,root:lease.root.id,children:id=>lease.targets(ref(id),'content').map(r=>r.id),
+    type:id=>lease.type(ref(id)),data:id=>lease.settings(ref(id)),
+    supplementary(id) {
+      let cursor = ref(id);
+      try { lease.type(cursor); } catch { return false; }
+      while (cursor && cursor.id!==lease.root.id) {
+        if (memberRule(registry.block(lease.type(cursor)))) return true;
+        cursor = lease.parent(cursor)?.parent;
+      }
+      return false;
+    }};
 }
 
 /** Reconcile frame membership only at admission or structural change.

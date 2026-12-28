@@ -1477,3 +1477,31 @@ footer {
    status line prevents its visibility message moving the row it describes. */
 .folio-targets { max-height:260px; overflow:auto; }
 .folio-distribution [role=status]:not(:empty) { min-height:2.8em; }
+
+/* One explicit Gloss demand floats clear of the source's layout and ink. */
+.satellite-editor {
+  inset: 12vh 2vw auto auto;
+  width: min(390px, 88vw);
+  max-height: 78vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 16px;
+  color: #263831;
+  background: #fffef8;
+  border: 1px solid #afb9ac;
+  border-radius: 9px;
+  box-shadow: 0 12px 44px #14291e2b;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+.satellite-editor header { display: flex; justify-content: space-between; align-items: center; }
+.satellite-editor header strong { font: 22px Georgia, serif; }
+.satellite-editor blockquote { margin: 12px 0; padding-left: 10px; border-left: 3px solid #ae8644; font: 19px Georgia, serif; }
+.satellite-editor textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin: 5px 0; font: 17px/1.4 Georgia, serif; }
+.satellite-editor button { padding: 5px 9px; margin: 4px 4px 4px 0; white-space: pre-wrap; }
+.satellite-editor [aria-pressed=true] { background: #26594a; color: white; }
+.satellite-editor [role=status] { color: #902819; }
+.satellite-editor small { display: block; margin: 5px 0; color: #495a50; }
+.satellite-editor section, .satellite-editor details { margin-top: 12px; padding-top: 12px; border-top: 1px solid #d9ddd3; }
+.satellite-editor .folio { padding: 12px; min-height: 70px; border: 1px solid #abb8af; }

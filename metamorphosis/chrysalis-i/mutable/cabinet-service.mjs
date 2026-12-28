@@ -635,7 +635,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       catch { return { edition: { status: 'unavailable' } }; }
       return corpus.readBlock(store, ref, body.annotated === true, { expectedToken, interval });
     }
-    if (op === 'folio-check' || op === 'folio-source') return readFolioSource(root, body, requireRoute);
+    if (op === 'folio-check' || op === 'folio-source') return readFolioSource(root, body, requireRoute, registry);
     if (op.startsWith('folio-')) return folio.dispatch(root,body,g,requireRoute);
     if (op === 'list') return folder.enumerate(key ?? '');
     if (op === 'reveal') {

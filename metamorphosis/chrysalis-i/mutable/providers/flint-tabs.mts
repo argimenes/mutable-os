@@ -74,6 +74,8 @@ export function createFlintTabs(
     unresolved = new Set(initialRoutes ?? []);
   const bindings = createFlintBlockBindings();
   let active: FlintTab | undefined;
+  /** The single open Gloss panel releases its native mounts before a tab change. */
+  let withdrawGloss: (() => void) | undefined;
   // Only explicit tab choices and open requests advance this sequence. A late
   // acquisition can supply a background tab without reversing a newer user choice.
   let selectionRequest = 0;
@@ -120,6 +122,7 @@ export function createFlintTabs(
   /** Move selection within this instance and revoke the old occurrence generation. */
   function select(tab: FlintTab) {
     if (active && active !== tab) {
+      withdrawGloss?.();
       showMenu.closeInstrument();
       active.view.annotationDrawer?.close();
       active.layout.hidden = true;
@@ -329,6 +332,7 @@ export function createFlintTabs(
   }
   function releaseTab(t: FlintTab, keep = false) {
     if (t === active) {
+      withdrawGloss?.();
       ctx.signal.aborted || ctx.publish(undefined);
       active = undefined;
     }
@@ -580,6 +584,15 @@ export function createFlintTabs(
     },
     insertBinding: () => bindings.insert(current().file.client),
     duplicateBlock: () => bindings.duplicate(current().file.client),
+    registry,
+    onGlossWithdrawal(release:()=>void) {
+      withdrawGloss=release;
+      return () => { if (withdrawGloss===release) withdrawGloss=undefined; };
+    },
+    /** Lend the same native writer and presentation to a child occurrence.
+     * The invoking panel owns this mount and must close it on withdrawal. */
+    mountGlossChild: (element:HTMLElement,root:import('../../sdk.ts').Ref) =>
+      mountEditionOccurrence(current().file.client.lease,element,{...presentation,registry,root}),
     currentFile: () => current().file,
     currentEdition: () => active?.view,
     currentTarget: () => current().view.activeTarget(),

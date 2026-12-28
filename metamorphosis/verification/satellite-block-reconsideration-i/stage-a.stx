@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. ../../ontology/glossary.md#term-occurrence names one mounted source.
+     #term-text-gap counts Unicode scalars within the source Block from zero.
+     #term-property identifies one whole use independently of its parts. -->
+<stx:presentation xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:flint"
+    id="FlintGlossA" lifetime="one Window with one panel at a time">
+  <d:source href="construction.smp#AuthorialInteraction" role="governing interaction"/>
+  <d:source href="../../chrysalis-i/mutable/providers/flint-gloss.mts" role="mountFlintGloss"/>
+  <d:source href="../../chrysalis-i/extensions/edition.mts" role="measured paint and ordinary native body"/>
+  <d:toolbar>
+    <d:action label="Create Gloss" capture="before blur, directed positive selection or complete word at caret"/>
+    <d:action label="Inspect Gloss" capture="all intersecting local uses by Property identity"/>
+    <d:action label="Unattached Glosses" capture="complete local membership minus targets of admitted uses"/>
+  </d:toolbar>
+  <d:sourceMark identity="use and Segment" render="existing measured Standoff fragments, no source width"/>
+  <d:panel role="dialog" position="upper right, independently scrollable" close="Cancel or Escape outside composition">
+    <d:when mode="Create Gloss">
+      <d:preview source="exact current scalar range" release="close, withdrawal or source disposal"/>
+      <d:textarea label="Gloss wording" history="draft only" save="excluded with visible notice"
+          enter="apply deliberately highlighted type or commit displayed reading"
+          shiftEnter="insert newline" composition="IME owns Enter, Escape and arrows"/>
+      <d:reading label="Plain text" initial="true" body="entire wording verbatim" type="absent"/>
+      <d:reading label="Type and wording" when="nonblank first prefix"
+          type="exact prefix" body="exact suffix" invalidated="require a new deliberate choice"/>
+      <d:choices source="starter spellings and exact current local types" match="case insensitive prefix"
+          initial="no choice" pick="show type separately, preserve entire wording" effect="no command or classification by display"/>
+      <d:action label="Commit" effect="one G, one native Text child and first use in one owner revision"/>
+      <d:disclosure label="Reuse existing Gloss" include="typed and untyped, wording, identity and shared reach">
+        <d:action label="Reuse this Gloss" guard="no unresolved draft" effect="one new use of selected G"/>
+      </d:disclosure>
+    </d:when>
+    <d:when mode="Inspect Gloss or Unattached Glosses">
+      <d:row identity="exact root, plus exact use where present" display="shared reach, optional type and individual constituents">
+        <d:action label="Detach this use" when="one exact use shown" effect="retire this Property and all its parts"/>
+        <d:action label="Edit wording" mount="one ordinary Edition per direct child" history="each native edit immediately"/>
+        <d:action label="Edit type" submit="Set type or Remove type explicitly" preserve="root and all children"/>
+        <d:action label="Delete Gloss" preview="owned records, uses, lost parts, incident IDs and retained peers">
+          <d:action label="Confirm deletion" guard="same live preview, proof and final grants" effect="one R retirement"/>
+        </d:action>
+      </d:row>
+    </d:when>
+    <d:refusal keep="copyable live draft" on="stale capture, withdrawal, denial or invalid choice"/>
+    <d:release effect="dispose preview and native mounts, restore eligible invoking occurrence or toolbar focus"/>
+  </d:panel>
+</stx:presentation>

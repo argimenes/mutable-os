@@ -10,6 +10,7 @@
  * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
  * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
  */
+import { bindReferenceStage } from '../core/local-references.ts';
 import type { BlockPropertyCommand, Editor, Ref, Receipt, ReplacementAnnotationCommand, SegmentHit, SegmentQuery, SemanticCommand } from '../sdk.ts';
 import type { ResidentDocument } from './document.mts';
 import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
@@ -360,7 +361,11 @@ export function createResidentLease(
       assemble: (plan, revision, origin, revalidate) => {
         /** An assembly with a text truncation consumes edit authority as well as the structural
          * grant. Recheck both immediately before installation. */
+        const changedSources = bindReferenceStage(plan, resident.epoch);
         function requireCurrentAssemblyGrants() {
+          // The owner stages exact binding changes. A plain retirement
+          // consumes only structure and never requests speculative grants.
+          if (changedSources?.size) admitSemanticParticipants()([...changedSources]);
           if (
             plan.truncate &&
             !createLeaseCommandContext({ owner: root.owner, id: plan.truncate.block }).permits(

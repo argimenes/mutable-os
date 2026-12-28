@@ -11,6 +11,7 @@
  * [Revision](../../ontology/glossary.md#term-revision) — version within its writer.
  * [Receipt](../../ontology/glossary.md#term-receipt) — outcome of an admitted command.
  */
+import { detachLocalIntent } from '../core/local-references.ts';
 import { vocabulary as createCommandVocabulary } from './vocabulary.mts';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { AnySchema } from 'ajv';
@@ -387,6 +388,7 @@ function createCommandCatalogue() {
         prepared.kind === 'standoff'
           ? structuredClone(prepared)
           : { ...prepared };
+      if (plan.kind==='assemble') detachLocalIntent(prepared,plan);
       const action = primitiveActions[plan.kind];
       if (
         action === 'edit' &&

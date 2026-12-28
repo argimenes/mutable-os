@@ -23,6 +23,7 @@ import { mountFlintWindow } from './flint-window.mts';
 import { createFlintTabs } from './flint-tabs.mts';
 import { flintPaneLimit } from './flint-panes.mts';
 import { createFlintFileCommands } from './flint-files.mts';
+import { mountFlintGloss } from './flint-gloss.mts';
 import { mountFlintInkAuthoring } from './flint-ink-authoring.mts';
 import { createAnnotationDrawer } from '../annotation-drawer/controller.mts';
 import { createInkDrawerProviders } from '../annotation-drawer/providers.mts';
@@ -169,6 +170,7 @@ export function flintDefinition(
         bindingStatus);
       toolbar.append(bindingControls);
       mountFlintInkAuthoring(toolbar, tabs, ctx.signal);
+      mountFlintGloss(toolbar, tabs, ctx.signal);
       if (presentBindingPanel) {
         const panel = toolbar.ownerDocument.createElement('details');
         const label = toolbar.ownerDocument.createElement('summary');

@@ -12,6 +12,8 @@
  * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
+import { proveAssemblyReferences, proveLocalRecord, proveMemberEnds, memberRule,
+ losePart, type ReferenceStage } from './local-references.ts';
 import type {
   BlockAddress,
   BlockAdmissionRecord,
@@ -143,6 +145,7 @@ function admitInitialRelationships(
       throw Error('relationship kind mismatch');
     }
     if (subject.kind === 'owned') {
+      proveMemberEnds(from,subject,to);
       if (from.ref.owner !== to.ref.owner || to.links.membership) {
         throw Error('invalid owned edge');
       }
@@ -398,7 +401,8 @@ export function createRuntime(
         }
         writers.set(
           node.ref.owner,
-          new DocumentWriter(node.ref.owner, registry, work, detail, baseline),
+          new DocumentWriter(node.ref.owner, registry, work, detail, baseline,
+            id=>requireActiveNode({owner:node.ref.owner,id}).def.key),
         );
       }
       activateNodeIdentity(node);
@@ -464,16 +468,23 @@ export function createRuntime(
     writer: DocumentWriter,
     plan: import('../sdk.ts').Assembly,
     createDetachedBlock: AssemblyMembershipStore['createDetachedBlock'],
-    options: { truncated?: GraphNode; adopted?: GraphNode } = {},
+    options: { truncated?: GraphNode; adopted?: GraphNode; references?: ReferenceStage } = {},
   ) {
     return prepareOwnershipAssembly(plan, {
       getLiveBlock: id => requireActiveNode({ owner, id }),
       createDetachedBlock,
       requireRetirableBlock(node) {
+        const rule=memberRule(node.def);
+        if ((rule?.use || rule?.references || rule?.referenced) && options.references?.intent.kind!=='remove')
+          throw Error('Protected target requires confirmation');
         if (node.content.kind !== 'editor') return;
         const hits = writer.authority.semantics.query(node.ref.id, { kind: 'block' });
-        if (hits.some(hit => hit.header.owner.kind === 'document')) {
-          throw Error('Move or remove the Document-owned segments before retiring this Block');
+        for(const {header,segment} of hits){
+          if(header.owner.kind!=='document') continue;
+          const stage=options.references;
+          if(!stage || stage.intent.kind==='first')
+            throw Error('Move or remove the Document-owned segments before retiring this Block');
+          losePart(stage,node.ref.id,header.id,segment.id);
         }
       },
       lifetime,
@@ -484,6 +495,7 @@ export function createRuntime(
   admitInitialBlocks();
   admitInitialRelationships(graph.edges, requireActiveNode);
   validateOwnershipForest(nodes.values());
+  for(const node of nodes.values())proveLocalRecord(node,requireActiveNode);
   for (const node of nodes.values()) bindNodeContent(node, writers.get(node.ref.owner)!);
   const standoff = graph.standoff ?? [];
   for (const property of standoff) {
@@ -528,6 +540,10 @@ export function createRuntime(
             node.properties,
             command,
           );
+          if(memberRule(node.def)?.references){
+            proveLocalRecord(node,requireActiveNode,after);
+            if(after!==node.properties)throw Error('Reference descriptor editing is unavailable');
+          }
           return after === node.properties
             ? undefined
             : prepareDescriptorReplay(node, after, countListenerFailure);
@@ -571,7 +587,8 @@ export function createRuntime(
      * If admission fails, close staged editors that never entered the live graph.
      */
     assemble(root, plan, revision, origin, admit) {
-      const { owner } = requireOwnerRoot(root).ref;
+      const ownerRoot = requireOwnerRoot(root);
+      const { owner } = ownerRoot.ref;
       const writer = writers.get(owner)!;
       let truncatedBlock: GraphNode | undefined;
       let destinationId: string | undefined;
@@ -606,7 +623,11 @@ export function createRuntime(
         writer.setEditorActive(editor, false);
         return editor;
       }
+      if(plan.truncate&&plan.standoff)throw Error('Cannot seed authored Standoff during a split');
+      let references: ReferenceStage|undefined;
       function prepareMemberships() {
+        references=proveAssemblyReferences(plan,ownerRoot,registry,requireActiveNode,
+          writer.authority.semantics);
         return prepareDocumentMemberships(owner, writer, plan, block => {
           const node = buildDetachedOwnedNode({ ...block, owner }, plan.standoff ? 'seed-authored' : 'create');
           if (node.ref.id === destinationId) destination = node;
@@ -617,7 +638,7 @@ export function createRuntime(
             authoredEditors.set(node.ref.id, editor);
           }
           return node;
-        }, { truncated: truncatedBlock });
+        }, { truncated: truncatedBlock, references });
       }
       try {
         return writer.commitStructuralEdit(
@@ -626,7 +647,10 @@ export function createRuntime(
           prepareTruncation,
           origin,
           admit,
-          plan.standoff ? () => writer.prepareAssemblyStandoff(plan.standoff!, id => authoredEditors.get(id)) : undefined,
+          plan.truncate ? undefined : () => {
+            if(references?.first || references?.lost) return writer.prepareReferencePatch(references);
+            if(plan.standoff) return writer.prepareAssemblyStandoff(plan.standoff,id=>authoredEditors.get(id));
+          },
         );
       } finally {
         for (const editor of authoredEditors.values()) writer.closeInactiveEditor(editor);

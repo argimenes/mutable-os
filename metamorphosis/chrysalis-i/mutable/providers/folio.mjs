@@ -6,7 +6,7 @@
  * [Spread](../../../ontology/glossary.md#term-spread) composes the Leaves. */
 import { spatialPublisher } from './folio-scry.mjs';
 import { action, el } from '../ui.mjs';
-import { wireTree } from '../../extensions/folio-profile.mjs';
+import { wireTree, liveFolioTree } from '../../extensions/folio-profile.mjs';
 import { mountFolioSpread } from './folio-spread.mjs';
 
 const key = 'mutable/folio@1';
@@ -149,7 +149,7 @@ export function folioDefinition(borrow, host, transport, reader) {
           status.textContent = 'Import cancelled.';
           return;
         }
-        const tree = wireTree(file);
+        const tree = wireTree(file,files.media.registry);
         const surface = el('div');
         // Index only the selected unsaved preview's native style segments.
         const styles = new Map();
@@ -238,8 +238,7 @@ export function folioDefinition(borrow, host, transport, reader) {
         if (active.draft || active.key !== path || owner !== proof.owner || active.savedSource?.token !== proof.token)
           throw Error('Publication changed. Check the file and reopen.');
         const ref = id=>({owner,id});
-        const tree = {owner,root:lease.root.id,children:id=>lease.targets(ref(id),'content').map(r=>r.id),
-          type:id=>lease.type(ref(id)),data:id=>lease.settings(ref(id))};
+        const tree = liveFolioTree(lease,files.media.registry);
         const surface = el('div','folio-stage');
         // Bind only after the stored proof, and withdraw the previous
         // publication before admitting any borrower of this generation.

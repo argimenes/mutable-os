@@ -7,13 +7,15 @@
  * [Text gap](../../ontology/glossary.md#term-text-gap) — boundary between Unicode scalars in one Block.
  * [Segment](../../ontology/glossary.md#term-segment) — the native half-open range or point produced here.
  */
+import { composeDocument } from '../extensions/document-members.mts';
+import { gloss, glossMember, incidentMember, installGlossCommands } from '../extensions/gloss.mts';
 import { installFolio } from '../extensions/folio-profile.mjs';
 import { createRegistry } from '../index.ts';
 import { installBlockBinding } from '../extensions/block-binding.mts';
 import { composite, installTopology } from '../extensions/topology.ts';
 import { inkBlocks, inkMarks, inkNoteRole, inkNoteRoles, inkProperties, inkVideoId, installInkRepertoire, isInkImageLocator } from '../extensions/ink-repertoire.mts';
 import { installInkRepertoireCommands } from '../extensions/ink-repertoire-commands.mts';
-import { installFoundation, types } from '../extensions/foundation.ts';
+import { types } from '../extensions/foundation.ts';
 import {
   commandRegistry,
   installCommands,
@@ -523,11 +525,12 @@ function recordDateInterpretation(header, report) {
 
 /** Build a standard headless extension environment. The returned resolver services
  * have no browser, filesystem or knowledge-service dependency. */
-export function mediaServices() {
+export function mediaServices(contributions=[glossMember(),incidentMember()]) {
   // Shared stock providers keep Folio content available in continuous Flint.
   const registry = createRegistry(),
     commands = commandRegistry();
-  installFoundation(registry);
+  composeDocument(registry,contributions);
+  if(contributions.some(c=>c.receiver.key===gloss.container))installGlossCommands(commands);
   installFolio(registry);
   installInkRepertoire(registry);
   installLegacyMediaProviders(registry);
@@ -541,12 +544,15 @@ export function mediaServices() {
  * Preserve their source bytes for later provider restoration. Do not grant edits
  * on the strength of the wire codec's ability to copy an unknown JSON value. */
 export function requireMediaProviders(file, registry) {
-  for (const block of file.blocks)
+  for (const block of file.blocks) {
+    try { registry.block(block.type); }
+    catch { throw Error('Missing Block provider '+block.type+'. Restore the provider and reopen the original file.'); }
     for (const property of block.properties)
       requireMedia(
         registry.blockProperty(property.type),
-        'Missing Block Property provider ' + property.type,
+        'Missing Block Property provider ' + property.type + '. Restore the provider and reopen the original file.',
       );
+  }
 }
 /** Read authored JSON before granting a media writer. Detect spellings whose
  * semantic value would change during normal JSON Save, including signed zero. */

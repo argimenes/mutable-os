@@ -1,6 +1,6 @@
 # Native expression · AS-IS evidence and TO-BE candidates
 
-[Mandate](commission.smp#NativeCarrier) · [Approved meaning](ontology.alg.md) · [Label boundary](labels.alg.md). Source links pin accepted `f2700039` or experimental `db46656a`. [Restart](restart.md) establishes product identity at `38724bf4`. All examples below are paper models.
+[Mandate](commission.smp#NativeCarrier) · [Approved meaning](ontology.alg.md) · [Label boundary](labels.alg.md). Source links pin accepted `f2700039` or experimental `db46656a`. [Restart](restart.md) establishes product identity at `38724bf4`. The paper models below retain the preconstruction reasoning. [Stage A correspondence](#stage-a-correspondence) supersedes their open choices for this experiment.
 
 ## Capability map
 
@@ -39,14 +39,14 @@ on explicit compact commit of raw r
     proposed type := exact prefix, T.text := exact suffix including leading space
     roundtrip := type + ":" + T.text
   otherwise -> omit descriptor, T.text := r, roundtrip := T.text
-  prefix removed -> plain, never silently infer from a match
+  chosen prefix removed -> require a new deliberate choice, never infer from a match
   store only canonical fields, preserve later colons, Unicode, whitespace and line breaks
   after reopen display choice from descriptor presence, never reparse to infer intent
 ~~~
 
-Propose one exclusive, non-inherited, string-only descriptor on G. Omission means untyped. Remove by descriptor ID. Reject null and empty labels as stored types. Whitespace-only choices and label strings containing a colon need disposition. For an externally authored type `A:B`, display separate exact fields rather than reparsing `A:B:C`. No alias import or creation in this slice. An unsupported legacy carrier requires its original reader. An uncommitted draft is local. For a combined body and type revision either offer separate explicit native edits or approve a joint descriptor/text effect before promising a single Commit.
+Use one exclusive, non-inherited, string-only descriptor on G. Omission means untyped. Remove by descriptor ID. Reject null and empty labels as stored types. Reject whitespace-only choices. Allow a colon in a deliberately edited type. For an externally authored type `A:B`, display separate exact fields rather than reparsing `A:B:C`. No alias import or creation in this slice. An unsupported legacy carrier requires its original reader. An uncommitted draft is local. For a combined body and type revision either offer separate explicit native edits or approve a joint descriptor/text effect before promising a single Commit.
 
-**Record costs.** A new untyped G adds two Blocks and two owned edges. Typed adds one descriptor. A one-part use adds one header and one Segment each time. A candidate link adds one Block, membership and descriptor. [Prior measurements](https://github.com/argimenes/mutable-os/blob/31def7f4835ad87dfb11745f1da3a5b5da5e13e2/metamorphosis/verification/gloss-mode-local-references-i/stage-a.md#economic-contrast) were 795 bytes per first definition, 472/470 for uses, 838 per edge under the old fixture. The extra child and membership add record overhead even if the old descriptor disappears. No revised byte or heap measurement.
+**Record costs.** A new untyped G adds two Blocks and two owned edges. Typed adds one descriptor. A one-part use adds one header and one Segment each time. A candidate link adds one Block, membership and descriptor. [Prior measurements](https://github.com/argimenes/mutable-os/blob/31def7f4835ad87dfb11745f1da3a5b5da5e13e2/metamorphosis/verification/gloss-mode-local-references-i/stage-a.md#economic-contrast) were 795 bytes per first definition, 472/470 for uses, 838 per edge under the old fixture. The extra child and membership add record overhead even if the old descriptor disappears. Stage A reports measured wire costs separately. No isolated heap measurement.
 
 ## Two independent contributions
 
@@ -127,9 +127,9 @@ Propose immutable extension declarations identifying eligible reference fields, 
 ordinary unannotated retirement -> retain exact structure-only route and cost
 existing authored seed or truncation -> preserve its existing grant checks
 actual semantic changes -> edit on affected source participants under native dispatch
-  remove X part while Y survives unchanged -> require permitted read of Y, no Y edit
+  remove X part while Y survives unchanged -> internal proof consumes no Y grant
 descriptor or text revision -> existing edit grant on actual changed owner
-new joint path -> resolve exact additional grants before approval, never blanket-check members
+new first association -> structure on Document, receiving seed edit and changed source edit
 deny last actual mutation -> no installation, history, dirty transition or publication
 ~~~
 
@@ -152,6 +152,49 @@ on cold admission or relevant membership change
 ~~~
 
 Share the interpretation at the verified image boundary. Compare [experimental detached admission](https://github.com/argimenes/mutable-os/blob/db46656a96ee091d6b0fc68a513dc21412c1956e/metamorphosis/chrysalis-i/extensions/folio-profile.mjs#L120-L148) per extended stored read. Prefer a checked wire pass or reuse exact generation evidence where available. Do not weaken proof for speed. Preserve References, Probability, Threads, margins and [existing native index semantics](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/host/native-index-projection.mjs#L103-L139). No new persistent index. Charge explicit demand and R to relevant local populations, structural edits to touched sibling lists and history, source loss to retiring scope and affected parts. Ordinary typing and unrelated deletion must avoid new full scans, grants and I/O.
+
+## Stage A correspondence
+
+[Construction decisions](construction.smp#NativeRepresentation) govern this review. [Provider](../../chrysalis-i/extensions/gloss.mts) and [composition](../../chrysalis-i/extensions/document-members.mts) supply concrete declarations. [Internal rules](../../chrysalis-i/core/local-references.ts) attach to captured native definitions. No public transaction or SDK type was added.
+
+~~~algorithmica
+composeDocument before exposing the host registry
+  for each contribution require a distinct qualified role and independent concrete receiver
+  retain Foundation navigation, principal minimum and native registry validation
+  install owner subject and one required receiver object end together
+  bind immutable membership, optional use and reference field declarations to installed objects
+  absence of both optional contracts -> valid independent member
+  unknown receiver, shadow or incompatible placement -> refuse
+
+interpretDraft only on explicit Commit
+  plain -> T.text = raw, G has no type
+  prefix -> split at first literal colon, preserve both sides including suffix spaces
+  named -> G.type = deliberately chosen spelling, T.text = raw
+  invalidated prefix -> require deliberate new choice
+  require nonblank exact type if present, permit colon in separately edited type
+  never persist an interpretation flag or a second copy of T.text
+
+registered Gloss command -> detached Assembly -> current lease -> guarded owner
+  create G under D.gloss/items@1, T under G.content and one active Document use of G
+  bind hidden intent to this plan once, validate actual receiver, placement and preimage
+  use existing seed rules for initial descriptors and receiving root edit
+  admit edit on each actual changed source and revalidate structure before installation
+  cancellation, stale revision, revoked lifetime or denial -> discard staging
+  publish once and retain native inverse
+
+previewRemoval in one Open at one revision
+  enumerate G subtree, all targeting uses and parts, other departing source parts
+  E = gloss/link@1 under gloss/links@1 with required gloss/local-link@1
+  require E.source and E.target resolve to G typology in D on cold admission
+  retain predicate verbatim and identity by E, even for equal triples
+  include each incoming, outgoing or self E once, retain unrelated peers
+  refuse generic invalid descriptor edits, direct retirement, unsupported seeds and retargeting
+  confirmRemoval -> consume exact preview ticket, recompute under guard, reject mismatch
+  one native inverse restores membership slots, IDs, text, values and extents
+  no C authoring, final relationship representation remains open
+~~~
+
+[Standoff effect](../../semanticon/editor/standoff/behaviour.alg.md#stage-a-local-associations) · [Folio admission](../../semanticon/applications/folio/native-spatial.alg.md#stage-a-supplementary-members) · [Flint controls](stage-a.stx). The former requirement to read an unchanged survivor is superseded by the explicit distinction between internal validation and disclosure. A live lease supplies permitted inspection. The authorisation callback has no separate read operation.
 
 ## Glossary
 

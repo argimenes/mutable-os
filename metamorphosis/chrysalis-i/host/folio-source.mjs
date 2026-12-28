@@ -8,20 +8,37 @@ import { parseFile } from '../application/profile.mts';
 import { relativeMediaName, readCheckedLocalSource } from './cabinet-files.mjs';
 import { readFolioComposition, wireTree, figureType, pdfLimit, figureLimit } from '../extensions/folio-profile.mjs';
 
+// One compact dependency projection per live Cabinet, keyed by the exact
+// saved generation and interpreter. Never retain the admitted runtime or text.
+const dependencies = new WeakMap();
+
+/** Resolve only the admitted original and reconstruction figures on a cache miss. */
+function resolveDependencies(root,registry,key,stored) {
+  const prior = dependencies.get(root);
+  if (prior && prior.registry===registry && prior.key===key && prior.token===stored.token) return prior;
+  const tree = wireTree(parseFile(stored.bytes,'document',{rejectSignedZero:true}),registry);
+  const {owner,source,reconstruction} = readFolioComposition(tree);
+  const figures = new Map();
+  for (const id of tree.children(reconstruction))
+    if (tree.type(id)===figureType) figures.set(id,tree.data(id));
+  const result = {owner,registry,key,token:stored.token,source,figures};
+  dependencies.set(root,result);
+  return result;
+}
+
 /** Reject foreign native profiles before generic file acquisition could
  * convert one into a working image. For media recheck the saved generation
  * and resolve its own typed dependency under the same live Cabinet grant. */
-export async function readFolioSource(root, request, current) {
+export async function readFolioSource(root, request, current, registry) {
   const key = relativeMediaName(request.key);
   await requireVerifiedBinding(root.folder,key);
   await root.folder.resolve(key,true);
   const stored = await root.disk.read(key);
   current();
   if (!stored) throw Error('Publication unavailable');
-  let tree, publication;
+  let publication;
   try {
-    tree = wireTree(parseFile(stored.bytes,'document',{rejectSignedZero:true}));
-    publication = readFolioComposition(tree);
+    publication = resolveDependencies(root,registry,key,stored);
   } catch {
     throw Error('Not a supported Folio Document. Use Import PDF for local PDFs.');
   }
@@ -29,10 +46,8 @@ export async function readFolioSource(root, request, current) {
   if (request.owner !== publication.owner || request.token !== stored.token)
     throw Error('Saved publication changed. Reopen to verify the original.');
   const original = request.asset === publication.source.id;
-  const figure = !original && tree.children(publication.reconstruction).find(id =>
-    tree.type(id) === figureType && id === request.asset);
-  if (!original && !figure) throw Error('Unknown Folio dependency');
-  const asset = original ? publication.source : tree.data(figure);
+  const asset = original ? publication.source : publication.figures.get(request.asset);
+  if (!asset) throw Error('Unknown Folio dependency');
   if (!original && !['image/png','image/jpeg'].includes(asset.mime))
     throw Error('Unsupported figure format');
   const locator = relativeMediaName(asset.path);
