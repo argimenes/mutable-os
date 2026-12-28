@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Gloss-Recovery-I-Stage-A-Construction-Return" inResponseTo="Gloss-Recovery-I-Stage-A-Construction"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="independent-review-and-human-approval-iii" date="2026-12-28">
+ <!-- Glossary. ../../ontology/glossary.md#term-property identifies one native use.
+      ../../ontology/glossary.md#term-segment identifies one of its parts.
+      ../../ontology/glossary.md#term-revision identifies an owner publication. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="review-base" branch="review/gloss-mode-local-references-i" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="tested-executable" branch="review/gloss-mode-local-references-i" revision="db46656a96ee091d6b0fc68a513dc21412c1956e"/>
+ <semanticate:baseline role="evidence" branch="review/gloss-mode-local-references-i" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2"/>
+ <semanticate:artifact role="approval-i" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/approval-i.smp"/>
+ <semanticate:artifact role="approval-ii" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/approval-ii.smp"/>
+ <semanticate:artifact role="approval-ii-return" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/approval-ii-return.smp"/>
+ <semanticate:artifact role="construction" revision="7167ff5c7870a997306502047f0272a5665f2093" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a.smp"/>
+ <semanticate:artifact role="baseline-failure" revision="7167ff5c7870a997306502047f0272a5665f2093" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a/baseline.tap"/>
+ <semanticate:artifact role="interaction" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+ <semanticate:artifact role="source" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/verification/gloss-mode-local-references-i/source.alg.md"/>
+ <semanticate:artifact role="identity" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+ <semanticate:artifact role="recovery" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+ <semanticate:artifact role="ledger" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+ <semanticate:artifact role="qualification-and-reconciliation" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a.md"/>
+ <semanticate:artifact role="native-and-regressions" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a/native.tap"/>
+ <semanticate:artifact role="mounted" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a/mounted.json"/>
+ <semanticate:artifact role="build" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a/build.log"/>
+ <semanticate:record id="Scope-Return"><![CDATA[
+Stage A only. Review the tested implementation and bounded evidence together. No conflict with IMP-I-033, Probability or roadmap sequencing identified. No accepted branch or register disposition changed.
+ ]]></semanticate:record>
+ <semanticate:record id="NativeRepresentation-Return"><![CDATA[
+L2 key spellings adopted for this carrier. Foundation supplies a fresh batch. The media host composes paired non-reading memberships with required descriptors and independent Document-owned uses. Admission proves actual endpoints. Stored and live Folio preserve principal composition and reject supplementary frame nomination. Missing provider protects the original. Structured copy refuses unsupported closure. No new persistent index.
+ ]]></semanticate:record>
+ <semanticate:record id="AuthorialInteraction-Return"><![CDATA[
+Flint play is live on loopback port 58304. The private launch URL accompanies the human return. In Play.ink invoke Gloss on Verrocchio. Enter atelier: workshop, choose Type and wording and commit. Reuse on Botticelli. Inspect Gloss edits shared meaning and offers detach. After source loss open Unattached Glosses. Save manually. Reproduction and temporary Cabinet lifetime are in stage-a.md. Compact controls and six visible suggestions are open to play feedback.
+ ]]></semanticate:record>
+ <semanticate:record id="TextAndSourceRetirement-Return"><![CDATA[
+Insertions exclude both boundaries. Interior insertion expands the range. Whole replacement covers the replacement. Loss retires only affected parts and then an empty use. The sole required Text Block gets an independent empty successor on retirement. Native replay restores identities. A surviving read-only source remained eligible. No general join, redirect, individual part move or special type exception follows.
+ ]]></semanticate:record>
+ <semanticate:record id="GuardedEffects-Return"><![CDATA[
+Private command preparation and final lease admission carry precisely first use, target retirement under R or source retirement. Under guard derive actual mutations, prove exact closure, check root structure, root edit and changed participants. Install and publish once with native history. Equal triples kept distinct and self counted once. Stale incident change, forged confirmation, generic bypass and denial failed intact. See the caller map and Five Whats in stage-a.md. No public transaction API.
+ ]]></semanticate:record>
+ <semanticate:record id="SaveAndProjection-Return"><![CDATA[
+Manual Save excluded the draft. Fresh Open retained IDs and interpretation. Independent working images remained distinct and followed the managed binding. Explicit panel demand reads local definitions and use headers. Extended stored Folio preflight pays a temporary full native admission. Reactive Algorithmica remains documentary.
+ ]]></semanticate:record>
+ <semanticate:record id="Qualification-Return"><![CDATA[
+TypeScript, Mutable build, 38 focused checks and one Chrome journey passed. IME keys were simulated. One versus 100 definitions cost 3467 versus 82262 bytes including fixed control, two uses and a self-link. Marginal bytes were 795 for the first definition, 472 then 470 for uses and 838 for the link. Unrelated typing used two Block lookups in both trials. No isolated heap evidence or general benchmark claim. See stage-a.md and raw witnesses.
+ ]]></semanticate:record>
+ <semanticate:record id="ReturnGate-Return"><![CDATA[
+Request independent assessment and Human Approval III. Review the source algorithms, interaction controls, scoped evidence, actual grant mapping and economic limits. Keep B, F authoring, C, D3, Z1–Z2, structured interchange, broader indexing, Note extensions, special retirement conflicts and conversion held. No acceptance, consolidation, retirement or promotion is implied.
+ ]]></semanticate:record>
+</semanticate:response>
