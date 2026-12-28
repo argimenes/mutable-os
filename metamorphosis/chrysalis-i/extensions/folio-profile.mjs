@@ -4,6 +4,8 @@
  * [Leaves](../../ontology/glossary.md#term-folio-leaf) in this first profile.
  * A [frame](../../ontology/glossary.md#term-layout-frame) addresses a whole
  * Block or one interval between shared scalar cuts in that Block. */
+import { admitDocumentImage } from '../application/document.mts';
+import { supplementFor } from '../core/supplementary.ts';
 import { membership, owned, sequence } from './topology.ts';
 
 export const spreadType = 'folio/spread@1';
@@ -86,6 +88,7 @@ export function readFolioComposition(tree) {
       requireProfile([f.size,f.leading].every(n=>n===undefined || (Number.isFinite(n) && n>0)) &&
         [undefined,'serif','sans-serif','monospace'].includes(f.family) &&
         [undefined,'left','center'].includes(f.align));
+      requireProfile(!tree.supplementary?.(f.block));
       seen.add(f.id);
       if (previous !== f.block) {
         requireProfile(!placements.has(f.block));
@@ -116,16 +119,31 @@ export function readFolioComposition(tree) {
 
 /** Index one selected wire image for the duration of host inspection or
  * candidate preview. Validated native order is independent of array order. */
-export function wireTree(file) {
+export function wireTree(file, registry) {
   const blocks = new Map(file.blocks.map(b => [b.id,b]));
   requireProfile(blocks.size === file.blocks.length);
   const byParent = new Map();
+  const supplementary = new Set();
+  const spec = registry && supplementFor(registry);
   for (const edge of file.relations.filter(e => e.kind === 'owned').sort((a,b)=>a.order-b.order)) {
-    requireProfile(edge.object.owner === file.owner && edge.role === 'core/content@1');
+    requireProfile(edge.object.owner === file.owner);
+    if (edge.role !== 'core/content@1') {
+      requireProfile(spec && edge.subject === file.root &&
+        (edge.role === spec.definitions || edge.role === spec.relations));
+      supplementary.add(edge.object.id);
+      continue;
+    }
     if (!byParent.has(edge.subject)) byParent.set(edge.subject,[]);
     byParent.get(edge.subject).push(edge.object.id);
   }
-  return {owner:file.owner,root:file.root,children:id=>byParent.get(id) ?? [],
+  // Host preflight has no live lease. Only a supplementary image needs this
+  // additional native proof. No editor, subscription or wire adapter escapes.
+  if (supplementary.size) {
+    const admitted = admitDocumentImage(registry,file,false);
+    admitted.runtime.dispose();
+  }
+  return {owner:file.owner,root:file.root,supplementary:id=>supplementary.has(id),
+    children:id=>byParent.get(id) ?? [],
     type:id=>blocks.get(id)?.type,data:id=>blocks.get(id)?.data};
 }
 
@@ -142,4 +160,16 @@ export function inspectFrameCoverage(tree, publication) {
   }
   const outOfOrder = expected.some((id,i)=>id!==ids[i]);
   return {unsafe, attention:outOfOrder || remaining.size > 0 || unsafe.size > 0};
+}
+
+/** Supply the same frame exclusion from the live admitted Document. */
+export function liveFolioTree(lease,registry) {
+  const owner=lease.owner;
+  const ref = id=>({owner,id});
+  return {owner,root:lease.root.id,children:id=>lease.targets(ref(id),'content').map(r=>r.id),
+    type:id=>lease.type(ref(id)),data:id=>lease.settings(ref(id)),
+    supplementary:id=> {
+      try { return registry.block(lease.type(ref(id))).capabilities.includes('document.supplementary'); }
+      catch { return false; } // preserve the existing missing-frame recovery
+    }};
 }

@@ -148,10 +148,19 @@ The Delta supplies relationship information for unexceptional surviving numeric 
 
 ## Human Approval II · source retirement and point observation
 
-[Authority](../../../verification/gloss-mode-local-references-i/approval-ii.smp#ApprovalLedger) settles these semantic obligations. Use [source admission](../../../verification/gloss-mode-local-references-i/source.alg.md) and [domain evaluation](../../../verification/gloss-mode-local-references-i/domains.alg.md#demand-and-causal-order) for exact branches and witnesses. Concrete admission and delivery APIs remain open.
+[Authority](../../../verification/gloss-mode-local-references-i/approval-ii.smp#ApprovalLedger) settles these semantic obligations. Use [source admission](../../../verification/gloss-mode-local-references-i/source.alg.md) and [domain evaluation](../../../verification/gloss-mode-local-references-i/domains.alg.md#demand-and-causal-order) for exact branches and witnesses. [Stage A](../../../verification/gloss-mode-local-references-i/stage-a.smp) authorises three private writer effects. Point observation remains documentary.
 
 ~~~algorithmica
+on approved Stage A admission
+  create -> stage required member and first Document-owned use together
+  delete -> reprove confirmed uses and all incident edge IDs under the writer guard
+  require structure and mutation grants, preserve exact inverse, publish once
+  generic retarget, part mutation or broken membership -> refuse
+
 on authorised Gloss source edit
+  insertion at or before start -> translate both gaps, strict interior -> extend end only
+  insertion at or after end -> keep both gaps
+  sole required Text Block retirement -> stage fresh empty successor, no inherited parts
   scalar replacement -> prepareRebase with coverReplacement and pure-loss retirement
   deliberate Block retirement -> prove owned closure, remove only parts in that closure
   retain surviving use identities, retire empty uses, preserve independent Glosses and links

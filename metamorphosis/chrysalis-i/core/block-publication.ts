@@ -108,7 +108,9 @@ export class BlockPublication {
           this.#participantDeltas.set(block.state, makeDelta(block));
       }
     }
-    notifyBlock(text.state, this.#publishing);
+    // Joint retirement can withdraw the primary source in this same turn.
+    // Its lifetime closes through structure, as for any retired participant.
+    if (text.state.lifetime === 'active') notifyBlock(text.state, this.#publishing);
     if (this.#participantDeltas)
       for (const [state, delta] of this.#participantDeltas) notifyBlock(state, delta);
   }

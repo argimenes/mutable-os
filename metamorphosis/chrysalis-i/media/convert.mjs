@@ -13,7 +13,9 @@ import { installBlockBinding } from '../extensions/block-binding.mts';
 import { composite, installTopology } from '../extensions/topology.ts';
 import { inkBlocks, inkMarks, inkNoteRole, inkNoteRoles, inkProperties, inkVideoId, installInkRepertoire, isInkImageLocator } from '../extensions/ink-repertoire.mts';
 import { installInkRepertoireCommands } from '../extensions/ink-repertoire-commands.mts';
-import { installFoundation, types } from '../extensions/foundation.ts';
+import { types } from '../extensions/foundation.ts';
+import { composeDocument } from '../extensions/supplementary.mts';
+import { gloss, glossDescriptors, installGlossCommands } from '../extensions/gloss.mts';
 import {
   commandRegistry,
   installCommands,
@@ -527,11 +529,12 @@ export function mediaServices() {
   // Shared stock providers keep Folio content available in continuous Flint.
   const registry = createRegistry(),
     commands = commandRegistry();
-  installFoundation(registry);
+  composeDocument(registry, gloss, glossDescriptors(), 'Gloss');
   installFolio(registry);
   installInkRepertoire(registry);
   installLegacyMediaProviders(registry);
   installCommands(commands);
+  installGlossCommands(commands);
   installInkRepertoireCommands(commands);
   installTopology(registry, ['container']);
   installBlockBinding(registry, commands);
@@ -545,7 +548,7 @@ export function requireMediaProviders(file, registry) {
     for (const property of block.properties)
       requireMedia(
         registry.blockProperty(property.type),
-        'Missing Block Property provider ' + property.type,
+        'Missing Block Property provider ' + property.type + '. Restore the provider and reopen the original file.',
       );
 }
 /** Read authored JSON before granting a media writer. Detect spellings whose

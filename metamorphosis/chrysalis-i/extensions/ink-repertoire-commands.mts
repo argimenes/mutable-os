@@ -5,6 +5,7 @@
  * [Assembly](../../ontology/glossary.md#term-assembly) — one staged ownership change.
  * [Block](../../ontology/glossary.md#concept-block) — authored content and its durable identity.
  */
+import { prepareJointEffect } from '../core/supplementary.ts';
 import { argumentsOf } from '../application/commands.mts';
 import type { CommandRegistry, CommandState } from '../application/command-contracts.mts';
 import type { Assembly, Ref } from '../sdk.ts';
@@ -211,7 +212,18 @@ export function installInkRepertoireCommands(commands: CommandRegistry) {
           throw Error('Retirement of note content is held for architectural review');
         parent = context.parent(parent.parent);
       }
-      return { kind: 'assemble', place: [], retire: collectRetirements(context, context.target) };
+      const retire = collectRetirements(context, context.target);
+      const position = context.parent(context.target)!;
+      // The stock Document requires one content child. A last Text Block
+      // retires for real. Its new empty sibling has a separate replay identity.
+      if (position.role === 'content' && context.type(position.parent) === types.document &&
+          context.type(context.target) === types.text && context.targets(position.parent, 'content').length === 1) {
+        const id = crypto.randomUUID();
+        return prepareJointEffect({kind:'assemble' as const, retire,
+          create:[{id, type:types.text, text:''}],
+          place:[{child:id, parent:position.parent.id, role:'content', index:0}]}, {kind:'source'});
+      }
+      return prepareJointEffect({kind:'assemble' as const, place:[], retire}, {kind:'source'});
     },
   });
   commands.contribute('ink', inkDelete, { modalities: ['context-menu'] });

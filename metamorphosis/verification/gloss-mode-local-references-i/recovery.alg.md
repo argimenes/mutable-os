@@ -46,9 +46,9 @@ operation readDraft(raw, deliberateChoice, permittedVocabulary)
   if first literal colon has a nonempty prefix
     expose an inline reversible choice between that label and plain wording
     retain current explicit interpretation while valid, reset if prefix is removed
-    propose typed for an immediately adjacent single word prefix and colon
-    otherwise propose plain, including “At noon: rain”
-    display the proposed reading before commit, allow either without rewriting raw
+    new draft or changed prefix -> plain until deliberate type choice
+    preserve prefix spelling and the body across interpretation changes
+    displayed or matching shortcut alone -> no candidate selected
   on deliberate label pick -> insert chosen spelling at prefix only, preserve body
   fold case for lookup only, never merge authored spellings or bind an ontology
   on submit -> retain raw and displayed choice, even when plain contains a colon
@@ -63,7 +63,7 @@ operation readDraft(raw, deliberateChoice, permittedVocabulary)
     do not silently discard unsent draft text or redirect a prior use
 ~~~
 
-**II control proposal.** Historical automatic first match can consume Enter on bare `evidence` or attach an existing `entity:` value. Prefer requiring deliberate candidate selection, with an explicit Commit action always available. Plain-prose intent must survive reopen. For ambiguous one-word prose such as `When: tomorrow`, the proposed visible choice needs authorial review. A transient parser override would lose intent. See [type evidence](https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/src/features/gloss/controller.ts#L189-L222). Suggesting `motif` does not rewrite `Motif`. Starter order is presentation. Avoid preselecting a classification or applying one to unprefixed prose.
+**[Stage A controls](stage-a.smp#AuthorialInteraction).** Bare `evidence` and `When: tomorrow` submit as plain unless the author deliberately chooses a type. Existing Gloss reuse requires a separate identity choice. See [type evidence](https://github.com/argimenes/mutable-os/blob/0638e3e20d3d0059bd2e7da9347b388e75ccf68d/src/features/gloss/controller.ts#L189-L222). Suggesting `motif` does not rewrite `Motif`. Starter order is presentation. Avoid preselecting a classification or applying one to unprefixed prose.
 
 ~~~algorithmica
 purpose Change exactly the intended thought, use or link in one history step.
@@ -187,7 +187,7 @@ witness confirmedDeletion
 
 The [existing inverse](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/chrysalis-i/core/document-edit.ts#L134-L180) can pair relationship and semantic images. An unattached target without uses needs membership history alone. A may use admitted fixture data to exercise R without C’s authoring UI.
 
-**Settled source policy.** Preserve native partial rebasing and coverReplacement. For positive Gloss extents use removeSegment on complete pure loss and retireProperty on loss of the final part. Source deletion leaves the independent thought and links intact. **Pending** are boundary inclusion (propose excluding insertions at both ends), join, redirect and moving one part. Propose word and selection first. Explicit points are valid, with activation and affinity still open. No inferred adjacent subject, new point from range loss or Note conversion. [Labels and domains](domains.alg.md) have a separate gate.
+**Settled source policy.** Preserve native partial rebasing and coverReplacement. For positive Gloss extents use removeSegment on complete pure loss and retireProperty on loss of the final part. Source deletion leaves the independent thought and links intact. Stage A excludes insertion at both boundaries. Word and selection capture require positive extent. Join, redirect, moving one part and explicit point authoring remain held. No inferred adjacent subject, new point from range loss or Note conversion. [Labels and domains](domains.alg.md) have a separate gate.
 
 ~~~algorithmica
 purpose Preserve the exact editor checkpoint across an independent reopen.

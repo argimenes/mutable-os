@@ -183,6 +183,10 @@ class SemanticPlan {
   }
 }
 interface CatalogueHost {
+  /** Installed receiver schema, if this host composes supplementary members. */
+  supplement?: Readonly<import('./supplementary.ts').Supplement>;
+  /** Resolve a local target while it is live in this writer. */
+  resolveType?: (id:string)=>string;
   /** Resolve an active Text Block by local ID; failed resolution aborts admission. */
   requireActiveTextBlock(block: string): TextState;
   /** Reserve a unique positive numeric handle within this writer. */
@@ -614,11 +618,39 @@ export class StandoffCatalogue {
     }
     return plan.prepareOwnerEdit();
   }
+  /** Stage exact lost bindings once per header. Partial retirement leaves the
+   * shared header untouched, so surviving readers are not mutation participants.
+   * The first-use branch alone may resolve a new receiver against staged proof. */
+  prepareJointStandoff(joint: import('./supplementary.ts').JointChanges) {
+    const plan = new SemanticPlan();
+    if (joint.first) {
+      const id = this.#host.allocateSemanticId();
+      this.#stagePropertyCreation(plan, {
+        ...joint.first, id, order:id, document:this.document,
+        segments: joint.first.segments.map(part => ({ ...part, id })),
+      }, 'joint', this.#host.requireActiveTextBlock);
+    }
+    for (const [property, lost] of joint.lost) {
+      const header = this.#headers.get(property);
+      if (!header || header.owner.kind !== 'document') throw Error('Stale retirement header');
+      for (const id of lost) {
+        const binding = this.#bindings.get(id);
+        if (!binding || binding.property !== property) throw Error('Stale retirement binding');
+        this.#prepareSegmentRemoval(plan, binding);
+      }
+      if (lost.size === this.#members.get(property)!.size) {
+        if (this.#host.resolveAnnotationPolicy(header.type).finalSegment === 'refuseRemoval')
+          throw Error('Structural retirement needs explicit disposition for ' + header.type + ' (refuseRemoval)');
+        plan.patch.headers.push({before:header});
+      }
+    }
+    if (plan.blocks.size) return plan.prepareOwnerEdit();
+  }
   /** Validate a header and all its extents into the supplied detached patch. */
   #stagePropertyCreation(
     plan: SemanticPlan,
     record: StandoffProperty,
-    source: 'authoring' | 'restoration',
+    source: 'authoring' | 'restoration' | 'joint',
     requireTextBlock: CatalogueHost['requireActiveTextBlock'],
     prospective?: { readonly block: string; readonly scalarLength: number },
   ) {
@@ -650,6 +682,13 @@ export class StandoffCatalogue {
     });
     if (source === 'restoration') this.#headerSourceIndexes.set(header, this.#headers.size);
     requireAdmittedPropertyValue(policy, header.value);
+    const s = this.#host.supplement;
+    if (s && type === s.attachment) {
+      if (owner.kind !== 'document' || Object.keys(header.meta).length || typeof header.value !== 'string' ||
+          (source !== 'joint' && this.#host.resolveType?.(header.value) !== s.definition) ||
+          (source === 'authoring' && record.segments.length !== 1))
+        throw Error('Invalid supplementary attachment');
+    }
     if (!record.segments.length) throw Error('Missing semantic participant');
     plan.patch.headers.push({ after: header });
     const seen = new Set<number>();
@@ -778,6 +817,8 @@ export class StandoffCatalogue {
     const property = command.property;
     const header = this.#headers.get(property);
     if (!header) throw Error('Unknown Property');
+    if (header.type === this.#host.supplement?.attachment && command.kind !== 'removeProperty')
+      throw Error('Detach the entire use instead of changing its parts or target');
     let changed = true;
     if (command.kind === 'updateProperty') {
       const { value: suppliedValue, meta: suppliedMeta } = command;

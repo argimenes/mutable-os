@@ -1477,3 +1477,28 @@ footer {
    status line prevents its visibility message moving the row it describes. */
 .folio-targets { max-height:260px; overflow:auto; }
 .folio-distribution [role=status]:not(:empty) { min-height:2.8em; }
+
+/* Flint's temporary authoring surface stays out of source flow and pagination. */
+.gloss-compact:popover-open {
+  position: fixed;
+  inset: 15vh 4vw auto auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(24rem, 92vw);
+  max-height: 76vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid #9b9077;
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--paper, #fffdf7);
+  color: var(--ink, #25303a);
+  box-shadow: 0 9px 34px #24170029;
+  font: 14px/1.45 system-ui;
+  white-space: normal;
+}
+.gloss-compact :is(strong,small,textarea,output) { display: block; margin-block: 6px; }
+.gloss-compact textarea { width: 100%; box-sizing: border-box; font: 16px/1.45 Georgia, serif; padding: 7px; }
+.gloss-compact button { white-space: normal; overflow-wrap: anywhere; margin: 3px 4px 3px 0; }
+.gloss-compact button[aria-pressed=true] { background: #374e47; color: white; }
+.gloss-compact output { color: #a33228; }

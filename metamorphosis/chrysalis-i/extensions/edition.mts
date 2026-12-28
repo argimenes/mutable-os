@@ -4,6 +4,8 @@
  * Glossary
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — lifetime of one mounted editor and selection.
  */
+import { supplementFor } from '../core/supplementary.ts';
+import { gloss } from './gloss.mts';
 import { isNominated } from '../media/entity-qualification.mjs';
 import {
   createViews,
@@ -197,13 +199,18 @@ export interface DrawerEditionSource {
  * Reference edges and dependent Editions never lend additional participants. */
 /* <site id="edition.walk-owned-blocks" contributes="concept:DocumentIdentity"/> */
 export function* walkOwnedEditionBlocks(lease: Resource, registry: InstalledVocabulary, root: Ref) {
+  // Skip both registered sibling lists before requesting targets. Narrow
+  // vocabulary facades can still identify a receiver by its capability.
+  const supplementary = supplementFor(registry);
   const pending = [root];
   while (pending.length) {
     const ref = pending.pop()!;
     if (ref.owner !== lease.owner) throw Error('Owned Block outside this Document');
     const key = lease.type(ref);
     const type = registry.block(key);
-    const roles = type.roles.filter(role => role.kind === 'owned' && role.end === 'subject');
+    if (type.capabilities.includes('document.supplementary')) continue;
+    const roles = type.roles.filter(role => role.kind === 'owned' && role.end === 'subject' &&
+      role.name !== supplementary?.definitions && role.name !== supplementary?.relations);
     yield { ref, key, text: type.capabilities.includes('standoff.text'), parent: roles.length > 0 };
     for (const role of roles.reverse())
       for (const child of [...lease.targets(ref, role.name)].reverse()) pending.push(child);
@@ -567,6 +574,15 @@ export function mountEditionOccurrence(
   installInkRepertoireViews(views, context.registry);
   installInkRichViews(views, context.registry, lease, textOptions);
   installEditionInk(views, ink);
+  // Same occurrence fragments and shared lanes as the stock underline.
+  // A marker neither inserts text nor creates a separate geometry cache.
+  if (context.registry.blockProperty(gloss.articulation))
+    views.registerStandoffRenderer(gloss.attachment, {
+      render(slice, drawing) {
+        for (const box of slice.fragments)
+          drawing.path(box.key, 'M ' + box.x + ' ' + box.laneY + ' h ' + box.width, '#927125');
+      },
+    });
   const typography = mountReadingTypography(
     scroll,
     context.environment,

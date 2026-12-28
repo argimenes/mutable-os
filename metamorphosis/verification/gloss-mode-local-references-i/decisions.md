@@ -24,33 +24,35 @@
 - [Reactive evaluation](domains.alg.md#demand-and-causal-order) permits authored, derived or combined populations. Share compatible work within one Open. Preserve proved valid jobs through unrelated commits, invalidate on material change or unknown continuity. Derived output has no independent authored store.
 - A first, with modest proposed economic checks. No global event or indexing platform.
 
+## Stage A disposition
+
+[Construction authority](stage-a.smp) supersedes the following parts of the II ledger only. [Prior questions](https://github.com/argimenes/mutable-os/blob/dc2781a70eff1a910420df2c8d5e9d5012642390/metamorphosis/verification/gloss-mode-local-references-i/decisions.md) remain historical evidence.
+
+| Decision | Stage A | Discriminating outcome |
+|---|---|---|
+| D2 | [Exclude both boundaries](source.alg.md), cover complete replacement. Retire only lost parts. | Erasing the only required Text Block creates a distinct empty successor in the same edit. The thought survives. |
+| II1 | [One registered root per thought](liminal.md), protected admission in both profiles. | Missing provider withholds writable admission. Restoring it reopens the same bytes. |
+| II2 | [Three private combinations](source.alg.md#three-effects-through-one-writer) on the existing writer. | Deny one changed source and refuse the whole edit. A surviving unchanged source needs only permitted reading. |
+| II3 | [Compact controls](presentation.stx), free wording, explicit typing and reuse. | Enter on “motif: literally” preserves plain intent until the author chooses otherwise. |
+| II4 subset | Enumerate actual incident IDs under R. | Self counts once and equal triples with distinct IDs both count. |
+
 ## Holds and alternatives
 
 | Ref | Choice and consequence | Proposed handling pending approval |
 |---|---|---|
-| D2 remainder · source controls | Which boundary insertions join the extent? What happens on join, redirect, part move or an actual type or cardinality conflict? | Exclusion keeps edge typing outside. Inclusion grows the extent on the chosen side. Neither is approved. A needs this choice. Preserve scalar policies and return specific structural conflicts. |
+| D2 remainder · source controls | Join, redirect, moving one part and conflicting special retirement rules | Bring the concrete conflict and minimum consequence for disposition. |
 | D3 · point authoring | Which explicit gesture, affinity, eligible sources and increment? | Start with words and selections. Consider an explicit “At this gap” later. Never infer a point from a missing selection. |
-| II1 · native membership | Review two role pairs, descriptor versus richer content, attachment Properties, link Blocks and exact peer limits. | [L2–4](liminal.md) propose host batch composition, protected membership and generic supplementary validation in stored and live readers. Decide provider absence, copy and indexing scope. |
-| II2 · SDK and Core notice | A2 creation and target removal, plus joint source retirement. Which protected paths and closure proofs are admissible? | Review [three plans](source.alg.md#three-effects-through-one-writer), grants, inverse, generic bypass prevention and complete preview reads. Explicit approval required before any SDK or Core change. |
-| II3 · interaction | Review proposed compact interpretation choice, first-colon hint, Enter/IME behaviour, case folding for search, shared reach notice and Register ordering. | Keep unfamiliar labels immediate. Preserve exact spelling. No implicit reuse, alias editing, ontology management or privileged interpretation. Historic chord remains subject to host checks. |
 | II4 · relationships and projection | Exact predicate equality and override interaction, export, geometry, part addressing and budgets. | Review comparison against admitted authored values before C. Preserve exact data. A needs readable incident identity for R, no relationship authoring UI. |
 | Z1 · independent decision | Per Property, point part or repeated target? Authored, derived or combined series? Which scope, cardinality, defaults, dissolution, ordering, ties and Note relationship? | [Domain alternatives](domains.alg.md) propose per-part observation, explicit series where needed, one effective label binding and possible multiple observation groups. |
 | Z2 · independent decision | Which provider functions, input bounds, overrides, data carrier, diagnostics, accessible presentation, registration, delivery and coverage contract? | Review deterministic bindings, explicit absence, individual and population projections, pending semantics, stale rejection, cancellation and actual economic limits before API choice. |
 
 ## A readiness
 
-**Ready to scope a construction commission.** A covers word or range capture, free or unlabelled compact articulation, edit, explicit reuse, detach, minimal unattached access, confirmed Delete, deliberate source retirement, Undo/Redo, manual Save and independent Opens. [Semantex](presentation.stx) separates these actions from later surfaces.
-
-1. Before implementation, settle boundary inclusion and the minimum compact controls. Deliberate suggestion acceptance protects unlabelled prose. Automatic first-match acceptance risks changing intent. Exact key and IME behaviour remain open.
-2. Pin the minimum carrier, receiver, provider-absence path and stored/live admission proof. Recovery-only access versus restricted editing needs an explicit lossless boundary. Keep ordinary plain-text copy. Defer package semantics and new index participation.
-3. Specify the three protected plan shapes, complete preview reads, concrete grant mapping, inverse and replay delivery. Retiring the sole required content child needs an admitted alternative or a narrow decision. No general exception follows. Obtain explicit SDK/Core authority for any additions.
-4. A must handle any admitted incident edges under R. Use a documentary fixture or later C evidence. No need for B’s full Register, F authoring, C UI, explicit points or reactive domains. D3, Z1 and Z2 can wait for a separately commissioned real consumer.
-
-**Future F control.** Compare a valid supplementary member in plain and Folio Documents against an undeclared role, a wrong receiver, a missing provider and a member nominated as a frame. Expect preservation of ordinary principal order and source checks, refusal of invalid participation and no change to existing Notes, References, Probability or Threads.
+Flint word and selection authoring, inspection, shared editing, reuse, detachment, unattached access, confirmed deletion and source retirement are in review. [The bounded witnesses](stage-a.smp#Qualification) include stored and live Folio preservation only. The economic illustrations below keep their original assumptions.
 
 **Implementer balance assessment.** The commission’s [evaluation clauses](approval-ii.smp#DependencySensitiveEvaluation) distinguish proof from revision. My prior [two cancellation rules](domains.alg.md#demand-and-causal-order) broke that distinction. The revised barrier, completion and [continuous typing counterexample](domains.alg.md#documentary-witnesses) express the correction directly. [Retirement](source.alg.md) separates effects from validation. [A2 and C](recovery.alg.md) make confirmation, self-link counting and duplicate consent explicit. These are faithful re-expressions. Serial reader integration, membership evidence, exact grant bindings and proposed controls are design choices. Cancellation is best effort. Safety relies on immediate ineligibility, not successful cancellation. The illustrative order and tie rank, carrier, exceptional retirement and boundary choices carry no default authority. Prose preserves reasons, historical evidence, price assumptions and open alternatives. Independent architectural assessment and human disposition remain necessary for any further design decisions.
 
-No authority for public APIs, new registrations, arbitrary transactions, persistent audit/history, global AI grants, ontology management, general Marginality, Note or Ghost construction, conversion, implementation, qualification or integration. DW-008 and DW-018 remain comparisons only. Other holds below stand.
+The Stage A authority covers the listed registrations, internal writer paths and focused tests only. Public API expansion, arbitrary transactions, durable audit, new AI grants, ontology management, general Marginality, Note and Ghost construction, conversion and integration remain outside it. DW-008 and DW-018 remain comparisons only. Other holds below stand.
 
 ## Economic check for II
 
@@ -87,7 +89,7 @@ Order expresses dependencies within Gloss only. [Algorithms and costs](recovery.
 
 For all stages, observe that draft input and mode changes produce zero authored writes, scans of unrelated Documents, background services or full snapshots. Count work at the caller and writer. Check failure paths with an expired lease, changed source and independent saved observation. Check legibility, stable glossary links, cancellation and comments at owning functions. No exhaustive browser matrix, live AI, corpus import, Cabinet access, historical replay or new benchmark run in this investigation.
 
-[Roadmap](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/specifications/chrysalis-i/roadmap.md#L186) stands. Preserve IMP-I-033 and the separate Probability decisions. DW-068 holds spatial recovery, DW-069 general Marginality, DW-071 authorial permissions and [DW-077](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semantica/deferred.md#L90) prospective conversion. Acquisition, repagination, source correspondence and alternate-only distribution retain separate gates. Complete authorised Folio and Probability work, then Block Repertoire Recovery III before Morphogenesis. No rescheduling, register acceptance or consolidation. Approvals I and II stand within scope. Await separate construction and qualification authority.
+[Roadmap](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/specifications/chrysalis-i/roadmap.md#L186) stands. Preserve IMP-I-033 and the separate Probability decisions. DW-068 holds spatial recovery, DW-069 general Marginality, DW-071 authorial permissions and [DW-077](https://github.com/argimenes/mutable-os/blob/f2700039c2488bc857170316647d97ec886b97ee/metamorphosis/semantica/deferred.md#L90) prospective conversion. Acquisition, repagination, source correspondence and alternate-only distribution retain separate gates. Complete authorised Folio and Probability work, then Block Repertoire Recovery III before Morphogenesis. No rescheduling, register acceptance or consolidation. Approvals I and II stand within scope. Only Stage A has separate construction and bounded qualification authority here.
 
 ## Glossary
 

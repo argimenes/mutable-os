@@ -12,6 +12,7 @@
  * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
+import { supplementFor, proveJointChanges, checkMember, validateMember, type JointChanges } from './supplementary.ts';
 import type {
   BlockAddress,
   BlockAdmissionRecord,
@@ -354,6 +355,7 @@ export function createRuntime(
     blockProperties: options.blockProperties ?? true,
   };
   // Active membership controls lookup. Retirement removes only this entry.
+  const supplement = supplementFor(registry);
   const nodes = new Map<string, GraphNode>();
   // Every admitted root establishes one writer. Optional text editors borrow its authority.
   const writers = new Map<string, DocumentWriter>();
@@ -398,7 +400,8 @@ export function createRuntime(
         }
         writers.set(
           node.ref.owner,
-          new DocumentWriter(node.ref.owner, registry, work, detail, baseline),
+          new DocumentWriter(node.ref.owner, registry, work, detail, baseline,
+            id => requireActiveNode({owner:node.ref.owner, id}).def.key),
         );
       }
       activateNodeIdentity(node);
@@ -464,7 +467,7 @@ export function createRuntime(
     writer: DocumentWriter,
     plan: import('../sdk.ts').Assembly,
     createDetachedBlock: AssemblyMembershipStore['createDetachedBlock'],
-    options: { truncated?: GraphNode; adopted?: GraphNode } = {},
+    options: { truncated?: GraphNode; adopted?: GraphNode; joint?: JointChanges } = {},
   ) {
     return prepareOwnershipAssembly(plan, {
       getLiveBlock: id => requireActiveNode({ owner, id }),
@@ -472,7 +475,8 @@ export function createRuntime(
       requireRetirableBlock(node) {
         if (node.content.kind !== 'editor') return;
         const hits = writer.authority.semantics.query(node.ref.id, { kind: 'block' });
-        if (hits.some(hit => hit.header.owner.kind === 'document')) {
+        if (hits.some(hit => hit.header.owner.kind === 'document' &&
+            !options.joint?.lost.get(hit.header.id)?.has(hit.segment.id))) {
           throw Error('Move or remove the Document-owned segments before retiring this Block');
         }
       },
@@ -484,6 +488,8 @@ export function createRuntime(
   admitInitialBlocks();
   admitInitialRelationships(graph.edges, requireActiveNode);
   validateOwnershipForest(nodes.values());
+  if (supplement)
+    for (const node of nodes.values()) validateMember(supplement, node, requireActiveNode);
   for (const node of nodes.values()) bindNodeContent(node, writers.get(node.ref.owner)!);
   const standoff = graph.standoff ?? [];
   for (const property of standoff) {
@@ -528,6 +534,9 @@ export function createRuntime(
             node.properties,
             command,
           );
+          checkMember(supplement, node.def.key, after);
+          if (node.def.key === supplement?.relation && after !== node.properties)
+            throw Error('Relationship editing unavailable');
           return after === node.properties
             ? undefined
             : prepareDescriptorReplay(node, after, countListenerFailure);
@@ -606,9 +615,13 @@ export function createRuntime(
         writer.setEditorActive(editor, false);
         return editor;
       }
+      if (plan.truncate && plan.standoff) throw Error('Cannot seed authored Standoff during a split');
+      let joint: JointChanges | undefined;
       function prepareMemberships() {
+        joint = proveJointChanges(plan, requireOwnerRoot(root), requireActiveNode,
+          writer.authority.semantics, supplement);
         return prepareDocumentMemberships(owner, writer, plan, block => {
-          const node = buildDetachedOwnedNode({ ...block, owner }, plan.standoff ? 'seed-authored' : 'create');
+          const node = buildDetachedOwnedNode({ ...block, owner }, plan.standoff || joint?.first ? 'seed-authored' : 'create');
           if (node.ref.id === destinationId) destination = node;
           if (plan.standoff?.length && node.content.kind === 'seed') {
             if (authoredEditors.has(node.ref.id)) throw Error('Duplicate new Text Block');
@@ -617,7 +630,7 @@ export function createRuntime(
             authoredEditors.set(node.ref.id, editor);
           }
           return node;
-        }, { truncated: truncatedBlock });
+        }, { truncated: truncatedBlock, joint });
       }
       try {
         return writer.commitStructuralEdit(
@@ -626,7 +639,9 @@ export function createRuntime(
           prepareTruncation,
           origin,
           admit,
-          plan.standoff ? () => writer.prepareAssemblyStandoff(plan.standoff!, id => authoredEditors.get(id)) : undefined,
+          plan.truncate ? undefined : () => joint
+            ? writer.prepareJointStandoff(joint)
+            : plan.standoff ? writer.prepareAssemblyStandoff(plan.standoff, id => authoredEditors.get(id)) : undefined,
         );
       } finally {
         for (const editor of authoredEditors.values()) writer.closeInactiveEditor(editor);
@@ -727,6 +742,9 @@ export function createRuntime(
       return writer.commitStructuralEdit(revision, () => {
         const child = requireActiveNode({ owner, id: args.child });
         const destination = requireActiveNode({ owner, id: args.parent });
+        if (supplement && (child.def.key === supplement.definition || child.def.key === supplement.relation ||
+            args.role === supplement.definitions || args.role === supplement.relations))
+          throw Error('Protected supplementary membership');
         return prepareOwnershipMove(child, destination, args, countListenerFailure);
       });
     },

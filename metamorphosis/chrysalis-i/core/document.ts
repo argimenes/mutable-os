@@ -15,6 +15,7 @@
  * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
  * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  */
+import { supplementFor, type JointChanges } from './supplementary.ts';
 import type {
   Diagnostics,
   EditOrigin,
@@ -170,6 +171,8 @@ export class DocumentWriter<Scope extends string | null = string> {
     work: Work,
     detail: Diagnostics,
     baseline: RuntimeAdmissionBaseline,
+    /** Live local receiver type lookup, absent for an independent Block. */
+    resolveType?: (id:string) => string,
   ) {
     this.#publication = new BlockPublication(work, detail);
     this.#journal = new HistoryJournal(detail, baseline.historyLimit);
@@ -184,12 +187,12 @@ export class DocumentWriter<Scope extends string | null = string> {
     this.#detail = detail;
     this.#registry = registry;
     this.#work = work;
-    this.#catalogue = this.#createSemanticCatalogue(document);
+    this.#catalogue = this.#createSemanticCatalogue(document, resolveType);
     this.history = this.#createHistoryPort();
     this.authority = this.#createDocumentAuthority();
   }
   /** Bind indexed Block lookup, ID reservation and registered type policy to this writer's catalogue. */
-  #createSemanticCatalogue(document: Scope) {
+  #createSemanticCatalogue(document: Scope, resolveType?: (id:string)=>string) {
     return new StandoffCatalogue(
       document,
       {
@@ -205,6 +208,8 @@ export class DocumentWriter<Scope extends string | null = string> {
           if (!Number.isSafeInteger(this.#nextId + 1)) throw Error('Semantic identity exhausted');
           return this.#nextId++;
         },
+        supplement: supplementFor(this.#registry),
+        resolveType,
         resolveAnnotationPolicy: (type) => {
           const policy = this.#registry.annotation(type);
           this.#policies.set(type, policy);
@@ -723,6 +728,12 @@ export class DocumentWriter<Scope extends string | null = string> {
       if (!state || state.lifetime !== 'retained') throw Error('Standoff seed requires a new Text Block');
       return state;
     }, recordHandles);
+  }
+  /** Stage the exact semantic half already proved against native membership.
+   * Refuse disabled semantic writes before either half becomes observable. */
+  prepareJointStandoff(joint: JointChanges) {
+    if (!this.#semanticAuthoring && (joint.first || joint.lost.size)) throw Error('Semantic authoring disabled');
+    return this.#catalogue.prepareJointStandoff(joint);
   }
   /** Hold one independent writer's expected revision through receiving admission.
    * Reentrant writes cannot race the snapshot or the one-way authority transfer. */

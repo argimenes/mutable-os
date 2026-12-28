@@ -65,6 +65,10 @@ function createObjectRole(
 /** Install the built-in types in one batch. The authoring switch controls movement within
  * Document content; the two range styles exclude text inserted at either boundary. */
 export function installFoundation(registry: Registry, authoring = true) {
+  registry.install(foundationBatch(authoring));
+}
+/** Return a fresh uninstalled vocabulary for one host composition. */
+export function foundationBatch(authoring = true): Parameters<Registry['install']>[0] {
   const blocks: BlockType[] = [
     {
       key: types.workspace,
@@ -114,7 +118,7 @@ export function installFoundation(registry: Registry, authoring = true) {
       roles: createContentMembershipRoles(),
     },
   ];
-  registry.install({
+  return {
     blocks,
     blockProperties: foundationBlockProperties(),
     annotations: [
@@ -136,7 +140,7 @@ export function installFoundation(registry: Registry, authoring = true) {
       { key: types.red, label: 'Red', includeStart: false, includeEnd: false },
       { key: types.blue, label: 'Blue', includeStart: false, includeEnd: false },
     ],
-  });
+  };
 }
 export const refs = Object.freeze({
   workspace: Object.freeze({ owner: 'workspace', id: 'root' }),

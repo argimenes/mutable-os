@@ -19,6 +19,7 @@
     <d:source role="window and Cabinet tree" href="../../../chrysalis-i/mutable/providers/flint-window.mts"/>
     <d:source role="document participation and tabs" href="../../../chrysalis-i/mutable/providers/flint-tabs.mts"/>
     <d:source role="split layout" href="../../../chrysalis-i/mutable/providers/flint-panes.mts"/>
+    <d:source role="Stage A controls" href="../../../verification/gloss-mode-local-references-i/presentation.stx#FlintStageA"/>
     <d:source role="Ink authoring" href="../../../chrysalis-i/mutable/providers/flint-ink-authoring.mts"/>
     <d:source role="mounted Edition and contextual source" href="../../../chrysalis-i/extensions/edition.mts"/>
     <d:source role="Text context and Entity link admission" href="../../../chrysalis-i/mutable/providers/flint-context-menu.mts"/>
@@ -55,6 +56,9 @@
           <d:Button label="Duplicate source Block" operation="duplicateBlock"/>
           <d:StatusRegion live="polite" stx:bind-text="binding.status"/>
         </d:Disclosure>
+        <d:Disclosure label="Gloss" d:refresh="capture word or directed selection before focus, temporary preview until withdrawal"/>
+        <d:Disclosure label="Inspect Gloss" d:refresh="intersecting use identities, shared editor and explicit detach or delete"/>
+        <d:Disclosure label="Unattached Glosses" d:refresh="complete admitted membership on explicit demand"/>
         <d:Disclosure label="Ink authoring" d:refresh="explicit open or authoring action">
           <d:StatusRegion stx:bind-text="ink.status"/>
           <d:Select label="Ink Block" stx:bind-items="ink.blocks" stx:bind-value="ink.target"/>

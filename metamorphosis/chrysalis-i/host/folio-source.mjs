@@ -2,6 +2,7 @@
  * The browser supplies the Document binding and resource ID, never an asset path.
  * Glossary. [Cabinet](../../ontology/glossary.md#concept-cabinet) owns the files.
  * [Leaf](../../ontology/glossary.md#term-folio-leaf) identifies a reading surface. */
+import { mediaServices } from '../media/convert.mjs';
 import path from 'node:path';
 import { requireVerifiedBinding } from './cabinet-adoption.mjs';
 import { parseFile } from '../application/profile.mts';
@@ -20,7 +21,9 @@ export async function readFolioSource(root, request, current) {
   if (!stored) throw Error('Publication unavailable');
   let tree, publication;
   try {
-    tree = wireTree(parseFile(stored.bytes,'document',{rejectSignedZero:true}));
+    const file = parseFile(stored.bytes,'document',{rejectSignedZero:true});
+    const extended = file.relations.some(e=>e.kind==='owned' && e.role!=='core/content@1');
+    tree = wireTree(file, extended ? mediaServices().registry : undefined);
     publication = readFolioComposition(tree);
   } catch {
     throw Error('Not a supported Folio Document. Use Import PDF for local PDFs.');

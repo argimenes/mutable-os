@@ -1,5 +1,17 @@
 # Folio C · caller journeys
 
+## Stage A · [Supplementary admission](../../../verification/gloss-mode-local-references-i/stage-a.smp#NativeRepresentation)
+
+~~~algorithmica
+on stored or live publication admission
+  prove registered paired supplementary membership and required values before exclusion
+  keep the sole principal Spread and original reconstruction child order
+  reject undeclared ownership, wrong receivers and supplementary frame targets
+  retain validated independent members for native Save, outside principal layout
+~~~
+
+[Stored and lease adapters](../../../chrysalis-i/extensions/folio-profile.mjs) share the composition reader. Spatial authoring of these members remains held.
+
 **[Spatial Scry I](../../../verification/folio-c-native-spatial-semantics/spatial-scry-i.smp) approves direct A1–A4, IMP-I-026. The [II commission](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii.smp#Construct-Spatial-Scry-II) authorises adjustment and review under IMP-I-028. Later approvals cover A1–A4, B1–B3 and [IMP-I-033 C1–C2](#imp-i-033--c1-and-c2) within their respective scopes. Earlier baseline descriptions remain historical.** [Decision ledger](../../../verification/folio-c-native-spatial-semantics/README.md) · [Candidate Semantica](native-spatial.proposal.xml) · [Canonical presentation](presentation.stx) · [Historical caller](../../../verification/folio-c-native-spatial-semantics/history.alg.md). The amended proposal uses the accepted tree `963bc6a6c3ebd7c6bf0f43474ba6cd55077d8762`. Current boundary below describes the baseline. No changes to F1 extraction or F2 break policy.
 
 [Accepted direct timeline and source correspondence](../../../verification/folio-c-native-spatial-semantics/spatial-scry-review.md) cover I. [II caller timeline and costs](../../../verification/folio-c-native-spatial-semantics/spatial-scry-ii-review.md) trace the adjusted passage, current Find and exact-set admission from published integration 712604b4.

@@ -6,6 +6,7 @@
  * [Occurrence](../../../ontology/glossary.md#term-occurrence) — independent mounted edition.
  * [Workspace](../../../ontology/glossary.md#term-workspace-layout) — authoritative route references across providers.
  */
+import { mountFlintGloss } from './flint-gloss.mts';
 import { sourceKind } from './source-navigation.mts';
 import type { ParticipantResources } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
@@ -169,6 +170,7 @@ export function flintDefinition(
         bindingStatus);
       toolbar.append(bindingControls);
       mountFlintInkAuthoring(toolbar, tabs, ctx.signal);
+      mountFlintGloss(toolbar, tabs, ctx.signal);
       if (presentBindingPanel) {
         const panel = toolbar.ownerDocument.createElement('details');
         const label = toolbar.ownerDocument.createElement('summary');

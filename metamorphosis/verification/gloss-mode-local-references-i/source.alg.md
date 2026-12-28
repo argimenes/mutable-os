@@ -35,7 +35,11 @@ on ordinary native replace(block, [lo, hi), inserted)
   let n = scalar count of inserted
   for each affected Gloss part under native rebasing
     existing point -> follow admitted affinity, including inside cut
-    insertion or partial overlap or suffix -> native inclusion and translation
+    pure insertion at p into [s,e)
+      p <= s -> [s+n,e+n)
+      s < p < e -> [s,e+n)
+      p >= e -> [s,e)
+    partial overlap or suffix -> native rebasing and translation
     positive extent fully consumed with n > 0 -> cover [lo, lo+n), same header and part
     positive extent fully consumed with n = 0 -> remove that part
   per affected use retire header only when no part survives
@@ -61,7 +65,9 @@ operation planSourceRetirement(owner, selected, intent)
   prove current ownership, expand only actual retiring descendants, children first
   check surviving role counts, references, placements and protected types
   if required principal composition fails
-    use only an already admitted coherent consequence covered by the intent
+    sole required core/text@1 under Document content -> stage fresh empty sibling at zero
+      new ID, no inherited marks, inverse restores old Block and removes successor
+    otherwise use only an already admitted coherent consequence covered by the intent
     else return exact failed cardinality for narrow disposition, no implicit replacement
   hits := union native query(block) for each retiring Text Block, including points
   distinguish explicit structural retirement obligations from scalar editing rules
@@ -99,6 +105,11 @@ operation commitSourceRetirement(plan)
 
 purpose Charge authority to actual effects in both source and target retirement.
 operation checkRetirementAuthority(plan, grants)
+  Stage A joint commands -> structure on issuing root, edit on root and actual changes
+    first use -> new member and captured source
+    target -> selected member, incident members and every source losing bindings
+    source -> retired subtree, changed parents and any required fresh successor
+  derive under writer guard, finish with current lease and command revalidation
   derive actual mutations from detached before and after images under guard
   for each changed record, parent, role membership, header, binding and source
     require its applicable mutation grants including actual structural and root obligations

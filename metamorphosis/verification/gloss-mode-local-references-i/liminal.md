@@ -1,5 +1,7 @@
 # Document ownership and source associations · Human Approval II direction
 
+**[Stage A](stage-a.smp#NativeRepresentation)** adopts the exact L2 key spellings and paired endpoints below for this carrier. Fresh [host composition](../../chrysalis-i/extensions/supplementary.mts) installs the stock batch and both pairs once. Missing required providers withhold writable admission until restored. [Stored and live Folio](../../chrysalis-i/extensions/folio-profile.mjs) share frame exclusion. Broader composition proposals remain design evidence.
+
 [Approval I](approval-i.smp#L19-L36) settles the Gloss as an independently identifiable Block-subgraph of its source Document. Ownership can originate at a Document or a Page. The earlier [N4](https://github.com/argimenes/mutable-os/blob/4c89650d8a805d80510dc9502384860f84ae17c4/metamorphosis/verification/gloss-mode-local-references-i/contracts.md#n4--which-effects-can-one-writer-admit) correctly identified a writer gap but left that ownership principle open and missed its strongest precedent. [Approval II](approval-ii.smp#ExtensionBoundaryAndA) approves L2–L4 in principle. A minimal one-root representation leaves richer subgraphs open. Exact keys, factory, schema, grants and costs remain subject to review.
 
 ## L1 · Same ownership relationship, different origin

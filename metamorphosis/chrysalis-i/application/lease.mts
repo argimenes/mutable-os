@@ -10,6 +10,7 @@
  * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
  * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
  */
+import { bindJointLease } from '../core/supplementary.ts';
 import type { BlockPropertyCommand, Editor, Ref, Receipt, ReplacementAnnotationCommand, SegmentHit, SegmentQuery, SemanticCommand } from '../sdk.ts';
 import type { ResidentDocument } from './document.mts';
 import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
@@ -360,7 +361,11 @@ export function createResidentLease(
       assemble: (plan, revision, origin, revalidate) => {
         /** An assembly with a text truncation consumes edit authority as well as the structural
          * grant. Recheck both immediately before installation. */
+        const edits = bindJointLease(plan,resident.epoch);
         function requireCurrentAssemblyGrants() {
+          // Structural authority belongs to the root. Charge additional edit
+          // grants only to records changed by this particular native closure.
+          if (edits) admitSemanticParticipants()([...edits]);
           if (
             plan.truncate &&
             !createLeaseCommandContext({ owner: root.owner, id: plan.truncate.block }).permits(

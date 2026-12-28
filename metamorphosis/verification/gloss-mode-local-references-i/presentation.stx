@@ -4,8 +4,10 @@
      ../../ontology/glossary.md#term-text-gap counts preceding Block-local Unicode scalars.
      ../../ontology/glossary.md#term-segment identifies one extent within an association. -->
 <d:composition xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:gloss"
- id="GlossEngagement" status="Human Approval II direction, exact controls proposed" lifetime="one invoking occurrence and its source grant">
+ id="GlossEngagement" status="Stage A compact controls under review, other surfaces held" lifetime="one invoking occurrence and its source grant">
  <stx:declarations>
+  <d:source role="Stage A" href="stage-a.smp#AuthorialInteraction"/>
+  <d:source role="mounted controls" href="../../chrysalis-i/mutable/providers/flint-gloss.mts"/>
   <d:source role="Human Approval II" href="approval-ii.smp#DeliberateDeletionAndRelations"/>
   <d:source role="approved outcomes and review corrections" href="approval-i.smp#Approved-Gloss-Semantics"/>
   <d:source role="agency and deliberate source deletion" href="source.alg.md"/>
@@ -66,15 +68,22 @@
   <d:mark paint="use existing run sweep" inspect="all applicable Glosses, separate from Entity choices" navigation="choose use then part then real page piece"/>
   <d:action label="Local References" effect="open same scoped inventory outside fixed paper" constraint="do not reflow authored frames or repurpose Entity References"/>
  </d:sourceView>
- <d:quickInput id="draft" anchor="below active passage or beside it within available bounds, otherwise beside invoking card or Register row"
+ <d:sourceView id="FlintStageA">
+  <d:mark paint="thin ochre underline in shared SVG lane" inspect="Inspect Gloss lists every intersecting use by authored ID"/>
+  <d:action label="Gloss" effect="capture directed selection or current word, preview and focus draft"/>
+  <d:action label="Detach this use" effect="confirm all parts of this use only"/>
+  <d:action label="Delete Gloss" effect="review exact uses, incident links and surviving peers, focus Cancel before explicit confirmation"/>
+  <d:action label="Unattached Glosses" effect="list local definitions with zero uses and open the same editor"/>
+ </d:sourceView>
+ <d:quickInput id="draft" anchor="Stage A popover opposite the invoking selection, upper right for unattached access"
   label="Gloss" focus="multiline textbox immediately" tabOrder="textbox, optional text interpretation, Commit, Cancel, existing-use actions"
   preview="existing temporary range decoration until acceptance, withdrawal or cancellation" initial="empty or unmodified current wording">
   <d:choices label="Gloss types" source="starter, local and permitted formal shortcuts, original spelling, arbitrary new labels allowed" initial="no deliberate selection"
-   keyboard="Up or Down moves active choice without blurring input" pointer="explicit pick keeps editor focus" unavailable="continue typing"/>
+   keyboard="Up or Down in a single line moves active choice without blur, Enter accepts it, further typing clears selection" pointer="explicit pick keeps editor focus" unavailable="continue typing"/>
   <d:choices label="Reuse existing Gloss" gate="eligible source, explicit existing local identity regardless of type or absence of label" distinguish="type suggestion creates no attachment"
    confirmation="show shared wording and all uses, add one use only, never discard draft silently"/>
   <d:choice label="Read as" options="Plain text, Type and wording" gate="nonempty prefix before a colon"
-   initial="stored interpretation when editing, otherwise suggest typed only for an adjacent single word prefix"
+   initial="stored interpretation while the prefix survives, otherwise Plain text until chosen"
    appearance="compact inline choice with visible current reading" effect="reversible before and after commit, preserve wording including line breaks"/>
   <d:status when="editing reused Gloss" live="polite" label="Editing this Gloss changes every use in this Document" detail="show actual use count, no automatic duplication"/>
   <d:action label="Commit" key="Enter" effect="accept deliberate candidate first or submit raw, Shift-Enter inserts newline"/>
