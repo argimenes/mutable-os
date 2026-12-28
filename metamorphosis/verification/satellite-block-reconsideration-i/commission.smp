@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SatelliteBlock-Ontological-Reconsideration-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="ontological-reconsideration-and-preconstruction-investigation"
+ date="2026-12-28">
+
+ <!-- SatelliteBlock is an approved semantic ancestor, not a granted Core
+      registration or a proposed runtime inheritance mechanism. Reconcile with
+      ontology/glossary.md and preserve the provenance of the Gloss experiment. -->
+
+ <semanticate:authority><![CDATA[
+Human Architect, during review of Gloss Recovery I Stage A:
+
+The Architect questions whether Glosses have been overcomplicated as entities, and proposes native Text Block regions/content inside a GlossBlock (a container, not an extension of the Standoff Editor Block), linked from source ranges or points through Standoff Properties, with an optional author-defined Gloss Type and the ability to relate Blocks.
+
+On reconsidering the representation:
+"An extension-registered `GlossBlock` typology with an optional Gloss Type": "I prefer this option as it gives us the most flexibility down the road with respect to styling and gloss-specific behaviours or constraints. And a GlossBlock in this scenario is really just a container, not an extension of the standoff editor block or anything tricky." The Architect also raised the possibility of Gloss being a Note subtype or sharing Note semantics with other specialisations.
+
+The Five Whats exercise distinguished intellectual purpose, composition and presentation. The author distinguished left/right margin Blocks intended to be seen in direct relation to inline text from independently situated content, and rejected liminality as a sufficient term for a detached space. After discussing SatelliteBlock, ParatextBlock and CommentBlock, the Architect judged SatelliteBlock the most accurate and self-explanatory.
+
+Final authority:
+"Agreed! Let's capture this revised ontology in Algorithmica and prepare a Semantication for Astra to investigate it against the pre-Stage A baseline, including the rollback option, before we commission construction. Let's go forward with SatelliteBlock as the abstract ancestor type (as it were) and include GlossBlocks under that heading with the other NoteBlock types."
+
+Approve SatelliteBlock as the abstract semantic ancestor of GlossBlock and the other NoteBlock types. Approve GlossBlock as an extension-registered native container with ordinary child Blocks and an optional author-defined Gloss Type. Preserve the separation of content, source association, intellectual relationships, composition, orientation and presentation. Investigate the minimum expression of this revised ontology against the clean pre-Stage A baseline. The precise runtime representation, NoteBlock intermediate hierarchy, ownership declaration, reference carrier, orientation fields and protected writer mechanics remain open to evidence. Do not infer a requirement for a runtime superclass, new Foundation typology, satellite-specific Core layer, Note platform, new public APIs or general inheritance framework.
+
+Subsequent Architect instructions, integrated into this commission:
+"OK, well fold this investigation of the existing contract into all of the other things we've just been discussing concerning Glosses, SatelliteBlocks, NoteBlock types, etc."
+"Don't forget we also want to rollback the implementation work on Glosses so we start from an appropriate baseline."
+
+The Architect also identified the existing concept of non-inline Cells and asked whether a special label renderer is necessary. Investigate this against the historical out-of-stream marker precedent and existing Text Layers contract, NOT a presumed requirement to implement a new renderer. Note orientation and presentation of anchor labels are distinct dimensions; investigate whether an orientation preference suffices instead of separate header/footer/left/right typologies. Exact orientation vocabulary, owning property, label presentation policy, and reuse path remain open, not silently adopted.
+
+Stage A passed its scoped executable experiment but has NOT received Human Approval III. Its carrier and architecture are reopened, not its observed evidence. Human Approval I/II's authorial outcomes and agreed Stage A behavioural decisions stand except where this commission explicitly reconsiders representation. The latest authority strengthens the previous rollback-option mandate: remove Stage A implementation from the active design/construction lineage by a non-destructive clean restart at the verified pre-Stage A semantic baseline, preserving the original experimental branch and its evidence. Establish that clean starting point for the investigation, rather than merely recommending it. Do not perform inverse edits in the experimental code, reset shared refs, revert accepted work, discard authorial data or rewrite history. No new implementation, runtime qualification, consolidation, destructive rollback, migration or feature admission is authorised. Separate construction authority is still required. This amendment supersedes any contrary wording in the earlier commission; if already received, treat it as a revision of the same mandate, not a second commission.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted-at-review" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-at-review" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="clean-pre-stage-a-design" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="stage-a-commission-and-initial-tests" revision="7167ff5c7870a997306502047f0272a5665f2093"/>
+ <semanticate:baseline role="stage-a-experimental-executable" revision="db46656a96ee091d6b0fc68a513dc21412c1956e"/>
+ <semanticate:baseline role="experimental-qualification" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2"/>
+ <semanticate:baseline role="held-review-head" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+
+ <semanticate:artifact role="approval-i-authority" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07" path="metamorphosis/verification/gloss-mode-local-references-i/approval-i.smp"/>
+ <semanticate:artifact role="approval-ii-authority" revision="dc2781a70eff1a910420df2c8d5e9d5012642390" path="metamorphosis/verification/gloss-mode-local-references-i/approval-ii.smp"/>
+ <semanticate:artifact role="approval-ii-return" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/approval-ii-return.smp"/>
+ <semanticate:artifact role="pre-stage-a-design" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+ <semanticate:artifact role="preserved-authorial-agency" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/source.alg.md"/>
+ <semanticate:artifact role="preserved-reactive-semantics" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/domains.alg.md"/>
+ <semanticate:artifact role="pre-stage-a-ownership-proposal" revision="38724bf4784b6acea6800f08088f036a1ef9dba0" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+ <semanticate:artifact role="prior-construction-authority" revision="7167ff5c7870a997306502047f0272a5665f2093" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a.smp"/>
+ <semanticate:artifact role="stage-a-experiment-report" revision="31def7f4835ad87dfb11745f1da3a5b5da5e13e2" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a.md"/>
+ <semanticate:artifact role="stage-a-experiment-return" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0" path="metamorphosis/verification/gloss-mode-local-references-i/stage-a-return.smp"/>
+ <semanticate:artifact role="experimental-core-contrast" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/chrysalis-i/core/supplementary.ts"/>
+ <semanticate:artifact role="experimental-gloss-carrier" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/chrysalis-i/extensions/gloss.mts"/>
+ <semanticate:artifact role="experimental-composition-contrast" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/chrysalis-i/extensions/supplementary.mts"/>
+ <semanticate:artifact role="experimental-retirement-contrast" revision="db46656a96ee091d6b0fc68a513dc21412c1956e" path="metamorphosis/chrysalis-i/extensions/ink-repertoire-commands.mts"/>
+ <semanticate:artifact role="ontology" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/ontology/glossary.md"/>
+ <semanticate:artifact role="constitution" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/constitution/principles.md"/>
+ <semanticate:artifact role="historical-note-and-space-design" revision="f2700039c2488bc857170316647d97ec886b97ee" path="docs/development/LIMINAL_SPACES_INVESTIGATION.md"/>
+ <semanticate:artifact role="historical-qualification" revision="f2700039c2488bc857170316647d97ec886b97ee" path="docs/development/LIMINAL_SPACES_REFINEMENT_AND_QUALIFICATION_REPORT.md"/>
+ <semanticate:artifact role="marginality-boundary" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/semanticon/blocks/typology-and-composition/marginality.md"/>
+ <semanticate:artifact role="native-registration" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/sdk/registration.ts"/>
+ <semanticate:artifact role="native-block-properties" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/sdk/block-properties.ts"/>
+ <semanticate:artifact role="native-records-and-assembly" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/sdk/records.ts"/>
+ <semanticate:artifact role="native-wire" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/application/wire.mts"/>
+ <semanticate:artifact role="accepted-root-registration" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/foundation.ts"/>
+ <semanticate:artifact role="accepted-ink-note-registration" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/ink-repertoire.mts"/>
+ <semanticate:artifact role="accepted-retirement" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/ink-repertoire-commands.mts"/>
+ <semanticate:artifact role="accepted-core-graph" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/graph.ts"/>
+ <semanticate:artifact role="accepted-owner-writer" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/document.ts"/>
+ <semanticate:artifact role="accepted-standoff" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/core/standoff.ts"/>
+ <semanticate:artifact role="accepted-lease" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/application/lease.mts"/>
+ <semanticate:artifact role="accepted-folio-profile" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/chrysalis-i/extensions/folio-profile.mjs"/>
+ <semanticate:artifact role="historical-out-of-stream-cell-precedent" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/verification/cell-semantics-i/review.md"/>
+ <semanticate:artifact role="historical-note-inline-marker" revision="f2700039c2488bc857170316647d97ec886b97ee" path="src/features/liminal/markers.tsx"/>
+ <semanticate:artifact role="historical-provisional-cell-projection" revision="f2700039c2488bc857170316647d97ec886b97ee" path="src/features/autocomplete/provisional-cells.ts"/>
+ <semanticate:artifact role="native-inline-atom-distinction" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/verification/emergence-ia/serialization.md"/>
+ <semanticate:artifact role="to-be-deferred-text-layers-and-managed-ranges-contract" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/specifications/chrysalis-i/text-layers.md"/>
+ <semanticate:artifact role="deferred-work" revision="f2700039c2488bc857170316647d97ec886b97ee" path="metamorphosis/semantica/deferred.md"/>
+
+ <semanticate:mandate id="Ontology" title="SatelliteBlock as semantic ancestor; do not invent runtime ontology"><![CDATA[
+Express the Architect's decision using existing concepts before proposing additional software mechanisms. Reconcile with Block, Container, Document, owner-qualified identity, structural parentage, Placement, Occurrence, Projection, Role, Capability, Block Property, Standoff Property and Segment. Distinguish authored identity from its appearance. Be especially careful that Document-local ownership scope and a named structural parent inside that Document are not identical concepts.
+
+~~~algorithmica
+concept SatelliteBlock specialises Block
+  status
+    abstract semantic ancestor of independently authored satellite typologies
+    not an instruction to instantiate an abstract Block or introduce class inheritance
+  purpose
+    independently composed content associated with a principal composition
+    without requiring membership in its principal reading sequence
+  composition
+    native authored Block-subgraph
+    for NoteBlock and GlossBlock, container of ordinary native child Blocks
+    no parallel text engine, persistence, note repository or identity scheme
+  identity
+    native Block identity in its owning Document
+    distinct from source annotation, source part, occurrence, orientation or label
+  ownership
+    local to its owning Document
+    structural membership may involve an admitted internal container or Page
+    source text and its annotations are NOT owners of the satellite
+  source associations
+    optional Standoff references from admitted range or intentional point
+    zero, one or many uses are meaningful
+    associations need not be coextensive and do not copy content
+  lifetime
+    independent of every source association
+    source loss or detachment never alone retires the satellite
+  presentation
+    independent presentation space outside principal reading sequence by default
+    no requirement for simultaneous visibility or contextual adjacency with source
+    optional projected occurrence in another location or form, including margin or inline reveal
+  authored purpose
+    open to comment, gloss, note, illustration, table, evidence, interactive content
+    no requirement for prose, commentary, classification or a truth claim
+  excludes
+    separate Document/file by virtue of being a satellite
+    annotation, metadata-only intellectual entity, popup, mandatory ontology
+    hard-coded Core/Foundation concept or type identifier
+    new ownership relation in the ontology
+
+concept GlossBlock specialises SatelliteBlock
+  status
+    extension-registered concrete Block typology
+    container, not an extension of the Standoff Editor Block
+  purpose
+    author's conceptual observation, question, interpretation, classification or thought
+  content
+    ordinary authored native child Blocks; first experience may use ordinary Text Block content
+  properties
+    glossType : optional authored string
+    untyped Gloss remains recognisable by its concrete GlossBlock typology
+  capabilities
+    extension-specific presentation, vocabulary suggestions and authored behaviours
+    native Note-like association, editing and independent lifetime where compatible
+    authored local intellectual relationships, no mandatory formal argument ontology
+
+concept NoteBlock specialises SatelliteBlock
+  purpose
+    independently authored supplementary note content
+  content
+    ordinary authored native child Blocks
+  presentation preference
+    optional orientation nominated by the author
+    north, south, east, west are examples; exact representation remains a design decision
+    not physical containment, source address, identity or enforced pixel position
+  specialisations
+    other Note typologies may participate according to their authored meaning
+    investigate whether GlossBlock also specialises NoteBlock semantically
+      or shares the Note capability set as a sibling under SatelliteBlock
+    no new inheritance mechanism follows from either choice
+
+concept SatelliteSpace
+  meaning
+    a region or occurrence grouping presenting one or more satellite constituents
+  distinguish
+    ephemeral/projection-only presentation region
+    authored structural space/container with deliberate membership, where needed
+  orientation
+    default presentation preference relative to principal host
+    no implied movement of authorship or persistent ownership
+  no universal requirement
+    that each SatelliteBlock is hosted in a stored SpaceBlock
+    or that a new SatelliteSpaceBlock typology is needed
+~~~
+
+Apply the Five Whats (what it is, what it does, what determines it, what it depends on, what it isn't) to SatelliteBlock, concrete GlossBlock and other Note types, Satellite Space, inline presentation and marginal presentation. Preserve the already agreed distinction between abstract concept and concrete extension-defined typology. Compare two possible semantic arrangements (Gloss as Note subtype or shared Note-like capabilities under SatelliteBlock) without assuming language inheritance or a new subtype service; choose only with explicit evidence, then present recommendation. The Architect has not required a new concrete base NoteBlock implementation, automatic redefinition of existing Notes, a required registration key for SatelliteBlock, or a new persisted orientation schema for all satellites.
+
+Do not reintroduce "Articulation", "Gloss Definition", "Gloss Relationship" or "Supplementary Family" as required Core concepts. A native Block already supplies identity and ordinary content. Paratext is a useful scholarly description and Comment a possible purpose, not mandatory new typologies. Historical Liminal Spaces are precedents, not authority to rename or migrate existing features, files, roles or terms.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="MeaningCompositionPresentation" title="Re-express Glosses, inline notes and Liminal Notes with existing native constituents"><![CDATA[
+The previous Five Whats revealed distinct dimensions rather than three mutually exclusive entity models. Demonstrate them using the pre-Stage A ontology; do not commission the construction of all presentation modes.
+
+~~~algorithmica
+distinguish dimensions
+  intellectual purpose
+    Gloss, bibliographical note, explanation, evidence, other authorial purposes
+  authored membership
+    principal sequence or independently owned satellite constituent
+    admitted Document/Page-local space membership where deliberately authored
+  source association
+    separately identified Standoff Property and Segment(s)
+    local target Block identity
+  presentation/occurrence
+    independently presented satellite space
+    reveal from inline source when invoked
+    marginal occurrence contextually adjacent to a particular passage
+    other eligible occurrence or local graph/Structure/Register projection
+
+witness Gloss in multiple forms
+  G := one GlossBlock with native child text and optional glossType
+  source A and source B independently reference G
+  present G through an inline activation or satellite space
+  optionally project same G beside source passage when Gloss Mode is enabled
+  same G, content and source associations throughout
+  no duplication, authorial move or second authoritative text store due to presentation
+  editing a permitted occurrence reaches the same native content within one Open
+
+witness distinguish margin from satellite
+  margin Block or occurrence intended to be seen contextually beside inline text
+  satellite default presentation need not be visible or adjacent to source
+  West-oriented satellite space != left margin
+  being outside principal sequence alone does NOT establish satellite meaning
+  a marginal projection of a satellite does NOT change its typology or ownership
+  preserve existing marginal Blocks and relationship semantics
+
+witness independent Note content
+  N := native Note container with ordinary child Blocks
+  zero-width or range references may be authored according to admitted type policy
+  inline activation reveals N without inserting a source scalar or making N ephemeral
+  a Note can participate in an actual authored Liminal Space inherited from historical design
+  a footnote's number belongs to its point label/domain, not Note identity
+  no necessary migration or loss of unanchored content
+
+on orientation or view change
+  if authored default preference deliberately changed -> ordinary native authored effect
+  else temporary layout/reveal choice -> occurrence state, no authored mutation
+  constrained presentation may adapt without rewriting authored preference
+  positioning does not entail transfer of ownership or source attachment
+
+on detach
+  detach source use -> retire identified association only
+  dismiss or detach presentation -> withdraw or relocate occurrence only
+  move authored constituent -> distinct explicit authorised structural action
+  never infer one of these three acts from another
+~~~
+
+Confirm historical distinction: Liminal Spaces could be Document- or Page-owned named slots and contained ordinary Notes; accepted Chrysalis code has Page edge-note registrations and point-only Note annotation support, not necessarily every historical capability. Establish exact contemporary correspondence. Do not conflate existing edge-note container with individual Note identity, or declare the old ownership mechanism universally adequate before inspecting its constraints.
+
+The type and placement of a Note need not be inferred from compass orientation, annotation label or present renderer. An authored north/south/east/west preference is illustrative and may be a property of a specific Note or of a containing authored space, depending on the case. Return the smallest coherent alternatives for which owner carries it; do not silently impose it on every Gloss or on existing Notes. Reactive labels and event registration remain the already approved but separately gated ZWA/domain semantics, not a precondition for this reconsideration. Investigate whether header, footer, left and right are merely placements (north/south/west/east) of the same NoteBlock typology, or whether a particular Note type has a genuine difference in authored meaning or behaviour independent of orientation. Do not create four concrete typologies solely to obtain placement or styling. A SatelliteBlock need not have any orientation. Clarify the relation of optional Note preference, authored Space default and occurrence layout; propose precedence only if needed and disclose it. The anchor label policy is orthogonal to orientation and normally concerns the identified source use or its point/domain, not the Note's content or type. Whether the baseline already represents it that way is a question of evidence.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="NativeCarrier" title="Use native Block content and optional Block Property; resolve no schema by analogy alone"><![CDATA[
+Compare the accepted baseline's Text Blocks, native container/child composition, whole-Block Properties and extension registration with the experimental scalar articulation carrier. The approved GlossBlock root is a native container, not a typology inheriting a special editor. Explore the smallest valid ordinary child composition that enables native editing and preserves richer future content. A first one-Text-Block specimen is not a restriction that future Glosses contain exactly one Text Block or only text.
+
+~~~algorithmica
+candidate nativeGlossImage
+  Document D owns GlossBlock G via a valid native owned membership
+  G owns ordinary Text Block T using existing composition
+  T.text := native authored content
+  G.glossType := absent or explicitly authored string
+  source uses target G (container identity), not T's mutable body or a displayed row
+  maintain root identity across ordinary edits, child growth and association changes
+  no specialised articulation store, raw text duplicate or extra file
+
+on authorSuppliedType
+  omission -> valid untyped GlossBlock
+  explicitly chosen nonempty author label -> retain exact authored spelling
+  suggestions/formal shortcuts -> optional ordinary authored string values
+  do not register each author-proposed label as a Block or annotation software typology
+  do not bind an ontology or normalise meaning solely because text matches a suggestion
+
+on compact input "atelier: workshop"
+  if author deliberately chooses Type and wording
+    set optional glossType to authored prefix
+    put authored body in ordinary native Text Block
+  if author chooses plain text or no deliberate typed interpretation
+    keep literal wording as native Text Block content, no inferred glossType
+  preserve exact authored content, Unicode and deliberate choice
+  interaction delimiter is not an independent stored Articulation concept
+  no implicit suggestion acceptance
+  specify any intentional delimiter/whitespace treatment for review; no hidden normalisation
+~~~
+
+Investigate existing optional whole-Block property descriptors, entity scope (meaning Block-local here, NOT Cabinet Entity), validation, edit history and omission versus null. Prefer existing editable property machinery to new schema/settings machinery. Exact descriptor key, absence encoding, eligibility, empty-string handling, alias treatment and compact control details are candidate choices, not adopted defaults. Show plain-vs-typed roundtrip without needing a raw-plus-interpretation schema; if an additional piece of metadata genuinely proves necessary, identify why with a counterexample and do not reintroduce old carrier by renaming it.
+
+Show one Gloss, one untyped Gloss, one ordinary Note, and one non-commentary hypothetical satellite container on paper. Reuse whatever native capacity actually exists. Give concrete record/role examples, which declarations belong to the extension, which Core services are already sufficient, and measured-in-records or illustrative marginal cost (not runtime data). Compare with prior experimental 795-byte definition, 472/470-byte uses and 838-byte relation, clearly separate actual historical measurements from any new estimate. A native Text Block child may add records and bytes; do not claim the simpler ontology is automatically cheaper in storage.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="AnchorLabelPresentation" title="Investigate existing non-canonical Cells, point markers and deferred Text Layers before proposing label machinery"><![CDATA[
+Answer the Architect's question about non-inline Cells and the necessity of a special label renderer. Reconcile the actual pre-Stage A baseline with the named historical implementations and deferred contracts; the investigation is an extension of the Five Whats, not a commission to construct CI-F30.
+
+Pinned starting evidence (verify locators and status on the clean baseline):
+- Cell Semantics I review records the historical Speedy out-of-stream SPAN at an indexed position for a zero-point annotation. The approved logical Cell abstracts a character occurrence; Chrysalis projects scalar occurrences. Historical out-of-stream visual items and canonical logical Cells are not interchangeable simply because earlier code called both Cells.
+- Legacy src/features/liminal/markers.tsx (NoteMarkers) uses retainInlineMarkers, flowCellAt, presented indices, point identity and contentEditable=false action buttons; its label combines a prefix and an ordinal, with accessibility and activation. This is a reusable precedent for an inline-presented yet out-of-source-stream mark. It is not proof that this machinery is installed, lawful or exposed in current Chrysalis.
+- Legacy src/features/autocomplete/provisional-cells.ts (ProvisionalCells) separates synthetic displayed brackets/draft content from source coordinates. Distinguish this precedent from canonical authored non-text inline atoms (see Emergence IA serialization); the latter may occupy a canonical Cell and project a replacement character, so they are not interchangeable with a generated point label.
+- Chrysalis I text-layers.md is TO-BE, contract-for-review; CI-F30 is contract now, implementation deferred (Managed Text Ranges/Text Layers). It already describes a note label changing from 9 to 10 while retaining range identity, a zero-width Standoff Segment marker at a scalar gap, presentation-only contributions, source versus contribution offsets, occurrence-scoped leases, generations, layout and copy/find/export/save policy. Verify its exact status and correspondence; do not describe a deferred specification as an installed service.
+- Preserve approved Human Approval II domain Algorithmica including absent/authored/reactive labels, individual and domain observation, evaluation admissibility/dirty generations, non-starvation and publication rules. Reconcile the old and new semantic models rather than re-deciding them.
+
+~~~algorithmica
+concept AnchorLabel
+  significance
+    optional presentation-associated designation of an identified source annotation/use
+    not a NoteBlock, not a Gloss Type, not a relationship predicate, not a source character
+  specification
+    absent
+    authored fixed value
+    reactive value determined by registered evaluator under admitted domain policy
+  resolved value
+    derived observation from eligible current specification and relevant dependencies
+    may be unavailable, pending or empty according to explicit policy
+    not identity, authority or separately authored text
+  presentation
+    occurrence-specific typography, decoration, activation affordance and geometry
+    e.g. plain, superscript, icon or badge; no prescribed renderer or visual form
+    distinguish no label from no annotation; activation may use a different accessible cue
+    an inline-presented mark need not be in the canonical inline text stream
+  association
+    source use / point identity and target Block identity remain independently identified
+    several uses of one Note can have different labels
+    exact label subject and range association eligibility require evidence
+  not equivalent to
+    a canonical authored non-text inline atom that consumes a Cell
+    source content, offset, selection unit or persisted resolved glyph sequence
+    mandatory SatelliteBlock property or orientation code
+
+invariant CanonicalTextIsolation
+  when projection contributes label at gap g
+    canonical source scalar sequence, scalar identities and gaps unchanged
+    no synthetic scalar, placeholder character or extra source-addressable Cell
+    underlying previously zero-width Segment remains zero-width
+    source range, selection and editing semantics refer to canonical positions
+    default authored copy, find, index, save and export exclude generated display glyphs
+    explicit authorised copy-as-displayed, if already supported, is distinct
+    authorial label specification and annotation identity may be persisted
+    derived displayed value is not additional document authority
+  when label changes solely through reactive observation
+    update eligible interested live occurrences only
+    layout/reflow may change, including width
+    do not add authored mutation, Undo entry or Document dirtiness
+    do not invalidate unrelated evaluations solely due to unrelated typing
+  when withdrawing a presentation contribution
+    remove only that occurrence's visual contribution
+    preserve underlying authored Segment, use, Block and label specification
+  when author explicitly changes label specification or deletes annotation
+    ordinary independently authorised authored effects and history apply
+
+investigate PointPresentation
+  trace existing native point anchoring, gap/affinity, use identity,
+    visibility, geometry, editing/selection and hit-testing contracts
+  trace any currently installed general presentation/marker registration
+    observed at pre-Stage A baseline
+  distinguish installed Chrysalis capability, historical legacy precedent,
+    accepted semantic obligation, deferred TO-BE contract and actual gap
+  if existing path can meet obligations:
+    recommend reuse and extension-owned appearance
+  else if bounded adapter to existing point/occurrence contract suffices:
+    describe smallest precise missing capability and owner
+  else:
+    identify exact CI-F30 prerequisite and the blocked user outcome
+    recommend staged decision; do not activate all deferred Text Layers
+  do not assume renderer service, new Core/ Foundation types,
+    runtime label registry, new stored label-Cell, DOM ownership or public SDK
+
+witness ReactiveOrdinal
+  domain footnotes contains admitted ZWA uses u9 and other uses
+  insertion of preceding eligible use changes u9 resolved "9" -> "10"
+  retain u9, point and Note identity
+  affected interested occurrences can reflow; canonical source text unchanged
+  obey approved domain generation/relevant dependency publication rules
+  continuous unrelated typing cannot starve eligible publication
+
+witness OrthogonalForms
+  Note N referenced by two distinct point uses in one Document
+  one fixed label and one domain-derived label
+  default placement south; another occurrence available via inline activation
+  switching occurrence or appearance never changes labels' authored specification,
+    domain membership, identity, source text, or N's authored orientation
+  deleting either use leaves N and the other use; deleting the rendered mark alone
+    leaves both associations intact
+~~~
+
+Investigate exact reuse also for range-linked Glosses and unlabeled or optionally labeled inline notes, without assuming every range is to be converted into a ZWA. Multiple marks at a gap, including the initial and terminal gaps, independent simultaneous editor occurrences, visibility withdrawal, movement of anchors through edits, accessible keyboard activation, distinction between selection and label hit targets, pending/unavailable reactive results and label changes of different width are paper discriminators. Use the actual existing ordering and tie-breaking contracts where defined; report gaps rather than inventing policies. Do not introduce a view-global registry or persist a generated ordinal merely to obtain a stable label. Existing approved domain policy governs event registration/publication and membership; any new grouping granularity or order rule is a design question.
+
+Return a compact correspondence matrix with pinned file/line locators: semantic requirement -> legacy precedent -> installed baseline -> deferred contract -> uncovered delta. Specifically answer whether a special label renderer is necessary versus ordinary extension-provided presentation of existing point contributions. If necessary, state exactly what the existing path cannot express, which layer owns the missing capability and why; show a simple source-plus-marker example with canonical versus displayed positions. Do not commission a full Text Layers implementation, a general annotation domain engine or a new presentation platform. Identify if recovering the original narrow Gloss experience can proceed independently of deferred label/domain work.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="ReferenceAndLifetime" title="Use native Standoff and Block relations; preserve Authorial Agency and exact identity"><![CDATA[
+Reconcile the following approved outcomes with practical reference contracts on the clean baseline. Demonstrate existing guarantees and actual gaps; no new concrete public SDK methods follow merely from these names.
+
+~~~algorithmica
+concept SourceAssociation
+  native independently identified Standoff Property
+  admitted header owner and exact target in same owning Document
+  one or more identified range or point Segments subject to applicable type policy
+  target := native satellite root Block identity
+  no ownership, content copy, embedded executable or inferred referent
+
+operation associateExistingSatellite(sourceCapture, targetBlock, explicitIntent)
+  prove local owner, current eligible source, anchor, target and actual authority
+  admit a native independent use under its registered annotation semantics
+  same target may have multiple separately identified uses
+  no automatic duplicate meaning, retargeting based on text or ontology
+  source activation resolves current exact target and permitted occurrence
+
+on complete nonempty replacement of Gloss source
+  use native coverReplacement, preserve use and part IDs
+  do not decide intellectual correctness or infer semantic detachment
+
+on pure insertion at positive Gloss extent boundary
+  start or end boundary -> exclude inserted text
+  strictly inside -> include inserted text
+  preserve native identities and partial rebasing
+
+on pure deletion or explicit association detach
+  retire consumed part(s) or named use
+  if final Gloss part gone -> retire only association
+  preserve separately owned Gloss and all surviving intellectual relationships
+  do not create zero-width marks automatically
+
+on deliberate source Block retirement
+  compute owned scope and actual lost/kept native placements
+  remove affected invalid source references, not independently owned target satellites
+  preserve surviving part and header identity where valid
+  if native composition really requires one remaining Text Block
+    approved narrow consequence -> fresh empty sibling within same reversible effect
+    no placeholder when surviving composition already lawful
+  actual conflicting type/structural policy -> disclose exact rule and seek disposition
+  no generic authorial veto due merely to presence of annotations
+
+on confirmed Delete Gloss
+  policy R still applies: remove selected Gloss subgraph,
+    all targeting uses and incident admitted local relationships
+  preview complete affected identities and consequences, confirm exact effect
+  preserve independent unrelated Blocks and principal source wording
+  single coherent reversible effect; Undo restores exact identities and native state
+  no persistent tombstone, audit record or unresolved endpoint invented by this deletion
+  do not extend R automatically to each Note subtype or other possible satellite
+~~~
+
+Document deletion of independent content is distinct from source loss. General lifetime independence is part of the new semantic ancestor, but concrete target deletion/disposition policies remain type-specific where previously held. Existing linked Note retirement hold is not released by the new ontology. Do not weaken actual referential integrity or impose new intellectual truth constraints.
+
+Conceptual relationships: investigate existing Block reference roles, persistent identity, direction, native storage/authoring, exact endpoint closure and replay. Do not register a software Role for every author-supplied predicate. Current wire relation fields are not automatically an arbitrary predicate carrier. Evaluate the smallest way to carry authored free predicates and independent edge identity using already available native structures; if a relationship Block or descriptor is needed, make it a native extension-level representation rather than a Gloss-shaped Core obligation. Consider generic eligibility for relationships among GlossBlocks and other Note/eligible Blocks as a design candidate; do not assert arbitrary cross-owner references or permission are already approved.
+
+~~~algorithmica
+on authorLocalRelationship between eligible local Glosses (approved scope)
+  allow self-reference and cycles
+  predicate := freely authored value; optional formal shortcuts
+  withhold exact duplicate by default, explicit authorial override permitted
+  distinct relationship IDs remain distinct
+  graph/Structure/Local References project native authored relations
+  no inferred relationship, canonical Cabinet Claim or read/write grant
+
+witness conceptual reuse candidate
+  Gloss G relates to Note N by author's predicate "cites"
+  both independent native container identities remain
+  source loss of G preserves G, N and their relation
+  test expressibility from existing reference mechanisms on paper
+  open questions: cross-typology eligibility and actual predicate/edge editing contract
+~~~
+
+Separate general native capabilities from Gloss-specific authorial policies. The Architect's wish that other Note types benefit from recovered behaviours is a direction for reuse, not approval of universal cycles, target deletion policy, broad graph authority or a general graph platform. No implementation of concept graphs or relationship authoring UI in this investigation.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="ExtensionBoundary" title="Prove extension independence, not merely substitution of Gloss-shaped identifiers"><![CDATA[
+Revisit the original independent review red flag. The experimental core/supplementary.ts binds a single Supplement to each installed vocabulary, with mandatory definition/articulation, relation/endpoints and attachment keys. extension/supplementary.mts similarly composes two fixed member kinds. Parameterisation removed literal Gloss identifiers from Core but encoded the shape of a Gloss family, including mandatory companion roles and endpoint interpretation. The new ontology is intended to eliminate that specialised architecture, not multiply that interface or rename it to SatelliteFamily.
+
+Against the clean baseline, locate exact native capabilities, role declaration checks, immutable registry composition, peer constraints, scope/cardinality, existing Page note slots and principal sequence/placement policy. Distinguish root role extension, native ownership, Doc-local reference identity and non-reading projection. Investigate the narrowest established or minimal generic mechanism for admitting independently installed extension-defined satellites alongside other native constituents. Compare extension-provided paired declarations with a genuinely generic admitted ownership slot/role if appropriate; no choice of concrete registration/key, universal supplementary role or new ontology of ownership is preauthorised.
+
+~~~algorithmica
+invariant ExtensionFirst
+  installed concrete GlossBlock typology, properties, authored behaviour and rendering
+    belong to its extension
+  SatelliteBlock semantic ancestor imposes no literal Core/Foundation type
+  generally useful native machinery reasons about actual Block/role/capability,
+    descriptor validity, reference target and guarded changes
+  no Core obligation for definitions, articulations, endpoint descriptors
+    or a relation family simply because a Note-like block exists
+  no singleton per-registry family assumption
+  no new Foundation dependency or late registry mutation
+
+documentary discriminator TwoIndependentContributions
+  A := extension-defined GlossBlock container, optional Gloss Type
+  B := independent extension-defined Note or hypothetical satellite container
+       with no Gloss Type, no authored relation blocks, ordinary native child content
+  both participate in one Document environment with valid ownership and interpretation
+  explain exact existing declarations/roles used or concrete blocker at clean baseline
+  neither requires A's fields, roles, renderer or provider to define B
+  no Core change merely to add a further valid declaration of that same general kind
+  no Gloss condition to decide whether B may be read or presented
+  wrong receiver or undeclared role remains invalid
+  no demand for real implementation of B or generic event framework
+
+operation projectPrincipalComposition(nativeImage, admittedRegistrations)
+  distinguish actual ownership from principal reading participation
+  validate membership and type interpretation before exclusion from reading/frame sequence
+  keep all valid native authored members for persistence and local identity resolution
+  no blanket filtering of unknown/unregistered data
+  plain Document and stored/live Folio must preserve existing reconstruction/frames
+  absent interpretation -> lossless preservation, candid recovery or restricted operations
+  no hidden data loss, forced migration, duplicated native stores or new persistent index
+~~~
+
+Show where the current registry's frozen bilateral contract creates a real gap (if any). Assess whether the existing host composition and extension registration approach can be used with much less code and without a separate family registry. Do not assume every native Reference is authorable or every role can be attached late. Do not invent arbitrary trusted extension callbacks that bypass owner guard, or force a Foundation abstraction merely to host one extension.
+
+Point out the experimental Folio full-image detached admission cost and the two-path principal projection distinction. Reconcile accepted stored/live behaviour, existing notes, References, Probability, Threads and marginality. Future change should be paid at the narrow actual affected boundary, not every unrelated edit. No speculative universal satellite platform.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="AtomicityAndPermissions" title="Recover only genuinely missing native effects; do not carry over permission regression"><![CDATA[
+Determine what the clean accepted writer can already express and where a minimal guarded joint effect is genuinely missing. Re-evaluate all three previously proposed construction effects against native container/child composition. Reuse the prior semantic outcomes, not the experimental implementation's carrier or plan shapes by default. Return the smallest actual SDK/Core differences, if any, with exact source contracts. Existing note analogues DW-018/DW-008 remain held; no closure of deferred notices.
+
+~~~algorithmica
+required outcomes (semantic, not method signatures)
+  create -> independently owned native container and valid ordinary child content
+            plus first Standoff reference from existing eligible source
+            one installed owner revision and one exact inverse
+  explicit target delete (Gloss R) -> selected owned closure, actual targeting uses
+            and admitted incident authored relationships
+            complete preview, confirmation and single exact inverse
+  explicit source retirement -> chosen owned scope and actual invalid source parts
+            plus lawful required empty replacement where necessary
+            preserve independent target satellites and unrelated edges
+
+operation planAndAdmit(namedIntent)
+  reuse existing native typed composition, Standoff plans, guard, replay and publication
+  derive exact actual changes and required evidence before canonical installation
+  require actual ownership, referential integrity, appropriate grants and valid inverse
+  old/unchanged peers consume necessary permitted validation evidence only
+  check current lifetime, intent, provider and last actual grant
+  refuse stale, denied or incomplete plans intact
+  no mid-effect publication, partial first association, second history step or hidden save
+  install and publish coherently once, Undo/Redo via exact native replay
+  native failure semantics remain as accepted
+
+authority discipline
+  preserve accepted ordinary structural commands and actual grant requirements
+  distinguish structural mutations from semantic/text/descriptor mutations
+  additional applicable edit authority only where actual approved contract requires it
+  no blanket root/source/member edit check merely because a new compound path exists
+  no permission widening, silent bypass or new AI author grant
+
+documentary discriminator OrdinaryRetirement
+  clean-baseline operation deletes unannotated Block under structure grant, edit denied
+  determine actual accepted command path and expected grant result
+  experimental inkDelete routes ordinary deletion via joint source effect;
+    it adds root/retired/parent IDs to an edit-checked participant set
+  assess whether that changes admitted ordinary retirement, with exact code evidence
+  revised proposal MUST retain existing ordinary retirement authority
+    unless a genuinely different actual semantic mutation consumes a separate grant
+  contrast loss of a Document-owned Gloss part with one surviving read-only source
+  deny actual required mutation -> unchanged image, no publication/history
+~~~
+
+Avoid solving the gap with a public arbitrary transaction primitive, per-feature imperative callbacks inside installation, extra permanent audit/history, or a new general purpose event scheduler. The abstract ancestor and independent native container are not enough to prove atomic source/target retirement already implemented. Identify exact current structural veto, seed restriction, confirmed preview closure and relevant history/owner paths, and propose bounded repairs only if necessary.
+
+Keep Authorial Agency, Policy Before Constraint, independent Opens, manual Save, admitted history and Semantic Locality of Invalidation. ZWA reactive generation/continuity correction remains documentary and approved; no construction of a domain engine or changes to accepted invalidation implementation. Ordinary unannotated editing/retirement and source indexing must not acquire extra work or new permission requirements by the mere presence of an installed satellite extension.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Rollback" title="Required non-destructive clean restart before investigation; preserve experiment provenance"><![CDATA[
+The independent review previously verified that main and semantica-chrysalis stayed at f2700039, the held review branch at 9e9411a4, and that Approval II return 38724bf4 precedes a four-commit experimental Stage A sequence. Recheck live refs and actual local dirty/untracked work, ancestry and changed paths before recommending an action. Pin findings. Study the baseline, not the current Stage A code as if it were accepted. The Architect explicitly wants the implementation rolled back for an appropriate starting point. Treat the clean restart as a required step of this commission, not merely an option to analyse. The desired effect is absence of Stage A implementation from the new active lineage, NOT obliteration of the historical experiment or a destructive reset. Use candidate A if its predicates hold; only stop and request a decision if safe clean isolation is impossible or the actual ancestry differs materially. Do this before adding documentary investigation changes.
+
+~~~algorithmica
+investigateBaselineOptions
+  clean semantic baseline := 38724bf4784b6acea6800f08088f036a1ef9dba0
+      all Approval I/II documentary semantic decisions; before Stage A tests/construction
+  pre-implementation commit := 7167ff5c7870a997306502047f0272a5665f2093
+      construction mandate, initial Stage A test and prior failure evidence
+      not necessarily the best clean root because tests embody reconsidered carrier
+  experimented implementation := db46656a96ee091d6b0fc68a513dc21412c1956e
+  evidence := 31def7f4835ad87dfb11745f1da3a5b5da5e13e2
+  original review return := 9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0
+  verify actual current ancestry and branch heads, report discrepancies
+
+  candidate A (author-directed clean restart; execute only after safety checks)
+    preserve original experimental branch and all evidence
+    create a new isolated review/design branch and independent worktree rooted at clean 38724bf4
+    if exactly matching clean branch already exists, reuse without duplicate commit or ref move
+    verify committed product tree equals pre-Stage A baseline for every product path
+    verify no Stage A implementation/tests are inherited in that lineage
+    verify accepted and experimental refs remain unchanged
+    record actual baseline SHA, branch and checks before documentary additions
+    retain previous approvals and source provenance
+    supersede only experimental representation with approved new design
+    subsequent separately authorised construction starts from clean base
+    old tests may be evidence or reusable discriminators; do not cherry-pick blindly
+
+  candidate B
+    revert isolated implementation commit(s) while preserving history
+    show effects on later evidence/docs and earlier tests
+    distinguish requirements still valid from outdated carrier assumptions
+
+  candidate C
+    incrementally remove/refactor machinery in current implementation lineage
+    identify actual remaining code and regression scope
+    compare with clean restart; do not preserve accidental constraints for sunk-cost reasons
+
+  for each candidate
+    report exact code and documentary delta, impact on accepted work,
+      branch/worktree independence, test/provenance retention, authorial play data,
+      deployment and recovery, expected effort/risk (documentary estimate)
+    recommend smallest safe path and why
+  execute candidate A only as non-destructive clean-baseline selection
+  candidate B and C are comparisons/fallback proposals, not authority to execute them
+  stop before any destructive rollback, revert, reset, force push, merge, code changes,
+    deletion of branches/worktrees or touching open play specimens
+~~~
+
+No rewriting or erasing the four-commit experiment. Preserve executable db46656a, its qualification, original commission and return. In particular preserve any authored material in the disposable Play Cabinet or other authorial play session; do not assume it is empty or compatible with the proposed new carrier. No migration/conversion, destructive cleanup, cross-opening experimental files under the clean implementation, or use of another active worktree. Where necessary, describe how a separate play specimen could later be retained or exported under explicit authority.
+
+For publishing the investigation, use the new isolated DOCUMENTARY review branch rooted at the verified clean baseline (proposed name review/satellite-block-reconsideration-i). This is the approved clean rollback-by-lineage: the new work proceeds from native pre-Stage A code; Stage A code remains historically reachable on the preserved experimental branch but does not form the construction base. This authority extends to safe branch/worktree creation and documentary publication only. Verify product-code identity again at the documentary return; confirm neither accepted branch nor the original experimental ref moved. If branch naming/creation or worktree isolation would disturb active work, uncover unknown changes, or require changing accepted state, stop before that operation and return the blocker plus a safe proposed alternative. No destructive action or actual code construction is part of this approval. Future construction, if commissioned, starts on this verified clean lineage; branch retirement remains separately gated.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="ReturnGate" title="Short ontological and architectural return before separate construction decision"><![CDATA[
+Do not launch another extensive historical investigation. Use pinned sources and the smallest set of paper counterexamples. Deliver:
+1. Algorithmica expressing approved SatelliteBlock ontology, abstract hierarchy, GlossBlock native container, optional type, Note/inline/space/margin distinctions and lifetime. Include Five Whats, explicit invariants and what is excluded.
+2. A concise mapping table: requested semantics -> existing native concepts/paths -> directly expressible, missing narrowly scoped capability, or genuinely open. Compare exact clean baseline with experimental architecture; no claim that a native graph representation guarantees existing hot authoring API support.
+3. Proposed minimal native models for Gloss and an ordinary Note-like satellite, no obligatory Gloss-shaped family. State concrete assumptions, potential ownership/registration choices, predicate/relationship representation, source/target integrity, native composition, orientation and preservation of untyped Gloss identity.
+4. A scoped plan for recovering the Stage A authorial experience with the revised native model, including actual minimal needed SDK/Core adaptations and risks, stored/live compatibility, permission and replay discriminators. Do not construct a general Notes feature, new graph UI, ZWA engine or broad migration. Explain any representation or behavioural decision that still needs authority.
+5. Rollback execution record: name exact source and newly selected revisions and branch/worktree strategy; prove the non-destructive clean restart was performed before investigation, Stage A implementation is absent from the new lineage, and previous observations and authorial specimens are preserved. Report exact ancestry and product-tree comparisons before and after documentary publication. Compare revert/refactor alternatives succinctly. If isolation could not safely be established, state the blocker explicitly; do not edit/revert product code or move existing refs to simulate a rollback.
+6. Prior decision reconciliation: distinguish settled (authorial outcomes, SatelliteBlock ancestor and GlossBlock container), superseded (experimental scalar Articulation/Gloss-shaped Core as intended design), reusable evidence, and held (exact runtime mechanism, Note inheritance/registration, broader relationship eligibility, old linked Note retirement, point gesture/domain platform, structured interchange, expanded indexing, special retirement policies).
+7. A short prospective qualification scope after construction is separately commissioned: one usable human authorial journey, focused native integrity tests, second independent declaration discriminator, unannotated structure-only retirement control, simple economic comparison. No runtime qualification now. Stage A previously passed 38 focused checks and one Chrome journey under the old model; IME and heap limits remain. That evidence is valuable, not proof of the revised design.
+8. Anchor-label and non-canonical presentation contract reconciliation: the Five Whats for labels and presentation contributions; distinguish logical Cell, historical out-of-stream mark, canonical inline atom, installed baseline and deferred Managed Text Ranges/Text Layers. Include orientation versus Note typology versus label policy, fixed/absent/derived cases, reactive-domain and gap/identity invariants, existing reuse versus exact missing path, and recommendation concerning whether special renderer machinery is necessary. Include a prospective label isolation discriminator and reflow case; no runtime construction or qualification now.
+
+Apply the Algorithmica Balance Gate in both directions, including review of actual correspondence of semantic code and prose, the Five Whats for any genuinely new concept, explicit negative obligations and all consequential normative assumptions. Preserve constitution, prior achievements, actual approval provenance and unresolved items; do not conflate the new terminology with a mandatory persisted wire model. Show a counterfactual where the architecture passes Gloss-only tests yet violates Extension First with a second non-Gloss declaration, and another where all annotation tests pass yet ordinary structural authority is narrowed.
+
+Return a pinned reciprocal Semanticate with documentary findings, links, structural validation, and the smallest concrete decisions required before construction. No acceptance, register closure, API or new registration adoption, implementation, runtime benchmark, migration, consolidation or roadmap change. Preserve separately authorised Folio, Probability, Repertoire and other work. The Architect has directed a clean pre-Stage A restart; report the executed isolated baseline. The Architect and Architectural Assistant will decide the revised design and scope of any subsequent construction after independent review.
+ ]]></semanticate:mandate>
+</semanticate:commission>
