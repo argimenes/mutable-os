@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Gloss-Recovery-I-Authorial-Agency-and-Reactive-Annotation-Domains-Return" inResponseTo="Gloss-Recovery-I-Authorial-Agency-and-Reactive-Annotation-Domains"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="independent-review-and-human-approval-ii-discussion" date="2026-12-28">
+ <!-- Glossary. ../../ontology/glossary.md#term-zwa is an annotation at an intentional gap.
+      ../../ontology/glossary.md#term-annotation-domain identifies a scoped population.
+      ../../ontology/glossary.md#term-segment identifies one part of a Property. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="previous-design" branch="review/gloss-mode-local-references-i" revision="048f92e6001eb8aa1e20d3ac4a032b4a960aae07"/>
+ <semanticate:baseline role="previous-return" revision="e6f8b6e273f5babeb370e8abf5092dee43aed80d"/>
+ <semanticate:baseline role="documentary-review" branch="review/gloss-mode-local-references-i" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0"/>
+ <semanticate:artifact role="authority" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/authorial-agency.smp"/>
+ <semanticate:artifact role="review-index" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/README.md"/>
+ <semanticate:artifact role="agency-and-source-retirement" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/source.alg.md"/>
+ <semanticate:artifact role="reactive-observation" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/domains.alg.md"/>
+ <semanticate:artifact role="extension-and-folio-composition" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/liminal.md"/>
+ <semanticate:artifact role="gloss-algorithmica" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/recovery.alg.md"/>
+ <semanticate:artifact role="semantex" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/presentation.stx"/>
+ <semanticate:artifact role="decisions-and-balance" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/verification/gloss-mode-local-references-i/decisions.md"/>
+ <semanticate:artifact role="proposed-principle" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/constitution/principles.md"/>
+ <semanticate:artifact role="proposed-vocabulary" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/ontology/glossary.md"/>
+ <semanticate:artifact role="correction-MI-010" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/semantica/misunderstandings.xml"/>
+ <semanticate:artifact role="semantic-owner" revision="f0dc1ebcabd343c6b90cfa6a075a0d875dfb46f0" path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+ <semanticate:record id="A-Agency"><![CDATA[
+Propose a named principle alongside Policy Before Constraint. That principle locates the policy. Agency denies a truth veto even inside the operation. MI-010 corrects the earlier inference that replacing Verrocchio with Botticelli instructed the editor to detach. Preserve the author’s association and ordinary Undo. Refuse a malformed edge or missing grant intact. Scope is authorised Mutable authoring only.
+ ]]></semanticate:record>
+ <semanticate:record id="B-Source"><![CDATA[
+D2 replacement is settled. Reuse coverReplacement and native partial rebasing. Pure loss removes the affected part, then the use only if empty. Permit deliberate source retirement while keeping independent Glosses and links. The graph veto precedes joint staging. Propose proving the owned scope and affected parts there, then one guarded edit with exact replay. The target plan instead proves every inbound use and incident edge. Creation proves the staged target and first active-text attachment. Return any express final-part conflict for type-specific disposition. No generic bypass or Note authority.
+ ]]></semanticate:record>
+ <semanticate:record id="C-Domains"><![CDATA[
+Optional absent, authored and derived point labels and individual and population observations are settled. The candidate scopes shared work to compatible demand in one Open, captures synchronous detail and reconciles changed roles at owner publication. It protects pending coverage and rejects stale completions. An earlier insertion shifts only the dependent suffix in the example. Decide per-part versus per-use or target semantics, series identity and lifecycle, membership, ties, overrides, providers, coverage and cost. No Note numbering or universal order follows.
+ ]]></semanticate:record>
+ <semanticate:record id="D-Extension"><![CDATA[
+Withdraw the Foundation dependency. L4 proposes immutable initial host composition of extension-owned ends and validated supplementary admission before either Folio projection. Review generic protections, receiver and descriptor choices, source closure and exact SDK and Core boundaries. Recommend first recovering words and selections with reuse, unattached survival, deliberate deletion, Save and replay. Gate point interaction and reactive recovery separately. For confirmed Gloss deletion R removes incident assertions with exact Undo. U retains unresolved evidence. Recommend R for its smaller inverse. The Architect has not selected either.
+ ]]></semanticate:record>
+ <semanticate:record id="E-Review"><![CDATA[
+The twelve pinned documents precede this reciprocal envelope. Checked unchanged input, XML well-formedness, baseline and artifact resolution, source ranges, document links, tables, fenced expressions and scoped Git differences. Semantex was not compiled. The implementing assessment and outstanding assumptions are in decisions.md, including D1, D2 remainder, D3, II1–4 and Z1–2. Request independent review of balance, meaning and proposals before Human Approval II discussion. A–F are future witnesses. Costs remain illustrative. No runtime qualification, construction, API or registration adoption, changed grants, conversion, deferred closure, resequencing, accepted-branch change or consolidation.
+ ]]></semanticate:record>
+</semanticate:response>
