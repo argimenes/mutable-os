@@ -121,6 +121,8 @@ given a native supplementary contribution
 
 ## Editor Root Independence I · approved scope
 
+[O and R dispositions](../../../verification/editor-root-independence-i/stage-b-decisions.md) cover qualified ordering and confirmed deletion only. The [neutral graph design](../../../verification/editor-root-independence-i/stage-b-admission.alg.md) is prospective. Current role minima and admission routes remain in force.
+
 Contextual admission and [future composition](../../../verification/editor-root-independence-i/future.alg.md) distinguish required resident endpoints from valid independent participation. Keep ordered relationships independent of Block enumeration. Apply [entry and complete retirement](../../../verification/editor-root-independence-i/corrective.alg.md) before publication.
 
 ## Glossary

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proposed Semantex only. No B presenter or new command installed.
+     Glossary. ../../ontology/glossary.md#term-occurrence is one mounted view.
+     ../../ontology/glossary.md#term-text-gap counts preceding Unicode scalars. -->
+<stx:presentation xmlns:stx="urn:mutable:semantex:1"
+ xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
+ id="NeutralIndependentComposition" lifetime="one selected root occurrence">
+ <d:source href="stage-b-admission.alg.md" role="candidate jurisdiction and real endpoints"/>
+ <d:source href="stage-b-composition.alg.md" role="candidate T0 through T4"/>
+ <d:source href="occurrence-refinements.alg.md" role="approved release and style rules"/>
+ <d:when mode="missing presentation or read access">
+  <d:notice text="This Block cannot be shown here."/>
+ </d:when>
+ <d:when mode="live neutral graph">
+  <d:notice text="Independent composition · No Document binding"/>
+  <d:nativeEditor root="selected K, N or Text within the same actual graph" history="one local graph history">
+   <d:projection name="children" from="ordered content role of each visible Container" owner="native role presenter"
+     d:entry="honour explicit target then registered entry and navigation gates, allow empty Container"/>
+   <d:projection name="Text" from="real editor, Block-owned marks and applicable properties" owner="native Text presenter"
+     d:selection="occurrence-local directed UTF-16 gaps through exact native scalar conversion"/>
+   <d:when mode="read-only">
+    <d:notice text="Read only"/>
+   </d:when>
+   <d:when mode="editable and applicable">
+    <d:action label="Insert Text" guard="structure and actual seed authority" effect="insert at chosen zero-based content gap"/>
+    <d:action label="Insert Container" guard="admitted content role and structure" effect="place eligible nested Container"/>
+    <d:action label="Move earlier" guard="movable child with predecessor" effect="place before predecessor"/>
+    <d:action label="Move later" guard="movable child with successor" effect="place after successor"/>
+    <d:action label="Move to Container" guard="eligible destination in this graph" effect="validate new parent and slot after detachment"/>
+    <d:action label="Remove" guard="eligible non-root child and structure" effect="show actual consequences and refuse incomplete plans"/>
+    <d:action label="Cancel" guard="reviewing retirement" effect="discard only the proposal"/>
+    <d:action label="Confirm removal" guard="complete current authorised plan" effect="retire exactly that selection once"/>
+    <d:action label="Mark Bold" guard="authorised Text and nonempty eligible range" effect="one Block-owned mark"/>
+    <d:action label="Undo" guard="authorised inverse available" effect="one graph step"/>
+    <d:action label="Redo" guard="authorised forward step available" effect="one graph step"/>
+   </d:when>
+   <d:interaction name="dispatch" d:input="native input or applicable registered action on the selected real participant"
+     d:sequence="resolve current graph borrow and provenance, prepare at expected revision, prove effect and grants, install once, publish to eligible views"
+     d:failure="withhold unavailable actions, report stale or rejected effect, preserve actual content and history on ordinary refusal"
+     d:work="local text deltas and affected role changes only"/>
+   <d:interaction name="unavailable" d:input="no Document Save, checkpoint, new Open, clipboard graph transfer, Gloss use or Document mark controls"/>
+  </d:nativeEditor>
+  <d:action label="Open child view" guard="eligible child and presentation" effect="new occurrence borrowing the same writer"/>
+  <d:action label="Close view" effect="withdraw only this occurrence and its registered assets"/>
+ </d:when>
+ <d:when mode="review host holding graph">
+  <d:action label="Reopen" guard="live retained graph" effect="fresh eligible occurrence"/>
+  <d:action label="Dispose composition" guard="lifetime authority and deliberate confirmation" effect="seal all graph borrows and discard unsaved local history"/>
+ </d:when>
+</stx:presentation>
