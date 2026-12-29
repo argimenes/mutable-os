@@ -121,7 +121,7 @@ given a native supplementary contribution
 
 ## Editor Root Independence I · approved scope
 
-[O and R dispositions](../../../verification/editor-root-independence-i/stage-b-decisions.md) cover qualified ordering and confirmed deletion only. [Neutral graph admission](../../../verification/editor-root-independence-i/stage-b-admission.alg.md) implements D1 and D3 for review. D5 distinguishes typology from contextual participation. All current resident minima remain binding until separately authorised contextual implementation.
+[O and R dispositions](../../../verification/editor-root-independence-i/stage-b-decisions.md) cover qualified ordering and confirmed deletion only. [Neutral graph admission](../../../verification/editor-root-independence-i/stage-b-admission.alg.md) implements D1 and D3 for review. D5 distinguishes typology from contextual participation. All resident minima remain binding.
 
 ~~~algorithmica
 independent composition -> explicit admitted root, one live issuer, null domain owner
@@ -133,6 +133,8 @@ independent composition -> explicit admitted root, one live issuer, null domain 
 ~~~
 
 Contextual admission and [future composition](../../../verification/editor-root-independence-i/future.alg.md) distinguish required resident endpoints from valid independent participation. Keep ordered relationships independent of Block enumeration. Apply [entry and complete retirement](../../../verification/editor-root-independence-i/corrective.alg.md) before publication.
+
+[Stage C authority](../../../verification/editor-root-independence-i/stage-c-decisions.md) · D5 authorises only the opted-in independent designated root. All resident pairs stay mandatory.
 
 ## Glossary
 

@@ -129,6 +129,8 @@ mountComposition -> present the chosen member with registered providers
   ordinary close leaves graph and other borrows active
 ~~~
 
+[Stage C authority](../../../verification/editor-root-independence-i/stage-c-decisions.md) · R2 retains G beyond the panel and confirms loss on deliberate Window closure. Released occurrences never revive.
+
 ## Glossary
 
 - [Occurrence](../../../ontology/glossary.md#term-occurrence) — Current eligible mount and dependent local effects.

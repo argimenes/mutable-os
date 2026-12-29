@@ -1,6 +1,6 @@
 # Prospective consolidation after C acceptance
 
-**Inventory only.** [Exact branch, worktree, server, tag and other ref inventory](stage-c-inventory.md) · [Human direction](stage-c-design-commission.smp) · [Existing retention rule](../pivot-ii/approval-iii-and-workspace-reclamation-i.smp#Retention-Policy) · [Six earlier local dispositions](../facta-ii-workspace-reclamation/retirement.md).
+**Plan approved, execution held.** Require separate integration authority and an itemised manifest. Batch approval is permitted with current proof per effect. [Exact branch, worktree, server, tag and other ref inventory](stage-c-inventory.md) · [Human direction](stage-c-design-commission.smp) · [Existing retention rule](../pivot-ii/approval-iii-and-workspace-reclamation-i.smp#Retention-Policy) · [Six earlier local dispositions](../facta-ii-workspace-reclamation/retirement.md).
 
 There is more potential local benefit in retiring proven duplicate checkouts and builds than in shortening the branch list alone. The canonical checkout contains unique work, shared installations and user content. Protect it. No action on refs other than this review delivery, checkouts, jobs, fixtures, data or Git maintenance was taken.
 

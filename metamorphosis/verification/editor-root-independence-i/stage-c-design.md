@@ -1,6 +1,6 @@
 # Stage C Design I · native Gloss composition
 
-**Recommendation for review.** Commission one bounded construction after [human disposition](stage-c-decisions.md). Give the existing Gloss type one explicitly declared independent-root context. Reproduce the complete supported composition into the original Document and create its first association in the same reversible edit. The draft stays available on refusal.
+**Construction authorised under [R1–R4](stage-c-decisions.md).** Give the existing Gloss type one explicitly declared independent-root context. Reproduce the complete supported composition into the original Document and create its first association in the same reversible edit. The draft stays available on refusal.
 
 [Commission](stage-c-design-commission.smp) · [Accepted B](stage-b-acceptance.md) · [Five Whats](stage-c-ontology.md) · [Context](stage-c-context.alg.md) · [Fidelity](stage-c-fidelity.alg.md) · [Commit](stage-c-commit.alg.md) · [Candidate Semantex](stage-c-presentation.stx) · [Consolidation](stage-c-consolidation.alg.md)
 
@@ -21,9 +21,9 @@ pin baseline and failures on the subsequently commissioned executable
 
 ## Source observations at B
 
-A read-only investigation of existing paths used disposable in-memory graphs with mediaServices. Given a child A containing exactly “workshop Ω🙂” and one content edge, G refused as recorded in [C1](stage-c-context.alg.md). With a neutral Container, a single native Bold operation at scalar [10,11) yielded UTF-16 gaps 10 and 12, header 1, Segment 1, order 0 each, null Document scope, owner A, value true and empty metadata. No application page or Cabinet was used. The two-creation restriction and competing semantic branches are source findings. [C2](stage-c-fidelity.alg.md) preserves the earlier opaque probe at its own pin. No C executable, new suite results or performance claims.
+A read-only investigation of existing paths used disposable in-memory graphs with mediaServices. Given a child A containing exactly “workshop Ω🙂” and one content edge, G refused as recorded in [C1](stage-c-context.alg.md). With a neutral Container, a single native Bold operation at scalar [10,11) yielded UTF-16 gaps 10 and 12, header 1, Segment 1, order 0 each, null Document scope, owner A, value true and empty metadata. No application page or Cabinet was used. The two-creation restriction and competing semantic branches are source findings. [C2](stage-c-fidelity.alg.md) preserves the earlier opaque probe at its own pin. These initial observations predate C construction.
 
-## Proposed qualification only
+## Authorised qualification plan
 
 Before implementation pin the current equivalent of the B executable, subject to a new commission. Keep the earlier B evidence separate. Record baseline failures for missing capabilities as such. Preservation controls should already pass. Compare a full native image at each boundary including active identities, typed endpoints, payloads, order, owner revision, history sides, dirty state, deliveries and binding writes.
 
@@ -96,6 +96,24 @@ manual Save -> ordinary D capture including n new records, e+1 memberships,
 ~~~
 
 The temporary overlap is necessary to preserve recoverable work and compare meaning. Count actual visits and copies on the tiny fixtures, test for zero capture calls while typing, and verify unrelated D growth does not increase draft input reads. These are estimates. No linear latency or exact allocation bound is assumed.
+
+## R4 · additional approved discriminator
+
+~~~algorithmica
+mixed fixture (small disposable graph and receiver)
+  actual G contains native Text A with exact spelling "abcd"
+  local Bold on scalar [0,3), local Italic on scalar [1,4)
+  two distinct headers, two distinct Segment identities, same Text owner/target
+  exact registered policies, values, metadata, overlapping extents, authored relative order
+  capture -> both whole native Properties included (not one per Block or flattened formatting)
+  Commit once at actual T in D -> two translated Block-owned marks + one first Document use
+  expected delta = 3 Properties + 3 Segments (and permitted closure + resident membership)
+  1 receiving publication, 1 inverse; T and prior native marks otherwise unchanged
+  compare complete normalized native inventories under typed mapping
+  missing, merged, swapped policy, shifted range, wrong owner or order -> fail
+  Undo -> baseline D0, Redo -> exact same receiving mark identities and semantics
+  manual Save / independent reopen -> stable wire correspondence for both
+~~~
 
 ## Glossary
 

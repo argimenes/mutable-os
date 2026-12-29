@@ -12,7 +12,7 @@
 
 **Observation at the B tree.** A disposable in-memory read of mediaServices and memberRule reported these role counts. createIndependentGraph on G and one Text in content refused “Unsupported independent composition participant”. With the same Text under core/container@1 it admitted. The blanket refusal at [core/independent-graph.ts 66–98](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/independent-graph.ts#L66-L98) protects against admitting a member without its mandatory Document peer. Removing that line alone still fails the ordinary minimum in [core/graph.ts 105–163](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/core/graph.ts#L105-L163). The existing capability says what can host children. It says nothing about when a resident end applies.
 
-## Proposed narrow declaration
+## Approved narrow declaration
 
 ~~~algorithmica
 Contribution for G

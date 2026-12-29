@@ -192,6 +192,8 @@ one admitted independent graph -> one writer and one native journal
   no Document binding or Save capability follows
 ~~~
 
+[Stage C authority](../../../verification/editor-root-independence-i/stage-c-decisions.md) · R1 requires explicit source reconfirmation and fresh submission. R3 acknowledges the installed joint edit before delivery, with one inverse.
+
 ## Glossary
 
 - [Commit](../../../ontology/glossary.md#term-commit) — Admitted native authored effect with coherent observation.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Candidate only. Glossary. ../../ontology/glossary.md#term-occurrence means one mounted view.
+<!-- Approved with R1–R4. Glossary. ../../ontology/glossary.md#term-occurrence means one mounted view.
      ../../ontology/glossary.md#term-text-gap counts Unicode scalars from one Text start.
      ../../ontology/glossary.md#term-property denotes an annotation independently of its extents. -->
 <stx:presentation xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:flint"
@@ -48,6 +48,7 @@
     </d:when>
     <d:when mode="stale or withdrawn source">
       <d:refusal keep="independent draft and history" on="show exact reason, release stale preview, disable Commit"/>
+      <d:action label="Reconfirm source" guard="same live Open, uninterrupted actual Text and exact unchanged extent and preimage" effect="show current context and bind fresh revision only, no submission"/>
       <d:action label="Review new selection" guard="same live Open and eligible selected extent" effect="show new excerpt, require explicit confirmation before retry"/>
     </d:when>
     <d:when mode="missing provider, unsupported field or denied authority">
@@ -61,6 +62,9 @@
       <d:nativeEditor root="actual receiving Gloss in original Open" history="ordinary Document Undo and Redo, manual Save"/>
       <d:refusal on="projection failure after Commit" keep="confirmed resident result, offer reopen without another Commit"/>
     </d:when>
+    <d:action label="Hide draft" effect="withdraw occurrence only, retain Type, provisional work and journal"/>
+    <d:interaction d:input="Close Flint" d:sequence="block unresolved disposition, confirm volatile loss for live authored work before terminal disposal"/>
+    <d:interaction d:input="installation acknowledged" d:sequence="release only the submitted draft version, no duplicate Commit on failed delivery"/>
     <d:action label="Cancel" guard="no unresolved submission" effect="zero Document change, confirm discard for authored or provisional work"/>
     <d:action label="Keep editing" guard="discard question" effect="return to same draft and history"/>
     <d:action label="Discard draft" guard="explicit confirmation and no pending outcome" effect="dispose this graph only and restore eligible trigger focus"/>

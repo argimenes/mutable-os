@@ -1,6 +1,6 @@
 # C2 · bounded native reproduction
 
-**Proposal for human disposition.** Compose only in a newly created, in-memory, closed profile. Take one complete capture at Commit. Refuse unknown data with its path. A selected existing wire subtree is outside this route. This choice removes the need for a general importer or a second persistent image.
+**Approved closed profile.** Compose only in a newly created, in-memory, closed profile. Take one complete capture at Commit. Refuse unknown data with its path. A selected existing wire subtree is outside this route. This choice removes the need for a general importer or a second persistent image.
 
 ## What exists
 
@@ -26,7 +26,7 @@ R means reuse, N a narrow proposed capability or proof, X refusal before effect.
 
 **Identity at Save.** [application/document.mts 186–228](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/application/document.mts#L186-L228) uses a collision-avoiding prefix plus child ID for new memberships. [application/document.mts 291–358](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/application/document.mts#L291-L358) projects current owner and role order and resolves authored IDs. [application/standoff-codec.mts 79–111](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/application/standoff-codec.mts#L79-L111) and [application/standoff-codec.mts 140–171](https://github.com/argimenes/mutable-os/blob/b52991359d0a2384638551818082d178e25c0737/metamorphosis/chrysalis-i/application/standoff-codec.mts#L140-L171) distinguish stable wire IDs from session handles, reusing templates or generating p and s IDs. Never derive a reference from the spelling of a runtime handle. Compare new stable IDs after Save through the real codec. Require exact receiving IDs on replay and wire identity on reopen, even if runtime handles change.
 
-## Proposed complete read
+## Approved complete read
 
 ~~~algorithmica
 capture(G, exactBorrow, r)
@@ -77,6 +77,24 @@ equal(snapshot, result, map)
 ~~~
 
 This is semantic comparison under the declared rank translation. Literal absolute draft ranks are outside the receiving order domain. Wire transport order that resolves ties remains significant. No byte-equivalence claim. Unknown fields that cannot possibly reach the native image must be rejected **before** projection, including fields that a normalising constructor would discard.
+
+## R4 · additional approved discriminator
+
+~~~algorithmica
+mixed fixture (small disposable graph and receiver)
+  actual G contains native Text A with exact spelling "abcd"
+  local Bold on scalar [0,3), local Italic on scalar [1,4)
+  two distinct headers, two distinct Segment identities, same Text owner/target
+  exact registered policies, values, metadata, overlapping extents, authored relative order
+  capture -> both whole native Properties included (not one per Block or flattened formatting)
+  Commit once at actual T in D -> two translated Block-owned marks + one first Document use
+  expected delta = 3 Properties + 3 Segments (and permitted closure + resident membership)
+  1 receiving publication, 1 inverse; T and prior native marks otherwise unchanged
+  compare complete normalized native inventories under typed mapping
+  missing, merged, swapped policy, shifted range, wrong owner or order -> fail
+  Undo -> baseline D0, Redo -> exact same receiving mark identities and semantics
+  manual Save / independent reopen -> stable wire correspondence for both
+~~~
 
 ## Glossary
 
