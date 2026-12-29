@@ -1,6 +1,8 @@
 # Editor Root Independence I
 
-**[Stage B Construction I · native composition, play and evidence](stage-b-construction-i.md)** · [Human Approval II](stage-b-approval.md) · [Stage A corrections accepted](occurrence-refinements.md) · [Prior design](stage-b-design.md). B awaits independent review and authorial play. Contextual Gloss admission and C remain held.
+**[Stage C Design I](stage-c-design.md)** · [B accepted in scope](stage-b-acceptance.md) · [Decisions for review](stage-c-decisions.md) · [Prospective consolidation](stage-c-consolidation.alg.md). Construction and consolidation are held.
+
+**[Stage B Construction I · native composition, play and evidence](stage-b-construction-i.md)** · [Human Approval II](stage-b-approval.md) · [Stage A corrections accepted](occurrence-refinements.md) · [Prior design](stage-b-design.md). The B handback records its original review state. Contextual Gloss admission and C remain held.
 
 **[Construction I · executable, play and evidence](construction-i.md)** · [Approved scope](construction-decisions.md). The findings below describe the earlier investigation at its own revision.
 

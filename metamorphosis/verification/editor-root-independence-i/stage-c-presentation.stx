@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate only. Glossary. ../../ontology/glossary.md#term-occurrence means one mounted view.
+     ../../ontology/glossary.md#term-text-gap counts Unicode scalars from one Text start.
+     ../../ontology/glossary.md#term-property denotes an annotation independently of its extents. -->
+<stx:presentation xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:flint"
+    id="FlintNativeGlossComposition" lifetime="one active panel per Window, independent graph retained separately">
+  <d:source href="../satellite-block-reconsideration-i/stage-a.stx" role="existing Flint affordances"/>
+  <d:source href="../../chrysalis-i/mutable/style.css" role="satellite-editor and nested folio typography"/>
+  <d:source href="stage-c-context.alg.md" role="same registered native root"/>
+  <d:source href="stage-c-fidelity.alg.md" role="closed authoring profile"/>
+  <d:source href="stage-c-commit.alg.md" role="actual capture, outcomes and release"/>
+  <d:toolbar>
+    <d:action label="Create Gloss" capture="eligible selection or word before blur, exact Open and revision"
+        guard="eligible current source" effect="show pending draft if present, never replace it silently"/>
+    <d:action label="Resume draft" guard="retained independent composition" effect="fresh occurrence on the existing graph"/>
+  </d:toolbar>
+  <d:panel role="dialog" position="upper right, independently scrollable" class="satellite-editor"
+      typography="existing panel and native folio flow at 17px, native focus and selection">
+    <d:when mode="Create Gloss">
+      <d:preview source="exact wording and source extent in calling Text" release="withdrawal, close or confirmed success"/>
+      <d:combobox label="Gloss Type (optional)" editable="true" initial="absent" allowNovel="true"
+          suggestions="distinct exact committed spellings in this live Open, including unsaved and unattached"
+          lookup="case-insensitive prefix, on demand only" selection="click or arrows and deliberate Enter"
+          effect="accept input on change or blur as native Type edit, clear removes it, never submit the panel"/>
+      <d:region label="Content" class="folio">
+        <d:nativeEditor root="actual independent gloss/container@1" history="one graph including completed Type edits"
+            focus="first eligible Text by native entry, empty root offers Insert Text"
+            selection="directed DOM UTF-16 gaps converted by the local Text port, preserve selection on toolbar activation">
+          <d:projection name="body" from="actual ordered content recursively" owner="shared ordered Gloss, Container and native Text providers"/>
+          <d:action label="Bold" guard="eligible local range" effect="apply native Block-owned Bold"/>
+          <d:action label="Italic" guard="eligible local range" effect="apply native Block-owned Italic"/>
+          <d:action label="Insert Text" guard="eligible destination" effect="after selected Text or append inside selected host, focus new Text"/>
+          <d:action label="Insert Container" guard="eligible destination" effect="same slot rule, native empty host"/>
+          <d:action label="Move earlier" guard="movable with predecessor" effect="one native placement"/>
+          <d:action label="Move later" guard="movable with successor" effect="one native placement"/>
+          <d:action label="Move to Container" guard="eligible other host outside selected subtree" effect="append to chosen destination"/>
+          <d:action label="Remove" guard="non-root leaf or emptied Container" effect="confirm exact contents and marks, preserve inverse"/>
+          <d:action label="Undo" guard="available draft entry" effect="one draft inverse independent of D"/>
+          <d:action label="Redo" guard="available draft forward entry" effect="restore one draft effect"/>
+          <d:interaction d:input="Enter and colons in Text" d:sequence="normal native input, no automatic split or Type inference"/>
+          <d:interaction d:input="unavailable" d:failure="omit unsupported marks, bindings, imports, references, points, Document controls and structured paste"/>
+        </d:nativeEditor>
+      </d:region>
+      <d:notice text="This draft stays in memory. Saving the Document excludes it."/>
+      <d:action label="Commit" guard="eligible source and draft, valid Type, no provisional input or pending submission"
+          effect="finish Type edit, capture once, disable duplicate submission and conflicting controls"/>
+      <d:disclosure label="Reuse existing Gloss" display="existing identity-based choices, separate operation, never discard an authored draft implicitly"/>
+    </d:when>
+    <d:when mode="stale or withdrawn source">
+      <d:refusal keep="independent draft and history" on="show exact reason, release stale preview, disable Commit"/>
+      <d:action label="Review new selection" guard="same live Open and eligible selected extent" effect="show new excerpt, require explicit confirmation before retry"/>
+    </d:when>
+    <d:when mode="missing provider, unsupported field or denied authority">
+      <d:refusal keep="recoverable independent graph" on="identify Block and missing capability or field, allow correction and deliberate retry"/>
+    </d:when>
+    <d:when mode="outcome unknown">
+      <d:notice text="Commit could not be confirmed. The draft is retained. Check the original Document."/>
+      <d:action label="Check result" effect="resolve the pending submission only, no retry or discard"/>
+    </d:when>
+    <d:when mode="definite success">
+      <d:nativeEditor root="actual receiving Gloss in original Open" history="ordinary Document Undo and Redo, manual Save"/>
+      <d:refusal on="projection failure after Commit" keep="confirmed resident result, offer reopen without another Commit"/>
+    </d:when>
+    <d:action label="Cancel" guard="no unresolved submission" effect="zero Document change, confirm discard for authored or provisional work"/>
+    <d:action label="Keep editing" guard="discard question" effect="return to same draft and history"/>
+    <d:action label="Discard draft" guard="explicit confirmation and no pending outcome" effect="dispose this graph only and restore eligible trigger focus"/>
+    <d:interaction d:input="Escape" d:sequence="defer to IME and suggestion list first, otherwise request Cancel"/>
+    <d:interaction d:input="occurrence withdrawal or failed mount" d:sequence="release P1 terminal hooks, input, previews and P2 assets, preserve separately held graph"/>
+  </d:panel>
+</stx:presentation>

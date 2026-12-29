@@ -1,11 +1,15 @@
-# Approved future direction · construction held
+# Neutral B accepted · contextual D5 and C held
+
+[Historical wording](https://github.com/argimenes/mutable-os/blob/32c1aa975a83ef33d03d0f94687a58f2392145c4/metamorphosis/verification/editor-root-independence-i/future.alg.md) · [B acceptance](stage-b-acceptance.md) · [C design](stage-c-design.md)
 
 ~~~algorithmica
-B contextual admission
+B qualified and accepted
   distinguish type capability, independent composition and resident participation
-  prove native neutral container with eligible ordered children and local history first
+  native neutral Container and Text have ordered composition and shared history
   keep authority and lifetime distinct from presentation and persistence
-  then compose Gloss under the same typology as its resident counterpart
+
+D5 and C proposed construction
+  compose Gloss under the same typology as its resident counterpart
   enforce required peers in their actual context, including outside a mounted subtree
   never weaken mandatory resident endpoints, synthesize an owner or require a hidden Document
 
@@ -35,7 +39,7 @@ future Gloss commitment
   first use remains an extension choice
 ~~~
 
-The [inventory probe](observations.md#opaque-slot) reached a generic reader. Ordinary media refused the unknown descriptor. Existing duplicate and detach remain limited. The fixed pair and separate seed and active-reference paths still constrain richer incorporation. Neither B nor C is constructed.
+The [inventory probe](observations.md#opaque-slot) reached a generic reader. Ordinary media refused the unknown descriptor. Existing duplicate and detach remain limited. The fixed pair and separate seed and active-reference paths still constrain richer incorporation. Neutral B is constructed and accepted within its qualification. Contextual D5 and C remain unconstructed.
 
 ## Glossary
 

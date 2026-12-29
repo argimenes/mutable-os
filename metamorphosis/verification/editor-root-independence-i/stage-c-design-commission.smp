@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Stage-C-Design-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="scoped-stage-b-acceptance-and-contextual-admission-incorporation-design"
+ date="2026-12-29">
+ <semanticate:authority><![CDATA[
+Human Architect, after independent documentary and source-level review of Stage B Construction I:
+"Agreed on all of your recommendations! Let's capture these refinements in Algorithmica and prepare the Editor Root Independence — Stage C Design I Semantication for Astra, including D5 and the consolidation plan. LFG!"
+
+Earlier authorial direction on consolidation:
+"At a safe point I want us to consolidate our progress in GitHub. I don't a dozen perfectly preserved but useless branches that take up gigabytes of space."
+
+Record scoped acceptance of Stage B as qualified. D1–D4 are satisfied in the demonstrated neutral repertoire; D5 is approved in principle and its implementation was correctly held. O/R and A including P1/P2 retain their prior acceptance. No Human Approval III of the complete programme, automatic accepted-register closure or consolidation now.
+
+Authorise ONE bounded Stage C DESIGN investigation: (C1) the declared-context eligibility of the same native GlossBlock typology as an independent compositional root (D5), and (C2) faithful reproduction/incorporation of its native authored subgraph in a receiving Document with the first source association. These are related steps in one commission, not two new architectural programmes. Return the smallest coherent construction proposal, exact boundaries, decisions requiring human disposition, candidate Semantex and decisive qualification plan. No Stage C product implementation, production Gloss UI replacement, general clipboard, root migration, persistence, new satellite families, or Foundation knowledge of Glosses. No consolidation, branch deletion, worktree removal, server shutdown, play-data retirement, force pushes, history rewriting, destructive Git housekeeping or other execution of the prospective cleanup plan. A separate subsequent Construction I commission and successful authorial play, independent review and Human Approval III remain prerequisites of a separately authorised consolidation.
+
+Approved authorial goals to govern the design:
+ - A lawful native editor need not be rooted in a DocumentBlock or in a particular Container type. Block typology, graph membership, native writer jurisdiction and mounted Editor root are distinct. Neutral B is a real success, not a claim of universal arbitrary-type editing.
+ - A Gloss is a Document-local SatelliteBlock when resident; it can be composed independently before Commit under the SAME native GlossBlock typology. There is no separate Gloss file, DraftGlossBlock or text-area replica of its body. Optional tacit author-supplied Gloss Type and ordinary eligible native child content remain independent.
+ - A Document source association is not the Gloss's identity or existence condition. A Gloss extension may choose to offer atomic creation with its first source association, but no other extension is thereby compelled to do so. Existing separation, source retirement, explicit Gloss deletion and Authorial Agency survive.
+ - Faithful authorial incorporation (including independently allocated receiving identities, as in copying between Documents) is sufficient; do not impose same-individual transfer if reproduction is simpler. Preserve the distinctions among reproduction, adoption, transclusion, view, independent Open and clipboard. Faithful means no silent loss of authored meaning. No manufactured Document ownership and no reliance on record-array order.
+ - Commit produces one coherent receiving native effect/history entry. No partial root, orphaned child, wrong source association, prematurely lost draft, implicit Save or Cabinet indexing from the draft. Keep the native source association and Document ownership valid on the receiving side.
+ - Prefer established native subgraph, Assembly and duplicate/detach machinery where it genuinely suffices; disclose and justify any unavoidable narrow new native completeness/admission contract. Do not build all-purpose interchange to recover Gloss.
+ - Consolidate at the safe milestone after C acceptance. Preserve useful knowledge, authoritative accepted semantics and genuinely unique work, not a standing museum of experimental branches, duplicate build/worktree data or historical play specimens. Report actual local space before and after eventual cleanup and distinguish local from remote reclamation. No assumption that deleting refs necessarily frees physical bytes.
+ 
+The Architectural Assistant inspected pinned documentation, product diff and relevant source, but did not rerun the 99 tests or exercise Astra's local Chrome server; preserve this distinction. Physical IME, heap retention, device latency, external provider breadth and arbitrary graph fidelity remain unqualified. No extensive benchmark or additional rename/refactor commission merely because DocumentWriter now underlies an independent graph.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="preserved-satellite-refinement-return" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="investigation-return" revision="9134c6708afded91c49d9904f8ecf3e6a90010a4"/>
+ <semanticate:baseline role="construction-i-return" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201"/>
+ <semanticate:baseline role="stage-a-corrected-executable" revision="08251da8bd7b59d84271b017c04fcab6df687d1f"/>
+ <semanticate:baseline role="stage-b-design-return" revision="ea9c58243f4b36acf5a1b7a416e6d00140d2fe98"/>
+ <semanticate:baseline role="stage-b-documentary-approval" revision="e9a515a7a3b0b4ea1c705ce50057c732f10785d5"/>
+ <semanticate:baseline role="stage-b-tested-executable" revision="b52991359d0a2384638551818082d178e25c0737"/>
+ <semanticate:baseline role="stage-b-evidence" revision="a246747b9887b83d329fa0c2bc559f770124c5f0"/>
+ <semanticate:baseline role="stage-c-design-start" branch="review/editor-root-independence-i" revision="32c1aa975a83ef33d03d0f94687a58f2392145c4"/>
+
+ <semanticate:artifact role="authority-b" revision="e9a515a7a3b0b4ea1c705ce50057c732f10785d5" path="metamorphosis/verification/editor-root-independence-i/stage-b-construction.smp"/>
+ <semanticate:artifact role="D1-D5-approval" revision="e9a515a7a3b0b4ea1c705ce50057c732f10785d5" path="metamorphosis/verification/editor-root-independence-i/stage-b-approval.md"/>
+ <semanticate:artifact role="B-admission" revision="a246747b9887b83d329fa0c2bc559f770124c5f0" path="metamorphosis/verification/editor-root-independence-i/stage-b-admission.alg.md"/>
+ <semanticate:artifact role="B-composition" revision="a246747b9887b83d329fa0c2bc559f770124c5f0" path="metamorphosis/verification/editor-root-independence-i/stage-b-composition.alg.md"/>
+ <semanticate:artifact role="B-presentation" revision="a246747b9887b83d329fa0c2bc559f770124c5f0" path="metamorphosis/verification/editor-root-independence-i/stage-b-presentation.stx"/>
+ <semanticate:artifact role="B-evidence" revision="a246747b9887b83d329fa0c2bc559f770124c5f0" path="metamorphosis/verification/editor-root-independence-i/stage-b-construction-i.md"/>
+ <semanticate:artifact role="B-return" revision="32c1aa975a83ef33d03d0f94687a58f2392145c4" path="metamorphosis/verification/editor-root-independence-i/stage-b-construction-i-return.smp"/>
+ <semanticate:artifact role="prior-future-direction" revision="32c1aa975a83ef33d03d0f94687a58f2392145c4" path="metamorphosis/verification/editor-root-independence-i/future.alg.md"/>
+ <semanticate:artifact role="prior-opaque-probe" revision="9134c6708afded91c49d9904f8ecf3e6a90010a4" path="metamorphosis/verification/editor-root-independence-i/observations.md"/>
+ <semanticate:artifact role="native-draft-deferred-gate" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230" path="metamorphosis/verification/satellite-block-reconsideration-i/draft-gate.md"/>
+ <semanticate:artifact role="deferred-register-review" revision="32c1aa975a83ef33d03d0f94687a58f2392145c4" path="metamorphosis/semantica/deferred.md"/>
+
+ <semanticate:mandate id="C0" title="Stage B scoped approval, documentary correction and clean design basis"><![CDATA[
+Read repository instructions (AGENTS.md, Constitution, Semanticate, Five Whats, ontology and owning Semanticon, Algorithmica Balance Gate, Semantex and prior approval/evidence). Reconcile received human decisions in appropriate review-lineage governing artifacts under metamorphosis/verification/editor-root-independence-i/. Keep normative semantics, prior qualified facts and proposed design separate.
+
+~~~algorithmica
+accept within qualified scope
+  O, R, A, P1, P2 retain their prior accepted meaning
+  B.D1 actual live issuer + issued active address distinguishes equal local IDs
+  B.D2 one native writer/history per graph; view root changes no authority
+  B.D3 neutral native Container/Text, ordered nested composition, leaf retirement,
+    native Block-owned Standoff, cross-child replay, empty root
+  B.D4 common registered presentation, occurrence lifetime and scoped resources
+  D5 contextual eligibility principle approved; implementation not constructed
+  C design now commissioned; C construction and Human Approval III held
+  DW-079 remains open; DW-078 and unrelated deferred dispositions unchanged
+
+correct future.alg.md
+  remove stale present-tense assertion that neither B nor C is constructed
+  distinguish qualified + author-accepted neutral B from unconstructed contextual D5/C
+  retain historical original wording at its immutable prior pin
+  no misleading alteration of earlier evidence or retrospective runtime qualification
+~~~
+
+Stage B observations at the tested executable: 99 focused native tests; 20 reported Chrome checkpoints (5 neutral, 4 occurrence, 11 preservation, some overlap); TypeScript and isolated build pass. Six-effect replay including restored A undoing B's placement is the decisive integrated writer witness. A single Ω insertion with 2 vs 32 unrelated siblings charged 3 Block reads, 1 transaction, 1 Text delivery, 0 whole-Text reads, 0 mark inventories, 0 role deliveries in each case. Counts are scoped work diagnostics, not evidence of latency, heap bounds or arbitrary graph scale. Reserved IDs persist until graph disposal; small host mounts its presented subtree; note those limitations without expanding C into optimisation or renaming DocumentWriter.
+
+Preflight verify review/editor-root-independence-i at 32c1aa975a83ef33d03d0f94687a58f2392145c4 and its Chrysalis tree equivalent to tested executable tree d305031354a61dc08630a6d64276276b3e86f416. Reconfirm accepted and protected branch refs from baselines; if advanced, report exact changes and do not revert someone else's work or silently switch basis. Verify rejected initial Gloss experiment remains outside clean lineage. Prior six live play ports reported: 50631, 58920, 49990, 49991, 50476, 53605; preserve actual active instances, builds, worktrees and authorial data now. Do not reload them to test state: in-memory Stage B reload discards composition. No assumption that current play data has been saved. Probe isolated copies and small disposable fixtures only if needed. A design-only probe may exercise existing paths to discriminate missing functionality; label observed versus hypothetical; do not install product changes or masquerade a prototype as qualification. No broad regression rerun. Return current verified state, document-only diff, and qualified historic pins.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="C1-D5" title="Actual contextual participation of a single registered native Gloss typology"><![CDATA[
+Apply the Five Whats to GlossBlock, SatelliteBlock, independent compositional root, resident member, Editor occurrence and reproduction. Explicitly include what each IS NOT. Use existing authored ontology and actual installed type (reported gloss/container@1), content role, gloss/items@1 membership, capabilities, local-reference contribution and admission semantics; verify exact keys, owners, constraints and declarations at the pin. Gloss-specific authoring policies remain extension-local. No second type, parallel renderer, dummy DocumentBlock, global min=0, ownership weakening or string identity trick.
+
+Inspect the exact cold graph admission, hot structural assembly and final resident validation in core/graph.ts, core/structure.ts, core/local-references.ts, core/independent-graph.ts, actual registration and native Gloss provider/host. Explain why B intentionally refuses local member rules and what minimal change this context actually requires. Is the existing native capability/role vocabulary sufficient? If an additional registered contextual membership declaration is unavoidable, design the narrowest general contract with a concrete neutral negative control; make it extension-declared rather than an exception for Glosses. Avoid a new universal satellite registry, family or built-in root category. Compare at least: reuse installed inherent/destination capability, explicitly declared contextual applicability at existing membership proof, duplicate type/hidden Document/blanket relaxation (reject last alternatives where contradictory). Do not prescribe a TypeScript class hierarchy.
+
+~~~algorithmica
+concept Typology = actual registered native type + its declared capabilities and role obligations
+concept Jurisdiction = actual admitted live graph and its writer
+concept CompositionRoot = designated parentless individual in that graph
+concept EditorRoot = chosen legally presented individual, not owner or root proof
+concept ResidentMember = actual native participant in declared relationship to receiving owner
+
+applicableEnds(node, verifiedAdmissionContext)
+  resolve actual registered definition; resolve actual issuer + designated membership path
+  default -> all existing inherent and declared ends required as registered
+  for each explicitly provider-declared contextual resident pair
+    require exact registered bilateral rule; no improvised role override
+    if resident in a Document:
+      enforce full original exact pair, actual Document peer, cardinalities,
+        current ownable type, source/reference and other necessary constraints
+    else if actual independent composition AND this node is its admitted designated root
+         AND declaration explicitly permits that root context:
+      the specified resident parent end is inapplicable in that context alone
+      no dangling resident edge, no invented parent or Domain owner
+      every other inherent/declared obligation still applies
+    else:
+      ordinary required ends apply; refuse ambiguous/mismatched participation
+  verify both actual endpoint counts, peer eligibility, ancestry and relationships
+  no override from viewport, modal, displayed subtree, null owner ID in isolation,
+    missing parent, type label or request-supplied context flag
+
+admitIndependentGloss(candidate, actualIndependentIssuer)
+  require explicit contextual eligibility for SAME installed native Gloss typology
+  designate actual Gloss root; admit native lawful eligible content/children
+  prove root constraints including any inherent content minima; do not invent a Text
+    for arbitrary type, nor demand ContainerBlock for all editors
+  require no Document membership; no fake Document ID, lease, Store binding or Save
+  share B's actual native writer, history, qualified addresses and presenters
+  keep installed independent singleton/neutral graph semantics unchanged
+  privately prove completed candidate; publish only lawful graph
+  failure -> no live independent candidate, no external effect
+
+validateHotChange(graph, stagedEffect)
+  apply identical contextual obligation function to final candidate membership
+  validate touched ends and affected ancestry, inherent minima, references, identity
+  root designation stays actual; a view-root change grants no contextual exemption
+  leave lawful before-state intact on ordinary refusal
+
+validateReceivingGloss(receivingDocument, translatedCandidate)
+  actual receiving context -> full resident membership rule and other inherent roles
+  no retention of independent exemption in receiving image or after reopen
+  prove source and first association separately from membership
+  no independent eligibility for other placements unless separately declared/approved
+~~~
+
+Minimum candidate matrix (verify exact installed constraints rather than weakening them to satisfy fixture):
+ - Ordinary B empty/nested neutral K and Text root retain native validity without Gloss extension.
+ - Same Gloss typology as a properly declared independent root with permitted native content; independent draft has no Document peer and uses B's shared writer.
+ - Same typology without declared independent eligibility is refused. A resident-required peer or other inherent mandatory endpoint missing is refused in every inappropriate context.
+ - Resident Gloss lacking the exact Document member edge, two parents, wrong/foreign Document, wrong member role, duplicated edge or incomplete required children is rejected cold AND hot; no bypass if presented alone as Editor root.
+ - Lawful resident Gloss whose Document parent is outside the viewport remains resident and valid.
+ - Gloss nested under arbitrary neutral K.content is not newly permitted. A separate type without a contextual declaration or with other mandatory peers does not inherit a waiver.
+ - Another independent reference-capable extension, e.g. qualification-only type with different first-use, relation or removal policy, retains its own constraints. Use structural counterexample, not new product type or new Gloss-related registration requirement.
+ - D1–D4 remain: colliding IDs in different issuers, stale/forged address or revoked borrow cannot confer admission or publication authority; neutral graph still one writer and no file.
+
+Propose exact registration placement, capability/SDK impact, cold/hot/receiving proof call sites and reference diagnostics. A future staged adoption/reproduction authority cannot manufacture participation merely from a source/target label. No C product construction. If existing role law is sufficient, prefer reuse with no new abstraction. If actual design entails modifying the general ownership model beyond explicit contextual applicability, expose that as a human decision; do not fold it into D5 silently.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="C2-Fidelity" title="Faithful native subgraph reproduction, not universal interchange"><![CDATA[
+Investigate the existing native capture/duplicate/detach/Assembly, serialization and admission mechanisms, their actual authority, fidelity and unsupported boundaries. Reuse them where they already solve the necessary part. Distinguish faithfully incorporating a Gloss composition from transferring the same individual or making a standing binding. Design the smallest complete Gloss profile covering its optional type, ordinary eligible native Blocks, nesting, native Block-owned Standoff and all authored data admitted by that profile; do not limit it to plain wording, strip marks or substitute a text editor mock. If some kind of data is unsupported, the feature's precommit UI and admission gates must make that honest before authoring where knowable, and refuse loss before publication. No claim of arbitrary graph transfer.
+
+Prior evidence: opaque-slot probe reached a generic resolver with zero visible descriptors when a saved unknown descriptor existed; ordinary media provider qualification REFUSED rather than losing it, and no incomplete seed was pasted. Do not present this as observed ordinary Flint transfer data loss. Establish actual full inventory or a sound completeness/refusal proof for the selected capture route. Investigate whether installed native writer/assembly can stage new child marks and active source Standoff together. If not, name the exact minimal missing operation and proposed invariant; do not smuggle a second writer or special Gloss writer into Core.
+
+~~~algorithmica
+operation law
+  additional occurrence -> same live graph/individual, another presentation, no history fork
+  independent Open -> distinct local writer/history, no implicit live mirroring
+  transclusion -> actual declared binding and separate access/synchronisation law
+  adoption -> same individual, one-way authority transfer and sealing where existing contract allows
+  reproduction -> new receiving individuals where required; source not transferred
+  immediate duplicate/detach -> existing live source and binding checks
+  explicit clipboard snapshot (future, held) -> coherent acquisition independent of later source life;
+    Paste -> reprove destination, external dependency policy and authority
+  C Gloss incorporation -> reproduce selected coherent authored native closure,
+    then explicit first use as separate extension policy in same receiving effect
+    no clipboard, source binding or same-ID mandate
+
+captureForFaithfulIncorporation(actualIndependentGraph, chosenGlossRoot, expectedRevision, authority)
+  require eligible actual live root and acquisition permission, same native issuer and revision
+  acquire coherent native authored image of operation-selected owned descendant closure
+    include root, each eligible nested native Block and exact registered types
+    include settings, optional authored type/its absent value, typed descriptors and opaque authored fields
+    include native Text spelling, whitespace, scalar extents, Property and Segment identities,
+      typed values, owner scope, anchors/affinity, authored order, metadata as applicable
+    include ordered native relationships: endpoints, role, semantic identity,
+      direction, attributes, order/ranks when authored, and supported reference targets
+  enumerate from actual membership/roles, NOT Block[] enumeration as reading order
+  account for every authored slot of the admitted closure independent of convenience projection
+  classify infrastructure/transient values explicitly; omit only non-authorial state
+    e.g. DOM, released occurrences, selection, native history of source writer, ephemeral addresses,
+    source-specific temporary clocks or transport representation where not authored
+  compare inventory to actual admitted/full representation, including opaque descriptors
+  unknown completeness -> refuse before effect
+  opaque but losslessly preserved and safely admitted with no unproved internal mapping -> permissible
+  unknown references/validation/translation or missing provider needed for faithful admission -> refuse
+  disclose exact unsupported field or dependency; no silent dropping or normalising
+  external dependency boundary -> explicit declared meaning/policy, not chase all reachable Blocks
+  acquisition is on deliberate Commit or named capture; never serialize graph on every keystroke
+
+prepareReceivingImage(snapshot, actualDestination, intendedSourceAssociation)
+  allocate valid fresh receiving identities for native Blocks and properties/segments/relations
+    including those referenceable by other selected records (where identity domain demands it)
+  map each distinct selected source identity to one distinct receiving identity per target namespace
+    use typed identity mapping, not bare ID across scopes, spelling or label
+  copy exact authored meaning, ordered role sequences, native block data and Standoff
+  translate every declared internal typed reference consistently through the mapping
+  preserve declared legal external dependency only when actual destination resolves it
+    and provider/authorial policy permits it; unresolved or prohibited -> refuse
+  never rewrite opaque strings presumed to be IDs, match by text, or redirect to similar target
+  no accidental reference back to ephemeral draft IDs or conflation with existing destination IDs
+  validate final receiving type/roles, ownership, endpoint identity, required peers, native extents,
+    property scopes, registered metadata, references and exact current permissions
+  selected root G' is the receiving Gloss target for first-use operation
+  native source graph is unchanged by reproduction; temporary graph release is a separate UI/lifetime result
+  one coherent prepared receiving native plan; no published intermediate state
+
+fidelity witness
+  normalized semantic comparison via typed identity bijection of captured selection to receiving closure
+    same authored topology and relationship order, exact content, annotation semantics, optional type
+    ignore incidental Block[] and nonsemantic wire ordering, source revision and UI state only as justified
+    identity of references preserved relationally, not required literal source IDs
+  no source-history cloning; receiving operation participates in ordinary receiving history
+  no claim of byte-identical serialized image unless explicitly proven and required
+~~~
+
+Design an inventory table: native slots and identity namespace; authoritative reader; source closure/semantic order; current representation (including unknown/opaque and referenceable relations); fidelity witness; translation/admission path; whether already supported, requires narrow new contract, refused or separately held. Include existing native text/standoff/provider metadata actually available. For opaque preservation, do not equate a renderer's inability to understand a field with permission to discard it; likewise do not promise it can safely be remapped without evidence. For schema/property fields with stable authored IDs vs runtime IDs, explain how the chosen native mechanism distinguishes and maps them. Test representational permutation of Block records while role order remains; deliberate relationship-order change should change the authored order. Existing supported duplicate/detach, same-individual singleton adoption and plain copy/paste must remain intact; general structured clipboard, general arbitrary subgraph importer and cross-Document synchronisation are held under separate deferred work. No newly persisted intermediary document or file required.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="C3-Commit" title="Atomic receiving authority, recoverable draft and native first use"><![CDATA[
+Trace one real Flint create-Gloss authorial journey using native independent root composition (D5), bounded faithful capture (C2), existing local-reference first-use policy and native receiving Assembly/writer. Design the transaction at the actual installed command, lease, source selection, role count, writer guard and publication boundaries. Distinguish the source TEXT RANGE/anchor in the receiving Document from the independently authored G draft subgraph. A source Text is not a member of the draft. No blanket demand that all satellite types use first-range creation; preserve existing extension sovereignty. Existing range/anchor eligibility, replacement/source-retirement and deletion decisions apply as actually supported. Do not commission deferred ZWAs/reactive labels or cross-child Property ownership.
+
+~~~algorithmica
+draft lifecycle
+  begin explicit Create Gloss from actual eligible native source:
+    capture actual receiving Document Open/lifetime and eligible source target/extent,
+      source preimage/meaning and relevant expected revision under existing policy
+    independently admit native Gloss root with lawful eligible native contents
+    optional type -> actual native optional authored value, tacit extension vocabulary;
+      autocomplete suggestions do not restrict values
+    mounted draft Editor borrows actual graph, same writer/history throughout native edits
+    draft has no implicit Document membership, file, implicit Save, index or source use
+    ordinary draft edit and Undo/Redo affect only independent graph
+    ordinary Document edit and Undo/Redo affect only its writer
+    receiving Document Save -> only its committed native image
+
+on explicit Commit(draft, actualReceivingLease, capturedSource, intendedUse)
+  require actual active draft and receiving Open/lease; forbid duplicate concurrent submission
+  establish coherent draft capture/revision under actual live acquisition
+    no capture initiated by arbitrary typing or rendering
+  stage complete translated receiving image, current source placement + preimage/authority,
+    actual required receiving membership and opt-in first source association
+  if draft/source/receiving context changes during preparation:
+    do not silently omit later draft edits, migrate to another Open, redirect source or
+      recapture/retry against a changed authorial intention;
+    under existing lawful revalidation policy either prove precise intended effect,
+      or preserve draft and offer explicit re-selection/retry
+  enter existing receiving writer revision/authority guard
+    revalidate actual Open, grants for exactly actual changed participants, source eligibility,
+      translated destination root and full final graph/semantic reference integrity
+    ordinary author need not grant edit on unaffected Blocks or a fake Document wrapper
+    confirm captured draft revision still corresponds to what author is submitting,
+      or have a documented explicit capture boundary preventing ambiguous edits
+    do not hold a long source lock across UI, unrelated work, persistence or callbacks
+    all provider validation/preparation before installation within required authority boundaries
+  install precisely one native receiving edit
+    admit G' + all permitted native descendants, role sequences, native content,
+      translated descriptors/properties/segments and required membership
+    first source-use property/segment in actual receiving Document targets G' (not G or child or label)
+    validate complete final graph and references; no resident orphan or half-built Gloss
+    publish only after coherent installation, then correct per-occurrence deltas
+    exactly one receiving revision and deliberate reversible history step for Commit
+    no pending draft included in Save before commit, no automatic Save afterward
+    no Cabinet index/remote persistence as a prerequisite to the receiving effect
+
+ordinary refusal before installation
+  return exact reason; receiving image, revision, history, publications unchanged
+  draft composition, optional type, native history and lawful recovery remain available
+  do not dispose, clear, auto-convert to text, retarget source or create a partial Gloss
+  permit deliberate corrected retry with newly valid context
+
+definite receiving success
+  establish actual receipt for the single committed effect and receiving identity in that Open
+  use it to present/edit the resident Gloss via the existing native renderer
+  allow release of this temporary draft after definite successful incorporation as authorised
+  only release affected draft occurrences and resources; other graphs/Opens unaffected
+  if rendering/observer fails after effect, do not classify as preinstall refusal or duplicate Commit
+  ordinary receiving Undo reverses whole incorporation plus first association together
+  receiving Redo restores exact receiving native individuals, content, mark semantics,
+    membership and association under existing history/activation law; no re-copy from draft
+  ordinary manual Save and independent reopen preserve actual committed native meaning
+
+uncertain post-submission outcome
+  distinguish before-install rejection, committed success with delivery/projection failure,
+    and actual uncertain result
+  resolve prior submission through actual live receiving boundary/receipt or existing lawful proof
+  no blind retry, duplicate result, implied rollback or premature draft disposal
+  no new durable mutation/audit log or distributed transaction machinery unless separately approved
+  report if no existing lawful outcome proof suffices; propose minimal safe behaviour
+  an unexpected installation fault follows native writer failure law, not pretend normal refusal
+
+explicit Cancel / close
+  Cancel performs no receiving edit; honour explicit decision about discarding independent draft
+  do not confuse mounted occurrence closure with underlying graph disposal
+  while outcome uncertain retain recoverable draft and resolve outcome before retry/disposal
+  if receiving Open/source becomes unavailable, deny Commit and keep draft available for recovery
+    as supported within its actual in-memory lifetime; no claim of crash recovery or persistence
+~~~
+
+Investigate candidate mechanisms and economics. Is a native prepared Assembly plus existing receiving first-use writer staging sufficient, or does the exact typed inventory require a narrowly extended Assembly seed/admission and atomic combining boundary? Compare with same-individual adoption and naive serialise/deserialise, explaining why preserving authored content counts and references is required regardless of chosen implementation. A single temporary captured image at deliberate Commit may be reasonable; no permanent duplicated graph after successful disposition, no per-keystroke serialization and no invented persistence/receipt retention. Treat observer exceptions and revision mismatches honestly. Ensure existing granted operations are reused and exact boundary for final validation is identified. Preserve authored right to remove source text/association while independent Gloss survives; explicit Delete Gloss with coherent confirmed consequences remains separate. Do not reintroduce the rejected source deletion veto, blanket incident cascade or edit permissions on unmodified source Blocks.
+
+Decisions to return for author before construction: exact contextual declaration and proof route; C profile's supported native data + explicit refusals; complete capture/translation/admission route; how capture boundary handles concurrent changes/source retirement; outcome proof and lifetime/Cancel handling; concrete minimal receiving writer change if necessary. Distinguish proposed choices from normative approved rules. No product implementation now.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="C4-Semantex" title="Candidate native authorial experience and discriminating qualification plan"><![CDATA[
+Supply a candidate Semantex for Flint's Create Gloss workflow, reusing existing Refinement I affordances, typography, optional independent type field and autocomplete, existing native Editor providers/toolbar and existing modal/host. Replace the authorised plain-text fallback only in later separately approved construction. Existing authorial play specimen and UI untouched now. No literal curly braces; optional type distinct from content. Existing concise Type/wording convenience can remain only if unambiguous and nonrestrictive; no requirement to type colon syntax. The independent GlossBlock is the real native root; its child content is not a text-area mirror, and ordinary native formatting, structural insertion and reorder/Undo/Redo are available to the qualified profile. Identify what remains unsupported rather than offering inert controls. Keep focus/selection local to actual occurrence. No new visual system, debug registry or bespoke Gloss editor.
+
+~~~algorithmica
+presentation states (candidate)
+  invoking source selected in actual Document -> Create Gloss
+  open draft with source context visible, optional type (clearable, free authored entry,
+    nonrestrictive autocomplete), native Editor for actual eligible root/children
+  ordinary native text and structural authoring -> same graph writer/history
+  source and draft can be edited only through their respective actual authorities
+  Commit action -> deliberate capture and submission, disable duplicate action while unresolved
+  denied/stale source/unsupported inventory -> useful specific feedback, draft remains editable/recoverable
+  successful incorporation -> existing resident Gloss view, normal Document history and Save
+  Cancel -> explicit noncommit disposition, confirmation for unsaved authored composition where appropriate
+  occurrence close, failed mount, terminal close -> P1/P2 resource/lifetime law
+~~~
+
+Design focused discriminators against actual native state, not merely matching rendered words. Return exact planned native and mounted test cases with red condition at the current executable where the path is absent, before implementation, then proposed green at a later separately commissioned executable. Tiny qualification fixtures only; no mass tests, synthetic graph stress, comprehensive heap or latency campaign. Prefer representative failure controls and already installed preservation suites. Red/green fixture plan:
+
+~~~algorithmica
+D5 qualification
+  use the cold/hot/receiving cases of C1 including one non-Gloss negative control
+  neutral B registry without Gloss still works; unrelated installed type not relaxed
+  actual legal independent Gloss with native content and one history; no hidden Document
+  resident Gloss alone in mounted view still has real Document peer
+
+C end-to-end authorial journey
+  receiving Document D contains actual selected source range in ordinary native Text T
+  capture initial D revision, image, existing source annotations, history, Save state
+  create independent native draft root G of SAME Gloss type
+  optional authored type "atelier"; author "workshop Ω🙂" with exact spaces
+  select emoji by actual DOM UTF-16 gaps -> native scalar extent; mark Bold
+  insert another Text and eligible nested native Container/Text; move children and Undo/Redo
+    exercise at least one distinct nontrivial property/descriptor or relationship if profile allows,
+    and explicit case of omitted/empty optional type under sanctioned native meaning
+  verify native writer/history is draft-only, D graph and history untouched
+  manual Save while draft exists -> ignores draft content; no new file/Document for draft
+  capture exact native image and supported typed inventory
+  deliberate Commit -> lawful receiving G' with complete translated subtree and first use
+    compare normalized native image incl type, exact text, order/marks/metadata and identity mappings
+    test collision with same-spelled local ID in receiver; internal mappings unambiguous
+    capture single D revision/history step, publication coherent (no transient dangling reference)
+  Undo in D -> entire new receiving closure/use absent, unrelated existing data unchanged
+  Redo -> exact same receiving native identities/relationships/content/marks/use reappear,
+    old retired ports stay invalid
+  manual Save, close/reopen separate D -> exact authored meaning and legal references
+    no hidden draft persistence, no auto-Save or binding
+  subsequent source text/association deletion under existing law -> resident G' survives
+  separately exercise explicit deletion/Undo if directly affected, existing confirmed retirement law
+
+loss and authority controls
+  unsupported required provider/opaque field or missing inventory -> refuse faithfully, never silently copy subset
+  supported complete opaque payload case if proven; referenceable typed internal relationship if admitted
+  wrong/foreign receiving Open, revoked authority, stale source extent/preimage, changed draft during commit,
+    invalid destination membership, collision, broken internal/external dependency -> no partial publication
+  source loss before Commit -> recoverable independent draft and specific reason
+  failed install/observer/successful receipt distinction; uncertain submission -> no double incorporation
+  deliberate Cancel before successful incorporation -> no receiving effect
+  ordinary draft Undo/Redo never touches D; postcommit receiving Undo never mutates unrelated draft graph
+  both role order and Block array permutation checks; current singleton, owned,
+    duplicate/detach, ordinary clipboard, Save/index and separate Open controls
+  close one occurrence -> graph/other occurrence unaffected, dispose -> resources sealed
+~~~
+
+Include expected state snapshots and counts for each decisive case, and distinguish actual design probes at the B pin from future green tests. Make semantic equality explicit so exact wording but missing mark affinity, optional Gloss Type, native child ordering, reference target or unsupported opaque data still FAIL. A plain textarea that renders equivalent text, a hidden Document that fakes native composition, several uncoordinated receiving edits or a second special-purpose Gloss writer fails regardless of visible UI. Rerun only directly affected native tests, a small mounted Chrome journey plus TypeScript/build during later construction; preserve historical evidence separately. Synthetic IME is not physical IME; heap retention/device latency remain unqualified unless actually measured. Return a concise economic estimate per composition and Commit (actual inventory traversals, staging allocations, copies, new persisted records if any, retained draft/history costs; justify necessity); no claim of measured latency/heap from counters or estimates. Limit overhead to what faithful reproduction requires.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Consolidation" title="Prospective whole-repository safe-point consolidation and storage reclamation plan"><![CDATA[
+The Human Architect has expressly requested consolidation at a SAFE point, not a standing collection of numerous branches and gigabytes of obsolete experiments. The Architectural Assistant enumerated 31 remote review/* refs at the assessment; this is a point-in-time observation, not proof of their worth or storage use. At this commission, only inspect and PLAN. Include all current review branches, not merely Gloss/Editor Root branches; check local and remote branches, relevant other refs, worktrees, dirty/untracked/unsynced state, active authorial specimens and storage categories at the actual available environment. Return inventory with observed/unknown fields and proposed disposition, not automatic deletion. No large repository clone/probe merely to estimate disk usage. GitHub may not expose physical remote object-store usage; say so. Do not assume every branch not merged by ancestry is useful, or every merged branch safe to remove. A retained permanent ref pins reachable objects; a documentary finding need not preserve executable ancestry. 
+ 
+~~~algorithmica
+current Stage C Design gate
+  preserve all accepted refs, review refs, active worktrees and actual play data/builds
+  read-only inventory and candidate dispositions, no destructive operations
+  update review-lineage documentary plan only
+  no merge, retirement, shutdown, cleanup, gc/prune or history rewrite now
+
+future safe consolidation gate (requires separate authority)
+  D5 and C implementation commissioned separately
+  focused qualification completed at pinned executable
+  actual Flint native precommit -> Commit -> Save/Reopen/Undo authorial play
+  independent review + Human Approval III of bounded Editor Root Independence
+    and basic Gloss Recovery, with product limitations explicitly accepted
+  approved Semanticon/Algorithmica/Semantex + implementation register disposition
+  accepted integration strategy reviewed against actual latest canonical branches
+  separate Human Architect authorisation for scoped merge AND housekeeping plan
+  absent gate -> no destructive consolidation
+
+planInventory(actualRepository)
+  enumerate local remote refs + relevant tags, exact current object IDs and upstreams
+  identify canonical accepted branches, active worktrees/jobs, open review work and dirty state
+  for each candidate branch:
+    compare to actual accepted/proposed integration state
+    verify merged ancestry OR accepted equivalent/cherry-picked semantic/product result
+    if intentionally superseded implementation:
+      preserve enduring decision, findings/evidence and accepted replacement in canonical record
+      identify unique meaningful authored changes or qualification evidence not yet incorporated
+    distinguish obsolete experiment from missing genuinely valuable work
+    disposition = retire-candidate | incorporate/document-first | retain-active | hold-uncertain
+    give evidence, reason, dependency/affected worktree/PR and exact current pin
+  no automatic classification from name, age, ancestry alone or lack of recent commits
+  preserve current work and unique authorial content; unknown -> hold for review
+  inventory relevant workspace/Cabinet/play roots and prove disposable status individually
+    classify authored files or user-entered play as keep/export-if-authorised/discard-only-if-confirmed
+    data in memory may not be saved; no reload as a cleanup technique
+  avoid permanent backup refs/bundles for every retired experiment by default
+    if specific indispensable recovery need -> propose bounded useful backup with reason, not blanket retention
+  record local storage baseline if actual local clone accessible:
+    Git reachable/loose/packed/LFS data, actual disk bytes, worktrees/build caches,
+    disposable fixtures and other actual relevant paths; distinguish sharing/dedup from sum
+  remote branch count/observable information distinct from physical hosting storage; unknown stays unknown
+
+future authorised execution (not now)
+  reverify accepted and candidate refs/current status and gate
+  integrate qualified reviewed code + governing specification/evidence into canonical branches
+    resolve divergence deliberately; validate final product equivalence and structural Semantica
+    capture exact qualified integration revisions and accepted register disposition
+    do not merge rejected experimental product history merely to mark as merged
+    verify final published canonical refs and accessible accepted semantics/evidence first
+  retire only specifically approved safe candidates, local AND remote as applicable
+    use exact expected refs to avoid deleting a concurrently advanced branch
+    never delete main, semantica-chrysalis or active/unresolved work
+    close affected worktree/jobs only after checking actual uncommitted/unpublished and play data
+    require explicit confirmation for any user-authored unsaved or non-disposable material
+    remove only verified obsolete isolated worktrees/build outputs/temporary fixtures and Cabinets
+      never delete real Cabinet, unrelated files, user changes, active checkout or test resources in use
+    stop obsolete play servers only after safe authorial-play disposition
+  perform conservative local Git maintenance only after backup/retention/concurrency checks
+    inspect actual refs/reflogs and object reachability before reclamation
+    no indiscriminate purge, reflog expiry, immediate prune during concurrent activity,
+      force pushes, destructive reset, history rewrite, or deletion of shared LFS objects
+      without separately explicit justified approval
+    branch retirement alone does not guarantee physical object reclamation
+    GitHub physical GC is provider controlled; no claim to trigger or verify inaccessible remote reclaim
+  verify canonical refs/working state and remaining branches/active worktrees afterward
+  measure like-for-like local storage (Git objects, worktrees, play/fixtures/builds separately)
+  report actual bytes before/after, retired refs/paths, precise holds and reasons,
+    what remains reachable/shared, unmeasured remote space and any failure
+  never fabricate gigabytes reclaimed or promise provider-side deletion
+~~~
+
+The plan is subordinate to the human's preference for an economical useful repository. Preserve knowledge, not every experiment. Avoid an excessive archive of old branches under tags or new names solely to make a branch count look low. Retiring a superseded branch can render its old commit-pinned GitHub links inaccessible eventually; before that, move necessary findings, relevant accepted witness excerpts and documentary correspondence to lasting accepted homes, with provenance of their historical revision and clear qualification boundaries. Do not silently break governing Semanticon references or perpetuate a stale claim that discarded executable evidence is still live. If a pinned executable genuinely remains needed, identify why and seek specific retention disposition rather than assuming indefinite preservation. Make no normative change to Git retention/backup practice outside the agreed plan. Return plan and safe-point authority boundaries, not evidence of work unperformed. 
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Return" title="Algorithmica Balance, documentary artifacts and reciprocal Semanticate"><![CDATA[
+Publish the design-only handback on review/editor-root-independence-i (same clean lineage). No product-code construction or modification, accepted branch changes, branch retirement, Git cleanup, new test qualification, or new play instance required. Preserve existing six specimens and protected data; only isolated disposable probes if necessary. Use existing Semanticon and Semanticate conventions, anchored glossary and linked exact source/contract references. Distinguish authored approval, candidate mechanism, existing fact and new observation. Correct the stale future.alg.md, update DW-079 review disposition (neutral B accepted, contextual D5 + C designed/held awaiting separate construction authority), leave DW-078 and other deferred work unchanged. No automatic accepted implementation register change. 
+Suggested artifacts; adapt names to repository convention:
+  stage-c-design-commission.smp     exact received authority
+  stage-b-acceptance.md            scoped acceptance and limitations, no invented reruns
+  stage-c-ontology.md              Five Whats and contract/alternative assessment
+  stage-c-context.alg.md           D5 applicable-role law, actual live jurisdiction, cold/hot/receiver
+  stage-c-fidelity.alg.md          native inventory, translation, supported profile, refusal
+  stage-c-commit.alg.md            coherent capture -> receiving first use -> outcome -> lifecycle
+  stage-c-presentation.stx         candidate native draft authorial journey and failure states
+  stage-c-design.md                exact installed reuse + smallest proposals and focused test plan
+  stage-c-decisions.md             clear approved rules vs choices for later human disposition
+  stage-c-consolidation.alg.md     safe-point and prospective repository inventory/dispositions; gated
+  stage-c-design-return.smp        reciprocal response with exact pins, links and limits
+
+~~~algorithmica
+Algorithmica Balance Gate
+  human-approved goals -> normative statements -> governing Algorithmica/Semantex
+    -> installed contractual correspondence OR proposed minimal future change
+    -> concrete falsifying scenario and planned observable witness
+  every candidate new role rule, API, data representation, transfer mechanism, state or command
+    -> exact necessity, existing alternatives, actual semantic obligation and authority boundary
+  no undisclosed normative choice
+  no supposed qualification from design text or successful documentation validation
+  assess forward coverage and reverse scope; identify ambiguity, unsupported field or missing contract
+  if all tests could pass while author loses composition/meaning -> add decisive counterexample
+  if wider project would be required -> stop affected design scope and report the smallest blocker,
+    alternatives, consequence and authorial decision needed rather than assuming approval
+~~~
+
+Handback must say:
+  C0 scoped B acceptance and precise historical evidence; correct stale future statement; exact protected baselines.
+  C1 D5: proposed exact minimum context declaration/proof, installed role capability findings, cold/hot/receiving discriminators and extension independence.
+  C2: complete selected native inventory and fidelity/admission gap assessment; how existing capture/duplicate/Assembly can be reused; supported profile and refusal; identity/reference translation; explicit alternatives.
+  C3: exact smallest atomic receiving operation, draft recovery and uncertainty design, no invented persistence; manual Save, source loss, Undo/Redo boundaries.
+  C4: candidate Semantex and focused future red/green native and actual Chrome plan, estimates clearly separated from evidence.
+  Consolidation: verified current inventory where available, candidate dispositions and actual storage observations/unknowns; prospective gate, no actions now.
+  Return: reviewed decisions requiring approval (avoid needless gates for mere implementation details), one bounded Stage C Construction I proposal if defensible; exact design, publication pins, doc-only delta and structural validation; untouched accepted refs and no construction, no Human Approval III or cleanup.
+ 
+After successful design return: independent review and Human Architect decisions -> separate bounded Stage C Construction I -> focused qualification and native Flint authorial play -> independent assessment / Human Approval III -> separately authorised consolidation/housekeeping across all review work -> resume conceptual relationship and graph/Structure recovery then other SatelliteBlocks by subsequent authority. Keep reactive domains/labels, broader clipboard, structured interchange and all other DW-078 follow-ons held. No commitment to construct any prospective feature now. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
