@@ -1,0 +1,18 @@
+(node:66744) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+computed CSS ["saffron","","","",""]
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: independent effect missing
+    at check (eval at evaluate (:290:30), <anonymous>:10817:20)
+    at eval (eval at evaluate (:290:30), <anonymous>:10845:3)
+    at eval (eval at evaluate (:290:30), <anonymous>:10884:3)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:290:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /Users/iianneill/Documents/GitHub/mutable-editor-root-independence-i/metamorphosis/chrysalis-i/qualification/editor-root/occurrence.mjs:42:14
+
+Node.js v22.12.0

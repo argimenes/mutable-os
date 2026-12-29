@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Stage-B-Design-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="bounded-presentation-corrections-and-independent-composition-design"
+ date="2026-12-29">
+ <semanticate:authority><![CDATA[
+Human Architect, following independent assessment of Editor Root Independence Construction I:
+"Agreed on all of your recommendations! Let's capture these refinements in Algorithmica and prepare the Editor Root Independence — Stage B Design I Semantication for Astra, including the two minor presentation corrections. LFG!"
+
+Record acceptance of Corrective O and Corrective R within their qualified scope, and acceptance in principle of the bounded Stage A demonstration, subject to the two narrow presentation corrections specified below. Complete those corrections on the isolated review lineage with focused qualification, then return for independent review. This is NOT Human Approval III of SatelliteBlock Recovery, acceptance/consolidation into the accepted branches, or closure of DW-079.
+
+Authorise only:
+  P1. The occurrence manager must own lifecycle and terminal withdrawal of independent native presentations, independently of whether a registered presenter chooses to subscribe to text or owner changes.
+  P2. Independent native mounts must acquire and release applicable registered presentation stylesheets through the same existing host-environment mechanism as ordinary owned mounts.
+  B. Investigate/design independently editable native multi-Block compositions with a neutral ContainerBlock as the first discriminator. Record approved invariants and propose minimal contract changes, alternatives, economics, construction stages and evidence. No B product implementation, no B runtime qualification.
+  C. Preserve approved faithful native reproduction, clipboard snapshot, same-individual adoption and atomic Gloss incorporation direction; remain held, no C product construction.
+
+Stage A is genuinely native: real null-owner TextBlock, native editor, Standoff, history and occurrence, no artificial DocumentBlock or lease. Preserve that achievement. Do not proliferate parallel independent versions of the editor for every typology. The Stage B design is to investigate a practically shared native presentation and editing contract with only genuine context-specific capabilities and constraints, not a mandated new generic API or class hierarchy.
+
+An independently editable composition must be an ordinary native Block subgraph, not a Document in disguise. Editor root, compositional root, logical membership, effect authority and persistence are different concerns. Composition and history across native children shall be possible without a DocumentBlock. The type and its participation in a particular context are distinct. The eventual independent Gloss shall use the same GlossBlock typology as the resident Gloss, with actual Document membership enforced on incorporation; do not implement that transition now. Existing approved resident membership, source retirement, local reference integrity, optional Gloss Type, first-use opt-in and manual Save remain intact.
+
+No rollback, B or C construction, Note recovery, Text Layers, reactive domains, new structured clipboard, generalized transfer, resource/persistence changes, extra audit, accepted-register change, merge, consolidation, branch retirement or automatic Human Approval III. Preserve all existing authorial-play specimens and data.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="preserved-satellite-refinement-return" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="investigation-return" revision="9134c6708afded91c49d9904f8ecf3e6a90010a4"/>
+ <semanticate:baseline role="construction-i-executable" revision="187666d0ed40e4860736d56254310d5aaa22c293"/>
+ <semanticate:baseline role="construction-i-evidence" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f"/>
+ <semanticate:baseline role="design-start" branch="review/editor-root-independence-i" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201"/>
+
+ <semanticate:artifact role="construction-i-return" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/construction-i-return.smp"/>
+ <semanticate:artifact role="construction-i-evidence" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f" path="metamorphosis/verification/editor-root-independence-i/construction-i.md"/>
+ <semanticate:artifact role="approved-decisions" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/construction-decisions.md"/>
+ <semanticate:artifact role="corrective-semantics" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/corrective.alg.md"/>
+ <semanticate:artifact role="independent-presentation" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/stage-a.alg.md"/>
+ <semanticate:artifact role="stage-a-semantics" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/stage-a.stx"/>
+ <semanticate:artifact role="held-direction" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/future.alg.md"/>
+ <semanticate:artifact role="root-investigation" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/roots.alg.md"/>
+ <semanticate:artifact role="contract-correspondence" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201" path="metamorphosis/verification/editor-root-independence-i/contracts.md"/>
+ <semanticate:artifact role="independent-mount" revision="187666d0ed40e4860736d56254310d5aaa22c293" path="metamorphosis/chrysalis-i/html/views.ts"/>
+ <semanticate:artifact role="native-root-tests" revision="187666d0ed40e4860736d56254310d5aaa22c293" path="metamorphosis/chrysalis-i/test/editor-root.test.mjs"/>
+
+ <semanticate:mandate id="0" title="Approval, isolation and bounded transition"><![CDATA[
+Read applicable AGENTS.md, Constitution, extension-first directive, ontology, Semanticate IV, Five Whats and Algorithmica Balance Gate. Confirm the product tree at published return equals tested executable d5409099bcae8ca82482fcccf15a12d6acbc5ebf; confirm accepted/protected refs and isolated workspace status. The 101 native tests and 11 Chrome checkpoints, TypeScript and build passed at their own executable. Report those as prior evidence, not automatically passes against corrections. Physical IME, heap and device latency remain unqualified. E/Q extended relationship deletion was tested natively, not as default Flint vocabulary. No additional O/R product changes are requested.
+
+~~~algorithmica
+record approval
+  O accepted: relationship-derived principal cold hint, no Block[] semantics
+  R accepted: complete confirmed declared retirement, no silent cascade
+  A accepted in principle for existing independent native Text
+    two specific presentation refinements P1 and P2 remain to qualify
+  B approved direction, design only
+  C held
+
+preserve
+  same native Text writer/projection, real identity, independent history
+  ordinary owned, retrieved, read-only and context-specific views
+  independently admitted Block survives closing a presentation
+  disposal/adoption expire prior authority, adoption retains same-individual promise
+  ordinary principal navigation, exact confirmed deletion, source retirement agency
+  resident Gloss/other satellites, native copy/detach, Save and independent Opens
+  current plain-text Gloss precommit fallback until C
+  existing play specimens (ports 50631, 58920, 49990, 49991 as delivered)
+  no product implementation other than P1/P2 and directly necessary bounded support
+~~~
+
+Advance review/editor-root-independence-i from 269a06ab1bc1378aaba2e1c25aa69bf1a26cd201 if clean, or use equivalent isolated safe lineage with recorded reason. Do not overwrite old builds, stop servers or use prior authorial Cabinets for probes. Keep accepted main, semantica-chrysalis, original Gloss experiment and SatelliteBlock review refs unchanged. Preserve exact evidence pins. If unexpected divergence or workspace conflicts, isolate or seek disposition before affected work. Record acceptance locally to review ledger without treating it as final product acceptance or register disposition. Update governing Algorithmica and actual Semantex for correction semantics; proposed B correspondence remains prospective, not implemented. No new authority to change existing architectural semantics just because a code path is convenient.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="P1" title="Corrective P1: occurrence-owned terminal lifetime"><![CDATA[
+Independent review identified a static discrepancy at html/views.ts, tested pin 187666d0:
+  mountIndependentText (around 279–335) promises the occurrence is invalidated on disposal or adoption;
+  createOccurrenceEditorPort (around 843–950) connects onOwnerClosed to dispose through editor.subscribe/subscribeOwner;
+  the current Text presenter subscribes; the native lifetime test at editor-root.test.mjs around 415–453 also explicitly subscribes.
+A registered presenter which does not acquire such a subscription may not receive closure. This is a static finding to reproduce, not a previously observed product failure. Own terminal lifetime at the occurrence boundary, not as a contingent rendering behaviour. Use existing independent authority and publication/lifecycle mechanisms; avoid a new ownership service or a duplicate per-edit projection.
+
+~~~algorithmica
+mount independent occurrence
+  resolve live real independent handle, native capability and registered view
+  acquire occurrence resources within one unwindable acquisition scope
+  bind retirement of actual borrowed authority to occurrence disposal
+    this binding belongs to occurrence manager, regardless of presenter subscriptions
+    install before giving provider live borrow and before returning successful mount
+    read-only and editable follow same terminal lifetime rule
+  terminal callback competes safely with manual release, failed mount or repeated notification
+  revalidate liveness at acquisition completion; no successful stale mount
+  present through ordinary registered native machinery
+  allow provider to subscribe only to its actual projection needs
+
+on explicit release of occurrence:
+  expire issued ports, input and pending occurrence callbacks
+  release own subscriptions, lifecycle observation, frame, effect and DOM resources
+  release only this occurrence; do not close, retire, transfer or alter the native individual
+  other valid occurrences/independent individuals retain their own lifetime
+  remount still-live handle -> same content and history, new occurrence
+
+on disposal OR successful identity-preserving adoption of source:
+  canonical authority expires/seals according to existing contract
+  every borrowing independent occurrence closes exactly once
+    including static presenter with no subscriptions
+    including read-only presenter
+  stale DOM, retained callback or port cannot write or acquire new live authority
+  never retire receiving adopted individual because old presentation closes
+
+on failed mount/terminal arrival during mount/cleanup exception:
+  expire partially acquired occurrence and attempt all acquired releases
+  remove only its DOM/assets; no lingering terminal registration or input
+  rejected mount does not dispose the author's still-live handle
+  isolate failure according to existing publication/presentation rules
+
+counterexample
+  provider renders text once and deliberately subscribes to no text/owner channel
+  dispose handle or adopt to valid existing receiver
+  if DOM/resources retained or terminal invalidation depends on provider:
+    fail P1 even if every editor command now rejects
+~~~
+
+Inspect canonical independent handle (sdk/independent-block.ts; core/graph.ts), native writer close/subscription paths and existing owned mount runtime.onClose mechanism. Reuse an existing suitable lifecycle channel if available; adapt the narrow existing contract only if necessary. Do not require every presenter to subscribe to text mutations to obtain terminal closure. Do not broaden a read-only borrow into a mutation capability, issue new grants, manufacture Document ownership or introduce per-edit full scans. State actual resource/subscription cost and whether any extra callback runs during edits; keep minimal and proportional.
+
+Focused witnesses:
+  registered no-subscription view (and ordinary native Text/control read-only view);
+  deliberate release -> source remains live, same history, fresh remount;
+  dispose source with active no-subscription occurrence -> occurrence/DOM fully released;
+  successful one-way adoption -> former occurrences released, receiving identity/content intact;
+  failed adoption -> source and live occurrences intact;
+  two occurrences of same live independent individual, release one, terminal closure of other;
+  two distinct independent individuals unaffected by each other's release/retirement;
+  failed provider mount and repeated/unregistered callback -> no leaks or extra mutation.
+Native/dom-double tests sufficient for custom lifetime discriminators if actual installed contracts exercised; retain a short mounted ordinary independent Text journey. Do not create an independent multi-Block writer for this correction.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="P2" title="Corrective P2: same registered presentation-resource acquisition"><![CDATA[
+Independent review found that normal owned mounting at html/views.ts around 828 acquires presentationAssets through environments.acquireStylesheet(surface, asset); the independent mount around 279–335 does not perform the corresponding acquisition. Foundation registers a component focus stylesheet and hosts may register drawing/component assets. The disposable page supplies additional fixture CSS, which does not prove registry asset parity. Confirm and correct the omission; no general CSS redesign or new rendering system.
+
+~~~algorithmica
+on mount (independent or ordinary native occurrence)
+  resolve applicable registered presentation asset declarations from actual host registry
+  acquire through existing scoped environment/stylesheet mechanism
+    same declaration, host scope, Window and sharing/isolation rules
+    acquire before presenter needs the assets
+    attach each successful acquisition to this mount's cleanup scope
+  no asset created by bespoke independent editor CSS path
+  no cross-application/provider identity confusion or global style pollution
+  ordinary native renderer, actual style registration and declared effects remain authoritative
+
+on release/refusal/invalidation:
+  release every acquired resource exactly according to same existing mechanism
+  concurrent mounts sharing asset retain required acquired resource until own release
+  other host registries/Windows unaffected
+  failures unwind only acquisitions of failed occurrence
+  terminal lifetime from P1 also releases applicable asset resources
+
+counterexample
+  register an explicit component/drawing stylesheet through existing host registry
+  mount native owned and independent occurrence without hard-coded duplicate rule
+  require applicable effect within both scoped occurrences
+  simultaneous mounts -> release first -> remaining presentation correct
+  last release -> no retained acquisition, failed mount unwinds
+  unrelated registry or out-of-scope element does not acquire unintended styling
+~~~
+
+Inspect html/views.ts, frame-coordinator.ts, presentation-styles.ts and native renderer paths, current stylesheet acquisition/lease implementation and actual host scoping. Follow that mechanism rather than defining new scoping, resource reference count or blanket global stylesheet semantics. If different mount targets (surface vs inner host) require an adaptation, state where the scope belongs and why. Do not rely on fixture CSS or visual screenshot alone; use a deliberately distinguishable registered test stylesheet and check actual applicable scoped effect/acquisition/release, including two mounts, last release, provider failure and terminal disposal. Existing supported styles and owned/retrieved view behavior must remain unchanged. No stored asset or new persistence.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="B0" title="Stage B design: Five Whats and compositional ontology"><![CDATA[
+Design investigation only. Build on Editor Root Independence I, Construction I and future.alg.md. Trace actual installed native models and governing Semanticon. Identify essential ontology rather than reifying incidental implementation terms (including the class name DocumentWriter). Apply the Five Whats, including what it is not, to independent composition, constituent Block, composition root, Editor root, ownership/membership relationship, effect authority scope, native writer, native history, occurrence, binding, admitted independent vs resident participant. Explain what independence means and what it does not. Relate to existing DocumentBlock, singleton and native Assembly. Distinguish semantic composition from a selection/copy closure and from a mounted subtree, all of which may have different boundaries.
+
+~~~algorithmica
+approved principle RootIndependence
+  valid native composition is interpreted from actual admitted Blocks and relationships
+  any valid Block may be Editor root given registered presentation and context
+  presentation root need not be composition root or effect authority root
+  DocumentBlock constitutes a Document, not a universal prerequisite for editing
+  neither mounting, choosing root, nor native composition creates persistence or a grant
+
+approved future goal IndependentNativeComposition
+  native BlockGraph with a neutral root and eligible constituents
+  ordinary composition relationships, typed roles, authored order and native properties
+  native operations and coherent local authoring history across constituents
+  owner/authority determined by actual lawful composition, not editor presentation
+  no hidden DocumentBlock, separate DraftBlock typology, special Gloss entity,
+    fake Document identifier or compulsory file for independent composition
+  author may add, edit, remove and reorder admitted native children
+  nesting where actual registered role admits it
+  locally composed native graph survives closing a view while its actual authority lives
+  close/dispose independent composition only according to its actual lifetime
+  no implicit transfer, transclusion, synchronisation, Save, or changes to another Open
+
+distinguish
+  internal composition relationships including owned role structure
+  membership in a particular Document as a context-dependent requirement
+  authority over effects and history in actual native graph
+  qualified addressing and registry interpretation
+  identity of a persistent managed resource
+  none identical merely because they coincide in a Document
+
+negative witness
+  mount two independently edited singleton TextBlocks inside a cosmetic DOM container
+  no admitted native Block container, no native child relationships, no shared history
+  NOT IndependentNativeComposition
+  add unregistered synthetic DocumentBlock so existing implementation accepts owner
+  NOT RootIndependence
+~~~
+
+Investigate neutral, ordinary native core/container@1 (or actual appropriate installed neutral typology) with multiple eligible Text children and nested eligible composition where registered roles permit. Establish exact native type/role names and cardinalities; do not make a new type or weaken an existing mandatory role for the demonstration. If current ordinary container repertoire does not allow nesting, disclose that limitation and use valid supported composition; propose a change only with justification and separate approval. It is not required to make every extension content type editable on first B construction. Do not reduce neutral proof to emulating Gloss cases. Explicitly identify assumptions and unresolved terms. No B product edits, no independent multi-Block authoring implementation or new test fixtures installed as product.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="B1" title="Design native independent graph admission, address, authority and writer"><![CDATA[
+The installed singleton route admits one individual with null owner and private writer. Ordinary createRuntime admits owned native records, validates owner root/ownership forest and uses Document-associated writer; native Assembly stages one receiving effect, not a live independent composition. Trace precisely which constraints are ontological (actual required endpoints, role minima, identity, scope, capability) and which are implementation assumptions (DocumentBlock root, Ref owner qualification, writer routing, Document-owned Standoff, checkpoint). Do not infer from names alone.
+
+Inspect native source at post-corrections pin, or unchanged tested executable where applicable: sdk/records.ts, sdk/independent-block.ts, sdk/editing.ts, sdk/standoff.ts, runtime/graph core (core/graph.ts, core/document.ts, core/structure.ts, core/local-references.ts), application/loom.mts, resolver/lease, foundation/topology/document-members registrations, relevant command context and native Assembly/replay. Trace initial admission, mutation, publication, structural replay, closure, reference validation and independent/adopted handle expiration. Cite exact paths/ranges and governing contract locators.
+
+~~~algorithmica
+candidate native admission (design, not API)
+  capture coherent initial native record set and explicit proposed composition root
+  establish identity/address uniqueness and native graph jurisdiction
+    resolve endpoints by qualified actual identity, not array index or labels
+    independent compositions must not alias one another just because no Document owner
+  validate native types, role ends, eligible capabilities, cardinalities,
+    actual composition relationships, required peers, ownership forest as applicable,
+    local references and authored native content/marks
+  present root only after admission
+  no membership granted by mere presentation or by registering a type
+  no new persisted owner/root/filename just to satisfy addressing assumptions
+  explicit contextual constraints where existing contracts differ
+
+candidate independent authority
+  locate actual lawful authoring context for each effect across admitted constituents
+  admit effects under correct revision, liveness, actual capabilities and grants
+  provide one coherent authorial history at independent composition level
+    may use existing native writer where justified
+    do not prescribe a new class, universal session or multi-writer protocol
+  owner-specific Document Save, checkpoint, binding and Document-only commands absent
+  native constituent retirement and replay preserve lawful identities and references
+  any individual/editor borrowed elsewhere retains actual authority/lifetime law
+  close scope -> retire its authority and borrowing occurrences according to contract
+  close occurrence alone -> no authored retirement
+
+boundary cases to resolve explicitly
+  independent graphs may contain same typology and potentially colliding local IDs
+  multiple live occurrences of one graph vs two independent compositions
+  author changes Editor root to a native child without changing composition jurisdiction
+  already owned child or mandatory peer outside mounted subtree
+  required peer outside selected composition (invalid if context does not provide it)
+  native removal/reparent/reorder, stale captured addresses, cycles, invalid sibling ranks
+  root replacement/deletion if existing law supports it; otherwise outside first B slice
+  missing or read-only provider, denied structural/seed grants, failed admission
+  Block-owned Standoff vs Document-owned Standoff; do not fabricate Document ownership
+~~~
+
+Evaluate at least the genuine existing alternatives, not straw men:
+  A. Reuse existing native graph/structural writer with generalised composition context independent of Document-specific persistence/operations.
+  B. Evolve existing singleton independence into native multi-Block scope while reusing native structural/history algorithms.
+  C. Where existing capability-based owner root or runtime topology already expresses part of the need, use it lawfully, without forging owner.root or changing semantic type simply to enter editor.
+  D. Detached Assembly/native image can stage data; explain precisely why not sufficient as live independently editable graph and how it can be reused without pretending to be one.
+  E. A temporarily wrapped/hidden Document or multiple unrelated singleton editors is not approved solution; explain why.
+
+The names/partitioning above are candidates to assess, not an instruction to implement several versions. Recommend the smallest compatible native contract delta. Explicitly show whether a transient composition-level identity/address or authority handle is necessary, and why existing context/actual root identity suffices or does not. A transient implementation key is not automatically a new ontological owner, persisted resource or authorial ID. Do not choose a new universal composition ownership ontology by convenience. Compare impact on current singleton and Document addresses, Standoff semantics, revision/grant routing, adoption and existing independent Opens, and identify any contract requiring new authorial approval. No unannounced new API, broad Ref widening, dual writer or cross-context grants.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="B2" title="Design ordinary native composition operations and history"><![CDATA[
+Describe a bounded future construction slice and its semantic laws, not a coded experiment. Neutral type first. Reuse existing relationship/structural and text authoring operations where appropriate, with capability-appropriate authority routing. An ordinary native Editor rooted at a ContainerBlock should expose applicable native children and ordinary native input; no separate Gloss-specific authoring path or special draft serialization as editing representation.
+
+~~~algorithmica
+candidate journey NeutralComposition
+  independently admit valid ordinary native container K
+  admit eligible native child Texts A and B using actual native ordered roles
+  optionally include eligible nested native container N and child C
+  mount ordinary Editor at K with genuine native subgraph and shared local history
+  native edit A, B; annotate supported Block-owned range in A
+  insert eligible child; reorder B relative to A; remove a chosen child
+  all changes use same lawful independent composition jurisdiction
+    no writes in other independent graph or Document
+    one coherent history step per accepted authorial operation
+    author may Undo and Redo native edit and structure in that history
+    preserve exact native IDs, typed data, ordered relationships,
+      supported authored Standoff and valid extents on replay
+    no implicit synchronization or file Save
+
+  mount a valid existing child as another Editor root using same composition context
+    read/observe and mutate only with actual lawful capability and grants
+    no extra independent history merely from choosing a different presentation root
+    close child occurrence -> no graph mutation
+  distinct independent native composition -> distinct history, no live mirroring
+
+  invalid role/endpoint, absent required peer, denied or stale command:
+    reject before publication, no partial topology/text/mark effect
+  deletion:
+    author permitted to request retirement; show actual consequences when required
+    complete lawful effect protects references, no automatic removal of unrelated thoughts
+  dispose composition:
+    expire authority, release all borrowing occurrences under P1/P2
+    no damage to independent Document or other composition
+
+invariant:
+  Block array permutation alone changes neither presentation/navigation nor authored order
+  actual relation ranks determine child composition and applicable traversal
+  valid non-Text/absent policy entry is not a failed Editor
+  command/selection never relies on first array element or establishes a permission
+~~~
+
+Define minimum authoring repertoire necessary to prove B: native editable Text children, structural insertion/retirement/reordering, coherent cross-child and structural history, valid nested roles when admitted, registered native rendering; no universal arbitrary media, cross-boundary copying, cross-Document paste, global reference graph or expanded annotation repertoire. Analyse cross-Block Standoff separately: Document-owned multi-part marks are currently tied to actual Documents; do not fake a Document owner to enable them. For B's minimum, preserve supported native Block-owned marks. Determine if composition-scoped multi-part ownership is already expressible or a separate semantic decision. Likewise record any ordinary installed commands relying on Document-only services, which may legitimately be unavailable in independent context. No construction or decision by implication.
+
+Provide concrete Algorithmica and proposed Semantex for the future neutral play journey and actual command routing boundary, including revision/authority checks and coherent replay. Demonstration must not depend on the Gloss extension being installed. Include a fail-if shallow test (a container-shaped view that merely mounts two independent singleton writers with two histories). Explain how eventual GlossBlock could benefit; no Gloss use in the neutral proof and no C receiving effect.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="B3" title="Contextual membership and shared native presentation"><![CDATA[
+Current Gloss membership registration supplies required Document endpoint (gloss/items@1). Its installed unconditional minimum prevents standalone admission. The root-independence principle does NOT waive lawful mandatory endpoints. Resolve the distinction between independent and resident participation in the general architecture, not by per-Gloss exceptions, changing the typology to a DraftGlossBlock, or accepting an invalid graph because it is in a transient Editor.
+
+~~~algorithmica
+approved ContextualParticipation
+  native type describes the individual and registered capabilities
+  actual participation in a particular containing composition determines applicable roles
+  independently composed valid individual need not be a resident Document member
+  resident member requires actual lawful Document membership as declared
+  same GlossBlock typology may be independently composed and later become resident
+    identity continuity not required for reproduction, but type meaning persists
+  roles that are inherently required in every lawful context remain required
+  Editor root selection does not remove peers from actual composition
+  do not silently admit invalid resident graph by calling it a draft
+
+design questions
+  how can installed role/capability declarations express contextual requirements?
+  what precisely makes membership required in each context?
+  can existing declaration/checker mechanisms suffice?
+  distinguish independent native root/child validity from resident admission
+  what must be revalidated on receiving adoption or future reproduction?
+  no unconditional relaxation of role minima or role guessing
+  identify each genuinely new semantic policy for authorial approval
+
+common presentation goal
+  one native registered rendering/authoring capability per applicable content type
+  same native delta, scalar selection, marks, properties, input, navigation and history
+    for independent and owned context insofar as already eligible
+  actual context supplies optional lawful services (topology, commands, navigation,
+    history, presentation effects, Document-specific operations)
+  do not manufacture unavailable services just to fit a composite interface
+  reuse P1/P2 managed occurrence acquisition, resource ownership and cleanup
+  do not multiply an independent-specific Text/Container/Gloss view for every type
+  existing mountIndependentText is a bounded A adapter, not a mandated future family
+~~~
+
+Investigate port/address abstraction from actual owned ViewPort, IndependentTextPort, Editor<Address>, native presentation registry, child mount, navigation, style/effect and actual writer/command contexts. Explain what can be shared with existing mounts, what must remain optional or specialised, and why. Avoid a full rendering rewrite, universal compatibility shim, replacing all type registration, or coupling to Document-only command targets. For custom registered providers, ensure observation-only presentation remains valid without edit authority; mandatory peers may remain outside occurrence. Compare shared capability-based mount versus extending singleton-specific routes and recommend minimal design with future evolution, explicitly not prescribed runtime inheritance.
+
+For contextual membership, trace extensions/document-members.mts, foundation/topology and actual validation paths (cold admission, hot Assembly and type-specific declarations). Recommend a general mechanism only if necessary, with precise before/after positive and negative cases; identify actual resident checks and when they apply. This is a design deliverable; do not alter resident role minima, first-use guards, Gloss tables or runtime membership in this commission. Stage B neutral construction may itself precede any Gloss contextual-admission change if that is the smallest useful slice. Identify which additional decision/commission is needed for actual Gloss-root admission and incorporation.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="C" title="Stage C boundary and preservation of prior decisions"><![CDATA[
+Do not extend native reproduction, clipboard, detach, adoption or first-use staging here. Stage C remains held. Record precisely what B must establish to make a later faithful incorporation feasible, without solving receiving-side mechanics prematurely or making B dependent on Gloss.
+
+~~~algorithmica
+preserve distinct operations
+  additional presentation: existing native individual and actual authority
+  independent Open: separate history, existing no-implicit-sync contract
+  reproduction: fresh receiving identities where required, faithful native meaning
+  adoption: same-individual transfer and seal old authority under existing promise
+  transclusion: existing explicitly governed binding and synchronization
+  native immediate duplicate/detach: continuing source/binding proof as installed
+  future clipboard snapshot: coherent captured content survives later source edits,
+    receiving/external dependency admission revalidated at Paste
+
+future C prerequisites
+  native selected composition capture with complete authored inventory
+    including opaque descriptors and referenceable identities
+  lawful identity translation and boundary/external reference decisions
+  recoverable independently authored optional Gloss Type and eligible native children
+  atomically incorporate receiving Gloss closure + first source use
+    point at actual receiving root, only Gloss opts into that first-use policy
+  receiving history and Save preserve native image; no partial occurrence or silent loss
+  retain source draft until definite success; no duplicate retry on uncertainty
+  unsupported closure -> candid refusal, not lossy native claim
+~~~
+
+Current copy profile and vanilla clipboard remain unchanged; the prior opaque-slot probe is not an observed loss in normal Flint. C requires complete inventory gate before extending capture. Existing resident Gloss remains editable postcommit and current precommit plain-text fallback retained. B design describes how independent native composition could support these future obligations, not how to implement C, universal reference policy, structured clipboard or a persistent draft system. DW-079 remains open (A qualified subject to P corrections; B design and C held); DW-078 and other deferred work unchanged.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Q" title="Proportionate qualification and Stage B design evidence"><![CDATA[
+Use small targeted evidence. P1/P2 are the only new executable scope. First reproduce or disprove the two static findings using actual installed mechanisms. If confirmed, implement minimally and run focused deterministic tests with native/DOM fixture controls, directly affected existing tests, TypeScript, build and short mounted independent Text journey. Do not repeat large campaigns for changes unrelated to P1/P2, unless small existing suite economical. Clearly distinguish new runtime checks, reported prior qualification, static inspection, hypotheses and future B witness. No B construction, no B tests claiming runtime qualification, no expensive heap or performance campaign.
+
+~~~algorithmica
+P1/P2 focused qualification
+  unsubscribed registered view, read-only, ordinary native view
+  close one occurrence -> still-live handle/history
+  dispose/adopt -> terminal closure without provider subscriptions, stale port denied
+  failed mount/cancelled/failed adoption and multiple mounts -> proper release/retention
+  real registered stylesheet through existing mechanism
+    concurrent mounts, scoped effect, release, terminal withdrawal, failed mount
+  native Text mounted editing, formatting, Undo/Redo, remount and disposal unaffected
+  ordinary owned view, previous root ordering and retirement behavior unaffected
+  no new fake Document, new persistence or per-keystroke graph work
+
+B design evidence matrix
+  row = approved proposition or candidate native operation
+  columns:
+    Five Whats / governing contract and exact source locator
+    installed supported behaviour and first actual restriction
+    reuse candidate and minimal missing semantic/contract delta
+    alternative and consequence, normative assumption requiring approval
+    proposed witness and counterexample; evidence class
+  distinguish native singleton stage A, native owned composition, live independent graph,
+    cold admission, Assembly staging, presentation, writer/history, actual managed Save
+  identify what could pass tests but still contradict authorial intention
+    fake Document wrapper, array-derived order, two singleton histories,
+    owner confusion, read-only edit, missing required peers,
+    provider-specific recreation of native authoring
+
+economy
+  explain likely work/allocation/lifetime of candidate versus existing native paths
+  separate cold graph admission, actual affected structural edit and local typing deltas
+  no full graph scan merely from typing or selecting
+  consider small static record counts and existing measured counters when meaningful
+  no persisted ownership/receipt, extra files, Cabinet index or general cache by implication
+  no unmeasured performance claims; heap/physical IME/device latency remain unqualified
+~~~
+
+B investigation may use source inspection and tiny disposable read-only or existing-contract probes to discriminate alternatives, not new product code, implementation prototypes, experimental writer or broad benchmarking. Establish the actual semantic correspondence and compare candidate design costs without committing construction. Apply Algorithmica Balance Gate forward and backward. Prose supplies rationale and tradeoffs; Algorithmica specifies positive and negative behavior, boundaries, alternate context and failure semantics; Semantex describes future actual native control availability. Identify normative assumptions early and request authorial decision rather than entrenching them. If P1/P2 require materially broader authority, isolate the blocker and report; no B construction to make a correction pass.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="Return" title="Documentary design, corrective executable and reciprocal Semanticate"><![CDATA[
+Publish on isolated Editor Root Independence review lineage, preserving the exact experiment ancestry/artifacts and all existing play specimens. Stage B itself remains documentary. Distinguish product correction commit(s), test evidence, accepted-direction documents and future B design. No acceptance into protected branches, no branch retirement, no DW-079 closure, no Human Approval III.
+
+Use existing Semanticon and verification conventions. Suggested deliverables under metamorphosis/verification/editor-root-independence-i/ (adapt names as appropriate):
+  stage-b-design-commission.smp     exact received authority
+  stage-b-decisions.md               approval and candidate decision ledger
+  occurrence-refinements.alg.md      P1/P2 governing semantics and native correspondence
+  occurrence-refinements.md          corrective evidence and isolated executable pin
+  stage-b-ontology.md                Five Whats, native topology and contract investigation
+  stage-b-admission.alg.md           independent membership, identity, authority and writer candidates
+  stage-b-composition.alg.md         ordinary composition, local history and failure behavior
+  stage-b-presentation.stx           candidate neutral native editor/command affordances
+  stage-b-contracts.md               exact pinned evidence matrix and economic assessment
+  stage-b-design.md                  recommended minimal construction sequence and open decisions
+  stage-b-design-return.smp          reciprocal Semanticate
+
+Update corresponding governing Algorithmica, Semantex and deferred ledger for approved decisions and actual P1/P2 changes on review lineage. Retain earlier evidence and qualify its pin. Do not present B candidate prose as installed product semantics or change accepted implementation status. B design shall establish a precise future executable commission for Stage B Construction, not authorise it.
+
+Return:
+  exact investigation/correction start, tested executable and published review pins
+  protected branch and prior play preservation, scope of actual product changes
+  P1/P2 pre-change findings, precise corrections, cleanup and asset witnesses,
+    actual registration/lifetime mechanism and limits, new test outcomes,
+    TypeScript/build/mounted result and fresh safe authorial-play route if useful
+  B answer: why native independent multi-Block composition is currently absent,
+    exact existing ontology and actual restrictions, comparison of alternatives,
+    proposed minimal admission/address/authority/history mechanisms and consequences,
+    contextual membership design, neutral composition witness and common presentation,
+    semantic decisions requiring approval; no B product changes
+  C boundaries, DW-079 remains open, next construction authority required
+  Algorithmica Balance assessment, evidence quality, scoped economic assessment,
+    known limitations, implementation choices and unqualified aspects
+  structural validation and independent review handoff
+
+Human approval of design and separate Stage B construction authority follow independent review. Only P1 and P2 are now authorised executable changes. No further Stage C construction or consolidation. LFG!
+ ]]></semanticate:mandate>
+</semanticate:commission>
