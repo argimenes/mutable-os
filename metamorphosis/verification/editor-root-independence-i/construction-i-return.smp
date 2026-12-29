@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Construction-I-Return" inResponseTo="Editor-Root-Independence-Construction-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="independent-review-and-authorial-play" date="2026-12-29">
+ <!-- Glossary. ../../ontology/glossary.md#concept-block is the individual.
+      ../../ontology/glossary.md#term-occurrence is one mounted presentation.
+      ../../ontology/glossary.md#term-block-adoption transfers the same individual. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="refinement-executable" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30"/>
+ <semanticate:baseline role="refinement-qualification" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d"/>
+ <semanticate:baseline role="preserved-satellite-refinement-return" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="investigation-design" revision="a8770e487c3d534db7c5aa8e5980cc5bc47e84d9"/>
+ <semanticate:baseline role="construction-start" branch="review/editor-root-independence-i" revision="9134c6708afded91c49d9904f8ecf3e6a90010a4"/>
+ <semanticate:baseline role="approved-direction" revision="95df1322a41cc9840def3f52d8c2a9f67f88cbd2"/>
+ <semanticate:baseline role="prior-controls" revision="370c32c794d4fb9f0357b84bdd3886c6402ad99e"/>
+ <semanticate:baseline role="tested-executable" revision="187666d0ed40e4860736d56254310d5aaa22c293"/>
+ <semanticate:baseline role="evidence" branch="review/editor-root-independence-i" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f"/>
+ <semanticate:artifact role="commission" revision="95df1322a41cc9840def3f52d8c2a9f67f88cbd2" path="metamorphosis/verification/editor-root-independence-i/construction.smp"/>
+ <semanticate:artifact role="ledger" revision="95df1322a41cc9840def3f52d8c2a9f67f88cbd2" path="metamorphosis/verification/editor-root-independence-i/construction-decisions.md"/>
+ <semanticate:artifact role="corrections" revision="95df1322a41cc9840def3f52d8c2a9f67f88cbd2" path="metamorphosis/verification/editor-root-independence-i/corrective.alg.md"/>
+ <semanticate:artifact role="presentation-algorithm" revision="95df1322a41cc9840def3f52d8c2a9f67f88cbd2" path="metamorphosis/verification/editor-root-independence-i/stage-a.alg.md"/>
+ <semanticate:artifact role="presentation" revision="187666d0ed40e4860736d56254310d5aaa22c293" path="metamorphosis/verification/editor-root-independence-i/stage-a.stx"/>
+ <semanticate:artifact role="held" revision="95df1322a41cc9840def3f52d8c2a9f67f88cbd2" path="metamorphosis/verification/editor-root-independence-i/future.alg.md"/>
+ <semanticate:artifact role="before" revision="370c32c794d4fb9f0357b84bdd3886c6402ad99e" path="metamorphosis/verification/editor-root-independence-i/construction-i/baseline.tap"/>
+ <semanticate:artifact role="evidence" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f" path="metamorphosis/verification/editor-root-independence-i/construction-i.md"/>
+ <semanticate:artifact role="native" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f" path="metamorphosis/verification/editor-root-independence-i/construction-i/native.tap"/>
+ <semanticate:artifact role="mounted" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f" path="metamorphosis/verification/editor-root-independence-i/construction-i/browser.log"/>
+ <semanticate:artifact role="build" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f" path="metamorphosis/verification/editor-root-independence-i/construction-i/build.log"/>
+ <semanticate:artifact role="prior-regressions" revision="bbc293d7a5c14cb8c705ccd2f6b6f1d2c666bf4f" path="metamorphosis/verification/editor-root-independence-i/construction-i/prior-controls.tap"/>
+ <semanticate:record id="A0-Return"><![CDATA[
+The investigation and authorial decisions are recorded in the exact commission and ledger. The clean investigation return and refinement shared Chrysalis tree 6fb176926f9a76182c242a881a73eaf2ee61f952. The discarded experimental tip is outside its ancestry. Tested tree d5409099bcae8ca82482fcccf15a12d6acbc5ebf covers only O, R and A. See construction-i.md for preservation, governing correspondence and the dated evidence.
+ ]]></semanticate:record>
+ <semanticate:record id="O-Return"><![CDATA[
+~~~algorithmica
+DABCGT -> ABC, entry A, hint A -> A
+TCGBDA -> ABC, entry A, hint C -> A
+DABCGT with exchanged ranks -> CBA, entry C, hint A -> C
+G enters T separately, T supplementary, use still G on A
+stop or non-Text focus -> absent hint, preserve valid explicit targets
+retire -> absent, Undo -> same live identity
+~~~
+Native admission calls forward entry once. Saved and fresh trees, real CLI and both Folio adapters agree. Mounted ordinary focus and remount were observed separately from the permutation checks.
+ ]]></semanticate:record>
+ <semanticate:record id="R-Return"><![CDATA[
+~~~algorithmica
+old G removal -> E absent, Q requires E, Save succeeds, fresh Open refuses
+preview G with Gt -> E by source G -> Q by both required fields naming E
+cancel, stale, denied, forged or incomplete plan -> no publication
+confirm exact plan once -> rederive in writer -> retire G, Gt, E, Q and use
+preserve H, Ht, other and running Text -> one publication
+Save and fresh Open at confirmation, Undo and Redo -> exact authored states
+~~~
+Only explicitly eligible dependent relationship leaves can participate. Others disclose the obstructing field. Ordinary structural guards, independent source loss and manual Save remain. E/Q, cycle and incomplete writer cases were native extension tests. Ordinary Flint cancellation and confirmed deletion ran mounted. No fixture vocabulary entered default media.
+ ]]></semanticate:record>
+ <semanticate:record id="A1-Return"><![CDATA[
+Registered independent Text presentation uses its real null-owner editor, native projection, input gateway, Block effects, Standoff and history. No grant, lease or Document is manufactured. Missing providers and unsupported roots refuse. Read-only withholds mutation. Closing releases the occurrence. Remount retains live content and history. Disposal and adoption expire prior authority. Native port tests and the mounted journey distinguish these events.
+ ]]></semanticate:record>
+ <semanticate:record id="A2-Return"><![CDATA[
+Open http://127.0.0.1:49991/ and edit Text 1 with whitespace and an emoji. Select the emoji, Mark Bold, Undo, Redo. Edit Text 2 separately. Close view, Reopen, try Read only, then Dispose and New Text. Reload discards both. The paired private Flint link on port 49990 opens a disposable Cabinet. Create Gloss in Native.ink, commit, edit its child and Save. Independent changes were absent from the saved Document. Both earlier loops on ports 50631 and 58920 still answer. No old Cabinet used.
+ ]]></semanticate:record>
+ <semanticate:record id="B-Return"><![CDATA[
+DW-079 remains open. Seek separate B design and construction authority to demonstrate independent native multi-Block composition first in a neutral container. Reconcile independent versus resident participation before composing the same Gloss typology independently. Required resident membership remains installed.
+ ]]></semanticate:record>
+ <semanticate:record id="C-Return"><![CDATA[
+Future C requires complete lossless inventory, opaque field handling, operation-specific identity and live versus captured source lifetimes, then atomic incorporation with first use. No new clipboard, reproduction or composition mechanism was built. Adoption retains its own contract.
+ ]]></semanticate:record>
+ <semanticate:record id="Q-Return"><![CDATA[
+TypeScript and Mutable build passed. All 101 focused native checks and 11 Chrome checkpoints passed. Baseline captured seven failures in eight new checks. Four further pre-existing failures reproduced separately and were resolved by guarded structural capture and targeted test repairs. See evidence for exact commands, logs, costs and limits. Cold navigation runs on admission. Temporary required-field discovery runs at preview and proof. Unrelated typing retained two Block reads and zero Segment visits at 1 and 100 groups. Composition was synthetic. Physical IME, heap and device latency remain unqualified.
+ ]]></semanticate:record>
+ <semanticate:record id="Return-Return"><![CDATA[
+Return exclusively on review/editor-root-independence-i for independent assessment and authorial play. Protected refs and previous specimens retained. Matched nine mandates to nine records, checked received bytes, XML, artifact objects, glossary, document links, executable identity and whitespace. No unresolved construction blocker identified. No Human Approval III, accepted-register disposition, consolidation, migration, retirement or authority for B/C.
+ ]]></semanticate:record>
+</semanticate:response>
