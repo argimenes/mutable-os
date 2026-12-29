@@ -1,6 +1,6 @@
 # SatelliteBlock · Independence Refinement I
 
-[Refinement authority](refinement.smp) · [Draft decision](draft-gate.md) · [Refined interaction](stage-a.stx) · [Native rules](native.alg.md#independence-refinement-i)
+[Refinement return](refinement-return.smp) · [Evidence and play](refinement.md) · [Refinement authority](refinement.smp) · [Draft decision](draft-gate.md) · [Refined interaction](stage-a.stx) · [Native rules](native.alg.md#independence-refinement-i)
 
 The first Stage A controls proved membership independence only. The [additional baseline](refinement/baseline.tap) exposed the remaining coupling and default link installation. These decisions supersede the earlier authoring defaults.
 

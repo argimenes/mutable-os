@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="SatelliteBlock-Independence-Refinement-I-Return" inResponseTo="SatelliteBlock-Independence-Refinement-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="independent-review-and-authorial-play-before-human-approval-iii" date="2026-12-29">
+ <!-- Glossary. ../../ontology/glossary.md#concept-block is a constituent.
+      ../../ontology/glossary.md#term-occurrence is one mounted presentation.
+      ../../ontology/glossary.md#term-block-adoption transfers authority over one individual. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="stage-a-tested-executable" revision="8c2fc96bc3ed25928e4e22087e8226e85b34bb7c"/>
+ <semanticate:baseline role="stage-a-qualification" revision="894bf3720c65414568a033c3db2815ea2de08d44"/>
+ <semanticate:baseline role="refinement-start" branch="review/satellite-block-reconsideration-i" revision="a70020b2fe9a68d9807b459b5679e3ad47cb6b38"/>
+ <semanticate:baseline role="tested-executable" branch="review/satellite-block-reconsideration-i" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30"/>
+ <semanticate:artifact role="authority" revision="28650e2f2ec1e5e6b88ed208a6834b916986aa96" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement.smp"/>
+ <semanticate:artifact role="before" revision="28650e2f2ec1e5e6b88ed208a6834b916986aa96" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement/baseline.tap"/>
+ <semanticate:artifact role="native" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/verification/satellite-block-reconsideration-i/native.alg.md"/>
+ <semanticate:artifact role="ontology" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/verification/satellite-block-reconsideration-i/ontology.alg.md"/>
+ <semanticate:artifact role="ledger" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/verification/satellite-block-reconsideration-i/README.md"/>
+ <semanticate:artifact role="interaction" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/verification/satellite-block-reconsideration-i/stage-a.stx"/>
+ <semanticate:artifact role="draft-decision" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/verification/satellite-block-reconsideration-i/draft-gate.md"/>
+ <semanticate:artifact role="deferred" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semantica/deferred.md"/>
+ <semanticate:artifact role="typology" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semanticon/blocks/typology-and-composition/behaviour.alg.md"/>
+ <semanticate:artifact role="standoff" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semanticon/editor/standoff/behaviour.alg.md"/>
+ <semanticate:artifact role="flint" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semanticon/applications/flint/presentation.stx"/>
+ <semanticate:artifact role="editor" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semanticon/editor/presentation.stx"/>
+ <semanticate:artifact role="witnesses" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/chrysalis-i/test/satellite-a.test.mjs"/>
+ <semanticate:artifact role="play" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/chrysalis-i/qualification/satellite-a/browser.mjs"/>
+ <semanticate:artifact role="qualification" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement.md"/>
+ <semanticate:artifact role="build" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement/build.log"/>
+ <semanticate:artifact role="native-results" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement/native.tap"/>
+ <semanticate:artifact role="mounted-results" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement/browser.log"/>
+ <semanticate:record id="Scope-Return"><![CDATA[
+Return the fallback on the existing review lineage. The starting Chrysalis tree d6244b5311cf88dd08c8812cee2a6dd743b4771c matched the prior test pin. The tested tree is 6fb176926f9a76182c242a881a73eaf2ee61f952. Only the published review branch advances. Keep the previous checkout and active play on port 50631. Fresh isolated Flint is running at http://127.0.0.1:58920/ with the session fragment supplied privately. Open Native.ink, place the caret in Verrocchio and choose Create Gloss. Enter atelier and workshop separately, Commit, format, Add Block, Move up, replay and Save manually. Try reuse at Botticelli, inspect shared reach, detach and revisit Unattached Glosses.
+ ]]></semanticate:record>
+ <semanticate:record id="Independence-Return"><![CDATA[
+Membership grants owned placement. Reference declaration requires proof of the actual local target. Only explicit installed authoring guards restrict creation, whole-use changes or deletion. Gloss requests all three. Core proves actual endpoints and surviving references without a Gloss key. Tests 42 and 43 admit specimen/root@1 P with caption and empty Q through ordinary structure alone, without a use, alone and beside Gloss. Reopen, attach P, redirect to Q, reverse, edit parts, detach, save, reopen and remove P. Negative cases cover grant, owner, source, target, partial closure and Gloss bypass. The former Plate and structural permission controls still pass.
+ ]]></semanticate:record>
+ <semanticate:record id="FixtureBoundary-Return"><![CDATA[
+mediaServices defaults to glossMember with Foundation, Folio, Ink, legacy media, standard commands, container topology and Block binding. Explicit mediaServices([glossMember(), incidentMember()]) adds restore-only gloss/link@1, gloss/links@1 and gloss/local-link@1. Run test/satellite-a.test.mjs per qualification. R removes two uses and four incident records including the loop, parallel outgoing pair and incoming link. H, J and the unrelated relation survive. Replay, fresh Open, stale preview, invalid endpoint, denial, bypass and absent-reader byte preservation passed. C remains held.
+ ]]></semanticate:record>
+ <semanticate:record id="TypeInteraction-Return"><![CDATA[
+Gloss Type (optional) offers local spellings including unattached roots. An editable one-row control retains line breaks. Prefix search affects lookup only. Arrow selection plus Enter or pointer changes only the field. Initial wording gets focus. A colon stays literal unless the author previews and accepts the first split, explicitly replacing any prior type. Set type and Remove type affect the root independently. Stale Commit retains copyable fields. Escape protects pending changes. Save excludes them.
+ ]]></semanticate:record>
+ <semanticate:record id="NativeDraftInvestigation-Return"><![CDATA[
+See draft-decision for A–E pinned locators and failed adoption probe. A · createIndependentBlock supports one Text and local history. No installed ownerless mounted editor. B · G requires its peer and Assembly represents a plan. C · adoptIndependentBlock preserves identity under an existing parent only. D · first-use staging creates new records in the receiving writer. Denial leaves the source clean and the probe editable. E · Edition borrows an owned root and live lease. Neither single nor multi-child native precommit composition was delivered.
+
+Request separate architectural authority for DW-079, limited to one native independent Text occurrence and one-way admission into a newly staged G with first use.
+~~~algorithmica
+on explicit Commit revalidate source capture, grants, vocabulary and both revisions
+stage G, optional type, same Text identity, complete marks with handle mapping and first use
+refusal -> preserve both writers and live draft
+success -> seal draft before one receiving publication and release occurrence
+Undo -> reverse Document effect without reviving independent authority
+~~~
+This adds one short-lived writer and history plus dual revision checks. Detached multi-child ownership and closure require separate disposition. No new transfer code or managed draft Document.
+ ]]></semanticate:record>
+ <semanticate:record id="NativePresentation-Return"><![CDATA[
+Initial wording is plain temporary input. Commit admits G, its Text, optional type and first use together, then opens the real Edition container. Native edits enter ordinary history immediately. Add Block appends Text. Direct-child movement uses an adjacent structural placement because Flint lacks the desktop move command. Delete previews type, native content, use and part counts, source excerpts, incident consequences and surviving peers with exact identities available. Confirmation rechecks authority and closure.
+ ]]></semanticate:record>
+ <semanticate:record id="Semantex-Return"><![CDATA[
+The interaction and owning Flint and editor Semantex describe the visible fallback, active source, unsent fields, retained thought, native controls and release. Typology, Standoff and native Algorithmica separate optional references from explicit restrictions. Forward check maps each operation to its owner and negative cases. Reverse check finds no new domain kind. The Five Whats and qualification ledger distinguish installed operation guards, presentation choices, P and E witnesses and proposed transfer authority. No inherited policy, extra persistence, automatic classification or general satellite editor.
+ ]]></semanticate:record>
+ <semanticate:record id="Qualification-Return"><![CDATA[
+Baseline 15 passed and three discriminating failures. Pinned TypeScript and build passed. All 49 focused tests and seven checkpoints in one Chrome journey passed. Keyboard, accessible roles, focus restoration, explicit replacement, synthetic composition, native editing, reload and replay were exercised. The report identifies development failures and corrections. At 1 and 100 roots unrelated typing charged two Block reads and denial seven. Local spelling inventory is captured on demand. No new document scan on typing was found. Physical IME, screen-reader behaviour, latency and heap remain unqualified.
+ ]]></semanticate:record>
+ <semanticate:record id="ReturnGate-Return"><![CDATA[
+Request independent review and further authorial play before Human Approval III. Keep DW-078 and DW-079 held. No SatelliteBlock implementation disposition, acceptance, merge, retirement or consolidation. Preserve the original experiment, prior Stage A evidence, protected branches and specimens.
+ ]]></semanticate:record>
+</semanticate:response>
