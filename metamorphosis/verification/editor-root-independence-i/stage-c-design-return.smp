@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-Stage-C-Design-I-Return"
+ inResponseTo="Editor-Root-Independence-Stage-C-Design-I"
+ protocol="Semanticate-IV-draft" from="CodexAstra" to="ArchitecturalAssistant"
+ phase="design-for-independent-review-and-human-disposition" date="2026-12-30">
+ <!-- Glossary. ../../ontology/glossary.md#concept-block is an authored individual.
+      ../../ontology/glossary.md#term-assembly is one proposed compound change.
+      ../../ontology/glossary.md#term-occurrence means one mounted presentation. -->
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="preserved-satellite-refinement-return" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:baseline role="investigation-return" revision="9134c6708afded91c49d9904f8ecf3e6a90010a4"/>
+ <semanticate:baseline role="construction-i-return" revision="269a06ab1bc1378aaba2e1c25aa69bf1a26cd201"/>
+ <semanticate:baseline role="stage-a-corrected-executable" revision="08251da8bd7b59d84271b017c04fcab6df687d1f"/>
+ <semanticate:baseline role="stage-b-design-return" revision="ea9c58243f4b36acf5a1b7a416e6d00140d2fe98"/>
+ <semanticate:baseline role="stage-b-documentary-approval" revision="e9a515a7a3b0b4ea1c705ce50057c732f10785d5"/>
+ <semanticate:baseline role="stage-b-tested-executable" revision="b52991359d0a2384638551818082d178e25c0737"/>
+ <semanticate:baseline role="stage-b-evidence" revision="a246747b9887b83d329fa0c2bc559f770124c5f0"/>
+ <semanticate:baseline role="stage-c-design-start" branch="review/editor-root-independence-i" revision="32c1aa975a83ef33d03d0f94687a58f2392145c4"/>
+ <semanticate:baseline role="stage-c-design" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c"/>
+ <semanticate:artifact role="authority" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-design-commission.smp"/>
+ <semanticate:artifact role="B-acceptance" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-b-acceptance.md"/>
+ <semanticate:artifact role="direction" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/future.alg.md"/>
+ <semanticate:artifact role="five-whats" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-ontology.md"/>
+ <semanticate:artifact role="context" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-context.alg.md"/>
+ <semanticate:artifact role="fidelity" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-fidelity.alg.md"/>
+ <semanticate:artifact role="commit" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-commit.alg.md"/>
+ <semanticate:artifact role="candidate-presentation" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-presentation.stx"/>
+ <semanticate:artifact role="construction-and-qualification-proposal" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-design.md"/>
+ <semanticate:artifact role="human-dispositions" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-decisions.md"/>
+ <semanticate:artifact role="prospective-consolidation" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-consolidation.alg.md"/>
+ <semanticate:artifact role="repository-inventory" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/verification/editor-root-independence-i/stage-c-inventory.md"/>
+ <semanticate:artifact role="DW-079" revision="4c9e0ae6b455f96d47e02271a708468c5830fb2c" path="metamorphosis/semantica/deferred.md"/>
+
+ <semanticate:record id="C0-Return"><![CDATA[
+O, R, A and P1/P2 stand. Neutral B accepted within D1–D4. D5 approved in principle. Corrected future.alg.md with original wording pinned. Tested B, starting return and C design share Chrysalis tree d305031354a61dc08630a6d64276276b3e86f416. Original rejected experiment excluded. Protected origin refs matched the baselines. No rerun of the 99 native tests, 5+4+11 overlapping Chrome checkpoints, TypeScript or isolated build. Earlier Ω counters for 2 and 32 siblings were 3 Block reads, 1 transaction, 1 Text delivery and no whole Text, mark inventory or role delivery. B reserves IDs to disposal and mounts its small subtree. No heap, physical IME, device latency or arbitrary fidelity claim.
+ ]]></semanticate:record>
+ <semanticate:record id="C1-D5-Return"><![CDATA[
+~~~algorithmica
+installed gloss/container@1 -> gloss/items@1 object 1..1, content subject 0..many
+proposed exact paired contribution -> opt in designated independent root only
+  exempt only that resident end in the actual independent jurisdiction
+  retain every other end, all resident checks and current singleton rules
+  cold and hot -> same proof, receipt and reopen -> exact Document peer
+  displaying a resident member, null or a matching label cannot confer eligibility
+~~~
+A disposable read at the B tree refused the current Gloss participant and admitted neutral Container. No new type, built-in family, hidden Document or universal first-use rule. The matrix covers undeclared and unrelated mandatory peers, invalid resident edges, forged borrows and real presentation scope.
+ ]]></semanticate:record>
+ <semanticate:record id="C2-Fidelity-Return"><![CDATA[
+Recommend a newly authored closed graph, complete native read on Commit only, exact Type and settings, nested Container and Text, Block-owned Bold and Italic ranges. Preserve typed owners, ordered relationships, values, metadata and scalar anchors under a bijection to fresh receiving identities. Compare every admitted slot and refuse unproved inventory, opaque fields or dependencies before effects. The earlier generic reader could omit a descriptor. Ordinary media refused it and no incomplete seed was pasted. Existing duplicate supports Text or a small flat Container. Reuse acquisition and mapping checks without broadening duplicate, detach, singleton transfer or clipboard contracts.
+ ]]></semanticate:record>
+ <semanticate:record id="C3-Commit-Return"><![CDATA[
+~~~algorithmica
+T in D and G independent -> bind both live lifetimes and revisions
+  reprove exact source preimage, authorisation and completed draft after callbacks
+  current first path requires two nodes, no marked child, selects only one patch
+  propose protected proof for one translated closure under D
+  one semantic plan -> new Text marks through detached resolver
+                    -> first Document use on active T targeting staged G′
+  one writer effect, one publication revision, one inverse, no automatic Save
+  refusal -> unchanged D and recoverable G, explicit reconfirmation only
+  success -> receipt correlated with G′, release eligible draft even if projection fails
+  uncertain -> keep draft and proof, no retry or disposal until resolved
+  installation fault -> sealed writer, never assume rollback
+~~~
+Keep manual Save, independent reopen, exact receiving replay and agency on source loss. Explicit confirmed deletion is separate. No durable outcome log or crash recovery.
+ ]]></semanticate:record>
+ <semanticate:record id="C4-Semantex-Return"><![CDATA[
+Candidate only. Reuse Flint’s panel, free Type suggestions, native ordered provider, local selection, supported controls and managed resources. Current production fallback unchanged. The later plan discriminates UTF-16 12 to 10 from scalar [10,11) in workshop Ω🙂. The in-memory B neutral probe confirmed that conversion and native Bold. Proposed marked case requires 5 new Blocks, 5 memberships, 1 Type descriptor, 2 Properties and 2 Segments including first use in one D step. Compare full images through refusal, Undo, Redo, manual Save and independent reopen. Tiny native and mounted controls, TypeScript and isolated build need explicit later authority. Capture, maps, command copy, role staging and retention are estimates.
+ ]]></semanticate:record>
+ <semanticate:record id="Consolidation-Return"><![CDATA[
+Read-only inventory of 43 origin heads including 31 review heads, 23 local heads, 22 worktrees and 16 Node listeners. 26 remote review tips are in accepted ancestry. Per-tip comparison, dependencies, archive refs, tags, ignored state, earlier local Satellite checkout and hold triggers are in the inventory. Preserve the canonical unstaged SQLite script edit, shared installations and all six reported specimens. No reload. Checkout totals 17,452,662,784 allocated bytes including shared categories. Git objects 548,151,296 allocated bytes. Free at preflight 9,008,212 KiB. Physical recovery and remote storage unknown. No cleanup, GC or after-cleanup figures. Gate any future change on scoped acceptance, explicit integration and individual housekeeping authority, preservation of unique evidence and current rechecks.
+ ]]></semanticate:record>
+ <semanticate:record id="Return-Return"><![CDATA[
+Request independent assessment and human disposition of the six decision rows and the stated minimal Core and SDK deltas. Recommend one bounded subsequent construction commission. Algorithmica Balance covers forward witnesses, reverse necessity, alternatives and unsupported cases. Documents and DW-079 only. DW-078 and accepted registers unchanged. Verified XML, artifacts, source ranges, local links, glossary, inventory and product tree. The exact incoming SMP retains its six original trailing-space lines. The published commit containing this response identifies the handback. No C implementation, qualification, Human Approval III, integration, retirement or authority for follow-ons.
+ ]]></semanticate:record>
+</semanticate:response>
