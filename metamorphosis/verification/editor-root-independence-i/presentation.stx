@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TO-BE design candidate only. Glossary. ../../ontology/glossary.md#term-occurrence is a mounted view.
+     ../../ontology/glossary.md#term-text-gap counts scalars within one Text from gap zero. -->
+<stx:presentation xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
+    id="EditorRootIndependenceI" lifetime="one admitted occurrence">
+  <d:source href="commission.smp#B" role="approved editor direction"/>
+  <d:source href="roots.alg.md" role="candidate authority and lifetime"/>
+  <d:source href="incorporation.alg.md" role="candidate commitment"/>
+  <d:source href="../../semanticon/editor/presentation.stx" role="existing presentation"/>
+  <d:when mode="valid root with installed presentation">
+    <d:nativeEditor root="selected Block in its actual context" mount="registered view and applicable native children"
+        history="actual writer only" keys="native selection, input, composition and navigation where available">
+      <d:action label="Edit" guard="applicable native content capability and current grant"/>
+      <d:action label="Add Block" guard="eligible role, supported child, structure and applicable seed grants"/>
+    </d:nativeEditor>
+  </d:when>
+  <d:when mode="read-only"><d:notice text="Read only"/></d:when>
+  <d:when mode="missing view"><d:notice text="This Block has no available presentation."/></d:when>
+  <d:when mode="independent Gloss composition if separately admitted">
+    <d:combobox label="Gloss Type (optional)" value="independent authored descriptor"/>
+    <d:region label="Content" display="ordinary native Editor rooted at the draft Gloss"/>
+    <d:notice text="Document Save excludes this draft."/>
+    <d:action label="Commit" guard="complete faithful image, current source, grants and no unresolved submission"
+        effect="one receiving edit, retain draft on refusal"/>
+    <d:action label="Cancel" guard="no unresolved submission and deliberate discard" effect="release draft only"/>
+  </d:when>
+</stx:presentation>

@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<semanticate:commission xmlns:semanticate="urn:mutable:semanticate:1"
+ id="Editor-Root-Independence-I"
+ protocol="Semanticate-IV-draft"
+ from="ArchitecturalAssistant" to="CodexAstra"
+ phase="ontological-and-native-contract-investigation"
+ date="2026-12-29">
+ <semanticate:authority><![CDATA[
+Human Architect, following SatelliteBlock Independence Refinement I:
+
+"Why doesn't it support this already? A Document, after all, is just an arrangement of Blocks in a subgraph contained by a DocumentBlock, right?"
+"Of course it shouldn't. It should be possible for Mutable to instantiate an independent Editor <emphasis>*with any block-type as its root</>. Can you think of any compelling reason why it shouldn't be able to do this?*"
+"And if that *has* to happen practically speaking by cloning the GlossBlock (serialising it and appending the deserialised version to the Document) then that might be acceptable as no data would be lost in the process."
+"Exactly. Think about how copy and paste would work from one Document to another."
+"And in any case, we have already established (no?) that the presentation of Blocks in the Document is not dependent on <emphasis>*the order</> of blocks in the BlockGraph, right? Because Blocks in the BlockGraph are connected by relationships, <emphasis>not* by the Block element array ordering</>."
+"Agreed! Let's capture all of these decisions in Algorithmica and prepare an Editor Root Independence Semantication for Astra to investigate, including native subgraph reproduction, copy and paste, and Block array ordering. LFG!"
+
+AUTHORISE an independent architectural and native-contract investigation, with the principles in mandates A–F captured as author-approved semantic direction. This supersedes the premise that DW-079 must necessarily be solved by a new Gloss-specific ownerless editor and atomic adoption contract. It does not cancel the outstanding requirement or approve a replacement implementation.
+
+The goal is to recover an ordinary Mutable Editor whose composition root can be any registered Block typology, including a TextBlock, DocumentBlock, GlossBlock or other extension container. Investigate the actual reasons, if any, for restrictions, their ontological necessity, and the smallest correction consistent with existing Mutable semantics. An Editor root need not be a Document root, an ownership boundary, or a persistence boundary. Faithful native reproduction rather than preservation of the disposable draft's exact identities is an acceptable candidate for incorporating composition; do not confuse reproduction with identity-preserving adoption. Block element array ordering has no authored reading or presentation semantics.
+
+These are approved principles, not authorisation for new product code, runtime architecture, API signatures, storage changes, copy/paste redesign or generalised ownership machinery. Algorithmica below is normative at the level of semantic obligations; operations and data descriptions are conceptual, not prescribed interfaces. Where they propose mechanisms, label them explicitly as candidates. Investigate prior to proposing construction.
+
+Preserve SatelliteBlock as agreed abstract ancestor and GlossBlock as an extension container with optional authorial type and native children. Reference-capable satellites retain independent authoring policies; Gloss atomic first association is an extension choice, not a universal law. Source deletion, unattached Glosses, incident relationship review, Authorial Agency, existing independent Opens and native history remain intact. No implementation of further Gloss stages, anchor label renderer, reactive domains, Note variants or graph ontology. No Human Approval III, merge, consolidation, register closure, rollback, branch deletion or disturbance of existing authorial-play data.
+ ]]></semanticate:authority>
+
+ <semanticate:baseline role="accepted" branch="main" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="accepted-integration" branch="semantica-chrysalis" revision="f2700039c2488bc857170316647d97ec886b97ee"/>
+ <semanticate:baseline role="preserved-original-experiment" branch="review/gloss-mode-local-references-i" revision="9e9411a4197ecafdfc6d28cb9b827dc9ee6098c0"/>
+ <semanticate:baseline role="clean-product-ancestor" revision="38724bf4784b6acea6800f08088f036a1ef9dba0"/>
+ <semanticate:baseline role="refinement-executable" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30"/>
+ <semanticate:baseline role="refinement-qualification" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d"/>
+ <semanticate:baseline role="investigation-start" branch="review/satellite-block-reconsideration-i" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230"/>
+ <semanticate:artifact role="outstanding-native-draft-gate" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/verification/satellite-block-reconsideration-i/draft-gate.md"/>
+ <semanticate:artifact role="refinement-evidence" revision="d469b5a24fa7c850ca9bcd60bf30ac618e14688d" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement.md"/>
+ <semanticate:artifact role="refinement-return" revision="060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230" path="metamorphosis/verification/satellite-block-reconsideration-i/refinement-return.smp"/>
+ <semanticate:artifact role="typology-contract" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semanticon/blocks/typology-and-composition/contract.xml"/>
+ <semanticate:artifact role="typology-algorithmica" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semanticon/blocks/typology-and-composition/behaviour.alg.md"/>
+ <semanticate:artifact role="editor-presentation-contract" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semanticon/editor/presentation.stx"/>
+ <semanticate:artifact role="deferred-register" revision="f93aacb45c0cfdab482a8a1e437c61fb04c76c30" path="metamorphosis/semantica/deferred.md"/>
+
+ <semanticate:mandate id="A" title="Editor roots: Five Whats and the approved distinction"><![CDATA[
+First read applicable AGENTS.md, Constitution, ontology, Semanticon, Semanticate IV, extension-first directive and Algorithmica Balance Gate. Investigate from the exact review return, not accepted main or discarded original Stage A. The 49 reported focused tests, build, TypeScript and seven mounted checkpoints qualify their own revision only. The plain-text precommit fallback is not evidence of independent native Editor support.
+
+Apply the Five Whats (including what it is not) explicitly, using the existing project formulation, to Block, BlockGraph, native subgraph, composition root, Editor root, DocumentBlock, Document, ownership/authority scope, occurrence, reproduction and adoption. Use ordinary existing ontological vocabulary where possible. Reconcile against installed definitions rather than inferring that a data structure with a particular name is the ontology.
+
+Approved direction:
+
+~~~algorithmica
+concept CompositionRoot
+  identifies a Block from which an authored composition can be interpreted
+  composition governed by applicable registered native relationships
+  not necessarily principal reading sequence
+  not necessarily the whole ownership scope
+
+concept EditorRoot
+  identifies the Block presented as the root of an Editor
+  may be any registered Block typology
+  does not imply root is DocumentBlock
+  does not imply root is unowned, owner, or persistent resource
+
+concept AuthorityScope
+  identifies the existing authorial and operational jurisdiction of an effect
+  determined by the lawfully admitted composition and current grants
+  not derived merely from presentation root
+
+principle EditorRootIndependence
+  for each registered typology T:
+    root admissibility shall not be conditioned solely on T == DocumentBlock
+    valid native composition with root of T
+      may be presented by an Editor, using the capabilities applicable to T
+    native editing is possible wherever those capabilities and authority permit
+  instantiate Editor(root) does not by itself:
+    create DocumentBlock, Cabinet resource, managed file, ownership or grant
+    alter authored composition or assign a different owner
+    copy, synchronise or transclude any Block
+  root, composition boundary, authority boundary and persistence boundary
+    may coincide; none is thereby universally identical to another
+
+concept Document
+  native authored composition rooted at DocumentBlock
+  retains specific document membership, reading, save and resource contracts
+  DocumentBlock is NOT a prerequisite of composition, presentation or native editing
+  Document Editor may specialise ordinary Editor presentation and operations
+  specialisation is semantic; no required runtime inheritance or class hierarchy
+
+counterexample
+  a Gloss editor that works only by invisibly wrapping the Gloss in a Document
+    does not establish Editor Root Independence
+  an editor root that silently becomes an independent writer with new grants
+    violates authority independence even when its UI operates correctly
+~~~
+
+"Any registered Block typology" does not promise creation of an invalid standalone graph, a writable renderer for a read-only type, or bypass of genuinely mandatory peers, reference scope or required capabilities. Determine what independent composition means for each representative family and why any actual limit follows from its own contract rather than an incidental assumption of Document ownership. A root can also be a constituent within an already admitted Document scope. Consider whether a mandatory-peer type can lawfully be an Editor root whilst remaining in a larger valid native graph. Do not invent new abstract Block types, mandatory interfaces, draft databases, or generic sessions merely to satisfy the vocabulary above.
+
+Report the strongest genuine reason, if one exists, that would prevent the approved principle for a specific native typology. Distinguish ontological constraint from installed architecture, implementation accident or absent presentation contribution.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="B" title="Investigate native Editors, occurrences, ownership and lifetime"><![CDATA[
+Trace the entire installed path from typology admission and native graph creation to Editor mounting, root resolution, child presentation, selection, native command dispatch, grants, history, event publication, occurrence disposal, Save and reopen. Explain why independent Text Blocks already support headless native mutation yet cannot presently be presented in a normal independent native editor; distinguish a missing occurrence admission/rendering route from a missing graph/ownership concept.
+
+Inspect at the executable pin metamorphosis/chrysalis-i/core/graph.ts (createIndependentBlock, adoptIndependentBlock), sdk/independent-block.ts, sdk/records.ts (Assembly), core/document.ts, core/structure.ts, application/loom.mts, application/document.mts, application/lease.mts, html/views.ts, html/text-view.ts, html/gateway.ts; follow actual provider, typology, writer and clipboard call sites. Check the existing OneWayIndependentBlockAdoption contract and its Algorithmica. Extend locators as needed and correct preliminary observations rather than treating them as a prescribed diagnosis.
+
+~~~algorithmica
+candidate NativeEditor(root, context)
+  require root is admitted in a valid native composition/context
+  resolve registered native presentation and editing capabilities for root
+  resolve lawful existing command and writer authority for each effect
+  expose only operations supported in that context
+  do not require DocumentBlock simply to mount, compose, present or edit
+  do not infer write entitlement from the ability to observe or select a Block
+
+  if independent uncommitted composition:
+    native content edits and history belong to that composition
+    no destination Document mutation, history step, dirty state or Save effect
+    no automatic persistent resource is created merely by editing
+    loss/disposal of an occurrence governed by its actual lifetime contract
+  if existing owned constituent:
+    operate in its lawful existing scope, not new independent ownership
+    distinguish additional presentation occurrence from independent Open
+  independent Opens retain separate editor histories and no implicit live sync
+  explicit transclusion, where available, follows its separate approved semantics
+
+investigate creation/admission
+  singleton native independent Block vs native multi-Block composition
+  required child/peer relationships and references
+  extension registration vs context-sensitive constraints
+  editable root of ordinary TextBlock
+  valid native container root with native children
+  root of a committed owned constituent
+  DocumentBlock root with current application-specific Save behaviour
+  registered other family without Gloss semantics
+  read-only or context-dependent root
+  identify the first exact constraint at each unsupported step
+~~~
+
+Use the same native editor where possible rather than a parallel textarea-like draft editor or a fake temporary Document. If a new owner/authority notion is actually indispensable, show why the existing ownerless singleton, composition, Assembly and existing authority contracts cannot express the operation. Compare alternatives including lawful independent multi-Block composition, existing owned-scope presentation, prepared native image and reproduction. Do not automatically extend singleton adoption, make independent composition persistable or declare new APIs. Investigate disposal and temporary resource lifetime qualitatively; no heap certification required.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="C" title="Native subgraph reproduction, semantic fidelity and identity"><![CDATA[
+The Architect permits faithful reproduction of an independently authored Gloss into a Document even if the destination receives distinct IDs. Serialisation/deserialisation is one candidate, not a prescribed implementation (native captured records, existing Assembly, and existing native clipboard contracts are alternatives). Reproduction and identity-preserving adoption solve different problems; retain the established adoption guarantees unless separately approved.
+
+~~~algorithmica
+concept NativeCompositionImage
+  captured at a coherent admitted source state
+  includes selected composition root(s)
+    and lawful native composition closure for the selected operation
+  contains native Block typologies, authored payloads and descriptors
+    and included native composition relationships:
+      identity, direction, role, semantic order/rank and authored attributes
+    and applicable native Standoff Properties, Segments and values:
+      exact authored scalar extents, point/range semantics, applicable affinity
+    and included authored relationship and reference information
+  references are classified per registered meaning and actual closure
+  membership/composition closure != every graph-reachable entity
+  excludes ephemeral Cells, mounted UI, occurrence state and incidental caches
+  does not require source history, mutation receipts or unrelated resources
+
+operation ReproduceNativeComposition(sourceImage, receivingContext)
+  # Candidate semantic operation, not API.
+  require sourceImage is coherent and faithful for declared scope
+  require lawful destination admission and authority
+  establish injective new identities for reproduced records as required
+    no collision with any receiving identity
+    source identities remain valid and unchanged
+  reconstruct the included native composition and authored data
+  translate references internal to image by identity correspondence
+    including relation/property/segment identities where they are referenceable
+  decide references outside image according to native registered contract
+    preserve lawful external referents with their intended meaning
+    never silently retarget by matching labels or array positions
+    never silently erase an authored reference, descriptor or relationship
+    never blindly follow all referenced external records into the copy
+    where no faithful lawful interpretation exists:
+      expose explicit limits/required author decision; refuse lossless mode
+  validate complete resulting receiving composition and reference integrity
+  publish only a coherent permitted receiving effect
+  source remains intact; no implicit sync or ownership transfer
+  success => semantic correspondence under old-to-new identity mapping
+
+operation AdoptIdentityPreserving(independent, receivingContext)
+  retains identities where the approved adoption contract guarantees them
+  preserves existing source sealing, revision, ownership and publication rules
+  NOT equivalent to ReproduceNativeComposition
+  never silently substitute cloning for an operation promising same individual
+
+invariant SemanticFidelity
+  faithful reproduced native image is isomorphic in authored meaning
+    within the selected supported composition and declared boundary policy
+  not necessarily identical IDs, array ordering or bytes
+  preserve exact authored wording, whitespace, Unicode, typologies and values
+  preserve native nesting, ordered membership, properties and supported references
+  not a flattened plain-text approximation
+~~~
+
+Investigate how the installed native serialization, wire admission, Assembly and capture/replay already support such correspondence. Separate actual supported families from aspirational full closure. Use document-local reference identity, Cabinet Entity identity and relationships crossing selection boundaries as contrasting cases. Include outbound and inbound references; do not presume that an external reference to the original should be redirected to the new copy. Consider edges/relationships which are themselves reference targets; unsupported required references, absent providers, ambiguous external owners and ranges crossing a selected boundary. Preserve existing restrictions and lossless refusal; do not add a universal cross-owner reference rule, force lineage metadata for every copied Block, migrate wire formats or copy source-owned media indiscriminately.
+
+If semantic fidelity is not currently achievable for a case, name the precise missing native contract and the affected authorial meaning. Plain-text transfer is legitimate when explicitly chosen; it must not be reported as faithful native reproduction.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="D" title="Copy and Paste as an existing native reproduction witness"><![CDATA[
+Treat the Architect's cross-Document Copy and Paste analogy as an architectural discriminator, not merely a UI convenience. Inspect extensions/block-copy.mts (captureBlockCopy and receiving path), sdk/records.ts, application/wire.mts, native structural writer, registered repertoire and any clipboard/interchange tests and corresponding Semanticon. Find existing accepted Copy and Paste authority and limits. Do not expand every unsupported native clipboard capability as part of this commission.
+
+~~~algorithmica
+witness NativeCopyPaste
+  given source composition in independently opened Document A
+  and receiving target in Document B
+  capture native selected composition coherently from A
+  paste candidate native captured image into B by existing lawful receiving writer
+  if supported:
+    new receiving records express same authored subgraph meaning
+    internal references resolve to corresponding receiving records
+    external referents follow approved boundary policy
+    principal/child placement follows receiving relationship and rank
+    source A unchanged, including its authorial dirty/history state
+    repeating Paste yields distinct new composition identities
+    receiving history and Save follow the established operation contract
+    Undo/Redo does not modify the source A
+  if unsupported:
+    identify exact omitted family or native integrity limitation
+    refuse lossless native operation without perturbing either source or destination
+  ordinary text Copy and Paste remain independently available
+
+investigate common semantics
+  compare native Copy/Paste, duplicate, template-instantiation (if installed),
+    and incorporation of independently edited Gloss composition
+  determine which native capture, identity correspondence, admission,
+    reference interpretation and receiving effect contracts are already shared
+  propose reuse at the smallest appropriate existing boundary
+  do not require shared UI, identical clipboard representation,
+    a new universal gateway or a new common runtime abstraction
+~~~
+
+Qualify correspondence on an ordinary native supported case and explain what changes when adding a satellite with native children, source association, typed descriptor and internal authored relationships. Examine whether any existing copy profile omits or refuses this closure and whether justified. A typed Gloss is a useful stress case, not a reason to impose Gloss semantics upon generic copy. Distinguish selection capture policy from reproduction policy, and user clipboard transfer from an internal commit. No cut/move changes, automatic transclusion, history cloning or broad platform design.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="E" title="Independent Gloss composition and coherent incorporation"><![CDATA[
+Use a concrete Gloss creation journey as a proof obligation for the candidate Editor Root Independence semantics, not a separate draft subsystem. Keep the optional independent type field and regular native content; no first-colon requirement. A candidate GlossBlock can be composed before belonging to a Document. The first association remains an opt-in authoring policy of the Gloss extension, and is not implied by SatelliteBlock membership.
+
+~~~algorithmica
+candidate ComposeThenCommitGloss
+  source := current author-chosen Document Open and source extent/anchor
+    # only source forms already supported or separately approved; no ZWA work here
+  draft := valid independent native composition rooted in GlossBlock
+  editor := native Editor(root = draft.root)
+  author edits type (optional) and child native Blocks
+  draft-local edits, Undo/Redo:
+    leave source Document native graph, history, dirty state and Save unaffected
+
+  Cancel:
+    no source effects; dispose/release composition according to its lawful lifetime
+
+  Commit:
+    capture coherent draft composition with its exact authored data
+    revalidate target source Open, source extent and grant under installed contract
+    reject stale/invalid/denied effect without partially mutating either graph
+    consider:
+      A. existing identity-preserving adoption when the exact approved contract fits
+      B. native reproduction with new receiving identities, lawful new membership
+    # Neither candidate is preselected for construction.
+
+    receiving effect must incorporate faithful content, optional Gloss Type,
+      native composition relationships and admitted reference closure
+    first source association points to the actual receiving GlossBlock root
+      NOT its TextBlock child, copied source identity or type label
+    receiving membership + new native content + first source association
+      form one coherent authorial effect (no partial Gloss or orphan use)
+    use existing writer and lawful effect grants
+    no broadened permissions merely because a root is independent
+    no observer-visible intermediate inconsistent state
+    native receiving Undo/Redo preserves existing coherent history contract
+    no ghost or partial effect on failure or cancellation
+
+    if reproduction candidate:
+      source draft unchanged and independently editable until acknowledged success
+      discard draft only following definite successful receiving effect
+        under existing confirmation/delivery semantics
+      repeated attempts must not silently duplicate successful commitment
+    if adoption candidate:
+      respect existing one-way sealing and transfer semantics;
+      prove no premature loss of independent authored composition
+    on denied, stale or definite failed effect:
+      preserve recoverable draft content and source integrity
+    manual Save remains explicit; ordinary source Save excludes draft
+    another independent Open does not automatically mirror live changes
+
+assert
+  destination Gloss survives loss of its source association(s)
+  extensions with no first-association policy can still create native satellites
+  independently editable existing committed Gloss remains ordinary native content
+~~~
+
+Investigate whether existing native capture and receiving structural effects already cover this candidate with little or no new semantic machinery. If not, identify the smallest missing effect and compare it with the previously deferred DW-079 proposal. Detail where actual existing single-Block adoption expects an already admitted receiving owner/parent and where a multi-Block image or new container plus first source association would require a different contract. Do not misreport an ownerless singleton edit, detached Assembly, a textarea, or postcommit native editing as precommit independent native composition.
+
+Also consider reference integrity over the complete receiving effect: a relationship may itself be a reference target. Review the adjacent static concern from the current experimental graph's removal/incident-closure path: if removal retires a relationship referenced by a surviving record, establish whether installed closure checks protect that record. This is an adjacent integrity question, not a confirmed runtime defect or authorisation to alter R/deletion. Report separately if material; do not automatically cascade unrelated authorial content or enlarge this investigation into deletion construction.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="F" title="Block array ordering is representational, relationships are semantic"><![CDATA[
+Capture the Architect's explicit principle: Blocks are connected by native relationships, not by their element-array order. Distinguish authored ordered membership, relation direction, placement/rank, and reader projection from enumeration order. This is narrower than saying that all arrays in the wire format are unordered. Do not flatten authored sibling sequence, reorder Standoff text, erase applicable segment order/affinity, or assign new tie-breaking semantics.
+
+~~~algorithmica
+principle BlockEnumerationIndependence
+  given valid admitted native graph G
+  let Gp = G with only Block record enumeration permuted
+  require Gp preserves every Block identity, typology and authored value
+  require Gp preserves all semantic relationships:
+    identity, subject, object, role, direction, rank/order and authored attributes
+  require Gp preserves all other authored data including Standoff information
+  assert NativeMeaning(Gp) == NativeMeaning(G)
+
+  for each native composition-dependent projection P:
+    assert P(Gp) semantically equivalent to P(G)
+    examples principal reading sequence, ordered native container children,
+      satellite membership, native reference resolution,
+      reading-order navigation, composition-derived default targets,
+      native copy closure and reconstructed authored layout
+
+  permitted difference:
+    representation-only enumeration, bytes where no canonical wire obligation,
+    diagnostic iteration order without authorial meaning
+  forbidden:
+    different authored reading order or child visibility
+    different semantic relationship target or placement
+    different default principal Block chosen solely because it is first in Block[]
+    a copy or Save silently acquiring another authored structure
+
+counterfactual
+  change actual authored relationship rank/ordered membership
+  => may change reading or composition order where that role is defined as ordered
+  permute Block[] alone => no such semantic change
+
+investigate
+  admission/reconstruction with parent records before or after children
+  first/root selection, navigation, default caret/focus derived from composition
+  structural editing, typed relationship traversal and rank/tie contracts
+  persistence/Save and reopen; current canonicalisation if any
+  native capture/reproduction; Folio principal and spatial/frame roles
+  detect array-index lookup and find/first enumeration assumptions
+  keep semantic ordering of all other record families separate
+~~~
+
+In particular inspect application/document.mts firstText (or its actual current equivalent) at the pinned refinement: it may exclude satellite descendants but still select an initial principal Text from native Block array order. This is a hypothesis to test against the installed code and presentation contract, not an assertion that a user-visible failure has been reproduced. Follow the selection into actual opening/editor paths. Explicit stored or application-selected focus may of course override a composition-derived default. Inspect application/wire.mts, core/structure.ts, core/graph.ts, the existing Folio frame/principal projection, and native copy capture. Report each dependency with exact locator and classification (semantic, representational, incidental, or justified unrelated presentation preference).
+
+Concrete small witness:
+  Document root D, principal Text Blocks A/B/C in authored ordered relation ranks
+    or equivalent existing ordered membership, plus SatelliteBlock G with child T.
+  Native image 1 lists D,A,B,C,G,T; image 2 lists T,C,G,B,D,A.
+  Retain every identity and relationship, including ranks and native source uses.
+  Admit both with existing valid contracts (or document precise admission failure).
+  Compare reading order A/B/C, satellite exclusion, child traversal,
+    references, composition-derived initial principal target, Save/reopen
+    and native capture/reproduction semantics where installed.
+  Counterfactual: change only authored membership order, keeping Block[] fixed.
+  For distinct valid ranks the reading order follows relationships;
+    if rank ties are possible, inspect existing specification and implementation.
+    Do not invent a new tie-break convention.
+
+The contract does not require a sorting migration, byte equality, ordered storage of blocks, or modification of legacy content. Preserve existing wire convention where purely representational.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="G" title="Bounded evidence, architectural economy and decision ledger"><![CDATA[
+Produce precise documentary evidence and only small disposable probes of already installed native contracts where needed. No changes to product code, runtime construction, large datasets, qualification campaign, rebuild or deployment. Reuse prior qualification and source locators, classify claims by evidence. Do not call source inspection or a hypothetical witness a passing runtime test. No use of real authorial play data for probes.
+
+~~~algorithmica
+investigation evidence matrix
+  rows:
+    root admission and native editor occurrence for Text and native container
+    root presentation of an already owned constituent
+    native creation, nested composition, required peers and other typologies
+    independent authoring history, authority, lifecycle and Save
+    currently supported native cross-Document Copy and Paste
+    internal/external relationship translation, referenceable edge identities,
+      unknown provider and selection-boundary handling
+    native duplicate/reproduction vs existing identity-preserving adoption
+    candidate atomic Gloss incorporation, failure and success boundaries
+    Block[] permutation, actual relationship reorder counterfactual
+  columns:
+    approved semantic proposition
+    current governing contract and locator
+    installed implementation and exact revision/locator
+    evidence type (documentary, existing qualified, focused probe, unresolved)
+    supported behaviour and concrete gap
+    smallest proposed change, alternatives and risks
+    authority still required
+
+economy
+  compare existing singleton adoption, native composition/copy/Assembly,
+    and any candidate generalisation in terms of changed contract surface
+  prefer reuse, no Foundation Gloss-specific knowledge
+  no extraneous persistent records, indexes, files, audit history or caches
+  identify likely allocation, traversal and lifecycle costs qualitatively
+  if useful extract a tiny existing wire-image size or record-count example
+  no blanket performance claim, heap certification, extensive benchmark or migration
+
+disclosure
+  distinguish approved decisions from candidate mechanics and unresolved assumptions
+  identify all normative assumptions not established by the Architect
+  for each propose the smallest decision needed and alternatives
+  preserve existing behaviour unless deliberately challenged and reviewed
+~~~
+
+Apply the Algorithmica Balance Gate in both directions. Algorithmica expresses positive obligations, failure conditions, negative constraints, and counterfactuals; prose explains ontology, consequences and open decisions. Semantex should describe the candidate native composition surface and contextual command affordances only where useful; no new UI is commissioned. Explicitly ask whether DW-079 can be decomposed, satisfied by existing contracts or should be reworded, and whether other native uses (Copy/Paste or independently rooted non-Gloss compositions) benefit. Do not mark deferred work closed.
+ ]]></semanticate:mandate>
+
+ <semanticate:mandate id="H" title="Documentary publication and reciprocal Semanticate gate"><![CDATA[
+Before working, verify recorded references and existing worktree/branch and play-data safety. Use a fresh documentary investigation branch review/editor-root-independence-i rooted at the pinned refinement return 060d1ce3aaa5f4ce6e383fcb8ae7ee6852831230, if available without conflict; otherwise request clarification or transparently report an equivalent isolated approach. This branch choice is a proposed housekeeping mechanism, not a semantic decision. Do not move or reset protected branches or disturb live worktrees. If baseline differs materially, report before proceeding on a different product baseline. Do not change accepted main, semantica-chrysalis, earlier Gloss experiment or current executable review branch. No new work implemented.
+
+Publish a documentary investigation under metamorphosis/verification/editor-root-independence-i/ (adapt names to installed Semanticon conventions):
+  README.md              scope, Five Whats, topology and current-contract findings
+  roots.alg.md           root independence, authority and independent composition
+  reproduction.alg.md    native fidelity, identity and boundary rules; copy/paste
+  incorporation.alg.md   candidate commit of independently composed native Gloss
+  ordering.alg.md        Block enumeration independence and focused witness
+  contracts.md           pinned locators and evidence matrix, gaps and alternatives
+  decisions.md           approved principles vs recommendations, costs, DW-079
+  presentation.stx       candidate editor affordances only if presentation helps
+  return.smp             reciprocal Semanticate with all evidence and decision gates
+Use installed documentary syntax/schema and validation conventions. Do not silently alter accepted normative contracts on another lineage. Supply proposed governing Semanticon correspondences, including any contradictory installed rules, for independent approval.
+
+Return:
+- exact investigation and executable pins, product code tree unchanged, protected refs unchanged and play data preserved;
+- answer plainly why present native Editors require Document context and whether there is any compelling ontological reason for it;
+- distinguish approved authorial semantics from inferred mechanisms; precise missing contracts and a minimal proposed recovery sequence;
+- answer whether native subgraph capture/receiving reconstruction can reuse existing Copy/Paste and Assembly, with reference/fidelity limitations;
+- findings on Block element array ordering versus actual relationship order; any unintended array influence and evidence;
+- status of DW-079, whether the prior ownerless-editor/adoption formulation is necessary, redundant, or too narrow; alternative and consequences for future construction;
+- proportions of existing evidence, static findings, small probes and unqualified behaviour, any failures, material caveats, documentary validation and Algorithmica Balance result;
+- if construction is warranted, a strictly separate, reviewable prospective construction scope for later authorisation, with no product commits now.
+
+Human Approval III for SatelliteBlock Recovery remains pending. The existing refined native content editing and plain-text precommit fallback remain available as the qualified experimental specimen. No consolidation, automatic acceptance, register closure or implementation based solely on this commission. LFG.
+ ]]></semanticate:mandate>
+</semanticate:commission>
