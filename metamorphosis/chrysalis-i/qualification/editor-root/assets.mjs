@@ -57,8 +57,10 @@ const remaining = createIndependentBlock(registry,
 const custom = createViews();
 custom.registerComponentStylesheet(asset);
 custom.registerIndependentText(types.text, port => {
-  port.host.className = 'flow';
-  check(colour(port.host) === 'saffron', 'style missing before presentation');
+  // A scoped .flow is a descendant of the lease root, as in mountText.
+  const flow = port.host.appendChild(document.createElement('div'));
+  flow.className = 'flow';
+  check(colour(flow) === 'saffron', 'style missing before presentation');
   throw Error('refuse presentation');
 });
 function refuseMount(provider, reason) {

@@ -2,6 +2,10 @@
 
 Candidate expression of [intent](intent.md), [formal](contract.xml) and shared contracts. The author's view follows a shared authored source with independent input, interpretation and physical projection. Pseudo-TypeScript imports name cooperating architectural responsibilities; abstract operations retain actual owner admission. Concrete browser/DOM strategies below identify current materialisation.
 
+## Independent Text · approved presentation refinement
+
+[Occurrence acquisition](../../../verification/editor-root-independence-i/occurrence-refinements.alg.md) owns terminal withdrawal even for a static or read-only view. Acquire applicable registered assets in the mounted host scope before presentation. Release the occurrence on source retirement. Preserve other leases and an adopted receiver.
+
 ## Owner and residency
 
 ~~~algorithmica

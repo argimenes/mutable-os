@@ -3,6 +3,7 @@
      ../../ontology/glossary.md#term-text-gap counts scalars from the start of that Text. -->
 <stx:presentation xmlns:stx="urn:mutable:semantex:1" xmlns:d="urn:mutable:semantex:design-candidate:document-editor"
  id="IndependentTextReviewI" lifetime="disposable review page">
+ <d:source href="occurrence-refinements.alg.md" role="terminal closure and registered host styles for every mount"/>
  <d:source href="stage-a.alg.md" role="authority and release"/>
  <d:source href="construction.smp#A2" role="authorial play"/>
  <d:when mode="live independent Text">

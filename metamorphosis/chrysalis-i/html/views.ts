@@ -275,7 +275,8 @@ export function createViews(
     },
     /** Present a live independent Text in this Window. The caller owns the
      * individual. Closing a view never closes its writer. Conversely disposal
-     * or adoption invalidates this occurrence through its editor subscription. */
+     * or adoption closes even a static provider through the manager's own
+     * terminal registration. Each occurrence owns its inner host and leases. */
     mountIndependentText(block: IndependentBlock, surface: HTMLElement, readOnly = false) {
       const source = block.editor;
       if (!source || source.target.owner !== null || block.reference.owner !== null)
@@ -310,10 +311,20 @@ export function createViews(
         dispose();
         console.error('Independent Text presentation failed', reason);
       }
-      const frame = environments.scope(window, invalidate);
-      onClose(frame.dispose);
       try {
+        const frame = environments.scope(window, invalidate);
+        onClose(frame.dispose);
+        // Independent Text exposes closure on its existing delta channel.
+        // Pay one empty delivery per changed Text per mount. A presenter may
+        // observe nothing, or withdraw its own subscriptions at any time.
+        onClose(source.subscribe(() => {}, dispose));
         surface.append(host);
+        // Unlike the exclusive owned surface, this caller's surface can
+        // contain siblings. Limit eligibility to our own removable subtree.
+        for (const asset of presentationAssets) {
+          onClose(environments.acquireStylesheet(host, asset));
+        }
+        requireLive();
         const editor = createOccurrenceEditorPort(source, requireLive, onClose, invalidate, dispose, readOnly);
         const properties = semantics && mountPropertyPresentation(semantics, effects, {
           independent: { target: source.target, blockType: block.type, entity: block.blockProperties },
@@ -327,11 +338,16 @@ export function createViews(
             segment(id) { requireLive(); return block.semantics.segment(id); },
           },
         };
+        requireLive();
         view(port, port.markStyles(), { readOnly, showOwnerStatus: false });
         requireLive();
         return dispose;
       } catch (error) {
-        dispose();
+        try {
+          dispose();
+        } catch (cleanup) {
+          throw new AggregateError([error, cleanup], 'Independent presentation and cleanup failed');
+        }
         throw error;
       }
     },
