@@ -1,5 +1,7 @@
 # Editor Root Independence I
 
+**[Construction I · executable, play and evidence](construction-i.md)** · [Approved scope](construction-decisions.md). The findings below describe the earlier investigation at its own revision.
+
 **Any registered Block can be the starting point of an Editor in a valid context.** I found no ontological reason to require a DocumentBlock. Flint already mounts an owned Gloss as the root of an Edition. Its live view obtains navigation, selection, Text ports, grants and history through a Document lease. The public singleton has a writer but lacks the corresponding presentation route. A new Gloss faces an earlier barrier. Its installed type requires Document membership even before it has a child.
 
 [Commission](commission.smp) · [Roots](roots.alg.md) · [Reproduction](reproduction.alg.md) · [Incorporation](incorporation.alg.md) · [Ordering](ordering.alg.md) · [Evidence matrix](contracts.md) · [Observations](observations.md) · [Decisions](decisions.md) · [Candidate presentation](presentation.stx)

@@ -1,0 +1,273 @@
+(node:64470) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:64471) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a root with no text owns creation, removal, stable replay and dirty identity
+ok 1 - a root with no text owns creation, removal, stable replay and dirty identity
+  ---
+  duration_ms: 9.7455
+  ...
+# Subtest: the first text subscriber sees stamped ownership, text metadata and coherent history on commit and replay
+ok 2 - the first text subscriber sees stamped ownership, text metadata and coherent history on commit and replay
+  ---
+  duration_ms: 7.876708
+  ...
+# Subtest: admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+not ok 3 - admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+  ---
+  duration_ms: 4.005625
+  location: '/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/document-graph.test.mjs:200:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    3 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/document-graph.test.mjs:268:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: the last inactive history hold closes after observer delivery and finalisation
+ok 4 - the last inactive history hold closes after observer delivery and finalisation
+  ---
+  duration_ms: 2.226458
+  ...
+# Subtest: runtime disposes two headless owners before an editor-close callback can mutate the other
+ok 5 - runtime disposes two headless owners before an editor-close callback can mutate the other
+  ---
+  duration_ms: 0.806667
+  ...
+# Subtest: text and Property revision maintenance stays bounded as unrelated Blocks grow
+ok 6 - text and Property revision maintenance stays bounded as unrelated Blocks grow
+  ---
+  duration_ms: 19.592542
+  ...
+# Subtest: restored and created text use the same metadata rule for ordinary edits and replay
+ok 7 - restored and created text use the same metadata rule for ordinary edits and replay
+  ---
+  duration_ms: 4.490333
+  ...
+# Subtest: cold admission checks restored components and every owner against one captured baseline
+ok 8 - cold admission checks restored components and every owner against one captured baseline
+  ---
+  duration_ms: 1.43675
+  ...
+# Subtest: a reference getter cannot observe a sealed owner after a failed installation
+ok 9 - a reference getter cannot observe a sealed owner after a failed installation
+  ---
+  duration_ms: 1.606292
+  ...
+# (node:64472) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a nested navigation request preserves role boundaries, physical direction and scope
+ok 10 - a nested navigation request preserves role boundaries, physical direction and scope
+  ---
+  duration_ms: 66.052667
+  ...
+# Subtest: vertical arrows follow the active margin lane through nested sequences
+ok 11 - vertical arrows follow the active margin lane through nested sequences
+  ---
+  duration_ms: 17.9325
+  ...
+# Subtest: navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+ok 12 - navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+  ---
+  duration_ms: 58.4455
+  ...
+# Subtest: the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+ok 13 - the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+  ---
+  duration_ms: 33.910834
+  ...
+# Subtest: structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+ok 14 - structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+  ---
+  duration_ms: 10.907541
+  ...
+# Subtest: entry skips ineligible children and a host can restrict navigation independently of editing
+ok 15 - entry skips ineligible children and a host can restrict navigation independently of editing
+  ---
+  duration_ms: 20.031458
+  ...
+# Subtest: independent deferred surface provider handles none
+not ok 16 - independent deferred surface provider handles none
+  ---
+  duration_ms: 17.399417
+  location: '/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/i3.test.mjs:321:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/i3.test.mjs:367:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: independent deferred surface provider handles new input
+ok 17 - independent deferred surface provider handles new input
+  ---
+  duration_ms: 9.266875
+  ...
+# Subtest: independent deferred surface provider handles unmount
+ok 18 - independent deferred surface provider handles unmount
+  ---
+  duration_ms: 11.937209
+  ...
+# Subtest: independent deferred surface provider handles close
+ok 19 - independent deferred surface provider handles close
+  ---
+  duration_ms: 9.432625
+  ...
+# Subtest: independent deferred surface provider handles withdrawn entry grant
+ok 20 - independent deferred surface provider handles withdrawn entry grant
+  ---
+  duration_ms: 11.15425
+  ...
+# Subtest: independent deferred surface provider handles provider failure
+ok 21 - independent deferred surface provider handles provider failure
+  ---
+  duration_ms: 9.7245
+  ...
+# Subtest: a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+ok 22 - a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+  ---
+  duration_ms: 13.476625
+  ...
+# Subtest: a passive focus target and an empty Container participate through independent entry policies
+ok 23 - a passive focus target and an empty Container participate through independent entry policies
+  ---
+  duration_ms: 22.405667
+  ...
+# Subtest: transfer to an independent qualified role preserves its wire name and order on restart
+ok 24 - transfer to an independent qualified role preserves its wire name and order on restart
+  ---
+  duration_ms: 26.46675
+  ...
+# Subtest: origin, enclosing domains and destination obey the same live navigation grant
+ok 25 - origin, enclosing domains and destination obey the same live navigation grant
+  ---
+  duration_ms: 15.276209
+  ...
+# Subtest: view entry accepts an immediate constituent and refuses unrelated nominations
+not ok 26 - view entry accepts an immediate constituent and refuses unrelated nominations
+  ---
+  duration_ms: 10.272292
+  location: '/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/i3.test.mjs:508:1'
+  failureType: 'testCodeFailure'
+  error: 'element.insertBefore is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    mountChildInNewWrapper (/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/html/views.ts:417:19)
+    Object.mountChild (/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/html/views.ts:564:34)
+    file:///private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/i3.test.mjs:522:46
+    mount (/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/html/views.ts:495:9)
+    Object.mount (/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/html/views.ts:736:9)
+    TestContext.<anonymous> (file:///private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/i3.test.mjs:523:25)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: same-parent role transfer retires the listed source before mounting the new focus provider
+ok 27 - same-parent role transfer retires the listed source before mounting the new focus provider
+  ---
+  duration_ms: 566.663542
+  ...
+# Subtest: same-parent role transfer retires the individually mounted source before mounting the new focus provider
+ok 28 - same-parent role transfer retires the individually mounted source before mounting the new focus provider
+  ---
+  duration_ms: 16.842166
+  ...
+# Subtest: recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+ok 29 - recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+  ---
+  duration_ms: 13.94225
+  ...
+# Subtest: I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+ok 30 - I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+  ---
+  duration_ms: 6.142
+  ...
+# (node:64473) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one native assembly copies contained multi-Block Standoff and replays the same identities
+ok 31 - one native assembly copies contained multi-Block Standoff and replays the same identities
+  ---
+  duration_ms: 87.339333
+  ...
+# Subtest: non-presented read lease shares current source revisions while refusing all native writes
+ok 32 - non-presented read lease shares current source revisions while refusing all native writes
+  ---
+  duration_ms: 31.627208
+  ...
+# Subtest: a separate evidence amendment is attributable, revision checked and optional
+ok 33 - a separate evidence amendment is attributable, revision checked and optional
+  ---
+  duration_ms: 227.958125
+  ...
+# Subtest: a final writer discard retires live and pending readers without preserving unsaved text
+not ok 34 - a final writer discard retires live and pending readers without preserving unsaved text
+  ---
+  duration_ms: 22.937083
+  location: '/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:141:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /discarded/. Input:
+
+    'Error: The source writer retired this generation; open it again'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'The source writer retired this generation; open it again'
+  stack: |-
+    refusal (/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/application/commands.mts:186:24)
+    acquireLease (/private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/application/resolver.mts:542:15)
+    async waitForActual (node:assert:533:5)
+    async Function.rejects (node:assert:654:25)
+    async TestContext.<anonymous> (file:///private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///private/tmp/editor-root-i-vp9OUS/base/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:153:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: detach preserves qualified reference identity and never substitutes a different source capture
+ok 35 - detach preserves qualified reference identity and never substitutes a different source capture
+  ---
+  duration_ms: 373.132875
+  ...
+# Subtest: retired delayed source read cannot publish or retire an eligible peer
+ok 36 - retired delayed source read cannot publish or retire an eligible peer
+  ---
+  duration_ms: 26.464583
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 32
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1960.606583

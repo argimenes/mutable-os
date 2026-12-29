@@ -1,0 +1,18 @@
+(node:64795) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:64796) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Chrome 159.0.8154.113
+(node:64796) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS native null-owner Texts, descriptor, Unicode selection, delete, insert and history
+PASS native Block-owned bold range, measured run style and isolated second history
+PASS synthetic composition, withdrawal, retained remount, read-only, disposal and fresh individual
+PASS independent occurrence edits excluded from manual Flint Save
+PASS caret word, visible optional type, initial wording, native child, type and use
+PASS overlap, reverse selection, literal colon, newline, composition guard and plain copy
+PASS add native second Text, format, reorder, replay and stable use identity
+PASS exact reuse, separate colon type and native child edits, shared display, replay, explicit removal
+PASS detach, source loss, unattached native edit, cancel, delete, Undo and Redo
+PASS exact type after reload, deliberate unattached suggestion and cancelled draft
+PASS deliberate suggestion, Escape, stale draft, manual Save exclusion and independent reload
